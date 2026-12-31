@@ -73,8 +73,8 @@ class WorkshopManager {
             Sys.println("Error!");
             Sys.exit(1);
         }
-        var resultsReturned2: Int = q.resultsReturned;
-        if (resultsReturned2 != 1) {
+        var resultsReturned: Int = q.resultsReturned;
+        if (resultsReturned != 1) {
             Sys.println("Not found");
             this.listItems();
         } else {
@@ -103,16 +103,16 @@ class WorkshopManager {
     }
 
     public function updateProperties(item: Item, r: Pkg_steam_ugc_Query_Result): Void {
-        var field2: Dynamic;
+        var field: Dynamic;
         var def: String;
         if (item == null) {
             def = "";
         } else {
-            field2 = Reflect.field(this.options.modsLocalPath, (item.id : UID).toString());
-            if (field2 == null) {
+            field = Reflect.field(this.options.modsLocalPath, (item.id : UID).toString());
+            if (field == null) {
                 def = null;
             } else {
-                def = Std.string(field2);
+                def = Std.string(field);
             }
         }
         Sys.println("By submitting this item, you agree to the workshop terms of service available at http://steamcommunity.com/sharedfiles/workshoplegalagreement.");
@@ -127,19 +127,19 @@ class WorkshopManager {
         while (true) {
             try {
                 Sys.println("Reading data...");
-                var parsePath2: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = tool.WorkshopManager.Mod.parsePath(path);
-                dat = parsePath2;
+                var parsePath: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = tool.WorkshopManager.Mod.parsePath(path);
+                dat = parsePath;
                 if (dat.warnings == null || dat.warnings.length <= 0) {
                     break;
                 }
-                var var35: Int = 0;
-                var warnings2: Array<String> = cast parsePath2.warnings;
+                var n: Int = 0;
+                var warnings2: Array<String> = cast parsePath.warnings;
                 while (true) {
-                    if (var35 >= warnings2.length) {
+                    if (n >= warnings2.length) {
                         break;
                     }
-                    var w: String = warnings2[var35];
-                    var35++;
+                    var w: String = warnings2[n];
+                    n++;
                     Sys.println("Warning: " + w);
                     continue;
                 }
@@ -147,8 +147,8 @@ class WorkshopManager {
                     continue;
                 }
                 break;
-            } catch (field2:Dynamic) {
-                Sys.println("Error: " + Std.string(field2));
+            } catch (field:Dynamic) {
+                Sys.println("Error: " + Std.string(field));
                 if (!this.confirm("Retry?", true)) {
                     this.goto(this.listItems);
                     return;
@@ -177,14 +177,14 @@ class WorkshopManager {
                 return;
             }
         }
-        var updateItemContent: ((Item) -> Void) = function(rtLiftedArg0: Item): Void {
+        var updateItemContent: ((Item) -> Void) = function(rtLiftedArg: Item): Void {
                 try {
                     var optionsModsLocalPath: Dynamic = this.options.modsLocalPath;
-                    Reflect.setField(optionsModsLocalPath, (rtLiftedArg0.id : UID).toString(), path);
+                    Reflect.setField(optionsModsLocalPath, (rtLiftedArg.id : UID).toString(), path);
                     this.options.save();
                 } catch (optionsModsLocalPath:Dynamic) {
                 }
-                var h: ItemUpdate = ItemUpdate.start(this.appId, rtLiftedArg0.id);
+                var h: ItemUpdate = ItemUpdate.start(this.appId, rtLiftedArg.id);
                 if (dat.visibility != null) {
                     if (dat.visibility.toLowerCase() == "private") {
                         h.setVisibility(2);
@@ -206,21 +206,21 @@ class WorkshopManager {
                     Sys.exit(1);
                 }
                 Sys.println("ok.");
-                var var9: (Void -> Void) = this.getItemMenu.bind(rtLiftedArg0);
-                this.goto(var9);
+                var bind: (Void -> Void) = this.getItemMenu.bind(rtLiftedArg);
+                this.goto(bind);
                 if (success) {
                     Sys.println("--------");
-                    Sys.println("You need to accept the Workshop Legal Aggreement available at " + this.itemURL(rtLiftedArg0));
+                    Sys.println("You need to accept the Workshop Legal Aggreement available at " + this.itemURL(rtLiftedArg));
                     Sys.println("--------");
                 }
                 return;
             });
         };
         var rpManager = this;
-        var updateItem: ((Item) -> Void) = function(rtLiftedArg0: Item): Void {
+        var updateItem: ((Item) -> Void) = function(rtLiftedArg: Item): Void {
                 var shouldUpdateProps: Bool = true;
                 if (shouldUpdateProps) {
-                    var h: ItemUpdate = ItemUpdate.start(rpManager.appId, rtLiftedArg0.id);
+                    var h: ItemUpdate = ItemUpdate.start(rpManager.appId, rtLiftedArg.id);
                     h.setMetadata(haxe.format.JsonPrinter.print(dat, null, null));
                     if (r == null) {
                         h.setTitle(dat.name);
@@ -239,20 +239,20 @@ class WorkshopManager {
                         var fileTree: haxe.ds.StringMap<Array<Dynamic>> = new haxe.ds.StringMap<Array<Dynamic>>();
                         tool.mod.CDBManager.instance.expand(jsonStr, filesContent, fileTree);
                         tool.mod.CDBManager.instance.parseOverloadedCDB(function(rpFolder: String, _subDirName: hxd.fmt.pak.FileSystem.PakEntry, _entry: String): Bool {
-                            var var19: Dynamic;
-                            var var42: Bool;
-                            var toLowerCase2: String = rpFolder.toLowerCase();
-                            var rpItem = toLowerCase2 == "item/";
+                            var cellCost: Dynamic;
+                            var flag: Bool;
+                            var toLowerCase: String = rpFolder.toLowerCase();
+                            var rpItem = toLowerCase == "item/";
                             warn = rpItem;
-                            var var10: Bool = warn;
-                            if (var10) {
+                            var warn2: Bool = warn;
+                            if (warn2) {
                                 var oldData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser((cast filesContent.get(rpFolder + _subDirName.name) : { var additionalData: String; var content: String; }).content)).doParse());
                                 var newData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_subDirName.getBytes().toString())).doParse());
                                 try {
-                                    var19 = (newData : Dynamic).cellCost;
-                                    var42 = cast(var19, Float) == 0.0 && cast((oldData : Dynamic).cellCost, Float) > 0.0 || (newData : Dynamic).tags != null && cast((((newData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinematicBlueprint") : Dynamic).length, Float) >= 1.0 && ((oldData : Dynamic).tags == null || cast((((oldData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinmaticBlueprint") : Dynamic).length, Float) == 0.0);
-                                    warn = var42;
-                                } catch (var19:Dynamic) {
+                                    cellCost = (newData : Dynamic).cellCost;
+                                    flag = cast(cellCost, Float) == 0.0 && cast((oldData : Dynamic).cellCost, Float) > 0.0 || (newData : Dynamic).tags != null && cast((((newData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinematicBlueprint") : Dynamic).length, Float) >= 1.0 && ((oldData : Dynamic).tags == null || cast((((oldData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinmaticBlueprint") : Dynamic).length, Float) == 0.0);
+                                    warn = flag;
+                                } catch (cellCost:Dynamic) {
                                     warn = true;
                                 }
                             }
@@ -283,11 +283,11 @@ class WorkshopManager {
                     Sys.exit(1);
                 }
                 Sys.println("ok.");
-                updateItemContent(rtLiftedArg0);
+                updateItemContent(rtLiftedArg);
                 return;
             });
                 } else {
-                    updateItemContent(rtLiftedArg0);
+                    updateItemContent(rtLiftedArg);
                 }
         };
         if (item == null) {
@@ -375,17 +375,17 @@ class WorkshopManager {
             }
         }
         var k: String = this.read(prompt, null, function(v: String): Bool {
-        var var6: ((Dynamic) -> Bool);
+        var fn: ((Dynamic) -> Bool);
         var arg0PromptList: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.promptList;
-        var var5: (({ var key: String; var str: String; var val: Dynamic; }) -> Bool) = (o) -> o != null && o.key == v;
-        var6 = var5;
-        return Lambda.exists(arg0PromptList, var6);
+        var fn2: (({ var key: String; var str: String; var val: Dynamic; }) -> Bool) = (o) -> o != null && o.key == v;
+        fn = fn2;
+        return Lambda.exists(arg0PromptList, fn);
     });
-        var promptList2: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.promptList;
-        var var19: (({ var key: String; var str: String; var val: Dynamic; }) -> Bool) = (o) -> o != null && o.key == k;
-        var var20: ((Dynamic) -> Bool);
-        var20 = var19;
-        e = Lambda.find(promptList2, var20);
+        var promptList: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.promptList;
+        var fn3: (({ var key: String; var str: String; var val: Dynamic; }) -> Bool) = (o) -> o != null && o.key == k;
+        var fn4: ((Dynamic) -> Bool);
+        fn4 = fn3;
+        e = Lambda.find(promptList, fn4);
         this.promptList = null;
         return e.val;
     }
@@ -404,7 +404,7 @@ class WorkshopManager {
 class Mod {
     public static function parsePath(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } {
         var b: haxe.io.Bytes = cast null;
-        var var14: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
+        var doParse3: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
         var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
         var content: haxe.io.Bytes;
         if (!sys.FileSystem.exists(path)) {
@@ -422,27 +422,27 @@ class Mod {
             throw "Failed to read settings.json";
         }
         if (b.length > 3 && b.get(0) == 239 && b.get(1) == 187 && b.get(2) == 191) {
-            var var40: Int = b.length - 3;
-            b = b.sub(3, var40);
+            var n: Int = b.length - 3;
+            b = b.sub(3, n);
         }
         try {
-            var doParse2: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
-            var14 = doParse2;
-            dat = var14;
-        } catch (doParse2:Dynamic) {
-            var14 = null;
+            var doParse: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
+            doParse3 = doParse;
+            dat = doParse3;
+        } catch (doParse:Dynamic) {
+            doParse3 = null;
             dat = null;
         }
-        if (var14 == null) {
+        if (doParse3 == null) {
             throw "Invalid JSON in settings.json";
         }
-        if (var14.category == "language") {
+        if (doParse3.category == "language") {
             return tool.WorkshopManager.LangMod.parsePath(path);
         }
-        if (var14.name == null) {
+        if (doParse3.name == null) {
             throw "[settings] Missing field: name";
         }
-        var14.previewImage = null;
+        doParse3.previewImage = null;
         var f_src = ["preview.jpg", "preview.png"];
         for (f in f_src) {
             if (!sys.FileSystem.exists(path + "/" + f)) {
@@ -501,46 +501,46 @@ class LangMod {
         srcTags.push(t);
         return "";
     });
-            tool.WorkshopManager.LangMod.REG_TAG.map(str, function(__lam0: EReg): String {
-                var t: String = __lam0.matched(2);
+            tool.WorkshopManager.LangMod.REG_TAG.map(str, function(regex: EReg): String {
+                var t: String = regex.matched(2);
                 if (t == "img") {
-                    t = t + ":" + __lam0.matched(1);
+                    t = t + ":" + regex.matched(1);
                 }
                 if (!srcTags.remove(t)) {
                     if (t.substr(0, 3) == "img") {
-                        var var33: String;
-                        var33 = 'Unknown image "${t.substr(4, null)}" in "${str}".';
-                        warnings.push(var33);
+                        var str2: String;
+                        str2 = 'Unknown image "${t.substr(4, null)}" in "${str}".';
+                        warnings.push(str2);
                     } else {
                         warnings.push('Invalid TAG "$t" in "${str}".');
                     }
                 } else {
-                    var inLeft: Bool = (new EReg("^\\s", "")).match(__lam0.matched(1));
-                    var inRight: Bool = (new EReg("\\s$", "")).match(__lam0.matched(1));
+                    var inLeft: Bool = (new EReg("^\\s", "")).match(regex.matched(1));
+                    var inRight: Bool = (new EReg("\\s$", "")).match(regex.matched(1));
                     if (inLeft || inRight) {
-                        var var58: String;
-                        var58 = "Space in tag content: " + __lam0.matched(0);
-                        warnings.push(var58);
+                        var str3: String;
+                        str3 = "Space in tag content: " + regex.matched(0);
+                        warnings.push(str3);
                     }
                     if (!isCJK) {
                         var outLeft: Bool;
-                        outLeft = __lam0.matchedLeft().length == 0 || (new EReg("(\\s|\"|\\(| |')$", "")).match(__lam0.matchedLeft()) || t == "img";
+                        outLeft = regex.matchedLeft().length == 0 || (new EReg("(\\s|\"|\\(| |')$", "")).match(regex.matchedLeft()) || t == "img";
                         var outRight: Bool;
-                        outRight = __lam0.matchedRight().length == 0 || (new EReg("^(\\s|\\.|,|\"|\\)| |:|!|\\?)", "")).match(__lam0.matchedRight()) || (new EReg("^\\{.*?@img\\}", "")).match(__lam0.matchedRight());
+                        outRight = regex.matchedRight().length == 0 || (new EReg("^(\\s|\\.|,|\"|\\)| |:|!|\\?)", "")).match(regex.matchedRight()) || (new EReg("^\\{.*?@img\\}", "")).match(regex.matchedRight());
                         if (!outLeft && !outRight) {
-                            var var85: String;
-                            var85 = "Missing space around tag: " + __lam0.matched(0);
-                            warnings.push(var85 + " in \"" + str + "\".");
+                            var str4: String;
+                            str4 = "Missing space around tag: " + regex.matched(0);
+                            warnings.push(str4 + " in \"" + str + "\".");
                         } else {
                             if (!outLeft) {
-                                var var96: String;
-                                var96 = "Missing space before tag: " + __lam0.matched(0);
-                                warnings.push(var96 + " in \"" + str + "\".");
+                                var str5: String;
+                                str5 = "Missing space before tag: " + regex.matched(0);
+                                warnings.push(str5 + " in \"" + str + "\".");
                             } else {
                                 if (!outRight) {
-                                    var var108: String;
-                                    var108 = "Missing space after tag: " + __lam0.matched(0);
-                                    warnings.push(var108 + " in \"" + str + "\".");
+                                    var str6: String;
+                                    str6 = "Missing space after tag: " + regex.matched(0);
+                                    warnings.push(str6 + " in \"" + str + "\".");
                                 }
                             }
                         }
@@ -569,13 +569,13 @@ class LangMod {
         }
         dat.warnings = (cast GetText.checkSyntax(datTexts, srcTexts));
         tool.WorkshopManager.LangMod.checkTags(datTexts, cast dat.warnings, dat.lang.chars == "schinese" || dat.lang.chars == "tchinese" || dat.lang.chars == "korean" || dat.lang.chars == "japanese");
-        var var67: Array<String> = ([] : Array<String>);
+        var list: Array<String> = ([] : Array<String>);
         var v: { function hasNext(): Bool; function next(): String; } = srcTexts.iterator();
         while (v.hasNext()) {
             var v1: String = v.next();
-            var67.push(v1);
+            list.push(v1);
         }
-        var arr: Array<String> = var67;
+        var arr: Array<String> = list;
         var k: { function hasNext(): Bool; function next(): String; } = datTexts.keys();
         while (k.hasNext()) {
             var k1: String = k.next();
@@ -656,13 +656,13 @@ class LangMod {
             throw "Failed to read settings.json";
         }
         if (b.length > 3 && b.get(0) == 239 && b.get(1) == 187 && b.get(2) == 191) {
-            var var50: Int = b.length - 3;
-            b = b.sub(3, var50);
+            var n: Int = b.length - 3;
+            b = b.sub(3, n);
         }
         try {
-            var doParse2: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
-            dat = doParse2;
-        } catch (doParse2:Dynamic) {
+            var doParse: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
+            dat = doParse;
+        } catch (doParse:Dynamic) {
             dat = null;
         }
         if (dat == null) {

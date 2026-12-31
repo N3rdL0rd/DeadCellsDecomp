@@ -12,8 +12,8 @@ class BR_SwampHeart extends BR_Struct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var addFlag2: RoomNode = super.createNode(null, "BR_SHEntrance", null, "start").addFlag(RoomFlag.Outside);
-        super.createNode(null, "BR_SHMiddle", null, "boss").addFlag(RoomFlag.Outside).set_parent(addFlag2);
+        var addFlag: RoomNode = super.createNode(null, "BR_SHEntrance", null, "start").addFlag(RoomFlag.Outside);
+        super.createNode(null, "BR_SHMiddle", null, "boss").addFlag(RoomFlag.Outside).set_parent(addFlag);
         super.createExitAfter("BR_SHExit", this.nodes.get("boss"), null).addFlag(RoomFlag.Outside);
         return super.getId("start");
     }

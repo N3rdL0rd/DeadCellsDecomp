@@ -27,9 +27,9 @@ class Distillery extends level.LevelStruct {
         createNode2.set_parent(launcherBranch);
         super.createNode(null, "DistLauncher", null, "launcher").set_parent(createNode2);
         launcherBranch.set_parent(cross);
-        var createBranch2: RoomNode = this.createBranch(super.createNode("Corridor", null, 83, null));
+        var createBranch: RoomNode = this.createBranch(super.createNode("Corridor", null, 83, null));
         var createNode3: RoomNode = super.createNode(null, "DistCorridorBreakableWall", null, null);
-        createNode3.set_parent(createBranch2);
+        createNode3.set_parent(createBranch);
         super.createNode(null, "DistKey", null, "key").set_parent(createNode3);
         this.createBranch(super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Actives }));
         this.createBranch(super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Weapons }));
@@ -103,13 +103,13 @@ class Distillery extends level.LevelStruct {
 
     public override function addTeleports(): Void {
         super.createTeleportBefore(super.getId("exit"), null);
-        var var6: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var20 in this.all) {
-            if (var20.children.length == 0 && var20.rType != "Exit") {
-                var6.push(var20);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (item.children.length == 0 && item.rType != "Exit") {
+                roomNodes.push(item);
             }
         }
-        for (room in var6) {
+        for (room in roomNodes) {
             super.createTeleportAfter(room, null);
         }
     }

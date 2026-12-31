@@ -124,8 +124,8 @@ class OldSkill extends Process {
         }
         this.setTimers(inf.charge, inf.coolDown, inf.lockCtrlAfter);
         this.hitFrame = inf.hitFrame * 2;
-        var var19: Null<Int> = (inf.fxProps != null && inf.fxProps.fxStartFrame != null ? (cast(inf.fxProps.fxStartFrame, Int) : Int) * 2 : this.hitFrame);
-        this.fxStartFrame = var19;
+        var hitFrame: Null<Int> = (inf.fxProps != null && inf.fxProps.fxStartFrame != null ? (cast(inf.fxProps.fxStartFrame, Int) : Int) * 2 : this.hitFrame);
+        this.fxStartFrame = hitFrame;
         this.hasDynamicCharge = inf.dynamicCharge != 0;
         this.useSoundsFromWeapon(inf);
     }
@@ -141,45 +141,45 @@ class OldSkill extends Process {
     }
 
     public function useActiveItem(ii: tool.InventItem): Void {
-        var var9: String;
+        var enumParam: String;
         if (ii._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iiKind: tool.InventItemKind = ii.kind;
             switch (iiKind) {
                 case Weapon(enumParam78):
-                    var9 = enumParam78;
+                    enumParam = enumParam78;
                 case Active(enumParam79):
-                    var9 = enumParam79;
+                    enumParam = enumParam79;
                 case Talisman(enumParam80):
-                    var9 = enumParam80;
+                    enumParam = enumParam80;
                 case BagItem(enumParam81):
-                    var9 = enumParam81;
+                    enumParam = enumParam81;
                 case __D_Passive:
-                    var9 = null;
+                    enumParam = null;
                 case Consumable(enumParam82):
-                    var9 = enumParam82;
+                    enumParam = enumParam82;
                 case PreciousLoot(enumParam83):
-                    var9 = enumParam83;
+                    enumParam = enumParam83;
                 case Meta(enumParam84):
-                    var9 = enumParam84;
+                    enumParam = enumParam84;
                 case Perk(enumParam85):
-                    var9 = enumParam85;
+                    enumParam = enumParam85;
                 case Skin(enumParam86):
-                    var9 = enumParam86;
+                    enumParam = enumParam86;
                 case Head(enumParam87):
-                    var9 = enumParam87;
+                    enumParam = enumParam87;
                 case Aspect(enumParam88):
-                    var9 = enumParam88;
+                    enumParam = enumParam88;
                 case BossRushStatueUnlock(enumParam89):
-                    var9 = enumParam89;
+                    enumParam = enumParam89;
             }
-            ii._itemData = dataItem.byId.get(var9);
+            ii._itemData = dataItem.byId.get(enumParam);
         }
         var inf: Rows.ItemRow2 = ii._itemData;
         if ((cast this.owner : en.Hero) != null && Std.is((cast this.owner : en.Hero), en.hero.Richter)) {
             this.setTimers(0.0, 0.0, null);
         } else {
-            var var20: Bool;
+            var flag: Bool;
             if ((cast this.owner : en.Hero) != null && (cast this.owner : en.Hero).inventory.hasItem("ASP_Tinker")) {
                 var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem2 = Data.item;
@@ -187,37 +187,37 @@ class OldSkill extends Process {
                 iiKind2 = ii.kind;
                 switch (iiKind2) {
                     case Weapon(enumParam90):
-                        var9 = enumParam90;
+                        enumParam = enumParam90;
                     case Active(enumParam91):
-                        var9 = enumParam91;
+                        enumParam = enumParam91;
                     case Talisman(enumParam92):
-                        var9 = enumParam92;
+                        enumParam = enumParam92;
                     case BagItem(enumParam93):
-                        var9 = enumParam93;
+                        enumParam = enumParam93;
                     case __D_Passive:
-                        var9 = null;
+                        enumParam = null;
                     case Consumable(enumParam94):
-                        var9 = enumParam94;
+                        enumParam = enumParam94;
                     case PreciousLoot(enumParam95):
-                        var9 = enumParam95;
+                        enumParam = enumParam95;
                     case Meta(enumParam96):
-                        var9 = enumParam96;
+                        enumParam = enumParam96;
                     case Perk(enumParam97):
-                        var9 = enumParam97;
+                        enumParam = enumParam97;
                     case Skin(enumParam98):
-                        var9 = enumParam98;
+                        enumParam = enumParam98;
                     case Head(enumParam99):
-                        var9 = enumParam99;
+                        enumParam = enumParam99;
                     case Aspect(enumParam100):
-                        var9 = enumParam100;
+                        enumParam = enumParam100;
                     case BossRushStatueUnlock(enumParam101):
-                        var9 = enumParam101;
+                        enumParam = enumParam101;
                 }
-                var20 = (cast dataItem2.byId.get(var9) : Rows.ItemRow2).group == 0;
+                flag = (cast dataItem2.byId.get(enumParam) : Rows.ItemRow2).group == 0;
             } else {
-                var20 = false;
+                flag = false;
             }
-            if (var20) {
+            if (flag) {
                 this.setTimers(0.0, 1.0, null);
             } else {
                 this.setTimers(0.0, ii.getActiveCooldown(this.owner.brutalityTier, this.owner.tacticTier, this.owner.survivalTier), null);
@@ -285,8 +285,8 @@ class OldSkill extends Process {
         if (this.chargeF <= 0.01) {
             r = 1.0;
         } else {
-            var var24: Float = 1.0 - this.chargeF / (this.chargeMaxF * this.chargeMul);
-            r = (var24 < 0.0 ? 0.0 : (var24 > 1.0 ? 1.0 : var24));
+            var value: Float = 1.0 - this.chargeF / (this.chargeMaxF * this.chargeMul);
+            r = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
         }
         this.resetCharge();
         this.startCooldown(null);
@@ -299,8 +299,8 @@ class OldSkill extends Process {
     }
 
     public function startCooldown(overrideSec: Null<Float> = -1.0): Void {
-        var var7: Float = (cast(overrideSec, Float) > 0.0 ? super.secToFrames(cast(overrideSec, Float)) : this.coolDownMaxF);
-        this.coolDownF = var7;
+        var secToFrames: Float = (cast(overrideSec, Float) > 0.0 ? super.secToFrames(cast(overrideSec, Float)) : this.coolDownMaxF);
+        this.coolDownF = secToFrames;
     }
 
     public function resetCoolDown(): Void {
@@ -318,7 +318,7 @@ class OldSkill extends Process {
         if (sfx == null) {
             return;
         }
-        var var21: Bool;
+        var dontSpatialiseSounds: Bool;
         if (this.owner != null && !Std.is(this.owner, en.Hero)) {
             if (Std.is(this.owner, en.Mob)) {
                 var owner2: en.Mob;
@@ -326,15 +326,15 @@ class OldSkill extends Process {
                 if (owner2._infos == null) {
                     owner2._infos = Data.mob.byId.get(owner2.type);
                 }
-                var21 = cast(owner2._infos.props.dontSpatialiseSounds, Bool);
+                dontSpatialiseSounds = cast(owner2._infos.props.dontSpatialiseSounds, Bool);
             } else {
-                var21 = false;
+                dontSpatialiseSounds = false;
             }
         } else {
-            var21 = true;
+            dontSpatialiseSounds = true;
         }
         var e: Event;
-        if (var21) {
+        if (dontSpatialiseSounds) {
             e = pr.Game.ME.curLevel.lAudio.playEvent(sfx, volume, pitch, null);
         } else {
             if (holdCond != null) {
@@ -361,8 +361,8 @@ class OldSkill extends Process {
             fadeOutTime = 0.1;
         }
         if (fadeOutTime == 0.0) {
-            var var18: Float = (this.sfxCharge == null ? 0.0 : this.sfxCharge.getData().get_duration());
-            fadeOutTime = var18;
+            var duration: Float = (this.sfxCharge == null ? 0.0 : this.sfxCharge.getData().get_duration());
+            fadeOutTime = duration;
         }
         this.playSfx(this.sfxCharge, holdCond, loop, fadeOutTime, cast(volume, Float), pitch);
     }
@@ -393,19 +393,19 @@ class OldSkill extends Process {
             this.destroyed = true;
             return;
         }
-        var var34: Bool;
+        var flag: Bool;
         if (this.owner.life <= 0) {
             if (Std.is(this.owner, en.Mob)) {
-                var owner2: en.Mob;
-                owner2 = (cast this.owner : en.Mob);
-                var34 = !(owner2.cd != null && owner2.cd.fastCheck.exists(46137344));
+                var owner: en.Mob;
+                owner = (cast this.owner : en.Mob);
+                flag = !(owner.cd != null && owner.cd.fastCheck.exists(46137344));
             } else {
-                var34 = true;
+                flag = true;
             }
         } else {
-            var34 = false;
+            flag = false;
         }
-        if (var34) {
+        if (flag) {
             this.resetCoolDown();
             this.resetCharge();
             return;
@@ -433,35 +433,35 @@ class OldSkill extends Process {
                     if (!this.attackAnimDone && this.chargeF <= this.hitFrame) {
                         this.attackAnimDone = true;
                         this.dynOnAttackAnim();
-                        var var79: Float;
-                        var79 = this.chargeMaxF - this.chargeF;
+                        var value: Float;
+                        value = this.chargeMaxF - this.chargeF;
                         var chargeMaxF2: Float;
                         chargeMaxF2 = this.chargeMaxF;
-                        var var20: Float;
-                        if (var79 < 0.0) {
-                            var20 = 0.0;
+                        var chargeMaxF2_2: Float;
+                        if (value < 0.0) {
+                            chargeMaxF2_2 = 0.0;
                         } else {
-                            if (chargeMaxF2 < var79) {
-                                var20 = chargeMaxF2;
+                            if (chargeMaxF2 < value) {
+                                chargeMaxF2_2 = chargeMaxF2;
                             } else {
-                                var20 = var79;
+                                chargeMaxF2_2 = value;
                             }
                         }
-                        this.fxAnimStartF = var20;
+                        this.fxAnimStartF = chargeMaxF2_2;
                     }
                     if (this.fxStartFrame != null && !this.fxDone && this.chargeF <= this.hitFrame - (cast(this.fxStartFrame, Int) : Int)) {
                         this.fxDone = true;
                         this.dynOnFxFrame();
                     }
-                    var var93: Float;
+                    var value2: Float;
                     if (this.chargeF <= 0.01) {
-                        var93 = 1.0;
+                        value2 = 1.0;
                     } else {
-                        var var99: Float;
-                        var99 = 1.0 - this.chargeF / (this.chargeMaxF * this.chargeMul);
-                        var93 = (var99 < 0.0 ? 0.0 : (var99 > 1.0 ? 1.0 : var99));
+                        var value3: Float;
+                        value3 = 1.0 - this.chargeF / (this.chargeMaxF * this.chargeMul);
+                        value2 = (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
                     }
-                    this.dynOnCharging(var93);
+                    this.dynOnCharging(value2);
                     if (this.chargeF <= 0.0 && oldCharge == this.chargeF) {
                         if (this.hasDynamicCharge) {
                             this.chargeF = 0.01;
@@ -483,25 +483,25 @@ class OldSkill extends Process {
     }
 
     public function getCastSpeed(): Float {
-        var var1: Float;
+        var slowFactor: Float;
         if (this.owner.affects[133].length > 0) {
             if (Std.is(this.owner, en.Mob)) {
-                var1 = (cast this.owner : en.Mob).get_slowFactor();
+                slowFactor = (cast this.owner : en.Mob).get_slowFactor();
             } else {
-                var1 = 1.0;
+                slowFactor = 1.0;
             }
         } else {
-            var1 = 1.0;
+            slowFactor = 1.0;
         }
-        var var11: Float = (this.owner.affects[85].length > 0 && Std.is(this.owner, en.Mob) ? pow.Taunt.CASTSPEEDMULT : 1.0);
-        var var30: Float = var1 * var11;
-        var var41: Float = (this.owner.affects[10].length > 0 ? cast 2 : 1.0);
-        return var30 / var41 * (this.owner.affects[24].length > 0 ? 0.05 : 1.0);
+        var castspeedmult: Float = (this.owner.affects[85].length > 0 && Std.is(this.owner, en.Mob) ? pow.Taunt.CASTSPEEDMULT : 1.0);
+        var value: Float = slowFactor * castspeedmult;
+        var value2: Float = (this.owner.affects[10].length > 0 ? cast 2 : 1.0);
+        return value / value2 * (this.owner.affects[24].length > 0 ? 0.05 : 1.0);
     }
 
     public function getCooldownSpeed(): Float {
-        var var1: Float = (this.owner.affects[85].length > 0 && Std.is(this.owner, en.Mob) ? pow.Taunt.COOLDOWNSPEEDMULT : 1.0);
-        return var1 * this.cooldownSpeedMul;
+        var cooldownspeedmult: Float = (this.owner.affects[85].length > 0 && Std.is(this.owner, en.Mob) ? pow.Taunt.COOLDOWNSPEEDMULT : 1.0);
+        return cooldownspeedmult * this.cooldownSpeedMul;
     }
 
     public override function onDispose(): Void {

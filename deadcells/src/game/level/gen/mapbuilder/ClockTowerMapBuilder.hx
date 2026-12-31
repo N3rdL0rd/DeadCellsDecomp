@@ -27,17 +27,17 @@ class ClockTowerMapBuilder extends MapBuilder {
         if (enter != null && exit != null) {
             var datHei: Int = dat.hei;
             for (cy in enter.y + enter.template.hei...datHei) {
-                var var33: Int;
-                var33 = enter.x + enter.template.wid;
-                for (cx in enter.x...var33) {
+                var n: Int;
+                n = enter.x + enter.template.wid;
+                for (cx in enter.x...n) {
                     dat.setCell(cx, cy, ColType.Plain);
                 }
             }
             var exitY: Int = exit.y;
             for (cy in 0...exitY) {
-                var var40: Int;
-                var40 = exit.x + exit.template.wid;
-                for (cx in exit.x...var40) {
+                var n2: Int;
+                n2 = exit.x + exit.template.wid;
+                for (cx in exit.x...n2) {
                     dat.setCell(cx, cy, ColType.Plain);
                 }
             }

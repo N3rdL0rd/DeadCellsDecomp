@@ -79,9 +79,9 @@ class ExitLevelBarque extends GameCinematic {
         this.goToDx(0.5, 2.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/fisherman_boat_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/fisherman_boat_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 3500, null);

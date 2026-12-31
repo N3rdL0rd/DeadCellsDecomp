@@ -36,25 +36,25 @@ class MoneyDoor extends en.inter.Door {
     }
 
     public function get_price(): Null<Int> {
-        var var3: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var3 = null;
+            roomAt = null;
         } else {
-            var var5: LevelMap = (this._level == null ? null : this._level.map);
-            var3 = var5.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        return var3.genData.doorCost;
+        return roomAt.genData.doorCost;
     }
 
     public function get_curse(): Null<Int> {
-        var var3: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var3 = null;
+            roomAt = null;
         } else {
-            var var5: LevelMap = (this._level == null ? null : this._level.map);
-            var3 = var5.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        return var3.genData.doorCurse;
+        return roomAt.genData.doorCurse;
     }
 
     public override function initGfx(): Void {
@@ -79,8 +79,8 @@ class MoneyDoor extends en.inter.Door {
 
     public override function onDie(): Void {
         super.onDie();
-        var face2: HSprite = this.face;
-                face2.set(null, "goldDoorBroken");
+        var face: HSprite = this.face;
+                face.set(null, "goldDoorBroken");
         this._level.game.hero.curse(cast(this.get_curse(), Int), null);
         this._level.game.addScore(this, Std.int(cast 25));
     }
@@ -97,15 +97,15 @@ class MoneyDoor extends en.inter.Door {
         by.substractMoney(cast(this.get_price(), Int));
         var price: Int = cast(this.get_price(), Int);
         by.popText(Lang.t.get("-::n:: {iconCoin@img}", { _n: price }), 16744448);
-        var var73: Null<Float> = 0.2;
-        var var75: Null<Float> = 0.3;
-        if (var75 == null) {
-            var75 = 0.1;
+        var value: Null<Float> = 0.2;
+        var value2: Null<Float> = 0.3;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var73 == null) {
-            var73 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(15979416, cast(var73, Float), 0.04, cast(var75, Float), cast(var75, Float) * 1.5, null);
+        this._level.fx.customMask(15979416, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         super.open(((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1), 400, 0.8);
         this._level.game.addScore(this, Std.int(cast 25));
         super.disableBar();
@@ -124,8 +124,8 @@ class MoneyDoor extends en.inter.Door {
         super.postUpdate();
         this.gradient.alpha = 0.93;
         if (!this.cd._hasSetF(864026624, 0.5 * this.cd.baseFps, false)) {
-            var pText2: Text = this.pText;
-            pText2.set_textColor((cast(this.get_price(), Int) <= this._level.game.data.money ? 16777100 : 16730152));
+            var pText: Text = this.pText;
+            pText.set_textColor((cast(this.get_price(), Int) <= this._level.game.data.money ? 16777100 : 16730152));
         }
         if (this._closed && cast(this.get_price(), Int) > 0 && !this.permanentLT.visible) {
             this.permanentLT.show();

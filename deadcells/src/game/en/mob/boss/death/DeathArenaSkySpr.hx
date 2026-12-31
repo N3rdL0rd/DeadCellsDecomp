@@ -34,11 +34,11 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
         var y0: Float = this.parallax.y / (parallaxBounds2.yMax - parallaxBounds2.yMin) * this.parallax.vhei + this.parallax.view.y - this.parallax.vhei * 0.5;
         var y1: Float = this.parallax.y;
         var anim2: spine.SpineAnimation = this.anim;
-        var var53: Float = Math.round((x1 - x0) * this.parallax.scrollX + x0) + this.offsetX;
-        anim2.x = var53;
+        var x: Float = Math.round((x1 - x0) * this.parallax.scrollX + x0) + this.offsetX;
+        anim2.x = x;
         var anim3: spine.SpineAnimation = this.anim;
-        var var63: Float = Math.round((y1 - y0) * this.parallax.scrollY + y0) + this.offsetY;
-        anim3.y = var63;
+        var y: Float = Math.round((y1 - y0) * this.parallax.scrollY + y0) + this.offsetY;
+        anim3.y = y;
         this.anim.advanceTime(dt);
     }
 

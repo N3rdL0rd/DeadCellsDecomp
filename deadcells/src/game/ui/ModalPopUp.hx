@@ -57,15 +57,15 @@ class ModalPopUp extends Process {
     };
         this.flowControl.onAfterReflow = function() {
         var arg0FlowControl: h2d.Flow = this.flowControl;
-        var var26: Float = this.fb.x + (this.fb.get_outerWidth() - this.flowControl.get_outerWidth() >> 1);
+        var x: Float = this.fb.x + (this.fb.get_outerWidth() - this.flowControl.get_outerWidth() >> 1);
         var arg0Fb: FlowBox = this.fb;
-        var box2: UIBox = arg0Fb.box;
-        var var30: Float = box2.padV * box2.get_pixelScale();
-        var var33: Float = arg0Fb.y - Std.int(var30);
+        var box: UIBox = arg0Fb.box;
+        var value: Float = box.padV * box.get_pixelScale();
+        var value2: Float = arg0Fb.y - Std.int(value);
         var fbBox: UIBox = this.fb.box;
-        var var50: Float = var33 + (fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2) - this.flowControl.get_outerHeight() - Std.int(this.get_pixelScale() * 4.0);
-        arg0FlowControl.x = var26;
-        arg0FlowControl.y = var50;
+        var y: Float = value2 + (fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2) - this.flowControl.get_outerHeight() - Std.int(this.get_pixelScale() * 4.0);
+        arg0FlowControl.x = x;
+        arg0FlowControl.y = y;
     };
         this.root.addChildAt(this.flowControl, 2);
         this.onResize();
@@ -133,22 +133,22 @@ class ModalPopUp extends Process {
         }
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
         var fb2: FlowBox = this.fb;
-        var var41: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        fb2.set_maxWidth(Std.int(var41 * 0.5));
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        fb2.set_maxWidth(Std.int(customStageWidth * 0.5));
         var fb3: FlowBox = this.fb;
-        var var50: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb3.set_minHeight(Std.int(var50 * 0.4));
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        fb3.set_minHeight(Std.int(customStageHeight * 0.4));
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
-        var var62: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var66: Float = var62 - this.fb.get_outerWidth();
-        var var69: Int = Std.int(var66) >> 1;
-        fb4.x = var69;
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var value: Float = customStageWidth2 - this.fb.get_outerWidth();
+        var x: Int = Std.int(value) >> 1;
+        fb4.x = x;
         var fb5: FlowBox = this.fb;
-        var var76: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var81: Float = var76 - this.fb.get_outerHeight();
-        var var84: Int = Std.int(var81) >> 1;
-        fb5.y = var84;
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var value2: Float = customStageHeight2 - this.fb.get_outerHeight();
+        var y: Int = Std.int(value2) >> 1;
+        fb5.y = y;
         this.flowControl.reflow();
     }
 

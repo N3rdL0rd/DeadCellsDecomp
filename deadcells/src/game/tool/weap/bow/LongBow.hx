@@ -15,13 +15,13 @@ class LongBow extends tool.weap.BaseBow {
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         super.shoot(bulletsOut);
         var ang: Float = super.getBowTargetAng(cast 11, null, false);
-        var owner2: en.Hero = this.owner;
-        var createFromHeroWeapon2: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var var58: Null<Float> = cast 1;
-        if (var58 == null) {
-            var58 = 1.0;
+        var owner: en.Hero = this.owner;
+        var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+        var value: Null<Float> = cast 1;
+        if (value == null) {
+            value = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(owner2, createFromHeroWeapon2, ang, var58, "smallArrow");
+        var b: en.Bullet = new en.Bullet(owner, createFromHeroWeapon, ang, value, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
@@ -29,14 +29,14 @@ class LongBow extends tool.weap.BaseBow {
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
                 bSpr.set(null, "bumperArrow");
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var var133: Null<Float> = cast 2;
-        if (var133 == null) {
-            var133 = 1.0;
+        var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
+        var value2: Null<Float> = cast 2;
+        if (value2 == null) {
+            value2 = 1.0;
         }
         b.removeAllLights(true);
-        var var139: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor2, 1.2 * cast(var133, Float), 5.0 * var139, 0.35);
+        var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * value3, 0.35);
         b.beforeHit = (this_, e) -> e.setTag(2, b.getElapsedDistCase() >= cast(this.get_curSkillInf().props.range, Float));
         if (bulletsOut != null) {
             bulletsOut.push(b);

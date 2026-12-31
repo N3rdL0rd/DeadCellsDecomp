@@ -22,13 +22,13 @@ class BR_HUB extends level.LevelStruct {
             node = super.createNode("Collector", null, null, null).addAfter(node, null);
             node = this.addTreasureAfter(node);
         } else {
-            var var12: RoomNode = super.createNode(null, "BossRushUpChoice", null, null);
-            var12 = var12.addAfter(start, null);
-            node = var12;
+            var node2: RoomNode = super.createNode(null, "BossRushUpChoice", null, null);
+            node2 = node2.addAfter(start, null);
+            node = node2;
             if (game.bossRush.currentStage == 0) {
                 node = super.createNode(null, "BossRushArmory", null, null).addAfter(node, null);
-                var12 = super.createNode(null, "BR_MultiTreasure", null, null).addAfter(node, null);
-                node = var12;
+                node2 = super.createNode(null, "BR_MultiTreasure", null, null).addAfter(node, null);
+                node = node2;
             }
             if (this.shouldHaveInterBoss()) {
                 node = super.createNode("MultiTreasure", null, null, null).addGenData({ brLegendaryMultiTreasure: game.bossRush.shouldHaveLegMultiTreasure() }).addAfter(node, null);
@@ -36,17 +36,17 @@ class BR_HUB extends level.LevelStruct {
                 super.createNode(null, "BR_ShopTop", null, "shop1").addGenData({ forcedMerchantType: MerchantType.Weapons }).branchTo(node, null);
                 super.createNode(null, "BR_ShopBot", null, "shop2").addGenData({ forcedMerchantType: MerchantType.Actives }).branchTo(node, null);
                 node = super.createNode("SmallBlacksmith", null, null, "blackSmith").branchTo(node, null);
-                var12 = super.createNode("Healing", null, null, null).addAfter(node, null);
-                node = var12;
+                node2 = super.createNode("Healing", null, null, null).addAfter(node, null);
+                node = node2;
             }
-            var var121: RoomNode;
+            var node3: RoomNode;
             if (this.shouldHavePerkNpc()) {
                 node = super.createNode(null, "BossRushPerk", null, null).addAfter(node, null);
-                var121 = node;
+                node3 = node;
             } else {
-                var121 = var12;
+                node3 = node2;
             }
-            node = this.addBossDoorsAfter(var121);
+            node = this.addBossDoorsAfter(node3);
         }
         game.bossRush.onLevelStructEnd(this.shouldHaveInterBoss());
         return start;
@@ -56,36 +56,36 @@ class BR_HUB extends level.LevelStruct {
         super.applyDifficulty();
         if (this.nodes.exists("Healing")) {
             var n: RoomNode = super.getId("Healing");
-            var br_healFountainLockLevel2: Int = this.user.br_healFountainLockLevel();
-            var var8: Null<Int>;
+            var br_healFountainLockLevel: Int = this.user.br_healFountainLockLevel();
+            var n2: Null<Int>;
             var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-            var var28: Bool;
-            var var74: Null<Int>;
+            var flag: Bool;
+            var n3: Null<Int>;
             var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-            var var87: Bool;
-            switch (br_healFountainLockLevel2) {
+            var flag2: Bool;
+            switch (br_healFountainLockLevel) {
                 case 0:
                 case 1:
-                    var8 = 4;
+                    n2 = 4;
                     lInfosFlagsProps = this.lInfos.flagsProps;
-                    if (var8 != null) {
-                        var28 = lInfosFlagsProps.genFlags & 1 << cast(var8, Int) != 0;
+                    if (n2 != null) {
+                        flag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
                     } else {
                         if (null != null) {
-                            var28 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                            flag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                var28 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                                flag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    var28 = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                    flag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                                 } else {
-                                    var28 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                    flag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
                     }
-                    if (!var28) {
+                    if (!flag) {
                         n.addGenData({ broken: true });
                         n.addGenData({ flaskRefill: true });
                     }
@@ -94,26 +94,26 @@ class BR_HUB extends level.LevelStruct {
                     n.addGenData({ flaskRefill: true });
                 case 3:
                     n.addGenData({ broken: true });
-                    var74 = 5;
+                    n3 = 5;
                     lInfosFlagsProps2 = this.lInfos.flagsProps;
-                    if (var74 != null) {
-                        var87 = lInfosFlagsProps2.genFlags & 1 << cast(var74, Int) != 0;
+                    if (n3 != null) {
+                        flag2 = lInfosFlagsProps2.genFlags & 1 << cast(n3, Int) != 0;
                     } else {
                         if (null != null) {
-                            var87 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                            flag2 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                var87 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                                flag2 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    var87 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                                    flag2 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
                                 } else {
-                                    var87 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                    flag2 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
                     }
-                    if (var87) {
+                    if (flag2) {
                         n.addGenData({ flaskRefill: true });
                     }
                 case 4:

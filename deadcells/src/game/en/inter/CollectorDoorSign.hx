@@ -51,11 +51,11 @@ class CollectorDoorSign extends en.Interactive {
             var x = (this.cx + this.xr) * 24.0;
             (door.cx + door.xr) * 24.0 < x ? -1 : 1;
         };
-        var var27 = direction >= 0 ? 1 : -1;
-        if (this.onDirChange != null && this.dir != var27) {
-            this.onDirChange(var27);
+        var dir = direction >= 0 ? 1 : -1;
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var27;
+        @:bypassAccessor this.dir = dir;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

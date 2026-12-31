@@ -26,52 +26,52 @@ class CaltropBase extends Entity {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            var var16: Bool;
+            var flag: Bool;
             if (e._targetable && e.isOpponent(this.hero) && e.cy == this.cy) {
-                var var14: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                var14 = var14 < 0.0 ? -var14 : var14;
-                var16 = var14 < 24.0;
+                var value: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                value = value < 0.0 ? -value : value;
+                flag = value < 24.0;
             } else {
-                var16 = false;
+                flag = false;
             }
-            var var27: Bool;
-            if (var16) {
+            var flag2: Bool;
+            if (flag) {
                 if (e._level != null) {
-                    var var17: LevelMap = (e._level == null ? null : e._level.map);
-                    if (var17 != null) {
+                    var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                    if (levelMap != null) {
                         if ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1)) {
                             if (e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-                                var27 = true;
+                                flag2 = true;
                             } else {
                                 if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                    var var77: LevelMap = (e._level == null ? null : e._level.map);
-                                    var var79: Int = e.cx;
-                                    var var80: Int = e.cy;
-                                    var27 = var79 >= 0 && var79 < var77.wid && var80 >= 0 && var80 < var77.hei && var77.collisions[var79 + var80 * var77.wid] & 512 != 0;
+                                    var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                                    var cx: Int = e.cx;
+                                    var cy: Int = e.cy;
+                                    flag2 = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
                                 } else {
-                                    var27 = false;
+                                    flag2 = false;
                                 }
                             }
                         } else {
                             if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                var var77: LevelMap = (e._level == null ? null : e._level.map);
-                                var var79: Int = e.cx;
-                                var var80: Int = e.cy;
-                                var27 = var79 >= 0 && var79 < var77.wid && var80 >= 0 && var80 < var77.hei && var77.collisions[var79 + var80 * var77.wid] & 512 != 0;
+                                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                                var cx: Int = e.cx;
+                                var cy: Int = e.cy;
+                                flag2 = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
                             } else {
-                                var27 = false;
+                                flag2 = false;
                             }
                         }
                     } else {
-                        var27 = false;
+                        flag2 = false;
                     }
                 } else {
-                    var27 = false;
+                    flag2 = false;
                 }
             } else {
-                var27 = false;
+                flag2 = false;
             }
-            if (var27) {
+            if (flag2) {
                 this.onTouch(e);
             }
         }

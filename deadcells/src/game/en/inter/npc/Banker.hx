@@ -21,16 +21,16 @@ class Banker extends en.inter.Npc {
         var rnd: Rand = new Rand(pr.Game.ME.data.gameSeed);
         this.bankVisitCount = pr.Game.ME.getBiomeVisitCount("Bank");
         if (this.bankVisitCount != null && cast(this.bankVisitCount, Int) > 0) {
-            var var16: Bool;
+            var flag: Bool;
             if (this.bankVisitCount != 1) {
-                var var37: Float;
-                var37 = (rnd.seed * 16807.0) % 2147483647.0;
-                rnd.seed = var37;
-                var16 = ((Std.int(var37) & 1073741823) : Int) % 10007 / 10007.0 < 0.15;
+                var seed: Float;
+                seed = (rnd.seed * 16807.0) % 2147483647.0;
+                rnd.seed = seed;
+                flag = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.15;
             } else {
-                var16 = true;
+                flag = true;
             }
-            if (var16) {
+            if (flag) {
                 (new en.inter.BankDoorSign(lvl, this.cx, this.cy)).init();
                 this.dropKeyOnCine = true;
                 this.onHoliday = true;
@@ -73,13 +73,13 @@ class Banker extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var var6: User = (this._level == null ? null : this._level.game.user);
-        var6.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 4, true);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 4, true);
         if (tool.HeadCheckHelper.checkGuillainMeetHeads(null)) {
             this._level.game.log.head("Guillain");
         }
-        var speechId2: Int = this.speechId;
-        switch (speechId2) {
+        var speechId: Int = this.speechId;
+        switch (speechId) {
             case 0:
                 super.say(GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_1", null), null, null, null);
             case 1:
@@ -95,8 +95,8 @@ class Banker extends en.inter.Npc {
     }
 
     public function onHeroActivateDoor(): Void {
-        var doorSpeechId2: Int = this.doorSpeechId;
-        switch (doorSpeechId2) {
+        var doorSpeechId: Int = this.doorSpeechId;
+        switch (doorSpeechId) {
             case 0:
                 super.say(GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_NEED_KEY_1", null), null, null, null);
             case 1:
@@ -104,9 +104,9 @@ class Banker extends en.inter.Npc {
             case 2:
                 super.say(GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_NEED_KEY_3", null), null, null, null);
             default:
-                var var25: String = GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_NEED_KEY_4", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_NEED_KEY_4", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var25, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -114,8 +114,8 @@ class Banker extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var18: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -143,13 +143,13 @@ class Banker extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var100: Float;
+                        var frames: Float;
                         if (get4 == null) {
-                            var100 = 0.0;
+                            frames = 0.0;
                         } else {
-                            var100 = get4.frames;
+                            frames = get4.frames;
                         }
-                        cd4._setF(226492416, var100 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -165,13 +165,13 @@ class Banker extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var156: Float;
+                        var frames2: Float;
                         if (get6 == null) {
-                            var156 = 0.0;
+                            frames2 = 0.0;
                         } else {
-                            var156 = get6.frames;
+                            frames2 = get6.frames;
                         }
-                        cd6._setF(226492416, var156 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -187,13 +187,13 @@ class Banker extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var212: Float;
+                        var frames3: Float;
                         if (get8 == null) {
-                            var212 = 0.0;
+                            frames3 = 0.0;
                         } else {
-                            var212 = get8.frames;
+                            frames3 = get8.frames;
                         }
-                        cd8._setF(226492416, var212 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -209,13 +209,13 @@ class Banker extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var21: Float;
+                        var frames4: Float;
                         if (get2 == null) {
-                            var21 = 0.0;
+                            frames4 = 0.0;
                         } else {
-                            var21 = get2.frames;
+                            frames4 = get2.frames;
                         }
-                        cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }

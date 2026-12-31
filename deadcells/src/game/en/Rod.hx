@@ -17,41 +17,41 @@ class Rod extends Entity {
         this.hasGravity = true;
         this.power = power;
         this.isLastRod = isLastRod;
-        var var24: Bool;
+        var flag: Bool;
         if (this._level != null) {
-            var var12: LevelMap = (this._level == null ? null : this._level.map);
-            if (var12 != null) {
-                var var38: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var var40: Int;
-                var40 = this.cy + 1;
-                var var65: LevelMap;
-                var var67: Int;
-                var var68: Int;
-                if ((var38.hasColl(cx2, var40)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var24 = true;
+                var n: Int;
+                n = this.cy + 1;
+                var levelMap3: LevelMap;
+                var cx: Int;
+                var cy: Int;
+                if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var65 = null;
+                            levelMap3 = null;
                         } else {
-                            var65 = this._level.map;
+                            levelMap3 = this._level.map;
                         }
-                        var67 = this.cx;
-                        var68 = this.cy;
-                        var24 = var67 >= 0 && var67 < var65.wid && var68 >= 0 && var68 < var65.hei && var65.collisions[var67 + var68 * var65.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var24 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var24 = false;
+                flag = false;
             }
         } else {
-            var24 = false;
+            flag = false;
         }
-        if (var24 && isLastRod) {
+        if (flag && isLastRod) {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(-1965031424, 0.1 * this.cd.baseFps, false);
         }
@@ -61,13 +61,13 @@ class Rod extends Entity {
         super.onReload();
     }
 
-    public override function initGfx(): Void {var var43: String; super.initGfx(); super.initSprite(Assets.gameElements, "lightningRod", 0.5, cast 1, null, false, null, null); var var28: Bool; if (this._level != null) { if ((this._level == null ? null : this._level.map) != null) { if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) { if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) { var28 = true; } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var var52: LevelMap = (this._level == null ? null : this._level.map); var var54: Int = this.cx; var var55: Int = this.cy; var28 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0; } else { var28 = false; } } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var var52b: LevelMap = (this._level == null ? null : this._level.map); var var54b: Int = this.cx; var var55b: Int = this.cy; var28 = var54b >= 0 && var54b < var52b.wid && var55b >= 0 && var55b < var52b.hei && var52b.collisions[var54b + var55b * var52b.wid] & 512 != 0; } else { var28 = false; } } else { var28 = false; } } else { var28 = false; } if (var28) { var spr2: HSprite = this.spr; var var109: Float = spr2.rotation + Math.PI * (Math.random() * 0.05 * (Std.random(2) * 2 - 1)); spr2.rotation = var109; this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 72.0, 6507316, 6451334); } var powerItem: tool.InventItem = this.power.item; if (powerItem._itemData == null) { var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item; var kind2: tool.InventItemKind = powerItem.kind; switch (kind2) { case Weapon(enumParam150): var43 = enumParam150; case Active(enumParam151): var43 = enumParam151; case Talisman(enumParam152): var43 = enumParam152; case BagItem(enumParam153): var43 = enumParam153; case __D_Passive: var43 = null; case Consumable(enumParam154): var43 = enumParam154; case PreciousLoot(enumParam155): var43 = enumParam155; case Meta(enumParam156): var43 = enumParam156; case Perk(enumParam157): var43 = enumParam157; case Skin(enumParam158): var43 = enumParam158; case Head(enumParam159): var43 = enumParam159; case Aspect(enumParam160): var43 = enumParam160; case BossRushStatueUnlock(enumParam161): var43 = enumParam161; } powerItem._itemData = dataItem.byId.get(var43); } var info: Rows.ItemRow2 = (cast powerItem._itemData); super.setGlowColor(cast(info.props.color, Int), info.props.color2, null, null); }
+    public override function initGfx(): Void {var enumParam: String; super.initGfx(); super.initSprite(Assets.gameElements, "lightningRod", 0.5, cast 1, null, false, null, null); var flag: Bool; if (this._level != null) { if ((this._level == null ? null : this._level.map) != null) { if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) { if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) { flag = true; } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap: LevelMap = (this._level == null ? null : this._level.map); var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0; } else { flag = false; } } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap2: LevelMap = (this._level == null ? null : this._level.map); var cx2: Int = this.cx; var cy2: Int = this.cy; flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0; } else { flag = false; } } else { flag = false; } } else { flag = false; } if (flag) { var spr: HSprite = this.spr; var rotation: Float = spr.rotation + Math.PI * (Math.random() * 0.05 * (Std.random(2) * 2 - 1)); spr.rotation = rotation; this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 72.0, 6507316, 6451334); } var powerItem: tool.InventItem = this.power.item; if (powerItem._itemData == null) { var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item; var kind: tool.InventItemKind = powerItem.kind; switch (kind) { case Weapon(enumParam150): enumParam = enumParam150; case Active(enumParam151): enumParam = enumParam151; case Talisman(enumParam152): enumParam = enumParam152; case BagItem(enumParam153): enumParam = enumParam153; case __D_Passive: enumParam = null; case Consumable(enumParam154): enumParam = enumParam154; case PreciousLoot(enumParam155): enumParam = enumParam155; case Meta(enumParam156): enumParam = enumParam156; case Perk(enumParam157): enumParam = enumParam157; case Skin(enumParam158): enumParam = enumParam158; case Head(enumParam159): enumParam = enumParam159; case Aspect(enumParam160): enumParam = enumParam160; case BossRushStatueUnlock(enumParam161): enumParam = enumParam161; } powerItem._itemData = dataItem.byId.get(enumParam); } var info: Rows.ItemRow2 = (cast powerItem._itemData); super.setGlowColor(cast(info.props.color, Int), info.props.color2, null, null); }
 
     public override function onTouchGround(): Void {
         super.onTouchGround();
-        var spr2: HSprite = this.spr;
-        var var29: Float = spr2.rotation + Math.PI * (Math.random() * 0.05 * (Std.random(2) * 2 - 1));
-        spr2.rotation = var29;
+        var spr: HSprite = this.spr;
+        var rotation: Float = spr.rotation + Math.PI * (Math.random() * 0.05 * (Std.random(2) * 2 - 1));
+        spr.rotation = rotation;
         this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 72.0, 6507316, 6451334);
         if (this.isLastRod) {
             var cd2: tool.Cooldown = this.cd;

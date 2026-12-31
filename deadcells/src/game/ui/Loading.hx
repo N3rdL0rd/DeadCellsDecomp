@@ -36,19 +36,19 @@ class Loading extends h2d.Layers {
         this.loadingFlow = new h2d.Flow(null);
         this.loadingFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         super.addChildAt(this.loadingFlow, 100);
-        var loadingFlow2: h2d.Flow = this.loadingFlow;
-        var zzSmooth0: Null<Bool> = null;
+        var loadingFlow: h2d.Flow = this.loadingFlow;
+        var zzSmooth: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.loading, "loading", 0, null);
-        if (loadingFlow2 != null) {
-            loadingFlow2.addChild(hSprite);
+        if (loadingFlow != null) {
+            loadingFlow.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         hSprite.get_anim().play("loading", 99999, null);
         this.spr = hSprite;
@@ -61,9 +61,9 @@ class Loading extends h2d.Layers {
 
     public function addText(): Void {
         if (this.text != null) {
-            var text2: Text = this.text;
-            if (text2 != null && text2.parent != null) {
-                text2.parent.removeChild(text2);
+            var text: Text = this.text;
+            if (text != null && text.parent != null) {
+                text.parent.removeChild(text);
             }
         }
         this.text = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "Chargement...", null), null, this.loadingFlow, null);
@@ -84,9 +84,9 @@ class Loading extends h2d.Layers {
             level_ = null;
         }
         if (this.lvlContent != null) {
-            var lvlContent2: h2d.Object = this.lvlContent;
-            if (lvlContent2 != null && lvlContent2.parent != null) {
-                lvlContent2.parent.removeChild(lvlContent2);
+            var lvlContent: h2d.Object = this.lvlContent;
+            if (lvlContent != null && lvlContent.parent != null) {
+                lvlContent.parent.removeChild(lvlContent);
             }
         }
         this.lvlContent = null;
@@ -120,10 +120,10 @@ class Loading extends h2d.Layers {
         this.lines = ([] : Array<h2d.Graphics>);
         this.lvlTexts = ([] : Array<Text>);
         this.lvlName = new Text(this.lvlFlow, false, true);
-        var lvlName2: Text = this.lvlName;
+        var lvlName: Text = this.lvlName;
         var caption: String;
         caption = Lang.t.get(level_.name, null).toUpperCase();
-        lvlName2.set_text(caption);
+        lvlName.set_text(caption);
         this.lvlName.set_textAlign(h2d.Text.Align.Center);
         this.addLine();
         var descText: String = null;
@@ -202,28 +202,28 @@ class Loading extends h2d.Layers {
         var bgMask3: h2d.Graphics = this.bgMask;
         bgMask3.scaleY = h;
         var pixelScale: Float = (Main.ME != null ? Main.ME.pixelScale : 1.0);
-        var spr2: HSprite = this.spr;
-        var var11: Float = pixelScale * 0.5;
-        spr2.scaleX = var11;
-        spr2.scaleY = var11;
+        var spr: HSprite = this.spr;
+        var scaleX: Float = pixelScale * 0.5;
+        spr.scaleX = scaleX;
+        spr.scaleY = scaleX;
         if (this.text != null) {
             this.text.onResize();
         }
         this.loadingFlow.set_horizontalSpacing(Std.int(5.0 * pixelScale));
         this.loadingFlow.reflow();
         var loadingFlow2: h2d.Flow = this.loadingFlow;
-        var var48: Int = Std.int(w * 0.94 - this.loadingFlow.get_outerWidth());
-        loadingFlow2.x = var48;
+        var x: Int = Std.int(w * 0.94 - this.loadingFlow.get_outerWidth());
+        loadingFlow2.x = x;
         var loadingFlow3: h2d.Flow = this.loadingFlow;
-        var var59: Int = Std.int(h * 0.94 - this.loadingFlow.get_outerHeight());
-        loadingFlow3.y = var59;
+        var y: Int = Std.int(h * 0.94 - this.loadingFlow.get_outerHeight());
+        loadingFlow3.y = y;
         if (this.lvlBmp != null) {
             var lvlBmp2: h2d.Bitmap = this.lvlBmp;
             lvlBmp2.scaleX = pixelScale;
             lvlBmp2.scaleY = pixelScale;
             var lvlBmp3: h2d.Bitmap = this.lvlBmp;
-            var var72: Int = Std.int(w - this.lvlBmp.tile.width * pixelScale) >> 1;
-            lvlBmp3.x = var72;
+            var x2: Int = Std.int(w - this.lvlBmp.tile.width * pixelScale) >> 1;
+            lvlBmp3.x = x2;
         }
         if (this.lvlFlow != null) {
             this.lvlFlow.set_maxWidth(w >> 1);
@@ -232,9 +232,9 @@ class Loading extends h2d.Layers {
             this.lvlName.onResize();
             if (this.lvlDesc != null) {
                 this.lvlDesc.onResize();
-                var var91: Int;
-                var91 = (this.lvlTexts.length == 0 ? 0 : spacing);
-                this.lvlFlow.getProperties(this.lvlDesc).paddingBottom = var91;
+                var spacing2: Int;
+                spacing2 = (this.lvlTexts.length == 0 ? 0 : spacing);
+                this.lvlFlow.getProperties(this.lvlDesc).paddingBottom = spacing2;
             }
             for (t in this.lvlTexts) {
                 t.onResize();
@@ -249,8 +249,8 @@ class Loading extends h2d.Layers {
             }
             this.lvlFlow.reflow();
             var lvlFlow2: h2d.Flow = this.lvlFlow;
-            var var116: Int = w - this.lvlFlow.get_outerWidth() >> 1;
-            lvlFlow2.x = var116;
+            var x3: Int = w - this.lvlFlow.get_outerWidth() >> 1;
+            lvlFlow2.x = x3;
             if (this.lvlBmp != null) {
                 var lvlFlow3: h2d.Flow;
                 lvlFlow3 = this.lvlFlow;
@@ -258,9 +258,9 @@ class Loading extends h2d.Layers {
             } else {
                 var lvlFlow4: h2d.Flow;
                 lvlFlow4 = this.lvlFlow;
-                var var134: Int;
-                var134 = h - this.lvlFlow.get_outerHeight() >> 1;
-                lvlFlow4.y = var134;
+                var y2: Int;
+                y2 = h - this.lvlFlow.get_outerHeight() >> 1;
+                lvlFlow4.y = y2;
             }
         }
         if (this.tgCorners != null) {

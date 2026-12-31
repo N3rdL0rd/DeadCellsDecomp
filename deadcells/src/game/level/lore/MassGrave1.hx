@@ -49,15 +49,15 @@ class MassGrave1 extends LoreManager {
             fx.smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - (24.0 * (3.0 + Math.random() * 3.0)), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
         }
         var cd3: tool.Cooldown = this.cd;
-        var var94: Float = 0.03 * this.cd.baseFps;
-        var var27: Bool;
+        var value: Float = 0.03 * this.cd.baseFps;
+        var flag: Bool;
         if (cd3.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
-            var27 = true;
+            flag = true;
         } else {
-            var var102: Float = Math.ffloor(var94 * 1000.0) / 1000.0;
+            var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
             var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
-            if (get3 == null || !(var102 < get3.frames) || !false) {
-                if (var102 <= 0.0 && get3 != null) {
+            if (get3 == null || !(frames < get3.frames) || !false) {
+                if (frames <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
                         get3.frames = 0.0;
@@ -65,18 +65,18 @@ class MassGrave1 extends LoreManager {
                     }
                 } else {
                     if (get3 != null) {
-                        get3.frames = var102;
+                        get3.frames = frames;
                     } else {
-                        var cdInst2: tool.Cooldown.ToolCdInst;
-                        cdInst2 = new tool.Cooldown.ToolCdInst(#if deadcells_windows 843055104 #else 849346560 #end, var102);
-                        cd3.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst2);
-                        cd3.cdList.push(cdInst2);
+                        var cdInst: tool.Cooldown.ToolCdInst;
+                        cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 843055104 #else 849346560 #end, frames);
+                        cd3.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst);
+                        cd3.cdList.push(cdInst);
                     }
                 }
             }
-            var27 = false;
+            flag = false;
         }
-        if (!var27) {
+        if (!flag) {
             var fx2: Fx = this.get_fx();
             fx2.flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - (24.0 * (1.0 + Math.random() * 2.0)), null, null);
         }

@@ -57,22 +57,22 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         pT.dy = -Std.int(0.7 * pT.height);
         p.animXr = 0.5;
         p.animYr = 0.7;
-        var consoleCmdId2: String = this.hero.getSkinInfo().consoleCmdId;
-        if (consoleCmdId2 == "sklaus") {
+        var consoleCmdId: String = this.hero.getSkinInfo().consoleCmdId;
+        if (consoleCmdId == "sklaus") {
             this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/xmas_jump2.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         } else {
             this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         }
         var plants: Array<en.ltrap.CarnivorousPlant> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 4550);
         for (plant in plants) {
-            var var51: Bool;
+            var flag: Bool;
             if (plant.cd.fastCheck.exists(201326592) && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
                 var hero5: en.Hero = this.hero;
-                var51 = (plant.cy + plant.yr) * 24.0 <= (hero5.cy + hero5.yr) * 24.0 + 48.0;
+                flag = (plant.cy + plant.yr) * 24.0 <= (hero5.cy + hero5.yr) * 24.0 + 48.0;
             } else {
-                var51 = false;
+                flag = false;
             }
-            if (var51) {
+            if (flag) {
                 plant.bumpEntity(this.hero);
                 break;
             }

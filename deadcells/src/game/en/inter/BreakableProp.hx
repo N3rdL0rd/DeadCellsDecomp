@@ -45,23 +45,23 @@ class BreakableProp extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var4: Int = Const.DP_ROOM_BACK_DECO;
+        var dpRoomBackDeco: Int = Const.DP_ROOM_BACK_DECO;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "breakable", 0.5, cast 1, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
-        var spr2: HSprite = this.spr;
+        super.initSprite(assetsGameElements, "breakable", 0.5, cast 1, dpRoomBackDeco, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        var spr: HSprite = this.spr;
         var chooseFrame:Int->Int = null;
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            if (!spr.destroyed && spr.lib != null && spr.groupName != null) {
             var overrideLib:SpriteLib = null;
-                var groupName2: String = spr2.groupName;
-            var var24: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
-            var lib2: SpriteLib = spr2.lib;
+                var groupName: String = spr.groupName;
+            var chooseFrame2: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
+            var lib: SpriteLib = spr.lib;
             var firstFrame:Int = 0;
-                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
-                throw "Unknown group " + groupName2;
+                if (groupName == null || firstFrame < 0 || !lib.groups.exists(groupName) || (lib.groups.get(groupName) : LibGroup).frames.length <= firstFrame) {
+                throw "Unknown group " + groupName;
             }
-            var var65: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
-            var var70: Int = (var24 == null ? Std.random : var24)(var65.frames.length);
-                        spr2.set(overrideLib, groupName2, var70);
+            var currentGroup: LibGroup = (groupName == null ? lib.currentGroup : lib.groups.get(groupName));
+            var n: Int = (chooseFrame2 == null ? Std.random : chooseFrame2)(currentGroup.frames.length);
+                        spr.set(overrideLib, groupName, n);
         }
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
@@ -93,28 +93,28 @@ class BreakableProp extends en.Interactive {
         var stackVal: Int;
         var cval: Int;
         var e: en.Loot;
-        var var109: Float;
+        var value: Float;
         var fx2: Fx = this._level.fx;
         fx2.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0));
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var random2: Int = Std.random(4);
-        var var19: hxd.res.Sound = switch (random2) {
+        var lAudio: LevelAudio = this._level.lAudio;
+        var random: Int = Std.random(4);
+        var itemBreak: hxd.res.Sound = switch (random) {
             case 0: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break1.wav", hxd.res.Sound) : hxd.res.Sound);
             case 1: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break2.wav", hxd.res.Sound) : hxd.res.Sound);
             case 2: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break3.wav", hxd.res.Sound) : hxd.res.Sound);
             default: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break4.wav", hxd.res.Sound) : hxd.res.Sound);
         }
-        lAudio2.playEventAt(var19, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
         if (this.value > 0) {
             var n: Int = 18 + Std.random(8);
-            var var92: Float = this.value / n;
-            if (var92 > 0.0) {
-                var t: Int = Std.int(var92 + 0.5);
-                stackVal = (t < var92 ? t + 1 : t);
+            var value2: Float = this.value / n;
+            if (value2 > 0.0) {
+                var t: Int = Std.int(value2 + 0.5);
+                stackVal = (t < value2 ? t + 1 : t);
             } else {
-                if (var92 < 0.0) {
-                    var t2: Int = Std.int(var92 - 0.5);
-                    stackVal = (t2 < var92 ? t2 + 1 : t2);
+                if (value2 < 0.0) {
+                    var t2: Int = Std.int(value2 - 0.5);
+                    stackVal = (t2 < value2 ? t2 + 1 : t2);
                 } else {
                     stackVal = 0;
                 }
@@ -128,8 +128,8 @@ class BreakableProp extends en.Interactive {
                     cval = remain;
                 }
                 e = en.Loot.create(LootType.MoneyGold(cval), this._level, this.cx, this.cy);
-                var109 = i;
-                e.lockFor(0.05 * var109 + Math.random() * 0.15 * (Std.random(2) * 2 - 1));
+                value = i;
+                e.lockFor(0.05 * value + Math.random() * 0.15 * (Std.random(2) * 2 - 1));
                 if (this.lastAtkData != null && this.lastAtkData.source != null && Std.is(this.lastAtkData.source, en.Hero)) {
                     e.allocateTo(this.lastAtkData.source);
                 }
@@ -145,12 +145,12 @@ class BreakableProp extends en.Interactive {
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
         if (!cd2._hasSetF(478150656, (0.4 + Math.random() * 0.6) * cd2.baseFps, false)) {
-            var var16: pr.Level = this._level;
+            var level2: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var map2: level.LevelMap = var16.map;
-            var var19: tool.LevelAreaAffect = (cx2 >= 0 && cx2 < map2.wid && cy2 >= 0 && cy2 < map2.hei ? var16.fastAoeAccess[cx2 + cy2 * var16.map.wid] : null);
-            if (var19 != null && var19.a == 88) {
+            var map: level.LevelMap = level2.map;
+            var fastAoeAcces: tool.LevelAreaAffect = (cx2 >= 0 && cx2 < map.wid && cy2 >= 0 && cy2 < map.hei ? level2.fastAoeAccess[cx2 + cy2 * level2.map.wid] : null);
+            if (fastAoeAcces != null && fastAoeAcces.a == 88) {
                 super.kill();
             }
         }

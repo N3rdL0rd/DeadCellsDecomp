@@ -27,9 +27,9 @@ class LighthouseExitDoor extends en.inter.exit.RockDoor {
             dest = null;
         } else {
             var get2: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
-            var lvl2: Data.Level = cast get2;
-            var var14: Rows.LevelRow2 = (lvl2.transitionTo != null ? (cast lvl2.transitionTo) : get2);
-            dest = var14;
+            var lvl: Data.Level = cast get2;
+            var transitionTo: Rows.LevelRow2 = (lvl.transitionTo != null ? (cast lvl.transitionTo) : get2);
+            dest = transitionTo;
         }
         if (dest != null && this.destColor == null) {
             this.destColor = dest.props.doorColor;
@@ -52,23 +52,23 @@ class LighthouseExitDoor extends en.inter.exit.RockDoor {
     public function initRockGfx(): Void {
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
-        var var2: Null<Float> = 0.5;
-        var var5: Null<Float> = cast 1;
-        if (var5 == null) {
-            var5 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var2 == null) {
-            var2 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "lighthouseDoorFx", 0, null);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var2, Float);
-        pivot2.centerFactorY = cast(var5, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }

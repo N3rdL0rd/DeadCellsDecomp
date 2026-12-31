@@ -57,49 +57,49 @@ class HeroDeathRespawn extends GameCinematic {
         this.respawnCx = this.hero.cx;
         this.respawnCy = this.hero.cy;
         this.hero.setPosCase(0, 0, null, null);
-        var var181: Entity = (this.hero.lastAtkData != null && this.hero.lastAtkData.source != null && Std.is(this.hero.lastAtkData.source, en.Mob) ? this.hero.lastAtkData.source : null);
-        this.attacker = var181;
+        var source: Entity = (this.hero.lastAtkData != null && this.hero.lastAtkData.source != null && Std.is(this.hero.lastAtkData.source, en.Mob) ? this.hero.lastAtkData.source : null);
+        this.attacker = source;
         if (this.attacker != null) {
-            var attacker2: Entity = this.attacker;
-            mob = Std.downcast(attacker2, en.Mob);
-            var var53: Bool;
+            var attacker: Entity = this.attacker;
+            mob = Std.downcast(attacker, en.Mob);
+            var flag: Bool;
             if (mob != null) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                var53 = mob._infos.props != null;
+                flag = mob._infos.props != null;
             } else {
-                var53 = false;
+                flag = false;
             }
-            var var56: Bool;
-            if (var53) {
+            var flag2: Bool;
+            if (flag) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                var56 = mob._infos.props.highlightOnKill != null;
+                flag2 = mob._infos.props.highlightOnKill != null;
             } else {
-                var56 = false;
+                flag2 = false;
             }
-            var var209: Bool;
-            if (var56) {
+            var flag3: Bool;
+            if (flag2) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                var209 = !cast(mob._infos.props.highlightOnKill, Bool);
+                flag3 = !cast(mob._infos.props.highlightOnKill, Bool);
             } else {
-                var209 = false;
+                flag3 = false;
             }
-            if (var209) {
+            if (flag3) {
                 this.attacker = null;
             }
         }
         if (this.attacker != null && this.attacker.spr != null) {
-            var corpse2: en.HeroDeadCorpse = this.corpse;
-            var var220: Int = (-this.hero.lastAtkData.dirSourceToTarget() >= 0 ? 1 : -1);
-            if (corpse2.onDirChange != null && corpse2.dir != var220) {
-                corpse2.onDirChange(var220);
+            var corpse: en.HeroDeadCorpse = this.corpse;
+            var dir: Int = (-this.hero.lastAtkData.dirSourceToTarget() >= 0 ? 1 : -1);
+            if (corpse.onDirChange != null && corpse.dir != dir) {
+                corpse.onDirChange(dir);
             }
-            @:bypassAccessor corpse2.dir = var220;
+            @:bypassAccessor corpse.dir = dir;
             this.attacker.setSpriteParent(this.containerBack);
         }
         var assetsFx: SpriteLib = Assets.fx;
@@ -179,20 +179,20 @@ class HeroDeathRespawn extends GameCinematic {
         var transitionId: String = null;
         if (pr.Game.ME.isTraining()) {
             if (this.corpse._level.map.id == "TrainingDojo") {
-                var corpse2: en.HeroDeadCorpse;
-                corpse2 = this.corpse;
-                var var23: Room;
-                if (corpse2._level == null) {
-                    var23 = null;
+                var corpse: en.HeroDeadCorpse;
+                corpse = this.corpse;
+                var roomAt: Room;
+                if (corpse._level == null) {
+                    roomAt = null;
                 } else {
-                    var var47: LevelMap = (corpse2._level == null ? null : corpse2._level.map);
-                    var23 = var47.getRoomAt(corpse2.cx, corpse2.cy);
+                    var levelMap: LevelMap = (corpse._level == null ? null : corpse._level.map);
+                    roomAt = levelMap.getRoomAt(corpse.cx, corpse.cy);
                 }
-                var rTemplate2: String;
-                rTemplate2 = var23.rTemplate;
+                var rTemplate: String;
+                rTemplate = roomAt.rTemplate;
                 var zdoor: en.inter.ZDoor;
                 var entrance: en.inter.TrainingDoor;
-                switch (rTemplate2) {
+                switch (rTemplate) {
                     case "TrainingBossCorridor", "TrainingDojoBig", "TrainingDojoClassic", "TrainingDojoDoor", "TrainingDojoDuel", "TrainingDojoLong", "TrainingDojoTransition":
                         zdoor = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 3929) : Array<en.inter.ZDoor>)[0];
                         this.respawnCx = zdoor.cx;
@@ -230,23 +230,23 @@ class HeroDeathRespawn extends GameCinematic {
             var transitionCm: cine.LevelTransition = cine.LevelTransition.goto(transitionId);
             transitionCm.onDisposeCb = tpHero;
         }
-        var fxSb2: HSpriteBatch = this.fxSb;
-        if (fxSb2 != null && fxSb2.parent != null) {
-            fxSb2.parent.removeChild(fxSb2);
+        var fxSb: HSpriteBatch = this.fxSb;
+        if (fxSb != null && fxSb.parent != null) {
+            fxSb.parent.removeChild(fxSb);
         }
         this.corpse.destroy();
-        var maskBack2: h2d.Bitmap = this.maskBack;
-        if (maskBack2 != null && maskBack2.parent != null) {
-            maskBack2.parent.removeChild(maskBack2);
+        var maskBack: h2d.Bitmap = this.maskBack;
+        if (maskBack != null && maskBack.parent != null) {
+            maskBack.parent.removeChild(maskBack);
         }
         Audio.ME.playMusic(tool.MusicManager.get("prisonstart_loop", null), null);
     }
 
     public override function onDispose(): Void {
         super.onDispose();
-        var maskFront2: h2d.Bitmap = this.maskFront;
-        if (maskFront2 != null && maskFront2.parent != null) {
-            maskFront2.parent.removeChild(maskFront2);
+        var maskFront: h2d.Bitmap = this.maskFront;
+        if (maskFront != null && maskFront.parent != null) {
+            maskFront.parent.removeChild(maskFront);
         }
     }
 

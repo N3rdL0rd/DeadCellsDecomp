@@ -18,9 +18,9 @@ class GardenerStage extends level.LevelStruct {
         var createNode3: RoomNode = super.createNode(null, "BossGardener", null, "boss");
         createNode3.set_parent(addFlag3);
         var addFlag4: RoomNode = createNode3.addFlag(RoomFlag.Outside).addFlag(RoomFlag.Holes);
-        var createExit2: RoomNode = super.createExit("T_Castle", "GardenerExit", null, "exit");
-        createExit2.set_parent(addFlag4);
-        createExit2.addFlag(RoomFlag.Outside);
+        var createExit: RoomNode = super.createExit("T_Castle", "GardenerExit", null, "exit");
+        createExit.set_parent(addFlag4);
+        createExit.addFlag(RoomFlag.Outside);
         return this.nodes.get("start");
     }
 

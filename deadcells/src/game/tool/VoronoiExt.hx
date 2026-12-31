@@ -37,18 +37,18 @@ class VoronoiExt {
             v = p1.x * p2.y - p2.x * p1.y;
             var pr_X: Float;
             pr_X = pr_.x;
-            var var38: Float;
-            var38 = (p1.x + p2.x) * v;
-            pr_.x = pr_X + var38;
+            var value: Float;
+            value = (p1.x + p2.x) * v;
+            pr_.x = pr_X + value;
             var pr_Y: Float;
             pr_Y = pr_.y;
-            var var44: Float;
-            var44 = (p1.y + p2.y) * v;
-            pr_.y = pr_Y + var44;
+            var value2: Float;
+            value2 = (p1.y + p2.y) * v;
+            pr_.y = pr_Y + value2;
         }
-        var var49: Float = 1.0 / (area * 6.0);
-        pr_.x *= var49;
-        pr_.y *= var49;
+        var value3: Float = 1.0 / (area * 6.0);
+        pr_.x *= value3;
+        pr_.y *= value3;
         return pr_;
     }
 
@@ -65,11 +65,11 @@ class VoronoiExt {
     }
 
     public static function genPoints(rng: Rand, epsilon: Float, xmin: Float, ymin: Float, xmax: Float, ymax: Float, n: Int, maxTries: Int = 128): Array<h2d.col.Point> {
-        var var9: Array<h2d.col.Point> = ([] : Array<h2d.col.Point>);
+        var points2: Array<h2d.col.Point> = ([] : Array<h2d.col.Point>);
         if (n > 0) {
-            var9[n - 1] = cast null;
+            points2[n - 1] = cast null;
         }
-        var points: Array<h2d.col.Point> = var9;
+        var points: Array<h2d.col.Point> = points2;
         for (i in 0...n) {
             points[i] = new h2d.col.Point();
         }
@@ -95,18 +95,18 @@ class VoronoiExt {
         var distSq: Float = minDist * minDist;
         var start: Int = 0;
         while (start < points.length - 1) {
-            var var5: Int = start;
+            var start2: Int = start;
             start++;
-            var p1: h2d.col.Point = points[var5];
+            var p1: h2d.col.Point = points[start2];
             var pointsLength: Int = points.length;
             for (i in start...pointsLength) {
                 var p2: h2d.col.Point;
                 p2 = points[i];
-                var var23: Float;
-                var23 = p1.x - p2.x;
-                var var25: Float;
-                var25 = p1.y - p2.y;
-                if (distSq >= var23 * var23 + var25 * var25) {
+                var value: Float;
+                value = p1.x - p2.x;
+                var value2: Float;
+                value2 = p1.y - p2.y;
+                if (distSq >= value * value + value2 * value2) {
                     return false;
                 }
             }

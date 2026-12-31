@@ -100,10 +100,10 @@ class BossRushStatue extends Entity {
 }
 
     public function setPositions(): Void {
-        var basement2: HSprite = this.basement;
-        basement2.y = 192.0;
-        var basementFireLeft2: HSprite = this.basementFireLeft;
-        basementFireLeft2.y = 144.0;
+        var basement: HSprite = this.basement;
+        basement.y = 192.0;
+        var basementFireLeft: HSprite = this.basementFireLeft;
+        basementFireLeft.y = 144.0;
         var basementFireRight2: HSprite = this.basementFireRight;
         basementFireRight2.y = 144.0;
         var basementFireRight3: HSprite = this.basementFireRight;
@@ -124,10 +124,10 @@ class BossRushStatue extends Entity {
         skirt2.x = 72.0;
         var skirt3: HSprite = this.skirt;
         skirt3.y = 120.0;
-        var skull2: HSprite = this.skull;
-        skull2.x = 96.0;
-        var skullBack2: HSprite = this.skullBack;
-        skullBack2.x = 96.0;
+        var skull: HSprite = this.skull;
+        skull.x = 96.0;
+        var skullBack: HSprite = this.skullBack;
+        skullBack.x = 96.0;
         var skullFire2: HSprite = this.skullFire;
         skullFire2.x = 99.60000000000001;
         var skullFire3: HSprite = this.skullFire;
@@ -143,8 +143,8 @@ class BossRushStatue extends Entity {
     }
 
     public function updateSprites(): Void {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        var statueState: tool.bossRush.BossRushData = var3.userStats.bossRushData;
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var statueState: tool.bossRush.BossRushData = user.userStats.bossRushData;
         this.basement.setFrame(statueState.basement);
         this.basementFireLeft.set_visible(statueState.basement == 3);
         this.basementFireRight.set_visible(statueState.basement == 3);

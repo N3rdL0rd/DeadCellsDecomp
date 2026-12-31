@@ -35,11 +35,11 @@ class EnterRoomBoss extends GameCinematic {
             }
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var var82: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var90: Float = Std.int(var82 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-            nameBossTxt.x = var90;
-            var var96: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            nameBossTxt.y = var96 * 0.18;
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var x: Float = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+            nameBossTxt.x = x;
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            nameBossTxt.y = customStageHeight * 0.18;
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             var skipCine: Bool = false;
@@ -56,7 +56,7 @@ class EnterRoomBoss extends GameCinematic {
             }
             if (boss3._infos.props.combatMusic != null) {
                 this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me: Audio = Audio.ME;
         var arg0Boss: en.mob.Boss = this.boss;
         if (arg0Boss._infos == null) {
             arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
@@ -66,18 +66,18 @@ class EnterRoomBoss extends GameCinematic {
         if (arg0Boss2._infos == null) {
             arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {
         }, 500, null);
             this.cm.__add(function() {
-        var viewport2: Viewport = this.boss._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
+        var viewport: Viewport = this.boss._level.viewport;
+        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
+        (viewport).set_zoom(cast(me, Float));
+        }, null, 1.3, null, 300.0).update(viewport.updateSizes);
     }, 0, null);
             if (skipCine) {
                 for (e2 in bossDoors) {
@@ -93,12 +93,12 @@ class EnterRoomBoss extends GameCinematic {
                 }
             } else {
                 if (bossDoors.length > 0) {
-                    for (var51 in bossDoors) {
+                    for (bossDoor in bossDoors) {
                         this.cm.__add(function(): Void {
-        var51.closeAndLock(function() {
-        if (var51.isMain) {
+        bossDoor.closeAndLock(function() {
+        if (bossDoor.isMain) {
             pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-            hero.lookAt(var51);
+            hero.lookAt(bossDoor);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });
@@ -134,9 +134,9 @@ class EnterRoomBoss extends GameCinematic {
                 }
                 this.cm.__add(function(): Void {
         }, 2000, null);
-                for (var52 in forceFields) {
+                for (forceField in forceFields) {
                     this.cm.__add(function(): Void {
-        var52.close(null);
+        forceField.close(null);
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
@@ -164,12 +164,12 @@ class EnterRoomBoss extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
             this.cm.__add(function() {
-        var viewport2: Viewport = this.boss._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
+        var viewport: Viewport = this.boss._level.viewport;
+        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
+        (viewport).set_zoom(cast(me, Float));
+        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.boss.setReady();

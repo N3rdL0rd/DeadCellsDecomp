@@ -43,8 +43,8 @@ class Segment {
 
     public static function hvSplit(segments: Array<Segment>, hSegs: Array<Segment>, vSegs: Array<Segment>): Void {
         for (s in segments) {
-            var var7: Array<Segment> = (s.a.y == s.b.y ? hSegs : vSegs);
-            var7.push(s);
+            var hSegs2: Array<Segment> = (s.a.y == s.b.y ? hSegs : vSegs);
+            hSegs2.push(s);
         }
     }
 
@@ -54,17 +54,17 @@ class Segment {
         var groups: Array<IntersectionGroup> = new Array();
         Segment.hvSplit(segments, hSegs, vSegs);
         while (hSegs.length > 0) {
-            var var10: hl.NativeArray<Segment> = new hl.NativeArray<Segment>(1);
-            var10[0] = hSegs[0];
-            var stack: Array<Segment> = cast hl.types.ArrayObj.alloc(var10);
+            var nativeArray: hl.NativeArray<Segment> = new hl.NativeArray<Segment>(1);
+            nativeArray[0] = hSegs[0];
+            var stack: Array<Segment> = cast hl.types.ArrayObj.alloc(nativeArray);
             var group: IntersectionGroup;
             group = new IntersectionGroup();
             while (stack.length > 0) {
                 var s: Segment = stack.shift();
                 var others: Array<Segment> = (s.a.y == s.b.y ? vSegs : hSegs);
                 var last: Int = stack.length;
-                var var7: Array<Segment> = (s.a.y == s.b.y ? hSegs : vSegs);
-                var7.remove(s);
+                var hSegs2: Array<Segment> = (s.a.y == s.b.y ? hSegs : vSegs);
+                hSegs2.remove(s);
                 for (o in others) {
                     if (s.intersects(o)) {
                         group.addIntersection(s, o);
@@ -161,49 +161,49 @@ class Segment {
             if (s.a.y == s.b.y) {
                 var sB2: Vertex;
                 sB2 = s.b;
-                var var18: Neighbors;
-                var18 = vertToSegs.get(sB2);
-                if (var18 == null) {
+                var vertToSeg: Neighbors;
+                vertToSeg = vertToSegs.get(sB2);
+                if (vertToSeg == null) {
                     var neighbors: Neighbors;
                     neighbors = new Neighbors(sB2);
-                    var18 = neighbors;
+                    vertToSeg = neighbors;
                     vertToSegs.set(sB2, neighbors);
                 }
-                vsa.right = var18;
+                vsa.right = vertToSeg;
                 var sA2: Vertex;
                 sA2 = s.a;
-                var var33: Neighbors;
-                var33 = vertToSegs.get(sA2);
-                if (var33 == null) {
+                var vertToSeg2: Neighbors;
+                vertToSeg2 = vertToSegs.get(sA2);
+                if (vertToSeg2 == null) {
                     var neighbors2: Neighbors;
                     neighbors2 = new Neighbors(sA2);
-                    var33 = neighbors2;
+                    vertToSeg2 = neighbors2;
                     vertToSegs.set(sA2, neighbors2);
                 }
-                vsb.left = var33;
+                vsb.left = vertToSeg2;
             } else {
                 var sB3: Vertex;
                 sB3 = s.b;
-                var var36: Neighbors;
-                var36 = vertToSegs.get(sB3);
-                if (var36 == null) {
+                var vertToSeg3: Neighbors;
+                vertToSeg3 = vertToSegs.get(sB3);
+                if (vertToSeg3 == null) {
                     var neighbors3: Neighbors;
                     neighbors3 = new Neighbors(sB3);
-                    var36 = neighbors3;
+                    vertToSeg3 = neighbors3;
                     vertToSegs.set(sB3, neighbors3);
                 }
-                vsa.down = var36;
+                vsa.down = vertToSeg3;
                 var sA3: Vertex;
                 sA3 = s.a;
-                var var40: Neighbors;
-                var40 = vertToSegs.get(sA3);
-                if (var40 == null) {
+                var vertToSeg4: Neighbors;
+                vertToSeg4 = vertToSegs.get(sA3);
+                if (vertToSeg4 == null) {
                     var neighbors4: Neighbors;
                     neighbors4 = new Neighbors(sA3);
-                    var40 = neighbors4;
+                    vertToSeg4 = neighbors4;
                     vertToSegs.set(sA3, neighbors4);
                 }
-                vsb.up = var40;
+                vsb.up = vertToSeg4;
             }
         }
         var rects: Array<Rectangle> = new Array();

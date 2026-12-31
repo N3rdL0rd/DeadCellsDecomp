@@ -11,9 +11,9 @@ class DebugMat extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var createNode2: RoomNode = super.createNode(null, "BasicEntrance_R", null, "start");
+        var createNode: RoomNode = super.createNode(null, "BasicEntrance_R", null, "start");
         var setConstraint2: RoomNode = super.createNode("Combat", null, null, null).setConstraint(LinkConstraint.LeftOnly);
-        setConstraint2.set_parent(createNode2);
+        setConstraint2.set_parent(createNode);
         var setConstraint3: RoomNode = super.createNode("Combat", null, null, null).setConstraint(LinkConstraint.UpOnly);
         setConstraint3.set_parent(setConstraint2);
         var setConstraint4: RoomNode = super.createNode("Combat", null, null, null).setConstraint(LinkConstraint.RightOnly);

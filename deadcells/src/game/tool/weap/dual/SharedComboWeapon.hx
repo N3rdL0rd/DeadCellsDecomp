@@ -16,9 +16,9 @@ class SharedComboWeapon extends tool.Cooldown.Weapon {
             if (this.skills != null) {
                 var sharedComboWeaponSharedCycle: Int;
                 sharedComboWeaponSharedCycle = tool.weap.dual.SharedComboWeapon.sharedCycle;
-                var var8: Int;
-                var8 = this.skills.length - 1;
-                return (sharedComboWeaponSharedCycle < var8 ? sharedComboWeaponSharedCycle : var8);
+                var n: Int;
+                n = this.skills.length - 1;
+                return (sharedComboWeaponSharedCycle < n ? sharedComboWeaponSharedCycle : n);
             }
             return 0;
         }

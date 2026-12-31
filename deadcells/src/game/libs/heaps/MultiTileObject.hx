@@ -50,23 +50,23 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
     }
 
     public function initObjects(tiles: Array<h2d.Tile>, normalTiles: Array<h2d.Tile>, parent: h2d.Object): Void {
-        var var29: Int;
+        var n: Int;
         var tilesLength: Int;
         var tile: h2d.Tile;
         if (tiles != null && tiles.length != 0) {
-            var29 = 0;
+            n = 0;
             tilesLength = tiles.length;
         } else {
             tool.log.LogUtils.logWarning("Try to create multi tile objects from empty tile collection.", cast { fileName: "libs/heaps/MultiTileObject.hx", lineNumber: 98, className: "libs.heaps.MultiTileObject", methodName: "initObjects" });
             return;
         }
-        for (i in var29...tilesLength) {
-            var var16: h2d.Tile;
-            var16 = tiles[i];
-            tile = var16;
+        for (i in n...tilesLength) {
+            var tile2: h2d.Tile;
+            tile2 = tiles[i];
+            tile = tile2;
             if (tile != null) {
                 var object: HSpriteBatch;
-                object = new HSpriteBatch(var16, parent);
+                object = new HSpriteBatch(tile2, parent);
                 object.blendMode = h2d.BlendMode.None;
                 if (normalTiles != null && i < normalTiles.length && normalTiles[i] != null) {
                     (cast object.addShader(new NormalMap(normalTiles[i].innerTex)) : NormalMap);
@@ -131,23 +131,23 @@ class MultiTileObject_h2d_TileGroup {
     }
 
     public function initObjects(tiles: Array<h2d.Tile>, normalTiles: Array<h2d.Tile>, parent: h2d.Object): Void {
-        var var29: Int;
+        var n: Int;
         var tilesLength: Int;
         var tile: h2d.Tile;
         if (tiles != null && tiles.length != 0) {
-            var29 = 0;
+            n = 0;
             tilesLength = tiles.length;
         } else {
             tool.log.LogUtils.logWarning("Try to create multi tile objects from empty tile collection.", cast { fileName: "libs/heaps/MultiTileObject.hx", lineNumber: 98, className: "libs.heaps.MultiTileObject", methodName: "initObjects" });
             return;
         }
-        for (i in var29...tilesLength) {
-            var var16: h2d.Tile;
-            var16 = tiles[i];
-            tile = var16;
+        for (i in n...tilesLength) {
+            var tile2: h2d.Tile;
+            tile2 = tiles[i];
+            tile = tile2;
             if (tile != null) {
                 var object: h2d.TileGroup;
-                object = new h2d.TileGroup(var16, parent);
+                object = new h2d.TileGroup(tile2, parent);
                 object.blendMode = h2d.BlendMode.None;
                 if (normalTiles != null && i < normalTiles.length && normalTiles[i] != null) {
                     (cast object.addShader(new NormalMap(normalTiles[i].innerTex)) : NormalMap);

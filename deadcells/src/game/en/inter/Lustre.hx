@@ -81,10 +81,10 @@ class Lustre extends en.Interactive {
                 light_.onAnimManAlloc(light_._animManager);
             }
         }
-        var var64: AnimManager = light_._animManager;
-        var var67: Float = 0.2 + Math.random() * 0.49999999999999994;
-        if (!var64.destroyed && var64.stack.length > 0) {
-            var64.stack[var64.stack.length - 1].speed = var67;
+        var animManager: AnimManager = light_._animManager;
+        var speed: Float = 0.2 + Math.random() * 0.49999999999999994;
+        if (!animManager.destroyed && animManager.stack.length > 0) {
+            animManager.stack[animManager.stack.length - 1].speed = speed;
         }
         light_.a = 0.6;
         if (light_._animManager == null) {

@@ -20,8 +20,8 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var keyKind2: String = this.keyKind;
-        switch (keyKind2) {
+        var keyKind: String = this.keyKind;
+        switch (keyKind) {
             case "BankFloor1Keycard":
                 super.initDoorSkin("entrance/floor1Door", "entrance/floor1DoorSide", "entrance/hingefloor1Door", null, null, this._level.slib);
             case "BankFloor2Keycard":
@@ -49,11 +49,11 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
 
     public override function minimapTracking(): Void {
         super.minimapTracking();
-        var var3: LevelMap = (this._level == null ? null : this._level.map);
-        if (!var3.hasMarker("NoMinimap", this.cx, this.cy)) {
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        if (!levelMap.hasMarker("NoMinimap", this.cx, this.cy)) {
             var minimapSpriteId: String = "";
-            var keyKind2: String = this.keyKind;
-            switch (keyKind2) {
+            var keyKind: String = this.keyKind;
+            switch (keyKind) {
                 case "BankFloor1Keycard":
                     minimapSpriteId = "minimapLockDoorBank1";
                 case "BankFloor2Keycard":

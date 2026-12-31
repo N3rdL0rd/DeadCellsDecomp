@@ -46,7 +46,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
         var heroInventory: tool.Inventory;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind: tool.InventItemKind;
-        var var41: String;
+        var enumParam: String;
         super.onEnd();
         this.hero.cd._setS(673185792, 6, true);
         if (this.hero.inventory.hasItem("P_CorruptedHealing")) {
@@ -68,33 +68,33 @@ class Heal extends tool.Cooldown.HeroMainSkill {
                     iKind = i.kind;
                     switch (iKind) {
                         case Weapon(enumParam205):
-                            var41 = enumParam205;
+                            enumParam = enumParam205;
                         case Active(enumParam206):
-                            var41 = enumParam206;
+                            enumParam = enumParam206;
                         case Talisman(enumParam207):
-                            var41 = enumParam207;
+                            enumParam = enumParam207;
                         case BagItem(enumParam208):
-                            var41 = enumParam208;
+                            enumParam = enumParam208;
                         case __D_Passive:
-                            var41 = null;
+                            enumParam = null;
                         case Consumable(enumParam209):
-                            var41 = enumParam209;
+                            enumParam = enumParam209;
                         case PreciousLoot(enumParam210):
-                            var41 = enumParam210;
+                            enumParam = enumParam210;
                         case Meta(enumParam211):
-                            var41 = enumParam211;
+                            enumParam = enumParam211;
                         case Perk(enumParam212):
-                            var41 = enumParam212;
+                            enumParam = enumParam212;
                         case Skin(enumParam213):
-                            var41 = enumParam213;
+                            enumParam = enumParam213;
                         case Head(enumParam214):
-                            var41 = enumParam214;
+                            enumParam = enumParam214;
                         case Aspect(enumParam215):
-                            var41 = enumParam215;
+                            enumParam = enumParam215;
                         case BossRushStatueUnlock(enumParam216):
-                            var41 = enumParam216;
+                            enumParam = enumParam216;
                     }
-                    i._itemData = dataItem.byId.get(var41);
+                    i._itemData = dataItem.byId.get(enumParam);
                 }
                 heroInventory.add(i.clone(true, i._itemData.commonProps.item));
                 changed = true;
@@ -118,71 +118,71 @@ class Heal extends tool.Cooldown.HeroMainSkill {
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
         var inputBinding: Int = 7;
-        var var95: Bool;
+        var isDown: Bool;
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-            var parent2: tool.Controller = heroController.parent;
-            if (!parent2.padIsDown(parent2.get_bindings().padA[inputBinding]) && !parent2.padIsDown(parent2.get_bindings().padB[inputBinding]) && !parent2.padIsDown(parent2.get_bindings().padC[inputBinding])) {
-                var var61: Int = parent2.get_bindings().primary[inputBinding];
-                var var69: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var61 < 0) {
-                    var69 = false;
+            var parent: tool.Controller = heroController.parent;
+            if (!parent.padIsDown(parent.get_bindings().padA[inputBinding]) && !parent.padIsDown(parent.get_bindings().padB[inputBinding]) && !parent.padIsDown(parent.get_bindings().padC[inputBinding])) {
+                var primary: Int = parent.get_bindings().primary[inputBinding];
+                var isDown2: Bool;
+                if (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
+                    isDown2 = false;
                 } else {
-                    var69 = hxd.Key.isDown(var61);
+                    isDown2 = hxd.Key.isDown(primary);
                 }
-                if (!var69) {
-                    var var73: Int = parent2.get_bindings().secondary[inputBinding];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var73 < 0) {
-                        var95 = false;
+                if (!isDown2) {
+                    var secondary: Int = parent.get_bindings().secondary[inputBinding];
+                    if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
+                        isDown = false;
                     } else {
-                        var95 = hxd.Key.isDown(var73);
+                        isDown = hxd.Key.isDown(secondary);
                     }
                 } else {
-                    var95 = true;
+                    isDown = true;
                 }
-                if (!var95) {
-                    var var85: Int = parent2.get_bindings().third[inputBinding];
-                    var var19: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var85 < 0) {
-                        var19 = false;
+                if (!isDown) {
+                    var third: Int = parent.get_bindings().third[inputBinding];
+                    var isDown3: Bool;
+                    if (parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0) {
+                        isDown3 = false;
                     } else {
-                        var19 = hxd.Key.isDown(var85);
+                        isDown3 = hxd.Key.isDown(third);
                     }
-                    var95 = var19;
+                    isDown = isDown3;
                 } else {
-                    var95 = true;
+                    isDown = true;
                 }
             } else {
-                var95 = true;
+                isDown = true;
             }
         } else {
-            var95 = false;
+            isDown = false;
         }
-        var var154: Bool;
-        if (var95) {
-            var hero2: en.Hero = this.hero;
-            if (hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null) {
-                var groundMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                var groundX: Int = hero2.cx;
-                var groundY: Int = hero2.cy + 1;
-                if (!(groundMap.hasColl(groundX, groundY) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0)) {
-                    if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                        var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                        var slopeX: Int = hero2.cx;
-                        var slopeY: Int = hero2.cy;
-                        var154 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+        var flag: Bool;
+        if (isDown) {
+            var hero: en.Hero = this.hero;
+            if (hero._level != null && (hero._level == null ? null : hero._level.map) != null) {
+                var groundMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                var groundX: Int = hero.cx;
+                var groundY: Int = hero.cy + 1;
+                if (!(groundMap.hasColl(groundX, groundY) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0)) {
+                    if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
+                        var slopeMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                        var slopeX: Int = hero.cx;
+                        var slopeY: Int = hero.cy;
+                        flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        var154 = false;
+                        flag = false;
                     }
                 } else {
-                    var154 = true;
+                    flag = true;
                 }
             } else {
-                var154 = false;
+                flag = false;
             }
         } else {
-            var154 = false;
+            flag = false;
         }
-        if (var154) {
+        if (flag) {
             return !this.hero.controlsLocked();
         }
         return false;
@@ -198,69 +198,69 @@ class Heal extends tool.Cooldown.HeroMainSkill {
 
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
         var iKind: tool.InventItemKind = i.kind;
-        var var8: String;
+        var enumParam: String;
         switch (iKind) {
             case Weapon(enumParam37):
-                var8 = enumParam37;
+                enumParam = enumParam37;
             case Active(enumParam38):
-                var8 = enumParam38;
+                enumParam = enumParam38;
             case Talisman(enumParam39):
-                var8 = enumParam39;
+                enumParam = enumParam39;
             case BagItem(enumParam40):
-                var8 = enumParam40;
+                enumParam = enumParam40;
             case __D_Passive:
-                var8 = null;
+                enumParam = null;
             case Consumable(enumParam41):
-                var8 = enumParam41;
+                enumParam = enumParam41;
             case PreciousLoot(enumParam42):
-                var8 = enumParam42;
+                enumParam = enumParam42;
             case Meta(enumParam43):
-                var8 = enumParam43;
+                enumParam = enumParam43;
             case Perk(enumParam44):
-                var8 = enumParam44;
+                enumParam = enumParam44;
             case Skin(enumParam45):
-                var8 = enumParam45;
+                enumParam = enumParam45;
             case Head(enumParam46):
-                var8 = enumParam46;
+                enumParam = enumParam46;
             case Aspect(enumParam47):
-                var8 = enumParam47;
+                enumParam = enumParam47;
             case BossRushStatueUnlock(enumParam48):
-                var8 = enumParam48;
+                enumParam = enumParam48;
         }
-        if (var8 != null) {
-            var var9: String = "FlaskRefill";
-            if (var8 == "FlaskRefill") {
+        if (enumParam != null) {
+            var enumParam2: String = "FlaskRefill";
+            if (enumParam == "FlaskRefill") {
                 var iKind2: tool.InventItemKind;
                 iKind2 = i.kind;
                 switch (iKind2) {
                     case Weapon(enumParam49):
-                        var9 = enumParam49;
+                        enumParam2 = enumParam49;
                     case Active(enumParam50):
-                        var9 = enumParam50;
+                        enumParam2 = enumParam50;
                     case Talisman(enumParam51):
-                        var9 = enumParam51;
+                        enumParam2 = enumParam51;
                     case BagItem(enumParam52):
-                        var9 = enumParam52;
+                        enumParam2 = enumParam52;
                     case __D_Passive:
-                        var9 = null;
+                        enumParam2 = null;
                     case Consumable(enumParam53):
-                        var9 = enumParam53;
+                        enumParam2 = enumParam53;
                     case PreciousLoot(enumParam54):
-                        var9 = enumParam54;
+                        enumParam2 = enumParam54;
                     case Meta(enumParam55):
-                        var9 = enumParam55;
+                        enumParam2 = enumParam55;
                     case Perk(enumParam56):
-                        var9 = enumParam56;
+                        enumParam2 = enumParam56;
                     case Skin(enumParam57):
-                        var9 = enumParam57;
+                        enumParam2 = enumParam57;
                     case Head(enumParam58):
-                        var9 = enumParam58;
+                        enumParam2 = enumParam58;
                     case Aspect(enumParam59):
-                        var9 = enumParam59;
+                        enumParam2 = enumParam59;
                     case BossRushStatueUnlock(enumParam60):
-                        var9 = enumParam60;
+                        enumParam2 = enumParam60;
                 }
-                this.addHealingFlaskUnit(var9);
+                this.addHealingFlaskUnit(enumParam2);
             }
         }
     }
@@ -275,17 +275,17 @@ class Heal extends tool.Cooldown.HeroMainSkill {
             var gameData: tool.GameData = this.hero._level.game.data;
             gameData.corruptedHealingKillCount++;
             var propsLimit: Float = cast(inf.props.limit, Float);
-            var var54: Float = cast(inf.props.count, Int) * Math.pow(cast(inf.props.frict, Float), this.hero._level.game.hero.getRelevantPerkTier(inf.id) - 1);
-            var var55: Float = (var54 < propsLimit ? propsLimit : var54);
-            if (var55 > 0.0) {
-                var var58: Int;
-                var58 = Std.int(var55 + 0.5);
-                max = (var58 < var55 ? var58 + 1 : var58);
+            var value: Float = cast(inf.props.count, Int) * Math.pow(cast(inf.props.frict, Float), this.hero._level.game.hero.getRelevantPerkTier(inf.id) - 1);
+            var propsLimit2: Float = (value < propsLimit ? propsLimit : value);
+            if (propsLimit2 > 0.0) {
+                var n: Int;
+                n = Std.int(propsLimit2 + 0.5);
+                max = (n < propsLimit2 ? n + 1 : n);
             } else {
-                if (var55 < 0.0) {
-                    var var63: Int;
-                    var63 = Std.int(var55 - 0.5);
-                    max = (var63 < var55 ? var63 + 1 : var63);
+                if (propsLimit2 < 0.0) {
+                    var n2: Int;
+                    n2 = Std.int(propsLimit2 - 0.5);
+                    max = (n2 < propsLimit2 ? n2 + 1 : n2);
                 } else {
                     max = 0;
                 }
@@ -327,53 +327,53 @@ class Heal extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function canUseInteractive(inter: en.Interactive): Bool {
-        var var7: Bool;
+        var result: Bool;
         if (this.isEnabled() && Std.is(inter, en.inter.Fountain)) {
-            var7 = this.get_healings() < this.get_maxHealings();
+            result = this.get_healings() < this.get_maxHealings();
         } else {
             return super.canUseInteractive(inter);
         }
-        return var7;
+        return result;
     }
 
     public override function isItemUseful(item: tool.InventItem): Bool {
-        var var8: Bool;
+        var flag: Bool;
         if (this.isEnabled()) {
             var itemKind: tool.InventItemKind = item.kind;
-            var var6: String;
+            var enumParam: String;
             switch (itemKind) {
                 case Weapon(enumParam25):
-                    var6 = enumParam25;
+                    enumParam = enumParam25;
                 case Active(enumParam26):
-                    var6 = enumParam26;
+                    enumParam = enumParam26;
                 case Talisman(enumParam27):
-                    var6 = enumParam27;
+                    enumParam = enumParam27;
                 case BagItem(enumParam28):
-                    var6 = enumParam28;
+                    enumParam = enumParam28;
                 case __D_Passive:
-                    var6 = null;
+                    enumParam = null;
                 case Consumable(enumParam29):
-                    var6 = enumParam29;
+                    enumParam = enumParam29;
                 case PreciousLoot(enumParam30):
-                    var6 = enumParam30;
+                    enumParam = enumParam30;
                 case Meta(enumParam31):
-                    var6 = enumParam31;
+                    enumParam = enumParam31;
                 case Perk(enumParam32):
-                    var6 = enumParam32;
+                    enumParam = enumParam32;
                 case Skin(enumParam33):
-                    var6 = enumParam33;
+                    enumParam = enumParam33;
                 case Head(enumParam34):
-                    var6 = enumParam34;
+                    enumParam = enumParam34;
                 case Aspect(enumParam35):
-                    var6 = enumParam35;
+                    enumParam = enumParam35;
                 case BossRushStatueUnlock(enumParam36):
-                    var6 = enumParam36;
+                    enumParam = enumParam36;
             }
-            var8 = var6 == "FlaskRefill";
+            flag = enumParam == "FlaskRefill";
         } else {
-            var8 = false;
+            flag = false;
         }
-        if (var8 && this.get_healings() >= this.get_maxHealings()) {
+        if (flag && this.get_healings() >= this.get_maxHealings()) {
             return false;
         }
         return super.isItemUseful(item);

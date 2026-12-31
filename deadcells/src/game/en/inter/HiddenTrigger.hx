@@ -70,70 +70,70 @@ class HiddenTrigger extends en.Interactive {
             return;
         }
         if (!this.used) {
-            var triggerability2: Triggerability;
-            var var38: Float;
-            var hei3: Float;
-            var var36: Float;
+            var triggerability: Triggerability;
+            var value: Float;
+            var hei: Float;
+            var value2: Float;
             if (this.genericEventId == null) {
                 if (Std.is(by, en.Hero)) {
                     this.used = true;
-                    var var10: Array<en.Interactive> = ([] : Array<en.Interactive>);
-                    for (var18 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
-                        triggerability2 = var18.triggerability;
-                        var var20: Triggerability = Triggerability.Never;
-                        var var31: Bool;
-                        if (triggerability2 != var20) {
-                            var var173: Int;
-                            if (var18._level == null) {
-                                var173 = -1;
+                    var interactives: Array<en.Interactive> = ([] : Array<en.Interactive>);
+                    for (item2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
+                        triggerability = item2.triggerability;
+                        var never2: Triggerability = Triggerability.Never;
+                        var flag: Bool;
+                        if (triggerability != never2) {
+                            var n: Int;
+                            if (item2._level == null) {
+                                n = -1;
                             } else {
-                                var var21: LevelMap = (var18._level == null ? null : var18._level.map);
-                                var cx3: Int = var18.cx;
-                                var cy2: Int = var18.cy;
-                                var var182: Int;
-                                if (cx3 >= 0 && cx3 < var21.wid && cy2 >= 0 && cy2 < var21.hei) {
-                                    var182 = var21.cellToRoom[cx3 + cy2 * var21.wid];
+                                var levelMap: LevelMap = (item2._level == null ? null : item2._level.map);
+                                var cx3: Int = item2.cx;
+                                var cy2: Int = item2.cy;
+                                var cellToRoom: Int;
+                                if (cx3 >= 0 && cx3 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
+                                    cellToRoom = levelMap.cellToRoom[cx3 + cy2 * levelMap.wid];
                                 } else {
-                                    var182 = -1;
+                                    cellToRoom = -1;
                                 }
-                                var173 = var182;
+                                n = cellToRoom;
                             }
-                            var var187: Int;
+                            var n2: Int;
                             if (host._level == null) {
-                                var187 = -1;
+                                n2 = -1;
                             } else {
-                                var var189: LevelMap = (host._level == null ? null : host._level.map);
+                                var levelMap2: LevelMap = (host._level == null ? null : host._level.map);
                                 var cx4: Int = host.cx;
                                 var cy3: Int = host.cy;
-                                var var201: Int;
-                                if (cx4 >= 0 && cx4 < var189.wid && cy3 >= 0 && cy3 < var189.hei) {
-                                    var201 = var189.cellToRoom[cx4 + cy3 * var189.wid];
+                                var cellToRoom2: Int;
+                                if (cx4 >= 0 && cx4 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei) {
+                                    cellToRoom2 = levelMap2.cellToRoom[cx4 + cy3 * levelMap2.wid];
                                 } else {
-                                    var201 = -1;
+                                    cellToRoom2 = -1;
                                 }
-                                var187 = var201;
+                                n2 = cellToRoom2;
                             }
-                            var31 = var173 == var187;
+                            flag = n == n2;
                         } else {
-                            var31 = false;
+                            flag = false;
                         }
-                        if (var31) {
-                            var10.push(var18);
+                        if (flag) {
+                            interactives.push(item2);
                         }
                     }
-                    var dh=new tool.DecisionHelper<en.Interactive>(var10);
-                    for (var208 in 0...dh.elementsCount) {
-                        if (!dh.all[var208].out) {
-                            var var216: tool.DecisionHelper.DecisionElement<en.Interactive> = dh.all[var208];
-                            var item3: en.Interactive = var216.item;
-                            var var35: Float;
-                            if (item3 == null) {
-                                var35 = 99999.0;
+                    var dh=new tool.DecisionHelper<en.Interactive>(interactives);
+                    for (i in 0...dh.elementsCount) {
+                        if (!dh.all[i].out) {
+                            var all: tool.DecisionHelper.DecisionElement<en.Interactive> = dh.all[i];
+                            var item: en.Interactive = all.item;
+                            var value3: Float;
+                            if (item == null) {
+                                value3 = 99999.0;
                             } else {
-                                var hs=0.020833333333333332;var offX=(host.cx+host.xr)-(item3.cx+item3.xr);var offY=(host.cy+host.yr-hs*host.hei)-(item3.cy+item3.yr-hs*item3.hei);var35=offX*offX+offY*offY;
+                                var hs=0.020833333333333332;var offX=(host.cx+host.xr)-(item.cx+item.xr);var offY=(host.cy+host.yr-hs*host.hei)-(item.cy+item.yr-hs*item.hei);value3=offX*offX+offY*offY;
                             }
-                            var var239: tool.DecisionHelper.DecisionElement<en.Interactive> = dh.all[var208];
-                            var239.score += -var35;
+                            var all2: tool.DecisionHelper.DecisionElement<en.Interactive> = dh.all[i];
+                            all2.score += -value3;
                         }
                     }
                     var e3: en.Interactive = dh.getBest();
@@ -150,137 +150,137 @@ class HiddenTrigger extends en.Interactive {
                 }
             } else {
                 this.used = true;
-                var genericEventId2: String = this.genericEventId;
-                if (genericEventId2 != null) {
+                var genericEventId: String = this.genericEventId;
+                if (genericEventId != null) {
                     var t: Int;
                     var k: String;
                     var hero: en.Hero;
                     var ht: en.inter.HiddenTrigger;
-                    var var71: Room;
-                    var var72: Room;
+                    var roomAt: Room;
+                    var roomAt2: Room;
                     var e1: en.inter.Examinable;
                     var achievement: { function hasNext(): Bool; function next(): EAchievement; };
                     var survival: en.mob.AmazonSurvival;
                     var tactic: en.mob.AmazonTactic;
-                    switch (genericEventId2) {
+                    switch (genericEventId) {
                         case "DLCPUnlock":
-                            var var45: User;
+                            var user: User;
                             if (this._level == null) {
-                                var45 = null;
+                                user = null;
                             } else {
-                                var45 = this._level.game.user;
+                                user = this._level.game.user;
                             }
-                            var story2: tool.StoryManager = var45.story;
-                            var var46: Null<Int>;
+                            var story2: tool.StoryManager = user.story;
+                            var counter: Null<Int>;
                             if (story2.counters.exists("DLCPUnlockCineDone")) {
-                                var46 = story2.counters.get("DLCPUnlockCineDone");
+                                counter = story2.counters.get("DLCPUnlockCineDone");
                             } else {
-                                var46 = 0;
+                                counter = 0;
                             }
-                            var var545: Bool;
-                            if (var46 != 1) {
-                                var545 = tool.DLC.installMaskCacheDirty;
-                                if (var545) {
-                                    var var546: Int = 0;
-                                    var var547: Int = 1;
-                                    var var548: Int = 0;
+                            var installMaskCacheDirty: Bool;
+                            if (counter != 1) {
+                                installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+                                if (installMaskCacheDirty) {
+                                    var installMask: Int = 0;
+                                    var n3: Int = 1;
+                                    var n4: Int = 0;
                                     var allEnums2: Array<tool.DLCId> = Type.allEnums(tool.DLCId);
-                                    while (var548 < allEnums2.length) {
-                                        var var52: tool.DLCId = allEnums2[var548];
-                                        var548++;
-                                        var steamId: Int = tool.DLC.getSteamId(var52);
+                                    while (n4 < allEnums2.length) {
+                                        var allEnum: tool.DLCId = allEnums2[n4];
+                                        n4++;
+                                        var steamId: Int = tool.DLC.getSteamId(allEnum);
                                         var isDlcInstalled2: Bool = Api.isDlcInstalled(steamId);
                                         if (isDlcInstalled2) {
-                                            var546 = var546 | var547;
+                                            installMask = installMask | n3;
                                         }
-                                        var547 = var547 << 1;
+                                        n3 = n3 << 1;
                                     }
-                                    tool.DLC.installMask = var546;
-                                    var545 = false;
+                                    tool.DLC.installMask = installMask;
+                                    installMaskCacheDirty = false;
                                     tool.DLC.installMaskCacheDirty = false;
                                 }
                                 var dlcId=tool.DLCId.Purple;switch(dlcId){
                                     case RiseOfTheGiant:
-                                        var545 = tool.DLC.installMask & 1 != 0;
+                                        installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                                     case BadSeed:
-                                        var545 = tool.DLC.installMask & 2 != 0;
+                                        installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                                     case FatalFalls:
-                                        var545 = tool.DLC.installMask & 4 != 0;
+                                        installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                                     case TheQueenAndTheSea:
-                                        var545 = tool.DLC.installMask & 8 != 0;
+                                        installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                                     case Purple:
-                                        var545 = tool.DLC.installMask & 16 != 0;
+                                        installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
                                 }
                             } else {
-                                var545 = false;
+                                installMaskCacheDirty = false;
                             }
-                            if (var545) {
+                            if (installMaskCacheDirty) {
                                 new cine.dlcp.DLCPUnlock(this._level.game.hero);
                             }
                         case "autoValidBP":
                             if (this._level.game.hero.blueprints.length > 0) {
                                 t = 0;
-                                var var603: Int = 0;
+                                var n5: Int = 0;
                                 var heroBlueprints: Array<String> = cast this._level.game.hero.blueprints;
-                                while (var603 < heroBlueprints.length) {
-                                    var k = heroBlueprints[var603];
-                                    var603++;
+                                while (n5 < heroBlueprints.length) {
+                                    var k = heroBlueprints[n5];
+                                    n5++;
                                     if (this._level.game.user.itemMeta.revealItem(k, true)) {
                                         this.delayer.addS(null,()->{
                                             var fx2: Fx = this._level.fx;
                                             var gameHero: en.Hero = this._level.game.hero;
-                                            var hei3: Float = (gameHero.cx+gameHero.xr)*24.0;
+                                            var hei: Float = (gameHero.cx+gameHero.xr)*24.0;
                                             var gameHero2: en.Hero = this._level.game.hero;
-                                            var var54: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
-                                            var random2: Float = Math.random();
-                                            var var15: Null<Float> = 0.4 + Math.random() * 0.19999999999999996;
-                                            var var16: Null<Float> = 1.0;
-                                            if (var16 == null) {
-                                                var16 = 1.0;
+                                            var value4: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+                                            var random: Float = Math.random();
+                                            var value5: Null<Float> = 0.4 + Math.random() * 0.19999999999999996;
+                                            var value6: Null<Float> = 1.0;
+                                            if (value6 == null) {
+                                                value6 = 1.0;
                                             }
-                                            if (var15 == null) {
-                                                var15 = 1.0;
+                                            if (value5 == null) {
+                                                value5 = 1.0;
                                             }
-                                            var triggerability2: { var h: Float; var l: Float; var s: Float; } = cast { h: random2, s: var15, l: var16 };
-                                            var var72=0;var var71=0;var var70=0;var var95=0.;var var96=0.;var var97=0.;
-                                            if (triggerability2.s == 0.0) {
-                                                var var24: Int = Math.round(triggerability2.l * 255.0);
-                                                var70 = var24;
-                                                var71 = var24;
-                                                var72 = var24;
+                                            var triggerability: { var h: Float; var l: Float; var s: Float; } = cast { h: random, s: value5, l: value6 };
+                                            var roomAt2=0;var roomAt=0;var value7=0;var l2=0.;var l3=0.;var l4=0.;
+                                            if (triggerability.s == 0.0) {
+                                                var n6: Int = Math.round(triggerability.l * 255.0);
+                                                value7 = n6;
+                                                roomAt = n6;
+                                                roomAt2 = n6;
                                             } else {
-                                                var var75: Float = triggerability2.h * 6.0;
-                                                var var76: Int = Math.floor(var75);
-                                                var var79: Float = triggerability2.l * (1.0 - triggerability2.s);
-                                                var var84: Float = triggerability2.l * (1.0 - triggerability2.s * (var75 - var76));
-                                                var var92: Float = triggerability2.l * (1.0 - triggerability2.s * (1.0 - (var75 - var76)));
-                                                if(var76==0||var76==6){var95=triggerability2.l;var96=var92;var97=var79; }
-                                                else if(var76==1){
-                                                    var95 = var84;
-                                                    var96 = triggerability2.l;
-                                                    var97 = var79;
-                                                }else if(var76==2){
-                                                    var95 = var79;
-                                                    var96 = triggerability2.l;
-                                                    var97 = var92;
-                                                }else if(var76==3){
-                                                    var95 = var79;
-                                                    var96 = var84;
-                                                    var97 = triggerability2.l;
-                                                }else if(var76==4){
-                                                    var95 = var92;
-                                                    var96 = var79;
-                                                    var97 = triggerability2.l;
+                                                var value8: Float = triggerability.h * 6.0;
+                                                var value9: Int = Math.floor(value8);
+                                                var value10: Float = triggerability.l * (1.0 - triggerability.s);
+                                                var value11: Float = triggerability.l * (1.0 - triggerability.s * (value8 - value9));
+                                                var value12: Float = triggerability.l * (1.0 - triggerability.s * (1.0 - (value8 - value9)));
+                                                if(value9==0||value9==6){l2=triggerability.l;l3=value12;l4=value10; }
+                                                else if(value9==1){
+                                                    l2 = value11;
+                                                    l3 = triggerability.l;
+                                                    l4 = value10;
+                                                }else if(value9==2){
+                                                    l2 = value10;
+                                                    l3 = triggerability.l;
+                                                    l4 = value12;
+                                                }else if(value9==3){
+                                                    l2 = value10;
+                                                    l3 = value11;
+                                                    l4 = triggerability.l;
+                                                }else if(value9==4){
+                                                    l2 = value12;
+                                                    l3 = value10;
+                                                    l4 = triggerability.l;
                                                 }else{
-                                                    var95 = triggerability2.l;
-                                                    var96 = var79;
-                                                    var97 = var84;
+                                                    l2 = triggerability.l;
+                                                    l3 = value10;
+                                                    l4 = value11;
                                                 }
-                                                var72 = Math.round(var95 * 255.0);
-                                                var71 = Math.round(var96 * 255.0);
-                                                var70 = Math.round(var97 * 255.0);
+                                                roomAt2 = Math.round(l2 * 255.0);
+                                                roomAt = Math.round(l3 * 255.0);
+                                                value7 = Math.round(l4 * 255.0);
                                             }
-                                            fx2.firework(hei3, var54, var72 << 16 | var71 << 8 | var70, 5 + Std.random(6));
+                                            fx2.firework(hei, value4, roomAt2 << 16 | roomAt << 8 | value7, 5 + Std.random(6));
                                             var r: String = Cdb.getBlueprintRarity(k);
                                             this._level.game.log.blueprint(k, r, true, false);
                                             return;
@@ -298,15 +298,15 @@ class HiddenTrigger extends en.Interactive {
                             if (Std.is(by, en.Hero)) {
                                 hero = (cast by : en.Hero);
                                 var hasBanker: Bool = (pr.Level.inlineL41(this._level.entitiesByClass, 37380) : Array<en.inter.npc.Banker>)[0] != null;
-                                var var659: Bool;
+                                var flag2: Bool;
                                 if (hero.hasSkin(null, "PrisonerGold")) {
                                     var userStory: tool.StoryManager = this._level.game.user.story;
-                                    var var655: Null<Int> = (userStory.counters.exists("BankFirstTimeGoldenSkin") ? userStory.counters.get("BankFirstTimeGoldenSkin") : 0);
-                                    var659 = var655 != 1;
+                                    var counter2: Null<Int> = (userStory.counters.exists("BankFirstTimeGoldenSkin") ? userStory.counters.get("BankFirstTimeGoldenSkin") : 0);
+                                    flag2 = counter2 != 1;
                                 } else {
-                                    var659 = false;
+                                    flag2 = false;
                                 }
-                                if (var659 && hasBanker) {
+                                if (flag2 && hasBanker) {
                                     new Pkg_cine_BankEntrance(hero, hasBanker, true);
                                     this._level.game.user.story.counters.set("BankFirstTimeGoldenSkin", 1);
                                     this.used = true;
@@ -322,16 +322,16 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "bank_entranceMIChallenge":
                             if (Std.is(by, en.Hero)) {
-                                var var681: Int = 0;
-                                var var686: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var681 < var686.length) {
-                                    ht = var686[var681];
-                                    var681++;
+                                var n7: Int = 0;
+                                var inlineL41: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n7 < inlineL41.length) {
+                                    ht = inlineL41[n7];
+                                    n7++;
                                     hero = (cast by : en.Hero);
                                     if (ht.genericEventId == this.genericEventId) {
-                                        var entitiesByClass2: haxe.ds.IntMap<Dynamic> = this._level.entitiesByClass;
-                                        var var696: Dynamic = pr.Level.inlineL41(entitiesByClass2, 37352);
-                                        var challengeRoom: en.MIChallengeRoom = (var696 : Array<en.MIChallengeRoom>)[0];
+                                        var entitiesByClass: haxe.ds.IntMap<Dynamic> = this._level.entitiesByClass;
+                                        var inlineL41_2: Dynamic = pr.Level.inlineL41(entitiesByClass, 37352);
+                                        var challengeRoom: en.MIChallengeRoom = (inlineL41_2 : Array<en.MIChallengeRoom>)[0];
                                         ht.used = false;
                                         if (challengeRoom == null) {
                                             var mIChallengeRoom=new en.MIChallengeRoom(this._level,0,0,this._level.game.hero);
@@ -350,56 +350,56 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "castleEliteRoom":
                             if (Std.is(by, en.Hero)) {
-                                var var712: Int = 0;
-                                var var717: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var712 < var717.length) {
-                                    ht = var717[var712];
-                                    var712++;
+                                var n8: Int = 0;
+                                var inlineL41_3: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n8 < inlineL41_3.length) {
+                                    ht = inlineL41_3[n8];
+                                    n8++;
                                     if (ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
                                 }
-                                var var725: Int = 0;
-                                var var730: Array<en.inter.ForceField> = pr.Level.inlineL41(this._level.entitiesByClass, 47407);
-                                while (var725 < var730.length) {
-                                    var ff: en.inter.ForceField = var730[var725];
-                                    var725++;
+                                var n9: Int = 0;
+                                var inlineL41_4: Array<en.inter.ForceField> = pr.Level.inlineL41(this._level.entitiesByClass, 47407);
+                                while (n9 < inlineL41_4.length) {
+                                    var ff: en.inter.ForceField = inlineL41_4[n9];
+                                    n9++;
                                     if (ff._level == null) {
-                                        var71 = null;
+                                        roomAt = null;
                                     } else {
-                                        var var737: LevelMap = (ff._level == null ? null : ff._level.map);
-                                        var71 = var737.getRoomAt(ff.cx, ff.cy);
+                                        var levelMap3: LevelMap = (ff._level == null ? null : ff._level.map);
+                                        roomAt = levelMap3.getRoomAt(ff.cx, ff.cy);
                                     }
                                     if (this._level == null) {
-                                        var72 = null;
+                                        roomAt2 = null;
                                     } else {
-                                        var var743: LevelMap = (this._level == null ? null : this._level.map);
-                                        var72 = var743.getRoomAt(this.cx, this.cy);
+                                        var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt2 = levelMap4.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var71 == var72) {
+                                    if (roomAt == roomAt2) {
                                         ff.close(null);
                                     }
                                 }
-                                var var747: Int = 0;
-                                var var752: Array<en.inter.MobStatue> = pr.Level.inlineL41(this._level.entitiesByClass, 52764);
-                                while (var747 < var752.length) {
-                                    var ms: en.inter.MobStatue = var752[var747];
-                                    var747++;
-                                    var var758: Room;
+                                var n10: Int = 0;
+                                var inlineL41_5: Array<en.inter.MobStatue> = pr.Level.inlineL41(this._level.entitiesByClass, 52764);
+                                while (n10 < inlineL41_5.length) {
+                                    var ms: en.inter.MobStatue = inlineL41_5[n10];
+                                    n10++;
+                                    var roomAt3: Room;
                                     if (ms._level == null) {
-                                        var758 = null;
+                                        roomAt3 = null;
                                     } else {
-                                        var var760: LevelMap = (ms._level == null ? null : ms._level.map);
-                                        var758 = var760.getRoomAt(ms.cx, ms.cy);
+                                        var levelMap5: LevelMap = (ms._level == null ? null : ms._level.map);
+                                        roomAt3 = levelMap5.getRoomAt(ms.cx, ms.cy);
                                     }
-                                    var var765: Room;
+                                    var roomAt4: Room;
                                     if (this._level == null) {
-                                        var765 = null;
+                                        roomAt4 = null;
                                     } else {
-                                        var var767: LevelMap = (this._level == null ? null : this._level.map);
-                                        var765 = var767.getRoomAt(this.cx, this.cy);
+                                        var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt4 = levelMap6.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var758 == var765) {
+                                    if (roomAt3 == roomAt4) {
                                         ms.release(function(m: en.Mob) {
                                             m.eliteWakeUp(by);
                                             m.eliteAnger(false);
@@ -407,75 +407,75 @@ class HiddenTrigger extends en.Interactive {
                                         });
                                     }
                                 }
-                                var var772: Room;
+                                var roomAt5: Room;
                                 if (this._level == null) {
-                                    var772 = null;
+                                    roomAt5 = null;
                                 } else {
-                                    var var774: LevelMap = (this._level == null ? null : this._level.map);
-                                    var772 = var774.getRoomAt(this.cx, this.cy);
+                                    var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                                    roomAt5 = levelMap7.getRoomAt(this.cx, this.cy);
                                 }
-                                this.spotCastleEliteRoom = var772.getMarker("CustomSpot", "castleEliteRoom");
+                                this.spotCastleEliteRoom = roomAt5.getMarker("CustomSpot", "castleEliteRoom");
                             } else {
                                 this.used = false;
                             }
                         case "checkGlitchNeeded":
-                            var var783: User;
+                            var user3: User;
                             if (this._level == null) {
-                                var783 = null;
+                                user3 = null;
                             } else {
-                                var783 = this._level.game.user;
+                                user3 = this._level.game.user;
                             }
-                            var hasUnlockedItem2: Bool = var783.itemMeta.hasUnlockedItem("KingDefault");
-                            var var804: Bool;
-                            if (!hasUnlockedItem2) {
-                                var var790: User = (this._level == null ? null : this._level.game.user);
-                                var story3: tool.StoryManager = var790.story;
-                                var var800: Null<Int> = (story3.counters.exists("kickedBackByBerserk") ? story3.counters.get("kickedBackByBerserk") : 0);
-                                var804 = var800 != 1;
+                            var hasUnlockedItem: Bool = user3.itemMeta.hasUnlockedItem("KingDefault");
+                            var flag3: Bool;
+                            if (!hasUnlockedItem) {
+                                var user4: User = (this._level == null ? null : this._level.game.user);
+                                var story3: tool.StoryManager = user4.story;
+                                var counter3: Null<Int> = (story3.counters.exists("kickedBackByBerserk") ? story3.counters.get("kickedBackByBerserk") : 0);
+                                flag3 = counter3 != 1;
                             } else {
-                                var804 = false;
+                                flag3 = false;
                             }
-                            var var820: Bool;
-                            if (var804) {
-                                var var806: User = (this._level == null ? null : this._level.game.user);
-                                var story4: tool.StoryManager = var806.story;
-                                var var816: Null<Int> = (story4.counters.exists("collectorKilled") ? story4.counters.get("collectorKilled") : 0);
-                                var820 = var816 == 1;
+                            var flag4: Bool;
+                            if (flag3) {
+                                var user5: User = (this._level == null ? null : this._level.game.user);
+                                var story4: tool.StoryManager = user5.story;
+                                var counter4: Null<Int> = (story4.counters.exists("collectorKilled") ? story4.counters.get("collectorKilled") : 0);
+                                flag4 = counter4 == 1;
                             } else {
-                                var820 = false;
+                                flag4 = false;
                             }
-                            if (var820) {
+                            if (flag4) {
                                 new GotoClockTower((cast by : en.Hero));
                             }
                         case "cliffEntranceEnigma":
-                            var var842: Bool;
+                            var flag5: Bool;
                             if (this._level.game.hero.hasSkin(null, "Cultist")) {
                                 var userStory2: tool.StoryManager = this._level.game.user.story;
-                                var var838: Null<Int> = (userStory2.counters.exists("cliffUnlocked") ? userStory2.counters.get("cliffUnlocked") : 0);
-                                var842 = var838 != 1;
+                                var counter5: Null<Int> = (userStory2.counters.exists("cliffUnlocked") ? userStory2.counters.get("cliffUnlocked") : 0);
+                                flag5 = counter5 != 1;
                             } else {
-                                var842 = false;
+                                flag5 = false;
                             }
-                            if (var842) {
+                            if (flag5) {
                                 this._level.game.user.story.counters.set("cliffUnlocked", 1);
                                 Achievements.setAchievement(EAchievement.FEAT_COSTUME_REQUIRED);
-                                var var852: Int = 0;
-                                var var857: Array<en.inter.exit.RockDoorWithCultistStatues> = pr.Level.inlineL41(this._level.entitiesByClass, 29730);
-                                while (var852 < var857.length) {
-                                    var e: en.inter.exit.RockDoorWithCultistStatues = var857[var852];
-                                    var852++;
+                                var n11: Int = 0;
+                                var inlineL41_6: Array<en.inter.exit.RockDoorWithCultistStatues> = pr.Level.inlineL41(this._level.entitiesByClass, 29730);
+                                while (n11 < inlineL41_6.length) {
+                                    var e: en.inter.exit.RockDoorWithCultistStatues = inlineL41_6[n11];
+                                    n11++;
                                     e.open();
                                 }
                             } else {
-                                var var882: Bool;
+                                var flag6: Bool;
                                 if (this._level.game.hero.hasSkin(null, "Cultist")) {
                                     var userStory3: tool.StoryManager = this._level.game.user.story;
-                                    var var878: Null<Int> = (userStory3.counters.exists("cliffUnlocked") ? userStory3.counters.get("cliffUnlocked") : 0);
-                                    var882 = var878 == 1;
+                                    var counter6: Null<Int> = (userStory3.counters.exists("cliffUnlocked") ? userStory3.counters.get("cliffUnlocked") : 0);
+                                    flag6 = counter6 == 1;
                                 } else {
-                                    var882 = false;
+                                    flag6 = false;
                                 }
-                                if (var882) {
+                                if (flag6) {
                                     Achievements.setAchievement(EAchievement.FEAT_COSTUME_REQUIRED);
                                 } else {
                                     this.used = false;
@@ -486,46 +486,46 @@ class HiddenTrigger extends en.Interactive {
                                 return;
                             }
                             var hero = (cast by : en.Hero);
-                            var var888: Int = 0;
-                            var var893: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(this._level.entitiesByClass, 30847);
-                            while (var888 < var893.length) {
-                                var door: en.inter.door.BossDoor = var893[var888];
-                                var888++;
-                                var var899: Room;
+                            var n12: Int = 0;
+                            var inlineL41_7: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(this._level.entitiesByClass, 30847);
+                            while (n12 < inlineL41_7.length) {
+                                var door: en.inter.door.BossDoor = inlineL41_7[n12];
+                                n12++;
+                                var roomAt6: Room;
                                 if (door._level == null) {
-                                    var899 = null;
+                                    roomAt6 = null;
                                 } else {
-                                    var var901: LevelMap = (door._level == null ? null : door._level.map);
-                                    var899 = var901.getRoomAt(door.cx, door.cy);
+                                    var levelMap8: LevelMap = (door._level == null ? null : door._level.map);
+                                    roomAt6 = levelMap8.getRoomAt(door.cx, door.cy);
                                 }
-                                var var906: Room;
+                                var roomAt7: Room;
                                 if (this._level == null) {
-                                    var906 = null;
+                                    roomAt7 = null;
                                 } else {
-                                    var var908: LevelMap = (this._level == null ? null : this._level.map);
-                                    var906 = var908.getRoomAt(this.cx, this.cy);
+                                    var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+                                    roomAt7 = levelMap9.getRoomAt(this.cx, this.cy);
                                 }
-                                if (var899 == var906) {
+                                if (roomAt6 == roomAt7) {
                                     door.closeAndLock(null);
-                                    var var914: User;
+                                    var user6: User;
                                     if (hero._level == null) {
-                                        var914 = null;
+                                        user6 = null;
                                     } else {
-                                        var var915: pr.Level = hero._level;
-                                        var914 = hero._level.game.user;
+                                        var level2: pr.Level = hero._level;
+                                        user6 = hero._level.game.user;
                                     }
-                                    var story5: tool.StoryManager = var914.story;
+                                    var story5: tool.StoryManager = user6.story;
                                     var counters2: haxe.ds.StringMap<Int> = story5.counters;
-                                    var exists2: Bool = story5.counters.exists("cursedLevelDoorSurprise");
-                                    var var924: Null<Int>;
-                                    if (exists2) {
+                                    var exists: Bool = story5.counters.exists("cursedLevelDoorSurprise");
+                                    var counter7: Null<Int>;
+                                    if (exists) {
                                         var counters3: haxe.ds.StringMap<Int> = story5.counters;
-                                        var924 = story5.counters.get("cursedLevelDoorSurprise");
+                                        counter7 = story5.counters.get("cursedLevelDoorSurprise");
                                     } else {
-                                        var924 = 0;
+                                        counter7 = 0;
                                     }
-                                    if (var924 != 1) {
-                                        var var928: pr.Level = this._level;
+                                    if (counter7 != 1) {
+                                        var level3: pr.Level = this._level;
                                         this._level.delayer.addMs(null, () -> {        var gc: GameCinematic = new GameCinematic();
                                             gc.cm.__beginNewQueue();
                                             gc.cm.__add(() -> hero._level.fx.attackAnnounce(hero), 0, null);
@@ -537,8 +537,8 @@ class HiddenTrigger extends en.Interactive {
                                             gc.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
                                             gc.cm.__add(function() {}, 300, null);
                                             gc.cm.__add(function() {
-                                                var var4: User = (hero._level == null ? null : hero._level.game.user);
-                                                var4.story.counters.set("cursedLevelDoorSurprise", 1);
+                                                var user2: User = (hero._level == null ? null : hero._level.game.user);
+                                                user2.story.counters.set("cursedLevelDoorSurprise", 1);
                                             }, 0, null);
                                             gc.cm.__add(function() { gc.destroyed = true; }, 0, null);}, 250.0);
                                     }
@@ -551,11 +551,11 @@ class HiddenTrigger extends en.Interactive {
                         case "entranceLighthouse":
                             if (Std.is(by, en.Hero)) {
                                 new EnterLighthouse((cast by : en.Hero));
-                                var var941: Int = 0;
-                                var var946: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var941 < var946.length) {
-                                    ht = var946[var941];
-                                    var941++;
+                                var n13: Int = 0;
+                                var inlineL41_8: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n13 < inlineL41_8.length) {
+                                    ht = inlineL41_8[n13];
+                                    n13++;
                                     if (ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
@@ -575,36 +575,36 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "giantEscape":
                             var userStory4: tool.StoryManager = this._level.game.user.story;
-                            var var1003: Null<Int>;
+                            var counter8: Null<Int>;
                             if (userStory4.counters.exists("sawGiantEscaped")) {
-                                var1003 = userStory4.counters.get("sawGiantEscaped");
+                                counter8 = userStory4.counters.get("sawGiantEscaped");
                             } else {
-                                var1003 = 0;
+                                counter8 = 0;
                             }
-                            if (var1003 != 1) {
+                            if (counter8 != 1) {
                                 this._level.game.user.story.counters.set("sawGiantEscaped", 1);
                                 new GiantEscape(this._level.game.hero);
                             } else {
-                                var var1017: Int = 0;
-                                var var1022: Array<en.inter.Examinable> = pr.Level.inlineL41(this._level.entitiesByClass, 6498);
-                                while (var1017 < var1022.length) {
-                                    e1 = var1022[var1017];
-                                    var1017++;
-                                    var var1028: Room;
+                                var n14: Int = 0;
+                                var inlineL41_9: Array<en.inter.Examinable> = pr.Level.inlineL41(this._level.entitiesByClass, 6498);
+                                while (n14 < inlineL41_9.length) {
+                                    e1 = inlineL41_9[n14];
+                                    n14++;
+                                    var roomAt8: Room;
                                     if (e1._level == null) {
-                                        var1028 = null;
+                                        roomAt8 = null;
                                     } else {
-                                        var var1030: LevelMap = (e1._level == null ? null : e1._level.map);
-                                        var1028 = var1030.getRoomAt(e1.cx, e1.cy);
+                                        var levelMap10: LevelMap = (e1._level == null ? null : e1._level.map);
+                                        roomAt8 = levelMap10.getRoomAt(e1.cx, e1.cy);
                                     }
-                                    var var1035: Room;
+                                    var roomAt9: Room;
                                     if (this._level == null) {
-                                        var1035 = null;
+                                        roomAt9 = null;
                                     } else {
-                                        var var1037: LevelMap = (this._level == null ? null : this._level.map);
-                                        var1035 = var1037.getRoomAt(this.cx, this.cy);
+                                        var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt9 = levelMap11.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var1028 != var1035) {
+                                    if (roomAt8 != roomAt9) {
                                         continue;
                                     }
                                     if (e1.customId == "key") {
@@ -613,68 +613,68 @@ class HiddenTrigger extends en.Interactive {
                                         if (e1.customId == "hole") {
                                             var e1Cd: tool.Cooldown = e1.cd;
                                             var get2: Dynamic = e1Cd.fastCheck.get(811597824);
-                                            var var94: tool.Cooldown.ToolCdInst = get2;
-                                            if (var94 != null) {
-                                                e1Cd.cdList.remove(var94);
-                                                var94.frames = 0.0;
-                                                e1Cd.fastCheck.remove(var94.k);
+                                            var get4: tool.Cooldown.ToolCdInst = get2;
+                                            if (get4 != null) {
+                                                e1Cd.cdList.remove(get4);
+                                                get4.frames = 0.0;
+                                                e1Cd.fastCheck.remove(get4.k);
                                             }
                                             var e1Cd2: tool.Cooldown = e1.cd;
                                             var get3: Dynamic = e1Cd2.fastCheck.get(813694976);
-                                            var var1058: tool.Cooldown.ToolCdInst = get3;
-                                            if (var1058 != null) {
-                                                e1Cd2.cdList.remove(var1058);
-                                                var1058.frames = 0.0;
-                                                e1Cd2.fastCheck.remove(var1058.k);
+                                            var get5: tool.Cooldown.ToolCdInst = get3;
+                                            if (get5 != null) {
+                                                e1Cd2.cdList.remove(get5);
+                                                get5.frames = 0.0;
+                                                e1Cd2.fastCheck.remove(get5.k);
                                             }
                                         }
                                     }
                                 }
                             }
                         case "giantNoise":
-                            var var1066: User;
+                            var user7: User;
                             if (this._level == null) {
-                                var1066 = null;
+                                user7 = null;
                             } else {
-                                var1066 = this._level.game.user;
+                                user7 = this._level.game.user;
                             }
-                            var story6: tool.StoryManager = var1066.story;
-                            var var1076: Null<Int>;
+                            var story6: tool.StoryManager = user7.story;
+                            var counter9: Null<Int>;
                             if (story6.counters.exists("kingKilled")) {
-                                var1076 = story6.counters.get("kingKilled");
+                                counter9 = story6.counters.get("kingKilled");
                             } else {
-                                var1076 = 0;
+                                counter9 = 0;
                             }
-                            var var1095: Bool;
-                            if (var1076 == 1) {
-                                var var1081: User = (this._level == null ? null : this._level.game.user);
-                                var story7: tool.StoryManager = var1081.story;
-                                var var1091: Null<Int> = (story7.counters.exists("heardGiantNoise") ? story7.counters.get("heardGiantNoise") : 0);
-                                var1095 = var1091 != 1;
+                            var flag7: Bool;
+                            if (counter9 == 1) {
+                                var user8: User = (this._level == null ? null : this._level.game.user);
+                                var story7: tool.StoryManager = user8.story;
+                                var counter10: Null<Int> = (story7.counters.exists("heardGiantNoise") ? story7.counters.get("heardGiantNoise") : 0);
+                                flag7 = counter10 != 1;
                             } else {
-                                var1095 = false;
+                                flag7 = false;
                             }
-                            var var1111: Bool;
-                            if (var1095) {
-                                var var1097: User = (this._level == null ? null : this._level.game.user);
-                                var story8: tool.StoryManager = var1097.story;
-                                var var1107: Null<Int> = (story8.counters.exists("cavernDoorOpened") ? story8.counters.get("cavernDoorOpened") : 0);
-                                var1111 = var1107 != 1;
+                            var flag8: Bool;
+                            if (flag7) {
+                                var user9: User = (this._level == null ? null : this._level.game.user);
+                                var story8: tool.StoryManager = user9.story;
+                                var counter11: Null<Int> = (story8.counters.exists("cavernDoorOpened") ? story8.counters.get("cavernDoorOpened") : 0);
+                                flag8 = counter11 != 1;
                             } else {
-                                var1111 = false;
+                                flag8 = false;
                             }
-                            if (var1111) {
+                            if (flag8) {
                                 new GiantNoise(this._level.game.hero);
                             }
                         case "greenhouseReached":
                             var userStory5: tool.StoryManager = this._level.game.user.story;
-                            var var1125: Null<Int>;
+                            var counter12: Null<Int>;
                             if (userStory5.counters.exists("greenhouseReached")) {
-                                var1125 = userStory5.counters.get("greenhouseReached");
+                                counter12 = userStory5.counters.get("greenhouseReached");
                             } else {
-                                var1125 = 0;
+                                counter12 = 0;
                             }
-                            if (var1125 != 1) {
+                            if (counter12 != 1) {
                                 this._level.game.user.story.counters.set("greenhouseReached", 1);
                             }
                         case "hideHUD":
@@ -690,36 +690,36 @@ class HiddenTrigger extends en.Interactive {
                         case "introduceAmazonBrutal":
                             if (Std.is(by, en.Hero)) {
                                 var hero1: en.Hero = (cast by : en.Hero);
-                                var var1215=hero1._level != null && (hero1._level == null ? null : hero1._level.map) != null && ((hero1._level == null ? null : hero1._level.map).hasColl(hero1.cx, hero1.cy + 1) && hero1.yr >= (hero1._level == null ? null : hero1._level.map).getGroundYr(hero1.cx, hero1.cy, hero1.xr, hero1.yr) && hero1.dy == 0.0 || !hero1.ignoreSlopes && Math.abs(hero1.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero1._level == null ? null : hero1._level.map); var slopeX: Int = hero1.cx; var slopeY: Int = hero1.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                                var var1227: Bool;
-                                if (!var1215 && hero1.collisionMode != CollisionMode.Ladder && hero1.collisionMode != CollisionMode.WallGrab) {
+                                var value13=hero1._level != null && (hero1._level == null ? null : hero1._level.map) != null && ((hero1._level == null ? null : hero1._level.map).hasColl(hero1.cx, hero1.cy + 1) && hero1.yr >= (hero1._level == null ? null : hero1._level.map).getGroundYr(hero1.cx, hero1.cy, hero1.xr, hero1.yr) && hero1.dy == 0.0 || !hero1.ignoreSlopes && Math.abs(hero1.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero1._level == null ? null : hero1._level.map); var slopeX: Int = hero1.cx; var slopeY: Int = hero1.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                                var flag9: Bool;
+                                if (!value13 && hero1.collisionMode != CollisionMode.Ladder && hero1.collisionMode != CollisionMode.WallGrab) {
                                     var hero1ActiveSkillsManager: tool.hero.HeroActiveSkillsManager = hero1.activeSkillsManager;
-                                    var1227 = hero1ActiveSkillsManager.hero._level != null && hero1ActiveSkillsManager.hero._level.getRunningPowers(pow.Wings, hero1ActiveSkillsManager.hero, null, cast hero1ActiveSkillsManager.__atkRunningPowers).length > 0;
+                                    flag9 = hero1ActiveSkillsManager.hero._level != null && hero1ActiveSkillsManager.hero._level.getRunningPowers(pow.Wings, hero1ActiveSkillsManager.hero, null, cast hero1ActiveSkillsManager.__atkRunningPowers).length > 0;
                                 } else {
-                                    var1227 = true;
+                                    flag9 = true;
                                 }
-                                if (var1227) {
+                                if (flag9) {
                                     new cine.IntroduceAmazonBrutal((cast by : en.Hero));
-                                    var var1229: Int = 0;
-                                    var var1234: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                    while (var1229 < var1234.length) {
-                                        ht = var1234[var1229];
-                                        var1229++;
-                                        var var1240: Room;
+                                    var n15: Int = 0;
+                                    var inlineL41_10: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                    while (n15 < inlineL41_10.length) {
+                                        ht = inlineL41_10[n15];
+                                        n15++;
+                                        var roomAt10: Room;
                                         if (ht._level == null) {
-                                            var1240 = null;
+                                            roomAt10 = null;
                                         } else {
-                                            var var1242: LevelMap = (ht._level == null ? null : ht._level.map);
-                                            var1240 = var1242.getRoomAt(ht.cx, ht.cy);
+                                            var levelMap12: LevelMap = (ht._level == null ? null : ht._level.map);
+                                            roomAt10 = levelMap12.getRoomAt(ht.cx, ht.cy);
                                         }
-                                        var var1247: Room;
+                                        var roomAt11: Room;
                                         if (this._level == null) {
-                                            var1247 = null;
+                                            roomAt11 = null;
                                         } else {
-                                            var var1249: LevelMap = (this._level == null ? null : this._level.map);
-                                            var1247 = var1249.getRoomAt(this.cx, this.cy);
+                                            var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+                                            roomAt11 = levelMap13.getRoomAt(this.cx, this.cy);
                                         }
-                                        if (var1240 == var1247 && ht.genericEventId == this.genericEventId) {
+                                        if (roomAt10 == roomAt11 && ht.genericEventId == this.genericEventId) {
                                             ht.used = true;
                                         }
                                     }
@@ -732,36 +732,36 @@ class HiddenTrigger extends en.Interactive {
                         case "introduceAmazonTactic":
                             if (Std.is(by, en.Hero)) {
                                 var hero2: en.Hero = (cast by : en.Hero);
-                                var var1324=hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null && ((hero2._level == null ? null : hero2._level.map).hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map); var slopeX: Int = hero2.cx; var slopeY: Int = hero2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                                var var1341: Bool;
-                                if (!var1324 && hero2.collisionMode != CollisionMode.Ladder && hero2.collisionMode != CollisionMode.WallGrab) {
+                                var value14=hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null && ((hero2._level == null ? null : hero2._level.map).hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map); var slopeX: Int = hero2.cx; var slopeY: Int = hero2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                                var flag11: Bool;
+                                if (!value14 && hero2.collisionMode != CollisionMode.Ladder && hero2.collisionMode != CollisionMode.WallGrab) {
                                     var hero2ActiveSkillsManager: tool.hero.HeroActiveSkillsManager = hero2.activeSkillsManager;
-                                    var1341 = hero2ActiveSkillsManager.hero._level != null && hero2ActiveSkillsManager.hero._level.getRunningPowers(pow.Wings, hero2ActiveSkillsManager.hero, null, cast hero2ActiveSkillsManager.__atkRunningPowers).length > 0;
+                                    flag11 = hero2ActiveSkillsManager.hero._level != null && hero2ActiveSkillsManager.hero._level.getRunningPowers(pow.Wings, hero2ActiveSkillsManager.hero, null, cast hero2ActiveSkillsManager.__atkRunningPowers).length > 0;
                                 } else {
-                                    var1341 = true;
+                                    flag11 = true;
                                 }
-                                if (var1341) {
+                                if (flag11) {
                                     new cine.IntroduceAmazonTactic((cast by : en.Hero));
-                                    var var1343: Int = 0;
-                                    var var1348: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                    while (var1343 < var1348.length) {
-                                        ht = var1348[var1343];
-                                        var1343++;
-                                        var var1354: Room;
+                                    var n16: Int = 0;
+                                    var inlineL41_11: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                    while (n16 < inlineL41_11.length) {
+                                        ht = inlineL41_11[n16];
+                                        n16++;
+                                        var roomAt12: Room;
                                         if (ht._level == null) {
-                                            var1354 = null;
+                                            roomAt12 = null;
                                         } else {
-                                            var var1356: LevelMap = (ht._level == null ? null : ht._level.map);
-                                            var1354 = var1356.getRoomAt(ht.cx, ht.cy);
+                                            var levelMap14: LevelMap = (ht._level == null ? null : ht._level.map);
+                                            roomAt12 = levelMap14.getRoomAt(ht.cx, ht.cy);
                                         }
-                                        var var1361: Room;
+                                        var roomAt13: Room;
                                         if (this._level == null) {
-                                            var1361 = null;
+                                            roomAt13 = null;
                                         } else {
-                                            var var1363: LevelMap = (this._level == null ? null : this._level.map);
-                                            var1361 = var1363.getRoomAt(this.cx, this.cy);
+                                            var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
+                                            roomAt13 = levelMap15.getRoomAt(this.cx, this.cy);
                                         }
-                                        if (var1354 == var1361 && ht.genericEventId == this.genericEventId) {
+                                        if (roomAt12 == roomAt13 && ht.genericEventId == this.genericEventId) {
                                             ht.used = true;
                                         }
                                     }
@@ -772,18 +772,18 @@ class HiddenTrigger extends en.Interactive {
                                 this.used = false;
                             }
                         case "lockBossRune":
-                            var var1372: Int = 0;
-                            var var1377: Array<en.inter.SwitchBossRune> = pr.Level.inlineL41(this._level.entitiesByClass, 11020);
-                            while (var1372 < var1377.length) {
-                                var sbr: en.inter.SwitchBossRune = var1377[var1372];
-                                var1372++;
+                            var n17: Int = 0;
+                            var inlineL41_12: Array<en.inter.SwitchBossRune> = pr.Level.inlineL41(this._level.entitiesByClass, 11020);
+                            while (n17 < inlineL41_12.length) {
+                                var sbr: en.inter.SwitchBossRune = inlineL41_12[n17];
+                                n17++;
                                 sbr.lock();
                             }
-                            var var1382: Int = 0;
-                            var var1387: Array<en.inter.npc.AspectMaster> = pr.Level.inlineL41(this._level.entitiesByClass, 51661);
-                            while (var1382 < var1387.length) {
-                                var aspectMaster: en.inter.npc.AspectMaster = var1387[var1382];
-                                var1382++;
+                            var n18: Int = 0;
+                            var inlineL41_13: Array<en.inter.npc.AspectMaster> = pr.Level.inlineL41(this._level.entitiesByClass, 51661);
+                            while (n18 < inlineL41_13.length) {
+                                var aspectMaster: en.inter.npc.AspectMaster = inlineL41_13[n18];
+                                n18++;
                                 aspectMaster.lock();
                             }
                             var enumValueMap: haxe.ds.EnumValueMap<Dynamic,String> = new haxe.ds.EnumValueMap<Dynamic,String>();
@@ -803,15 +803,15 @@ class HiddenTrigger extends en.Interactive {
                                 }
                                 var achievement1: EAchievement = achievement.next();
                                 if (Achievements.hasAchievement(achievement1)) {
-                                    var var1409: User;
+                                    var user10: User;
                                     if (this._level == null) {
-                                        var1409 = null;
+                                        user10 = null;
                                     } else {
-                                        var var1410: pr.Level = this._level;
-                                        var1409 = this._level.game.user;
+                                        var level4: pr.Level = this._level;
+                                        user10 = this._level.game.user;
                                     }
-                                    if (!var1409.itemMeta.hasRevealedItemOrInCollector(blueprintsMap.get(achievement1))) {
-                                        var var1416: pr.Level = this._level;
+                                    if (!user10.itemMeta.hasRevealedItemOrInCollector(blueprintsMap.get(achievement1))) {
+                                        var level5: pr.Level = this._level;
                                         this._level.game.hero.pickBlueprint(blueprintsMap.get(achievement1));
                                     }
                                 }
@@ -821,34 +821,34 @@ class HiddenTrigger extends en.Interactive {
                                 new NunchuckPanIntro((cast by : en.Hero));
                             }
                         case "openTriggeredDoors":
-                            var var1425: Int = 0;
-                            var var1430: Array<en.inter.door.TriggeredDoor> = pr.Level.inlineL41(this._level.entitiesByClass, 64804);
-                            while (var1425 < var1430.length) {
-                                var door1: en.inter.door.TriggeredDoor = var1430[var1425];
-                                var1425++;
-                                var var1436: Room;
+                            var n19: Int = 0;
+                            var inlineL41_14: Array<en.inter.door.TriggeredDoor> = pr.Level.inlineL41(this._level.entitiesByClass, 64804);
+                            while (n19 < inlineL41_14.length) {
+                                var door1: en.inter.door.TriggeredDoor = inlineL41_14[n19];
+                                n19++;
+                                var roomAt14: Room;
                                 if (door1._level == null) {
-                                    var1436 = null;
+                                    roomAt14 = null;
                                 } else {
-                                    var var1438: LevelMap = (door1._level == null ? null : door1._level.map);
-                                    var1436 = var1438.getRoomAt(door1.cx, door1.cy);
+                                    var levelMap16: LevelMap = (door1._level == null ? null : door1._level.map);
+                                    roomAt14 = levelMap16.getRoomAt(door1.cx, door1.cy);
                                 }
-                                var var1443: Room;
+                                var roomAt15: Room;
                                 if (this._level == null) {
-                                    var1443 = null;
+                                    roomAt15 = null;
                                 } else {
-                                    var var1445: LevelMap = (this._level == null ? null : this._level.map);
-                                    var1443 = var1445.getRoomAt(this.cx, this.cy);
+                                    var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
+                                    roomAt15 = levelMap17.getRoomAt(this.cx, this.cy);
                                 }
-                                if (var1436 != var1443) {
+                                if (roomAt14 != roomAt15) {
                                     return;
                                 }
                                 if (door1._closed) {
                                     switch(door1.triggerability){
                                         case Never:
                                         case Once:
-                                            var var1452: Triggerability = Triggerability.Never;
-                                            door1.triggerability = var1452;
+                                            var never3: Triggerability = Triggerability.Never;
+                                            door1.triggerability = never3;
                                             door1.onDistantTrigger(this, by);
                                         case Always:
                                             door1.onDistantTrigger(this, by);
@@ -860,122 +860,122 @@ class HiddenTrigger extends en.Interactive {
                             this._level.game.log.textWithTitle(GetText.inlineL113(Lang.t, "A suivre...", null), GetText.inlineL113(Lang.t, "Félicitations ! Vous avez atteint la fin de cette demo !", null), null, null);
                         case "portableDoorTrigger":
                             var worthy: Bool = true;
-                            var var1465: LevelMap;
+                            var levelMap18: LevelMap;
                             if (this._level == null) {
-                                var1465 = null;
+                                levelMap18 = null;
                             } else {
-                                var1465 = this._level.map;
+                                levelMap18 = this._level.map;
                             }
-                            var room: Room = var1465.getRoomAt(this.cx, this.cy);
-                            var var1469: Int = 0;
-                            var var1474: Array<en.inter.Door> = pr.Level.inlineL41(this._level.entitiesByClass, 30924);
-                            while (var1469 < var1474.length) {
-                                var door2: en.inter.Door = var1474[var1469];
-                                var1469++;
-                                var var1480: LevelMap = (this._level == null ? null : this._level.map);
-                                if (var1480.getRoomAt(door2.cx, door2.cy) == room && door2.broken) {
+                            var room: Room = levelMap18.getRoomAt(this.cx, this.cy);
+                            var n20: Int = 0;
+                            var inlineL41_15: Array<en.inter.Door> = pr.Level.inlineL41(this._level.entitiesByClass, 30924);
+                            while (n20 < inlineL41_15.length) {
+                                var door2: en.inter.Door = inlineL41_15[n20];
+                                n20++;
+                                var levelMap19: LevelMap = (this._level == null ? null : this._level.map);
+                                if (levelMap19.getRoomAt(door2.cx, door2.cy) == room && door2.broken) {
                                     worthy = false;
                                     break;
                                 }
                             }
                             if (worthy) {
-                                var var1487: Int = 0;
-                                var var1492: Array<en.inter.Examinable> = pr.Level.inlineL41(this._level.entitiesByClass, 6498);
-                                while (var1487 < var1492.length) {
-                                    e1 = var1492[var1487];
-                                    var1487++;
+                                var n21: Int = 0;
+                                var inlineL41_16: Array<en.inter.Examinable> = pr.Level.inlineL41(this._level.entitiesByClass, 6498);
+                                while (n21 < inlineL41_16.length) {
+                                    e1 = inlineL41_16[n21];
+                                    n21++;
                                     if (e1.customId == "unworthy") {
                                         e1.destroy();
                                     }
                                 }
                             } else {
-                                var var1499: Int = 0;
-                                var var1504: Array<en.inter.Examinable> = pr.Level.inlineL41(this._level.entitiesByClass, 6498);
-                                while (var1499 < var1504.length) {
-                                    e1 = var1504[var1499];
-                                    var1499++;
+                                var n22: Int = 0;
+                                var inlineL41_17: Array<en.inter.Examinable> = pr.Level.inlineL41(this._level.entitiesByClass, 6498);
+                                while (n22 < inlineL41_17.length) {
+                                    e1 = inlineL41_17[n22];
+                                    n22++;
                                     if (e1.customId == "worthy") {
                                         e1.destroy();
                                     }
                                 }
                             }
                         case "purpleBridge":
-                            var var1528: Bool;
+                            var flag12: Bool;
                             if (Std.is(by, en.Hero)) {
-                                var var1514: User = (this._level == null ? null : this._level.game.user);
-                                var story9: tool.StoryManager = var1514.story;
-                                var var1524: Null<Int> = (story9.counters.exists("activatedGardenBridge") ? story9.counters.get("activatedGardenBridge") : 0);
-                                var1528 = var1524 != 1;
+                                var user11: User = (this._level == null ? null : this._level.game.user);
+                                var story9: tool.StoryManager = user11.story;
+                                var counter13: Null<Int> = (story9.counters.exists("activatedGardenBridge") ? story9.counters.get("activatedGardenBridge") : 0);
+                                flag12 = counter13 != 1;
                             } else {
-                                var1528 = false;
+                                flag12 = false;
                             }
-                            if (var1528) {
+                            if (flag12) {
                                 new DiscoverPurpleBridge((cast by : en.Hero), this.r.x + this.r.w);
                             }
                         case "roomBehemoth", "roomBeholder", "roomBerserk":
-                            var var1552: Bool;
+                            var flag13: Bool;
                             if (this.genericEventId == "roomBerserk") {
-                                var var1538: User = (this._level == null ? null : this._level.game.user);
-                                var story10: tool.StoryManager = var1538.story;
-                                var var1548: Null<Int> = (story10.counters.exists("kingKilled") ? story10.counters.get("kingKilled") : 0);
-                                var1552 = var1548 == 1;
+                                var user12: User = (this._level == null ? null : this._level.game.user);
+                                var story10: tool.StoryManager = user12.story;
+                                var counter14: Null<Int> = (story10.counters.exists("kingKilled") ? story10.counters.get("kingKilled") : 0);
+                                flag13 = counter14 == 1;
                             } else {
-                                var1552 = false;
+                                flag13 = false;
                             }
-                            var var1568: Bool;
-                            if (var1552) {
-                                var var1554: User = (this._level == null ? null : this._level.game.user);
-                                var story11: tool.StoryManager = var1554.story;
-                                var var1564: Null<Int> = (story11.counters.exists("collectorKilled") ? story11.counters.get("collectorKilled") : 0);
-                                var1568 = var1564 == 1;
+                            var flag14: Bool;
+                            if (flag13) {
+                                var user13: User = (this._level == null ? null : this._level.game.user);
+                                var story11: tool.StoryManager = user13.story;
+                                var counter15: Null<Int> = (story11.counters.exists("collectorKilled") ? story11.counters.get("collectorKilled") : 0);
+                                flag14 = counter15 == 1;
                             } else {
-                                var1568 = false;
+                                flag14 = false;
                             }
-                            var var1583: Bool;
-                            if (var1568) {
-                                var var1570: User = (this._level == null ? null : this._level.game.user);
-                                var story12: tool.StoryManager = var1570.story;
-                                var var1579: Null<Int> = (story12.counters.exists("kickedBackByBerserk") ? story12.counters.get("kickedBackByBerserk") : 0);
-                                var1583 = var1579 != 1;
+                            var flag15: Bool;
+                            if (flag14) {
+                                var user14: User = (this._level == null ? null : this._level.game.user);
+                                var story12: tool.StoryManager = user14.story;
+                                var counter16: Null<Int> = (story12.counters.exists("kickedBackByBerserk") ? story12.counters.get("kickedBackByBerserk") : 0);
+                                flag15 = counter16 != 1;
                             } else {
-                                var1583 = false;
+                                flag15 = false;
                             }
-                            var var123: en.mob.Boss;
-                            var var1625: Room;
-                            var var1627: LevelMap;
-                            var var1632: Room;
-                            var var1634: LevelMap;
-                            var var124: Bool;
-                            var var1645: Int;
-                            var var1650: Array<en.inter.HiddenTrigger>;
-                            var var1656: Room;
-                            var var1658: LevelMap;
-                            var var1663: Room;
-                            var var1665: LevelMap;
-                            if(var1583 && !(this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("KingDefault")){
+                            var boss: en.mob.Boss;
+                            var roomAt16: Room;
+                            var levelMap20: LevelMap;
+                            var roomAt17: Room;
+                            var levelMap21: LevelMap;
+                            var flag10: Bool;
+                            var n23: Int;
+                            var inlineL41_18: Array<en.inter.HiddenTrigger>;
+                            var roomAt18: Room;
+                            var levelMap22: LevelMap;
+                            var roomAt19: Room;
+                            var levelMap23: LevelMap;
+                            if(flag15 && !(this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("KingDefault")){
                                 if (Std.is(by, en.Hero)) {
                                     var hero3: en.Hero = (cast by : en.Hero);
                                     new EnterTimeKeeperRoomFirst(hero3);
-                                    var var1593: Int = 0;
-                                    var var1598: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                    while (var1593 < var1598.length) {
-                                        ht = var1598[var1593];
-                                        var1593++;
-                                        var var1604: Room;
+                                    var n24: Int = 0;
+                                    var inlineL41_19: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                    while (n24 < inlineL41_19.length) {
+                                        ht = inlineL41_19[n24];
+                                        n24++;
+                                        var roomAt20: Room;
                                         if (ht._level == null) {
-                                            var1604 = null;
+                                            roomAt20 = null;
                                         } else {
-                                            var var1606: LevelMap = (ht._level == null ? null : ht._level.map);
-                                            var1604 = var1606.getRoomAt(ht.cx, ht.cy);
+                                            var levelMap24: LevelMap = (ht._level == null ? null : ht._level.map);
+                                            roomAt20 = levelMap24.getRoomAt(ht.cx, ht.cy);
                                         }
-                                        var var1611: Room;
+                                        var roomAt21: Room;
                                         if (this._level == null) {
-                                            var1611 = null;
+                                            roomAt21 = null;
                                         } else {
-                                            var var1613: LevelMap = (this._level == null ? null : this._level.map);
-                                            var1611 = var1613.getRoomAt(this.cx, this.cy);
+                                            var levelMap25: LevelMap = (this._level == null ? null : this._level.map);
+                                            roomAt21 = levelMap25.getRoomAt(this.cx, this.cy);
                                         }
-                                        if (var1604 == var1611 && ht.genericEventId == this.genericEventId) {
+                                        if (roomAt20 == roomAt21 && ht.genericEventId == this.genericEventId) {
                                             ht.used = true;
                                         }
                                     }
@@ -984,63 +984,63 @@ class HiddenTrigger extends en.Interactive {
                                 }
                             } else {
                                 if (Std.is(by, en.Hero)) {
-                                    var123 = this._level.boss;
-                                    if (var123._level == null) {
-                                        var1625 = null;
+                                    boss = this._level.boss;
+                                    if (boss._level == null) {
+                                        roomAt16 = null;
                                     } else {
-                                        if (var123._level == null) {
-                                            var1627 = null;
+                                        if (boss._level == null) {
+                                            levelMap20 = null;
                                         } else {
-                                            var1627 = var123._level.map;
+                                            levelMap20 = boss._level.map;
                                         }
-                                        var1625 = var1627.getRoomAt(var123.cx, var123.cy);
+                                        roomAt16 = levelMap20.getRoomAt(boss.cx, boss.cy);
                                     }
                                     if (this._level == null) {
-                                        var1632 = null;
+                                        roomAt17 = null;
                                     } else {
                                         if (this._level == null) {
-                                            var1634 = null;
+                                            levelMap21 = null;
                                         } else {
-                                            var1634 = this._level.map;
+                                            levelMap21 = this._level.map;
                                         }
-                                        var1632 = var1634.getRoomAt(this.cx, this.cy);
+                                        roomAt17 = levelMap21.getRoomAt(this.cx, this.cy);
                                     }
-                                    var124 = var1625 == var1632;
+                                    flag10 = roomAt16 == roomAt17;
                                 } else {
-                                    var124 = false;
+                                    flag10 = false;
                                 }
-                                if (var124) {
+                                if (flag10) {
                                     if (this.genericEventId == "roomBehemoth" && (cast this._level.boss : en.mob.boss.Behemoth).bossRushModifiers.bossRushClone != null) {
                                         new EnterDualBehemoth((cast by : en.Hero));
                                     } else {
                                         new EnterRoomBoss((cast by : en.Hero));
                                     }
-                                    var1645 = 0;
-                                    var1650 = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                    while (var1645 < var1650.length) {
-                                        ht = var1650[var1645];
-                                        var1645++;
+                                    n23 = 0;
+                                    inlineL41_18 = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                    while (n23 < inlineL41_18.length) {
+                                        ht = inlineL41_18[n23];
+                                        n23++;
                                         if (ht._level == null) {
-                                            var1656 = null;
+                                            roomAt18 = null;
                                         } else {
                                             if (ht._level == null) {
-                                                var1658 = null;
+                                                levelMap22 = null;
                                             } else {
-                                                var1658 = ht._level.map;
+                                                levelMap22 = ht._level.map;
                                             }
-                                            var1656 = var1658.getRoomAt(ht.cx, ht.cy);
+                                            roomAt18 = levelMap22.getRoomAt(ht.cx, ht.cy);
                                         }
                                         if (this._level == null) {
-                                            var1663 = null;
+                                            roomAt19 = null;
                                         } else {
                                             if (this._level == null) {
-                                                var1665 = null;
+                                                levelMap23 = null;
                                             } else {
-                                                var1665 = this._level.map;
+                                                levelMap23 = this._level.map;
                                             }
-                                            var1663 = var1665.getRoomAt(this.cx, this.cy);
+                                            roomAt19 = levelMap23.getRoomAt(this.cx, this.cy);
                                         }
-                                        if (var1656 == var1663 && ht.genericEventId == this.genericEventId) {
+                                        if (roomAt18 == roomAt19 && ht.genericEventId == this.genericEventId) {
                                             ht.used = true;
                                         }
                                     }
@@ -1050,10 +1050,10 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "roomCollectorBoss":
                             if (Std.is(by, en.Hero)) {
-                                var var1676: User = (this._level == null ? null : this._level.game.user);
-                                var story13: tool.StoryManager = var1676.story;
-                                var var1686: Null<Int> = (story13.counters.exists("collectorMet") ? story13.counters.get("collectorMet") : 0);
-                                if (var1686 == 1) {
+                                var user15: User = (this._level == null ? null : this._level.game.user);
+                                var story13: tool.StoryManager = user15.story;
+                                var counter17: Null<Int> = (story13.counters.exists("collectorMet") ? story13.counters.get("collectorMet") : 0);
+                                if (counter17 == 1) {
                                     new StartCollectorFightAlt((cast by : en.Hero));
                                 } else {
                                     new MeetCollectorEnd(null);
@@ -1068,49 +1068,49 @@ class HiddenTrigger extends en.Interactive {
                                 this.used = false;
                             }
                         case "roomDooku":
-                            var var1715: Bool;
+                            var flag16: Bool;
                             if (Std.is(by, en.Hero)) {
                                 var boss2: en.mob.Boss = this._level.boss;
-                                var var1702: Room;
+                                var roomAt22: Room;
                                 if (boss2._level == null) {
-                                    var1702 = null;
+                                    roomAt22 = null;
                                 } else {
-                                    var var1704: LevelMap = (boss2._level == null ? null : boss2._level.map);
-                                    var1702 = var1704.getRoomAt(boss2.cx, boss2.cy);
+                                    var levelMap26: LevelMap = (boss2._level == null ? null : boss2._level.map);
+                                    roomAt22 = levelMap26.getRoomAt(boss2.cx, boss2.cy);
                                 }
-                                var var1709: Room;
+                                var roomAt23: Room;
                                 if (this._level == null) {
-                                    var1709 = null;
+                                    roomAt23 = null;
                                 } else {
-                                    var var1711: LevelMap = (this._level == null ? null : this._level.map);
-                                    var1709 = var1711.getRoomAt(this.cx, this.cy);
+                                    var levelMap27: LevelMap = (this._level == null ? null : this._level.map);
+                                    roomAt23 = levelMap27.getRoomAt(this.cx, this.cy);
                                 }
-                                var1715 = var1702 == var1709;
+                                flag16 = roomAt22 == roomAt23;
                             } else {
-                                var1715 = false;
+                                flag16 = false;
                             }
-                            if (var1715) {
+                            if (flag16) {
                                 new cine.EnterDookuBossRoom((cast by : en.Hero));
-                                var var1717: Int = 0;
-                                var var1722: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var1717 < var1722.length) {
-                                    ht = var1722[var1717];
-                                    var1717++;
-                                    var var1728: Room;
+                                var n25: Int = 0;
+                                var inlineL41_20: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n25 < inlineL41_20.length) {
+                                    ht = inlineL41_20[n25];
+                                    n25++;
+                                    var roomAt24: Room;
                                     if (ht._level == null) {
-                                        var1728 = null;
+                                        roomAt24 = null;
                                     } else {
-                                        var var1730: LevelMap = (ht._level == null ? null : ht._level.map);
-                                        var1728 = var1730.getRoomAt(ht.cx, ht.cy);
+                                        var levelMap28: LevelMap = (ht._level == null ? null : ht._level.map);
+                                        roomAt24 = levelMap28.getRoomAt(ht.cx, ht.cy);
                                     }
-                                    var var1735: Room;
+                                    var roomAt25: Room;
                                     if (this._level == null) {
-                                        var1735 = null;
+                                        roomAt25 = null;
                                     } else {
-                                        var var1737: LevelMap = (this._level == null ? null : this._level.map);
-                                        var1735 = var1737.getRoomAt(this.cx, this.cy);
+                                        var levelMap29: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt25 = levelMap29.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var1728 == var1735 && ht.genericEventId == this.genericEventId) {
+                                    if (roomAt24 == roomAt25 && ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
                                 }
@@ -1118,49 +1118,49 @@ class HiddenTrigger extends en.Interactive {
                                 this.used = false;
                             }
                         case "roomGardenerBoss":
-                            var var1763: Bool;
+                            var flag17: Bool;
                             if (Std.is(by, en.Hero)) {
                                 var boss3: en.mob.Boss = this._level.boss;
-                                var var1750: Room;
+                                var roomAt26: Room;
                                 if (boss3._level == null) {
-                                    var1750 = null;
+                                    roomAt26 = null;
                                 } else {
-                                    var var1752: LevelMap = (boss3._level == null ? null : boss3._level.map);
-                                    var1750 = var1752.getRoomAt(boss3.cx, boss3.cy);
+                                    var levelMap30: LevelMap = (boss3._level == null ? null : boss3._level.map);
+                                    roomAt26 = levelMap30.getRoomAt(boss3.cx, boss3.cy);
                                 }
-                                var var1757: Room;
+                                var roomAt27: Room;
                                 if (this._level == null) {
-                                    var1757 = null;
+                                    roomAt27 = null;
                                 } else {
-                                    var var1759: LevelMap = (this._level == null ? null : this._level.map);
-                                    var1757 = var1759.getRoomAt(this.cx, this.cy);
+                                    var levelMap31: LevelMap = (this._level == null ? null : this._level.map);
+                                    roomAt27 = levelMap31.getRoomAt(this.cx, this.cy);
                                 }
-                                var1763 = var1750 == var1757;
+                                flag17 = roomAt26 == roomAt27;
                             } else {
-                                var1763 = false;
+                                flag17 = false;
                             }
-                            if (var1763) {
+                            if (flag17) {
                                 new EnterRoomGardenerBoss((cast by : en.Hero));
-                                var var1765: Int = 0;
-                                var var1770: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var1765 < var1770.length) {
-                                    ht = var1770[var1765];
-                                    var1765++;
-                                    var var1776: Room;
+                                var n26: Int = 0;
+                                var inlineL41_21: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n26 < inlineL41_21.length) {
+                                    ht = inlineL41_21[n26];
+                                    n26++;
+                                    var roomAt28: Room;
                                     if (ht._level == null) {
-                                        var1776 = null;
+                                        roomAt28 = null;
                                     } else {
-                                        var var1778: LevelMap = (ht._level == null ? null : ht._level.map);
-                                        var1776 = var1778.getRoomAt(ht.cx, ht.cy);
+                                        var levelMap32: LevelMap = (ht._level == null ? null : ht._level.map);
+                                        roomAt28 = levelMap32.getRoomAt(ht.cx, ht.cy);
                                     }
-                                    var var1783: Room;
+                                    var roomAt29: Room;
                                     if (this._level == null) {
-                                        var1783 = null;
+                                        roomAt29 = null;
                                     } else {
-                                        var var1785: LevelMap = (this._level == null ? null : this._level.map);
-                                        var1783 = var1785.getRoomAt(this.cx, this.cy);
+                                        var levelMap33: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt29 = levelMap33.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var1776 == var1783 && ht.genericEventId == this.genericEventId) {
+                                    if (roomAt28 == roomAt29 && ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
                                 }
@@ -1168,53 +1168,53 @@ class HiddenTrigger extends en.Interactive {
                                 this.used = false;
                             }
                         case "roomGiant":
-                            var var1811: Bool;
+                            var flag18: Bool;
                             if (Std.is(by, en.Hero)) {
                                 var boss4: en.mob.Boss = this._level.boss;
-                                var var1798: Room;
+                                var roomAt30: Room;
                                 if (boss4._level == null) {
-                                    var1798 = null;
+                                    roomAt30 = null;
                                 } else {
-                                    var var1800: LevelMap = (boss4._level == null ? null : boss4._level.map);
-                                    var1798 = var1800.getRoomAt(boss4.cx, boss4.cy);
+                                    var levelMap34: LevelMap = (boss4._level == null ? null : boss4._level.map);
+                                    roomAt30 = levelMap34.getRoomAt(boss4.cx, boss4.cy);
                                 }
-                                var var1805: Room;
+                                var roomAt31: Room;
                                 if (this._level == null) {
-                                    var1805 = null;
+                                    roomAt31 = null;
                                 } else {
-                                    var var1807: LevelMap = (this._level == null ? null : this._level.map);
-                                    var1805 = var1807.getRoomAt(this.cx, this.cy);
+                                    var levelMap35: LevelMap = (this._level == null ? null : this._level.map);
+                                    roomAt31 = levelMap35.getRoomAt(this.cx, this.cy);
                                 }
-                                var1811 = var1798 == var1805;
+                                flag18 = roomAt30 == roomAt31;
                             } else {
-                                var1811 = false;
+                                flag18 = false;
                             }
-                            if (var1811) {
+                            if (flag18) {
                                 if (Std.is(this._level.boss, en.mob.boss.Giant) && (cast this._level.boss : en.mob.boss.Giant).bossRushModifiers.enabled) {
                                     new EnterModifiedGiantRoom((cast by : en.Hero));
                                 } else {
                                     new EnterGiantRoom((cast by : en.Hero));
                                 }
-                                var var1820: Int = 0;
-                                var var1825: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var1820 < var1825.length) {
-                                    ht = var1825[var1820];
-                                    var1820++;
-                                    var var1831: Room;
+                                var n27: Int = 0;
+                                var inlineL41_22: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n27 < inlineL41_22.length) {
+                                    ht = inlineL41_22[n27];
+                                    n27++;
+                                    var roomAt32: Room;
                                     if (ht._level == null) {
-                                        var1831 = null;
+                                        roomAt32 = null;
                                     } else {
-                                        var var1833: LevelMap = (ht._level == null ? null : ht._level.map);
-                                        var1831 = var1833.getRoomAt(ht.cx, ht.cy);
+                                        var levelMap36: LevelMap = (ht._level == null ? null : ht._level.map);
+                                        roomAt32 = levelMap36.getRoomAt(ht.cx, ht.cy);
                                     }
-                                    var var1838: Room;
+                                    var roomAt33: Room;
                                     if (this._level == null) {
-                                        var1838 = null;
+                                        roomAt33 = null;
                                     } else {
-                                        var var1840: LevelMap = (this._level == null ? null : this._level.map);
-                                        var1838 = var1840.getRoomAt(this.cx, this.cy);
+                                        var levelMap37: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt33 = levelMap37.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var1831 == var1838 && ht.genericEventId == this.genericEventId) {
+                                    if (roomAt32 == roomAt33 && ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
                                 }
@@ -1229,11 +1229,11 @@ class HiddenTrigger extends en.Interactive {
                                 } else {
                                     if (!hero4.hasSkin("king", null)) {
                                         new EnterThroneRoom(hero4);
-                                        var var1856: Int = 0;
-                                        var var1861: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                        while (var1856 < var1861.length) {
-                                            ht = var1861[var1856];
-                                            var1856++;
+                                        var n28: Int = 0;
+                                        var inlineL41_23: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                        while (n28 < inlineL41_23.length) {
+                                            ht = inlineL41_23[n28];
+                                            n28++;
                                             if (ht.genericEventId == this.genericEventId) {
                                                 ht.used = true;
                                             }
@@ -1248,11 +1248,11 @@ class HiddenTrigger extends en.Interactive {
                                 var hero5: en.Hero = (cast by : en.Hero);
                                 if (hero5.hasSkin("king", null)) {
                                     new EnterThroneRoomAsKing(hero5);
-                                    var var1875: Int = 0;
-                                    var var1880: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                    while (var1875 < var1880.length) {
-                                        ht = var1880[var1875];
-                                        var1875++;
+                                    var n29: Int = 0;
+                                    var inlineL41_24: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                    while (n29 < inlineL41_24.length) {
+                                        ht = inlineL41_24[n29];
+                                        n29++;
                                         if (ht.genericEventId == this.genericEventId) {
                                             ht.used = true;
                                         }
@@ -1262,28 +1262,28 @@ class HiddenTrigger extends en.Interactive {
                                 this.used = false;
                             }
                         case "roomMamaTick":
-                            var var1907: Bool;
+                            var flag19: Bool;
                             if (Std.is(by, en.Hero)) {
                                 var boss5: en.mob.Boss = this._level.boss;
-                                var var1894: Room;
+                                var roomAt34: Room;
                                 if (boss5._level == null) {
-                                    var1894 = null;
+                                    roomAt34 = null;
                                 } else {
-                                    var var1896: LevelMap = (boss5._level == null ? null : boss5._level.map);
-                                    var1894 = var1896.getRoomAt(boss5.cx, boss5.cy);
+                                    var levelMap38: LevelMap = (boss5._level == null ? null : boss5._level.map);
+                                    roomAt34 = levelMap38.getRoomAt(boss5.cx, boss5.cy);
                                 }
-                                var var1901: Room;
+                                var roomAt35: Room;
                                 if (this._level == null) {
-                                    var1901 = null;
+                                    roomAt35 = null;
                                 } else {
-                                    var var1903: LevelMap = (this._level == null ? null : this._level.map);
-                                    var1901 = var1903.getRoomAt(this.cx, this.cy);
+                                    var levelMap39: LevelMap = (this._level == null ? null : this._level.map);
+                                    roomAt35 = levelMap39.getRoomAt(this.cx, this.cy);
                                 }
-                                var1907 = var1894 == var1901;
+                                flag19 = roomAt34 == roomAt35;
                             } else {
-                                var1907 = false;
+                                flag19 = false;
                             }
-                            if (var1907) {
+                            if (flag19) {
                                 if (cast(this._level.game.user.story.getNpcProgress(NpcId.TickPriest), Int) > 0) {
                                     var mama: en.mob.boss.MamaTick = (cast this._level.boss : en.mob.boss.MamaTick);
                                     if (!mama.isEmerged) {
@@ -1292,26 +1292,26 @@ class HiddenTrigger extends en.Interactive {
                                 } else {
                                     new EnterRoomBoss((cast by : en.Hero));
                                 }
-                                var var1920: Int = 0;
-                                var var1925: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var1920 < var1925.length) {
-                                    ht = var1925[var1920];
-                                    var1920++;
-                                    var var1931: Room;
+                                var n30: Int = 0;
+                                var inlineL41_25: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n30 < inlineL41_25.length) {
+                                    ht = inlineL41_25[n30];
+                                    n30++;
+                                    var roomAt36: Room;
                                     if (ht._level == null) {
-                                        var1931 = null;
+                                        roomAt36 = null;
                                     } else {
-                                        var var1933: LevelMap = (ht._level == null ? null : ht._level.map);
-                                        var1931 = var1933.getRoomAt(ht.cx, ht.cy);
+                                        var levelMap40: LevelMap = (ht._level == null ? null : ht._level.map);
+                                        roomAt36 = levelMap40.getRoomAt(ht.cx, ht.cy);
                                     }
-                                    var var1938: Room;
+                                    var roomAt37: Room;
                                     if (this._level == null) {
-                                        var1938 = null;
+                                        roomAt37 = null;
                                     } else {
-                                        var var1940: LevelMap = (this._level == null ? null : this._level.map);
-                                        var1938 = var1940.getRoomAt(this.cx, this.cy);
+                                        var levelMap41: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt37 = levelMap41.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var1931 == var1938 && ht.genericEventId == this.genericEventId) {
+                                    if (roomAt36 == roomAt37 && ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
                                 }
@@ -1321,26 +1321,26 @@ class HiddenTrigger extends en.Interactive {
                         case "roomMedusa":
                             if (Std.is(by, en.Hero)) {
                                 var medusa: en.mob.Medusa = null;
-                                var var1950: Int = 0;
-                                var var1955: Array<en.mob.Medusa> = pr.Level.inlineL41(this._level.entitiesByClass, 13726);
-                                while (var1950 < var1955.length) {
-                                    var e2: en.mob.Medusa = var1955[var1950];
-                                    var1950++;
-                                    var var1961: Room;
+                                var n31: Int = 0;
+                                var inlineL41_26: Array<en.mob.Medusa> = pr.Level.inlineL41(this._level.entitiesByClass, 13726);
+                                while (n31 < inlineL41_26.length) {
+                                    var e2: en.mob.Medusa = inlineL41_26[n31];
+                                    n31++;
+                                    var roomAt38: Room;
                                     if (e2._level == null) {
-                                        var1961 = null;
+                                        roomAt38 = null;
                                     } else {
-                                        var var1963: LevelMap = (e2._level == null ? null : e2._level.map);
-                                        var1961 = var1963.getRoomAt(e2.cx, e2.cy);
+                                        var levelMap42: LevelMap = (e2._level == null ? null : e2._level.map);
+                                        roomAt38 = levelMap42.getRoomAt(e2.cx, e2.cy);
                                     }
-                                    var var1968: Room;
+                                    var roomAt39: Room;
                                     if (this._level == null) {
-                                        var1968 = null;
+                                        roomAt39 = null;
                                     } else {
-                                        var var1970: LevelMap = (this._level == null ? null : this._level.map);
-                                        var1968 = var1970.getRoomAt(this.cx, this.cy);
+                                        var levelMap43: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt39 = levelMap43.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var1961 == var1968) {
+                                    if (roomAt38 == roomAt39) {
                                         medusa = e2;
                                         break;
                                     }
@@ -1352,57 +1352,57 @@ class HiddenTrigger extends en.Interactive {
                                 this.used = false;
                             }
                         case "roomQueen":
-                            var var1994: Bool;
+                            var flag20: Bool;
                             if (Std.is(by, en.Hero)) {
                                 var boss6: en.mob.Boss = this._level.boss;
-                                var var1981: Room;
+                                var roomAt40: Room;
                                 if (boss6._level == null) {
-                                    var1981 = null;
+                                    roomAt40 = null;
                                 } else {
-                                    var var1983: LevelMap = (boss6._level == null ? null : boss6._level.map);
-                                    var1981 = var1983.getRoomAt(boss6.cx, boss6.cy);
+                                    var levelMap44: LevelMap = (boss6._level == null ? null : boss6._level.map);
+                                    roomAt40 = levelMap44.getRoomAt(boss6.cx, boss6.cy);
                                 }
-                                var var1988: Room;
+                                var roomAt41: Room;
                                 if (this._level == null) {
-                                    var1988 = null;
+                                    roomAt41 = null;
                                 } else {
-                                    var var1990: LevelMap = (this._level == null ? null : this._level.map);
-                                    var1988 = var1990.getRoomAt(this.cx, this.cy);
+                                    var levelMap45: LevelMap = (this._level == null ? null : this._level.map);
+                                    roomAt41 = levelMap45.getRoomAt(this.cx, this.cy);
                                 }
-                                var1994 = var1981 == var1988;
+                                flag20 = roomAt40 == roomAt41;
                             } else {
-                                var1994 = false;
+                                flag20 = false;
                             }
-                            if (var1994) {
+                            if (flag20) {
                                 new EnterRoomQueenBoss();
-                                var var1995: Int = 0;
-                                var var2000: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var1995 < var2000.length) {
-                                    ht = var2000[var1995];
-                                    var1995++;
-                                    var var2006: Room;
+                                var n32: Int = 0;
+                                var inlineL41_27: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n32 < inlineL41_27.length) {
+                                    ht = inlineL41_27[n32];
+                                    n32++;
+                                    var roomAt42: Room;
                                     if (ht._level == null) {
-                                        var2006 = null;
+                                        roomAt42 = null;
                                     } else {
-                                        var var2008: LevelMap = (ht._level == null ? null : ht._level.map);
-                                        var2006 = var2008.getRoomAt(ht.cx, ht.cy);
+                                        var levelMap46: LevelMap = (ht._level == null ? null : ht._level.map);
+                                        roomAt42 = levelMap46.getRoomAt(ht.cx, ht.cy);
                                     }
-                                    var var2013: Room;
+                                    var roomAt43: Room;
                                     if (this._level == null) {
-                                        var2013 = null;
+                                        roomAt43 = null;
                                     } else {
-                                        var var2015: LevelMap = (this._level == null ? null : this._level.map);
-                                        var2013 = var2015.getRoomAt(this.cx, this.cy);
+                                        var levelMap47: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt43 = levelMap47.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var2006 == var2013 && ht.genericEventId == this.genericEventId) {
+                                    if (roomAt42 == roomAt43 && ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
                                 }
-                                var var2022: Int = 0;
-                                var var2027: Array<en.inter.npc.TrainingKnightBoss> = pr.Level.inlineL41(this._level.entitiesByClass, 63310);
-                                while (var2022 < var2027.length) {
-                                    var trainingKnight: en.inter.npc.TrainingKnightBoss = var2027[var2022];
-                                    var2022++;
+                                var n33: Int = 0;
+                                var inlineL41_28: Array<en.inter.npc.TrainingKnightBoss> = pr.Level.inlineL41(this._level.entitiesByClass, 63310);
+                                while (n33 < inlineL41_28.length) {
+                                    var trainingKnight: en.inter.npc.TrainingKnightBoss = inlineL41_28[n33];
+                                    n33++;
                                     trainingKnight.destroy();
                                 }
                             } else {
@@ -1425,26 +1425,26 @@ class HiddenTrigger extends en.Interactive {
                             var brutal: en.mob.AmazonBrutal = (pr.Level.inlineL41(this._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
                             if (Std.is(by, en.Hero) && (survival != null && survival.life > 0 && !survival.destroyed || tactic != null && tactic.life > 0 && !tactic.destroyed || brutal != null && brutal.life > 0 && !brutal.destroyed)) {
                                 new cine.StartAmazonBrutalBossFight((cast by : en.Hero));
-                                var var2097: Int = 0;
-                                var var2102: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var2097 < var2102.length) {
-                                    ht = var2102[var2097];
-                                    var2097++;
-                                    var var2108: Room;
+                                var n34: Int = 0;
+                                var inlineL41_29: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n34 < inlineL41_29.length) {
+                                    ht = inlineL41_29[n34];
+                                    n34++;
+                                    var roomAt44: Room;
                                     if (ht._level == null) {
-                                        var2108 = null;
+                                        roomAt44 = null;
                                     } else {
-                                        var var2110: LevelMap = (ht._level == null ? null : ht._level.map);
-                                        var2108 = var2110.getRoomAt(ht.cx, ht.cy);
+                                        var levelMap48: LevelMap = (ht._level == null ? null : ht._level.map);
+                                        roomAt44 = levelMap48.getRoomAt(ht.cx, ht.cy);
                                     }
-                                    var var2115: Room;
+                                    var roomAt45: Room;
                                     if (this._level == null) {
-                                        var2115 = null;
+                                        roomAt45 = null;
                                     } else {
-                                        var var2117: LevelMap = (this._level == null ? null : this._level.map);
-                                        var2115 = var2117.getRoomAt(this.cx, this.cy);
+                                        var levelMap49: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt45 = levelMap49.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var2108 == var2115 && ht.genericEventId == this.genericEventId) {
+                                    if (roomAt44 == roomAt45 && ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
                                 }
@@ -1455,26 +1455,26 @@ class HiddenTrigger extends en.Interactive {
                             survival = (pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
                             if (Std.is(by, en.Hero) && survival != null && survival.life > 0 && !survival.destroyed) {
                                 new cine.StartAmazonSurvivalBossFight((cast by : en.Hero));
-                                var var2140: Int = 0;
-                                var var2145: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var2140 < var2145.length) {
-                                    ht = var2145[var2140];
-                                    var2140++;
-                                    var var2151: Room;
+                                var n35: Int = 0;
+                                var inlineL41_30: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n35 < inlineL41_30.length) {
+                                    ht = inlineL41_30[n35];
+                                    n35++;
+                                    var roomAt46: Room;
                                     if (ht._level == null) {
-                                        var2151 = null;
+                                        roomAt46 = null;
                                     } else {
-                                        var var2153: LevelMap = (ht._level == null ? null : ht._level.map);
-                                        var2151 = var2153.getRoomAt(ht.cx, ht.cy);
+                                        var levelMap50: LevelMap = (ht._level == null ? null : ht._level.map);
+                                        roomAt46 = levelMap50.getRoomAt(ht.cx, ht.cy);
                                     }
-                                    var var2158: Room;
+                                    var roomAt47: Room;
                                     if (this._level == null) {
-                                        var2158 = null;
+                                        roomAt47 = null;
                                     } else {
-                                        var var2160: LevelMap = (this._level == null ? null : this._level.map);
-                                        var2158 = var2160.getRoomAt(this.cx, this.cy);
+                                        var levelMap51: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt47 = levelMap51.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var2151 == var2158 && ht.genericEventId == this.genericEventId) {
+                                    if (roomAt46 == roomAt47 && ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
                                 }
@@ -1486,26 +1486,26 @@ class HiddenTrigger extends en.Interactive {
                             tactic = (pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
                             if (Std.is(by, en.Hero) && (survival != null && survival.life > 0 && !survival.destroyed || tactic != null && tactic.life > 0 && !tactic.destroyed)) {
                                 new cine.StartAmazonTacticBossFight((cast by : en.Hero));
-                                var var2195: Int = 0;
-                                var var2200: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
-                                while (var2195 < var2200.length) {
-                                    ht = var2200[var2195];
-                                    var2195++;
-                                    var var2206: Room;
+                                var n36: Int = 0;
+                                var inlineL41_31: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
+                                while (n36 < inlineL41_31.length) {
+                                    ht = inlineL41_31[n36];
+                                    n36++;
+                                    var roomAt48: Room;
                                     if (ht._level == null) {
-                                        var2206 = null;
+                                        roomAt48 = null;
                                     } else {
-                                        var var2208: LevelMap = (ht._level == null ? null : ht._level.map);
-                                        var2206 = var2208.getRoomAt(ht.cx, ht.cy);
+                                        var levelMap52: LevelMap = (ht._level == null ? null : ht._level.map);
+                                        roomAt48 = levelMap52.getRoomAt(ht.cx, ht.cy);
                                     }
-                                    var var2213: Room;
+                                    var roomAt49: Room;
                                     if (this._level == null) {
-                                        var2213 = null;
+                                        roomAt49 = null;
                                     } else {
-                                        var var2215: LevelMap = (this._level == null ? null : this._level.map);
-                                        var2213 = var2215.getRoomAt(this.cx, this.cy);
+                                        var levelMap53: LevelMap = (this._level == null ? null : this._level.map);
+                                        roomAt49 = levelMap53.getRoomAt(this.cx, this.cy);
                                     }
-                                    if (var2206 == var2213 && ht.genericEventId == this.genericEventId) {
+                                    if (roomAt48 == roomAt49 && ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
                                 }
@@ -1515,59 +1515,59 @@ class HiddenTrigger extends en.Interactive {
                         case "tentacleDLC3Cine":
                             var shouldPlay: Bool = this._level.game.user.story.getNpcProgress(NpcId.Fisherfish) == 0 && this._level.game.canSpawnEvents();
                             var bringKey: Bool = false;
-                            var var2251: Bool;
+                            var flag21: Bool;
                             if (this._level.game.canSpawnEvents()) {
                                 var userStory6: tool.StoryManager = this._level.game.user.story;
-                                var var2247: Null<Int> = (userStory6.counters.exists("seenStaphyCine") ? userStory6.counters.get("seenStaphyCine") : 0);
-                                var2251 = var2247 == 1;
+                                var counter18: Null<Int> = (userStory6.counters.exists("seenStaphyCine") ? userStory6.counters.get("seenStaphyCine") : 0);
+                                flag21 = counter18 == 1;
                             } else {
-                                var2251 = false;
+                                flag21 = false;
                             }
-                            var var2266: Bool;
-                            if (var2251) {
+                            var flag22: Bool;
+                            if (flag21) {
                                 var userStory7: tool.StoryManager = this._level.game.user.story;
-                                var var2262: Null<Int> = (userStory7.counters.exists("hasUnlockedShipwreck") ? userStory7.counters.get("hasUnlockedShipwreck") : 0);
-                                var2266 = var2262 != 1;
+                                var counter19: Null<Int> = (userStory7.counters.exists("hasUnlockedShipwreck") ? userStory7.counters.get("hasUnlockedShipwreck") : 0);
+                                flag22 = counter19 != 1;
                             } else {
-                                var2266 = false;
+                                flag22 = false;
                             }
-                            if (var2266 && this._level.game.hero.inventory.countItemKind("ShipwreckKey") <= 0) {
+                            if (flag22 && this._level.game.hero.inventory.countItemKind("ShipwreckKey") <= 0) {
                                 shouldPlay = true;
                                 bringKey = true;
                             }
-                            var var2276: Bool = tool.DLC.installMaskCacheDirty;
-                            if (var2276) {
-                                var var2277: Int = 0;
-                                var var2278: Int = 1;
-                                var var2279: Int = 0;
+                            var installMaskCacheDirty2: Bool = tool.DLC.installMaskCacheDirty;
+                            if (installMaskCacheDirty2) {
+                                var installMask2: Int = 0;
+                                var n37: Int = 1;
+                                var n38: Int = 0;
                                 var allEnums3: Array<tool.DLCId> = Type.allEnums(tool.DLCId);
-                                while (var2279 < allEnums3.length) {
-                                    var var2285: tool.DLCId = allEnums3[var2279];
-                                    var2279++;
-                                    var steamId2: Int = tool.DLC.getSteamId(var2285);
+                                while (n38 < allEnums3.length) {
+                                    var allEnum2: tool.DLCId = allEnums3[n38];
+                                    n38++;
+                                    var steamId2: Int = tool.DLC.getSteamId(allEnum2);
                                     var isDlcInstalled3: Bool = Api.isDlcInstalled(steamId2);
                                     if (isDlcInstalled3) {
-                                        var2277 = var2277 | var2278;
+                                        installMask2 = installMask2 | n37;
                                     }
-                                    var2278 = var2278 << 1;
+                                    n37 = n37 << 1;
                                 }
-                                tool.DLC.installMask = var2277;
-                                var2276 = false;
+                                tool.DLC.installMask = installMask2;
+                                installMaskCacheDirty2 = false;
                                 tool.DLC.installMaskCacheDirty = false;
                             }
                             var dlcId=tool.DLCId.TheQueenAndTheSea;switch(dlcId){
                                 case RiseOfTheGiant:
-                                    var2276 = tool.DLC.installMask & 1 != 0;
+                                    installMaskCacheDirty2 = tool.DLC.installMask & 1 != 0;
                                 case BadSeed:
-                                    var2276 = tool.DLC.installMask & 2 != 0;
+                                    installMaskCacheDirty2 = tool.DLC.installMask & 2 != 0;
                                 case FatalFalls:
-                                    var2276 = tool.DLC.installMask & 4 != 0;
+                                    installMaskCacheDirty2 = tool.DLC.installMask & 4 != 0;
                                 case TheQueenAndTheSea:
-                                    var2276 = tool.DLC.installMask & 8 != 0;
+                                    installMaskCacheDirty2 = tool.DLC.installMask & 8 != 0;
                                 case Purple:
-                                    var2276 = tool.DLC.installMask & 16 != 0;
+                                    installMaskCacheDirty2 = tool.DLC.installMask & 16 != 0;
                             }
-                            if (var2276 && shouldPlay) {
+                            if (installMaskCacheDirty2 && shouldPlay) {
                                 var tentacle: en.MessengerTtcl = new en.MessengerTtcl(this._level, this.cx - 20, this.cy, this.dir);
                                 tentacle.init();
                                 var notes: Array<en.inter.TentacleNote> = pr.Level.inlineL41(this._level.entitiesByClass, 56485);
@@ -1578,26 +1578,26 @@ class HiddenTrigger extends en.Interactive {
                                 new TentacleDLC3Cine(this._level.game.hero, tentacle, note, bringKey);
                             }
                         case "triggerPressurePlate":
-                            var var2345: Int = 0;
-                            var var2350: Array<en.inter.PressurePlate> = pr.Level.inlineL41(this._level.entitiesByClass, 35861);
-                            while (var2345 < var2350.length) {
-                                var pressurePlate: en.inter.PressurePlate = var2350[var2345];
-                                var2345++;
-                                var var2356: Room;
+                            var n39: Int = 0;
+                            var inlineL41_32: Array<en.inter.PressurePlate> = pr.Level.inlineL41(this._level.entitiesByClass, 35861);
+                            while (n39 < inlineL41_32.length) {
+                                var pressurePlate: en.inter.PressurePlate = inlineL41_32[n39];
+                                n39++;
+                                var roomAt50: Room;
                                 if (pressurePlate._level == null) {
-                                    var2356 = null;
+                                    roomAt50 = null;
                                 } else {
-                                    var var2358: LevelMap = (pressurePlate._level == null ? null : pressurePlate._level.map);
-                                    var2356 = var2358.getRoomAt(pressurePlate.cx, pressurePlate.cy);
+                                    var levelMap54: LevelMap = (pressurePlate._level == null ? null : pressurePlate._level.map);
+                                    roomAt50 = levelMap54.getRoomAt(pressurePlate.cx, pressurePlate.cy);
                                 }
-                                var var2363: Room;
+                                var roomAt51: Room;
                                 if (this._level == null) {
-                                    var2363 = null;
+                                    roomAt51 = null;
                                 } else {
-                                    var var2365: LevelMap = (this._level == null ? null : this._level.map);
-                                    var2363 = var2365.getRoomAt(this.cx, this.cy);
+                                    var levelMap55: LevelMap = (this._level == null ? null : this._level.map);
+                                    roomAt51 = levelMap55.getRoomAt(this.cx, this.cy);
                                 }
-                                if (var2356 != var2363) {
+                                if (roomAt50 != roomAt51) {
                                     return;
                                 }
                                 if (pressurePlate.active) {
@@ -1605,55 +1605,55 @@ class HiddenTrigger extends en.Interactive {
                                 }
                             }
                         case "unlockShipwreck":
-                            var var2371: Bool = tool.DLC.installMaskCacheDirty;
-                            if (var2371) {
-                                var var2372: Int = 0;
-                                var var2373: Int = 1;
-                                var var2374: Int = 0;
+                            var installMaskCacheDirty3: Bool = tool.DLC.installMaskCacheDirty;
+                            if (installMaskCacheDirty3) {
+                                var installMask3: Int = 0;
+                                var n40: Int = 1;
+                                var n41: Int = 0;
                                 var allEnums4: Array<tool.DLCId> = Type.allEnums(tool.DLCId);
-                                while (var2374 < allEnums4.length) {
-                                    var var2380: tool.DLCId = allEnums4[var2374];
-                                    var2374++;
-                                    var steamId3: Int = tool.DLC.getSteamId(var2380);
+                                while (n41 < allEnums4.length) {
+                                    var allEnum3: tool.DLCId = allEnums4[n41];
+                                    n41++;
+                                    var steamId3: Int = tool.DLC.getSteamId(allEnum3);
                                     var isDlcInstalled4: Bool = Api.isDlcInstalled(steamId3);
                                     if (isDlcInstalled4) {
-                                        var2372 = var2372 | var2373;
+                                        installMask3 = installMask3 | n40;
                                     }
-                                    var2373 = var2373 << 1;
+                                    n40 = n40 << 1;
                                 }
-                                tool.DLC.installMask = var2372;
-                                var2371 = false;
+                                tool.DLC.installMask = installMask3;
+                                installMaskCacheDirty3 = false;
                                 tool.DLC.installMaskCacheDirty = false;
                             }
                             var dlcId=tool.DLCId.TheQueenAndTheSea;switch(dlcId){
                                 case RiseOfTheGiant:
-                                    var2371 = tool.DLC.installMask & 1 != 0;
+                                    installMaskCacheDirty3 = tool.DLC.installMask & 1 != 0;
                                 case BadSeed:
-                                    var2371 = tool.DLC.installMask & 2 != 0;
+                                    installMaskCacheDirty3 = tool.DLC.installMask & 2 != 0;
                                 case FatalFalls:
-                                    var2371 = tool.DLC.installMask & 4 != 0;
+                                    installMaskCacheDirty3 = tool.DLC.installMask & 4 != 0;
                                 case TheQueenAndTheSea:
-                                    var2371 = tool.DLC.installMask & 8 != 0;
+                                    installMaskCacheDirty3 = tool.DLC.installMask & 8 != 0;
                                 case Purple:
-                                    var2371 = tool.DLC.installMask & 16 != 0;
+                                    installMaskCacheDirty3 = tool.DLC.installMask & 16 != 0;
                             }
-                            var var2436: Bool;
-                            if (var2371) {
+                            var flag23: Bool;
+                            if (installMaskCacheDirty3) {
                                 var userStory8: tool.StoryManager = this._level.game.user.story;
-                                var var2432: Null<Int> = (userStory8.counters.exists("hasUnlockedShipwreck") ? userStory8.counters.get("hasUnlockedShipwreck") : 0);
-                                var2436 = var2432 != 1;
+                                var counter20: Null<Int> = (userStory8.counters.exists("hasUnlockedShipwreck") ? userStory8.counters.get("hasUnlockedShipwreck") : 0);
+                                flag23 = counter20 != 1;
                             } else {
-                                var2436 = false;
+                                flag23 = false;
                             }
-                            var var2451: Bool;
-                            if (var2436) {
+                            var flag24: Bool;
+                            if (flag23) {
                                 var userStory9: tool.StoryManager = this._level.game.user.story;
-                                var var2447: Null<Int> = (userStory9.counters.exists("seenStaphyCine") ? userStory9.counters.get("seenStaphyCine") : 0);
-                                var2451 = var2447 == 1;
+                                var counter21: Null<Int> = (userStory9.counters.exists("seenStaphyCine") ? userStory9.counters.get("seenStaphyCine") : 0);
+                                flag24 = counter21 == 1;
                             } else {
-                                var2451 = false;
+                                flag24 = false;
                             }
-                            if (var2451) {
+                            if (flag24) {
                                 this._level.game.user.story.counters.set("hasUnlockedShipwreck", 1);
                                 this._level.game.user.story.counters.set("unlockKeyDoors-ShipwreckKey", 1);
                             }
@@ -1665,64 +1665,64 @@ class HiddenTrigger extends en.Interactive {
 
     public function castleEliteForceFieldCheck(): Void {
         for (ms in (cast pr.Level.inlineL41(this._level.entitiesByClass, 52764) : Array<en.inter.MobStatue>)) {
-            var var11: Room;
+            var roomAt: Room;
             if (ms._level == null) {
-                var11 = null;
+                roomAt = null;
             } else {
-                var var12: LevelMap = (ms._level == null ? null : ms._level.map);
-                var11 = var12.getRoomAt(ms.cx, ms.cy);
+                var levelMap: LevelMap = (ms._level == null ? null : ms._level.map);
+                roomAt = levelMap.getRoomAt(ms.cx, ms.cy);
             }
-            var var13: Room;
+            var roomAt2: Room;
             if (this._level == null) {
-                var13 = null;
+                roomAt2 = null;
             } else {
-                var var32: LevelMap = (this._level == null ? null : this._level.map);
-                var13 = var32.getRoomAt(this.cx, this.cy);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
-            if (var11 == var13) {
+            if (roomAt == roomAt2) {
                 return;
             }
         }
         for (m in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            var var19: Bool;
+            var flag: Bool;
             if (m._team == this._level.teamMob && m.life > 0 && !m.destroyed) {
-                var spotCastleEliteRoom2: Marker;
-                spotCastleEliteRoom2 = this.spotCastleEliteRoom;
-                var var50: Room;
+                var spotCastleEliteRoom: Marker;
+                spotCastleEliteRoom = this.spotCastleEliteRoom;
+                var roomAt3: Room;
                 if (this._level == null) {
-                    var50 = null;
+                    roomAt3 = null;
                 } else {
-                    var var52: LevelMap = (this._level == null ? null : this._level.map);
-                    var50 = var52.getRoomAt(this.cx, this.cy);
+                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                 }
                 var mCx: Int;
                 mCx = m.cx;
                 var mCy: Int;
                 mCy = m.cy;
-                var19 = mCx >= var50.x + spotCastleEliteRoom2.cx && mCx < var50.x + spotCastleEliteRoom2.cx + spotCastleEliteRoom2.width && mCy >= var50.y + spotCastleEliteRoom2.cy && mCy < var50.y + spotCastleEliteRoom2.cy + spotCastleEliteRoom2.height;
+                flag = mCx >= roomAt3.x + spotCastleEliteRoom.cx && mCx < roomAt3.x + spotCastleEliteRoom.cx + spotCastleEliteRoom.width && mCy >= roomAt3.y + spotCastleEliteRoom.cy && mCy < roomAt3.y + spotCastleEliteRoom.cy + spotCastleEliteRoom.height;
             } else {
-                var19 = false;
+                flag = false;
             }
-            if (var19) {
+            if (flag) {
                 return;
             }
         }
         for (ff in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
-            var var83: Room;
+            var roomAt4: Room;
             if (ff._level == null) {
-                var83 = null;
+                roomAt4 = null;
             } else {
-                var var85: LevelMap = (ff._level == null ? null : ff._level.map);
-                var83 = var85.getRoomAt(ff.cx, ff.cy);
+                var levelMap4: LevelMap = (ff._level == null ? null : ff._level.map);
+                roomAt4 = levelMap4.getRoomAt(ff.cx, ff.cy);
             }
-            var var90: Room;
+            var roomAt5: Room;
             if (this._level == null) {
-                var90 = null;
+                roomAt5 = null;
             } else {
-                var var92: LevelMap = (this._level == null ? null : this._level.map);
-                var90 = var92.getRoomAt(this.cx, this.cy);
+                var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt5 = levelMap5.getRoomAt(this.cx, this.cy);
             }
-            if (var83 == var90) {
+            if (roomAt4 == roomAt5) {
                 ff.open();
             }
         }

@@ -42,20 +42,20 @@ class Heart extends en.Loot {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "RichterHeart", null, null, null, null, null, null);
-        var var11: Float = (this.big ? 1.25 : 0.75);
-        this.sprScaleY = var11;
-        this.sprScaleX = var11;
+        var sprScaleY: Float = (this.big ? 1.25 : 0.75);
+        this.sprScaleY = sprScaleY;
+        this.sprScaleX = sprScaleY;
         super.setDepth(Const.DP_FOREGROUND);
-        var spr2: h2d.Object = this.spr;
+        var spr: h2d.Object = this.spr;
         var hSprite: HSprite = new HSprite(Assets.fx, "forbidden", 0, null);
-        if (spr2 != null) {
-            spr2.addChild(hSprite);
+        if (spr != null) {
+            spr.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
@@ -65,9 +65,9 @@ class Heart extends en.Loot {
         forbiddenFxPivot.centerFactorY = 0.5;
         forbiddenFxPivot.usingFactor = true;
         forbiddenFxPivot.isUndefined = false;
-        var forbiddenFx2: HSprite = this.forbiddenFx;
-        forbiddenFx2.scaleX = 0.8;
-        forbiddenFx2.scaleY = 0.8;
+        var forbiddenFx: HSprite = this.forbiddenFx;
+        forbiddenFx.scaleX = 0.8;
+        forbiddenFx.scaleY = 0.8;
         this.forbiddenFx.alpha = 0.8;
         this.forbiddenFx.set_visible(false);
     }
@@ -92,32 +92,32 @@ class Heart extends en.Loot {
 
     public override function pickUpdate(): Void {
         for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-            var spr2: HSprite;
-            spr2 = this.spr;
+            var spr: HSprite;
+            spr = this.spr;
             var sprX: Float;
             sprX = this.spr.x;
-            var radius2: Float;
-            radius2 = this.radius;
-            var var85: Float;
-            var85 = sprX + this.radius;
-            var var6: Int = h.cx;
-            var var86: Float;
-            var86 = var6;
+            var radius: Float;
+            radius = this.radius;
+            var value: Float;
+            value = sprX + this.radius;
+            var cx: Int = h.cx;
+            var cx2: Float;
+            cx2 = cx;
             var hXr: Float;
             hXr = h.xr;
-            var var87: Float;
-            var87 = var86 + h.xr;
+            var value2: Float;
+            value2 = cx2 + h.xr;
             var hRadius: Float;
             hRadius = h.radius;
             var collideWithHero: Bool;
-            collideWithHero = var85 >= var87 * 24.0 - h.radius && (h.cx + h.xr) * 24.0 + h.radius >= this.spr.x - this.radius && this.spr.y + this.radius >= (h.cy + h.yr) * 24.0 - h.hei * 0.5 - h.hei * 0.5 && this.spr.y - this.radius < (h.cy + h.yr) * 24.0 - h.hei * 0.5 + h.hei * 0.5;
+            collideWithHero = value >= value2 * 24.0 - h.radius && (h.cx + h.xr) * 24.0 + h.radius >= this.spr.x - this.radius && this.spr.y + this.radius >= (h.cy + h.yr) * 24.0 - h.hei * 0.5 - h.hei * 0.5 && this.spr.y - this.radius < (h.cy + h.yr) * 24.0 - h.hei * 0.5 + h.hei * 0.5;
             var hActiveSkillsManager: tool.hero.HeroActiveSkillsManager;
             hActiveSkillsManager = h.activeSkillsManager;
             var rSkillManager: tool.hero.activeSkills.RichterActiveSkillsManager;
             rSkillManager = (cast h.activeSkillsManager : tool.hero.activeSkills.RichterActiveSkillsManager);
-            var var159: Bool;
+            var tr0_var361_2: Bool;
             if (collideWithHero) {
-                var var27: Bool;
+                var flag: Bool;
                 var tr0_var9: level.LevelMap;
                 var tr0_var129: level.LevelMap;
                 var tr0_var16: level.LevelMap;
@@ -154,7 +154,7 @@ class Heart extends en.Loot {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    var159 = super.sightCheckCase(h.cx - 1, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
+                    tr0_var361_2 = super.sightCheckCase(h.cx - 1, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -274,7 +274,7 @@ class Heart extends en.Loot {
                             tr0_var341 = true;
                         }
                         if (tr0_var341) {
-                            var159 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var344: Int = tr0_var126 - tr0_var106;
                             var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -432,7 +432,7 @@ class Heart extends en.Loot {
                                     }
                                 }
                             }
-                            var159 = tr0_var361;
+                            tr0_var361_2 = tr0_var361;
                         }
                     } else {
                         var tr0_var598: Int = tr0_var95;
@@ -441,7 +441,7 @@ class Heart extends en.Loot {
                         var tr0_var601: Int = tr0_var126;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                            var159 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var605: Int = tr0_var126 - tr0_var106;
                             var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -497,38 +497,38 @@ class Heart extends en.Loot {
                                     }
                                 }
                             }
-                            var159 = tr0_var626;
+                            tr0_var361_2 = tr0_var626;
                         }
                     }
                 }
             } else {
-                var159 = false;
+                tr0_var361_2 = false;
             }
-            if (var159 && super.canBePickedUpBy(h)) {
+            if (tr0_var361_2 && super.canBePickedUpBy(h)) {
                 if (rSkillManager != null && rSkillManager.hearts < tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS) {
                     this.pickUp(h);
                     super.destroy();
                 } else {
-                    var forbiddenFx2: HSprite;
-                    forbiddenFx2 = this.forbiddenFx;
+                    var forbiddenFx: HSprite;
+                    forbiddenFx = this.forbiddenFx;
                     this.forbiddenFx.set_visible(true);
-                    var var769: Bool;
+                    var flag2: Bool;
                     if (HUD.ME.heartCounter != null) {
                         var cd2 = HUD.ME.cd;
-                        var var734 = 2.0 * HUD.ME.cd.baseFps;
-                        var var737: Bool;
+                        var value3 = 2.0 * HUD.ME.cd.baseFps;
+                        var flag3: Bool;
                         if (cd2.fastCheck.exists(121634816)) {
-                            var737 = true;
+                            flag3 = true;
                         } else {
                             var trCb: Void -> Void = null;
-                            cd2._setCd(121634816, var734, false, trCb);
-                            var737 = false;
+                            cd2._setCd(121634816, value3, false, trCb);
+                            flag3 = false;
                         }
-                        var769 = !var737;
+                        flag2 = !flag3;
                     } else {
-                        var769 = false;
+                        flag2 = false;
                     }
-                    if (var769) {
+                    if (flag2) {
                         HUD.ME.heartCounter.highlight(16711680, 0.5);
                     }
                 }

@@ -23,11 +23,11 @@ class ExitToAdele extends GameCinematic {
         this.exit = exit;
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
-        var var57: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        blackScreen2.scaleX = var57;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        blackScreen2.scaleX = customStageWidth;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
-        var var64: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        blackScreen3.scaleY = var64;
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        blackScreen3.scaleY = customStageHeight;
         this.blackScreen.alpha = 0.0;
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
         var nextMusic: String = (cast Data.level.byId.get(to) : Rows.LevelRow2).props.musicLoop;
@@ -75,11 +75,11 @@ class ExitToAdele extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(() -> {
-        var var8: Int = (-exit.dir >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != var8) {
-            hero.onDirChange(var8);
+        var dir: Int = (-exit.dir >= 0 ? 1 : -1);
+        if (hero.onDirChange != null && hero.dir != dir) {
+            hero.onDirChange(dir);
         }
-        @:bypassAccessor hero.dir = var8;
+        @:bypassAccessor hero.dir = dir;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -163,25 +163,25 @@ class ExitToAdele extends GameCinematic {
     }
 
     public function setGradient(): Void {
-        var var2: Null<Int> = 0;
-        var var5: Null<Float> = (1 : Float);
-        var var6: Null<Float> = 0.5;
-        if (var6 == null) {
-            var6 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = (1 : Float);
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var5 == null) {
-            var5 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var2 == null) {
-            var2 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.gameElements, "whiteGradient", var2, null);
+        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.gameElements, "whiteGradient", n, null);
         if (null != null) {
             null.addChild(hSprite);
         }
         var pivot2: libs.heaps.slib.SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var5, Float);
-        pivot2.centerFactorY = cast(var6, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (null != null) {
@@ -190,24 +190,24 @@ class ExitToAdele extends GameCinematic {
         this.gradient = hSprite;
         pr.Game.ME.curLevel.scroller.addChildAt(this.gradient, Const.DP_FOREGROUND);
         var gradientColor: h3d.Vector = this.gradient.color;
-        var var58: Null<Float> = 1.0;
-        if (var58 == null) {
-            var58 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var65: Int = Std.int(cast(var58, Float) * 255.0) << 24 | 65348;
-        gradientColor.x = (var65 >> 16 & 255) / 255.0;
-        gradientColor.y = (var65 >> 8 & 255) / 255.0;
-        gradientColor.z = (var65 & 255) / 255.0;
-        gradientColor.w = (var65 >>> 24) / 255.0;
+        var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 65348;
+        gradientColor.x = (n2 >> 16 & 255) / 255.0;
+        gradientColor.y = (n2 >> 8 & 255) / 255.0;
+        gradientColor.z = (n2 & 255) / 255.0;
+        gradientColor.w = (n2 >>> 24) / 255.0;
         var gradient3: libs.heaps.slib.HSprite = this.gradient;
-        var var93: Int;
+        var customStageWidth: Int;
         if (libs.Process.CUSTOM_STAGE_WIDTH > 0) {
-            var93 = libs.Process.CUSTOM_STAGE_WIDTH;
+            customStageWidth = libs.Process.CUSTOM_STAGE_WIDTH;
         } else {
-            var93 = hxd.Window.getInstance().get_width();
+            customStageWidth = hxd.Window.getInstance().get_width();
         }
         var gradient2: libs.heaps.slib.HSprite = this.gradient;
-        var var39: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!gradient2.destroyed && gradient2.lib != null && gradient2.groupName != null && gradient2.frameData != null) {
             var frameData2: libs.heaps.slib.FrameData = gradient2.frameData;
             gradient2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -216,42 +216,42 @@ class ExitToAdele extends GameCinematic {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var39 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var pivot3: libs.heaps.slib.SpritePivot = gradient2.pivot;
             if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                var39.x = -Std.int(gradient2.pivot.coordX + realX2);
-                var39.y = -Std.int(gradient2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(gradient2.pivot.coordX + realX2);
+                iPoint.y = -Std.int(gradient2.pivot.coordY + realY2);
             } else {
                 var pivot4: libs.heaps.slib.SpritePivot;
                 pivot4 = gradient2.pivot;
                 if (!pivot4.isUndefined && pivot4.usingFactor) {
-                    var39.x = -Std.int(realWid2 * gradient2.pivot.centerFactorX + realX2);
-                    var39.y = -Std.int(realHei2 * gradient2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid2 * gradient2.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei2 * gradient2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = gradient2.rawTile.width;
             var rawTileHeight: Float = gradient2.rawTile.height;
-            var39 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var pivot5: libs.heaps.slib.SpritePivot = gradient2.pivot;
             if (!pivot5.isUndefined && !pivot5.usingFactor) {
-                var39.x = -Std.int(gradient2.pivot.coordX);
-                var39.y = -Std.int(gradient2.pivot.coordY);
+                iPoint.x = -Std.int(gradient2.pivot.coordX);
+                iPoint.y = -Std.int(gradient2.pivot.coordY);
             } else {
                 var pivot6: libs.heaps.slib.SpritePivot;
                 pivot6 = gradient2.pivot;
                 if (!pivot6.isUndefined && pivot6.usingFactor) {
-                    var39.x = -Std.int(rawTileWidth * gradient2.pivot.centerFactorX);
-                    var39.y = -Std.int(rawTileHeight * gradient2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * gradient2.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * gradient2.pivot.centerFactorY);
                 }
             }
         }
-        gradient2.rawTile.dx = var39.x;
-        gradient2.rawTile.dy = var39.y;
-        gradient3.scaleY = var93 / gradient2.rawTile.height;
+        gradient2.rawTile.dx = iPoint.x;
+        gradient2.rawTile.dy = iPoint.y;
+        gradient3.scaleY = customStageWidth / gradient2.rawTile.height;
         var gradient4: libs.heaps.slib.HSprite = this.gradient;
         var gradient5: libs.heaps.slib.HSprite = this.gradient;
-        var var196: h2d.col.IPoint;
+        var iPoint2: h2d.col.IPoint;
         if (!gradient5.destroyed && gradient5.lib != null && gradient5.groupName != null && gradient5.frameData != null) {
             var frameData3: libs.heaps.slib.FrameData = gradient5.frameData;
             gradient5.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -260,38 +260,38 @@ class ExitToAdele extends GameCinematic {
             var realY3: Float = frameData3.realY;
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
-            var196 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             var pivot7: libs.heaps.slib.SpritePivot = gradient5.pivot;
             if (!pivot7.isUndefined && !pivot7.usingFactor) {
-                var196.x = -Std.int(gradient5.pivot.coordX + realX3);
-                var196.y = -Std.int(gradient5.pivot.coordY + realY3);
+                iPoint2.x = -Std.int(gradient5.pivot.coordX + realX3);
+                iPoint2.y = -Std.int(gradient5.pivot.coordY + realY3);
             } else {
                 var pivot8: libs.heaps.slib.SpritePivot;
                 pivot8 = gradient5.pivot;
                 if (!pivot8.isUndefined && pivot8.usingFactor) {
-                    var196.x = -Std.int(realWid3 * gradient5.pivot.centerFactorX + realX3);
-                    var196.y = -Std.int(realHei3 * gradient5.pivot.centerFactorY + realY3);
+                    iPoint2.x = -Std.int(realWid3 * gradient5.pivot.centerFactorX + realX3);
+                    iPoint2.y = -Std.int(realHei3 * gradient5.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawTileWidth2: Float = gradient5.rawTile.width;
             var rawTileHeight2: Float = gradient5.rawTile.height;
-            var196 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             var pivot9: libs.heaps.slib.SpritePivot = gradient5.pivot;
             if (!pivot9.isUndefined && !pivot9.usingFactor) {
-                var196.x = -Std.int(gradient5.pivot.coordX);
-                var196.y = -Std.int(gradient5.pivot.coordY);
+                iPoint2.x = -Std.int(gradient5.pivot.coordX);
+                iPoint2.y = -Std.int(gradient5.pivot.coordY);
             } else {
                 var pivot10: libs.heaps.slib.SpritePivot;
                 pivot10 = gradient5.pivot;
                 if (!pivot10.isUndefined && pivot10.usingFactor) {
-                    var196.x = -Std.int(rawTileWidth2 * gradient5.pivot.centerFactorX);
-                    var196.y = -Std.int(rawTileHeight2 * gradient5.pivot.centerFactorY);
+                    iPoint2.x = -Std.int(rawTileWidth2 * gradient5.pivot.centerFactorX);
+                    iPoint2.y = -Std.int(rawTileHeight2 * gradient5.pivot.centerFactorY);
                 }
             }
         }
-        gradient5.rawTile.dx = var196.x;
-        gradient5.rawTile.dy = var196.y;
+        gradient5.rawTile.dx = iPoint2.x;
+        gradient5.rawTile.dy = iPoint2.y;
         gradient4.scaleX = 2400.0 / gradient5.rawTile.width;
         var gradient6: libs.heaps.slib.HSprite = this.gradient;
         gradient6.rotation += -Math.PI / 2.0;

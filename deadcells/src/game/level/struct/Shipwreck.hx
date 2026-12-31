@@ -51,9 +51,9 @@ class Shipwreck extends level.LevelStruct {
         super.createNode(null, "SW_Diorama", null, null).addAfter(null, "start");
         super.createNode("Teleport", null, 101, null).addBefore(null, "mainExit");
         var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var132 in this.all) {
-            if (!var132.isInZBranch() && var132.spawnDistance > 2 && var132.parent != null) {
-                rooms.push(var132);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.spawnDistance > 2 && item.parent != null) {
+                rooms.push(item);
             }
         }
         super.createRunicZDoor(null, super.createNode("Treasure", null, null, null), 2, null, 0, null, rooms);
@@ -63,13 +63,13 @@ class Shipwreck extends level.LevelStruct {
 
     public override function addTeleports(): Void {
         super.addTeleports();
-        var var2: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (var10.parent != null && var10.children.length > 0 && !var10.isInZBranch() && var10.calcTypeDistance("Teleport", true) > 1) {
-                var2.push(var10);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (item.parent != null && item.children.length > 0 && !item.isInZBranch() && item.calcTypeDistance("Teleport", true) > 1) {
+                roomNodes.push(item);
             }
         }
-        var targets: Array<RoomNode> = var2;
+        var targets: Array<RoomNode> = roomNodes;
         for (r in targets) {
             var rChildren: Array<RoomNode>;
             rChildren = cast r.children;

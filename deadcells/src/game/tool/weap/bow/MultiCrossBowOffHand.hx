@@ -18,8 +18,8 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onBowChargeStart(): Void {
@@ -46,7 +46,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var shouldRoot: Bool = cast(rootDuration, Float) > 0.0;
         var baseSpeed: Null<Float> = this.itemInf.props.speed;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.onHit = function(rtLiftedArg0: Entity, rtLiftedArg1: Entity): Void {
+        atk.onHit = function(rtLiftedArg: Entity, rtLiftedArg1: Entity): Void {
             if (shouldRoot && atk.isSuccess() && Std.is(rtLiftedArg1, en.Mob) && rtLiftedArg1.life > 0) {
                 rootDuration *= rtLiftedArg1.getDiminishingFactor(32, 2, 5, null);
                 rtLiftedArg1.setAffectS(15, cast(rootDuration, Float));
@@ -63,44 +63,44 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         while (i < cast(n, Int) && super.consumeAmmo()) {
             var speed = cast(baseSpeed, Float) + cast(this.itemInf.props.buff, Float) * i;
             var a: Float = (this.owner.dir == 1 ? 0.0 : 3.14) - this.owner.dir * (minAng + i * (diffAngMin + Math.random() * (diffAngMax - diffAngMin)));
-            var var123: Null<Float> = speed;
-            if (var123 == null) {
-                var123 = 1.0;
+            var speed2: Null<Float> = speed;
+            if (speed2 == null) {
+                speed2 = 1.0;
             }
-            var b: en.Bullet = new en.Bullet(this.owner, atk, a, var123, "smallArrow");
+            var b: en.Bullet = new en.Bullet(this.owner, atk, a, speed2, "smallArrow");
             b.init();
             b.enableDefaultGravity(speed);
             b.shootFromWeapon(this, 3.0 - i * (1.0 + Math.random()));
             var mainWeapon: tool.Cooldown.Weapon = super.getMainWeapon();
-            var item3: tool.InventItem = mainWeapon.item;
-            b.itemAmmoRef = item3;
+            var item: tool.InventItem = mainWeapon.item;
+            b.itemAmmoRef = item;
             b.maxDist = (cast 11) * 10.0 * 24.0;
             var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
             {
             var fxPropsFxInnerColor: Int = cast(curSkillInf.fxProps.fxInnerColor, Int);
-            var var45: en.BulletTail = en.BulletTail.Line(fxPropsFxInnerColor, 0.1 + Math.random() * 0.30000000000000004, null);
-            b.tail = var45;
+            var line: en.BulletTail = en.BulletTail.Line(fxPropsFxInnerColor, 0.1 + Math.random() * 0.30000000000000004, null);
+            b.tail = line;
             }
             var bSpr: HSprite = b.spr;
             var rpLib: SpriteLib = null;
             var rpRand = Std.random;
-            var lib2: SpriteLib = bSpr.lib;
+            var lib: SpriteLib = bSpr.lib;
             var rpIndex = 0;
-            if (rpIndex < 0 || !lib2.groups.exists("smallBolt") || (lib2.groups.get("smallBolt") : LibGroup).frames .length <= rpIndex) {
+            if (rpIndex < 0 || !lib.groups.exists("smallBolt") || (lib.groups.get("smallBolt") : LibGroup).frames .length <= rpIndex) {
                 throw "Unknown group " + "smallBolt";
             }
-            var var56 = rpRand == null ? Std.random : rpRand;
-            var var160 = var56((lib2.groups.get("smallBolt") : LibGroup).frames.length);
-            bSpr.set(rpLib, "smallBolt", var160);
+            var rpRand2 = rpRand == null ? Std.random : rpRand;
+            var value = rpRand2((lib.groups.get("smallBolt") : LibGroup).frames.length);
+            bSpr.set(rpLib, "smallBolt", value);
             var curSkillInf2: Rows.StrikeRow = super.get_curSkillInf();
             var glowColor2: Null<Int> = curSkillInf2.glowColor;
             var glowColor3: Int = cast(glowColor2, Int);
-            var var233: Null<Float> = cast 1;
-            if (var233 == null) {
-                var233 = 1.0;
+            var value2: Null<Float> = cast 1;
+            if (value2 == null) {
+                value2 = 1.0;
             }
             b.removeAllLights(true);
-            b.createLight(glowColor3, 1.2 * cast(var233, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.createLight(glowColor3, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             if (bulletsOut != null) {
                 bulletsOut.push(b);
             }
@@ -116,28 +116,28 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             this.affixesDone = false;
             this.owner._level.viewport.bumpDir(-this.owner.dir, 0.4 + i * 0.1);
             FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), 33023, 48.0, 0.8, null, null);
-            var owner2: en.Hero = this.owner;
-            var var290: Float = -this.owner.dir * 0.3;
-            if (owner2.life > 0 && !owner2.destroyed) {
-                var var295: Int = (var290 > 0.0 ? 1 : -1);
-                var var305: Float = 0.5 + (owner2.dx + owner2.bdx + (var290 < 0.0 ? -var290 : var290)) * 5.0;
-                var var307: Float;
-                if (owner2.get_pf() == null) {
-                    var307 = 0.0;
+            var owner: en.Hero = this.owner;
+            var value3: Float = -this.owner.dir * 0.3;
+            if (owner.life > 0 && !owner.destroyed) {
+                var n2: Int = (value3 > 0.0 ? 1 : -1);
+                var value4: Float = 0.5 + (owner.dx + owner.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
+                var value5: Float;
+                if (owner.get_pf() == null) {
+                    value5 = 0.0;
                 } else {
-                    var var311: Float = owner2.cx + owner2.xr;
-                    var var314: Int;
-                    if (var295 == -1) {
-                        var314 = owner2.get_pf().left;
+                    var value6: Float = owner.cx + owner.xr;
+                    var left: Int;
+                    if (n2 == -1) {
+                        left = owner.get_pf().left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
-                        var314 = pf.left + pf.wid - 1 + 1;
+                        var pf: Platform = owner.get_pf();
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var323: Float = var311 - var314;
-                    var307 = (var323 < 0.0 ? -var323 : var323);
+                    var value7: Float = value6 - left;
+                    value5 = (value7 < 0.0 ? -value7 : value7);
                 }
-                if (var305 < var307) {
-                    (cast owner2 : Entity).bump(var290, 0.0, true);
+                if (value4 < value5) {
+                    (cast owner : Entity).bump(value3, 0.0, true);
                 }
             }
         }

@@ -270,16 +270,16 @@ class BiomeDisp extends LevelDisp {
             var m: Marker = rseed.arrayPick((cast fms : Array<Dynamic>));
             var mWidth: Int = m.width;
             var mWidth2: Float = m.width;
-            var var26: Float = (rseed.seed * 16807.0) % 2147483647.0;
-            rseed.seed = var26;
+            var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+            rseed.seed = seed;
             var mCx: Int = m.cx;
-            x = (sr.x + m.cx + ((Std.int(var26) & 1073741823) : Int) % 10007 / 10007.0 * mWidth2) * 24.0;
+            x = (sr.x + m.cx + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * mWidth2) * 24.0;
             var mHeight: Int = m.height;
             var mHeight2: Float = m.height;
-            var var46: Float = (rseed.seed * 16807.0) % 2147483647.0;
-            rseed.seed = var46;
+            var seed2: Float = (rseed.seed * 16807.0) % 2147483647.0;
+            rseed.seed = seed2;
             var mCy: Int = m.cy;
-            y = (sr.y + m.cy + (2.0 + ((Std.int(var46) & 1073741823) : Int) % 10007 / 10007.0 * (mHeight2 - 2.0))) * 24.0;
+            y = (sr.y + m.cy + (2.0 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (mHeight2 - 2.0))) * 24.0;
             numTry--;
             if (numTry >= 0 && !this.flaskPosValid(x, y)) {
                 continue;
@@ -327,218 +327,218 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function initFlasks(sr: Room): Void {
-        var var25: Dynamic;
-        var var77: Rows.ItemRow2;
-        var var130: Array<String>;
+        var itemData: Dynamic;
+        var item2: Rows.ItemRow2;
+        var list: Array<String>;
         var itemsNeeded: Array<String>;
         var p: tool.FPoint;
         var m: tool.ItemMetaManager.ItemProgress;
         var item: Rows.ItemRow2;
         var rseed: Rand = new Rand(this.level.map.seed);
         rseed.initSeed(this.level.game.user.userId, null);
-        var var12: String;
+        var enumParam: String;
         var onlySkin: Bool = sr.rTemplate == "SkinningRoom";
         if (onlySkin) {
-            var var14: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
-            for (var24 in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
-                var fromItem2: tool.InventItem = tool.InventItem.fromItem(var24.id, null);
-                if (fromItem2._itemData == null) {
+            var items: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
+            for (item3 in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
+                var fromItem: tool.InventItem = tool.InventItem.fromItem(item3.id, null);
+                if (fromItem._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind2: tool.InventItemKind = fromItem2.kind;
+                    var kind2: tool.InventItemKind = fromItem.kind;
                     switch (kind2) {
                         case Weapon(enumParam372):
-                            var12 = enumParam372;
+                            enumParam = enumParam372;
                         case Active(enumParam373):
-                            var12 = enumParam373;
+                            enumParam = enumParam373;
                         case Talisman(enumParam374):
-                            var12 = enumParam374;
+                            enumParam = enumParam374;
                         case BagItem(enumParam375):
-                            var12 = enumParam375;
+                            enumParam = enumParam375;
                         case __D_Passive:
-                            var12 = null;
+                            enumParam = null;
                         case Consumable(enumParam376):
-                            var12 = enumParam376;
+                            enumParam = enumParam376;
                         case PreciousLoot(enumParam377):
-                            var12 = enumParam377;
+                            enumParam = enumParam377;
                         case Meta(enumParam378):
-                            var12 = enumParam378;
+                            enumParam = enumParam378;
                         case Perk(enumParam379):
-                            var12 = enumParam379;
+                            enumParam = enumParam379;
                         case Skin(enumParam380):
-                            var12 = enumParam380;
+                            enumParam = enumParam380;
                         case Head(enumParam381):
-                            var12 = enumParam381;
+                            enumParam = enumParam381;
                         case Aspect(enumParam382):
-                            var12 = enumParam382;
+                            enumParam = enumParam382;
                         case BossRushStatueUnlock(enumParam383):
-                            var12 = enumParam383;
+                            enumParam = enumParam383;
                     }
-                    var25 = dataItem.byId.get(var12);
-                    fromItem2._itemData = var25;
+                    itemData = dataItem.byId.get(enumParam);
+                    fromItem._itemData = itemData;
                 }
-                var var82: Bool;
-                if (fromItem2._itemData.group == 13 && !fromItem2.hasTag("NotRealItem")) {
-                    var dlc2: String = var24.dlc;
-                    var12 = dlc2;
+                var flag: Bool;
+                if (fromItem._itemData.group == 13 && !fromItem.hasTag("NotRealItem")) {
+                    var dlc2: String = item3.dlc;
+                    enumParam = dlc2;
                     if (dlc2 != null) {
-                        var12 = dlc2;
+                        enumParam = dlc2;
                         var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
                         if (tool.DLC.installMaskCacheDirty) {
-                            var var83: Int = 0;
-                            var var84: Int = 1;
-                            for (var38 in Type.allEnums(tool.DLCId)) {
-                                if (Api.isDlcInstalled(tool.DLC.getSteamId(var38))) {
-                                    var83 = var83 | var84;
+                            var installMask: Int = 0;
+                            var n: Int = 1;
+                            for (allEnum in Type.allEnums(tool.DLCId)) {
+                                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                                    installMask = installMask | n;
                                 }
-                                var84 = var84 << 1;
+                                n = n << 1;
                             }
-                            tool.DLC.installMask = var83;
+                            tool.DLC.installMask = installMask;
                             tool.DLC.installMaskCacheDirty = false;
                         }
                         switch (enumFromCdbId) {
                             case RiseOfTheGiant:
-                                var82 = tool.DLC.installMask & 1 != 0;
+                                flag = tool.DLC.installMask & 1 != 0;
                             case BadSeed:
-                                var82 = tool.DLC.installMask & 2 != 0;
+                                flag = tool.DLC.installMask & 2 != 0;
                             case FatalFalls:
-                                var82 = tool.DLC.installMask & 4 != 0;
+                                flag = tool.DLC.installMask & 4 != 0;
                             case TheQueenAndTheSea:
-                                var82 = tool.DLC.installMask & 8 != 0;
+                                flag = tool.DLC.installMask & 8 != 0;
                             case Purple:
-                                var82 = tool.DLC.installMask & 16 != 0;
+                                flag = tool.DLC.installMask & 16 != 0;
                         }
                     } else {
-                        var82 = true;
+                        flag = true;
                     }
                 } else {
-                    var82 = false;
+                    flag = false;
                 }
-                if (var82) {
-                    var14.push(var24);
+                if (flag) {
+                    items.push(item3);
                 }
             }
-            var130 = ([] : Array<String>);
-            for (var135 in var14) {
-                var130.push(var135.id);
+            list = ([] : Array<String>);
+            for (item4 in items) {
+                list.push(item4.id);
             }
-            itemsNeeded = var130;
+            itemsNeeded = list;
         } else {
-            var var142: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
-            for (var148 in Cdb.getAllItemsInGame(true)) {
-                if (var148._itemData == null) {
+            var inventItems: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
+            for (item5 in Cdb.getAllItemsInGame(true)) {
+                if (item5._itemData == null) {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind3: tool.InventItemKind = var148.kind;
+                    var kind3: tool.InventItemKind = item5.kind;
                     switch (kind3) {
                         case Weapon(enumParam384):
-                            var12 = enumParam384;
+                            enumParam = enumParam384;
                         case Active(enumParam385):
-                            var12 = enumParam385;
+                            enumParam = enumParam385;
                         case Talisman(enumParam386):
-                            var12 = enumParam386;
+                            enumParam = enumParam386;
                         case BagItem(enumParam387):
-                            var12 = enumParam387;
+                            enumParam = enumParam387;
                         case __D_Passive:
-                            var12 = null;
+                            enumParam = null;
                         case Consumable(enumParam388):
-                            var12 = enumParam388;
+                            enumParam = enumParam388;
                         case PreciousLoot(enumParam389):
-                            var12 = enumParam389;
+                            enumParam = enumParam389;
                         case Meta(enumParam390):
-                            var12 = enumParam390;
+                            enumParam = enumParam390;
                         case Perk(enumParam391):
-                            var12 = enumParam391;
+                            enumParam = enumParam391;
                         case Skin(enumParam392):
-                            var12 = enumParam392;
+                            enumParam = enumParam392;
                         case Head(enumParam393):
-                            var12 = enumParam393;
+                            enumParam = enumParam393;
                         case Aspect(enumParam394):
-                            var12 = enumParam394;
+                            enumParam = enumParam394;
                         case BossRushStatueUnlock(enumParam395):
-                            var12 = enumParam395;
+                            enumParam = enumParam395;
                     }
-                    var25 = dataItem2.byId.get(var12);
-                    var148._itemData = var25;
+                    itemData = dataItem2.byId.get(enumParam);
+                    item5._itemData = itemData;
                 }
-                var var174: Bool;
-                var dlc3: String = var148._itemData.dlc;
-                var12 = dlc3;
+                var flag2: Bool;
+                var dlc3: String = item5._itemData.dlc;
+                enumParam = dlc3;
                 if (dlc3 != null) {
-                    var12 = dlc3;
+                    enumParam = dlc3;
                     var enumFromCdbId2: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc3);
                     if (tool.DLC.installMaskCacheDirty) {
-                        var var175: Int = 0;
-                        var var176: Int = 1;
-                        for (var182 in Type.allEnums(tool.DLCId)) {
-                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var182))) {
-                                var175 = var175 | var176;
+                        var installMask2: Int = 0;
+                        var n2: Int = 1;
+                        for (allEnum2 in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum2))) {
+                                installMask2 = installMask2 | n2;
                             }
-                            var176 = var176 << 1;
+                            n2 = n2 << 1;
                         }
-                        tool.DLC.installMask = var175;
+                        tool.DLC.installMask = installMask2;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId2) {
                         case RiseOfTheGiant:
-                            var174 = tool.DLC.installMask & 1 != 0;
+                            flag2 = tool.DLC.installMask & 1 != 0;
                         case BadSeed:
-                            var174 = tool.DLC.installMask & 2 != 0;
+                            flag2 = tool.DLC.installMask & 2 != 0;
                         case FatalFalls:
-                            var174 = tool.DLC.installMask & 4 != 0;
+                            flag2 = tool.DLC.installMask & 4 != 0;
                         case TheQueenAndTheSea:
-                            var174 = tool.DLC.installMask & 8 != 0;
+                            flag2 = tool.DLC.installMask & 8 != 0;
                         case Purple:
-                            var174 = tool.DLC.installMask & 16 != 0;
+                            flag2 = tool.DLC.installMask & 16 != 0;
                     }
                 } else {
-                    var174 = true;
+                    flag2 = true;
                 }
-                if (var174) {
-                    var142.push(var148);
+                if (flag2) {
+                    inventItems.push(item5);
                 }
             }
-            var130 = ([] : Array<String>);
-            for (var231 in var142) {
-                var kind4: tool.InventItemKind = var231.kind;
+            list = ([] : Array<String>);
+            for (inventItem in inventItems) {
+                var kind4: tool.InventItemKind = inventItem.kind;
                 switch (kind4) {
                     case Weapon(enumParam396):
-                        var12 = enumParam396;
+                        enumParam = enumParam396;
                     case Active(enumParam397):
-                        var12 = enumParam397;
+                        enumParam = enumParam397;
                     case Talisman(enumParam398):
-                        var12 = enumParam398;
+                        enumParam = enumParam398;
                     case BagItem(enumParam399):
-                        var12 = enumParam399;
+                        enumParam = enumParam399;
                     case __D_Passive:
-                        var12 = null;
+                        enumParam = null;
                     case Consumable(enumParam400):
-                        var12 = enumParam400;
+                        enumParam = enumParam400;
                     case PreciousLoot(enumParam401):
-                        var12 = enumParam401;
+                        enumParam = enumParam401;
                     case Meta(enumParam402):
-                        var12 = enumParam402;
+                        enumParam = enumParam402;
                     case Perk(enumParam403):
-                        var12 = enumParam403;
+                        enumParam = enumParam403;
                     case Skin(enumParam404):
-                        var12 = enumParam404;
+                        enumParam = enumParam404;
                     case Head(enumParam405):
-                        var12 = enumParam405;
+                        enumParam = enumParam405;
                     case Aspect(enumParam406):
-                        var12 = enumParam406;
+                        enumParam = enumParam406;
                     case BossRushStatueUnlock(enumParam407):
-                        var12 = enumParam407;
+                        enumParam = enumParam407;
                 }
-                var130.push(var12);
+                list.push(enumParam);
             }
-            itemsNeeded = var130;
+            itemsNeeded = list;
         }
         var numFlaskNeed: Int = itemsNeeded.length;
-        var var252: Array<Marker> = ([] : Array<Marker>);
-        for (var41 in sr.getMarkersOfType("CustomDeco")) {
-            if (var41.customId.indexOf("flaskZone", null) != -1) {
-                var252.push(var41);
+        var markers: Array<Marker> = ([] : Array<Marker>);
+        for (item6 in sr.getMarkersOfType("CustomDeco")) {
+            if (item6.customId.indexOf("flaskZone", null) != -1) {
+                markers.push(item6);
             }
         }
-        var fzs: Array<Marker> = var252;
+        var fzs: Array<Marker> = markers;
         if (fzs.length > 0) {
             for (fz in fzs) {
                 (new en.FocusEntity(this.level, sr.x + fz.cx + (fz.width >> 1), sr.y + fz.cy + (fz.height >> 1), false)).init();
@@ -571,24 +571,24 @@ class BiomeDisp extends LevelDisp {
             p = this.posFlasks[idx];
             try {
                 m = this.level.game.user.itemMeta.getItemProgress(id);
-                var25 = Data.item.byId.get(m.itemId);
-                item = var25;
+                itemData = Data.item.byId.get(m.itemId);
+                item = itemData;
                 if (item == null) {
                     continue;
                 }
                 if (m.unlocked && (onlySkin || item.cellCost > 0)) {
-                    var var319: Float = (rseed.seed * 16807.0) % 2147483647.0;
-                    rseed.seed = var319;
-                    (new en.deco.CellFlask(this.level, p.x, p.y, ((Std.int(var319) & 1073741823) : Int) % numFlaskNeed, tool.InventItem.fromItem(item.id, null))).init();
+                    var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+                    rseed.seed = seed;
+                    (new en.deco.CellFlask(this.level, p.x, p.y, ((Std.int(seed) & 1073741823) : Int) % numFlaskNeed, tool.InventItem.fromItem(item.id, null))).init();
                 } else {
-                    var var333: Float = (rseed.seed * 16807.0) % 2147483647.0;
-                    rseed.seed = var333;
-                    (new en.deco.CellFlask(this.level, p.x, p.y, ((Std.int(var333) & 1073741823) : Int) % numFlaskNeed, null)).init();
+                    var seed2: Float = (rseed.seed * 16807.0) % 2147483647.0;
+                    rseed.seed = seed2;
+                    (new en.deco.CellFlask(this.level, p.x, p.y, ((Std.int(seed2) & 1073741823) : Int) % numFlaskNeed, null)).init();
                 }
             } catch (e:String) {
-                var var348: Float = (rseed.seed * 16807.0) % 2147483647.0;
-                rseed.seed = var348;
-                (new en.deco.CellFlask(this.level, p.x, p.y, ((Std.int(var348) & 1073741823) : Int) % numFlaskNeed, null)).init();
+                var seed3: Float = (rseed.seed * 16807.0) % 2147483647.0;
+                rseed.seed = seed3;
+                (new en.deco.CellFlask(this.level, p.x, p.y, ((Std.int(seed3) & 1073741823) : Int) % numFlaskNeed, null)).init();
             }
             idx++;
             if (idx >= this.posFlasks.length) {
@@ -603,33 +603,33 @@ class BiomeDisp extends LevelDisp {
         var x: Float;
         var y: Float;
         if (list == null) {
-            var var13: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
-            for (var23 in (cast (cast (Data.mob.all)) : Array<Rows.MobRow>)) {
-                if (var23.genTags & 1 << 2 != 0 && var23.genTags & 1 << 6 == 0 && var23.id != "AmazonTactic" && var23.id != "AmazonBrutal" && var23.id != "Collector") {
-                    var13.push(var23);
+            var mobs: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
+            for (item in (cast (cast (Data.mob.all)) : Array<Rows.MobRow>)) {
+                if (item.genTags & 1 << 2 != 0 && item.genTags & 1 << 6 == 0 && item.id != "AmazonTactic" && item.id != "AmazonBrutal" && item.id != "Collector") {
+                    mobs.push(item);
                 }
             }
-            list = var13;
+            list = mobs;
         }
         var numPartNeed: Int = list.length;
         var fzs: Array<Marker> = ([] : Array<Marker>);
-        for (var28 in sr.getMarkersOfType("CustomDeco")) {
-            if (var28.customId.indexOf("flaskZone", null) != -1) {
-                fzs.push(var28);
+        for (item2 in sr.getMarkersOfType("CustomDeco")) {
+            if (item2.customId.indexOf("flaskZone", null) != -1) {
+                fzs.push(item2);
             }
         }
         var fms: Marker = sr.getMarkersOfType("Flasks")[0];
         this.posFlasks = ([] : Array<tool.FPoint>);
         for (i in 0...numPartNeed) {
             x = (sr.x + fms.cx + fms.width * (i / numPartNeed)) * 24.0;
-            var var99: Float;
-            var99 = fms.height * 0.65;
+            var value: Float;
+            value = fms.height * 0.65;
             var fmsHeight: Float;
             fmsHeight = fms.height;
-            var var105: Float;
-            var105 = (rseed.seed * 16807.0) % 2147483647.0;
-            rseed.seed = var105;
-            y = (sr.y + fms.cy + (var99 + ((Std.int(var105) & 1073741823) : Int) % 10007 / 10007.0 * (fmsHeight - var99))) * 24.0;
+            var seed: Float;
+            seed = (rseed.seed * 16807.0) % 2147483647.0;
+            rseed.seed = seed;
+            y = (sr.y + fms.cy + (value + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * (fmsHeight - value))) * 24.0;
             this.posFlasks.push(new tool.FPoint(x, y));
         }
         var idx: Int = 0;
@@ -654,9 +654,9 @@ class BiomeDisp extends LevelDisp {
             var lmapWid: Int;
             lmapWid = this.lmap.wid;
             for (cx in 0...lmapWid) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var df: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
+                var lmap: LevelMap;
+                lmap = this.lmap;
+                var df: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
                 if (df & 24 == 8) {
                     super.addTile(this.groupBackWalls, "backWall", cx, cy, null, null, null, null, null, null, null, null, null, null);
                 }
@@ -731,16 +731,16 @@ class BiomeDisp extends LevelDisp {
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
                 var df: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
-                var var15: Bool;
+                var flag: Bool;
                 if (df & 16384 != 0) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var53: Int = (cx >= 0 && cx < lmap2.wid && cy + 1 >= 0 && cy + 1 < lmap2.hei ? lmap2.decoGrid[cx + (cy + 1) * lmap2.wid] : 0);
-                    var15 = var53 & 16384 == 0;
+                    var decoGrid: Int = (cx >= 0 && cx < lmap2.wid && cy + 1 >= 0 && cy + 1 < lmap2.hei ? lmap2.decoGrid[cx + (cy + 1) * lmap2.wid] : 0);
+                    flag = decoGrid & 16384 == 0;
                 } else {
-                    var15 = false;
+                    flag = false;
                 }
-                if (var15) {
+                if (flag) {
                     super.addTile(this.groupGameplayProps, "chainDown", cx, cy, 0.5, cast 0, 0.5, null, null, null, null, null, null, null);
                 } else {
                     if (df & 16384 != 0 && df & 128 == 0) {
@@ -773,64 +773,64 @@ class BiomeDisp extends LevelDisp {
             lmapWid = this.lmap.wid;
             for (cx in 0...lmapWid) {
                 tileName = null;
-                var var12: Int;
-                var12 = i;
+                var n: Int;
+                n = i;
                 i++;
-                if (var12 % 30 == 0) {
+                if (n % 30 == 0) {
                     Boot.tryRender();
                 }
                 var lmap8: LevelMap;
                 lmap8 = this.lmap;
-                var var97: Bool;
-                var var76: LevelMap;
+                var flag: Bool;
+                var lmap: LevelMap;
                 if (cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
                     if (lmap8.collisions[cx + cy * lmap8.wid] & 32 != 0 && this.lmap.hasMarker("VineLadderUp", cx, this.lmap.getGroundY(cx, cy))) {
-                        var97 = true;
+                        flag = true;
                     } else {
-                        var76 = this.lmap;
-                        var97 = cx >= 0 && cx < var76.wid && cy >= 0 && cy < var76.hei && var76.collisions[cx + cy * var76.wid] & 32 != 0 && this.lmap.hasMarker("VineLadderDown", cx, cy - 1);
+                        lmap = this.lmap;
+                        flag = cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei && lmap.collisions[cx + cy * lmap.wid] & 32 != 0 && this.lmap.hasMarker("VineLadderDown", cx, cy - 1);
                     }
                 } else {
-                    var76 = this.lmap;
-                    var97 = cx >= 0 && cx < var76.wid && cy >= 0 && cy < var76.hei && var76.collisions[cx + cy * var76.wid] & 32 != 0 && this.lmap.hasMarker("VineLadderDown", cx, cy - 1);
+                    lmap = this.lmap;
+                    flag = cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei && lmap.collisions[cx + cy * lmap.wid] & 32 != 0 && this.lmap.hasMarker("VineLadderDown", cx, cy - 1);
                 }
-                if (var97) {
+                if (flag) {
                     super.addTile(this.groupFrontWalls, "vineTopOff", cx, cy, 0.5, cast 0, 0.5, null, null, null, null, null, null, null);
                 }
                 var lmap9: LevelMap;
                 lmap9 = this.lmap;
-                var var137: Bool;
+                var flag2: Bool;
                 if (lmap9.hasCollEq(cx, cy, 225, 1)) {
                     var lmap10: LevelMap;
                     lmap10 = this.lmap;
-                    var137 = !(cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei && lmap10.collisions[cx + cy * lmap10.wid] & 64 != 0);
+                    flag2 = !(cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei && lmap10.collisions[cx + cy * lmap10.wid] & 64 != 0);
                 } else {
-                    var137 = false;
+                    flag2 = false;
                 }
-                if (var137) {
+                if (flag2) {
                     var lmap11: LevelMap;
                     lmap11 = this.lmap;
                     var lc: Bool;
                     if (lmap11.hasCollEq(cx - 1, cy, 225, 1)) {
                         var lmap2: LevelMap;
                         lmap2 = this.lmap;
-                        var var158: Int;
-                        var158 = cx - 1;
-                        var var41: Bool;
+                        var n2: Int;
+                        n2 = cx - 1;
+                        var flag3: Bool;
                         if (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                            if (lmap2.collisions[var158 + cy * lmap2.wid] & 8 != 0) {
-                                if (lmap2.hasColl(var158, cy + 1)) {
-                                    var41 = var158 >= 0 && var158 < lmap2.wid && cy - 1 >= 0 && cy - 1 < lmap2.hei && lmap2.collisions[var158 + (cy - 1) * lmap2.wid] & 512 != 0;
+                            if (lmap2.collisions[n2 + cy * lmap2.wid] & 8 != 0) {
+                                if (lmap2.hasColl(n2, cy + 1)) {
+                                    flag3 = n2 >= 0 && n2 < lmap2.wid && cy - 1 >= 0 && cy - 1 < lmap2.hei && lmap2.collisions[n2 + (cy - 1) * lmap2.wid] & 512 != 0;
                                 } else {
-                                    var41 = true;
+                                    flag3 = true;
                                 }
                             } else {
-                                var41 = false;
+                                flag3 = false;
                             }
                         } else {
-                            var41 = false;
+                            flag3 = false;
                         }
-                        lc = !var41;
+                        lc = !flag3;
                     } else {
                         lc = false;
                     }
@@ -840,62 +840,62 @@ class BiomeDisp extends LevelDisp {
                     if (lmap12.hasCollEq(cx + 1, cy, 225, 1)) {
                         var lmap3: LevelMap;
                         lmap3 = this.lmap;
-                        var var231: Int;
-                        var231 = cx + 1;
-                        var var284: Bool;
+                        var n3: Int;
+                        n3 = cx + 1;
+                        var flag4: Bool;
                         if (cx + 1 >= 0 && cx + 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                            if (lmap3.collisions[var231 + cy * lmap3.wid] & 8 != 0) {
-                                if (lmap3.hasColl(var231, cy + 1)) {
-                                    var284 = var231 >= 0 && var231 < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei && lmap3.collisions[var231 + (cy - 1) * lmap3.wid] & 512 != 0;
+                            if (lmap3.collisions[n3 + cy * lmap3.wid] & 8 != 0) {
+                                if (lmap3.hasColl(n3, cy + 1)) {
+                                    flag4 = n3 >= 0 && n3 < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei && lmap3.collisions[n3 + (cy - 1) * lmap3.wid] & 512 != 0;
                                 } else {
-                                    var284 = true;
+                                    flag4 = true;
                                 }
                             } else {
-                                var284 = false;
+                                flag4 = false;
                             }
                         } else {
-                            var284 = false;
+                            flag4 = false;
                         }
-                        rc = !var284;
+                        rc = !flag4;
                     } else {
                         rc = false;
                     }
                     var lmap13: LevelMap;
                     lmap13 = this.lmap;
-                    var var296: Int = (cx >= 0 && cx < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[cx + cy * lmap13.wid] : 0);
+                    var decoGrid: Int = (cx >= 0 && cx < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[cx + cy * lmap13.wid] : 0);
                     var isLadder: Bool;
-                    isLadder = var296 & 16384 != 0;
+                    isLadder = decoGrid & 16384 != 0;
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
-                    var var48: Bool;
+                    var flag5: Bool;
                     if (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
                         if (lmap4.collisions[cx + cy * lmap4.wid] & 8 != 0) {
                             if (lmap4.hasColl(cx, cy + 1)) {
-                                var48 = cx >= 0 && cx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei && lmap4.collisions[cx + (cy - 1) * lmap4.wid] & 512 != 0;
+                                flag5 = cx >= 0 && cx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei && lmap4.collisions[cx + (cy - 1) * lmap4.wid] & 512 != 0;
                             } else {
-                                var48 = true;
+                                flag5 = true;
                             }
                         } else {
-                            var48 = false;
+                            flag5 = false;
                         }
                     } else {
-                        var48 = false;
+                        flag5 = false;
                     }
-                    if (!var48 && !isLadder) {
+                    if (!flag5 && !isLadder) {
                         tileName = "dirt";
                         if (!lc || !rc) {
                             tileName = "stoneWall";
                         }
-                        var var49: Bool;
+                        var flag6: Bool;
                         if (this.useStonePlatform) {
                             var lmap5: LevelMap;
                             lmap5 = this.lmap;
-                            var var366: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
-                            var49 = var366 & 1048576 != 0;
+                            var decoGrid2: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
+                            flag6 = decoGrid2 & 1048576 != 0;
                         } else {
-                            var49 = false;
+                            flag6 = false;
                         }
-                        if (var49) {
+                        if (flag6) {
                             var lmap14: LevelMap;
                             lmap14 = this.lmap;
                             if (!(lmap14.hasCollEq(cx - 1, cy, 225, 1))) {
@@ -913,24 +913,24 @@ class BiomeDisp extends LevelDisp {
                         }
                         var lmap15: LevelMap;
                         lmap15 = this.lmap;
-                        var var50: Bool;
+                        var flag7: Bool;
                         if (lmap15.hasCollEq(cx, cy - 1, 225, 1)) {
                             var lmap16: LevelMap;
                             lmap16 = this.lmap;
-                            var50 = cx >= 0 && cx < lmap16.wid && cy - 1 >= 0 && cy - 1 < lmap16.hei && lmap16.collisions[cx + (cy - 1) * lmap16.wid] & 64 != 0;
+                            flag7 = cx >= 0 && cx < lmap16.wid && cy - 1 >= 0 && cy - 1 < lmap16.hei && lmap16.collisions[cx + (cy - 1) * lmap16.wid] & 64 != 0;
                         } else {
-                            var50 = true;
+                            flag7 = true;
                         }
-                        var var54: Bool;
-                        if (var50) {
+                        var flag8: Bool;
+                        if (flag7) {
                             var lmap17: LevelMap;
                             lmap17 = this.lmap;
-                            var var482: Int = (cx >= 0 && cx < lmap17.wid && cy >= 0 && cy < lmap17.hei ? lmap17.decoGrid[cx + cy * lmap17.wid] : 0);
-                            var54 = var482 & 16777216 == 0;
+                            var decoGrid3: Int = (cx >= 0 && cx < lmap17.wid && cy >= 0 && cy < lmap17.hei ? lmap17.decoGrid[cx + cy * lmap17.wid] : 0);
+                            flag8 = decoGrid3 & 16777216 == 0;
                         } else {
-                            var54 = false;
+                            flag8 = false;
                         }
-                        if (var54) {
+                        if (flag8) {
                             var t: String;
                             t = "ground";
                             if (!lc) {
@@ -944,28 +944,28 @@ class BiomeDisp extends LevelDisp {
                         }
                         var lmap18: LevelMap;
                         lmap18 = this.lmap;
-                        var var56: Bool;
+                        var flag9: Bool;
                         if (lmap18.hasCollEq(cx, cy + 1, 225, 1)) {
                             var lmap7: LevelMap;
                             lmap7 = this.lmap;
-                            var56 = cx >= 0 && cx < lmap7.wid && cy + 1 >= 0 && cy + 1 < lmap7.hei && lmap7.collisions[cx + (cy + 1) * lmap7.wid] & 64 != 0;
+                            flag9 = cx >= 0 && cx < lmap7.wid && cy + 1 >= 0 && cy + 1 < lmap7.hei && lmap7.collisions[cx + (cy + 1) * lmap7.wid] & 64 != 0;
                         } else {
-                            var56 = true;
+                            flag9 = true;
                         }
-                        var var57: Bool;
-                        if (var56) {
+                        var flag10: Bool;
+                        if (flag9) {
                             if (this.useStonePlatform) {
                                 var lmap19: LevelMap;
                                 lmap19 = this.lmap;
-                                var var555: Int = (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei ? lmap19.decoGrid[cx + cy * lmap19.wid] : 0);
-                                var57 = var555 & 1048576 == 0;
+                                var decoGrid4: Int = (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei ? lmap19.decoGrid[cx + cy * lmap19.wid] : 0);
+                                flag10 = decoGrid4 & 1048576 == 0;
                             } else {
-                                var57 = true;
+                                flag10 = true;
                             }
                         } else {
-                            var57 = false;
+                            flag10 = false;
                         }
-                        if (var57) {
+                        if (flag10) {
                             super.addTile(this.groupFrontWalls, "ceiling", cx, cy + 1, null, null, null, null, null, null, null, null, null, null);
                         }
                     } else {
@@ -1051,195 +1051,195 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function renderOneWay(cx: Int, cy: Int, leftCorner: Bool, rightCorner: Bool, isLadder: Bool): Void {
-        var var11: Bool;
+        var hasCollEq: Bool;
         if (!isLadder && leftCorner) {
             var lmap2: LevelMap = this.lmap;
-            var var8: Int = cx - 1;
-            var11 = lmap2.hasCollEq(var8, cy + 1, 225, 1);
+            var n: Int = cx - 1;
+            hasCollEq = lmap2.hasCollEq(n, cy + 1, 225, 1);
         } else {
-            var11 = false;
+            hasCollEq = false;
         }
-        var var113: Bool;
-        if (var11) {
+        var flag: Bool;
+        if (hasCollEq) {
             var lmap4: LevelMap = this.lmap;
-            var var59: Int = cx - 1;
-            var var61: Int = cy + 1;
-            var var18: Bool;
-            if (var59 >= 0 && var59 < lmap4.wid && cy + 1 >= 0 && cy + 1 < lmap4.hei) {
-                if (lmap4.collisions[var59 + var61 * lmap4.wid] & 8 != 0) {
-                    if (lmap4.hasColl(var59, var61 + 1)) {
-                        var18 = var59 >= 0 && var59 < lmap4.wid && var61 - 1 >= 0 && var61 - 1 < lmap4.hei && lmap4.collisions[var59 + (var61 - 1) * lmap4.wid] & 512 != 0;
+            var n2: Int = cx - 1;
+            var n3: Int = cy + 1;
+            var flag2: Bool;
+            if (n2 >= 0 && n2 < lmap4.wid && cy + 1 >= 0 && cy + 1 < lmap4.hei) {
+                if (lmap4.collisions[n2 + n3 * lmap4.wid] & 8 != 0) {
+                    if (lmap4.hasColl(n2, n3 + 1)) {
+                        flag2 = n2 >= 0 && n2 < lmap4.wid && n3 - 1 >= 0 && n3 - 1 < lmap4.hei && lmap4.collisions[n2 + (n3 - 1) * lmap4.wid] & 512 != 0;
                     } else {
-                        var18 = true;
+                        flag2 = true;
                     }
                 } else {
-                    var18 = false;
+                    flag2 = false;
                 }
             } else {
-                var18 = false;
+                flag2 = false;
             }
-            var113 = !var18;
+            flag = !flag2;
         } else {
-            var113 = false;
+            flag = false;
         }
-        var var171: Bool;
-        if (var113) {
+        var flag3: Bool;
+        if (flag) {
             var lmap5: LevelMap = this.lmap;
-            var var117: Int = cx + 1;
+            var n4: Int = cx + 1;
             if (cx + 1 >= 0 && cx + 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
-                if (lmap5.collisions[var117 + cy * lmap5.wid] & 8 != 0) {
-                    if (lmap5.hasColl(var117, cy + 1)) {
-                        var171 = var117 >= 0 && var117 < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei && lmap5.collisions[var117 + (cy - 1) * lmap5.wid] & 512 != 0;
+                if (lmap5.collisions[n4 + cy * lmap5.wid] & 8 != 0) {
+                    if (lmap5.hasColl(n4, cy + 1)) {
+                        flag3 = n4 >= 0 && n4 < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei && lmap5.collisions[n4 + (cy - 1) * lmap5.wid] & 512 != 0;
                     } else {
-                        var171 = true;
+                        flag3 = true;
                     }
                 } else {
-                    var171 = false;
+                    flag3 = false;
                 }
             } else {
-                var171 = false;
+                flag3 = false;
             }
         } else {
-            var171 = false;
+            flag3 = false;
         }
-        var var21: Bool;
-        if (var171) {
+        var flag4: Bool;
+        if (flag3) {
             var lmap6: LevelMap = this.lmap;
-            var var174: Int = cx + 2;
+            var n5: Int = cx + 2;
             if (cx + 2 >= 0 && cx + 2 < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
-                if (lmap6.collisions[var174 + cy * lmap6.wid] & 8 != 0) {
-                    if (lmap6.hasColl(var174, cy + 1)) {
-                        var21 = var174 >= 0 && var174 < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei && lmap6.collisions[var174 + (cy - 1) * lmap6.wid] & 512 != 0;
+                if (lmap6.collisions[n5 + cy * lmap6.wid] & 8 != 0) {
+                    if (lmap6.hasColl(n5, cy + 1)) {
+                        flag4 = n5 >= 0 && n5 < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei && lmap6.collisions[n5 + (cy - 1) * lmap6.wid] & 512 != 0;
                     } else {
-                        var21 = true;
+                        flag4 = true;
                     }
                 } else {
-                    var21 = false;
+                    flag4 = false;
                 }
             } else {
-                var21 = false;
+                flag4 = false;
             }
         } else {
-            var21 = false;
+            flag4 = false;
         }
-        if (var21) {
+        if (flag4) {
             super.addTile(this.groupGameplayProps, "woodenCornerLeft", cx, cy, 0.5, cast 0, 0.5, cast 0, null, null, null, null, null, null);
         } else {
             var lmap7: LevelMap = this.lmap;
-            var var245: Int = (cx + 1 >= 0 && cx + 1 < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + 1 + cy * lmap7.wid] : 0);
-            var var36: Bool;
-            if (var245 & 16384 == 0) {
+            var decoGrid: Int = (cx + 1 >= 0 && cx + 1 < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + 1 + cy * lmap7.wid] : 0);
+            var hasCollEq2: Bool;
+            if (decoGrid & 16384 == 0) {
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var36 = lmap3.hasCollEq(cx + 2, cy, 225, 1);
+                hasCollEq2 = lmap3.hasCollEq(cx + 2, cy, 225, 1);
             } else {
-                var36 = false;
+                hasCollEq2 = false;
             }
-            var var326: Bool;
-            if (var36) {
+            var flag5: Bool;
+            if (hasCollEq2) {
                 var lmap8: LevelMap;
                 lmap8 = this.lmap;
-                var var272: Int;
-                var272 = cx + 2;
-                var var37: Bool;
+                var n6: Int;
+                n6 = cx + 2;
+                var flag6: Bool;
                 if (cx + 2 >= 0 && cx + 2 < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
-                    if (lmap8.collisions[var272 + cy * lmap8.wid] & 8 != 0) {
-                        if (lmap8.hasColl(var272, cy + 1)) {
-                            var37 = var272 >= 0 && var272 < lmap8.wid && cy - 1 >= 0 && cy - 1 < lmap8.hei && lmap8.collisions[var272 + (cy - 1) * lmap8.wid] & 512 != 0;
+                    if (lmap8.collisions[n6 + cy * lmap8.wid] & 8 != 0) {
+                        if (lmap8.hasColl(n6, cy + 1)) {
+                            flag6 = n6 >= 0 && n6 < lmap8.wid && cy - 1 >= 0 && cy - 1 < lmap8.hei && lmap8.collisions[n6 + (cy - 1) * lmap8.wid] & 512 != 0;
                         } else {
-                            var37 = true;
+                            flag6 = true;
                         }
                     } else {
-                        var37 = false;
+                        flag6 = false;
                     }
                 } else {
-                    var37 = false;
+                    flag6 = false;
                 }
-                var326 = !var37;
+                flag5 = !flag6;
             } else {
-                var326 = false;
+                flag5 = false;
             }
-            var var349: Bool;
-            if (var326) {
+            var hasCollEq3: Bool;
+            if (flag5) {
                 var lmap9: LevelMap;
                 lmap9 = this.lmap;
-                var var330: Int;
-                var330 = cx + 2;
-                var349 = lmap9.hasCollEq(var330, cy + 1, 225, 1);
+                var n7: Int;
+                n7 = cx + 2;
+                hasCollEq3 = lmap9.hasCollEq(n7, cy + 1, 225, 1);
             } else {
-                var349 = false;
+                hasCollEq3 = false;
             }
-            var var407: Bool;
-            if (var349) {
+            var flag7: Bool;
+            if (hasCollEq3) {
                 var lmap10: LevelMap;
                 lmap10 = this.lmap;
-                var var352: Int;
-                var352 = cx + 2;
-                var var354: Int;
-                var354 = cy + 1;
-                var var39: Bool;
-                if (var352 >= 0 && var352 < lmap10.wid && cy + 1 >= 0 && cy + 1 < lmap10.hei) {
-                    if (lmap10.collisions[var352 + var354 * lmap10.wid] & 8 != 0) {
-                        if (lmap10.hasColl(var352, var354 + 1)) {
-                            var39 = var352 >= 0 && var352 < lmap10.wid && var354 - 1 >= 0 && var354 - 1 < lmap10.hei && lmap10.collisions[var352 + (var354 - 1) * lmap10.wid] & 512 != 0;
+                var n8: Int;
+                n8 = cx + 2;
+                var n9: Int;
+                n9 = cy + 1;
+                var flag8: Bool;
+                if (n8 >= 0 && n8 < lmap10.wid && cy + 1 >= 0 && cy + 1 < lmap10.hei) {
+                    if (lmap10.collisions[n8 + n9 * lmap10.wid] & 8 != 0) {
+                        if (lmap10.hasColl(n8, n9 + 1)) {
+                            flag8 = n8 >= 0 && n8 < lmap10.wid && n9 - 1 >= 0 && n9 - 1 < lmap10.hei && lmap10.collisions[n8 + (n9 - 1) * lmap10.wid] & 512 != 0;
                         } else {
-                            var39 = true;
+                            flag8 = true;
                         }
                     } else {
-                        var39 = false;
+                        flag8 = false;
                     }
                 } else {
-                    var39 = false;
+                    flag8 = false;
                 }
-                var407 = !var39;
+                flag7 = !flag8;
             } else {
-                var407 = false;
+                flag7 = false;
             }
-            var var465: Bool;
-            if (var407) {
+            var flag9: Bool;
+            if (flag7) {
                 var lmap11: LevelMap;
                 lmap11 = this.lmap;
-                var var411: Int;
-                var411 = cx + 1;
+                var n10: Int;
+                n10 = cx + 1;
                 if (cx + 1 >= 0 && cx + 1 < lmap11.wid && cy >= 0 && cy < lmap11.hei) {
-                    if (lmap11.collisions[var411 + cy * lmap11.wid] & 8 != 0) {
-                        if (lmap11.hasColl(var411, cy + 1)) {
-                            var465 = var411 >= 0 && var411 < lmap11.wid && cy - 1 >= 0 && cy - 1 < lmap11.hei && lmap11.collisions[var411 + (cy - 1) * lmap11.wid] & 512 != 0;
+                    if (lmap11.collisions[n10 + cy * lmap11.wid] & 8 != 0) {
+                        if (lmap11.hasColl(n10, cy + 1)) {
+                            flag9 = n10 >= 0 && n10 < lmap11.wid && cy - 1 >= 0 && cy - 1 < lmap11.hei && lmap11.collisions[n10 + (cy - 1) * lmap11.wid] & 512 != 0;
                         } else {
-                            var465 = true;
+                            flag9 = true;
                         }
                     } else {
-                        var465 = false;
+                        flag9 = false;
                     }
                 } else {
-                    var465 = false;
+                    flag9 = false;
                 }
             } else {
-                var465 = false;
+                flag9 = false;
             }
-            var var42: Bool;
-            if (var465) {
+            var flag10: Bool;
+            if (flag9) {
                 var lmap12: LevelMap;
                 lmap12 = this.lmap;
-                var var468: Int;
-                var468 = cx - 1;
+                var n11: Int;
+                n11 = cx - 1;
                 if (cx - 1 >= 0 && cx - 1 < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
-                    if (lmap12.collisions[var468 + cy * lmap12.wid] & 8 != 0) {
-                        if (lmap12.hasColl(var468, cy + 1)) {
-                            var42 = var468 >= 0 && var468 < lmap12.wid && cy - 1 >= 0 && cy - 1 < lmap12.hei && lmap12.collisions[var468 + (cy - 1) * lmap12.wid] & 512 != 0;
+                    if (lmap12.collisions[n11 + cy * lmap12.wid] & 8 != 0) {
+                        if (lmap12.hasColl(n11, cy + 1)) {
+                            flag10 = n11 >= 0 && n11 < lmap12.wid && cy - 1 >= 0 && cy - 1 < lmap12.hei && lmap12.collisions[n11 + (cy - 1) * lmap12.wid] & 512 != 0;
                         } else {
-                            var42 = true;
+                            flag10 = true;
                         }
                     } else {
-                        var42 = false;
+                        flag10 = false;
                     }
                 } else {
-                    var42 = false;
+                    flag10 = false;
                 }
             } else {
-                var42 = false;
+                flag10 = false;
             }
-            if (var42) {
+            if (flag10) {
                 super.addTile(this.groupGameplayProps, "woodenCornerRight", cx + 1, cy, 0.5, cast 0, 0.5, cast 0, null, null, null, null, null, null);
             }
         }
@@ -1280,25 +1280,25 @@ class BiomeDisp extends LevelDisp {
             var suffix: String = "";
             var xr: Float = 0.0;
             var dx: Int = 0;
-            var var25: Float;
+            var value: Float;
             switch (type) {
                 case TopLeft:
                     suffix = "Left";
-                    var25 = 0.0;
+                    value = 0.0;
                     xr = 0.0;
                     dx = 0;
                 case TopRight:
                     suffix = "Right";
-                    var25 = 1.0;
+                    value = 1.0;
                     xr = 1.0;
                     dx = 0;
                 default:
                     return;
             }
             if (wid >= 6 && hei >= this.bigFrontCornerMinHei) {
-                super.addTile(this.groupFrontWalls, "blackBeam_top" + suffix, cx - dx, cy - 1, var25, cast 0, xr, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWalls, "blackBeam_top" + suffix, cx - dx, cy - 1, value, cast 0, xr, null, null, null, null, null, null, null);
             } else {
-                super.addTile(this.groupFrontWalls, "littleBlackBeam_top" + suffix, cx - dx, cy, var25, cast 0, xr, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWalls, "littleBlackBeam_top" + suffix, cx - dx, cy, value, cast 0, xr, null, null, null, null, null, null, null);
             }
             var l: PointLight = super.addDecoLight((cx + 0.5 * dx) * 24.0, (cy + 0.5) * 24.0, this.getHighlightColor());
             l.visibilityGroup = 0;
@@ -1309,27 +1309,27 @@ class BiomeDisp extends LevelDisp {
     public override function renderFloorStamps(): Void {
         for (room in this.lmap.rooms) {
             for (marker in room.getMarkersOfType("BreakableWall")) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var var14: DecoFlag;
-                var14 = DecoFlag.NoFrontDeco;
-                var var38: Int;
-                var38 = room.x + marker.cx;
-                var var42: Int;
-                var42 = room.y + marker.cy + marker.height;
+                var lmap: LevelMap;
+                lmap = this.lmap;
+                var noFrontDeco: DecoFlag;
+                noFrontDeco = DecoFlag.NoFrontDeco;
+                var n: Int;
+                n = room.x + marker.cx;
+                var n2: Int;
+                n2 = room.y + marker.cy + marker.height;
                 var markerWidth: Int;
                 markerWidth = marker.width;
                 var markerHeight:Int = 1;
-                for (var18 in 0...markerHeight) {
-                    for (var21 in 0...markerWidth) {
-                        var var45: Int;
-                        var45 = var38 + var21 + (var42 + var18) * lmap2.wid;
-                        var decoGrid2: Array<Int>;
-                        decoGrid2 = lmap2.decoGrid;
-                        var var48: Int;
-                        var48 = 1 << Type.enumIndex(var14);
-                        var oldFlags:Int = decoGrid2[var45];
-                        decoGrid2[var45] = oldFlags | var48;
+                for (i in 0...markerHeight) {
+                    for (i2 in 0...markerWidth) {
+                        var n3: Int;
+                        n3 = n + i2 + (n2 + i) * lmap.wid;
+                        var decoGrid: Array<Int>;
+                        decoGrid = lmap.decoGrid;
+                        var n4: Int;
+                        n4 = 1 << Type.enumIndex(noFrontDeco);
+                        var oldFlags:Int = decoGrid[n3];
+                        decoGrid[n3] = oldFlags | n4;
                     }
                 }
             }
@@ -1423,43 +1423,43 @@ class BiomeDisp extends LevelDisp {
                         }
                         sprName = (Main.ME.options.altFakeBlackWalls ? (({ var lib: SpriteLib = this.level.slib; var k: String = "override_" + "fakeBlackWall_light"; (k == null ? lib.currentGroup : lib.groups.get(k)); }) != null ? "override_" + "fakeBlackWall_light" : "fakeBlackWall_light") : (({ var lib: SpriteLib = this.level.slib; var k: String = "override_" + "fakeBlackWall"; (k == null ? lib.currentGroup : lib.groups.get(k)); }) != null ? "override_" + "fakeBlackWall" : "fakeBlackWall"));
                         var groupFrontWalls2: StaticGeometryGroup = this.groupFrontWalls;
-                        var var187: Int = Std.int((cx + 0.5) * 24.0);
-                        var var193: Int = Std.int((cy + 0.5) * 24.0);
-                        var var208: Float = this.rng.random(2) * 2 - 1;
-                        var var221: Float = this.rng.random(2) * 2 - 1;
-                        var var49: h2d.Tile = (StringTools.startsWith(sprName, "override_") ? this.level.slib.getTileRandom(sprName, 0.5, 0.5, this.rng.random, null) : Assets.common.getTileRandom(sprName, 0.5, 0.5, this.rng.random, null));
-                        if (var49 == null) {
+                        var n: Int = Std.int((cx + 0.5) * 24.0);
+                        var n2: Int = Std.int((cy + 0.5) * 24.0);
+                        var value: Float = this.rng.random(2) * 2 - 1;
+                        var value2: Float = this.rng.random(2) * 2 - 1;
+                        var tileRandom: h2d.Tile = (StringTools.startsWith(sprName, "override_") ? this.level.slib.getTileRandom(sprName, 0.5, 0.5, this.rng.random, null) : Assets.common.getTileRandom(sprName, 0.5, 0.5, this.rng.random, null));
+                        if (tileRandom == null) {
                             tool.log.LogUtils.logError("Try to add empty tile on tile group.", cast { fileName: "libs/heaps/StaticGeometryGroup.hx", lineNumber: 33, className: "libs.heaps.StaticGeometryGroup", methodName: "addTransform" });
                         } else {
-                            var objectFromTile: h2d.TileGroup = groupFrontWalls2.getObjectFromTile(var49);
+                            var objectFromTile: h2d.TileGroup = groupFrontWalls2.getObjectFromTile(tileRandom);
                             if (objectFromTile != null) {
-                                objectFromTile.content.addTransform(var187, var193, var208, var221, 0.0, objectFromTile.curColor, var49);
+                                objectFromTile.content.addTransform(n, n2, value, value2, 0.0, objectFromTile.curColor, tileRandom);
                             }
                         }
                     }
                 }
             }
             for (m in r.getMarkersOfType("SecretBlackWall")) {
-                var var252: Int = r.x + m.cx + m.width;
-                for (cx in r.x + m.cx...var252) {
-                    var var260: Int = r.y + m.cy + m.height;
-                    for (cy in r.y + m.cy...var260) {
+                var n3: Int = r.x + m.cx + m.width;
+                for (cx in r.x + m.cx...n3) {
+                    var n4: Int = r.y + m.cy + m.height;
+                    for (cy in r.y + m.cy...n4) {
                         if (this.lmap.hasCollEq(cx, cy, 225, 1) && !isFlagged(this.lmap, cx, cy, 64) && !isOneWay(this.lmap, cx, cy)) {
                             continue;
                         }
                         sprName = (({ var lib: SpriteLib = this.level.slib; var k: String = "override_" + "secretBlackWall"; (k == null ? lib.currentGroup : lib.groups.get(k)); }) != null ? "override_" + "secretBlackWall" : "secretBlackWall");
                         var groupFrontWalls3: StaticGeometryGroup = this.groupFrontWalls;
-                        var var372: Int = Std.int((cx + 0.5) * 24.0);
-                        var var378: Int = Std.int((cy + 0.5) * 24.0);
-                        var var394: Float = this.rng.random(2) * 2 - 1;
-                        var var410: Float = this.rng.random(2) * 2 - 1;
-                        var var419: h2d.Tile = (StringTools.startsWith(sprName, "override_") ? this.level.slib.getTileRandom(sprName, 0.5, 0.5, this.rng.random, null) : Assets.common.getTileRandom(sprName, 0.5, 0.5, this.rng.random, null));
-                        if (var419 == null) {
+                        var n5: Int = Std.int((cx + 0.5) * 24.0);
+                        var n6: Int = Std.int((cy + 0.5) * 24.0);
+                        var value3: Float = this.rng.random(2) * 2 - 1;
+                        var value4: Float = this.rng.random(2) * 2 - 1;
+                        var tileRandom2: h2d.Tile = (StringTools.startsWith(sprName, "override_") ? this.level.slib.getTileRandom(sprName, 0.5, 0.5, this.rng.random, null) : Assets.common.getTileRandom(sprName, 0.5, 0.5, this.rng.random, null));
+                        if (tileRandom2 == null) {
                             tool.log.LogUtils.logError("Try to add empty tile on tile group.", cast { fileName: "libs/heaps/StaticGeometryGroup.hx", lineNumber: 33, className: "libs.heaps.StaticGeometryGroup", methodName: "addTransform" });
                         } else {
-                            var objectFromTile2: h2d.TileGroup = groupFrontWalls3.getObjectFromTile(var419);
+                            var objectFromTile2: h2d.TileGroup = groupFrontWalls3.getObjectFromTile(tileRandom2);
                             if (objectFromTile2 != null) {
-                                objectFromTile2.content.addTransform(var372, var378, var394, var410, 0.0, objectFromTile2.curColor, var419);
+                                objectFromTile2.content.addTransform(n5, n6, value3, value4, 0.0, objectFromTile2.curColor, tileRandom2);
                             }
                         }
                     }
@@ -1470,15 +1470,15 @@ class BiomeDisp extends LevelDisp {
 
     public function isValidForPlants(cx: Int, cy: Int): Bool {
         var lmap2: LevelMap = this.lmap;
-        var var16: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-        var var10: Bool;
-        if (var16 & 268452032 == 64) {
+        var decoGrid: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
+        var flag: Bool;
+        if (decoGrid & 268452032 == 64) {
             var lmap3: LevelMap = this.lmap;
-            var10 = cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei && lmap3.collisions[cx + cy * lmap3.wid] & 64 != 0;
+            flag = cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei && lmap3.collisions[cx + cy * lmap3.wid] & 64 != 0;
         } else {
             return false;
         }
-        return !var10;
+        return !flag;
     }
 
     public override function renderFrontVegetation(): Void {
@@ -1490,9 +1490,9 @@ class BiomeDisp extends LevelDisp {
         }
         var hasOnewaySpecificFoliage: Bool = this.level.slib.groups.get("onewayFoliage") != null;
         var addElem: ((String, Int, Int, Float, Float, Null<Float>, Null<Float>) -> Void) = function(k, k1, cx, cy, sx, sy: Null<Float> = 0.5, xr: Null<Float> = 0.5) {
-        var var23: Bool;
+        var flag: Bool;
         var lmap3: LevelMap;
-        var var135: Bool;
+        var flag2: Bool;
         var layer: StaticGeometryGroup = this.groupFrontWallProps;
         if (k == "groundFoliage" && hasOnewaySpecificFoliage) {
             var lmap2: LevelMap = this.lmap;
@@ -1501,45 +1501,45 @@ class BiomeDisp extends LevelDisp {
                     if (lmap2.collisions[k1 + cx * lmap2.wid] & 8 != 0) {
                         if (lmap2.hasColl(k1, cx + 1)) {
                             var rpAbove = cx - 1;
-                            var23 = k1 >= 0 && k1 < lmap2.wid && rpAbove >= 0 && rpAbove < lmap2.hei && lmap2.collisions[k1 + rpAbove * lmap2.wid] & 512 != 0;
+                            flag = k1 >= 0 && k1 < lmap2.wid && rpAbove >= 0 && rpAbove < lmap2.hei && lmap2.collisions[k1 + rpAbove * lmap2.wid] & 512 != 0;
                         } else {
-                            var23 = true;
+                            flag = true;
                         }
                     } else {
-                        var23 = false;
+                        flag = false;
                     }
                 } else {
-                    var23 = false;
+                    flag = false;
                 }
             } else {
-                var23 = false;
+                flag = false;
             }
         } else {
-            var23 = false;
+            flag = false;
         }
-        if (var23) {
+        if (flag) {
             var lmap4: LevelMap = this.lmap;
             if (lmap4.hasCollEq(k1 - 1, cx, 225, 1)) {
                 lmap3 = this.lmap;
-                var135 = !(lmap3.hasCollEq(k1 + 1, cx, 225, 1));
+                flag2 = !(lmap3.hasCollEq(k1 + 1, cx, 225, 1));
             } else {
-                var135 = true;
+                flag2 = true;
             }
-            if (var135) {
+            if (flag2) {
                 return;
             }
             k = "onewayFoliage";
             layer = this.groupMainProps;
         }
         var t: h2d.Tile = this.level.slib.getTileRandom(k, 0.5, 0.5, this.rng.random, null);
-        var var144: Int = Std.int((k1 + cast(sy, Float) + 0.5) * 24.0);
-        var var152: Int = Std.int((cx + cast(xr, Float) + 0.5) * 24.0);
+        var n: Int = Std.int((k1 + cast(sy, Float) + 0.5) * 24.0);
+        var n2: Int = Std.int((cx + cast(xr, Float) + 0.5) * 24.0);
         if (t == null) {
             tool.log.LogUtils.logError("Try to add empty tile on tile group.", cast { fileName: "libs/heaps/StaticGeometryGroup.hx", lineNumber: 33, className: "libs.heaps.StaticGeometryGroup", methodName: "addTransform" });
         } else {
             var objectFromTile: h2d.TileGroup = layer.getObjectFromTile(t);
             if (objectFromTile != null) {
-                objectFromTile.content.addTransform(var144, var152, cy, sx, 0.0, objectFromTile.curColor, t);
+                objectFromTile.content.addTransform(n, n2, cy, sx, 0.0, objectFromTile.curColor, t);
             }
         }
         return;
@@ -1555,221 +1555,221 @@ class BiomeDisp extends LevelDisp {
                 if (!(p < threshold) && this.isValidForPlants(cx, cy)) {
                     var rng2: Rand;
                     rng2 = this.rng;
-                    var var93: Float;
-                    var93 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var93;
-                    var var117: Bool;
-                    if (((Std.int(var93) & 1073741823) : Int) % 10007 / 10007.0 < 0.85) {
+                    var seed: Float;
+                    seed = (rng2.seed * 16807.0) % 2147483647.0;
+                    rng2.seed = seed;
+                    var flag3: Bool;
+                    if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.85) {
                         var lmap5: LevelMap;
                         lmap5 = this.lmap;
-                        var117 = !(lmap5.hasColl(cx, cy - 1));
+                        flag3 = !(lmap5.hasColl(cx, cy - 1));
                     } else {
-                        var117 = false;
+                        flag3 = false;
                     }
                     var s: Float;
-                    if (var117) {
+                    if (flag3) {
                         if (randScale) {
                             var rng3: Rand;
                             rng3 = this.rng;
-                            var var122: Float;
-                            var122 = (rng3.seed * 16807.0) % 2147483647.0;
-                            rng3.seed = var122;
-                            s = 0.75 + ((Std.int(var122) & 1073741823) : Int) % 10007 / 10007.0 * 0.25;
+                            var seed8: Float;
+                            seed8 = (rng3.seed * 16807.0) % 2147483647.0;
+                            rng3.seed = seed8;
+                            s = 0.75 + ((Std.int(seed8) & 1073741823) : Int) % 10007 / 10007.0 * 0.25;
                         } else {
                             s = 1.0;
                         }
-                        var var46: Bool;
+                        var flag4: Bool;
                         if (this.lmap.biome.id == "Astrolab") {
                             var lmap6: LevelMap;
                             lmap6 = this.lmap;
-                            var var146: Int = (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0);
-                            var46 = var146 & 16777216 == 0;
+                            var decoGrid: Int = (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0);
+                            flag4 = decoGrid & 16777216 == 0;
                         } else {
-                            var46 = true;
+                            flag4 = true;
                         }
-                        if (var46) {
+                        if (flag4) {
                             var rng10: Rand;
                             rng10 = this.rng;
-                            var var158: Float;
-                            var158 = (rng10.seed * 16807.0) % 2147483647.0;
-                            rng10.seed = var158;
-                            var var169: Float;
-                            var169 = s * (((Std.int(var158) & 1073741823) : Int) % 2 * 2 - 1);
+                            var seed9: Float;
+                            seed9 = (rng10.seed * 16807.0) % 2147483647.0;
+                            rng10.seed = seed9;
+                            var value: Float;
+                            value = s * (((Std.int(seed9) & 1073741823) : Int) % 2 * 2 - 1);
                             var rng4: Rand;
                             rng4 = this.rng;
-                            var var47: Null<Bool>;
-                            var47 = true;
-                            if (var47 == null) {
-                                var47 = false;
+                            var flag5: Null<Bool>;
+                            flag5 = true;
+                            if (flag5 == null) {
+                                flag5 = false;
                             }
-                            var var176: Float;
-                            var176 = (rng4.seed * 16807.0) % 2147483647.0;
-                            rng4.seed = var176;
-                            var var185: Float;
-                            var185 = ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0 * 0.2;
-                            var var200: Int;
-                            if (cast(var47, Bool)) {
-                                var var190: Float;
-                                var190 = (rng4.seed * 16807.0) % 2147483647.0;
-                                rng4.seed = var190;
-                                var200 = ((Std.int(var190) & 1073741823) : Int) % 2 * 2 - 1;
+                            var seed10: Float;
+                            seed10 = (rng4.seed * 16807.0) % 2147483647.0;
+                            rng4.seed = seed10;
+                            var value2: Float;
+                            value2 = ((Std.int(seed10) & 1073741823) : Int) % 10007 / 10007.0 * 0.2;
+                            var n3: Int;
+                            if (cast(flag5, Bool)) {
+                                var seed11: Float;
+                                seed11 = (rng4.seed * 16807.0) % 2147483647.0;
+                                rng4.seed = seed11;
+                                n3 = ((Std.int(seed11) & 1073741823) : Int) % 2 * 2 - 1;
                             } else {
-                                var200 = 1;
+                                n3 = 1;
                             }
                             var rng5: Rand;
                             rng5 = this.rng;
-                            var var206: Float;
-                            var206 = (rng5.seed * 16807.0) % 2147483647.0;
-                            rng5.seed = var206;
-                            addElem("groundFoliage", cx, cy, var169, s, var185 * var200, -(0.6 + ((Std.int(var206) & 1073741823) : Int) % 10007 / 10007.0 * 0.09999999999999998));
+                            var seed12: Float;
+                            seed12 = (rng5.seed * 16807.0) % 2147483647.0;
+                            rng5.seed = seed12;
+                            addElem("groundFoliage", cx, cy, value, s, value2 * n3, -(0.6 + ((Std.int(seed12) & 1073741823) : Int) % 10007 / 10007.0 * 0.09999999999999998));
                         }
                     }
                     var rng11: Rand;
                     rng11 = this.rng;
-                    var var224: Float;
-                    var224 = (rng11.seed * 16807.0) % 2147483647.0;
-                    rng11.seed = var224;
-                    var var254: Bool;
-                    if (((Std.int(var224) & 1073741823) : Int) % 10007 / 10007.0 < 0.65) {
+                    var seed13: Float;
+                    seed13 = (rng11.seed * 16807.0) % 2147483647.0;
+                    rng11.seed = seed13;
+                    var flag6: Bool;
+                    if (((Std.int(seed13) & 1073741823) : Int) % 10007 / 10007.0 < 0.65) {
                         var lmap7: LevelMap;
                         lmap7 = this.lmap;
-                        var254 = !(lmap7.hasColl(cx, cy + 1));
+                        flag6 = !(lmap7.hasColl(cx, cy + 1));
                     } else {
-                        var254 = false;
+                        flag6 = false;
                     }
-                    var var60: Bool;
-                    if (var254) {
+                    var hasCollEq: Bool;
+                    if (flag6) {
                         var lmap8: LevelMap;
                         lmap8 = this.lmap;
-                        var60 = lmap8.hasCollEq(cx, cy - 1, 225, 1);
+                        hasCollEq = lmap8.hasCollEq(cx, cy - 1, 225, 1);
                     } else {
-                        var60 = false;
+                        hasCollEq = false;
                     }
-                    var var61: Bool;
-                    if (var60) {
+                    var hasCollEq2: Bool;
+                    if (hasCollEq) {
                         var lmap9: LevelMap;
                         lmap9 = this.lmap;
-                        var61 = lmap9.hasCollEq(cx - 1, cy, 225, 1);
+                        hasCollEq2 = lmap9.hasCollEq(cx - 1, cy, 225, 1);
                     } else {
-                        var61 = false;
+                        hasCollEq2 = false;
                     }
-                    var var62: Bool;
-                    if (var61) {
+                    var hasCollEq3: Bool;
+                    if (hasCollEq2) {
                         var lmap10: LevelMap;
                         lmap10 = this.lmap;
-                        var62 = lmap10.hasCollEq(cx + 1, cy, 225, 1);
+                        hasCollEq3 = lmap10.hasCollEq(cx + 1, cy, 225, 1);
                     } else {
-                        var62 = false;
+                        hasCollEq3 = false;
                     }
-                    if (var62) {
+                    if (hasCollEq3) {
                         if (randScale) {
                             var rng12: Rand;
                             rng12 = this.rng;
-                            var var317: Float;
-                            var317 = (rng12.seed * 16807.0) % 2147483647.0;
-                            rng12.seed = var317;
-                            s = 0.75 + ((Std.int(var317) & 1073741823) : Int) % 10007 / 10007.0 * 0.25;
+                            var seed14: Float;
+                            seed14 = (rng12.seed * 16807.0) % 2147483647.0;
+                            rng12.seed = seed14;
+                            s = 0.75 + ((Std.int(seed14) & 1073741823) : Int) % 10007 / 10007.0 * 0.25;
                         } else {
                             s = 1.0;
                         }
                         var rng13: Rand;
                         rng13 = this.rng;
-                        var var336: Float;
-                        var336 = (rng13.seed * 16807.0) % 2147483647.0;
-                        rng13.seed = var336;
-                        var var347: Float;
-                        var347 = s * (((Std.int(var336) & 1073741823) : Int) % 2 * 2 - 1);
+                        var seed15: Float;
+                        seed15 = (rng13.seed * 16807.0) % 2147483647.0;
+                        rng13.seed = seed15;
+                        var value3: Float;
+                        value3 = s * (((Std.int(seed15) & 1073741823) : Int) % 2 * 2 - 1);
                         var rng14: Rand;
                         rng14 = this.rng;
-                        var var350: Null<Bool>;
-                        var350 = true;
-                        if (var350 == null) {
-                            var350 = false;
+                        var flag7: Null<Bool>;
+                        flag7 = true;
+                        if (flag7 == null) {
+                            flag7 = false;
                         }
-                        var var357: Float;
-                        var357 = (rng14.seed * 16807.0) % 2147483647.0;
-                        rng14.seed = var357;
-                        var var367: Float;
-                        var367 = ((Std.int(var357) & 1073741823) : Int) % 10007 / 10007.0 * 0.2;
-                        var var382: Int;
-                        if (cast(var350, Bool)) {
-                            var var372: Float;
-                            var372 = (rng14.seed * 16807.0) % 2147483647.0;
-                            rng14.seed = var372;
-                            var382 = ((Std.int(var372) & 1073741823) : Int) % 2 * 2 - 1;
+                        var seed16: Float;
+                        seed16 = (rng14.seed * 16807.0) % 2147483647.0;
+                        rng14.seed = seed16;
+                        var value4: Float;
+                        value4 = ((Std.int(seed16) & 1073741823) : Int) % 10007 / 10007.0 * 0.2;
+                        var n4: Int;
+                        if (cast(flag7, Bool)) {
+                            var seed17: Float;
+                            seed17 = (rng14.seed * 16807.0) % 2147483647.0;
+                            rng14.seed = seed17;
+                            n4 = ((Std.int(seed17) & 1073741823) : Int) % 2 * 2 - 1;
                         } else {
-                            var382 = 1;
+                            n4 = 1;
                         }
                         var rng6: Rand;
                         rng6 = this.rng;
-                        var var388: Float;
-                        var388 = (rng6.seed * 16807.0) % 2147483647.0;
-                        rng6.seed = var388;
-                        addElem("roofMoss", cx, cy, var347, s, var367 * var382, 0.55 + ((Std.int(var388) & 1073741823) : Int) % 10007 / 10007.0 * 0.1499999999999999);
+                        var seed18: Float;
+                        seed18 = (rng6.seed * 16807.0) % 2147483647.0;
+                        rng6.seed = seed18;
+                        addElem("roofMoss", cx, cy, value3, s, value4 * n4, 0.55 + ((Std.int(seed18) & 1073741823) : Int) % 10007 / 10007.0 * 0.1499999999999999);
                     }
                     var rng15: Rand;
                     rng15 = this.rng;
-                    var var410: Float;
-                    var410 = (rng15.seed * 16807.0) % 2147483647.0;
-                    rng15.seed = var410;
-                    var var439: Bool;
-                    if (((Std.int(var410) & 1073741823) : Int) % 10007 / 10007.0 < 0.85) {
+                    var seed19: Float;
+                    seed19 = (rng15.seed * 16807.0) % 2147483647.0;
+                    rng15.seed = seed19;
+                    var flag8: Bool;
+                    if (((Std.int(seed19) & 1073741823) : Int) % 10007 / 10007.0 < 0.85) {
                         var lmap11: LevelMap;
                         lmap11 = this.lmap;
-                        var439 = !(lmap11.hasColl(cx - 1, cy));
+                        flag8 = !(lmap11.hasColl(cx - 1, cy));
                     } else {
-                        var439 = false;
+                        flag8 = false;
                     }
-                    var var498: Bool;
-                    if (var439) {
+                    var flag9: Bool;
+                    if (flag8) {
                         if (hasOnewaySpecificFoliage) {
                             var lmap12: LevelMap;
                             lmap12 = this.lmap;
-                            var var66: Bool;
+                            var flag10: Bool;
                             if (cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
                                 if (cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
                                     if (lmap12.collisions[cx + cy * lmap12.wid] & 8 != 0) {
                                         if (lmap12.hasColl(cx, cy + 1)) {
                                             var rpAbove2 = cy - 1;
-                                            var66 = cx >= 0 && cx < lmap12.wid && rpAbove2 >= 0 && rpAbove2 < lmap12.hei && lmap12.collisions[cx + rpAbove2 * lmap12.wid] & 512 != 0;
+                                            flag10 = cx >= 0 && cx < lmap12.wid && rpAbove2 >= 0 && rpAbove2 < lmap12.hei && lmap12.collisions[cx + rpAbove2 * lmap12.wid] & 512 != 0;
                                         } else {
-                                            var66 = true;
+                                            flag10 = true;
                                         }
                                     } else {
-                                        var66 = false;
+                                        flag10 = false;
                                     }
                                 } else {
-                                    var66 = false;
+                                    flag10 = false;
                                 }
                             } else {
-                                var66 = false;
+                                flag10 = false;
                             }
-                            var498 = !var66;
+                            flag9 = !flag10;
                         } else {
-                            var498 = true;
+                            flag9 = true;
                         }
                     } else {
-                        var498 = false;
+                        flag9 = false;
                     }
                     var i: Int;
-                    if (var498) {
+                    if (flag9) {
                         i = 0;
                         var rng16: Rand;
                         rng16 = this.rng;
-                        var var506: Float;
-                        var506 = (rng16.seed * 16807.0) % 2147483647.0;
-                        rng16.seed = var506;
-                        var var513: Int;
-                        var513 = 2 + ((Std.int(var506) & 1073741823) : Int) % 2;
-                        while (i < var513) {
+                        var seed20: Float;
+                        seed20 = (rng16.seed * 16807.0) % 2147483647.0;
+                        rng16.seed = seed20;
+                        var n5: Int;
+                        n5 = 2 + ((Std.int(seed20) & 1073741823) : Int) % 2;
+                        while (i < n5) {
                             i++;
                             if (randScale) {
                                 var rng17: Rand;
                                 rng17 = this.rng;
-                                var var519: Float;
-                                var519 = (rng17.seed * 16807.0) % 2147483647.0;
-                                rng17.seed = var519;
-                                s = 0.5 + ((Std.int(var519) & 1073741823) : Int) % 10007 / 10007.0 * 0.5;
+                                var seed21: Float;
+                                seed21 = (rng17.seed * 16807.0) % 2147483647.0;
+                                rng17.seed = seed21;
+                                s = 0.5 + ((Std.int(seed21) & 1073741823) : Int) % 10007 / 10007.0 * 0.5;
                             } else {
                                 s = 1.0;
                             }
@@ -1777,119 +1777,119 @@ class BiomeDisp extends LevelDisp {
                             rng18 = this.rng;
                             var seed2: Float;
                             seed2 = rng18.seed;
-                            var var538: Float;
-                            var538 = (rng18.seed * 16807.0) % 2147483647.0;
-                            rng18.seed = var538;
-                            var var549: Float;
-                            var549 = s * (((Std.int(var538) & 1073741823) : Int) % 2 * 2 - 1);
-                            var var567: Float;
+                            var seed22: Float;
+                            seed22 = (rng18.seed * 16807.0) % 2147483647.0;
+                            rng18.seed = seed22;
+                            var value5: Float;
+                            value5 = s * (((Std.int(seed22) & 1073741823) : Int) % 2 * 2 - 1);
+                            var value6: Float;
                             if (this.flipPlantsVertically) {
                                 var rng7: Rand;
                                 rng7 = this.rng;
-                                var var555: Float;
-                                var555 = (rng7.seed * 16807.0) % 2147483647.0;
-                                rng7.seed = var555;
-                                var567 = s * (((Std.int(var555) & 1073741823) : Int) % 2 * 2 - 1);
+                                var seed23: Float;
+                                seed23 = (rng7.seed * 16807.0) % 2147483647.0;
+                                rng7.seed = seed23;
+                                value6 = s * (((Std.int(seed23) & 1073741823) : Int) % 2 * 2 - 1);
                             } else {
-                                var567 = s;
+                                value6 = s;
                             }
                             var rng19: Rand;
                             rng19 = this.rng;
                             var seed3: Float;
                             seed3 = rng19.seed;
-                            var var573: Float;
-                            var573 = (rng19.seed * 16807.0) % 2147483647.0;
-                            rng19.seed = var573;
-                            var var586: Float;
-                            var586 = -(0.1 + ((Std.int(var573) & 1073741823) : Int) % 10007 / 10007.0 * 0.4);
+                            var seed24: Float;
+                            seed24 = (rng19.seed * 16807.0) % 2147483647.0;
+                            rng19.seed = seed24;
+                            var value7: Float;
+                            value7 = -(0.1 + ((Std.int(seed24) & 1073741823) : Int) % 10007 / 10007.0 * 0.4);
                             var rng8: Rand;
                             rng8 = this.rng;
-                            var var588: Null<Bool>;
-                            var588 = true;
-                            if (var588 == null) {
-                                var588 = false;
+                            var flag11: Null<Bool>;
+                            flag11 = true;
+                            if (flag11 == null) {
+                                flag11 = false;
                             }
                             var seed4: Float;
                             seed4 = rng8.seed;
-                            var var595: Float;
-                            var595 = (rng8.seed * 16807.0) % 2147483647.0;
-                            rng8.seed = var595;
-                            var var603: Float;
-                            var603 = ((Std.int(var595) & 1073741823) : Int) % 10007 / 10007.0;
-                            var var619: Int;
-                            if (cast(var588, Bool)) {
-                                var var610: Float;
-                                var610 = (rng8.seed * 16807.0) % 2147483647.0;
-                                rng8.seed = var610;
-                                var619 = ((Std.int(var610) & 1073741823) : Int) % 2 * 2 - 1;
+                            var seed25: Float;
+                            seed25 = (rng8.seed * 16807.0) % 2147483647.0;
+                            rng8.seed = seed25;
+                            var value8: Float;
+                            value8 = ((Std.int(seed25) & 1073741823) : Int) % 10007 / 10007.0;
+                            var n6: Int;
+                            if (cast(flag11, Bool)) {
+                                var seed26: Float;
+                                seed26 = (rng8.seed * 16807.0) % 2147483647.0;
+                                rng8.seed = seed26;
+                                n6 = ((Std.int(seed26) & 1073741823) : Int) % 2 * 2 - 1;
                             } else {
-                                var619 = 1;
+                                n6 = 1;
                             }
-                            addElem("leaf", cx, cy, var549, var567, var586, var603 * 0.4 * var619);
+                            addElem("leaf", cx, cy, value5, value6, value7, value8 * 0.4 * n6);
                         }
                     }
                     var rng20: Rand;
                     rng20 = this.rng;
-                    var var629: Float;
-                    var629 = (rng20.seed * 16807.0) % 2147483647.0;
-                    rng20.seed = var629;
-                    var var659: Bool;
-                    if (((Std.int(var629) & 1073741823) : Int) % 10007 / 10007.0 < 0.85) {
+                    var seed27: Float;
+                    seed27 = (rng20.seed * 16807.0) % 2147483647.0;
+                    rng20.seed = seed27;
+                    var flag12: Bool;
+                    if (((Std.int(seed27) & 1073741823) : Int) % 10007 / 10007.0 < 0.85) {
                         var lmap13: LevelMap;
                         lmap13 = this.lmap;
-                        var659 = !(lmap13.hasColl(cx + 1, cy));
+                        flag12 = !(lmap13.hasColl(cx + 1, cy));
                     } else {
-                        var659 = false;
+                        flag12 = false;
                     }
-                    var var718: Bool;
-                    if (var659) {
+                    var flag13: Bool;
+                    if (flag12) {
                         if (hasOnewaySpecificFoliage) {
                             var lmap14: LevelMap;
                             lmap14 = this.lmap;
-                            var var73: Bool;
+                            var flag14: Bool;
                             if (cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei) {
                                 if (cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei) {
                                     if (lmap14.collisions[cx + cy * lmap14.wid] & 8 != 0) {
                                         if (lmap14.hasColl(cx, cy + 1)) {
                                             var rpAbove3 = cy - 1;
-                                            var73 = cx >= 0 && cx < lmap14.wid && rpAbove3 >= 0 && rpAbove3 < lmap14.hei && lmap14.collisions[cx + rpAbove3 * lmap14.wid] & 512 != 0;
+                                            flag14 = cx >= 0 && cx < lmap14.wid && rpAbove3 >= 0 && rpAbove3 < lmap14.hei && lmap14.collisions[cx + rpAbove3 * lmap14.wid] & 512 != 0;
                                         } else {
-                                            var73 = true;
+                                            flag14 = true;
                                         }
                                     } else {
-                                        var73 = false;
+                                        flag14 = false;
                                     }
                                 } else {
-                                    var73 = false;
+                                    flag14 = false;
                                 }
                             } else {
-                                var73 = false;
+                                flag14 = false;
                             }
-                            var718 = !var73;
+                            flag13 = !flag14;
                         } else {
-                            var718 = true;
+                            flag13 = true;
                         }
                     } else {
-                        var718 = false;
+                        flag13 = false;
                     }
-                    if (var718) {
+                    if (flag13) {
                         i = 0;
                         var rng21: Rand;
                         rng21 = this.rng;
-                        var var726: Float;
-                        var726 = (rng21.seed * 16807.0) % 2147483647.0;
-                        rng21.seed = var726;
-                        var var733: Int;
-                        var733 = 2 + ((Std.int(var726) & 1073741823) : Int) % 2;
-                        while (i < var733) {
+                        var seed28: Float;
+                        seed28 = (rng21.seed * 16807.0) % 2147483647.0;
+                        rng21.seed = seed28;
+                        var n7: Int;
+                        n7 = 2 + ((Std.int(seed28) & 1073741823) : Int) % 2;
+                        while (i < n7) {
                             i++;
                             if (randScale) {
                                 var rng22: Rand;
                                 rng22 = this.rng;
-                                var var739: Float;
-                                var739 = (rng22.seed * 16807.0) % 2147483647.0;
-                                rng22.seed = var739;
-                                s = 0.5 + ((Std.int(var739) & 1073741823) : Int) % 10007 / 10007.0 * 0.5;
+                                var seed29: Float;
+                                seed29 = (rng22.seed * 16807.0) % 2147483647.0;
+                                rng22.seed = seed29;
+                                s = 0.5 + ((Std.int(seed29) & 1073741823) : Int) % 10007 / 10007.0 * 0.5;
                             } else {
                                 s = 1.0;
                             }
@@ -1897,55 +1897,55 @@ class BiomeDisp extends LevelDisp {
                             rng23 = this.rng;
                             var seed5: Float;
                             seed5 = rng23.seed;
-                            var var758: Float;
-                            var758 = (rng23.seed * 16807.0) % 2147483647.0;
-                            rng23.seed = var758;
-                            var var769: Float;
-                            var769 = s * (((Std.int(var758) & 1073741823) : Int) % 2 * 2 - 1);
-                            var var788: Float;
+                            var seed30: Float;
+                            seed30 = (rng23.seed * 16807.0) % 2147483647.0;
+                            rng23.seed = seed30;
+                            var value9: Float;
+                            value9 = s * (((Std.int(seed30) & 1073741823) : Int) % 2 * 2 - 1);
+                            var value10: Float;
                             if (this.flipPlantsVertically) {
                                 var rng24: Rand;
                                 rng24 = this.rng;
-                                var var776: Float;
-                                var776 = (rng24.seed * 16807.0) % 2147483647.0;
-                                rng24.seed = var776;
-                                var788 = s * (((Std.int(var776) & 1073741823) : Int) % 2 * 2 - 1);
+                                var seed31: Float;
+                                seed31 = (rng24.seed * 16807.0) % 2147483647.0;
+                                rng24.seed = seed31;
+                                value10 = s * (((Std.int(seed31) & 1073741823) : Int) % 2 * 2 - 1);
                             } else {
-                                var788 = s;
+                                value10 = s;
                             }
                             var rng25: Rand;
                             rng25 = this.rng;
                             var seed6: Float;
                             seed6 = rng25.seed;
-                            var var794: Float;
-                            var794 = (rng25.seed * 16807.0) % 2147483647.0;
-                            rng25.seed = var794;
-                            var var806: Float;
-                            var806 = 0.1 + ((Std.int(var794) & 1073741823) : Int) % 10007 / 10007.0 * 0.4;
+                            var seed32: Float;
+                            seed32 = (rng25.seed * 16807.0) % 2147483647.0;
+                            rng25.seed = seed32;
+                            var value11: Float;
+                            value11 = 0.1 + ((Std.int(seed32) & 1073741823) : Int) % 10007 / 10007.0 * 0.4;
                             var rng9: Rand;
                             rng9 = this.rng;
-                            var var808: Null<Bool>;
-                            var808 = true;
-                            if (var808 == null) {
-                                var808 = false;
+                            var flag15: Null<Bool>;
+                            flag15 = true;
+                            if (flag15 == null) {
+                                flag15 = false;
                             }
                             var seed7: Float;
                             seed7 = rng9.seed;
-                            var var815: Float;
-                            var815 = (rng9.seed * 16807.0) % 2147483647.0;
-                            rng9.seed = var815;
-                            var var823: Float;
-                            var823 = ((Std.int(var815) & 1073741823) : Int) % 10007 / 10007.0;
-                            var var841: Int;
-                            if (cast(var808, Bool)) {
-                                var var831: Float;
-                                var831 = (rng9.seed * 16807.0) % 2147483647.0;
-                                rng9.seed = var831;
-                                var841 = ((Std.int(var831) & 1073741823) : Int) % 2 * 2 - 1;
+                            var seed33: Float;
+                            seed33 = (rng9.seed * 16807.0) % 2147483647.0;
+                            rng9.seed = seed33;
+                            var value12: Float;
+                            value12 = ((Std.int(seed33) & 1073741823) : Int) % 10007 / 10007.0;
+                            var n8: Int;
+                            if (cast(flag15, Bool)) {
+                                var seed34: Float;
+                                seed34 = (rng9.seed * 16807.0) % 2147483647.0;
+                                rng9.seed = seed34;
+                                n8 = ((Std.int(seed34) & 1073741823) : Int) % 2 * 2 - 1;
                             } else {
-                                var841 = 1;
+                                n8 = 1;
                             }
-                            addElem("leaf", cx, cy, var769, var788, var806, var823 * 0.4 * var841);
+                            addElem("leaf", cx, cy, value9, value10, value11, value12 * 0.4 * n8);
                         }
                     }
                 }
@@ -1961,40 +1961,40 @@ class BiomeDisp extends LevelDisp {
             start = -1;
             var xmin: Int;
             xmin = start;
-            var var18: Int;
-            var18 = 0;
+            var n: Int;
+            n = 0;
             var lmapWid: Int;
             lmapWid = this.lmap.wid;
-            while (var18 < lmapWid) {
+            while (n < lmapWid) {
                 var cx: Int;
-                cx = var18;
+                cx = n;
                 var xmax: Int;
                 xmax = cx;
                 xmax = cx;
-                var18++;
+                n++;
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var var46: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
-                var var27: Bool;
-                if (var46 & 512 != 0) {
+                var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
+                var flag: Bool;
+                if (decoGrid & 512 != 0) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var61: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                    var27 = var61 & 131072 == 0;
+                    var decoGrid2: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
+                    flag = decoGrid2 & 131072 == 0;
                 } else {
-                    var27 = false;
+                    flag = false;
                 }
-                var var28: Bool;
-                if (var27) {
+                var flag2: Bool;
+                if (flag) {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
-                    var var78: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
-                    var28 = var78 & 134217728 == 0;
+                    var decoGrid3: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
+                    flag2 = decoGrid3 & 134217728 == 0;
                 } else {
-                    var28 = false;
+                    flag2 = false;
                 }
                 var isValid: Bool;
-                isValid = var28 && cx < this.lmap.wid - 1;
+                isValid = flag2 && cx < this.lmap.wid - 1;
                 if (start < 0 && isValid) {
                     start = cx;
                 } else {
@@ -2004,9 +2004,9 @@ class BiomeDisp extends LevelDisp {
                         if (width < 4) {
                             start = -1;
                         } else {
-                            var tgSmoke2: h2d.TileGroup;
-                            tgSmoke2 = this.tgSmoke;
-                            tgSmoke2.content.addTransform(start * 24, (cy + 1) * 24, width * 24 / tile.width, 1.0, 0.0, tgSmoke2.curColor, tile);
+                            var tgSmoke: h2d.TileGroup;
+                            tgSmoke = this.tgSmoke;
+                            tgSmoke.content.addTransform(start * 24, (cy + 1) * 24, width * 24 / tile.width, 1.0, 0.0, tgSmoke.curColor, tile);
                             start = -1;
                         }
                     }
@@ -2048,44 +2048,44 @@ class BiomeDisp extends LevelDisp {
                     b.x = x;
                     b.y = y;
                     bTile2 = b.tile;
-                    var var121: Float = m.width * 24 + padding * 2;
-                    var var126: Int;
-                    if (var121 > 0.0) {
-                        var var123: Int = Std.int(var121 + 0.5);
-                        var126 = (var123 < var121 ? var123 + 1 : var123);
+                    var value: Float = m.width * 24 + padding * 2;
+                    var n2: Int;
+                    if (value > 0.0) {
+                        var n3: Int = Std.int(value + 0.5);
+                        n2 = (n3 < value ? n3 + 1 : n3);
                     } else {
-                        if (var121 < 0.0) {
-                            var var130: Int = Std.int(var121 - 0.5);
-                            var126 = (var130 < var121 ? var130 + 1 : var130);
+                        if (value < 0.0) {
+                            var n4: Int = Std.int(value - 0.5);
+                            n2 = (n4 < value ? n4 + 1 : n4);
                         } else {
-                            var126 = 0;
+                            n2 = 0;
                         }
                     }
-                    var var139: Float = m.height * 24 + padding;
-                    var var145: Int;
-                    if (var139 > 0.0) {
-                        var var142: Int = Std.int(var139 + 0.5);
-                        var145 = (var142 < var139 ? var142 + 1 : var142);
+                    var value2: Float = m.height * 24 + padding;
+                    var n5: Int;
+                    if (value2 > 0.0) {
+                        var n7: Int = Std.int(value2 + 0.5);
+                        n5 = (n7 < value2 ? n7 + 1 : n7);
                     } else {
-                        if (var139 < 0.0) {
-                            var var149: Int = Std.int(var139 - 0.5);
-                            var145 = (var149 < var139 ? var149 + 1 : var149);
+                        if (value2 < 0.0) {
+                            var n8: Int = Std.int(value2 - 0.5);
+                            n5 = (n8 < value2 ? n8 + 1 : n8);
                         } else {
-                            var145 = 0;
+                            n5 = 0;
                         }
                     }
-                    bTile2.setSize(var126, var145);
+                    bTile2.setSize(n2, n5);
                     b.set_tileWrap(true);
                     var bColor: h3d.Vector = b.color;
                     var lmapBiome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
                     lmapBiome = (cast this.lmap.biome);
                     var water2: Int = lmapBiome.water;
                     var rpAlpha = 255.0;
-                    var var162: Int = Std.int(rpAlpha) << 24 | water2;
-                    bColor.x = (var162 >> 16 & 255) / 255.0;
-                    bColor.y = (var162 >> 8 & 255) / 255.0;
-                    bColor.z = (var162 & 255) / 255.0;
-                    bColor.w = (var162 >>> 24) / 255.0;
+                    var n9: Int = Std.int(rpAlpha) << 24 | water2;
+                    bColor.x = (n9 >> 16 & 255) / 255.0;
+                    bColor.y = (n9 >> 8 & 255) / 255.0;
+                    bColor.z = (n9 & 255) / 255.0;
+                    bColor.w = (n9 >>> 24) / 255.0;
                     b.alpha = 0.6;
                     bArray.push({ b: b, dx: i * 24 });
                 }
@@ -2098,28 +2098,28 @@ class BiomeDisp extends LevelDisp {
                 bitmap.scaleX = m.width * 24;
                 for (i in 0...m.width) {
                     var rng2: Rand = this.rng;
-                    var var55: Null<Bool> = true;
-                    if (var55 == null) {
-                        var55 = false;
+                    var flag: Null<Bool> = true;
+                    if (flag == null) {
+                        flag = false;
                     }
                     var seed2: Float = rng2.seed;
-                    var var228: Float = (seed2 * 16807.0) % 2147483647.0;
-                    rng2.seed = var228;
-                    var var236: Float = ((Std.int(var228) & 1073741823) : Int) % 10007 / 10007.0;
-                    var rpAmp = var236 * 10.0;
-                var var254: Int;
-                    if (cast(var55, Bool)) {
-                        var var244: Float = (rng2.seed * 16807.0) % 2147483647.0;
-                        rng2.seed = var244;
-                        var254 = ((Std.int(var244) & 1073741823) : Int) % 2 * 2 - 1;
+                    var seed: Float = (seed2 * 16807.0) % 2147483647.0;
+                    rng2.seed = seed;
+                    var value3: Float = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
+                    var rpAmp = value3 * 10.0;
+                var n10: Int;
+                    if (cast(flag, Bool)) {
+                        var seed4: Float = (rng2.seed * 16807.0) % 2147483647.0;
+                        rng2.seed = seed4;
+                        n10 = ((Std.int(seed4) & 1073741823) : Int) % 2 * 2 - 1;
                     } else {
-                        var254 = 1;
+                        n10 = 1;
                     }
                     var rng3: Rand = this.rng;
                     var seed3: Float = rng3.seed;
-                    var var260: Float = (seed3 * 16807.0) % 2147483647.0;
-                    rng3.seed = var260;
-                    super.addDecoLight(x + rpAmp * var254 + (i + 0.5) * 24.0, y - ((Std.int(var260) & 1073741823) : Int) % 10007 / 10007.0 * 2.0 * 24.0, this.getOverWaterLight());
+                    var seed5: Float = (seed3 * 16807.0) % 2147483647.0;
+                    rng3.seed = seed5;
+                    super.addDecoLight(x + rpAmp * n10 + (i + 0.5) * 24.0, y - ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 2.0 * 24.0, this.getOverWaterLight());
                 }
                 var levelFx2: Fx = this.level.fx;
                 var rtxe: Null<Float> = null;
@@ -2133,54 +2133,54 @@ class BiomeDisp extends LevelDisp {
                 var emitters2: Array<Emitter> = cast levelFx2.emitters;
                 emitters2.push(e);
                 e.activeCond = () -> {
-                    var viewport2 = levelFx2.viewport;
+                    var viewport = levelFx2.viewport;
                     var x2 = e.x;
                     var y2 = e.y;
                     var padding2 = e.padding;
-                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) return false;
-                    if (viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) return false;
-                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) return false;
-                    if (viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) return false;
+                    if (viewport.x + (viewport.wid >> 1) + padding2 < x2) return false;
+                    if (viewport.x - (viewport.wid >> 1) - padding2 > x2 + e.wid) return false;
+                    if (viewport.y + (viewport.hei >> 1) + padding2 < y2) return false;
+                    if (viewport.y - (viewport.hei >> 1) - padding2 > y2 + e.hei) return false;
                     return true;
                 };
-                var var67: Null<Float> = (m.width * 24 : Float);
-                var var71: Null<Float> = m.height * 24 - dh;
+                var wid: Null<Float> = (m.width * 24 : Float);
+                var hei: Null<Float> = m.height * 24 - dh;
                 e.x = x;
                 e.y = y;
-                if (var67 != null) {
-                    e.wid = cast(var67, Float);
+                if (wid != null) {
+                    e.wid = cast(wid, Float);
                 }
-                if (var71 != null) {
-                    e.hei = cast(var71, Float);
+                if (hei != null) {
+                    e.hei = cast(hei, Float);
                 }
-                if (var71 == null && var67 != null) {
-                    e.hei = cast(var67, Float);
+                if (hei == null && wid != null) {
+                    e.hei = cast(wid, Float);
                 }
                 e.tickS = 0.03;
                 e.onActivate = () -> {
         bitmap.set_visible(true);
-        var var3: Int = 0;
+        var n11: Int = 0;
         while (true) {
-            var length2: Int = bArray.length;
-            if (var3 >= length2) {
+            var length: Int = bArray.length;
+            if (n11 >= length) {
                 break;
             }
-            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[var3];
-            var3++;
+            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[n11];
+            n11++;
             e.b.set_visible(true);
         }
         return;
     };
                 e.onDeactivate = () -> {
         bitmap.set_visible(false);
-        var var3: Int = 0;
+        var n11: Int = 0;
         while (true) {
-            var length2: Int = bArray.length;
-            if (var3 >= length2) {
+            var length: Int = bArray.length;
+            if (n11 >= length) {
                 break;
             }
-            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[var3];
-            var3++;
+            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[n11];
+            n11++;
             e.b.set_visible(false);
         }
         return;
@@ -2188,20 +2188,20 @@ class BiomeDisp extends LevelDisp {
                 var t: Int = 0;
                 e.onUpdate = () -> {
         var i: Int = 0;
-        var var3: Int = 0;
+        var n11: Int = 0;
         while (true) {
-            var length2: Int = bArray.length;
-            if (var3 >= length2) {
+            var length: Int = bArray.length;
+            if (n11 >= length) {
                 break;
             }
-            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[var3];
-            var3++;
+            var e: { var b: h2d.Bitmap; var dx: Float; } = bArray[n11];
+            n11++;
             var bTile: h2d.Tile = e.b.tile;
-            var var23: Float = e.dx + i * 30;
-            var var33: Float = Math.cos(t * 0.02 + i);
-            var var37: Int = Std.int(var23 + var33 * 4.0);
-            var var50: Float = Math.cos(i * 1.5 + t * 0.06);
-            bTile.setPosition(var37, Std.int(4.0 + var50 * 4.0));
+            var value4: Float = e.dx + i * 30;
+            var value5: Float = Math.cos(t * 0.02 + i);
+            var n12: Int = Std.int(value4 + value5 * 4.0);
+            var value6: Float = Math.cos(i * 1.5 + t * 0.06);
+            bTile.setPosition(n12, Std.int(4.0 + value6 * 4.0));
             e.dx -= 0.15;
             i++;
         }
@@ -2220,28 +2220,28 @@ class BiomeDisp extends LevelDisp {
                 var emitters3: Array<Emitter> = cast levelFx3.emitters;
                 emitters3.push(e1);
                 e1.activeCond = () -> {
-                    var viewport2 = levelFx3.viewport;
+                    var viewport = levelFx3.viewport;
                     var x2 = e1.x;
                     var y2 = e1.y;
                     var padding2 = e1.padding;
-                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) return false;
-                    if (viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e1.wid) return false;
-                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) return false;
-                    if (viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e1.hei) return false;
+                    if (viewport.x + (viewport.wid >> 1) + padding2 < x2) return false;
+                    if (viewport.x - (viewport.wid >> 1) - padding2 > x2 + e1.wid) return false;
+                    if (viewport.y + (viewport.hei >> 1) + padding2 < y2) return false;
+                    if (viewport.y - (viewport.hei >> 1) - padding2 > y2 + e1.hei) return false;
                     return true;
                 };
-                var var79: Null<Float> = (m.width * 24 : Float);
-                var var80: Null<Float> = m.height * 24 - dh;
+                var wid2: Null<Float> = (m.width * 24 : Float);
+                var hei2: Null<Float> = m.height * 24 - dh;
                 e1.x = x;
                 e1.y = y;
-                if (var79 != null) {
-                    e1.wid = cast(var79, Float);
+                if (wid2 != null) {
+                    e1.wid = cast(wid2, Float);
                 }
-                if (var80 != null) {
-                    e1.hei = cast(var80, Float);
+                if (hei2 != null) {
+                    e1.hei = cast(hei2, Float);
                 }
-                if (var80 == null && var79 != null) {
-                    e1.hei = cast(var79, Float);
+                if (hei2 == null && wid2 != null) {
+                    e1.hei = cast(wid2, Float);
                 }
                 e1.tickS = 0.5;
                 e1.onUpdate = () -> {
@@ -2249,20 +2249,20 @@ class BiomeDisp extends LevelDisp {
         this.level.fx.waterPoolDisp(e1.x + rnd(6.0, e1.wid - 6.0), e1.y + rnd(3.0, e1.hei - 6.0));
         this.level.fx.waterDirt(e1.x + rnd(2.0, e1.wid - 2.0), e1.y + rnd(3.0, e1.hei), e1.y + 3.0);
         var i: Int = 0;
-        var var90: Float = 0.3 * e1.wid / 24.0;
-        var var15: Int;
-        if (var90 > 0.0) {
-            var var14: Int = Std.int(var90 + 0.5);
-            var15 = (var14 < var90 ? var14 + 1 : var14);
+        var value7: Float = 0.3 * e1.wid / 24.0;
+        var n13: Int;
+        if (value7 > 0.0) {
+            var n6: Int = Std.int(value7 + 0.5);
+            n13 = (n6 < value7 ? n6 + 1 : n6);
         } else {
-            if (var90 < 0.0) {
-                var var98: Int = Std.int(var90 - 0.5);
-                var15 = (var98 < var90 ? var98 + 1 : var98);
+            if (value7 < 0.0) {
+                var n14: Int = Std.int(value7 - 0.5);
+                n13 = (n14 < value7 ? n14 + 1 : n14);
             } else {
-                var15 = 0;
+                n13 = 0;
             }
         }
-        while (i < var15) {
+        while (i < n13) {
             i++;
             this.level.fx.waterPoolSurface(e1.x + rnd(14.0, e1.wid - 14.0), e1.y + rnd(0.0, 1.0, true));
         }
@@ -2356,20 +2356,20 @@ class BiomeDisp extends LevelDisp {
         }
         while (heights.length > 0) {
             var h: Null<Int> = heights.pop();
-            var groupBackWalls2: StaticGeometryGroup = this.groupBackWalls;
-            super.addTile(groupBackWalls2, "" + tname + (h == null ? null : Std.string(h)), tx, ty, null, null, null, null, null, null, null, null, null, null);
+            var groupBackWalls: StaticGeometryGroup = this.groupBackWalls;
+            super.addTile(groupBackWalls, "" + tname + (h == null ? null : Std.string(h)), tx, ty, null, null, null, null, null, null, null, null, null, null);
             ty += cast(h, Int);
         }
-        var var116: Int = cy + hei;
-        for (ty in cy...var116) {
-            var var38: Int = cx + wid;
-            for (tx in cx...var38) {
-                var lmap2: LevelMap = this.lmap;
-                var wid2: Int = lmap2.wid;
-                var var40: Int = tx + ty * wid2;
-                var decoGrid2: Array<Int> = lmap2.decoGrid;
-                var varrmw0: Int = decoGrid2[var40];
-                decoGrid2[var40] = varrmw0 | 16;
+        var n: Int = cy + hei;
+        for (ty in cy...n) {
+            var n2: Int = cx + wid;
+            for (tx in cx...n2) {
+                var lmap: LevelMap = this.lmap;
+                var wid2: Int = lmap.wid;
+                var n3: Int = tx + ty * wid2;
+                var decoGrid: Array<Int> = lmap.decoGrid;
+                var varrmw: Int = decoGrid[n3];
+                decoGrid[n3] = varrmw | 16;
             }
         }
     }
@@ -2391,28 +2391,28 @@ class BiomeDisp extends LevelDisp {
         var widths: Array<Int> = this.getSlicingForWallTransition(wid, tname, this.wallVerticalTrWidthPool);
         while (widths.length > 0) {
             var w: Null<Int> = widths.pop();
-            var groupBackWalls2: StaticGeometryGroup = this.groupBackWalls;
-            var var44: String = "" + tname;
-            var var19: String = (w == null ? null : Std.string(w));
-            super.addTile(groupBackWalls2, var44 + var19, tx, ty, null, null, null, null, null, null, null, null, null, null);
+            var groupBackWalls: StaticGeometryGroup = this.groupBackWalls;
+            var str: String = "" + tname;
+            var str2: String = (w == null ? null : Std.string(w));
+            super.addTile(groupBackWalls, str + str2, tx, ty, null, null, null, null, null, null, null, null, null, null);
             tx += cast(w, Int);
         }
-        var var50: Int = cy + hei;
-        for (ty in cy...var50) {
-            var var31: Int;
-            var31 = cx + wid;
-            for (tx in cx...var31) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
+        var n: Int = cy + hei;
+        for (ty in cy...n) {
+            var n2: Int;
+            n2 = cx + wid;
+            for (tx in cx...n2) {
+                var lmap: LevelMap;
+                lmap = this.lmap;
                 var wid2: Int;
-                wid2 = lmap2.wid;
-                var var33: Int;
-                var33 = tx + ty * lmap2.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var33];
-                decoGrid2[var33] = varrmw0 | 16;
+                wid2 = lmap.wid;
+                var n3: Int;
+                n3 = tx + ty * lmap.wid;
+                var decoGrid: Array<Int>;
+                decoGrid = lmap.decoGrid;
+                var varrmw: Int;
+                varrmw = decoGrid[n3];
+                decoGrid[n3] = varrmw | 16;
             }
         }
     }
@@ -2420,9 +2420,9 @@ class BiomeDisp extends LevelDisp {
     public override function renderWallTransitions(): Void {
         var transitions: Array<DecoTransition> = cast this.listWallTransitions();
         for (t in transitions) {
-            var var4: Int;
-            var4 = Type.enumIndex(t.dir);
-            switch (var4) {
+            var enumIndex: Int;
+            enumIndex = Type.enumIndex(t.dir);
+            switch (enumIndex) {
                 case 0:
                     this.renderVerticalWallTransition(t, false);
                 case 1:
@@ -2441,10 +2441,10 @@ class BiomeDisp extends LevelDisp {
             var lmapHei: Int;
             lmapHei = this.lmap.hei;
             for (cy in 0...lmapHei) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var var27: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                if (var27 & 1024 != 0) {
+                var lmap: LevelMap;
+                lmap = this.lmap;
+                var decoGrid: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
+                if (decoGrid & 1024 != 0) {
                     var l: PointLight;
                     l = super.addDecoLight(cx * 24, (cy + 1.5) * 24.0, this.getHighlightColor());
                     l.visibilityGroup = 0;
@@ -2468,12 +2468,12 @@ class BiomeDisp extends LevelDisp {
             var newSegs: Array<Segment> = new Array();
             for (s in segs) {
                 if (s.b.x - s.a.x == 1) {
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var68: Float;
-                    var68 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var68;
-                    if (cast(ratio, Float) >= ((Std.int(var68) & 1073741823) : Int) % 10007 / 10007.0) {
+                    var rng: Rand;
+                    rng = this.rng;
+                    var seed: Float;
+                    seed = (rng.seed * 16807.0) % 2147483647.0;
+                    rng.seed = seed;
+                    if (cast(ratio, Float) >= ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0) {
                         newSegs.push(s);
                     }
                 } else {
@@ -2483,27 +2483,27 @@ class BiomeDisp extends LevelDisp {
                     th = rmap.getDensityThreshold(cast(ratio, Float));
                     var start: Int;
                     start = -1;
-                    var var89: Int;
-                    var89 = s.b.x - s.a.x;
-                    for (i in 0...var89) {
+                    var n: Int;
+                    n = s.b.x - s.a.x;
+                    for (i in 0...n) {
                         var v: Float;
                         v = rmap.data[i];
                         if (start < 0 && v >= th) {
                             start = i;
                         }
                         if (start >= 0 && v < th) {
-                            var var96: Int;
-                            var96 = s.a.x + i;
-                            newSegs.push(new Segment(new Vertex(s.a.x + start, s.a.y, 0), new Vertex(var96, s.a.y, 0)));
+                            var n2: Int;
+                            n2 = s.a.x + i;
+                            newSegs.push(new Segment(new Vertex(s.a.x + start, s.a.y, 0), new Vertex(n2, s.a.y, 0)));
                         }
                         if (v < th) {
                             start = -1;
                         }
                     }
                     if (start >= 0) {
-                        var var114: Int;
-                        var114 = s.a.x + (s.b.x - s.a.x);
-                        newSegs.push(new Segment(new Vertex(s.a.x + start, s.a.y, 0), new Vertex(var114, s.a.y, 0)));
+                        var n3: Int;
+                        n3 = s.a.x + (s.b.x - s.a.x);
+                        newSegs.push(new Segment(new Vertex(s.a.x + start, s.a.y, 0), new Vertex(n3, s.a.y, 0)));
                     }
                 }
             }
@@ -2535,11 +2535,11 @@ class BiomeDisp extends LevelDisp {
                 bestHei = 0;
                 var floorStampDecksLR2: Array<SizedTileDeck>;
                 floorStampDecksLR2 = cast this.floorStampDecksLR;
-                var length2: Int;
-                length2 = floorStampDecksLR2.length;
-                for (var15 in 0...length2) {
+                var length: Int;
+                length = floorStampDecksLR2.length;
+                for (i in 0...length) {
                     var d: SizedTileDeck;
-                    d = floorStampDecksLR2[var15];
+                    d = floorStampDecksLR2[i];
                     if (d.wid == pwid && phei >= d.hei && d.hei >= bestHei) {
                         deck = d;
                         bestHei = d.hei;
@@ -2591,8 +2591,8 @@ class BiomeDisp extends LevelDisp {
             if (t == null) {
                 break;
             }
-            var var137: Float = px;
-            super.addPixelTile(this.groupFrontWallProps, t.tile, var137, py, setFlags, null, null, null, null, null);
+            var px2: Float = px;
+            super.addPixelTile(this.groupFrontWallProps, t.tile, px2, py, setFlags, null, null, null, null, null);
             pwid -= t.wid;
             px += t.wid;
         }
@@ -2625,28 +2625,28 @@ class BiomeDisp extends LevelDisp {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
                     var x1: Int = cx + w;
-                    var var64: Int = (x1 >= 0 && x1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[x1 + cy * lmap3.wid] : 0);
-                    var var32: Bool;
-                    if (var64 & mask == req) {
+                    var decoGrid3: Int = (x1 >= 0 && x1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[x1 + cy * lmap3.wid] : 0);
+                    var flag: Bool;
+                    if (decoGrid3 & mask == req) {
                         var lmap2: LevelMap;
                         lmap2 = this.lmap;
-                        var var68: Int = cx + w;
+                        var n: Int = cx + w;
                         var y2: Int = cy + 1;
-                        var var78: Int = (var68 >= 0 && var68 < lmap2.wid && y2 >= 0 && y2 < lmap2.hei ? lmap2.decoGrid[var68 + y2 * lmap2.wid] : 0);
-                        var32 = var78 & cmask == creq;
+                        var decoGrid4: Int = (n >= 0 && n < lmap2.wid && y2 >= 0 && y2 < lmap2.hei ? lmap2.decoGrid[n + y2 * lmap2.wid] : 0);
+                        flag = decoGrid4 & cmask == creq;
                     } else {
-                        var32 = false;
+                        flag = false;
                     }
-                    if (var32 && (!usePerlin || (perlin.perlin(this.level.map.seed, (cx + w) * cast(scale, Float), cy * cast(scale, Float), 4) + 1.0) * 0.5 >= threshold)) {
+                    if (flag && (!usePerlin || (perlin.perlin(this.level.map.seed, (cx + w) * cast(scale, Float), cy * cast(scale, Float), 4) + 1.0) * 0.5 >= threshold)) {
                         var lmap4: LevelMap;
                         lmap4 = this.lmap;
-                        var var91: Int;
-                        var91 = cx + w + cy * lmap4.wid;
-                        var decoGrid2: Array<Int>;
-                        decoGrid2 = lmap4.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid2[var91];
-                        decoGrid2[var91] = varrmw0 | 33554432;
+                        var n2: Int;
+                        n2 = cx + w + cy * lmap4.wid;
+                        var decoGrid: Array<Int>;
+                        decoGrid = lmap4.decoGrid;
+                        var varrmw: Int;
+                        varrmw = decoGrid[n2];
+                        decoGrid[n2] = varrmw | 33554432;
                         w++;
                         if (cx + w < this.lmap.wid && w < 5) {
                             continue;
@@ -2673,12 +2673,12 @@ class BiomeDisp extends LevelDisp {
                                 tw = 2;
                             }
                         }
-                        var rng2: Rand;
-                        rng2 = self.rng;
-                        var var139: Float;
-                        var139 = (rng2.seed * 16807.0) % 2147483647.0;
-                        rng2.seed = var139;
-                        if (((Std.int(var139) & 1073741823) : Int) % 2 == 0) {
+                        var rng: Rand;
+                        rng = self.rng;
+                        var seed: Float;
+                        seed = (rng.seed * 16807.0) % 2147483647.0;
+                        rng.seed = seed;
+                        if (((Std.int(seed) & 1073741823) : Int) % 2 == 0) {
                             t.flipX();
                             t.dx = -Std.int(0.0 * t.width);
                             t.dy = -Std.int(0.0 * t.height);
@@ -2699,8 +2699,8 @@ class BiomeDisp extends LevelDisp {
     public function getOverStructureRects(marker: String, yOffset: Int): Array<Pkg_level_BiomeDisp_MarkerRect> {
         var self = this;
         var get2: LibGroup = this.level.slib.groups.get("roofLeft");
-        var var13: FrameData = (get2 == null ? null : get2.frames[0]);
-        var thei: Int = Std.int(var13.realHei / 24.0);
+        var frame: FrameData = (get2 == null ? null : get2.frames[0]);
+        var thei: Int = Std.int(frame.realHei / 24.0);
         var rects: Array<Pkg_level_BiomeDisp_MarkerRect> = ([] : Array<Pkg_level_BiomeDisp_MarkerRect>);
         var cy: Int;
         var xmin: Int;
@@ -2721,17 +2721,17 @@ class BiomeDisp extends LevelDisp {
                     while (true) {
                         var lmap3: LevelMap;
                         lmap3 = self.lmap;
-                        var var69: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
-                        var var39: Bool;
-                        if (var69 & 64 == 0) {
+                        var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
+                        var flag: Bool;
+                        if (decoGrid & 64 == 0) {
                             var lmap2: LevelMap;
                             lmap2 = self.lmap;
-                            var var84: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                            var39 = var84 & 8 == 0;
+                            var decoGrid2: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
+                            flag = decoGrid2 & 8 == 0;
                         } else {
-                            var39 = false;
+                            flag = false;
                         }
-                        if (var39 || cx >= xmax) {
+                        if (flag || cx >= xmax) {
                             break;
                         }
                         cx++;
@@ -2742,17 +2742,17 @@ class BiomeDisp extends LevelDisp {
                     while (true) {
                         var lmap4: LevelMap;
                         lmap4 = self.lmap;
-                        var var101: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
-                        var var125: Bool;
-                        if (var101 & 64 == 0) {
+                        var decoGrid3: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
+                        var flag2: Bool;
+                        if (decoGrid3 & 64 == 0) {
                             var lmap5: LevelMap;
                             lmap5 = self.lmap;
-                            var var118: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
-                            var125 = var118 & 8 == 0;
+                            var decoGrid4: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
+                            flag2 = decoGrid4 & 8 == 0;
                         } else {
-                            var125 = false;
+                            flag2 = false;
                         }
-                        if (!var125 || cx >= xmax) {
+                        if (!flag2 || cx >= xmax) {
                             break;
                         }
                         cx++;
@@ -2796,19 +2796,19 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function mergeOverStructureRects(rects: Array<Pkg_level_BiomeDisp_MarkerRect>): Array<Pkg_level_BiomeDisp_MarkerRect> {
-        var var5: ((Dynamic, Dynamic) -> Int) = function(a: Pkg_level_BiomeDisp_MarkerRect, b: Pkg_level_BiomeDisp_MarkerRect): Int {
+        var fn: ((Dynamic, Dynamic) -> Int) = function(a: Pkg_level_BiomeDisp_MarkerRect, b: Pkg_level_BiomeDisp_MarkerRect): Int {
             if (a.cy == b.cy) {
                 return a.xmin - b.xmin;
             }
             return a.cy - b.cy;
         };
-        rects.sort(var5);
+        rects.sort(fn);
         var i: Int = 0;
         var mergedRects: Array<Pkg_level_BiomeDisp_MarkerRect> = ([] : Array<Pkg_level_BiomeDisp_MarkerRect>);
         while (i < rects.length) {
-            var var14: Int = i;
+            var n: Int = i;
             i++;
-            var r: Pkg_level_BiomeDisp_MarkerRect = rects[var14];
+            var r: Pkg_level_BiomeDisp_MarkerRect = rects[n];
             mergedRects.push(r);
             while (i < rects.length) {
                 var next: Pkg_level_BiomeDisp_MarkerRect;
@@ -2837,18 +2837,18 @@ class BiomeDisp extends LevelDisp {
         var lmap2: LevelMap;
         var hasRightWall: Bool;
         var lmap3: LevelMap;
-        var var38: Bool;
+        var flag: Bool;
         var cx: Int;
         var straightWid: Int;
         var get3: LibGroup;
-        var var236: FrameData;
+        var frame: FrameData;
         var bigWid: Int;
         var get4: LibGroup;
-        var var250: FrameData;
+        var frame2: FrameData;
         var smallWid: Int;
         var get2: LibGroup = this.level.slib.groups.get("roofLeft");
-        var var12: FrameData = (get2 == null ? null : get2.frames[0]);
-        var thei: Int = Math.ceil(var12.hei / 24.0);
+        var frame3: FrameData = (get2 == null ? null : get2.frames[0]);
+        var thei: Int = Math.ceil(frame3.hei / 24.0);
         for (r in rects) {
             cy = r.cy;
             xmin = r.xmin;
@@ -2869,11 +2869,11 @@ class BiomeDisp extends LevelDisp {
             for (ty in visibleYMin...ymax) {
                 lmap3 = this.lmap;
                 if (xmax >= 0 && xmax < lmap3.wid && ty >= 0 && ty < lmap3.hei) {
-                    var38 = lmap3.collisions[xmax + ty * lmap3.wid] & 1 != 0;
+                    flag = lmap3.collisions[xmax + ty * lmap3.wid] & 1 != 0;
                 } else {
-                    var38 = true;
+                    flag = true;
                 }
-                if (!var38) {
+                if (!flag) {
                     hasRightWall = false;
                     break;
                 }
@@ -2913,18 +2913,18 @@ class BiomeDisp extends LevelDisp {
             if (this.lmap.biome.id == "Astrolab") {
                 get3 = this.level.slib.groups.get("domeRoof");
                 if (get3 == null) {
-                    var236 = null;
+                    frame = null;
                 } else {
-                    var236 = get3.frames[0];
+                    frame = get3.frames[0];
                 }
-                bigWid = Math.ceil(var236.wid / 24.0);
+                bigWid = Math.ceil(frame.wid / 24.0);
                 get4 = this.level.slib.groups.get("domeRoofSmall");
                 if (get4 == null) {
-                    var250 = null;
+                    frame2 = null;
                 } else {
-                    var250 = get4.frames[0];
+                    frame2 = get4.frames[0];
                 }
-                smallWid = Math.ceil(var250.wid / 24.0);
+                smallWid = Math.ceil(frame2.wid / 24.0);
                 cx = xmin + (straightWid >> 1);
                 if (straightWid >= bigWid) {
                     super.addTile(this.groupBackWalls, "domeRoof", cx, cy, 0.5, 1.0, 0.5, 1.0, null, 72, null, null, null, null);
@@ -2940,14 +2940,14 @@ class BiomeDisp extends LevelDisp {
     public override function renderRoofs(): Void {
         super.renderRoofs();
         var levelSlib: SpriteLib = this.level.slib;
-        var var31: Bool;
+        var flag: Bool;
         if (0 >= 0 && levelSlib.groups.exists("roofLeft") && (levelSlib.groups.get("roofLeft") : LibGroup).frames.length > 0) {
             var levelSlib2: SpriteLib = this.level.slib;
-            var31 = !(0 >= 0 && levelSlib2.groups.exists("roofRight") && (levelSlib2.groups.get("roofRight") : LibGroup).frames.length > 0);
+            flag = !(0 >= 0 && levelSlib2.groups.exists("roofRight") && (levelSlib2.groups.get("roofRight") : LibGroup).frames.length > 0);
         } else {
-            var31 = true;
+            flag = true;
         }
-        if (var31) {
+        if (flag) {
             return;
         }
         var rects: Array<Pkg_level_BiomeDisp_MarkerRect> = this.getOverStructureRects("OverStructure", 0);
@@ -2963,49 +2963,49 @@ class BiomeDisp extends LevelDisp {
         if (zero >= 0 && levelSlib.groups.exists("woodenBeam") && (levelSlib.groups.get("woodenBeam") : LibGroup).frames.length > zero) {
             for (r in this.level.map.rooms) {
                 for (m in r.getMarkersOfType("UnderStructure")) {
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var76: Int;
-                    var76 = m.width - 4;
-                    var var78: Float;
-                    var78 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var78;
+                    var rng: Rand;
+                    rng = this.rng;
+                    var n: Int;
+                    n = m.width - 4;
+                    var seed: Float;
+                    seed = (rng.seed * 16807.0) % 2147483647.0;
+                    rng.seed = seed;
                     var cx: Int;
-                    cx = r.x + m.cx + ((Std.int(var78) & 1073741823) : Int) % ((var76 + 1) : Int);
+                    cx = r.x + m.cx + ((Std.int(seed) & 1073741823) : Int) % ((n + 1) : Int);
                     var cy: Int;
                     cy = r.y + m.cy - 1;
                     var hei: Int;
                     hei = 1;
                     while (true) {
-                        var var103: Bool = this.lmap.hasColl(cx, cy + hei);
-                        var var35: Bool;
-                        if (var103) {
-                            var35 = this.lmap.hasColl(cx + 1, cy + hei);
+                        var hasColl: Bool = this.lmap.hasColl(cx, cy + hei);
+                        var hasColl2: Bool;
+                        if (hasColl) {
+                            hasColl2 = this.lmap.hasColl(cx + 1, cy + hei);
                         } else {
-                            var35 = false;
+                            hasColl2 = false;
                         }
-                        var var38: Bool;
-                        if (var35) {
-                            var38 = this.lmap.hasColl(cx + 2, cy + hei);
+                        var hasColl3: Bool;
+                        if (hasColl2) {
+                            hasColl3 = this.lmap.hasColl(cx + 2, cy + hei);
                         } else {
-                            var38 = false;
+                            hasColl3 = false;
                         }
-                        var var39: Bool;
-                        if (var38) {
-                            var39 = this.lmap.hasColl(cx + 3, cy + hei);
+                        var hasColl4: Bool;
+                        if (hasColl3) {
+                            hasColl4 = this.lmap.hasColl(cx + 3, cy + hei);
                         } else {
-                            var39 = false;
+                            hasColl4 = false;
                         }
-                        if (!(if (!var39) {
-                            var var40: Null<Int>;
-                            var40 = 0;
+                        if (!(if (!hasColl4) {
+                            var n2: Null<Int>;
+                            n2 = 0;
                             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                             var lootFlag: Null<Int> = null;
                             var gameplayFlag: Null<Int> = null;
                             var metaFlag: Null<Int> = null;
                             var visualFlag: Null<Int> = null;
                             infosFlagsProps = this.lmap.infos.flagsProps;
-                            !(var40 != null ? infosFlagsProps.genFlags & 1 << cast(var40, Int) != 0 : (lootFlag != null ? infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0 : (gameplayFlag != null ? infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0 : (metaFlag != null ? infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0 : (visualFlag != null ? infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0 : true))))) || !this.lmap.hasMarker("BgWall", cx, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 1, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 2, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 3, cy + hei);
+                            !(n2 != null ? infosFlagsProps.genFlags & 1 << cast(n2, Int) != 0 : (lootFlag != null ? infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0 : (gameplayFlag != null ? infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0 : (metaFlag != null ? infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0 : (visualFlag != null ? infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0 : true))))) || !this.lmap.hasMarker("BgWall", cx, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 1, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 2, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 3, cy + hei);
                         } else false)) {
                             break;
                         }
@@ -3053,11 +3053,11 @@ class BiomeDisp extends LevelDisp {
 
     public function addLightFX(group: String): HSpriteBE {
         var assetsFx: SpriteLib = Assets.fx;
-        var sbAddProps2: HSpriteBatch = this.sbAddProps;
-        if (sbAddProps2.tile.isDisposed() && assetsFx.pages.length == 1) {
-            sbAddProps2.tile.setTexture(assetsFx.pages[0].innerTex);
+        var sbAddProps: HSpriteBatch = this.sbAddProps;
+        if (sbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
+            sbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var light_: HSpriteBE = new HSpriteBE(sbAddProps2, assetsFx, group, 0);
+        var light_: HSpriteBE = new HSpriteBE(sbAddProps, assetsFx, group, 0);
         var light_Pivot: SpritePivot = light_.pivot;
         light_Pivot.centerFactorX = 0.0;
         light_Pivot.centerFactorY = 0.0;
@@ -3080,24 +3080,24 @@ class BiomeDisp extends LevelDisp {
 
     public function addTorch(px: Float, py: Float, back: h2d.Tile, checkWallUsed: Bool = true): Void {
         var lmap2: LevelMap = this.lmap;
-        var var8: Int = Std.int(px / 24.0);
-        var var89: Int = Std.int(py / 24.0) - 1;
-        var var96: Int = (var8 >= 0 && var8 < lmap2.wid && var89 >= 0 && var89 < lmap2.hei ? lmap2.decoGrid[var8 + var89 * lmap2.wid] : 0);
-        if (var96 & 262144 != 0 && checkWallUsed) {
+        var n: Int = Std.int(px / 24.0);
+        var n2: Int = Std.int(py / 24.0) - 1;
+        var decoGrid3: Int = (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei ? lmap2.decoGrid[n + n2 * lmap2.wid] : 0);
+        if (decoGrid3 & 262144 != 0 && checkWallUsed) {
             return;
         }
         var lmap3: LevelMap = this.lmap;
-        var var102: Int = Std.int(px / 24.0);
-        var var105: Int = Std.int(py / 24.0) - 1;
-        var var113: Int = (var102 >= 0 && var102 < lmap3.wid && var105 >= 0 && var105 < lmap3.hei ? lmap3.decoGrid[var102 + var105 * lmap3.wid] : 0);
-        if (var113 & 64 != 0) {
+        var n3: Int = Std.int(px / 24.0);
+        var n4: Int = Std.int(py / 24.0) - 1;
+        var decoGrid4: Int = (n3 >= 0 && n3 < lmap3.wid && n4 >= 0 && n4 < lmap3.hei ? lmap3.decoGrid[n3 + n4 * lmap3.wid] : 0);
+        if (decoGrid4 & 64 != 0) {
             return;
         }
         var lmap4: LevelMap = this.lmap;
-        var var120: Int = Std.int(px / 24.0);
-        var var123: Int = Std.int(py / 24.0) - 1;
-        var var131: Int = (var120 >= 0 && var120 < lmap4.wid && var123 >= 0 && var123 < lmap4.hei ? lmap4.decoGrid[var120 + var123 * lmap4.wid] : 0);
-        if (var131 & 16384 != 0) {
+        var n5: Int = Std.int(px / 24.0);
+        var n6: Int = Std.int(py / 24.0) - 1;
+        var decoGrid5: Int = (n5 >= 0 && n5 < lmap4.wid && n6 >= 0 && n6 < lmap4.hei ? lmap4.decoGrid[n5 + n6 * lmap4.wid] : 0);
+        if (decoGrid5 & 16384 != 0) {
             return;
         }
         var px1: Int = Std.int(px);
@@ -3126,9 +3126,9 @@ class BiomeDisp extends LevelDisp {
                 light_.onAnimManAlloc(light_._animManager);
             }
         }
-        var var158: AnimManager = light_._animManager;
-        if (!var158.destroyed && var158.stack.length > 0) {
-            var158.stack[var158.stack.length - 1].speed = 0.5;
+        var animManager: AnimManager = light_._animManager;
+        if (!animManager.destroyed && animManager.stack.length > 0) {
+            animManager.stack[animManager.stack.length - 1].speed = 0.5;
         }
         light_.a = 0.5;
         if (light_._animManager == null) {
@@ -3160,14 +3160,14 @@ class BiomeDisp extends LevelDisp {
             e.padding = 100;
             fx.emitters.push(e);
             e.activeCond = () -> {
-        var viewport2: Viewport = fx.viewport;
+        var viewport: Viewport = fx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) {
+        var padding: Int = e.padding;
+        if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e.wid) {
             return false;
         }
-        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) {
+        if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e.hei) {
             return false;
         }
         return true;
@@ -3196,33 +3196,33 @@ class BiomeDisp extends LevelDisp {
             });
         }
         var lmap5: LevelMap = this.lmap;
-        var var70: DecoFlag = DecoFlag.WallUsed;
-        var var206: Int = Std.int(px1 / 24);
-        var var209: Int = Std.int(py1 / 24) - 1;
-        for (var73 in 0...(cast 2 : Int)) {
-            for (var76 in 0...(cast 1 : Int)) {
-                var var212: Int = var206 + var76 + (var209 + var73) * lmap5.wid;
-                var decoGrid2: Array<Int> = lmap5.decoGrid;
-                var var216: Int = 1 << Type.enumIndex(var70);
-                decoGrid2[var212] = (decoGrid2[var212] : Int) | var216;
+        var wallUsed: DecoFlag = DecoFlag.WallUsed;
+        var n7: Int = Std.int(px1 / 24);
+        var n8: Int = Std.int(py1 / 24) - 1;
+        for (i in 0...(cast 2 : Int)) {
+            for (i2 in 0...(cast 1 : Int)) {
+                var n9: Int = n7 + i2 + (n8 + i) * lmap5.wid;
+                var decoGrid: Array<Int> = lmap5.decoGrid;
+                var n10: Int = 1 << Type.enumIndex(wallUsed);
+                decoGrid[n9] = (decoGrid[n9] : Int) | n10;
             }
         }
         this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px1, py1, 0.1);
     }
 
     public function addLantern(px: Float, py: Float, fxOnly: Bool = false): Void {
-        var var12: Bool;
+        var flag2: Bool;
         if (!fxOnly) {
             var lmap2: LevelMap = this.lmap;
-            var var7: Int = Std.int(px / 24.0);
-            var var69: Int = Std.int(py / 24.0) - 1;
-            var var11: Int = (var7 >= 0 && var7 < lmap2.wid && var69 >= 0 && var69 < lmap2.hei ? lmap2.decoGrid[var7 + var69 * lmap2.wid] : 0);
-            var11 = var11 & 262144;
-            var12 = var11 != 0;
+            var n: Int = Std.int(px / 24.0);
+            var n2: Int = Std.int(py / 24.0) - 1;
+            var decoGrid: Int = (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei ? lmap2.decoGrid[n + n2 * lmap2.wid] : 0);
+            decoGrid = decoGrid & 262144;
+            flag2 = decoGrid != 0;
         } else {
-            var12 = false;
+            flag2 = false;
         }
-        if (var12) {
+        if (flag2) {
             return;
         }
         var px1: Int = Std.int(px);
@@ -3234,25 +3234,25 @@ class BiomeDisp extends LevelDisp {
         this.lightPoints.push(new tool.CPoint(px1, py1));
         var assetsFx2: SpriteLib = Assets.fx;
         var sbAddProps2: HSpriteBatch = this.sbAddProps;
-        var var73: Null<Int> = 0;
-        var var38: Null<Float> = 0.5;
-        var var39: Null<Float> = 0.5;
-        if (var39 == null) {
-            var39 = 0.0;
+        var n3: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var38 == null) {
-            var38 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var73 == null) {
-            var73 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
         if (sbAddProps2.tile.isDisposed() && assetsFx2.pages.length == 1) {
             sbAddProps2.tile.setTexture(assetsFx2.pages[0].innerTex);
         }
-        var fxA: HSpriteBE = new HSpriteBE(sbAddProps2, assetsFx2, "lanternFxA", var73);
+        var fxA: HSpriteBE = new HSpriteBE(sbAddProps2, assetsFx2, "lanternFxA", n3);
         var fxAPivot: SpritePivot = fxA.pivot;
-        fxAPivot.centerFactorX = cast(var38, Float);
-        fxAPivot.centerFactorY = cast(var39, Float);
+        fxAPivot.centerFactorX = cast(centerFactorX, Float);
+        fxAPivot.centerFactorY = cast(centerFactorY, Float);
         fxAPivot.usingFactor = true;
         fxAPivot.isUndefined = false;
         fxA.updateTile();
@@ -3261,35 +3261,35 @@ class BiomeDisp extends LevelDisp {
         fxA.a = 0.5;
         var assetsFx: SpriteLib = Assets.fx;
         var sbAddProps3: HSpriteBatch = this.sbAddProps;
-        var var95: Null<Int> = 0;
-        var var97: Null<Float> = 0.5;
-        var var48: Null<Float> = 0.5;
-        if (var48 == null) {
-            var48 = 0.0;
+        var n4: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var97 == null) {
-            var97 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var95 == null) {
-            var95 = 0;
+        if (n4 == null) {
+            n4 = 0;
         }
         if (sbAddProps3.tile.isDisposed() && assetsFx.pages.length == 1) {
             sbAddProps3.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(sbAddProps3, assetsFx, "lanternFxB", var95);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = cast(var97, Float);
-        pivot2.centerFactorY = cast(var48, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var hSpriteBE: HSpriteBE = new HSpriteBE(sbAddProps3, assetsFx, "lanternFxB", n4);
+        var pivot: SpritePivot = hSpriteBE.pivot;
+        pivot.centerFactorX = cast(centerFactorX2, Float);
+        pivot.centerFactorY = cast(centerFactorY2, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         hSpriteBE.updateTile();
         hSpriteBE.x = px1;
         hSpriteBE.y = py1;
         hSpriteBE.a = 0.5;
-        var rng2: Rand = this.rng;
-        var var127: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var127;
-        this.lanterns.push({ a: fxA, b: hSpriteBE, t: 0.003 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * 0.007 });
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        this.lanterns.push({ a: fxA, b: hSpriteBE, t: 0.003 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.007 });
         if (this.lmap.decoGrid != null) {
             var lmap3: LevelMap = this.lmap;
             var flag: DecoFlag = DecoFlag.WallUsed;
@@ -3332,9 +3332,9 @@ class BiomeDisp extends LevelDisp {
                 light_.onAnimManAlloc(light_._animManager);
             }
         }
-        var var57: AnimManager = light_._animManager;
-        if (!var57.destroyed && var57.stack.length > 0) {
-            var57.stack[var57.stack.length - 1].speed = 0.5;
+        var animManager: AnimManager = light_._animManager;
+        if (!animManager.destroyed && animManager.stack.length > 0) {
+            animManager.stack[animManager.stack.length - 1].speed = 0.5;
         }
         light_.a = 0.5;
         if (light_._animManager == null) {
@@ -3365,20 +3365,20 @@ class BiomeDisp extends LevelDisp {
         e.padding = 100;
         fx.emitters.push(e);
         e.activeCond = () -> {
-            var viewport2: Viewport = fx.viewport;
+            var viewport: Viewport = fx.viewport;
             var x2: Float = e.x;
             var y2: Float = e.y;
-            var padding2: Int = e.padding;
-            if (x2 > viewport2.x + (viewport2.wid >> 1) + padding2) {
+            var padding: Int = e.padding;
+            if (x2 > viewport.x + (viewport.wid >> 1) + padding) {
                 return false;
             }
-            if (x2 + e.wid < viewport2.x - (viewport2.wid >> 1) - padding2) {
+            if (x2 + e.wid < viewport.x - (viewport.wid >> 1) - padding) {
                 return false;
             }
-            if (y2 > viewport2.y + (viewport2.hei >> 1) + padding2) {
+            if (y2 > viewport.y + (viewport.hei >> 1) + padding) {
                 return false;
             }
-            if (y2 + e.hei < viewport2.y - (viewport2.hei >> 1) - padding2) {
+            if (y2 + e.hei < viewport.y - (viewport.hei >> 1) - padding) {
                 return false;
             }
             return true;
@@ -3427,9 +3427,9 @@ class BiomeDisp extends LevelDisp {
                     light_.onAnimManAlloc(light_._animManager);
                 }
             }
-            var var61: AnimManager = light_._animManager;
-            if (!var61.destroyed && var61.stack.length > 0) {
-                var61.stack[var61.stack.length - 1].speed = 0.5;
+            var animManager: AnimManager = light_._animManager;
+            if (!animManager.destroyed && animManager.stack.length > 0) {
+                animManager.stack[animManager.stack.length - 1].speed = 0.5;
             }
             light_.a = 1.0;
             if (light_._animManager == null) {
@@ -3460,20 +3460,20 @@ class BiomeDisp extends LevelDisp {
             e.padding = 100;
             fx.emitters.push(e);
             e.activeCond = () -> {
-                var viewport2: Viewport = fx.viewport;
+                var viewport: Viewport = fx.viewport;
                 var x2: Float = e.x;
                 var y2: Float = e.y;
-                var padding2: Int = e.padding;
-                if (x2 > viewport2.x + (viewport2.wid >> 1) + padding2) {
+                var padding: Int = e.padding;
+                if (x2 > viewport.x + (viewport.wid >> 1) + padding) {
                     return false;
                 }
-                if (x2 + e.wid < viewport2.x - (viewport2.wid >> 1) - padding2) {
+                if (x2 + e.wid < viewport.x - (viewport.wid >> 1) - padding) {
                     return false;
                 }
-                if (y2 > viewport2.y + (viewport2.hei >> 1) + padding2) {
+                if (y2 > viewport.y + (viewport.hei >> 1) + padding) {
                     return false;
                 }
-                if (y2 + e.hei < viewport2.y - (viewport2.hei >> 1) - padding2) {
+                if (y2 + e.hei < viewport.y - (viewport.hei >> 1) - padding) {
                     return false;
                 }
                 return true;
@@ -3503,11 +3503,11 @@ class BiomeDisp extends LevelDisp {
 
     public function addCandle(px: Int, py: Int): Void {
         var variants: Array<String> = ["A", "B"];
-        var rng2: Rand = this.rng;
+        var rng: Rand = this.rng;
         var variantsLength: Int = variants.length;
-        var var44: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var44;
-        var variant: String = variants[((Std.int(var44) & 1073741823) : Int) % variantsLength];
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        var variant: String = variants[((Std.int(seed) & 1073741823) : Int) % variantsLength];
         var t: h2d.Tile = Assets.common.getTile("candle" + variant, 0, 0.5, 1.0, null);
         this.groupMainPropsTop.add(px, py, t);
         var fx: HSpriteBE = this.addLightFX("fxCandle" + variant);
@@ -3528,9 +3528,9 @@ class BiomeDisp extends LevelDisp {
                 fx.onAnimManAlloc(fx._animManager);
             }
         }
-        var var59: AnimManager = fx._animManager;
-        if (!var59.destroyed && var59.stack.length > 0) {
-            var59.stack[var59.stack.length - 1].speed = 0.25;
+        var animManager: AnimManager = fx._animManager;
+        if (!animManager.destroyed && animManager.stack.length > 0) {
+            animManager.stack[animManager.stack.length - 1].speed = 0.25;
         }
         if (fx._animManager == null) {
             fx._animManager = new AnimManager(fx);
@@ -3562,12 +3562,12 @@ class BiomeDisp extends LevelDisp {
         if (!forceHoles && r.rType != "Combat" && (this.level.map.id != "TopClockTower" || r.rType != "Boss")) {
             return;
         }
-        var var43: Int = r.wid * r.hei;
-        var var16: Array<Bool> = [];
-        if (var43 > 0) {
-            var16[var43 - 1] = cast(null, Bool);
+        var n: Int = r.wid * r.hei;
+        var list: Array<Bool> = [];
+        if (n > 0) {
+            list[n - 1] = cast(null, Bool);
         }
-        var rgrid: Array<Bool> = var16;
+        var rgrid: Array<Bool> = list;
         var rHei: Int = r.hei;
         for (y in 0...rHei) {
             var rWid: Int;
@@ -3575,27 +3575,27 @@ class BiomeDisp extends LevelDisp {
             for (x in 0...rWid) {
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var var53: Int;
-                var53 = r.x + x;
-                var var54: Int;
-                var54 = r.y + y;
-                var var60: Int = (var53 >= 0 && var53 < lmap3.wid && var54 >= 0 && var54 < lmap3.hei ? lmap3.decoGrid[var53 + var54 * lmap3.wid] : 0);
-                var var33: Bool;
-                if (var60 & 2 == 0) {
+                var n2: Int;
+                n2 = r.x + x;
+                var n3: Int;
+                n3 = r.y + y;
+                var decoGrid3: Int = (n2 >= 0 && n2 < lmap3.wid && n3 >= 0 && n3 < lmap3.hei ? lmap3.decoGrid[n2 + n3 * lmap3.wid] : 0);
+                var flag: Bool;
+                if (decoGrid3 & 2 == 0) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var67: Int;
-                    var67 = r.x + x;
-                    var var69: Int;
-                    var69 = r.y + y;
-                    var var77: Int = (var67 >= 0 && var67 < lmap2.wid && var69 >= 0 && var69 < lmap2.hei ? lmap2.decoGrid[var67 + var69 * lmap2.wid] : 0);
-                    var33 = var77 & 32 == 0;
+                    var n4: Int;
+                    n4 = r.x + x;
+                    var n5: Int;
+                    n5 = r.y + y;
+                    var decoGrid4: Int = (n4 >= 0 && n4 < lmap2.wid && n5 >= 0 && n5 < lmap2.hei ? lmap2.decoGrid[n4 + n5 * lmap2.wid] : 0);
+                    flag = decoGrid4 & 32 == 0;
                 } else {
-                    var33 = false;
+                    flag = false;
                 }
-                var var86: Int;
-                var86 = x + y * r.wid;
-                rgrid[var86] = var33;
+                var n6: Int;
+                n6 = x + y * r.wid;
+                rgrid[n6] = flag;
             }
         }
         var holeGrid: Array<Bool> = this.createHoleGrid(r, rgrid);
@@ -3612,25 +3612,25 @@ class BiomeDisp extends LevelDisp {
         var xmax: Int = 0;
         var ymin: Int = 99999;
         var ymax: Int = 0;
-        var var96: Int = r.y + r.hei;
-        for (cy in r.y...var96) {
-            var var100: Int;
-            var100 = r.x + r.wid;
-            for (cx in r.x...var100) {
+        var n7: Int = r.y + r.hei;
+        for (cy in r.y...n7) {
+            var n8: Int;
+            n8 = r.x + r.wid;
+            for (cx in r.x...n8) {
                 if (!this.isHole(r, cx, cy, holeGrid)) {
                     continue;
                 }
                 var lmap4: LevelMap;
                 lmap4 = this.lmap;
-                var wid2: Int;
-                wid2 = lmap4.wid;
-                var var105: Int;
-                var105 = cx + cy * lmap4.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap4.decoGrid;
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var105];
-                decoGrid2[var105] = varrmw0 | 16;
+                var wid: Int;
+                wid = lmap4.wid;
+                var n9: Int;
+                n9 = cx + cy * lmap4.wid;
+                var decoGrid: Array<Int>;
+                decoGrid = lmap4.decoGrid;
+                var varrmw: Int;
+                varrmw = decoGrid[n9];
+                decoGrid[n9] = varrmw | 16;
                 if (cx < xmin) {
                     xmin = cx;
                 } else {
@@ -3656,11 +3656,11 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function drawHoleStamps(r: Room, hg: Array<Bool>): Void {
-        var var63: Int = r.y + r.hei + 1;
-        for (cy in r.y...var63) {
-            var var66: Int;
-            var66 = r.x + r.wid + 1;
-            for (cx in r.x...var66) {
+        var n: Int = r.y + r.hei + 1;
+        for (cy in r.y...n) {
+            var n2: Int;
+            n2 = r.x + r.wid + 1;
+            for (cx in r.x...n2) {
                 var sample: Int;
                 sample = 0;
                 sample = sample | (this.isHole(r, cx - 1, cy - 1, hg) ? 1 : 0);
@@ -3671,27 +3671,27 @@ class BiomeDisp extends LevelDisp {
                 t = null;
                 var a: Float;
                 a = 0.0;
-                var var29: Float;
-                var var34: Float;
-                var var40: Float;
-                var var42: Float;
-                var var48: Float;
+                var pi: Float;
+                var pi2: Float;
+                var pi3: Float;
+                var pi4: Float;
+                var pi5: Float;
                 switch (sample) {
                     case 1:
                         t = this.level.slib.getTileRandom("rockStampCorner", 0.5, 0.5, this.rng.random, null);
-                        var29 = Math.PI;
-                        var29 = -Math.PI;
-                        var29 *= 0.5;
-                        a = var29;
+                        pi = Math.PI;
+                        pi = -Math.PI;
+                        pi *= 0.5;
+                        a = pi;
                     case 2:
                         t = this.level.slib.getTileRandom("rockStampCorner", 0.5, 0.5, this.rng.random, null);
                         a = 0.0;
                     case 3:
                         t = this.level.slib.getTileRandom("rockStampSide", 0.5, 0.5, this.rng.random, null);
-                        var34 = Math.PI;
-                        var34 = -Math.PI;
-                        var34 *= 0.5;
-                        a = var34;
+                        pi2 = Math.PI;
+                        pi2 = -Math.PI;
+                        pi2 *= 0.5;
+                        a = pi2;
                     case 4:
                         t = this.level.slib.getTileRandom("rockStampCorner", 0.5, 0.5, this.rng.random, null);
                         a = Math.PI;
@@ -3700,15 +3700,15 @@ class BiomeDisp extends LevelDisp {
                         a = Math.PI;
                     case 7:
                         t = this.level.slib.getTileRandom("rockStampEdge", 0.6, 0.3, this.rng.random, null);
-                        var40 = Math.PI;
-                        var40 = -Math.PI;
-                        var40 *= 0.5;
-                        a = var40;
+                        pi3 = Math.PI;
+                        pi3 = -Math.PI;
+                        pi3 *= 0.5;
+                        a = pi3;
                     case 8:
                         t = this.level.slib.getTileRandom("rockStampCorner", 0.5, 0.5, this.rng.random, null);
-                        var42 = Math.PI;
-                        var42 = Math.PI * 0.5;
-                        a = var42;
+                        pi4 = Math.PI;
+                        pi4 = Math.PI * 0.5;
+                        a = pi4;
                     case 10:
                         t = this.level.slib.getTileRandom("rockStampSide", 0.5, 0.5, this.rng.random, null);
                         a = 0.0;
@@ -3717,9 +3717,9 @@ class BiomeDisp extends LevelDisp {
                         a = 0.0;
                     case 12:
                         t = this.level.slib.getTileRandom("rockStampSide", 0.5, 0.5, this.rng.random, null);
-                        var48 = Math.PI;
-                        var48 = Math.PI * 0.5;
-                        a = var48;
+                        pi5 = Math.PI;
+                        pi5 = Math.PI * 0.5;
+                        a = pi5;
                     case 13:
                         t = this.level.slib.getTileRandom("rockStampEdge", 0.6, 0.3, this.rng.random, null);
                         a = Math.PI;
@@ -3729,13 +3729,13 @@ class BiomeDisp extends LevelDisp {
                     default:
                         continue;
                 }
-                var groupBackWallProps2: StaticGeometryGroup;
-                groupBackWallProps2 = this.groupBackWallProps;
+                var groupBackWallProps: StaticGeometryGroup;
+                groupBackWallProps = this.groupBackWallProps;
                 if (t == null) {
                     tool.log.LogUtils.logError("Try to add empty tile on tile group.", cast { fileName: "libs/heaps/StaticGeometryGroup.hx", lineNumber: 33, className: "libs.heaps.StaticGeometryGroup", methodName: "addTransform" });
                 } else {
                     var objectFromTile: h2d.TileGroup;
-                    objectFromTile = groupBackWallProps2.getObjectFromTile(t);
+                    objectFromTile = groupBackWallProps.getObjectFromTile(t);
                     if (objectFromTile != null) {
                         objectFromTile.content.addTransform(cx * 24, cy * 24, 1.0, 1.0, a, objectFromTile.curColor, t);
                     }
@@ -3809,9 +3809,9 @@ class BiomeDisp extends LevelDisp {
                 fx.onAnimManAlloc(fx._animManager);
             }
         }
-        var var68: AnimManager = fx._animManager;
-        if (!var68.destroyed && var68.stack.length > 0) {
-            var68.stack[var68.stack.length - 1].speed = 0.25;
+        var animManager: AnimManager = fx._animManager;
+        if (!animManager.destroyed && animManager.stack.length > 0) {
+            animManager.stack[animManager.stack.length - 1].speed = 0.25;
         }
         fx.a = 0.5;
         if (fx._animManager == null) {
@@ -3842,9 +3842,9 @@ class BiomeDisp extends LevelDisp {
                 fx.onAnimManAlloc(fx._animManager);
             }
         }
-        var var107: AnimManager = fx._animManager;
-        if (!var107.destroyed && var107.stack.length > 0) {
-            var107.stack[var107.stack.length - 1].speed = 0.25;
+        var animManager2: AnimManager = fx._animManager;
+        if (!animManager2.destroyed && animManager2.stack.length > 0) {
+            animManager2.stack[animManager2.stack.length - 1].speed = 0.25;
         }
         fx.a = 0.5;
         if (fx._animManager == null) {
@@ -3868,64 +3868,64 @@ class BiomeDisp extends LevelDisp {
             var py: Int = Std.int((r.y + m.cy + m.height) * 24);
             x = 0.0;
             y = 0.0;
-            var var31: Bool;
+            var flag: Bool;
             if (!(this.lmap.infos.dlc != "Purple" && pr.Game.ME.user.br_numActivated() == 5)) {
                 var rpGen2: Null<Int> = null;
-                var var26: Null<Int> = 6;
+                var n: Null<Int> = 6;
                 var rpGameplay2: Null<Int> = null;
                 var rpMeta2: Null<Int> = null;
                 var rpVisual2: Null<Int> = null;
                 var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lmap.infos.flagsProps;
                 if (rpGen2 != null) {
-                    var31 = infosFlagsProps.genFlags & 1 << cast(rpGen2, Int) != 0;
+                    flag = infosFlagsProps.genFlags & 1 << cast(rpGen2, Int) != 0;
                 } else {
-                    if (var26 != null) {
-                        var31 = infosFlagsProps.lootFlags & 1 << cast(var26, Int) != 0;
+                    if (n != null) {
+                        flag = infosFlagsProps.lootFlags & 1 << cast(n, Int) != 0;
                     } else {
                         if (rpGameplay2 != null) {
-                            var31 = infosFlagsProps.gameplayFlags & 1 << cast(rpGameplay2, Int) != 0;
+                            flag = infosFlagsProps.gameplayFlags & 1 << cast(rpGameplay2, Int) != 0;
                         } else {
                             if (rpMeta2 != null) {
-                                var31 = infosFlagsProps.metaFlags & 1 << cast(rpMeta2, Int) != 0;
+                                flag = infosFlagsProps.metaFlags & 1 << cast(rpMeta2, Int) != 0;
                             } else {
                                 if (rpVisual2 != null) {
-                                    var31 = infosFlagsProps.visualFlags & 1 << cast(rpVisual2, Int) != 0;
+                                    flag = infosFlagsProps.visualFlags & 1 << cast(rpVisual2, Int) != 0;
                                 } else {
-                                    var31 = true;
+                                    flag = true;
                                 }
                             }
                         }
                     }
                 }
-            } else { var31 = true; }
-            var tileName: String = (var31 ? "collectorBackEmpty" : "collectorBack");
+            } else { flag = true; }
+            var tileName: String = (flag ? "collectorBackEmpty" : "collectorBack");
             var assetsCommon: SpriteLib = Assets.common;
             var rpFrame = 0;
             if (tileName == null || rpFrame < 0 || !assetsCommon.groups.exists(tileName) || (assetsCommon.groups.get(tileName) : LibGroup).frames .length <= rpFrame) {
                 throw "Unknown group " + tileName;
             }
-            var var159: LibGroup = (tileName == null ? assetsCommon.currentGroup : assetsCommon.groups.get(tileName));
-            if (var159.frames.length > 1) {
+            var currentGroup: LibGroup = (tileName == null ? assetsCommon.currentGroup : assetsCommon.groups.get(tileName));
+            if (currentGroup.frames.length > 1) {
                 var rpSmooth: Null<Bool> = null;
                 var rpParent: h2d.Object = null;
                 var hSprite: HSprite = new HSprite(Assets.common, tileName, 0, null);
                 if (rpParent != null) {
                     rpParent.addChild(hSprite);
                 }
-                var pivot2: SpritePivot = hSprite.pivot;
-                pivot2.centerFactorX = 0.0;
-                pivot2.centerFactorY = 0.0;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
+                var pivot: SpritePivot = hSprite.pivot;
+                pivot.centerFactorX = 0.0;
+                pivot.centerFactorY = 0.0;
+                pivot.usingFactor = true;
+                pivot.isUndefined = false;
                 if (rpSmooth != null) {
                     hSprite.smooth = rpSmooth;
                 }
                 var hspr: HSprite = hSprite;
                 var anim: AnimManager = hspr.get_anim();
-                var play2: AnimManager = anim.play(tileName, null, null);
-                var loop2: AnimManager = play2.loop(null);
-                if (!loop2.destroyed && loop2.stack.length > 0) {
-                    loop2.stack[loop2.stack.length - 1].speed = 0.05;
+                var play: AnimManager = anim.play(tileName, null, null);
+                var loop: AnimManager = play.loop(null);
+                if (!loop.destroyed && loop.stack.length > 0) {
+                    loop.stack[loop.stack.length - 1].speed = 0.05;
                 }
                 var hsprPivot: SpritePivot = hspr.pivot;
                 hsprPivot.centerFactorX = 0.5;
@@ -3942,52 +3942,52 @@ class BiomeDisp extends LevelDisp {
                 var ymax: Int = r.y + m.cy + m.height;
                 for (cy in ymin...ymax) {
                     for (cx in xmin...xmax) {
-                        var lmap2: LevelMap = this.lmap;
-                        var rpGrid = lmap2.decoGrid;
-                        rpGrid[cx + cy * lmap2.wid] = lmap2.decoGrid[cx + cy * lmap2.wid] | setFlags;
+                        var lmap: LevelMap = this.lmap;
+                        var rpGrid = lmap.decoGrid;
+                        rpGrid[cx + cy * lmap.wid] = lmap.decoGrid[cx + cy * lmap.wid] | setFlags;
                     }
                 }
-                var var77: h2d.col.IPoint;
+                var iPoint: h2d.col.IPoint;
                 if (!hspr.destroyed && hspr.lib != null && hspr.groupName != null && hspr.frameData != null) {
                     var hsprFrameData: FrameData = hspr.frameData;
                     hspr.rawTile.setPosition(hsprFrameData.x, hsprFrameData.y);
                     hspr.rawTile.setSize(hsprFrameData.wid, hsprFrameData.hei);
-                    var var47: Float = hsprFrameData.realX;
-                    var var74: Float = hsprFrameData.realY;
-                    var realWid2: Float = hsprFrameData.realWid;
-                    var realHei2: Float = hsprFrameData.realHei;
-                    var77 = new h2d.col.IPoint();
+                    var realX: Float = hsprFrameData.realX;
+                    var realY: Float = hsprFrameData.realY;
+                    var realWid: Float = hsprFrameData.realWid;
+                    var realHei: Float = hsprFrameData.realHei;
+                    iPoint = new h2d.col.IPoint();
                     var rpPivot = hspr.pivot;
                     if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                        var77.x = -Std.int(hspr.pivot.coordX + var47);
-                        var77.y = -Std.int(hspr.pivot.coordY + var74);
+                        iPoint.x = -Std.int(hspr.pivot.coordX + realX);
+                        iPoint.y = -Std.int(hspr.pivot.coordY + realY);
                     } else {
                         var rpPivot2 = hspr.pivot;
                         if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
-                            var77.x = -Std.int(realWid2 * hspr.pivot.centerFactorX + var47);
-                            var77.y = -Std.int(realHei2 * hspr.pivot.centerFactorY + var74);
+                            iPoint.x = -Std.int(realWid * hspr.pivot.centerFactorX + realX);
+                            iPoint.y = -Std.int(realHei * hspr.pivot.centerFactorY + realY);
                         }
                     }
                 } else {
-                    var var47: Float = hspr.rawTile.width;
-                    var var74: Float = hspr.rawTile.height;
-                    var77 = new h2d.col.IPoint();
+                    var realX: Float = hspr.rawTile.width;
+                    var realY: Float = hspr.rawTile.height;
+                    iPoint = new h2d.col.IPoint();
                     var rpPivot3 = hspr.pivot;
                     if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
-                        var77.x = -Std.int(hspr.pivot.coordX);
-                        var77.y = -Std.int(hspr.pivot.coordY);
+                        iPoint.x = -Std.int(hspr.pivot.coordX);
+                        iPoint.y = -Std.int(hspr.pivot.coordY);
                     } else {
                         var rpPivot4 = hspr.pivot;
                         if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
-                            var77.x = -Std.int(var47 * hspr.pivot.centerFactorX);
-                            var77.y = -Std.int(var74 * hspr.pivot.centerFactorY);
+                            iPoint.x = -Std.int(realX * hspr.pivot.centerFactorX);
+                            iPoint.y = -Std.int(realY * hspr.pivot.centerFactorY);
                         }
                     }
                 }
                 var hsprRawTile: h2d.Tile = hspr.rawTile;
-                hsprRawTile.dx = var77.x;
+                hsprRawTile.dx = iPoint.x;
                 var hsprRawTile2: h2d.Tile = hspr.rawTile;
-                hsprRawTile2.dy = var77.y;
+                hsprRawTile2.dy = iPoint.y;
                 x = px - hspr.rawTile.width * 0.5;
                 y = py;
             } else {
@@ -3996,37 +3996,37 @@ class BiomeDisp extends LevelDisp {
                 x = px - tile.width * 0.5;
                 y = py;
             }
-            var var89: Bool;
+            var flag2: Bool;
             if (!(this.lmap.infos.dlc != "Purple" && pr.Game.ME.user.br_numActivated() == 5)) {
                 var rpGen: Null<Int> = null;
-                var var305: Null<Int> = 6;
+                var n2: Null<Int> = 6;
                 var rpGameplay: Null<Int> = null;
                 var rpMeta: Null<Int> = null;
                 var rpVisual: Null<Int> = null;
                 var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lmap.infos.flagsProps;
                 if (rpGen != null) {
-                    var89 = infosFlagsProps2.genFlags & 1 << cast(rpGen, Int) != 0;
+                    flag2 = infosFlagsProps2.genFlags & 1 << cast(rpGen, Int) != 0;
                 } else {
-                    if (var305 != null) {
-                        var89 = infosFlagsProps2.lootFlags & 1 << cast(var305, Int) != 0;
+                    if (n2 != null) {
+                        flag2 = infosFlagsProps2.lootFlags & 1 << cast(n2, Int) != 0;
                     } else {
                         if (rpGameplay != null) {
-                            var89 = infosFlagsProps2.gameplayFlags & 1 << cast(rpGameplay, Int) != 0;
+                            flag2 = infosFlagsProps2.gameplayFlags & 1 << cast(rpGameplay, Int) != 0;
                         } else {
                             if (rpMeta != null) {
-                                var89 = infosFlagsProps2.metaFlags & 1 << cast(rpMeta, Int) != 0;
+                                flag2 = infosFlagsProps2.metaFlags & 1 << cast(rpMeta, Int) != 0;
                             } else {
                                 if (rpVisual != null) {
-                                    var89 = infosFlagsProps2.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                                    flag2 = infosFlagsProps2.visualFlags & 1 << cast(rpVisual, Int) != 0;
                                 } else {
-                                    var89 = true;
+                                    flag2 = true;
                                 }
                             }
                         }
                     }
                 }
-            } else { var89 = true; }
-            if (!var89) {
+            } else { flag2 = true; }
+            if (!flag2) {
                 var fx: HSpriteBE = this.addLightFX("fxCandleCollectorLeft");
                 var fxPivot: SpritePivot = fx.pivot;
                 fxPivot.centerFactorX = 0.0;
@@ -4045,9 +4045,9 @@ class BiomeDisp extends LevelDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var var357: AnimManager = fx._animManager;
-                if (!var357.destroyed && var357.stack.length > 0) {
-                    var357.stack[var357.stack.length - 1].speed = 0.5;
+                var animManager: AnimManager = fx._animManager;
+                if (!animManager.destroyed && animManager.stack.length > 0) {
+                    animManager.stack[animManager.stack.length - 1].speed = 0.5;
                 }
                 fx.a = 0.7;
                 if (fx._animManager == null) {
@@ -4059,8 +4059,8 @@ class BiomeDisp extends LevelDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var var382: AnimManager = fx._animManager;
-                var382.unsync();
+                var animManager2: AnimManager = fx._animManager;
+                animManager2.unsync();
                 fx = this.addLightFX("fxCandleCollectorRight");
                 var fxPivot2: SpritePivot = fx.pivot;
                 fxPivot2.centerFactorX = 0.0;
@@ -4079,9 +4079,9 @@ class BiomeDisp extends LevelDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var var402: AnimManager = fx._animManager;
-                if (!var402.destroyed && var402.stack.length > 0) {
-                    var402.stack[var402.stack.length - 1].speed = 0.5;
+                var animManager3: AnimManager = fx._animManager;
+                if (!animManager3.destroyed && animManager3.stack.length > 0) {
+                    animManager3.stack[animManager3.stack.length - 1].speed = 0.5;
                 }
                 fx.a = 0.7;
                 if (fx._animManager == null) {
@@ -4107,12 +4107,12 @@ class BiomeDisp extends LevelDisp {
                 e.padding = 100;
                 levelFx.emitters.push(e);
                 e.activeCond = () -> {
-                    var viewport2 = levelFx.viewport;
+                    var viewport = levelFx.viewport;
                     var x2 = e.x;
                     var y2 = e.y;
-                    var padding2 = e.padding;
-                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) return false;
-                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) return false;
+                    var padding = e.padding;
+                    if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e.wid) return false;
+                    if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e.hei) return false;
                     return true;
                 };
                 var rpW:Null<Float> = null; var rpH:Null<Float> = null;
@@ -4138,12 +4138,12 @@ class BiomeDisp extends LevelDisp {
                 e1.padding = 100;
                 levelFx2.emitters.push(e1);
                 e1.activeCond = () -> {
-                    var viewport2 = levelFx2.viewport;
+                    var viewport = levelFx2.viewport;
                     var x2 = e1.x;
                     var y2 = e1.y;
-                    var padding2 = e1.padding;
-                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e1.wid) return false;
-                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e1.hei) return false;
+                    var padding = e1.padding;
+                    if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e1.wid) return false;
+                    if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e1.hei) return false;
                     return true;
                 };
                 var rpW:Null<Float> = null; var rpH:Null<Float> = null;
@@ -4169,12 +4169,12 @@ class BiomeDisp extends LevelDisp {
                 e2.padding = 100;
                 levelFx3.emitters.push(e2);
                 e2.activeCond = () -> {
-                    var viewport2 = levelFx3.viewport;
+                    var viewport = levelFx3.viewport;
                     var x2 = e2.x;
                     var y2 = e2.y;
-                    var padding2 = e2.padding;
-                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e2.wid) return false;
-                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e2.hei) return false;
+                    var padding = e2.padding;
+                    if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e2.wid) return false;
+                    if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e2.hei) return false;
                     return true;
                 };
                 var rpW:Null<Float> = null; var rpH:Null<Float> = null;
@@ -4200,12 +4200,12 @@ class BiomeDisp extends LevelDisp {
                 e3.padding = 100;
                 levelFx4.emitters.push(e3);
                 e3.activeCond = () -> {
-                    var viewport2 = levelFx4.viewport;
+                    var viewport = levelFx4.viewport;
                     var x2 = e3.x;
                     var y2 = e3.y;
-                    var padding2 = e3.padding;
-                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e3.wid) return false;
-                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e3.hei) return false;
+                    var padding = e3.padding;
+                    if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e3.wid) return false;
+                    if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e3.hei) return false;
                     return true;
                 };
                 var rpW:Null<Float> = null; var rpH:Null<Float> = null;
@@ -4291,13 +4291,13 @@ class BiomeDisp extends LevelDisp {
                                     if (frameIndex < 0 || !assetsCommon.groups.exists("foundryJunk") || (assetsCommon.groups.get("foundryJunk") : LibGroup).frames.length <= frameIndex) {
                                         throw "Unknown group " + "foundryJunk";
                                     }
-                                    var var70 = randomFn == null ? Std.random : randomFn;
-                                    var var322:Null<Int> = var70(assetsCommon.groups.get("foundryJunk").frames.length);
+                                    var randomFn2 = randomFn == null ? Std.random : randomFn;
+                                    var n:Null<Int> = randomFn2(assetsCommon.groups.get("foundryJunk").frames.length);
                                     var defaultSmoothing:Null<Bool> = null;
-                                    if (var322 == null) {
-                                        var322 = 0;
+                                    if (n == null) {
+                                        n = 0;
                                     }
-                                    var junk: HSprite = new HSprite(assetsCommon, "foundryJunk", var322);
+                                    var junk: HSprite = new HSprite(assetsCommon, "foundryJunk", n);
                                     if (spriteParent != null) {
                                         spriteParent.addChild(junk);
                                     }
@@ -4314,8 +4314,8 @@ class BiomeDisp extends LevelDisp {
                                     junkPivot2.centerFactorY = 1.0;
                                     junkPivot2.usingFactor = true;
                                     junkPivot2.isUndefined = false;
-                                    var var78: h2d.BlendMode = h2d.BlendMode.None;
-                                    junk.blendMode = var78;
+                                    var none: h2d.BlendMode = h2d.BlendMode.None;
+                                    junk.blendMode = none;
                                     (cast junk.addShader(new NormalMap(junk.lib.getNormalMapFromSprite(junk))) : NormalMap);
                                     this.applyLayerConf(junk, "MainBackProps");
                                     {
@@ -4334,27 +4334,27 @@ class BiomeDisp extends LevelDisp {
                                 for (i in 0...(m.width * 2)) {
                                     if (Std.random(100) < 60) {
                                         var assetsCommon2: SpriteLib = Assets.common;
-                                        var var356: String = (Std.random(100) < 20 ? "foundryJunk" : "foundryRock");
+                                        var str: String = (Std.random(100) < 20 ? "foundryJunk" : "foundryRock");
                                         var randomFn: Int->Int = null;
                                         var spriteParent:Null<h2d.Object> = null;
                                         var frameIndex = 0;
-                                        if (var356 == null || frameIndex < 0 || !assetsCommon2.groups.exists(var356) || (assetsCommon2.groups.get(var356) : LibGroup).frames.length <= frameIndex) {
-                                            throw "Unknown group " + var356;
+                                        if (str == null || frameIndex < 0 || !assetsCommon2.groups.exists(str) || (assetsCommon2.groups.get(str) : LibGroup).frames.length <= frameIndex) {
+                                            throw "Unknown group " + str;
                                         }
-                                        var var367: LibGroup;
-                                        if (var356 == null) {
-                                            var367 = assetsCommon2.currentGroup;
+                                        var currentGroup: LibGroup;
+                                        if (str == null) {
+                                            currentGroup = assetsCommon2.currentGroup;
                                         } else {
                                             var groups3: haxe.ds.StringMap<LibGroup> = assetsCommon2.groups;
-                                            var367 = groups3.get(var356);
+                                            currentGroup = groups3.get(str);
                                         }
-                                        var var370 = randomFn == null ? Std.random : randomFn;
-                                        var var372:Null<Int> = var370(var367.frames.length);
+                                        var randomFn3 = randomFn == null ? Std.random : randomFn;
+                                        var n2:Null<Int> = randomFn3(currentGroup.frames.length);
                                         var defaultSmoothing:Null<Bool> = null;
-                                        if (var372 == null) {
-                                            var372 = 0;
+                                        if (n2 == null) {
+                                            n2 = 0;
                                         }
-                                        var junk1: HSprite = new HSprite(assetsCommon2, var356, var372);
+                                        var junk1: HSprite = new HSprite(assetsCommon2, str, n2);
                                         if (spriteParent != null) {
                                             spriteParent.addChild(junk1);
                                         }
@@ -4371,8 +4371,8 @@ class BiomeDisp extends LevelDisp {
                                         junk1Pivot2.centerFactorY = 1.0;
                                         junk1Pivot2.usingFactor = true;
                                         junk1Pivot2.isUndefined = false;
-                                        var var383: h2d.BlendMode = h2d.BlendMode.None;
-                                        junk1.blendMode = var383;
+                                        var none2: h2d.BlendMode = h2d.BlendMode.None;
+                                        junk1.blendMode = none2;
                                         (cast junk1.addShader(new NormalMap(junk1.lib.getNormalMapFromSprite(junk1))) : NormalMap);
                                         this.applyLayerConf(junk1, "MainBackProps");
                                         {
@@ -4388,27 +4388,27 @@ class BiomeDisp extends LevelDisp {
                                     }
                                 }
                                 {
-                                    var var416: Null<Int> = 0;
-                                    var var95: Null<Float> = 0.5;
-                                    var var96: Null<Float> = cast 0;
+                                    var n3: Null<Int> = 0;
+                                    var centerFactorX: Null<Float> = 0.5;
+                                    var centerFactorY: Null<Float> = cast 0;
                                     var defaultSmoothing:Null<Bool> = null;
                                     var spriteParent:Null<h2d.Object> = null;
-                                    if (var96 == null) {
-                                        var96 = 0.0;
+                                    if (centerFactorY == null) {
+                                        centerFactorY = 0.0;
                                     }
-                                    if (var95 == null) {
-                                        var95 = 0.0;
+                                    if (centerFactorX == null) {
+                                        centerFactorX = 0.0;
                                     }
-                                    if (var416 == null) {
-                                        var416 = 0;
+                                    if (n3 == null) {
+                                        n3 = 0;
                                     }
-                                    var hammerBot: HSprite = new HSprite(Assets.common, "foundryHammerBot", var416);
+                                    var hammerBot: HSprite = new HSprite(Assets.common, "foundryHammerBot", n3);
                                     if (spriteParent != null) {
                                         spriteParent.addChild(hammerBot);
                                     }
                                     var hammerBotPivot: SpritePivot = hammerBot.pivot;
-                                    hammerBotPivot.centerFactorX = cast(var95, Float);
-                                    hammerBotPivot.centerFactorY = cast(var96, Float);
+                                    hammerBotPivot.centerFactorX = cast(centerFactorX, Float);
+                                    hammerBotPivot.centerFactorY = cast(centerFactorY, Float);
                                     hammerBotPivot.usingFactor = true;
                                     hammerBotPivot.isUndefined = false;
                                     if (defaultSmoothing != null) {
@@ -4418,33 +4418,33 @@ class BiomeDisp extends LevelDisp {
                                     (cast hammerBot.addShader(new NormalMap(hammerBot.lib.getNormalMapFromSprite(hammerBot))) : NormalMap);
                                     this.applyLayerConf(hammerBot, "MainBackProps");
                                     {
-                                        var var438: Float = Std.int((r.x + m.cx + 5) * 24);
-                                        var var58:Float = Std.int((r.y + m.cy) * 24);
-                                        hammerBot.x = var438;
-                                        hammerBot.y = var58;
+                                        var x: Float = Std.int((r.x + m.cx + 5) * 24);
+                                        var y:Float = Std.int((r.y + m.cy) * 24);
+                                        hammerBot.x = x;
+                                        hammerBot.y = y;
                                     }
                                     this.level.scroller.addChildAt(hammerBot, Const.DP_ROOM_BACK_DECO);
-                                    var var446: Null<Int> = 0;
-                                    var var447: Null<Float> = 0.5;
-                                    var var99: Null<Float> = cast 0;
+                                    var n4: Null<Int> = 0;
+                                    var centerFactorX2: Null<Float> = 0.5;
+                                    var centerFactorY2: Null<Float> = cast 0;
                                     var defaultSmoothing:Null<Bool> = null;
                                     var spriteParent:Null<h2d.Object> = null;
-                                    if (var99 == null) {
-                                        var99 = 0.0;
+                                    if (centerFactorY2 == null) {
+                                        centerFactorY2 = 0.0;
                                     }
-                                    if (var447 == null) {
-                                        var447 = 0.0;
+                                    if (centerFactorX2 == null) {
+                                        centerFactorX2 = 0.0;
                                     }
-                                    if (var446 == null) {
-                                        var446 = 0;
+                                    if (n4 == null) {
+                                        n4 = 0;
                                     }
-                                    var hammerTop: HSprite = new HSprite(Assets.common, "foundryHammerTop", var446);
+                                    var hammerTop: HSprite = new HSprite(Assets.common, "foundryHammerTop", n4);
                                     if (spriteParent != null) {
                                         spriteParent.addChild(hammerTop);
                                     }
                                     var hammerTopPivot: SpritePivot = hammerTop.pivot;
-                                    hammerTopPivot.centerFactorX = cast(var447, Float);
-                                    hammerTopPivot.centerFactorY = cast(var99, Float);
+                                    hammerTopPivot.centerFactorX = cast(centerFactorX2, Float);
+                                    hammerTopPivot.centerFactorY = cast(centerFactorY2, Float);
                                     hammerTopPivot.usingFactor = true;
                                     hammerTopPivot.isUndefined = false;
                                     if (defaultSmoothing != null) {
@@ -4454,29 +4454,29 @@ class BiomeDisp extends LevelDisp {
                                     (cast hammerTop.addShader(new NormalMap(hammerTop.lib.getNormalMapFromSprite(hammerTop))) : NormalMap);
                                     this.applyLayerConf(hammerTop, "MainBackProps");
                                     {
-                                        var var466: Float = Std.int((r.x + m.cx + 5) * 24);
-                                        var var59:Float = Std.int((r.y + m.cy) * 24);
-                                        hammerTop.x = var466;
-                                        hammerTop.y = var59;
+                                        var x4: Float = Std.int((r.x + m.cx + 5) * 24);
+                                        var y8:Float = Std.int((r.y + m.cy) * 24);
+                                        hammerTop.x = x4;
+                                        hammerTop.y = y8;
                                     }
                                     this.level.scroller.addChildAt(hammerTop, Const.DP_ROOM_BACK_DECO);
-                                    var var474: Null<Float> = 0.5;
-                                    var var104: Null<Float> = cast 1;
+                                    var centerFactorX3: Null<Float> = 0.5;
+                                    var centerFactorY3: Null<Float> = cast 1;
                                     var defaultSmoothing:Null<Bool> = null;
                                     var spriteParent:Null<h2d.Object> = null;
-                                    if (var104 == null) {
-                                        var104 = 0.0;
+                                    if (centerFactorY3 == null) {
+                                        centerFactorY3 = 0.0;
                                     }
-                                    if (var474 == null) {
-                                        var474 = 0.0;
+                                    if (centerFactorX3 == null) {
+                                        centerFactorX3 = 0.0;
                                     }
                                     var light2: HSprite = new HSprite(Assets.common, "foundryLight2", 0);
                                     if (spriteParent != null) {
                                         spriteParent.addChild(light2);
                                     }
                                     var light2Pivot: SpritePivot = light2.pivot;
-                                    light2Pivot.centerFactorX = cast(var474, Float);
-                                    light2Pivot.centerFactorY = cast(var104, Float);
+                                    light2Pivot.centerFactorX = cast(centerFactorX3, Float);
+                                    light2Pivot.centerFactorY = cast(centerFactorY3, Float);
                                     light2Pivot.usingFactor = true;
                                     light2Pivot.isUndefined = false;
                                     if (defaultSmoothing != null) {
@@ -4488,8 +4488,8 @@ class BiomeDisp extends LevelDisp {
                                     light2.blendMode = h2d.BlendMode.Add;
                                     this.level.scroller.addChildAt(light2, Const.DP_ROOM_BACK_FX);
                                     {
-                                        var var57 = hammerTop.y;
-                                        var var111: h2d.col.IPoint;
+                                        var y9 = hammerTop.y;
+                                        var iPoint: h2d.col.IPoint;
                                         if (!hammerTop.destroyed && hammerTop.lib != null && hammerTop.groupName != null && hammerTop.frameData != null) {
                                             var hammerTopFrameData: FrameData = hammerTop.frameData;
                                             hammerTop.rawTile.setPosition(hammerTopFrameData.x, hammerTopFrameData.y);
@@ -4498,42 +4498,42 @@ class BiomeDisp extends LevelDisp {
                                             var realY2: Float = hammerTopFrameData.realY;
                                             var realWid2: Float = hammerTopFrameData.realWid;
                                             var realHei2: Float = hammerTopFrameData.realHei;
-                                            var111 = new h2d.col.IPoint();
+                                            iPoint = new h2d.col.IPoint();
                                             var rpPivot = hammerTop.pivot;
                                             if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                                                var111.x = -Std.int(hammerTop.pivot.coordX + realX2);
-                                                var111.y = -Std.int(hammerTop.pivot.coordY + realY2);
+                                                iPoint.x = -Std.int(hammerTop.pivot.coordX + realX2);
+                                                iPoint.y = -Std.int(hammerTop.pivot.coordY + realY2);
                                             } else {
                                                 var rpPivot2 = hammerTop.pivot;
                                                 if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
-                                                    var111.x = -Std.int(realWid2 * hammerTop.pivot.centerFactorX + realX2);
-                                                    var111.y = -Std.int(realHei2 * hammerTop.pivot.centerFactorY + realY2);
+                                                    iPoint.x = -Std.int(realWid2 * hammerTop.pivot.centerFactorX + realX2);
+                                                    iPoint.y = -Std.int(realHei2 * hammerTop.pivot.centerFactorY + realY2);
                                                 }
                                             }
                                         } else {
                                             var rawTileWidth: Float = hammerTop.rawTile.width;
                                             var rawTileHeight: Float = hammerTop.rawTile.height;
-                                            var111 = new h2d.col.IPoint();
+                                            iPoint = new h2d.col.IPoint();
                                             var rpPivot3 = hammerTop.pivot;
                                             if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
-                                                var111.x = -Std.int(hammerTop.pivot.coordX);
-                                                var111.y = -Std.int(hammerTop.pivot.coordY);
+                                                iPoint.x = -Std.int(hammerTop.pivot.coordX);
+                                                iPoint.y = -Std.int(hammerTop.pivot.coordY);
                                             } else {
                                                 var rpPivot4 = hammerTop.pivot;
                                                 if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
-                                                    var111.x = -Std.int(rawTileWidth * hammerTop.pivot.centerFactorX);
-                                                    var111.y = -Std.int(rawTileHeight * hammerTop.pivot.centerFactorY);
+                                                    iPoint.x = -Std.int(rawTileWidth * hammerTop.pivot.centerFactorX);
+                                                    iPoint.y = -Std.int(rawTileHeight * hammerTop.pivot.centerFactorY);
                                                 }
                                             }
                                         }
-                                        hammerTop.rawTile.dx = var111.x;
-                                        hammerTop.rawTile.dy = var111.y;
-                                        var var542: Float = var57 - (hammerTop.rawTile.height >> 1);
-                                        hammerTop.y = var542;
+                                        hammerTop.rawTile.dx = iPoint.x;
+                                        hammerTop.rawTile.dy = iPoint.y;
+                                        var y10: Float = y9 - (hammerTop.rawTile.height >> 1);
+                                        hammerTop.y = y10;
                                     }
                                     {
-                                        var var57 = hammerTop.y;
-                                        var var555: h2d.col.IPoint;
+                                        var y9 = hammerTop.y;
+                                        var iPoint2: h2d.col.IPoint;
                                         if (!hammerTop.destroyed && hammerTop.lib != null && hammerTop.groupName != null && hammerTop.frameData != null) {
                                             var hammerTopFrameData2: FrameData = hammerTop.frameData;
                                             hammerTop.rawTile.setPosition(hammerTopFrameData2.x, hammerTopFrameData2.y);
@@ -4542,38 +4542,38 @@ class BiomeDisp extends LevelDisp {
                                             var realY3: Float = hammerTopFrameData2.realY;
                                             var realWid3: Float = hammerTopFrameData2.realWid;
                                             var realHei3: Float = hammerTopFrameData2.realHei;
-                                            var555 = new h2d.col.IPoint();
+                                            iPoint2 = new h2d.col.IPoint();
                                             var rpPivot5 = hammerTop.pivot;
                                             if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
-                                                var555.x = -Std.int(hammerTop.pivot.coordX + realX3);
-                                                var555.y = -Std.int(hammerTop.pivot.coordY + realY3);
+                                                iPoint2.x = -Std.int(hammerTop.pivot.coordX + realX3);
+                                                iPoint2.y = -Std.int(hammerTop.pivot.coordY + realY3);
                                             } else {
                                                 var rpPivot6 = hammerTop.pivot;
                                                 if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
-                                                    var555.x = -Std.int(realWid3 * hammerTop.pivot.centerFactorX + realX3);
-                                                    var555.y = -Std.int(realHei3 * hammerTop.pivot.centerFactorY + realY3);
+                                                    iPoint2.x = -Std.int(realWid3 * hammerTop.pivot.centerFactorX + realX3);
+                                                    iPoint2.y = -Std.int(realHei3 * hammerTop.pivot.centerFactorY + realY3);
                                                 }
                                             }
                                         } else {
                                             var rawTileWidth2: Float = hammerTop.rawTile.width;
                                             var rawTileHeight2: Float = hammerTop.rawTile.height;
-                                            var555 = new h2d.col.IPoint();
+                                            iPoint2 = new h2d.col.IPoint();
                                             var rpPivot7 = hammerTop.pivot;
                                             if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
-                                                var555.x = -Std.int(hammerTop.pivot.coordX);
-                                                var555.y = -Std.int(hammerTop.pivot.coordY);
+                                                iPoint2.x = -Std.int(hammerTop.pivot.coordX);
+                                                iPoint2.y = -Std.int(hammerTop.pivot.coordY);
                                             } else {
                                                 var rpPivot8 = hammerTop.pivot;
                                                 if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
-                                                    var555.x = -Std.int(rawTileWidth2 * hammerTop.pivot.centerFactorX);
-                                                    var555.y = -Std.int(rawTileHeight2 * hammerTop.pivot.centerFactorY);
+                                                    iPoint2.x = -Std.int(rawTileWidth2 * hammerTop.pivot.centerFactorX);
+                                                    iPoint2.y = -Std.int(rawTileHeight2 * hammerTop.pivot.centerFactorY);
                                                 }
                                             }
                                         }
-                                        hammerTop.rawTile.dx = var555.x;
-                                        hammerTop.rawTile.dy = var555.y;
-                                        var var604: Float = var57 + hammerTop.rawTile.height;
-                                        hammerBot.y = var604;
+                                        hammerTop.rawTile.dx = iPoint2.x;
+                                        hammerTop.rawTile.dy = iPoint2.y;
+                                        var y11: Float = y9 + hammerTop.rawTile.height;
+                                        hammerBot.y = y11;
                                     }
                                     var isAscending = false;
                                     var stopBot = false;
@@ -4587,7 +4587,7 @@ class BiomeDisp extends LevelDisp {
                                     var speedDown = 7.0;
                                     var sfxAscendingDone = false;
                                     if (this.level.game.user.br_getDifficulty() > 0) {
-                                        super.createChildProcess((function(__a0: Process): Void {
+                                        super.createChildProcess((function(alpha: Process): Void {
                                             inline function refreshHammerTop():Void {
                                                 var origin:h2d.col.IPoint;
                                                 if (!hammerTop.destroyed && hammerTop.lib != null && hammerTop.groupName != null && hammerTop.frameData != null) {
@@ -4673,16 +4673,16 @@ class BiomeDisp extends LevelDisp {
                                             var junk: { var baseY: Float; var dir: Int; var dx: Float; var dy: Float; var hs: HSprite; var maxX: Float; var minX: Float; var speedY: Float; };
                                             if (!this.cd.fastCheck.exists(96468992)) {
                                                 if (isAscending) {
-                                                    var var77: Bool = sfxAscendingDone;
-                                                    if (!var77) {
+                                                    var sfxAscendingDone2: Bool = sfxAscendingDone;
+                                                    if (!sfxAscendingDone2) {
                                                         sfxAscendingDone = true;
                                                         this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_piston_up.wav", hxd.res.Sound); }) : hxd.res.Sound), hammerBot.x, hammerBot.y, 0.5, null, null);
                                                     }
-                                                    var var88: HSprite = hammerTop;
-                                                    var var95: Float = var88.y - speedUp * this.tmod;
-                                                    var88.y = var95;
+                                                    var hammerTop2: HSprite = hammerTop;
+                                                    var centerFactorX: Float = hammerTop2.y - speedUp * this.tmod;
+                                                    hammerTop2.y = centerFactorX;
                                                     var y2: Float = hammerTop.y;
-                                                    var var153: Float;
+                                                    var scaleY: Float;
                                                     refreshHammerTop();
                                                     if (y2 + hammerTop.rawTile.height < hammerBot.y) {
                                                         stopBot = false;
@@ -4690,86 +4690,86 @@ class BiomeDisp extends LevelDisp {
                                                     if (!(stopBot)) {
                                                         var y3: Float = hammerTop.y;
                                                         refreshHammerTop();
-                                                        var var321: Float = y3 + hammerTop.rawTile.height;
-                                                        hammerBot.y = var321;
+                                                        var y12: Float = y3 + hammerTop.rawTile.height;
+                                                        hammerBot.y = y12;
                                                     }
-                                                    var var327: Float = speedUp;
-                                                    if (var327 < 0.0) {
+                                                    var speedUp2: Float = speedUp;
+                                                    if (speedUp2 < 0.0) {
                                                         speedDown = 0.0;
                                                         sfxAscendingDone = false;
                                                         isAscending = false;
                                                     }
                                                     speedUp -= speedUpDt * this.tmod;
                                                 } else {
-                                                    var var353: HSprite = hammerTop;
-                                                    var y4: Float = var353.y;
-                                                    var var360: Float = (stopBot ? 2.0 : speedDown);
-                                                    var var367: Float = y4 + var360 * this.tmod;
-                                                    var353.y = var367;
+                                                    var hammerTop3: HSprite = hammerTop;
+                                                    var y4: Float = hammerTop3.y;
+                                                    var speedDown2: Float = (stopBot ? 2.0 : speedDown);
+                                                    var currentGroup: Float = y4 + speedDown2 * this.tmod;
+                                                    hammerTop3.y = currentGroup;
                                                     var y5: Float = hammerTop.y;
                                                     refreshHammerTop();
-                                                    var var482: Float = y5 + hammerTop.rawTile.height;
-                                                    var var484 = ceil + hei;
-                                                    var var542: SpritePivot;
+                                                    var value2: Float = y5 + hammerTop.rawTile.height;
+                                                    var value3 = ceil + hei;
+                                                    var y10: SpritePivot;
                                                     refreshHammerBot();
-                                                    var var571:Float = var484 - hammerBot.rawTile.height + offsetY;
-                                                    if (var482 >= var571) {
+                                                    var value4:Float = value3 - hammerBot.rawTile.height + offsetY;
+                                                    if (value2 >= value4) {
                                                         speedUp = 3.0;
                                                         isAscending = true;
                                                         {
-                                                            var var9 = ceil + hei;
+                                                            var value = ceil + hei;
                                                             refreshHammerTop();
-                                                            var var695: Int = var9 - hammerTop.rawTile.height;
+                                                            var n5: Int = value - hammerTop.rawTile.height;
                                                             refreshHammerBot();
-                                                            var var807: Int = var695 - hammerBot.rawTile.height;
-                                                            var var808: Int = offsetY;
-                                                            var topY:Float = var807 + var808;
+                                                            var n6: Int = n5 - hammerBot.rawTile.height;
+                                                            var offsetY2: Int = offsetY;
+                                                            var topY:Float = n6 + offsetY2;
                                                             hammerTop.y = topY;
                                                         }
                                                         var cd3: Cooldown = this.cd;
                                                         var cd2: Cooldown = this.cd;
                                                         cd3._setCd(96468992, (0.75 + Math.random() * 0.75) * cd2.baseFps, false, null);
                                                     }
-                                                    var var858: Bool = stopBot;
-                                                    if (!var858) {
+                                                    var stopBot2: Bool = stopBot;
+                                                    if (!stopBot2) {
                                                         var y6: Float = hammerTop.y;
                                                         refreshHammerTop();
-                                                        var var948: Float = y6 + hammerTop.rawTile.height;
-                                                        hammerBot.y = var948;
+                                                        var y13: Float = y6 + hammerTop.rawTile.height;
+                                                        hammerBot.y = y13;
                                                         var y7: Float = hammerBot.y;
                                                         refreshHammerBot();
-                                                        var var1040: Float = y7 + hammerBot.rawTile.height;
-                                                        var var1042:Float = ceil + hei;
-                                                        if (var1040 >= var1042) {
+                                                        var value6: Float = y7 + hammerBot.rawTile.height;
+                                                        var value7:Float = ceil + hei;
+                                                        if (value6 >= value7) {
                                                             stopBot = true;
                                                             {
-                                                                var var9 = ceil + hei;
+                                                                var value = ceil + hei;
                                                                 refreshHammerBot();
                                                                 var rawTileHeight: Int = hammerBot.rawTile.height;
-                                                                var botY:Float = var9 - rawTileHeight;
+                                                                var botY:Float = value - rawTileHeight;
                                                                 hammerBot.y = botY;
                                                             }
                                                             var dur: Float = 1.0 + Math.random();
-                                                            var pxTw: Tweenie = __a0.tw;
-                                                            var _tween: Tween = Tweenie.inlineL357(pxTw, function(): Dynamic { return light2.alpha; }, function(__a0: Dynamic): Void { light2.alpha = cast(__a0, Float); }, cast 1, 0.0, dur * 1000.0);
-                                                            var pxTw2: Tweenie = __a0.tw;
-                                                            _tween = Tweenie.inlineL357(pxTw2, function(): Dynamic { return lightHammer.shader.intensity; }, function(__a0: Dynamic): Void { lightHammer.shader.intensity = cast(__a0, Float); }, 1.5, 0.0, dur * 1000.0);
+                                                            var pxTw: Tweenie = alpha.tw;
+                                                            var _tween: Tween = Tweenie.inlineL357(pxTw, function(): Dynamic { return light2.alpha; }, function(alpha: Dynamic): Void { light2.alpha = cast(alpha, Float); }, cast 1, 0.0, dur * 1000.0);
+                                                            var pxTw2: Tweenie = alpha.tw;
+                                                            _tween = Tweenie.inlineL357(pxTw2, function(): Dynamic { return lightHammer.shader.intensity; }, function(alpha: Dynamic): Void { lightHammer.shader.intensity = cast(alpha, Float); }, 1.5, 0.0, dur * 1000.0);
                                                             var levelViewport: Viewport = this.level.viewport;
-                                                            var var1191: Float = px - levelViewport.x;
-                                                            var var64: Bool;
-                                                            var absDelta = var1191 < 0.0 ? -var1191 : var1191;
+                                                            var value8: Float = px - levelViewport.x;
+                                                            var flag2: Bool;
+                                                            var absDelta = value8 < 0.0 ? -value8 : value8;
                                                             if (((levelViewport.wid >> 1) + 300 : Float) >= absDelta) {
-                                                                var var1199: Float = py - levelViewport.y;
-                                                                var64 = (var1199 < 0.0 ? -var1199 : var1199) <= ((levelViewport.hei >> 1) + 300 : Float);
+                                                                var value9: Float = py - levelViewport.y;
+                                                                flag2 = (value9 < 0.0 ? -value9 : value9) <= ((levelViewport.hei >> 1) + 300 : Float);
                                                             } else {
-                                                                var64 = false;
+                                                                flag2 = false;
                                                             }
-                                                            if (var64) {
+                                                            if (flag2) {
                                                                 {
-                                                                    var var9 = 0;
-                                                                    while (var9 < junks.length) {
-                                                                        junk = junks[var9];
-                                                                        var9++;
+                                                                    var value = 0;
+                                                                    while (value < junks.length) {
+                                                                        junk = junks[value];
+                                                                        value++;
                                                                         if (junk.dir == -1 && junk.hs.x - junk.minX < 10.0) {
                                                                             @:bypassAccessor junk.dir = 1;
                                                                         } else {
@@ -4777,9 +4777,9 @@ class BiomeDisp extends LevelDisp {
                                                                                 @:bypassAccessor junk.dir = -1;
                                                                             }
                                                                         }
-                                                                        var junkDir2: Float = junk.dir;
+                                                                        var junkDir: Float = junk.dir;
                                                                         var random2: Float = Math.random();
-                                                                        junk.dx = junkDir2 * random2;
+                                                                        junk.dx = junkDir * random2;
                                                                         var random3: Int = Std.random(2);
                                                                         @:bypassAccessor junk.dir = random3 * 2 - 1;
                                                                         junk.dy = -(1.5 + Math.random() * 1.5);
@@ -4787,10 +4787,10 @@ class BiomeDisp extends LevelDisp {
                                                                     }
                                                                 }
                                                                 {
-                                                                    var var9 = 0;
-                                                                    while (var9 < cells.length) {
-                                                                        var cell = cells[var9];
-                                                                        var9++;
+                                                                    var value = 0;
+                                                                    while (value < cells.length) {
+                                                                        var cell = cells[value];
+                                                                        value++;
                                                                         cell.dy = -(1.5 + Math.random()) * cell.mult;
                                                                     }
                                                                 }
@@ -4801,29 +4801,29 @@ class BiomeDisp extends LevelDisp {
                                                                 var levelFx: Fx = this.level.fx;
                                                                 var x2: Float = hammerBot.x;
                                                                 refreshHammerBot();
-                                                                var var1379: Float = x2 - (hammerBot.rawTile.width >> 1);
+                                                                var value10: Float = x2 - (hammerBot.rawTile.width >> 1);
                                                                 var x3: Float = hammerBot.x;
                                                                 refreshHammerBot();
-                                                                levelFx.forgeHammerHit(var1379, x3 + (hammerBot.rawTile.width >> 1), ceil + hei, lightPart);
+                                                                levelFx.forgeHammerHit(value10, x3 + (hammerBot.rawTile.width >> 1), ceil + hei, lightPart);
                                                             }
                                                         }
                                                     }
                                                     speedDown += speedDt * this.tmod;
                                                 }
                                             }
-                                            var var1481: Int = 0;
-                                            while (var1481 < junks.length) {
-                                                junk = junks[var1481];
-                                                var1481++;
+                                            var n7: Int = 0;
+                                            while (n7 < junks.length) {
+                                                junk = junks[n7];
+                                                n7++;
                                                 var junkHs: HSprite = junk.hs;
-                                                junkHs.x = junkHs.x + junk.dx * __a0.tmod;
+                                                junkHs.x = junkHs.x + junk.dx * alpha.tmod;
                                                 var junkDx: Float = junk.dx;
-                                                var var1498: Float = Math.pow(0.9, __a0.tmod);
-                                                junk.dx = junkDx * var1498;
+                                                var value11: Float = Math.pow(0.9, alpha.tmod);
+                                                junk.dx = junkDx * value11;
                                                 var junkHs2: HSprite = junk.hs;
-                                                junkHs2.y = junkHs2.y + junk.dy * __a0.tmod;
-                                                var var1511: Float = junk.dy + junk.speedY * __a0.tmod;
-                                                junk.dy = var1511;
+                                                junkHs2.y = junkHs2.y + junk.dy * alpha.tmod;
+                                                var dy2: Float = junk.dy + junk.speedY * alpha.tmod;
+                                                junk.dy = dy2;
                                                 var hsY: Float = junk.hs.y;
                                                 if (junk.baseY < hsY) {
                                                     junk.dx = 0.0;
@@ -4835,23 +4835,23 @@ class BiomeDisp extends LevelDisp {
                                         }), null, null);
                                     }
                                 }
-                                var var628: Null<Float> = 0.5;
-                                var var629: Null<Float> = cast 1;
+                                var centerFactorX4: Null<Float> = 0.5;
+                                var centerFactorY4: Null<Float> = cast 1;
                                 var defaultSmoothing:Null<Bool> = null;
                                 var spriteParent:Null<h2d.Object> = null;
-                                if (var629 == null) {
-                                    var629 = 0.0;
+                                if (centerFactorY4 == null) {
+                                    centerFactorY4 = 0.0;
                                 }
-                                if (var628 == null) {
-                                    var628 = 0.0;
+                                if (centerFactorX4 == null) {
+                                    centerFactorX4 = 0.0;
                                 }
                                 var hSprite: HSprite = new HSprite(Assets.common, "foundryLight1", 0);
                                 if (spriteParent != null) {
                                     spriteParent.addChild(hSprite);
                                 }
                                 var pivot2: SpritePivot = hSprite.pivot;
-                                pivot2.centerFactorX = cast(var628, Float);
-                                pivot2.centerFactorY = cast(var629, Float);
+                                pivot2.centerFactorX = cast(centerFactorX4, Float);
+                                pivot2.centerFactorY = cast(centerFactorY4, Float);
                                 pivot2.usingFactor = true;
                                 pivot2.isUndefined = false;
                                 if (defaultSmoothing != null) {
@@ -4864,27 +4864,27 @@ class BiomeDisp extends LevelDisp {
                                 sprLight.blendMode = h2d.BlendMode.Add;
                                 var lightHoven1: PointLight = super.addLight(px - 24, py - 96, lightColor, 6.0, 0.0, null, null);
                                 var lightHoven2: PointLight = super.addLight(px + 12.0, py - 36.0, lightColor, 6.0, 0.0, null, null);
-                                var var658: Null<Int> = 0;
-                                var var659: Null<Float> = 0.5;
-                                var var660: Null<Float> = cast 1;
+                                var n8: Null<Int> = 0;
+                                var centerFactorX5: Null<Float> = 0.5;
+                                var centerFactorY5: Null<Float> = cast 1;
                                 var defaultSmoothing:Null<Bool> = null;
                                 var spriteParent:Null<h2d.Object> = null;
-                                if (var660 == null) {
-                                    var660 = 0.0;
+                                if (centerFactorY5 == null) {
+                                    centerFactorY5 = 0.0;
                                 }
-                                if (var659 == null) {
-                                    var659 = 0.0;
+                                if (centerFactorX5 == null) {
+                                    centerFactorX5 = 0.0;
                                 }
-                                if (var658 == null) {
-                                    var658 = 0;
+                                if (n8 == null) {
+                                    n8 = 0;
                                 }
-                                var bellow: HSprite = new HSprite(Assets.common, "foundryBellows", var658);
+                                var bellow: HSprite = new HSprite(Assets.common, "foundryBellows", n8);
                                 if (spriteParent != null) {
                                     spriteParent.addChild(bellow);
                                 }
                                 var bellowPivot: SpritePivot = bellow.pivot;
-                                bellowPivot.centerFactorX = cast(var659, Float);
-                                bellowPivot.centerFactorY = cast(var660, Float);
+                                bellowPivot.centerFactorX = cast(centerFactorX5, Float);
+                                bellowPivot.centerFactorY = cast(centerFactorY5, Float);
                                 bellowPivot.usingFactor = true;
                                 bellowPivot.isUndefined = false;
                                 if (defaultSmoothing != null) {
@@ -4894,8 +4894,8 @@ class BiomeDisp extends LevelDisp {
                                 (cast bellow.addShader(new NormalMap(bellow.lib.getNormalMapFromSprite(bellow))) : NormalMap);
                                 this.applyLayerConf(bellow, "MainBackProps");
                                 {
-                                    var var94 = Std.int((r.x + m.cx) * 24) + 5;
-                                    var var694: h2d.col.IPoint;
+                                    var value5 = Std.int((r.x + m.cx) * 24) + 5;
+                                    var iPoint3: h2d.col.IPoint;
                                     if (!bellow.destroyed && bellow.lib != null && bellow.groupName != null && bellow.frameData != null) {
                                         var bellowFrameData: FrameData = bellow.frameData;
                                         bellow.rawTile.setPosition(bellowFrameData.x, bellowFrameData.y);
@@ -4904,62 +4904,62 @@ class BiomeDisp extends LevelDisp {
                                         var realY4: Float = bellowFrameData.realY;
                                         var realWid4: Float = bellowFrameData.realWid;
                                         var realHei4: Float = bellowFrameData.realHei;
-                                        var694 = new h2d.col.IPoint();
+                                        iPoint3 = new h2d.col.IPoint();
                                         var rpPivot9 = bellow.pivot;
                                         if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
-                                            var694.x = -Std.int(bellow.pivot.coordX + realX4);
-                                            var694.y = -Std.int(bellow.pivot.coordY + realY4);
+                                            iPoint3.x = -Std.int(bellow.pivot.coordX + realX4);
+                                            iPoint3.y = -Std.int(bellow.pivot.coordY + realY4);
                                         } else {
                                             var rpPivot10 = bellow.pivot;
                                             if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
-                                                var694.x = -Std.int(realWid4 * bellow.pivot.centerFactorX + realX4);
-                                                var694.y = -Std.int(realHei4 * bellow.pivot.centerFactorY + realY4);
+                                                iPoint3.x = -Std.int(realWid4 * bellow.pivot.centerFactorX + realX4);
+                                                iPoint3.y = -Std.int(realHei4 * bellow.pivot.centerFactorY + realY4);
                                             }
                                         }
                                     } else {
                                         var rawTileWidth3: Float = bellow.rawTile.width;
                                         var rawTileHeight3: Float = bellow.rawTile.height;
-                                        var694 = new h2d.col.IPoint();
+                                        iPoint3 = new h2d.col.IPoint();
                                         var rpPivot11 = bellow.pivot;
                                         if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
-                                            var694.x = -Std.int(bellow.pivot.coordX);
-                                            var694.y = -Std.int(bellow.pivot.coordY);
+                                            iPoint3.x = -Std.int(bellow.pivot.coordX);
+                                            iPoint3.y = -Std.int(bellow.pivot.coordY);
                                         } else {
                                             var rpPivot12 = bellow.pivot;
                                             if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
-                                                var694.x = -Std.int(rawTileWidth3 * bellow.pivot.centerFactorX);
-                                                var694.y = -Std.int(rawTileHeight3 * bellow.pivot.centerFactorY);
+                                                iPoint3.x = -Std.int(rawTileWidth3 * bellow.pivot.centerFactorX);
+                                                iPoint3.y = -Std.int(rawTileHeight3 * bellow.pivot.centerFactorY);
                                             }
                                         }
                                     }
-                                    bellow.rawTile.dx = var694.x;
-                                    bellow.rawTile.dy = var694.y;
-                                    var bellowX:Float = var94 + (bellow.rawTile.width >> 1);
+                                    bellow.rawTile.dx = iPoint3.x;
+                                    bellow.rawTile.dy = iPoint3.y;
+                                    var bellowX:Float = value5 + (bellow.rawTile.width >> 1);
                                     bellow.x = bellowX;
                                     bellow.y = py - 96 + 3;
                                 }
                                 this.level.scroller.addChildAt(bellow, Const.DP_ROOM_BACK_DECO);
-                                var var749: Null<Int> = 0;
-                                var var750: Null<Float> = 0.5;
-                                var var751: Null<Float> = cast 1;
+                                var n9: Null<Int> = 0;
+                                var centerFactorX6: Null<Float> = 0.5;
+                                var centerFactorY6: Null<Float> = cast 1;
                                 var defaultSmoothing:Null<Bool> = null;
                                 var spriteParent:Null<h2d.Object> = null;
-                                if (var751 == null) {
-                                    var751 = 0.0;
+                                if (centerFactorY6 == null) {
+                                    centerFactorY6 = 0.0;
                                 }
-                                if (var750 == null) {
-                                    var750 = 0.0;
+                                if (centerFactorX6 == null) {
+                                    centerFactorX6 = 0.0;
                                 }
-                                if (var749 == null) {
-                                    var749 = 0;
+                                if (n9 == null) {
+                                    n9 = 0;
                                 }
-                                var topBellow: HSprite = new HSprite(Assets.common, "foundryBellowsTop", var749);
+                                var topBellow: HSprite = new HSprite(Assets.common, "foundryBellowsTop", n9);
                                 if (spriteParent != null) {
                                     spriteParent.addChild(topBellow);
                                 }
                                 var topBellowPivot: SpritePivot = topBellow.pivot;
-                                topBellowPivot.centerFactorX = cast(var750, Float);
-                                topBellowPivot.centerFactorY = cast(var751, Float);
+                                topBellowPivot.centerFactorX = cast(centerFactorX6, Float);
+                                topBellowPivot.centerFactorY = cast(centerFactorY6, Float);
                                 topBellowPivot.usingFactor = true;
                                 topBellowPivot.isUndefined = false;
                                 if (defaultSmoothing != null) {
@@ -4977,7 +4977,7 @@ class BiomeDisp extends LevelDisp {
                                     var speedDt = 0.001;
                                     var sfxInDone = false;
                                     var sfxOutDone = false;
-                                    super.createChildProcess((function(__a0: Process): Void {
+                                    super.createChildProcess((function(alpha: Process): Void {
                                         inline function refreshBellow():Void {
                                             var origin:h2d.col.IPoint;
                                             if (!bellow.destroyed && bellow.lib != null && bellow.groupName != null && bellow.frameData != null) {
@@ -5021,32 +5021,32 @@ class BiomeDisp extends LevelDisp {
                                         }
                                         var cdFastCheck: haxe.ds.IntMap<Dynamic> = this.cd.fastCheck;
                                         if (!cdFastCheck.exists(100663296)) {
-                                            var var56: Bool = isAscending1;
-                                            if (var56) {
-                                                var var59: Bool = sfxInDone;
-                                                if (!var59) {
+                                            var isAscending2: Bool = isAscending1;
+                                            if (isAscending2) {
+                                                var y8: Bool = sfxInDone;
+                                                if (!y8) {
                                                     sfxInDone = true;
                                                     this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_bellows_in.wav", hxd.res.Sound); }) : hxd.res.Sound), bellow.x, bellow.y, 0.25, null, null);
                                                 }
-                                                var var70: HSprite = bellow;
-                                                var var79: Float = var70.scaleY + speedUp1 * this.tmod;
-                                                var70.scaleY = var79;
-                                                var var83: Float = speedUp1;
-                                                if (var83 < 0.0) {
+                                                var randomFn2: HSprite = bellow;
+                                                var scaleY4: Float = randomFn2.scaleY + speedUp1 * this.tmod;
+                                                randomFn2.scaleY = scaleY4;
+                                                var speedUp3: Float = speedUp1;
+                                                if (speedUp3 < 0.0) {
                                                     sfxInDone = false;
                                                     isAscending1 = false;
                                                     speedDown1 = 0.0;
                                                 }
                                                 speedUp1 -= 0.0005 * this.tmod;
                                             } else {
-                                                var var117: Bool = sfxOutDone;
-                                                if (!var117) {
+                                                var sfxOutDone2: Bool = sfxOutDone;
+                                                if (!sfxOutDone2) {
                                                     sfxOutDone = true;
                                                     this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_bellows_out.wav", hxd.res.Sound); }) : hxd.res.Sound), bellow.x, bellow.y, 0.25, null, null);
                                                 }
-                                                var var142: HSprite = bellow;
-                                                var var153: Float = var142.scaleY - speedDown1 * this.tmod;
-                                                var142.scaleY = var153;
+                                                var bellow2: HSprite = bellow;
+                                                var scaleY: Float = bellow2.scaleY - speedDown1 * this.tmod;
+                                                bellow2.scaleY = scaleY;
                                                 var scaleY2: Float = bellow.scaleY;
                                                 if (scaleY2 <= 0.2) {
                                                     sfxOutDone = false;
@@ -5058,16 +5058,16 @@ class BiomeDisp extends LevelDisp {
                                                     cd3._setCd(100663296, (0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps, false, null);
                                                 }
                                                 var levelViewport: Viewport = this.level.viewport;
-                                                var var223: Float = px - levelViewport.x;
-                                                var var37: Bool;
-                                                var absDelta = var223 < 0.0 ? -var223 : var223;
+                                                var value12: Float = px - levelViewport.x;
+                                                var flag: Bool;
+                                                var absDelta = value12 < 0.0 ? -value12 : value12;
                                                 if (((levelViewport.wid >> 1) + 300 : Float) >= absDelta) {
-                                                    var var231: Float = py - levelViewport.y;
-                                                    var37 = (var231 < 0.0 ? -var231 : var231) <= ((levelViewport.hei >> 1) + 300 : Float);
+                                                    var value13: Float = py - levelViewport.y;
+                                                    flag = (value13 < 0.0 ? -value13 : value13) <= ((levelViewport.hei >> 1) + 300 : Float);
                                                 } else {
-                                                    var37 = false;
+                                                    flag = false;
                                                 }
-                                                if (var37) {
+                                                if (flag) {
                                                     this.level.fx.forgeHoverPuff(lightHoven1.x, lightHoven1.y, 12.0, lightPart, 1);
                                                     this.level.fx.forgeHoverPuff(lightHoven2.x, lightHoven2.y, 7.199999999999999, lightPart, 2);
                                                 }
@@ -5079,32 +5079,32 @@ class BiomeDisp extends LevelDisp {
                                             var x2: Float = bellow.x;
                                             var y2: Float = bellow.y;
                                             var scaleY3: Float = bellow.scaleY;
-                                            var var322: Float;
+                                            var n: Float;
                                             refreshBellow();
-                                            var var355: Float = y2 - scaleY3 * bellow.rawTile.height;
+                                            var y14: Float = y2 - scaleY3 * bellow.rawTile.height;
                                             topBellow.x = x2;
-                                            topBellow.y = var355;
+                                            topBellow.y = y14;
                                         }
                                     }), null, null);
                                 }
                                 var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{inner:16721408}];
-                                var var800: Null<Float> = 0.5;
-                                var var801: Null<Float> = cast 1;
+                                var centerFactorX7: Null<Float> = 0.5;
+                                var centerFactorY7: Null<Float> = cast 1;
                                 var defaultSmoothing:Null<Bool> = null;
                                 var spriteParent:Null<h2d.Object> = null;
-                                if (var801 == null) {
-                                    var801 = 0.0;
+                                if (centerFactorY7 == null) {
+                                    centerFactorY7 = 0.0;
                                 }
-                                if (var800 == null) {
-                                    var800 = 0.0;
+                                if (centerFactorX7 == null) {
+                                    centerFactorX7 = 0.0;
                                 }
                                 var foundry: HSprite = new HSprite(Assets.common, "foundry", 0);
                                 if (spriteParent != null) {
                                     spriteParent.addChild(foundry);
                                 }
                                 var foundryPivot: SpritePivot = foundry.pivot;
-                                foundryPivot.centerFactorX = cast(var800, Float);
-                                foundryPivot.centerFactorY = cast(var801, Float);
+                                foundryPivot.centerFactorX = cast(centerFactorX7, Float);
+                                foundryPivot.centerFactorY = cast(centerFactorY7, Float);
                                 foundryPivot.usingFactor = true;
                                 foundryPivot.isUndefined = false;
                                 if (defaultSmoothing != null) {
@@ -5138,40 +5138,40 @@ class BiomeDisp extends LevelDisp {
                                 (cast cellsContainer.addShader(new NormalMap(cellsContainer.lib.getNormalMapFromSprite(cellsContainer))) : NormalMap);
                                 this.applyLayerConf(cellsContainer, "MainBackProps");
                                 for (i in 0...4) {
-                                    var var854: Null<Int> = 0;
-                                    var var855: Null<Float> = 0.5;
-                                    var var856:Null<Float> = 0.5;
+                                    var n11: Null<Int> = 0;
+                                    var centerFactorX8: Null<Float> = 0.5;
+                                    var centerFactorY8:Null<Float> = 0.5;
                                     var defaultSmoothing:Null<Bool> = null;
                                     var spriteParent:Null<h2d.Object> = null;
-                                    if (var856 == null) {
-                                        var856 = 0.0;
+                                    if (centerFactorY8 == null) {
+                                        centerFactorY8 = 0.0;
                                     }
-                                    if (var855 == null) {
-                                        var855 = 0.0;
+                                    if (centerFactorX8 == null) {
+                                        centerFactorX8 = 0.0;
                                     }
-                                    if (var854 == null) {
-                                        var854 = 0;
+                                    if (n11 == null) {
+                                        n11 = 0;
                                     }
-                                    var cell1: HSprite = new HSprite(Assets.gameElements, "cell", var854);
+                                    var cell1: HSprite = new HSprite(Assets.gameElements, "cell", n11);
                                     if (spriteParent != null) {
                                         spriteParent.addChild(cell1);
                                     }
                                     var cell1Pivot: SpritePivot = cell1.pivot;
-                                    cell1Pivot.centerFactorX = cast(var855, Float);
-                                    cell1Pivot.centerFactorY = cast(var856, Float);
+                                    cell1Pivot.centerFactorX = cast(centerFactorX8, Float);
+                                    cell1Pivot.centerFactorY = cast(centerFactorY8, Float);
                                     cell1Pivot.usingFactor = true;
                                     cell1Pivot.isUndefined = false;
                                     if (defaultSmoothing != null) {
                                         cell1.smooth = defaultSmoothing;
                                     }
                                     {
-                                        var var57 = 0.5 + Math.random() * 0.25;
-                                        cell1.scaleX = var57;
-                                        cell1.scaleY = var57;
+                                        var y9 = 0.5 + Math.random() * 0.25;
+                                        cell1.scaleX = y9;
+                                        cell1.scaleY = y9;
                                     }
                                     {
                                         var cellY = cellsContainer.y + (Math.random() * (Std.random(2) * 2 - 1) + 2.0)*24.0;
-                                        var var904: h2d.col.IPoint;
+                                        var iPoint4: h2d.col.IPoint;
                                         if (!cell1.destroyed && cell1.lib != null && cell1.groupName != null && cell1.frameData != null) {
                                             var cell1FrameData: FrameData = cell1.frameData;
                                             cell1.rawTile.setPosition(cell1FrameData.x, cell1FrameData.y);
@@ -5180,36 +5180,36 @@ class BiomeDisp extends LevelDisp {
                                             var realY2: Float = cell1FrameData.realY;
                                             var realWid2: Float = cell1FrameData.realWid;
                                             var realHei2: Float = cell1FrameData.realHei;
-                                            var904 = new h2d.col.IPoint();
+                                            iPoint4 = new h2d.col.IPoint();
                                             var rpPivot = cell1.pivot;
                                             if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                                                var904.x = -Std.int(cell1.pivot.coordX + realX2);
-                                                var904.y = -Std.int(cell1.pivot.coordY + realY2);
+                                                iPoint4.x = -Std.int(cell1.pivot.coordX + realX2);
+                                                iPoint4.y = -Std.int(cell1.pivot.coordY + realY2);
                                             } else {
                                                 var rpPivot2 = cell1.pivot;
                                                 if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
-                                                    var904.x = -Std.int(realWid2 * cell1.pivot.centerFactorX + realX2);
-                                                    var904.y = -Std.int(realHei2 * cell1.pivot.centerFactorY + realY2);
+                                                    iPoint4.x = -Std.int(realWid2 * cell1.pivot.centerFactorX + realX2);
+                                                    iPoint4.y = -Std.int(realHei2 * cell1.pivot.centerFactorY + realY2);
                                                 }
                                             }
                                         } else {
                                             var rawTileWidth: Float = cell1.rawTile.width;
                                             var rawTileHeight: Float = cell1.rawTile.height;
-                                            var904 = new h2d.col.IPoint();
+                                            iPoint4 = new h2d.col.IPoint();
                                             var rpPivot3 = cell1.pivot;
                                             if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
-                                                var904.x = -Std.int(cell1.pivot.coordX);
-                                                var904.y = -Std.int(cell1.pivot.coordY);
+                                                iPoint4.x = -Std.int(cell1.pivot.coordX);
+                                                iPoint4.y = -Std.int(cell1.pivot.coordY);
                                             } else {
                                                 var rpPivot4 = cell1.pivot;
                                                 if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
-                                                    var904.x = -Std.int(rawTileWidth * cell1.pivot.centerFactorX);
-                                                    var904.y = -Std.int(rawTileHeight * cell1.pivot.centerFactorY);
+                                                    iPoint4.x = -Std.int(rawTileWidth * cell1.pivot.centerFactorX);
+                                                    iPoint4.y = -Std.int(rawTileHeight * cell1.pivot.centerFactorY);
                                                 }
                                             }
                                         }
-                                        cell1.rawTile.dx = var904.x;
-                                        cell1.rawTile.dy = var904.y;
+                                        cell1.rawTile.dx = iPoint4.x;
+                                        cell1.rawTile.dy = iPoint4.y;
                                         cell1.y = cellY - cell1.rawTile.width * cell1.scaleX * 0.5;
                                     }
                                     var level4: pr.Level = this.level;
@@ -5225,33 +5225,33 @@ class BiomeDisp extends LevelDisp {
                                     for (i in 0...cells.length) {
                                         var hs2: HSprite = cells[i].hs;
                                         var cellsContainerX: Float = cellsContainer.x;
-                                        var var1006: Float = cellsContainerX + 40.8;
-                                        hs2.x = var1006;
+                                        var x5: Float = cellsContainerX + 40.8;
+                                        hs2.x = x5;
                                         var hs3: HSprite = cells[i].hs;
                                         var cellsContainerY: Float = cellsContainer.y;
-                                        var var1016: Float = cellsContainerY + 44.400000000000006 - cellOffY;
-                                        var nextY = var1016 + cellOffY*2.0*(i / cells.length) + Math.random()*3.0*(Std.random(2)*2-1);
+                                        var value14: Float = cellsContainerY + 44.400000000000006 - cellOffY;
+                                        var nextY = value14 + cellOffY*2.0*(i / cells.length) + Math.random()*3.0*(Std.random(2)*2-1);
                                         hs3.y = nextY;
                                         cells[i].baseY = cells[i].hs.y;
                                     }
                                     var l: PointLight = super.addLight(cells[0].hs.x, cells[1].hs.y, 1043692, 0.0, 2.0, null, null);
                                     this.applyLightConf(l, "FoundryCell");
                                 }
-                                super.createChildProcess((function(__a0: Process): Void {
-                                    var var2: Int = 0;
-                                    while (var2 < cells.length) {
-                                        var c: { var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; } = cells[var2];
-                                        var2++;
+                                super.createChildProcess((function(alpha: Process): Void {
+                                    var n10: Int = 0;
+                                    while (n10 < cells.length) {
+                                        var c: { var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; } = cells[n10];
+                                        n10++;
                                         var cHs: HSprite = c.hs;
-                                        var effectTime = __a0.ftime;
+                                        var effectTime = alpha.ftime;
                                         var cScale: Float = c.scale;
-                                        var var20: Float = Math.sin(Std.int(effectTime) / c.speedX);
-                                        var var23: Float = cScale + var20 * 0.1;
-                                        cHs.scaleX = var23;
-                                        cHs.scaleY = var23;
+                                        var value15: Float = Math.sin(Std.int(effectTime) / c.speedX);
+                                        var scaleX: Float = cScale + value15 * 0.1;
+                                        cHs.scaleX = scaleX;
+                                        cHs.scaleY = scaleX;
                                         var cHs2: HSprite = c.hs;
-                                        cHs2.y = cHs2.y + c.dy * __a0.tmod;
-                                        c.dy += 0.3 * __a0.tmod;
+                                        cHs2.y = cHs2.y + c.dy * alpha.tmod;
+                                        c.dy += 0.3 * alpha.tmod;
                                         var hsY: Float = c.hs.y;
                                         if (c.baseY < hsY) {
                                             c.dy = 0.0;
@@ -5259,11 +5259,11 @@ class BiomeDisp extends LevelDisp {
                                             cHs3.y = c.baseY;
                                         }
                                         var cHs4: HSprite = c.hs;
-                                        var cellsContainerFtime: Float = __a0.ftime;
+                                        var cellsContainerFtime: Float = alpha.ftime;
                                         var x2: Float = cellsContainer.x;
-                                        var var51: Float = Math.cos(Std.int(cellsContainerFtime) / c.speedX);
-                                        var var53: Float = x2 + (var51 * c.rangeX + 1.7) * 24.0;
-                                        cHs4.x = var53;
+                                        var value16: Float = Math.cos(Std.int(cellsContainerFtime) / c.speedX);
+                                        var x6: Float = x2 + (value16 * c.rangeX + 1.7) * 24.0;
+                                        cHs4.x = x6;
                                     }
                                 }), null, null);
                                 this.level.scroller.addChildAt(cellsContainer, Const.DP_ROOM_BACK_DECO);
@@ -5277,24 +5277,24 @@ class BiomeDisp extends LevelDisp {
             }
         }
         {
-            var var1122: Int = 0;
+            var n12: Int = 0;
             var markersOfType: Array<Marker> = r.getMarkersOfType("BreakableGround");
-            while (var1122 < markersOfType.length) {
-                var m = markersOfType[var1122];
-                var1122++;
+            while (n12 < markersOfType.length) {
+                var m = markersOfType[n12];
+                n12++;
                 var level5: pr.Level = this.level;
                 var levelSlib: SpriteLib = level5.slib;
-                var var1130: String = "override_" + "groundHole";
-                var var1131: LibGroup;
-                if (var1130 == null) {
-                    var1131 = levelSlib.currentGroup;
+                var str2: String = "override_" + "groundHole";
+                var currentGroup2: LibGroup;
+                if (str2 == null) {
+                    currentGroup2 = levelSlib.currentGroup;
                 } else {
                     var groups4: haxe.ds.StringMap<LibGroup> = levelSlib.groups;
-                    var1131 = groups4.get(var1130);
+                    currentGroup2 = groups4.get(str2);
                 }
-                var sprName: String = (var1131 != null ? "override_" + "groundHole" : "groundHole");
-                var startsWith2: Bool = StringTools.startsWith(sprName, "override_");
-                var chosenTile = if (startsWith2) {
+                var sprName: String = (currentGroup2 != null ? "override_" + "groundHole" : "groundHole");
+                var startsWith: Bool = StringTools.startsWith(sprName, "override_");
+                var chosenTile = if (startsWith) {
                     var level6: pr.Level = this.level;
                     level6.slib.getTile(sprName, 0, 0.0, 0.0,null);
                 } else {
@@ -5304,9 +5304,9 @@ class BiomeDisp extends LevelDisp {
                 t.scaleToSize(m.width * 24, m.height * 24);
                 for (cx in r.x + m.cx...r.x + m.cx + m.width) {
                     var lmap2: LevelMap = this.lmap;
-                    var var1163 = r.y + m.cy - 1;
-                    var row = var1163;
-                    lmap2.decoGrid[cx+var1163*lmap2.wid] = lmap2.decoGrid[cx+row*lmap2.wid] | 524288;
+                    var value17 = r.y + m.cy - 1;
+                    var row = value17;
+                    lmap2.decoGrid[cx+value17*lmap2.wid] = lmap2.decoGrid[cx+row*lmap2.wid] | 524288;
                 }
                 super.addPixelTile(this.groupMainProps, t, (r.x+m.cx)*24, (r.y+m.cy)*24, 262144, null, null, null, null, null);
             }
@@ -5314,40 +5314,40 @@ class BiomeDisp extends LevelDisp {
         for (m in r.getMarkersOfType("BreakableWall")) {
             var tile = Assets.common.getTile("groundHole", 0, 0.0, 1.0, null);
             tile.scaleToSize(m.height*24,m.width*24);
-            var var1217 = (r.x+m.cx)*24;
-            var var1222 = (r.y+m.cy)*24;
+            var value18 = (r.x+m.cx)*24;
+            var value19 = (r.y+m.cy)*24;
             var tileDx: Int = tile.dx;
-            var xmin: Int = Math.floor((var1217 + tileDx) / 24.0);
+            var xmin: Int = Math.floor((value18 + tileDx) / 24.0);
             var tileDy: Int = tile.dy;
-            var ymin: Int = Math.floor((var1222 + tileDy) / 24.0);
+            var ymin: Int = Math.floor((value19 + tileDy) / 24.0);
             var tileDx2: Int = tile.dx;
-            var var1234: Int = var1217 + tileDx2;
+            var n13: Int = value18 + tileDx2;
             var tileWidth: Int = tile.width;
-            var xmax: Int = Math.ceil((((var1234 + tileWidth) / 24.0) : Float));
+            var xmax: Int = Math.ceil((((n13 + tileWidth) / 24.0) : Float));
             var tileDy2: Int = tile.dy;
-            var var1241: Int = var1222 + tileDy2;
+            var n14: Int = value19 + tileDy2;
             var tileHeight: Int = tile.height;
-            var ymax: Int = Math.ceil((((var1241 + tileHeight) / 24.0) : Float));
+            var ymax: Int = Math.ceil((((n14 + tileHeight) / 24.0) : Float));
             for (cy in ymin...ymax) {
                 for (cx in xmin - 1...(xmax + 1)) {
                     var lmap3: LevelMap = this.lmap;
-                    var wid2: Int = lmap3.wid;
-                    var var153: Int = cx + cy * wid2;
-                    var decoGrid3: Array<Int> = lmap3.decoGrid;
-                    var varrmw0: Int = decoGrid3[var153];
-                    decoGrid3[var153] = varrmw0 | 262144;
+                    var wid: Int = lmap3.wid;
+                    var scaleY: Int = cx + cy * wid;
+                    var decoGrid: Array<Int> = lmap3.decoGrid;
+                    var varrmw: Int = decoGrid[scaleY];
+                    decoGrid[scaleY] = varrmw | 262144;
                 }
             }
-            var groupMainProps2: StaticGeometryGroup = this.groupMainProps;
-            var var1262 = Std.int(var1217);
-            var var1263 = Std.int(var1222);
-            var var1264 = Math.PI*0.5;
+            var groupMainProps: StaticGeometryGroup = this.groupMainProps;
+            var value20 = Std.int(value18);
+            var value21 = Std.int(value19);
+            var value22 = Math.PI*0.5;
             if (tile == null) {
                 tool.log.LogUtils.logError("Try to add empty tile on tile group.", cast { fileName: "libs/heaps/StaticGeometryGroup.hx", lineNumber: 33, className: "libs.heaps.StaticGeometryGroup", methodName: "addTransform" });
             } else {
-                var objectFromTile: h2d.TileGroup = groupMainProps2.getObjectFromTile(tile);
+                var objectFromTile: h2d.TileGroup = groupMainProps.getObjectFromTile(tile);
                 if (objectFromTile != null) {
-                    objectFromTile.content.addTransform(var1262, var1263, 1.0, 1.0, var1264, objectFromTile.curColor, tile);
+                    objectFromTile.content.addTransform(value20, value21, 1.0, 1.0, value22, objectFromTile.curColor, tile);
                 }
             }
         }
@@ -5392,22 +5392,22 @@ class BiomeDisp extends LevelDisp {
                     l.depth = 0.5;
                     var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; }> = [];
                     var assetsFx: SpriteLib = Assets.fx;
-                    var sbAddProps2: HSpriteBatch = this.sbAddProps;
-                    var var274: Null<Float> = 0.5;
-                    var var276: Null<Float> = 0.0;
-                    if (var276 == null) {
-                        var276 = 0.0;
+                    var sbAddProps: HSpriteBatch = this.sbAddProps;
+                    var centerFactorX: Null<Float> = 0.5;
+                    var centerFactorY: Null<Float> = 0.0;
+                    if (centerFactorY == null) {
+                        centerFactorY = 0.0;
                     }
-                    if (var274 == null) {
-                        var274 = 0.0;
+                    if (centerFactorX == null) {
+                        centerFactorX = 0.0;
                     }
-                    if (sbAddProps2.tile.isDisposed() && assetsFx.pages.length == 1) {
-                        sbAddProps2.tile.setTexture(assetsFx.pages[0].innerTex);
+                    if (sbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
+                        sbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
                     }
-                    var light_: HSpriteBE = new HSpriteBE(sbAddProps2, assetsFx, "treasureGodRay", 0);
+                    var light_: HSpriteBE = new HSpriteBE(sbAddProps, assetsFx, "treasureGodRay", 0);
                     var light_Pivot: SpritePivot = light_.pivot;
-                    light_Pivot.centerFactorX = cast(var274, Float);
-                    light_Pivot.centerFactorY = cast(var276, Float);
+                    light_Pivot.centerFactorX = cast(centerFactorX, Float);
+                    light_Pivot.centerFactorY = cast(centerFactorY, Float);
                     light_Pivot.usingFactor = true;
                     light_Pivot.isUndefined = false;
                     light_.updateTile();
@@ -5426,8 +5426,8 @@ class BiomeDisp extends LevelDisp {
                     var window: HSpriteBE = super.addFX("spawnWindow", mcx, mcy, 0.31, 0.44);
                     super.addLight(window.x, window.y + 72.0, 1046779, 4.0, 0.8, 0.2, false);
                 case "torch":
-                    var var396: Int = Std.int((mcx + m.xr) * 24.0);
-                    this.addTorch(var396, Std.int((mcy + m.yr + 1.0) * 24.0), null);
+                    var n: Int = Std.int((mcx + m.xr) * 24.0);
+                    this.addTorch(n, Std.int((mcy + m.yr + 1.0) * 24.0), null);
                 case "towerBottomLeft":
                     super.addTile(this.groupBackWalls, "towerBottom", mcx + 2, mcy, cast 1, cast 1, cast 1, cast 1, null, null, null, null, null, null);
                     super.addTile(this.groupFrontWalls, "towerBottom", mcx - 10, mcy + 1, cast 1, cast 1, cast 1, cast 1, null, null, null, null, null, null);
@@ -5447,7 +5447,7 @@ class BiomeDisp extends LevelDisp {
         }
         var d: Float = dist * dist;
         for (p in a) {
-            var var32: Float;
+            var value: Float;
             if (null != null) {
                 var pCx: Float;
                 pCx = p.cx;
@@ -5457,19 +5457,19 @@ class BiomeDisp extends LevelDisp {
                 cx2 = null.cx;
                 var cy2: Float;
                 cy2 = null.cy;
-                var32 = Math.sqrt((pCx - cx2) * (pCx - cx2) + (pCy - cy2) * (pCy - cy2));
+                value = Math.sqrt((pCx - cx2) * (pCx - cx2) + (pCy - cy2) * (pCy - cy2));
             } else {
                 var pCx2: Float;
                 pCx2 = p.cx;
                 var pCy2: Float;
                 pCy2 = p.cy;
-                var var37: Float;
-                var37 = cx;
-                var var38: Float;
-                var38 = cy;
-                var32 = Math.sqrt((pCx2 - var37) * (pCx2 - var37) + (pCy2 - var38) * (pCy2 - var38));
+                var cx3: Float;
+                cx3 = cx;
+                var cy3: Float;
+                cy3 = cy;
+                value = Math.sqrt((pCx2 - cx3) * (pCx2 - cx3) + (pCy2 - cy3) * (pCy2 - cy3));
             }
-            if (var32 < d) {
+            if (value < d) {
                 return true;
             }
         }
@@ -5500,39 +5500,39 @@ class BiomeDisp extends LevelDisp {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var89: Bool;
+        var flag: Bool;
         if (!ui.Console.ME.flags.exists("nofx")) {
             var cd2: Cooldown = this.cd;
-            var var53: Float = 0.06 * this.cd.baseFps;
-            var var13: Bool;
+            var value: Float = 0.06 * this.cd.baseFps;
+            var flag2: Bool;
             if (cd2.fastCheck.exists(109051904)) {
-                var13 = true;
+                flag2 = true;
             } else {
-                cd2._setCd(109051904, var53, false, null);
-                var13 = false;
+                cd2._setCd(109051904, value, false, null);
+                flag2 = false;
             }
-            var89 = !var13;
+            flag = !flag2;
         } else {
-            var89 = false;
+            flag = false;
         }
-        if (var89) {
+        if (flag) {
             this.updateBiomeFx();
         }
         var vp: Viewport = this.level.viewport;
         var t: h2d.Tile;
         for (l in this.lanterns) {
             var margin: Int = 100;
-            var var97: Float;
-            var97 = l.a.x - vp.x;
-            var var115: Bool;
-            if ((var97 < 0.0 ? -var97 : var97) <= (((vp.wid >> 1) + margin) : Float)) {
-                var var107: Float;
-                var107 = l.a.y - vp.y;
-                var115 = (var107 < 0.0 ? -var107 : var107) <= (((vp.hei >> 1) + margin) : Float);
+            var value2: Float;
+            value2 = l.a.x - vp.x;
+            var flag3: Bool;
+            if ((value2 < 0.0 ? -value2 : value2) <= (((vp.wid >> 1) + margin) : Float)) {
+                var value3: Float;
+                value3 = l.a.y - vp.y;
+                flag3 = (value3 < 0.0 ? -value3 : value3) <= (((vp.hei >> 1) + margin) : Float);
             } else {
-                var115 = false;
+                flag3 = false;
             }
-            if (var115) {
+            if (flag3) {
                 l.a.visible = l.b.visible = true;
                 var lA: HSpriteBE;
                 lA = l.a;
@@ -5545,17 +5545,17 @@ class BiomeDisp extends LevelDisp {
         }
         for (l1 in this.lightFX) {
             var margin: Int = 100;
-            var var150: Float;
-            var150 = l1.x - vp.x;
-            var var168: Bool;
-            if ((var150 < 0.0 ? -var150 : var150) <= (((vp.wid >> 1) + margin) : Float)) {
-                var var160: Float;
-                var160 = l1.y - vp.y;
-                var168 = (var160 < 0.0 ? -var160 : var160) <= (((vp.hei >> 1) + margin) : Float);
+            var value4: Float;
+            value4 = l1.x - vp.x;
+            var visible: Bool;
+            if ((value4 < 0.0 ? -value4 : value4) <= (((vp.wid >> 1) + margin) : Float)) {
+                var value5: Float;
+                value5 = l1.y - vp.y;
+                visible = (value5 < 0.0 ? -value5 : value5) <= (((vp.hei >> 1) + margin) : Float);
             } else {
-                var168 = false;
+                visible = false;
             }
-            l1.visible = var168;
+            l1.visible = visible;
             if (l1._animManager == null) {
                 l1._animManager = new AnimManager(l1);
                 if (l1.batch != null) {
@@ -5583,9 +5583,9 @@ class BiomeDisp extends LevelDisp {
         for (f in this.bossFlags) {
             this.level.fx.bossFlagDust(f.x, f.y, f.h, 16762368);
             for (r in (cast f.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; }>)) {
-                var var262: Float;
-                var262 = Math.cos(r.t + this.ftime / 60.0 * r.speed);
-                var alpha: Float = (var262 + 1.0) * 0.5;
+                var value6: Float;
+                value6 = Math.cos(r.t + this.ftime / 60.0 * r.speed);
+                var alpha: Float = (value6 + 1.0) * 0.5;
                 r.be.a = alpha * 0.1;
             }
         }
@@ -5600,11 +5600,11 @@ class BiomeDisp extends LevelDisp {
             for (j in 0...size) {
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
-                var var12: Int;
-                var12 = cx + i;
+                var n: Int;
+                n = cx + i;
                 var df: Int;
-                if (var12 >= 0 && var12 < lmap2.wid && cy + j >= 0 && cy + j < lmap2.hei) {
-                    df = lmap2.decoGrid[var12 + (cy + j) * lmap2.wid];
+                if (n >= 0 && n < lmap2.wid && cy + j >= 0 && cy + j < lmap2.hei) {
+                    df = lmap2.decoGrid[n + (cy + j) * lmap2.wid];
                 } else {
                     df = 0;
                 }
@@ -5618,15 +5618,15 @@ class BiomeDisp extends LevelDisp {
             for (j in 0...size) {
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var wid2: Int;
-                wid2 = lmap3.wid;
-                var var50: Int;
-                var50 = cx + i + (cy + j) * lmap3.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap3.decoGrid;
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var50];
-                decoGrid2[var50] = varrmw0 | 8388608;
+                var wid: Int;
+                wid = lmap3.wid;
+                var n2: Int;
+                n2 = cx + i + (cy + j) * lmap3.wid;
+                var decoGrid: Array<Int>;
+                decoGrid = lmap3.decoGrid;
+                var varrmw: Int;
+                varrmw = decoGrid[n2];
+                decoGrid[n2] = varrmw | 8388608;
             }
         }
         return true;
@@ -5697,11 +5697,11 @@ class BiomeDisp extends LevelDisp {
         for (r in ranges) {
             var rXmax: Int = r.xmax;
             for (cx in r.xmin...rXmax) {
-                var lmap2: LevelMap = this.lmap;
-                var wid2: Int = lmap2.wid;
-                var idx: Int = cx + (z.ymax - 1) * lmap2.wid;
-                var wid3: Int = lmap2.wid;
-                lmap2.decoGrid[idx] = lmap2.decoGrid[cx + (z.ymax - 1) * lmap2.wid] | 524288;
+                var lmap: LevelMap = this.lmap;
+                var wid2: Int = lmap.wid;
+                var idx: Int = cx + (z.ymax - 1) * lmap.wid;
+                var wid3: Int = lmap.wid;
+                lmap.decoGrid[idx] = lmap.decoGrid[cx + (z.ymax - 1) * lmap.wid] | 524288;
             }
         }
     }
@@ -5728,12 +5728,12 @@ class BiomeDisp extends LevelDisp {
             return;
         }
         var bounds: h2d.col.Bounds = this.tmpBounds;
-        var var69: Float = z.xmin * 24;
-        var var73: Float = z.ymin * 24;
-        bounds.xMin = var69;
-        bounds.yMin = var73;
-        bounds.xMax = var69 + cwid * 24;
-        bounds.yMax = var73 + chei * 24;
+        var xMin: Float = z.xmin * 24;
+        var yMin: Float = z.ymin * 24;
+        bounds.xMin = xMin;
+        bounds.yMin = yMin;
+        bounds.xMax = xMin + cwid * 24;
+        bounds.yMax = yMin + chei * 24;
         var points: Array<h2d.col.Point> = cast tool.VoronoiExt.genPoints(this.rng, Const.VORONOI_EPSILON, bounds.xMin + 6.0, bounds.yMin + 6.0, bounds.xMax - 6.0, bounds.yMax - 6.0, tiles.length);
         try {
             if (points.length > 1) {
@@ -5756,8 +5756,8 @@ class BiomeDisp extends LevelDisp {
             for (i in 0...points.length) {
                 var p: h2d.col.Point = points[i];
                 var e: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; } = tiles[i];
-                var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, e.tile, p.x, p.y, setFlags, abortFlags, reqFlags, (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): Void {
-                    this.onAddWallJunk(e, p.x, p.y, __a0, __a1, __a2, __a3);
+                var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, e.tile, p.x, p.y, setFlags, abortFlags, reqFlags, (function(n: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): Void {
+                    this.onAddWallJunk(e, p.x, p.y, n, __a1, __a2, __a3);
                     if (e.once) {
                         deck.remove(e);
                     }

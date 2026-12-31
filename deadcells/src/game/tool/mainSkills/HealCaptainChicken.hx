@@ -32,9 +32,9 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
 
     public override function onStart(): Void {
         super.onStart();
-        var healCalls2: Int = this.healCalls++;
+        var healCalls: Int = this.healCalls++;
         var u: String;
-        if (healCalls2 >= 3) {
+        if (healCalls >= 3) {
             var cur = en.tpet.CaptainChicken.getCurrent();
             u = cur == null ? null : cur.userNick;
             var gameTwitch: tool.TwitchIrc = this.hero._level.game.twitch;
@@ -96,9 +96,9 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
         var hero2: en.Hero = this.hero;
         FlashLight.create(this.hero._level, (hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5, cast(c, Int), 288.0, cast 2, 0.5, null);
         var hero4: en.Hero = this.hero;
-        var var210: Int = cast(c, Int);
-        var hue2: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: var210 >> 16 & 255, g: var210 >> 8 & 255, b: var210 & 255 }, 0.2);
-        hero4.setHeadMode(tool.HeadMode.Fire(cast(c, Int), hue2.r << 16 | hue2.g << 8 | hue2.b), 0.75, null);
+        var n: Int = cast(c, Int);
+        var hue: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255 }, 0.2);
+        hero4.setHeadMode(tool.HeadMode.Fire(cast(c, Int), hue.r << 16 | hue.g << 8 | hue.b), 0.75, null);
         this.hero._level.fx.multiFlashBangS(cast(c, Int), 0.15, 0.1, 0.6);
         this.hero._level.fx.flaskHeal(this.hero, cast(c, Int));
         var userUserStats: UserStats = this.hero._level.game.user.userStats;
@@ -127,8 +127,8 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
 
     public override function canUse(): Bool {
         if (super.canUse()) {
-            var hero2: en.Hero = this.hero;
-            if (hero2.life >= hero2.maxLife && !this.hero.inventory.hasItem("P_CorruptedHealing") && (!(0.0 < this.hero._level.game.data.heroInfection) || this.hero._level.game.data.cgData != null && this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
+            var hero: en.Hero = this.hero;
+            if (hero.life >= hero.maxLife && !this.hero.inventory.hasItem("P_CorruptedHealing") && (!(0.0 < this.hero._level.game.data.heroInfection) || this.hero._level.game.data.cgData != null && this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
                 return this.hero.inventory.hasEquipedTag("RefillOnFlaskUse");
             }
             return true;
@@ -141,14 +141,14 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
         if (!this.isEnabled()) {
             return;
         }
-        var var7: Bool;
+        var flag: Bool;
         if (super.get_healings() < super.get_maxHealings()) {
             var hero2: en.Hero = this.hero;
-            var7 = hero2.life < hero2.maxLife;
+            flag = hero2.life < hero2.maxLife;
         } else {
-            var7 = false;
+            flag = false;
         }
-        if (var7) {
+        if (flag) {
             this.hero._level.game.log.text(GetText.inlineL113(Lang.t, "Fiole de soin remplie et PV restaurés", null), 16777215, null, null);
         } else {
             var hero3: en.Hero = this.hero;

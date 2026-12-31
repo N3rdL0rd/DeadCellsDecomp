@@ -18,12 +18,12 @@ class EnemyGrenadeWorm extends en.Grenade {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "eggGrenade");
+        var spr: HSprite = this.spr;
+                spr.set(null, "eggGrenade");
     }
 
     public override function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
-        var var33: String;
+        var enumParam: String;
         if (playSound) {
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -42,33 +42,33 @@ class EnemyGrenadeWorm extends en.Grenade {
         var itemKind: tool.InventItemKind = item.kind;
         switch (itemKind) {
             case Weapon(enumParam356):
-                var33 = enumParam356;
+                enumParam = enumParam356;
             case Active(enumParam357):
-                var33 = enumParam357;
+                enumParam = enumParam357;
             case Talisman(enumParam358):
-                var33 = enumParam358;
+                enumParam = enumParam358;
             case BagItem(enumParam359):
-                var33 = enumParam359;
+                enumParam = enumParam359;
             case __D_Passive:
-                var33 = null;
+                enumParam = null;
             case Consumable(enumParam360):
-                var33 = enumParam360;
+                enumParam = enumParam360;
             case PreciousLoot(enumParam361):
-                var33 = enumParam361;
+                enumParam = enumParam361;
             case Meta(enumParam362):
-                var33 = enumParam362;
+                enumParam = enumParam362;
             case Perk(enumParam363):
-                var33 = enumParam363;
+                enumParam = enumParam363;
             case Skin(enumParam364):
-                var33 = enumParam364;
+                enumParam = enumParam364;
             case Head(enumParam365):
-                var33 = enumParam365;
+                enumParam = enumParam365;
             case Aspect(enumParam366):
-                var33 = enumParam366;
+                enumParam = enumParam366;
             case BossRushStatueUnlock(enumParam367):
-                var33 = enumParam367;
+                enumParam = enumParam367;
         }
-        var limit: Int = (var33 == "ParryShield" ? 6 : 3);
+        var limit: Int = (enumParam == "ParryShield" ? 6 : 3);
         while (limit - 3 < existings) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43454) : Array<en.mob.S_HeroWorm>)) {
                 if (e.parent == hero && e.cd.fastCheck.exists(-2071986176) && e.life > 0 && !e.destroyed) {

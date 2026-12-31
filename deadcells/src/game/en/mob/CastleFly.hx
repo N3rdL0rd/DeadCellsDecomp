@@ -25,22 +25,22 @@ class CastleFly extends en.mob.Fly {
     }
 
     public override function behaviourAi(): Void {
-        var var11: Bool;
+        var flag: Bool;
         if (this.master != null) {
             var cd2: tool.Cooldown = this.cd;
-            var var21: Float = (1.5 + Math.random() * 0.5) * cd2.baseFps;
+            var value: Float = (1.5 + Math.random() * 0.5) * cd2.baseFps;
             if (cd2.fastCheck.exists(643825664)) {
-                var11 = true;
+                flag = true;
             } else {
-                cd2._setF(643825664, var21, false);
-                var11 = false;
+                cd2._setF(643825664, value, false);
+                flag = false;
             }
         } else {
-            var11 = false;
+            flag = false;
         }
-        if (var11) {
-            var master2: en.mob.Screamer = this.master;
-            this.attach = new tool.FPoint((master2.cx + master2.xr) * 24.0, (master2.cy + master2.yr) * 24.0 - master2.hei * 0.5);
+        if (flag) {
+            var master: en.mob.Screamer = this.master;
+            this.attach = new tool.FPoint((master.cx + master.xr) * 24.0, (master.cy + master.yr) * 24.0 - master.hei * 0.5);
             var cd3: tool.Cooldown = this.cd;
             cd3._unsetK(645922816);
         }
@@ -48,14 +48,14 @@ class CastleFly extends en.mob.Fly {
     }
 
     public override function fixedUpdate(): Void {
-        var var8: Bool;
+        var flag: Bool;
         if (this.master != null) {
-            var master2: en.mob.Screamer = this.master;
-            var8 = !(master2.life > 0 && !master2.destroyed);
+            var master: en.mob.Screamer = this.master;
+            flag = !(master.life > 0 && !master.destroyed);
         } else {
-            var8 = false;
+            flag = false;
         }
-        if (var8) {
+        if (flag) {
             this.master = null;
         }
         super.fixedUpdate();

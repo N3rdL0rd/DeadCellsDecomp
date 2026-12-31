@@ -30,11 +30,11 @@ class SuspendedLight extends en.deco.SuspendedCage {
             if (null != null) {
                 null.addChild(hSprite);
             }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
+            var pivot: SpritePivot = hSprite.pivot;
+            pivot.centerFactorX = 0.0;
+            pivot.centerFactorY = 0.0;
+            pivot.usingFactor = true;
+            pivot.isUndefined = false;
             if (null != null) {
                 hSprite.smooth = null;
             }
@@ -52,23 +52,23 @@ class SuspendedLight extends en.deco.SuspendedCage {
             glowSpriteColor.z = m_LightColor.z;
             glowSpriteColor.w = m_LightColor.w;
             this.dc.addChild(this.glowSprite);
-            var loop2: AnimManager = this.glowSprite.get_anim().play(this.glowName, null, null).loop(null);
-            if (!loop2.destroyed && loop2.stack.length > 0) {
-                loop2.stack[loop2.stack.length - 1].speed = 0.1;
+            var loop: AnimManager = this.glowSprite.get_anim().play(this.glowName, null, null).loop(null);
+            if (!loop.destroyed && loop.stack.length > 0) {
+                loop.stack[loop.stack.length - 1].speed = 0.1;
             }
         }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var m_Point2: h2d.col.Point = this.m_Point;
-        m_Point2.x = 0.0;
-        m_Point2.y = 0.0;
+        var m_Point: h2d.col.Point = this.m_Point;
+        m_Point.x = 0.0;
+        m_Point.y = 0.0;
         this.m_Point = this.dc.localToGlobal(this.m_Point);
         this.m_Point = this.m_Light.parent.globalToLocal(this.m_Point);
-        var m_Light2: PointLight = this.m_Light;
-        m_Light2.x = this.m_Point.x;
-        m_Light2.y = this.m_Point.y;
+        var m_Light: PointLight = this.m_Light;
+        m_Light.x = this.m_Point.x;
+        m_Light.y = this.m_Point.y;
     }
 
     public override function initChain(offset: Int = 0): Void {

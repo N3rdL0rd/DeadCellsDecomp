@@ -32,35 +32,35 @@ class CandleLighthouse extends en.Interactive {
         super.postUpdate();
         this._level.fx.candleFire((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 10.0);
         if (this.hasBeenActivated) {
-            var var20: Bool;
+            var flag: Bool;
             if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                var var37: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int = this.cx;
-                var var40: Int = this.cy + 1;
-                if (!(var37.hasColl(cx2, var40) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                var n: Int = this.cy + 1;
+                if (!(levelMap.hasColl(cx2, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var var67: LevelMap = (this._level == null ? null : this._level.map);
-                        var var69: Int = this.cx;
-                        var var70: Int = this.cy;
-                        var20 = var69 >= 0 && var69 < var67.wid && var70 >= 0 && var70 < var67.hei && var67.collisions[var69 + var70 * var67.wid] & 512 != 0;
+                        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                        var cx: Int = this.cx;
+                        var cy: Int = this.cy;
+                        flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
                     } else {
-                        var20 = false;
+                        flag = false;
                     }
                 } else {
-                    var20 = true;
+                    flag = true;
                 }
             } else {
-                var20 = false;
+                flag = false;
             }
-            if (!var20) {
-                var spr2: HSprite;
-                spr2 = this.spr;
-                spr2.posChanged = true;
-                var spriteReceiver: h2d.Object = spr2;
-                var rotation2: Float = spr2.rotation;
-                spr2 = this.spr;
-                var var89: Float = spr2.rotation + 0.1;
-                @:bypassAccessor spriteReceiver.rotation = rotation2 + var89;
+            if (!flag) {
+                var spr: HSprite;
+                spr = this.spr;
+                spr.posChanged = true;
+                var spriteReceiver: h2d.Object = spr;
+                var rotation: Float = spr.rotation;
+                spr = this.spr;
+                var value: Float = spr.rotation + 0.1;
+                @:bypassAccessor spriteReceiver.rotation = rotation + value;
             }
         }
     }

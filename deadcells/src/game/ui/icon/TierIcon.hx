@@ -19,16 +19,16 @@ class TierIcon extends h2d.Bitmap {
         if (this.tierKind == null) {
             return;
         }
-        var var15: String = this.tierKind;
-        switch (var15) {
+        var tierKind: String = this.tierKind;
+        switch (tierKind) {
             case "Brutality":
-                var15 = "iconBrutality";
+                tierKind = "iconBrutality";
             case "Survival":
-                var15 = "iconSurvive";
+                tierKind = "iconSurvive";
             case "Tactic":
-                var15 = "iconTactic";
+                tierKind = "iconTactic";
         }
-        this.tileName = var15;
+        this.tileName = tierKind;
         var gradientHiLo: GradientHiLo = new GradientHiLo(0, Main.ME.options.getTierColor(this.tierKind), null);
         (cast super.addShader(gradientHiLo) : GradientHiLo);
     }

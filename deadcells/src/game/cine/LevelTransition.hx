@@ -160,7 +160,7 @@ class LevelTransition extends GameCinematic {
                 hero1.onTeleportation();
                 var oldFrict: Float = 0.0;
                 var hero1Cd: tool.Cooldown = hero1.cd;
-                var var80: Float;
+                var value2: Float;
                 hero1Cd._setF(815792128, 99999.0 * hero1.cd.baseFps, false);
                 var moonwalkEasterEgg: Bool = false;
                 if (pr.Game.ME.user.userStats.hasSeenMob("Queen")) {
@@ -204,7 +204,7 @@ class LevelTransition extends GameCinematic {
                     this.topBar.set_visible(this.bottomBar.set_visible(true));
                 }, 0, null);
                 this.cm.__add(function() {
-                    var var6: ((Float) -> Void);
+                    var fn: ((Float) -> Void);
                     var arg0Tw: Tweenie = this.tw;
                     var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 400.0);
                 }, 0, null);
@@ -232,46 +232,46 @@ class LevelTransition extends GameCinematic {
                     hero1.dy = -2.0;
                 }, 0, null);
                 this.cm.__add(function(): Void {
-                    var var7: ((Float) -> Void);
+                    var fn2: ((Float) -> Void);
                     var tw2: Tweenie = this.tw;
                     var _tween: Tween = tw2.create_(function(): Dynamic { return hero1.gravity; }, function(hero: Dynamic): Void { hero1.gravity = cast(hero, Float); }, null, 0.0, TType.TLoop, cast 750);
                 }, 0, null);
                 this.cm.__add(function(): Void {
-                    var var7: ((Float) -> Void);
+                    var fn2: ((Float) -> Void);
                     var tw2: Tweenie = this.tw;
                     var _tween: Tween = tw2.create_(function(): Dynamic { return hero1.dx; }, function(hero: Dynamic): Void { hero1.dx = cast(hero, Float); }, cast 0, 0.35, TType.TEase, cast 500);
                 }, 0, null);
                 this.cm.__add(function(): Void {
                 }, 500, null);
                 this.cm.__add(function(): Void {
-                    var var7: ((Float) -> Void);
+                    var fn2: ((Float) -> Void);
                     var tw2: Tweenie = this.tw;
                     var _tween: Tween = tw2.create_(function(): Dynamic { return hero1.dx; }, function(hero: Dynamic): Void { hero1.dx = cast(hero, Float); }, 0.35, 0.0, TType.TEase, cast 1500);
                     lastTw[0] = _tween;
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     lastTw[0].update(function() {
-                        var var20: Bool;
+                        var flag: Bool;
                         if (hero1._level != null) {
-                            var var4: LevelMap;
+                            var levelMap: LevelMap;
                             if (hero1._level == null) {
-                                var4 = null;
+                                levelMap = null;
                             } else {
-                                var4 = hero1._level.map;
+                                levelMap = hero1._level.map;
                             }
-                            if (var4 != null) {
-                                var var49: LevelMap;
+                            if (levelMap != null) {
+                                var levelMap2: LevelMap;
                                 if (hero1._level == null) {
-                                    var49 = null;
+                                    levelMap2 = null;
                                 } else {
-                                    var49 = hero1._level.map;
+                                    levelMap2 = hero1._level.map;
                                 }
                                 var cx2: Int = hero1.cx;
-                                var var54: Int = hero1.cy + 1;
-                                var var88: LevelMap;
-                                var var92: Int;
-                                var var94: Int;
-                                var20 = (var49.hasColl(cx2,var54) &&
+                                var n: Int = hero1.cy + 1;
+                                var levelMap3: LevelMap;
+                                var n2: Int;
+                                var n3: Int;
+                                flag = (levelMap2.hasColl(cx2,n) &&
                                 hero1.yr >= (hero1._level == null ? null : hero1._level.map).getGroundYr(hero1.cx,hero1.cy,hero1.xr,hero1.yr) && hero1.dy == 0.0) || (!hero1.ignoreSlopes && Math.abs(hero1.dy)<0.1 && {
                                     var map = hero1._level == null ? null : hero1._level.map;
                                     var x = hero1.cx;
@@ -279,12 +279,12 @@ class LevelTransition extends GameCinematic {
                                     x >= 0 && x < map.wid && y >= 0 && y < map.hei && map.collisions[x+y*map.wid] & 512 != 0;
                                 });
                             } else {
-                                var20 = false;
+                                flag = false;
                             }
                         } else {
-                            var20 = false;
+                            flag = false;
                         }
-                        if (var20) {
+                        if (flag) {
                             lastTw[0].endWithoutCallbacks();
                             if (moonwalkEasterEgg) {
                                 hero1.spr.get_anim().clearOverlapAnim();
@@ -308,9 +308,9 @@ class LevelTransition extends GameCinematic {
                 this.cm.__add(function(): Void {
                 }, 500, null);
                 this.cm.__add(function(): Void {
-                    var play2: AnimManager = (hero1).spr.get_anim().play("rise", null, null);
-                    if (!play2.destroyed && play2.stack.length > 0) {
-                        play2.stack[play2.stack.length - 1].speed = 0.75;
+                    var play: AnimManager = (hero1).spr.get_anim().play("rise", null, null);
+                    if (!play.destroyed && play.stack.length > 0) {
+                        play.stack[play.stack.length - 1].speed = 0.75;
                     }
                 }, 0, null);
                 this.cm.__add(function(): Void {
@@ -349,12 +349,12 @@ class LevelTransition extends GameCinematic {
                         hero2.setPosCase(this.climb.cx, this.climb.cy, null, null);
                     }, 0, null);
                     this.cm.__add(() -> {
-                        var play2: AnimManager = hero2.spr.get_anim().play("endClimb", null, null);
-                        if (!play2.destroyed && play2.stack.length > 0) {
-                            play2.stack[play2.stack.length - 1].speed = 0.5;
+                        var play: AnimManager = hero2.spr.get_anim().play("endClimb", null, null);
+                        if (!play.destroyed && play.stack.length > 0) {
+                            play.stack[play.stack.length - 1].speed = 0.5;
                         }
                         var signal = this.cm.signal;
-                        play2.onEnd(function(): Void {
+                        play.onEnd(function(): Void {
                             signal("climb");
                         });
                         return;
@@ -362,12 +362,12 @@ class LevelTransition extends GameCinematic {
                     this.cm.__add(function(): Void {
                     }, 0, "climb");
                     this.cm.__add(() -> {
-                        var play2: AnimManager = hero2.spr.get_anim().play("rise", null, null);
-                        if (!play2.destroyed && play2.stack.length > 0) {
-                            play2.stack[play2.stack.length - 1].speed = 0.5;
+                        var play: AnimManager = hero2.spr.get_anim().play("rise", null, null);
+                        if (!play.destroyed && play.stack.length > 0) {
+                            play.stack[play.stack.length - 1].speed = 0.5;
                         }
                         var signal = this.cm.signal;
-                        play2.onEnd(function(): Void {
+                        play.onEnd(function(): Void {
                             signal("rise");
                         });
                         return;

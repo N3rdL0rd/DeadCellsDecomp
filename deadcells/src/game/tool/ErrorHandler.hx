@@ -22,17 +22,17 @@ class ErrorHandler {
     }
 
     public static function tryGetLevelData(g: pr.Game): Array<{ var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; }> {
-        var var10: { var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; } = null;
-        var var1: Array<{ var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; }> = ([] : Array<{ var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; }>);
+        var info: { var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; } = null;
+        var result: Array<{ var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; }> = ([] : Array<{ var current: Bool; var isSecret: Bool; var kind: String; var lastHeroCX: Int; var lastHeroCY: Int; var seed: Int; }>);
         for (lvl in g.subLevels) {
             try {
-                var10 = { current: lvl == g.curLevel, seed: lvl.map.seed, kind: lvl.map.id, isSecret: lvl.isSecret, lastHeroCX: lvl.lastHeroCX, lastHeroCY: lvl.lastHeroCY };
+                info = { current: lvl == g.curLevel, seed: lvl.map.seed, kind: lvl.map.id, isSecret: lvl.isSecret, lastHeroCX: lvl.lastHeroCX, lastHeroCY: lvl.lastHeroCY };
             } catch (var9:Dynamic) {
-                var10 = null;
+                info = null;
             }
-            var1.push(var10);
+            result.push(info);
         }
-        return var1;
+        return result;
     }
 
     public static function stackItemToObj(s: haxe.CallStack.StackItem): Dynamic {
@@ -70,12 +70,12 @@ class ErrorHandler {
         var inventoryNbWeapons: Int;
         var item: tool.InventItem = cast null;
         var itemKind: tool.InventItemKind = cast null;
-        var var16: Int;
-        var var20: String;
+        var enumIndex: Int;
+        var push: String;
         var activeItems: Array<String>;
         var inventoryNbActives: Int;
         var itemKind2: tool.InventItemKind = cast null;
-        var var79: Int;
+        var enumIndex2: Int;
         var healBB: tool.mainSkills.blackboards.HealBlackBoard = cast null;
         var hDestroyed: Bool;
         var hSurvivalTier: Int;
@@ -85,17 +85,17 @@ class ErrorHandler {
         var hMaxLife: Int;
         var healBBHealings: Int;
         var hCells: Int;
-        var var31: Array<{ var affixes: Array<DynElem>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; }> = null;
-        var var103: Int;
+        var list: Array<{ var affixes: Array<DynElem>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; }> = null;
+        var n: Int;
         var inventoryItems: Array<tool.InventItem>;
-        var var17: tool.InventItem = cast null;
-        var var37: { var affixes: Array<DynElem>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; } = null;
-        var string2: String;
+        var inventoryItem: tool.InventItem = cast null;
+        var info: { var affixes: Array<DynElem>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; } = null;
+        var string: String;
         var ammo2: Int;
-        var var38: Array<String>;
-        var var112: Int;
+        var list2: Array<String>;
+        var n2: Int;
         var affixes2: Array<String>;
-        var var114: String;
+        var affixe: String;
         var g: pr.Game = cast null;
         try {
             if (Main.ME != null && Main.ME.user != null && pr.Game.ME != null && pr.Game.ME.hero != null) {
@@ -106,8 +106,8 @@ class ErrorHandler {
                     item = h.inventory.getEquippedWeaponOn(i);
                     if (item != null) {
                         itemKind = item.kind;
-                        var16 = Type.enumIndex(itemKind);
-                        var20 = switch (itemKind) {
+                        enumIndex = Type.enumIndex(itemKind);
+                        push = switch (itemKind) {
                             case Weapon(arg0): arg0;
                             case Active(arg0): arg0;
                             case Talisman(arg0): arg0;
@@ -122,7 +122,7 @@ class ErrorHandler {
                             case Aspect(arg0): arg0;
                             case BossRushStatueUnlock(arg0): arg0;
                         }
-                        weaponItems.push(var20);
+                        weaponItems.push(push);
                         continue;
                     }
                     weaponItems.push(null);
@@ -134,8 +134,8 @@ class ErrorHandler {
                     item = h.inventory.getActiveOn(i);
                     if (item != null) {
                         itemKind2 = item.kind;
-                        var79 = Type.enumIndex(itemKind2);
-                        var20 = switch (itemKind2) {
+                        enumIndex2 = Type.enumIndex(itemKind2);
+                        push = switch (itemKind2) {
                             case Weapon(arg0): arg0;
                             case Active(arg0): arg0;
                             case Talisman(arg0): arg0;
@@ -150,7 +150,7 @@ class ErrorHandler {
                             case Aspect(arg0): arg0;
                             case BossRushStatueUnlock(arg0): arg0;
                         }
-                        activeItems.push(var20);
+                        activeItems.push(push);
                         continue;
                     }
                     activeItems.push(null);
@@ -166,45 +166,45 @@ class ErrorHandler {
                 healBBHealings = healBB.healings;
                 hCells = h.cells;
                 if (h.inventory != null && h.inventory.items != null) {
-                    var31 = ([] : Array<{ var affixes: Array<DynElem>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; }>);
-                    var103 = 0;
+                    list = ([] : Array<{ var affixes: Array<DynElem>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; }>);
+                    n = 0;
                     inventoryItems = cast h.inventory.items;
                     while (true) {
-                        if (var103 >= inventoryItems.length) {
+                        if (n >= inventoryItems.length) {
                             break;
                         }
-                        var17 = inventoryItems[var103];
-                        var103++;
-                        if (var17 == null) {
-                            var37 = null;
+                        inventoryItem = inventoryItems[n];
+                        n++;
+                        if (inventoryItem == null) {
+                            info = null;
                         } else {
-                            string2 = Std.string(var17.kind);
-                            ammo2 = var17.ammo;
-                            if (var17.affixes == null) {
-                                var38 = null;
+                            string = Std.string(inventoryItem.kind);
+                            ammo2 = inventoryItem.ammo;
+                            if (inventoryItem.affixes == null) {
+                                list2 = null;
                             } else {
-                                var38 = ([] : Array<String>);
-                                var112 = 0;
-                                affixes2 = cast var17.affixes;
+                                list2 = ([] : Array<String>);
+                                n2 = 0;
+                                affixes2 = cast inventoryItem.affixes;
                                 while (true) {
-                                    if (var112 >= affixes2.length) {
+                                    if (n2 >= affixes2.length) {
                                         break;
                                     }
-                                    var114 = affixes2[var112];
-                                    var112++;
-                                    var38.push(var114);
+                                    affixe = affixes2[n2];
+                                    n2++;
+                                    list2.push(affixe);
                                     continue;
                                 }
                             }
-                            var37 = { kind: string2, ammo: ammo2, affixes: (cast var38), itemLevel: var17.getAdjustedItemLevel(), posID: var17.posID };
+                            info = { kind: string, ammo: ammo2, affixes: (cast list2), itemLevel: inventoryItem.getAdjustedItemLevel(), posID: inventoryItem.posID };
                         }
-                        var31.push(var37);
+                        list.push(info);
                         continue;
                     }
                 } else {
-                    var31 = null;
+                    list = null;
                 }
-                obj.hero = { destroyed: hDestroyed, tierSurvival: hSurvivalTier, tierBrutality: hBrutalityTier, tierFinesse: hTacticTier, life: hLife, maxLife: hMaxLife, healings: healBBHealings, cells: hCells, inventory: (cast var31), weapons: (cast weaponItems), actives: (cast activeItems) };
+                obj.hero = { destroyed: hDestroyed, tierSurvival: hSurvivalTier, tierBrutality: hBrutalityTier, tierFinesse: hTacticTier, life: hLife, maxLife: hMaxLife, healings: healBBHealings, cells: hCells, inventory: (cast list), weapons: (cast weaponItems), actives: (cast activeItems) };
             }
         } catch (var1:Dynamic) {
         }
@@ -313,8 +313,8 @@ class ErrorHandler {
         if (bufferedLogOutput != null) {
             log = bufferedLogOutput.getLogs();
         }
-        var var23: String = try Std.string(e) catch (e2:Dynamic) "?????";
-        var obj: { var error: String; var log: String; var stack: Array<Dynamic>; } = { error: var23, stack: stack, log: log };
+        var str: String = try Std.string(e) catch (e2:Dynamic) "?????";
+        var obj: { var error: String; var log: String; var stack: Array<Dynamic>; } = { error: str, stack: stack, log: log };
         if (includeSave) {
             tool.ErrorHandler.addSave((obj : Dynamic));
         }
@@ -349,10 +349,10 @@ class ErrorHandler {
         var dat64: String = haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(dat, null));
         var sign: String = haxe.crypto.Sha1.encode(dat64);
         var baseUrl: String = "https://dead-cells.com";
-        var var25: Int = 0;
+        var n: Int = 0;
         var signBytes: hl.Bytes = (@:privateAccess sign.bytes);
-        var var18: hl.Ref<Int> = new hl.Ref(var25);
-        var string: String = (@:privateAccess String.__alloc__((@:privateAccess signBytes.urlEncode(var18)), var25));
+        var ref: hl.Ref<Int> = new hl.Ref(n);
+        var string: String = (@:privateAccess String.__alloc__((@:privateAccess signBytes.urlEncode(ref)), n));
         var h: CustomHttp = new CustomHttp('$baseUrl/collect?sign=$string');
         h.setHeader("User-Agent", "Dead-Cells ErrorHandler");
         h.setHeader("X-Encoding", "base64");
@@ -385,7 +385,7 @@ class ErrorHandler {
     public static function init(): Void {
         var report: ((Dynamic) -> Void) = function(e: Dynamic): Void {
             var obj: { var error: String; } = null;
-            var var16: String = null;
+            var str2: String = null;
             var err: String = null;
             var wDisplayMode: sdl.Window.DisplayMode;
             var output: Dynamic = tool.log.LogUtils.getOutput(tool.log.BufferedFileOutput);
@@ -408,13 +408,13 @@ class ErrorHandler {
             }
             tool.ErrorHandler.sendReport(cast obj);
             try {
-                var16 = Std.string(e);
-                err = var16;
+                str2 = Std.string(e);
+                err = str2;
             } catch (var15:Dynamic) {
-                var16 = "????";
+                str2 = "????";
                 err = "????";
             }
-            Sys.println(var16 + stack);
+            Sys.println(str2 + stack);
             for (w in sdl.Window.windows) {
                 wDisplayMode = w.displayMode;
                 switch (wDisplayMode) {

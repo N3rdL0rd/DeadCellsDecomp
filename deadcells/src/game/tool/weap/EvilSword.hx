@@ -24,30 +24,30 @@ class EvilSword extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
         var owner2: en.Hero = this.owner;
-        var var32: Float = 0.1 * this.owner.dir;
+        var value: Float = 0.1 * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
-            var var36: Int = (var32 > 0.0 ? 1 : -1);
-            var var44: Float = 0.5 + (owner2.dx + owner2.bdx + (var32 < 0.0 ? -var32 : var32)) * 5.0;
-            var var46: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner2.get_pf() == null) {
-                var46 = 0.0;
+                value3 = 0.0;
             } else {
-                var var50: Float;
-                var50 = owner2.cx + owner2.xr;
-                var var52: Int;
-                if (var36 == -1) {
-                    var52 = owner2.get_pf().left;
+                var value4: Float;
+                value4 = owner2.cx + owner2.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = owner2.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner2.get_pf();
-                    var52 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var59: Float;
-                var59 = var50 - var52;
-                var46 = (var59 < 0.0 ? -var59 : var59);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var44 < var46) {
-                (cast owner2 : Entity).bump(var32, 0.0, true);
+            if (value2 < value3) {
+                (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         var anyHit: Bool = false;
@@ -56,8 +56,8 @@ class EvilSword extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var64: tool.Team = owner3._team;
-            e = var64.opponentsIterator.reset(var64);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;

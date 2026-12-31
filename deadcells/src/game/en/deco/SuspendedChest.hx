@@ -27,29 +27,29 @@ class SuspendedChest extends en.deco.Pendulum {
     public override function initGfx(): Void {
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
-        var slib2: SpriteLib = this._level.slib;
-        var bottomName2: String = this.bottomName;
+        var slib: SpriteLib = this._level.slib;
+        var bottomName: String = this.bottomName;
         var rtChooser:Int->Int = null;
         var rtParent:Null<h2d.Object> = null;
         var rtFirst = 0;
-        if (bottomName2 == null || rtFirst < 0 || !slib2.groups.exists(bottomName2) || (slib2.groups.get(bottomName2) : LibGroup).frames.length <= rtFirst) {
-            throw "Unknown group " + bottomName2;
+        if (bottomName == null || rtFirst < 0 || !slib.groups.exists(bottomName) || (slib.groups.get(bottomName) : LibGroup).frames.length <= rtFirst) {
+            throw "Unknown group " + bottomName;
         }
-        var var39: LibGroup = (bottomName2 == null ? slib2.currentGroup : slib2.groups.get(bottomName2));
-        var var18: Null<Int> = (rtChooser == null ? Std.random : rtChooser)(var39.frames.length);
+        var currentGroup: LibGroup = (bottomName == null ? slib.currentGroup : slib.groups.get(bottomName));
+        var n: Null<Int> = (rtChooser == null ? Std.random : rtChooser)(currentGroup.frames.length);
         var rtSmooth:Null<Bool> = null;
-        if (var18 == null) {
-            var18 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(slib2, bottomName2, var18);
+        var hSprite: HSprite = new HSprite(slib, bottomName, n);
         if (rtParent != null) {
             rtParent.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (rtSmooth != null) {
             hSprite.smooth = rtSmooth;
         }

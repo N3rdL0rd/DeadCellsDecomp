@@ -78,90 +78,90 @@ class Bank extends BiomeDisp {
                     continue;
                 }
                 var lmap: LevelMap = this.lmap;
-                var var100: Bool;
+                var flag: Bool;
                 if (lmap.hasCollEq(cx, cy, 225, 1)) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var100 = !(cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei && lmap2.collisions[cx + cy * lmap2.wid] & 64 != 0);
+                    flag = !(cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei && lmap2.collisions[cx + cy * lmap2.wid] & 64 != 0);
                 } else {
-                    var100 = false;
+                    flag = false;
                 }
-                var var27: Bool;
-                if (var100) {
+                var hasCollEq: Bool;
+                if (flag) {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
                     var x1: Int;
                     x1 = cx + 1;
-                    var27 = lmap4.hasCollEq(x1, cy, 225, 1);
+                    hasCollEq = lmap4.hasCollEq(x1, cy, 225, 1);
                 } else {
-                    var27 = false;
+                    hasCollEq = false;
                 }
-                var var138: Bool;
-                if (var27) {
+                var flag2: Bool;
+                if (hasCollEq) {
                     var lmap5: LevelMap;
                     lmap5 = this.lmap;
                     var x1b: Int;
                     x1b = cx + 1;
-                    var138 = !(x1b >= 0 && x1b < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[x1b + cy * lmap5.wid] & 64 != 0);
+                    flag2 = !(x1b >= 0 && x1b < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[x1b + cy * lmap5.wid] & 64 != 0);
                 } else {
-                    var138 = false;
+                    flag2 = false;
                 }
-                var var30: Bool;
-                if (var138) {
+                var hasCollEq2: Bool;
+                if (flag2) {
                     var lmap6: LevelMap;
                     lmap6 = this.lmap;
                     var y1: Int;
                     y1 = cy + 1;
-                    var30 = lmap6.hasCollEq(cx, y1, 225, 1);
+                    hasCollEq2 = lmap6.hasCollEq(cx, y1, 225, 1);
                 } else {
-                    var30 = false;
+                    hasCollEq2 = false;
                 }
-                var var177: Bool;
-                if (var30) {
+                var flag3: Bool;
+                if (hasCollEq2) {
                     var lmap7: LevelMap;
                     lmap7 = this.lmap;
                     var y1b: Int;
                     y1b = cy + 1;
-                    var177 = !(cx >= 0 && cx < lmap7.wid && y1b >= 0 && y1b < lmap7.hei && lmap7.collisions[cx + y1b * lmap7.wid] & 64 != 0);
+                    flag3 = !(cx >= 0 && cx < lmap7.wid && y1b >= 0 && y1b < lmap7.hei && lmap7.collisions[cx + y1b * lmap7.wid] & 64 != 0);
                 } else {
-                    var177 = false;
+                    flag3 = false;
                 }
-                var var32: Bool;
-                if (var177) {
+                var hasCollEq3: Bool;
+                if (flag3) {
                     var lmap8: LevelMap;
                     lmap8 = this.lmap;
                     var x1c: Int;
                     x1c = cx + 1;
                     var y1c: Int;
                     y1c = cy + 1;
-                    var32 = lmap8.hasCollEq(x1c, y1c, 225, 1);
+                    hasCollEq3 = lmap8.hasCollEq(x1c, y1c, 225, 1);
                 } else {
-                    var32 = false;
+                    hasCollEq3 = false;
                 }
-                var var219: Bool;
-                if (var32) {
+                var flag4: Bool;
+                if (hasCollEq3) {
                     var lmap9: LevelMap;
                     lmap9 = this.lmap;
                     var x1d: Int;
                     x1d = cx + 1;
                     var y1d: Int;
                     y1d = cy + 1;
-                    var219 = !(x1d >= 0 && x1d < lmap9.wid && y1d >= 0 && y1d < lmap9.hei && lmap9.collisions[x1d + y1d * lmap9.wid] & 64 != 0);
+                    flag4 = !(x1d >= 0 && x1d < lmap9.wid && y1d >= 0 && y1d < lmap9.hei && lmap9.collisions[x1d + y1d * lmap9.wid] & 64 != 0);
                 } else {
-                    var219 = false;
+                    flag4 = false;
                 }
-                if (var219) {
+                if (flag4) {
                     var p: Float;
                     p = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
                     if (threshold < p) {
                         var t: h2d.Tile;
                         t = this.level.slib.getTileRandom("stoneStamp", cast 0, cast 0, this.rng.random, null);
-                        var rng2: Rand;
-                        rng2 = this.rng;
-                        var var235: Float;
-                        var235 = (rng2.seed * 16807.0) % 2147483647.0;
-                        rng2.seed = var235;
-                        if (((Std.int(var235) & 1073741823) : Int) % 2 == 0) {
+                        var rng: Rand;
+                        rng = this.rng;
+                        var seed: Float;
+                        seed = (rng.seed * 16807.0) % 2147483647.0;
+                        rng.seed = seed;
+                        if (((Std.int(seed) & 1073741823) : Int) % 2 == 0) {
                             t.flipX();
                             t.dx = -Std.int(0.0 * t.width);
                             t.dy = -Std.int(0.0 * t.height);
@@ -241,15 +241,15 @@ class Bank extends BiomeDisp {
                 super.addTile(this.groupFrontWallProps, "bankChandelier", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
                 var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
                 if (fxLevelCandle != null) {
-                    var candleLights2: HSpriteBatch;
-                    candleLights2 = this.candleLights;
-                    var isDisposed2: Bool;
-                    isDisposed2 = candleLights2.tile.isDisposed();
-                    if (isDisposed2 && fxLevelCandle.pages.length == 1) {
-                        candleLights2.tile.setTexture(fxLevelCandle.pages[0].innerTex);
+                    var candleLights: HSpriteBatch;
+                    candleLights = this.candleLights;
+                    var isDisposed: Bool;
+                    isDisposed = candleLights.tile.isDisposed();
+                    if (isDisposed && fxLevelCandle.pages.length == 1) {
+                        candleLights.tile.setTexture(fxLevelCandle.pages[0].innerTex);
                     }
                     var fx: HSpriteBE;
-                    fx = new HSpriteBE(candleLights2, fxLevelCandle, "fxCandleChandelierBank", 0);
+                    fx = new HSpriteBE(candleLights, fxLevelCandle, "fxCandleChandelierBank", 0);
                     var fxPivot: SpritePivot;
                     fxPivot = fx.pivot;
                     fxPivot.centerFactorX = 0.0;
@@ -288,31 +288,31 @@ class Bank extends BiomeDisp {
                 }
             }
             if (m.customId == "darkRoomGradient") {
-                var var496: Null<Int> = 0;
-                var var498: Null<Float> = cast 0;
-                var var500: Null<Float> = cast 0;
-                var rtSpriteSmooth216: Null<Bool> = null;
-                var rtSpriteParent216: h2d.Object = null;
-                if (var500 == null) {
-                    var500 = 0.0;
+                var n: Null<Int> = 0;
+                var centerFactorX: Null<Float> = cast 0;
+                var centerFactorY: Null<Float> = cast 0;
+                var rtSpriteSmooth: Null<Bool> = null;
+                var rtSpriteParent: h2d.Object = null;
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var498 == null) {
-                    var498 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
-                if (var496 == null) {
-                    var496 = 0;
+                if (n == null) {
+                    n = 0;
                 }
-                var grad: HSprite = new HSprite(this.level.slib, "bankRampParkourroom", var496);
-                if (rtSpriteParent216 != null) {
-                    rtSpriteParent216.addChild(grad);
+                var grad: HSprite = new HSprite(this.level.slib, "bankRampParkourroom", n);
+                if (rtSpriteParent != null) {
+                    rtSpriteParent.addChild(grad);
                 }
                 var gradPivot: SpritePivot = grad.pivot;
-                gradPivot.centerFactorX = cast(var498, Float);
-                gradPivot.centerFactorY = cast(var500, Float);
+                gradPivot.centerFactorX = cast(centerFactorX, Float);
+                gradPivot.centerFactorY = cast(centerFactorY, Float);
                 gradPivot.usingFactor = true;
                 gradPivot.isUndefined = false;
-                if (rtSpriteSmooth216 != null) {
-                    grad.smooth = rtSpriteSmooth216;
+                if (rtSpriteSmooth != null) {
+                    grad.smooth = rtSpriteSmooth;
                 }
                 grad.x = (r.x + m.cx) * 24 - 2;
                 grad.y = (r.y + m.cy) * 24;
@@ -333,35 +333,35 @@ class Bank extends BiomeDisp {
             this.addAlcoves(z, 5);
         }
         if (!z.hasGround && z.xmax - z.xmin < z.ymax - z.ymin && z.ymax - z.ymin > 2 && z.xmax - z.xmin >= 2) {
-            var var14: Bool;
+            var flag: Bool;
             if (z.hasCeiling && z.flags & 262144 == 0 && z.flags & 2 == 0 && z.flags & 256 == 0) {
-                var var8: Array<Room>;
-                var8 = ([] : Array<Room>);
-                for (var12 in z.rooms) {
-                    if (var12.flags.toInt() & 512 != 0) {
-                        var8.push(var12);
+                var rooms: Array<Room>;
+                rooms = ([] : Array<Room>);
+                for (room in z.rooms) {
+                    if (room.flags.toInt() & 512 != 0) {
+                        rooms.push(room);
                     }
                 }
-                var14 = var8.length == 0;
+                flag = rooms.length == 0;
             } else {
-                var14 = false;
+                flag = false;
             }
-            var var18: Bool;
-            if (var14) {
+            var flag2: Bool;
+            if (flag) {
                 if (z.flags & 16 == 0) {
                     var rng2: Rand;
                     rng2 = this.rng;
-                    var var102: Float;
-                    var102 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var102;
-                    var18 = ((Std.int(var102) & 1073741823) : Int) % 10007 / 10007.0 < 0.75;
+                    var seed: Float;
+                    seed = (rng2.seed * 16807.0) % 2147483647.0;
+                    rng2.seed = seed;
+                    flag2 = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.75;
                 } else {
-                    var18 = true;
+                    flag2 = true;
                 }
             } else {
-                var18 = false;
+                flag2 = false;
             }
-            if (var18) {
+            if (flag2) {
                 var n: Int = z.xmax - z.xmin - 1;
                 if (n == 0) {
                     n = 1;
@@ -371,9 +371,9 @@ class Bank extends BiomeDisp {
                 var heights: Array<Int> = [];
                 for (i in 0...n) {
                     var rng3: Rand = this.rng;
-                    var var144: Float = (rng3.seed * 16807.0) % 2147483647.0;
-                    rng3.seed = var144;
-                    heights.push(Std.int((i + 1) * dy + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
+                    var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+                    rng3.seed = seed2;
+                    heights.push(Std.int((i + 1) * dy + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
                 }
                 Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
                 for (i in 0...n) {
@@ -386,28 +386,28 @@ class Bank extends BiomeDisp {
 
     public function addSuspendedChest(z: DecoZone, px: Int, py: Int, phei: Int): Void {
         var ymax: Int = py + phei;
-        var rng2: Rand = this.rng;
-        var var39: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var39;
-        var posX: Float = px + (-12.0 + ((Std.int(var39) & 1073741823) : Int) % 10007 / 10007.0 * 24.0);
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        var posX: Float = px + (-12.0 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 24.0);
         (new en.deco.SuspendedChest(this.level, posX, ymax, "chainTile", "chainBot", false)).init();
-        var lmap2: LevelMap = this.lmap;
-        var var22: DecoFlag = DecoFlag.NoDeco;
+        var lmap: LevelMap = this.lmap;
+        var noDeco: DecoFlag = DecoFlag.NoDeco;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var var51: Int = z.xmax - z.xmin;
-        var var53: Int = z.ymax - z.ymin;
-        for (var54 in 0...var53) {
-            for (var29 in 0...var51) {
-                var var56: Int;
-                var56 = zXmin + var29 + (zYmin + var54) * lmap2.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                var var59: Int;
-                var59 = 1 << Type.enumIndex(var22);
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var56];
-                decoGrid2[var56] = varrmw0 | var59;
+        var n: Int = z.xmax - z.xmin;
+        var n2: Int = z.ymax - z.ymin;
+        for (i in 0...n2) {
+            for (i2 in 0...n) {
+                var n3: Int;
+                n3 = zXmin + i2 + (zYmin + i) * lmap.wid;
+                var decoGrid: Array<Int>;
+                decoGrid = lmap.decoGrid;
+                var n4: Int;
+                n4 = 1 << Type.enumIndex(noDeco);
+                var varrmw: Int;
+                varrmw = decoGrid[n3];
+                decoGrid[n3] = varrmw | n4;
             }
         }
     }
@@ -433,9 +433,9 @@ class Bank extends BiomeDisp {
                     outside = true;
                 }
                 var t: h2d.Tile = null;
-                var var36: Float = this.rng.random(10007);
-                var36 /= 10007.0;
-                if (var36 < 0.8 && !outside) {
+                var roll: Float = this.rng.random(10007);
+                roll /= 10007.0;
+                if (roll < 0.8 && !outside) {
                     var levelSlib: SpriteLib;
                     levelSlib = this.level.slib;
                     var rngRandom: ((Int) -> Int);
@@ -447,10 +447,10 @@ class Bank extends BiomeDisp {
                                         var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("alcoveInside") : LibGroup).frames.length);
                     t = this.level.slib.getTile("alcoveInside", frame, 0.0, 1.0, null);
                 } else {
-                    var var47: Float;
-                    var47 = this.rng.random(10007);
-                    var47 /= 10007.0;
-                    if (var47 < 0.5 && outside) {
+                    var roll2: Float;
+                    roll2 = this.rng.random(10007);
+                    roll2 /= 10007.0;
+                    if (roll2 < 0.5 && outside) {
                         var levelSlib2: SpriteLib;
                         levelSlib2 = this.level.slib;
                         var rngRandom2: ((Int) -> Int);
@@ -465,23 +465,23 @@ class Bank extends BiomeDisp {
                 }
                 if (t != null) {
                     this.groupBackWallProps.add(posX * 24, floorY, t);
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
-                    var var172: DecoFlag;
-                    var172 = DecoFlag.WallUsed;
+                    var lmap: LevelMap;
+                    lmap = this.lmap;
+                    var wallUsed: DecoFlag;
+                    wallUsed = DecoFlag.WallUsed;
                     var zoneYmin: Int;
                     zoneYmin = zone.ymin;
-                    for (var51 in 0...tHeight) {
-                        for (var54 in 0...tWidth) {
-                            var var176: Int;
-                            var176 = posX + var54 + (zoneYmin + var51) * lmap2.wid;
-                            var decoGrid2: Array<Int>;
-                            decoGrid2 = lmap2.decoGrid;
-                            var var179: Int;
-                            var179 = 1 << Type.enumIndex(var172);
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid2[var176];
-                            decoGrid2[var176] = varrmw0 | var179;
+                    for (i in 0...tHeight) {
+                        for (i2 in 0...tWidth) {
+                            var n: Int;
+                            n = posX + i2 + (zoneYmin + i) * lmap.wid;
+                            var decoGrid: Array<Int>;
+                            decoGrid = lmap.decoGrid;
+                            var n2: Int;
+                            n2 = 1 << Type.enumIndex(wallUsed);
+                            var varrmw: Int;
+                            varrmw = decoGrid[n];
+                            decoGrid[n] = varrmw | n2;
                         }
                     }
                 }
@@ -495,17 +495,17 @@ class Bank extends BiomeDisp {
         if (0 >= 0 && levelSlib.groups.exists("columnTile") && (levelSlib.groups.get("columnTile") : LibGroup).frames.length > 0) {
             for (r in this.level.map.rooms) {
                 for (m in r.getMarkersOfType("UnderStructure")) {
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var68: Int;
-                    var68 = m.width - 4;
-                    var seed2: Float;
-                    seed2 = rng2.seed;
-                    var var70: Float;
-                    var70 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var70;
+                    var rng: Rand;
+                    rng = this.rng;
+                    var n: Int;
+                    n = m.width - 4;
+                    var seed: Float;
+                    seed = rng.seed;
+                    var seed3: Float;
+                    seed3 = (rng.seed * 16807.0) % 2147483647.0;
+                    rng.seed = seed3;
                     var cx: Int;
-                    cx = r.x + m.cx + ((Std.int(var70) & 1073741823) : Int) % ((var68 + 1) : Int);
+                    cx = r.x + m.cx + ((Std.int(seed3) & 1073741823) : Int) % ((n + 1) : Int);
                     var cy: Int;
                     cy = r.y + m.cy - 1;
                     var hei: Int;
@@ -513,45 +513,45 @@ class Bank extends BiomeDisp {
                     while (true) {
                         var lmap3: LevelMap;
                         lmap3 = this.lmap;
-                        var var83: Int;
-                        var83 = cy + hei;
-                        var var95: Bool;
+                        var n2: Int;
+                        n2 = cy + hei;
+                        var flag: Bool;
                         if (cx >= 0 && cx < lmap3.wid && cy + hei >= 0 && cy + hei < lmap3.hei) {
-                            var95 = lmap3.collisions[cx + var83 * lmap3.wid] & 1 != 0;
+                            flag = lmap3.collisions[cx + n2 * lmap3.wid] & 1 != 0;
                         } else {
-                            var95 = true;
+                            flag = true;
                         }
-                        var var35: Bool;
-                        if (var95) {
+                        var flag2: Bool;
+                        if (flag) {
                             var lmap2: LevelMap;
                             lmap2 = this.lmap;
-                            var var97: Int;
-                            var97 = cx + 1;
-                            var35 = var97 < 0 || var97 >= lmap2.wid || cy + hei < 0 || cy + hei >= lmap2.hei || lmap2.collisions[var97 + (cy + hei) * lmap2.wid] & 1 != 0;
+                            var n3: Int;
+                            n3 = cx + 1;
+                            flag2 = n3 < 0 || n3 >= lmap2.wid || cy + hei < 0 || cy + hei >= lmap2.hei || lmap2.collisions[n3 + (cy + hei) * lmap2.wid] & 1 != 0;
                         } else {
-                            var35 = false;
+                            flag2 = false;
                         }
-                        var var38: Bool;
-                        if (var35) {
+                        var flag3: Bool;
+                        if (flag2) {
                             var lmap4: LevelMap;
                             lmap4 = this.lmap;
-                            var var115: Int;
-                            var115 = cx + 2;
-                            var38 = var115 < 0 || var115 >= lmap4.wid || cy + hei < 0 || cy + hei >= lmap4.hei || lmap4.collisions[var115 + (cy + hei) * lmap4.wid] & 1 != 0;
+                            var n4: Int;
+                            n4 = cx + 2;
+                            flag3 = n4 < 0 || n4 >= lmap4.wid || cy + hei < 0 || cy + hei >= lmap4.hei || lmap4.collisions[n4 + (cy + hei) * lmap4.wid] & 1 != 0;
                         } else {
-                            var38 = false;
+                            flag3 = false;
                         }
-                        var var39: Bool;
-                        if (var38) {
+                        var flag4: Bool;
+                        if (flag3) {
                             var lmap5: LevelMap;
                             lmap5 = this.lmap;
-                            var var135: Int;
-                            var135 = cx + 3;
-                            var39 = var135 < 0 || var135 >= lmap5.wid || cy + hei < 0 || cy + hei >= lmap5.hei || lmap5.collisions[var135 + (cy + hei) * lmap5.wid] & 1 != 0;
+                            var n5: Int;
+                            n5 = cx + 3;
+                            flag4 = n5 < 0 || n5 >= lmap5.wid || cy + hei < 0 || cy + hei >= lmap5.hei || lmap5.collisions[n5 + (cy + hei) * lmap5.wid] & 1 != 0;
                         } else {
-                            var39 = false;
+                            flag4 = false;
                         }
-                        if (var39) {
+                        if (flag4) {
                             break;
                         }
                         hei++;
@@ -601,9 +601,9 @@ class Bank extends BiomeDisp {
             var lmapWid: Int;
             lmapWid = this.lmap.wid;
             for (cx in 0...lmapWid) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var df: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
+                var lmap: LevelMap;
+                lmap = this.lmap;
+                var df: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
                 if (df & 24 == 8) {
                     super.addTile(this.groupBackWalls, "backWall", cx, cy, null, null, null, null, null, null, null, null, null, null);
                 }
@@ -628,13 +628,13 @@ class Bank extends BiomeDisp {
     public function renderTorches(): Void {
         var ncolSelector: Selector = new Selector(8, 13418650, Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
-        var var13: Array<Rectangle> = ([] : Array<Rectangle>);
-        for (var17 in rects) {
-            if (var17.wid >= 3 && var17.hei >= 3) {
-                var13.push(var17);
+        var rectangles: Array<Rectangle> = ([] : Array<Rectangle>);
+        for (rect in rects) {
+            if (rect.wid >= 3 && rect.hei >= 3) {
+                rectangles.push(rect);
             }
         }
-        rects = var13;
+        rects = rectangles;
         for (r in rects) {
             if (Math.random() < 0.5) {
                 super.addTorch((r.x + r.wid * 0.5) * 24.0, (r.y + r.hei - 2) * 24, null);
@@ -659,8 +659,8 @@ class Bank extends BiomeDisp {
                 var yy: Int = cy + j;
                 var df: Int = (xx >= 0 && xx < lmap2.wid && yy >= 0 && yy < lmap2.hei ? lmap2.decoGrid[xx + yy * lmap2.wid] : 0);
                 canBePlaced = (!canBePlaced ? this.canStampOnAlt(df) : canBePlaced);
-                var var21: Bool = this.canStampOnAlt(df, canBePlaced);
-                if (!var21) {
+                var canStampOnAlt: Bool = this.canStampOnAlt(df, canBePlaced);
+                if (!canStampOnAlt) {
                     return false;
                 }
             }
@@ -670,9 +670,9 @@ class Bank extends BiomeDisp {
             for (j in 0...size) {
                 var lmap3: LevelMap = this.lmap;
                 var idx: Int = cx + i + (cy + j) * lmap3.wid;
-                var decoGrid2: Array<Int> = lmap3.decoGrid;
-                var varrmw0: Int = decoGrid2[idx];
-                decoGrid2[idx] = varrmw0 | 8388608;
+                var decoGrid: Array<Int> = lmap3.decoGrid;
+                var varrmw: Int = decoGrid[idx];
+                decoGrid[idx] = varrmw | 8388608;
             }
         }
         return true;
@@ -694,17 +694,17 @@ class Bank extends BiomeDisp {
     }
 
     public function tryAddWallPattern(cx: Int, cy: Int, size: Int, id: String): Bool {
-        var rng2: Rand = this.rng;
-        var var40: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var40;
-        var r: Int = ((Std.int(var40) & 1073741823) : Int) % 4;
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        var r: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         for (i in 0...size) {
             for (j in 0...size) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var var15: Int;
-                var15 = cx + j;
-                var df: Int = (var15 >= 0 && var15 < lmap2.wid && cy + i >= 0 && cy + i < lmap2.hei ? lmap2.decoGrid[var15 + (cy + i) * lmap2.wid] : 0);
+                var lmap: LevelMap;
+                lmap = this.lmap;
+                var n: Int;
+                n = cx + j;
+                var df: Int = (n >= 0 && n < lmap.wid && cy + i >= 0 && cy + i < lmap.hei ? lmap.decoGrid[n + (cy + i) * lmap.wid] : 0);
                 if (this.canAddWallPatternOn(df)) {
                     super.addTile(this.groupBackWalls, id + "" + i + j + r, cx + j, cy + i, null, null, null, null, null, null, null, null, null, null);
                 }
@@ -721,56 +721,56 @@ class Bank extends BiomeDisp {
             lmapWid = this.lmap.wid;
             for (cx in 0...lmapWid) {
                 if (cy % size == 0 && cx % size == 0) {
-                    var var17: Bool;
+                    var flag: Bool;
                     if (this.canPlaceWindowAt(cx, cy, size)) {
-                        var rng2: Rand;
-                        rng2 = this.rng;
-                        var var48: Float;
-                        var48 = (rng2.seed * 16807.0) % 2147483647.0;
-                        rng2.seed = var48;
-                        var17 = ((Std.int(var48) & 1073741823) : Int) % 10007 / 10007.0 < 0.4;
+                        var rng: Rand;
+                        rng = this.rng;
+                        var seed: Float;
+                        seed = (rng.seed * 16807.0) % 2147483647.0;
+                        rng.seed = seed;
+                        flag = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.4;
                     } else {
-                        var17 = false;
+                        flag = false;
                     }
-                    if (var17) {
+                    if (flag) {
                         var newWindow: String;
                         newWindow = "";
                         var lmap4: LevelMap;
                         lmap4 = this.lmap;
-                        var var60: Int;
-                        var60 = cy + size - 1;
-                        var var67: Int = (cx >= 0 && cx < lmap4.wid && cy + size - 1 >= 0 && cy + size - 1 < lmap4.hei ? lmap4.decoGrid[cx + var60 * lmap4.wid] : 0);
-                        var var24: Bool;
-                        if (var67 & 64 != 0) {
+                        var n: Int;
+                        n = cy + size - 1;
+                        var decoGrid: Int = (cx >= 0 && cx < lmap4.wid && cy + size - 1 >= 0 && cy + size - 1 < lmap4.hei ? lmap4.decoGrid[cx + n * lmap4.wid] : 0);
+                        var flag2: Bool;
+                        if (decoGrid & 64 != 0) {
                             var lmap2: LevelMap;
                             lmap2 = this.lmap;
-                            var var75: Int;
-                            var75 = cx + size - 1;
-                            var var78: Int;
-                            var78 = cy + size - 1;
-                            var var86: Int = (var75 >= 0 && var75 < lmap2.wid && cy + size - 1 >= 0 && cy + size - 1 < lmap2.hei ? lmap2.decoGrid[var75 + var78 * lmap2.wid] : 0);
-                            var24 = var86 & 64 != 0;
+                            var n2: Int;
+                            n2 = cx + size - 1;
+                            var n3: Int;
+                            n3 = cy + size - 1;
+                            var decoGrid2: Int = (n2 >= 0 && n2 < lmap2.wid && cy + size - 1 >= 0 && cy + size - 1 < lmap2.hei ? lmap2.decoGrid[n2 + n3 * lmap2.wid] : 0);
+                            flag2 = decoGrid2 & 64 != 0;
                         } else {
-                            var24 = false;
+                            flag2 = false;
                         }
-                        if (var24) {
+                        if (flag2) {
                             newWindow = "windows/windowArcSmall";
                         } else {
                             var lmap5: LevelMap;
                             lmap5 = this.lmap;
-                            var var104: Int = (cx >= 0 && cx < lmap5.wid && cy + size >= 0 && cy + size < lmap5.hei ? lmap5.decoGrid[cx + (cy + size) * lmap5.wid] : 0);
-                            var var29: Bool;
-                            if (var104 & 64 != 0) {
+                            var decoGrid3: Int = (cx >= 0 && cx < lmap5.wid && cy + size >= 0 && cy + size < lmap5.hei ? lmap5.decoGrid[cx + (cy + size) * lmap5.wid] : 0);
+                            var flag3: Bool;
+                            if (decoGrid3 & 64 != 0) {
                                 var lmap3: LevelMap;
                                 lmap3 = this.lmap;
-                                var var113: Int;
-                                var113 = cx + size - 1;
-                                var var123: Int = (var113 >= 0 && var113 < lmap3.wid && cy + size >= 0 && cy + size < lmap3.hei ? lmap3.decoGrid[var113 + (cy + size) * lmap3.wid] : 0);
-                                var29 = var123 & 64 != 0;
+                                var n4: Int;
+                                n4 = cx + size - 1;
+                                var decoGrid4: Int = (n4 >= 0 && n4 < lmap3.wid && cy + size >= 0 && cy + size < lmap3.hei ? lmap3.decoGrid[n4 + (cy + size) * lmap3.wid] : 0);
+                                flag3 = decoGrid4 & 64 != 0;
                             } else {
-                                var29 = false;
+                                flag3 = false;
                             }
-                            newWindow = (var29 ? "windows/windowArc" : "windows/windowSquare");
+                            newWindow = (flag3 ? "windows/windowArc" : "windows/windowSquare");
                         }
                         super.addTileAtFrame(this.groupBackWalls, newWindow, cx, cy, 0, 0.0, 0.0, 0.0, 0.0, 786448, 262144, null, null, null, null);
                     }
@@ -780,8 +780,8 @@ class Bank extends BiomeDisp {
     }
 
     public function canPlaceWindowAt(cx: Int, cy: Int, size: Int): Bool {
-        var lmap2: LevelMap;
-        var var16: Int;
+        var lmap: LevelMap;
+        var n: Int;
         var df: Int;
         var xOffset: Int;
         var yOffset: Int;
@@ -791,9 +791,9 @@ class Bank extends BiomeDisp {
         }
         for (i in 0...size) {
             for (j in 0...size) {
-                lmap2 = this.lmap;
-                var16 = cx + j;
-                df = (var16 >= 0 && var16 < lmap2.wid && cy + i >= 0 && cy + i < lmap2.hei ? lmap2.decoGrid[var16 + (cy + i) * lmap2.wid] : 0);
+                lmap = this.lmap;
+                n = cx + j;
+                df = (n >= 0 && n < lmap.wid && cy + i >= 0 && cy + i < lmap.hei ? lmap.decoGrid[n + (cy + i) * lmap.wid] : 0);
                 if (df & 16 != 0 || df & 64 != 0 && i != size - 1 || df & 262144 != 0 || df & 2 != 0 || df & 1024 != 0 && df & 2048 == 0 || df & 2097152 != 0 || df & 16384 != 0 || df & 131072 != 0 || df & 4194304 != 0 && df & 65536 != 0 || df & 8 == 0 && i != size - 1) {
                     return false;
                 }
@@ -826,8 +826,8 @@ class Bank extends BiomeDisp {
     }
 
     public function checkWindowBorder(cx: Int, cy: Int): Bool {
-        var lmap2: LevelMap = this.lmap;
-        var df = cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0;
+        var lmap: LevelMap = this.lmap;
+        var df = cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0;
         if (df & 8 == 0 && df & 64 == 0 || df & 16 != 0 || df & 1024 != 0 || df & 131072 != 0 || df & 4096 != 0) {
             return false;
         }
@@ -836,80 +836,80 @@ class Bank extends BiomeDisp {
 
     public function isOnlyCollision(cx: Int, cy: Int): Bool {
         var lmap2: LevelMap = this.lmap;
-        var var26: Int = (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx - 1 + cy * lmap2.wid] : 0);
-        var var11: Bool;
-        if (var26 & 64 == 0) {
+        var decoGrid: Int = (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx - 1 + cy * lmap2.wid] : 0);
+        var flag: Bool;
+        if (decoGrid & 64 == 0) {
             var lmap3: LevelMap = this.lmap;
-            var var42: Int = (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx - 1 + cy * lmap3.wid] : 0);
-            var11 = var42 & 8 != 0;
+            var decoGrid2: Int = (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx - 1 + cy * lmap3.wid] : 0);
+            flag = decoGrid2 & 8 != 0;
         } else {
-            var11 = true;
+            flag = true;
         }
-        var var15: Bool;
-        if (var11) {
+        var flag2: Bool;
+        if (flag) {
             var lmap5: LevelMap = this.lmap;
-            var var51: Int = cx - 1;
-            var var62: Int = (var51 >= 0 && var51 < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei ? lmap5.decoGrid[var51 + (cy - 1) * lmap5.wid] : 0);
-            if (var62 & 64 == 0) {
+            var n: Int = cx - 1;
+            var decoGrid3: Int = (n >= 0 && n < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei ? lmap5.decoGrid[n + (cy - 1) * lmap5.wid] : 0);
+            if (decoGrid3 & 64 == 0) {
                 var lmap4: LevelMap;
                 lmap4 = this.lmap;
-                var var70: Int;
-                var70 = cx - 1;
-                var var80: Int = (var70 >= 0 && var70 < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei ? lmap4.decoGrid[var70 + (cy - 1) * lmap4.wid] : 0);
-                var15 = var80 & 8 != 0;
+                var n2: Int;
+                n2 = cx - 1;
+                var decoGrid4: Int = (n2 >= 0 && n2 < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei ? lmap4.decoGrid[n2 + (cy - 1) * lmap4.wid] : 0);
+                flag2 = decoGrid4 & 8 != 0;
             } else {
-                var15 = true;
+                flag2 = true;
             }
         } else {
-            var15 = false;
+            flag2 = false;
         }
-        var var18: Bool;
-        if (var15) {
+        var flag3: Bool;
+        if (flag2) {
             var lmap6: LevelMap = this.lmap;
-            var var99: Int = (cx >= 0 && cx < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei ? lmap6.decoGrid[cx + (cy - 1) * lmap6.wid] : 0);
-            if (var99 & 64 == 0) {
+            var decoGrid5: Int = (cx >= 0 && cx < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei ? lmap6.decoGrid[cx + (cy - 1) * lmap6.wid] : 0);
+            if (decoGrid5 & 64 == 0) {
                 var lmap7: LevelMap;
                 lmap7 = this.lmap;
-                var var118: Int = (cx >= 0 && cx < lmap7.wid && cy - 1 >= 0 && cy - 1 < lmap7.hei ? lmap7.decoGrid[cx + (cy - 1) * lmap7.wid] : 0);
-                var18 = var118 & 8 != 0;
+                var decoGrid6: Int = (cx >= 0 && cx < lmap7.wid && cy - 1 >= 0 && cy - 1 < lmap7.hei ? lmap7.decoGrid[cx + (cy - 1) * lmap7.wid] : 0);
+                flag3 = decoGrid6 & 8 != 0;
             } else {
-                var18 = true;
+                flag3 = true;
             }
         } else {
-            var18 = false;
+            flag3 = false;
         }
-        var var19: Bool;
-        if (var18) {
+        var flag4: Bool;
+        if (flag3) {
             var lmap8: LevelMap = this.lmap;
-            var var135: Int = (cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx + cy * lmap8.wid] : 0);
-            if (var135 & 64 == 0) {
+            var decoGrid7: Int = (cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx + cy * lmap8.wid] : 0);
+            if (decoGrid7 & 64 == 0) {
                 var lmap9: LevelMap;
                 lmap9 = this.lmap;
-                var var152: Int = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0);
-                var19 = var152 & 8 != 0;
+                var decoGrid8: Int = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0);
+                flag4 = decoGrid8 & 8 != 0;
             } else {
-                var19 = true;
+                flag4 = true;
             }
         } else {
-            var19 = false;
+            flag4 = false;
         }
-        if (var19) {
+        if (flag4) {
             return true;
         }
         return false;
     }
 
     public override function renderWallTransitions(): Void {
-        var var71: Int = this.lmap.wid * this.lmap.hei;
-        var var6: Array<Bool> = [];
-        if (var71 > 0) {
-            var6[var71 - 1] = cast(null, Bool);
+        var n: Int = this.lmap.wid * this.lmap.hei;
+        var list: Array<Bool> = [];
+        if (n > 0) {
+            list[n - 1] = cast(null, Bool);
         }
-        var hg: Array<Bool> = var6;
+        var hg: Array<Bool> = list;
         for (y in 0...this.lmap.hei) {
             for (x in 0...this.lmap.wid) {
-                var lmap2: LevelMap = this.lmap;
-                hg[(x + y * this.lmap.wid)] = ((x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0)) & 8 == 0;
+                var lmap: LevelMap = this.lmap;
+                hg[(x + y * this.lmap.wid)] = ((x >= 0 && x < lmap.wid && y >= 0 && y < lmap.hei ? lmap.decoGrid[x + y * lmap.wid] : 0)) & 8 == 0;
             }
         }
         var isHole: ((Int, Int, Array<Bool>) -> Bool) = function(cx: Int, cy: Int, holeGrid: Array<Bool>): Bool {
@@ -979,10 +979,10 @@ class Bank extends BiomeDisp {
         super.clear();
         if (this.candleLights != null) {
             var candleLightsChildren: Array<h2d.Object> = cast this.candleLights.children;
-            var length2: Int = candleLightsChildren.length;
-            for (var6 in 0...length2) {
+            var length: Int = candleLightsChildren.length;
+            for (i in 0...length) {
                 var e: h2d.Object;
-                e = candleLightsChildren[var6];
+                e = candleLightsChildren[i];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
                 }
@@ -992,9 +992,9 @@ class Bank extends BiomeDisp {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var candleLights2: HSpriteBatch = this.candleLights;
-        if (candleLights2 != null && candleLights2.parent != null) {
-            candleLights2.parent.removeChild(candleLights2);
+        var candleLights: HSpriteBatch = this.candleLights;
+        if (candleLights != null && candleLights.parent != null) {
+            candleLights.parent.removeChild(candleLights);
         }
         Assets.disposeAtlas(DynamicLoadAtlas.LevelCandle);
         Assets.disposeAtlas(DynamicLoadAtlas.FxGoldGorger);

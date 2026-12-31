@@ -26,18 +26,18 @@ class TailorDaughter extends en.inter.Npc {
         this.hei = 48.0;
         super.autoPlace(r, "tailordaughter" + this.progress, null);
         {
-            var var25: Int = (Std.random(2) * 2 - 1 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var25) {
-                this.onDirChange(var25);
+            var dir: Int = (Std.random(2) * 2 - 1 >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var25;
+            @:bypassAccessor this.dir = dir;
         }
         if (this.progress == 0) {
-            var var26: Int = -1;
-            if (this.onDirChange != null && this.dir != var26) {
-                this.onDirChange(var26);
+            var dir2: Int = -1;
+            if (this.onDirChange != null && this.dir != dir2) {
+                this.onDirChange(dir2);
             }
-            @:bypassAccessor this.dir = var26;
+            @:bypassAccessor this.dir = dir2;
         }
     }
 
@@ -95,8 +95,8 @@ class TailorDaughter extends en.inter.Npc {
                     var cd2: tool.Cooldown = this.cd;
                     var cd3: tool.Cooldown = this.cd;
                     var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
-                    var var21: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -115,8 +115,8 @@ class TailorDaughter extends en.inter.Npc {
                     var cd4: tool.Cooldown = this.cd;
                     var cd5: tool.Cooldown = this.cd;
                     var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
-                    var var101: Float = (get4 == null ? 0.0 : get4.frames);
-                    cd4._setF(226492416, var101 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                    cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -127,28 +127,28 @@ class TailorDaughter extends en.inter.Npc {
 
     public function onEndCine(): Void {
         for (fe in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
-            var var11: Room;
+            var roomAt: Room;
             if (fe._level == null) {
-                var11 = null;
+                roomAt = null;
             } else {
-                var var12: LevelMap = (fe._level == null ? null : fe._level.map);
-                var11 = var12.getRoomAt(fe.cx, fe.cy);
+                var levelMap: LevelMap = (fe._level == null ? null : fe._level.map);
+                roomAt = levelMap.getRoomAt(fe.cx, fe.cy);
             }
-            var var13: Room;
+            var roomAt2: Room;
             if (this._level == null) {
-                var13 = null;
+                roomAt2 = null;
             } else {
-                var var29: LevelMap = (this._level == null ? null : this._level.map);
-                var13 = var29.getRoomAt(this.cx, this.cy);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
-            if (var11 == var13) {
+            if (roomAt == roomAt2) {
                 fe.isActive = true;
             }
         }
-        var var16: User = (this._level == null ? null : this._level.game.user);
-        var16.story.incNpcProgress(this.npcId);
-        var var36: User = (this._level == null ? null : this._level.game.user);
-        this.progress = cast(var36.story.getNpcProgress(this.npcId), Int);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.incNpcProgress(this.npcId);
+        var user2: User = (this._level == null ? null : this._level.game.user);
+        this.progress = cast(user2.story.getNpcProgress(this.npcId), Int);
     }
 
     public override function onFocus(): Void {
@@ -166,19 +166,19 @@ class TailorDaughter extends en.inter.Npc {
             this.openHeadSelectUI();
             return;
         }
-        var var9: hl.NativeArray<String> = new hl.NativeArray<String>(5);
+        var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(5);
         var t: String;
         var langT: GetText = Lang.t;
-        var9[0] = GetText.inlineL113(langT, "U34_TAILORDAUGHTER_TEXT_1", null);
+        nativeArray[0] = GetText.inlineL113(langT, "U34_TAILORDAUGHTER_TEXT_1", null);
         var langT2: GetText = Lang.t;
-        var9[1] = GetText.inlineL113(langT2, "U34_TAILORDAUGHTER_TEXT_2", null);
+        nativeArray[1] = GetText.inlineL113(langT2, "U34_TAILORDAUGHTER_TEXT_2", null);
         var langT3: GetText = Lang.t;
-        var9[2] = GetText.inlineL113(langT3, "U34_TAILORDAUGHTER_TEXT_3", null);
+        nativeArray[2] = GetText.inlineL113(langT3, "U34_TAILORDAUGHTER_TEXT_3", null);
         var langT4: GetText = Lang.t;
-        var9[3] = GetText.inlineL113(langT4, "U34_TAILORDAUGHTER_TEXT_4", null);
+        nativeArray[3] = GetText.inlineL113(langT4, "U34_TAILORDAUGHTER_TEXT_4", null);
         var langT5: GetText = Lang.t;
-        var9[4] = GetText.inlineL113(langT5, "U34_TAILORDAUGHTER_TEXT_5", null);
-        var texts: Array<String> = cast hl.types.ArrayObj.alloc(var9);
+        nativeArray[4] = GetText.inlineL113(langT5, "U34_TAILORDAUGHTER_TEXT_5", null);
+        var texts: Array<String> = cast hl.types.ArrayObj.alloc(nativeArray);
         if (this.sid < texts.length) {
             t = texts[this.sid];
         } else {
@@ -193,8 +193,8 @@ class TailorDaughter extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var26: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var26 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -209,13 +209,13 @@ class TailorDaughter extends en.inter.Npc {
             tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(cd2: Dynamic): Void { viewport2.set_zoom(cast(cd2, Float)); }, null, 1.25, null, 250.0).update(viewport2.updateSizes);
             this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
             var viewport3: Viewport = this._level.viewport;
-            var var91: Float = (this.cx + this.xr) * 24.0;
-            var var103: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
-            viewport3.tw.create_(function(): Dynamic { return viewport3.realX; }, function(cd2: Dynamic): Void { viewport3.realX = cast(cd2, Float); }, null, var91, null, 500.0);
-            viewport3.tw.create_(function(): Dynamic { return viewport3.realY; }, function(cd2: Dynamic): Void { viewport3.realY = cast(cd2, Float); }, null, var103, null, 500.0);
+            var value: Float = (this.cx + this.xr) * 24.0;
+            var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
+            viewport3.tw.create_(function(): Dynamic { return viewport3.realX; }, function(cd2: Dynamic): Void { viewport3.realX = cast(cd2, Float); }, null, value, null, 500.0);
+            viewport3.tw.create_(function(): Dynamic { return viewport3.realY; }, function(cd2: Dynamic): Void { viewport3.realY = cast(cd2, Float); }, null, value2, null, 500.0);
             var cd2: Cooldown = viewport3.cd;
             cd2._setCd(155189248, 0.5 * viewport3.cd.baseFps, false, null);
-            viewport3.goTo(var91, var103, true);
+            viewport3.goTo(value, value2, true);
             this.delayer.addS(null, function(): Void { new HeadSelector(); }, 0.25);
         }
     }

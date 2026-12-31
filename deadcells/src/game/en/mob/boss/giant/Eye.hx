@@ -60,11 +60,11 @@ class Eye extends en.Mob {
         this.giant.rightHand.resetAction();
         this.giant.leftHand.setAffectS(5, 99999.0);
         this.giant.rightHand.setAffectS(5, 99999.0);
-        var var11: User = (this._level == null ? null : this._level.game.user);
-        var br_numActivated2: Int = var11.br_numActivated();
-        if (br_numActivated2 == 4) {
-            var var40: User = (this._level == null ? null : this._level.game.user);
-            if (!var40.itemMeta.hasPermanentItem("BossRune5") && !this._level.game.hero.inventory.hasAspect() && !this._level.game.get_isInSubMode()) {
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var br_numActivated: Int = user.br_numActivated();
+        if (br_numActivated == 4) {
+            var user2: User = (this._level == null ? null : this._level.game.user);
+            if (!user2.itemMeta.hasPermanentItem("BossRune5") && !this._level.game.hero.inventory.hasAspect() && !this._level.game.get_isInSubMode()) {
                 new GiantDeath4(this._level.game.hero);
             } else {
                 new GiantDeath(this._level.game.hero);
@@ -90,12 +90,12 @@ class Eye extends en.Mob {
             spr2.scaleX = q;
             spr2.scaleY = q;
         } else {
-            var var3: Float = this.stableTime / 0.5;
-            if (var3 > 1.0) { var3 = 1.0; }
-            var var17: Float = 1.0 - var3 * var3;
+            var value: Float = this.stableTime / 0.5;
+            if (value > 1.0) { value = 1.0; }
+            var scaleX: Float = 1.0 - value * value;
             var spr3: HSprite = this.spr;
-            spr3.scaleX = var17;
-            spr3.scaleY = var17;
+            spr3.scaleX = scaleX;
+            spr3.scaleY = scaleX;
         }
     }
 
@@ -106,27 +106,27 @@ class Eye extends en.Mob {
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), "eye", 0.5, 0.5, null, null, null, null);
         this.spr.get_anim().play("eyePulse", 99999, null);
         var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var32: Null<Int> = 0;
-        var var34: Null<Float> = 0.5;
-        var var36: Null<Float> = 0.0;
-        if (var36 == null) {
-            var36 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var34 == null) {
-            var34 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var32 == null) {
-            var32 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(get2, "eyeNerve", var32);
+        var hSprite: HSprite = new HSprite(get2, "eyeNerve", n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var34, Float);
-        pivot2.centerFactorY = cast(var36, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
@@ -209,26 +209,26 @@ class Eye extends en.Mob {
                 origX = orig.x;
                 var origY: Float;
                 origY = orig.y;
-                var var65: Float;
-                var65 = (this.cx + this.xr) * 24.0;
-                var var73: Float;
-                var73 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var value: Float;
+                value = (this.cx + this.xr) * 24.0;
+                var value2: Float;
+                value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var d: Float;
-                d = Math.sqrt((var65 - origX) * (var65 - origX) + (var73 - origY) * (var73 - origY));
+                d = Math.sqrt((value - origX) * (value - origX) + (value2 - origY) * (value2 - origY));
                 var maxLength: Float;
                 maxLength = 48.0;
                 var q: Float;
                 q = d / maxLength;
-                var var142: Float;
+                var value3: Float;
                 if (q < 0.0) {
-                    var142 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var141: Float;
-                    var141 = (q > 1.0 ? 1.0 : q);
-                    var142 = var141;
+                    var value4: Float;
+                    value4 = (q > 1.0 ? 1.0 : q);
+                    value3 = value4;
                 }
-                var142 *= 0.2;
-                q = var142;
+                value3 *= 0.2;
+                q = value3;
                 this.dx += Math.cos(a) * q;
                 this.dy += Math.sin(a) * q;
                 this.dx += Math.cos(this.stableTime * 2.0) * 0.02;
@@ -248,9 +248,9 @@ class Eye extends en.Mob {
     }
 
     public function smoothMove(px: Float, py: Float, time: Float): Bool {
-        var var4: Float = px - (this.cx + this.xr) * 24.0;
-        var var27: Float = py - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        var dist: Float = Math.sqrt(var4 * var4 + var27 * var27) / 24.0;
+        var value: Float = px - (this.cx + this.xr) * 24.0;
+        var value2: Float = py - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
+        var dist: Float = Math.sqrt(value * value + value2 * value2) / 24.0;
         if (dist < 0.1) {
             return true;
         }
@@ -265,16 +265,16 @@ class Eye extends en.Mob {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.lifeBar != null) {
-            var lifeBar2: LifeBar = this.lifeBar;
-            lifeBar2.visible = false;
-            lifeBar2.outline.visible = lifeBar2.lastMax.visible = lifeBar2.bar.visible = lifeBar2.bg.visible = lifeBar2.visible;
-            for (var54 in lifeBar2.lines) {
-                var54.visible = lifeBar2.visible;
+            var lifeBar: LifeBar = this.lifeBar;
+            lifeBar.visible = false;
+            lifeBar.outline.visible = lifeBar.lastMax.visible = lifeBar.bar.visible = lifeBar.bg.visible = lifeBar.visible;
+            for (line in lifeBar.lines) {
+                line.visible = lifeBar.visible;
             }
         }
         this.stableTime += super.get_tmod() / 30.0;
-        var spr2: HSprite = this.spr;
-        spr2.y -= this.hei * 0.5;
+        var spr: HSprite = this.spr;
+        spr.y -= this.hei * 0.5;
         this.updateScale();
         var orig: h2d.col.Point;
         if (this.right) {
@@ -296,50 +296,50 @@ class Eye extends en.Mob {
         }
         var origX: Float = orig2.x;
         var origY: Float = orig2.y;
-        var var93: Float = (this.cx + this.xr) * 24.0;
-        var var101: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var d: Float = Math.sqrt((var93 - origX) * (var93 - origX) + (var101 - origY) * (var101 - origY));
+        var value: Float = (this.cx + this.xr) * 24.0;
+        var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var d: Float = Math.sqrt((value - origX) * (value - origX) + (value2 - origY) * (value2 - origY));
         nerve = this.nerve;
         var nerve2: HSprite = this.nerve;
-        var var35: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!nerve2.destroyed && nerve2.lib != null && nerve2.groupName != null && nerve2.frameData != null) {
-            var frameData2: FrameData = nerve2.frameData;
-            nerve2.rawTile.setPosition(frameData2.x, frameData2.y);
-            nerve2.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var35 = new h2d.col.IPoint();
+            var frameData: FrameData = nerve2.frameData;
+            nerve2.rawTile.setPosition(frameData.x, frameData.y);
+            nerve2.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
             var piv: libs.heaps.slib.SpritePivot = nerve2.pivot;
             if (!piv.isUndefined && !piv.usingFactor) {
-                var35.x = -Std.int(nerve2.pivot.coordX + realX2);
-                var35.y = -Std.int(nerve2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(nerve2.pivot.coordX + realX2);
+                iPoint.y = -Std.int(nerve2.pivot.coordY + realY2);
             } else {
                 var piv2: libs.heaps.slib.SpritePivot = nerve2.pivot;
                 if (!piv2.isUndefined && piv2.usingFactor) {
-                    var35.x = -Std.int(realWid2 * nerve2.pivot.centerFactorX + realX2);
-                    var35.y = -Std.int(realHei2 * nerve2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * nerve2.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * nerve2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = nerve2.rawTile.width;
             var rawTileHeight: Float = nerve2.rawTile.height;
-            var35 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var piv3: libs.heaps.slib.SpritePivot = nerve2.pivot;
             if (!piv3.isUndefined && !piv3.usingFactor) {
-                var35.x = -Std.int(nerve2.pivot.coordX);
-                var35.y = -Std.int(nerve2.pivot.coordY);
+                iPoint.x = -Std.int(nerve2.pivot.coordX);
+                iPoint.y = -Std.int(nerve2.pivot.coordY);
             } else {
                 var piv4: libs.heaps.slib.SpritePivot = nerve2.pivot;
                 if (!piv4.isUndefined && piv4.usingFactor) {
-                    var35.x = -Std.int(rawTileWidth * nerve2.pivot.centerFactorX);
-                    var35.y = -Std.int(rawTileHeight * nerve2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * nerve2.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * nerve2.pivot.centerFactorY);
                 }
             }
         }
-        nerve2.rawTile.dx = var35.x;
-        nerve2.rawTile.dy = var35.y;
+        nerve2.rawTile.dx = iPoint.x;
+        nerve2.rawTile.dy = iPoint.y;
         nerve.scaleY = d / nerve2.rawTile.height;
         nerve = this.nerve;
         nerve.scaleX = this.spr.scaleX;

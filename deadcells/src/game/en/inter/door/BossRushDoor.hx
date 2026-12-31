@@ -69,30 +69,30 @@ class BossRushDoor extends en.Interactive {
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         var glowSpriteName: String = spriteName + "_glow";
-        var slib2: SpriteLib = this._level.slib;
+        var slib: SpriteLib = this._level.slib;
         var zero: Int = 0;
-        if (glowSpriteName != null && zero >= 0 && slib2.groups.exists(glowSpriteName) && (slib2.groups.get(glowSpriteName) : LibGroup).frames.length > zero) {
-            var var107: Null<Int> = 0;
-            var var109: Null<Float> = 0.5;
-            var var111: Null<Float> = cast 1;
+        if (glowSpriteName != null && zero >= 0 && slib.groups.exists(glowSpriteName) && (slib.groups.get(glowSpriteName) : LibGroup).frames.length > zero) {
+            var n: Null<Int> = 0;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = cast 1;
             var rtSpriteSmooth49: Null<Bool> = null;
-            var spr2: h2d.Object = this.spr;
-            if (var111 == null) {
-                var111 = 0.0;
+            var spr: h2d.Object = this.spr;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var109 == null) {
-                var109 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var107 == null) {
-                var107 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var hSprite: HSprite = new HSprite(this._level.slib, glowSpriteName, var107);
-            if (spr2 != null) {
-                spr2.addChild(hSprite);
+            var hSprite: HSprite = new HSprite(this._level.slib, glowSpriteName, n);
+            if (spr != null) {
+                spr.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var109, Float);
-            pivot2.centerFactorY = cast(var111, Float);
+            pivot2.centerFactorX = cast(centerFactorX, Float);
+            pivot2.centerFactorY = cast(centerFactorY, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             if (rtSpriteSmooth49 != null) {
@@ -129,25 +129,25 @@ class BossRushDoor extends en.Interactive {
         super.setGlowColor(this.glowColor, null, null, null);
         var assetsFx: SpriteLib = Assets.fx;
         var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-        var var153: Null<Int> = 0;
-        var var155: Null<Float> = 0.5;
-        var var157: Null<Float> = 1.0;
-        if (var157 == null) {
-            var157 = 0.0;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 1.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var155 == null) {
-            var155 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var153 == null) {
-            var153 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
         if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
             lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitDoorLight", var153);
+        var hSpriteBE: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitDoorLight", n2);
         var pivot3: SpritePivot = hSpriteBE.pivot;
-        pivot3.centerFactorX = cast(var155, Float);
-        pivot3.centerFactorY = cast(var157, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         hSpriteBE.updateTile();
@@ -157,33 +157,33 @@ class BossRushDoor extends en.Interactive {
         gadd2.y = (this.cy + this.yr) * 24.0;
         {
             var gadd3: HSpriteBE = this.gadd;
-            var glowColor2: Int = this.glowColor;
-            var rtChannelWeight121: Float = 1.0;
-            var var189: Float = (((16777215 : UInt) >>> 16) : UInt);
-            gadd3.r = libs.MLib.round(var189 + (((glowColor2 >>> 16) : UInt) - var189) * rtChannelWeight121) / 255.0;
-            var var207: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            gadd3.g = libs.MLib.round(var207 + (((glowColor2 >>> 8 & 255) : UInt) - var207) * rtChannelWeight121) / 255.0;
-            var var226: Float = (((16777215 : UInt) & 255) : UInt);
-            gadd3.b = libs.MLib.round(var226 + (((glowColor2 & 255) : UInt) - var226) * rtChannelWeight121) / 255.0;
+            var glowColor: Int = this.glowColor;
+            var rtChannelWeight: Float = 1.0;
+            var value: Float = (((16777215 : UInt) >>> 16) : UInt);
+            gadd3.r = libs.MLib.round(value + (((glowColor >>> 16) : UInt) - value) * rtChannelWeight) / 255.0;
+            var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            gadd3.g = libs.MLib.round(value2 + (((glowColor >>> 8 & 255) : UInt) - value2) * rtChannelWeight) / 255.0;
+            var value3: Float = (((16777215 : UInt) & 255) : UInt);
+            gadd3.b = libs.MLib.round(value3 + (((glowColor & 255) : UInt) - value3) * rtChannelWeight) / 255.0;
         }
         this.gadd.a = 1.0;
-        var var243: Null<Float> = 0.5;
-        var var65: Null<Float> = cast 1;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = cast 1;
         var rtSpriteSmooth138: Null<Bool> = null;
-        var rtSpriteParent138: h2d.Object = null;
-        if (var65 == null) {
-            var65 = 0.0;
+        var rtSpriteParent: h2d.Object = null;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var243 == null) {
-            var243 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(Assets.common, "exitGrid", 0);
-        if (rtSpriteParent138 != null) {
-            rtSpriteParent138.addChild(hSprite2);
+        if (rtSpriteParent != null) {
+            rtSpriteParent.addChild(hSprite2);
         }
         var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(var243, Float);
-        pivot4.centerFactorY = cast(var65, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (rtSpriteSmooth138 != null) {
@@ -209,15 +209,15 @@ class BossRushDoor extends en.Interactive {
     public override function disposeGfx(): Void {
         super.disposeGfx();
         if (this.glowSprite != null) {
-            var glowSprite2: HSprite = this.glowSprite;
-            if (glowSprite2 != null && glowSprite2.parent != null) {
-                glowSprite2.parent.removeChild(glowSprite2);
+            var glowSprite: HSprite = this.glowSprite;
+            if (glowSprite != null && glowSprite.parent != null) {
+                glowSprite.parent.removeChild(glowSprite);
             }
         }
         if (this.grid != null) {
-            var grid2: HSprite = this.grid;
-            if (grid2 != null && grid2.parent != null) {
-                grid2.parent.removeChild(grid2);
+            var grid: HSprite = this.grid;
+            if (grid != null && grid.parent != null) {
+                grid.parent.removeChild(grid);
             }
             this.grid = null;
         }
@@ -229,9 +229,9 @@ class BossRushDoor extends en.Interactive {
     public override function dispose(): Void {
         super.dispose();
         if (this.grid != null) {
-            var grid2: HSprite = this.grid;
-            if (grid2 != null && grid2.parent != null) {
-                grid2.parent.removeChild(grid2);
+            var grid: HSprite = this.grid;
+            if (grid != null && grid.parent != null) {
+                grid.parent.removeChild(grid);
             }
         }
     }
@@ -247,20 +247,20 @@ class BossRushDoor extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.grid != null) {
-            var grid2: HSprite = this.grid;
-            grid2.x = this.spr.x;
-            grid2.y = this.spr.y;
+            var grid: HSprite = this.grid;
+            grid.x = this.spr.x;
+            grid.y = this.spr.y;
             var l: Int = this.grid.group.anim.length;
-            var var9: Int = Math.round(l * (1.0 - this.fxLockFactor));
-            var var12: Int = l - 1;
+            var n: Int = Math.round(l * (1.0 - this.fxLockFactor));
+            var n2: Int = l - 1;
             var f: Int;
-            if (var9 < 0) {
+            if (n < 0) {
                 f = 0;
             } else {
-                if (var12 < var9) {
-                    f = var12;
+                if (n2 < n) {
+                    f = n2;
                 } else {
-                    f = var9;
+                    f = n;
                 }
             }
             if (f != this.grid.frame) {
@@ -299,12 +299,12 @@ class BossRushDoor extends en.Interactive {
             tw.create_(function(): Dynamic { return viewport.zoom; }, function(value: Dynamic): Void { viewport.set_zoom(cast(value, Float)); }, null, 1.25, null, 250.0).update(viewport.updateSizes);
             this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
             var viewport2: Viewport = this._level.viewport;
-            var var68: Float = (this.cx + this.xr) * 24.0;
-            var var80: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
-            viewport2.tw.create_(function(): Dynamic { return viewport2.realX; }, function(value: Dynamic): Void { viewport2.realX = cast(value, Float); }, null, var68, null, 500.0);
-            viewport2.tw.create_(function(): Dynamic { return viewport2.realY; }, function(value: Dynamic): Void { viewport2.realY = cast(value, Float); }, null, var80, null, 500.0);
+            var value2: Float = (this.cx + this.xr) * 24.0;
+            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
+            viewport2.tw.create_(function(): Dynamic { return viewport2.realX; }, function(value: Dynamic): Void { viewport2.realX = cast(value, Float); }, null, value2, null, 500.0);
+            viewport2.tw.create_(function(): Dynamic { return viewport2.realY; }, function(value: Dynamic): Void { viewport2.realY = cast(value, Float); }, null, value3, null, 500.0);
             viewport2.cd._setCd(155189248, 0.5 * viewport2.cd.baseFps, false, null);
-            viewport2.goTo(var68, var80, true);
+            viewport2.goTo(value2, value3, true);
             this.delayer.addS(null, () -> (new BossSelector(this)).setOnCloseCallback(this.onBossSelectorUIClose), 0.25);
             this.isCustomBossRushUIOpen = true;
             return;
@@ -333,32 +333,32 @@ class BossRushDoor extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: Float;
-        var var28: Float;
-        var var35: Float;
-        var var48: Float;
-        var var18: Bool;
+        var value: Float;
+        var value2: Float;
+        var value3: Float;
+        var value4: Float;
+        var flag: Bool;
         super.fixedUpdate();
         var test: Array<en.inter.door.BossRushDoor> = pr.Level.inlineL41(this._level.entitiesByClass, 64105);
         if (this.locked) {
             var gameHero: en.Hero = this._level.game.hero;
             if (gameHero == null) {
-                var10 = 99999.0;
+                value = 99999.0;
             } else {
                 if (gameHero == null) {
-                    var28 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var35 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var48 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    var28 = var35 * var35 + var48 * var48;
+                    value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var10 = Math.sqrt(var28);
+                value = Math.sqrt(value2);
             }
-            var18 = var10 <= 10.0;
+            flag = value <= 10.0;
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18 && !this.cd._hasSetF(901775360, 99999.0 * this.cd.baseFps, false) && this.fxLockFactor != 1.0) {
+        if (flag && !this.cd._hasSetF(901775360, 99999.0 * this.cd.baseFps, false) && this.fxLockFactor != 1.0) {
             this.close();
         }
     }
@@ -406,12 +406,12 @@ class BossRushDoor extends en.Interactive {
 
     public function onBossSelectorUIClose(): Void {
         this.isCustomBossRushUIOpen = false;
-        var viewport2: Viewport = this._level.viewport;
-        viewport2.tw.create_(
-            function(): Dynamic { return viewport2.zoom; },
-            function(value: Dynamic): Void { viewport2.set_zoom(cast(value, Float)); },
+        var viewport: Viewport = this._level.viewport;
+        viewport.tw.create_(
+            function(): Dynamic { return viewport.zoom; },
+            function(value: Dynamic): Void { viewport.set_zoom(cast(value, Float)); },
             null, 1.0, null, 500.0
-        ).update(viewport2.updateSizes);
+        ).update(viewport.updateSizes);
         this._level.viewport.closeFocus();
         this._level.viewport.track(this._level.game.hero, null);
         this._level.game.hud.show(null);

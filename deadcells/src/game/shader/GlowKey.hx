@@ -53,160 +53,160 @@ class GlowKey extends hxsl.Shader {
             tool.log.LogUtils.logError('Out of bounds index $index for glow shader with colors count ${this.colorsCount}', cast { fileName: "src/shader/GlowKey.hx", lineNumber: 73, className: "shader.GlowKey", methodName: "getGlowData" });
             return cast { inner: 0 };
         }
-        var var15: h3d.Vector = this.colorKeys[index];
-        var w2: Float = var15.w;
-        var var21: Float;
+        var colorKey: h3d.Vector = this.colorKeys[index];
+        var w2: Float = colorKey.w;
+        var w2_2: Float;
         if (w2 < 0.0) {
-            var21 = 0.0;
+            w2_2 = 0.0;
         } else {
             if (w2 > 1.0) {
-                var21 = 1.0;
+                w2_2 = 1.0;
             } else {
-                var21 = w2;
+                w2_2 = w2;
             }
         }
-        var var110: Int = Std.int(var21 * 255.0 + 0.499) << 24;
-        var x2: Float = var15.x;
-        var var25: Float;
+        var n: Int = Std.int(w2_2 * 255.0 + 0.499) << 24;
+        var x2: Float = colorKey.x;
+        var x2_2: Float;
         if (x2 < 0.0) {
-            var25 = 0.0;
+            x2_2 = 0.0;
         } else {
             if (x2 > 1.0) {
-                var25 = 1.0;
+                x2_2 = 1.0;
             } else {
-                var25 = x2;
+                x2_2 = x2;
             }
         }
-        var var116: Int = var110 | Std.int(var25 * 255.0 + 0.499) << 16;
-        var y2: Float = var15.y;
-        var var31: Float;
+        var n2: Int = n | Std.int(x2_2 * 255.0 + 0.499) << 16;
+        var y2: Float = colorKey.y;
+        var y2_2: Float;
         if (y2 < 0.0) {
-            var31 = 0.0;
+            y2_2 = 0.0;
         } else {
             if (y2 > 1.0) {
-                var31 = 1.0;
+                y2_2 = 1.0;
             } else {
-                var31 = y2;
+                y2_2 = y2;
             }
         }
-        var var123: Int = var116 | Std.int(var31 * 255.0 + 0.499) << 8;
-        var z2: Float = var15.z;
-        var var36: Float;
+        var n3: Int = n2 | Std.int(y2_2 * 255.0 + 0.499) << 8;
+        var z2: Float = colorKey.z;
+        var z2_2: Float;
         if (z2 < 0.0) {
-            var36 = 0.0;
+            z2_2 = 0.0;
         } else {
             if (z2 > 1.0) {
-                var36 = 1.0;
+                z2_2 = 1.0;
             } else {
-                var36 = z2;
+                z2_2 = z2;
             }
         }
-        var var39: Null<Int> = -16777216 ^ (var123 | Std.int(var36 * 255.0 + 0.499));
-        var var18: h3d.Vector = this.innerColors[index];
-        var w3: Float = var18.w;
-        var var43: Float;
+        var n4: Null<Int> = -16777216 ^ (n3 | Std.int(z2_2 * 255.0 + 0.499));
+        var innerColor: h3d.Vector = this.innerColors[index];
+        var w3: Float = innerColor.w;
+        var w3_2: Float;
         if (w3 < 0.0) {
-            var43 = 0.0;
+            w3_2 = 0.0;
         } else {
             if (w3 > 1.0) {
-                var43 = 1.0;
+                w3_2 = 1.0;
             } else {
-                var43 = w3;
+                w3_2 = w3;
             }
         }
-        var var141: Int = Std.int(var43 * 255.0 + 0.499) << 24;
-        var x3: Float = var18.x;
-        var var47: Float;
+        var n5: Int = Std.int(w3_2 * 255.0 + 0.499) << 24;
+        var x3: Float = innerColor.x;
+        var x3_2: Float;
         if (x3 < 0.0) {
-            var47 = 0.0;
+            x3_2 = 0.0;
         } else {
             if (x3 > 1.0) {
-                var47 = 1.0;
+                x3_2 = 1.0;
             } else {
-                var47 = x3;
+                x3_2 = x3;
             }
         }
-        var var148: Int = var141 | Std.int(var47 * 255.0 + 0.499) << 16;
-        var y3: Float = var18.y;
-        var var52: Float;
+        var n6: Int = n5 | Std.int(x3_2 * 255.0 + 0.499) << 16;
+        var y3: Float = innerColor.y;
+        var y3_2: Float;
         if (y3 < 0.0) {
-            var52 = 0.0;
+            y3_2 = 0.0;
         } else {
             if (y3 > 1.0) {
-                var52 = 1.0;
+                y3_2 = 1.0;
             } else {
-                var52 = y3;
+                y3_2 = y3;
             }
         }
-        var var155: Int = var148 | Std.int(var52 * 255.0 + 0.499) << 8;
-        var z3: Float = var18.z;
-        var var57: Float;
+        var n7: Int = n6 | Std.int(y3_2 * 255.0 + 0.499) << 8;
+        var z3: Float = innerColor.z;
+        var z3_2: Float;
         if (z3 < 0.0) {
-            var57 = 0.0;
+            z3_2 = 0.0;
         } else {
             if (z3 > 1.0) {
-                var57 = 1.0;
+                z3_2 = 1.0;
             } else {
-                var57 = z3;
+                z3_2 = z3;
             }
         }
-        var var162: Int = -16777216 ^ (var155 | Std.int(var57 * 255.0 + 0.499));
-        var var40: h3d.Vector = this.outerColors[index];
-        var w4: Float = var40.w;
-        var var63: Float;
+        var n8: Int = -16777216 ^ (n7 | Std.int(z3_2 * 255.0 + 0.499));
+        var outerColor: h3d.Vector = this.outerColors[index];
+        var w4: Float = outerColor.w;
+        var w4_2: Float;
         if (w4 < 0.0) {
-            var63 = 0.0;
+            w4_2 = 0.0;
         } else {
             if (w4 > 1.0) {
-                var63 = 1.0;
+                w4_2 = 1.0;
             } else {
-                var63 = w4;
+                w4_2 = w4;
             }
         }
-        var var173: Int = Std.int(var63 * 255.0 + 0.499) << 24;
-        var x4: Float = var40.x;
-        var var67: Float;
+        var n9: Int = Std.int(w4_2 * 255.0 + 0.499) << 24;
+        var x4: Float = outerColor.x;
+        var x4_2: Float;
         if (x4 < 0.0) {
-            var67 = 0.0;
+            x4_2 = 0.0;
         } else {
             if (x4 > 1.0) {
-                var67 = 1.0;
+                x4_2 = 1.0;
             } else {
-                var67 = x4;
+                x4_2 = x4;
             }
         }
-        var var179: Int = var173 | Std.int(var67 * 255.0 + 0.499) << 16;
-        var y4: Float = var40.y;
-        var var73: Float;
+        var n10: Int = n9 | Std.int(x4_2 * 255.0 + 0.499) << 16;
+        var y4: Float = outerColor.y;
+        var y4_2: Float;
         if (y4 < 0.0) {
-            var73 = 0.0;
+            y4_2 = 0.0;
         } else {
             if (y4 > 1.0) {
-                var73 = 1.0;
+                y4_2 = 1.0;
             } else {
-                var73 = y4;
+                y4_2 = y4;
             }
         }
-        var var186: Int = var179 | Std.int(var73 * 255.0 + 0.499) << 8;
-        var z4: Float = var40.z;
-        var var78: Float;
+        var n11: Int = n10 | Std.int(y4_2 * 255.0 + 0.499) << 8;
+        var z4: Float = outerColor.z;
+        var z4_2: Float;
         if (z4 < 0.0) {
-            var78 = 0.0;
+            z4_2 = 0.0;
         } else {
             if (z4 > 1.0) {
-                var78 = 1.0;
+                z4_2 = 1.0;
             } else {
-                var78 = z4;
+                z4_2 = z4;
             }
         }
-        var var197: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = { key: var39, inner: var162, outer: -16777216 ^ (var186 | Std.int(var78 * 255.0 + 0.499)), power: this.power[index].x };
+        var result: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = { key: n4, inner: n8, outer: -16777216 ^ (n11 | Std.int(z4_2 * 255.0 + 0.499)), power: this.power[index].x };
         if (this.animationParams[index].w > 0.0) {
-            var197.animationTextureMask = this.animationMap;
-            var197.animationSpeed = this.animationParams[index].z;
-            var197.animationIntensity = this.animationParams[index].w;
-            var197.animationScale = new h3d.Vector(this.animationParams[index].x, this.animationParams[index].y);
+            result.animationTextureMask = this.animationMap;
+            result.animationSpeed = this.animationParams[index].z;
+            result.animationIntensity = this.animationParams[index].w;
+            result.animationScale = new h3d.Vector(this.animationParams[index].x, this.animationParams[index].y);
         }
-        return var197;
+        return result;
     }
 
     public function getGlowDatas(): Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> {
@@ -266,14 +266,14 @@ class GlowKey extends hxsl.Shader {
             var ozMax: Float = 1.0;
             var od: Float = (oz < ozMin ? ozMin : (oz > ozMax ? ozMax : oz)) * 255.0 + 0.499;
             var data = { key: key, inner: inner, outer: ((-16777216 ^ (oc | Std.int(od))) : Null<Int>), power: (this.power[i].x : Null<Float>) };
-            var var80: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = data;
+            var data2: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = data;
             if (this.animationParams[i].w > 0.0) {
-                var80.animationTextureMask = this.animationMap;
-                var80.animationSpeed = this.animationParams[i].z;
-                var80.animationIntensity = this.animationParams[i].w;
-                var80.animationScale = new h3d.Vector(this.animationParams[i].x, this.animationParams[i].y);
+                data2.animationTextureMask = this.animationMap;
+                data2.animationSpeed = this.animationParams[i].z;
+                data2.animationIntensity = this.animationParams[i].w;
+                data2.animationScale = new h3d.Vector(this.animationParams[i].x, this.animationParams[i].y);
             }
-            glowDatas.push(var80);
+            glowDatas.push(data2);
         }
         return glowDatas;
     }
@@ -289,8 +289,8 @@ class GlowKey extends hxsl.Shader {
         }
         if (glowDatas.length > GlowKey.MAX_COUNT) {
             tool.log.LogUtils.logError("Trying to set too many colors data. Keeping only the " + GlowKey.MAX_COUNT + " first.", cast { fileName: "src/shader/GlowKey.hx", lineNumber: 101, className: "shader.GlowKey", methodName: "setGlowDatas" });
-            var slice2: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = glowDatas.slice(0, GlowKey.MAX_COUNT);
-            glowDatas = slice2;
+            var slice: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = glowDatas.slice(0, GlowKey.MAX_COUNT);
+            glowDatas = slice;
         }
         this.colorsCount = glowDatas.length;
         this.animated = false;
@@ -302,12 +302,12 @@ class GlowKey extends hxsl.Shader {
     }
 
     public function applyGlowData(i: Int, glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }): Void {
-        var var4: Bool = glowData.key == null;
-        if (var4) {
+        var flag: Bool = glowData.key == null;
+        if (flag) {
             glowData.key = GlowKey.DEFAULT_KEY;
         }
-        var var52: Bool = glowData.outer == null;
-        if (var52) {
+        var flag2: Bool = glowData.outer == null;
+        if (flag2) {
             glowData.outer = glowData.inner;
         }
         if (glowData.power == null) {
@@ -353,12 +353,12 @@ class GlowKey extends hxsl.Shader {
     }
 
     public function hasColorData(glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }): Bool {
-        var var3: Bool = glowData.key == null;
-        if (var3) {
+        var flag: Bool = glowData.key == null;
+        if (flag) {
             glowData.key = GlowKey.DEFAULT_KEY;
         }
-        var var71: Bool = glowData.outer == null;
-        if (var71) {
+        var flag2: Bool = glowData.outer == null;
+        if (flag2) {
             glowData.outer = glowData.inner;
         }
         if (glowData.power == null) {
@@ -384,189 +384,189 @@ class GlowKey extends hxsl.Shader {
         glowData.outer = -16777216 | glowDataOuter;
         var colorsCount__2: Int = this.colorsCount;
         for (i in 0...colorsCount__2) {
-            var var102: h3d.Vector;
-            var102 = this.colorKeys[i];
+            var colorKey: h3d.Vector;
+            colorKey = this.colorKeys[i];
             var w2: Float;
-            w2 = var102.w;
-            var var29: Float;
+            w2 = colorKey.w;
+            var w2_2: Float;
             if (w2 < 0.0) {
-                var29 = 0.0;
+                w2_2 = 0.0;
             } else {
                 if (w2 > 1.0) {
-                    var29 = 1.0;
+                    w2_2 = 1.0;
                 } else {
-                    var29 = w2;
+                    w2_2 = w2;
                 }
             }
-            var var21: Int;
-            var21 = Std.int(var29 * 255.0 + 0.499);
+            var n: Int;
+            n = Std.int(w2_2 * 255.0 + 0.499);
             var x2: Float;
-            x2 = var102.x;
-            var var33: Float;
+            x2 = colorKey.x;
+            var x2_2: Float;
             if (x2 < 0.0) {
-                var33 = 0.0;
+                x2_2 = 0.0;
             } else {
                 if (x2 > 1.0) {
-                    var33 = 1.0;
+                    x2_2 = 1.0;
                 } else {
-                    var33 = x2;
+                    x2_2 = x2;
                 }
             }
-            var var35: Int;
-            var35 = Std.int(var33 * 255.0 + 0.499);
+            var n2: Int;
+            n2 = Std.int(x2_2 * 255.0 + 0.499);
             var y2: Float;
-            y2 = var102.y;
-            var var39: Float;
+            y2 = colorKey.y;
+            var y2_2: Float;
             if (y2 < 0.0) {
-                var39 = 0.0;
+                y2_2 = 0.0;
             } else {
                 if (y2 > 1.0) {
-                    var39 = 1.0;
+                    y2_2 = 1.0;
                 } else {
-                    var39 = y2;
+                    y2_2 = y2;
                 }
             }
-            var var119: Int;
-            var119 = Std.int(var39 * 255.0 + 0.499);
+            var n3: Int;
+            n3 = Std.int(y2_2 * 255.0 + 0.499);
             var z2: Float;
-            z2 = var102.z;
-            var var44: Float;
+            z2 = colorKey.z;
+            var z2_2: Float;
             if (z2 < 0.0) {
-                var44 = 0.0;
+                z2_2 = 0.0;
             } else {
                 if (z2 > 1.0) {
-                    var44 = 1.0;
+                    z2_2 = 1.0;
                 } else {
-                    var44 = z2;
+                    z2_2 = z2;
                 }
             }
-            var var130: Bool;
-            var130 = var21 << 24 | var35 << 16 | var119 << 8 | Std.int(var44 * 255.0 + 0.499) == glowData.key;
-            var var65: Bool;
-            if (var130) {
-                var var26: h3d.Vector;
-                var26 = this.innerColors[i];
+            var flag3: Bool;
+            flag3 = n << 24 | n2 << 16 | n3 << 8 | Std.int(z2_2 * 255.0 + 0.499) == glowData.key;
+            var flag4: Bool;
+            if (flag3) {
+                var innerColor: h3d.Vector;
+                innerColor = this.innerColors[i];
                 var w3: Float;
-                w3 = var26.w;
-                var var48: Float;
+                w3 = innerColor.w;
+                var w3_2: Float;
                 if (w3 < 0.0) {
-                    var48 = 0.0;
+                    w3_2 = 0.0;
                 } else {
                     if (w3 > 1.0) {
-                        var48 = 1.0;
+                        w3_2 = 1.0;
                     } else {
-                        var48 = w3;
+                        w3_2 = w3;
                     }
                 }
-                var var141: Int;
-                var141 = Std.int(var48 * 255.0 + 0.499) << 24;
+                var n4: Int;
+                n4 = Std.int(w3_2 * 255.0 + 0.499) << 24;
                 var x3: Float;
-                x3 = var26.x;
-                var var52: Float;
+                x3 = innerColor.x;
+                var x3_2: Float;
                 if (x3 < 0.0) {
-                    var52 = 0.0;
+                    x3_2 = 0.0;
                 } else {
                     if (x3 > 1.0) {
-                        var52 = 1.0;
+                        x3_2 = 1.0;
                     } else {
-                        var52 = x3;
+                        x3_2 = x3;
                     }
                 }
-                var var147: Int;
-                var147 = var141 | Std.int(var52 * 255.0 + 0.499) << 16;
+                var n5: Int;
+                n5 = n4 | Std.int(x3_2 * 255.0 + 0.499) << 16;
                 var y3: Float;
-                y3 = var26.y;
-                var var58: Float;
+                y3 = innerColor.y;
+                var y3_2: Float;
                 if (y3 < 0.0) {
-                    var58 = 0.0;
+                    y3_2 = 0.0;
                 } else {
                     if (y3 > 1.0) {
-                        var58 = 1.0;
+                        y3_2 = 1.0;
                     } else {
-                        var58 = y3;
+                        y3_2 = y3;
                     }
                 }
-                var var154: Int;
-                var154 = var147 | Std.int(var58 * 255.0 + 0.499) << 8;
+                var n6: Int;
+                n6 = n5 | Std.int(y3_2 * 255.0 + 0.499) << 8;
                 var z3: Float;
-                z3 = var26.z;
-                var var63: Float;
+                z3 = innerColor.z;
+                var z3_2: Float;
                 if (z3 < 0.0) {
-                    var63 = 0.0;
+                    z3_2 = 0.0;
                 } else {
                     if (z3 > 1.0) {
-                        var63 = 1.0;
+                        z3_2 = 1.0;
                     } else {
-                        var63 = z3;
+                        z3_2 = z3;
                     }
                 }
-                var65 = var154 | Std.int(var63 * 255.0 + 0.499) == glowData.inner;
+                flag4 = n6 | Std.int(z3_2 * 255.0 + 0.499) == glowData.inner;
             } else {
-                var65 = false;
+                flag4 = false;
             }
-            var var66: Bool;
-            if (var65) {
-                var var164: h3d.Vector;
-                var164 = this.outerColors[i];
+            var flag5: Bool;
+            if (flag4) {
+                var outerColor: h3d.Vector;
+                outerColor = this.outerColors[i];
                 var w4: Float;
-                w4 = var164.w;
-                var var170: Float;
+                w4 = outerColor.w;
+                var w4_2: Float;
                 if (w4 < 0.0) {
-                    var170 = 0.0;
+                    w4_2 = 0.0;
                 } else {
                     if (w4 > 1.0) {
-                        var170 = 1.0;
+                        w4_2 = 1.0;
                     } else {
-                        var170 = w4;
+                        w4_2 = w4;
                     }
                 }
-                var var177: Int;
-                var177 = Std.int(var170 * 255.0 + 0.499) << 24;
+                var n7: Int;
+                n7 = Std.int(w4_2 * 255.0 + 0.499) << 24;
                 var x4: Float;
-                x4 = var164.x;
-                var var181: Float;
+                x4 = outerColor.x;
+                var x4_2: Float;
                 if (x4 < 0.0) {
-                    var181 = 0.0;
+                    x4_2 = 0.0;
                 } else {
                     if (x4 > 1.0) {
-                        var181 = 1.0;
+                        x4_2 = 1.0;
                     } else {
-                        var181 = x4;
+                        x4_2 = x4;
                     }
                 }
-                var var189: Int;
-                var189 = var177 | Std.int(var181 * 255.0 + 0.499) << 16;
+                var n8: Int;
+                n8 = n7 | Std.int(x4_2 * 255.0 + 0.499) << 16;
                 var y4: Float;
-                y4 = var164.y;
-                var var193: Float;
+                y4 = outerColor.y;
+                var y4_2: Float;
                 if (y4 < 0.0) {
-                    var193 = 0.0;
+                    y4_2 = 0.0;
                 } else {
                     if (y4 > 1.0) {
-                        var193 = 1.0;
+                        y4_2 = 1.0;
                     } else {
-                        var193 = y4;
+                        y4_2 = y4;
                     }
                 }
-                var var201: Int;
-                var201 = var189 | Std.int(var193 * 255.0 + 0.499) << 8;
+                var n9: Int;
+                n9 = n8 | Std.int(y4_2 * 255.0 + 0.499) << 8;
                 var z4: Float;
-                z4 = var164.z;
-                var var205: Float;
+                z4 = outerColor.z;
+                var z4_2: Float;
                 if (z4 < 0.0) {
-                    var205 = 0.0;
+                    z4_2 = 0.0;
                 } else {
                     if (z4 > 1.0) {
-                        var205 = 1.0;
+                        z4_2 = 1.0;
                     } else {
-                        var205 = z4;
+                        z4_2 = z4;
                     }
                 }
-                var66 = var201 | Std.int(var205 * 255.0 + 0.499) == glowData.outer;
+                flag5 = n9 | Std.int(z4_2 * 255.0 + 0.499) == glowData.outer;
             } else {
-                var66 = false;
+                flag5 = false;
             }
-            if (var66) {
+            if (flag5) {
                 if (this.power[i].x == glowData.power) {
                     return true;
                 }

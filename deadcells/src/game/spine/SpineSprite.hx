@@ -54,20 +54,20 @@ class SpineSprite extends h2d.Drawable {
     public override function sync(ctx: h2d.RenderContext): Void {
         super.sync(ctx);
         this.renderTriangles();
-        var content2: SpineContent = this.content;
-        var needVertices: Bool = content2.verticesCount > content2.uploadedVertices;
-        var needIndices: Bool = content2.indexCount > content2.uploadedIndices;
-        if (needVertices || needIndices || content2.buffer == null || content2.indexes == null || content2.buffer.isDisposed() || content2.indexes.isDisposed()) {
-            if (content2.buffer != null && !content2.buffer.isDisposed()) {
-                content2.buffer.dispose();
+        var content: SpineContent = this.content;
+        var needVertices: Bool = content.verticesCount > content.uploadedVertices;
+        var needIndices: Bool = content.indexCount > content.uploadedIndices;
+        if (needVertices || needIndices || content.buffer == null || content.indexes == null || content.buffer.isDisposed() || content.indexes.isDisposed()) {
+            if (content.buffer != null && !content.buffer.isDisposed()) {
+                content.buffer.dispose();
             }
-            if (content2.indexes != null && !content2.indexes.isDisposed()) {
-                content2.indexes.dispose();
+            if (content.indexes != null && !content.indexes.isDisposed()) {
+                content.indexes.dispose();
             }
-            content2.alloc(h3d.Engine.CURRENT);
+            content.alloc(h3d.Engine.CURRENT);
         } else {
-            content2.buffer.uploadVector(content2.vertex, 0, Std.int(content2.verticesCount / 8.0));
-            content2.indexes.upload(content2.index, 0, content2.indexCount);
+            content.buffer.uploadVector(content.vertex, 0, Std.int(content.verticesCount / 8.0));
+            content.indexes.upload(content.index, 0, content.indexCount);
         }
     }
 
@@ -133,14 +133,14 @@ class SpineSprite extends h2d.Drawable {
             slot = drawOrder[i];
             verticesLength = 0;
             indicesLength = 0;
-            var var29: spine.Slot = drawOrder[i];
-            slot = var29;
+            var drawOrder2: spine.Slot = drawOrder[i];
+            slot = drawOrder2;
             var atlasRegion: spine.support.graphics.TextureAtlas.AtlasRegion = null;
             if (slot.attachment != null) {
-                if (Std.is(var29.attachment, spine.attachments.RegionAttachment)) {
-                    region = (cast var29.attachment : spine.attachments.RegionAttachment);
-                    var bone2: spine.Bone = var29.bone;
-                    var var54: Array<Float> = this._tempVerticesArray;
+                if (Std.is(drawOrder2.attachment, spine.attachments.RegionAttachment)) {
+                    region = (cast drawOrder2.attachment : spine.attachments.RegionAttachment);
+                    var bone2: spine.Bone = drawOrder2.bone;
+                    var tempVerticesArray: Array<Float> = this._tempVerticesArray;
                 var offset = 0;
                     var regionOffset: Array<Float> = region.offset;
                     var worldX2: Float = bone2.worldX;
@@ -152,23 +152,23 @@ class SpineSprite extends h2d.Drawable {
                 var vx = 0.0; var vy = 0.0;
                     vx = regionOffset[6];
                     vy = regionOffset[7];
-                    var54[offset] = vx * a2 + vy * b2 + worldX2;
-                    var54[offset + 1] = vx * c2 + vy * d2 + worldY2;
+                    tempVerticesArray[offset] = vx * a2 + vy * b2 + worldX2;
+                    tempVerticesArray[offset + 1] = vx * c2 + vy * d2 + worldY2;
                     offset = offset + 2;
                     vx = regionOffset[0];
                     vy = regionOffset[1];
-                    var54[offset] = vx * a2 + vy * b2 + worldX2;
-                    var54[offset + 1] = vx * c2 + vy * d2 + worldY2;
+                    tempVerticesArray[offset] = vx * a2 + vy * b2 + worldX2;
+                    tempVerticesArray[offset + 1] = vx * c2 + vy * d2 + worldY2;
                     offset = offset + 2;
                     vx = regionOffset[2];
                     vy = regionOffset[3];
-                    var54[offset] = vx * a2 + vy * b2 + worldX2;
-                    var54[offset + 1] = vx * c2 + vy * d2 + worldY2;
+                    tempVerticesArray[offset] = vx * a2 + vy * b2 + worldX2;
+                    tempVerticesArray[offset + 1] = vx * c2 + vy * d2 + worldY2;
                     offset = offset + 2;
                     vx = regionOffset[4];
                     vy = regionOffset[5];
-                    var54[offset] = vx * a2 + vy * b2 + worldX2;
-                    var54[offset + 1] = vx * c2 + vy * d2 + worldY2;
+                    tempVerticesArray[offset] = vx * a2 + vy * b2 + worldX2;
+                    tempVerticesArray[offset + 1] = vx * c2 + vy * d2 + worldY2;
                     verticesLength = 4;
                     indicesLength = 6;
                     if (region.region == null) {
@@ -179,91 +179,91 @@ class SpineSprite extends h2d.Drawable {
                     uvs = region.uvs;
                     triangles = this._quadTriangles;
                 } else {
-                    if (Std.is(var29.attachment, spine.attachments.MeshAttachment)) {
-                        var region1 = (cast var29.attachment : spine.attachments.MeshAttachment);
+                    if (Std.is(drawOrder2.attachment, spine.attachments.MeshAttachment)) {
+                        var region1 = (cast drawOrder2.attachment : spine.attachments.MeshAttachment);
                         var regionVertices: Int = region1.worldVerticesLength;
-                        var var286: Array<Float> = this._tempVerticesArray;
-                        var var290: Int; var290 = (regionVertices >> 1) * 2;
-                        var boneSkeleton: spine.Skeleton = var29.bone.skeleton;
-                        var attachmentVertices2: Array<Float> = var29.attachmentVertices;
-                        var var63: Array<Float> = region1.vertices;
+                        var tempVerticesArray2: Array<Float> = this._tempVerticesArray;
+                        var n2: Int; n2 = (regionVertices >> 1) * 2;
+                        var boneSkeleton: spine.Skeleton = drawOrder2.bone.skeleton;
+                        var attachmentVertices: Array<Float> = drawOrder2.attachmentVertices;
+                        var vertices: Array<Float> = region1.vertices;
                         var region1Bones: Array<Int> = region1.bones;
                         if (region1Bones == null) {
-                            if (attachmentVertices2.length > 0) {
-                                var63 = attachmentVertices2;
+                            if (attachmentVertices.length > 0) {
+                                vertices = attachmentVertices;
                             }
-                            var bone3: spine.Bone = var29.bone;
+                            var bone3: spine.Bone = drawOrder2.bone;
                             var worldX3: Float = bone3.worldX;
                             var worldY3: Float = bone3.worldY;
                             var a3: Float = bone3.a;
                             var b3: Float = bone3.b;
                             var c3: Float = bone3.c;
                             var d3: Float = bone3.d;
-                            var var304: Int = 0;
-                            var var305: Int = 0;
-                            while (var305 < var290) {
-                                var var306: Float = var63[var304];
-                                var var312: Float = var63[var304 + 1];
-                                var286[var305] = var306 * a3 + var312 * b3 + worldX3;
-                                var286[var305 + 1] = var306 * c3 + var312 * d3 + worldY3;
-                                var304 += 2;
-                                var305 += 2;
+                            var n3: Int = 0;
+                            var n4: Int = 0;
+                            while (n4 < n2) {
+                                var vertice: Float = vertices[n3];
+                                var vertice2: Float = vertices[n3 + 1];
+                                tempVerticesArray2[n4] = vertice * a3 + vertice2 * b3 + worldX3;
+                                tempVerticesArray2[n4 + 1] = vertice * c3 + vertice2 * d3 + worldY3;
+                                n3 += 2;
+                                n4 += 2;
                             }
                         } else {
-                            var var338: Int = 0;
-                            var var339: Int = 0;
-                            var var340: Int = 0;
-                            while (var340 < 0) {
-                                var var342: Int = region1Bones[var338];
-                                var338 += var342 + 1;
-                                var339 += var342;
-                                var340 += 2;
+                            var n5: Int = 0;
+                            var n6: Int = 0;
+                            var n7: Int = 0;
+                            while (n7 < 0) {
+                                var region1Bone: Int = region1Bones[n5];
+                                n5 += region1Bone + 1;
+                                n6 += region1Bone;
+                                n7 += 2;
                             }
-                            var bones2: Array<spine.Bone> = cast boneSkeleton.getBones();
-                            if (attachmentVertices2.length == 0) {
-                                var var352: Int = 0;
-                                var var354: Int = var339 * 3;
-                                while (var352 < var290) {
-                                    var var355: Float = 0.0;
-                                    var var356: Float = 0.0;
-                                    var var364: Int; var364 = region1Bones[var338++] + var338;
-                                    while (var338 < var364) {
-                                        var var370: spine.Bone = bones2[region1Bones[var338]];
-                                        var var374: Float = var63[var354];
-                                        var var381: Float = var63[var354 + 1];
-                                        var var388: Float = var63[var354 + 2];
-                                        var355 += (var374 * var370.a + var381 * var370.b + var370.worldX) * var388;
-                                        var356 += (var374 * var370.c + var381 * var370.d + var370.worldY) * var388;
-                                        var338++;
-                                        var354 += 3;
+                            var bones: Array<spine.Bone> = cast boneSkeleton.getBones();
+                            if (attachmentVertices.length == 0) {
+                                var n8: Int = 0;
+                                var n9: Int = n6 * 3;
+                                while (n8 < n2) {
+                                    var value: Float = 0.0;
+                                    var value2: Float = 0.0;
+                                    var n10: Int; n10 = region1Bones[n5++] + n5;
+                                    while (n5 < n10) {
+                                        var bone: spine.Bone = bones[region1Bones[n5]];
+                                        var vertice3: Float = vertices[n9];
+                                        var vertice4: Float = vertices[n9 + 1];
+                                        var vertice5: Float = vertices[n9 + 2];
+                                        value += (vertice3 * bone.a + vertice4 * bone.b + bone.worldX) * vertice5;
+                                        value2 += (vertice3 * bone.c + vertice4 * bone.d + bone.worldY) * vertice5;
+                                        n5++;
+                                        n9 += 3;
                                     }
-                                    var286[var352] = var355;
-                                    var286[var352 + 1] = var356;
-                                    var352 += 2;
+                                    tempVerticesArray2[n8] = value;
+                                    tempVerticesArray2[n8 + 1] = value2;
+                                    n8 += 2;
                                 }
                             } else {
-                      var deform = attachmentVertices2;
-                                var var424: Int = 0;
-                                var var426: Int = var339 * 3;
-                                var var428: Int = var339 << 1;
-                                while (var424 < var290) {
-                                    var var429: Float = 0.0;
-                                    var var430: Float = 0.0;
-                                    var var438: Int; var438 = region1Bones[var338++] + var338;
-                                    while (var338 < var438) {
-                                        var var444: spine.Bone = bones2[region1Bones[var338]];
-                                        var var457: Float = var63[var426] + deform[var428];
-                                        var var472: Float = var63[var426 + 1] + deform[var428 + 1];
-                                        var var476: Float = var63[var426 + 2];
-                                        var429 += (var457 * var444.a + var472 * var444.b + var444.worldX) * var476;
-                                        var430 += (var457 * var444.c + var472 * var444.d + var444.worldY) * var476;
-                                        var338++;
-                                        var426 += 3;
-                                        var428 += 2;
+                      var deform = attachmentVertices;
+                                var n11: Int = 0;
+                                var n12: Int = n6 * 3;
+                                var n13: Int = n6 << 1;
+                                while (n11 < n2) {
+                                    var value3: Float = 0.0;
+                                    var value4: Float = 0.0;
+                                    var n14: Int; n14 = region1Bones[n5++] + n5;
+                                    while (n5 < n14) {
+                                        var bone4: spine.Bone = bones[region1Bones[n5]];
+                                        var value5: Float = vertices[n12] + deform[n13];
+                                        var value6: Float = vertices[n12 + 1] + deform[n13 + 1];
+                                        var vertice6: Float = vertices[n12 + 2];
+                                        value3 += (value5 * bone4.a + value6 * bone4.b + bone4.worldX) * vertice6;
+                                        value4 += (value5 * bone4.c + value6 * bone4.d + bone4.worldY) * vertice6;
+                                        n5++;
+                                        n12 += 3;
+                                        n13 += 2;
                                     }
-                                    var286[var424] = var429;
-                                    var286[var424 + 1] = var430;
-                                    var424 += 2;
+                                    tempVerticesArray2[n11] = value3;
+                                    tempVerticesArray2[n11 + 1] = value4;
+                                    n11 += 2;
                                 }
                             }
                         }
@@ -291,26 +291,26 @@ class SpineSprite extends h2d.Drawable {
                         var v1: Int = v * 2;
                         var v2: Int = v1 + 1;
                         var content4: SpineContent = this.content;
-                        var var554: Float = this._tempVerticesArray[v1];
-                        var var560: Float = this._tempVerticesArray[v2];
-                        var var565: Float = uvs[v1];
-                        var var570: Float = uvs[v2];
+                        var tempVerticesArray3: Float = this._tempVerticesArray[v1];
+                        var tempVerticesArray4: Float = this._tempVerticesArray[v2];
+                        var uv: Float = uvs[v1];
+                        var uv2: Float = uvs[v2];
                 var vertex = content4.vertex;
                 var index = content4.verticesCount++;
                 var bytes:hl.Bytes = @:privateAccess (cast vertex : hl.types.ArrayBytes<Single>).bytes;
-                bytes.setF32(index << 2, var554);
+                bytes.setF32(index << 2, tempVerticesArray3);
                 var vertex = content4.vertex;
                 var index = content4.verticesCount++;
                 var bytes:hl.Bytes = @:privateAccess (cast vertex : hl.types.ArrayBytes<Single>).bytes;
-                bytes.setF32(index << 2, var560);
+                bytes.setF32(index << 2, tempVerticesArray4);
                 var vertex = content4.vertex;
                 var index = content4.verticesCount++;
                 var bytes:hl.Bytes = @:privateAccess (cast vertex : hl.types.ArrayBytes<Single>).bytes;
-                bytes.setF32(index << 2, var565);
+                bytes.setF32(index << 2, uv);
                 var vertex = content4.vertex;
                 var index = content4.verticesCount++;
                 var bytes:hl.Bytes = @:privateAccess (cast vertex : hl.types.ArrayBytes<Single>).bytes;
-                bytes.setF32(index << 2, var570);
+                bytes.setF32(index << 2, uv2);
                 var vertex = content4.vertex;
                 var index = content4.verticesCount++;
                 var bytes:hl.Bytes = @:privateAccess (cast vertex : hl.types.ArrayBytes<Single>).bytes;

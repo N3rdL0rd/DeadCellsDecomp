@@ -19,37 +19,37 @@ class GiantKiller extends tool.Cooldown.Weapon {
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         super.dynOnAttackAnim(s, cinf);
-        var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
-        if (props2.bump != null && !super.isLastCycle()) {
-            var owner2: en.Hero = this.owner;
+        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        if (props.bump != null && !super.isLastCycle()) {
+            var owner: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            var var26: Float = ownerDir * propsBump;
-            if (owner2.life > 0 && !owner2.destroyed) {
-                var var29: Int;
-                var29 = (var26 > 0.0 ? 1 : -1);
-                var var37: Float;
-                var37 = 0.5 + (owner2.dx + owner2.bdx + (var26 < 0.0 ? -var26 : var26)) * 5.0;
-                var var39: Float;
-                if (owner2.get_pf() == null) {
-                    var39 = 0.0;
+            var value: Float = ownerDir * propsBump;
+            if (owner.life > 0 && !owner.destroyed) {
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner.dx + owner.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
+                if (owner.get_pf() == null) {
+                    value3 = 0.0;
                 } else {
-                    var var43: Float;
-                    var43 = owner2.cx + owner2.xr;
-                    var var45: Int;
-                    if (var29 == -1) {
-                        var45 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner.cx + owner.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner.get_pf().left;
                     } else {
                         var pf: Platform;
-                        pf = owner2.get_pf();
-                        var45 = pf.left + pf.wid - 1 + 1;
+                        pf = owner.get_pf();
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var52: Float;
-                    var52 = var43 - var45;
-                    var39 = (var52 < 0.0 ? -var52 : var52);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var37 < var39) {
-                    (cast owner2 : Entity).bump(var26, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -58,37 +58,37 @@ class GiantKiller extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
-        var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
-        if (props2.bump != null && super.isLastCycle()) {
+        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        if (props.bump != null && super.isLastCycle()) {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            var var39: Float = ownerDir * propsBump;
+            var value: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var42: Int;
-                var42 = (var39 > 0.0 ? 1 : -1);
-                var var50: Float;
-                var50 = 0.5 + (owner2.dx + owner2.bdx + (var39 < 0.0 ? -var39 : var39)) * 5.0;
-                var var52: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var52 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var56: Float;
-                    var56 = owner2.cx + owner2.xr;
-                    var var58: Int;
-                    if (var42 == -1) {
-                        var58 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var58 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var65: Float;
-                    var65 = var56 - var58;
-                    var52 = (var65 < 0.0 ? -var65 : var65);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var50 < var52) {
-                    (cast owner2 : Entity).bump(var39, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -98,8 +98,8 @@ class GiantKiller extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var70: tool.Team = owner3._team;
-            e = var70.opponentsIterator.reset(var70);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -115,22 +115,22 @@ class GiantKiller extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var var17: Bool;
+        var flag: Bool;
         if (Std.is(e, en.Mob)) {
             if (!(cast e : en.Mob).elite) {
-                var var38: en.Mob;
-                var38 = (cast e : en.Mob);
-                if (var38._infos == null) {
-                    var38._infos = Data.mob.byId.get(var38.type);
+                var mob: en.Mob;
+                mob = (cast e : en.Mob);
+                if (mob._infos == null) {
+                    mob._infos = Data.mob.byId.get(mob.type);
                 }
-                var17 = var38._infos.genTags & (1 << (2 : UInt)) != 0;
+                flag = mob._infos.genTags & (1 << (2 : UInt)) != 0;
             } else {
-                var17 = true;
+                flag = true;
             }
         } else {
-            var17 = false;
+            flag = false;
         }
-        atk.setTag(2, var17);
+        atk.setTag(2, flag);
         if (this.item.hasAffix("GodSlayer") && super.isLastCycle()) {
             atk.dmgMultiplier += this.godSlayerBuff;
         }

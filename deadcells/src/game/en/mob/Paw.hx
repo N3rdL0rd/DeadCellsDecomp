@@ -63,15 +63,15 @@ class Paw extends tool.Chain {
                     sprite = segment.sprite;
                     var lib2: SpriteLib;
                     lib2 = this.lib;
-                    var clawSpriteName2: String;
-                    clawSpriteName2 = this.clawSpriteName;
+                    var clawSpriteName: String;
+                    clawSpriteName = this.clawSpriteName;
                     var frameReset:Int;
                     frameReset = 0;
-                    var var37: Bool;
-                    var37 = false;
+                    var flag: Bool;
+                    flag = false;
                     if (lib2 != null && sprite.lib != lib2) {
-                        var37 = true;
-                        if (clawSpriteName2 == null) {
+                        flag = true;
+                        if (clawSpriteName == null) {
                             sprite.groupName = null;
                             sprite.group = null;
                             sprite.frameData = null;
@@ -93,28 +93,28 @@ class Paw extends tool.Chain {
                             sprite.updateTile();
                         }
                     }
-                    if (clawSpriteName2 != null && clawSpriteName2 != sprite.groupName) {
-                        var37 = true;
-                        sprite.groupName = clawSpriteName2;
+                    if (clawSpriteName != null && clawSpriteName != sprite.groupName) {
+                        flag = true;
+                        sprite.groupName = clawSpriteName;
                     }
                     if (sprite.frame != frameReset) {
-                        var37 = true;
+                        flag = true;
                         sprite.frame = frameReset;
                     }
-                    if (!sprite.destroyed && sprite.groupName != null && var37) {
+                    if (!sprite.destroyed && sprite.groupName != null && flag) {
                         var lib4: SpriteLib;
                         lib4 = sprite.lib;
                         var groupName2: String;
                         groupName2 = sprite.groupName;
-                        var var58: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
-                        sprite.group = var58;
+                        var currentGroup: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
+                        sprite.group = currentGroup;
                         var lib3: SpriteLib;
                         lib3 = sprite.lib;
                         var groupName3: String;
                         groupName3 = sprite.groupName;
-                        var var61: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-                        var var64: FrameData = (var61 == null ? null : var61.frames[frameReset]);
-                        sprite.frameData = var64;
+                        var currentGroup2: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
+                        var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[frameReset]);
+                        sprite.frameData = frame;
                         if (sprite.frameData == null) {
                             throw 'Unknown frame: ${sprite.groupName}(${frameReset})';
                         }
@@ -134,12 +134,12 @@ class Paw extends tool.Chain {
                     sprite2 = segment.sprite;
                     var lib5: SpriteLib;
                     lib5 = this.lib;
-                    var random2: Int;
-                    random2 = Std.random(5);
-                    var var94: Bool;
-                    var94 = false;
+                    var random: Int;
+                    random = Std.random(5);
+                    var flag2: Bool;
+                    flag2 = false;
                     if (lib5 != null && sprite2.lib != lib5) {
-                        var94 = true;
+                        flag2 = true;
                         if (sprite2.allocated && sprite2.lib != null) {
                             sprite2.lib.removeChild(sprite2);
                         }
@@ -158,29 +158,29 @@ class Paw extends tool.Chain {
                         }
                     }
                     if ("paw" != sprite2.groupName) {
-                        var94 = true;
+                        flag2 = true;
                         sprite2.groupName = "paw";
                     }
-                    if (random2 != sprite2.frame) {
-                        var94 = true;
-                        sprite2.frame = random2;
+                    if (random != sprite2.frame) {
+                        flag2 = true;
+                        sprite2.frame = random;
                     }
-                    if (!sprite2.destroyed && sprite2.groupName != null && var94) {
+                    if (!sprite2.destroyed && sprite2.groupName != null && flag2) {
                         var lib6: SpriteLib;
                         lib6 = sprite2.lib;
                         var groupName4: String;
                         groupName4 = sprite2.groupName;
-                        var var122: LibGroup = (groupName4 == null ? lib6.currentGroup : lib6.groups.get(groupName4));
-                        sprite2.group = var122;
+                        var currentGroup3: LibGroup = (groupName4 == null ? lib6.currentGroup : lib6.groups.get(groupName4));
+                        sprite2.group = currentGroup3;
                         var lib7: SpriteLib;
                         lib7 = sprite2.lib;
                         var groupName5: String;
                         groupName5 = sprite2.groupName;
-                        var var127: LibGroup = (groupName5 == null ? lib7.currentGroup : lib7.groups.get(groupName5));
-                        var var130: FrameData = (var127 == null ? null : var127.frames[random2]);
-                        sprite2.frameData = var130;
+                        var currentGroup4: LibGroup = (groupName5 == null ? lib7.currentGroup : lib7.groups.get(groupName5));
+                        var frame2: FrameData = (currentGroup4 == null ? null : currentGroup4.frames[random]);
+                        sprite2.frameData = frame2;
                         if (sprite2.frameData == null) {
-                            throw 'Unknown frame: ${sprite2.groupName}($random2)';
+                            throw 'Unknown frame: ${sprite2.groupName}($random)';
                         }
                         sprite2.updateTile();
                         if (sprite2.onFrameChange != null) {

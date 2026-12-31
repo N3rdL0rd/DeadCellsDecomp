@@ -53,9 +53,9 @@ class Skull extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        var e: Event = audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_deathmage_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        var e: Event = audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_deathmage_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
     }
 
@@ -80,39 +80,39 @@ class Skull extends en.Mob {
             if (r > 0.0) {
                 super.cancelVelocities();
             }
-            var dirSourceToTarget2: Int = a.dirSourceToTarget();
-            var var56: Float = Math.random() * 0.1;
-            super.bump(dirSourceToTarget2 * (0.1 + var56), 0.05 + Math.random() * 0.03, null);
+            var dirSourceToTarget: Int = a.dirSourceToTarget();
+            var value: Float = Math.random() * 0.1;
+            super.bump(dirSourceToTarget * (0.1 + value), 0.05 + Math.random() * 0.03, null);
         }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        var var56: Float = spr2.x + Math.cos(pr.Game.ME.ftime * 0.052 + this.__uid) * 2.0;
-        spr2.x = var56;
+        var x: Float = spr2.x + Math.cos(pr.Game.ME.ftime * 0.052 + this.__uid) * 2.0;
+        spr2.x = x;
         var spr3: HSprite = this.spr;
-        var var70: Float = spr3.y + Math.sin(pr.Game.ME.ftime * 0.03 + this.__uid) * 3.0;
-        spr3.y = var70;
+        var y: Float = spr3.y + Math.sin(pr.Game.ME.ftime * 0.03 + this.__uid) * 3.0;
+        spr3.y = y;
         if (!this.cd.fastCheck.exists(2145386496)) {
             var cd2: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
             cd2._setF(2145386496, (0.4 + Math.random() * 1.1) * checkedCooldown.baseFps, false);
-            var play2: AnimManager = this.spr.get_anim().play("skullBite", null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = 0.4;
+            var play: AnimManager = this.spr.get_anim().play("skullBite", null, null);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = 0.4;
             }
         }
         var cd3: tool.Cooldown = this.cd;
-        var var118: Float = 0.06 * this.cd.baseFps;
-        var var26: Bool;
+        var value: Float = 0.06 * this.cd.baseFps;
+        var flag: Bool;
         if (cd3.fastCheck.exists(377487360)) {
-            var26 = true;
+            flag = true;
         } else {
-            cd3._setF(377487360, var118, false);
-            var26 = false;
+            cd3._setF(377487360, value, false);
+            flag = false;
         }
-        if (!var26 && !ui.Console.ME.flags.exists("test")) {
+        if (!flag && !ui.Console.ME.flags.exists("test")) {
             this._level.fx.skullTail(this, (this.sprScaleX + this.sprScaleY) * 0.5);
         }
         if (!this.cd._hasSetF(-2147483648, 0.03 * this.cd.baseFps, false)) {
@@ -122,31 +122,31 @@ class Skull extends en.Mob {
                 this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0, this.groundY, this.dx * 24.0, 0.0, c1, c2, null, null);
                 var fx2: Fx;
                 fx2 = this._level.fx;
-                var var223: Float;
-                var223 = this.cx + this.xr;
+                var value2: Float;
+                value2 = this.cx + this.xr;
                 var groundY2: Float;
                 groundY2 = this.groundY;
-                var var43: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var var40: Int;
-                var40 = Std.int(this.groundY / 24.0);
-                fx2.lightningWallBase(var223 * 24.0, groundY2, c1, c2, var43.hasColl(cx2, var40));
+                var n: Int;
+                n = Std.int(this.groundY / 24.0);
+                fx2.lightningWallBase(value2 * 24.0, groundY2, c1, c2, levelMap.hasColl(cx2, n));
             }
             if (this.ceilY >= 0.0) {
                 this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0, this.ceilY, this.dx * 24.0, 0.0, c1, c2, null, null);
                 var fx3: Fx;
                 fx3 = this._level.fx;
-                var var284: Float;
-                var284 = this.cx + this.xr;
+                var value3: Float;
+                value3 = this.cx + this.xr;
                 var ceilY2: Float;
                 ceilY2 = this.ceilY;
-                var var289: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
-                var var297: Int;
-                var297 = Std.int((this.ceilY - 1.0) / 24.0);
-                fx3.lightningWallBase(var284 * 24.0, ceilY2, c1, c2, var289.hasColl(cx3, var297));
+                var n2: Int;
+                n2 = Std.int((this.ceilY - 1.0) / 24.0);
+                fx3.lightningWallBase(value3 * 24.0, ceilY2, c1, c2, levelMap2.hasColl(cx3, n2));
             }
         }
         if (this.cd.fastCheck.exists(134217728)) {
@@ -170,11 +170,11 @@ class Skull extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var52: Int = (this.moveDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var52) {
-            this.onDirChange(var52);
+        var dir: Int = (this.moveDir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var52;
+        @:bypassAccessor this.dir = dir;
         super.fixedUpdate();
         if (!super.aiLocked() && !super.moveBlocked()) {
             this.dx += this.dir * (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - ({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.minSpeed) * this.cd._getRatio(127926272)) * super.getMoveSpeedMul();
@@ -187,73 +187,73 @@ class Skull extends en.Mob {
                 }
             }
         }
-        var var24: LevelMap;
+        var levelMap: LevelMap;
         if (this._level == null) {
-            var24 = null;
+            levelMap = null;
         } else {
-            var24 = this._level.map;
+            levelMap = this._level.map;
         }
-        if (var24.hasColl(this.cx, this.cy)) {
+        if (levelMap.hasColl(this.cx, this.cy)) {
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16757504, 15812366);
             super.destroy();
         }
         this.groundY = this.ceilY = -1.0;
         if (!this.cd.fastCheck.exists(134217728)) {
-            var var27: LevelMap;
+            var levelMap2: LevelMap;
             if (this._level == null) {
-                var27 = null;
+                levelMap2 = null;
             } else {
-                var27 = this._level.map;
+                levelMap2 = this._level.map;
             }
-            if (!(var27.hasColl(this.cx, this.cy)) && super.distToCeilCase(null) <= cast(this.wallSkill.props.distance, Float)) {
-                var var36: LevelMap;
+            if (!(levelMap2.hasColl(this.cx, this.cy)) && super.distToCeilCase(null) <= cast(this.wallSkill.props.distance, Float)) {
+                var levelMap3: LevelMap;
                 if (this._level == null) {
-                    var36 = null;
+                    levelMap3 = null;
                 } else {
-                    var36 = this._level.map;
+                    levelMap3 = this._level.map;
                 }
-                this.ceilY = var36.getCeilY(this.cx, this.cy, null, null) * 24;
+                this.ceilY = levelMap3.getCeilY(this.cx, this.cy, null, null) * 24;
             } else {
                 this.ceilY = (this.cy + this.yr) * 24.0 - cast(this.wallSkill.props.distance, Float) * 24.0;
             }
-            var var201: LevelMap;
+            var levelMap4: LevelMap;
             if (this._level == null) {
-                var201 = null;
+                levelMap4 = null;
             } else {
-                var201 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (!(var201.hasColl(this.cx, this.cy)) && super.distToGroundCase() <= cast(this.wallSkill.props.distance, Float)) {
-                var var43: LevelMap;
+            if (!(levelMap4.hasColl(this.cx, this.cy)) && super.distToGroundCase() <= cast(this.wallSkill.props.distance, Float)) {
+                var levelMap5: LevelMap;
                 if (this._level == null) {
-                    var43 = null;
+                    levelMap5 = null;
                 } else {
-                    var43 = this._level.map;
+                    levelMap5 = this._level.map;
                 }
-                this.groundY = (var43.getGroundY(this.cx, this.cy) + 1) * 24;
+                this.groundY = (levelMap5.getGroundY(this.cx, this.cy) + 1) * 24;
             } else {
                 this.groundY = (this.cy + this.yr) * 24.0 + cast(this.wallSkill.props.distance, Float) * 24.0;
             }
         }
-        var var273: Bool;
+        var flag: Bool;
         if (!this.cd.fastCheck.exists(134217728)) {
-            var var253: LevelMap;
+            var levelMap6: LevelMap;
             if (this._level == null) {
-                var253 = null;
+                levelMap6 = null;
             } else {
-                var253 = this._level.map;
+                levelMap6 = this._level.map;
             }
-            var273 = !(var253.hasColl(this.cx, this.cy));
+            flag = !(levelMap6.hasColl(this.cx, this.cy));
         } else {
-            var273 = false;
+            flag = false;
         }
-        if (var273) {
+        if (flag) {
             var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
             } else {
-                var var274: tool.Team;
-                var274 = this._team;
-                e = var274.opponentsIterator.reset(var274);
+                var team: tool.Team;
+                team = this._team;
+                e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
                 var e1: Entity;

@@ -17,8 +17,8 @@ class Cavern extends level.LevelStruct {
     public override function buildMainRooms(): RoomNode {
         this.branches = ([] : Array<String>);
         this.endNode = super.createExit("T_Giant", null, 63, "end");
-        var createNode2: RoomNode = super.createNode("Entrance", null, 63, "start");
-        this.endNode.set_parent(createNode2);
+        var createNode: RoomNode = super.createNode("Entrance", null, 63, "start");
+        this.endNode.set_parent(createNode);
         var shopTypes: Array<MerchantType> = [MerchantType.Actives, MerchantType.Actives, MerchantType.Weapons];
         var branches: Array<String> = ["end"];
         super.createNode("Treasure", null, null, null).branchBetween("start", "end", null, null).addToList(null, branches);
@@ -31,8 +31,8 @@ class Cavern extends level.LevelStruct {
             node.branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
         }
         var userStory: tool.StoryManager = this.user.story;
-        var var157: Null<Int> = (userStory.counters.exists("metGardener") ? userStory.counters.get("metGardener") : 0);
-        if (var157 == 1) {
+        var counter: Null<Int> = (userStory.counters.exists("metGardener") ? userStory.counters.get("metGardener") : 0);
+        if (counter == 1) {
             this.endNode = super.createCross(null).addBefore(this.endNode, null);
             var sequenceParent = this.endNode;
             super.createExit("T_GardenerStage", null, null, null).set_parent(sequenceParent);
@@ -41,26 +41,26 @@ class Cavern extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var var125: Bool;
-        var var225: Bool;
-        var var342: Bool;
-        var var445: Bool;
+        var flag: Bool;
+        var flag2: Bool;
+        var flag3: Bool;
+        var flag4: Bool;
         var self: Cavern = this;
         super.buildSecondaryRooms();
-        var var4: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var12 in this.all) {
-            if (!var12.isInZBranch() && var12.children.length == 0 && var12 != self.endNode && var12.rType != "Combat") {
-                var4.push(var12);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.children.length == 0 && item != self.endNode && item.rType != "Combat") {
+                roomNodes.push(item);
             }
         }
-        var deadEnds: Array<RoomNode> = var4;
+        var deadEnds: Array<RoomNode> = roomNodes;
         for (r in deadEnds) {
             super.createNode("Combat", null, null, null).addBefore(r, null);
         }
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var64 in this.all) {
-            if (!var64.isInZBranch() && var64.parent != null && var64.isParentOf(self.endNode, false)) {
-                targets.push(var64);
+        for (item6 in this.all) {
+            if (!item6.isInZBranch() && item6.parent != null && item6.isParentOf(self.endNode, false)) {
+                targets.push(item6);
             }
         }
         super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
@@ -78,15 +78,15 @@ class Cavern extends level.LevelStruct {
             super.createNode("Combat", null, 63, null).addBefore(t, null);
         }
         var dh1: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
-        for (var205 in 0...dh1.elementsCount) {
-            if (!dh1.all[var205].out) {
-                var item3: RoomNode = dh1.all[var205].item;
-                var225 = !(!item3.isInZBranch() && item3.parent != null && item3.isParentOf(self.endNode, null));
+        for (i2 in 0...dh1.elementsCount) {
+            if (!dh1.all[i2].out) {
+                var item3: RoomNode = dh1.all[i2].item;
+                flag2 = !(!item3.isInZBranch() && item3.parent != null && item3.isParentOf(self.endNode, null));
             } else {
-                var225 = false;
+                flag2 = false;
             }
-            if (var225) {
-                dh1.all[var205].out = true;
+            if (flag2) {
+                dh1.all[i2].out = true;
             }
         }
         dh1.score(function(element1) return element1.calcDistanceCond((var0) -> var0.group == 63, true) * 2);
@@ -99,19 +99,19 @@ class Cavern extends level.LevelStruct {
             super.createNode("Combat", null, 63, null).addBefore(t, null);
         }
         var i: Int = 0;
-        var var319: Int = 2 + this.rng.random(2);
-        while (i < var319) {
+        var n: Int = 2 + this.rng.random(2);
+        while (i < n) {
             i++;
             var dh11: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
-            for (var35 in 0...dh11.elementsCount) {
-                if (!dh11.all[var35].out) {
-                    var item4: RoomNode = dh11.all[var35].item;
-                    var342 = !(!item4.isInZBranch() && item4.parent != null && !item4.isParentOf(self.endNode, null));
+            for (i3 in 0...dh11.elementsCount) {
+                if (!dh11.all[i3].out) {
+                    var item4: RoomNode = dh11.all[i3].item;
+                    flag3 = !(!item4.isInZBranch() && item4.parent != null && !item4.isParentOf(self.endNode, null));
                 } else {
-                    var342 = false;
+                    flag3 = false;
                 }
-                if (var342) {
-                    dh11.all[var35].out = true;
+                if (flag3) {
+                    dh11.all[i3].out = true;
                 }
             }
             dh11.score(function(element1) return element1.calcDistanceCond((var0) -> var0.group == 63, true) * 2);
@@ -125,15 +125,15 @@ class Cavern extends level.LevelStruct {
             }
         }
         dh = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
-        for (var425 in 0...dh.elementsCount) {
-            if (!dh.all[var425].out) {
-                var item5: RoomNode = dh.all[var425].item;
-                var445 = !(!item5.isInZBranch() && item5.parent != null && item5.isParentOf(self.endNode, null));
+        for (i4 in 0...dh.elementsCount) {
+            if (!dh.all[i4].out) {
+                var item5: RoomNode = dh.all[i4].item;
+                flag4 = !(!item5.isInZBranch() && item5.parent != null && item5.isParentOf(self.endNode, null));
             } else {
-                var445 = false;
+                flag4 = false;
             }
-            if (var445) {
-                dh.all[var425].out = true;
+            if (flag4) {
+                dh.all[i4].out = true;
             }
         }
         dh.score(function(element3) {
@@ -146,9 +146,9 @@ class Cavern extends level.LevelStruct {
         super.createNode("Combat", null, 65, null).addBefore(t, null);
         super.createNode(null, "CavVerticalEnd", null, null).addBefore(t, null);
         var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var526 in this.all) {
-            if (!var526.isInZBranch() && var526.spawnDistance > 2 && var526.parent != null && var526.group != 63 && var526.group != 65) {
-                rooms.push(var526);
+        for (item7 in this.all) {
+            if (!item7.isInZBranch() && item7.spawnDistance > 2 && item7.parent != null && item7.group != 63 && item7.group != 65) {
+                rooms.push(item7);
             }
         }
         super.createRunicZDoor(null, super.createNode("Treasure", null, null, null), 1, null, null, null, rooms);
@@ -158,27 +158,27 @@ class Cavern extends level.LevelStruct {
 
     public override function addTeleports(): Void {
         var self = this;
-        var var4: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var12 in this.all) {
-            if (var12.group == 1 && var12.children.length > 1 && (var12.rType == "Corridor" || var12.rType == "Teleport")) {
-                var4.push(var12);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (item.group == 1 && item.children.length > 1 && (item.rType == "Corridor" || item.rType == "Teleport")) {
+                roomNodes.push(item);
             }
         }
         var r: RoomNode = null;
-        for (r in var4) {
+        for (r in roomNodes) {
             if (r.calcDistanceCond((r) -> r.group == 64, true) <= 1) {
                 continue;
             }
             r.group = 64;
             r.rType = "Teleport";
         }
-        var var43: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var48 in this.all) {
-            if (!var48.isInZBranch() && var48.children.length == 0 && var48 != self.endNode) {
-                var43.push(var48);
+        var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item2 in this.all) {
+            if (!item2.isInZBranch() && item2.children.length == 0 && item2 != self.endNode) {
+                roomNodes2.push(item2);
             }
         }
-        for (r in var43) {
+        for (r in roomNodes2) {
             super.createTeleportAfter(r, null);
         }
         if (this.endNode.parentDistanceType("Teleport", true) > 1) {
@@ -189,14 +189,14 @@ class Cavern extends level.LevelStruct {
     public override function finalize(): Void {
         super.finalize();
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (!var10.isInZBranch() && var10.parent != null && var10.group == 1) {
-                targets.push(var10);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.parent != null && item.group == 1) {
+                targets.push(item);
             }
         }
         var dr: RoomNode = this.rng.arraySplice((cast targets : Array<Dynamic>));
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast targets : Array<RoomNode>));
-        dh.score(function(element1) return dr.calcDistanceCond((var1) -> var1 == element1, true));
+        dh.score(function(element) return dr.calcDistanceCond((var1) -> var1 == element, true));
         var kr: RoomNode = dh.getBest();
         var r: RoomNode;
         if (kr != null && dr != null) {

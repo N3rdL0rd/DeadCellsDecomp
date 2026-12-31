@@ -14,27 +14,27 @@ class Signal extends libs.signals.Signal.BaseSignal {
             this.callbacks.sort(this.sortCallbacks);
             this.requiresSort = false;
         }
-        var var7: Int = 0;
-        while (var7 < this.callbacks.length) {
-            var var10: CrashlinkStructs.Rec149 = this.callbacks[var7];
-            if (var10.repeat < 0 || var10.callCount <= var10.repeat) {
-                this.toTrigger.push(var10);
+        var n: Int = 0;
+        while (n < this.callbacks.length) {
+            var callback: CrashlinkStructs.Rec149 = this.callbacks[n];
+            if (callback.repeat < 0 || callback.callCount <= callback.repeat) {
+                this.toTrigger.push(callback);
             } else {
-                var10.remove = true;
+                callback.remove = true;
             }
-            var10.callCount++;
-            var7++;
+            callback.callCount++;
+            n++;
         }
-        var var36: Int = this.callbacks.length - 1;
-        while (var36 >= 0) {
-            if (this.callbacks[var36].remove == true) {
-                this.callbacks.splice(var36, 1);
+        var n2: Int = this.callbacks.length - 1;
+        while (n2 >= 0) {
+            if (this.callbacks[n2].remove == true) {
+                this.callbacks.splice(n2, 1);
             }
-            var36--;
+            n2--;
         }
-        for (var15 in 0...this.toTrigger.length) {
-            if (this.toTrigger[var15] != null) {
-                this.toTrigger[var15].dispatchMethod(this.toTrigger[var15].callback, this.toTrigger[var15]);
+        for (i in 0...this.toTrigger.length) {
+            if (this.toTrigger[i] != null) {
+                this.toTrigger[i].dispatchMethod(this.toTrigger[i].callback, this.toTrigger[i]);
             }
         }
         this.toTrigger = ([] : Array<CrashlinkStructs.Rec149>);
@@ -249,9 +249,9 @@ class BaseSignal {
         } else {
             var j: Int = 0;
             while (j < this.callbacks.length) {
-                var var11: CrashlinkStructs.Rec149;
-                var11 = this.callbacks[j];
-                if (var11.callback == callback) {
+                var callback2: CrashlinkStructs.Rec149;
+                callback2 = this.callbacks[j];
+                if (callback2.callback == callback) {
                     this.callbacks.splice(j, 1);
                 } else {
                     j++;

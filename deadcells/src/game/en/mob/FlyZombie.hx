@@ -48,37 +48,37 @@ class FlyZombie extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
-        if (var18) {
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        if (flag) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
-        if (var18) {
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -101,15 +101,15 @@ class FlyZombie extends en.Mob {
 
     public override function reveal(): Void {
         super.reveal();
-        var play2: AnimManager = this.spr.get_anim().play("rise", null, null);
-        var var31: Float = 0.6 + Math.random() * 0.09999999999999998;
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = var31;
+        var play: AnimManager = this.spr.get_anim().play("rise", null, null);
+        var speed: Float = 0.6 + Math.random() * 0.09999999999999998;
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = speed;
         }
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
     }
 
     public override function initSkills(): Void {
@@ -155,42 +155,42 @@ class FlyZombie extends en.Mob {
         var cdInst: tool.Cooldown.ToolCdInst;
         var p: Float;
         var i: Int = 0;
-        var var36: Int = (cast(inf1.props.count, Int) : Int) - this.children.length;
-        while (i < var36) {
+        var n: Int = (cast(inf1.props.count, Int) : Int) - this.children.length;
+        while (i < n) {
             i++;
-            var var12: pr.Level = this._level;
+            var level2: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var brutalityTier2: Int = this.brutalityTier;
-            var var41: en.mob.FlyZombie = this;
-            var survivalTier2: Int = var41.survivalTier;
-            var var42: Int = brutalityTier2 + survivalTier2;
-            var var43: en.mob.FlyZombie = this;
-            var tacticTier2: Int = var43.tacticTier;
-            var var46: Float = (var42 + tacticTier2) / 3.0;
-            var var47: Int = Std.int(var46);
+            var this2: en.mob.FlyZombie = this;
+            var survivalTier2: Int = this2.survivalTier;
+            var n2: Int = brutalityTier2 + survivalTier2;
+            var this3: en.mob.FlyZombie = this;
+            var tacticTier2: Int = this3.tacticTier;
+            var value: Float = (n2 + tacticTier2) / 3.0;
+            var value2: Int = Std.int(value);
             var brutalityTier3: Int = this.brutalityTier;
-            var var50: en.mob.FlyZombie = this;
-            var survivalTier3: Int = var50.survivalTier;
-            var var51: Int = brutalityTier3 + survivalTier3;
-            var var52: en.mob.FlyZombie = this;
-            var tacticTier3: Int = var52.tacticTier;
-            var var21 = (var51 + tacticTier3) / 3.0;
-            var e: en.mob.S_ZombieFly = new en.mob.S_ZombieFly(var12, cx2, cy2, var47, Std.int(var21));
+            var this4: en.mob.FlyZombie = this;
+            var survivalTier3: Int = this4.survivalTier;
+            var n3: Int = brutalityTier3 + survivalTier3;
+            var this5: en.mob.FlyZombie = this;
+            var tacticTier3: Int = this5.tacticTier;
+            var value3 = (n3 + tacticTier3) / 3.0;
+            var e: en.mob.S_ZombieFly = new en.mob.S_ZombieFly(level2, cx2, cy2, value2, Std.int(value3));
             e.init();
             e.parent = this;
             e.angle = 0.0;
-            var var59: Rows.MobSkillRow = inf1;
-            var radius2: Float = var59.radius;
-            e.distance = radius2 * 24.0;
-            var var62: Rows.MobSkillRow = inf1;
-            var props2: Rows.MobSkillRowProps = var62.props;
-            e.angSpeedFctr = cast(props2.speed, Float);
+            var inf3: Rows.MobSkillRow = inf1;
+            var radius: Float = inf3.radius;
+            e.distance = radius * 24.0;
+            var inf4: Rows.MobSkillRow = inf1;
+            var props: Rows.MobSkillRowProps = inf4.props;
+            e.angSpeedFctr = cast(props.speed, Float);
             e.setAffectS(5, 0.4);
             var eCd: tool.Cooldown = e.cd;
             eCd._setF(377487360, 0.4 * e.cd.baseFps, false);
-            var var88: en.mob.FlyZombie = this;
-            var88.children.push(e);
+            var this6: en.mob.FlyZombie = this;
+            this6.children.push(e);
             if (this.aTarget != null) {
                 e.setNemesisTarget(this.aTarget);
                 e.addThreat(this.aTarget, 100.0);
@@ -210,8 +210,8 @@ class FlyZombie extends en.Mob {
         atk2.canUse = () -> this.children.length > 0;
         atk2.dynOnChargeStart = () -> {
         var distMax: Int = Std.int(cast(inf2.props.distance, Float)) + cast(inf2.props.range, Int);
-        var var28: Int = this.cx - this.aTarget.cx;
-        var distToTarget: Int = (var28 < 0 ? -var28 : var28);
+        var n4: Int = this.cx - this.aTarget.cx;
+        var distToTarget: Int = (n4 < 0 ? -n4 : n4);
         toX = (distMax < distToTarget ? distMax : distToTarget);
         this._level.fx.linePreviewFaded((this.cx + this.xr) * 24.0 + this.dir * 0.3 * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, this.dir * toX * 24, 0.3, 14540253, null);
         return;
@@ -220,8 +220,8 @@ class FlyZombie extends en.Mob {
         var cdInst: tool.Cooldown.ToolCdInst;
         this.cd._setF(1700790272, 99999.0 * this.cd.baseFps, false);
         this.spr.get_anim().setStateAnimSpeed("walk", cast(inf2.props.speed, Float));
-        var move2: tool.AutoMove = this.move;
-        move2.goto(this.cx + toX * this.dir, this.cy);
+        var move: tool.AutoMove = this.move;
+        move.goto(this.cx + toX * this.dir, this.cy);
         return;
     };
     }
@@ -239,8 +239,8 @@ class FlyZombie extends en.Mob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var var2: Null<Float> = (this.cd.fastCheck.exists(1700790272) ? this.rushSkillInfo.props.speed : cast 1);
-        return moveSpeedMul * cast(var2, Float);
+        var speed: Null<Float> = (this.cd.fastCheck.exists(1700790272) ? this.rushSkillInfo.props.speed : cast 1);
+        return moveSpeedMul * cast(speed, Float);
     }
 
     public override function fixedUpdate(): Void {

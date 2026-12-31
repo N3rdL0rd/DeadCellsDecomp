@@ -20,11 +20,11 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         this.useOnChallenge = useOnChallenge;
         super.overrideOnScreenPadding(Std.int(100.0 * (cast(radiusCase, Float) / 5.0)));
         if (forcedDir != null) {
-            var var29: Int = (cast(forcedDir, Int) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var29) {
-                this.onDirChange(var29);
+            var dir: Int = (cast(forcedDir, Int) >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var29;
+            @:bypassAccessor this.dir = dir;
         }
         this.speed = cast(newSpeed, Float);
         this.angOffset = 0.0;
@@ -40,59 +40,59 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
     }
 
     public override function setChainSprite(): Void {
-        var var49: Float = this.radius / Assets.gameElements.getTile("chain").width;
-        var var14: Int;
-        if (var49 > 0.0) {
-            var var52: Int = Std.int(var49 + 0.5);
-            var14 = (var52 < var49 ? var52 + 1 : var52);
+        var value: Float = this.radius / Assets.gameElements.getTile("chain").width;
+        var n: Int;
+        if (value > 0.0) {
+            var n2: Int = Std.int(value + 0.5);
+            n = (n2 < value ? n2 + 1 : n2);
         } else {
-            if (var49 < 0.0) {
-                var var57: Int;
-                var57 = Std.int(var49 - 0.5);
-                var14 = (var57 < var49 ? var57 + 1 : var57);
+            if (value < 0.0) {
+                var n3: Int;
+                n3 = Std.int(value - 0.5);
+                n = (n3 < value ? n3 + 1 : n3);
             } else {
-                var14 = 0;
+                n = 0;
             }
         }
-        var var17: Array<libs.heaps.slib.HSprite> = ([] : Array<libs.heaps.slib.HSprite>);
-        if (var14 > 0) {
-            var17[var14 - 1] = cast null;
+        var chains: Array<libs.heaps.slib.HSprite> = ([] : Array<libs.heaps.slib.HSprite>);
+        if (n > 0) {
+            chains[n - 1] = cast null;
         }
-        this.chains = cast var17;
+        this.chains = cast chains;
         var chainsLength: Int = this.chains.length;
         for (i in 0...chainsLength) {
-            var var24: Null<Int>;
-            var24 = 0;
-            var var25: Null<Float>;
-            var25 = (0 : Float);
-            var var26: Null<Float>;
-            var26 = 0.5;
-            if (var26 == null) {
-                var26 = 0.0;
+            var n4: Null<Int>;
+            n4 = 0;
+            var centerFactorX: Null<Float>;
+            centerFactorX = (0 : Float);
+            var centerFactorY: Null<Float>;
+            centerFactorY = 0.5;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var25 == null) {
-                var25 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var24 == null) {
-                var24 = 0;
+            if (n4 == null) {
+                n4 = 0;
             }
             var e: libs.heaps.slib.HSprite;
-            e = new libs.heaps.slib.HSprite(Assets.gameElements, "chain", var24, null);
+            e = new libs.heaps.slib.HSprite(Assets.gameElements, "chain", n4, null);
             if (null != null) {
                 null.addChild(e);
             }
             var ePivot: libs.heaps.slib.SpritePivot;
             ePivot = e.pivot;
-            ePivot.centerFactorX = cast(var25, Float);
-            ePivot.centerFactorY = cast(var26, Float);
+            ePivot.centerFactorX = cast(centerFactorX, Float);
+            ePivot.centerFactorY = cast(centerFactorY, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
             if (null != null) {
                 e.smooth = null;
             }
-            var var85: Float;
-            var85 = this.radius / this.chains.length;
-            var var41: h2d.col.IPoint;
+            var value2: Float;
+            value2 = this.radius / this.chains.length;
+            var iPoint: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData: libs.heaps.slib.FrameData;
                 eFrameData = e.frameData;
@@ -102,22 +102,22 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 realX2 = eFrameData.realX;
                 var realY2: Float;
                 realY2 = eFrameData.realY;
-                var realWid2: Float;
-                realWid2 = eFrameData.realWid;
-                var realHei2: Float;
-                realHei2 = eFrameData.realHei;
-                var41 = new h2d.col.IPoint();
+                var realWid: Float;
+                realWid = eFrameData.realWid;
+                var realHei: Float;
+                realHei = eFrameData.realHei;
+                iPoint = new h2d.col.IPoint();
                 var ePivot2: libs.heaps.slib.SpritePivot;
                 ePivot2 = e.pivot;
                 if (!ePivot2.isUndefined && !ePivot2.usingFactor) {
-                    var41.x = -Std.int(e.pivot.coordX + realX2);
-                    var41.y = -Std.int(e.pivot.coordY + realY2);
+                    iPoint.x = -Std.int(e.pivot.coordX + realX2);
+                    iPoint.y = -Std.int(e.pivot.coordY + realY2);
                 } else {
                     var ePivot3: libs.heaps.slib.SpritePivot;
                     ePivot3 = e.pivot;
                     if (!ePivot3.isUndefined && ePivot3.usingFactor) {
-                        var41.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
-                        var41.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
+                        iPoint.x = -Std.int(realWid * e.pivot.centerFactorX + realX2);
+                        iPoint.y = -Std.int(realHei * e.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
@@ -125,198 +125,198 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 rawTileWidth = e.rawTile.width;
                 var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
-                var41 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var ePivot4: libs.heaps.slib.SpritePivot;
                 ePivot4 = e.pivot;
                 if (!ePivot4.isUndefined && !ePivot4.usingFactor) {
-                    var41.x = -Std.int(e.pivot.coordX);
-                    var41.y = -Std.int(e.pivot.coordY);
+                    iPoint.x = -Std.int(e.pivot.coordX);
+                    iPoint.y = -Std.int(e.pivot.coordY);
                 } else {
                     var ePivot5: libs.heaps.slib.SpritePivot;
                     ePivot5 = e.pivot;
                     if (!ePivot5.isUndefined && ePivot5.usingFactor) {
-                        var41.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
-                        var41.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
+                        iPoint.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
+                        iPoint.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                     }
                 }
             }
             var eRawTile: h2d.Tile;
             eRawTile = e.rawTile;
-            e.rawTile.dx = var41.x;
+            e.rawTile.dx = iPoint.x;
             var eRawTile2: h2d.Tile;
             eRawTile2 = e.rawTile;
-            e.rawTile.dy = var41.y;
+            e.rawTile.dy = iPoint.y;
             var eRawTile3: h2d.Tile;
             eRawTile3 = e.rawTile;
-            var var163: Float;
-            var163 = var85 / e.rawTile.width;
-            e.scaleX = var163;
-            e.scaleY = var163;
+            var scaleX: Float;
+            scaleX = value2 / e.rawTile.width;
+            e.scaleX = scaleX;
+            e.scaleY = scaleX;
             this._level.scroller.addChildAt(e, this.curLayer);
             this.chains[i] = e;
         }
     }
 
     public override function setBallSprite(): Void {
-        var var4: Int = Std.int(this.radius / 24.0);
-        switch (var4) {
+        var n: Int = Std.int(this.radius / 24.0);
+        switch (n) {
             case 8:
-                var var82: Null<Int> = 0;
-                var var84: Null<Float> = 0.5;
-                var var86: Null<Float> = 0.5;
+                var n2: Null<Int> = 0;
+                var centerFactorX: Null<Float> = 0.5;
+                var centerFactorY: Null<Float> = 0.5;
                 var rtSpriteSmooth16: Null<Bool> = null;
                 var rtSpriteParent16: h2d.Object = null;
-                if (var86 == null) {
-                    var86 = 0.0;
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var84 == null) {
-                    var84 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
-                if (var82 == null) {
-                    var82 = 0;
+                if (n2 == null) {
+                    n2 = 0;
                 }
-                var hSprite3: HSprite = new HSprite(Assets.gameElements, "spikeBallBankMedium", var82);
+                var hSprite3: HSprite = new HSprite(Assets.gameElements, "spikeBallBankMedium", n2);
                 if (rtSpriteParent16 != null) {
                     rtSpriteParent16.addChild(hSprite3);
                 }
                 var pivot4: SpritePivot = hSprite3.pivot;
-                pivot4.centerFactorX = cast(var84, Float);
-                pivot4.centerFactorY = cast(var86, Float);
+                pivot4.centerFactorX = cast(centerFactorX, Float);
+                pivot4.centerFactorY = cast(centerFactorY, Float);
                 pivot4.usingFactor = true;
                 pivot4.isUndefined = false;
                 if (rtSpriteSmooth16 != null) {
                     hSprite3.smooth = rtSpriteSmooth16;
                 }
                 this.ball = hSprite3;
-                var var105: Null<Int> = 0;
-                var var107: Null<Float> = 0.5;
-                var var109: Null<Float> = 0.5;
+                var n3: Null<Int> = 0;
+                var centerFactorX2: Null<Float> = 0.5;
+                var centerFactorY2: Null<Float> = 0.5;
                 var rtSpriteSmooth42: Null<Bool> = null;
                 var ball3: h2d.Object = this.ball;
-                if (var109 == null) {
-                    var109 = 0.0;
+                if (centerFactorY2 == null) {
+                    centerFactorY2 = 0.0;
                 }
-                if (var107 == null) {
-                    var107 = 0.0;
+                if (centerFactorX2 == null) {
+                    centerFactorX2 = 0.0;
                 }
-                if (var105 == null) {
-                    var105 = 0;
+                if (n3 == null) {
+                    n3 = 0;
                 }
-                var hSprite4: HSprite = new HSprite(Assets.gameElements, "spikeBallBankMedium0_glow", var105);
+                var hSprite4: HSprite = new HSprite(Assets.gameElements, "spikeBallBankMedium0_glow", n3);
                 if (ball3 != null) {
                     ball3.addChild(hSprite4);
                 }
                 var pivot5: SpritePivot = hSprite4.pivot;
-                pivot5.centerFactorX = cast(var107, Float);
-                pivot5.centerFactorY = cast(var109, Float);
+                pivot5.centerFactorX = cast(centerFactorX2, Float);
+                pivot5.centerFactorY = cast(centerFactorY2, Float);
                 pivot5.usingFactor = true;
                 pivot5.isUndefined = false;
                 if (rtSpriteSmooth42 != null) {
                     hSprite4.smooth = rtSpriteSmooth42;
                 }
             case 12:
-                var var129: Null<Int> = 0;
-                var var131: Null<Float> = 0.5;
-                var var133: Null<Float> = 0.5;
+                var n4: Null<Int> = 0;
+                var centerFactorX3: Null<Float> = 0.5;
+                var centerFactorY3: Null<Float> = 0.5;
                 var rtSpriteSmooth67: Null<Bool> = null;
                 var rtSpriteParent67: h2d.Object = null;
-                if (var133 == null) {
-                    var133 = 0.0;
+                if (centerFactorY3 == null) {
+                    centerFactorY3 = 0.0;
                 }
-                if (var131 == null) {
-                    var131 = 0.0;
+                if (centerFactorX3 == null) {
+                    centerFactorX3 = 0.0;
                 }
-                if (var129 == null) {
-                    var129 = 0;
+                if (n4 == null) {
+                    n4 = 0;
                 }
-                var hSprite5: HSprite = new HSprite(Assets.gameElements, "spikeBallBankBig", var129);
+                var hSprite5: HSprite = new HSprite(Assets.gameElements, "spikeBallBankBig", n4);
                 if (rtSpriteParent67 != null) {
                     rtSpriteParent67.addChild(hSprite5);
                 }
                 var pivot6: SpritePivot = hSprite5.pivot;
-                pivot6.centerFactorX = cast(var131, Float);
-                pivot6.centerFactorY = cast(var133, Float);
+                pivot6.centerFactorX = cast(centerFactorX3, Float);
+                pivot6.centerFactorY = cast(centerFactorY3, Float);
                 pivot6.usingFactor = true;
                 pivot6.isUndefined = false;
                 if (rtSpriteSmooth67 != null) {
                     hSprite5.smooth = rtSpriteSmooth67;
                 }
                 this.ball = hSprite5;
-                var var152: Null<Int> = 0;
-                var var154: Null<Float> = 0.5;
-                var var156: Null<Float> = 0.5;
+                var n5: Null<Int> = 0;
+                var centerFactorX4: Null<Float> = 0.5;
+                var centerFactorY4: Null<Float> = 0.5;
                 var rtSpriteSmooth93: Null<Bool> = null;
                 var ball4: h2d.Object = this.ball;
-                if (var156 == null) {
-                    var156 = 0.0;
+                if (centerFactorY4 == null) {
+                    centerFactorY4 = 0.0;
                 }
-                if (var154 == null) {
-                    var154 = 0.0;
+                if (centerFactorX4 == null) {
+                    centerFactorX4 = 0.0;
                 }
-                if (var152 == null) {
-                    var152 = 0;
+                if (n5 == null) {
+                    n5 = 0;
                 }
-                var hSprite6: HSprite = new HSprite(Assets.gameElements, "spikeBallBankBig0_glow", var152);
+                var hSprite6: HSprite = new HSprite(Assets.gameElements, "spikeBallBankBig0_glow", n5);
                 if (ball4 != null) {
                     ball4.addChild(hSprite6);
                 }
                 var pivot7: SpritePivot = hSprite6.pivot;
-                pivot7.centerFactorX = cast(var154, Float);
-                pivot7.centerFactorY = cast(var156, Float);
+                pivot7.centerFactorX = cast(centerFactorX4, Float);
+                pivot7.centerFactorY = cast(centerFactorY4, Float);
                 pivot7.usingFactor = true;
                 pivot7.isUndefined = false;
                 if (rtSpriteSmooth93 != null) {
                     hSprite6.smooth = rtSpriteSmooth93;
                 }
             default:
-                var var5: Null<Int> = 0;
-                var var6: Null<Float> = 0.5;
-                var var7: Null<Float> = 0.5;
+                var n6: Null<Int> = 0;
+                var centerFactorX5: Null<Float> = 0.5;
+                var centerFactorY5: Null<Float> = 0.5;
                 var rtSpriteSmooth118: Null<Bool> = null;
                 var rtSpriteParent118: h2d.Object = null;
-                if (var7 == null) {
-                    var7 = 0.0;
+                if (centerFactorY5 == null) {
+                    centerFactorY5 = 0.0;
                 }
-                if (var6 == null) {
-                    var6 = 0.0;
+                if (centerFactorX5 == null) {
+                    centerFactorX5 = 0.0;
                 }
-                if (var5 == null) {
-                    var5 = 0;
+                if (n6 == null) {
+                    n6 = 0;
                 }
-                var hSprite: HSprite = new HSprite(Assets.gameElements, "spikeBallBank", var5);
+                var hSprite: HSprite = new HSprite(Assets.gameElements, "spikeBallBank", n6);
                 if (rtSpriteParent118 != null) {
                     rtSpriteParent118.addChild(hSprite);
                 }
                 var pivot2: SpritePivot = hSprite.pivot;
-                pivot2.centerFactorX = cast(var6, Float);
-                pivot2.centerFactorY = cast(var7, Float);
+                pivot2.centerFactorX = cast(centerFactorX5, Float);
+                pivot2.centerFactorY = cast(centerFactorY5, Float);
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
                 if (rtSpriteSmooth118 != null) {
                     hSprite.smooth = rtSpriteSmooth118;
                 }
                 this.ball = hSprite;
-                var var64: Null<Int> = 0;
-                var var66: Null<Float> = 0.5;
-                var var24: Null<Float> = 0.5;
+                var n7: Null<Int> = 0;
+                var centerFactorX6: Null<Float> = 0.5;
+                var centerFactorY6: Null<Float> = 0.5;
                 var rtSpriteSmooth144: Null<Bool> = null;
                 var ball2: h2d.Object = this.ball;
-                if (var24 == null) {
-                    var24 = 0.0;
+                if (centerFactorY6 == null) {
+                    centerFactorY6 = 0.0;
                 }
-                if (var66 == null) {
-                    var66 = 0.0;
+                if (centerFactorX6 == null) {
+                    centerFactorX6 = 0.0;
                 }
-                if (var64 == null) {
-                    var64 = 0;
+                if (n7 == null) {
+                    n7 = 0;
                 }
-                var hSprite2: HSprite = new HSprite(Assets.gameElements, "spikeBallBank0_glow", var64);
+                var hSprite2: HSprite = new HSprite(Assets.gameElements, "spikeBallBank0_glow", n7);
                 if (ball2 != null) {
                     ball2.addChild(hSprite2);
                 }
                 var pivot3: SpritePivot = hSprite2.pivot;
-                pivot3.centerFactorX = cast(var66, Float);
-                pivot3.centerFactorY = cast(var24, Float);
+                pivot3.centerFactorX = cast(centerFactorX6, Float);
+                pivot3.centerFactorY = cast(centerFactorY6, Float);
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
                 if (rtSpriteSmooth144 != null) {
@@ -328,17 +328,17 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         (cast this.ball.addShader(glowShader) : GlowKey);
         this._level.scroller.addChildAt(this.ball, this.curLayer);
         var ball5: HSprite = this.ball;
-        var var184: Float = this.bRadius * 2.0;
+        var value: Float = this.bRadius * 2.0;
         var ball6: HSprite = this.ball;
         var offset: h2d.col.IPoint;
         if (!ball6.destroyed && ball6.lib != null && ball6.groupName != null && ball6.frameData != null) {
-            var frameData2: FrameData = ball6.frameData;
-            ball6.rawTile.setPosition(frameData2.x, frameData2.y);
-            ball6.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
+            var frameData: FrameData = ball6.frameData;
+            ball6.rawTile.setPosition(frameData.x, frameData.y);
+            ball6.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
             offset = new h2d.col.IPoint();
             var pivot1: SpritePivot = ball6.pivot;
             if (!pivot1.isUndefined && !pivot1.usingFactor) {
@@ -347,8 +347,8 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
             } else {
                 var pivot2: SpritePivot = ball6.pivot;
                 if (!pivot2.isUndefined && pivot2.usingFactor) {
-                offset.x = -Std.int(realWid2 * ball6.pivot.centerFactorX + realX2);
-                offset.y = -Std.int(realHei2 * ball6.pivot.centerFactorY + realY2);
+                offset.x = -Std.int(realWid * ball6.pivot.centerFactorX + realX2);
+                offset.y = -Std.int(realHei * ball6.pivot.centerFactorY + realY2);
                 }
             }
         } else {
@@ -369,38 +369,38 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         }
         ball6.rawTile.dx = offset.x;
         ball6.rawTile.dy = offset.y;
-        var var262: Float = var184 / ball6.rawTile.width;
-        ball5.scaleX = var262;
-        ball5.scaleY = var262;
+        var scaleX: Float = value / ball6.rawTile.width;
+        ball5.scaleX = scaleX;
+        ball5.scaleY = scaleX;
     }
 
     public override function setBloodSprite(): Void {
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
-        var var17: LibGroup;
+        var libGroup: LibGroup;
         var lib2: SpriteLib;
         var groupName3: String;
-        var var54: LibGroup;
-        var var22: FrameData;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var pivot3: SpritePivot;
         var lib4: SpriteLib;
         var groupName4: String;
-        var var123: LibGroup;
+        var libGroup3: LibGroup;
         var lib5: SpriteLib;
         var groupName5: String;
-        var var128: LibGroup;
-        var var131: FrameData;
+        var libGroup4: LibGroup;
+        var frameData2: FrameData;
         var pivot4: SpritePivot;
         var lib6: SpriteLib;
         var groupName6: String;
-        var var208: LibGroup;
+        var libGroup5: LibGroup;
         var lib7: SpriteLib;
         var groupName7: String;
-        var var213: LibGroup;
-        var var216: FrameData;
-        var var4: Int = Std.int(this.radius / 24.0);
-        switch (var4) {
+        var libGroup6: LibGroup;
+        var frameData3: FrameData;
+        var n: Int = Std.int(this.radius / 24.0);
+        switch (n) {
             case 8:
                 var ball3: HSprite = this.ball;
                                 ball3.set(null, "spikeBallBloodBankMedium");

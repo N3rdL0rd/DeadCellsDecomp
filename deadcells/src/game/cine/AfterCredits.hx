@@ -35,7 +35,7 @@ class AfterCredits extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 200.0, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var44: CdInst;
+        var cdInst2: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
@@ -76,7 +76,7 @@ class AfterCredits extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.3, null, 2500.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value2: Dynamic): Void { curLevelViewport.set_zoom(cast(value2, Float)); }, null, 1.3, null, 2500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 3000, null);
@@ -138,26 +138,26 @@ class AfterCredits extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.3;
-        var var4: Null<Float> = cast 1;
-        if (var4 == null) {
-            var4 = 0.1;
+        var value2: Null<Float> = 0.3;
+        var value: Null<Float> = cast 1;
+        if (value == null) {
+            value = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value2 == null) {
+            value2 = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(12932666, cast(var1, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(12932666, cast(value2, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        for (var12 in cd2.cdList) {
-            if (var12.k == 159383552) {
-                cd2.cdList.remove(var12);
-                var12.frames = 0.0;
-                var12.cb = null;
-                cd2.fastCheck.remove(var12.k);
+        for (item in cd2.cdList) {
+            if (item.k == 159383552) {
+                cd2.cdList.remove(item);
+                item.frames = 0.0;
+                item.cb = null;
+                cd2.fastCheck.remove(item.k);
                 break;
             }
         }
@@ -169,7 +169,7 @@ class AfterCredits extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value2: Dynamic): Void { curLevelViewport.set_zoom(cast(value2, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;

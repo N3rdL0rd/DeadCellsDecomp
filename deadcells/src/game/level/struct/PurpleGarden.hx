@@ -13,18 +13,18 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function solvedBridgeEnigma(): Bool {
-        var var4: Null<Int>;
+        var counter: Null<Int>;
         if (this.user != null) {
             var userStory: tool.StoryManager = this.user.story;
             if (userStory.counters.exists("activatedGardenBridge")) {
-                var4 = userStory.counters.get("activatedGardenBridge");
+                counter = userStory.counters.get("activatedGardenBridge");
             } else {
-                var4 = 0;
+                counter = 0;
             }
         } else {
             return false;
         }
-        return var4 == 1;
+        return counter == 1;
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -40,24 +40,24 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var var1: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var13 in super.listBetween("bridge", "towerBase", null)) {
-            if (var13.rType == "Combat") {
-                var1.push(var13);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in super.listBetween("bridge", "towerBase", null)) {
+            if (item.rType == "Combat") {
+                roomNodes.push(item);
             }
         }
-        var firstPlateauNodes: Array<RoomNode> = var1;
-        var var12: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var32 in super.listBetween("towerBase", "towerTop", null)) {
-            if (var32.rType == "Combat") {
-                var12.push(var32);
+        var firstPlateauNodes: Array<RoomNode> = roomNodes;
+        var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item2 in super.listBetween("towerBase", "towerTop", null)) {
+            if (item2.rType == "Combat") {
+                roomNodes2.push(item2);
             }
         }
-        var towerNodes: Array<RoomNode> = var12;
+        var towerNodes: Array<RoomNode> = roomNodes2;
         var secondPlateauNodes: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var47 in super.listBetween("towerTop", "exit", null)) {
-            if (var47.rType == "Combat") {
-                secondPlateauNodes.push(var47);
+        for (item3 in super.listBetween("towerTop", "exit", null)) {
+            if (item3.rType == "Combat") {
+                secondPlateauNodes.push(item3);
             }
         }
         this.addBridgeEnigma();
@@ -86,8 +86,8 @@ class PurpleGarden extends level.LevelStruct {
         var i: Int = 0;
         while (i < number) {
             i++;
-            var addAfter2: RoomNode = super.createNode("Combat", null, 114, null).addFlag(RoomFlag.Outside).addAfter(node, null);
-            node = addAfter2.setConstraint(LinkConstraint.RightOnly);
+            var addAfter: RoomNode = super.createNode("Combat", null, 114, null).addFlag(RoomFlag.Outside).addAfter(node, null);
+            node = addAfter.setConstraint(LinkConstraint.RightOnly);
         }
         return node;
     }
@@ -96,10 +96,10 @@ class PurpleGarden extends level.LevelStruct {
         var node: RoomNode = startNode;
         var placedFountain: Bool = false;
         for (i in 0...number) {
-            var addAfter2: RoomNode;
-            addAfter2 = super.createNode("Combat", null, 115, null).addFlag(RoomFlag.Outside).addAfter(node, null);
+            var addAfter: RoomNode;
+            addAfter = super.createNode("Combat", null, 115, null).addFlag(RoomFlag.Outside).addAfter(node, null);
             var combatNode: RoomNode;
-            combatNode = addAfter2.setConstraint(LinkConstraint.RightOnly);
+            combatNode = addAfter.setConstraint(LinkConstraint.RightOnly);
             node = combatNode;
             if (!placedFountain && i >= number / 2.0 - 1.0) {
                 placedFountain = true;
@@ -141,9 +141,9 @@ class PurpleGarden extends level.LevelStruct {
         bridge.addZChild(zStart, null);
         var id2: RoomNode = overBridge.struct.getId(zEnd.uid);
         var overBridgeStruct: level.LevelStruct = overBridge.struct;
-        var zLinkId2: Int = overBridgeStruct.zLinkId++;
-        overBridge.zLinks.push({ id: zLinkId2, dest: id2, doorId: null, contentClue: null });
-        id2.zLinks.push({ id: zLinkId2, dest: overBridge, doorId: null, contentClue: null });
+        var zLinkId: Int = overBridgeStruct.zLinkId++;
+        overBridge.zLinks.push({ id: zLinkId, dest: id2, doorId: null, contentClue: null });
+        id2.zLinks.push({ id: zLinkId, dest: overBridge, doorId: null, contentClue: null });
     }
 
     public function addMerchants(towerNodes: Array<RoomNode>, secondPlateauNodes: Array<RoomNode>): Void {
@@ -154,10 +154,10 @@ class PurpleGarden extends level.LevelStruct {
 
     public function addTreasures(firstPlateauNodes: Array<RoomNode>, secondPlateauNodes: Array<RoomNode>): Void {
         this.gardenTreasure(firstPlateauNodes);
-        var rng2: Rand = this.rng;
-        var var23: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var23;
-        if (((Std.int(var23) & 1073741823) : Int) % 10007 / 10007.0 < 0.2) {
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.2) {
             this.buildingTreasure(secondPlateauNodes);
         }
         var i: Int = 0;
@@ -170,10 +170,10 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function addFixedLoot(): Void {
-        var rng2: Rand = this.rng;
-        var var15: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var15;
-        if (((Std.int(var15) & 1073741823) : Int) % 10007 / 10007.0 < 0.1) {
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.1) {
             super.createNode("Combat", null, 6, null).branchBetween("powerShopBranchEntrance", "powerShop", null, null);
         }
         this.addChainAltar();
@@ -237,13 +237,13 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function getAvailableUndergroundNode(prioritizeFarthest: Bool = false, getBest: Bool = false): RoomNode {
-        var var5: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var17 in super.listBetween("towerTop", "exit", null)) {
-            if (var17.rType == "Combat") {
-                var5.push(var17);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in super.listBetween("towerTop", "exit", null)) {
+            if (item.rType == "Combat") {
+                roomNodes.push(item);
             }
         }
-        var secondPlateauNodes: Array<RoomNode> = var5;
+        var secondPlateauNodes: Array<RoomNode> = roomNodes;
         var undergroundNodes: Array<RoomNode> = ([] : Array<RoomNode>);
         for (node in secondPlateauNodes) {
             for (child in node.children) {
@@ -257,7 +257,7 @@ class PurpleGarden extends level.LevelStruct {
         if (prioritizeFarthest) {
             distanceScoreMul = 1;
         }
-        dh.score(function(element1) return distanceScoreMul * element1.spawnDistance - 2 * element1.children.length);
+        dh.score(function(element) return distanceScoreMul * element.spawnDistance - 2 * element.children.length);
         if (getBest) {
             return dh.getBest();
         }
@@ -269,9 +269,9 @@ class PurpleGarden extends level.LevelStruct {
             return;
         }
         var firstPlateauNodes: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var15 in super.listBetween("bridge", "towerBase", null)) {
-            if (var15.rType == "Combat") {
-                firstPlateauNodes.push(var15);
+        for (item in super.listBetween("bridge", "towerBase", null)) {
+            if (item.rType == "Combat") {
+                firstPlateauNodes.push(item);
             }
         }
         var n: RoomNode = this.rng.arrayPick((cast firstPlateauNodes : Array<Dynamic>));

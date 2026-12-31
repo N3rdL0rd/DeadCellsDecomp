@@ -13,8 +13,8 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onExecute(): Bool {
@@ -28,9 +28,9 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
         th.removeIf(function(e: Entity): Bool {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.inter.HiddenBlock)) {
                 var arg0Owner: en.Hero = this.owner;
-                var dir2: Int = arg0Owner.dir;
-                var var7: Int = (e == null ? arg0Owner.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1));
-                return dir2 != var7;
+                var dir: Int = arg0Owner.dir;
+                var dir3: Int = (e == null ? arg0Owner.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1));
+                return dir != dir3;
             }
             return true;
         });
@@ -38,11 +38,11 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
         th.filterUntargetables();
         th.removeBreakables();
         th.filterBySight(null, (null : Null<Int>));
-        var var72: Null<Float> = 1.6;
-        if (var72 == null) {
-            var72 = 1.0;
+        var value: Null<Float> = 1.6;
+        if (value == null) {
+            value = 1.0;
         }
-        th.closestTo(th.owner, rcase * 2.0, var72);
+        th.closestTo(th.owner, rcase * 2.0, value);
         th.importantMob(2.0);
         th.is(en.Mob, cast 10);
         var t: Entity = th.getBest();
@@ -51,16 +51,16 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         } else {
             var owner3: en.Hero = this.owner;
-            var var84: Float = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
-            ang = var84;
+            var value2: Float = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
+            ang = value2;
         }
         var owner4: en.Hero = this.owner;
-        var createFromHeroWeapon2: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var var106: Null<Float> = 1.2;
-        if (var106 == null) {
-            var106 = 1.0;
+        var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+        var value3: Null<Float> = 1.2;
+        if (value3 == null) {
+            value3 = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(owner4, createFromHeroWeapon2, ang, var106, "smallArrow");
+        var b: en.Bullet = new en.Bullet(owner4, createFromHeroWeapon, ang, value3, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
@@ -71,11 +71,11 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
         var oldName: String = bSpr.groupName;
         bSpr.set(null, "kunai");
         b.removeAllLights(true);
-        var var180: Null<Float> = cast 2;
-        if (var180 == null) {
-            var180 = 1.0;
+        var value4: Null<Float> = cast 2;
+        if (value4 == null) {
+            value4 = 1.0;
         }
-        b.createLight(cast(c, Int), 1.2 * cast(var180, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createLight(cast(c, Int), 1.2 * cast(value4, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         if (a.isSuccess()) {
             var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, e, this);

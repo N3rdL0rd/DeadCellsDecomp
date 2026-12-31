@@ -14,37 +14,37 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
     }
 
     public override function initTexts(): Void {
-        var var2: hl.NativeArray<String> = new hl.NativeArray<String>(5);
+        var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(5);
         var langT: GetText = Lang.t;
-        var2[0] = GetText.inlineL113(langT, "DLCP_DOOKU_INTERACTION_TURNMOBINTOELITE_01", null);
+        nativeArray[0] = GetText.inlineL113(langT, "DLCP_DOOKU_INTERACTION_TURNMOBINTOELITE_01", null);
         var langT2: GetText = Lang.t;
-        var2[1] = GetText.inlineL113(langT2, "DLCP_DOOKU_INTERACTION_TURNMOBINTOELITE_02", null);
+        nativeArray[1] = GetText.inlineL113(langT2, "DLCP_DOOKU_INTERACTION_TURNMOBINTOELITE_02", null);
         var langT3: GetText = Lang.t;
-        var2[2] = GetText.inlineL113(langT3, "DLCP_DOOKU_INTERACTION_TURNMOBINTOELITE_03", null);
+        nativeArray[2] = GetText.inlineL113(langT3, "DLCP_DOOKU_INTERACTION_TURNMOBINTOELITE_03", null);
         var langT4: GetText = Lang.t;
-        var2[3] = GetText.inlineL113(langT4, "DLCP_DOOKU_INTERACTION_TURNMOBINTOELITE_04", null);
+        nativeArray[3] = GetText.inlineL113(langT4, "DLCP_DOOKU_INTERACTION_TURNMOBINTOELITE_04", null);
         var langT5: GetText = Lang.t;
-        var2[4] = GetText.inlineL113(langT5, "DLCP_DOOKU_INTERACTION_TURNMOBINTOELITE_05", null);
-        this.textsToSay = cast hl.types.ArrayObj.alloc(var2);
+        nativeArray[4] = GetText.inlineL113(langT5, "DLCP_DOOKU_INTERACTION_TURNMOBINTOELITE_05", null);
+        this.textsToSay = cast hl.types.ArrayObj.alloc(nativeArray);
     }
 
     public override function canTrigger(): Bool {
-        var var1: Array<en.Mob> = ([] : Array<en.Mob>);
-        for (var12 in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            var var19: Bool;
-            if (var12.isOnScreen) {
-                if (var12._infos == null) {
-                    var12._infos = Data.mob.byId.get(var12.type);
+        var possibleMobs: Array<en.Mob> = ([] : Array<en.Mob>);
+        for (item in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            var canBeElite: Bool;
+            if (item.isOnScreen) {
+                if (item._infos == null) {
+                    item._infos = Data.mob.byId.get(item.type);
                 }
-                var19 = var12._infos.canBeElite;
+                canBeElite = item._infos.canBeElite;
             } else {
-                var19 = false;
+                canBeElite = false;
             }
-            if (var19 && !var12.elite) {
-                var1.push(var12);
+            if (canBeElite && !item.elite) {
+                possibleMobs.push(item);
             }
         }
-        this.possibleMobs = var1;
+        this.possibleMobs = possibleMobs;
         return super.canTrigger() && this.possibleMobs.length > 0;
     }
 
@@ -79,31 +79,31 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
         var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast this.possibleMobs : Array<en.Mob>));
         dh.score(function(element1) {
             var parentHero: en.Hero = this.parent.hero;
-            var var20: Float;
+            var value: Float;
             if (parentHero == null) {
-                var20 = 99999.0;
+                value = 99999.0;
             } else {
-                var var42: Float = (element1.cx + element1.xr) * 24.0;
-                var var50: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5;
-                var var56: Float = (parentHero.cx + parentHero.xr) * 24.0;
-                var var64: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
-                var20 = Math.sqrt((var42 - var56) * (var42 - var56) + (var50 - var64) * (var50 - var64));
+                var value2: Float = (element1.cx + element1.xr) * 24.0;
+                var value3: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5;
+                var value4: Float = (parentHero.cx + parentHero.xr) * 24.0;
+                var value5: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
+                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
             }
-            return var20 > 3.0 ? -1000.0 : 0.0;
+            return value > 3.0 ? -1000.0 : 0.0;
         });
         dh.score(function(element2) {
             var parentHero2: en.Hero = this.parent.hero;
-            var var100: Float;
+            var value6: Float;
             if (parentHero2 == null) {
-                var100 = 99999.0;
+                value6 = 99999.0;
             } else {
-                var var106: Float = (element2.cx + element2.xr) * 24.0;
-                var var116: Float = (element2.cy + element2.yr) * 24.0 - element2.hei * 0.5;
-                var var122: Float = (parentHero2.cx + parentHero2.xr) * 24.0;
-                var var132: Float = (parentHero2.cy + parentHero2.yr) * 24.0 - parentHero2.hei * 0.5;
-                var100 = Math.sqrt((var106 - var122) * (var106 - var122) + (var116 - var132) * (var116 - var132));
+                var value7: Float = (element2.cx + element2.xr) * 24.0;
+                var value8: Float = (element2.cy + element2.yr) * 24.0 - element2.hei * 0.5;
+                var value9: Float = (parentHero2.cx + parentHero2.xr) * 24.0;
+                var value10: Float = (parentHero2.cy + parentHero2.yr) * 24.0 - parentHero2.hei * 0.5;
+                value6 = Math.sqrt((value7 - value9) * (value7 - value9) + (value8 - value10) * (value8 - value10));
             }
-            return -var100;
+            return -value6;
         });
         return dh.getBest();
     }
@@ -119,12 +119,12 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
         if (this.mob == null || this.mob.life <= 0) {
             return super.getDookuDir();
         }
-        var parent2: en.dookuInteractions.DookuInteractionsManager = this.parent;
-        var mob2: en.Mob = this.mob;
-        if (mob2 == null) {
-            return parent2.dir;
+        var parent: en.dookuInteractions.DookuInteractionsManager = this.parent;
+        var mob: en.Mob = this.mob;
+        if (mob == null) {
+            return parent.dir;
         }
-        var dookuX = (parent2.cx + parent2.xr) * 24.0;
-        return (mob2.cx + mob2.xr) * 24.0 < dookuX ? -1 : 1;
+        var dookuX = (parent.cx + parent.xr) * 24.0;
+        return (mob.cx + mob.xr) * 24.0 < dookuX ? -1 : 1;
     }
 }

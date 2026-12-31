@@ -100,9 +100,9 @@ class Const {
         if (c == null) {
             return null;
         }
-        var cValue0: Dynamic = c.value0;
-        var var10: String = (cValue0 == null ? null : Std.string(cValue0));
-        return var10;
+        var cValue: Dynamic = c.value0;
+        var cValue2: String = (cValue == null ? null : Std.string(cValue));
+        return cValue2;
     }
 
     public static function getString1(k: String): String {
@@ -110,9 +110,9 @@ class Const {
         if (c == null) {
             return null;
         }
-        var cValue1: Dynamic = c.value1;
-        var var10: String = (cValue1 == null ? null : Std.string(cValue1));
-        return var10;
+        var cValue: Dynamic = c.value1;
+        var cValue2: String = (cValue == null ? null : Std.string(cValue));
+        return cValue2;
     }
 
     public static function getSubArray0(k: String): Array<Array<Float>> {
@@ -144,32 +144,32 @@ class Const {
         if (c == null) {
             return 0.0;
         }
-        var cValue0: Dynamic = c.value0;
-        if (cValue0 == null) {
+        var cValue: Dynamic = c.value0;
+        if (cValue == null) {
             return 0.0;
         }
-        var typeof2: Type.ValueType = Type.typeof(cValue0);
-        switch (typeof2) {
+        var typeof: Type.ValueType = Type.typeof(cValue);
+        switch (typeof) {
             case TInt, TFloat:
             case TBool:
-                return (cast(cValue0, Bool) == true ? 1.0 : 0.0);
+                return (cast(cValue, Bool) == true ? 1.0 : 0.0);
             case TClass(var13):
                 if (var13 != hl.types.ArrayBase) {
                     if (var13 != String) {
                         return 0.0;
                     }
-                    var var21: String = (cValue0 == null ? null : Std.string(cValue0));
-                    return cast(Std.parseInt("0x" + var21.substr(1, 999)), Int);
+                    var cValue2: String = (cValue == null ? null : Std.string(cValue));
+                    return cast(Std.parseInt("0x" + cValue2.substr(1, 999)), Int);
                 }
-                var var16: Array<Float> = cValue0;
-                if (var16.length == 1) {
-                    return var16[0];
+                var cValue3: Array<Float> = cValue;
+                if (cValue3.length == 1) {
+                    return cValue3[0];
                 }
-                return (var16[0] + var16[1]) * 0.5;
+                return (cValue3[0] + cValue3[1]) * 0.5;
             default:
                 return 0.0;
         }
-        return cast(cValue0, Float);
+        return cast(cValue, Float);
     }
 
     public static function getAverage1(k: String, rseed: Rand): Float {
@@ -177,32 +177,32 @@ class Const {
         if (c == null) {
             return 0.0;
         }
-        var cValue1: Dynamic = c.value1;
-        if (cValue1 == null) {
+        var cValue: Dynamic = c.value1;
+        if (cValue == null) {
             return 0.0;
         }
-        var typeof2: Type.ValueType = Type.typeof(cValue1);
-        switch (typeof2) {
+        var typeof: Type.ValueType = Type.typeof(cValue);
+        switch (typeof) {
             case TInt, TFloat:
             case TBool:
-                return (cast(cValue1, Bool) == true ? 1.0 : 0.0);
+                return (cast(cValue, Bool) == true ? 1.0 : 0.0);
             case TClass(var13):
                 if (var13 != hl.types.ArrayBase) {
                     if (var13 != String) {
                         return 0.0;
                     }
-                    var var21: String = (cValue1 == null ? null : Std.string(cValue1));
-                    return cast(Std.parseInt("0x" + var21.substr(1, 999)), Int);
+                    var cValue2: String = (cValue == null ? null : Std.string(cValue));
+                    return cast(Std.parseInt("0x" + cValue2.substr(1, 999)), Int);
                 }
-                var var16: Array<Float> = cValue1;
-                if (var16.length == 1) {
-                    return var16[0];
+                var cValue3: Array<Float> = cValue;
+                if (cValue3.length == 1) {
+                    return cValue3[0];
                 }
-                return (var16[0] + var16[1]) * 0.5;
+                return (cValue3[0] + cValue3[1]) * 0.5;
             default:
                 return 0.0;
         }
-        return cast(cValue1, Float);
+        return cast(cValue, Float);
     }
 
     public static function getCooldownReduction(tier: Int): Float {
@@ -210,242 +210,242 @@ class Const {
     }
 
     public static function getActionBasedCDR(baseSec: Float, incPerTier: Float, tier: Int, cap: Float): Float {
-        var var4: Float = baseSec + (tier - 1) * incPerTier;
-        return (var4 < cap ? var4 : cap);
+        var value: Float = baseSec + (tier - 1) * incPerTier;
+        return (value < cap ? value : cap);
     }
 
     public static function getActionBasedCDRFromItem(itemInf: Rows.ItemRow2, tier: Int): Float {
-        var var2: Float = (itemInf.commonProps.scaledValueCap == null ? 999.0 : cast(itemInf.commonProps.scaledValueCap, Float));
-        var var17: Float = cast(itemInf.commonProps.actcdr, Float) + (tier - 1) * cast(itemInf.commonProps.actcdrIncPerTier, Float);
-        return (var17 < var2 ? var17 : var2);
+        var scaledValueCap: Float = (itemInf.commonProps.scaledValueCap == null ? 999.0 : cast(itemInf.commonProps.scaledValueCap, Float));
+        var value: Float = cast(itemInf.commonProps.actcdr, Float) + (tier - 1) * cast(itemInf.commonProps.actcdrIncPerTier, Float);
+        return (value < scaledValueCap ? value : scaledValueCap);
     }
 
     public static function scaleHeroValueToTier(base: Dynamic, tier: Int): Float {
-        var var2: libs.Rand = null;
-        var var3: Bool = false;
-        var var5: Float;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
+        var base2: Float;
         if (base == null) {
-            var5 = 0.0;
+            base2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(base);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(base);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var5 = cast(base, Float);
+                    base2 = cast(base, Float);
                 case TBool:
-                    var5 = (cast(base, Bool) == true ? 1.0 : 0.0);
+                    base2 = (cast(base, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var15: Array<Float>;
-                    var15 = base;
-                    if (var15.length == 1) {
-                        if (var3 || Cdb.NO_RANDOM) {
-                            var5 = var15[0];
+                    var base3: Array<Float>;
+                    base3 = base;
+                    if (base3.length == 1) {
+                        if (flag || Cdb.NO_RANDOM) {
+                            base2 = base3[0];
                         } else {
-                            var var41: Float = var15[0];
-                            var var19: Float;
-                            if (var2 == null) {
-                                var19 = 0.9 + Math.random() * 0.20000000000000007;
+                            var base4: Float = base3[0];
+                            var value: Float;
+                            if (rand == null) {
+                                value = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var51: Float = (var2.seed * 16807.0) % 2147483647.0;
-                                var2.seed = var51;
-                                var19 = 0.9 + ((Std.int(var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed;
+                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var63: Float = var41 * var19;
-                            var5 = (Type.typeof(var15[0]) == Type.ValueType.TInt ? Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0))) : var63);
+                            var value2: Float = base4 * value;
+                            base2 = (Type.typeof(base3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                         }
                     } else {
-                        if (var3) {
-                            var5 = (var15[0] + var15[1]) * 0.5;
+                        if (flag) {
+                            base2 = (base3[0] + base3[1]) * 0.5;
                         } else {
-                            if (var2 == null) {
-                                var var94: Float = var15[0];
-                                var var100: Float = var15[1];
-                                var5 = var94 + Math.random() * (var100 - var94);
+                            if (rand == null) {
+                                var base5: Float = base3[0];
+                                var base6: Float = base3[1];
+                                base2 = base5 + Math.random() * (base6 - base5);
                             } else {
-                                var var110: Float = var15[0];
-                                var var118: Float = (var2.seed * 16807.0) % 2147483647.0;
-                                var2.seed = var118;
-                                var5 = var110 + ((Std.int(var118) & 1073741823) : Int) % 10007 / 10007.0 * (var15[1] - var110);
+                                var base7: Float = base3[0];
+                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed2;
+                                base2 = base7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (base3[1] - base7);
                             }
                         }
                     }
                 case TClass(String):
-                    var5 = cast(Std.parseInt("0x" + (base == null ? null : Std.string(base)).substr(1, 999)), Int);
+                    base2 = cast(Std.parseInt("0x" + (base == null ? null : Std.string(base)).substr(1, 999)), Int);
                 default:
-                    var5 = 0.0;
+                    base2 = 0.0;
             }
         }
-        return var5 * Math.pow(1.15, tier - 1);
+        return base2 * Math.pow(1.15, tier - 1);
     }
 
     public static function scaleValueToTier(base: Dynamic, tier: Int, scaleFactor: Float): Float {
-        var var3: libs.Rand = null;
-        var var4: Bool = false;
-        var var6: Float;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
+        var base2: Float;
         if (base == null) {
-            var6 = 0.0;
+            base2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(base);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(base);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var6 = cast(base, Float);
+                    base2 = cast(base, Float);
                 case TBool:
-                    var6 = (cast(base, Bool) == true ? 1.0 : 0.0);
+                    base2 = (cast(base, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var16: Array<Float>;
-                    var16 = base;
-                    if (var16.length == 1) {
-                        if (var4 || Cdb.NO_RANDOM) {
-                            var6 = var16[0];
+                    var base3: Array<Float>;
+                    base3 = base;
+                    if (base3.length == 1) {
+                        if (flag || Cdb.NO_RANDOM) {
+                            base2 = base3[0];
                         } else {
-                            var var42: Float = var16[0];
-                            var var20: Float;
-                            if (var3 == null) {
-                                var20 = 0.9 + Math.random() * 0.20000000000000007;
+                            var base4: Float = base3[0];
+                            var value: Float;
+                            if (rand == null) {
+                                value = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var52: Float = (var3.seed * 16807.0) % 2147483647.0;
-                                var3.seed = var52;
-                                var20 = 0.9 + ((Std.int(var52) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed;
+                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var64: Float = var42 * var20;
-                            var6 = (Type.typeof(var16[0]) == Type.ValueType.TInt ? Std.int((var64 > 0.0 ? var64 + 0.5 : (var64 < 0.0 ? var64 - 0.5 : 0.0))) : var64);
+                            var value2: Float = base4 * value;
+                            base2 = (Type.typeof(base3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                         }
                     } else {
-                        if (var4) {
-                            var6 = (var16[0] + var16[1]) * 0.5;
+                        if (flag) {
+                            base2 = (base3[0] + base3[1]) * 0.5;
                         } else {
-                            if (var3 == null) {
-                                var var95: Float = var16[0];
-                                var var101: Float = var16[1];
-                                var6 = var95 + Math.random() * (var101 - var95);
+                            if (rand == null) {
+                                var base5: Float = base3[0];
+                                var base6: Float = base3[1];
+                                base2 = base5 + Math.random() * (base6 - base5);
                             } else {
-                                var var111: Float = var16[0];
-                                var var119: Float = (var3.seed * 16807.0) % 2147483647.0;
-                                var3.seed = var119;
-                                var6 = var111 + ((Std.int(var119) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var111);
+                                var base7: Float = base3[0];
+                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed2;
+                                base2 = base7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (base3[1] - base7);
                             }
                         }
                     }
                 case TClass(String):
-                    var6 = cast(Std.parseInt("0x" + (base == null ? null : Std.string(base)).substr(1, 999)), Int);
+                    base2 = cast(Std.parseInt("0x" + (base == null ? null : Std.string(base)).substr(1, 999)), Int);
                 default:
-                    var6 = 0.0;
+                    base2 = 0.0;
             }
         }
-        return var6 * Math.pow(scaleFactor, tier - 1);
+        return base2 * Math.pow(scaleFactor, tier - 1);
     }
 
     public static function scaleMobValueToTier(base: Dynamic, tier: Int): Float {
-        var var2: libs.Rand = null;
-        var var3: Bool = false;
-        var var5: Float;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
+        var base2: Float;
         if (base == null) {
-            var5 = 0.0;
+            base2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(base);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(base);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var5 = cast(base, Float);
+                    base2 = cast(base, Float);
                 case TBool:
-                    var5 = (cast(base, Bool) == true ? 1.0 : 0.0);
+                    base2 = (cast(base, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var15: Array<Float>;
-                    var15 = base;
-                    if (var15.length == 1) {
-                        if (var3 || Cdb.NO_RANDOM) {
-                            var5 = var15[0];
+                    var base3: Array<Float>;
+                    base3 = base;
+                    if (base3.length == 1) {
+                        if (flag || Cdb.NO_RANDOM) {
+                            base2 = base3[0];
                         } else {
-                            var var41: Float = var15[0];
-                            var var19: Float;
-                            if (var2 == null) {
-                                var19 = 0.9 + Math.random() * 0.20000000000000007;
+                            var base4: Float = base3[0];
+                            var value: Float;
+                            if (rand == null) {
+                                value = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var51: Float = (var2.seed * 16807.0) % 2147483647.0;
-                                var2.seed = var51;
-                                var19 = 0.9 + ((Std.int(var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed;
+                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var63: Float = var41 * var19;
-                            var5 = (Type.typeof(var15[0]) == Type.ValueType.TInt ? Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0))) : var63);
+                            var value2: Float = base4 * value;
+                            base2 = (Type.typeof(base3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                         }
                     } else {
-                        if (var3) {
-                            var5 = (var15[0] + var15[1]) * 0.5;
+                        if (flag) {
+                            base2 = (base3[0] + base3[1]) * 0.5;
                         } else {
-                            if (var2 == null) {
-                                var var94: Float = var15[0];
-                                var var100: Float = var15[1];
-                                var5 = var94 + Math.random() * (var100 - var94);
+                            if (rand == null) {
+                                var base5: Float = base3[0];
+                                var base6: Float = base3[1];
+                                base2 = base5 + Math.random() * (base6 - base5);
                             } else {
-                                var var110: Float = var15[0];
-                                var var118: Float = (var2.seed * 16807.0) % 2147483647.0;
-                                var2.seed = var118;
-                                var5 = var110 + ((Std.int(var118) & 1073741823) : Int) % 10007 / 10007.0 * (var15[1] - var110);
+                                var base7: Float = base3[0];
+                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed2;
+                                base2 = base7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (base3[1] - base7);
                             }
                         }
                     }
                 case TClass(String):
-                    var5 = cast(Std.parseInt("0x" + (base == null ? null : Std.string(base)).substr(1, 999)), Int);
+                    base2 = cast(Std.parseInt("0x" + (base == null ? null : Std.string(base)).substr(1, 999)), Int);
                 default:
-                    var5 = 0.0;
+                    base2 = 0.0;
             }
         }
-        return var5 * Math.pow(1.09, tier - 1) * (1.0 + (tier - 1) * 0.55);
+        return base2 * Math.pow(1.09, tier - 1) * (1.0 + (tier - 1) * 0.55);
     }
 
     public static function scaleMobLifeToTier(base: Dynamic, tier: Int): Float {
-        var var2: libs.Rand = null;
-        var var3: Bool = false;
-        var var5: Float;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
+        var base2: Float;
         if (base == null) {
-            var5 = 0.0;
+            base2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(base);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(base);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var5 = cast(base, Float);
+                    base2 = cast(base, Float);
                 case TBool:
-                    var5 = (cast(base, Bool) == true ? 1.0 : 0.0);
+                    base2 = (cast(base, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var15: Array<Float>;
-                    var15 = base;
-                    if (var15.length == 1) {
-                        if (var3 || Cdb.NO_RANDOM) {
-                            var5 = var15[0];
+                    var base3: Array<Float>;
+                    base3 = base;
+                    if (base3.length == 1) {
+                        if (flag || Cdb.NO_RANDOM) {
+                            base2 = base3[0];
                         } else {
-                            var var41: Float = var15[0];
-                            var var19: Float;
-                            if (var2 == null) {
-                                var19 = 0.9 + Math.random() * 0.20000000000000007;
+                            var base4: Float = base3[0];
+                            var value: Float;
+                            if (rand == null) {
+                                value = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var51: Float = (var2.seed * 16807.0) % 2147483647.0;
-                                var2.seed = var51;
-                                var19 = 0.9 + ((Std.int(var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed;
+                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var63: Float = var41 * var19;
-                            var5 = (Type.typeof(var15[0]) == Type.ValueType.TInt ? Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0))) : var63);
+                            var value2: Float = base4 * value;
+                            base2 = (Type.typeof(base3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                         }
                     } else {
-                        if (var3) {
-                            var5 = (var15[0] + var15[1]) * 0.5;
+                        if (flag) {
+                            base2 = (base3[0] + base3[1]) * 0.5;
                         } else {
-                            if (var2 == null) {
-                                var var94: Float = var15[0];
-                                var var100: Float = var15[1];
-                                var5 = var94 + Math.random() * (var100 - var94);
+                            if (rand == null) {
+                                var base5: Float = base3[0];
+                                var base6: Float = base3[1];
+                                base2 = base5 + Math.random() * (base6 - base5);
                             } else {
-                                var var110: Float = var15[0];
-                                var var118: Float = (var2.seed * 16807.0) % 2147483647.0;
-                                var2.seed = var118;
-                                var5 = var110 + ((Std.int(var118) & 1073741823) : Int) % 10007 / 10007.0 * (var15[1] - var110);
+                                var base7: Float = base3[0];
+                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed2;
+                                base2 = base7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (base3[1] - base7);
                             }
                         }
                     }
                 case TClass(String):
-                    var5 = cast(Std.parseInt("0x" + (base == null ? null : Std.string(base)).substr(1, 999)), Int);
+                    base2 = cast(Std.parseInt("0x" + (base == null ? null : Std.string(base)).substr(1, 999)), Int);
                 default:
-                    var5 = 0.0;
+                    base2 = 0.0;
             }
         }
-        return var5 * Math.pow(1.08, tier - 1) * (1.0 + (tier - 1) * 0.12);
+        return base2 * Math.pow(1.08, tier - 1) * (1.0 + (tier - 1) * 0.12);
     }
 
     public static var SCALE_FACTORS_CACHES: haxe.Constraints.IMap<Dynamic, Dynamic>;
@@ -455,35 +455,35 @@ class Const {
         Const.SCALE_FACTORS_CACHES = new haxe.ds.StringMap<Dynamic>();
         var idx: Int = 0;
         for (tid in ["Brutality", "Tactic", "Survival"]) {
-            var var15: Array<Float> = ([] : Array<Float>);
+            var values: Array<Float> = ([] : Array<Float>);
             if (n > 0) {
-                var15[n - 1] = cast(null, Float);
+                values[n - 1] = cast(null, Float);
             }
-            Const.SCALE_FACTORS_CACHES.set(tid, var15);
-            var var61: Array<Float> = ([] : Array<Float>);
+            Const.SCALE_FACTORS_CACHES.set(tid, values);
+            var values2: Array<Float> = ([] : Array<Float>);
             if (n > 0) {
-                var61[n - 1] = cast(null, Float);
+                values2[n - 1] = cast(null, Float);
             }
-            var lifeBonuses: Array<Float> = var61;
-            var var19: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
-            var var22: Array<Float> = (var19 == null ? null : cast var19.value0);
-            var delta: Float = 0 - var22[idx];
+            var lifeBonuses: Array<Float> = values2;
+            var info: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
+            var values3: Array<Float> = (info == null ? null : cast info.value0);
+            var delta: Float = 0 - values3[idx];
             for (t in 1...lifeBonuses.length) {
                 if (t <= 1) {
                     lifeBonuses[t] = 0.0;
                 } else {
-                    var var23: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeTierCap"));
-                    var var96: Array<Float> = (var23 == null ? null : cast var23.value0);
-                    var cap: Float = var96[idx];
-                    var var30: Float;
+                    var info2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeTierCap"));
+                    var values4: Array<Float> = (info2 == null ? null : cast info2.value0);
+                    var cap: Float = values4[idx];
+                    var value: Float;
                     if (cap < t - 1) {
-                        var30 = 0;
+                        value = 0;
                     } else {
-                        var var28: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
-                        var var111: Array<Float> = (var28 == null ? null : cast var28.value0);
-                        var30 = var111[idx] + (t - 2) / (cap - 1.0) * delta;
+                        var info3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
+                        var values5: Array<Float> = (info3 == null ? null : cast info3.value0);
+                        value = values5[idx] + (t - 2) / (cap - 1.0) * delta;
                     }
-                    lifeBonuses[t] = var30;
+                    lifeBonuses[t] = value;
                 }
             }
             (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[0] = 1.0;
@@ -520,34 +520,34 @@ class Const {
     }
 
     public static function scaleHeroLifeToTier(base: Float, inventory: tool.Inventory, brutalityTier: Int, tacticTier: Int, survivalTier: Int): Int {
-        var var23: Float;
-        var var58: Float;
+        var scaleValueToTier3: Float;
+        var value: Float;
         var scaledHealthBonus: Float = 0.0;
         if (inventory != null && inventory.hasItem("P_ScaledHealth")) {
             var inf: Rows.ItemRow2 = Data.item.byId.get("P_ScaledHealth");
-            var var131: Int;
+            var brutalityTier2: Int;
             switch ((inf.tier1 : SwitchCases.TierCase)) {
                 case Brutality:
-                    var131 = brutalityTier;
+                    brutalityTier2 = brutalityTier;
                 case Survival:
-                    var131 = survivalTier;
+                    brutalityTier2 = survivalTier;
                 case Tactic:
-                    var131 = tacticTier;
+                    brutalityTier2 = tacticTier;
             }
-            var scaleValueToTier2: Float = Const.scaleValueToTier(inf.props.prct, var131, cast(inf.commonProps.customScaling, Float));
+            var scaleValueToTier: Float = Const.scaleValueToTier(inf.props.prct, brutalityTier2, cast(inf.commonProps.customScaling, Float));
             var commonPropsScaledValueCap: Float = cast(inf.commonProps.scaledValueCap, Float);
-            var23 = (scaleValueToTier2 < commonPropsScaledValueCap ? scaleValueToTier2 : commonPropsScaledValueCap);
-            scaledHealthBonus = var23;
+            scaleValueToTier3 = (scaleValueToTier < commonPropsScaledValueCap ? scaleValueToTier : commonPropsScaledValueCap);
+            scaledHealthBonus = scaleValueToTier3;
         }
-        var var46: Float = base * Const.getLifeScalingFromTier("Brutality", brutalityTier) * Const.getLifeScalingFromTier("Tactic", tacticTier) * Const.getLifeScalingFromTier("Survival", survivalTier);
-        var58 = (inventory != null && inventory.hasItem("P_Health") ? 1.0 + cast((cast Data.item.byId.get("P_Health") : Rows.ItemRow2).props.prct, Float) : 1.0);
-        var var62: Float = var46 * var58 * (1.0 + scaledHealthBonus);
-        return Std.int((var62 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0)));
+        var value2: Float = base * Const.getLifeScalingFromTier("Brutality", brutalityTier) * Const.getLifeScalingFromTier("Tactic", tacticTier) * Const.getLifeScalingFromTier("Survival", survivalTier);
+        value = (inventory != null && inventory.hasItem("P_Health") ? 1.0 + cast((cast Data.item.byId.get("P_Health") : Rows.ItemRow2).props.prct, Float) : 1.0);
+        var value3: Float = value2 * value * (1.0 + scaledHealthBonus);
+        return Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
     }
 
     public static function scaleMoneyToTier(price: Float, tier: Int, pretty: Null<Bool> = false): Int {
-        var var4: Float = price + 100.0 * (tier - 1);
-        var p: Int = Std.int((var4 > 0.0 ? var4 + 0.5 : (var4 < 0.0 ? var4 - 0.5 : 0.0)));
+        var value: Float = price + 100.0 * (tier - 1);
+        var p: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
         if (cast(pretty, Bool)) {
             return Const.prettifyPrice(p);
         }
@@ -561,29 +561,29 @@ class Const {
     public static function prettifyPrice(v: Float): Int {
         if (v < 10.0) {
             if (v > 0.0) {
-                var var3: Int;
-                var3 = Std.int(v + 0.5);
-                return (var3 < v ? var3 + 1 : var3);
+                var n: Int;
+                n = Std.int(v + 0.5);
+                return (n < v ? n + 1 : n);
             }
             if (v < 0.0) {
-                var var13: Int;
-                var13 = Std.int(v - 0.5);
-                return (var13 < v ? var13 + 1 : var13);
+                var n2: Int;
+                n2 = Std.int(v - 0.5);
+                return (n2 < v ? n2 + 1 : n2);
             }
             return 0;
         } else {
             if (v < 500.0) {
-                var var20: Float;
-                var20 = v / 10.0;
-                return Std.int((var20 > 0.0 ? var20 + 0.5 : (var20 < 0.0 ? var20 - 0.5 : 0.0))) * 10;
+                var value: Float;
+                value = v / 10.0;
+                return Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0))) * 10;
             }
             if (v < 5000.0) {
-                var var30: Float;
-                var30 = v / 50.0;
-                return Std.int((var30 > 0.0 ? var30 + 0.5 : (var30 < 0.0 ? var30 - 0.5 : 0.0))) * 50;
+                var value2: Float;
+                value2 = v / 50.0;
+                return Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) * 50;
             }
-            var var40: Float = v / 100.0;
-            return Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) * 100;
+            var value3: Float = v / 100.0;
+            return Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) * 100;
         }
     }
 }

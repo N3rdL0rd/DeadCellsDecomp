@@ -113,55 +113,55 @@ class BeholderTtcl extends en.Mob {
                     this.sweepAtk.startCooldown(null);
                     this.radius = 0.0;
                     this.hei = this.radius;
-                    this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
+                    this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
                     var oldSkillInfos: Rows.MobSkillRow;
                     oldSkillInfos = super.getOldSkillInfos("sweep");
-                    var var94: Int;
-                    var94 = 0;
+                    var n: Int;
+                    n = 0;
                     var get2: Array<en.mob.boss.BeholderTtcl>;
                     get2 = cast this._level.entitiesByClass.get(31357);
                     while (true) {
-                        if (var94 >= get2.length) {
+                        if (n >= get2.length) {
                             break;
                         }
-                        var var31: en.mob.boss.BeholderTtcl;
-                        var31 = get2[var94];
-                        var94++;
-                        var31.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
+                        var get4: en.mob.boss.BeholderTtcl;
+                        get4 = get2[n];
+                        n++;
+                        get4.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                     }
                 }
             case "levelUp":
                 if (this.iceClones != null) {
-                    var var106: Int;
-                    var106 = 0;
-                    var iceClones2: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
-                    iceClones2 = cast this.iceClones;
+                    var n2: Int;
+                    n2 = 0;
+                    var iceClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
+                    iceClones = cast this.iceClones;
                     while (true) {
-                        if (var106 >= iceClones2.length) {
+                        if (n2 >= iceClones.length) {
                             break;
                         }
-                        var var35: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
-                        var35 = iceClones2[var106];
-                        var106++;
+                        var iceClone: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
+                        iceClone = iceClones[n2];
+                        n2++;
                         var e2: HSprite;
-                        e2 = var35.e;
+                        e2 = iceClone.e;
                         if (e2 != null && e2.parent != null) {
                             e2.parent.removeChild(e2);
                         }
                     }
                 }
                 this.iceClones = null;
-                var var38: String = switch (this.bLevel) {
+                var idLevel: String = switch (this.bLevel) {
                     case 1: "A";
                     case 2: "B";
                     case 3: "C";
                     default: "A";
                 }
-                this.idLevel = var38;
+                this.idLevel = idLevel;
                 var get3: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-                var var117: String = "groundTentacleIdle" + this.idLevel;
+                var str: String = "groundTentacleIdle" + this.idLevel;
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
-                super.initSprite(get3, var117, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+                super.initSprite(get3, str, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
                 this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
                 this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
                 this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
@@ -183,27 +183,27 @@ class BeholderTtcl extends en.Mob {
                         super.removeAllAffects(5);
                     }
                     this.isStrokeAttk = false;
-                    this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
+                    this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
                     this.radius = 0.0;
                     this.hei = this.radius;
                     super.unlockAi();
                     this.strokeAtk.startCooldown(null);
-                    var strokeAtk2: tool.skill.OldMobSkill;
-                    strokeAtk2 = this.strokeAtk;
-                    var var186: Float;
-                    var186 = 1.0 + Math.random();
-                    var var196: Float;
+                    var strokeAtk: tool.skill.OldMobSkill;
+                    strokeAtk = this.strokeAtk;
+                    var value: Float;
+                    value = 1.0 + Math.random();
+                    var value2: Float;
                     switch (this.bLevel) {
                         case 1:
-                            var196 = 1.0;
+                            value2 = 1.0;
                         case 2:
-                            var196 = 0.5;
+                            value2 = 0.5;
                         case 3:
-                            var196 = 0.0;
+                            value2 = 0.0;
                         default:
                             throw "this bLevel " + this.bLevel + " is not handled";
                     }
-                    strokeAtk2.coolDownF *= var186 * var196;
+                    strokeAtk.coolDownF *= value * value2;
                 }
         }
     }
@@ -232,67 +232,67 @@ class BeholderTtcl extends en.Mob {
 
     public function levelUp(): Int {
         this.bLevel++;
-        var bLevel2: Int = this.bLevel;
-        this.bLevel = (bLevel2 < 3 ? bLevel2 : 3);
+        var bLevel: Int = this.bLevel;
+        this.bLevel = (bLevel < 3 ? bLevel : 3);
         this.resistStun = this.bLevel * 0.2;
         var tLock: Int = 2;
         var oldRatio: Float = super.getLifeRatio();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var life2: Dynamic = this._infos.life;
-        var var13: libs.Rand = null;
-        var var14: Bool = false;
-        var var72: Float;
-        if (life2 == null) {
-            var72 = 0.0;
+        var life: Dynamic = this._infos.life;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
+        var life3: Float;
+        if (life == null) {
+            life3 = 0.0;
         } else {
-            switch (Type.typeof(life2)) {
+            switch (Type.typeof(life)) {
                 case TInt, TFloat:
-                    var72 = cast(life2, Float);
+                    life3 = cast(life, Float);
                 case TBool:
-                    var72 = (cast(life2, Bool) == true ? 1.0 : 0.0);
+                    life3 = (cast(life, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var24: Array<Float>;
-                    var24 = life2;
-                    if (var24.length == 1) {
-                        if (var14 || Cdb.NO_RANDOM) {
-                            var72 = var24[0];
+                    var life4: Array<Float>;
+                    life4 = life;
+                    if (life4.length == 1) {
+                        if (flag || Cdb.NO_RANDOM) {
+                            life3 = life4[0];
                         } else {
-                            var first: Float = var24[0];
-                            var var28: Float;
-                            if (var13 == null) {
-                                var28 = 0.9 + Math.random() * 0.20000000000000007;
+                            var first: Float = life4[0];
+                            var value: Float;
+                            if (rand == null) {
+                                value = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var28 = 0.9 + var13.rand() * 0.20000000000000007;
+                                value = 0.9 + rand.rand() * 0.20000000000000007;
                             }
-                            var var109: Float;
-                            var109 = first * var28;
-                            var72 = ((Type.typeof(var24[0]) == Type.ValueType.TInt ? Std.int((var109 > 0.0 ? var109 + 0.5 : (var109 < 0.0 ? var109 - 0.5 : 0.0))) : var109));
+                            var value2: Float;
+                            value2 = first * value;
+                            life3 = ((Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2));
                         }
                     } else {
-                        if (var14) {
-                            var72 = (var24[0] + var24[1]) * 0.5;
+                        if (flag) {
+                            life3 = (life4[0] + life4[1]) * 0.5;
                         } else {
-                            if (var13 == null) {
-                                var var140: Float;
-                                var140 = var24[0];
-                                var var146: Float = var24[1];
-                                var72 = var140 + Math.random() * (var146 - var140);
+                            if (rand == null) {
+                                var life5: Float;
+                                life5 = life4[0];
+                                var life6: Float = life4[1];
+                                life3 = life5 + Math.random() * (life6 - life5);
                             } else {
-                                var var156: Float;
-                                var156 = var24[0];
-                                var72 = var156 + var13.rand() * (var24[1] - var156);
+                                var life7: Float;
+                                life7 = life4[0];
+                                life3 = life7 + rand.rand() * (life4[1] - life7);
                             }
                         }
                     }
                 case TClass(String):
-                    var72 = cast(Std.parseInt("0x" + ((life2 == null ? null : Std.string(life2))).substr(1, 999)), Int);
+                    life3 = cast(Std.parseInt("0x" + ((life == null ? null : Std.string(life))).substr(1, 999)), Int);
                 default:
-                    var72 = 0.0;
+                    life3 = 0.0;
             }
         }
-        super.initLife(Const.scaleMobLifeToTier(var72, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) + (this.bLevel - 1)), null);
+        super.initLife(Const.scaleMobLifeToTier(life3, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) + (this.bLevel - 1)), null);
         this.life = Const.getIdealMobTier(Std.int(this.maxLife * oldRatio));
         super.cleanDOT();
         this.cd._setF(-1673527296, tLock * this.cd.baseFps, false);
@@ -319,10 +319,10 @@ class BeholderTtcl extends en.Mob {
                 this.radius = 0.0;
                 this.hei = this.radius;
 
-                this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
+                this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
                 var sweepInf = super.getOldSkillInfos("sweep");
-                for (var60 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
-                    var60.sweepAtk.startCooldown(sweepInf.coolDown * (0.45 + Math.random() * 0.10000000000000003));
+                for (entitiesByCla in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
+                    entitiesByCla.sweepAtk.startCooldown(sweepInf.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                 }
             }
         } else {
@@ -344,7 +344,7 @@ class BeholderTtcl extends en.Mob {
                 }
                 this.isStrokeAttk = false;
 
-                this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
+                this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
                 this.radius = 0.0;
                 this.hei = this.radius;
                 super.unlockAi();
@@ -380,39 +380,39 @@ class BeholderTtcl extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         if (this.iceClones != null) {
-            for (var6 in this.iceClones) {
+            for (iceClone in this.iceClones) {
                 var e2: HSprite;
-                e2 = var6.e;
+                e2 = iceClone.e;
                 if (e2 != null && e2.parent != null) {
                     e2.parent.removeChild(e2);
                 }
             }
         }
         this.iceClones = null;
-        var var13: String = switch (this.bLevel) {
+        var idLevel: String = switch (this.bLevel) {
             case 1: "A";
             case 2: "B";
             case 3: "C";
             default: "A";
         }
-        this.idLevel = var13;
+        this.idLevel = idLevel;
         super.initSprite(Assets.lib.get("atlas/beholder.atlas"), ("groundTentacleIdle" + this.idLevel), 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
-        var rtSpriteSmooth27: Null<Bool> = null;
-        var rtSpriteParent27: h2d.Object = null;
+        var rtSpriteSmooth: Null<Bool> = null;
+        var rtSpriteParent: h2d.Object = null;
         var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA", 0);
-        if (rtSpriteParent27 != null) {
-            rtSpriteParent27.addChild(hSprite);
+        if (rtSpriteParent != null) {
+            rtSpriteParent.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rtSpriteSmooth27 != null) {
-            hSprite.smooth = rtSpriteSmooth27;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (rtSpriteSmooth != null) {
+            hSprite.smooth = rtSpriteSmooth;
         }
         this.fxSweep = hSprite;
         var fxSweepPivot: SpritePivot = this.fxSweep.pivot;
@@ -444,8 +444,8 @@ class BeholderTtcl extends en.Mob {
     }
 
     public function getSpeedAnim(): Float {
-        var bLevel2: Int = this.bLevel;
-        switch (bLevel2) {
+        var bLevel: Int = this.bLevel;
+        switch (bLevel) {
             case 1:
                 return 1.0;
             case 2:
@@ -470,7 +470,7 @@ class BeholderTtcl extends en.Mob {
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
         this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
-        this.strokeAtk.dynOnExecute = function(__lam0: Float): Void {
+        this.strokeAtk.dynOnExecute = function(value: Float): Void {
             @:bypassAccessor this._isInGround = false;
             if (this._isInGround) {
                 this.removeAllAffects(23);
@@ -508,7 +508,7 @@ class BeholderTtcl extends en.Mob {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
         this.strokeAtk.dynOnInterrupt = function(_arg: Float) {
-        var var56: Float;
+        var value2: Float;
         if (this.isStrokeAttk) {
             this.delayer.cancelEverything();
             @:bypassAccessor this._isInGround = true;
@@ -528,27 +528,27 @@ class BeholderTtcl extends en.Mob {
             this.isStrokeAttk = false;
             this.tw.create_(function(): Dynamic {
                 return this.sprScaleY;
-            }, function(var1: Dynamic): Void {
-                this.sprScaleY = cast(var1, Float);
+            }, function(sprScaleY: Dynamic): Void {
+                this.sprScaleY = cast(sprScaleY, Float);
             }, null, 0.0, null, 50.0);
             this.radius = 0.0;
             this.hei = this.radius;
             this.unlockAi();
             this.strokeAtk.startCooldown(null);
             var arg0StrokeAtk: tool.skill.OldMobSkill = this.strokeAtk;
-            var var50: Float = 1.0 + Math.random();
+            var value3: Float = 1.0 + Math.random();
             var arg0BLevel: Int = this.bLevel;
             switch (arg0BLevel) {
                 case 1:
-                    var56 = 1.0;
+                    value2 = 1.0;
                 case 2:
-                    var56 = 0.5;
+                    value2 = 0.5;
                 case 3:
-                    var56 = 0.0;
+                    value2 = 0.0;
                 default:
                     throw "this bLevel " + this.bLevel + " is not handled";
             }
-            arg0StrokeAtk.coolDownF *= var50 * var56;
+            arg0StrokeAtk.coolDownF *= value3 * value2;
         }
     };
         this.strokeAtk.canUse = function(): Bool {
@@ -563,33 +563,33 @@ class BeholderTtcl extends en.Mob {
             var inf1: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
             this.sweepAtk = super.createOldMobSkill(inf1);
             this.sweepAtk.dynOnExecute = (inf) -> {
-        var var26: Int;
+        var sweepBeginX: Int;
         var pf2: Platform;
-        var var75: Int;
+        var sweepBeginX3: Int;
         this.isSweepingAttk = true;
         if (Std.random(2) == 0) {
-            var26 = this.get_pf().left + 1;
+            sweepBeginX = this.get_pf().left + 1;
         } else {
             var pf: Platform = this.get_pf();
-            var26 = pf.left + pf.wid - 1 - 1;
+            sweepBeginX = pf.left + pf.wid - 1 - 1;
         }
-        this.sweepBeginX = var26;
-        var aTarget2: Entity = this.aTarget;
-        var var38: Float = aTarget2.cx + aTarget2.xr;
-        var var44: Float = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
-        var var49: Float = this.sweepBeginX + 0.5;
-        var var53: Float = this.aTarget.cy + 0.5;
-        var var59: Float = Math.sqrt((var38 - var49) * (var38 - var49) + (var44 - var53) * (var44 - var53));
+        this.sweepBeginX = sweepBeginX;
+        var aTarget: Entity = this.aTarget;
+        var value4: Float = aTarget.cx + aTarget.xr;
+        var value5: Float = aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei;
+        var value6: Float = this.sweepBeginX + 0.5;
+        var value7: Float = this.aTarget.cy + 0.5;
+        var value8: Float = Math.sqrt((value4 - value6) * (value4 - value6) + (value5 - value7) * (value5 - value7));
         var propsDistance: Float = cast(inf1.props.distance, Float);
-        if (var59 < propsDistance) {
+        if (value8 < propsDistance) {
             var sweepBeginX2: Int = this.sweepBeginX;
             if (sweepBeginX2 == this.get_pf().left + 1) {
                 pf2 = this.get_pf();
-                var75 = pf2.left + pf2.wid - 1 - 1;
+                sweepBeginX3 = pf2.left + pf2.wid - 1 - 1;
             } else {
-                var75 = this.get_pf().left + 1;
+                sweepBeginX3 = this.get_pf().left + 1;
             }
-            this.sweepBeginX = var75;
+            this.sweepBeginX = sweepBeginX3;
         }
         this.move.goto(this.sweepBeginX, this.cy);
         return;
@@ -601,8 +601,8 @@ class BeholderTtcl extends en.Mob {
         if (this.isStrokeAttk) {
             return false;
         }
-        var var9: Array<en.mob.boss.BeholderTtcl> = pr.Level.inlineL41(this._level.entitiesByClass, 31357);
-        for (ttcl in var9) {
+        var inlineL41: Array<en.mob.boss.BeholderTtcl> = pr.Level.inlineL41(this._level.entitiesByClass, 31357);
+        for (ttcl in inlineL41) {
             if (ttcl.isSweepingAttk) {
                 return false;
             }
@@ -623,11 +623,11 @@ class BeholderTtcl extends en.Mob {
         if (!super.hasSkillCharging() && !this.isSweepingAttk) {
             if (!this.strokeAtk.isReady()) {
                 if (super.get_pf() != null && (this.destX == null || this.cx == this.destX)) {
-                    var left2: Int;
-                    left2 = super.get_pf().left;
+                    var left: Int;
+                    left = super.get_pf().left;
                     var pf: Platform;
                     pf = super.get_pf();
-                    this.destX = left2 + Std.random(pf.left + pf.wid - 1 - left2 + 1);
+                    this.destX = left + Std.random(pf.left + pf.wid - 1 - left + 1);
                 } else {
                     this.move.goto(cast(this.destX, Int), this.cy);
                 }
@@ -635,14 +635,14 @@ class BeholderTtcl extends en.Mob {
                 super.behaviourAi();
             }
         }
-        var var48: Bool;
+        var flag: Bool;
         if (this.aTarget != null) {
-            var aTarget2: Entity = this.aTarget;
-            var48 = aTarget2.life > 0 && !aTarget2.destroyed;
+            var aTarget: Entity = this.aTarget;
+            flag = aTarget.life > 0 && !aTarget.destroyed;
         } else {
-            var48 = false;
+            flag = false;
         }
-        if (var48 && !super.hasSkillCharging() && !this.isStrokeAttk && !this.isSweepingAttk) {
+        if (flag && !super.hasSkillCharging() && !this.isStrokeAttk && !this.isSweepingAttk) {
             if (this.sweepAtk != null && this.sweepAtk.isReady() && this.sweepAtk.canUse()) {
                 this.sweepAtk.prepare(null);
             } else {
@@ -680,9 +680,9 @@ class BeholderTtcl extends en.Mob {
 
     public override function dispose(): Void {
         super.dispose();
-        var fxSweep2: HSprite = this.fxSweep;
-        if (fxSweep2 != null && fxSweep2.parent != null) {
-            fxSweep2.parent.removeChild(fxSweep2);
+        var fxSweep: HSprite = this.fxSweep;
+        if (fxSweep != null && fxSweep.parent != null) {
+            fxSweep.parent.removeChild(fxSweep);
         }
     }
 
@@ -721,24 +721,24 @@ class BeholderTtcl extends en.Mob {
                     var tw2: Tweenie;
                     tw2 = this.tw;
 
-                    tw2.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
+                    tw2.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
                     var oldSkillInfos: Rows.MobSkillRow;
                     oldSkillInfos = super.getOldSkillInfos("sweep");
-                    for (var29 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
-                        var29.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
+                    for (entitiesByCla in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
+                        entitiesByCla.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                     }
                 }
                 return;
             }
-            var var95: Int;
+            var sweepEndX: Int;
             if (this.sweepBeginX == super.get_pf().left + 1) {
                 var pf: Platform;
                 pf = super.get_pf();
-                var95 = pf.left + pf.wid - 1 - 1;
+                sweepEndX = pf.left + pf.wid - 1 - 1;
             } else {
-                var95 = super.get_pf().left + 1;
+                sweepEndX = super.get_pf().left + 1;
             }
-            this.sweepEndX = var95;
+            this.sweepEndX = sweepEndX;
             this.move.goto(this.sweepEndX, this.cy);
             @:bypassAccessor this._isInGround = false;
             if (this._isInGround) {
@@ -762,11 +762,11 @@ class BeholderTtcl extends en.Mob {
                 this.sprScaleY = cast(_setV, Float);
             }, null, 1.0, 50.0);
             this.spr.get_anim().play("groundTentacleDash" + this.idLevel, null, null).loop(null);
-            var var149: Int = ((this.sweepBeginX < this.sweepEndX ? 1 : -1) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var149) {
-                this.onDirChange(var149);
+            var dir: Int = ((this.sweepBeginX < this.sweepEndX ? 1 : -1) >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var149;
+            @:bypassAccessor this.dir = dir;
         } else {
             if (this.cx == this.sweepEndX && !this._isInGround) {
                 this.shouldCheckSweep = false;
@@ -793,11 +793,11 @@ class BeholderTtcl extends en.Mob {
                     var tw4: Tweenie;
                     tw4 = this.tw;
 
-                    tw4.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
+                    tw4.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
                     var oldSkillInfos2: Rows.MobSkillRow;
                     oldSkillInfos2 = super.getOldSkillInfos("sweep");
-                    for (var204 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
-                        var204.sweepAtk.startCooldown(oldSkillInfos2.coolDown * (0.45 + Math.random() * 0.10000000000000003));
+                    for (entitiesByCla2 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
+                        entitiesByCla2.sweepAtk.startCooldown(oldSkillInfos2.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                     }
                 }
             } else {
@@ -811,39 +811,39 @@ class BeholderTtcl extends en.Mob {
                 }
             }
         }
-        var var39: Bool;
+        var flag: Bool;
         if (this.shouldCheckSweep) {
             var dx2: Float = this.dx;
-            var39 = (dx2 < 0.0 ? -dx2 : dx2) >= 0.05;
+            flag = (dx2 < 0.0 ? -dx2 : dx2) >= 0.05;
         } else {
-            var39 = false;
+            flag = false;
         }
-        if (var39) {
-            var var41: tool.Team.TeamIterator;
+        if (flag) {
+            var reset: tool.Team.TeamIterator;
             if (this._team == null) {
-                var41 = null;
+                reset = null;
             } else {
-                var var233: tool.Team;
-                var233 = this._team;
-                var41 = var233.opponentsIterator.reset(var233);
+                var team: tool.Team;
+                team = this._team;
+                reset = team.opponentsIterator.reset(team);
             }
-            while (var41.hasNext()) {
-                var next2: Entity;
-                next2 = var41.next();
-                var var238: Float;
-                if (next2 == null) {
-                    var238 = 99999.0;
+            while (reset.hasNext()) {
+                var next: Entity;
+                next = reset.next();
+                var value: Float;
+                if (next == null) {
+                    value = 99999.0;
                 } else {
-                    var var247: Float;
-                    var247 = this.cx + this.xr - (next2.cx + next2.xr);
-                    var var260: Float;
-                    var260 = this.cy + this.yr - 0.020833333333333332 * this.hei - (next2.cy + next2.yr - 0.020833333333333332 * next2.hei);
-                    var238 = var247 * var247 + var260 * var260;
+                    var value2: Float;
+                    value2 = this.cx + this.xr - (next.cx + next.xr);
+                    var value3: Float;
+                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (next.cy + next.yr - 0.020833333333333332 * next.hei);
+                    value = value2 * value2 + value3 * value3;
                 }
-                if (var238 <= 9.0) {
-                    var var265: Int = (next2 == null ? this.dir : ((next2.cx + next2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    if (var265 == this.dir) {
-                        this.hitSweep(next2);
+                if (value <= 9.0) {
+                    var dir2: Int = (next == null ? this.dir : ((next.cx + next.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    if (dir2 == this.dir) {
+                        this.hitSweep(next);
                     }
                 }
             }
@@ -855,247 +855,247 @@ class BeholderTtcl extends en.Mob {
     }
 
     public function hitSweep(e: Entity): Void {
-        var var3: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        if (var3 != this.dir) {
+        var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        if (dir != this.dir) {
             return;
         }
         if (e.isDodgingWithoutParry()) {
             return;
         }
-        var sweepArea2: tool.Area = this.sweepArea;
-        var var49: Bool;
+        var sweepArea: tool.Area = this.sweepArea;
+        var flag: Bool;
         if (e.life > 0 && !e.destroyed) {
             if (e.useRectHitbox) {
-                if (sweepArea2.isCircle) {
-                    var var52: Float;
-                    if (sweepArea2.relativeTo == null) {
-                        var52 = sweepArea2.x;
+                if (sweepArea.isCircle) {
+                    var value: Float;
+                    if (sweepArea.relativeTo == null) {
+                        value = sweepArea.x;
                     } else {
                         var relativeTo2: Entity;
-                        relativeTo2 = sweepArea2.relativeTo;
-                        var52 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
+                        relativeTo2 = sweepArea.relativeTo;
+                        value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                     }
-                    var var16: Bool;
-                    if (var52 >= (e.cx + e.xr) * 24.0 - e.radius - sweepArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                        var var81: Float;
-                        if (sweepArea2.relativeTo == null) {
-                            var81 = sweepArea2.x;
+                    var flag2: Bool;
+                    if (value >= (e.cx + e.xr) * 24.0 - e.radius - sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        var value2: Float;
+                        if (sweepArea.relativeTo == null) {
+                            value2 = sweepArea.x;
                         } else {
                             var relativeTo3: Entity;
-                            relativeTo3 = sweepArea2.relativeTo;
-                            var81 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
+                            relativeTo3 = sweepArea.relativeTo;
+                            value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                         }
-                        var16 = var81 < (e.cx + e.xr) * 24.0 + e.radius + sweepArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag2 = value2 < (e.cx + e.xr) * 24.0 + e.radius + sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
-                        var16 = false;
+                        flag2 = false;
                     }
-                    var var20: Bool;
-                    if (var16) {
-                        var var112: Float;
-                        if (sweepArea2.relativeTo == null) {
-                            var112 = sweepArea2.y;
+                    var flag3: Bool;
+                    if (flag2) {
+                        var value3: Float;
+                        if (sweepArea.relativeTo == null) {
+                            value3 = sweepArea.y;
                         } else {
-                            if (sweepArea2.relativeTo.affects[0].length > 0) {
+                            if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo4: Entity;
-                                relativeTo4 = sweepArea2.relativeTo;
-                                var112 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
+                                relativeTo4 = sweepArea.relativeTo;
+                                value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo5: Entity;
-                                relativeTo5 = sweepArea2.relativeTo;
-                                var112 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + sweepArea2.y;
+                                relativeTo5 = sweepArea.relativeTo;
+                                value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + sweepArea.y;
                             }
                         }
-                        var20 = var112 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - sweepArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag3 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
-                        var20 = false;
+                        flag3 = false;
                     }
-                    if (var20) {
-                        var var169: Float;
-                        if (sweepArea2.relativeTo == null) {
-                            var169 = sweepArea2.y;
+                    if (flag3) {
+                        var value4: Float;
+                        if (sweepArea.relativeTo == null) {
+                            value4 = sweepArea.y;
                         } else {
-                            if (sweepArea2.relativeTo.affects[0].length > 0) {
+                            if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo6: Entity;
-                                relativeTo6 = sweepArea2.relativeTo;
-                                var169 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
+                                relativeTo6 = sweepArea.relativeTo;
+                                value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo7: Entity;
-                                relativeTo7 = sweepArea2.relativeTo;
-                                var169 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + sweepArea2.y;
+                                relativeTo7 = sweepArea.relativeTo;
+                                value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + sweepArea.y;
                             }
                         }
-                        var49 = var169 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + sweepArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        flag = value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + sweepArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                     } else {
-                        var49 = false;
+                        flag = false;
                     }
                 } else {
-                    var var231: Float;
-                    if (sweepArea2.relativeTo == null) {
-                        var231 = sweepArea2.x;
+                    var value5: Float;
+                    if (sweepArea.relativeTo == null) {
+                        value5 = sweepArea.x;
                     } else {
                         var relativeTo8: Entity;
-                        relativeTo8 = sweepArea2.relativeTo;
-                        var231 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
+                        relativeTo8 = sweepArea.relativeTo;
+                        value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                     }
-                    var var282: Bool;
-                    if (var231 >= (e.cx + e.xr) * 24.0 - e.radius - sweepArea2.widPx * 0.5) {
-                        var var257: Float;
-                        if (sweepArea2.relativeTo == null) {
-                            var257 = sweepArea2.x;
+                    var flag4: Bool;
+                    if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - sweepArea.widPx * 0.5) {
+                        var value6: Float;
+                        if (sweepArea.relativeTo == null) {
+                            value6 = sweepArea.x;
                         } else {
                             var relativeTo9: Entity;
-                            relativeTo9 = sweepArea2.relativeTo;
-                            var257 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
+                            relativeTo9 = sweepArea.relativeTo;
+                            value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                         }
-                        var282 = var257 < (e.cx + e.xr) * 24.0 + e.radius + sweepArea2.widPx * 0.5;
+                        flag4 = value6 < (e.cx + e.xr) * 24.0 + e.radius + sweepArea.widPx * 0.5;
                     } else {
-                        var282 = false;
+                        flag4 = false;
                     }
-                    var var337: Bool;
-                    if (var282) {
-                        var var284: Float;
-                        if (sweepArea2.relativeTo == null) {
-                            var284 = sweepArea2.y;
+                    var flag5: Bool;
+                    if (flag4) {
+                        var value7: Float;
+                        if (sweepArea.relativeTo == null) {
+                            value7 = sweepArea.y;
                         } else {
-                            if (sweepArea2.relativeTo.affects[0].length > 0) {
+                            if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo10: Entity;
-                                relativeTo10 = sweepArea2.relativeTo;
-                                var284 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
+                                relativeTo10 = sweepArea.relativeTo;
+                                value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo11: Entity;
-                                relativeTo11 = sweepArea2.relativeTo;
-                                var284 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + sweepArea2.y;
+                                relativeTo11 = sweepArea.relativeTo;
+                                value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + sweepArea.y;
                             }
                         }
-                        var337 = var284 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - sweepArea2.heiPx * 0.5;
+                        flag5 = value7 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - sweepArea.heiPx * 0.5;
                     } else {
-                        var337 = false;
+                        flag5 = false;
                     }
-                    if (var337) {
-                        var var339: Float;
-                        if (sweepArea2.relativeTo == null) {
-                            var339 = sweepArea2.y;
+                    if (flag5) {
+                        var value8: Float;
+                        if (sweepArea.relativeTo == null) {
+                            value8 = sweepArea.y;
                         } else {
-                            if (sweepArea2.relativeTo.affects[0].length > 0) {
+                            if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo12: Entity;
-                                relativeTo12 = sweepArea2.relativeTo;
-                                var339 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
+                                relativeTo12 = sweepArea.relativeTo;
+                                value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo13: Entity;
-                                relativeTo13 = sweepArea2.relativeTo;
-                                var339 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + sweepArea2.y;
+                                relativeTo13 = sweepArea.relativeTo;
+                                value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + sweepArea.y;
                             }
                         }
-                        var49 = var339 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + sweepArea2.heiPx * 0.5;
+                        flag = value8 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + sweepArea.heiPx * 0.5;
                     } else {
-                        var49 = false;
+                        flag = false;
                     }
                 }
             } else {
-                if (sweepArea2.isCircle) {
-                    var var397: Float;
-                    if (sweepArea2.relativeTo == null) {
-                        var397 = sweepArea2.x;
+                if (sweepArea.isCircle) {
+                    var value9: Float;
+                    if (sweepArea.relativeTo == null) {
+                        value9 = sweepArea.x;
                     } else {
                         var relativeTo14: Entity;
-                        relativeTo14 = sweepArea2.relativeTo;
-                        var397 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
+                        relativeTo14 = sweepArea.relativeTo;
+                        value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                     }
-                    var var413: Float;
-                    if (sweepArea2.relativeTo == null) {
-                        var413 = sweepArea2.y;
+                    var value10: Float;
+                    if (sweepArea.relativeTo == null) {
+                        value10 = sweepArea.y;
                     } else {
-                        if (sweepArea2.relativeTo.affects[0].length > 0) {
+                        if (sweepArea.relativeTo.affects[0].length > 0) {
                             var relativeTo15: Entity;
-                            relativeTo15 = sweepArea2.relativeTo;
-                            var413 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
+                            relativeTo15 = sweepArea.relativeTo;
+                            value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                         } else {
                             var relativeTo16: Entity;
-                            relativeTo16 = sweepArea2.relativeTo;
-                            var413 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + sweepArea2.y;
+                            relativeTo16 = sweepArea.relativeTo;
+                            value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + sweepArea.y;
                         }
                     }
-                    var var455: Float;
-                    var455 = (e.cx + e.xr) * 24.0;
-                    var var465: Float;
-                    var465 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    var49 = (var397 - var455) * (var397 - var455) + (var413 - var465) * (var413 - var465) <= (sweepArea2.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (sweepArea2.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                    var value11: Float;
+                    value11 = (e.cx + e.xr) * 24.0;
+                    var value12: Float;
+                    value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (sweepArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (sweepArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
-                    var var493: Float;
-                    if (sweepArea2.relativeTo == null) {
-                        var493 = sweepArea2.x;
+                    var value13: Float;
+                    if (sweepArea.relativeTo == null) {
+                        value13 = sweepArea.x;
                     } else {
                         var relativeTo17: Entity;
-                        relativeTo17 = sweepArea2.relativeTo;
-                        var493 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
+                        relativeTo17 = sweepArea.relativeTo;
+                        value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                     }
-                    var var551: Bool;
-                    if ((e.cx + e.xr) * 24.0 >= var493 - sweepArea2.widPx * 0.5 - e.radius * 0.75) {
-                        var var523: Float;
-                        if (sweepArea2.relativeTo == null) {
-                            var523 = sweepArea2.x;
+                    var flag6: Bool;
+                    if ((e.cx + e.xr) * 24.0 >= value13 - sweepArea.widPx * 0.5 - e.radius * 0.75) {
+                        var value14: Float;
+                        if (sweepArea.relativeTo == null) {
+                            value14 = sweepArea.x;
                         } else {
                             var relativeTo18: Entity;
-                            relativeTo18 = sweepArea2.relativeTo;
-                            var523 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
+                            relativeTo18 = sweepArea.relativeTo;
+                            value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + sweepArea.x * sweepArea.relativeTo.dir;
                         }
-                        var551 = (e.cx + e.xr) * 24.0 < var523 + sweepArea2.widPx * 0.5 + e.radius * 0.75;
+                        flag6 = (e.cx + e.xr) * 24.0 < value14 + sweepArea.widPx * 0.5 + e.radius * 0.75;
                     } else {
-                        var551 = false;
+                        flag6 = false;
                     }
-                    var var609: Bool;
-                    if (var551) {
-                        var var554: Float;
-                        if (sweepArea2.relativeTo == null) {
-                            var554 = sweepArea2.y;
+                    var flag7: Bool;
+                    if (flag6) {
+                        var value15: Float;
+                        if (sweepArea.relativeTo == null) {
+                            value15 = sweepArea.y;
                         } else {
-                            if (sweepArea2.relativeTo.affects[0].length > 0) {
+                            if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo19: Entity;
-                                relativeTo19 = sweepArea2.relativeTo;
-                                var554 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
+                                relativeTo19 = sweepArea.relativeTo;
+                                value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo20: Entity;
-                                relativeTo20 = sweepArea2.relativeTo;
-                                var554 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + sweepArea2.y;
+                                relativeTo20 = sweepArea.relativeTo;
+                                value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + sweepArea.y;
                             }
                         }
-                        var609 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= var554 - sweepArea2.heiPx * 0.5 - e.radius * 0.75;
+                        flag7 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - sweepArea.heiPx * 0.5 - e.radius * 0.75;
                     } else {
-                        var609 = false;
+                        flag7 = false;
                     }
-                    if (var609) {
-                        var var612: Float;
-                        if (sweepArea2.relativeTo == null) {
-                            var612 = sweepArea2.y;
+                    if (flag7) {
+                        var value16: Float;
+                        if (sweepArea.relativeTo == null) {
+                            value16 = sweepArea.y;
                         } else {
-                            if (sweepArea2.relativeTo.affects[0].length > 0) {
+                            if (sweepArea.relativeTo.affects[0].length > 0) {
                                 var relativeTo21: Entity;
-                                relativeTo21 = sweepArea2.relativeTo;
-                                var612 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
+                                relativeTo21 = sweepArea.relativeTo;
+                                value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - sweepArea.relativeTo.hei * 0.5 + sweepArea.y;
                             } else {
                                 var relativeTo22: Entity;
-                                relativeTo22 = sweepArea2.relativeTo;
-                                var612 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + sweepArea2.y;
+                                relativeTo22 = sweepArea.relativeTo;
+                                value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + sweepArea.y;
                             }
                         }
-                        var49 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < var612 + sweepArea2.heiPx * 0.5 + e.radius * 0.75;
+                        flag = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + sweepArea.heiPx * 0.5 + e.radius * 0.75;
                     } else {
-                        var49 = false;
+                        flag = false;
                     }
                 }
             }
         } else {
-            var49 = false;
+            flag = false;
         }
-        if (var49 && !e.cd.fastCheck.exists(591396864)) {
+        if (flag && !e.cd.fastCheck.exists(591396864)) {
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             var eCd: tool.Cooldown = e.cd;
             eCd._setF(591396864, 0.3 * e.cd.baseFps, false);
             var adjustedWeightFactor: Float = super.getAdjustedWeightFactor(e);
             var pow_: Float = (adjustedWeightFactor > 1.0 ? 1.0 : adjustedWeightFactor);
-            var var720: Float = (0.3 + Math.random() * 0.04999999999999999) * ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) * pow_;
-            e.bump(var720, 0.0, null);
+            var value17: Float = (0.3 + Math.random() * 0.04999999999999999) * ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) * pow_;
+            e.bump(value17, 0.0, null);
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, true, null);
                 var cd2: tool.Cooldown;
@@ -1113,11 +1113,11 @@ class BeholderTtcl extends en.Mob {
             this._level.fx.lightningBolt((bldr3.cx + bldr3.xr) * 24.0, (bldr2.cy + bldr2.yr) * 24.0 - bldr2.hei * 0.5, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.0, 2739096, 12536545, null, true, null);
         }
         if (this.lifeBar != null) {
-            var lifeBar2: LifeBar = this.lifeBar;
-            lifeBar2.visible = !this._isInGround;
-            lifeBar2.outline.visible = lifeBar2.lastMax.visible = lifeBar2.bar.visible = lifeBar2.bg.visible = lifeBar2.visible;
-            for (var111 in lifeBar2.lines) {
-                var111.visible = lifeBar2.visible;
+            var lifeBar: LifeBar = this.lifeBar;
+            lifeBar.visible = !this._isInGround;
+            lifeBar.outline.visible = lifeBar.lastMax.visible = lifeBar.bar.visible = lifeBar.bg.visible = lifeBar.visible;
+            for (line in lifeBar.lines) {
+                line.visible = lifeBar.visible;
             }
         }
         if (this._isInGround && !this.cd._hasSetF(-1667235840, 0.0025 * this.cd.baseFps, false)) {
@@ -1134,7 +1134,7 @@ class BeholderTtcl extends en.Mob {
                 var tw2: Tweenie;
                 tw2 = this.tw;
 
-                tw2.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(var1: Dynamic): Void { this.fxSweep.alpha = cast(var1, Float); }, null, 0.5, null, 200.0);
+                tw2.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(alpha: Dynamic): Void { this.fxSweep.alpha = cast(alpha, Float); }, null, 0.5, null, 200.0);
             }
         } else {
             if (this.fxSweepVisible) {
@@ -1142,7 +1142,7 @@ class BeholderTtcl extends en.Mob {
                 var tw3: Tweenie;
                 tw3 = this.tw;
 
-                tw3.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(var1: Dynamic): Void { this.fxSweep.alpha = cast(var1, Float); }, null, 0.0, null, 200.0);
+                tw3.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(alpha: Dynamic): Void { this.fxSweep.alpha = cast(alpha, Float); }, null, 0.0, null, 200.0);
             }
         }
     }

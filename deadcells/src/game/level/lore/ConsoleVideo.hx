@@ -49,15 +49,15 @@ class ConsoleVideo extends LoreManager {
                 this.treasure = treasureChest;
                 e = super.getExaminable("treas");
                 this.get_viewport().track(e, true);
-                var var97: Int = 0;
-                var var100: Array<en.GroundPart> = pr.Level.inlineL41(this.level.entitiesByClass, 45246);
+                var n2: Int = 0;
+                var inlineL41: Array<en.GroundPart> = pr.Level.inlineL41(this.level.entitiesByClass, 45246);
                 while (true) {
-                    if (var97 >= var100.length) {
+                    if (n2 >= inlineL41.length) {
                         break;
                     }
                     var e1: en.GroundPart;
-                    e1 = var100[var97];
-                    var97++;
+                    e1 = inlineL41[n2];
+                    n2++;
                     e1.destroy();
                 }
             case "kill":
@@ -83,10 +83,10 @@ class ConsoleVideo extends LoreManager {
         this.level.scroller.addChildAt(e.spr, Const.DP_ROOM_FRONT_HERO);
         e.disableAllPhysics(true);
         pr.Game.ME.delayer.addS(null, function() { e.collisionMode = CollisionMode.Normal; return; }, 0.5);
-        var var48: Float = (h.cx + h.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
-        var var51: Int = y * 24;
-        var var55: Float = 1.0 + Math.random() * 9.0;
-        e.setPosPixel(var48, var51 + var55);
+        var value: Float = (h.cx + h.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+        var n3: Int = y * 24;
+        var value2: Float = 1.0 + Math.random() * 9.0;
+        e.setPosPixel(value, n3 + value2);
         e.dy = 0.1 + Math.random() * 0.19999999999999998;
         return;
     }, 0.2 * i / (n - 1) + Math.random() * 0.06);

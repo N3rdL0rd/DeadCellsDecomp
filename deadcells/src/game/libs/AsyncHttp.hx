@@ -74,11 +74,11 @@ class AsyncHttp {
         if (this.started != null) {
             throw "started";
         }
-        var params2: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.params;
-        var var8: (({ var param: String; var value: String; }) -> Bool) = (p) -> p.param != param;
-        var var9: ((Dynamic) -> Bool);
-        var9 = var8;
-        this.params = Lambda.filter(params2, var9);
+        var params: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.params;
+        var fn: (({ var param: String; var value: String; }) -> Bool) = (p) -> p.param != param;
+        var fn2: ((Dynamic) -> Bool);
+        fn2 = fn;
+        this.params = Lambda.filter(params, fn2);
         this.params.push({ param: param, value: value });
         return this;
     }
@@ -104,9 +104,9 @@ class AsyncHttp {
             throw "started";
         }
         this.post = cast(post, Bool);
-        var var9: Null<Float> = Sys.time();
-        this.started = var9;
-        this.lastProgress = this.lastActive = cast(var9, Float);
+        var time: Null<Float> = Sys.time();
+        this.started = time;
+        this.lastProgress = this.lastActive = cast(time, Float);
         AsyncHttp.getWorker().add(this);
     }
 
@@ -126,8 +126,8 @@ class AsyncHttp {
         this.secure=url_regexp.matched(1)=="https://";
         var portString=url_regexp.matched(3);
         this.port = portString==null || portString=="" ? (this.secure?443:80) : cast(Std.parseInt(portString.substr(1,portString.length-1)),Int);
-        var var18: sys.net.Socket = (this.secure ? new sys.ssl.Socket() : new sys.net.Socket());
-        this.sock = var18;
+        var socket: sys.net.Socket = (this.secure ? new sys.ssl.Socket() : new sys.net.Socket());
+        this.sock = socket;
         this.sock.custom = this;
         this.sock.setBlocking(false);
         this.sock.setFastSend(true);
@@ -303,8 +303,8 @@ class AsyncHttp {
                 add = this.file.size;
             }
             add = this.file.io.readBytes(this.buf, k, add);
-            var file2: { var filename: String; var io: haxe.io.Input; var mimeType: String; var param: String; var size: Int; } = this.file;
-            file2.size -= add;
+            var file: { var filename: String; var io: haxe.io.Input; var mimeType: String; var param: String; var size: Int; } = this.file;
+            file.size -= add;
             this.bufsize = k + add;
         } else {
             if (this.bufpos == this.bufsize && this.file != null) {
@@ -352,8 +352,8 @@ class AsyncHttp {
                             case "deflate":
                                 dat = haxe.zip.Uncompress.run(dat, null);
                             case "gzip":
-                                var read2 = (new Reader(new haxe.io.BytesInput(dat, 0, dat.length))).read();
-                                dat = read2.data;
+                                var read = (new Reader(new haxe.io.BytesInput(dat, 0, dat.length))).read();
+                                dat = read.data;
                             default:
                                 throw "Invalid transfert encoding";
                         }
@@ -387,12 +387,12 @@ class AsyncHttp {
                 break;
             }
             this.bufpos = 0;
-            var buf2: haxe.io.Bytes = this.buf;
+            var buf: haxe.io.Bytes = this.buf;
             var bufsize2: Int = this.bufsize;
-            if (bufsize2 < 0 || buf2.length < bufsize2) {
+            if (bufsize2 < 0 || buf.length < bufsize2) {
                 throw haxe.io.Error.OutsideBounds;
             }
-            (@:privateAccess this.hbuffer.__add((@:privateAccess buf2.b), 0, bufsize2));
+            (@:privateAccess this.hbuffer.__add((@:privateAccess buf.b), 0, bufsize2));
             var bufsize3: Int = this.bufsize;
             var c: Int;
             switch (bufsize3) {
@@ -482,13 +482,13 @@ class AsyncHttp {
             var hname: String;
             hname = a.shift();
             var hval: String = (a.length == 1 ? a[0] : a.join(": "));
-            var rtrim2: String;
-            rtrim2 = StringTools.rtrim(hval);
-            hval = StringTools.ltrim(rtrim2);
+            var rtrim: String;
+            rtrim = StringTools.rtrim(hval);
+            hval = StringTools.ltrim(rtrim);
             rh.set(hname, hval);
-            var toLowerCase2: String;
-            toLowerCase2 = hname.toLowerCase();
-            switch (toLowerCase2) {
+            var toLowerCase: String;
+            toLowerCase = hname.toLowerCase();
+            switch (toLowerCase) {
                 case "content-encoding":
                     this.cencoding = hval.toLowerCase();
                 case "content-length":
@@ -543,9 +543,9 @@ class AsyncHttp {
             if (this.chunk_buf != null) {
                 var b: haxe.io.BytesBuffer;
                 b = new haxe.io.BytesBuffer();
-                var chunk_buf2: haxe.io.Bytes;
-                chunk_buf2 = this.chunk_buf;
-                (@:privateAccess b.__add((@:privateAccess chunk_buf2.b), 0, chunk_buf2.length));
+                var chunk_buf: haxe.io.Bytes;
+                chunk_buf = this.chunk_buf;
+                (@:privateAccess b.__add((@:privateAccess chunk_buf.b), 0, chunk_buf.length));
                 if (len < 0 || buf.length < len) {
                     throw haxe.io.Error.OutsideBounds;
                 }
@@ -589,10 +589,10 @@ class AsyncHttp {
             if (this.chunk_size > 0) {
                 api.writeBytes(buf, 0, this.chunk_size);
             }
-            var var77: Int = len - end;
-            len = var77;
+            var n: Int = len - end;
+            len = n;
             this.chunk_size = null;
-            if (var77 == 0) {
+            if (n == 0) {
                 return true;
             }
             return this.readChunk(chunk_re, api, buf.sub(end, len), len);

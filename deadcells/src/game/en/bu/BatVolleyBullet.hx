@@ -27,11 +27,11 @@ class BatVolleyBullet extends en.Bullet {
         this.itemInf = Data.item.byId.get("BatVolley");
         this.radius = 24.0;
         this.frict = 1.0;
-        var var41: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var41) {
-            this.onDirChange(var41);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var41;
+        @:bypassAccessor this.dir = dir2;
         super.initOrigin(from.get_shootX(), from.get_shootY());
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1035993088, cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
@@ -54,9 +54,9 @@ class BatVolleyBullet extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
+        var spr: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-                spr2.set(assetsGameElements, "batVolley");
+                spr.set(assetsGameElements, "batVolley");
         this.spr.get_anim().registerStateAnim("batVolley", 0, 0.7, function(): Bool {
         if (this.life > 0) {
             return !this.destroyed;
@@ -72,12 +72,12 @@ class BatVolleyBullet extends en.Bullet {
     public override function onTouchValidTarget(e: Entity): Void {
         this.atk.setTag(2, this.hasHit);
         super.onTouchValidTarget(e);
-        var var7: Null<Float> = 1.0;
-        if (var7 == null) {
-            var7 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(8388608, 1.2 * cast(var7, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(8388608, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         this.hasHit = true;
     }
 

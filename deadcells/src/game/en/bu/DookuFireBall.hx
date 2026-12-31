@@ -26,28 +26,28 @@ class DookuFireBall extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "nucleus");
+        var spr: HSprite = this.spr;
+                spr.set(null, "nucleus");
         this.sprScaleX = this.sprScaleY = 0.7;
         this.spr.blendMode = h2d.BlendMode.Add;
         var color2: Int = this.color;
         var sprColor: h3d.Vector = this.spr.color;
-        var var32: Null<Float> = 1.0;
-        if (var32 == null) {
-            var32 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var109: Int = Std.int(cast(var32, Float) * 255.0) << 24 | color2;
-        sprColor.x = (var109 >> 16 & 255) / 255.0;
-        sprColor.y = (var109 >> 8 & 255) / 255.0;
-        sprColor.z = (var109 & 255) / 255.0;
-        sprColor.w = (var109 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | color2;
+        sprColor.x = (n >> 16 & 255) / 255.0;
+        sprColor.y = (n >> 8 & 255) / 255.0;
+        sprColor.z = (n & 255) / 255.0;
+        sprColor.w = (n >>> 24) / 255.0;
         var color3: Int = this.color;
-        var var135: Null<Float> = 2.5;
-        if (var135 == null) {
-            var135 = 1.0;
+        var value2: Null<Float> = 2.5;
+        if (value2 == null) {
+            value2 = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(color3, 1.2 * cast(var135, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(color3, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public override function vanish(): Void {
@@ -58,12 +58,12 @@ class DookuFireBall extends en.Bullet {
     public override function onTouchValidTarget(e: Entity): Void {
         super.onTouchValidTarget(e);
         if (this.atk != null && this.atk.isSuccess()) {
-            var var7: Null<Float> = cast 4;
-            if (var7 == null) {
-                var7 = 1.0;
+            var value: Null<Float> = cast 4;
+            if (value == null) {
+                value = 1.0;
             }
             super.removeAllLights(true);
-            super.createLight(8388608, 1.2 * cast(var7, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            super.createLight(8388608, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         }
     }
 

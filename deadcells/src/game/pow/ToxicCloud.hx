@@ -11,81 +11,81 @@ class ToxicCloud extends Power {
             (cast this.owner : en.Hero).airControl();
         }
         var spd: Float = 6.0;
-        var play2: AnimManager = owner.spr.get_anim().play("headPopStart", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = spd;
+        var play: AnimManager = owner.spr.get_anim().play("headPopStart", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = spd;
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         var d: Float = owner.spr.get_anim().getDurationS(30.0) / spd + 0.03;
         super.setDurationS(d);
         (cast this.owner : en.Hero).lockControlsS(d + 0.03);
     }
 
     public override function onEnd(): Void {
-        var var26;
+        var itemData;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
-        var var30: String;
+        var level2: String;
         super.onEnd();
-        var audioTmp1 = this.owner._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_poisongas.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = this.owner._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_poisongas.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         FlashLight.create(this.owner._level, this.owner.get_shootX(), this.owner.get_shootY(), 8435783, 168.0, cast 1, 1.5, null);
         var owner3: Entity = this.owner;
         var owner2: Entity = this.owner;
         this.owner._level.fx.radiusExplosion((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 72.0, 10803749);
         if (this.item == null) {
-            var26 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 dataItem4 = Data.item;
-                kind5 = item3.kind;
+                kind5 = item.kind;
                 switch (kind5) {
                     case Weapon(enumParam88):
-                        var30 = enumParam88;
+                        level2 = enumParam88;
                     case Active(enumParam89):
-                        var30 = enumParam89;
+                        level2 = enumParam89;
                     case Talisman(enumParam90):
-                        var30 = enumParam90;
+                        level2 = enumParam90;
                     case BagItem(enumParam91):
-                        var30 = enumParam91;
+                        level2 = enumParam91;
                     case __D_Passive:
-                        var30 = null;
+                        level2 = null;
                     case Consumable(enumParam92):
-                        var30 = enumParam92;
+                        level2 = enumParam92;
                     case PreciousLoot(enumParam93):
-                        var30 = enumParam93;
+                        level2 = enumParam93;
                     case Meta(enumParam94):
-                        var30 = enumParam94;
+                        level2 = enumParam94;
                     case Perk(enumParam95):
-                        var30 = enumParam95;
+                        level2 = enumParam95;
                     case Skin(enumParam96):
-                        var30 = enumParam96;
+                        level2 = enumParam96;
                     case Head(enumParam97):
-                        var30 = enumParam97;
+                        level2 = enumParam97;
                     case Aspect(enumParam98):
-                        var30 = enumParam98;
+                        level2 = enumParam98;
                     case BossRushStatueUnlock(enumParam99):
-                        var30 = enumParam99;
+                        level2 = enumParam99;
                 }
-                item3._itemData = dataItem4.byId.get(var30);
+                item._itemData = dataItem4.byId.get(level2);
             }
-            var26 = item3._itemData;
+            itemData = item._itemData;
         }
-        var r: Int = Std.int(cast(var26.props.range, Float));
+        var r: Int = Std.int(cast(itemData.props.range, Float));
         Bresenham.iterateDisc(this.owner.cx, this.owner.cy, r, function(x: Int, y: Int) {
-        var var16: Bool;
-        var var20: Rows.ItemRow2;
+        var flag: Bool;
+        var itemData2: Rows.ItemRow2;
         var arg0Item: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var25: String;
+        var enumParam: String;
         var kind5: Rows.ItemRow2;
         var arg0Item2: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var31: Rows.ItemRow2;
+        var itemData3: Rows.ItemRow2;
         var arg0Item3: tool.InventItem;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
@@ -94,18 +94,18 @@ class ToxicCloud extends Power {
         }
         if (((y % 2 + x) : Int) % 2 != 0) {
             var arg0Owner: Entity = this.owner;
-            var var40: Float = arg0Owner.cx + arg0Owner.xr;
-            var var46: Float = arg0Owner.cy + arg0Owner.yr - 0.020833333333333332 * arg0Owner.hei;
-            var var49: Float = x + 0.5;
-            var var51: Float = y + 0.5;
-            var16 = Math.sqrt((var40 - var49) * (var40 - var49) + (var46 - var51) * (var46 - var51)) <= 4.0;
+            var value2: Float = arg0Owner.cx + arg0Owner.xr;
+            var value3: Float = arg0Owner.cy + arg0Owner.yr - 0.020833333333333332 * arg0Owner.hei;
+            var value4: Float = x + 0.5;
+            var value5: Float = y + 0.5;
+            flag = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5)) <= 4.0;
         } else {
-            var16 = false;
+            flag = false;
         }
-        if (var16 || Std.random(100) < 50) {
-            var var66: Float = 0.8 + Math.random() * 0.3999999999999999;
+        if (flag || Std.random(100) < 50) {
+            var value6: Float = 0.8 + Math.random() * 0.3999999999999999;
             if (this.item == null) {
-                var20 = null;
+                itemData2 = null;
             } else {
                 arg0Item = this.item;
                 if (arg0Item._itemData == null) {
@@ -113,37 +113,37 @@ class ToxicCloud extends Power {
                     kind2 = arg0Item.kind;
                     switch (kind2) {
                         case Weapon(enumParam148):
-                            var25 = enumParam148;
+                            enumParam = enumParam148;
                         case Active(enumParam149):
-                            var25 = enumParam149;
+                            enumParam = enumParam149;
                         case Talisman(enumParam150):
-                            var25 = enumParam150;
+                            enumParam = enumParam150;
                         case BagItem(enumParam151):
-                            var25 = enumParam151;
+                            enumParam = enumParam151;
                         case __D_Passive:
-                            var25 = null;
+                            enumParam = null;
                         case Consumable(enumParam152):
-                            var25 = enumParam152;
+                            enumParam = enumParam152;
                         case PreciousLoot(enumParam153):
-                            var25 = enumParam153;
+                            enumParam = enumParam153;
                         case Meta(enumParam154):
-                            var25 = enumParam154;
+                            enumParam = enumParam154;
                         case Perk(enumParam155):
-                            var25 = enumParam155;
+                            enumParam = enumParam155;
                         case Skin(enumParam156):
-                            var25 = enumParam156;
+                            enumParam = enumParam156;
                         case Head(enumParam157):
-                            var25 = enumParam157;
+                            enumParam = enumParam157;
                         case Aspect(enumParam158):
-                            var25 = enumParam158;
+                            enumParam = enumParam158;
                         case BossRushStatueUnlock(enumParam159):
-                            var25 = enumParam159;
+                            enumParam = enumParam159;
                     }
-                    arg0Item._itemData = dataItem.byId.get(var25);
+                    arg0Item._itemData = dataItem.byId.get(enumParam);
                 }
-                var20 = (cast arg0Item._itemData);
+                itemData2 = (cast arg0Item._itemData);
             }
-            var aoeDuration: Float = var66 * cast(var20.props.aoeDuration, Float);
+            var aoeDuration: Float = value6 * cast(itemData2.props.aoeDuration, Float);
             if (this.item == null) {
                 kind5 = null;
             } else {
@@ -153,40 +153,40 @@ class ToxicCloud extends Power {
                     kind3 = arg0Item2.kind;
                     switch (kind3) {
                         case Weapon(enumParam160):
-                            var25 = enumParam160;
+                            enumParam = enumParam160;
                         case Active(enumParam161):
-                            var25 = enumParam161;
+                            enumParam = enumParam161;
                         case Talisman(enumParam162):
-                            var25 = enumParam162;
+                            enumParam = enumParam162;
                         case BagItem(enumParam163):
-                            var25 = enumParam163;
+                            enumParam = enumParam163;
                         case __D_Passive:
-                            var25 = null;
+                            enumParam = null;
                         case Consumable(enumParam164):
-                            var25 = enumParam164;
+                            enumParam = enumParam164;
                         case PreciousLoot(enumParam165):
-                            var25 = enumParam165;
+                            enumParam = enumParam165;
                         case Meta(enumParam166):
-                            var25 = enumParam166;
+                            enumParam = enumParam166;
                         case Perk(enumParam167):
-                            var25 = enumParam167;
+                            enumParam = enumParam167;
                         case Skin(enumParam168):
-                            var25 = enumParam168;
+                            enumParam = enumParam168;
                         case Head(enumParam169):
-                            var25 = enumParam169;
+                            enumParam = enumParam169;
                         case Aspect(enumParam170):
-                            var25 = enumParam170;
+                            enumParam = enumParam170;
                         case BossRushStatueUnlock(enumParam171):
-                            var25 = enumParam171;
+                            enumParam = enumParam171;
                     }
-                    arg0Item2._itemData = dataItem2.byId.get(var25);
+                    arg0Item2._itemData = dataItem2.byId.get(enumParam);
                 }
                 kind5 = (cast arg0Item2._itemData);
             }
             var value: Float = Const.scaleHeroValueToTier(kind5.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
-            var var30: pr.Level = this.owner._level;
+            var level2: pr.Level = this.owner._level;
             if (this.item == null) {
-                var31 = null;
+                itemData3 = null;
             } else {
                 arg0Item3 = this.item;
                 if (arg0Item3._itemData == null) {
@@ -194,37 +194,37 @@ class ToxicCloud extends Power {
                     kind4 = arg0Item3.kind;
                     switch (kind4) {
                         case Weapon(enumParam172):
-                            var25 = enumParam172;
+                            enumParam = enumParam172;
                         case Active(enumParam173):
-                            var25 = enumParam173;
+                            enumParam = enumParam173;
                         case Talisman(enumParam174):
-                            var25 = enumParam174;
+                            enumParam = enumParam174;
                         case BagItem(enumParam175):
-                            var25 = enumParam175;
+                            enumParam = enumParam175;
                         case __D_Passive:
-                            var25 = null;
+                            enumParam = null;
                         case Consumable(enumParam176):
-                            var25 = enumParam176;
+                            enumParam = enumParam176;
                         case PreciousLoot(enumParam177):
-                            var25 = enumParam177;
+                            enumParam = enumParam177;
                         case Meta(enumParam178):
-                            var25 = enumParam178;
+                            enumParam = enumParam178;
                         case Perk(enumParam179):
-                            var25 = enumParam179;
+                            enumParam = enumParam179;
                         case Skin(enumParam180):
-                            var25 = enumParam180;
+                            enumParam = enumParam180;
                         case Head(enumParam181):
-                            var25 = enumParam181;
+                            enumParam = enumParam181;
                         case Aspect(enumParam182):
-                            var25 = enumParam182;
+                            enumParam = enumParam182;
                         case BossRushStatueUnlock(enumParam183):
-                            var25 = enumParam183;
+                            enumParam = enumParam183;
                     }
-                    arg0Item3._itemData = dataItem3.byId.get(var25);
+                    arg0Item3._itemData = dataItem3.byId.get(enumParam);
                 }
-                var31 = (cast arg0Item3._itemData);
+                itemData3 = (cast arg0Item3._itemData);
             }
-            var30.addAreaAffectS(x, y, aoeDuration, 119, cast(var31.props.duration, Float), value, cast this.item.affixes);
+            level2.addAreaAffectS(x, y, aoeDuration, 119, cast(itemData3.props.duration, Float), value, cast this.item.affixes);
         }
     });
     }

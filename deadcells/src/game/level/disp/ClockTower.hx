@@ -153,23 +153,23 @@ class ClockTower extends BiomeDisp {
                 if (!(rpName != null && rpFrame >= 0 && levelSlib.groups.exists(rpName) && (levelSlib.groups.get(rpName) : LibGroup).frames.length > rpFrame && c.wid >= ct.angleSize && c.hei >= ct.angleSize)) { continue; }
                     t1 = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
                     var dx: Int;
-                    var var2210: Int;
+                    var dx2: Int;
                     if (hdir > 0) {
-                        var2210 = -ct.angleSize;
+                        dx2 = -ct.angleSize;
                     } else {
                         dx = ct.angleSize;
-                        var2210 = dx;
+                        dx2 = dx;
                     }
                     var dy: Int = (vdir > 0 ? ct.angleSize : -ct.angleSize);
                     if (hdir < 0) {
                         t1.flipX();
                     }
-                    var var278: Int = (c.x + var2210) * 24;
-                    var var282: Int = (c.y + dy) * 24;
-                    var xmin: Int = Math.floor((var278 + t1.dx) / 24.0);
-                    var ymin: Int = Math.floor((var282 + t1.dy) / 24.0);
-                    var xmax: Int = Math.ceil((var278 + t1.dx + t1.width) / 24.0);
-                    var ymax: Int = Math.ceil((var282 + t1.dy + t1.height) / 24.0);
+                    var n: Int = (c.x + dx2) * 24;
+                    var n2: Int = (c.y + dy) * 24;
+                    var xmin: Int = Math.floor((n + t1.dx) / 24.0);
+                    var ymin: Int = Math.floor((n2 + t1.dy) / 24.0);
+                    var xmax: Int = Math.ceil((n + t1.dx + t1.width) / 24.0);
+                    var ymax: Int = Math.ceil((n2 + t1.dy + t1.height) / 24.0);
                     var xminIgnore: Int = (hdir > 0 ? xmin : xmax - ct.angleSize);
                     var xmaxIgnore: Int = (hdir > 0 ? xmin + ct.angleSize : xmax);
                     var yminIgnore: Int = (vdir > 0 ? ymax - ct.angleSize : ymin);
@@ -181,16 +181,16 @@ class ClockTower extends BiomeDisp {
                                 continue;
                             }
                             var lmap3: LevelMap = this.lmap;
-                            var var314: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
-                            var var84: Bool;
-                            if (var314 & 64 == 0) {
+                            var decoGrid3: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
+                            var flag: Bool;
+                            if (decoGrid3 & 64 == 0) {
                                 var lmap2: LevelMap = this.lmap;
-                                var var329: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                                var84 = var329 & 2 != 0;
+                                var decoGrid4: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
+                                flag = decoGrid4 & 2 != 0;
                             } else {
-                                var84 = true;
+                                flag = true;
                             }
-                            if (var84) {
+                            if (flag) {
                                 valid = false;
                                 break;
                             }
@@ -205,13 +205,13 @@ class ClockTower extends BiomeDisp {
                                 continue;
                             }
                             var lmap4: LevelMap = this.lmap;
-                            var var344: Int = cx + cy * lmap4.wid;
-                            var decoGrid2: Array<Int> = lmap4.decoGrid;
-                            var varrmw0: Int = decoGrid2[var344];
-                            decoGrid2[var344] = varrmw0 | 2;
+                            var n3: Int = cx + cy * lmap4.wid;
+                            var decoGrid: Array<Int> = lmap4.decoGrid;
+                            var varrmw: Int = decoGrid[n3];
+                            decoGrid[n3] = varrmw | 2;
                         }
                     }
-                    super.addPixelTile(this.groupFrontWalls, t1, var278, var282 + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
+                    super.addPixelTile(this.groupFrontWalls, t1, n, n2 + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
                     break;
             }
         }
@@ -222,10 +222,10 @@ class ClockTower extends BiomeDisp {
             }
             var ispace: Int;
             if (nramps % 2 != 0 && nramps > 3) {
-                var rng2: Rand = this.rng;
-                var var390: Float = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var390;
-                ispace = 2 + ((Std.int(var390) & 1073741823) : Int) % ((nramps - 2 - 2 + 1) : Int);
+                var rng: Rand = this.rng;
+                var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                rng.seed = seed;
+                ispace = 2 + ((Std.int(seed) & 1073741823) : Int) % ((nramps - 2 - 2 + 1) : Int);
             } else {
                 ispace = -1;
             }
@@ -247,23 +247,23 @@ class ClockTower extends BiomeDisp {
             var mcx: Int = r.x + m.cx;
             var mcy: Int = r.y + m.cy;
             if (m.customId == "bridgeArch") {
-                var var19: Null<Float> = 0.0;
-                var var20: Null<Float> = 1.0;
+                var centerFactorX: Null<Float> = 0.0;
+                var centerFactorY: Null<Float> = 1.0;
                 var __dcNs: Null<Bool> = null;
                 var __dcNp: Null<h2d.Object> = null;
-                if (var20 == null) {
-                    var20 = 0.0;
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var19 == null) {
-                    var19 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
                 e = new HSprite(self.level.slib, "bridgeArch", 0);
                 if (__dcNp != null) {
                     __dcNp.addChild(e);
                 }
                 ePivot = e.pivot;
-                ePivot.centerFactorX = cast(var19, Float);
-                ePivot.centerFactorY = cast(var20, Float);
+                ePivot.centerFactorX = cast(centerFactorX, Float);
+                ePivot.centerFactorY = cast(centerFactorY, Float);
                 ePivot.usingFactor = true;
                 ePivot.isUndefined = false;
                 if (__dcNs != null) {
@@ -339,8 +339,8 @@ var zero = 0;
 if (zero < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= zero) {
 throw "Unknown group " + "alcove";
 }
-var var36 = (rngRandom == null ? Std.random : rngRandom);
-var frame = var36((levelSlib.groups.get("alcove") : LibGroup).frames.length);
+var rngRandom2 = (rngRandom == null ? Std.random : rngRandom);
+var frame = rngRandom2((levelSlib.groups.get("alcove") : LibGroup).frames.length);
 var tile2 = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
 var px = Std.int(z.xmin * 24 + (margin + tile2.width) * (i + 1) - (tile2.width >> 1));
 tile2 = super.addPixelTile(this.groupBackWallProps, tile2, px, floorY, 786432, null, null, null, null, null);
@@ -387,9 +387,9 @@ super.addDecoLight(px, floorY - 24, "Lantern");
 }
 
     public override function renderFrontCorner(type: CornerType, cx: Int, cy: Int, wid: Int, hei: Int, stonePF: Bool): Void {
-        var lmap2: LevelMap = this.lmap;
-        var var19: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-        if (var19 & 8 != 0) {
+        var lmap: LevelMap = this.lmap;
+        var decoGrid: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
+        if (decoGrid & 8 != 0) {
             super.renderFrontCorner(type, cx, cy, wid, hei, stonePF);
         }
     }
@@ -407,14 +407,14 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         var rpSky8 = "bg/" + "sky";
         var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(rpSky8, rpOwner.rng.random, null), p);
         {
-        var var16: Float = p.vwid;
+        var vwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
-        sky.scaleX = ((pBounds.xMax - pBounds.xMin - var16) * p.scrollX + var16) / sky.tile.width;
+        sky.scaleX = ((pBounds.xMax - pBounds.xMin - vwid) * p.scrollX + vwid) / sky.tile.width;
         }
         {
-        var var16 = p.vhei;
+        var vwid = p.vhei;
         var pBounds2: h2d.col.Bounds = p.bounds;
-        sky.scaleY = ((pBounds2.yMax - pBounds2.yMin - var16) * p.scrollY + var16) / sky.tile.height;
+        sky.scaleY = ((pBounds2.yMax - pBounds2.yMin - vwid) * p.scrollY + vwid) / sky.tile.height;
         }
         sky.blendMode = h2d.BlendMode.None;
         p = super.createParallax(Const.DP_BACKGROUND, 0.04, 0.04);
@@ -460,12 +460,12 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         (cast p1.addShader(new LScatContrib(0.25)) : LScatContrib);
         p1.blendMode = h2d.BlendMode.Alpha;
         var rpX:Null<Float> = null; var rpY:Null<Float> = null;
-        var var221: String = "bg/" + "cloud";
-        var var225: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        for (var228 in (var221 == null ? atlas.currentGroup : atlas.groups.get(var221)).anim) {
-            var225.push(atlas.getTile(var221, var228, rpX, rpY, null));
+        var str: String = "bg/" + "cloud";
+        var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        for (item in (str == null ? atlas.currentGroup : atlas.groups.get(str)).anim) {
+            tiles.push(atlas.getTile(str, item, rpX, rpY, null));
         }
-        var cloudTiles: Array<h2d.Tile> = var225;
+        var cloudTiles: Array<h2d.Tile> = tiles;
         var cloudAvgArea: Float = 0.0;
         var cloudMinScroll: Float = 0.2;
         for (c1 in cloudTiles) {
@@ -473,14 +473,14 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         }
         cloudAvgArea /= cloudTiles.length;
         var lmapBounds9: h2d.col.Bounds = this.lmap.bounds;
-        var var249: Float = (lmapBounds9.xMax - lmapBounds9.xMin) * 0.5;
+        var xMax: Float = (lmapBounds9.xMax - lmapBounds9.xMin) * 0.5;
         var lmapBounds10: h2d.col.Bounds = this.lmap.bounds;
-        var var253: Float = lmapBounds10.yMax - lmapBounds10.yMin;
+        var yMax: Float = lmapBounds10.yMax - lmapBounds10.yMin;
         var bounds: h2d.col.Bounds = new h2d.col.Bounds();
         bounds.xMin = 0.0;
         bounds.yMin = 0.0;
-        bounds.xMax = var249;
-        bounds.yMax = var253;
+        bounds.xMax = xMax;
+        bounds.yMax = yMax;
         var density: Float = 0.33;
         var nclouds: Int = Std.int((bounds.xMax - bounds.xMin) * (bounds.yMax - bounds.yMin) / cloudAvgArea * cloudMinScroll * density);
         var points: Array<h2d.col.Point> = cast tool.VoronoiExt.genPoints(this.rng, Const.VORONOI_EPSILON, 0.0, 0.0, bounds.xMax - bounds.xMin, bounds.yMax - bounds.yMin, nclouds);
@@ -491,11 +491,11 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         diag = tool.VoronoiExt.relax(this.voronoi, diag, bounds);
         diag = tool.VoronoiExt.relax(this.voronoi, diag, bounds);
         diag = tool.VoronoiExt.relax(this.voronoi, diag, bounds);
-        var var88: Array<h2d.col.Point> = ([] : Array<h2d.col.Point>);
+        var points2: Array<h2d.col.Point> = ([] : Array<h2d.col.Point>);
         for (c in diag.cells) {
-            var88.push(tool.VoronoiExt.cellCentroid(c));
+            points2.push(tool.VoronoiExt.cellCentroid(c));
         }
-        points = var88;
+        points = points2;
         var layers: Array<ParallaxLayer> = ([] : Array<ParallaxLayer>);
         layers.push(p1.createLayer(0, cloudMinScroll, cloudMinScroll));
         layers.push(p1.createLayer(0, cloudMinScroll + 0.1, cloudMinScroll + 0.1));
@@ -525,17 +525,17 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         e1.alpha = 0.5;
         {
         var lmapBounds11: h2d.col.Bounds = this.lmap.bounds;
-        var var372: Int = Math.ceil(lmapBounds11.xMax - lmapBounds11.xMin);
+        var n: Int = Math.ceil(lmapBounds11.xMax - lmapBounds11.xMin);
         var lmapBounds12: h2d.col.Bounds = this.lmap.bounds;
-        var fog1: h2d.Bitmap = super.addBgScroller(0, var372, 0, Math.ceil(lmapBounds12.yMax - lmapBounds12.yMin), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.45, null, (null : Null<Float>), null);
-        this.fogs.push(fog1);
+        var fog: h2d.Bitmap = super.addBgScroller(0, n, 0, Math.ceil(lmapBounds12.yMax - lmapBounds12.yMin), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.45, null, (null : Null<Float>), null);
+        this.fogs.push(fog);
         for (f in this.fogs) {
             var fColor: h3d.Vector = f.color;
-            var cloudColor2: h3d.Vector = this.cloudColor;
-            fColor.x = cloudColor2.x;
-            fColor.y = cloudColor2.y;
-            fColor.z = cloudColor2.z;
-            fColor.w = cloudColor2.w;
+            var cloudColor: h3d.Vector = this.cloudColor;
+            fColor.x = cloudColor.x;
+            fColor.y = cloudColor.y;
+            fColor.z = cloudColor.z;
+            fColor.w = cloudColor.w;
             f.blendMode = h2d.BlendMode.Add;
         }
         }
@@ -584,8 +584,8 @@ super.addDecoLight(px, floorY - 24, "Lantern");
             var th = rmap.getDensityThreshold(density1);
             for (i in 0...s.b.x - s.a.x) {
                 if (rmap.data[i] >= th) {
-                    var var582: Float = (s.a.x + i) * 24;
-                    var var584: Float = s.a.y * 24;
+                    var x: Float = (s.a.x + i) * 24;
+                    var y: Float = s.a.y * 24;
                     var arrayPick2: String = rpOwner.rng.arrayPick((cast ids : Array<Dynamic>));
                     var levelSlib2: SpriteLib = rpOwner.level.slib;
                     if (hSpriteBatch.tile.isDisposed() && levelSlib2.pages.length == 1) {
@@ -607,20 +607,20 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                             hSpriteBE.onAnimManAlloc(hSpriteBE._animManager);
                         }
                     }
-                    var var607: AnimManager = hSpriteBE._animManager;
-                    var607.genSpeed = 0.25;
+                    var animManager: AnimManager = hSpriteBE._animManager;
+                    animManager.genSpeed = 0.25;
                     var pivot3: SpritePivot = hSpriteBE.pivot;
                     pivot3.centerFactorX = 0.5;
                     pivot3.centerFactorY = 0.5;
                     pivot3.usingFactor = true;
                     pivot3.isUndefined = false;
                     hSpriteBE.updateTile();
-                    hSpriteBE.x = var582;
-                    hSpriteBE.y = var584;
+                    hSpriteBE.x = x;
+                    hSpriteBE.y = y;
                     var rng2: Rand = rpOwner.rng;
-                    var var619: Float = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var619;
-                    rpOwner.gears.push(new Gear(hSpriteBE, 0.1 + ((Std.int(var619) & 1073741823) : Int) % 10007 / 10007.0 * 0.9));
+                    var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+                    rng2.seed = seed;
+                    rpOwner.gears.push(new Gear(hSpriteBE, 0.1 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.9));
                 }
             }
         }
@@ -631,8 +631,8 @@ super.addDecoLight(px, floorY - 24, "Lantern");
             var th = rmap1.getDensityThreshold(density1);
             for (i in 0...s.b.y - s.a.y) {
                 if (rmap1.data[i] >= th) {
-                    var var663: Float = s.a.x * 24;
-                    var var666: Float = (s.a.y + i) * 24;
+                    var x2: Float = s.a.x * 24;
+                    var y2: Float = (s.a.y + i) * 24;
                     var arrayPick3: String = rpOwner.rng.arrayPick((cast ids : Array<Dynamic>));
                     var levelSlib3: SpriteLib = rpOwner.level.slib;
                     if (hSpriteBatch.tile.isDisposed() && levelSlib3.pages.length == 1) {
@@ -654,20 +654,20 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                             hSpriteBE2.onAnimManAlloc(hSpriteBE2._animManager);
                         }
                     }
-                    var var700: AnimManager = hSpriteBE2._animManager;
-                    var700.genSpeed = 0.25;
+                    var animManager2: AnimManager = hSpriteBE2._animManager;
+                    animManager2.genSpeed = 0.25;
                     var pivot5: SpritePivot = hSpriteBE2.pivot;
                     pivot5.centerFactorX = 0.5;
                     pivot5.centerFactorY = 0.5;
                     pivot5.usingFactor = true;
                     pivot5.isUndefined = false;
                     hSpriteBE2.updateTile();
-                    hSpriteBE2.x = var663;
-                    hSpriteBE2.y = var666;
+                    hSpriteBE2.x = x2;
+                    hSpriteBE2.y = y2;
                     var rng3: Rand = rpOwner.rng;
-                    var var712: Float = (rng3.seed * 16807.0) % 2147483647.0;
-                    rng3.seed = var712;
-                    rpOwner.gears.push(new Gear(hSpriteBE2, 0.1 + ((Std.int(var712) & 1073741823) : Int) % 10007 / 10007.0 * 0.9));
+                    var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+                    rng3.seed = seed2;
+                    rpOwner.gears.push(new Gear(hSpriteBE2, 0.1 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * 0.9));
                 }
             }
         }
@@ -685,10 +685,10 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         super.clear();
         if (this.sbAlcovesTorches != null) {
             var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
-            var length2: Int = sbAlcovesTorchesChildren.length;
-            for (var6 in 0...length2) {
+            var length: Int = sbAlcovesTorchesChildren.length;
+            for (i in 0...length) {
                 var e: h2d.Object;
-                e = sbAlcovesTorchesChildren[var6];
+                e = sbAlcovesTorchesChildren[i];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
                 }
@@ -698,9 +698,9 @@ super.addDecoLight(px, floorY - 24, "Lantern");
 
     public override function onDispose(): Void {
         super.onDispose();
-        var sbAlcovesTorches2: HSpriteBatch = this.sbAlcovesTorches;
-        if (sbAlcovesTorches2 != null && sbAlcovesTorches2.parent != null) {
-            sbAlcovesTorches2.parent.removeChild(sbAlcovesTorches2);
+        var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
+        if (sbAlcovesTorches != null && sbAlcovesTorches.parent != null) {
+            sbAlcovesTorches.parent.removeChild(sbAlcovesTorches);
         }
         for (s in this.sprites) {
             if (s != null && s.parent != null) {
@@ -716,12 +716,12 @@ super.addDecoLight(px, floorY - 24, "Lantern");
             for (f in this.fogs) {
                 var fColor: h3d.Vector;
                 fColor = f.color;
-                var cloudColor2: h3d.Vector;
-                cloudColor2 = this.cloudColor;
-                fColor.x = cloudColor2.x;
-                fColor.y = cloudColor2.y;
-                fColor.z = cloudColor2.z;
-                fColor.w = cloudColor2.w;
+                var cloudColor: h3d.Vector;
+                cloudColor = this.cloudColor;
+                fColor.x = cloudColor.x;
+                fColor.y = cloudColor.y;
+                fColor.z = cloudColor.z;
+                fColor.w = cloudColor.w;
             }
         }
     }
@@ -758,8 +758,8 @@ class Gear {
     public function update(dt: Float): Void {
         var remaining: Float = dt;
         while (remaining > 0.0) {
-            var var7: Float = (this.isWaiting ? this.updateCooldown(remaining) : this.updateRotation(remaining));
-            remaining -= var7;
+            var updateCooldown: Float = (this.isWaiting ? this.updateCooldown(remaining) : this.updateRotation(remaining));
+            remaining -= updateCooldown;
         }
     }
 
@@ -786,8 +786,8 @@ class Gear {
         }
         var t: Float = this.curTime / this.stepTime;
         var q: Float = (0.04 - 0.04 / t) * Math.sin(25.0 * t) + 1.0;
-        var curStart2: Float = this.curStart;
-        this.hbe.rotation = (this.curEnd - curStart2) * q + curStart2;
+        var curStart: Float = this.curStart;
+        this.hbe.rotation = (this.curEnd - curStart) * q + curStart;
         return dt;
     }
 }

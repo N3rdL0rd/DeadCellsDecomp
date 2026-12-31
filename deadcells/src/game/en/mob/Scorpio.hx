@@ -30,166 +30,166 @@ class Scorpio extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/spitter.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/spitter_n.png", hxd.res.Image) : hxd.res.Image)));
-        var spr2: HSprite = this.spr;
-        var var32: Float = 0.9 + Math.random() * 0.09999999999999998;
-        spr2.scaleX = var32;
-        spr2.scaleY = var32;
+        var spr: HSprite = this.spr;
+        var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
+        spr.scaleX = scaleX;
+        spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var var2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap3: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
+        var flag: Bool;
+        var levelMap4: LevelMap;
+        var n2: Int;
+        var n3: Int;
+        var flag2: Bool;
         if (this._level != null) {
-            var2 = (this._level == null ? null : this._level.map);
-            if (var2 != null) {
-                var26 = (this._level == null ? null : this._level.map);
+            levelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                levelMap2 = (this._level == null ? null : this._level.map);
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                n = this.cy + 1;
+                if (levelMap2.hasColl(arg0Cx, n)) {
                     arg0Yr = this.yr;
-                    var8 = (this._level == null ? null : this._level.map);
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
+                    levelMap3 = (this._level == null ? null : this._level.map);
+                    groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var51 = (this._level == null ? null : this._level.map);
-                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                            levelMap4 = (this._level == null ? null : this._level.map);
+                            flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
-                            var18 = false;
+                            flag = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var51 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                        levelMap4 = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             return false;
         }
-        return !var71;
+        return !flag2;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var var2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap3: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
+        var flag: Bool;
+        var levelMap4: LevelMap;
         if (this._level != null) {
-            var2 = (this._level == null ? null : this._level.map);
-            if (var2 != null) {
-                var26 = (this._level == null ? null : this._level.map);
+            levelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                levelMap2 = (this._level == null ? null : this._level.map);
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                n = this.cy + 1;
+                if (levelMap2.hasColl(arg0Cx, n)) {
                     arg0Yr = this.yr;
-                    var8 = (this._level == null ? null : this._level.map);
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
+                    levelMap3 = (this._level == null ? null : this._level.map);
+                    groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var51 = (this._level == null ? null : this._level.map);
-                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                            levelMap4 = (this._level == null ? null : this._level.map);
+                            flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
-                            var18 = false;
+                            flag = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var51 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                        levelMap4 = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
-        var var2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap3: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var21: Bool;
+        var flag: Bool;
+        var levelMap4: LevelMap;
+        var flag3: Bool;
         if (this._level != null) {
-            var2 = (this._level == null ? null : this._level.map);
-            if (var2 != null) {
-                var26 = (this._level == null ? null : this._level.map);
+            levelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                levelMap2 = (this._level == null ? null : this._level.map);
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                n = this.cy + 1;
+                if (levelMap2.hasColl(arg0Cx, n)) {
                     arg0Yr = this.yr;
-                    var8 = (this._level == null ? null : this._level.map);
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
+                    levelMap3 = (this._level == null ? null : this._level.map);
+                    groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var51 = (this._level == null ? null : this._level.map);
-                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                            levelMap4 = (this._level == null ? null : this._level.map);
+                            flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
-                            var18 = false;
+                            flag = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var51 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                        levelMap4 = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             var arg0Dx: Float = this.dx;
-            var21 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
+            flag3 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
         } else {
-            var21 = false;
+            flag3 = false;
         }
-        if (var21 && !this.isUnconscious() && !this.moveBlocked()) {
+        if (flag3 && !this.isUnconscious() && !this.moveBlocked()) {
             return !this.aiLocked();
         }
         return false;
@@ -199,8 +199,8 @@ class Scorpio extends en.Mob {
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "SpitLoad", "idleSpitLoad", null, null, null);
         this.spr.get_anim().registerTransition("walk", "SpitLoad", "idleSpitLoad", null, null, null);
-        var var104: Float = Math.random() * 0.10000000000000009;
-        this.sprScaleX = this.sprScaleY = 0.7 + var104;
+        var value: Float = Math.random() * 0.10000000000000009;
+        this.sprScaleX = this.sprScaleY = 0.7 + value;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
@@ -224,8 +224,8 @@ class Scorpio extends en.Mob {
         atk.dynOnTouchEntity = (this_) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         if (a.isSuccess()) {
-            var var24: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-            this_.setAffectS(90, cast(inf.props.duration, Float), Const.scaleMobValueToTier(inf.props.dps, Std.int(var24)), null);
+            var value: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
+            this_.setAffectS(90, cast(inf.props.duration, Float), Const.scaleMobValueToTier(inf.props.dps, Std.int(value)), null);
         }
         return;
     };
@@ -243,8 +243,8 @@ class Scorpio extends en.Mob {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
         a.onHit = (__lam0: Entity, __lam1: Entity) -> {
             if (a.isSuccess()) {
-                var var23: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-                __lam1.setAffectS(90, cast(inf1.props.duration, Float), Const.scaleMobValueToTier(inf1.props.dps, Std.int(var23)), null);
+                var value2: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
+                __lam1.setAffectS(90, cast(inf1.props.duration, Float), Const.scaleMobValueToTier(inf1.props.dps, Std.int(value2)), null);
             }
         };
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
@@ -262,15 +262,15 @@ class Scorpio extends en.Mob {
 
     public override function reveal(): Void {
         super.reveal();
-        var play2: AnimManager = this.spr.get_anim().play("rise", null, null);
-        var var31: Float = 0.6 + Math.random() * 0.09999999999999998;
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = var31;
+        var play: AnimManager = this.spr.get_anim().play("rise", null, null);
+        var speed: Float = 0.6 + Math.random() * 0.09999999999999998;
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = speed;
         }
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
     }
 
     public override function postUpdate(): Void {

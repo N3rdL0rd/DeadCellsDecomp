@@ -78,7 +78,7 @@ class LoreManager implements hxbit.Serializable {
     }
 
     public function initGfx(): Void {
-        var var30: (Void -> Bool);
+        var activeCond: (Void -> Bool);
         this.sprites = ([] : Array<HSprite>);
         this.lights = ([] : Array<PointLight>);
         this.blinkers = ([] : Array<tool.FPoint>);
@@ -93,8 +93,8 @@ class LoreManager implements hxbit.Serializable {
         var rpListeInf: Array<{ var cx:Float; var cy:Float; var wid:Null<Float>; var hei:Null<Float>; var id:String; }> = cast this.get_data().fxEmitters;
         for (eInf in rpListeInf) {
             var rFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = this.r.flags;
-            var value2: Int = rFlags.toInt();
-            var x: Float = if (value2 & 4 != 0) (this.r.x + this.r.wid - eInf.cx) * 24.0 else (this.r.x + eInf.cx) * 24.0;
+            var value: Int = rFlags.toInt();
+            var x: Float = if (value & 4 != 0) (this.r.x + this.r.wid - eInf.cx) * 24.0 else (this.r.x + eInf.cx) * 24.0;
             var y: Float = (this.r.y + eInf.cy) * 24.0;
             var fx2: Fx = this.get_fx();
             var e = new Emitter(eInf.id + eid++, 60);
@@ -103,18 +103,18 @@ class LoreManager implements hxbit.Serializable {
             e.tickS = 0.06;
             e.padding = 100;
             fx2.emitters.push(e);
-            var30 = () -> {
-        var viewport2: Viewport = fx2.viewport;
+            activeCond = () -> {
+        var viewport: Viewport = fx2.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
-        var padding2: Int = e.padding;
-                if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) { return false; }
-                if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) { return false; }
+        var padding: Int = e.padding;
+                if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e.wid) { return false; }
+                if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e.hei) { return false; }
                 return true;
     };
-            e.activeCond = var30;
-            var eInfId2: String = eInf.id;
-            switch (eInfId2) {
+            e.activeCond = activeCond;
+            var eInfId: String = eInf.id;
+            switch (eInfId) {
                 case "candle":
                     e.onUpdate = (function(): Void {
                         this.get_fx().candleFire(x, y);
@@ -126,15 +126,15 @@ class LoreManager implements hxbit.Serializable {
                     var offsetY: Null<Float> = eInf.hei;
                     e.onUpdate = (function(): Void {
                         var cd2: Cooldown = e.cd;
-                        var var32: Float = 0.03 * e.cd.baseFps;
-                        var var10: Bool;
+                        var value3: Float = 0.03 * e.cd.baseFps;
+                        var flag: Bool;
                         if (cd2.fastCheck.exists(239075328)) {
-                            var10 = true;
+                            flag = true;
                         } else {
-                            cd2._setCd(239075328, var32, false, null);
-                            var10 = false;
+                            cd2._setCd(239075328, value3, false, null);
+                            flag = false;
                         }
-                        if (!var10) {
+                        if (!flag) {
                             this.get_fx().cliffCuveBubble(e.x + cast(offsetX, Float), e.y + cast(offsetY, Float), width1, height1, true, this.get_fx().bgAddSb, this.get_fx().bgDisplaceSb);
                         }
                     });
@@ -145,40 +145,40 @@ class LoreManager implements hxbit.Serializable {
                 case "flies":
                     e.onUpdate = () -> {
         var fx: Fx = this.get_fx();
-        var var5: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
-        var var30: Float = e.x + Math.random() * var5 * (Std.random(2) * 2 - 1);
+        var value4: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
+        var activeCond: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
                     var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
-        fx.flies(var30, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), null, null);
+        fx.flies(activeCond, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), null, null);
         return;
     };
                 case "hollowKnightFireflies":
                     e.onUpdate = () -> {
         var fx: Fx = this.get_fx();
-        var var5: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
-        var var30: Float = e.x + Math.random() * var5 * (Std.random(2) * 2 - 1);
+        var value4: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
+        var activeCond: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
                     var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
-        fx.hollowKnightFireflies(var30, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), null, null);
+        fx.hollowKnightFireflies(activeCond, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), null, null);
         return;
     };
                 case "hollowKnightSoulBubbles":
                     var width: Null<Float> = eInf.wid;
                     var height: Null<Float> = eInf.hei;
                     e.onUpdate = () -> {
-        var emitters2: Bool;
+        var emitters: Bool;
         var cd2: Cooldown = e.cd;
         var cd3: Cooldown = e.cd;
-        var var35: Float = (0.3 + Math.random() * 0.5) * cd3.baseFps;
+        var value5: Float = (0.3 + Math.random() * 0.5) * cd3.baseFps;
         if (cd2.fastCheck.exists(239075328)) {
-            emitters2 = true;
+            emitters = true;
         } else {
-            cd2._setCd(239075328, var35, false, null);
-            emitters2 = false;
+            cd2._setCd(239075328, value5, false, null);
+            emitters = false;
         }
-        if (!emitters2) {
-            var var72: Float = cast(eInf.wid, Float) * 24.0;
-            var offsetX: Float = Math.random() * var72;
-            var var77: Float = cast(eInf.hei, Float) * 24.0;
-            var offsetY: Float = Math.random() * var77;
+        if (!emitters) {
+            var value6: Float = cast(eInf.wid, Float) * 24.0;
+            var offsetX: Float = Math.random() * value6;
+            var value7: Float = cast(eInf.hei, Float) * 24.0;
+            var offsetY: Float = Math.random() * value7;
             this.get_fx().hollowKnightSoulBubbles(e.x + offsetX, e.y - offsetY);
         }
         return;
@@ -189,10 +189,10 @@ class LoreManager implements hxbit.Serializable {
                 case "smoke":
                     e.onUpdate = () -> {
         var fx: Fx = this.get_fx();
-        var var5: Float = (eInf.wid == null ? 40.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
-        var var31: Float = e.x + Math.random() * var5 * (Std.random(2) * 2 - 1);
+        var value4: Float = (eInf.wid == null ? 40.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
+        var value8: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
                     var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
-        fx.smellSmokeXY(var31, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+        fx.smellSmokeXY(value8, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
         return;
     };
             }
@@ -219,14 +219,14 @@ class LoreManager implements hxbit.Serializable {
     }
 
     public function attachSprite(sInf: { var blendMode: Int; var cx: Float; var cy: Float; var depth: Int; @:optional var flags: Null<Int>; @:optional var frame: Null<Int>; @:optional var layerConf: String; @:optional var light: String; var offsetX: Float; var offsetY: Float; @:optional var spriteId: String; }): Bool {
-        var var50: h2d.BlendMode;
+        var none: h2d.BlendMode;
         var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
         var glow: GlowKey;
         var s: HSprite;
         var fx: HSpriteBE;
         var glowShader: GlowKey;
-        var var767: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
+        var list: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
         var frame: Null<Int> = sInf.frame != null ? sInf.frame : 0;
         if ((Main.ME == null || Main.ME.options.noBlood != false) && cast(sInf.flags, Int) & 1 << (0 : Int) != 0) {
             return false;
@@ -247,76 +247,76 @@ class LoreManager implements hxbit.Serializable {
         } else {
             atlas = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
         }
-        var var13: Dynamic;
-        var var126: Bool;
+        var obj: Dynamic;
+        var flag: Bool;
         if (atlas != null) {
-            var var3 = cast(frame, Int);
-            var126 = !(spriteName != null && var3 >= 0 && atlas.groups.exists(spriteName) && (atlas.groups.get(spriteName) : LibGroup).frames.length > var3);
+            var frame2 = cast(frame, Int);
+            flag = !(spriteName != null && frame2 >= 0 && atlas.groups.exists(spriteName) && (atlas.groups.get(spriteName) : LibGroup).frames.length > frame2);
         } else {
-            var126 = true;
+            flag = true;
         }
-        if (var126) {
+        if (flag) {
             return false;
         }
         var e: HSprite = null;
-        var var140: Bool;
-        var140 = (Main.ME == null || Main.ME.options.noBlood != false) && {
-            var var137: String = "" + spriteName + "_noblood";
-            var var3 = cast(frame, Int);
-            if (!(var137 != null && var3 >= 0 && atlas.groups.exists(var137))) {
+        var flag2: Bool;
+        flag2 = (Main.ME == null || Main.ME.options.noBlood != false) && {
+            var str: String = "" + spriteName + "_noblood";
+            var frame2 = cast(frame, Int);
+            if (!(str != null && frame2 >= 0 && atlas.groups.exists(str))) {
                 false;
             } else {
-                var var142: LibGroup = atlas.groups.get(var137);
-                var142.frames.length > var3 && var142.frames[var3] != null;
+                var group: LibGroup = atlas.groups.get(str);
+                group.frames.length > frame2 && group.frames[frame2] != null;
             }
         };
-        var var34: HSprite;
-        if (var140) {
-            var var146: Null<Int> = frame;
+        var sprite: HSprite;
+        if (flag2) {
+            var frame3: Null<Int> = frame;
             var rpSmooth: Null<Bool> = null;
             var rpParent: h2d.Object = null;
             if (frame == null) {
-                var146 = 0;
+                frame3 = 0;
             }
-            var34 = new HSprite(atlas, "" + spriteName + "_noblood", var146);
+            sprite = new HSprite(atlas, "" + spriteName + "_noblood", frame3);
             if (rpParent != null) {
-                rpParent.addChild(var34);
+                rpParent.addChild(sprite);
             }
-            var pivot2: SpritePivot = var34.pivot;
+            var pivot2: SpritePivot = sprite.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             if (rpSmooth != null) {
-                var34.smooth = rpSmooth;
+                sprite.smooth = rpSmooth;
             }
-            e = var34;
+            e = sprite;
         } else {
-            var var153: Null<Int> = frame;
+            var frame4: Null<Int> = frame;
             var rpSmooth: Null<Bool> = null;
             var rpParent: h2d.Object = null;
             if (frame == null) {
-                var153 = 0;
+                frame4 = 0;
             }
-            var34 = new HSprite(atlas, spriteName, var153);
+            sprite = new HSprite(atlas, spriteName, frame4);
             if (rpParent != null) {
-                rpParent.addChild(var34);
+                rpParent.addChild(sprite);
             }
-            var pivot3: SpritePivot = var34.pivot;
+            var pivot3: SpritePivot = sprite.pivot;
             pivot3.centerFactorX = 0.0;
             pivot3.centerFactorY = 0.0;
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
             if (rpSmooth != null) {
-                var34.smooth = rpSmooth;
+                sprite.smooth = rpSmooth;
             }
-            e = var34;
+            e = sprite;
         }
         this.sprites.push(e);
         switch (sInf.depth) {
             case 0:
                 if (sInf.layerConf == null) {
-                    this.level.scroller.addChildAt(var34, Const.DP_ROOM_MAIN_BACK);
+                    this.level.scroller.addChildAt(sprite, Const.DP_ROOM_MAIN_BACK);
                 } else {
                     var levelScroller: h2d.Layers = this.level.scroller;
                     var sInfLayerConf: String = sInf.layerConf;
@@ -340,44 +340,44 @@ class LoreManager implements hxbit.Serializable {
                         case "MainProps":
                             Const.DP_ROOM_MAIN_BACK;
                     };
-                    levelScroller.addChildAt(var34, layer);
+                    levelScroller.addChildAt(sprite, layer);
                 }
             case 1:
-                this.level.scroller.addChildAt(var34, Const.DP_ROOM_BACK_DECO);
+                this.level.scroller.addChildAt(sprite, Const.DP_ROOM_BACK_DECO);
             case 2:
-                this.level.scroller.addChildAt(var34, Const.DP_ROOM_MAIN_FX);
+                this.level.scroller.addChildAt(sprite, Const.DP_ROOM_MAIN_FX);
         }
         if ((this.r.flags.toInt() & 4) != 0) {
-            var34.posChanged = true;
-            var var12 = this.r.x + this.r.wid;
-            @:bypassAccessor var34.x = (var12 - sInf.cx) * 24.0;
-            var34.posChanged = true;
-            @:bypassAccessor var34.scaleX = -1.0;
+            sprite.posChanged = true;
+            var value = this.r.x + this.r.wid;
+            @:bypassAccessor sprite.x = (value - sInf.cx) * 24.0;
+            sprite.posChanged = true;
+            @:bypassAccessor sprite.scaleX = -1.0;
         } else {
-            var34.posChanged = true;
-            var var12 = this.r.x;
-            @:bypassAccessor var34.x = (var12 + sInf.cx) * 24.0;
+            sprite.posChanged = true;
+            var value = this.r.x;
+            @:bypassAccessor sprite.x = (value + sInf.cx) * 24.0;
         }
         e.posChanged = true;
         @:bypassAccessor e.y = (this.r.y + sInf.cy) * 24.0;
         switch ((sInf.blendMode : SwitchCases.PartCase)) {
             case 0:
-                var50 = h2d.BlendMode.None;
+                none = h2d.BlendMode.None;
             case 1:
-                var50 = h2d.BlendMode.Add;
+                none = h2d.BlendMode.Add;
             case 2:
-                var50 = h2d.BlendMode.Alpha;
+                none = h2d.BlendMode.Alpha;
         }
-        e.blendMode = var50;
+        e.blendMode = none;
         if (e.blendMode == h2d.BlendMode.None) {
             var levelLDisp: LevelDisp = this.level.lDisp;
-            levelLDisp.applyLayerConf(var34, sInf.layerConf == null ? "MainAction" : sInf.layerConf);
+            levelLDisp.applyLayerConf(sprite, sInf.layerConf == null ? "MainAction" : sInf.layerConf);
             if (sInf.layerConf != null) {
                 cfg = this.level.lDisp.getLayerConf(sInf.layerConf);
                 if (cfg != null && cfg.lightType != 0 && atlas != null) {
-                    var normalMapTexture: h3d.mat.Texture = atlas.getNormalMapFromSprite(var34);
+                    var normalMapTexture: h3d.mat.Texture = atlas.getNormalMapFromSprite(sprite);
                     if (normalMapTexture != null) {
-                        var34.addOrUpdateNormalMapTexture(normalMapTexture);
+                        sprite.addOrUpdateNormalMapTexture(normalMapTexture);
                     }
                 }
             }
@@ -388,23 +388,23 @@ class LoreManager implements hxbit.Serializable {
             this.level.scroller.addChildAt(l, Const.DP_ROOM_MAIN_FX);
             this.level.lDisp.applyLightConf(l, sInf.light);
             l.posChanged = true;
-            @:bypassAccessor l.x = var34.x + sInf.offsetX * 24.0 * var34.scaleX;
+            @:bypassAccessor l.x = sprite.x + sInf.offsetX * 24.0 * sprite.scaleX;
             l.posChanged = true;
-            @:bypassAccessor l.y = var34.y + sInf.offsetY * 24.0;
+            @:bypassAccessor l.y = sprite.y + sInf.offsetY * 24.0;
         }
         switch (spriteName) {
             case "archAdd":
-                this.pulsing.push(var34);
+                this.pulsing.push(sprite);
             case "bodyStackBig", "bodyStackBig_noblood", "corpses":
                 colorsData = [{ inner: 16744576, outer: 16711680, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() }];
                 glow = new GlowKey(colorsData);
-                (cast var34.addShader(glow) : GlowKey);
+                (cast sprite.addShader(glow) : GlowKey);
             case "candleLoreA":
-                this.blinkers.push(new tool.FPoint(var34.x + 12.0 * var34.scaleX, var34.y + 12.0));
-                var var281: Null<Int> = 999999;
+                this.blinkers.push(new tool.FPoint(sprite.x + 12.0 * sprite.scaleX, sprite.y + 12.0));
+                var n: Null<Int> = 999999;
                 var rpParent: h2d.Object = null;
-                if (var281 == null) {
-                    var281 = 99999;
+                if (n == null) {
+                    n = 99999;
                 }
                 var rpSmooth:Null<Bool> = null;
                 s = new HSprite(atlas, "fxCandleLoreA", 0);
@@ -419,7 +419,7 @@ class LoreManager implements hxbit.Serializable {
                 if (rpSmooth != null) {
                     s.smooth = rpSmooth;
                 }
-                s.get_anim().play("fxCandleLoreA", var281, null);
+                s.get_anim().play("fxCandleLoreA", n, null);
                 s.get_anim().genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
@@ -431,11 +431,11 @@ class LoreManager implements hxbit.Serializable {
                 @:bypassAccessor s.y = e.y;
                 this.sprites.push(s);
             case "candleLoreB":
-                this.blinkers.push(new tool.FPoint(var34.x + 12.0 * var34.scaleX, var34.y + 12.0));
-                var var306: Null<Int> = 999999;
+                this.blinkers.push(new tool.FPoint(sprite.x + 12.0 * sprite.scaleX, sprite.y + 12.0));
+                var n2: Null<Int> = 999999;
                 var rpParent: h2d.Object = null;
-                if (var306 == null) {
-                    var306 = 99999;
+                if (n2 == null) {
+                    n2 = 99999;
                 }
                 var rpSmooth:Null<Bool> = null;
                 s = new HSprite(atlas, "fxCandleLoreB", 0);
@@ -450,7 +450,7 @@ class LoreManager implements hxbit.Serializable {
                 if (rpSmooth != null) {
                     s.smooth = rpSmooth;
                 }
-                s.get_anim().play("fxCandleLoreB", var306, null);
+                s.get_anim().play("fxCandleLoreB", n2, null);
                 s.get_anim().genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
@@ -465,7 +465,7 @@ class LoreManager implements hxbit.Serializable {
                 var spriteBatch = this.get_fx().bgAddSb;
                 try {
                     spriteBatch = cast(this.level.lDisp, Cliff).sbAddWalls;
-                } catch (var13:Dynamic) {
+                } catch (obj:Dynamic) {
                 }
                 var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
                 if (spriteBatch.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
@@ -495,89 +495,89 @@ class LoreManager implements hxbit.Serializable {
                 fxPivot2.isUndefined = false;
                 fx.updateTile();
                 {
-                    var var39 = var34.x;
-                    var var90: h2d.col.IPoint;
-                    if (!var34.destroyed && var34.lib != null && var34.groupName != null && var34.frameData != null) {
-                        var frameData2: FrameData = var34.frameData;
-                        var34.rawTile.setPosition(frameData2.x, frameData2.y);
-                        var34.rawTile.setSize(frameData2.wid, frameData2.hei);
-                        var var49:Float = frameData2.realX;
+                    var x = sprite.x;
+                    var iPoint: h2d.col.IPoint;
+                    if (!sprite.destroyed && sprite.lib != null && sprite.groupName != null && sprite.frameData != null) {
+                        var frameData2: FrameData = sprite.frameData;
+                        sprite.rawTile.setPosition(frameData2.x, frameData2.y);
+                        sprite.rawTile.setSize(frameData2.wid, frameData2.hei);
+                        var realX:Float = frameData2.realX;
                         var realY2: Float = frameData2.realY;
                         var realWid2: Float = frameData2.realWid;
                         var realHei2: Float = frameData2.realHei;
-                        var90 = new h2d.col.IPoint();
-                        var rpPivot = var34.pivot;
+                        iPoint = new h2d.col.IPoint();
+                        var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor var90.x = -Std.int(var34.pivot.coordX + var49);
-                            @:bypassAccessor var90.y = -Std.int(var34.pivot.coordY + realY2);
+                            @:bypassAccessor iPoint.x = -Std.int(sprite.pivot.coordX + realX);
+                            @:bypassAccessor iPoint.y = -Std.int(sprite.pivot.coordY + realY2);
                         } else {
-                            var rpPivot = var34.pivot;
+                            var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor var90.x = -Std.int(realWid2 * var34.pivot.centerFactorX + var49);
-                                @:bypassAccessor var90.y = -Std.int(realHei2 * var34.pivot.centerFactorY + realY2);
+                                @:bypassAccessor iPoint.x = -Std.int(realWid2 * sprite.pivot.centerFactorX + realX);
+                                @:bypassAccessor iPoint.y = -Std.int(realHei2 * sprite.pivot.centerFactorY + realY2);
                             }
                         }
                     } else {
-                        var var49:Float = var34.rawTile.width;
-                        var rawTileHeight: Float = var34.rawTile.height;
-                        var90 = new h2d.col.IPoint();
-                        var rpPivot = var34.pivot;
+                        var realX:Float = sprite.rawTile.width;
+                        var rawTileHeight: Float = sprite.rawTile.height;
+                        iPoint = new h2d.col.IPoint();
+                        var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor var90.x = -Std.int(var34.pivot.coordX);
-                            @:bypassAccessor var90.y = -Std.int(var34.pivot.coordY);
+                            @:bypassAccessor iPoint.x = -Std.int(sprite.pivot.coordX);
+                            @:bypassAccessor iPoint.y = -Std.int(sprite.pivot.coordY);
                         } else {
-                            var rpPivot = var34.pivot;
+                            var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor var90.x = -Std.int(var49 * var34.pivot.centerFactorX);
-                                @:bypassAccessor var90.y = -Std.int(rawTileHeight * var34.pivot.centerFactorY);
+                                @:bypassAccessor iPoint.x = -Std.int(realX * sprite.pivot.centerFactorX);
+                                @:bypassAccessor iPoint.y = -Std.int(rawTileHeight * sprite.pivot.centerFactorY);
                             }
                         }
                     }
-                    var34.rawTile.dx = var90.x;
-                    var34.rawTile.dy = var90.y;
-                    var var49 = var39 + var34.rawTile.width * (this.r.flags.toInt() & 4 != 0 ? -0.5 : 0.5);
-                    var y2: Float = var34.y;
-                    var var427: h2d.col.IPoint;
-                    if (!var34.destroyed && var34.lib != null && var34.groupName != null && var34.frameData != null) {
-                        var frameData3: FrameData = var34.frameData;
-                        var34.rawTile.setPosition(frameData3.x, frameData3.y);
-                        var34.rawTile.setSize(frameData3.wid, frameData3.hei);
+                    sprite.rawTile.dx = iPoint.x;
+                    sprite.rawTile.dy = iPoint.y;
+                    var realX = x + sprite.rawTile.width * (this.r.flags.toInt() & 4 != 0 ? -0.5 : 0.5);
+                    var y2: Float = sprite.y;
+                    var iPoint2: h2d.col.IPoint;
+                    if (!sprite.destroyed && sprite.lib != null && sprite.groupName != null && sprite.frameData != null) {
+                        var frameData3: FrameData = sprite.frameData;
+                        sprite.rawTile.setPosition(frameData3.x, frameData3.y);
+                        sprite.rawTile.setSize(frameData3.wid, frameData3.hei);
                         var realX2: Float = frameData3.realX;
                         var realY3: Float = frameData3.realY;
                         var realWid3: Float = frameData3.realWid;
                         var realHei3: Float = frameData3.realHei;
-                        var427 = new h2d.col.IPoint();
-                        var rpPivot = var34.pivot;
+                        iPoint2 = new h2d.col.IPoint();
+                        var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor var427.x = -Std.int(var34.pivot.coordX + realX2);
-                            @:bypassAccessor var427.y = -Std.int(var34.pivot.coordY + realY3);
+                            @:bypassAccessor iPoint2.x = -Std.int(sprite.pivot.coordX + realX2);
+                            @:bypassAccessor iPoint2.y = -Std.int(sprite.pivot.coordY + realY3);
                         } else {
-                            var rpPivot = var34.pivot;
+                            var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor var427.x = -Std.int(realWid3 * var34.pivot.centerFactorX + realX2);
-                                @:bypassAccessor var427.y = -Std.int(realHei3 * var34.pivot.centerFactorY + realY3);
+                                @:bypassAccessor iPoint2.x = -Std.int(realWid3 * sprite.pivot.centerFactorX + realX2);
+                                @:bypassAccessor iPoint2.y = -Std.int(realHei3 * sprite.pivot.centerFactorY + realY3);
                             }
                         }
                     } else {
-                        var rawTileWidth: Float = var34.rawTile.width;
-                        var rawTileHeight2: Float = var34.rawTile.height;
-                        var427 = new h2d.col.IPoint();
-                        var rpPivot = var34.pivot;
+                        var rawTileWidth: Float = sprite.rawTile.width;
+                        var rawTileHeight2: Float = sprite.rawTile.height;
+                        iPoint2 = new h2d.col.IPoint();
+                        var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor var427.x = -Std.int(var34.pivot.coordX);
-                            @:bypassAccessor var427.y = -Std.int(var34.pivot.coordY);
+                            @:bypassAccessor iPoint2.x = -Std.int(sprite.pivot.coordX);
+                            @:bypassAccessor iPoint2.y = -Std.int(sprite.pivot.coordY);
                         } else {
-                            var rpPivot = var34.pivot;
+                            var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor var427.x = -Std.int(rawTileWidth * var34.pivot.centerFactorX);
-                                @:bypassAccessor var427.y = -Std.int(rawTileHeight2 * var34.pivot.centerFactorY);
+                                @:bypassAccessor iPoint2.x = -Std.int(rawTileWidth * sprite.pivot.centerFactorX);
+                                @:bypassAccessor iPoint2.y = -Std.int(rawTileHeight2 * sprite.pivot.centerFactorY);
                             }
                         }
                     }
-                    var34.rawTile.dx = var427.x;
-                    var34.rawTile.dy = var427.y;
-                    @:bypassAccessor fx.x = var49;
-                    @:bypassAccessor fx.y = y2 + var34.rawTile.height;
+                    sprite.rawTile.dx = iPoint2.x;
+                    sprite.rawTile.dy = iPoint2.y;
+                    @:bypassAccessor fx.x = realX;
+                    @:bypassAccessor fx.y = y2 + sprite.rawTile.height;
                 }
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
@@ -588,14 +588,14 @@ class LoreManager implements hxbit.Serializable {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var var484: AnimManager = fx._animManager;
-                if (!var484.destroyed && var484.stack.length > 0) {
-                    var484.stack[var484.stack.length - 1].speed = 0.5;
+                var animManager: AnimManager = fx._animManager;
+                if (!animManager.destroyed && animManager.stack.length > 0) {
+                    animManager.stack[animManager.stack.length - 1].speed = 0.5;
                 }
             case "drunkHurler":
                 colorsData = [{ inner: 16711849, outer: 16737536 }];
                 glowShader = new GlowKey(colorsData);
-                (cast var34.addShader(glowShader) : GlowKey);
+                (cast sprite.addShader(glowShader) : GlowKey);
             case "flyingSwordCandles":
                 var spriteBatch = this.get_fx().bgAddSb;
                 var assetsFx: SpriteLib = Assets.fx;
@@ -622,8 +622,8 @@ class LoreManager implements hxbit.Serializable {
                 if (this.r.flags.toInt() & 4 != 0) {
                     @:bypassAccessor fx.scaleX = -1.0;
                 }
-                @:bypassAccessor fx.x = var34.x;
-                @:bypassAccessor fx.y = var34.y;
+                @:bypassAccessor fx.x = sprite.x;
+                @:bypassAccessor fx.y = sprite.y;
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
                     if (fx.batch != null) {
@@ -633,89 +633,89 @@ class LoreManager implements hxbit.Serializable {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var var546: AnimManager = fx._animManager;
-                if (!var546.destroyed && var546.stack.length > 0) {
-                    var546.stack[var546.stack.length - 1].speed = 0.25;
+                var animManager2: AnimManager = fx._animManager;
+                if (!animManager2.destroyed && animManager2.stack.length > 0) {
+                    animManager2.stack[animManager2.stack.length - 1].speed = 0.25;
                 }
                 var offset: Int = 0;
                 if (this.r.flags.toInt() & 4 != 0) {
-                    var var581: h2d.col.IPoint;
-                    if (!var34.destroyed && var34.lib != null && var34.groupName != null && var34.frameData != null) {
-                        var frameData4: FrameData = var34.frameData;
-                        var34.rawTile.setPosition(frameData4.x, frameData4.y);
-                        var34.rawTile.setSize(frameData4.wid, frameData4.hei);
-                        var var39:Float = frameData4.realX;
-                        var var49:Float = frameData4.realY;
+                    var iPoint3: h2d.col.IPoint;
+                    if (!sprite.destroyed && sprite.lib != null && sprite.groupName != null && sprite.frameData != null) {
+                        var frameData4: FrameData = sprite.frameData;
+                        sprite.rawTile.setPosition(frameData4.x, frameData4.y);
+                        sprite.rawTile.setSize(frameData4.wid, frameData4.hei);
+                        var x:Float = frameData4.realX;
+                        var realX:Float = frameData4.realY;
                         var realWid4: Float = frameData4.realWid;
                         var realHei4: Float = frameData4.realHei;
-                        var581 = new h2d.col.IPoint();
-                        var rpPivot = var34.pivot;
+                        iPoint3 = new h2d.col.IPoint();
+                        var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor var581.x = -Std.int(var34.pivot.coordX + var39);
-                            @:bypassAccessor var581.y = -Std.int(var34.pivot.coordY + var49);
+                            @:bypassAccessor iPoint3.x = -Std.int(sprite.pivot.coordX + x);
+                            @:bypassAccessor iPoint3.y = -Std.int(sprite.pivot.coordY + realX);
                         } else {
-                            var rpPivot = var34.pivot;
+                            var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor var581.x = -Std.int(realWid4 * var34.pivot.centerFactorX + var39);
-                                @:bypassAccessor var581.y = -Std.int(realHei4 * var34.pivot.centerFactorY + var49);
+                                @:bypassAccessor iPoint3.x = -Std.int(realWid4 * sprite.pivot.centerFactorX + x);
+                                @:bypassAccessor iPoint3.y = -Std.int(realHei4 * sprite.pivot.centerFactorY + realX);
                             }
                         }
                     } else {
-                        var var39:Float = var34.rawTile.width;
-                        var var49:Float = var34.rawTile.height;
-                        var581 = new h2d.col.IPoint();
-                        var rpPivot = var34.pivot;
+                        var x:Float = sprite.rawTile.width;
+                        var realX:Float = sprite.rawTile.height;
+                        iPoint3 = new h2d.col.IPoint();
+                        var rpPivot = sprite.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            @:bypassAccessor var581.x = -Std.int(var34.pivot.coordX);
-                            @:bypassAccessor var581.y = -Std.int(var34.pivot.coordY);
+                            @:bypassAccessor iPoint3.x = -Std.int(sprite.pivot.coordX);
+                            @:bypassAccessor iPoint3.y = -Std.int(sprite.pivot.coordY);
                         } else {
-                            var rpPivot = var34.pivot;
+                            var rpPivot = sprite.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                @:bypassAccessor var581.x = -Std.int(var39 * var34.pivot.centerFactorX);
-                                @:bypassAccessor var581.y = -Std.int(var49 * var34.pivot.centerFactorY);
+                                @:bypassAccessor iPoint3.x = -Std.int(x * sprite.pivot.centerFactorX);
+                                @:bypassAccessor iPoint3.y = -Std.int(realX * sprite.pivot.centerFactorY);
                             }
                         }
                     }
-                    var34.rawTile.dx = var581.x;
-                    var34.rawTile.dy = var581.y;
-                    offset = -var34.rawTile.width;
+                    sprite.rawTile.dx = iPoint3.x;
+                    sprite.rawTile.dy = iPoint3.y;
+                    offset = -sprite.rawTile.width;
                 }
-                this.level.lDisp.addDecoLight(var34.x + 24.0 + offset, var34.y + 24.0, "TumulusCandle");
-                this.level.lDisp.addDecoLight(var34.x + 168.0 + offset, var34.y + 24.0, "TumulusCandle");
-                this.level.lDisp.addDecoLight(var34.x + 288.0 + offset, var34.y + 24.0, "TumulusCandle");
-                this.level.lDisp.addDecoLight(var34.x + 24.0 + offset, var34.y + 72.0, "TumulusCandle");
-                this.level.lDisp.addDecoLight(var34.x + 168.0 + offset, var34.y + 72.0, "TumulusCandle");
-                this.level.lDisp.addDecoLight(var34.x + 288.0 + offset, var34.y + 72.0, "TumulusCandle");
-                this.level.lDisp.addDecoLight(var34.x + 24.0 + offset, var34.y + 120.0, "TumulusCandle");
-                this.level.lDisp.addDecoLight(var34.x + 168.0 + offset, var34.y + 120.0, "TumulusCandle");
-                this.level.lDisp.addDecoLight(var34.x + 288.0 + offset, var34.y + 120.0, "TumulusCandle");
-                this.level.lDisp.addDecoLight(var34.x + 24.0 + offset, var34.y + 192.0, "TumulusCandle");
-                this.level.lDisp.addDecoLight(var34.x + 288.0 + offset, var34.y + 192.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 24.0 + offset, sprite.y + 24.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 168.0 + offset, sprite.y + 24.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 288.0 + offset, sprite.y + 24.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 24.0 + offset, sprite.y + 72.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 168.0 + offset, sprite.y + 72.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 288.0 + offset, sprite.y + 72.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 24.0 + offset, sprite.y + 120.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 168.0 + offset, sprite.y + 120.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 288.0 + offset, sprite.y + 120.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 24.0 + offset, sprite.y + 192.0, "TumulusCandle");
+                this.level.lDisp.addDecoLight(sprite.x + 288.0 + offset, sprite.y + 192.0, "TumulusCandle");
             case "flyingSwordColoneD", "flyingSwordColoneG":
                 colorsData = [{ inner: cast(this.level.map.infos.props.propsInnerGlow, Int), outer: this.level.map.infos.props.propsOuterGlow }];
                 glowShader = new GlowKey(colorsData);
-                (cast var34.addShader(glowShader) : GlowKey);
+                (cast sprite.addShader(glowShader) : GlowKey);
             case "loreBrewer_machine":
                 var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                 colorsData = [{ inner: 1954782, animationTextureMask: glowAnimationMask, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
                 glowShader = new GlowKey(colorsData);
-                (cast var34.addShader(glowShader) : GlowKey);
+                (cast sprite.addShader(glowShader) : GlowKey);
             case "loreDispenser":
                 var info: Rows.MobRow = Data.mob.byId.get("Hurler");
                 colorsData = [{ inner: cast(info.glowInnerColor, Int), outer: info.glowOuterColor }];
                 glowShader = new GlowKey(colorsData);
-                (cast var34.addShader(glowShader) : GlowKey);
+                (cast sprite.addShader(glowShader) : GlowKey);
             case "swLoreRoomAltar", "swLoreRoomCandles", "swLoreRoomChalice", "swLoreRoomMural", "swLoreRoomMural_noblood":
                 if (frame == 1 || spriteName == "swLoreRoomCandles" && frame == 2) {
                     colorsData = [{ inner: 7667712, outer: 13828131, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() }];
                     glow = new GlowKey(colorsData);
-                    (cast var34.addShader(glow) : GlowKey);
+                    (cast sprite.addShader(glow) : GlowKey);
                 }
             default:
                 if (this.isCliffCuve(sInf)) {
-                    this.level.scroller.under(var34);
+                    this.level.scroller.under(sprite);
                     if (this.isCliffCuveMaster(sInf)) {
-                        this.lastCuveMaster = var34;
+                        this.lastCuveMaster = sprite;
                     } else {
                         if (this.lastCuveMaster != null) {
                             this.level.scroller.under(e);
@@ -878,8 +878,8 @@ class LoreManager implements hxbit.Serializable {
                                     aid = (event.anim.indexOf(":", null) < 0 ? event.anim : event.anim.split(":")[0]);
                                     var heroLib: SpriteLib;
                                     heroLib = Assets.getHeroLib(pr.Game.ME.hero.getSkinInfo());
-                                    var var37: LibGroup = (aid == null ? heroLib.currentGroup : heroLib.groups.get(aid));
-                                    events.push(LoreEvent.LE_Pause(var37.anim.length / 30.0));
+                                    var currentGroup: LibGroup = (aid == null ? heroLib.currentGroup : heroLib.groups.get(aid));
+                                    events.push(LoreEvent.LE_Pause(currentGroup.anim.length / 30.0));
                                 } else {
                                     if (event.anim != null && event.animMode == 0) {
                                         events.push(LoreEvent.LE_Pause(0.35));
@@ -907,14 +907,14 @@ class LoreManager implements hxbit.Serializable {
                 }
             }
             for (e in (cast pr.Level.inlineL41(this.level.entitiesByClass, 6498) : Array<en.inter.Examinable>)) {
-                var var41: Room;
+                var roomAt: Room;
                 if (e._level == null) {
-                    var41 = null;
+                    roomAt = null;
                 } else {
-                    var var42: LevelMap = (e._level == null ? null : e._level.map);
-                    var41 = var42.getRoomAt(e.cx, e.cy);
+                    var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                    roomAt = levelMap.getRoomAt(e.cx, e.cy);
                 }
-                if (var41 == this.r && !this.allEvents.exists(e.customId)) {
+                if (roomAt == this.r && !this.allEvents.exists(e.customId)) {
                     e.visible = false;
                 }
             }
@@ -949,64 +949,64 @@ class LoreManager implements hxbit.Serializable {
         var xs: Array<Int> = [e.cx];
         var gy: Int = this.get_lMap().getGroundY(e.cx, e.cy);
         var lMap3: LevelMap = this.get_lMap();
-        var var86: Int = e.cx - 1;
-        var var24: Bool;
-        if (!(lMap3.hasColl(var86, gy))) {
+        var n: Int = e.cx - 1;
+        var hasColl: Bool;
+        if (!(lMap3.hasColl(n, gy))) {
             var lMap: LevelMap = this.get_lMap();
-            var var103: Int = e.cx - 1;
-            var24 = lMap.hasColl(var103, gy + 1);
+            var n2: Int = e.cx - 1;
+            hasColl = lMap.hasColl(n2, gy + 1);
         } else {
-            var24 = false;
+            hasColl = false;
         }
-        if (var24) {
+        if (hasColl) {
             xs.push(e.cx - 1);
         }
         var lMap4: LevelMap = this.get_lMap();
-        var var128: Int = e.cx + 1;
-        var var145: Bool = (var128 >= 0 && var128 < lMap4.wid && gy >= 0 && gy < lMap4.hei ? lMap4.collisions[var128 + gy * lMap4.wid] & 1 != 0 : true);
-        var var28: Bool;
-        if (!var145) {
+        var n4: Int = e.cx + 1;
+        var flag: Bool = (n4 >= 0 && n4 < lMap4.wid && gy >= 0 && gy < lMap4.hei ? lMap4.collisions[n4 + gy * lMap4.wid] & 1 != 0 : true);
+        var hasColl2: Bool;
+        if (!flag) {
             var lMap2: LevelMap = this.get_lMap();
-            var var149: Int = e.cx + 1;
-            var28 = lMap2.hasColl(var149, gy + 1);
+            var n5: Int = e.cx + 1;
+            hasColl2 = lMap2.hasColl(n5, gy + 1);
         } else {
-            var28 = false;
+            hasColl2 = false;
         }
-        if (var28) {
+        if (hasColl2) {
             xs.push(e.cx + 1);
         }
         var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast xs : Array<Dynamic>));
         if (e.examineFrom == 2) {
-            for (var175 in 0...dh.elementsCount) {
-                if (!dh.all[var175].out) {
-                    if (cast(dh.all[var175].item, Int) < e.cx) {
-                        dh.all[var175].out = true;
+            for (i2 in 0...dh.elementsCount) {
+                if (!dh.all[i2].out) {
+                    if (cast(dh.all[i2].item, Int) < e.cx) {
+                        dh.all[i2].out = true;
                     }
                 }
             }
         } else {
             if (e.examineFrom == 1) {
-                for (var196 in 0...dh.elementsCount) {
-                    if (!dh.all[var196].out) {
-                        var rpDecision = cast(dh.all[var196].item, Int);
+                for (i3 in 0...dh.elementsCount) {
+                    if (!dh.all[i3].out) {
+                        var rpDecision = cast(dh.all[i3].item, Int);
                         if (e.cx < rpDecision) {
-                            dh.all[var196].out = true;
+                            dh.all[i3].out = true;
                         }
                     }
                 }
             }
         }
-        for (var219 in 0...dh.elementsCount) {
-            if (!dh.all[var219].out) {
-                var var36: Float = (cast(dh.all[var219].item, Int) : Int) - by.cx;
-                var var237: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var219];
-                var237.score += -(var36 < 0.0 ? -var36 : var36);
+        for (i4 in 0...dh.elementsCount) {
+            if (!dh.all[i4].out) {
+                var value: Float = (cast(dh.all[i4].item, Int) : Int) - by.cx;
+                var all: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
+                all.score += -(value < 0.0 ? -value : value);
             }
         }
-        for (var244 in 0...dh.elementsCount) {
-            if (!dh.all[var244].out) {
-                var var253: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var244];
-                var253.score += (cast(dh.all[var244].item, Int) != e.cx ? 2.0 : 0.0);
+        for (i5 in 0...dh.elementsCount) {
+            if (!dh.all[i5].out) {
+                var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i5];
+                all2.score += (cast(dh.all[i5].item, Int) != e.cx ? 2.0 : 0.0);
             }
         }
         var standX: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
@@ -1063,10 +1063,10 @@ class LoreManager implements hxbit.Serializable {
     }, 0, null);
                             } else {
                                 this.gc.cm.__add(() -> {
-        var var1: Int = (opp ? -1 : 1);
+        var n3: Int = (opp ? -1 : 1);
         var examinable: en.inter.Examinable = this.getExaminable(at);
-        var var8 = examinable == null ? by.dir : ((by.cx + by.xr) * 24.0 > (examinable.cx + examinable.xr) * 24.0 ? -1 : 1);
-        var lMap2: Int = (var1 * var8 >= 0 ? 1 : -1);
+        var dir = examinable == null ? by.dir : ((by.cx + by.xr) * 24.0 > (examinable.cx + examinable.xr) * 24.0 ? -1 : 1);
+        var lMap2: Int = (n3 * dir >= 0 ? 1 : -1);
         if (by.onDirChange != null && by.dir != lMap2) {
             by.onDirChange(lMap2);
         }
@@ -1077,9 +1077,9 @@ class LoreManager implements hxbit.Serializable {
                         }
                     } else {
                         this.gc.cm.__add(() -> {
-        var var1: Int = (opp ? -1 : 1);
-        var var3 = e == null ? by.dir : ((by.cx + by.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
-        var lMap2: Int = (var1 * var3 >= 0 ? 1 : -1);
+        var n3: Int = (opp ? -1 : 1);
+        var dir2 = e == null ? by.dir : ((by.cx + by.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
+        var lMap2: Int = (n3 * dir2 >= 0 ? 1 : -1);
         if (by.onDirChange != null && by.dir != lMap2) {
             by.onDirChange(lMap2);
         }
@@ -1094,20 +1094,20 @@ class LoreManager implements hxbit.Serializable {
         var get2: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var get4: String = Lang.t.get(s, null);
-        var life2: Int = e.life;
-        if (life2 > 0 && !e.destroyed) {
+        var life: Int = e.life;
+        if (life > 0 && !e.destroyed) {
             e.say(get4, null, null, null);
             if (e.lastSay != null) {
                 var cd2: tool.Cooldown = e.cd;
                 var cd3: tool.Cooldown = e.cd;
                 get2 = e.cd.fastCheck.get(226492416);
-                var var19: Float;
+                var frames: Float;
                 if (get2 == null) {
-                    var19 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var19 = get2.frames;
+                    frames = get2.frames;
                 }
-                cd2._setF(226492416, var19 / e.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2._setF(226492416, frames / e.cd.baseFps * 0.7 * cd3.baseFps, false);
                 e.lastSay.hideBg();
                 e.lastSay.tf.set_textColor(16777215);
             }
@@ -1152,18 +1152,18 @@ class LoreManager implements hxbit.Serializable {
                     } else {
                         if (stop) {
                             this.gc.cm.__add(() -> {
-        var play2: AnimManager = by.spr.get_anim().play(id, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = spd;
+        var play: AnimManager = by.spr.get_anim().play(id, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = spd;
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         return;
     }, 0, null);
                         } else {
                             this.gc.cm.__add(() -> {
-        var play2: AnimManager = by.spr.get_anim().play(id, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = spd;
+        var play: AnimManager = by.spr.get_anim().play(id, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = spd;
         }
         return;
     }, 0, null);
@@ -1185,8 +1185,8 @@ class LoreManager implements hxbit.Serializable {
                 case LE_Pause(t):
                     this.gc.cm.__add(() -> {
                         var rpSignal = this.gc.signal;
-                        var var5: (Void -> Void) = () -> rpSignal("pause");
-        this.level.delayer.addS(null, var5, t);
+                        var rpSignal2: (Void -> Void) = () -> rpSignal("pause");
+        this.level.delayer.addS(null, rpSignal2, t);
         return;
     }, 0, null);
                     this.gc.cm.__add(function(): Void {
@@ -1210,7 +1210,7 @@ class LoreManager implements hxbit.Serializable {
     public function onCustomEvent(id: String, e: en.inter.Examinable): Void {
         var h: en.Hero = pr.Game.ME.hero;
 
-        var var77: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var _tween: Tween;
         var bp: en.loot.Blueprint;
         var altar: en.deco.HLDAltar;
@@ -1230,15 +1230,15 @@ class LoreManager implements hxbit.Serializable {
                 this.get_fx().impact((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, 30, 11723977, 1.0);
                 this.get_fx().crush(e.cx * 24 + 12, e.cy * 24 + 24, 11723977, null);
                 this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/crypt_light.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
-                var var215: Null<Float> = 0.4;
-                var var217: Null<Float> = 0.6;
-                if (var217 == null) {
-                    var217 = 0.1;
+                var value: Null<Float> = 0.4;
+                var value2: Null<Float> = 0.6;
+                if (value2 == null) {
+                    value2 = 0.1;
                 }
-                if (var215 == null) {
-                    var215 = 0.35;
+                if (value == null) {
+                    value = 0.35;
                 }
-                this.get_fx().customMask(16762496, cast(var215, Float), 0.04, cast(var217, Float), cast(var217, Float) * 1.5, null);
+                this.get_fx().customMask(16762496, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
                 FlashLight.create(h._level, e.cx * 24, ((e.cy + e.yr) * 24.0 - e.hei * 0.5) * 24.0, 16762496, 288.0, cast 2, 0.5, null);
                 this.level.lDisp.addDecoLight(e.cx * 24, (e.cy - 1.5) * 24.0, "Candle");
                 this.level.lDisp.addDecoLight(e.cx * 24, (e.cy + 1.5) * 24.0, "Candle");
@@ -1252,45 +1252,45 @@ class LoreManager implements hxbit.Serializable {
                 this.get_fx().attackAnnounce(h);
                 h.bump(-h.dir * 0.15, 0.0, null);
                 var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
-                var var316: Null<Float> = 0.5;
-                var var318: Null<Float> = 0.5;
+                var centerFactorX: Null<Float> = 0.5;
+                var centerFactorY: Null<Float> = 0.5;
                 var rtSpriteSmooth54: Null<Bool> = null;
                 var rtSpriteParent54: h2d.Object = null;
-                if (var318 == null) {
-                    var318 = 0.0;
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var316 == null) {
-                    var316 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
                 var hSprite: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0);
                 if (rtSpriteParent54 != null) {
                     rtSpriteParent54.addChild(hSprite);
                 }
                 var pivot2: SpritePivot = hSprite.pivot;
-                pivot2.centerFactorX = cast(var316, Float);
-                pivot2.centerFactorY = cast(var318, Float);
+                pivot2.centerFactorX = cast(centerFactorX, Float);
+                pivot2.centerFactorY = cast(centerFactorY, Float);
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
                 if (rtSpriteSmooth54 != null) {
                     hSprite.smooth = rtSpriteSmooth54;
                 }
-                var var328: Null<Float> = 0.5;
-                var var51: Null<Float> = 0.5;
+                var centerFactorX2: Null<Float> = 0.5;
+                var centerFactorY2: Null<Float> = 0.5;
                 var rtSpriteSmooth74: Null<Bool> = null;
                 var rtSpriteParent74: h2d.Object = null;
-                if (var51 == null) {
-                    var51 = 0.0;
+                if (centerFactorY2 == null) {
+                    centerFactorY2 = 0.0;
                 }
-                if (var328 == null) {
-                    var328 = 0.0;
+                if (centerFactorX2 == null) {
+                    centerFactorX2 = 0.0;
                 }
                 var hSprite2: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0);
                 if (rtSpriteParent74 != null) {
                     rtSpriteParent74.addChild(hSprite2);
                 }
                 var pivot3: SpritePivot = hSprite2.pivot;
-                pivot3.centerFactorX = cast(var328, Float);
-                pivot3.centerFactorY = cast(var51, Float);
+                pivot3.centerFactorX = cast(centerFactorX2, Float);
+                pivot3.centerFactorY = cast(centerFactorY2, Float);
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
                 if (rtSpriteSmooth74 != null) {
@@ -1300,23 +1300,23 @@ class LoreManager implements hxbit.Serializable {
                 for (glow in glows) {
                     h._level.scroller.addChildAt(glow, Const.DP_ROOM_BACK_FX);
                     glow.blendMode = h2d.BlendMode.Add;
-                    var var347: Float;
-                    var347 = e.cx * 24 + 1;
-                    var var353: Float;
-                    var353 = e.cy * 24 + 1;
-                    glow.x = var347;
-                    glow.y = var353;
+                    var x: Float;
+                    x = e.cx * 24 + 1;
+                    var y: Float;
+                    y = e.cy * 24 + 1;
+                    glow.x = x;
+                    glow.y = y;
                 }
                 h._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_drop_potion.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
-                var var363: Null<Float> = 0.4;
-                var var365: Null<Float> = 0.6;
-                if (var365 == null) {
-                    var365 = 0.1;
+                var value3: Null<Float> = 0.4;
+                var value4: Null<Float> = 0.6;
+                if (value4 == null) {
+                    value4 = 0.1;
                 }
-                if (var363 == null) {
-                    var363 = 0.35;
+                if (value3 == null) {
+                    value3 = 0.35;
                 }
-                this.get_fx().customMask(15715583, cast(var363, Float), 0.04, cast(var365, Float), cast(var365, Float) * 1.5, null);
+                this.get_fx().customMask(15715583, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
                 FlashLight.create(h._level, e.cx * 24, ((e.cy + e.yr) * 24.0 - e.hei * 0.5) * 24.0, 11403519, 288.0, cast 2, 0.5, null);
                 var gcTw: Tweenie = this.gc.tw;
 
@@ -1358,8 +1358,8 @@ class LoreManager implements hxbit.Serializable {
                     bp1 = new en.loot.Blueprint(this.level, e.cx + e.dir, e.cy, "SoulKnight");
                     bp1.init();
                 }
-                var var56: Array<en.inter.npc.SoulKnightBug> = pr.Level.inlineL41(this.level.entitiesByClass, 8961);
-                for (e1 in var56) {
+                var inlineL41: Array<en.inter.npc.SoulKnightBug> = pr.Level.inlineL41(this.level.entitiesByClass, 8961);
+                for (e1 in inlineL41) {
                     e1.onBlueprintsDropped();
                 }
             case "dropTrident":
@@ -1412,55 +1412,55 @@ class LoreManager implements hxbit.Serializable {
                 var healSkill: tool.mainSkills.Heal = (cast h.mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Heal) : tool.mainSkills.Heal);
                 var c: Null<Int> = (healSkill != null && healSkill.skillInfos.props.color != null ? healSkill.skillInfos.props.color : 13006047);
                 FlashLight.create(h._level, (h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, cast(c, Int), 288.0, cast 2, 0.5, null);
-                var var779: Int = cast(c, Int);
-                var hue2: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: var779 >> 16 & 255, g: var779 >> 8 & 255, b: var779 & 255 }, 0.2);
-                h.setHeadMode(tool.HeadMode.Fire(cast(c, Int), hue2.r << 16 | hue2.g << 8 | hue2.b), 0.75, null);
+                var n: Int = cast(c, Int);
+                var hue: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255 }, 0.2);
+                h.setHeadMode(tool.HeadMode.Fire(cast(c, Int), hue.r << 16 | hue.g << 8 | hue.b), 0.75, null);
                 this.get_fx().multiFlashBangS(cast(c, Int), 0.15, 0.1, 0.6);
                 this.get_fx().flaskHeal(h, cast(c, Int));
             case "hldActivateEvent":
                 this.get_fx().attackAnnounce(h);
                 h.bump(-h.dir * 0.1, 0.0, null);
-                var var825: Array<en.deco.HLDAltar> = pr.Level.inlineL41(this.level.entitiesByClass, 36249);
-                for (altar in var825) {
+                var inlineL41_2: Array<en.deco.HLDAltar> = pr.Level.inlineL41(this.level.entitiesByClass, 36249);
+                for (altar in inlineL41_2) {
                     altar.playSound = false;
                     altar.startPulse(1.0, 1.0, 0.0, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 15.0, 1.8);
 
                     _tween = this.gc.tw.create_(function(): Dynamic { return this.level.scroller.glitchAmount; }, function(_setV: Dynamic): Void { this.level.scroller.glitchAmount = cast(_setV, Float); }, cast 0, 1.0, TType.TLoop, 1500.0);
-                    var var857: Null<Float>;
-                    var857 = 0.4;
-                    var var859: Null<Float>;
-                    var859 = 0.6;
-                    if (var859 == null) {
-                        var859 = 0.1;
+                    var value5: Null<Float>;
+                    value5 = 0.4;
+                    var value6: Null<Float>;
+                    value6 = 0.6;
+                    if (value6 == null) {
+                        value6 = 0.1;
                     }
-                    if (var857 == null) {
-                        var857 = 0.35;
+                    if (value5 == null) {
+                        value5 = 0.35;
                     }
-                    this.get_fx().customMask(16744616, cast(var857, Float), 0.04, cast(var859, Float), cast(var859, Float) * 1.5, null);
+                    this.get_fx().customMask(16744616, cast(value5, Float), 0.04, cast(value6, Float), cast(value6, Float) * 1.5, null);
                     altar.setGlitch(true);
                     var altarCd: tool.Cooldown;
                     altarCd = altar.cd;
-                    var var882: Float;
-                    var882 = Math.ffloor(10.0 * altar.cd.baseFps * 1000.0) / 1000.0;
+                    var frames: Float;
+                    frames = Math.ffloor(10.0 * altar.cd.baseFps * 1000.0) / 1000.0;
                     var get2: Dynamic;
                     get2 = altarCd.fastCheck.get(#if deadcells_windows 849346560 #else 847249408 #end);
-                    var var113: tool.Cooldown.ToolCdInst;
-                    var113 = get2;
-                    if (var113 != null && var882 < var113.frames && false) {
+                    var get3: tool.Cooldown.ToolCdInst;
+                    get3 = get2;
+                    if (get3 != null && frames < get3.frames && false) {
                         continue;
                     }
-                    if (var882 <= 0.0 && var113 != null) {
-                        if (var113 != null) {
-                            altarCd.cdList.remove(var113);
-                            var113.frames = 0.0;
-                            altarCd.fastCheck.remove(var113.k);
+                    if (frames <= 0.0 && get3 != null) {
+                        if (get3 != null) {
+                            altarCd.cdList.remove(get3);
+                            get3.frames = 0.0;
+                            altarCd.fastCheck.remove(get3.k);
                         }
                     } else {
-                        if (var113 != null) {
-                            var113.frames = var882;
+                        if (get3 != null) {
+                            get3.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
-                            cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 849346560 #else 847249408 #end, var882);
+                            cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 849346560 #else 847249408 #end, frames);
                             altarCd.fastCheck.set(#if deadcells_windows 849346560 #else 847249408 #end, cdInst);
                             altarCd.cdList.push(cdInst);
                         }
@@ -1472,8 +1472,8 @@ class LoreManager implements hxbit.Serializable {
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "HardLightSword", e.cx, e.cy - 1);
             case "hldPrepareEvent":
                 this.get_fx().surprise(h, null);
-                var var949: Array<en.deco.HLDAltar> = pr.Level.inlineL41(this.level.entitiesByClass, 36249);
-                for (altar in var949) {
+                var inlineL41_3: Array<en.deco.HLDAltar> = pr.Level.inlineL41(this.level.entitiesByClass, 36249);
+                for (altar in inlineL41_3) {
                     altar.startPulse(0.58325, 0.0, 0.0, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_shielder_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.25, 2.5);
                 }
             case "hotlineCarEvent":
@@ -1505,15 +1505,15 @@ class LoreManager implements hxbit.Serializable {
                 @:bypassAccessor h.dir = newDir;
             case "saveGame":
                 Main.ME.writeSave();
-                var var1006: Null<Float> = 0.4;
-                var var1008: Null<Float> = 0.6;
-                if (var1008 == null) {
-                    var1008 = 0.1;
+                var value7: Null<Float> = 0.4;
+                var value8: Null<Float> = 0.6;
+                if (value8 == null) {
+                    value8 = 0.1;
                 }
-                if (var1006 == null) {
-                    var1006 = 0.35;
+                if (value7 == null) {
+                    value7 = 0.35;
                 }
-                this.get_fx().customMask(16007990, cast(var1006, Float), 0.04, cast(var1008, Float), cast(var1008, Float) * 1.5, null);
+                this.get_fx().customMask(16007990, cast(value7, Float), 0.04, cast(value8, Float), cast(value8, Float) * 1.5, null);
             case "skulDropEvent":
                 h.delayer.addS(null, () -> {
         tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "SkulBone", e.cx, e.cy);
@@ -1551,15 +1551,15 @@ class LoreManager implements hxbit.Serializable {
             case "terrariaCorpseSound":
                 this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_terraria_sword.wav", hxd.res.Sound); }) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, cast 1, null, null);
             case "terrariaDropItem":
-                var var1077: Int = 0;
-                var var1082: Array<en.deco.TerrariaSoulsEaterCorpse> = pr.Level.inlineL41(this.level.entitiesByClass, 31092);
+                var n2: Int = 0;
+                var inlineL41_4: Array<en.deco.TerrariaSoulsEaterCorpse> = pr.Level.inlineL41(this.level.entitiesByClass, 31092);
                 while (true) {
-                    if (var1077 >= var1082.length) {
+                    if (n2 >= inlineL41_4.length) {
                         break;
                     }
                     var corpse: en.deco.TerrariaSoulsEaterCorpse;
-                    corpse = var1082[var1077];
-                    var1077++;
+                    corpse = inlineL41_4[n2];
+                    n2++;
                     corpse.removeSword();
                 }
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "Starfury", e.cx, e.cy + 1);
@@ -1603,8 +1603,8 @@ class LoreManager implements hxbit.Serializable {
 
     public function onDropGold(e: en.inter.Examinable, v: Int): Void {
         var stacks: Int = (v < 15 ? v : 15);
-        var var18: Float = v / stacks;
-        var stack: Int = Const.getIdealMobTier(Std.int((var18 > 0.0 ? var18 + 0.5 : (var18 < 0.0 ? var18 - 0.5 : 0.0))));
+        var value: Float = v / stacks;
+        var stack: Int = Const.getIdealMobTier(Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0))));
         var drops: Array<LootType> = ([] : Array<LootType>);
         while (v > 0) {
             if (v >= stack) {
@@ -1629,14 +1629,14 @@ class LoreManager implements hxbit.Serializable {
 
     public function getExaminable(custId: String): en.inter.Examinable {
         for (e in (cast pr.Level.inlineL41(this.level.entitiesByClass, 6498) : Array<en.inter.Examinable>)) {
-            var var11: Room;
+            var roomAt: Room;
             if (e._level == null) {
-                var11 = null;
+                roomAt = null;
             } else {
-                var var12: LevelMap = (e._level == null ? null : e._level.map);
-                var11 = var12.getRoomAt(e.cx, e.cy);
+                var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                roomAt = levelMap.getRoomAt(e.cx, e.cy);
             }
-            if (var11 == this.r && e.customId == custId) {
+            if (roomAt == this.r && e.customId == custId) {
                 return e;
             }
         }
@@ -1657,9 +1657,9 @@ class LoreManager implements hxbit.Serializable {
 
     public function isOnScreen(): Bool {
         var viewport: Viewport = this.get_viewport();
-        var var6: Float = this.r.x * 24;
-        var var7: Float = this.r.y * 24;
-        this.set_visible(!(viewport.x + (viewport.wid >> 1) + (cast 100) < var6) && !(var6 + this.r.wid * 24 < viewport.x - (viewport.wid >> 1) - (cast 100)) && !(viewport.y + (viewport.hei >> 1) + (cast 100) < var7) && !(var7 + this.r.hei * 24 < viewport.y - (viewport.hei >> 1) - (cast 100)));
+        var value: Float = this.r.x * 24;
+        var value2: Float = this.r.y * 24;
+        this.set_visible(!(viewport.x + (viewport.wid >> 1) + (cast 100) < value) && !(value + this.r.wid * 24 < viewport.x - (viewport.wid >> 1) - (cast 100)) && !(viewport.y + (viewport.hei >> 1) + (cast 100) < value2) && !(value2 + this.r.hei * 24 < viewport.y - (viewport.hei >> 1) - (cast 100)));
         return this.visible;
     }
 
@@ -1669,73 +1669,73 @@ class LoreManager implements hxbit.Serializable {
 
     public function postUpdate(dt: Float): Void {
         for (e in this.pulsing) {
-            var var10: pr.Game;
-            var10 = pr.Game.ME;
-            var ftime2: Float;
-            ftime2 = var10.ftime;
+            var me: pr.Game;
+            me = pr.Game.ME;
+            var ftime: Float;
+            ftime = me.ftime;
             var q1: Float;
-            q1 = (Math.cos(var10.ftime * 0.05) + 1.0) * 0.5;
+            q1 = (Math.cos(me.ftime * 0.05) + 1.0) * 0.5;
             e.alpha = 0.1 + q1 * 0.9;
         }
     }
 
     public function fixedUpdate(): Void {
-        var var49: Bool;
+        var flag: Bool;
         if (!this.cd.fastCheck.exists(-1749024768) && pr.Game.ME.hero != null) {
             var hero2: en.Hero = pr.Game.ME.hero;
-            var49 = hero2.life > 0 && !hero2.destroyed;
+            flag = hero2.life > 0 && !hero2.destroyed;
         } else {
-            var49 = false;
+            flag = false;
         }
-        if (var49) {
+        if (flag) {
             for (pt in this.blinkers) {
                 var hero3: en.Hero;
                 hero3 = pr.Game.ME.hero;
-                var var72: Float;
+                var value: Float;
                 if (hero3 != null) {
                     var ptX: Float;
                     ptX = pt.x;
                     var ptY: Float;
                     ptY = pt.y;
-                    var var58: Float;
-                    var58 = (hero3.cx + hero3.xr) * 24.0;
-                    var var66: Float;
-                    var66 = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
-                    var72 = Math.sqrt((var58 - ptX) * (var58 - ptX) + (var66 - ptY) * (var66 - ptY));
+                    var value2: Float;
+                    value2 = (hero3.cx + hero3.xr) * 24.0;
+                    var value3: Float;
+                    value3 = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
+                    value = Math.sqrt((value2 - ptX) * (value2 - ptX) + (value3 - ptY) * (value3 - ptY));
                 } else {
                     var ptX2: Float;
                     ptX2 = pt.x;
                     var ptY2: Float;
                     ptY2 = pt.y;
-                    var var75: Null<Float> = null;
-                    var var77: Null<Float> = null;
-                    var72 = Math.sqrt((ptX2 - var75) * (ptX2 - var75) + (ptY2 - var77) * (ptY2 - var77));
+                    var value4: Null<Float> = null;
+                    var value5: Null<Float> = null;
+                    value = Math.sqrt((ptX2 - value4) * (ptX2 - value4) + (ptY2 - value5) * (ptY2 - value5));
                 }
-                var var126: Bool;
-                if (var72 <= 192.0 && pr.Game.ME.hero.sightCheckCase(Std.int(pt.x / 24.0), Std.int(pt.y / 24.0), (null : Null<Int>))) {
-                    var var30: Bool;
+                var flag2: Bool;
+                if (value <= 192.0 && pr.Game.ME.hero.sightCheckCase(Std.int(pt.x / 24.0), Std.int(pt.y / 24.0), (null : Null<Int>))) {
+                    var flag3: Bool;
                     if (pr.Game.ME.hero.dir == 1) {
                         var hero4: en.Hero;
                         hero4 = pr.Game.ME.hero;
-                        var30 = pt.x >= (hero4.cx + hero4.xr) * 24.0;
+                        flag3 = pt.x >= (hero4.cx + hero4.xr) * 24.0;
                     } else {
-                        var30 = false;
+                        flag3 = false;
                     }
-                    if (!var30) {
+                    if (!flag3) {
                         if (pr.Game.ME.hero.dir == -1) {
                             var hero5: en.Hero;
                             hero5 = pr.Game.ME.hero;
-                            var126 = pt.x <= (hero5.cx + hero5.xr) * 24.0;
+                            flag2 = pt.x <= (hero5.cx + hero5.xr) * 24.0;
                         } else {
-                            var126 = false;
+                            flag2 = false;
                         }
                     } else {
-                        var126 = true;
+                        flag2 = true;
                     }
                 } else {
-                    var126 = false;
+                    flag2 = false;
                 }
-                if (var126) {
+                if (flag2) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._setF(-1749024768, 99999.0 * this.cd.baseFps, false);
@@ -1762,10 +1762,10 @@ class LoreManager implements hxbit.Serializable {
             }
         }
         for (emitter in this.emitters) {
-            var visible2: Bool;
-            visible2 = this.visible;
-            if (visible2 != emitter.active && !emitter.destroyed) {
-                emitter.active = visible2;
+            var visible: Bool;
+            visible = this.visible;
+            if (visible != emitter.active && !emitter.destroyed) {
+                emitter.active = visible;
                 if (emitter.active) {
                     emitter.onActivate();
                 } else {

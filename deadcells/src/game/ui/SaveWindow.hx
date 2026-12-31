@@ -27,58 +27,58 @@ class SaveWindow extends h2d.Layers {
         super.addChild(inter);
         {
             var saveCd: Cooldown = save.cd;
-            var var7: Int = 281018368 | (si.index & 4194303);
+            var n: Int = 281018368 | (si.index & 4194303);
             var duration = 1.0;
-            var var15: Void -> Void = function():Void {
+            var cb: Void -> Void = function():Void {
                 inter.onMove = (this_) -> {
-                    var indexOf2: Int = save.saves.indexOf(this, null);
-                    save.select(indexOf2);
+                    var indexOf: Int = save.saves.indexOf(this, null);
+                    save.select(indexOf);
                     return;
                 };
                 inter.onClick = (this_) -> {
-                    var indexOf2: Int = save.saves.indexOf(this, null);
-                    save.select(indexOf2);
+                    var indexOf: Int = save.saves.indexOf(this, null);
+                    save.select(indexOf);
                     save.onValidate();
                     return;
                 };
             };
             duration = Math.ffloor(duration * 1000.0) / 1000.0;
-            var var18: CdInst = saveCd._getCdObject(var7);
-            if (var18 == null || !(duration < var18.frames) || !(false:Bool)) {
+            var getCdObject: CdInst = saveCd._getCdObject(n);
+            if (getCdObject == null || !(duration < getCdObject.frames) || !(false:Bool)) {
                 if (duration <= 0.0) {
-                    if (var18 != null) {
-                        saveCd.cdList.remove(var18);
-                        var18.frames = 0.0;
-                        var18.cb = null;
-                        saveCd.fastCheck.remove(var18.k);
+                    if (getCdObject != null) {
+                        saveCd.cdList.remove(getCdObject);
+                        getCdObject.frames = 0.0;
+                        getCdObject.cb = null;
+                        saveCd.fastCheck.remove(getCdObject.k);
                     }
                 } else {
-                    saveCd.fastCheck.set(var7, true);
-                    if (var18 != null) {
-                        var18.frames = duration;
+                    saveCd.fastCheck.set(n, true);
+                    if (getCdObject != null) {
+                        getCdObject.frames = duration;
                     } else {
-                        saveCd.cdList.push(new CdInst(var7, duration));
+                        saveCd.cdList.push(new CdInst(n, duration));
                     }
                 }
-                if (var15 != null) {
+                if (cb != null) {
                     if (duration <= 0.0) {
                         inter.onMove = (this_) -> {
-                            var indexOf2: Int = save.saves.indexOf(this, null);
-                            save.select(indexOf2);
+                            var indexOf: Int = save.saves.indexOf(this, null);
+                            save.select(indexOf);
                             return;
                         };
                         inter.onClick = (this_) -> {
-                            var indexOf2: Int = save.saves.indexOf(this, null);
-                            save.select(indexOf2);
+                            var indexOf: Int = save.saves.indexOf(this, null);
+                            save.select(indexOf);
                             save.onValidate();
                             return;
                         };
                     } else {
-                        var var125: CdInst = saveCd._getCdObject(var7);
-                        if (var125 == null) {
-                            throw 'cannot bind onComplete($var7): cooldown $var7 isn\'t running';
+                        var getCdObject2: CdInst = saveCd._getCdObject(n);
+                        if (getCdObject2 == null) {
+                            throw 'cannot bind onComplete($n): cooldown $n isn\'t running';
                         }
-                        var125.cb = var15;
+                        getCdObject2.cb = cb;
                     }
                 }
             }
@@ -93,24 +93,24 @@ class SaveWindow extends h2d.Layers {
         super.addChild(outlineBox);
         if (isCurSlot) {
             {
-                var var146: Null<Int> = 0;
-                var var43: Null<Float> = cast 1;
-                var var44: Null<Float> = cast 1;
+                var n2: Null<Int> = 0;
+                var centerFactorX: Null<Float> = cast 1;
+                var centerFactorY: Null<Float> = cast 1;
                 var zzSmooth0: Null<Bool> = null;
-                if (var44 == null) {
-                    var44 = 0.0;
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var43 == null) {
-                    var43 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
-                if (var146 == null) {
-                    var146 = 0;
+                if (n2 == null) {
+                    n2 = 0;
                 }
-                var gbBot: HSprite = new HSprite(Assets.ui, "gradientBot", var146);
+                var gbBot: HSprite = new HSprite(Assets.ui, "gradientBot", n2);
                 super.addChild(gbBot);
                 var gbBotPivot: SpritePivot = gbBot.pivot;
-                gbBotPivot.centerFactorX = cast(var43, Float);
-                gbBotPivot.centerFactorY = cast(var44, Float);
+                gbBotPivot.centerFactorX = cast(centerFactorX, Float);
+                gbBotPivot.centerFactorY = cast(centerFactorY, Float);
                 gbBotPivot.usingFactor = true;
                 gbBotPivot.isUndefined = false;
                 if (zzSmooth0 != null) {
@@ -120,40 +120,40 @@ class SaveWindow extends h2d.Layers {
                 gbBot.alpha = 0.15;
                 {
                     var gbBotColor: h3d.Vector = gbBot.color;
-                    var var168: Null<Float> = 1.0;
-                    if (var168 == null) {
-                        var168 = 1.0;
+                    var value2: Null<Float> = 1.0;
+                    if (value2 == null) {
+                        value2 = 1.0;
                     }
-                    var var13: Int = Std.int(cast(var168, Float) * 255.0) << 24 | 2075850;
-                    gbBotColor.x = (var13 >> 16 & 255) / 255.0;
-                    gbBotColor.y = (var13 >> 8 & 255) / 255.0;
-                    gbBotColor.z = (var13 & 255) / 255.0;
-                    gbBotColor.w = (var13 >>> 24) / 255.0;
+                    var n3: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 2075850;
+                    gbBotColor.x = (n3 >> 16 & 255) / 255.0;
+                    gbBotColor.y = (n3 >> 8 & 255) / 255.0;
+                    gbBotColor.z = (n3 & 255) / 255.0;
+                    gbBotColor.w = (n3 >>> 24) / 255.0;
                 }
-                var var186: Float = wid - pixel(1.0);
+                var x: Float = wid - pixel(1.0);
                 var botY:Float = hei - pixel(1.0);
-                gbBot.x = var186;
+                gbBot.x = x;
                 gbBot.y = botY;
             }
             {
-                var var191: Null<Int> = 0;
-                var var193: Null<Float> = cast 1;
-                var var195: Null<Float> = cast 1;
+                var n4: Null<Int> = 0;
+                var centerFactorX2: Null<Float> = cast 1;
+                var centerFactorY2: Null<Float> = cast 1;
                 var zzSmooth1: Null<Bool> = null;
-                if (var195 == null) {
-                    var195 = 0.0;
+                if (centerFactorY2 == null) {
+                    centerFactorY2 = 0.0;
                 }
-                if (var193 == null) {
-                    var193 = 0.0;
+                if (centerFactorX2 == null) {
+                    centerFactorX2 = 0.0;
                 }
-                if (var191 == null) {
-                    var191 = 0;
+                if (n4 == null) {
+                    n4 = 0;
                 }
-                var gbTop: HSprite = new HSprite(Assets.ui, "gradientBot", var191);
+                var gbTop: HSprite = new HSprite(Assets.ui, "gradientBot", n4);
                 super.addChild(gbTop);
                 var gbTopPivot: SpritePivot = gbTop.pivot;
-                gbTopPivot.centerFactorX = cast(var193, Float);
-                gbTopPivot.centerFactorY = cast(var195, Float);
+                gbTopPivot.centerFactorX = cast(centerFactorX2, Float);
+                gbTopPivot.centerFactorY = cast(centerFactorY2, Float);
                 gbTopPivot.usingFactor = true;
                 gbTopPivot.isUndefined = false;
                 if (zzSmooth1 != null) {
@@ -165,40 +165,40 @@ class SaveWindow extends h2d.Layers {
                 gbTop.alpha = 0.15;
                 {
                     var gbTopColor: h3d.Vector = gbTop.color;
-                    var var228: Null<Float> = 1.0;
-                    if (var228 == null) {
-                        var228 = 1.0;
+                    var value3: Null<Float> = 1.0;
+                    if (value3 == null) {
+                        value3 = 1.0;
                     }
-                    var var14 = Std.int(cast(var228, Float) * 255.0) << 24 | 2075850;
-                    gbTopColor.x = (var14 >> 16 & 255) / 255.0;
-                    gbTopColor.y = (var14 >> 8 & 255) / 255.0;
-                    gbTopColor.z = (var14 & 255) / 255.0;
-                    gbTopColor.w = (var14 >>> 24) / 255.0;
+                    var value = Std.int(cast(value3, Float) * 255.0) << 24 | 2075850;
+                    gbTopColor.x = (value >> 16 & 255) / 255.0;
+                    gbTopColor.y = (value >> 8 & 255) / 255.0;
+                    gbTopColor.z = (value & 255) / 255.0;
+                    gbTopColor.w = (value >>> 24) / 255.0;
                 }
-                var var246: Float = pixel(1.0);
+                var pixel2: Float = pixel(1.0);
                 var topY: Float = pixel(1.0);
-                gbTop.x = var246;
+                gbTop.x = pixel2;
                 gbTop.y = topY;
             }
             {
-                var var251: Null<Int> = 0;
-                var var253: Null<Float> = cast 1;
-                var var255: Null<Float> = cast 1;
+                var n5: Null<Int> = 0;
+                var centerFactorX3: Null<Float> = cast 1;
+                var centerFactorY3: Null<Float> = cast 1;
                 var zzSmooth2: Null<Bool> = null;
-                if (var255 == null) {
-                    var255 = 0.0;
+                if (centerFactorY3 == null) {
+                    centerFactorY3 = 0.0;
                 }
-                if (var253 == null) {
-                    var253 = 0.0;
+                if (centerFactorX3 == null) {
+                    centerFactorX3 = 0.0;
                 }
-                if (var251 == null) {
-                    var251 = 0;
+                if (n5 == null) {
+                    n5 = 0;
                 }
-                var logo: HSprite = new HSprite(Assets.ui, "logoDeadCellsSmall", var251);
+                var logo: HSprite = new HSprite(Assets.ui, "logoDeadCellsSmall", n5);
                 super.addChild(logo);
                 var logoPivot: SpritePivot = logo.pivot;
-                logoPivot.centerFactorX = cast(var253, Float);
-                logoPivot.centerFactorY = cast(var255, Float);
+                logoPivot.centerFactorX = cast(centerFactorX3, Float);
+                logoPivot.centerFactorY = cast(centerFactorY3, Float);
                 logoPivot.usingFactor = true;
                 logoPivot.isUndefined = false;
                 if (zzSmooth2 != null) {
@@ -210,8 +210,8 @@ class SaveWindow extends h2d.Layers {
                 logo.y = hei;
             }
         }
-        var var277: String = (isCurSlot ? GetText.inlineL113(Lang.t, "0::index:: (actif)", { _index: si.index + 1 }) : GetText.inlineL113(Lang.t, "0::index::", { _index: si.index + 1 }));
-        var tSlot: Text = Assets.makeText(var277, null, true, this);
+        var inlineL113: String = (isCurSlot ? GetText.inlineL113(Lang.t, "0::index:: (actif)", { _index: si.index + 1 }) : GetText.inlineL113(Lang.t, "0::index::", { _index: si.index + 1 }));
+        var tSlot: Text = Assets.makeText(inlineL113, null, true, this);
         var text: String;
         if (si != null && si.header != null && si.header.buildDate == tool.Save.DEBUG_MAGIC_BUILD_DATE) {
             var tSlotText: String = tSlot.text;
@@ -228,8 +228,8 @@ class SaveWindow extends h2d.Layers {
         tSlot.maxWidthWanted = wid;
         tSlot.onResize();
         tSlot.set_textAlign(h2d.Text.Align.Center);
-        var var55: Float = pixel(3.0);
-        tSlot.y = var55;
+        var pixel3: Float = pixel(3.0);
+        tSlot.y = pixel3;
         var zzSmooth3: Null<Bool> = null;
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         super.addChild(line);
@@ -242,8 +242,8 @@ class SaveWindow extends h2d.Layers {
             line.smooth = zzSmooth3;
         }
         {
-            var var62: Int = wid - pixel(6.0);
-            var var81: h2d.col.IPoint;
+            var n6: Int = wid - pixel(6.0);
+            var iPoint: h2d.col.IPoint;
             if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
                 var lineFrameData: FrameData = line.frameData;
                 line.rawTile.setPosition(lineFrameData.x, lineFrameData.y);
@@ -252,53 +252,53 @@ class SaveWindow extends h2d.Layers {
                 var realY2: Float = lineFrameData.realY;
                 var realWid2: Float = lineFrameData.realWid;
                 var realHei2: Float = lineFrameData.realHei;
-                var81 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var rpPivot = line.pivot;
                 if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                    var81.x = -Std.int(line.pivot.coordX + realX2);
-                    var81.y = -Std.int(line.pivot.coordY + realY2);
+                    iPoint.x = -Std.int(line.pivot.coordX + realX2);
+                    iPoint.y = -Std.int(line.pivot.coordY + realY2);
                 } else {
                     var rpPivot2 = line.pivot;
                     if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
-                        var81.x = -Std.int(realWid2 * line.pivot.centerFactorX + realX2);
-                        var81.y = -Std.int(realHei2 * line.pivot.centerFactorY + realY2);
+                        iPoint.x = -Std.int(realWid2 * line.pivot.centerFactorX + realX2);
+                        iPoint.y = -Std.int(realHei2 * line.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
                 var rawTileWidth: Float = line.rawTile.width;
                 var rawTileHeight: Float = line.rawTile.height;
-                var81 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var rpPivot3 = line.pivot;
                 if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
-                    var81.x = -Std.int(line.pivot.coordX);
-                    var81.y = -Std.int(line.pivot.coordY);
+                    iPoint.x = -Std.int(line.pivot.coordX);
+                    iPoint.y = -Std.int(line.pivot.coordY);
                 } else {
                     var rpPivot4 = line.pivot;
                     if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
-                        var81.x = -Std.int(rawTileWidth * line.pivot.centerFactorX);
-                        var81.y = -Std.int(rawTileHeight * line.pivot.centerFactorY);
+                        iPoint.x = -Std.int(rawTileWidth * line.pivot.centerFactorX);
+                        iPoint.y = -Std.int(rawTileHeight * line.pivot.centerFactorY);
                     }
                 }
             }
-            line.rawTile.dx = var81.x;
-            line.rawTile.dy = var81.y;
-            line.scaleX = var62 / line.rawTile.width;
+            line.rawTile.dx = iPoint.x;
+            line.rawTile.dy = iPoint.y;
+            line.scaleX = n6 / line.rawTile.width;
         }
         line.scaleY = pixelScale;
         line.alpha = 0.2;
-        var var405: Float = pixel(3.0);
-        var var414: Float = tSlot.y + Std.int(tSlot.get_textHeight() * tSlot.scaleY) + pixel(3.0);
-        line.x = var405;
-        line.y = var414;
+        var pixel4: Float = pixel(3.0);
+        var y: Float = tSlot.y + Std.int(tSlot.get_textHeight() * tSlot.scaleY) + pixel(3.0);
+        line.x = pixel4;
+        line.y = y;
         var tEmpty: Text;
         if (!si.exists) {
             tEmpty = Assets.makeText(GetText.inlineL113(Lang.t, "Vide", null), null, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
             tEmpty.set_textAlign(h2d.Text.Align.Center);
-            var var434: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
+            var y2: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
             tEmpty.x = 0.0;
-            tEmpty.y = var434;
+            tEmpty.y = y2;
             return;
         }
         if (si.loadError) {
@@ -312,9 +312,9 @@ class SaveWindow extends h2d.Layers {
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
             tEmpty.set_textAlign(h2d.Text.Align.Center);
-            var var468: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
+            var y3: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
             tEmpty.x = 0.0;
-            tEmpty.y = var468;
+            tEmpty.y = y3;
             return;
         }
         if (!si.usable || si.user == null) {
@@ -322,9 +322,9 @@ class SaveWindow extends h2d.Layers {
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
             tEmpty.set_textAlign(h2d.Text.Align.Center);
-            var var489: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
+            var y4: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
             tEmpty.x = 0.0;
-            tEmpty.y = var489;
+            tEmpty.y = y4;
             return;
         }
         var strDate = (si.lastChange == null ? Lang.t.untranslated("") : GetText.inlineL113(Lang.t, "::d::/::m::/::y:: ::hour::", { _d: DateTools.format(si.lastChange, "%d"), _m: DateTools.format(si.lastChange, "%m"), _y: DateTools.format(si.lastChange, "%y"), _hour: DateTools.format(si.lastChange, "%H:%M") }));
@@ -332,98 +332,98 @@ class SaveWindow extends h2d.Layers {
         tTime.maxWidthWanted = wid;
         tTime.onResize();
         tTime.set_textAlign(h2d.Text.Align.Center);
-        var var531: Float = line.y + pixel(3.0);
+        var y5: Float = line.y + pixel(3.0);
         tTime.x = 0.0;
-        tTime.y = var531;
+        tTime.y = y5;
         var tRun: Text = Assets.makeText((GetText.inlineL113(Lang.t, "Nombre de runs :", null) : LocaleString).add(Lang.t.untranslated("\n" + si.user.userStats.runs)), null, true, this);
         tRun.maxWidthWanted = wid;
         tRun.onResize();
         tRun.set_textAlign(h2d.Text.Align.Center);
-        var var564: Float = tTime.y + Std.int(tTime.get_textHeight() * tTime.scaleY) + pixel(10.0);
+        var y6: Float = tTime.y + Std.int(tTime.get_textHeight() * tTime.scaleY) + pixel(10.0);
         tRun.x = 0.0;
-        tRun.y = var564;
+        tRun.y = y6;
         var fBossCell: h2d.Flow = new h2d.Flow(this);
         fBossCell.set_horizontalSpacing(pixel(5.0));
         fBossCell.set_minHeight(pixel(24.0));
         {
             var i1: Int = 0;
-            var var76: Int = si.user.br_numGot();
-            while (i1 < var76) {
+            var br_numGot: Int = si.user.br_numGot();
+            while (i1 < br_numGot) {
                 i1++;
                 var dataTruelle: cdb.Types.IndexId<Dynamic, Dynamic> = Data.truelle;
                 var get2: Dynamic = dataTruelle.byId.get("BossCell");
-                var var97: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = get2;
-                var bmp = new h2d.Bitmap(Assets.truelleIcons.sub(var97.tile.x * var97.tile.size, var97.tile.y * var97.tile.size, var97.tile.size, var97.tile.size), fBossCell);
+                var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = get2;
+                var bmp = new h2d.Bitmap(Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size), fBossCell);
                 bmp.scaleX = pixelScale;
                 bmp.scaleY = pixelScale;
             }
         }
         fBossCell.reflow();
-        var var591: Float = wid - fBossCell.get_outerWidth() >> 1;
+        var x2: Float = wid - fBossCell.get_outerWidth() >> 1;
         var bossY:Float = hei - fBossCell.get_outerHeight() - pixel(3.0);
-        fBossCell.x = var591;
+        fBossCell.x = x2;
         fBossCell.y = bossY;
         var zzSmooth4: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         super.addChild(hSprite);
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (zzSmooth4 != null) {
             hSprite.smooth = zzSmooth4;
         }
         line = hSprite;
         {
-            var var76 = wid - pixel(6.0);
-            var var628: h2d.col.IPoint;
+            var br_numGot = wid - pixel(6.0);
+            var iPoint2: h2d.col.IPoint;
             if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
-                var frameData2: FrameData = hSprite.frameData;
-                hSprite.rawTile.setPosition(frameData2.x, frameData2.y);
-                hSprite.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX3: Float = frameData2.realX;
-                var realY3: Float = frameData2.realY;
-                var realWid3: Float = frameData2.realWid;
-                var realHei3: Float = frameData2.realHei;
-                var628 = new h2d.col.IPoint();
+                var frameData: FrameData = hSprite.frameData;
+                hSprite.rawTile.setPosition(frameData.x, frameData.y);
+                hSprite.rawTile.setSize(frameData.wid, frameData.hei);
+                var realX3: Float = frameData.realX;
+                var realY3: Float = frameData.realY;
+                var realWid3: Float = frameData.realWid;
+                var realHei3: Float = frameData.realHei;
+                iPoint2 = new h2d.col.IPoint();
                 var rpPivot5 = hSprite.pivot;
                 if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
-                    var628.x = -Std.int(hSprite.pivot.coordX + realX3);
-                    var628.y = -Std.int(hSprite.pivot.coordY + realY3);
+                    iPoint2.x = -Std.int(hSprite.pivot.coordX + realX3);
+                    iPoint2.y = -Std.int(hSprite.pivot.coordY + realY3);
                 } else {
                     var rpPivot6 = hSprite.pivot;
                     if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
-                        var628.x = -Std.int(realWid3 * hSprite.pivot.centerFactorX + realX3);
-                        var628.y = -Std.int(realHei3 * hSprite.pivot.centerFactorY + realY3);
+                        iPoint2.x = -Std.int(realWid3 * hSprite.pivot.centerFactorX + realX3);
+                        iPoint2.y = -Std.int(realHei3 * hSprite.pivot.centerFactorY + realY3);
                     }
                 }
             } else {
                 var rawTileWidth2: Float = hSprite.rawTile.width;
                 var rawTileHeight2: Float = hSprite.rawTile.height;
-                var628 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 var rpPivot7 = hSprite.pivot;
                 if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
-                    var628.x = -Std.int(hSprite.pivot.coordX);
-                    var628.y = -Std.int(hSprite.pivot.coordY);
+                    iPoint2.x = -Std.int(hSprite.pivot.coordX);
+                    iPoint2.y = -Std.int(hSprite.pivot.coordY);
                 } else {
                     var rpPivot8 = hSprite.pivot;
                     if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
-                        var628.x = -Std.int(rawTileWidth2 * hSprite.pivot.centerFactorX);
-                        var628.y = -Std.int(rawTileHeight2 * hSprite.pivot.centerFactorY);
+                        iPoint2.x = -Std.int(rawTileWidth2 * hSprite.pivot.centerFactorX);
+                        iPoint2.y = -Std.int(rawTileHeight2 * hSprite.pivot.centerFactorY);
                     }
                 }
             }
-            line.rawTile.dx = var628.x;
-            line.rawTile.dy = var628.y;
-            line.scaleX = var76 / line.rawTile.width;
+            line.rawTile.dx = iPoint2.x;
+            line.rawTile.dy = iPoint2.y;
+            line.scaleX = br_numGot / line.rawTile.width;
         }
         line.scaleY = pixelScale;
         line.alpha = 0.2;
-        var var704: Float = pixel(3.0);
-        var var708: Float = fBossCell.y - pixel(4.0);
-        line.x = var704;
-        line.y = var708;
+        var pixel5: Float = pixel(3.0);
+        var y7: Float = fBossCell.y - pixel(4.0);
+        line.x = pixel5;
+        line.y = y7;
         var fMetaKey: h2d.Flow = new h2d.Flow(this);
         fMetaKey.set_maxWidth(wid - pixel(5.0) * 2);
         fMetaKey.set_multiline(true);
@@ -435,10 +435,10 @@ class SaveWindow extends h2d.Layers {
             bmp1.scaleY = pixelScale;
         }
         fMetaKey.reflow();
-        var var732: Float = wid - fMetaKey.get_outerWidth() >> 1;
-        var var738: Float = line.y - fMetaKey.get_outerHeight() - pixel(3.0);
-        fMetaKey.x = var732;
-        fMetaKey.y = var738;
+        var x3: Float = wid - fMetaKey.get_outerWidth() >> 1;
+        var y8: Float = line.y - fMetaKey.get_outerHeight() - pixel(3.0);
+        fMetaKey.x = x3;
+        fMetaKey.y = y8;
         var zzSmooth5: Null<Bool> = null;
         line = new HSprite(Assets.ui, "walterWhite", 0);
         super.addChild(line);
@@ -450,8 +450,8 @@ class SaveWindow extends h2d.Layers {
         if (zzSmooth5 != null) {
             line.smooth = zzSmooth5;
         }
-        var var754: Int = wid - pixel(6.0);
-        var var774: h2d.col.IPoint;
+        var n7: Int = wid - pixel(6.0);
+        var iPoint3: h2d.col.IPoint;
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
             var lineFrameData2: FrameData = line.frameData;
             line.rawTile.setPosition(lineFrameData2.x, lineFrameData2.y);
@@ -460,69 +460,69 @@ class SaveWindow extends h2d.Layers {
             var realY4: Float = lineFrameData2.realY;
             var realWid4: Float = lineFrameData2.realWid;
             var realHei4: Float = lineFrameData2.realHei;
-            var774 = new h2d.col.IPoint();
+            iPoint3 = new h2d.col.IPoint();
             var rpPivot9 = line.pivot;
             if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
-                var774.x = -Std.int(line.pivot.coordX + realX4);
-                var774.y = -Std.int(line.pivot.coordY + realY4);
+                iPoint3.x = -Std.int(line.pivot.coordX + realX4);
+                iPoint3.y = -Std.int(line.pivot.coordY + realY4);
             } else {
                 var rpPivot10 = line.pivot;
                 if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
-                    var774.x = -Std.int(realWid4 * line.pivot.centerFactorX + realX4);
-                    var774.y = -Std.int(realHei4 * line.pivot.centerFactorY + realY4);
+                    iPoint3.x = -Std.int(realWid4 * line.pivot.centerFactorX + realX4);
+                    iPoint3.y = -Std.int(realHei4 * line.pivot.centerFactorY + realY4);
                 }
             }
         } else {
             var rawTileWidth3: Float = line.rawTile.width;
             var rawTileHeight3: Float = line.rawTile.height;
-            var774 = new h2d.col.IPoint();
+            iPoint3 = new h2d.col.IPoint();
             var rpPivot11 = line.pivot;
             if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
-                var774.x = -Std.int(line.pivot.coordX);
-                var774.y = -Std.int(line.pivot.coordY);
+                iPoint3.x = -Std.int(line.pivot.coordX);
+                iPoint3.y = -Std.int(line.pivot.coordY);
             } else {
                 var rpPivot12 = line.pivot;
                 if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
-                    var774.x = -Std.int(rawTileWidth3 * line.pivot.centerFactorX);
-                    var774.y = -Std.int(rawTileHeight3 * line.pivot.centerFactorY);
+                    iPoint3.x = -Std.int(rawTileWidth3 * line.pivot.centerFactorX);
+                    iPoint3.y = -Std.int(rawTileHeight3 * line.pivot.centerFactorY);
                 }
             }
         }
-        line.rawTile.dx = var774.x;
-        line.rawTile.dy = var774.y;
-        line.scaleX = var754 / line.rawTile.width;
+        line.rawTile.dx = iPoint3.x;
+        line.rawTile.dy = iPoint3.y;
+        line.scaleX = n7 / line.rawTile.width;
         line.scaleY = pixelScale;
         line.alpha = 0.2;
-        var var851: Float = pixel(3.0);
-        var var856: Float = fMetaKey.y - pixel(4.0);
-        line.x = var851;
-        line.y = var856;
+        var pixel6: Float = pixel(3.0);
+        var y9: Float = fMetaKey.y - pixel(4.0);
+        line.x = pixel6;
+        line.y = y9;
         var fMeta: h2d.Flow = new h2d.Flow(this);
         fMeta.set_maxWidth(wid - pixel(5.0) * 2);
         fMeta.set_multiline(true);
         fMeta.set_horizontalSpacing(fMeta.set_verticalSpacing(pixel(5.0)));
         if (si.user.itemMeta.getHealingsCount() > 0) {
             var healingsCount: Int = si.user.itemMeta.getHealingsCount();
-            var var879: String = switch (healingsCount) {
+            var itemIcon: String = switch (healingsCount) {
                 case 1: "Flask1";
                 case 2: "Flask2";
                 case 3: "Flask3";
                 default: "Flask4";
             }
-            var createItemIcon2: Icon = Icon.createItemIcon(var879, fMeta);
+            var createItemIcon2: Icon = Icon.createItemIcon(itemIcon, fMeta);
             createItemIcon2.scaleX = pixelScale;
             createItemIcon2.scaleY = pixelScale;
         }
         if (si.user.itemMeta.getMetaMoneyCount() > 0) {
             var metaMoneyCount: Int = si.user.itemMeta.getMetaMoneyCount();
-            var var889: String = switch (metaMoneyCount) {
+            var itemIcon2: String = switch (metaMoneyCount) {
                 case 1: "Money1";
                 case 2: "Money2";
                 case 3: "Money3";
                 case 4: "Money4";
                 default: "Money5";
             }
-            var createItemIcon3: Icon = Icon.createItemIcon(var889, fMeta);
+            var createItemIcon3: Icon = Icon.createItemIcon(itemIcon2, fMeta);
             createItemIcon3.scaleX = pixelScale;
             createItemIcon3.scaleY = pixelScale;
         }
@@ -562,9 +562,9 @@ class SaveWindow extends h2d.Layers {
             createItemIcon10.scaleY = pixelScale;
         }
         fMeta.reflow();
-        var var957: Float = wid - fMeta.get_outerWidth() >> 1;
-        var var965: Float = line.y - pixel(3.0) - fMeta.get_outerHeight();
-        fMeta.x = var957;
-        fMeta.y = var965;
+        var x4: Float = wid - fMeta.get_outerWidth() >> 1;
+        var y10: Float = line.y - pixel(3.0) - fMeta.get_outerHeight();
+        fMeta.x = x4;
+        fMeta.y = y10;
     }
 }

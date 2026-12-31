@@ -20,7 +20,7 @@ class Orb extends en.Bullet {
     @:s public var tickrate: Float;
 
     public function new(from: Entity, item: tool.InventItem) {
-        var var12: String;
+        var enumParam: String;
         this.item = item;
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
@@ -28,33 +28,33 @@ class Orb extends en.Bullet {
             var kind2: tool.InventItemKind = item2.kind;
             switch (kind2) {
                 case Weapon(enumParam182):
-                    var12 = enumParam182;
+                    enumParam = enumParam182;
                 case Active(enumParam183):
-                    var12 = enumParam183;
+                    enumParam = enumParam183;
                 case Talisman(enumParam184):
-                    var12 = enumParam184;
+                    enumParam = enumParam184;
                 case BagItem(enumParam185):
-                    var12 = enumParam185;
+                    enumParam = enumParam185;
                 case __D_Passive:
-                    var12 = null;
+                    enumParam = null;
                 case Consumable(enumParam186):
-                    var12 = enumParam186;
+                    enumParam = enumParam186;
                 case PreciousLoot(enumParam187):
-                    var12 = enumParam187;
+                    enumParam = enumParam187;
                 case Meta(enumParam188):
-                    var12 = enumParam188;
+                    enumParam = enumParam188;
                 case Perk(enumParam189):
-                    var12 = enumParam189;
+                    enumParam = enumParam189;
                 case Skin(enumParam190):
-                    var12 = enumParam190;
+                    enumParam = enumParam190;
                 case Head(enumParam191):
-                    var12 = enumParam191;
+                    enumParam = enumParam191;
                 case Aspect(enumParam192):
-                    var12 = enumParam192;
+                    enumParam = enumParam192;
                 case BossRushStatueUnlock(enumParam193):
-                    var12 = enumParam193;
+                    enumParam = enumParam193;
             }
-            item2._itemData = dataItem.byId.get(var12);
+            item2._itemData = dataItem.byId.get(enumParam);
         }
         this.speed = cast(item2._itemData.props.speed, Float);
         var item3: tool.InventItem = this.item;
@@ -63,33 +63,33 @@ class Orb extends en.Bullet {
             var kind3: tool.InventItemKind = item3.kind;
             switch (kind3) {
                 case Weapon(enumParam194):
-                    var12 = enumParam194;
+                    enumParam = enumParam194;
                 case Active(enumParam195):
-                    var12 = enumParam195;
+                    enumParam = enumParam195;
                 case Talisman(enumParam196):
-                    var12 = enumParam196;
+                    enumParam = enumParam196;
                 case BagItem(enumParam197):
-                    var12 = enumParam197;
+                    enumParam = enumParam197;
                 case __D_Passive:
-                    var12 = null;
+                    enumParam = null;
                 case Consumable(enumParam198):
-                    var12 = enumParam198;
+                    enumParam = enumParam198;
                 case PreciousLoot(enumParam199):
-                    var12 = enumParam199;
+                    enumParam = enumParam199;
                 case Meta(enumParam200):
-                    var12 = enumParam200;
+                    enumParam = enumParam200;
                 case Perk(enumParam201):
-                    var12 = enumParam201;
+                    enumParam = enumParam201;
                 case Skin(enumParam202):
-                    var12 = enumParam202;
+                    enumParam = enumParam202;
                 case Head(enumParam203):
-                    var12 = enumParam203;
+                    enumParam = enumParam203;
                 case Aspect(enumParam204):
-                    var12 = enumParam204;
+                    enumParam = enumParam204;
                 case BossRushStatueUnlock(enumParam205):
-                    var12 = enumParam205;
+                    enumParam = enumParam205;
             }
-            item3._itemData = dataItem2.byId.get(var12);
+            item3._itemData = dataItem2.byId.get(enumParam);
         }
         this.tickrate = cast(item3._itemData.props.tick, Float);
         if (item.hasAffix("DoubleSpeed")) {
@@ -97,11 +97,11 @@ class Orb extends en.Bullet {
             this.tickrate *= 0.5;
         }
         super(from, tool.atk.AttackUtils.createFromHero(null, 0, null), (from.dir == 1 ? 0.0 : 3.14), this.speed, null);
-        var var96: Int = (this.parent.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var96) {
-            this.onDirChange(var96);
+        var dir: Int = (this.parent.dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var96;
+        @:bypassAccessor this.dir = dir;
         this.maxDist = 2399976.0;
         this.pierceCount += 99999;
         this.switchToMagicOnPierce = false;
@@ -111,33 +111,33 @@ class Orb extends en.Bullet {
             var kind4: tool.InventItemKind = item4.kind;
             switch (kind4) {
                 case Weapon(enumParam206):
-                    var12 = enumParam206;
+                    enumParam = enumParam206;
                 case Active(enumParam207):
-                    var12 = enumParam207;
+                    enumParam = enumParam207;
                 case Talisman(enumParam208):
-                    var12 = enumParam208;
+                    enumParam = enumParam208;
                 case BagItem(enumParam209):
-                    var12 = enumParam209;
+                    enumParam = enumParam209;
                 case __D_Passive:
-                    var12 = null;
+                    enumParam = null;
                 case Consumable(enumParam210):
-                    var12 = enumParam210;
+                    enumParam = enumParam210;
                 case PreciousLoot(enumParam211):
-                    var12 = enumParam211;
+                    enumParam = enumParam211;
                 case Meta(enumParam212):
-                    var12 = enumParam212;
+                    enumParam = enumParam212;
                 case Perk(enumParam213):
-                    var12 = enumParam213;
+                    enumParam = enumParam213;
                 case Skin(enumParam214):
-                    var12 = enumParam214;
+                    enumParam = enumParam214;
                 case Head(enumParam215):
-                    var12 = enumParam215;
+                    enumParam = enumParam215;
                 case Aspect(enumParam216):
-                    var12 = enumParam216;
+                    enumParam = enumParam216;
                 case BossRushStatueUnlock(enumParam217):
-                    var12 = enumParam217;
+                    enumParam = enumParam217;
             }
-            item4._itemData = dataItem3.byId.get(var12);
+            item4._itemData = dataItem3.byId.get(enumParam);
         }
         this.radius = cast(item4._itemData.props.size, Float) * 24.0;
         this.curDmg = 0.0;
@@ -149,33 +149,33 @@ class Orb extends en.Bullet {
             var kind5: tool.InventItemKind = item5.kind;
             switch (kind5) {
                 case Weapon(enumParam218):
-                    var12 = enumParam218;
+                    enumParam = enumParam218;
                 case Active(enumParam219):
-                    var12 = enumParam219;
+                    enumParam = enumParam219;
                 case Talisman(enumParam220):
-                    var12 = enumParam220;
+                    enumParam = enumParam220;
                 case BagItem(enumParam221):
-                    var12 = enumParam221;
+                    enumParam = enumParam221;
                 case __D_Passive:
-                    var12 = null;
+                    enumParam = null;
                 case Consumable(enumParam222):
-                    var12 = enumParam222;
+                    enumParam = enumParam222;
                 case PreciousLoot(enumParam223):
-                    var12 = enumParam223;
+                    enumParam = enumParam223;
                 case Meta(enumParam224):
-                    var12 = enumParam224;
+                    enumParam = enumParam224;
                 case Perk(enumParam225):
-                    var12 = enumParam225;
+                    enumParam = enumParam225;
                 case Skin(enumParam226):
-                    var12 = enumParam226;
+                    enumParam = enumParam226;
                 case Head(enumParam227):
-                    var12 = enumParam227;
+                    enumParam = enumParam227;
                 case Aspect(enumParam228):
-                    var12 = enumParam228;
+                    enumParam = enumParam228;
                 case BossRushStatueUnlock(enumParam229):
-                    var12 = enumParam229;
+                    enumParam = enumParam229;
             }
-            item5._itemData = dataItem4.byId.get(var12);
+            item5._itemData = dataItem4.byId.get(enumParam);
         }
         cd2._setF(-1979711488, cast(item5._itemData.props.duration, Float) * cd3.baseFps, false);
         var audioRecv1 = this._level.lAudio;
@@ -189,14 +189,14 @@ class Orb extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "empty");
-        var var30: Null<Float> = cast 2;
-        if (var30 == null) {
-            var30 = 1.0;
+        var spr: HSprite = this.spr;
+                spr.set(null, "empty");
+        var value: Null<Float> = cast 2;
+        if (value == null) {
+            value = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(10207982, 1.2 * cast(var30, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(10207982, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         this.startColor = 7819992;
         this.endColor = 12455956;
     }
@@ -210,96 +210,96 @@ class Orb extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
-            var var53: Int = (this.cd.fastCheck.exists(-1927282688) ? 16745984 : this.startColor);
-            var endColor2: Int = this.endColor;
-            var var57: Float = 1.0 - this.cd._getRatio(-1979711488);
-            var var59: Float = ((var53 >>> 16 : UInt));
-            var var64: Float = var59 + ((((endColor2 >>> 16 : UInt))) - var59) * var57;
-            var var69: Float = ((var53 >>> 8 & 255 : UInt));
-            var var20: Float = var69 + ((((endColor2 >>> 8 & 255 : UInt))) - var69) * var57;
-            var var78: Float = (var53 & 255 : UInt);
-            var var22: Float = var78 + (((endColor2 & 255 : UInt)) - var78) * var57;
-            var color: Int = Std.int((var64 > 0.0 ? var64 + 0.5 : (var64 < 0.0 ? var64 - 0.5 : 0.0))) << 16 | Std.int((var20 > 0.0 ? var20 + 0.5 : (var20 < 0.0 ? var20 - 0.5 : 0.0))) << 8 | Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0)));
+            var startColor: Int = (this.cd.fastCheck.exists(-1927282688) ? 16745984 : this.startColor);
+            var endColor: Int = this.endColor;
+            var value: Float = 1.0 - this.cd._getRatio(-1979711488);
+            var value2: Float = ((startColor >>> 16 : UInt));
+            var value3: Float = value2 + ((((endColor >>> 16 : UInt))) - value2) * value;
+            var value4: Float = ((startColor >>> 8 & 255 : UInt));
+            var value5: Float = value4 + ((((endColor >>> 8 & 255 : UInt))) - value4) * value;
+            var value6: Float = (startColor & 255 : UInt);
+            var value7: Float = value6 + (((endColor & 255 : UInt)) - value6) * value;
+            var color: Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
             this._level.fx.orb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dx * 24.0, this.radius, color);
         }
     }
 
     public function explode(): Void {
-        var var35: String;
+        var enumParam: String;
         var r: Int = 3;
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24 * r, this.startColor, this.startColor);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.startColor, 24 * r * 2, cast 2, null, null);
-        var var87: Null<Float> = 0.1;
-        if (var87 == null) {
-            var87 = 0.35;
+        var value: Null<Float> = 0.1;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(this.startColor, cast(var87, Float), 0.04, 0.1, 0.15000000000000002, null);
+        this._level.fx.customMask(this.startColor, cast(value, Float), 0.04, 0.1, 0.15000000000000002, null);
         super.destroy();
-        var parent2: Entity = this.parent;
+        var parent: Entity = this.parent;
         var e: tool.Team.TeamIterator;
-        if (parent2._team == null) {
+        if (parent._team == null) {
             e = null;
         } else {
-            var var97: tool.Team = parent2._team;
-            e = var97.opponentsIterator.reset(var97);
+            var team: tool.Team = parent._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
-            var var101: Float;
+            var value2: Float;
             if (e1 == null) {
-                var101 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var var103: Float;
+                var value3: Float;
                 if (e1 == null) {
-                    var103 = 99999.0;
+                    value3 = 99999.0;
                 } else {
-                    var var111: Float;
-                    var111 = this.cx + this.xr - (e1.cx + e1.xr);
-                    var var124: Float;
-                    var124 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
-                    var103 = var111 * var111 + var124 * var124;
+                    var value4: Float;
+                    value4 = this.cx + this.xr - (e1.cx + e1.xr);
+                    var value5: Float;
+                    value5 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                    value3 = value4 * value4 + value5 * value5;
                 }
-                var101 = Math.sqrt(var103);
+                value2 = Math.sqrt(value3);
             }
-            if (r >= var101) {
-                var item2: tool.InventItem = this.item;
-                if (item2._itemData == null) {
+            if (r >= value2) {
+                var item: tool.InventItem = this.item;
+                if (item._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
-                    var kind2: tool.InventItemKind;
-                    kind2 = item2.kind;
-                    switch (kind2) {
+                    var kind: tool.InventItemKind;
+                    kind = item.kind;
+                    switch (kind) {
                         case Weapon(enumParam175):
-                            var35 = enumParam175;
+                            enumParam = enumParam175;
                         case Active(enumParam176):
-                            var35 = enumParam176;
+                            enumParam = enumParam176;
                         case Talisman(enumParam177):
-                            var35 = enumParam177;
+                            enumParam = enumParam177;
                         case BagItem(enumParam178):
-                            var35 = enumParam178;
+                            enumParam = enumParam178;
                         case __D_Passive:
-                            var35 = null;
+                            enumParam = null;
                         case Consumable(enumParam179):
-                            var35 = enumParam179;
+                            enumParam = enumParam179;
                         case PreciousLoot(enumParam180):
-                            var35 = enumParam180;
+                            enumParam = enumParam180;
                         case Meta(enumParam181):
-                            var35 = enumParam181;
+                            enumParam = enumParam181;
                         case Perk(enumParam182):
-                            var35 = enumParam182;
+                            enumParam = enumParam182;
                         case Skin(enumParam183):
-                            var35 = enumParam183;
+                            enumParam = enumParam183;
                         case Head(enumParam184):
-                            var35 = enumParam184;
+                            enumParam = enumParam184;
                         case Aspect(enumParam185):
-                            var35 = enumParam185;
+                            enumParam = enumParam185;
                         case BossRushStatueUnlock(enumParam186):
-                            var35 = enumParam186;
+                            enumParam = enumParam186;
                     }
-                    item2._itemData = dataItem.byId.get(var35);
+                    item._itemData = dataItem.byId.get(enumParam);
                 }
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this, item2._itemData.props.power, null, e1);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this, item._itemData.props.power, null, e1);
                 e1.bump(this.dir * (a.isSuccess() ? 0.3 : 0.1), 0.0, null);
             }
         }
@@ -309,42 +309,42 @@ class Orb extends en.Bullet {
 }
 
     public override function fixedUpdate(): Void {
-        var var36: String;
+        var enumParam: String;
         var propsDps: Dynamic;
-        var var39: libs.Rand;
-        var39 = null;
-        var var165: Bool;
-        var165 = false;
-        var var167: Float;
-        var typeof2: Type.ValueType;
-        var var283: String;
-        var var48: Array<Float>;
-        var var182: Float;
-        var var191: Float;
-        var var196: Float;
-        var var209: Float;
-        var var222: Float;
-        var var240: Float;
-        var var256: Float;
-        var var264: Float;
+        var rand: libs.Rand;
+        rand = null;
+        var flag: Bool;
+        flag = false;
+        var propsDps2: Float;
+        var typeof: Type.ValueType;
+        var propsDps3: String;
+        var propsDps4: Array<Float>;
+        var propsDp: Float;
+        var value: Float;
+        var seed: Float;
+        var value2: Float;
+        var value3: Float;
+        var propsDp2: Float;
+        var propsDp3: Float;
+        var seed2: Float;
         var item4: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var a: tool.atk.AttackData;
         var cd3: tool.Cooldown;
-        var var393: Bool;
-        var var396: Float;
-        var var398: Float;
-        var var408: Float;
-        var var423: Float;
+        var flag3: Bool;
+        var value4: Float;
+        var value5: Float;
+        var value6: Float;
+        var value7: Float;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
-        var var454: Bool;
-        var var59: LevelMap;
-        var var63: LevelMap;
+        var flag4: Bool;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var cx2: Int;
         var cy3: Int;
-        var var492: Bool;
+        var hasColl: Bool;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(-1927282688)) {
             this.dx = this.dir * this.speed * 0.02;
@@ -357,34 +357,34 @@ class Orb extends en.Bullet {
             if (parent2._team == null) {
                 e = null;
             } else {
-                var var101: tool.Team;
-                var101 = parent2._team;
-                e = var101.opponentsIterator.reset(var101);
+                var team: tool.Team;
+                team = parent2._team;
+                e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
                 var e1: Entity;
                 e1 = e.next();
-                var var22: Bool;
+                var flag2: Bool;
                 if (e1 == null) {
-                    var22 = false;
+                    flag2 = false;
                 } else {
-                    var var106: Float;
+                    var value8: Float;
                     if (e1 == null) {
-                        var106 = 99999.0;
+                        value8 = 99999.0;
                     } else {
-                        var var112: Float;
-                        var112 = (this.cx + this.xr) * 24.0;
-                        var var120: Float;
-                        var120 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var var126: Float;
-                        var126 = (e1.cx + e1.xr) * 24.0;
-                        var var134: Float;
-                        var134 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                        var106 = (var112 - var126) * (var112 - var126) + (var120 - var134) * (var120 - var134);
+                        var value9: Float;
+                        value9 = (this.cx + this.xr) * 24.0;
+                        var value10: Float;
+                        value10 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var value11: Float;
+                        value11 = (e1.cx + e1.xr) * 24.0;
+                        var value12: Float;
+                        value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                        value8 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12);
                     }
-                    var22 = var106 <= (this.radius + e1.radius) * (this.radius + e1.radius);
+                    flag2 = value8 <= (this.radius + e1.radius) * (this.radius + e1.radius);
                 }
-                if (var22) {
+                if (flag2) {
                     var parent3: Entity;
                     parent3 = this.parent;
                     var item2: tool.InventItem;
@@ -398,99 +398,99 @@ class Orb extends en.Bullet {
                         kind2 = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam498):
-                                var36 = enumParam498;
+                                enumParam = enumParam498;
                             case Active(enumParam499):
-                                var36 = enumParam499;
+                                enumParam = enumParam499;
                             case Talisman(enumParam500):
-                                var36 = enumParam500;
+                                enumParam = enumParam500;
                             case BagItem(enumParam501):
-                                var36 = enumParam501;
+                                enumParam = enumParam501;
                             case __D_Passive:
-                                var36 = null;
+                                enumParam = null;
                             case Consumable(enumParam502):
-                                var36 = enumParam502;
+                                enumParam = enumParam502;
                             case PreciousLoot(enumParam503):
-                                var36 = enumParam503;
+                                enumParam = enumParam503;
                             case Meta(enumParam504):
-                                var36 = enumParam504;
+                                enumParam = enumParam504;
                             case Perk(enumParam505):
-                                var36 = enumParam505;
+                                enumParam = enumParam505;
                             case Skin(enumParam506):
-                                var36 = enumParam506;
+                                enumParam = enumParam506;
                             case Head(enumParam507):
-                                var36 = enumParam507;
+                                enumParam = enumParam507;
                             case Aspect(enumParam508):
-                                var36 = enumParam508;
+                                enumParam = enumParam508;
                             case BossRushStatueUnlock(enumParam509):
-                                var36 = enumParam509;
+                                enumParam = enumParam509;
                         }
-                        item3._itemData = dataItem.byId.get(var36);
+                        item3._itemData = dataItem.byId.get(enumParam);
                     }
                     propsDps = item3._itemData.props.dps;
                     if (propsDps == null) {
-                        var167 = 0.0;
+                        propsDps2 = 0.0;
                     } else {
-                        typeof2 = Type.typeof(propsDps);
-                        switch (typeof2) {
+                        typeof = Type.typeof(propsDps);
+                        switch (typeof) {
                             case TInt, TFloat:
-                                var167 = cast(propsDps, Float);
+                                propsDps2 = cast(propsDps, Float);
                             case TBool:
-                                var167 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
+                                propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
                             case TClass(var45):
                                 if (var45 != hl.types.ArrayBase) {
                                     if (var45 != String) {
-                                        var167 = 0.0;
+                                        propsDps2 = 0.0;
                                     } else {
                                         if (propsDps == null) {
-                                            var283 = null;
+                                            propsDps3 = null;
                                         } else {
-                                            var283 = Std.string(propsDps);
+                                            propsDps3 = Std.string(propsDps);
                                         }
-                                        var36 = var283.substr(1, 999);
-                                        var167 = cast(Std.parseInt("0x" + var36), Int);
+                                        enumParam = propsDps3.substr(1, 999);
+                                        propsDps2 = cast(Std.parseInt("0x" + enumParam), Int);
                                     }
                                 } else {
-                                    var48 = propsDps;
-                                    if (var48.length == 1) {
-                                        if (var165 || Cdb.NO_RANDOM) {
-                                            var167 = var48[0];
+                                    propsDps4 = propsDps;
+                                    if (propsDps4.length == 1) {
+                                        if (flag || Cdb.NO_RANDOM) {
+                                            propsDps2 = propsDps4[0];
                                         } else {
-                                            var182 = var48[0];
-                                            if (var39 == null) {
-                                                var191 = 0.9 + Math.random() * 0.20000000000000007;
+                                            propsDp = propsDps4[0];
+                                            if (rand == null) {
+                                                value = 0.9 + Math.random() * 0.20000000000000007;
                                             } else {
-                                                var196 = (var39.seed * 16807.0) % 2147483647.0;
-                                                var39.seed = var196;
-                                                var191 = 0.9 + ((Std.int(var196) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                                seed = (rand.seed * 16807.0) % 2147483647.0;
+                                                rand.seed = seed;
+                                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
-                                            var209 = var182 * var191;
-                                            if (Type.typeof(var48[0]) == Type.ValueType.TInt) {
-                                                var222 = Std.int((var209 > 0.0 ? var209 + 0.5 : (var209 < 0.0 ? var209 - 0.5 : 0.0)));
+                                            value2 = propsDp * value;
+                                            if (Type.typeof(propsDps4[0]) == Type.ValueType.TInt) {
+                                                value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
                                             } else {
-                                                var222 = var209;
+                                                value3 = value2;
                                             }
-                                            var167 = var222;
+                                            propsDps2 = value3;
                                         }
                                     } else {
-                                        if (var165) {
-                                            var167 = (var48[0] + var48[1]) * 0.5;
+                                        if (flag) {
+                                            propsDps2 = (propsDps4[0] + propsDps4[1]) * 0.5;
                                         } else {
-                                            if (var39 == null) {
-                                                var240 = var48[0];
-                                                var var246: Float;
-                                                var246 = var48[1];
-                                                var167 = var240 + Math.random() * (var246 - var240);
+                                            if (rand == null) {
+                                                propsDp2 = propsDps4[0];
+                                                var propsDp4: Float;
+                                                propsDp4 = propsDps4[1];
+                                                propsDps2 = propsDp2 + Math.random() * (propsDp4 - propsDp2);
                                             } else {
-                                                var256 = var48[0];
-                                                var264 = (var39.seed * 16807.0) % 2147483647.0;
-                                                var39.seed = var264;
-                                                var167 = var256 + ((Std.int(var264) & 1073741823) : Int) % 10007 / 10007.0 * (var48[1] - var256);
+                                                propsDp3 = propsDps4[0];
+                                                seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                                                rand.seed = seed2;
+                                                propsDps2 = propsDp3 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsDps4[1] - propsDp3);
                                             }
                                         }
                                     }
                                 }
                             default:
-                                var167 = 0.0;
+                                propsDps2 = 0.0;
                         }
                     }
                     item4 = this.item;
@@ -499,35 +499,35 @@ class Orb extends en.Bullet {
                         kind3 = item4.kind;
                         switch (kind3) {
                             case Weapon(enumParam510):
-                                var36 = enumParam510;
+                                enumParam = enumParam510;
                             case Active(enumParam511):
-                                var36 = enumParam511;
+                                enumParam = enumParam511;
                             case Talisman(enumParam512):
-                                var36 = enumParam512;
+                                enumParam = enumParam512;
                             case BagItem(enumParam513):
-                                var36 = enumParam513;
+                                enumParam = enumParam513;
                             case __D_Passive:
-                                var36 = null;
+                                enumParam = null;
                             case Consumable(enumParam514):
-                                var36 = enumParam514;
+                                enumParam = enumParam514;
                             case PreciousLoot(enumParam515):
-                                var36 = enumParam515;
+                                enumParam = enumParam515;
                             case Meta(enumParam516):
-                                var36 = enumParam516;
+                                enumParam = enumParam516;
                             case Perk(enumParam517):
-                                var36 = enumParam517;
+                                enumParam = enumParam517;
                             case Skin(enumParam518):
-                                var36 = enumParam518;
+                                enumParam = enumParam518;
                             case Head(enumParam519):
-                                var36 = enumParam519;
+                                enumParam = enumParam519;
                             case Aspect(enumParam520):
-                                var36 = enumParam520;
+                                enumParam = enumParam520;
                             case BossRushStatueUnlock(enumParam521):
-                                var36 = enumParam521;
+                                enumParam = enumParam521;
                         }
-                        item4._itemData = dataItem2.byId.get(var36);
+                        item4._itemData = dataItem2.byId.get(enumParam);
                     }
-                    a = tool.atk.AttackUtils.createFromHeroItem(parent3, item2, var167 * cast(item4._itemData.props.tick, Float));
+                    a = tool.atk.AttackUtils.createFromHeroItem(parent3, item2, propsDps2 * cast(item4._itemData.props.tick, Float));
                     a.carrier = this;
                     a.removeTag(1);
                     tool.atk.AttackUtils.hit(a, e1);
@@ -544,23 +544,23 @@ class Orb extends en.Bullet {
         }
         if (this.parent != null) {
             var parent4: Entity = this.parent;
-            var393 = !(parent4.life > 0 && !parent4.destroyed);
+            flag3 = !(parent4.life > 0 && !parent4.destroyed);
         } else {
-            var393 = true;
+            flag3 = true;
         }
-        if (!var393) {
+        if (!flag3) {
             var parent5: Entity = this.parent;
             if (parent5 == null) {
-                var396 = 99999.0;
+                value4 = 99999.0;
             } else {
                 if (parent5 == null) {
-                    var398 = 99999.0;
+                    value5 = 99999.0;
                 } else {
-                    var408 = this.cx + this.xr - (parent5.cx + parent5.xr);
-                    var423 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei);
-                    var398 = var408 * var408 + var423 * var423;
+                    value6 = this.cx + this.xr - (parent5.cx + parent5.xr);
+                    value7 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei);
+                    value5 = value6 * value6 + value7 * value7;
                 }
-                var396 = Math.sqrt(var398);
+                value4 = Math.sqrt(value5);
             }
             var item5: tool.InventItem = this.item;
             if (item5._itemData == null) {
@@ -568,65 +568,65 @@ class Orb extends en.Bullet {
                 kind4 = item5.kind;
                 switch (kind4) {
                     case Weapon(enumParam522):
-                        var36 = enumParam522;
+                        enumParam = enumParam522;
                     case Active(enumParam523):
-                        var36 = enumParam523;
+                        enumParam = enumParam523;
                     case Talisman(enumParam524):
-                        var36 = enumParam524;
+                        enumParam = enumParam524;
                     case BagItem(enumParam525):
-                        var36 = enumParam525;
+                        enumParam = enumParam525;
                     case __D_Passive:
-                        var36 = null;
+                        enumParam = null;
                     case Consumable(enumParam526):
-                        var36 = enumParam526;
+                        enumParam = enumParam526;
                     case PreciousLoot(enumParam527):
-                        var36 = enumParam527;
+                        enumParam = enumParam527;
                     case Meta(enumParam528):
-                        var36 = enumParam528;
+                        enumParam = enumParam528;
                     case Perk(enumParam529):
-                        var36 = enumParam529;
+                        enumParam = enumParam529;
                     case Skin(enumParam530):
-                        var36 = enumParam530;
+                        enumParam = enumParam530;
                     case Head(enumParam531):
-                        var36 = enumParam531;
+                        enumParam = enumParam531;
                     case Aspect(enumParam532):
-                        var36 = enumParam532;
+                        enumParam = enumParam532;
                     case BossRushStatueUnlock(enumParam533):
-                        var36 = enumParam533;
+                        enumParam = enumParam533;
                 }
-                item5._itemData = dataItem3.byId.get(var36);
+                item5._itemData = dataItem3.byId.get(enumParam);
             }
-            var454 = var396 >= cast(item5._itemData.props.distance, Float);
+            flag4 = value4 >= cast(item5._itemData.props.distance, Float);
         } else {
-            var454 = true;
+            flag4 = true;
         }
-        if (var454) {
+        if (flag4) {
             this.explode();
         }
         if (!this.ignoreWalls) {
             if (this._level == null) {
-                var59 = null;
+                levelMap = null;
             } else {
-                var59 = this._level.map;
+                levelMap = this._level.map;
             }
-            var var459: Int = this.cx + this.dir;
+            var n: Int = this.cx + this.dir;
             var cy2: Int = this.cy;
-            if (!(var59.hasColl(var459, cy2))) {
+            if (!(levelMap.hasColl(n, cy2))) {
                 if (this._level == null) {
-                    var63 = null;
+                    levelMap2 = null;
                 } else {
-                    var63 = this._level.map;
+                    levelMap2 = this._level.map;
                 }
                 cx2 = this.cx;
                 cy3 = this.cy;
-                var492 = var63.hasColl(cx2, cy3);
+                hasColl = levelMap2.hasColl(cx2, cy3);
             } else {
-                var492 = true;
+                hasColl = true;
             }
         } else {
-            var492 = false;
+            hasColl = false;
         }
-        if (var492) {
+        if (hasColl) {
             this.explode();
         }
         if (!this.cd.fastCheck.exists(-1979711488)) {

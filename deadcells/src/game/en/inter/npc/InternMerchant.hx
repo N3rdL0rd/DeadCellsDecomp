@@ -36,9 +36,9 @@ class InternMerchant extends en.inter.Npc {
         super.onActivate(by, lp);
         switch (this.chatId++) {
             case 0:
-                var var68: String = GetText.inlineL113(Lang.t, "Euh. Bonjour, j'imagine ?", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "Euh. Bonjour, j'imagine ?", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var68, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -46,21 +46,21 @@ class InternMerchant extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var83: Float;
+                        var frames: Float;
                         if (get4 == null) {
-                            var83 = 0.0;
+                            frames = 0.0;
                         } else {
-                            var83 = get4.frames;
+                            frames = get4.frames;
                         }
-                        cd4._setF(226492416, var83 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var124: String = GetText.inlineL113(Lang.t, "Vous voulez m'acheter quelque chose ?", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "Vous voulez m'acheter quelque chose ?", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var124, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -68,21 +68,21 @@ class InternMerchant extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var139: Float;
+                        var frames2: Float;
                         if (get6 == null) {
-                            var139 = 0.0;
+                            frames2 = 0.0;
                         } else {
-                            var139 = get6.frames;
+                            frames2 = get6.frames;
                         }
-                        cd6._setF(226492416, var139 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var180: String = GetText.inlineL113(Lang.t, "C'est juste là.", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "C'est juste là.", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var180, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -90,21 +90,21 @@ class InternMerchant extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var195: Float;
+                        var frames3: Float;
                         if (get8 == null) {
-                            var195 = 0.0;
+                            frames3 = 0.0;
                         } else {
-                            var195 = get8.frames;
+                            frames3 = get8.frames;
                         }
-                        cd8._setF(226492416, var195 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 3:
-                var var236: String = GetText.inlineL113(Lang.t, "Je n'ai pas grand chose, désolé.", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "Je n'ai pas grand chose, désolé.", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var236, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
@@ -112,21 +112,21 @@ class InternMerchant extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var251: Float;
+                        var frames4: Float;
                         if (get10 == null) {
-                            var251 = 0.0;
+                            frames4 = 0.0;
                         } else {
-                            var251 = get10.frames;
+                            frames4 = get10.frames;
                         }
-                        cd10._setF(226492416, var251 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 4:
-                var var292: String = GetText.inlineL113(Lang.t, "Un jour, moi aussi j'aurai une vraie boutique.", null);
+                var inlineL113_5: String = GetText.inlineL113(Lang.t, "Un jour, moi aussi j'aurai une vraie boutique.", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var292, null, null, null);
+                    super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
                         var cd12: tool.Cooldown;
                         cd12 = this.cd;
@@ -134,21 +134,21 @@ class InternMerchant extends en.inter.Npc {
                         cd13 = this.cd;
                         var get12: tool.Cooldown.ToolCdInst;
                         get12 = this.cd.fastCheck.get(226492416);
-                        var var307: Float;
+                        var frames5: Float;
                         if (get12 == null) {
-                            var307 = 0.0;
+                            frames5 = 0.0;
                         } else {
-                            var307 = get12.frames;
+                            frames5 = get12.frames;
                         }
-                        cd12._setF(226492416, var307 / this.cd.baseFps * 0.7 * cd13.baseFps, false);
+                        cd12._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd13.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 5:
-                var var348: String = GetText.inlineL113(Lang.t, "Peut-être qu'ils arrêteront de m'appeler \"Guilain le stagiaire\".", null);
+                var inlineL113_6: String = GetText.inlineL113(Lang.t, "Peut-être qu'ils arrêteront de m'appeler \"Guilain le stagiaire\".", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var348, null, null, null);
+                    super.say(inlineL113_6, null, null, null);
                     if (this.lastSay != null) {
                         var cd14: tool.Cooldown;
                         cd14 = this.cd;
@@ -156,21 +156,21 @@ class InternMerchant extends en.inter.Npc {
                         cd15 = this.cd;
                         var get14: tool.Cooldown.ToolCdInst;
                         get14 = this.cd.fastCheck.get(226492416);
-                        var var363: Float;
+                        var frames6: Float;
                         if (get14 == null) {
-                            var363 = 0.0;
+                            frames6 = 0.0;
                         } else {
-                            var363 = get14.frames;
+                            frames6 = get14.frames;
                         }
-                        cd14._setF(226492416, var363 / this.cd.baseFps * 0.7 * cd15.baseFps, false);
+                        cd14._setF(226492416, frames6 / this.cd.baseFps * 0.7 * cd15.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 6:
-                var var404: String = GetText.inlineL113(Lang.t, "Achetez quelque chose sinon ils vont me punir !", null);
+                var inlineL113_7: String = GetText.inlineL113(Lang.t, "Achetez quelque chose sinon ils vont me punir !", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var404, null, null, null);
+                    super.say(inlineL113_7, null, null, null);
                     if (this.lastSay != null) {
                         var cd16: tool.Cooldown;
                         cd16 = this.cd;
@@ -178,21 +178,21 @@ class InternMerchant extends en.inter.Npc {
                         cd17 = this.cd;
                         var get16: tool.Cooldown.ToolCdInst;
                         get16 = this.cd.fastCheck.get(226492416);
-                        var var419: Float;
+                        var frames7: Float;
                         if (get16 == null) {
-                            var419 = 0.0;
+                            frames7 = 0.0;
                         } else {
-                            var419 = get16.frames;
+                            frames7 = get16.frames;
                         }
-                        cd16._setF(226492416, var419 / this.cd.baseFps * 0.7 * cd17.baseFps, false);
+                        cd16._setF(226492416, frames7 / this.cd.baseFps * 0.7 * cd17.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 7:
-                var var460: String = GetText.inlineL113(Lang.t, "Allez, s'il vous plait !", null);
+                var inlineL113_8: String = GetText.inlineL113(Lang.t, "Allez, s'il vous plait !", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var460, null, null, null);
+                    super.say(inlineL113_8, null, null, null);
                     if (this.lastSay != null) {
                         var cd18: tool.Cooldown;
                         cd18 = this.cd;
@@ -200,21 +200,21 @@ class InternMerchant extends en.inter.Npc {
                         cd19 = this.cd;
                         var get18: tool.Cooldown.ToolCdInst;
                         get18 = this.cd.fastCheck.get(226492416);
-                        var var475: Float;
+                        var frames8: Float;
                         if (get18 == null) {
-                            var475 = 0.0;
+                            frames8 = 0.0;
                         } else {
-                            var475 = get18.frames;
+                            frames8 = get18.frames;
                         }
-                        cd18._setF(226492416, var475 / this.cd.baseFps * 0.7 * cd19.baseFps, false);
+                        cd18._setF(226492416, frames8 / this.cd.baseFps * 0.7 * cd19.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var28: String = GetText.inlineL113(Lang.t, "...", null);
+                var inlineL113_9: String = GetText.inlineL113(Lang.t, "...", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var28, null, null, null);
+                    super.say(inlineL113_9, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -222,13 +222,13 @@ class InternMerchant extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var20: Float;
+                        var frames9: Float;
                         if (get2 == null) {
-                            var20 = 0.0;
+                            frames9 = 0.0;
                         } else {
-                            var20 = get2.frames;
+                            frames9 = get2.frames;
                         }
-                        cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2._setF(226492416, frames9 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -241,8 +241,8 @@ class InternMerchant extends en.inter.Npc {
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var16: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            this.headFlip = var16 != this.dir;
+            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            this.headFlip = dir != this.dir;
         }
     }
 

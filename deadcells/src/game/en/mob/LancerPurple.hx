@@ -34,14 +34,14 @@ class LancerPurple extends en.mob.Lancer {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var flesh12: Null<Int> = this._infos.flesh1;
+        var flesh: Null<Int> = this._infos.flesh1;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var var14: hl.Bytes = new hl.Bytes(8);
-        var14.setI32(0 << 2, cast(flesh12, Int));
-        var14.setI32(0 + 1 << 2, cast(this._infos.flesh2, Int));
-        bodyPartArray = en.BodyPart.fromEntity(this, cast hl.types.ArrayBase.allocI32(var14, 2), (this.sprScaleX + this.sprScaleY) * 0.5, cast 1, false, null, false, "bodyPartHauntedArmor", null);
+        var bytes: hl.Bytes = new hl.Bytes(8);
+        bytes.setI32(0 << 2, cast(flesh, Int));
+        bytes.setI32(0 + 1 << 2, cast(this._infos.flesh2, Int));
+        bodyPartArray = en.BodyPart.fromEntity(this, cast hl.types.ArrayBase.allocI32(bytes, 2), (this.sprScaleX + this.sprScaleY) * 0.5, cast 1, false, null, false, "bodyPartHauntedArmor", null);
         return bodyPartArray;
     }
 

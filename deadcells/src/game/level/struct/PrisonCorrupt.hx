@@ -25,36 +25,36 @@ class PrisonCorrupt extends CursedLevel {
 
     public override function finalizeCursedLevel(): Void {
         var story: tool.StoryManager = pr.Game.ME.user.story;
-        var var6: Bool = tool.DLC.installMaskCacheDirty;
-        if (var6) {
-            var var8: Int = 0;
-            var var9: Int = 1;
-            for (var16 in Type.allEnums(tool.DLCId)) {
-                if (Api.isDlcInstalled(tool.DLC.getSteamId(var16))) {
-                    var8 = var8 | var9;
+        var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
+        if (installMaskCacheDirty) {
+            var installMask: Int = 0;
+            var n: Int = 1;
+            for (allEnum in Type.allEnums(tool.DLCId)) {
+                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                    installMask = installMask | n;
                 }
-                var9 = var9 << 1;
+                n = n << 1;
             }
-            tool.DLC.installMask = var8;
-            var6 = false;
+            tool.DLC.installMask = installMask;
+            installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var36: tool.DLCId = tool.DLCId.Purple;
-        switch (var36) {
+        var purple: tool.DLCId = tool.DLCId.Purple;
+        switch (purple) {
             case RiseOfTheGiant:
-                var6 = tool.DLC.installMask & 1 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:
-                var6 = tool.DLC.installMask & 2 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
             case FatalFalls:
-                var6 = tool.DLC.installMask & 4 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
             case TheQueenAndTheSea:
-                var6 = tool.DLC.installMask & 8 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
             case Purple:
-                var6 = tool.DLC.installMask & 16 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
-        if (var6 && cast(story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
-            var addBefore2: RoomNode = super.createCross(null).addBefore(null, "exit");
-            super.createExit("T_DookuCastle", null, null, null).set_parent(addBefore2);
+        if (installMaskCacheDirty && cast(story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
+            var addBefore: RoomNode = super.createCross(null).addBefore(null, "exit");
+            super.createExit("T_DookuCastle", null, null, null).set_parent(addBefore);
         }
     }
 }

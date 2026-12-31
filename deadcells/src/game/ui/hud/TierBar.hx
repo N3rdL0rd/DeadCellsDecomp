@@ -43,34 +43,34 @@ class TierBar extends h2d.Object {
         bg2.scaleX = pixelScale;
         bg2.scaleY = pixelScale;
         var bg4: h2d.ScaleGrid = this.bg;
-        var var46: Int = Std.int(Math.round(this.widAsk * this.get_pixelScale()) * 3 + Std.int(2.0 * this.get_pixelScale()) * 2);
+        var n: Int = Std.int(Math.round(this.widAsk * this.get_pixelScale()) * 3 + Std.int(2.0 * this.get_pixelScale()) * 2);
         var pixelScale2: Float = this.get_pixelScale();
-        bg4.set_width(Std.int(var46 / pixelScale2));
+        bg4.set_width(Std.int(n / pixelScale2));
         var bg3: h2d.ScaleGrid = this.bg;
-        var var63: Int = Std.int(Std.int(this.heiAsk * this.get_pixelScale()) + Std.int(0.0 * this.get_pixelScale()) * 2);
+        var n2: Int = Std.int(Std.int(this.heiAsk * this.get_pixelScale()) + Std.int(0.0 * this.get_pixelScale()) * 2);
         var pixelScale3: Float = this.get_pixelScale();
-        bg3.set_height(Std.int(var63 / pixelScale3));
+        bg3.set_height(Std.int(n2 / pixelScale3));
         this.brutalityTier.get_pixelScale = this.get_pixelScale;
         this.tacticTier.get_pixelScale = this.get_pixelScale;
         this.survivalTier.get_pixelScale = this.get_pixelScale;
         this.brutalityTier.setSize(Math.round(this.widAsk * this.get_pixelScale()), Std.int(this.heiAsk * this.get_pixelScale()));
         this.tacticTier.setSize(Math.round(this.widAsk * this.get_pixelScale()), Std.int(this.heiAsk * this.get_pixelScale()));
         this.survivalTier.setSize(Math.round(this.widAsk * this.get_pixelScale()), Std.int(this.heiAsk * this.get_pixelScale()));
-        var brutalityTier2: Tier = this.brutalityTier;
-        var var116: Float = Std.int(2.0 * this.get_pixelScale()) + 0 * Math.round(this.widAsk * this.get_pixelScale());
-        var var120: Int = Std.int(0.0 * this.get_pixelScale());
-        brutalityTier2.x = var116;
-        brutalityTier2.y = var120;
-        var tacticTier2: Tier = this.tacticTier;
-        var var137: Float = Std.int(2.0 * this.get_pixelScale()) + Math.round(this.widAsk * this.get_pixelScale());
-        var var142: Int = Std.int(0.0 * this.get_pixelScale());
-        tacticTier2.x = var137;
-        tacticTier2.y = var142;
-        var survivalTier2: Tier = this.survivalTier;
-        var var161: Float = Std.int(2.0 * this.get_pixelScale()) + 2 * Math.round(this.widAsk * this.get_pixelScale());
-        var var166: Int = Std.int(0.0 * this.get_pixelScale());
-        survivalTier2.x = var161;
-        survivalTier2.y = var166;
+        var brutalityTier: Tier = this.brutalityTier;
+        var x: Float = Std.int(2.0 * this.get_pixelScale()) + 0 * Math.round(this.widAsk * this.get_pixelScale());
+        var y: Int = Std.int(0.0 * this.get_pixelScale());
+        brutalityTier.x = x;
+        brutalityTier.y = y;
+        var tacticTier: Tier = this.tacticTier;
+        var x2: Float = Std.int(2.0 * this.get_pixelScale()) + Math.round(this.widAsk * this.get_pixelScale());
+        var y2: Int = Std.int(0.0 * this.get_pixelScale());
+        tacticTier.x = x2;
+        tacticTier.y = y2;
+        var survivalTier: Tier = this.survivalTier;
+        var x3: Float = Std.int(2.0 * this.get_pixelScale()) + 2 * Math.round(this.widAsk * this.get_pixelScale());
+        var y3: Int = Std.int(0.0 * this.get_pixelScale());
+        survivalTier.x = x3;
+        survivalTier.y = y3;
         this.brutalityTier.updateColor();
         this.tacticTier.updateColor();
         this.survivalTier.updateColor();
@@ -128,9 +128,9 @@ class Tier extends h2d.Object {
             var _tween: Tween = tw2.create_(function(): Dynamic { return curScale[0]; }, function(_setV: Dynamic): Void { curScale[0] = cast(_setV, Float); }, this.scaleFrom, scaleTo, TType.TLoop, cast 333);
             this.t = _tween;
             this.t.onUpdate = () -> {
-                var text2: Text = this.text;
-                text2.scaleX = curScale[0];
-                text2.scaleY = curScale[0];
+                var text: Text = this.text;
+                text.scaleX = curScale[0];
+                text.scaleY = curScale[0];
                 this.updateText();
                 return;
             };
@@ -147,12 +147,12 @@ class Tier extends h2d.Object {
     public function updateText(): Void {
         var text2: Text = this.text;
         var text3: Text = this.text;
-        var var21: Int = this.wid - Std.int(text3.get_textWidth() * text3.scaleX);
-        var var22: Float = (Main.ME.options.tierIcons ? 0.3 : 0.5);
+        var n: Int = this.wid - Std.int(text3.get_textWidth() * text3.scaleX);
+        var value: Float = (Main.ME.options.tierIcons ? 0.3 : 0.5);
         var text4: Text = this.text;
-        var var27: Float = (this.hei - Std.int(text4.get_textHeight() * text4.scaleY)) * 0.5;
-        text2.x = var21 * var22;
-        text2.y = var27;
+        var y: Float = (this.hei - Std.int(text4.get_textHeight() * text4.scaleY)) * 0.5;
+        text2.x = n * value;
+        text2.y = y;
         this.updateIcon();
         this.text.get_pixelScale = this.get_pixelScale;
     }
@@ -168,16 +168,16 @@ class Tier extends h2d.Object {
         if (Main.ME.options.tierIcons) {
             this.tierIcon = new TierIcon(this.tierKind, this);
             var tierIcon3: h2d.Bitmap = this.tierIcon;
-            var var24: Float = this.get_pixelScale() * 0.5;
-            tierIcon3.scaleX = var24;
-            tierIcon3.scaleY = var24;
+            var scaleX: Float = this.get_pixelScale() * 0.5;
+            tierIcon3.scaleX = scaleX;
+            tierIcon3.scaleY = scaleX;
             var tierIcon4: h2d.Bitmap = this.tierIcon;
             var textX: Float = this.text.x;
-            var text2: Text = this.text;
-            var var33: Float = textX + Std.int(text2.get_textWidth() * text2.scaleX);
-            var var37: Float = this.hei - this.tierIcon.getSize(null).yMax;
-            tierIcon4.x = var33;
-            tierIcon4.y = var37 * 0.5;
+            var text: Text = this.text;
+            var x: Float = textX + Std.int(text.get_textWidth() * text.scaleX);
+            var value: Float = this.hei - this.tierIcon.getSize(null).yMax;
+            tierIcon4.x = x;
+            tierIcon4.y = value * 0.5;
         }
     }
 

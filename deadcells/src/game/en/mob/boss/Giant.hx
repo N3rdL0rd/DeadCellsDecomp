@@ -112,9 +112,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var hand2: en.mob.boss.giant.Hand = new en.mob.boss.giant.Hand(this, true, dmgTier, lifeTier);
         hand2.init();
         this.rightHand = hand2;
-        var eye2: en.mob.boss.giant.Eye = new en.mob.boss.giant.Eye(this, dmgTier, lifeTier);
-        eye2.init();
-        this.eye = eye2;
+        var eye: en.mob.boss.giant.Eye = new en.mob.boss.giant.Eye(this, dmgTier, lifeTier);
+        eye.init();
+        this.eye = eye;
         this.leftHand.lockAiS(99999.0);
         this.rightHand.lockAiS(99999.0);
         this.leftHand.collisionMode = CollisionMode.None;
@@ -195,10 +195,10 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.moveTargetReached) {
             return;
         }
-        var var18: Float = (this.cx + this.xr) * 24.0;
-        var var23: Float = (this.cy + this.yr) * 24.0;
+        var value: Float = (this.cx + this.xr) * 24.0;
+        var value2: Float = (this.cy + this.yr) * 24.0;
         var moveTargetX2: Float = this.moveTargetX;
-        if (Math.sqrt((var18 - moveTargetX2) * (var18 - moveTargetX2) + (var23 - this.moveTargetY) * (var23 - this.moveTargetY)) < 2.0) {
+        if (Math.sqrt((value - moveTargetX2) * (value - moveTargetX2) + (value2 - this.moveTargetY) * (value2 - this.moveTargetY)) < 2.0) {
             this.moveTargetReached = true;
             if (this.moveTargetReachedSignal != null) {
                 this.onMoveTargetReached(this.moveTargetReachedSignal);
@@ -267,7 +267,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.rightEyeTargetX = this.combatZoneCXMax * 24;
             atk.playChargeSfx(null, null);
         };
-        atk.dynOnExecute = function(__lam0: Float): Void {
+        atk.dynOnExecute = function(value: Float): Void {
             var cd2 = this.cd;
             var dur = cast(inf.props.duration, Float);
             dur *= this.cd.baseFps;
@@ -291,17 +291,17 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hand.resetAction();
             hand.idleTime = 99999.0;
         }
-        var var10: Null<Float> = 0.5;
-        var var11: Null<Float> = 0.2;
-        if (var11 == null) {
-            var11 = 0.1;
+        var value: Null<Float> = 0.5;
+        var value2: Null<Float> = 0.2;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var10 == null) {
-            var10 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(16777215, cast(var10, Float), 0.04, cast(var11, Float), cast(var11, Float) * 1.5, null);
-        var var34: Float = (this.bossRushModifiers.enabled ? this.bossRushModifiers.onLevelUpLockTimeMultiplier : 1.0);
-        var lockTime: Float = 2.0 * var34;
+        this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        var onLevelUpLockTimeMultiplier: Float = (this.bossRushModifiers.enabled ? this.bossRushModifiers.onLevelUpLockTimeMultiplier : 1.0);
+        var lockTime: Float = 2.0 * onLevelUpLockTimeMultiplier;
         super.lockAiS(lockTime);
         for (hand in this.hands) {
             hand.lockAiS(lockTime);
@@ -317,31 +317,31 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function cacheCombatZone(id: String): Void {
-        var var5: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var5 = null;
+            roomAt = null;
         } else {
-            var var7: LevelMap = (this._level == null ? null : this._level.map);
-            var5 = var7.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        for (m in var5.getMarkersOfType("CustomSpot")) {
+        for (m in roomAt.getMarkersOfType("CustomSpot")) {
             if (m.customId == id) {
-                var var21: Room;
+                var roomAt2: Room;
                 if (this._level == null) {
-                    var21 = null;
+                    roomAt2 = null;
                 } else {
-                    var var23: LevelMap = (this._level == null ? null : this._level.map);
-                    var21 = var23.getRoomAt(this.cx, this.cy);
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                 }
-                this.combatZoneCXMin = var21.x + m.cx;
-                var var31: Room;
+                this.combatZoneCXMin = roomAt2.x + m.cx;
+                var roomAt3: Room;
                 if (this._level == null) {
-                    var31 = null;
+                    roomAt3 = null;
                 } else {
-                    var var33: LevelMap = (this._level == null ? null : this._level.map);
-                    var31 = var33.getRoomAt(this.cx, this.cy);
+                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                 }
-                this.combatZoneCYMin = var31.y + m.cy;
+                this.combatZoneCYMin = roomAt3.y + m.cy;
                 this.combatZoneCXMax = this.combatZoneCXMin + m.width;
                 this.combatZoneCYMax = this.combatZoneCYMin + m.height;
                 this.combatZoneCWid = this.combatZoneCXMax - this.combatZoneCXMin;
@@ -352,9 +352,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function initGfx(): Void {
-        var var19: User;
-        var var154: User;
-        var var136: h2d.col.IPoint;
+        var user: User;
+        var user2: User;
+        var iPoint: h2d.col.IPoint;
         super.initGfx();
         super.set_easeSpritePos(true);
         this.time = 0.0;
@@ -362,36 +362,36 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.blendMode = h2d.BlendMode.Alpha;
         if (!this._level.game.get_isInSubMode()) {
             if (this._level == null) {
-                var19 = null;
+                user = null;
             } else {
-                var19 = this._level.game.user;
+                user = this._level.game.user;
             }
-            var br_numActivated2: Int = var19.br_numActivated();
-            if (br_numActivated2 == 4) {
+            var br_numActivated: Int = user.br_numActivated();
+            if (br_numActivated == 4) {
                 if (this._level == null) {
-                    var154 = null;
+                    user2 = null;
                 } else {
-                    var154 = this._level.game.user;
+                    user2 = this._level.game.user;
                 }
-                if (!var154.itemMeta.hasPermanentItem("BossRune5")) {
+                if (!user2.itemMeta.hasPermanentItem("BossRune5")) {
                     var get11: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-                    var var164: Null<Float> = 0.5;
-                    var var166: Null<Float> = 0.75;
+                    var centerFactorX: Null<Float> = 0.5;
+                    var centerFactorY: Null<Float> = 0.75;
                     var rtSpriteSmooth33: Null<Bool> = null;
                     var spr2: h2d.Object = this.spr;
-                    if (var166 == null) {
-                        var166 = 0.0;
+                    if (centerFactorY == null) {
+                        centerFactorY = 0.0;
                     }
-                    if (var164 == null) {
-                        var164 = 0.0;
+                    if (centerFactorX == null) {
+                        centerFactorX = 0.0;
                     }
                     var hSprite10: HSprite = new HSprite(get11, "rubyLeft", 0, null);
                     if (spr2 != null) {
                         spr2.addChild(hSprite10);
                     }
                     var pivot2: SpritePivot = hSprite10.pivot;
-                    pivot2.centerFactorX = cast(var164, Float);
-                    pivot2.centerFactorY = cast(var166, Float);
+                    pivot2.centerFactorX = cast(centerFactorX, Float);
+                    pivot2.centerFactorY = cast(centerFactorY, Float);
                     pivot2.usingFactor = true;
                     pivot2.isUndefined = false;
                     if (rtSpriteSmooth33 != null) {
@@ -399,23 +399,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     this.ruby = hSprite10;
                     var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-                    var var183: Null<Float> = 0.5;
-                    var var30: Null<Float> = 0.75;
+                    var centerFactorX2: Null<Float> = 0.5;
+                    var centerFactorY2: Null<Float> = 0.75;
                     var rtSpriteSmooth56: Null<Bool> = null;
                     var spr3: h2d.Object = this.spr;
-                    if (var30 == null) {
-                        var30 = 0.0;
+                    if (centerFactorY2 == null) {
+                        centerFactorY2 = 0.0;
                     }
-                    if (var183 == null) {
-                        var183 = 0.0;
+                    if (centerFactorX2 == null) {
+                        centerFactorX2 = 0.0;
                     }
                     var hSprite11: HSprite = new HSprite(get2, "rubyLeftAdd", 0, null);
                     if (spr3 != null) {
                         spr3.addChild(hSprite11);
                     }
                     var pivot3: SpritePivot = hSprite11.pivot;
-                    pivot3.centerFactorX = cast(var183, Float);
-                    pivot3.centerFactorY = cast(var30, Float);
+                    pivot3.centerFactorX = cast(centerFactorX2, Float);
+                    pivot3.centerFactorY = cast(centerFactorY2, Float);
                     pivot3.usingFactor = true;
                     pivot3.isUndefined = false;
                     if (rtSpriteSmooth56 != null) {
@@ -447,27 +447,27 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.body = new h2d.Layers(null);
         this._level.scroller.addChildAt(this.body, Const.DP_ROOM_BACK);
         var get3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var231: Null<Int> = 0;
-        var var233: Null<Float> = 0.5;
-        var var235: Null<Float> = 0.75;
+        var n: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = 0.75;
         var rtSpriteSmooth106: Null<Bool> = null;
         var rtSpriteParent106: h2d.Object = null;
-        if (var235 == null) {
-            var235 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var233 == null) {
-            var233 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var231 == null) {
-            var231 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite12: HSprite = new HSprite(get3, "leftMouthSide", var231, null);
+        var hSprite12: HSprite = new HSprite(get3, "leftMouthSide", n, null);
         if (rtSpriteParent106 != null) {
             rtSpriteParent106.addChild(hSprite12);
         }
         var pivot4: SpritePivot = hSprite12.pivot;
-        pivot4.centerFactorX = cast(var233, Float);
-        pivot4.centerFactorY = cast(var235, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (rtSpriteSmooth106 != null) {
@@ -475,23 +475,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.jaws = hSprite12;
         var get4: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var255: Null<Float> = 0.5;
-        var var257: Null<Float> = 0.25;
+        var centerFactorX4: Null<Float> = 0.5;
+        var centerFactorY4: Null<Float> = 0.25;
         var rtSpriteSmooth128: Null<Bool> = null;
         var rtSpriteParent128: h2d.Object = null;
-        if (var257 == null) {
-            var257 = 0.0;
+        if (centerFactorY4 == null) {
+            centerFactorY4 = 0.0;
         }
-        if (var255 == null) {
-            var255 = 0.0;
+        if (centerFactorX4 == null) {
+            centerFactorX4 = 0.0;
         }
         var hSprite13: HSprite = new HSprite(get4, "body", 0, null);
         if (rtSpriteParent128 != null) {
             rtSpriteParent128.addChild(hSprite13);
         }
         var pivot5: SpritePivot = hSprite13.pivot;
-        pivot5.centerFactorX = cast(var255, Float);
-        pivot5.centerFactorY = cast(var257, Float);
+        pivot5.centerFactorX = cast(centerFactorX4, Float);
+        pivot5.centerFactorY = cast(centerFactorY4, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
         if (rtSpriteSmooth128 != null) {
@@ -499,23 +499,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.torso = hSprite13;
         var get5: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var277: Null<Float> = 0.66;
-        var var52: Null<Float> = 0.5;
+        var centerFactorX5: Null<Float> = 0.66;
+        var centerFactorY5: Null<Float> = 0.5;
         var rtSpriteSmooth150: Null<Bool> = null;
         var rtSpriteParent150: h2d.Object = null;
-        if (var52 == null) {
-            var52 = 0.0;
+        if (centerFactorY5 == null) {
+            centerFactorY5 = 0.0;
         }
-        if (var277 == null) {
-            var277 = 0.0;
+        if (centerFactorX5 == null) {
+            centerFactorX5 = 0.0;
         }
         var hSprite14: HSprite = new HSprite(get5, "leftShoulder", 0, null);
         if (rtSpriteParent150 != null) {
             rtSpriteParent150.addChild(hSprite14);
         }
         var pivot6: SpritePivot = hSprite14.pivot;
-        pivot6.centerFactorX = cast(var277, Float);
-        pivot6.centerFactorY = cast(var52, Float);
+        pivot6.centerFactorX = cast(centerFactorX5, Float);
+        pivot6.centerFactorY = cast(centerFactorY5, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
         if (rtSpriteSmooth150 != null) {
@@ -523,23 +523,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.leftShoulder = hSprite14;
         var get6: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var295: Null<Float> = 0.66;
-        var var59: Null<Float> = 0.5;
+        var centerFactorX6: Null<Float> = 0.66;
+        var centerFactorY6: Null<Float> = 0.5;
         var rtSpriteSmooth172: Null<Bool> = null;
         var rtSpriteParent172: h2d.Object = null;
-        if (var59 == null) {
-            var59 = 0.0;
+        if (centerFactorY6 == null) {
+            centerFactorY6 = 0.0;
         }
-        if (var295 == null) {
-            var295 = 0.0;
+        if (centerFactorX6 == null) {
+            centerFactorX6 = 0.0;
         }
         var hSprite: HSprite = new HSprite(get6, "leftShoulderBack", 0, null);
         if (rtSpriteParent172 != null) {
             rtSpriteParent172.addChild(hSprite);
         }
         var pivot7: SpritePivot = hSprite.pivot;
-        pivot7.centerFactorX = cast(var295, Float);
-        pivot7.centerFactorY = cast(var59, Float);
+        pivot7.centerFactorX = cast(centerFactorX6, Float);
+        pivot7.centerFactorY = cast(centerFactorY6, Float);
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
         if (rtSpriteSmooth172 != null) {
@@ -547,23 +547,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.leftShoulderBack = hSprite;
         var get7: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var312: Null<Float> = 0.66;
-        var var66: Null<Float> = 0.5;
+        var centerFactorX7: Null<Float> = 0.66;
+        var centerFactorY7: Null<Float> = 0.5;
         var rtSpriteSmooth194: Null<Bool> = null;
         var rtSpriteParent194: h2d.Object = null;
-        if (var66 == null) {
-            var66 = 0.0;
+        if (centerFactorY7 == null) {
+            centerFactorY7 = 0.0;
         }
-        if (var312 == null) {
-            var312 = 0.0;
+        if (centerFactorX7 == null) {
+            centerFactorX7 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(get7, "leftShoulderGlow", 0, null);
         if (rtSpriteParent194 != null) {
             rtSpriteParent194.addChild(hSprite2);
         }
         var pivot8: SpritePivot = hSprite2.pivot;
-        pivot8.centerFactorX = cast(var312, Float);
-        pivot8.centerFactorY = cast(var66, Float);
+        pivot8.centerFactorX = cast(centerFactorX7, Float);
+        pivot8.centerFactorY = cast(centerFactorY7, Float);
         pivot8.usingFactor = true;
         pivot8.isUndefined = false;
         if (rtSpriteSmooth194 != null) {
@@ -571,23 +571,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.leftShoulderGlow = hSprite2;
         var get8: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var329: Null<Float> = 0.33;
-        var var73: Null<Float> = 0.5;
+        var centerFactorX8: Null<Float> = 0.33;
+        var centerFactorY8: Null<Float> = 0.5;
         var rtSpriteSmooth216: Null<Bool> = null;
         var rtSpriteParent216: h2d.Object = null;
-        if (var73 == null) {
-            var73 = 0.0;
+        if (centerFactorY8 == null) {
+            centerFactorY8 = 0.0;
         }
-        if (var329 == null) {
-            var329 = 0.0;
+        if (centerFactorX8 == null) {
+            centerFactorX8 = 0.0;
         }
         var hSprite3: HSprite = new HSprite(get8, "rightShoulder", 0, null);
         if (rtSpriteParent216 != null) {
             rtSpriteParent216.addChild(hSprite3);
         }
         var pivot9: SpritePivot = hSprite3.pivot;
-        pivot9.centerFactorX = cast(var329, Float);
-        pivot9.centerFactorY = cast(var73, Float);
+        pivot9.centerFactorX = cast(centerFactorX8, Float);
+        pivot9.centerFactorY = cast(centerFactorY8, Float);
         pivot9.usingFactor = true;
         pivot9.isUndefined = false;
         if (rtSpriteSmooth216 != null) {
@@ -595,23 +595,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.rightShoulder = hSprite3;
         var get9: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var346: Null<Float> = 0.33;
-        var var80: Null<Float> = 0.5;
+        var centerFactorX9: Null<Float> = 0.33;
+        var centerFactorY9: Null<Float> = 0.5;
         var rtSpriteSmooth238: Null<Bool> = null;
         var rtSpriteParent238: h2d.Object = null;
-        if (var80 == null) {
-            var80 = 0.0;
+        if (centerFactorY9 == null) {
+            centerFactorY9 = 0.0;
         }
-        if (var346 == null) {
-            var346 = 0.0;
+        if (centerFactorX9 == null) {
+            centerFactorX9 = 0.0;
         }
         var hSprite4: HSprite = new HSprite(get9, "rightShoulderBack", 0, null);
         if (rtSpriteParent238 != null) {
             rtSpriteParent238.addChild(hSprite4);
         }
         var pivot10: SpritePivot = hSprite4.pivot;
-        pivot10.centerFactorX = cast(var346, Float);
-        pivot10.centerFactorY = cast(var80, Float);
+        pivot10.centerFactorX = cast(centerFactorX9, Float);
+        pivot10.centerFactorY = cast(centerFactorY9, Float);
         pivot10.usingFactor = true;
         pivot10.isUndefined = false;
         if (rtSpriteSmooth238 != null) {
@@ -619,115 +619,115 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.rightShoulderBack = hSprite4;
         var get10: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var363: Null<Float> = 0.33;
-        var var87: Null<Float> = 0.5;
+        var centerFactorX10: Null<Float> = 0.33;
+        var centerFactorY10: Null<Float> = 0.5;
         var rtSpriteSmooth260: Null<Bool> = null;
         var rtSpriteParent260: h2d.Object = null;
-        if (var87 == null) {
-            var87 = 0.0;
+        if (centerFactorY10 == null) {
+            centerFactorY10 = 0.0;
         }
-        if (var363 == null) {
-            var363 = 0.0;
+        if (centerFactorX10 == null) {
+            centerFactorX10 = 0.0;
         }
         var hSprite5: HSprite = new HSprite(get10, "rightShoulderGlow", 0, null);
         if (rtSpriteParent260 != null) {
             rtSpriteParent260.addChild(hSprite5);
         }
         var pivot11: SpritePivot = hSprite5.pivot;
-        pivot11.centerFactorX = cast(var363, Float);
-        pivot11.centerFactorY = cast(var87, Float);
+        pivot11.centerFactorX = cast(centerFactorX10, Float);
+        pivot11.centerFactorY = cast(centerFactorY10, Float);
         pivot11.usingFactor = true;
         pivot11.isUndefined = false;
         if (rtSpriteSmooth260 != null) {
             hSprite5.smooth = rtSpriteSmooth260;
         }
         this.rightShoulderGlow = hSprite5;
-        var var377: Null<Float> = 0.66;
-        var var94: Null<Float> = 0.5;
+        var centerFactorX11: Null<Float> = 0.66;
+        var centerFactorY11: Null<Float> = 0.5;
         var rtSpriteSmooth281: Null<Bool> = null;
         var rtSpriteParent281: h2d.Object = null;
-        if (var94 == null) {
-            var94 = 0.0;
+        if (centerFactorY11 == null) {
+            centerFactorY11 = 0.0;
         }
-        if (var377 == null) {
-            var377 = 0.0;
+        if (centerFactorX11 == null) {
+            centerFactorX11 = 0.0;
         }
         var hSprite6: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
         if (rtSpriteParent281 != null) {
             rtSpriteParent281.addChild(hSprite6);
         }
         var pivot12: SpritePivot = hSprite6.pivot;
-        pivot12.centerFactorX = cast(var377, Float);
-        pivot12.centerFactorY = cast(var94, Float);
+        pivot12.centerFactorX = cast(centerFactorX11, Float);
+        pivot12.centerFactorY = cast(centerFactorY11, Float);
         pivot12.usingFactor = true;
         pivot12.isUndefined = false;
         if (rtSpriteSmooth281 != null) {
             hSprite6.smooth = rtSpriteSmooth281;
         }
         this.leftShoulderSlots = hSprite6;
-        var var392: Null<Float> = 0.33;
-        var var100: Null<Float> = 0.5;
+        var centerFactorX12: Null<Float> = 0.33;
+        var centerFactorY12: Null<Float> = 0.5;
         var rtSpriteSmooth302: Null<Bool> = null;
         var rtSpriteParent302: h2d.Object = null;
-        if (var100 == null) {
-            var100 = 0.0;
+        if (centerFactorY12 == null) {
+            centerFactorY12 = 0.0;
         }
-        if (var392 == null) {
-            var392 = 0.0;
+        if (centerFactorX12 == null) {
+            centerFactorX12 = 0.0;
         }
         var hSprite7: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
         if (rtSpriteParent302 != null) {
             rtSpriteParent302.addChild(hSprite7);
         }
         var pivot13: SpritePivot = hSprite7.pivot;
-        pivot13.centerFactorX = cast(var392, Float);
-        pivot13.centerFactorY = cast(var100, Float);
+        pivot13.centerFactorX = cast(centerFactorX12, Float);
+        pivot13.centerFactorY = cast(centerFactorY12, Float);
         pivot13.usingFactor = true;
         pivot13.isUndefined = false;
         if (rtSpriteSmooth302 != null) {
             hSprite7.smooth = rtSpriteSmooth302;
         }
         this.rightShoulderSlots = hSprite7;
-        var var408: Null<Float> = 0.66;
-        var var106: Null<Float> = 0.5;
+        var centerFactorX13: Null<Float> = 0.66;
+        var centerFactorY13: Null<Float> = 0.5;
         var rtSpriteSmooth323: Null<Bool> = null;
         var rtSpriteParent323: h2d.Object = null;
-        if (var106 == null) {
-            var106 = 0.0;
+        if (centerFactorY13 == null) {
+            centerFactorY13 = 0.0;
         }
-        if (var408 == null) {
-            var408 = 0.0;
+        if (centerFactorX13 == null) {
+            centerFactorX13 = 0.0;
         }
         var hSprite8: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
         if (rtSpriteParent323 != null) {
             rtSpriteParent323.addChild(hSprite8);
         }
         var pivot14: SpritePivot = hSprite8.pivot;
-        pivot14.centerFactorX = cast(var408, Float);
-        pivot14.centerFactorY = cast(var106, Float);
+        pivot14.centerFactorX = cast(centerFactorX13, Float);
+        pivot14.centerFactorY = cast(centerFactorY13, Float);
         pivot14.usingFactor = true;
         pivot14.isUndefined = false;
         if (rtSpriteSmooth323 != null) {
             hSprite8.smooth = rtSpriteSmooth323;
         }
         this.leftShoulderFx = hSprite8;
-        var var424: Null<Float> = 0.33;
-        var var112: Null<Float> = 0.5;
+        var centerFactorX14: Null<Float> = 0.33;
+        var centerFactorY14: Null<Float> = 0.5;
         var rtSpriteSmooth344: Null<Bool> = null;
         var rtSpriteParent344: h2d.Object = null;
-        if (var112 == null) {
-            var112 = 0.0;
+        if (centerFactorY14 == null) {
+            centerFactorY14 = 0.0;
         }
-        if (var424 == null) {
-            var424 = 0.0;
+        if (centerFactorX14 == null) {
+            centerFactorX14 = 0.0;
         }
         var hSprite9: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
         if (rtSpriteParent344 != null) {
             rtSpriteParent344.addChild(hSprite9);
         }
         var pivot15: SpritePivot = hSprite9.pivot;
-        pivot15.centerFactorX = cast(var424, Float);
-        pivot15.centerFactorY = cast(var112, Float);
+        pivot15.centerFactorX = cast(centerFactorX14, Float);
+        pivot15.centerFactorY = cast(centerFactorY14, Float);
         pivot15.usingFactor = true;
         pivot15.isUndefined = false;
         if (rtSpriteSmooth344 != null) {
@@ -759,47 +759,47 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         this.glowMaskShader = new h3d.shader.AlphaMap(t);
         var glowMaskShaderUvScale__: h3d.Vector = this.glowMaskShader.uvScale;
-        var leftShoulder2: HSprite = this.leftShoulder;
-        if (!leftShoulder2.destroyed && leftShoulder2.lib != null && leftShoulder2.groupName != null && leftShoulder2.frameData != null) {
-            var frameData2: FrameData = leftShoulder2.frameData;
-            leftShoulder2.rawTile.setPosition(frameData2.x, frameData2.y);
-            leftShoulder2.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var136 = new h2d.col.IPoint();
-            var owner15815 = leftShoulder2.pivot;
-            if (!owner15815.isUndefined && !owner15815.usingFactor) {
-                var136.x = -Std.int(leftShoulder2.pivot.coordX + realX2);
-                var136.y = -Std.int(leftShoulder2.pivot.coordY + realY2);
+        var leftShoulder: HSprite = this.leftShoulder;
+        if (!leftShoulder.destroyed && leftShoulder.lib != null && leftShoulder.groupName != null && leftShoulder.frameData != null) {
+            var frameData: FrameData = leftShoulder.frameData;
+            leftShoulder.rawTile.setPosition(frameData.x, frameData.y);
+            leftShoulder.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
+            var owner = leftShoulder.pivot;
+            if (!owner.isUndefined && !owner.usingFactor) {
+                iPoint.x = -Std.int(leftShoulder.pivot.coordX + realX2);
+                iPoint.y = -Std.int(leftShoulder.pivot.coordY + realY2);
             } else {
-                var piv1: SpritePivot = leftShoulder2.pivot;
+                var piv1: SpritePivot = leftShoulder.pivot;
                 if (!piv1.isUndefined && piv1.usingFactor) {
-                    var136.x = -Std.int(realWid2 * leftShoulder2.pivot.centerFactorX + realX2);
-                    var136.y = -Std.int(realHei2 * leftShoulder2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * leftShoulder.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * leftShoulder.pivot.centerFactorY + realY2);
                 }
             }
         } else {
-            var rawTileWidth: Float = leftShoulder2.rawTile.width;
-            var rawTileHeight: Float = leftShoulder2.rawTile.height;
-            var136 = new h2d.col.IPoint();
-            var piv2: SpritePivot = leftShoulder2.pivot;
+            var rawTileWidth: Float = leftShoulder.rawTile.width;
+            var rawTileHeight: Float = leftShoulder.rawTile.height;
+            iPoint = new h2d.col.IPoint();
+            var piv2: SpritePivot = leftShoulder.pivot;
             if (!piv2.isUndefined && !piv2.usingFactor) {
-                var136.x = -Std.int(leftShoulder2.pivot.coordX);
-                var136.y = -Std.int(leftShoulder2.pivot.coordY);
+                iPoint.x = -Std.int(leftShoulder.pivot.coordX);
+                iPoint.y = -Std.int(leftShoulder.pivot.coordY);
             } else {
-                var piv3: SpritePivot = leftShoulder2.pivot;
+                var piv3: SpritePivot = leftShoulder.pivot;
                 if (!piv3.isUndefined && piv3.usingFactor) {
-                    var136.x = -Std.int(rawTileWidth * leftShoulder2.pivot.centerFactorX);
-                    var136.y = -Std.int(rawTileHeight * leftShoulder2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * leftShoulder.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * leftShoulder.pivot.centerFactorY);
                 }
             }
         }
-        leftShoulder2.rawTile.dx = var136.x;
-        leftShoulder2.rawTile.dy = var136.y;
+        leftShoulder.rawTile.dx = iPoint.x;
+        leftShoulder.rawTile.dy = iPoint.y;
         glowMaskShaderUvScale__.x = 1.0;
-        glowMaskShaderUvScale__.y = leftShoulder2.rawTile.height / t.height * 2.0;
+        glowMaskShaderUvScale__.y = leftShoulder.rawTile.height / t.height * 2.0;
         glowMaskShaderUvScale__.z = 0.0;
         glowMaskShaderUvScale__.w = 1.0;
         (cast this.leftShoulderGlow.addShader(this.glowMaskShader) : h3d.shader.AlphaMap);
@@ -849,26 +849,26 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._team == null) {
             e = null;
         } else {
-            var var44: tool.Team = this._team;
-            e = var44.opponentsIterator.reset(var44);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
-            var var50: Float = (e1.cx + e1.xr) * 24.0;
-            var var59: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-            var var66: Float = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
-            var var74: Float;
-            if (var66 == 0.0) {
-                var74 = (var50 - fromX) * (var50 - fromX) + (var59 - fromY) * (var59 - fromY);
+            var value: Float = (e1.cx + e1.xr) * 24.0;
+            var value2: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var value3: Float = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
+            var value4: Float;
+            if (value3 == 0.0) {
+                value4 = (value - fromX) * (value - fromX) + (value2 - fromY) * (value2 - fromY);
             } else {
-                var var83: Float = ((var50 - fromX) * (toX - fromX) + (var59 - fromY) * (toY - fromY)) / var66;
-                var var85: Float = (var83 < 0.0 ? 0.0 : (var83 > 1.0 ? 1.0 : var83));
-                var var87: Float = fromX + var85 * (toX - fromX);
-                var var90: Float = fromY + var85 * (toY - fromY);
-                var74 = (var50 - var87) * (var50 - var87) + (var59 - var90) * (var59 - var90);
+                var value5: Float = ((value - fromX) * (toX - fromX) + (value2 - fromY) * (toY - fromY)) / value3;
+                var value6: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
+                var value7: Float = fromX + value6 * (toX - fromX);
+                var value8: Float = fromY + value6 * (toY - fromY);
+                value4 = (value - value7) * (value - value7) + (value2 - value8) * (value2 - value8);
             }
             var d: Float;
-            d = Math.sqrt(var74);
+            d = Math.sqrt(value4);
             if (d < 6.0) {
                 e1.cancelVelocities();
                 var gameHero: en.Hero = this._level.game.hero;
@@ -904,8 +904,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 if (rate < 0.75) {
                     this.jawsOffsetY = jawOpen;
-                    var var19: Bool = this.cd._hasSetF(-1623195648, 0.1 * this.cd.baseFps, false);
-                    if (!var19 && this.screamFx) {
+                    var hasSetF: Bool = this.cd._hasSetF(-1623195648, 0.1 * this.cd.baseFps, false);
+                    if (!hasSetF && this.screamFx) {
                         this._level.fx.giantScream((this.cx + this.xr) * 24.0 + this.curHeadOffsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.curHeadOffsetY + 72.0);
                     }
                 } else {
@@ -948,29 +948,29 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var spr3: HSprite = this.spr;
         spr3.y += this.curHeadOffsetY;
         var spr4: HSprite = this.spr;
-        var moved3039: Float = (spr4.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED) * 2.0);
-        spr4.y = moved3039;
+        var moved: Float = (spr4.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED) * 2.0);
+        spr4.y = moved;
         var shoulderOffsetY: Float = Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.2) * 2.0;
         shoulderOffsetY += Math.sin(this.laughRate) * 8.0;
-        var jaws2: HSprite = this.jaws;
+        var jaws: HSprite = this.jaws;
         var jawsX: Float = (this.spr.x + this.jawsOffsetX);
         var jawsY: Float = (this.spr.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.1) * 2.0 + this.jawsOffsetY);
-        jaws2.x = jawsX;
-        jaws2.y = jawsY;
-        var torso2: HSprite = this.torso;
+        jaws.x = jawsX;
+        jaws.y = jawsY;
+        var torso: HSprite = this.torso;
         var torsoX: Float = (this.spr.x - this.curHeadOffsetX * 0.3);
         var torsoY: Float = (this.spr.y - this.curHeadOffsetY * 0.3 + shoulderOffsetY * 0.5 + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.5) * 2.0);
-        torso2.x = torsoX;
-        torso2.y = torsoY;
-        var torsoPoint2: h2d.col.Point = this.torsoPoint;
-        torsoPoint2.x = this.torso.x;
-        torsoPoint2.y = this.torso.y;
-        var leftShoulderPoint2: h2d.col.Point = this.leftShoulderPoint;
-        leftShoulderPoint2.x = this.torso.x - 150.0;
-        leftShoulderPoint2.y = this.torso.y;
-        var rightShoulderPoint2: h2d.col.Point = this.rightShoulderPoint;
-        rightShoulderPoint2.x = this.torso.x + 150.0;
-        rightShoulderPoint2.y = this.torso.y;
+        torso.x = torsoX;
+        torso.y = torsoY;
+        var torsoPoint: h2d.col.Point = this.torsoPoint;
+        torsoPoint.x = this.torso.x;
+        torsoPoint.y = this.torso.y;
+        var leftShoulderPoint: h2d.col.Point = this.leftShoulderPoint;
+        leftShoulderPoint.x = this.torso.x - 150.0;
+        leftShoulderPoint.y = this.torso.y;
+        var rightShoulderPoint: h2d.col.Point = this.rightShoulderPoint;
+        rightShoulderPoint.x = this.torso.x + 150.0;
+        rightShoulderPoint.y = this.torso.y;
         var leftShoulder2: HSprite = this.leftShoulder;
         leftShoulder2.x = this.leftShoulderPoint.x;
         leftShoulder2.y = this.leftShoulderPoint.y + shoulderOffsetY;
@@ -1025,9 +1025,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         rightShoulderGlow3.rotation = this.rightShoulder.rotation;
         this.leftShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.3) + 1.0) * 0.5 * 0.3;
         this.rightShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.4) + 1.0) * 0.5 * 0.3;
-        var var519: Int = this.bossLevel - 1;
-        if (var519 > 2) {
-            var519 = 2;
+        var n: Int = this.bossLevel - 1;
+        if (n > 2) {
+            n = 2;
         }
         if (!this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -1043,30 +1043,30 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.cd.fastCheck.exists(-1619001344) && this.lastGroundedHand != null) {
                 this.jaws.set_visible(true);
                 if (({ var hand: en.mob.boss.giant.Hand = this.lastGroundedHand; (hand.cx + hand.xr) * 24.0; }) < this.weakenedX) {
-                                        this.spr.set(null, "leftHeadSide", var519);
-                                        this.jaws.set(null, "leftMouthSide", var519);
+                                        this.spr.set(null, "leftHeadSide", n);
+                                        this.jaws.set(null, "leftMouthSide", n);
                 } else {
-                                        this.spr.set(null, "rightHeadSide", var519);
-                                        this.jaws.set(null, "rightMouthSide", var519);
+                                        this.spr.set(null, "rightHeadSide", n);
+                                        this.jaws.set(null, "rightMouthSide", n);
                 }
             } else {
                 if (this.cd.fastCheck.exists(1077936128)) {
                     this.jaws.set_visible(false);
-                                        this.spr.set(null, "headMiddle", var519);
+                                        this.spr.set(null, "headMiddle", n);
                 } else {
                     if (this.stableHeroTime > 0.2) {
                         if (this.stableHeroTime < 0.3 && this.stableHeroSide != heroSide) {
-                                                        this.spr.set(null, "headMiddle", var519);
-                                                        this.jaws.set(null, "rightMouthSide", var519);
+                                                        this.spr.set(null, "headMiddle", n);
+                                                        this.jaws.set(null, "rightMouthSide", n);
                             this.jaws.set_visible(false);
                         } else {
                             this.jaws.set_visible(true);
                             if (heroSide) {
-                                                                this.spr.set(null, "rightHeadSide", var519);
-                                                                this.jaws.set(null, "rightMouthSide", var519);
+                                                                this.spr.set(null, "rightHeadSide", n);
+                                                                this.jaws.set(null, "rightMouthSide", n);
                             } else {
-                                                                this.spr.set(null, "leftHeadSide", var519);
-                                                                this.jaws.set(null, "leftMouthSide", var519);
+                                                                this.spr.set(null, "leftHeadSide", n);
+                                                                this.jaws.set(null, "leftMouthSide", n);
                             }
                             this.stableHeroSide = heroSide;
                         }
@@ -1075,7 +1075,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.lastHeroSide = heroSide;
         } else {
-                        this.jaws.set(null, "leftMouthSide", var519);
+                        this.jaws.set(null, "leftMouthSide", n);
             this.jaws.set_visible(true);
         }
         if (this.ruby != null) {
@@ -1092,12 +1092,12 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        var leftEyePoint2: h2d.col.Point = this.leftEyePoint;
-        leftEyePoint2.x = this.spr.x - 24.0;
-        leftEyePoint2.y = this.spr.y - 24.0;
-        var rightEyePoint2: h2d.col.Point = this.rightEyePoint;
-        rightEyePoint2.x = this.spr.x + 24.0;
-        rightEyePoint2.y = this.spr.y - 24.0;
+        var leftEyePoint: h2d.col.Point = this.leftEyePoint;
+        leftEyePoint.x = this.spr.x - 24.0;
+        leftEyePoint.y = this.spr.y - 24.0;
+        var rightEyePoint: h2d.col.Point = this.rightEyePoint;
+        rightEyePoint.x = this.spr.x + 24.0;
+        rightEyePoint.y = this.spr.y - 24.0;
         if (((cast this._level.entitiesByClass.get(23388) : Array<Entity>).length) > 0 && this.cd.fastCheck.exists(-1633681408)) {
             this._level.fx.giantRumble(this._level.lDisp.biomeFxColor);
         }
@@ -1118,9 +1118,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (chargingOldSkill.chargeF <= 0.01) {
                 r = 1.0;
             } else {
-                var var2174: Float;
-                var2174 = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
-                r = (var2174 < 0.0 ? 0.0 : (var2174 > 1.0 ? 1.0 : var2174));
+                var value: Float;
+                value = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
+                r = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             }
             var toY: Int = this.combatZoneCYMax * 24;
             if (!this.cd._hasSetF(1656750080, 0.03 * this.cd.baseFps, false)) {
@@ -1138,9 +1138,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk.addTag(19);
             var bu: en.bu.Stalactite = new en.bu.Stalactite(this, atk);
             bu.init();
-            var audioTmp1 = this._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_giant_stalactite.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioTmp = this._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_giant_stalactite.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
             bu.initOrigin(x, y);
             return;
         }
@@ -1171,9 +1171,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(-1633681408, 3.0 * this.cd.baseFps, false);
         var oldSkill: OldSkill = super.getOldSkill("laserVise");
-        var secToFrames2: Float = oldSkill.secToFrames(10.0);
-        oldSkill.coolDownF = secToFrames2;
-        oldSkill.onSetCooldown(secToFrames2);
+        var secToFrames: Float = oldSkill.secToFrames(10.0);
+        oldSkill.coolDownF = secToFrames;
+        oldSkill.onSetCooldown(secToFrames);
     }
 
     public override function canReceiveAttack(a: tool.atk.AttackData): Bool {
@@ -1237,8 +1237,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function onMoveTargetReached(signal: String): Void {
         if (signal == "weakPosition" && !this.eye.poppedOut) {
-            var lastGroundedHand2: en.mob.boss.giant.Hand = this.lastGroundedHand;
-            this.eye.popOut((this.cx + this.xr) * 24.0 < (lastGroundedHand2.cx + lastGroundedHand2.xr) * 24.0);
+            var lastGroundedHand: en.mob.boss.giant.Hand = this.lastGroundedHand;
+            this.eye.popOut((this.cx + this.xr) * 24.0 < (lastGroundedHand.cx + lastGroundedHand.xr) * 24.0);
         }
     }
 
@@ -1247,17 +1247,17 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.viewport.shakeS(3.0, 3.0, 3.0);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1602224128, 2.0 * this.cd.baseFps, false);
-        var audioTmp2 = this._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_giant_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/rtc_giant_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         if (!this._level.game.hasCinematic()) {
-            var viewport2: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport2.tw;
+            var viewport: Viewport = this._level.viewport;
+            var tw2: Tweenie = viewport.tw;
             tw2.create_(function(): Dynamic {
-                return viewport2.zoom;
-            }, function(var1: Dynamic): Void {
-                viewport2.set_zoom(cast(var1, Float));
-            }, null, 1.1, null, 1500.0).update(viewport2.updateSizes);
+                return viewport.zoom;
+            }, function(obj: Dynamic): Void {
+                viewport.set_zoom(cast(obj, Float));
+            }, null, 1.1, null, 1500.0).update(viewport.updateSizes);
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(1837105152, 0.5 * this.cd.baseFps, false);
         }
@@ -1267,26 +1267,26 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "screamBump":
-                var var42: Int = 0;
-                var var11: Array<en.Hero> = pr.Level.inlineL41(this._level.entitiesByClass, 60929);
+                var n: Int = 0;
+                var inlineL41: Array<en.Hero> = pr.Level.inlineL41(this._level.entitiesByClass, 60929);
                 while (true) {
-                    if (var42 >= var11.length) {
+                    if (n >= inlineL41.length) {
                         break;
                     }
                     var h: en.Hero;
-                    h = var11[var42];
-                    var42++;
+                    h = inlineL41[n];
+                    n++;
                     h.cancelVelocities();
                     h.setAffectS(8, 1.0);
                 }
             case "screaming":
                 if (!this._level.game.hasCinematic()) {
-                    var viewport2: Viewport;
-                    viewport2 = this._level.viewport;
+                    var viewport: Viewport;
+                    viewport = this._level.viewport;
                     var tw2: Tweenie;
-                    tw2 = viewport2.tw;
+                    tw2 = viewport.tw;
 
-                    tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+                    tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
                 }
         }
     }
@@ -1329,37 +1329,37 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             assetsFxTile = Assets.fxTile;
             p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x + Math.cos(a) * d * 0.5 + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 3.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
             p.scaleX = p.scaleY = (0.25 + Math.random() * 0.55) * (Std.random(2) * 2 - 1) * s;
-            var var125: Float;
+            var value: Float;
             var rtChannelWeight22: Float = 1.0;
-            var125 = (((16777215 : UInt) >>> 16) : UInt);
-            var var130: Float;
-            var130 = (((c >>> 16) : UInt) - var125) * rtChannelWeight22;
-            var var131: Float;
-            var131 = var125 + var130;
-            p.r = Std.int((var131 > 0.0 ? var131 + 0.5 : (var131 < 0.0 ? var131 - 0.5 : 0.0))) / 255.0;
-            var var145: Float;
-            var145 = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var var152: Float;
-            var152 = var145 + (((c >>> 8 & 255) : UInt) - var145) * rtChannelWeight22;
-            p.g = Std.int((var152 > 0.0 ? var152 + 0.5 : (var152 < 0.0 ? var152 - 0.5 : 0.0))) / 255.0;
-            var var164: Float;
-            var164 = (((16777215 : UInt) & 255) : UInt);
-            var var168: Float;
-            var168 = (((c & 255) : UInt) - var164) * rtChannelWeight22;
-            var var169: Float;
-            var169 = var164 + var168;
-            p.b = Std.int((var169 > 0.0 ? var169 + 0.5 : (var169 < 0.0 ? var169 - 0.5 : 0.0))) / 255.0;
-            var var182: Float;
-            var182 = 0.85 + Math.random() * 0.15000000000000002;
-            if (var182 < p.a) {
-                p.a = var182;
+            value = (((16777215 : UInt) >>> 16) : UInt);
+            var value2: Float;
+            value2 = (((c >>> 16) : UInt) - value) * rtChannelWeight22;
+            var value3: Float;
+            value3 = value + value2;
+            p.r = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / 255.0;
+            var value4: Float;
+            value4 = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var value5: Float;
+            value5 = value4 + (((c >>> 8 & 255) : UInt) - value4) * rtChannelWeight22;
+            p.g = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
+            var value6: Float;
+            value6 = (((16777215 : UInt) & 255) : UInt);
+            var value7: Float;
+            value7 = (((c & 255) : UInt) - value6) * rtChannelWeight22;
+            var value8: Float;
+            value8 = value6 + value7;
+            p.b = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
+            var a2: Float;
+            a2 = 0.85 + Math.random() * 0.15000000000000002;
+            if (a2 < p.a) {
+                p.a = a2;
             }
-            p.maxAlpha = var182;
-            var var189: Float;
-            var189 = a + 1.57 + 0.7 * dir;
-            var var195: Float;
-            var195 = (1.0 + Math.random()) * s * dir;
-            p.moveAng(var189, var195);
+            p.maxAlpha = a2;
+            var value9: Float;
+            value9 = a + 1.57 + 0.7 * dir;
+            var value10: Float;
+            value10 = (1.0 + Math.random()) * s * dir;
+            p.moveAng(value9, value10);
             p.dr = (0.07 + Math.random() * 0.03) * dir;
             p.alphaFlicker = 0.6;
             p.rotation = a + 1.57;
@@ -1373,33 +1373,33 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             i1++;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.particlePool.alloc(this.sbFxNormal, assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + radius * 0.5 * (Math.random() * 0.2) * 0.5, y + radius * (Math.random() * 0.2), (null : { var __alloc: Int; }), null);
-            var var252: Float = 0.7 + Math.random() * 0.30000000000000004;
-            var var255: Float = ((c >>> 16) : UInt);
-            var var262: Float = var255 + ((((0 : UInt) >>> 16) : UInt) - var255) * var252;
-            var var267: Float = ((c >>> 8 & 255) : UInt);
-            var var276: Float = var267 + ((((0 : UInt) >>> 8 & 255) : UInt) - var267) * var252;
-            var var279: Float = ((c & 255) : UInt);
-            var var286: Float = var279 + ((((0 : UInt) & 255) : UInt) - var279) * var252;
-            var var309: Int = Std.int((var262 > 0.0 ? var262 + 0.5 : (var262 < 0.0 ? var262 - 0.5 : 0.0))) << 16 | Std.int((var276 > 0.0 ? var276 + 0.5 : (var276 < 0.0 ? var276 - 0.5 : 0.0))) << 8 | Std.int((var286 > 0.0 ? var286 + 0.5 : (var286 < 0.0 ? var286 - 0.5 : 0.0)));
+            var value11: Float = 0.7 + Math.random() * 0.30000000000000004;
+            var value12: Float = ((c >>> 16) : UInt);
+            var value13: Float = value12 + ((((0 : UInt) >>> 16) : UInt) - value12) * value11;
+            var value14: Float = ((c >>> 8 & 255) : UInt);
+            var value15: Float = value14 + ((((0 : UInt) >>> 8 & 255) : UInt) - value14) * value11;
+            var value16: Float = ((c & 255) : UInt);
+            var value17: Float = value16 + ((((0 : UInt) & 255) : UInt) - value16) * value11;
+            var n2: Int = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) << 16 | Std.int((value15 > 0.0 ? value15 + 0.5 : (value15 < 0.0 ? value15 - 0.5 : 0.0))) << 8 | Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0)));
             var rtChannelWeight77: Float = 1.0;
-            var var314: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var var317: Float = ((var309 >>> 16) : UInt);
-            var var320: Float = var314 + (var317 - var314) * rtChannelWeight77;
-            p.r = Std.int((var320 > 0.0 ? var320 + 0.5 : (var320 < 0.0 ? var320 - 0.5 : 0.0))) / 255.0;
-            var var334: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var var43: Float = ((var309 >>> 8 & 255) : UInt);
-            var var341: Float = var334 + (var43 - var334) * rtChannelWeight77;
-            p.g = Std.int((var341 > 0.0 ? var341 + 0.5 : (var341 < 0.0 ? var341 - 0.5 : 0.0))) / 255.0;
-            var var353: Float = (((16777215 : UInt) & 255) : UInt);
-            var var45: Float = ((var309 & 255) : UInt);
-            var var358: Float = var353 + (var45 - var353) * rtChannelWeight77;
-            p.b = Std.int((var358 > 0.0 ? var358 + 0.5 : (var358 < 0.0 ? var358 - 0.5 : 0.0))) / 255.0;
+            var value18: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value19: Float = ((n2 >>> 16) : UInt);
+            var value20: Float = value18 + (value19 - value18) * rtChannelWeight77;
+            p.r = Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) / 255.0;
+            var value21: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var value22: Float = ((n2 >>> 8 & 255) : UInt);
+            var value23: Float = value21 + (value22 - value21) * rtChannelWeight77;
+            p.g = Std.int((value23 > 0.0 ? value23 + 0.5 : (value23 < 0.0 ? value23 - 0.5 : 0.0))) / 255.0;
+            var value24: Float = (((16777215 : UInt) & 255) : UInt);
+            var value25: Float = ((n2 & 255) : UInt);
+            var value26: Float = value24 + (value25 - value24) * rtChannelWeight77;
+            p.b = Std.int((value26 > 0.0 ? value26 + 0.5 : (value26 < 0.0 ? value26 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.8 + Math.random() * 0.19999999999999996, 0.2, 0.2);
             p.alphaFlicker = 0.3;
-            var var380: Float = (0.6 + Math.random() * 0.20000000000000007) * radius;
-            p.scaleX = var380 / p.t.width;
-            var var391: Float = (0.6 + Math.random() * 0.20000000000000007) * 2.0 * radius;
-            p.scaleY = var391 / p.t.height;
+            var value27: Float = (0.6 + Math.random() * 0.20000000000000007) * radius;
+            p.scaleX = value27 / p.t.width;
+            var value28: Float = (0.6 + Math.random() * 0.20000000000000007) * 2.0 * radius;
+            p.scaleY = value28 / p.t.height;
             p.rotation = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             p.ds = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
             p.set_lifeS(0.3);
@@ -1410,33 +1410,33 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             i++;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.particlePool.alloc(this.sbFxNormal, assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + radius * (Math.random() * 0.2) * 0.5, y + radius * (Math.random() * 0.2), (null : { var __alloc: Int; }), null);
-            var var454: Float = 0.7 + Math.random() * 0.30000000000000004;
-            var var457: Float = ((c >>> 16) : UInt);
-            var var464: Float = var457 + ((((0 : UInt) >>> 16) : UInt) - var457) * var454;
-            var var469: Float = ((c >>> 8 & 255) : UInt);
-            var var478: Float = var469 + ((((0 : UInt) >>> 8 & 255) : UInt) - var469) * var454;
-            var var481: Float = ((c & 255) : UInt);
-            var var488: Float = var481 + ((((0 : UInt) & 255) : UInt) - var481) * var454;
-            var var511: Int = Std.int((var464 > 0.0 ? var464 + 0.5 : (var464 < 0.0 ? var464 - 0.5 : 0.0))) << 16 | Std.int((var478 > 0.0 ? var478 + 0.5 : (var478 < 0.0 ? var478 - 0.5 : 0.0))) << 8 | Std.int((var488 > 0.0 ? var488 + 0.5 : (var488 < 0.0 ? var488 - 0.5 : 0.0)));
+            var value29: Float = 0.7 + Math.random() * 0.30000000000000004;
+            var value30: Float = ((c >>> 16) : UInt);
+            var value31: Float = value30 + ((((0 : UInt) >>> 16) : UInt) - value30) * value29;
+            var value32: Float = ((c >>> 8 & 255) : UInt);
+            var value33: Float = value32 + ((((0 : UInt) >>> 8 & 255) : UInt) - value32) * value29;
+            var value34: Float = ((c & 255) : UInt);
+            var value35: Float = value34 + ((((0 : UInt) & 255) : UInt) - value34) * value29;
+            var n3: Int = Std.int((value31 > 0.0 ? value31 + 0.5 : (value31 < 0.0 ? value31 - 0.5 : 0.0))) << 16 | Std.int((value33 > 0.0 ? value33 + 0.5 : (value33 < 0.0 ? value33 - 0.5 : 0.0))) << 8 | Std.int((value35 > 0.0 ? value35 + 0.5 : (value35 < 0.0 ? value35 - 0.5 : 0.0)));
             var rtChannelWeight120: Float = 1.0;
-            var var516: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var var519: Float = ((var511 >>> 16) : UInt);
-            var var522: Float = var516 + (var519 - var516) * rtChannelWeight120;
-            p.r = Std.int((var522 > 0.0 ? var522 + 0.5 : (var522 < 0.0 ? var522 - 0.5 : 0.0))) / 255.0;
-            var var537: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var var542: Float = ((var511 >>> 8 & 255) : UInt);
-            var var545: Float = var537 + (var542 - var537) * rtChannelWeight120;
-            p.g = Std.int((var545 > 0.0 ? var545 + 0.5 : (var545 < 0.0 ? var545 - 0.5 : 0.0))) / 255.0;
-            var var558: Float = (((16777215 : UInt) & 255) : UInt);
-            var var561: Float = ((var511 & 255) : UInt);
-            var var564: Float = var558 + (var561 - var558) * rtChannelWeight120;
-            p.b = Std.int((var564 > 0.0 ? var564 + 0.5 : (var564 < 0.0 ? var564 - 0.5 : 0.0))) / 255.0;
+            var value36: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value37: Float = ((n3 >>> 16) : UInt);
+            var value38: Float = value36 + (value37 - value36) * rtChannelWeight120;
+            p.r = Std.int((value38 > 0.0 ? value38 + 0.5 : (value38 < 0.0 ? value38 - 0.5 : 0.0))) / 255.0;
+            var value39: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var value40: Float = ((n3 >>> 8 & 255) : UInt);
+            var value41: Float = value39 + (value40 - value39) * rtChannelWeight120;
+            p.g = Std.int((value41 > 0.0 ? value41 + 0.5 : (value41 < 0.0 ? value41 - 0.5 : 0.0))) / 255.0;
+            var value42: Float = (((16777215 : UInt) & 255) : UInt);
+            var value43: Float = ((n3 & 255) : UInt);
+            var value44: Float = value42 + (value43 - value42) * rtChannelWeight120;
+            p.b = Std.int((value44 > 0.0 ? value44 + 0.5 : (value44 < 0.0 ? value44 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.8 + Math.random() * 0.19999999999999996, 0.2, 0.5);
             p.alphaFlicker = 0.3;
-            var var587: Float = (0.4 + Math.random() * 0.29999999999999993) * radius;
-            p.scaleX = var587 / p.t.width;
-            var var599: Float = (0.4 + Math.random() * 0.29999999999999993) * 2.0 * radius;
-            p.scaleY = var599 / p.t.height;
+            var value45: Float = (0.4 + Math.random() * 0.29999999999999993) * radius;
+            p.scaleX = value45 / p.t.width;
+            var value46: Float = (0.4 + Math.random() * 0.29999999999999993) * 2.0 * radius;
+            p.scaleY = value46 / p.t.height;
             p.rotation = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             p.scaleMul = 1.0 + Math.random() * 0.020000000000000018;
             p.set_lifeS(0.3 + Math.random() * 0.2);
@@ -1454,8 +1454,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.setFadeS(0.6 + Math.random() * 0.20000000000000007, 0.1, 0.25 + Math.random() * 0.5);
             p.scaleX = 0.4 + Math.random() * 0.19999999999999996;
             var pScaleX: Float = p.scaleX;
-            var var77: Float = p.scaleX * (0.5 + Math.random() * 0.19999999999999996);
-            p.scaleY = var77;
+            var scaleY: Float = p.scaleX * (0.5 + Math.random() * 0.19999999999999996);
+            p.scaleY = scaleY;
             p.scaleMul = 0.95 + Math.random() * 0.040000000000000036;
             p.dx = Math.random() * 2.0 * (Std.random(2) * 2 - 1);
             p.dy = Math.random() * 2.0 * (Std.random(2) * 2 - 1);
@@ -1526,16 +1526,16 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function fxChargeBulletGrid(uid: Int, x: Float, y: Float, radius: Float, ratio: Float, c: Int): Void {
         var cd2: tool.Cooldown = this.cd;
-        var var47: Int = -1631584256 | (uid & 2097151);
+        var n: Int = -1631584256 | (uid & 2097151);
         var frames: Float = 0.02 * this.cd.baseFps;
-        var var17: Bool;
-        if (cd2.fastCheck.exists(var47)) {
-            var17 = true;
+        var flag: Bool;
+        if (cd2.fastCheck.exists(n)) {
+            flag = true;
         } else {
-            cd2._setF(var47, frames, false);
-            var17 = false;
+            cd2._setF(n, frames, false);
+            flag = false;
         }
-        if (var17) {
+        if (flag) {
             return;
         }
         var i: Int = 0;
@@ -1742,9 +1742,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hand.kill();
         }
         this.eye.kill();
-        var body2: h2d.Layers = this.body;
-        if (body2 != null && body2.parent != null) {
-            body2.parent.removeChild(body2);
+        var body: h2d.Layers = this.body;
+        if (body != null && body.parent != null) {
+            body.parent.removeChild(body);
         }
         this.setLeftFloorState(true);
         this.setRightFloorState(true);
@@ -1813,9 +1813,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hands.push(rightSecondHand);
         this.bossLevel = 2;
         for (h in this.hands) {
-            var var58: Float;
-            var58 = h.getIdleMinTime() * 0.9;
-            h.idleTime = Math.random() * var58;
+            var value: Float;
+            value = h.getIdleMinTime() * 0.9;
+            h.idleTime = Math.random() * value;
         }
     }
 

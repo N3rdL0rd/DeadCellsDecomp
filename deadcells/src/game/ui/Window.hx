@@ -31,12 +31,12 @@ class Wrapper extends h2d.Layers {
             this.absX = this.x;
             this.absY = this.y;
         } else {
-            var var17: Float = this.x * this.parent.matA + this.y * this.parent.matC;
+            var value: Float = this.x * this.parent.matA + this.y * this.parent.matC;
             var parentAbsX: Float = this.parent.absX;
-            this.absX = var17 + parentAbsX;
-            var var29: Float = this.x * this.parent.matB + this.y * this.parent.matD;
+            this.absX = value + parentAbsX;
+            var value2: Float = this.x * this.parent.matB + this.y * this.parent.matD;
             var parentAbsY: Float = this.parent.absY;
-            this.absY = var29 + parentAbsY;
+            this.absY = value2 + parentAbsY;
         }
     }
 }
@@ -117,8 +117,8 @@ class Window extends Process {
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_spacingButtons";
         }
-        var var15: Int = Std.int(this.get_pixelScale() * cast(v02, Float));
-        flow.set_horizontalSpacing(var15);
+        var n: Int = Std.int(this.get_pixelScale() * cast(v02, Float));
+        flow.set_horizontalSpacing(n);
         return;
     };
         flow.addChild(clTake);
@@ -147,15 +147,15 @@ class Window extends Process {
 
     public function close(): Void {
         var cd2: Cooldown = this.cd;
-        var var39: Float = 99999.0 * this.cd.baseFps;
-        var var9: Bool;
+        var value: Float = 99999.0 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(750780416)) {
-            var9 = true;
+            flag = true;
         } else {
-            cd2._setCd(750780416, var39, false, null);
-            var9 = false;
+            cd2._setCd(750780416, value, false, null);
+            flag = false;
         }
-        if (!var9) {
+        if (!flag) {
             var i = new h2d.Interactive(cast(Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int), this.win, null);
             var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, cast 300);
             _tween.end(this.destroy);

@@ -25,11 +25,11 @@ class CritterGen {
 
     public function generate(): Void {
         var rpOwner = this;
-        var var4: Null<Int> = 9361908;
-        if (var4 == null) {
-            var4 = 16777215;
+        var n2: Null<Int> = 9361908;
+        if (n2 == null) {
+            n2 = 16777215;
         }
-        CritterGen.LAST_LOG.push({ str: "--- INIT ---", c: cast(var4, Int) });
+        CritterGen.LAST_LOG.push({ str: "--- INIT ---", c: cast(n2, Int) });
         this.rseed = new Rand(Std.random(99999));
         var rooms: Array<Room> = cast this.level.map.rooms;
         this.rseed = new Rand(Std.random(99999));
@@ -40,37 +40,37 @@ class CritterGen {
                 for (pf in this.level.map.getRoomPlatforms(r.id, true)) {
                     var levelMap4: LevelMap = this.level.map;
                     var rpBitvar104: Int = 5;
-                    var var97: Int = pf.left + pf.walkY * levelMap4.wid;
-                    var var28: Bool;
-                    if (var97 >= levelMap4.fastSpots.length) {
-                        var28 = false;
+                    var n3: Int = pf.left + pf.walkY * levelMap4.wid;
+                    var flag: Bool;
+                    if (n3 >= levelMap4.fastSpots.length) {
+                        flag = false;
                     } else {
-                        var var29: SpotFlags = levelMap4.fastSpots[var97];
-                        var28 = var29 != null && (31 < rpBitvar104 ? var29.high : var29.low) & 1 << rpBitvar104 != 0;
+                        var fastSpot: SpotFlags = levelMap4.fastSpots[n3];
+                        flag = fastSpot != null && (31 < rpBitvar104 ? fastSpot.high : fastSpot.low) & 1 << rpBitvar104 != 0;
                     }
-                    var var31: Bool;
-                    if (!var28) {
+                    var flag2: Bool;
+                    if (!flag) {
                         var levelMap: LevelMap = this.level.map;
                         var pfLeft2: Int = pf.left;
                         var pfCollY: Int = pf.collY;
-                        var31 = pfLeft2 >= 0 && pfLeft2 < levelMap.wid && pfCollY >= 0 && pfCollY < levelMap.hei && levelMap.collisions[pfLeft2 + pfCollY * levelMap.wid] & 32 != 0;
+                        flag2 = pfLeft2 >= 0 && pfLeft2 < levelMap.wid && pfCollY >= 0 && pfCollY < levelMap.hei && levelMap.collisions[pfLeft2 + pfCollY * levelMap.wid] & 32 != 0;
                     } else {
-                        var31 = true;
+                        flag2 = true;
                     }
-                    if (var31) {
+                    if (flag2) {
                         continue;
                     }
                     var levelMap5: LevelMap = this.level.map;
                     var rpBitvar139: Int = 23;
-                    var var130: Int = pf.left + pf.walkY * levelMap5.wid;
-                    var var37: Bool;
-                    if (var130 >= levelMap5.fastSpots.length) {
-                        var37 = false;
+                    var n4: Int = pf.left + pf.walkY * levelMap5.wid;
+                    var flag3: Bool;
+                    if (n4 >= levelMap5.fastSpots.length) {
+                        flag3 = false;
                     } else {
-                        var var135: SpotFlags = levelMap5.fastSpots[var130];
-                        var37 = var135 != null && (31 < rpBitvar139 ? var135.high : var135.low) & 1 << rpBitvar139 != 0;
+                        var fastSpot2: SpotFlags = levelMap5.fastSpots[n4];
+                        flag3 = fastSpot2 != null && (31 < rpBitvar139 ? fastSpot2.high : fastSpot2.low) & 1 << rpBitvar139 != 0;
                     }
-                    if (var37) {
+                    if (flag3) {
                         continue;
                     }
                     if (pf.wid <= 8) {
@@ -78,14 +78,14 @@ class CritterGen {
                     } else {
                         if (pf.wid < 15) {
                             var rseed2: Rand = this.rseed;
-                            var var152: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-                            rseed2.seed = var152;
-                            n = ((Std.int(var152) & 1073741823) : Int) % 2;
+                            var seed: Float = (rseed2.seed * 16807.0) % 2147483647.0;
+                            rseed2.seed = seed;
+                            n = ((Std.int(seed) & 1073741823) : Int) % 2;
                         } else {
                             var rseed3: Rand = this.rseed;
-                            var var163: Float = (rseed3.seed * 16807.0) % 2147483647.0;
-                            rseed3.seed = var163;
-                            n = ((Std.int(var163) & 1073741823) : Int) % 3;
+                            var seed5: Float = (rseed3.seed * 16807.0) % 2147483647.0;
+                            rseed3.seed = seed5;
+                            n = ((Std.int(seed5) & 1073741823) : Int) % 3;
                         }
                     }
                     total += n;
@@ -94,20 +94,20 @@ class CritterGen {
                         i++;
                         var rseed4: Rand = this.rseed;
                         var pfLeft: Int = pf.left;
-                        var var174: Int = pf.left + pf.wid - 1;
+                        var n5: Int = pf.left + pf.wid - 1;
                         var seed2: Float = rseed4.seed;
-                        var var179: Float = (seed2 * 16807.0) % 2147483647.0;
-                        rseed4.seed = var179;
-                        new Rat(this.level, pfLeft + ((Std.int(var179) & 1073741823) : Int) % ((var174 - pfLeft + 1) : Int), pf.walkY);
+                        var seed6: Float = (seed2 * 16807.0) % 2147483647.0;
+                        rseed4.seed = seed6;
+                        new Rat(this.level, pfLeft + ((Std.int(seed6) & 1073741823) : Int) % ((n5 - pfLeft + 1) : Int), pf.walkY);
                     }
                 }
         }
         if (total > 0) {
-            var var189: Null<Int> = 11324077;
-            if (var189 == null) {
-                var189 = 16777215;
+            var n6: Null<Int> = 11324077;
+            if (n6 == null) {
+                n6 = 16777215;
             }
-            CritterGen.LAST_LOG.push({ str: Std.string(total + " rats"), c: cast(var189, Int) });
+            CritterGen.LAST_LOG.push({ str: Std.string(total + " rats"), c: cast(n6, Int) });
         }
         this.rseed = new Rand(Std.random(99999));
         var rpCrowCount: Int = 0;
@@ -115,62 +115,62 @@ class CritterGen {
             if (r.flags.toInt() & 8 == 0 || r.flags.toInt() & 1024 != 0) continue;
                 var all: Array<Platform> = this.level.map.getRoomPlatforms(r.id, true);
                 var rseed5: Rand = this.rseed;
-                var var229: Float = (rseed5.seed * 16807.0) % 2147483647.0;
-                rseed5.seed = var229;
-                var pfCount: Int = ((Std.int(var229) & 1073741823) : Int) % 4;
+                var seed7: Float = (rseed5.seed * 16807.0) % 2147483647.0;
+                rseed5.seed = seed7;
+                var pfCount: Int = ((Std.int(seed7) & 1073741823) : Int) % 4;
                 while (pfCount > 0 && all.length > 0) {
                     var pf: Platform = this.rseed.arraySplice((cast all : Array<Dynamic>));
                     var levelMap6: LevelMap = this.level.map;
                     var rpBitvar255: Int = 5;
-                    var var245: Int = pf.left + pf.walkY * levelMap6.wid;
-                    var var248: Bool;
-                    if (var245 >= levelMap6.fastSpots.length) {
-                        var248 = false;
+                    var n7: Int = pf.left + pf.walkY * levelMap6.wid;
+                    var flag4: Bool;
+                    if (n7 >= levelMap6.fastSpots.length) {
+                        flag4 = false;
                     } else {
-                        var var251: SpotFlags = levelMap6.fastSpots[var245];
-                        var248 = var251 != null && (31 < rpBitvar255 ? var251.high : var251.low) & 1 << rpBitvar255 != 0;
+                        var fastSpot3: SpotFlags = levelMap6.fastSpots[n7];
+                        flag4 = fastSpot3 != null && (31 < rpBitvar255 ? fastSpot3.high : fastSpot3.low) & 1 << rpBitvar255 != 0;
                     }
-                    var var279: Bool;
-                    if (!var248) {
+                    var flag5: Bool;
+                    if (!flag4) {
                         var levelMap7: LevelMap = this.level.map;
                         var pfLeft3: Int = pf.left;
                         var pfCollY2: Int = pf.collY;
-                        var279 = pfLeft3 >= 0 && pfLeft3 < levelMap7.wid && pfCollY2 >= 0 && pfCollY2 < levelMap7.hei && levelMap7.collisions[pfLeft3 + pfCollY2 * levelMap7.wid] & 32 != 0;
+                        flag5 = pfLeft3 >= 0 && pfLeft3 < levelMap7.wid && pfCollY2 >= 0 && pfCollY2 < levelMap7.hei && levelMap7.collisions[pfLeft3 + pfCollY2 * levelMap7.wid] & 32 != 0;
                     } else {
-                        var279 = true;
+                        flag5 = true;
                     }
-                    if (var279) {
+                    if (flag5) {
                         continue;
                     }
                     var levelMap8: LevelMap = this.level.map;
                     var rpBitvar297: Int = 23;
-                    var var287: Int = pf.left + pf.walkY * levelMap8.wid;
-                    var var290: Bool;
-                    if (var287 >= levelMap8.fastSpots.length) {
-                        var290 = false;
+                    var n8: Int = pf.left + pf.walkY * levelMap8.wid;
+                    var flag6: Bool;
+                    if (n8 >= levelMap8.fastSpots.length) {
+                        flag6 = false;
                     } else {
-                        var var293: SpotFlags = levelMap8.fastSpots[var287];
-                        var290 = var293 != null && (31 < rpBitvar297 ? var293.high : var293.low) & 1 << rpBitvar297 != 0;
+                        var fastSpot4: SpotFlags = levelMap8.fastSpots[n8];
+                        flag6 = fastSpot4 != null && (31 < rpBitvar297 ? fastSpot4.high : fastSpot4.low) & 1 << rpBitvar297 != 0;
                     }
-                    if (var290) {
+                    if (flag6) {
                         continue;
                     }
                     if (pf.wid <= 6) {
                         var rseed6: Rand = this.rseed;
-                        var var308: Float = (rseed6.seed * 16807.0) % 2147483647.0;
-                        rseed6.seed = var308;
-                        n = 2 + ((Std.int(var308) & 1073741823) : Int) % 5;
+                        var seed8: Float = (rseed6.seed * 16807.0) % 2147483647.0;
+                        rseed6.seed = seed8;
+                        n = 2 + ((Std.int(seed8) & 1073741823) : Int) % 5;
                     } else {
                         if (pf.wid <= 10) {
                             var rseed7: Rand = this.rseed;
-                            var var323: Float = (rseed7.seed * 16807.0) % 2147483647.0;
-                            rseed7.seed = var323;
-                            n = 5 + ((Std.int(var323) & 1073741823) : Int) % 4;
+                            var seed9: Float = (rseed7.seed * 16807.0) % 2147483647.0;
+                            rseed7.seed = seed9;
+                            n = 5 + ((Std.int(seed9) & 1073741823) : Int) % 4;
                         } else {
                             var rseed8: Rand = this.rseed;
-                            var var336: Float = (rseed8.seed * 16807.0) % 2147483647.0;
-                            rseed8.seed = var336;
-                            n = 10 + ((Std.int(var336) & 1073741823) : Int) % 6;
+                            var seed10: Float = (rseed8.seed * 16807.0) % 2147483647.0;
+                            rseed8.seed = seed10;
+                            n = 10 + ((Std.int(seed10) & 1073741823) : Int) % 6;
                         }
                     }
                     rpCrowCount += n;
@@ -179,132 +179,132 @@ class CritterGen {
                         i++;
                         var rseed9: Rand = this.rseed;
                         var pfLeft4: Int = pf.left;
-                        var var352: Int = pf.left + pf.wid - 1;
+                        var n9: Int = pf.left + pf.wid - 1;
                         var seed3: Float = rseed9.seed;
-                        var var357: Float = (seed3 * 16807.0) % 2147483647.0;
-                        rseed9.seed = var357;
-                        new Crow(this.level, pfLeft4 + ((Std.int(var357) & 1073741823) : Int) % ((var352 - pfLeft4 + 1) : Int), pf.walkY);
+                        var seed11: Float = (seed3 * 16807.0) % 2147483647.0;
+                        rseed9.seed = seed11;
+                        new Crow(this.level, pfLeft4 + ((Std.int(seed11) & 1073741823) : Int) % ((n9 - pfLeft4 + 1) : Int), pf.walkY);
                     }
                     pfCount--;
                 }
         }
         if (rpCrowCount > 0) {
-            var var369: Null<Int> = 15249550;
-            if (var369 == null) {
-                var369 = 16777215;
+            var n10: Null<Int> = 15249550;
+            if (n10 == null) {
+                n10 = 16777215;
             }
-            CritterGen.LAST_LOG.push({ str: Std.string(rpCrowCount + " crows"), c: cast(var369, Int) });
+            CritterGen.LAST_LOG.push({ str: Std.string(rpCrowCount + " crows"), c: cast(n10, Int) });
         }
         this.rseed = new Rand(Std.random(99999));
         var rpBatCount: Int = 0;
-        var var390: Float = rooms.length * 0.2;
-        var var396: Int = Std.int((var390 > 0.0 ? var390 + 0.5 : (var390 < 0.0 ? var390 - 0.5 : 0.0)));
+        var value: Float = rooms.length * 0.2;
+        var n11: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
         var rseed10: Rand = this.rseed;
-        var var402: Float = (rseed10.seed * 16807.0) % 2147483647.0;
-        rseed10.seed = var402;
-        var nests: Int = var396 + (-1 + ((Std.int(var402) & 1073741823) : Int) % 3);
+        var seed12: Float = (rseed10.seed * 16807.0) % 2147483647.0;
+        rseed10.seed = seed12;
+        var nests: Int = n11 + (-1 + ((Std.int(seed12) & 1073741823) : Int) % 3);
         var totalNests: Int = nests;
         if (nests > 0) {
-            var var412: Null<Int> = 9799123;
-            if (var412 == null) {
-                var412 = 16777215;
+            var n12: Null<Int> = 9799123;
+            if (n12 == null) {
+                n12 = 16777215;
             }
-            CritterGen.LAST_LOG.push({ str: Std.string(nests + " bat nest(s)"), c: cast(var412, Int) });
+            CritterGen.LAST_LOG.push({ str: Std.string(nests + " bat nest(s)"), c: cast(n12, Int) });
             var spots: Array<tool.CPoint> = this.level.map.getSpots(11).copy();
             while (nests > 0 && spots.length > 0) {
                 var pt: tool.CPoint = this.rseed.arraySplice((cast spots : Array<Dynamic>));
                 var ptCx: Int = pt.cx;
                 var ptCy: Int = pt.cy;
                 var levelMap9: LevelMap = this.level.map;
-                var var457: Bool = (ptCx >= 0 && ptCx < levelMap9.wid && ptCy >= 0 && ptCy < levelMap9.hei ? levelMap9.collisions[ptCx + ptCy * levelMap9.wid] & 1 != 0 : true);
+                var flag7: Bool = (ptCx >= 0 && ptCx < levelMap9.wid && ptCy >= 0 && ptCy < levelMap9.hei ? levelMap9.collisions[ptCx + ptCy * levelMap9.wid] & 1 != 0 : true);
                 var h: Int;
-                if (var457) {
+                if (flag7) {
                     h = -1;
                 } else {
-                    var var459: Int = 1;
+                    var n13: Int = 1;
                     while (true) {
                         var levelMap10: LevelMap = this.level.map;
-                        var rpAy = ptCy - var459;
-                        var var480: Bool = (ptCx >= 0 && ptCx < levelMap10.wid && rpAy >= 0 && rpAy < levelMap10.hei ? levelMap10.collisions[ptCx + (rpAy) * levelMap10.wid] & 1 != 0 : true);
-                        if (var480 || var459 >= 10) {
+                        var rpAy = ptCy - n13;
+                        var flag8: Bool = (ptCx >= 0 && ptCx < levelMap10.wid && rpAy >= 0 && rpAy < levelMap10.hei ? levelMap10.collisions[ptCx + (rpAy) * levelMap10.wid] & 1 != 0 : true);
+                        if (flag8 || n13 >= 10) {
                             break;
                         }
-                        var459++;
+                        n13++;
                     }
-                    h = (var459 >= 10 ? -1 : var459);
+                    h = (n13 >= 10 ? -1 : n13);
                 }
-                var var504: Bool;
+                var flag9: Bool;
                 if (h > 0) {
                     var levelMap11: LevelMap = this.level.map;
-                    var504 = levelMap11.collisions[pt.cx + (pt.cy - h + 1) * levelMap11.wid] & 8 != 0;
+                    flag9 = levelMap11.collisions[pt.cx + (pt.cy - h + 1) * levelMap11.wid] & 8 != 0;
                 } else {
-                    var504 = true;
+                    flag9 = true;
                 }
-                if (var504) {
+                if (flag9) {
                     continue;
                 }
                 var levelMap12: LevelMap = this.level.map;
                 var rpBitvar525: Int = 23;
-                var var515: Int = pt.cx + (pt.cy - h + 1) * levelMap12.wid;
-                var var518: Bool;
-                if (var515 >= levelMap12.fastSpots.length) {
-                    var518 = false;
+                var n14: Int = pt.cx + (pt.cy - h + 1) * levelMap12.wid;
+                var flag10: Bool;
+                if (n14 >= levelMap12.fastSpots.length) {
+                    flag10 = false;
                 } else {
-                    var var521: SpotFlags = levelMap12.fastSpots[var515];
-                    var518 = var521 != null && (31 < rpBitvar525 ? var521.high : var521.low) & 1 << rpBitvar525 != 0;
+                    var fastSpot5: SpotFlags = levelMap12.fastSpots[n14];
+                    flag10 = fastSpot5 != null && (31 < rpBitvar525 ? fastSpot5.high : fastSpot5.low) & 1 << rpBitvar525 != 0;
                 }
-                if (var518) {
+                if (flag10) {
                     continue;
                 }
                 var r1: Int = 7;
-                var var532: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
-                for (var60 in Bresenham.getDisc(pt.cx, pt.cy - h + 1, r1)) {
+                var iPoints: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
+                for (item in Bresenham.getDisc(pt.cx, pt.cy - h + 1, r1)) {
                     var levelMap2: LevelMap = rpOwner.level.map;
-                    var x2: Int = var60.x;
-                    var var547: Int = var60.y - 1;
-                    var var583: Bool;
-                    if (levelMap2.hasColl(x2, var547)) {
+                    var x2: Int = item.x;
+                    var n15: Int = item.y - 1;
+                    var flag11: Bool;
+                    if (levelMap2.hasColl(x2, n15)) {
                         var levelMap3: LevelMap = rpOwner.level.map;
-                        var x3: Int = var60.x;
-                        var y2: Int = var60.y;
-                        var583 = !(levelMap3.hasColl(x3, y2));
+                        var x3: Int = item.x;
+                        var y2: Int = item.y;
+                        flag11 = !(levelMap3.hasColl(x3, y2));
                     } else {
-                        var583 = false;
+                        flag11 = false;
                     }
-                    var var64: Bool;
-                    if (var583) {
+                    var flag12: Bool;
+                    if (flag11) {
                         var levelMap13: LevelMap = rpOwner.level.map;
-                        var64 = levelMap13.collisions[var60.x + (var60.y - 1) * levelMap13.wid] & 8 == 0;
+                        flag12 = levelMap13.collisions[item.x + (item.y - 1) * levelMap13.wid] & 8 == 0;
                     } else {
-                        var64 = false;
+                        flag12 = false;
                     }
-                    var var624: Bool;
-                    if (var64) {
+                    var flag13: Bool;
+                    if (flag12) {
                         var levelMap14: LevelMap = rpOwner.level.map;
-                        var x4: Int = var60.x;
-                        var var607: Int = var60.y - 1;
-                        var624 = !(x4 >= 0 && x4 < levelMap14.wid && var607 >= 0 && var607 < levelMap14.hei && levelMap14.collisions[x4 + var607 * levelMap14.wid] & 32 != 0);
+                        var x4: Int = item.x;
+                        var n16: Int = item.y - 1;
+                        flag13 = !(x4 >= 0 && x4 < levelMap14.wid && n16 >= 0 && n16 < levelMap14.hei && levelMap14.collisions[x4 + n16 * levelMap14.wid] & 32 != 0);
                     } else {
-                        var624 = false;
+                        flag13 = false;
                     }
-                    if (var624) {
-                        var532.push(var60);
+                    if (flag13) {
+                        iPoints.push(item);
                     }
                 }
-                var pts: Array<h2d.col.IPoint> = var532;
+                var pts: Array<h2d.col.IPoint> = iPoints;
                 if (pts.length == 0) {
                     continue;
                 }
                 var rseed11: Rand = this.rseed;
                 var seed4: Float = rseed11.seed;
-                var var632: Float = (seed4 * 16807.0) % 2147483647.0;
-                rseed11.seed = var632;
-                var rpBatN: Int = 20 + ((Std.int(var632) & 1073741823) : Int) % 6;
-                var var640: Null<Int> = 9799123;
-                if (var640 == null) {
-                    var640 = 16777215;
+                var seed13: Float = (seed4 * 16807.0) % 2147483647.0;
+                rseed11.seed = seed13;
+                var rpBatN: Int = 20 + ((Std.int(seed13) & 1073741823) : Int) % 6;
+                var n17: Null<Int> = 9799123;
+                if (n17 == null) {
+                    n17 = 16777215;
                 }
-                CritterGen.LAST_LOG.push({ str: Std.string('Added nest around ${pt.cx},${pt.cy} n=' + rpBatN), c: cast(var640, Int) });
+                CritterGen.LAST_LOG.push({ str: Std.string('Added nest around ${pt.cx},${pt.cy} n=' + rpBatN), c: cast(n17, Int) });
                 var i = 0;
                 while (i < rpBatN) {
                     i++;
@@ -315,19 +315,19 @@ class CritterGen {
                 nests--;
             }
             if (nests > 0) {
-                var var677: Null<Int> = 16711680;
-                if (var677 == null) {
-                    var677 = 16777215;
+                var n18: Null<Int> = 16711680;
+                if (n18 == null) {
+                    n18 = 16777215;
                 }
-                CritterGen.LAST_LOG.push({ str: Std.string("ERROR: no room for " + (totalNests - nests) + " nest(s)"), c: cast(var677, Int) });
+                CritterGen.LAST_LOG.push({ str: Std.string("ERROR: no room for " + (totalNests - nests) + " nest(s)"), c: cast(n18, Int) });
             }
         }
         if (rpBatCount > 0) {
-            var var696: Null<Int> = 9799123;
-            if (var696 == null) {
-                var696 = 16777215;
+            var n19: Null<Int> = 9799123;
+            if (n19 == null) {
+                n19 = 16777215;
             }
-            CritterGen.LAST_LOG.push({ str: Std.string(" -> " + rpBatCount + " bats"), c: cast(var696, Int) });
+            CritterGen.LAST_LOG.push({ str: Std.string(" -> " + rpBatCount + " bats"), c: cast(n19, Int) });
         }
         CritterGen.LAST_LOG.push({ str: "Done.", c: 16777215 });
     }

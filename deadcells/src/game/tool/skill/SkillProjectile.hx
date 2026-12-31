@@ -86,15 +86,15 @@ class SkillProjectile extends tool.skill.SkillEvent {
     }
 
     public function spawnDefaultBullet(skillData: tool.atk.AttackData, ang: Float): en.Bullet {
-        var var4: Null<Float> = this.speed;
-        var var6: String = this.sprite;
-        if (var6 == null) {
-            var6 = "smallArrow";
+        var speed: Null<Float> = this.speed;
+        var sprite: String = this.sprite;
+        if (sprite == null) {
+            sprite = "smallArrow";
         }
-        if (var4 == null) {
-            var4 = 1.0;
+        if (speed == null) {
+            speed = 1.0;
         }
-        var bullet: en.Bullet = new en.Bullet(this.skill.owner, skillData, ang, var4, var6);
+        var bullet: en.Bullet = new en.Bullet(this.skill.owner, skillData, ang, speed, sprite);
         bullet.init();
         return bullet;
     }

@@ -23,15 +23,15 @@ class DookuArena extends level.LevelStruct {
         if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
             return;
         }
-        var var28: Bool;
+        var flag: Bool;
         if (this.user != null && cast(this.user.story.getNpcProgress(NpcId.AlucardNpc), Int) >= 4) {
             var userStory: tool.StoryManager = this.user.story;
-            var var25: Null<Int> = (userStory.counters.exists("killedDookuBeast") ? userStory.counters.get("killedDookuBeast") : 0);
-            var28 = var25 != 1;
+            var counter: Null<Int> = (userStory.counters.exists("killedDookuBeast") ? userStory.counters.get("killedDookuBeast") : 0);
+            flag = counter != 1;
         } else {
-            var28 = false;
+            flag = false;
         }
-        if (var28) {
+        if (flag) {
             super.getId("start").npcs.push(NpcId.AlucardNpc);
             if (this.user.story.getNpcProgress(NpcId.RichterNpc) == 2) {
                 super.getId("start").npcs.push(NpcId.RichterNpc);

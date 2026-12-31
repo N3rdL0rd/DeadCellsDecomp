@@ -55,9 +55,9 @@ class DepthMap {
         for (i in 0...childrenLength) {
             var objectInLayer: h2d.Object;
             objectInLayer = layer.children[i];
-            var var21: Int;
-            var21 = layer.layersIndexes[layerIndex];
-            if (var21 < i) {
+            var layersIndexe: Int;
+            layersIndexe = layer.layersIndexes[layerIndex];
+            if (layersIndexe < i) {
                 layerIndex++;
             }
             if (Std.is(objectInLayer, h2d.Layers)) {

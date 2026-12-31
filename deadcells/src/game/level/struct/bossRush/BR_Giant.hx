@@ -11,8 +11,8 @@ class BR_Giant extends BR_Struct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var createNode2: RoomNode = super.createNode(null, "BasicEntrance_R", null, "start");
-        super.createNode(null, "BR_GiantArena", null, "boss").set_parent(createNode2);
+        var createNode: RoomNode = super.createNode(null, "BasicEntrance_R", null, "start");
+        super.createNode(null, "BR_GiantArena", null, "boss").set_parent(createNode);
         super.createExitAfter(null, this.nodes.get("boss"), null);
         return this.nodes.get("start");
     }

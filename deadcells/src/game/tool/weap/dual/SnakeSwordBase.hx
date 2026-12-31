@@ -16,48 +16,48 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         this.onSwapCreate();
         if (this.owner.cd.fastCheck.exists(1312817152)) {
             var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(1312817152);
-            var var11: Float = (get2 == null ? 0.0 : get2.frames);
-            super.setCritFeedback(var11 / this.owner.cd.baseFps);
+            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            super.setCritFeedback(frames / this.owner.cd.baseFps);
         }
     }
 
     public function getOtherWeapon(): tool.Cooldown.Weapon {
-        var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            var var8: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam39):
-                    var8 = enumParam39;
+                    enumParam = enumParam39;
                 case Active(enumParam40):
-                    var8 = enumParam40;
+                    enumParam = enumParam40;
                 case Talisman(enumParam41):
-                    var8 = enumParam41;
+                    enumParam = enumParam41;
                 case BagItem(enumParam42):
-                    var8 = enumParam42;
+                    enumParam = enumParam42;
                 case __D_Passive:
-                    var8 = null;
+                    enumParam = null;
                 case Consumable(enumParam43):
-                    var8 = enumParam43;
+                    enumParam = enumParam43;
                 case PreciousLoot(enumParam44):
-                    var8 = enumParam44;
+                    enumParam = enumParam44;
                 case Meta(enumParam45):
-                    var8 = enumParam45;
+                    enumParam = enumParam45;
                 case Perk(enumParam46):
-                    var8 = enumParam46;
+                    enumParam = enumParam46;
                 case Skin(enumParam47):
-                    var8 = enumParam47;
+                    enumParam = enumParam47;
                 case Head(enumParam48):
-                    var8 = enumParam48;
+                    enumParam = enumParam48;
                 case Aspect(enumParam49):
-                    var8 = enumParam49;
+                    enumParam = enumParam49;
                 case BossRushStatueUnlock(enumParam50):
-                    var8 = enumParam50;
+                    enumParam = enumParam50;
             }
-            item2._itemData = dataItem.byId.get(var8);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var k: String = item2._itemData.commonProps.item;
+        var k: String = item._itemData.commonProps.item;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
             if (weapon.wInfos.item == k) {
                 return weapon;
@@ -77,8 +77,8 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
 
     public function swapWeapon(): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var23: Int = 1310720000 | (super.get_cycle() & 2097151);
-        ownerCd._setF(var23, 99999.0 * this.owner.cd.baseFps, false);
+        var n: Int = 1310720000 | (super.get_cycle() & 2097151);
+        ownerCd._setF(n, 99999.0 * this.owner.cd.baseFps, false);
         var ownerCd2: tool.Cooldown = this.owner.cd;
         ownerCd2._setF(1312817152, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
         this.owner.transformInventoryItem(this.item, this.item.altItem);
@@ -115,24 +115,24 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         if (otherWeapon != null && otherWeapon.anticipateNext) {
             super.get_curSkill().lockControlsAfterUseS = 0.0;
         } else {
-            var lockCtrlAfter2: Float = super.get_curSkillInf().lockCtrlAfter;
-            super.get_curSkill().lockControlsAfterUseS = lockCtrlAfter2;
+            var lockCtrlAfter: Float = super.get_curSkillInf().lockCtrlAfter;
+            super.get_curSkill().lockControlsAfterUseS = lockCtrlAfter;
         }
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
-        var var51: Null<Float> = (this.item.hasAffix("LongerCrit") ? (cast Data.affix.byId.get("LongerCrit") : Rows.AffixRow).props.duration : super.get_curSkillInf().props.duration);
-        var critDuration: Float = cast(var51, Float) + super.get_curSkillInf().lockCtrlAfter;
+        var duration: Null<Float> = (this.item.hasAffix("LongerCrit") ? (cast Data.affix.byId.get("LongerCrit") : Rows.AffixRow).props.duration : super.get_curSkillInf().props.duration);
+        var critDuration: Float = cast(duration, Float) + super.get_curSkillInf().lockCtrlAfter;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1350565888, critDuration * this.cd.baseFps, false);
         this.owner.tryToPlayAtkSound();
         var anyHit: Bool = false;
-        var owner2: en.Hero = this.owner;
+        var owner: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
-        if (owner2._team == null) {
+        if (owner._team == null) {
             e = null;
         } else {
-            var var77: tool.Team = owner2._team;
-            e = var77.opponentsIterator.reset(var77);
+            var team: tool.Team = owner._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;

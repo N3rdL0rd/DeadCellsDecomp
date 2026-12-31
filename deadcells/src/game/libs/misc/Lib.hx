@@ -7,8 +7,8 @@ class Lib {
         if (pos != null && pos.customParams == null) {
             pos.customParams = ["debug"];
         }
-        var var26: String = pos.fileName + "(" + pos.lineNumber + ") : " + Std.string(m);
-        c.log(var26, null);
+        var str: String = pos.fileName + "(" + pos.lineNumber + ") : " + Std.string(m);
+        c.log(str, null);
     };
     }
 
@@ -17,10 +17,10 @@ class Lib {
         var i: Int;
         var tmp: Dynamic;
         while (m > 0) {
-            var var6: Int = m;
+            var n: Int = m;
             m--;
-            var var9: Int = randFunc(var6);
-            i = var9;
+            var randFunc2: Int = randFunc(n);
+            i = randFunc2;
             var dyn: Dynamic = arr[m];
             tmp = dyn;
             var arrDyn: Dynamic = arr[i];
@@ -34,8 +34,8 @@ class Lib {
         var i: Int;
         var tmp: Dynamic;
         while (m > 0) {
-            var var6: Int = randFunc(m);
-            i = var6;
+            var randFunc2: Int = randFunc(m);
+            i = randFunc2;
             m--;
             var dyn: Dynamic = arr[m];
             tmp = dyn;

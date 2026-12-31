@@ -31,55 +31,55 @@ class Hooker extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/hooker_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var var18: Bool;
-        var var71: Bool;
+        var flag: Bool;
+        var flag2: Bool;
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var var26: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var arg0Cx: Int = this.cx;
-            var var28: Int = this.cy + 1;
-            if (!(var26.hasColl(arg0Cx, var28) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            var n: Int = this.cy + 1;
+            if (!(levelMap.hasColl(arg0Cx, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var var51: LevelMap = (this._level == null ? null : this._level.map);
-                    var var53: Int = this.cx;
-                    var var54: Int = this.cy;
-                    var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var cx: Int = this.cx;
+                    var cy: Int = this.cy;
+                    flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
                 } else {
-                    var18 = false;
+                    flag = false;
                 }
             } else {
-                var18 = true;
+                flag = true;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
-            return !var71;
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+            return !flag2;
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var var18: Bool;
+        var flag: Bool;
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-            var var26: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var arg0Cx: Int = this.cx;
-            var var28: Int = this.cy + 1;
-            if (!(var26.hasColl(arg0Cx, var28) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            var n: Int = this.cy + 1;
+            if (!(levelMap.hasColl(arg0Cx, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var var51: LevelMap = (this._level == null ? null : this._level.map);
-                    var var53: Int = this.cx;
-                    var var54: Int = this.cy;
-                    var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var cx: Int = this.cx;
+                    var cy: Int = this.cy;
+                    flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
                 } else {
-                    var18 = false;
+                    flag = false;
                 }
             } else {
-                var18 = true;
+                flag = true;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -88,21 +88,21 @@ class Hooker extends en.Mob {
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         {
             var anim: AnimManager = this.spr.get_anim();
-            var var91_src = ["land"];
-            var var29: Array<String> = ["idle", "run"];
-            for (var91 in var91_src) {
-                for (var94 in var29) {
-                    anim.registerTransition(var91, var94, "rise", 1.0, false, null);
+            var value = ["land"];
+            var list: Array<String> = ["idle", "run"];
+            for (item in value) {
+                for (item2 in list) {
+                    anim.registerTransition(item, item2, "rise", 1.0, false, null);
                 }
             }
         }
         {
             var anim2: AnimManager = this.spr.get_anim();
-            var var121_src = ["hookBack"];
-            var var117: Array<String> = ["idle", "walk"];
-            for (var121 in var121_src) {
-                for (var127 in var117) {
-                    anim2.registerTransition(var121, var127, "hookBackIdle", 1.0, false, null);
+            var value2 = ["hookBack"];
+            var list2: Array<String> = ["idle", "walk"];
+            for (item3 in value2) {
+                for (item4 in list2) {
+                    anim2.registerTransition(item3, item4, "hookBackIdle", 1.0, false, null);
                 }
             }
         }
@@ -178,8 +178,8 @@ class Hooker extends en.Mob {
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "hook";
             }
-            var var20: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-            var20.coolDownF *= 0.25;
+            var downcast: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+            downcast.coolDownF *= 0.25;
         }
         return;
     };
@@ -198,8 +198,8 @@ class Hooker extends en.Mob {
         };
         atk2.dynOnExecute = (inf) -> {
         var power2: Dynamic = inf2.power;
-        var var25: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power2, var25);
+        var n: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power2, n);
         this.chain.launch(a, null);
         this.lockAiS(1.0);
         atk2.playReleaseSfx(null, null);
@@ -217,17 +217,17 @@ class Hooker extends en.Mob {
         var ratio: Float;
         var yneeded: Float;
         var arg0Chain3: tool.HookChain;
-        var var107: Float;
+        var value: Float;
         var shootY: Float;
-        var var114: Float;
-        var var122: Float;
-        var var129: Float;
+        var value2: Float;
+        var value3: Float;
+        var value4: Float;
         var atk: tool.atk.AttackData;
         if (this._team == null) {
             e = null;
         } else {
-            var var34: tool.Team = this._team;
-            e = var34.opponentsIterator.reset(var34);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             e1 = e.next();
@@ -242,12 +242,12 @@ class Hooker extends en.Mob {
                     ratio = ((e1.cx + e1.xr) * 24.0 - xmin) / (xmax - xmin);
                     yneeded = (ymax - ymin) * ratio;
                     arg0Chain3 = this.chain;
-                    var107 = arg0Chain3.owner.get_shootX() + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
+                    value = arg0Chain3.owner.get_shootX() + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
                     shootY = this.chain.owner.get_shootY();
-                    var114 = (e1.cx + e1.xr) * 24.0;
-                    var122 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                    var129 = Math.sqrt((var114 - var107) * (var114 - var107) + (var122 - shootY) * (var122 - shootY));
-                    if (!(e1.radius + this.chain.hookRadius >= var129) && (!((e1.cx + e1.xr) * 24.0 >= xmin) || !(xmax >= (e1.cx + e1.xr) * 24.0) || !((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= yneeded - e1.radius) || !(yneeded + e1.radius >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5))) {
+                    value2 = (e1.cx + e1.xr) * 24.0;
+                    value3 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value4 = Math.sqrt((value2 - value) * (value2 - value) + (value3 - shootY) * (value3 - shootY));
+                    if (!(e1.radius + this.chain.hookRadius >= value4) && (!((e1.cx + e1.xr) * 24.0 >= xmin) || !(xmax >= (e1.cx + e1.xr) * 24.0) || !((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= yneeded - e1.radius) || !(yneeded + e1.radius >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5))) {
                         continue;
                     }
                     atk = tool.atk.AttackUtils.createFromMobAndHit(this, 1, null, e1);
@@ -258,9 +258,9 @@ class Hooker extends en.Mob {
         this.chain.onRetractStart = function() {
         this.unlockAi();
         this.lockAiS(0.5);
-        var play2: AnimManager = this.spr.get_anim().play("hookBack", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.5;
+        var play: AnimManager = this.spr.get_anim().play("hookBack", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.5;
         }
     };
         this.chain.onRetractComplete = function(hooked: Bool) {
@@ -286,23 +286,23 @@ class Hooker extends en.Mob {
         super.fixedUpdate();
         if (this.diffLayer >= 1) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-                var var12: Float;
+                var value: Float;
                 if (e == null) {
-                    var12 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var34: Float;
+                    var value2: Float;
                     if (e == null) {
-                        var34 = 99999.0;
+                        value2 = 99999.0;
                     } else {
-                        var var41: Float;
-                        var41 = this.cx + this.xr - (e.cx + e.xr);
-                        var var54: Float;
-                        var54 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                        var34 = var41 * var41 + var54 * var54;
+                        var value3: Float;
+                        value3 = this.cx + this.xr - (e.cx + e.xr);
+                        var value4: Float;
+                        value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        value2 = value3 * value3 + value4 * value4;
                     }
-                    var12 = Math.sqrt(var34);
+                    value = Math.sqrt(value2);
                 }
-                if (var12 <= 1.0) {
+                if (value <= 1.0) {
                     if (e.affects[3].length > 0) {
                         var inf: Rows.MobSkillRow;
                         inf = super.getOldSkillInfos("rollKick");
@@ -310,8 +310,8 @@ class Hooker extends en.Mob {
                         var a: tool.atk.AttackData;
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         tool.atk.AttackUtils.hit(a, e);
-                        var var69: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                        e.bump(var69 * cast(inf.props.bump, Float), -0.1, null);
+                        var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        e.bump(dir * cast(inf.props.bump, Float), -0.1, null);
                         e.setAffectS(8, cast(inf.props.duration, Float));
                     }
                 }

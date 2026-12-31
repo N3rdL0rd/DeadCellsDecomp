@@ -69,9 +69,9 @@ class AnimManager {
             return 0.0;
         }
         var sprLib: SpriteLib = this.spr.lib;
-        var group2: String = this.stack[0].group;
-        var var13: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
-        return var13.anim.length / this.genSpeed / this.stack[0].speed;
+        var group: String = this.stack[0].group;
+        var currentGroup: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
+        return currentGroup.anim.length / this.genSpeed / this.stack[0].speed;
     }
 
     public function getPlayRatio(): Float {
@@ -87,19 +87,19 @@ class AnimManager {
     public function setPlayRatio(r: Float): AnimManager {
         if (!this.destroyed && this.stack.length > 0) {
             this.stack[0].animCursor = Std.int(r * (this.stack[0].frames.length - 1));
-            var var39: AnimInstance = this.stack[0];
-            var var47: Int = var39.frames[var39.reverse ? var39.frames.length - 1 - var39.animCursor : var39.animCursor];
-            if (var39.spr.get_anim().onEnterFrame != null && var39.lastFrame != var47) {
-                var39.spr.get_anim().onEnterFrame(var47);
+            var stack: AnimInstance = this.stack[0];
+            var frame: Int = stack.frames[stack.reverse ? stack.frames.length - 1 - stack.animCursor : stack.animCursor];
+            if (stack.spr.get_anim().onEnterFrame != null && stack.lastFrame != frame) {
+                stack.spr.get_anim().onEnterFrame(frame);
             }
-            if (var39.spr.groupName != var39.group) {
-                var39.spr.set(null, var39.group, var47);
+            if (stack.spr.groupName != stack.group) {
+                stack.spr.set(null, stack.group, frame);
             } else {
-                if (var39.spr.frame != var47) {
-                    var39.spr.setFrame(var47);
+                if (stack.spr.frame != frame) {
+                    stack.spr.setFrame(frame);
                 }
             }
-            var39.lastFrame = var47;
+            stack.lastFrame = frame;
         }
         return this;
     }
@@ -107,19 +107,19 @@ class AnimManager {
     public function setFrame(frame: Int): AnimManager {
         if (!this.destroyed && this.stack.length > 0) {
             this.stack[0].animCursor = frame;
-            var var26: AnimInstance = this.stack[0];
-            var var33: Int = var26.frames[var26.reverse ? var26.frames.length - 1 - var26.animCursor : var26.animCursor];
-            if (var26.spr.get_anim().onEnterFrame != null && var26.lastFrame != var33) {
-                var26.spr.get_anim().onEnterFrame(var33);
+            var stack: AnimInstance = this.stack[0];
+            var frame2: Int = stack.frames[stack.reverse ? stack.frames.length - 1 - stack.animCursor : stack.animCursor];
+            if (stack.spr.get_anim().onEnterFrame != null && stack.lastFrame != frame2) {
+                stack.spr.get_anim().onEnterFrame(frame2);
             }
-            if (var26.spr.groupName != var26.group) {
-                var26.spr.set(null, var26.group, var33);
+            if (stack.spr.groupName != stack.group) {
+                stack.spr.set(null, stack.group, frame2);
             } else {
-                if (var26.spr.frame != var33) {
-                    var26.spr.setFrame(var33);
+                if (stack.spr.frame != frame2) {
+                    stack.spr.setFrame(frame2);
                 }
             }
-            var26.lastFrame = var33;
+            stack.lastFrame = frame2;
         }
         return this;
     }
@@ -174,19 +174,19 @@ class AnimManager {
                     animInstance.reverse = transition.reverse;
                 }
             }
-            var var71: AnimInstance = this.stack[0];
-            var var79: Int = var71.frames[var71.reverse ? var71.frames.length - 1 - var71.animCursor : var71.animCursor];
-            if (var71.spr.get_anim().onEnterFrame != null && var71.lastFrame != var79) {
-                var71.spr.get_anim().onEnterFrame(var79);
+            var stack: AnimInstance = this.stack[0];
+            var frame: Int = stack.frames[stack.reverse ? stack.frames.length - 1 - stack.animCursor : stack.animCursor];
+            if (stack.spr.get_anim().onEnterFrame != null && stack.lastFrame != frame) {
+                stack.spr.get_anim().onEnterFrame(frame);
             }
-            if (var71.spr.groupName != var71.group) {
-                var71.spr.set(null, var71.group, var79);
+            if (stack.spr.groupName != stack.group) {
+                stack.spr.set(null, stack.group, frame);
             } else {
-                if (var71.spr.frame != var79) {
-                    var71.spr.setFrame(var79);
+                if (stack.spr.frame != frame) {
+                    stack.spr.setFrame(frame);
                 }
             }
-            var71.lastFrame = var79;
+            stack.lastFrame = frame;
         }
         return this;
     }
@@ -222,19 +222,19 @@ class AnimManager {
                     animInstance.reverse = transition.reverse;
                 }
             }
-            var var66: AnimInstance = this.stack[0];
-            var var74: Int = var66.frames[var66.reverse ? var66.frames.length - 1 - var66.animCursor : var66.animCursor];
-            if (var66.spr.get_anim().onEnterFrame != null && var66.lastFrame != var74) {
-                var66.spr.get_anim().onEnterFrame(var74);
+            var stack: AnimInstance = this.stack[0];
+            var frame: Int = stack.frames[stack.reverse ? stack.frames.length - 1 - stack.animCursor : stack.animCursor];
+            if (stack.spr.get_anim().onEnterFrame != null && stack.lastFrame != frame) {
+                stack.spr.get_anim().onEnterFrame(frame);
             }
-            if (var66.spr.groupName != var66.group) {
-                var66.spr.set(null, var66.group, var74);
+            if (stack.spr.groupName != stack.group) {
+                stack.spr.set(null, stack.group, frame);
             } else {
-                if (var66.spr.frame != var74) {
-                    var66.spr.setFrame(var74);
+                if (stack.spr.frame != frame) {
+                    stack.spr.setFrame(frame);
                 }
             }
-            var66.lastFrame = var74;
+            stack.lastFrame = frame;
         }
         return this;
     }
@@ -247,19 +247,19 @@ class AnimManager {
         }
         this.overlap = new AnimInstance(this.spr, g);
         this.overlap.speed = cast(spd, Float);
-        var overlap2: AnimInstance = this.overlap;
-        var var36: Int = overlap2.frames[overlap2.reverse ? overlap2.frames.length - 1 - overlap2.animCursor : overlap2.animCursor];
-        if (overlap2.spr.get_anim().onEnterFrame != null && overlap2.lastFrame != var36) {
-            overlap2.spr.get_anim().onEnterFrame(var36);
+        var overlap: AnimInstance = this.overlap;
+        var frame: Int = overlap.frames[overlap.reverse ? overlap.frames.length - 1 - overlap.animCursor : overlap.animCursor];
+        if (overlap.spr.get_anim().onEnterFrame != null && overlap.lastFrame != frame) {
+            overlap.spr.get_anim().onEnterFrame(frame);
         }
-        if (overlap2.spr.groupName != overlap2.group) {
-            overlap2.spr.set(null, overlap2.group, var36);
+        if (overlap.spr.groupName != overlap.group) {
+            overlap.spr.set(null, overlap.group, frame);
         } else {
-            if (overlap2.spr.frame != var36) {
-                overlap2.spr.setFrame(var36);
+            if (overlap.spr.frame != frame) {
+                overlap.spr.setFrame(frame);
             }
         }
-        overlap2.lastFrame = var36;
+        overlap.lastFrame = frame;
         this.needUpdates = true;
     }
 
@@ -297,25 +297,25 @@ class AnimManager {
     public function reverse(): AnimManager {
         if (!this.destroyed && this.stack.length > 0) {
             this.stack[this.stack.length - 1].reverse = true;
-            var var31: AnimInstance = this.stack[this.stack.length - 1];
-            var stack2: Array<AnimInstance> = cast this.stack;
-            var length2: Int = stack2.length;
-            if (var31 == stack2[0]) {
-                var var40: AnimInstance;
-                var40 = this.stack[0];
-                var var47: Int;
-                var47 = var40.frames[var40.reverse ? var40.frames.length - 1 - var40.animCursor : var40.animCursor];
-                if (var40.spr.get_anim().onEnterFrame != null && var40.lastFrame != var47) {
-                    var40.spr.get_anim().onEnterFrame(var47);
+            var stack3: AnimInstance = this.stack[this.stack.length - 1];
+            var stack: Array<AnimInstance> = cast this.stack;
+            var length: Int = stack.length;
+            if (stack3 == stack[0]) {
+                var stack4: AnimInstance;
+                stack4 = this.stack[0];
+                var frame: Int;
+                frame = stack4.frames[stack4.reverse ? stack4.frames.length - 1 - stack4.animCursor : stack4.animCursor];
+                if (stack4.spr.get_anim().onEnterFrame != null && stack4.lastFrame != frame) {
+                    stack4.spr.get_anim().onEnterFrame(frame);
                 }
-                if (var40.spr.groupName != var40.group) {
-                    var40.spr.set(null, var40.group, var47);
+                if (stack4.spr.groupName != stack4.group) {
+                    stack4.spr.set(null, stack4.group, frame);
                 } else {
-                    if (var40.spr.frame != var47) {
-                        var40.spr.setFrame(var47);
+                    if (stack4.spr.frame != frame) {
+                        stack4.spr.setFrame(frame);
                     }
                 }
-                var40.lastFrame = var47;
+                stack4.lastFrame = frame;
             }
         }
         return this;
@@ -352,16 +352,16 @@ class AnimManager {
         } else {
             AnimManager.UNSYNC.set(a.group, cast(AnimManager.UNSYNC.get(a.group), Int) + 1);
         }
-        var var40: Float = a.frames.length / 3.0;
+        var value: Float = a.frames.length / 3.0;
         var offset: Int;
-        if (var40 > 0.0) {
-            var var43: Int = Std.int(var40 + 0.5);
-            offset = (var43 < var40 ? var43 + 1 : var43);
+        if (value > 0.0) {
+            var n: Int = Std.int(value + 0.5);
+            offset = (n < value ? n + 1 : n);
         } else {
-            if (var40 < 0.0) {
-                var var48: Int;
-                var48 = Std.int(var40 - 0.5);
-                offset = (var48 < var40 ? var48 + 1 : var48);
+            if (value < 0.0) {
+                var n2: Int;
+                n2 = Std.int(value - 0.5);
+                offset = (n2 < value ? n2 + 1 : n2);
             } else {
                 offset = 0;
             }
@@ -457,8 +457,8 @@ class AnimManager {
 
     public function registerStateAnimWithDuration(group: String, priority: Int, d: Float, condition: (Void -> Bool), loop: Bool = true, onEnd: (Void -> Void)): Void {
         var sprLib: SpriteLib = this.spr.lib;
-        var var13: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
-        var totalFrames: Int = var13.anim.length;
+        var currentGroup: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
+        var totalFrames: Int = currentGroup.anim.length;
         var spd: Float = totalFrames * (1.0 / d / 30.0);
         this.registerStateAnim(group, priority, spd, condition, loop, onEnd);
     }
@@ -512,16 +512,16 @@ class AnimManager {
                     }
                 }
                 if (sa.loop) {
-                    var var54: AnimManager = this.play(sa.group, null, null).loop(null);
-                    if (!var54.destroyed && var54.stack.length > 0) {
-                        var54.stack[var54.stack.length - 1].speed = sa.spd;
+                    var loop: AnimManager = this.play(sa.group, null, null).loop(null);
+                    if (!loop.destroyed && loop.stack.length > 0) {
+                        loop.stack[loop.stack.length - 1].speed = sa.spd;
                     }
                 } else {
-                    var var70: AnimManager = this.play(sa.group, null, null);
-                    if (!var70.destroyed && var70.stack.length > 0) {
-                        var70.stack[var70.stack.length - 1].speed = sa.spd;
+                    var play: AnimManager = this.play(sa.group, null, null);
+                    if (!play.destroyed && play.stack.length > 0) {
+                        play.stack[play.stack.length - 1].speed = sa.spd;
                     }
-                    var70.pauseOnLastFrame();
+                    play.pauseOnLastFrame();
                 }
                 if (sa.onEnd != null) {
                     this.onEnd(sa.onEnd);
@@ -559,18 +559,18 @@ class AnimManager {
                 a.animCursor++;
                 if (a.animCursor < a.frames.length) {
                     {
-                        var var67: Int = a.frames[a.reverse ? a.frames.length - 1 - a.animCursor : a.animCursor];
-                        if (a.spr.get_anim().onEnterFrame != null && a.lastFrame != var67) {
-                            a.spr.get_anim().onEnterFrame(var67);
+                        var frame: Int = a.frames[a.reverse ? a.frames.length - 1 - a.animCursor : a.animCursor];
+                        if (a.spr.get_anim().onEnterFrame != null && a.lastFrame != frame) {
+                            a.spr.get_anim().onEnterFrame(frame);
                         }
                         if (a.spr.groupName != a.group) {
-                            a.spr.set(null, a.group, var67);
+                            a.spr.set(null, a.group, frame);
                         } else {
-                            if (a.spr.frame != var67) {
-                                a.spr.setFrame(var67);
+                            if (a.spr.frame != frame) {
+                                a.spr.setFrame(frame);
                             }
                         }
-                        a.lastFrame = var67;
+                        a.lastFrame = frame;
                     }
                     if (a.stopFrame >= 0 && a.animCursor >= a.stopFrame) {
                         this.stopWithoutStateAnims(null, null);
@@ -581,18 +581,18 @@ class AnimManager {
                     if (a.plays > 0 || a.playDuration > 0.0) {
                         a.onEachLoop();
                         a = this.stack[0];
-                        var var95: Int = a.frames[a.reverse ? a.frames.length - 1 - a.animCursor : a.animCursor];
-                        if (a.spr.get_anim().onEnterFrame != null && a.lastFrame != var95) {
-                            a.spr.get_anim().onEnterFrame(var95);
+                        var frame2: Int = a.frames[a.reverse ? a.frames.length - 1 - a.animCursor : a.animCursor];
+                        if (a.spr.get_anim().onEnterFrame != null && a.lastFrame != frame2) {
+                            a.spr.get_anim().onEnterFrame(frame2);
                         }
                         if (a.spr.groupName != a.group) {
-                            a.spr.set(null, a.group, var95);
+                            a.spr.set(null, a.group, frame2);
                         } else {
-                            if (a.spr.frame != var95) {
-                                a.spr.setFrame(var95);
+                            if (a.spr.frame != frame2) {
+                                a.spr.setFrame(frame2);
                             }
                         }
-                        a.lastFrame = var95;
+                        a.lastFrame = frame2;
                     } else {
                         if (a.stopOnLastFrame) {
                             this.stopWithoutStateAnims(null, null);
@@ -623,19 +623,19 @@ class AnimManager {
                                             animInstance.reverse = transition.reverse;
                                         }
                                     }
-                                    var var161: AnimInstance = this.stack[0];
-                                    var var170: Int = var161.frames[var161.reverse ? var161.frames.length - 1 - var161.animCursor : var161.animCursor];
-                                    if (var161.spr.get_anim().onEnterFrame != null && var161.lastFrame != var170) {
-                                        var161.spr.get_anim().onEnterFrame(var170);
+                                    var stack: AnimInstance = this.stack[0];
+                                    var frame3: Int = stack.frames[stack.reverse ? stack.frames.length - 1 - stack.animCursor : stack.animCursor];
+                                    if (stack.spr.get_anim().onEnterFrame != null && stack.lastFrame != frame3) {
+                                        stack.spr.get_anim().onEnterFrame(frame3);
                                     }
-                                    if (var161.spr.groupName != var161.group) {
-                                        var161.spr.set(null, var161.group, var170);
+                                    if (stack.spr.groupName != stack.group) {
+                                        stack.spr.set(null, stack.group, frame3);
                                     } else {
-                                        if (var161.spr.frame != var170) {
-                                            var161.spr.setFrame(var170);
+                                        if (stack.spr.frame != frame3) {
+                                            stack.spr.setFrame(frame3);
                                         }
                                     }
-                                    var161.lastFrame = var170;
+                                    stack.lastFrame = frame3;
                                 }
                                 a = this.stack[0];
                             }
@@ -657,37 +657,37 @@ class AnimManager {
                 if (overlap5.animCursor >= overlap5.frames.length) {
                     this.overlap = null;
                     if (this.stack[0] != null) {
-                        var var227: AnimInstance = this.stack[0];
-                        var var236: Int = var227.frames[var227.reverse ? var227.frames.length - 1 - var227.animCursor : var227.animCursor];
-                        if (var227.spr.get_anim().onEnterFrame != null && var227.lastFrame != var236) {
-                            var227.spr.get_anim().onEnterFrame(var236);
+                        var stack2: AnimInstance = this.stack[0];
+                        var frame4: Int = stack2.frames[stack2.reverse ? stack2.frames.length - 1 - stack2.animCursor : stack2.animCursor];
+                        if (stack2.spr.get_anim().onEnterFrame != null && stack2.lastFrame != frame4) {
+                            stack2.spr.get_anim().onEnterFrame(frame4);
                         }
-                        if (var227.spr.groupName != var227.group) {
-                            var227.spr.set(null, var227.group, var236);
+                        if (stack2.spr.groupName != stack2.group) {
+                            stack2.spr.set(null, stack2.group, frame4);
                         } else {
-                            if (var227.spr.frame != var236) {
-                                var227.spr.setFrame(var236);
+                            if (stack2.spr.frame != frame4) {
+                                stack2.spr.setFrame(frame4);
                             }
                         }
-                        var227.lastFrame = var236;
+                        stack2.lastFrame = frame4;
                     }
                     break;
                 }
             }
             if (this.overlap != null) {
                 var overlap6: AnimInstance = this.overlap;
-                var var262: Int = overlap6.frames[overlap6.reverse ? overlap6.frames.length - 1 - overlap6.animCursor : overlap6.animCursor];
-                if (overlap6.spr.get_anim().onEnterFrame != null && overlap6.lastFrame != var262) {
-                    overlap6.spr.get_anim().onEnterFrame(var262);
+                var frame5: Int = overlap6.frames[overlap6.reverse ? overlap6.frames.length - 1 - overlap6.animCursor : overlap6.animCursor];
+                if (overlap6.spr.get_anim().onEnterFrame != null && overlap6.lastFrame != frame5) {
+                    overlap6.spr.get_anim().onEnterFrame(frame5);
                 }
                 if (overlap6.spr.groupName != overlap6.group) {
-                    overlap6.spr.set(null, overlap6.group, var262);
+                    overlap6.spr.set(null, overlap6.group, frame5);
                 } else {
-                    if (overlap6.spr.frame != var262) {
-                        overlap6.spr.setFrame(var262);
+                    if (overlap6.spr.frame != frame5) {
+                        overlap6.spr.setFrame(frame5);
                     }
                 }
-                overlap6.lastFrame = var262;
+                overlap6.lastFrame = frame5;
             }
         }
         if (!this.destroyed && (this.destroyed || this.stack.length <= 0) && this.overlap == null) {
@@ -733,19 +733,19 @@ class AnimInstance {
         this.group = g;
         var sprLib: libs.heaps.slib.SpriteLib = this.spr.lib;
         var group2: String = this.group;
-        var var37: Int = 0;
-        if (group2 == null || var37 < 0 || !sprLib.groups.exists(group2) || var37 >= (sprLib.groups.get(group2) : libs.heaps.slib.LibGroup).frames.length) {
+        var n: Int = 0;
+        if (group2 == null || n < 0 || !sprLib.groups.exists(group2) || n >= (sprLib.groups.get(group2) : libs.heaps.slib.LibGroup).frames.length) {
             throw "unknown group " + this.group;
         }
         var sprLib2: libs.heaps.slib.SpriteLib = this.spr.lib;
         var group3: String = this.group;
-        var var43: libs.heaps.slib.LibGroup;
+        var currentGroup: libs.heaps.slib.LibGroup;
         if (group3 == null) {
-            var43 = sprLib2.currentGroup;
+            currentGroup = sprLib2.currentGroup;
         } else {
-            var43 = sprLib2.groups.get(group3);
+            currentGroup = sprLib2.groups.get(group3);
         }
-        this.frames = var43.anim;
+        this.frames = currentGroup.anim;
     }
 
     public dynamic function onEnd(): Void {
@@ -922,8 +922,8 @@ class SpriteLib {
             throw SLBError.GroupAlreadyExists(k);
         }
         this.groups.set(k, new LibGroup(k, 0, 0, 0, new Array(), new Array<Int>()));
-        var var15: LibGroup = (k == null ? this.currentGroup : this.groups.get(k));
-        this.currentGroup = var15;
+        var currentGroup: LibGroup = (k == null ? this.currentGroup : this.groups.get(k));
+        this.currentGroup = currentGroup;
         if (null == null) {
             return this.currentGroup;
         }
@@ -947,7 +947,7 @@ class SpriteLib {
     public function getAllFramesSize(k: String): Array<tool.CPoint> {
         var zero: Int = 0;
         var group: LibGroup;
-        var var37: LibGroup;
+        var currentGroup: LibGroup;
         var frame: FrameData;
         if (k == null || zero < 0 || !this.groups.exists(k) || (this.groups.get(k) : LibGroup).frames.length <= 0) {
             return ([] : Array<tool.CPoint>);
@@ -962,11 +962,11 @@ class SpriteLib {
             throw "Unknown group " + k;
         }
         if (k == null) {
-            var37 = this.currentGroup;
+            currentGroup = this.currentGroup;
         } else {
-            var37 = this.groups.get(k);
+            currentGroup = this.groups.get(k);
         }
-        var framesLength: Int = var37.frames.length;
+        var framesLength: Int = currentGroup.frames.length;
         for (i in 0...framesLength) {
             frame = group.frames[i];
             if (frame != null) {
@@ -985,27 +985,27 @@ class SpriteLib {
         }
         var group: LibGroup = this.groups.get(groupName);
         var normalMapTexture: h3d.mat.Texture = null;
-        var var18: h2d.Tile;
+        var normalPage: h2d.Tile;
         if (this.normalPages != null && this.normalPages.length >= group.page) {
-            var18 = this.normalPages[group.page];
+            normalPage = this.normalPages[group.page];
         } else {
             tool.log.LogUtils.logWarning('Sprite $groupName does not have normal map page with index ${group.page}.', cast { fileName: "libs/heaps/slib/SpriteLib.hx", lineNumber: 306, className: "libs.heaps.slib.SpriteLib", methodName: "getNormalMapFromGroup" });
             return null;
         }
-        return var18.innerTex;
+        return normalPage.innerTex;
     }
 
     public function getNormalMapFromSprite(sprite: HSprite): h3d.mat.Texture {
         var spritePageIndex: Int = sprite.frameData.page;
         var normalMapTexture: h3d.mat.Texture = null;
-        var var17: h2d.Tile;
+        var normalPage: h2d.Tile;
         if (this.normalPages != null && this.normalPages.length >= spritePageIndex) {
-            var17 = this.normalPages[spritePageIndex];
+            normalPage = this.normalPages[spritePageIndex];
         } else {
             tool.log.LogUtils.logWarning('Sprite ${sprite.groupName} does not have normal map page with index $spritePageIndex.', cast { fileName: "libs/heaps/slib/SpriteLib.hx", lineNumber: 318, className: "libs.heaps.slib.SpriteLib", methodName: "getNormalMapFromSprite" });
             return null;
         }
-        return var17.innerTex;
+        return normalPage.innerTex;
     }
 
     public function sliceCustom(groupName: String, page: Int, frame: Int, x: Int, y: Int, wid: Int, hei: Int, realX: Int, realY: Int, realWid: Int, realHei: Int): FrameData {
@@ -1022,11 +1022,11 @@ class SpriteLib {
         }
         g.page = page;
         var gMaxWid: Int = g.maxWid;
-        var var30: Int = (wid < gMaxWid ? gMaxWid : wid);
-        g.maxWid = var30;
+        var gMaxWid2: Int = (wid < gMaxWid ? gMaxWid : wid);
+        g.maxWid = gMaxWid2;
         var gMaxHei: Int = g.maxHei;
-        var var21: Int = (hei < gMaxHei ? gMaxHei : hei);
-        g.maxHei = var21;
+        var gMaxHei2: Int = (hei < gMaxHei ? gMaxHei : hei);
+        g.maxHei = gMaxHei2;
         var fd: FrameData = new FrameData(page, x, y, wid, hei, realX, realY, realWid, realHei, null);
         g.frames[frame] = fd;
         return fd;
@@ -1047,12 +1047,12 @@ class SpriteLib {
         g.page = fd.page;
         var gMaxWid: Int = g.maxWid;
         var fdWid: Int = fd.wid;
-        var var13: Int = (fdWid < gMaxWid ? gMaxWid : fdWid);
-        g.maxWid = var13;
+        var gMaxWid2: Int = (fdWid < gMaxWid ? gMaxWid : fdWid);
+        g.maxWid = gMaxWid2;
         var gMaxHei: Int = g.maxHei;
         var fdHei: Int = fd.hei;
-        var var15: Int = (fdHei < gMaxHei ? gMaxHei : fdHei);
-        g.maxHei = var15;
+        var gMaxHei2: Int = (fdHei < gMaxHei ? gMaxHei : fdHei);
+        g.maxHei = gMaxHei2;
         g.frames[frame] = fd;
         return fd;
     }
@@ -1090,8 +1090,8 @@ class SpriteLib {
         if (flipMode == null) {
             flipMode = TileFlipMode.None;
         }
-        var var10: LibGroup = (g == null ? this.currentGroup : this.groups.get(g));
-        var fd: FrameData = (var10 == null ? null : var10.frames[frame]);
+        var currentGroup: LibGroup = (g == null ? this.currentGroup : this.groups.get(g));
+        var fd: FrameData = (currentGroup == null ? null : currentGroup.frames[frame]);
         if (fd == null) {
             throw 'Unknown group $g#$frame!';
         }
@@ -1103,8 +1103,8 @@ class SpriteLib {
         if (flipMode == null) {
             flipMode = TileFlipMode.None;
         }
-        var var11: LibGroup = (g == null ? this.currentGroup : this.groups.get(g));
-        var fd: FrameData = (var11 == null ? null : var11.frames[frame]);
+        var currentGroup: LibGroup = (g == null ? this.currentGroup : this.groups.get(g));
+        var fd: FrameData = (currentGroup == null ? null : currentGroup.frames[frame]);
         if (fd == null) {
             throw 'Unknown group $g#$frame!';
         }
@@ -1121,9 +1121,9 @@ class SpriteLib {
                 t.dx = -Std.int(pivotX * fd.realWid + newRealX);
             case FlipY:
                 t.flipY();
-                var var18: Int = Std.int(fd.realHei - fd.hei - Math.abs(fd.realY));
-                var18 = -var18;
-                t.dy = -Std.int(pivotY * fd.realHei + var18);
+                var n: Int = Std.int(fd.realHei - fd.hei - Math.abs(fd.realY));
+                n = -n;
+                t.dy = -Std.int(pivotY * fd.realHei + n);
             case FlipXY:
                 t.flipX();
                 t.flipY();
@@ -1137,7 +1137,7 @@ class SpriteLib {
 
     public function getTileRandom(g: String, px: Float = 0.0, py: Float = 0.0, rndFunc: ((Int) -> Int), flipMode: TileFlipMode): h2d.Tile {
         var zero: Int = 0;
-        var var25: LibGroup;
+        var currentGroup: LibGroup;
         if (flipMode == null) {
             flipMode = TileFlipMode.None;
         }
@@ -1145,11 +1145,11 @@ class SpriteLib {
             throw "Unknown group " + g;
         }
         if (g == null) {
-            var25 = this.currentGroup;
+            currentGroup = this.currentGroup;
         } else {
-            var25 = this.groups.get(g);
+            currentGroup = this.groups.get(g);
         }
-        return this.getTile(g, (rndFunc == null ? Std.random : rndFunc)(var25.frames.length), px, py, flipMode);
+        return this.getTile(g, (rndFunc == null ? Std.random : rndFunc)(currentGroup.frames.length), px, py, flipMode);
     }
 
     public function __defineAnim(group: String, anim: Array<Int>): Void {
@@ -1157,8 +1157,8 @@ class SpriteLib {
             throw SLBError.NoCurrentGroup;
         }
         if (group != null) {
-            var var18: LibGroup = (group == null ? this.currentGroup : this.groups.get(group));
-            this.currentGroup = var18;
+            var currentGroup: LibGroup = (group == null ? this.currentGroup : this.groups.get(group));
+            this.currentGroup = currentGroup;
             if (null != null) {
                 this.groups.get(null);
             }

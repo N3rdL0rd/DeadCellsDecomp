@@ -94,37 +94,37 @@ class BiomeSelector extends GridSelector {
                 break;
             }
         }
-        var var52: Bool;
+        var flag: Bool;
         if (inGroup) {
-            var var9: Null<Int> = 16;
+            var n: Null<Int> = 16;
             var level_FlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = level_.flagsProps;
-            var var15: Bool;
-            if (var9 != null) {
-                var15 = level_FlagsProps.genFlags & 1 << cast(var9, Int) != 0;
+            var flag2: Bool;
+            if (n != null) {
+                flag2 = level_FlagsProps.genFlags & 1 << cast(n, Int) != 0;
             } else {
-                var zzShiftLoot0: Null<Int> = null;
-                var zzShiftGameplay0: Null<Int> = null;
-                var zzShiftMeta0: Null<Int> = null;
-                var zzShiftVisual0: Null<Int> = null;
-                if (zzShiftLoot0 != null) {
-                    var15 = level_FlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0;
+                var zzShiftLoot: Null<Int> = null;
+                var zzShiftGameplay: Null<Int> = null;
+                var zzShiftMeta: Null<Int> = null;
+                var zzShiftVisual: Null<Int> = null;
+                if (zzShiftLoot != null) {
+                    flag2 = level_FlagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0;
                 } else {
-                    if (zzShiftGameplay0 != null) {
-                        var15 = level_FlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0;
+                    if (zzShiftGameplay != null) {
+                        flag2 = level_FlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0;
                     } else {
-                        if (zzShiftMeta0 != null) {
-                            var15 = level_FlagsProps.metaFlags & 1 << cast(zzShiftMeta0, Int) != 0;
+                        if (zzShiftMeta != null) {
+                            flag2 = level_FlagsProps.metaFlags & 1 << cast(zzShiftMeta, Int) != 0;
                         } else {
-                            var15 = zzShiftVisual0 == null || level_FlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
+                            flag2 = zzShiftVisual == null || level_FlagsProps.visualFlags & 1 << cast(zzShiftVisual, Int) != 0;
                         }
                     }
                 }
             }
-            var52 = !var15;
+            flag = !flag2;
         } else {
-            var52 = false;
+            flag = false;
         }
-        return var52 && level_.id != "Bank";
+        return flag && level_.id != "Bank";
     }
 
     public override function initRightFlow(): Void {
@@ -152,18 +152,18 @@ class BiomeSelector extends GridSelector {
     }
 
     public override function getLockSprite(p: h2d.Object, i: Null<Int>): h2d.Object {
-        var zzSmooth0: Null<Bool> = null;
+        var zzSmooth: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "levelLocked", 0, null);
         if (p != null) {
             p.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         return hSprite;
     }
@@ -194,10 +194,10 @@ class BiomeSelector extends GridSelector {
     }
 
     public function centerText(t: Text, yOffset: Float): Void {
-        var var18: Float = this.get_globalRightFlowCenterX() - Std.int(t.get_textWidth() * t.scaleX) / 2.0;
-        var var12: Float = this.get_globalRightFlow().y + Std.int(this.get_pixelScale() * yOffset);
-        t.x = var18;
-        t.y = var12;
+        var x: Float = this.get_globalRightFlowCenterX() - Std.int(t.get_textWidth() * t.scaleX) / 2.0;
+        var y: Float = this.get_globalRightFlow().y + Std.int(this.get_pixelScale() * yOffset);
+        t.x = x;
+        t.y = y;
     }
 
     public function updateTextsPosition(resize: Bool = false): Void {
@@ -213,19 +213,19 @@ class BiomeSelector extends GridSelector {
 
     public override function onResize(): Void {
         super.onResize();
-        var rightFlowWid2: Float = this.rightFlowWid;
-        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * rightFlowWid2)));
-        var rightFlowHei2: Float = this.rightFlowHei;
-        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(Std.int(this.get_pixelScale() * rightFlowHei2)));
+        var rightFlowWid: Float = this.rightFlowWid;
+        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * rightFlowWid)));
+        var rightFlowHei: Float = this.rightFlowHei;
+        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(Std.int(this.get_pixelScale() * rightFlowHei)));
         this.rightFlow.reflow();
         this.mainFlow.reflow();
-        var mainFlow2: h2d.Flow = this.mainFlow;
-        var var39: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var44: Float = var39 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var var49: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var58: Float = var49 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
-        mainFlow2.x = var44;
-        mainFlow2.y = var58;
+        var mainFlow: h2d.Flow = this.mainFlow;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var x: Float = customStageWidth / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var y: Float = customStageHeight / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
+        mainFlow.x = x;
+        mainFlow.y = y;
         this.updateTextsPosition(true);
     }
 

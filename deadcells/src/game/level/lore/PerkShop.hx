@@ -35,22 +35,22 @@ class PerkShop extends LoreManager {
 
     public override function init(): Void {
         var userUserStats: UserStats = pr.Game.ME.user.userStats;
-        var var25: Int = 0 + userUserStats.deathByTrapCL + userUserStats.deathByTrap + userUserStats.deathByFatalFall + userUserStats.deathByInfection + userUserStats.deathBySuicide;
-        for (var12 in userUserStats.monsters) {
-            var25 += var12.killedBy;
+        var n: Int = 0 + userUserStats.deathByTrapCL + userUserStats.deathByTrap + userUserStats.deathByFatalFall + userUserStats.deathByInfection + userUserStats.deathBySuicide;
+        for (monster in userUserStats.monsters) {
+            n += monster.killedBy;
         }
-        var var32: Int;
-        if (var25 >= 1000) {
-            var32 = 2;
+        var size: Int;
+        if (n >= 1000) {
+            size = 2;
         } else {
             var userUserStats2: UserStats = pr.Game.ME.user.userStats;
-            var var46: Int = 0 + userUserStats2.deathByTrapCL + userUserStats2.deathByTrap + userUserStats2.deathByFatalFall + userUserStats2.deathByInfection + userUserStats2.deathBySuicide;
-            for (var50 in userUserStats2.monsters) {
-                var46 += var50.killedBy;
+            var n2: Int = 0 + userUserStats2.deathByTrapCL + userUserStats2.deathByTrap + userUserStats2.deathByFatalFall + userUserStats2.deathByInfection + userUserStats2.deathBySuicide;
+            for (monster2 in userUserStats2.monsters) {
+                n2 += monster2.killedBy;
             }
-            var32 = (var46 >= 500 ? 1 : 0);
+            size = (n2 >= 500 ? 1 : 0);
         }
-        this.size = var32;
+        this.size = size;
         super.init();
     }
 
@@ -59,25 +59,25 @@ class PerkShop extends LoreManager {
         var s: HSprite = super.getSprite("shopPerk");
         if (s != null) {
             var e: en.inter.Examinable = super.getExaminable("pile");
-            var size2: Int = this.size;
-                        s.set(null, "shopPerk", size2);
-            var sPivot2: SpritePivot = s.pivot;
-            sPivot2.centerFactorX = 0.5;
-            sPivot2.centerFactorY = 0.0;
-            sPivot2.usingFactor = true;
-            sPivot2.isUndefined = false;
+            var size: Int = this.size;
+                        s.set(null, "shopPerk", size);
+            var sPivot: SpritePivot = s.pivot;
+            sPivot.centerFactorX = 0.5;
+            sPivot.centerFactorY = 0.0;
+            sPivot.usingFactor = true;
+            sPivot.isUndefined = false;
             s.x = (e.cx + e.xr) * 24.0;
         }
     }
 
     public override function isCdbExaminableEntryActive(id: String, idx: Int): Bool {
-        var var4: Bool;
+        var result: Bool;
         if (id == "pile") {
-            var4 = idx == this.size;
+            result = idx == this.size;
         } else {
             return super.isCdbExaminableEntryActive(id, idx);
         }
-        return var4;
+        return result;
     }
 
     public override function postUpdate(dt: Float): Void {

@@ -19,27 +19,27 @@ class Signal2 extends BaseSignal {
         }
         this.value1 = value1;
         this.value2 = value2;
-        var var9: Int = 0;
-        while (var9 < this.callbacks.length) {
-            var var12: CrashlinkStructs.Rec149 = this.callbacks[var9];
-            if (var12.repeat < 0 || var12.callCount <= var12.repeat) {
-                this.toTrigger.push(var12);
+        var n: Int = 0;
+        while (n < this.callbacks.length) {
+            var callback: CrashlinkStructs.Rec149 = this.callbacks[n];
+            if (callback.repeat < 0 || callback.callCount <= callback.repeat) {
+                this.toTrigger.push(callback);
             } else {
-                var12.remove = true;
+                callback.remove = true;
             }
-            var12.callCount++;
-            var9++;
+            callback.callCount++;
+            n++;
         }
-        var var37: Int = this.callbacks.length - 1;
-        while (var37 >= 0) {
-            if (this.callbacks[var37].remove == true) {
-                this.callbacks.splice(var37, 1);
+        var n2: Int = this.callbacks.length - 1;
+        while (n2 >= 0) {
+            if (this.callbacks[n2].remove == true) {
+                this.callbacks.splice(n2, 1);
             }
-            var37--;
+            n2--;
         }
-        for (var17 in 0...this.toTrigger.length) {
-            if (this.toTrigger[var17] != null) {
-                this.toTrigger[var17].dispatchMethod(this.toTrigger[var17].callback, this.toTrigger[var17]);
+        for (i in 0...this.toTrigger.length) {
+            if (this.toTrigger[i] != null) {
+                this.toTrigger[i].dispatchMethod(this.toTrigger[i].callback, this.toTrigger[i]);
             }
         }
         this.toTrigger = ([] : Array<CrashlinkStructs.Rec149>);

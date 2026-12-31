@@ -29,33 +29,33 @@ class EliteShrine extends en.Interactive {
         this.used = false;
         super.set_team(this._level.teamHero);
         this.lMob = m;
-        var var15: LevelMap = (this._level == null ? null : this._level.map);
-        var var18: Null<Int> = 3;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var15.infos.flagsProps;
-        var var42: Bool;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var n: Null<Int> = 3;
+        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
+        var flag: Bool;
         if (null != null) {
-            var42 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                var42 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
-                if (var18 != null) {
-                    var42 = infosFlagsProps.gameplayFlags & 1 << cast(var18, Int) != 0;
+                if (n != null) {
+                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        var42 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        var42 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (var42 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var15.infos.group != 3 && var15.infos.group != 1) {
-            var var27: Null<Bool> = true;
-            if (var27 == null) {
-                var27 = false;
+        if (flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
+            var flag2: Null<Bool> = true;
+            if (flag2 == null) {
+                flag2 = false;
             }
-            (new en.inter.DarknessRemover(this._level, this.cx + 3, this.cy, cast 7, var27)).init();
+            (new en.inter.DarknessRemover(this._level, this.cx + 3, this.cy, cast 7, flag2)).init();
         }
         super.disableAllPhysics();
     }
@@ -64,52 +64,52 @@ class EliteShrine extends en.Interactive {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.common, "EliteTombstone", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
-        var var34: Null<Int> = 0;
-        var var36: Null<Float> = 0.5;
-        var var38: Null<Float> = 1.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 1.0;
         var spr2: h2d.Object = this.spr;
-        if (var38 == null) {
-            var38 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var36 == null) {
-            var36 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var34 == null) {
-            var34 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "EliteTombstoneLight", var34);
+        var hSprite: HSprite = new HSprite(Assets.common, "EliteTombstoneLight", n);
         if (spr2 != null) {
             spr2.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var36, Float);
-        pivot2.centerFactorY = cast(var38, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
         this.sprAdd = hSprite;
-        var var51: Null<Int> = 0;
-        var var53: Null<Float> = 0.5;
-        var var24: Null<Float> = 0.5;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
         var spr3: h2d.Object = this.spr;
-        if (var24 == null) {
-            var24 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var53 == null) {
-            var53 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var51 == null) {
-            var51 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.fx, "fxGlowRed", var51);
+        var hSprite2: HSprite = new HSprite(Assets.fx, "fxGlowRed", n2);
         if (spr3 != null) {
             spr3.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var53, Float);
-        pivot3.centerFactorY = cast(var24, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (__dcNs != null) {
@@ -126,9 +126,9 @@ class EliteShrine extends en.Interactive {
         if (!this.used) {
             super.createConfLight("EliteShrine");
         } else {
-            var sprAdd2: HSprite = this.sprAdd;
-            if (sprAdd2 != null && sprAdd2.parent != null) {
-                sprAdd2.parent.removeChild(sprAdd2);
+            var sprAdd: HSprite = this.sprAdd;
+            if (sprAdd != null && sprAdd.parent != null) {
+                sprAdd.parent.removeChild(sprAdd);
             }
             this.sprAdd = null;
             var glowAdd5: HSprite = this.glowAdd;
@@ -160,11 +160,11 @@ class EliteShrine extends en.Interactive {
     }
 
     public function trigger(by: Entity): Void {
-        var var7: Room;
-        var var8: LevelMap;
+        var room: Room;
+        var levelMap: LevelMap;
         var popJingle: hxd.snd.Channel;
         var r: Room;
-        var var66: String;
+        var rType: String;
         var overrideMusic: Bool;
 
         this.used = true;
@@ -173,8 +173,8 @@ class EliteShrine extends en.Interactive {
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             popJingle = audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/jingle_elite_pop.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 0.25, 1.0);
             r = this._level.lDisp.lmap.getRoomAt(this.cx, this.cy);
-            var66 = r.rType;
-            overrideMusic = switch (var66) {
+            rType = r.rType;
+            overrideMusic = switch (rType) {
                 case "MetaBreakableGroundKey": true;
                 case "MetaLadderKey": true;
                 case "MetaTeleportKey": true;
@@ -216,31 +216,31 @@ class EliteShrine extends en.Interactive {
         super.onCooldownEnd(k, idx);
         if (k == "spawn") {
             this._level.viewport.shakeS(0.3, 0.7, 0.6);
-            var var12: Null<Float> = 0.35;
-            var var13: Null<Float> = 0.3;
-            if (var13 == null) {
-                var13 = 0.1;
+            var value: Null<Float> = 0.35;
+            var value2: Null<Float> = 0.3;
+            if (value2 == null) {
+                value2 = 0.1;
             }
-            if (var12 == null) {
-                var12 = 0.35;
+            if (value == null) {
+                value = 0.35;
             }
-            this._level.fx.customMask(5071283, cast(var12, Float), 0.04, cast(var13, Float), cast(var13, Float) * 1.5, null);
+            this._level.fx.customMask(5071283, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
             var e: en.Mob = this._level.attachMob(this.lMob);
             if (e != null) {
-                var var23: User = (this._level == null ? null : this._level.game.user);
-                var canSpawnEvents2: Bool;
-                canSpawnEvents2 = var23.game.canSpawnEvents();
-                if (canSpawnEvents2) {
-                    var var49: User = (this._level == null ? null : this._level.game.user);
-                    var hasRevealedItem2: Bool;
-                    hasRevealedItem2 = var49.itemMeta.hasRevealedItem("SlayTheSpire");
-                    if (!hasRevealedItem2) {
-                        var var54: User = (this._level == null ? null : this._level.game.user);
-                        var hasBlueprint2: Bool;
-                        hasBlueprint2 = var54.game.hero.hasBlueprint("SlayTheSpire");
-                        if (!hasBlueprint2) {
-                            var var61: User = (this._level == null ? null : this._level.game.user);
-                            if (var61.game.hero.inventory.countItemKind("STSEliteKey") <= 0) {
+                var user: User = (this._level == null ? null : this._level.game.user);
+                var canSpawnEvents: Bool;
+                canSpawnEvents = user.game.canSpawnEvents();
+                if (canSpawnEvents) {
+                    var user2: User = (this._level == null ? null : this._level.game.user);
+                    var hasRevealedItem: Bool;
+                    hasRevealedItem = user2.itemMeta.hasRevealedItem("SlayTheSpire");
+                    if (!hasRevealedItem) {
+                        var user3: User = (this._level == null ? null : this._level.game.user);
+                        var hasBlueprint: Bool;
+                        hasBlueprint = user3.game.hero.hasBlueprint("SlayTheSpire");
+                        if (!hasBlueprint) {
+                            var user4: User = (this._level == null ? null : this._level.game.user);
+                            if (user4.game.hero.inventory.countItemKind("STSEliteKey") <= 0) {
                                 e.addToLoot(LootType.InvItem(tool.InventItem.fromItem("STSEliteKey", null)));
                             }
                         }
@@ -259,13 +259,13 @@ class EliteShrine extends en.Interactive {
         super.fixedUpdate();
         if (!this.used) {
             for (e in this._team.members) {
-                var var13: Float;
+                var value: Float;
                 if (e == null) {
-                    var13 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var68: Float;
+                    var value2: Float;
                     if (e == null) {
-                        var68 = 99999.0;
+                        value2 = 99999.0;
                     } else {
                         var cx2: Int;
                         cx2 = this.cx;
@@ -273,47 +273,47 @@ class EliteShrine extends en.Interactive {
                         cx3 = this.cx;
                         var xr2: Float;
                         xr2 = this.xr;
-                        var var70: Float;
-                        var70 = cx3 + this.xr;
+                        var value3: Float;
+                        value3 = cx3 + this.xr;
                         var eCx: Int;
                         eCx = e.cx;
                         var eCx2: Float;
                         eCx2 = e.cx;
                         var eXr: Float;
                         eXr = e.xr;
-                        var var74: Float;
-                        var74 = var70 - (eCx2 + e.xr);
+                        var value4: Float;
+                        value4 = value3 - (eCx2 + e.xr);
                         var cy2: Int;
                         cy2 = this.cy;
                         var cy3: Float;
                         cy3 = this.cy;
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var78: Float;
-                        var78 = cy3 + this.yr;
-                        var hei2: Float;
-                        hei2 = this.hei;
-                        var var80: Float;
-                        var80 = var78 - 0.020833333333333332 * this.hei;
+                        var value5: Float;
+                        value5 = cy3 + this.yr;
+                        var hei: Float;
+                        hei = this.hei;
+                        var value6: Float;
+                        value6 = value5 - 0.020833333333333332 * this.hei;
                         var eCy: Int;
                         eCy = e.cy;
                         var eCy2: Float;
                         eCy2 = e.cy;
                         var eYr: Float;
                         eYr = e.yr;
-                        var var84: Float;
-                        var84 = eCy2 + e.yr;
+                        var value7: Float;
+                        value7 = eCy2 + e.yr;
                         var eHei: Float;
                         eHei = e.hei;
-                        var var87: Float;
-                        var87 = var80 - (var84 - 0.020833333333333332 * e.hei);
-                        var68 = var74 * var74 + var87 * var87;
+                        var value8: Float;
+                        value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
+                        value2 = value4 * value4 + value8 * value8;
                     }
-                    var13 = Math.sqrt(var68);
+                    value = Math.sqrt(value2);
                 }
-                var var121: Bool;
-                if (var13 <= 8.0) {
-                    var var27: Bool;
+                var tr0Var397_2: Bool;
+                if (value <= 8.0) {
+                    var flag: Bool;
                     var tr0Var165: LevelMap;
                     var tr0Var27: LevelMap;
                     var tr0Var251: LevelMap;
@@ -335,7 +335,7 @@ class EliteShrine extends en.Interactive {
                         tr0Var24 = false;
                     }
                     if (tr0Var24) {
-                        var121 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                        tr0Var397_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var tr0Var132: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var tr0Var140: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -455,7 +455,7 @@ class EliteShrine extends en.Interactive {
                                 tr0Var377 = true;
                             }
                             if (tr0Var377) {
-                                var121 = false;
+                                tr0Var397_2 = false;
                             } else {
                                 var tr0Var380: Int = tr0Var162 - tr0Var140;
                                 var tr0Var381: Int = tr0Var149 - tr0Var132;
@@ -587,7 +587,7 @@ class EliteShrine extends en.Interactive {
                                         }
                                     }
                                 }
-                                var121 = tr0Var397;
+                                tr0Var397_2 = tr0Var397;
                             }
                         } else {
                             var tr0Var634: Int = tr0Var132;
@@ -596,7 +596,7 @@ class EliteShrine extends en.Interactive {
                             var tr0Var637: Int = tr0Var162;
                             var tr0Var66: ((Int, Int) -> Bool) = (tr0RtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (!(tr0Var66(tr0Var132, tr0Var140) && tr0Var66(tr0Var149, tr0Var162))) {
-                                var121 = false;
+                                tr0Var397_2 = false;
                             } else {
                                 var tr0Var641: Int = tr0Var162 - tr0Var140;
                                 var tr0Var642: Int = tr0Var149 - tr0Var132;
@@ -650,14 +650,14 @@ class EliteShrine extends en.Interactive {
                                         }
                                     }
                                 }
-                                var121 = tr0Var662;
+                                tr0Var397_2 = tr0Var662;
                             }
                         }
                     }
                 } else {
-                    var121 = false;
+                    tr0Var397_2 = false;
                 }
-                if (var121) {
+                if (tr0Var397_2) {
                     this.trigger(e);
                     break;
                 }
@@ -670,7 +670,7 @@ class EliteShrine extends en.Interactive {
         if (!this.used) {
             var minDist: Float = Math.POSITIVE_INFINITY;
             for (e in this._team.members) {
-                var var99: Bool;
+                var ray0Var397_2: Bool;
                 var ray0Var165: LevelMap;
                 var ray0Var27: LevelMap;
                 var ray0Var251: LevelMap;
@@ -692,7 +692,7 @@ class EliteShrine extends en.Interactive {
                     ray0Var24 = false;
                 }
                 if (ray0Var24) {
-                    var99 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                    ray0Var397_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var ray0Var132: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var ray0Var140: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -812,7 +812,7 @@ class EliteShrine extends en.Interactive {
                             ray0Var377 = true;
                         }
                         if (ray0Var377) {
-                            var99 = false;
+                            ray0Var397_2 = false;
                         } else {
                             var ray0Var380: Int = ray0Var162 - ray0Var140;
                             var ray0Var381: Int = ray0Var149 - ray0Var132;
@@ -944,7 +944,7 @@ class EliteShrine extends en.Interactive {
                                     }
                                 }
                             }
-                            var99 = ray0Var397;
+                            ray0Var397_2 = ray0Var397;
                         }
                     } else {
                         var ray0Var634: Int = ray0Var132;
@@ -953,7 +953,7 @@ class EliteShrine extends en.Interactive {
                         var ray0Var637: Int = ray0Var162;
                         var ray0Var66: ((Int, Int) -> Bool) = (ray0RtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (!(ray0Var66(ray0Var132, ray0Var140) && ray0Var66(ray0Var149, ray0Var162))) {
-                            var99 = false;
+                            ray0Var397_2 = false;
                         } else {
                             var ray0Var641: Int = ray0Var162 - ray0Var140;
                             var ray0Var642: Int = ray0Var149 - ray0Var132;
@@ -1007,20 +1007,20 @@ class EliteShrine extends en.Interactive {
                                     }
                                 }
                             }
-                            var99 = ray0Var662;
+                            ray0Var397_2 = ray0Var662;
                         }
                     }
                 }
-                if (!var99) {
+                if (!ray0Var397_2) {
                     continue;
                 }
-                var var661: Float;
+                var value: Float;
                 if (e == null) {
-                    var661 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var663: Float;
+                    var value2: Float;
                     if (e == null) {
-                        var663 = 99999.0;
+                        value2 = 99999.0;
                     } else {
                         var cx4: Int;
                         cx4 = this.cx;
@@ -1028,45 +1028,45 @@ class EliteShrine extends en.Interactive {
                         cx5 = this.cx;
                         var xr3: Float;
                         xr3 = this.xr;
-                        var var668: Float;
-                        var668 = cx5 + this.xr;
+                        var value3: Float;
+                        value3 = cx5 + this.xr;
                         var eCx5: Int;
                         eCx5 = e.cx;
                         var eCx6: Float;
                         eCx6 = e.cx;
-                        var eXr2: Float;
-                        eXr2 = e.xr;
-                        var var673: Float;
-                        var673 = var668 - (eCx6 + e.xr);
+                        var eXr: Float;
+                        eXr = e.xr;
+                        var value4: Float;
+                        value4 = value3 - (eCx6 + e.xr);
                         var cy4: Int;
                         cy4 = this.cy;
                         var cy5: Float;
                         cy5 = this.cy;
                         var yr3: Float;
                         yr3 = this.yr;
-                        var var677: Float;
-                        var677 = cy5 + this.yr;
-                        var hei2: Float;
-                        hei2 = this.hei;
-                        var var679: Float;
-                        var679 = var677 - 0.020833333333333332 * this.hei;
+                        var value5: Float;
+                        value5 = cy5 + this.yr;
+                        var hei: Float;
+                        hei = this.hei;
+                        var value6: Float;
+                        value6 = value5 - 0.020833333333333332 * this.hei;
                         var eCy5: Int;
                         eCy5 = e.cy;
                         var eCy6: Float;
                         eCy6 = e.cy;
-                        var eYr2: Float;
-                        eYr2 = e.yr;
-                        var var683: Float;
-                        var683 = eCy6 + e.yr;
+                        var eYr: Float;
+                        eYr = e.yr;
+                        var value7: Float;
+                        value7 = eCy6 + e.yr;
                         var eHei: Float;
                         eHei = e.hei;
-                        var var686: Float;
-                        var686 = var679 - (var683 - 0.020833333333333332 * e.hei);
-                        var663 = var673 * var673 + var686 * var686;
+                        var value8: Float;
+                        value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
+                        value2 = value4 * value4 + value8 * value8;
                     }
-                    var661 = Math.sqrt(var663);
+                    value = Math.sqrt(value2);
                 }
-                minDist = var661 - 4.0;
+                minDist = value - 4.0;
             }
             if (minDist > 10.0) {
                 minDist = 10.0;

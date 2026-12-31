@@ -29,9 +29,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         this.hookX = null;
         super(o, i);
         var get2: SpriteLib = Assets.lib.get("atlas/TentacleWhip.atlas");
-        var var11: Int = Const.DP_ROOM_FRONT_HERO;
+        var dpRoomFrontHero: Int = Const.DP_ROOM_FRONT_HERO;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        this.initSprite(get2, null, 0.5, 0.5, var11, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/TentacleWhip0_n.png", hxd.res.Image) : hxd.res.Image)));
+        this.initSprite(get2, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/TentacleWhip0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.sprLevel = this.owner._level;
         this.spr.set_visible(false);
     }
@@ -63,18 +63,18 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             this.owner.spr.get_anim().pauseCurrentAnim();
             var spr3: HSprite = this.spr;
             var owner2: en.Hero = this.owner;
-            var var59: Float = (owner2.cx + owner2.xr) * 24.0 + cast(cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
+            var x: Float = (owner2.cx + owner2.xr) * 24.0 + cast(cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
             var owner3: en.Hero = this.owner;
-            var var76: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + cast(cinf.fxProps.fxOffset[1], Float);
-            spr3.x = var59;
-            spr3.y = var76;
-            var play2: AnimManager = this.spr.get_anim().play("TentacleOut", null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                var var32: AnimInstance;
-                var32 = play2.stack[play2.stack.length - 1];
+            var y: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + cast(cinf.fxProps.fxOffset[1], Float);
+            spr3.x = x;
+            spr3.y = y;
+            var play: AnimManager = this.spr.get_anim().play("TentacleOut", null, null);
+            if (!play.destroyed && play.stack.length > 0) {
+                var stack: AnimInstance;
+                stack = play.stack[play.stack.length - 1];
                 var propsSpeed: Null<Float>;
                 propsSpeed = cinf.props.speed;
-                var32.speed = cast(propsSpeed, Float);
+                stack.speed = cast(propsSpeed, Float);
             }
         }
     }
@@ -97,13 +97,13 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.addTag(7);
         a.addTag(14);
-        var var80: LevelMap;
+        var value: LevelMap;
         this.chain.onUpdateCb = function() {
         var e: tool.Team.TeamIterator;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var18: Bool;
-        var var21: Bool;
-        var var29: Bool;
+        var flag: Bool;
+        var flag2: Bool;
+        var flag3: Bool;
         if (this.chain == null) {
             this.lastGrapX = -1.0;
             return;
@@ -112,94 +112,94 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         if (arg0Owner._team == null) {
             e = null;
         } else {
-            var var33: tool.Team = arg0Owner._team;
-            e = var33.opponentsIterator.reset(var33);
+            var team: tool.Team = arg0Owner._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
             if ((!Std.is(e1, en.Mob) && e1.canBeHitBy(this.owner) && this.owner.isOpponent(e1)) && (e1.affects[3].length <= 0)) {
                 var cdInst: Float = e1.cx - this.owner.cx;
-                var18 = (cdInst < 0.0 ? -cdInst : cdInst) < 15.0;
+                flag = (cdInst < 0.0 ? -cdInst : cdInst) < 15.0;
             } else {
-                var18 = false;
+                flag = false;
             }
-            if (var18) {
-                var var53: Float = e1.cy - this.owner.cy;
-                var21 = (var53 < 0.0 ? -var53 : var53) < 5.0;
+            if (flag) {
+                var value2: Float = e1.cy - this.owner.cy;
+                flag2 = (value2 < 0.0 ? -value2 : value2) < 5.0;
             } else {
-                var21 = false;
+                flag2 = false;
             }
-            if (var21) {
+            if (flag2) {
                 var arg0Chain: tool.HookChain = this.chain;
-                var var65: Float = arg0Chain.owner.get_shootX() + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio;
+                var value3: Float = arg0Chain.owner.get_shootX() + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio;
                 var shootY: Float = this.chain.owner.get_shootY();
-                var var72: Float = (e1.cx + e1.xr) * 24.0;
-                var var80: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                if (!(Math.sqrt((var72 - var65) * (var72 - var65) + (var80 - shootY) * (var80 - shootY)) <= e1.radius + this.chain.hookRadius)) {
+                var value4: Float = (e1.cx + e1.xr) * 24.0;
+                var value: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                if (!(Math.sqrt((value4 - value3) * (value4 - value3) + (value - shootY) * (value - shootY)) <= e1.radius + this.chain.hookRadius)) {
                     var arg0Chain2: tool.HookChain = this.chain;
-                    var var107: Float = (e1.cx + e1.xr) * 24.0 - (arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
-                    var var115: Float = (e1.cx + e1.xr) * 24.0 - this.lastGrapX;
-                    var29 = (var107 > 0.0 ? 1 : (var107 < 0.0 ? -1 : 0)) != (var115 > 0.0 ? 1 : (var115 < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= (e1.cy + e1.yr) * 24.0 - e1.hei && this.chain.owner.get_shootY() <= (e1.cy + e1.yr) * 24.0;
+                    var value5: Float = (e1.cx + e1.xr) * 24.0 - (arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
+                    var value6: Float = (e1.cx + e1.xr) * 24.0 - this.lastGrapX;
+                    flag3 = (value5 > 0.0 ? 1 : (value5 < 0.0 ? -1 : 0)) != (value6 > 0.0 ? 1 : (value6 < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= (e1.cy + e1.yr) * 24.0 - e1.hei && this.chain.owner.get_shootY() <= (e1.cy + e1.yr) * 24.0;
                 } else {
-                    var29 = true;
+                    flag3 = true;
                 }
             } else {
-                var29 = false;
+                flag3 = false;
             }
-            if (var29) {
+            if (flag3) {
                 tool.atk.AttackUtils.hit(tool.atk.AttackUtils.createFromHeroWeapon(this, null), e1);
             }
         }
         var arg0Chain3: tool.HookChain = this.chain;
         this.lastGrapX = arg0Chain3.owner.get_shootX() + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
     };
-        this.chain.onHook = function(__lam0: Entity): Void {
+        this.chain.onHook = function(entity: Entity): Void {
             if (this.chain == null) {
                 return;
             }
             this.owner._level.fx.hooked(this.chain, true);
             this.owner.spr.get_anim().resumeCurrentAnim();
-            var setPlayRatio2: AnimManager = this.spr.get_anim().play("TentacleIn", null, null).setPlayRatio(1.0 - this.chain.ratio);
-            if (!setPlayRatio2.destroyed && setPlayRatio2.stack.length > 0) {
-                setPlayRatio2.stack[setPlayRatio2.stack.length - 1].speed = cast((cinf.props.speed : Null<Float>), Float);
+            var setPlayRatio: AnimManager = this.spr.get_anim().play("TentacleIn", null, null).setPlayRatio(1.0 - this.chain.ratio);
+            if (!setPlayRatio.destroyed && setPlayRatio.stack.length > 0) {
+                setPlayRatio.stack[setPlayRatio.stack.length - 1].speed = cast((cinf.props.speed : Null<Float>), Float);
             }
-            setPlayRatio2.onEnd(() -> this.spr.set_visible(false));
+            setPlayRatio.onEnd(() -> this.spr.set_visible(false));
             this.playHitSfx(null, null, (null : Null<Bool>), null, null);
-            if (Std.is(__lam0, en.Mob)) {
+            if (Std.is(entity, en.Mob)) {
                 var owner3: en.Hero = this.owner;
-                var var83: Float;
-                var var36: Float;
-                if (__lam0 == null) {
-                    var83 = 99999.0;
+                var value7: Float;
+                var value8: Float;
+                if (entity == null) {
+                    value7 = 99999.0;
                 } else {
-                    var var84: Float;
-                    if (__lam0 == null) {
-                        var84 = 99999.0;
+                    var value9: Float;
+                    if (entity == null) {
+                        value9 = 99999.0;
                     } else {
-                        var var88: Float = owner3.cx + owner3.xr - (__lam0.cx + __lam0.xr);
-                        var36 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (__lam0.cy + __lam0.yr - 0.020833333333333332 * __lam0.hei);
-                        var84 = var88 * var88 + var36 * var36;
+                        var value10: Float = owner3.cx + owner3.xr - (entity.cx + entity.xr);
+                        value8 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (entity.cy + entity.yr - 0.020833333333333332 * entity.hei);
+                        value9 = value10 * value10 + value8 * value8;
                     }
-                    var83 = Math.sqrt(var84);
+                    value7 = Math.sqrt(value9);
                 }
-                var var33: Float = cast(cinf.props.limit, Float);
-                var var156: Bool;
-                if (!(var33 < var83)) {
+                var team: Float = cast(cinf.props.limit, Float);
+                var flag4: Bool;
+                if (!(team < value7)) {
                     var owner2: en.Hero = this.owner;
-                    var var50: Bool;
-                    var50 = (owner2._level != null) && ((owner2._level == null ? null : owner2._level.map) != null) && (((owner2._level == null ? null : owner2._level.map)).hasColl(owner2.cx, owner2.cy + 1) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0 || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var var138: LevelMap = (owner2._level == null ? null : owner2._level.map); var var140: Int = owner2.cx; var var141: Int = owner2.cy; var140 >= 0 && var140 < var138.wid && var141 >= 0 && var141 < var138.hei && var138.collisions[var140 + var141 * var138.wid] & 512 != 0; }));
-                    var156 = !var50;
+                    var flag5: Bool;
+                    flag5 = (owner2._level != null) && ((owner2._level == null ? null : owner2._level.map) != null) && (((owner2._level == null ? null : owner2._level.map)).hasColl(owner2.cx, owner2.cy + 1) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0 || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map); var cx: Int = owner2.cx; var cy: Int = owner2.cy; cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0; }));
+                    flag4 = !flag5;
                 } else {
-                    var156 = true;
+                    flag4 = true;
                 }
-                if (var156) {
+                if (flag4) {
                     var owner4: en.Hero = this.owner;
-                    var var224: Bool;
-                    var224 = (owner4._level != null) && ((owner4._level == null ? null : owner4._level.map) != null) && ((owner4._level == null ? null : owner4._level.map).hasColl(owner4.cx, owner4.cy + 1) && owner4.yr >= (owner4._level == null ? null : owner4._level.map).getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0 || !owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1 && ({ var var204: LevelMap = (owner4._level == null ? null : owner4._level.map); var var206: Int = owner4.cx; var var207: Int = owner4.cy; var206 >= 0 && var206 < var204.wid && var207 >= 0 && var207 < var204.hei && var204.collisions[var206 + var207 * var204.wid] & 512 != 0; }));
-                    if (!var224) {
-                        this.owner.setPosCase(this.owner.cx, __lam0.cy, this.owner.xr, 0.9);
+                    var flag6: Bool;
+                    flag6 = (owner4._level != null) && ((owner4._level == null ? null : owner4._level.map) != null) && ((owner4._level == null ? null : owner4._level.map).hasColl(owner4.cx, owner4.cy + 1) && owner4.yr >= (owner4._level == null ? null : owner4._level.map).getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0 || !owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1 && ({ var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map); var cx2: Int = owner4.cx; var cy2: Int = owner4.cy; cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0; }));
+                    if (!flag6) {
+                        this.owner.setPosCase(this.owner.cx, entity.cy, this.owner.xr, 0.9);
                     }
-                    this.pullOwnerTo(__lam0.cx - this.owner.dir, true);
+                    this.pullOwnerTo(entity.cx - this.owner.dir, true);
                 }
             } else {
                 this.anticipateNext = false;
@@ -215,13 +215,13 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             }
             this.owner._level.fx.hooked(this.chain, false);
             this.owner.spr.get_anim().resumeCurrentAnim();
-            var setPlayRatio2: AnimManager = this.spr.get_anim().play("TentacleIn", null, null).setPlayRatio(1.0 - this.chain.ratio);
-            if (!setPlayRatio2.destroyed && setPlayRatio2.stack.length > 0) {
-                setPlayRatio2.stack[setPlayRatio2.stack.length - 1].speed = cast((cinf.props.speed : Null<Float>), Float);
+            var setPlayRatio: AnimManager = this.spr.get_anim().play("TentacleIn", null, null).setPlayRatio(1.0 - this.chain.ratio);
+            if (!setPlayRatio.destroyed && setPlayRatio.stack.length > 0) {
+                setPlayRatio.stack[setPlayRatio.stack.length - 1].speed = cast((cinf.props.speed : Null<Float>), Float);
             }
-            setPlayRatio2.onEnd(() -> this.spr.set_visible(false));
-            var chain2: tool.HookChain = this.chain;
-            this.pullOwnerTo(Std.int((chain2.owner.get_shootX() + chain2.dir * chain2.maxChainLength * chain2.ratio) / 24.0), false);
+            setPlayRatio.onEnd(() -> this.spr.set_visible(false));
+            var chain: tool.HookChain = this.chain;
+            this.pullOwnerTo(Std.int((chain.owner.get_shootX() + chain.dir * chain.maxChainLength * chain.ratio) / 24.0), false);
             this.playHitSfx(null, null, (null : Null<Bool>), null, null);
             this.anticipateNext = false;
             if (this.chain != null) {
@@ -234,11 +234,11 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 return;
             }
             this.owner.spr.get_anim().resumeCurrentAnim();
-            var play2: AnimManager = this.spr.get_anim().play("TentacleIn", null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = cast((cinf.props.speed : Null<Float>), Float);
+            var play: AnimManager = this.spr.get_anim().play("TentacleIn", null, null);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = cast((cinf.props.speed : Null<Float>), Float);
             }
-            play2.onEnd(() -> this.spr.set_visible(false));
+            play.onEnd(() -> this.spr.set_visible(false));
             this.anticipateNext = false;
             this.chain.destroyed = true;
             this.chain = null;
@@ -255,12 +255,12 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             this.chain.onReachNothing();
         }
     };
-        var chain2: tool.HookChain = this.chain;
-        this.lastGrapX = chain2.owner.get_shootX() + chain2.dir * chain2.maxChainLength * chain2.ratio;
+        var chain: tool.HookChain = this.chain;
+        this.lastGrapX = chain.owner.get_shootX() + chain.dir * chain.maxChainLength * chain.ratio;
         var owner2: en.Hero = this.owner;
-        var var37: Bool;
-        var37 = (owner2._level != null) && ((owner2._level == null ? null : owner2._level.map) != null) && (((owner2._level == null ? null : owner2._level.map).hasColl(owner2.cx, owner2.cy + 1)) && ((owner2.yr : Float) >= ((owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) : Float) && owner2.dy == 0.0) || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var var109: LevelMap = (owner2._level == null ? null : owner2._level.map); var var111: Int = owner2.cx; var var112: Int = owner2.cy; var111 >= 0 && var111 < var109.wid && var112 >= 0 && var112 < var109.hei && var109.collisions[var111 + var112 * var109.wid] & 512 != 0; }));
-        if (!var37) {
+        var flag7: Bool;
+        flag7 = (owner2._level != null) && ((owner2._level == null ? null : owner2._level.map) != null) && (((owner2._level == null ? null : owner2._level.map).hasColl(owner2.cx, owner2.cy + 1)) && ((owner2.yr : Float) >= ((owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) : Float) && owner2.dy == 0.0) || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var levelMap3: LevelMap = (owner2._level == null ? null : owner2._level.map); var cx3: Int = owner2.cx; var cy3: Int = owner2.cy; cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei && levelMap3.collisions[cx3 + cy3 * levelMap3.wid] & 512 != 0; }));
+        if (!flag7) {
             this.owner.setAffectS(4, super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter);
         }
         var cd2: tool.Cooldown = this.owner.cd;
@@ -285,14 +285,14 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         if (super.get_cycle() == 1) {
             var anyHit: Bool = false;
-            var owner2: en.Hero = this.owner;
+            var owner: en.Hero = this.owner;
             var e: tool.Team.TeamIterator;
-            if (owner2._team == null) {
+            if (owner._team == null) {
                 e = null;
             } else {
-                var var51: tool.Team;
-                var51 = owner2._team;
-                e = var51.opponentsIterator.reset(var51);
+                var team: tool.Team;
+                team = owner._team;
+                e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
                 var e1: Entity;
@@ -307,9 +307,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         if (super.get_cycle() == 2) {
             var ownerCd3: tool.Cooldown = this.owner.cd;
-            var var66: Int = 1327497216 | (this.item.permanentId & 2097151);
+            var n: Int = 1327497216 | (this.item.permanentId & 2097151);
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            ownerCd3._setF(var66, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
+            ownerCd3._setF(n, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
         } else {
             return false;
         }
@@ -389,224 +389,224 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var inf: Rows.StrikeRow = this.wInfos.strikeChain[2];
         var e: tool.Team.TeamIterator;
         var canHit: ((Entity) -> Bool) = function(e: Entity): Bool {
-        var var73: Bool;
+        var flag: Bool;
         if (!this.destroyed && e.life > 0 && !e.destroyed) {
             var arg0Owner: en.Hero = this.owner;
-            var73 = arg0Owner.life > 0 && !arg0Owner.destroyed;
+            flag = arg0Owner.life > 0 && !arg0Owner.destroyed;
         } else {
-            var73 = false;
+            flag = false;
         }
-        var var85: Bool;
-            if (var73 && this.areas[2] != null) {
-                var var79: tool.Area = this.areas[2];
+        var flag2: Bool;
+            if (flag && this.areas[2] != null) {
+                var area: tool.Area = this.areas[2];
                     if (e.life <= 0 || e.destroyed) {
-                        var85 = false;
+                        flag2 = false;
                     } else {
                     if (e.useRectHitbox) {
-                        if (var79.isCircle) {
-                            var var14: Float;
-                            if (var79.relativeTo == null) {
-                                var14 = var79.x;
+                        if (area.isCircle) {
+                            var value: Float;
+                            if (area.relativeTo == null) {
+                                value = area.x;
                             } else {
-                                var relativeTo2: Entity = var79.relativeTo;
-                                var14 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + var79.x * var79.relativeTo.dir;
+                                var relativeTo2: Entity = area.relativeTo;
+                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
-                            var var19: Bool;
-                            if (var14 >= (e.cx + e.xr) * 24.0 - e.radius - var79.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                var var115: Float;
-                                if (var79.relativeTo == null) {
-                                    var115 = var79.x;
+                            var flag3: Bool;
+                            if (value >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var value2: Float;
+                                if (area.relativeTo == null) {
+                                    value2 = area.x;
                                 } else {
-                                    var relativeTo3: Entity = var79.relativeTo;
-                                    var115 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + var79.x * var79.relativeTo.dir;
+                                    var relativeTo3: Entity = area.relativeTo;
+                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
-                                var19 = var115 < (e.cx + e.xr) * 24.0 + e.radius + var79.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value2 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var19 = false;
+                                flag3 = false;
                             }
-                            var var21: Bool;
-                            if (var19) {
-                                var var146: Float;
-                                if (var79.relativeTo == null) {
-                                    var146 = var79.y;
+                            var flag4: Bool;
+                            if (flag3) {
+                                var value3: Float;
+                                if (area.relativeTo == null) {
+                                    value3 = area.y;
                                 } else {
-                                    if (var79.relativeTo.affects[0].length > 0) {
-                                        var relativeTo4: Entity = var79.relativeTo;
-                                        var146 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - var79.relativeTo.hei * 0.5 + var79.y;
+                                    if (area.relativeTo.affects[0].length > 0) {
+                                        var relativeTo4: Entity = area.relativeTo;
+                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var relativeTo5: Entity = var79.relativeTo;
-                                        var146 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + var79.y;
+                                        var relativeTo5: Entity = area.relativeTo;
+                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area.y;
                                     }
                                 }
-                                var21 = var146 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - var79.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag4 = value3 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var21 = false;
+                                flag4 = false;
                             }
-                            if (var21) {
-                                var var206: Float;
-                                if (var79.relativeTo == null) {
-                                    var206 = var79.y;
+                            if (flag4) {
+                                var value4: Float;
+                                if (area.relativeTo == null) {
+                                    value4 = area.y;
                                 } else {
-                                    if (var79.relativeTo.affects[0].length > 0) {
-                                        var relativeTo6: Entity = var79.relativeTo;
-                                        var206 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - var79.relativeTo.hei * 0.5 + var79.y;
+                                    if (area.relativeTo.affects[0].length > 0) {
+                                        var relativeTo6: Entity = area.relativeTo;
+                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var relativeTo7: Entity = var79.relativeTo;
-                                        var206 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + var79.y;
+                                        var relativeTo7: Entity = area.relativeTo;
+                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area.y;
                                     }
                                 }
-                                var85 = var206 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + var79.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value4 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var85 = false;
+                                flag2 = false;
                             }
                         } else {
-                            var var268: Float;
-                            if (var79.relativeTo == null) {
-                                var268 = var79.x;
+                            var value5: Float;
+                            if (area.relativeTo == null) {
+                                value5 = area.x;
                             } else {
-                                var relativeTo8: Entity = var79.relativeTo;
-                                var268 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + var79.x * var79.relativeTo.dir;
+                                var relativeTo8: Entity = area.relativeTo;
+                                value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
-                            var var319: Bool;
-                            if (var268 >= (e.cx + e.xr) * 24.0 - e.radius - var79.widPx * 0.5) {
-                                var var294: Float;
-                                if (var79.relativeTo == null) {
-                                    var294 = var79.x;
+                            var flag5: Bool;
+                            if (value5 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx * 0.5) {
+                                var value6: Float;
+                                if (area.relativeTo == null) {
+                                    value6 = area.x;
                                 } else {
-                                    var relativeTo9: Entity = var79.relativeTo;
-                                    var294 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + var79.x * var79.relativeTo.dir;
+                                    var relativeTo9: Entity = area.relativeTo;
+                                    value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
-                                var319 = var294 < (e.cx + e.xr) * 24.0 + e.radius + var79.widPx * 0.5;
+                                flag5 = value6 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
                             } else {
-                                var319 = false;
+                                flag5 = false;
                             }
-                            var var374: Bool;
-                            if (var319) {
-                                var var321: Float;
-                                if (var79.relativeTo == null) {
-                                    var321 = var79.y;
+                            var flag6: Bool;
+                            if (flag5) {
+                                var value7: Float;
+                                if (area.relativeTo == null) {
+                                    value7 = area.y;
                                 } else {
-                                    if (var79.relativeTo.affects[0].length > 0) {
-                                        var relativeTo10: Entity = var79.relativeTo;
-                                        var321 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - var79.relativeTo.hei * 0.5 + var79.y;
+                                    if (area.relativeTo.affects[0].length > 0) {
+                                        var relativeTo10: Entity = area.relativeTo;
+                                        value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var relativeTo11: Entity = var79.relativeTo;
-                                        var321 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + var79.y;
+                                        var relativeTo11: Entity = area.relativeTo;
+                                        value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area.y;
                                     }
                                 }
-                                var374 = var321 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - var79.heiPx * 0.5;
+                                flag6 = value7 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.heiPx * 0.5;
                             } else {
-                                var374 = false;
+                                flag6 = false;
                             }
-                            if (var374) {
-                                var var376: Float;
-                                if (var79.relativeTo == null) {
-                                    var376 = var79.y;
+                            if (flag6) {
+                                var value8: Float;
+                                if (area.relativeTo == null) {
+                                    value8 = area.y;
                                 } else {
-                                    if (var79.relativeTo.affects[0].length > 0) {
-                                        var relativeTo12: Entity = var79.relativeTo;
-                                        var376 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - var79.relativeTo.hei * 0.5 + var79.y;
+                                    if (area.relativeTo.affects[0].length > 0) {
+                                        var relativeTo12: Entity = area.relativeTo;
+                                        value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var relativeTo13: Entity = var79.relativeTo;
-                                        var376 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + var79.y;
+                                        var relativeTo13: Entity = area.relativeTo;
+                                        value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area.y;
                                     }
                                 }
-                                var85 = var376 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + var79.heiPx * 0.5;
+                                flag2 = value8 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.heiPx * 0.5;
                             } else {
-                                var85 = false;
+                                flag2 = false;
                             }
                         }
                     } else {
-                        if (var79.isCircle) {
-                            var var13: Float;
-                            if (var79.relativeTo == null) {
-                                var13 = var79.x;
+                        if (area.isCircle) {
+                            var value9: Float;
+                            if (area.relativeTo == null) {
+                                value9 = area.x;
                             } else {
-                                var relativeTo14: Entity = var79.relativeTo;
-                                var13 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + var79.x * var79.relativeTo.dir;
+                                var relativeTo14: Entity = area.relativeTo;
+                                value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
-                            var var449: Float;
-                            if (var79.relativeTo == null) {
-                                var449 = var79.y;
+                            var value10: Float;
+                            if (area.relativeTo == null) {
+                                value10 = area.y;
                             } else {
-                                if (var79.relativeTo.affects[0].length > 0) {
-                                    var relativeTo15: Entity = var79.relativeTo;
-                                    var449 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - var79.relativeTo.hei * 0.5 + var79.y;
+                                if (area.relativeTo.affects[0].length > 0) {
+                                    var relativeTo15: Entity = area.relativeTo;
+                                    value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var relativeTo16: Entity = var79.relativeTo;
-                                    var449 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + var79.y;
+                                    var relativeTo16: Entity = area.relativeTo;
+                                    value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                                 }
                             }
-                            var var491: Float = (e.cx + e.xr) * 24.0;
-                            var var501: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                            var85 = (var13 - var491) * (var13 - var491) + (var449 - var501) * (var449 - var501) <= (var79.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (var79.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                            var value11: Float = (e.cx + e.xr) * 24.0;
+                            var value12: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            flag2 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
-                            var var529: Float;
-                            if (var79.relativeTo == null) {
-                                var529 = var79.x;
+                            var value13: Float;
+                            if (area.relativeTo == null) {
+                                value13 = area.x;
                             } else {
-                                var relativeTo17: Entity = var79.relativeTo;
-                                var529 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + var79.x * var79.relativeTo.dir;
+                                var relativeTo17: Entity = area.relativeTo;
+                                value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
-                            var var587: Bool;
-                            if ((e.cx + e.xr) * 24.0 >= var529 - var79.widPx * 0.5 - e.radius * 0.75) {
-                                var var559: Float;
-                                if (var79.relativeTo == null) {
-                                    var559 = var79.x;
+                            var flag7: Bool;
+                            if ((e.cx + e.xr) * 24.0 >= value13 - area.widPx * 0.5 - e.radius * 0.75) {
+                                var value14: Float;
+                                if (area.relativeTo == null) {
+                                    value14 = area.x;
                                 } else {
-                                    var relativeTo18: Entity = var79.relativeTo;
-                                    var559 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + var79.x * var79.relativeTo.dir;
+                                    var relativeTo18: Entity = area.relativeTo;
+                                    value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
-                                var587 = (e.cx + e.xr) * 24.0 < var559 + var79.widPx * 0.5 + e.radius * 0.75;
+                                flag7 = (e.cx + e.xr) * 24.0 < value14 + area.widPx * 0.5 + e.radius * 0.75;
                             } else {
-                                var587 = false;
+                                flag7 = false;
                             }
-                            var var645: Bool;
-                            if (var587) {
-                                var var590: Float;
-                                if (var79.relativeTo == null) {
-                                    var590 = var79.y;
+                            var flag8: Bool;
+                            if (flag7) {
+                                var value15: Float;
+                                if (area.relativeTo == null) {
+                                    value15 = area.y;
                                 } else {
-                                    if (var79.relativeTo.affects[0].length > 0) {
-                                        var relativeTo19: Entity = var79.relativeTo;
-                                        var590 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - var79.relativeTo.hei * 0.5 + var79.y;
+                                    if (area.relativeTo.affects[0].length > 0) {
+                                        var relativeTo19: Entity = area.relativeTo;
+                                        value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var relativeTo20: Entity = var79.relativeTo;
-                                        var590 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + var79.y;
+                                        var relativeTo20: Entity = area.relativeTo;
+                                        value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area.y;
                                     }
                                 }
-                                var645 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= var590 - var79.heiPx * 0.5 - e.radius * 0.75;
+                                flag8 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= value15 - area.heiPx * 0.5 - e.radius * 0.75;
                             } else {
-                                var645 = false;
+                                flag8 = false;
                             }
-                            if (var645) {
-                                var var648: Float;
-                                if (var79.relativeTo == null) {
-                                    var648 = var79.y;
+                            if (flag8) {
+                                var value16: Float;
+                                if (area.relativeTo == null) {
+                                    value16 = area.y;
                                 } else {
-                                    if (var79.relativeTo.affects[0].length > 0) {
-                                        var relativeTo21: Entity = var79.relativeTo;
-                                        var648 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - var79.relativeTo.hei * 0.5 + var79.y;
+                                    if (area.relativeTo.affects[0].length > 0) {
+                                        var relativeTo21: Entity = area.relativeTo;
+                                        value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var relativeTo22: Entity = var79.relativeTo;
-                                        var648 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + var79.y;
+                                        var relativeTo22: Entity = area.relativeTo;
+                                        value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area.y;
                                     }
                                 }
-                                var85 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < var648 + var79.heiPx * 0.5 + e.radius * 0.75;
+                                flag2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < value16 + area.heiPx * 0.5 + e.radius * 0.75;
                             } else {
-                                var85 = false;
+                                flag2 = false;
                             }
                         }
                     }
                 }
         } else {
-            var85 = false;
+            flag2 = false;
         }
-        if (var85 && e.canBeHit()) {
-            var map2: LevelMap = this.owner._level.map;
+        if (flag2 && e.canBeHit()) {
+            var map: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            if (!map2.hasColl(eCx, eCy)) {
+            if (!map.hasColl(eCx, eCy)) {
                 var g: Entity = this.owner;
                 var tr0_rtFlag0:Bool = false;
                 var tr0_rtLimit0:Null<Int> = null;
@@ -996,8 +996,8 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         if (owner2._team == null) {
             e = null;
         } else {
-            var var40: tool.Team = owner2._team;
-            e = var40.opponentsIterator.reset(var40);
+            var team: tool.Team = owner2._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
@@ -1011,27 +1011,27 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         e1.bump(this.owner.dir * cast(inf.props.bump, Float), 0.0, null);
                     } else {
                         var owner3: en.Hero = this.owner;
-                        var var88: Float = this.owner.dir * cast(inf.props.bump, Float);
+                        var value17: Float = this.owner.dir * cast(inf.props.bump, Float);
                         if (owner3.life > 0 && !owner3.destroyed) {
-                            var var93: Int = (var88 > 0.0 ? 1 : -1);
-                            var var102: Float = 0.5 + (owner3.dx + owner3.bdx + (var88 < 0.0 ? -var88 : var88)) * 5.0;
-                            var var104: Float;
+                            var n: Int = (value17 > 0.0 ? 1 : -1);
+                            var value18: Float = 0.5 + (owner3.dx + owner3.bdx + (value17 < 0.0 ? -value17 : value17)) * 5.0;
+                            var value19: Float;
                             if (owner3.get_pf() == null) {
-                                var104 = 0.0;
+                                value19 = 0.0;
                             } else {
-                                var var108: Float = owner3.cx + owner3.xr;
-                                var var110: Int;
-                                if (var93 == -1) {
-                                    var110 = owner3.get_pf().left;
+                                var value20: Float = owner3.cx + owner3.xr;
+                                var left: Int;
+                                if (n == -1) {
+                                    left = owner3.get_pf().left;
                                 } else {
                                     var pf: Platform = owner3.get_pf();
-                                    var110 = pf.left + pf.wid - 1 + 1;
+                                    left = pf.left + pf.wid - 1 + 1;
                                 }
-                                var var117: Float = var108 - var110;
-                                var104 = (var117 < 0.0 ? -var117 : var117);
+                                var value21: Float = value20 - left;
+                                value19 = (value21 < 0.0 ? -value21 : value21);
                             }
-                            if (var102 < var104) {
-                                (owner3 : Entity).bump(var88, 0.0, true);
+                            if (value18 < value19) {
+                                (owner3 : Entity).bump(value17, 0.0, true);
                             }
                         }
                     }
@@ -1042,12 +1042,12 @@ class TentacleWhip extends tool.Cooldown.Weapon {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var sprLevel2: pr.Level = this.sprLevel;
-        if (sprLevel2 != this.owner._level) {
+        var sprLevel: pr.Level = this.sprLevel;
+        if (sprLevel != this.owner._level) {
             var get2: SpriteLib = Assets.lib.get("atlas/TentacleWhip.atlas");
-            var var9: Int = Const.DP_ROOM_FRONT_HERO;
+            var dpRoomFrontHero: Int = Const.DP_ROOM_FRONT_HERO;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
-            this.initSprite(get2, null, 0.5, 0.5, var9, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/TentacleWhip0_n.png", hxd.res.Image) : hxd.res.Image)));
+            this.initSprite(get2, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/TentacleWhip0_n.png", hxd.res.Image) : hxd.res.Image)));
             this.sprLevel = this.owner._level;
         }
         var otherPlaying1: Bool = false;
@@ -1056,26 +1056,26 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             otherPlaying = weapon != null && weapon != this && weapon.get_curSkill().chargeF > 0.0;
         }
         if (this.spr.visible) {
-            var var79: Bool;
+            var flag: Bool;
             if (this.cinf != null && !otherPlaying1) {
                 var anim: AnimManager;
                 anim = this.owner.spr.get_anim();
-                var var37: AnimManager;
+                var anim2: AnimManager;
                 if (!anim.destroyed && anim.stack.length > 0) {
                     if (anim.stack[0].group != this.cinf.animId) {
-                        var37 = this.owner.spr.get_anim();
-                        var79 = !(!var37.destroyed && var37.stack.length > 0 && var37.stack[0].group == "PullTentacleWhip");
+                        anim2 = this.owner.spr.get_anim();
+                        flag = !(!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "PullTentacleWhip");
                     } else {
-                        var79 = false;
+                        flag = false;
                     }
                 } else {
-                    var37 = this.owner.spr.get_anim();
-                    var79 = !(!var37.destroyed && var37.stack.length > 0 && var37.stack[0].group == "PullTentacleWhip");
+                    anim2 = this.owner.spr.get_anim();
+                    flag = !(!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "PullTentacleWhip");
                 }
             } else {
-                var79 = true;
+                flag = true;
             }
-            if (var79) {
+            if (flag) {
                 this.spr.set_visible(false);
             } else {
                 if (this.cinf != null) {
@@ -1086,14 +1086,14 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                     spr3 = this.spr;
                     var owner2: en.Hero;
                     owner2 = this.owner;
-                    var var104: Float;
-                    var104 = (owner2.cx + owner2.xr) * 24.0 + cast(this.cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
+                    var x: Float;
+                    x = (owner2.cx + owner2.xr) * 24.0 + cast(this.cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
                     var owner3: en.Hero;
                     owner3 = this.owner;
-                    var var119: Float;
-                    var119 = (owner3.cy + owner3.yr) * 24.0 + cast(this.cinf.fxProps.fxOffset[1], Float);
-                    spr3.x = var104;
-                    spr3.y = var119;
+                    var y: Float;
+                    y = (owner3.cy + owner3.yr) * 24.0 + cast(this.cinf.fxProps.fxOffset[1], Float);
+                    spr3.x = x;
+                    spr3.y = y;
                 }
             }
         }
@@ -1101,15 +1101,15 @@ class TentacleWhip extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         if (this.owner.cd.fastCheck.exists(1241513984 | (this.item.permanentId & 2097151))) {
-            var var13: Bool;
+            var flag: Bool;
             if (this.hookX != null && Math.abs(this.owner.cx - cast(this.hookX, Float)) > 1.0) {
                 var owner3: en.Hero;
                 owner3 = this.owner;
-                var13 = Math.abs((owner3.cx + owner3.xr) * 24.0 - this.lastX) > 5.0;
+                flag = Math.abs((owner3.cx + owner3.xr) * 24.0 - this.lastX) > 5.0;
             } else {
-                var13 = false;
+                flag = false;
             }
-            if (var13) {
+            if (flag) {
                 var dir: Int;
                 dir = (cast(this.hookX, Float) < this.owner.cx ? -1 : 1);
                 var owner4: en.Hero;
@@ -1117,12 +1117,12 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 this.lastX = (owner4.cx + owner4.xr) * 24.0;
                 var owner2: en.Hero;
                 owner2 = this.owner;
-                var var50: Int;
-                var50 = (dir >= 0 ? 1 : -1);
-                if (owner2.onDirChange != null && owner2.dir != var50) {
-                    owner2.onDirChange(var50);
+                var dir2: Int;
+                dir2 = (dir >= 0 ? 1 : -1);
+                if (owner2.onDirChange != null && owner2.dir != dir2) {
+                    owner2.onDirChange(dir2);
                 }
-                @:bypassAccessor owner2.dir = var50;
+                @:bypassAccessor owner2.dir = dir2;
                 this.owner.dx = dir * cast(this.itemInf.props.speed, Float);
                 this.owner.dy = 0.0;
                 var owner5: en.Hero;
@@ -1160,8 +1160,8 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         if (super.get_cycle() != 2) {
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var var52: Int = 1455423488 | (this.item.permanentId & 2097151);
-            ownerCd2._setF(var52, cast(this.wInfos.strikeChain[2].props.duration2, Float) * this.owner.cd.baseFps, false);
+            var n: Int = 1455423488 | (this.item.permanentId & 2097151);
+            ownerCd2._setF(n, cast(this.wInfos.strikeChain[2].props.duration2, Float) * this.owner.cd.baseFps, false);
         }
     }
 
@@ -1172,41 +1172,41 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         this.hookX = (hookX : Float);
         var t: Float = 1.0 / cast(this.itemInf.props.speed, Float);
         var owner2: en.Hero = this.owner;
-        var var29: Bool;
+        var flag: Bool;
         if (owner2._level != null) {
-            var var16: LevelMap = (owner2._level == null ? null : owner2._level.map);
-            if (var16 != null) {
-                var var67: LevelMap = (owner2._level == null ? null : owner2._level.map);
+            var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map);
+            if (levelMap != null) {
+                var levelMap2: LevelMap = (owner2._level == null ? null : owner2._level.map);
                 var cx2: Int;
                 cx2 = owner2.cx;
-                var var70: Int;
-                var70 = owner2.cy + 1;
-                var var94: LevelMap;
-                var var96: Int;
-                var var97: Int;
-                if ((cx2 >= 0 && cx2 < var67.wid && var70 >= 0 && var70 < var67.hei ? var67.collisions[cx2 + var70 * var67.wid] & 1 != 0 : true) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
-                    var29 = true;
+                var n: Int;
+                n = owner2.cy + 1;
+                var levelMap3: LevelMap;
+                var cx: Int;
+                var cy: Int;
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
                         if (owner2._level == null) {
-                            var94 = null;
+                            levelMap3 = null;
                         } else {
-                            var94 = owner2._level.map;
+                            levelMap3 = owner2._level.map;
                         }
-                        var96 = owner2.cx;
-                        var97 = owner2.cy;
-                        var29 = var96 >= 0 && var96 < var94.wid && var97 >= 0 && var97 < var94.hei && var94.collisions[var96 + var97 * var94.wid] & 512 != 0;
+                        cx = owner2.cx;
+                        cy = owner2.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var29 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var29 = false;
+                flag = false;
             }
         } else {
-            var29 = false;
+            flag = false;
         }
-        if (!var29) {
+        if (!flag) {
             this.owner.setAffectS(4, t);
         }
         this.owner.setAffectS(5, t);
@@ -1218,8 +1218,8 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             }
         }
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var137: Int = 1241513984 | (this.item.permanentId & 2097151);
-        ownerCd._setF(var137, t * this.owner.cd.baseFps, false);
+        var n2: Int = 1241513984 | (this.item.permanentId & 2097151);
+        ownerCd._setF(n2, t * this.owner.cd.baseFps, false);
         if (canChainWithCrit) {
             super.setCritFeedback(t + cast(super.get_curSkillInf().props.duration, Float));
         }

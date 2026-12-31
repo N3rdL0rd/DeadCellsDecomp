@@ -47,25 +47,25 @@ class ShovelPaint extends Entity {
             this._level.game.log.blueprint("ShovelKnight", "Enigma", true, false);
             this._level.viewport.shakeS(0.4, 0.4, 0.4);
             this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 7317724);
-            var var20: Null<Float> = 0.3;
-            var var21: Null<Float> = cast 1;
-            if (var21 == null) {
-                var21 = 0.1;
+            var value: Null<Float> = 0.3;
+            var value2: Null<Float> = cast 1;
+            if (value2 == null) {
+                value2 = 0.1;
             }
-            if (var20 == null) {
-                var20 = 0.35;
+            if (value == null) {
+                value = 0.35;
             }
-            this._level.fx.customMask(7317724, cast(var20, Float), 0.04, cast(var21, Float), cast(var21, Float) * 1.5, null);
+            this._level.fx.customMask(7317724, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var random2: Int = Std.random(4);
-        var var29: hxd.res.Sound = switch (random2) {
+        var lAudio: LevelAudio = this._level.lAudio;
+        var random: Int = Std.random(4);
+        var itemBreak: hxd.res.Sound = switch (random) {
             case 0: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break1.wav", hxd.res.Sound); }) : hxd.res.Sound);
             case 1: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break2.wav", hxd.res.Sound); }) : hxd.res.Sound);
             case 2: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break3.wav", hxd.res.Sound); }) : hxd.res.Sound);
             default: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break4.wav", hxd.res.Sound); }) : hxd.res.Sound);
         }
-        lAudio2.playEventAt(var29, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
     }
 
     public override function initGfx(): Void {

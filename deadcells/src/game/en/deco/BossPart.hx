@@ -34,20 +34,20 @@ class BossPart extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
-        var var55: Bool;
-        var var83: Bool;
+        var flag: Bool;
+        var flag2: Bool;
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         this.dc = null;
         if (!(!this.forceDisplay && (this.bossKind == null || !this._level.game.user.userStats.hasSeenMob(this.bossKind)))) {
             var get2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-            var var53: String = "bossRests" + this.bossName;
+            var str: String = "bossRests" + this.bossName;
             var frame: Int = 0;
-            var55 = var53 != null && frame >= 0 && get2.groups.exists(var53) && (get2.groups.get(var53) : LibGroup).frames.length > frame;
+            flag = str != null && frame >= 0 && get2.groups.exists(str) && (get2.groups.get(str) : LibGroup).frames.length > frame;
         } else {
-            var55 = false;
+            flag = false;
         }
-        if (var55) {
+        if (flag) {
             var rtSpriteSmooth18: Null<Bool> = null;
             var rtSpriteParent18: h2d.Object = null;
             var hSprite: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName, 0);
@@ -66,13 +66,13 @@ class BossPart extends en.deco.Pendulum {
         } else {
             if (this.bossName != null) {
                 var get3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-                var var76: String = "bossRests" + this.bossName + "Empty";
+                var str2: String = "bossRests" + this.bossName + "Empty";
                 var frame: Int = 0;
-                var83 = var76 != null && frame >= 0 && get3.groups.exists(var76) && (get3.groups.get(var76) : LibGroup).frames.length > frame;
+                flag2 = str2 != null && frame >= 0 && get3.groups.exists(str2) && (get3.groups.get(str2) : LibGroup).frames.length > frame;
             } else {
-                var83 = false;
+                flag2 = false;
             }
-            if (var83) {
+            if (flag2) {
                 var rtSpriteSmooth40: Null<Bool> = null;
                 var rtSpriteParent40: h2d.Object = null;
                 var hSprite2: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName + "Empty", 0);

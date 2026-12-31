@@ -29,46 +29,46 @@ class CliffCraneCage extends en.deco.Pendulum {
 
     public override function initGfx(): Void {
         this.sbChain = this._level.sbPendulum_ChainBack;
-        var var6: String;
+        var str: String;
         var dcName: String;
         if (this.cabled) {
-            var6 = "chainBotCable";
+            str = "chainBotCable";
             dcName = "chainBotCable";
         } else {
-            var6 = "chainBot";
+            str = "chainBot";
             dcName = "chainBot";
         }
         this.dc = null;
         var slib2: SpriteLib = this._level.slib;
         var rnd: ((Int) -> Int) = null;
         var zero: Int = 0;
-        if (var6 == null || zero < 0 || !slib2.groups.exists(var6) || (slib2.groups.get(var6) : LibGroup).frames.length <= zero) {
+        if (str == null || zero < 0 || !slib2.groups.exists(str) || (slib2.groups.get(str) : LibGroup).frames.length <= zero) {
             throw "Unknown group " + dcName;
         }
-        var var48: LibGroup = (var6 == null ? slib2.currentGroup : slib2.groups.get(var6));
-        var dcFrame: Int = (rnd == null ? Std.random : rnd)(var48.frames.length);
-        var var60: Bool;
+        var currentGroup: LibGroup = (str == null ? slib2.currentGroup : slib2.groups.get(str));
+        var dcFrame: Int = (rnd == null ? Std.random : rnd)(currentGroup.frames.length);
+        var flag: Bool;
         if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
             var slib3: SpriteLib = this._level.slib;
-            var var57: String = var6 + "_noblood";
-            if (!(var57 != null && dcFrame >= 0 && slib3.groups.exists(var57))) {
-                var60 = false;
+            var str2: String = str + "_noblood";
+            if (!(str2 != null && dcFrame >= 0 && slib3.groups.exists(str2))) {
+                flag = false;
             } else {
                 var get2: LibGroup;
-                get2 = slib3.groups.get(var57);
-                var60 = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
+                get2 = slib3.groups.get(str2);
+                flag = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
             }
         } else {
-            var60 = false;
+            flag = false;
         }
-        if (var60) {
+        if (flag) {
             var __dcNp: h2d.Object = null;
             var __dcNs: Null<Bool> = null;
-            var var28: Null<Int> = dcFrame;
-            if (var28 == null) {
-                var28 = 0;
+            var dcFrame2: Null<Int> = dcFrame;
+            if (dcFrame2 == null) {
+                dcFrame2 = 0;
             }
-            var hSprite: HSprite = new HSprite(this._level.slib, dcName + "_noblood", var28);
+            var hSprite: HSprite = new HSprite(this._level.slib, dcName + "_noblood", dcFrame2);
             if (__dcNp != null) {
                 __dcNp.addChild(hSprite);
             }
@@ -84,11 +84,11 @@ class CliffCraneCage extends en.deco.Pendulum {
         } else {
             var __dcNp: h2d.Object = null;
             var __dcNs: Null<Bool> = null;
-            var var74: Null<Int> = dcFrame;
-            if (var74 == null) {
-                var74 = 0;
+            var dcFrame3: Null<Int> = dcFrame;
+            if (dcFrame3 == null) {
+                dcFrame3 = 0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, dcName, var74);
+            var hSprite2: HSprite = new HSprite(this._level.slib, dcName, dcFrame3);
             if (__dcNp != null) {
                 __dcNp.addChild(hSprite2);
             }
@@ -116,9 +116,9 @@ class CliffCraneCage extends en.deco.Pendulum {
     }
 
     public override function setPosition(x: Float, y: Float): Void {
-        var var3: Float = y + this.heightPixel;
+        var value: Float = y + this.heightPixel;
         var dc2: HSprite = this.dc;
-        var var18: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!dc2.destroyed && dc2.lib != null && dc2.groupName != null && dc2.frameData != null) {
             var frameData2: FrameData = dc2.frameData;
             dc2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -127,35 +127,35 @@ class CliffCraneCage extends en.deco.Pendulum {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var18 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (dc2.pivot.isUsingCoord()) {
-                var18.x = -Std.int(dc2.pivot.coordX + realX2);
-                var18.y = -Std.int(dc2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(dc2.pivot.coordX + realX2);
+                iPoint.y = -Std.int(dc2.pivot.coordY + realY2);
             } else {
                 if (dc2.pivot.isUsingFactor()) {
-                    var18.x = -Std.int(realWid2 * dc2.pivot.centerFactorX + realX2);
-                    var18.y = -Std.int(realHei2 * dc2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid2 * dc2.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei2 * dc2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = dc2.rawTile.width;
             var rawTileHeight: Float = dc2.rawTile.height;
-            var18 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (dc2.pivot.isUsingCoord()) {
-                var18.x = -Std.int(dc2.pivot.coordX);
-                var18.y = -Std.int(dc2.pivot.coordY);
+                iPoint.x = -Std.int(dc2.pivot.coordX);
+                iPoint.y = -Std.int(dc2.pivot.coordY);
             } else {
                 if (dc2.pivot.isUsingFactor()) {
-                    var18.x = -Std.int(rawTileWidth * dc2.pivot.centerFactorX);
-                    var18.y = -Std.int(rawTileHeight * dc2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * dc2.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * dc2.pivot.centerFactorY);
                 }
             }
         }
-        dc2.rawTile.dx = var18.x;
-        dc2.rawTile.dy = var18.y;
-        super.setPosPixel(x, var3 + Std.int(dc2.rawTile.height / 2.0));
+        dc2.rawTile.dx = iPoint.x;
+        dc2.rawTile.dy = iPoint.y;
+        super.setPosPixel(x, value + Std.int(dc2.rawTile.height / 2.0));
         var dc3: HSprite = this.dc;
-        var var89: h2d.col.IPoint;
+        var iPoint2: h2d.col.IPoint;
         if (!dc3.destroyed && dc3.lib != null && dc3.groupName != null && dc3.frameData != null) {
             var frameData3: FrameData = dc3.frameData;
             dc3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -164,32 +164,32 @@ class CliffCraneCage extends en.deco.Pendulum {
             var realY3: Float = frameData3.realY;
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
-            var89 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             if (dc3.pivot.isUsingCoord()) {
-                var89.x = -Std.int(dc3.pivot.coordX + realX3);
-                var89.y = -Std.int(dc3.pivot.coordY + realY3);
+                iPoint2.x = -Std.int(dc3.pivot.coordX + realX3);
+                iPoint2.y = -Std.int(dc3.pivot.coordY + realY3);
             } else {
                 if (dc3.pivot.isUsingFactor()) {
-                    var89.x = -Std.int(realWid3 * dc3.pivot.centerFactorX + realX3);
-                    var89.y = -Std.int(realHei3 * dc3.pivot.centerFactorY + realY3);
+                    iPoint2.x = -Std.int(realWid3 * dc3.pivot.centerFactorX + realX3);
+                    iPoint2.y = -Std.int(realHei3 * dc3.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawTileWidth2: Float = dc3.rawTile.width;
             var rawTileHeight2: Float = dc3.rawTile.height;
-            var89 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             if (dc3.pivot.isUsingCoord()) {
-                var89.x = -Std.int(dc3.pivot.coordX);
-                var89.y = -Std.int(dc3.pivot.coordY);
+                iPoint2.x = -Std.int(dc3.pivot.coordX);
+                iPoint2.y = -Std.int(dc3.pivot.coordY);
             } else {
                 if (dc3.pivot.isUsingFactor()) {
-                    var89.x = -Std.int(rawTileWidth2 * dc3.pivot.centerFactorX);
-                    var89.y = -Std.int(rawTileHeight2 * dc3.pivot.centerFactorY);
+                    iPoint2.x = -Std.int(rawTileWidth2 * dc3.pivot.centerFactorX);
+                    iPoint2.y = -Std.int(rawTileHeight2 * dc3.pivot.centerFactorY);
                 }
             }
         }
-        dc3.rawTile.dx = var89.x;
-        dc3.rawTile.dy = var89.y;
+        dc3.rawTile.dx = iPoint2.x;
+        dc3.rawTile.dy = iPoint2.y;
         this.initChain(Std.int(dc3.rawTile.height / 2.0));
     }
 
@@ -201,9 +201,9 @@ class CliffCraneCage extends en.deco.Pendulum {
         this.onScreenPadding = this.distToCeil;
         this.x = this.ceilX;
         this.y = this.ceilY + this.distToCeil;
-        var cont2: h2d.Layers = this.cont;
-        cont2.x = this.x;
-        cont2.y = this.y;
+        var cont: h2d.Layers = this.cont;
+        cont.x = this.x;
+        cont.y = this.y;
         this.heiTileChain = this._level.slib.getTile(this.idChain).height;
         if (this.chains != null) {
             var max: Int = Std.int(this.distToCeil / this.heiTileChain);
@@ -211,33 +211,33 @@ class CliffCraneCage extends en.deco.Pendulum {
                 var c: HSpriteBE;
                 c = this.chains[i];
                 if (c == null) {
-                    var slib2: SpriteLib;
-                    slib2 = this._level.slib;
-                    var sbChain2: HSpriteBatch;
-                    sbChain2 = this.sbChain;
-                    var idChain2: String;
-                    idChain2 = this.idChain;
-                    var var28: Null<Float>;
-                    var28 = 0.5;
-                    var var29: Null<Float>;
-                    var29 = cast 1;
-                    if (var29 == null) {
-                        var29 = 0.0;
+                    var slib: SpriteLib;
+                    slib = this._level.slib;
+                    var sbChain: HSpriteBatch;
+                    sbChain = this.sbChain;
+                    var idChain: String;
+                    idChain = this.idChain;
+                    var centerFactorX: Null<Float>;
+                    centerFactorX = 0.5;
+                    var centerFactorY: Null<Float>;
+                    centerFactorY = cast 1;
+                    if (centerFactorY == null) {
+                        centerFactorY = 0.0;
                     }
-                    if (var28 == null) {
-                        var28 = 0.0;
+                    if (centerFactorX == null) {
+                        centerFactorX = 0.0;
                     }
-                    if (sbChain2.tile.isDisposed() && slib2.pages.length == 1) {
-                        sbChain2.tile.setTexture(slib2.pages[0].innerTex);
+                    if (sbChain.tile.isDisposed() && slib.pages.length == 1) {
+                        sbChain.tile.setTexture(slib.pages[0].innerTex);
                     }
                     var hSpriteBE: HSpriteBE;
-                    hSpriteBE = new HSpriteBE(sbChain2, slib2, idChain2, 0);
-                    var pivot2: SpritePivot;
-                    pivot2 = hSpriteBE.pivot;
-                    pivot2.centerFactorX = cast(var28, Float);
-                    pivot2.centerFactorY = cast(var29, Float);
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    hSpriteBE = new HSpriteBE(sbChain, slib, idChain, 0);
+                    var pivot: SpritePivot;
+                    pivot = hSpriteBE.pivot;
+                    pivot.centerFactorX = cast(centerFactorX, Float);
+                    pivot.centerFactorY = cast(centerFactorY, Float);
+                    pivot.usingFactor = true;
+                    pivot.isUndefined = false;
                     hSpriteBE.updateTile();
                     c = hSpriteBE;
                     this.chains.push(c);

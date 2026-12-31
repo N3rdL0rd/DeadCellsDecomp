@@ -27,7 +27,7 @@ class BeholderDeath extends GameCinematic {
         super();
         this.b = b;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         pr.Game.ME.curLevel.viewport.track(b, null);
         Boot.ME.slowMo(0.8, 0.3, true, false);
         b._level.scroller.decalAlpha = 0.15;
@@ -60,15 +60,15 @@ class BeholderDeath extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 150, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.5;
-        var var3: Null<Float> = 0.05;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value: Null<Float> = 0.5;
+        var value2: Null<Float> = 0.05;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -132,15 +132,15 @@ class BeholderDeath extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 100, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.5;
-        var var3: Null<Float> = 0.05;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value: Null<Float> = 0.5;
+        var value2: Null<Float> = 0.05;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
@@ -164,15 +164,15 @@ class BeholderDeath extends GameCinematic {
         }, 50, null);
         }
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.5;
-        var var3: Null<Float> = 0.05;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value: Null<Float> = 0.5;
+        var value2: Null<Float> = 0.05;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp3 = pr.Game.ME.curLevel.lAudio;
@@ -231,7 +231,7 @@ class BeholderDeath extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -244,7 +244,7 @@ class BeholderDeath extends GameCinematic {
         this.bodyPartExplosion();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         this.destroyed = true;
         return;
     };
@@ -252,26 +252,26 @@ class BeholderDeath extends GameCinematic {
 
     public function eyeRolling(i: Int): Void {
         var bEye: HSprite = this.b.eye;
-        var var7: Int = i % 3;
-                bEye.set(null, null, var7);
+        var n: Int = i % 3;
+                bEye.set(null, null, n);
         var ang: Float = Math.random() * 6.28;
         var bEye2: HSprite = this.b.eye;
-        var var99: Float = Math.cos(ang) * 10.0;
-        var var101: Float = Math.sin(ang) * 10.0;
-        bEye2.x = var99;
-        bEye2.y = var101;
+        var x: Float = Math.cos(ang) * 10.0;
+        var y: Float = Math.sin(ang) * 10.0;
+        bEye2.x = x;
+        bEye2.y = y;
     }
 
     public function bodyExplosion(): Void {
         this.b.canBreath = false;
         var tw2: Tweenie = this.tw;
-        var var6: (Void -> Dynamic) = function(): Dynamic {
+        var fn: (Void -> Dynamic) = function(): Dynamic {
         var arg0B: en.mob.boss.Beholder = this.b;
         return (arg0B.sprScaleX + arg0B.sprScaleY) * 0.5;
     };
-        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
+        var fn2: (Void -> Float) = (fn == null ? null : () -> cast(fn(), Float));
 
-        var _tween: Tween = tw2.create_(var7, function(_setV: Dynamic) {
+        var _tween: Tween = tw2.create_(fn2, function(_setV: Dynamic) {
         var arg0B: en.mob.boss.Beholder = this.b;
         arg0B.sprScaleX = arg0B.sprScaleY = cast(_setV, Float);
     }, null, 2.0, TType.TBurnOut, 200.0);
@@ -332,11 +332,11 @@ class BeholderDeath extends GameCinematic {
         var i: Int = 0;
         while (i < 50) {
             i++;
-            var var4: pr.Level = this.b._level;
+            var level2: pr.Level = this.b._level;
             var b4: en.mob.boss.Beholder = this.b;
-            var var34: Float = (b4.cx + b4.xr) * 24.0;
+            var value: Float = (b4.cx + b4.xr) * 24.0;
             var b2: en.mob.boss.Beholder = this.b;
-            var var39: Float = (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5;
+            var value2: Float = (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5;
             var affixes = this.b.receivedAffixes;
             var b5: en.mob.boss.Beholder = this.b;
             if (b5._infos == null) {
@@ -347,11 +347,11 @@ class BeholderDeath extends GameCinematic {
             if (b3._infos == null) {
                 b3._infos = Data.mob.byId.get(b3.type);
             }
-            var bodyPart: en.BodyPart = new en.BodyPart(var4, var34, var39, cast affixes, cast([flesh1, b3._infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);
+            var bodyPart: en.BodyPart = new en.BodyPart(level2, value, value2, cast affixes, cast([flesh1, b3._infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);
             bodyPart.init();
             bodyPart.bump(Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 2.0 * (Std.random(2) * 2 - 1), null);
-            var random2: Float = Math.random();
-            bodyPart.sprScaleX = bodyPart.sprScaleY = 1.0 + random2;
+            var random: Float = Math.random();
+            bodyPart.sprScaleX = bodyPart.sprScaleY = 1.0 + random;
         }
     }
 
@@ -363,20 +363,20 @@ class BeholderDeath extends GameCinematic {
     public override function update(): Void {
         super.update();
         if (this.ghostA) {
-            var var11: Float = Math.cos(this.ftime);
-            this.b._level.scroller.decalA.x = var11 * this.multGhost;
+            var value: Float = Math.cos(this.ftime);
+            this.b._level.scroller.decalA.x = value * this.multGhost;
         }
         if (this.ghostB) {
-            var var14: Float = Math.cos(this.ftime);
-            this.b._level.scroller.decalB.x = var14 * -this.multGhost;
-            var var23: Float = Math.sin(this.ftime);
-            this.b._level.scroller.decalB.y = var23 * -this.multGhost;
+            var value2: Float = Math.cos(this.ftime);
+            this.b._level.scroller.decalB.x = value2 * -this.multGhost;
+            var value3: Float = Math.sin(this.ftime);
+            this.b._level.scroller.decalB.y = value3 * -this.multGhost;
         }
         if (this.ghostC) {
-            var var32: Float = Math.cos(this.ftime);
-            this.b._level.scroller.decalC.x = var32 * this.multGhost;
-            var var40: Float = Math.sin(this.ftime);
-            this.b._level.scroller.decalC.y = var40 * this.multGhost;
+            var value4: Float = Math.cos(this.ftime);
+            this.b._level.scroller.decalC.x = value4 * this.multGhost;
+            var value5: Float = Math.sin(this.ftime);
+            this.b._level.scroller.decalC.y = value5 * this.multGhost;
         }
     }
 }

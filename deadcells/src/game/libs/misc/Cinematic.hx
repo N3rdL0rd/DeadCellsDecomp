@@ -77,8 +77,8 @@ class Cinematic {
             var q: Array<{ var f: (Void -> Void); var s: String; var t: Float; }>;
             q = cast this.queues[i];
             if (q.length > 0) {
-                var var10: { var f: (Void -> Void); var s: String; var t: Float; } = q[0];
-                var10.t -= dt;
+                var info: { var f: (Void -> Void); var s: String; var t: Float; } = q[0];
+                info.t -= dt;
                 while (q.length > 0) {
                     if (!(0.0 >= q[0].t)) {
                         break;

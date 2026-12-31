@@ -34,18 +34,18 @@ class EnterLighthouse extends GameCinematic {
         this.servanteTactic = (pr.Level.inlineL41(hero._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
         this.servanteBrutal = (pr.Level.inlineL41(hero._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
         var lustre: en.inter.Lustre = (pr.Level.inlineL41(hero._level.entitiesByClass, 14369) : Array<en.inter.Lustre>)[0];
-        var var100: Array<Room> = ([] : Array<Room>);
-        for (var24 in pr.Game.ME.curLevel.map.rooms) {
-            if (var24.name == "startLighthouse") {
-                var100.push(var24);
+        var rooms: Array<Room> = ([] : Array<Room>);
+        for (room in pr.Game.ME.curLevel.map.rooms) {
+            if (room.name == "startLighthouse") {
+                rooms.push(room);
             }
         }
-        this.entranceRoom = var100[0];
-        var servanteTactic2: en.mob.AmazonTactic = this.servanteTactic;
-        if (servanteTactic2.onDirChange != null && servanteTactic2.dir != -1) {
-            servanteTactic2.onDirChange(-1);
+        this.entranceRoom = rooms[0];
+        var servanteTactic: en.mob.AmazonTactic = this.servanteTactic;
+        if (servanteTactic.onDirChange != null && servanteTactic.dir != -1) {
+            servanteTactic.onDirChange(-1);
         }
-        @:bypassAccessor servanteTactic2.dir = -1;
+        @:bypassAccessor servanteTactic.dir = -1;
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         hero.resetTpItems();
@@ -75,16 +75,16 @@ class EnterLighthouse extends GameCinematic {
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
 
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.2, null, 300.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.2, null, 300.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 150, null);
         this.cm.__add(function() {
-        var viewport2: Viewport = hero._level.viewport;
+        var viewport: Viewport = hero._level.viewport;
 
-        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
+        (viewport).set_zoom(cast(obj, Float));
+        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(lustre, false);
@@ -112,30 +112,30 @@ class EnterLighthouse extends GameCinematic {
         }, 260, null);
         this.cm.__add(function(): Void {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
-        var spr2: HSprite = lustre.spr;
-        spr2.rotation = cast(x_cap, Float);
+        var spr: HSprite = lustre.spr;
+        spr.rotation = cast(x_cap, Float);
     }, null, -0.7, TType.TBurnIn, 700.0);
         x[0] = _tween;
         }, 0, null);
         this.cm.__add(function(): Void {
         x[0].onEnd = function() {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
-        var spr2: HSprite = lustre.spr;
-        spr2.rotation = cast(x_cap, Float);
+        var spr: HSprite = lustre.spr;
+        spr.rotation = cast(x_cap, Float);
         }, null, 0.3, TType.TBurnIn, 1100.0);
         x[0] = _tween;
         x[0].onEnd = function() {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
-        var spr2: HSprite = lustre.spr;
-        spr2.rotation = cast(x_cap, Float);
+        var spr: HSprite = lustre.spr;
+        spr.rotation = cast(x_cap, Float);
         }, null, -0.15, TType.TBurnIn, 700.0);
         x[0] = _tween;
         x[0].onEnd = function() {
         lustre.enableAllPhysics();
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
-        var spr2: HSprite = lustre.spr;
-        spr2.rotation = cast(x_cap, Float);
+        var spr: HSprite = lustre.spr;
+        spr.rotation = cast(x_cap, Float);
         }, null, -0.4, TType.TLinear, 1800.0);
         };
         };
@@ -167,7 +167,7 @@ class EnterLighthouse extends GameCinematic {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
         }, 0, null);
         this.cm.__add(function() {
-        var var40: CdInst;
+        var cdInst: CdInst;
         this.cd._setCd(528482304, 5.0 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function() {
@@ -187,11 +187,11 @@ class EnterLighthouse extends GameCinematic {
         (game.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
         }, 0, null);
         this.cm.__add(function() {
-        var viewport2: Viewport = hero._level.viewport;
+        var viewport: Viewport = hero._level.viewport;
 
-        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
+        (viewport).set_zoom(cast(obj, Float));
+        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         hero.lookAt(this.servanteSurvival);
@@ -229,40 +229,40 @@ class EnterLighthouse extends GameCinematic {
         this.tw.update();
         if (this.cd.fastCheck.exists(528482304)) {
             var cd2: Cooldown = this.cd;
-            var var37: Float = 0.06 * this.cd.baseFps;
-            var var11: Bool;
+            var value: Float = 0.06 * this.cd.baseFps;
+            var flag: Bool;
             if (cd2.fastCheck.exists(570425344)) {
-                var11 = true;
+                flag = true;
             } else {
-                var var43: Float;
-                cd2._setCd(570425344, var37, false, null);
-                var11 = false;
+                var value2: Float;
+                cd2._setCd(570425344, value, false, null);
+                flag = false;
             }
-            if (!var11) {
+            if (!flag) {
                 if (this.nbWidthCase < 20) {
                     this.nbWidthCase++;
                 }
                 for (i in 0...this.nbWidthCase) {
-                    var var29: pr.Game;
-                    var29 = pr.Game.ME;
-                    var curLevel2: pr.Level;
-                    curLevel2 = var29.curLevel;
+                    var me: pr.Game;
+                    me = pr.Game.ME;
+                    var curLevel: pr.Level;
+                    curLevel = me.curLevel;
                     var curLevelFx: Fx;
-                    curLevelFx = curLevel2.fx;
+                    curLevelFx = curLevel.fx;
                     var servanteSurvival2: en.mob.AmazonSurvival;
                     servanteSurvival2 = this.servanteSurvival;
-                    var var81: Float;
-                    var81 = this.nbWidthCase / 2.0;
+                    var value3: Float;
+                    value3 = this.nbWidthCase / 2.0;
                     var cx2: Int;
                     cx2 = servanteSurvival2.cx;
                     var cx3: Float;
                     cx3 = servanteSurvival2.cx;
                     var xr2: Float;
                     xr2 = servanteSurvival2.xr;
-                    var var91: Float;
-                    var91 = (cx3 + servanteSurvival2.xr) * 24.0 - Std.int(var81) * 24;
-                    var var94: Float;
-                    var94 = i * 24;
+                    var value4: Float;
+                    value4 = (cx3 + servanteSurvival2.xr) * 24.0 - Std.int(value3) * 24;
+                    var value5: Float;
+                    value5 = i * 24;
                     var servanteSurvival3: en.mob.AmazonSurvival;
                     servanteSurvival3 = this.servanteSurvival;
                     var cy3: Int;
@@ -271,7 +271,7 @@ class EnterLighthouse extends GameCinematic {
                     cy2 = servanteSurvival3.cy;
                     var yr2: Float;
                     yr2 = servanteSurvival3.yr;
-                    curLevelFx.fireBlue(var91 + var94, (cy2 + servanteSurvival3.yr) * 24.0 + 5.0);
+                    curLevelFx.fireBlue(value4 + value5, (cy2 + servanteSurvival3.yr) * 24.0 + 5.0);
                 }
             }
         }

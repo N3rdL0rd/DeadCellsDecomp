@@ -107,15 +107,15 @@ class Emitter {
     }
 
     public function update(dt: Float): Void {
-        var var36: Bool;
-        var var40: Float;
-        var var18: CdInst;
-        var var59: CdInst;
-        var var72: Bool;
+        var flag: Bool;
+        var value: Float;
+        var cdInst: CdInst;
+        var cdInst2: CdInst;
+        var flag2: Bool;
         if (this.activeCond != null) {
-            var activeCond2: Bool = this.activeCond();
-            if (activeCond2 != this.active && !this.destroyed) {
-                this.active = activeCond2;
+            var activeCond: Bool = this.activeCond();
+            if (activeCond != this.active && !this.destroyed) {
+                this.active = activeCond;
                 if (this.active) {
                     this.onActivate();
                 } else {
@@ -130,19 +130,19 @@ class Emitter {
         this.cd.update(dt);
         this.delayer.update(dt);
         if (this.tickS <= 0.0) {
-            var72 = true;
+            flag2 = true;
         } else {
             var cd2: Cooldown = this.cd;
-            var var34: Float = this.tickS * this.cd.baseFps;
+            var value2: Float = this.tickS * this.cd.baseFps;
             if (cd2.fastCheck.exists(763363328)) {
-                var36 = true;
+                flag = true;
             } else {
-                cd2._setCd(763363328, var34, false, null);
-                var36 = false;
+                cd2._setCd(763363328, value2, false, null);
+                flag = false;
             }
-            var72 = !var36;
+            flag2 = !flag;
         }
-        if (var72) {
+        if (flag2) {
             this.onUpdate();
         }
         if (!this.permanent && !this.cd.fastCheck.exists(767557632)) {

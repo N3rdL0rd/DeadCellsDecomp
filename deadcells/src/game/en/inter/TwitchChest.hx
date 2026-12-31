@@ -61,25 +61,25 @@ class TwitchChest extends en.Interactive {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.enableBar(16776960, false);
-        var var4: Null<Int> = 0;
-        var var6: Null<Float> = 0.5;
-        var var7: Null<Float> = cast 1;
-        if (var7 == null) {
-            var7 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var6 == null) {
-            var6 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var4 == null) {
-            var4 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "chestTwRockBack", var4);
+        var hSprite: HSprite = new HSprite(Assets.common, "chestTwRockBack", n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var6, Float);
-        pivot2.centerFactorY = cast(var7, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (__dcNs != null) {
@@ -92,25 +92,25 @@ class TwitchChest extends en.Interactive {
         (cast this.rockBack.addShader(new NormalMap(this.rockBack.lib.getNormalMapFromSprite(this.rockBack))) : NormalMap);
         super.initSprite(Assets.common, "chestTwClosed", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
-        var var98: Null<Int> = 0;
-        var var100: Null<Float> = 0.5;
-        var var102: Null<Float> = cast 1;
-        if (var102 == null) {
-            var102 = 0.0;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = cast 1;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var100 == null) {
-            var100 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var98 == null) {
-            var98 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "chestTwRockFront", var98);
+        var hSprite2: HSprite = new HSprite(Assets.common, "chestTwRockFront", n2);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var100, Float);
-        pivot3.centerFactorY = cast(var102, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (__dcNs != null) {
@@ -121,31 +121,31 @@ class TwitchChest extends en.Interactive {
         this.rockFront.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.rockFront, "MainProps");
         (cast this.rockFront.addShader(new NormalMap(this.rockFront.lib.getNormalMapFromSprite(this.rockFront))) : NormalMap);
-        var rockBack2: HSprite = this.rockBack;
-        rockBack2.x = (this.cx + this.xr) * 24.0;
-        rockBack2.y = (this.cy + this.yr) * 24.0;
-        var rockFront2: HSprite = this.rockFront;
-        rockFront2.x = (this.cx + this.xr) * 24.0;
-        rockFront2.y = (this.cy + this.yr) * 24.0;
-        var var163: Null<Int> = 0;
-        var var165: Null<Float> = 0.5;
-        var var41: Null<Float> = 0.5;
-        if (var41 == null) {
-            var41 = 0.0;
+        var rockBack: HSprite = this.rockBack;
+        rockBack.x = (this.cx + this.xr) * 24.0;
+        rockBack.y = (this.cy + this.yr) * 24.0;
+        var rockFront: HSprite = this.rockFront;
+        rockFront.x = (this.cx + this.xr) * 24.0;
+        rockFront.y = (this.cy + this.yr) * 24.0;
+        var n3: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = 0.5;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var165 == null) {
-            var165 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var163 == null) {
-            var163 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.common, "chestTwRune", var163);
+        var hSprite3: HSprite = new HSprite(Assets.common, "chestTwRune", n3);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var165, Float);
-        pivot4.centerFactorY = cast(var41, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (__dcNs != null) {
@@ -153,25 +153,25 @@ class TwitchChest extends en.Interactive {
         }
         this.rune = hSprite3;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
-        var var185: Null<Int> = 0;
-        var var187: Null<Float> = 0.5;
-        var var47: Null<Float> = 0.5;
-        if (var47 == null) {
-            var47 = 0.0;
+        var n4: Null<Int> = 0;
+        var centerFactorX4: Null<Float> = 0.5;
+        var centerFactorY4: Null<Float> = 0.5;
+        if (centerFactorY4 == null) {
+            centerFactorY4 = 0.0;
         }
-        if (var187 == null) {
-            var187 = 0.0;
+        if (centerFactorX4 == null) {
+            centerFactorX4 = 0.0;
         }
-        if (var185 == null) {
-            var185 = 0;
+        if (n4 == null) {
+            n4 = 0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.common, "chestTwRuneGlow", var185);
+        var hSprite4: HSprite = new HSprite(Assets.common, "chestTwRuneGlow", n4);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(var187, Float);
-        pivot5.centerFactorY = cast(var47, Float);
+        pivot5.centerFactorX = cast(centerFactorX4, Float);
+        pivot5.centerFactorY = cast(centerFactorY4, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
         if (__dcNs != null) {
@@ -182,33 +182,33 @@ class TwitchChest extends en.Interactive {
         this._level.scroller.addChildAt(this.runeGlow, Const.DP_ROOM_BACK);
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
-        var var211: Null<Int> = 0;
-        var var213: Null<Float> = 0.5;
-        var var56: Null<Float> = cast 0;
-        if (var56 == null) {
-            var56 = 0.0;
+        var n5: Null<Int> = 0;
+        var centerFactorX5: Null<Float> = 0.5;
+        var centerFactorY5: Null<Float> = cast 0;
+        if (centerFactorY5 == null) {
+            centerFactorY5 = 0.0;
         }
-        if (var213 == null) {
-            var213 = 0.0;
+        if (centerFactorX5 == null) {
+            centerFactorX5 = 0.0;
         }
-        if (var211 == null) {
-            var211 = 0;
+        if (n5 == null) {
+            n5 = 0;
         }
         if (fxMidAddSb.tile.isDisposed() && assetsFx.pages.length == 1) {
             fxMidAddSb.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "treasureGodRay", var211);
+        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "treasureGodRay", n5);
         var pivot6: SpritePivot = hSpriteBE.pivot;
-        pivot6.centerFactorX = cast(var213, Float);
-        pivot6.centerFactorY = cast(var56, Float);
+        pivot6.centerFactorX = cast(centerFactorX5, Float);
+        pivot6.centerFactorY = cast(centerFactorY5, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
         hSpriteBE.updateTile();
         this.godRays = hSpriteBE;
         this.godRays.x = super.get_headX();
-        var var67: LevelMap = (this._level == null ? null : this._level.map);
-        var var237: Float = var67.getCeilY(this.cx, this.cy, null, null) - 1.5;
-        this.godRays.y = var237 * 24.0;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var value: Float = levelMap.getCeilY(this.cx, this.cy, null, null) - 1.5;
+        this.godRays.y = value * 24.0;
         this.godRays.a = 1.0;
     }
 
@@ -225,10 +225,10 @@ class TwitchChest extends en.Interactive {
     }
 
     public function open(): Void {
-        var var13: String;
+        var enumParam: String;
         var e: en.loot.GenericCell;
         var e1: en.inter.ItemDrop;
-        var var34: h2d.Tile;
+        var item: h2d.Tile;
         if (this.items.length == 0 || this.isOpen) {
             return;
         }
@@ -237,33 +237,33 @@ class TwitchChest extends en.Interactive {
         for (i in this.items) {
             switch (i.kind) {
                 case Weapon(enumParam259):
-                    var13 = enumParam259;
+                    enumParam = enumParam259;
                 case Active(enumParam260):
-                    var13 = enumParam260;
+                    enumParam = enumParam260;
                 case Talisman(enumParam261):
-                    var13 = enumParam261;
+                    enumParam = enumParam261;
                 case BagItem(enumParam262):
-                    var13 = enumParam262;
+                    enumParam = enumParam262;
                 case __D_Passive:
-                    var13 = null;
+                    enumParam = null;
                 case Consumable(enumParam263):
-                    var13 = enumParam263;
+                    enumParam = enumParam263;
                 case PreciousLoot(enumParam264):
-                    var13 = enumParam264;
+                    enumParam = enumParam264;
                 case Meta(enumParam265):
-                    var13 = enumParam265;
+                    enumParam = enumParam265;
                 case Perk(enumParam266):
-                    var13 = enumParam266;
+                    enumParam = enumParam266;
                 case Skin(enumParam267):
-                    var13 = enumParam267;
+                    enumParam = enumParam267;
                 case Head(enumParam268):
-                    var13 = enumParam268;
+                    enumParam = enumParam268;
                 case Aspect(enumParam269):
-                    var13 = enumParam269;
+                    enumParam = enumParam269;
                 case BossRushStatueUnlock(enumParam270):
-                    var13 = enumParam270;
+                    enumParam = enumParam270;
             }
-            if (var13 == "Cell") {
+            if (enumParam == "Cell") {
                 e = new en.loot.GenericCell(this._level, this.cx, this.cy - 1, true, 0.75 + Math.random() * 0.25, null);
                 e.init();
                 e.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
@@ -277,36 +277,36 @@ class TwitchChest extends en.Interactive {
         }
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16749894, 6911452);
         var gameLog: LogManager = this._level.game.log;
-        var var140: String = GetText.inlineL113(Lang.t, "La communauté est parvenue à ouvrir le coffre !", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "La communauté est parvenue à ouvrir le coffre !", null);
         switch (this.items[0].kind) {
             case Weapon(enumParam247):
-                var34 = Assets.getItem(enumParam247);
+                item = Assets.getItem(enumParam247);
             case Active(enumParam248):
-                var34 = Assets.getItem(enumParam248);
+                item = Assets.getItem(enumParam248);
             case Talisman(enumParam249):
-                var34 = Assets.getItem(enumParam249);
+                item = Assets.getItem(enumParam249);
             case BagItem(enumParam250):
-                var34 = Assets.getItem(enumParam250);
+                item = Assets.getItem(enumParam250);
             case __D_Passive:
-                var34 = null;
+                item = null;
             case Consumable(enumParam251):
-                var34 = Assets.getItem(enumParam251);
+                item = Assets.getItem(enumParam251);
             case PreciousLoot(enumParam252):
-                var34 = Assets.getItem(enumParam252);
+                item = Assets.getItem(enumParam252);
             case Meta(enumParam253):
-                var34 = Assets.getItem(enumParam253);
+                item = Assets.getItem(enumParam253);
             case Perk(enumParam254):
-                var34 = Assets.getItem(enumParam254);
+                item = Assets.getItem(enumParam254);
             case Skin(enumParam255):
-                var34 = Assets.getItem(enumParam255);
+                item = Assets.getItem(enumParam255);
             case Head(enumParam256):
-                var34 = Assets.getItem(enumParam256);
+                item = Assets.getItem(enumParam256);
             case Aspect(enumParam257):
-                var34 = Assets.getItem(enumParam257);
+                item = Assets.getItem(enumParam257);
             case BossRushStatueUnlock(enumParam258):
-                var34 = Assets.getItem(enumParam258);
+                item = Assets.getItem(enumParam258);
         }
-        gameLog.twitch(var140, null, null, var34);
+        gameLog.twitch(inlineL113, null, null, item);
         this.items = ([] : Array<tool.InventItem>);
         this.spr.set(null, "chestTwOpen");
     }
@@ -319,34 +319,34 @@ class TwitchChest extends en.Interactive {
 
     public override function dispose(): Void {
         super.dispose();
-        var rune2: HSprite = this.rune;
-        if (rune2 != null && rune2.parent != null) {
-            rune2.parent.removeChild(rune2);
+        var rune: HSprite = this.rune;
+        if (rune != null && rune.parent != null) {
+            rune.parent.removeChild(rune);
         }
-        var runeGlow2: HSprite = this.runeGlow;
-        if (runeGlow2 != null && runeGlow2.parent != null) {
-            runeGlow2.parent.removeChild(runeGlow2);
+        var runeGlow: HSprite = this.runeGlow;
+        if (runeGlow != null && runeGlow.parent != null) {
+            runeGlow.parent.removeChild(runeGlow);
         }
-        var rockFront2: HSprite = this.rockFront;
-        if (rockFront2 != null && rockFront2.parent != null) {
-            rockFront2.parent.removeChild(rockFront2);
+        var rockFront: HSprite = this.rockFront;
+        if (rockFront != null && rockFront.parent != null) {
+            rockFront.parent.removeChild(rockFront);
         }
-        var rockBack2: HSprite = this.rockBack;
-        if (rockBack2 != null && rockBack2.parent != null) {
-            rockBack2.parent.removeChild(rockBack2);
+        var rockBack: HSprite = this.rockBack;
+        if (rockBack != null && rockBack.parent != null) {
+            rockBack.parent.removeChild(rockBack);
         }
         this.godRays.remove();
     }
 
     public function voteHit(m: tool.TwitchMessage): Bool {
-        var var31: Bool;
+        var flag: Bool;
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
-            var31 = !(gameHero.life > 0 && !gameHero.destroyed);
+            flag = !(gameHero.life > 0 && !gameHero.destroyed);
         } else {
-            var31 = true;
+            flag = true;
         }
-        if (var31 || this.items.length == 0) {
+        if (flag || this.items.length == 0) {
             return false;
         }
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(null, 1, null);
@@ -366,20 +366,20 @@ class TwitchChest extends en.Interactive {
         if (gameHero._team == null) {
             e = null;
         } else {
-            var var76: tool.Team = gameHero._team;
-            e = var76.opponentsIterator.reset(var76);
+            var team: tool.Team = gameHero._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
-            var var22: Bool;
+            var flag: Bool;
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
-                var var14: Float;
+                var value: Float;
                 if (e1 == null) {
-                    var14 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var81: Float;
+                    var value2: Float;
                     if (e1 == null) {
-                        var81 = 99999.0;
+                        value2 = 99999.0;
                     } else {
                         var cx3: Int;
                         cx3 = this.cx;
@@ -387,50 +387,50 @@ class TwitchChest extends en.Interactive {
                         cx2 = this.cx;
                         var xr2: Float;
                         xr2 = this.xr;
-                        var var84: Float;
-                        var84 = cx2 + this.xr;
+                        var value3: Float;
+                        value3 = cx2 + this.xr;
                         var e1Cx: Int;
                         e1Cx = e1.cx;
                         var e1Cx2: Float;
                         e1Cx2 = e1.cx;
                         var e1Xr: Float;
                         e1Xr = e1.xr;
-                        var var88: Float;
-                        var88 = var84 - (e1Cx2 + e1.xr);
+                        var value4: Float;
+                        value4 = value3 - (e1Cx2 + e1.xr);
                         var cy2: Int;
                         cy2 = this.cy;
                         var cy3: Float;
                         cy3 = this.cy;
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var92: Float;
-                        var92 = cy3 + this.yr;
+                        var value5: Float;
+                        value5 = cy3 + this.yr;
                         var hei2: Float;
                         hei2 = this.hei;
-                        var var94: Float;
-                        var94 = var92 - 0.020833333333333332 * this.hei;
+                        var value6: Float;
+                        value6 = value5 - 0.020833333333333332 * this.hei;
                         var e1Cy: Int;
                         e1Cy = e1.cy;
                         var e1Cy2: Float;
                         e1Cy2 = e1.cy;
                         var e1Yr: Float;
                         e1Yr = e1.yr;
-                        var var98: Float;
-                        var98 = e1Cy2 + e1.yr;
+                        var value7: Float;
+                        value7 = e1Cy2 + e1.yr;
                         var e1Hei: Float;
                         e1Hei = e1.hei;
-                        var var101: Float;
-                        var101 = var94 - (var98 - 0.020833333333333332 * e1.hei);
-                        var81 = var88 * var88 + var101 * var101;
+                        var value8: Float;
+                        value8 = value6 - (value7 - 0.020833333333333332 * e1.hei);
+                        value2 = value4 * value4 + value8 * value8;
                     }
-                    var14 = Math.sqrt(var81);
+                    value = Math.sqrt(value2);
                 }
-                var22 = var14 <= 20.0;
+                flag = value <= 20.0;
             } else {
-                var22 = false;
+                flag = false;
             }
-            var var136: Bool;
-            if (var22) {
+            var ray0Var397_2: Bool;
+            if (flag) {
                 var ray0Var165: LevelMap;
                 var ray0Var27: LevelMap;
                 var ray0Var251: LevelMap;
@@ -452,7 +452,7 @@ class TwitchChest extends en.Interactive {
                     ray0Var24 = false;
                 }
                 if (ray0Var24) {
-                    var136 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    ray0Var397_2 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                 } else {
                     var ray0Var132: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var ray0Var140: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -572,7 +572,7 @@ class TwitchChest extends en.Interactive {
                             ray0Var377 = true;
                         }
                         if (ray0Var377) {
-                            var136 = false;
+                            ray0Var397_2 = false;
                         } else {
                             var ray0Var380: Int = ray0Var162 - ray0Var140;
                             var ray0Var381: Int = ray0Var149 - ray0Var132;
@@ -704,7 +704,7 @@ class TwitchChest extends en.Interactive {
                                     }
                                 }
                             }
-                            var136 = ray0Var397;
+                            ray0Var397_2 = ray0Var397;
                         }
                     } else {
                         var ray0Var634: Int = ray0Var132;
@@ -713,7 +713,7 @@ class TwitchChest extends en.Interactive {
                         var ray0Var637: Int = ray0Var162;
                         var ray0Var66: ((Int, Int) -> Bool) = (ray0RtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (!(ray0Var66(ray0Var132, ray0Var140) && ray0Var66(ray0Var149, ray0Var162))) {
-                            var136 = false;
+                            ray0Var397_2 = false;
                         } else {
                             var ray0Var641: Int = ray0Var162 - ray0Var140;
                             var ray0Var642: Int = ray0Var149 - ray0Var132;
@@ -767,40 +767,40 @@ class TwitchChest extends en.Interactive {
                                     }
                                 }
                             }
-                            var136 = ray0Var662;
+                            ray0Var397_2 = ray0Var662;
                         }
                     }
                 }
             } else {
-                var136 = false;
+                ray0Var397_2 = false;
             }
-            if (var136) {
-                var var702: pr.Level = this._level;
+            if (ray0Var397_2) {
+                var level2: pr.Level = this._level;
                 var fx2: Fx = this._level.fx;
                 var cx6: Int = this.cx;
                 var cx7: Float = this.cx;
                 var xr4: Float = this.xr;
-                var var706: Float = cx7 + this.xr;
+                var value9: Float = cx7 + this.xr;
                 var cy6: Int = this.cy;
                 var cy7: Float = this.cy;
                 var yr4: Float = this.yr;
-                var var714: Float = (cy7 + this.yr) * 24.0;
+                var value10: Float = (cy7 + this.yr) * 24.0;
                 var hei4: Float = this.hei;
-                var var718: Float = var714 - this.hei * 0.5;
+                var value11: Float = value10 - this.hei * 0.5;
                 var e1Cx7: Int = e1.cx;
                 var e1Cx8: Float = e1.cx;
                 var e1Xr3: Float = e1.xr;
-                var var722: Float = e1Cx8 + e1.xr;
+                var value12: Float = e1Cx8 + e1.xr;
                 var e1Cy7: Int = e1.cy;
                 var e1Cy8: Float = e1.cy;
                 var e1Yr3: Float = e1.yr;
-                var var730: Float = (e1Cy8 + e1.yr) * 24.0;
+                var value13: Float = (e1Cy8 + e1.yr) * 24.0;
                 var e1Hei3: Float = e1.hei;
-                fx2.lightningBolt(var706 * 24.0, var718, var722 * 24.0, var730 - e1.hei * 0.5, 0.0, 1436303, 1799908, 0.5, true, null);
-                var var741: pr.Level = this._level;
-                var map2: LevelMap = this._level.map;
-                var mobDmgTier2: Int = map2.mobDmgTier;
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, dmg, map2.mobDmgTier);
+                fx2.lightningBolt(value9 * 24.0, value11, value12 * 24.0, value13 - e1.hei * 0.5, 0.0, 1436303, 1799908, 0.5, true, null);
+                var level3: pr.Level = this._level;
+                var map: LevelMap = this._level.map;
+                var mobDmgTier: Int = map.mobDmgTier;
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, dmg, map.mobDmgTier);
                 a.addTag(7);
                 tool.atk.AttackUtils.hit(a, e1);
             }
@@ -879,36 +879,36 @@ class TwitchChest extends en.Interactive {
         super.postUpdate();
         var d: Float = 99999.0;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-            var var12: Float;
+            var value: Float;
             if (e == null) {
-                var12 = 99999.0;
+                value = 99999.0;
             } else {
-                var var39: Float;
+                var value2: Float;
                 if (e == null) {
-                    var39 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var var46: Float;
-                    var46 = this.cx + this.xr - (e.cx + e.xr);
-                    var var59: Float;
-                    var59 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    var39 = var46 * var46 + var59 * var59;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (e.cx + e.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var12 = Math.sqrt(var39);
+                value = Math.sqrt(value2);
             }
-            var var66: Float = (d < var12 - 1.0 ? d : var12 - 1.0);
-            d = var66;
+            var value5: Float = (d < value - 1.0 ? d : value - 1.0);
+            d = value5;
         }
-        var var70: Float = 1.0 - d / 9.0;
-        var int: Float = (var70 < 0.0 ? 0.0 : (var70 > 1.0 ? 1.0 : var70));
-        var rune2: HSprite = this.rune;
-        rune2.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
-        rune2.y = (this.cy + this.yr) * 24.0 - 52.0;
-        var runeGlow2: HSprite = this.runeGlow;
-        runeGlow2.x = this.rune.x;
-        runeGlow2.y = this.rune.y;
+        var value6: Float = 1.0 - d / 9.0;
+        var int: Float = (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6));
+        var rune: HSprite = this.rune;
+        rune.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
+        rune.y = (this.cy + this.yr) * 24.0 - 52.0;
+        var runeGlow: HSprite = this.runeGlow;
+        runeGlow.x = this.rune.x;
+        runeGlow.y = this.rune.y;
         this.glowT += super.get_tmod() * 0.3 * (0.4 + 0.6 * int);
-        var var114: Float = 0.7 + 0.3 * Math.cos(this.glowT);
-        this.runeGlow.alpha = (0.3 + 0.7 * int) * var114;
+        var value7: Float = 0.7 + 0.3 * Math.cos(this.glowT);
+        this.runeGlow.alpha = (0.3 + 0.7 * int) * value7;
         this.rune.alpha = 0.6 + 0.4 * int;
         this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
         if (!this.isOpen) {
@@ -927,9 +927,9 @@ class TwitchChest extends en.Interactive {
             g.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
         } else {
             if (this.isOpen && this.godRays.a > 0.0) {
-                var godRays2: HSpriteBE;
-                godRays2 = this.godRays;
-                godRays2.a *= 0.99;
+                var godRays: HSpriteBE;
+                godRays = this.godRays;
+                godRays.a *= 0.99;
                 var godRaysA: Float;
                 godRaysA = this.godRays.a;
                 if (godRaysA <= 0.02) {

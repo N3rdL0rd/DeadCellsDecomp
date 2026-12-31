@@ -17,8 +17,8 @@ class ClockTower extends level.LevelStruct {
     public override function buildMainRooms(): RoomNode {
         this.crosses = ([] : Array<RoomNode>);
         this.importants = ([] : Array<String>);
-        var createNode2: RoomNode = this.createNode(null, "ClockTowerEntrance", null, "start");
-        super.createExit("T_TopClockTower", "ClockTowerExit", null, "exit").set_parent(createNode2);
+        var createNode: RoomNode = this.createNode(null, "ClockTowerEntrance", null, "start");
+        super.createExit("T_TopClockTower", "ClockTowerExit", null, "exit").set_parent(createNode);
         this.createNode("Corridor", null, null, null).addBefore(null, "exit").addToList(cast this.crosses, null);
         this.createNode("Corridor", null, null, null).addBefore(null, "exit").addToList(cast this.crosses, null);
         this.createNode("Corridor", null, null, null).addBefore(null, "exit").addToList(cast this.crosses, null);
@@ -31,9 +31,9 @@ class ClockTower extends level.LevelStruct {
         }
         var exit: RoomNode = super.getId("exit");
         var deadEnds: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var116 in this.all) {
-            if (var116.children.length == 0 && var116 != exit) {
-                deadEnds.push(var116);
+        for (item in this.all) {
+            if (item.children.length == 0 && item != exit) {
+                deadEnds.push(item);
             }
         }
         this.createNode(null, "CT_Key", null, null).addAfter(this.rng.arrayPick((cast deadEnds : Array<Dynamic>)), null);
@@ -49,10 +49,10 @@ class ClockTower extends level.LevelStruct {
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.crosses : Array<RoomNode>));
         dh.score(function(element1) {
             element1;
-            var owner317 = this.rng;
-            var var43: Float = (owner317.seed * 16807.0) % 2147483647.0;
-            owner317.seed = var43;
-            return ((Std.int(var43) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
+            var owner = this.rng;
+            var seed: Float = (owner.seed * 16807.0) % 2147483647.0;
+            owner.seed = seed;
+            return ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
         });
         dh.score(function(element2) return -element2.countChildrenRec((var1) -> !var1.isParentOf(exit, null)));
         var cross: RoomNode = dh.getBest();
@@ -62,10 +62,10 @@ class ClockTower extends level.LevelStruct {
             var exit1: RoomNode = super.getId("exit");
             for (c in cross.children) {
                 if (c != exit1 && !c.isParentOf(exit1, null)) {
-                    var rng3: Rand = this.rng;
-                    var var96: Float = (rng3.seed * 16807.0) % 2147483647.0;
-                    rng3.seed = var96;
-                    if (((Std.int(var96) & 1073741823) : Int) % 2 == 0) {
+                    var rng: Rand = this.rng;
+                    var seed2: Float = (rng.seed * 16807.0) % 2147483647.0;
+                    rng.seed = seed2;
+                    if (((Std.int(seed2) & 1073741823) : Int) % 2 == 0) {
                         n.addBefore(c, null);
                     } else {
                         n.addAfter(c, null);
@@ -79,33 +79,33 @@ class ClockTower extends level.LevelStruct {
     public override function buildSecondaryRooms(): Void {
         var exit: RoomNode = super.getId("exit");
         var branchRooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var12 in this.all) {
-            if (!var12.isInZBranch() && !var12.isParentOf(exit, null)) {
-                branchRooms.push(var12);
+        for (item in this.all) {
+            if (!item.isInZBranch() && !item.isParentOf(exit, null)) {
+                branchRooms.push(item);
             }
         }
         var all: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var43 in this.all) {
-            if (var43.parent != null && !var43.isInZBranch() && var43.calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == "CT_VSpacer", true) > 3) {
-                all.push(var43);
+        for (item2 in this.all) {
+            if (item2.parent != null && !item2.isInZBranch() && item2.calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == "CT_VSpacer", true) > 3) {
+                all.push(item2);
             }
         }
         if (all.length > 0) {
             this.createNode(null, "CT_VSpacer", null, null).addBefore(this.rng.arrayPick((cast all : Array<Dynamic>)), null);
         }
         all = ([] : Array<RoomNode>);
-        for (var66 in this.all) {
-            if (var66.parent != null && !var66.isInZBranch() && var66.calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == "CT_VSpacer", true) > 3) {
-                all.push(var66);
+        for (item3 in this.all) {
+            if (item3.parent != null && !item3.isInZBranch() && item3.calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == "CT_VSpacer", true) > 3) {
+                all.push(item3);
             }
         }
         if (all.length > 0) {
             this.createNode(null, "CT_VSpacer", null, null).addBefore(this.rng.arrayPick((cast all : Array<Dynamic>)), null);
         }
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var96 in this.all) {
-            if (var96.parent != null && !var96.isInZBranch() && var96.spawnDistance >= 3) {
-                targets.push(var96);
+        for (item4 in this.all) {
+            if (item4.parent != null && !item4.isInZBranch() && item4.spawnDistance >= 3) {
+                targets.push(item4);
             }
         }
         this.createNode(null, "CT_BellTreasure", null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
@@ -113,13 +113,13 @@ class ClockTower extends level.LevelStruct {
         for (r1 in this.importants) {
             this.createNode("Combat", null, 46, null).addBefore(null, r1);
         }
-        var var138: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var142 in this.all) {
-            if (!var142.isInZBranch() && var142 != exit && var142.parent != null && !var142.isParentOf(exit, null) && var142.parent.isParentOf(exit, null)) {
-                var138.push(var142);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item5 in this.all) {
+            if (!item5.isInZBranch() && item5 != exit && item5.parent != null && !item5.isParentOf(exit, null) && item5.parent.isParentOf(exit, null)) {
+                roomNodes.push(item5);
             }
         }
-        var branchFirstRooms: Array<RoomNode> = var138;
+        var branchFirstRooms: Array<RoomNode> = roomNodes;
         var n: RoomNode = this.rng.arraySplice((cast branchFirstRooms : Array<Dynamic>));
         var t: RoomNode = this.createNode(null, "CT_TeleportDoor", null, null).addBefore(n, null);
         this.createNode("Combat", null, 46, null).addAfter(t, null);
@@ -130,9 +130,9 @@ class ClockTower extends level.LevelStruct {
             this.createNode(null, "CT_BranchClue", null, null).addBefore(r, null);
         }
         var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var204 in this.all) {
-            if (!var204.isInZBranch() && var204.spawnDistance > 2 && var204.rType == "Combat" && var204.parent.rType == "Combat") {
-                rooms.push(var204);
+        for (item6 in this.all) {
+            if (!item6.isInZBranch() && item6.spawnDistance > 2 && item6.rType == "Combat" && item6.parent.rType == "Combat") {
+                rooms.push(item6);
             }
         }
         super.createRunicZDoor(null, this.createNode("Shop", null, null, null), 1, null, null, null, rooms);
@@ -144,14 +144,14 @@ class ClockTower extends level.LevelStruct {
     }
 
     public override function getInsideLoreRoomSpot(): RoomNode {
-        var rng2: Rand = this.rng;
-        var var2: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var9 in this.all) {
-            if (!var9.isInZBranch() && var9.flags & 8 == 0 && var9.parent != null && var9.parent.rType != "Teleport" && var9.spawnDistance >= 3) {
-                var2.push(var9);
+        var rng: Rand = this.rng;
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.flags & 8 == 0 && item.parent != null && item.parent.rType != "Teleport" && item.spawnDistance >= 3) {
+                roomNodes.push(item);
             }
         }
-        return rng2.arrayPick((cast var2 : Array<Dynamic>));
+        return rng.arrayPick((cast roomNodes : Array<Dynamic>));
     }
 
     public override function createNode(type: String, templateId: String, group: Null<Int>, id: String): RoomNode {
@@ -163,31 +163,31 @@ class ClockTower extends level.LevelStruct {
 
     public override function finalize(): Void {
         var exit: RoomNode = super.getId("exit");
-        var var5: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var13 in this.all) {
-            if (!var13.isInZBranch() && var13.rType == "SubTeleport") {
-                var5.push(var13);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.rType == "SubTeleport") {
+                roomNodes.push(item);
             }
         }
-        var teleports: Array<RoomNode> = var5;
+        var teleports: Array<RoomNode> = roomNodes;
         for (n in teleports) {
             var targets: Array<RoomNode> = ([] : Array<RoomNode>);
-            for (var16 in this.all) {
-                if (!var16.isInZBranch() && var16.rType == "Combat" && var16.hasParent(n, null)) {
-                    targets.push(var16);
+            for (item2 in this.all) {
+                if (!item2.isInZBranch() && item2.rType == "Combat" && item2.hasParent(n, null)) {
+                    targets.push(item2);
                 }
             }
             var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast targets : Array<RoomNode>));
             dh.score(function(element1) {
                 element1;
-                var owner902 = this.rng;
-                var var84: Float = (owner902.seed * 16807.0) % 2147483647.0;
-                owner902.seed = var84;
-                return ((Std.int(var84) & 1073741823) : Int) % 10007 / 10007.0;
+                var owner = this.rng;
+                var seed: Float = (owner.seed * 16807.0) % 2147483647.0;
+                owner.seed = seed;
+                return ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
             });
             dh.score(function(element2) {
-                var var110: Int = element2.spawnDistance - n.spawnDistance;
-                return var110 >= 3 ? -10.0 : (var110 >= 2 ? 0.0 : 10.0);
+                var n2: Int = element2.spawnDistance - n.spawnDistance;
+                return n2 >= 3 ? -10.0 : (n2 >= 2 ? 0.0 : 10.0);
             });
             n.subTeleportTo = dh.getBest();
         }
@@ -199,13 +199,13 @@ class ClockTower extends level.LevelStruct {
                 r.children[0].setConstraint(LinkConstraint.UpOnly);
             }
         }
-        var var140: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var145 in this.all) {
-            if (!var145.isInZBranch() && var145.children.length > 1) {
-                var140.push(var145);
+        var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item3 in this.all) {
+            if (!item3.isInZBranch() && item3.children.length > 1) {
+                roomNodes2.push(item3);
             }
         }
-        var crosses: Array<RoomNode> = var140;
+        var crosses: Array<RoomNode> = roomNodes2;
         r = this.rng.arraySplice((cast crosses : Array<Dynamic>));
         var upDone: Bool = false;
         var c: RoomNode;
@@ -233,13 +233,13 @@ class ClockTower extends level.LevelStruct {
                 }
             }
         }
-        var var189: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var193 in this.all) {
-            if (!var193.isInZBranch()) {
-                var189.push(var193);
+        var roomNodes3: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item4 in this.all) {
+            if (!item4.isInZBranch()) {
+                roomNodes3.push(item4);
             }
         }
-        var towerRooms: Array<RoomNode> = var189;
+        var towerRooms: Array<RoomNode> = roomNodes3;
         var r1: RoomNode;
         for (r1_it in towerRooms.copy()) {
             r1 = r1_it;

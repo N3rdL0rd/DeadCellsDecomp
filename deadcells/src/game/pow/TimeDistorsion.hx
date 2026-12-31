@@ -10,46 +10,46 @@ class TimeDistorsion extends Power {
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
-        var var21: String;
+        var enumParam: String;
         var owner2: Entity = this.owner;
         var owner3: Entity = this.owner;
         this.owner._level.fx.timeDistorsionStart((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, 192.0, 3591558);
         this.tick();
-        var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            switch (kind) {
                 case Weapon(enumParam72):
-                    var21 = enumParam72;
+                    enumParam = enumParam72;
                 case Active(enumParam73):
-                    var21 = enumParam73;
+                    enumParam = enumParam73;
                 case Talisman(enumParam74):
-                    var21 = enumParam74;
+                    enumParam = enumParam74;
                 case BagItem(enumParam75):
-                    var21 = enumParam75;
+                    enumParam = enumParam75;
                 case __D_Passive:
-                    var21 = null;
+                    enumParam = null;
                 case Consumable(enumParam76):
-                    var21 = enumParam76;
+                    enumParam = enumParam76;
                 case PreciousLoot(enumParam77):
-                    var21 = enumParam77;
+                    enumParam = enumParam77;
                 case Meta(enumParam78):
-                    var21 = enumParam78;
+                    enumParam = enumParam78;
                 case Perk(enumParam79):
-                    var21 = enumParam79;
+                    enumParam = enumParam79;
                 case Skin(enumParam80):
-                    var21 = enumParam80;
+                    enumParam = enumParam80;
                 case Head(enumParam81):
-                    var21 = enumParam81;
+                    enumParam = enumParam81;
                 case Aspect(enumParam82):
-                    var21 = enumParam82;
+                    enumParam = enumParam82;
                 case BossRushStatueUnlock(enumParam83):
-                    var21 = enumParam83;
+                    enumParam = enumParam83;
             }
-            item2._itemData = dataItem.byId.get(var21);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        super.setDurationS(cast(item2._itemData.props.duration, Float));
+        super.setDurationS(cast(item._itemData.props.duration, Float));
         Audio.ME.fadeTimeDistortEffect(1.0);
         var lAudio = this.owner._level.lAudio;
         var loader = hxd.Res.get_loader();
@@ -63,10 +63,10 @@ class TimeDistorsion extends Power {
     public function tick(): Void {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var var5: Rows.ItemRow2;
-        var var11: String;
+        var itemData: Rows.ItemRow2;
+        var enumParam: String;
         if (this.item == null) {
-            var5 = null;
+            itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
@@ -76,40 +76,40 @@ class TimeDistorsion extends Power {
                 kind2 = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam160):
-                        var11 = enumParam160;
+                        enumParam = enumParam160;
                     case Active(enumParam161):
-                        var11 = enumParam161;
+                        enumParam = enumParam161;
                     case Talisman(enumParam162):
-                        var11 = enumParam162;
+                        enumParam = enumParam162;
                     case BagItem(enumParam163):
-                        var11 = enumParam163;
+                        enumParam = enumParam163;
                     case __D_Passive:
-                        var11 = null;
+                        enumParam = null;
                     case Consumable(enumParam164):
-                        var11 = enumParam164;
+                        enumParam = enumParam164;
                     case PreciousLoot(enumParam165):
-                        var11 = enumParam165;
+                        enumParam = enumParam165;
                     case Meta(enumParam166):
-                        var11 = enumParam166;
+                        enumParam = enumParam166;
                     case Perk(enumParam167):
-                        var11 = enumParam167;
+                        enumParam = enumParam167;
                     case Skin(enumParam168):
-                        var11 = enumParam168;
+                        enumParam = enumParam168;
                     case Head(enumParam169):
-                        var11 = enumParam169;
+                        enumParam = enumParam169;
                     case Aspect(enumParam170):
-                        var11 = enumParam170;
+                        enumParam = enumParam170;
                     case BossRushStatueUnlock(enumParam171):
-                        var11 = enumParam171;
+                        enumParam = enumParam171;
                 }
-                item3._itemData = dataItem.byId.get(var11);
+                item3._itemData = dataItem.byId.get(enumParam);
             }
-            var5 = (cast item3._itemData);
+            itemData = (cast item3._itemData);
         }
-        cd2._setF(1463812096, cast(var5.props.tick, Float) * cd3.baseFps, false);
-        var var71: Rows.ItemRow2;
+        cd2._setF(1463812096, cast(itemData.props.tick, Float) * cd3.baseFps, false);
+        var itemData2: Rows.ItemRow2;
         if (this.item == null) {
-            var71 = null;
+            itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
@@ -119,37 +119,37 @@ class TimeDistorsion extends Power {
                 kind3 = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam172):
-                        var11 = enumParam172;
+                        enumParam = enumParam172;
                     case Active(enumParam173):
-                        var11 = enumParam173;
+                        enumParam = enumParam173;
                     case Talisman(enumParam174):
-                        var11 = enumParam174;
+                        enumParam = enumParam174;
                     case BagItem(enumParam175):
-                        var11 = enumParam175;
+                        enumParam = enumParam175;
                     case __D_Passive:
-                        var11 = null;
+                        enumParam = null;
                     case Consumable(enumParam176):
-                        var11 = enumParam176;
+                        enumParam = enumParam176;
                     case PreciousLoot(enumParam177):
-                        var11 = enumParam177;
+                        enumParam = enumParam177;
                     case Meta(enumParam178):
-                        var11 = enumParam178;
+                        enumParam = enumParam178;
                     case Perk(enumParam179):
-                        var11 = enumParam179;
+                        enumParam = enumParam179;
                     case Skin(enumParam180):
-                        var11 = enumParam180;
+                        enumParam = enumParam180;
                     case Head(enumParam181):
-                        var11 = enumParam181;
+                        enumParam = enumParam181;
                     case Aspect(enumParam182):
-                        var11 = enumParam182;
+                        enumParam = enumParam182;
                     case BossRushStatueUnlock(enumParam183):
-                        var11 = enumParam183;
+                        enumParam = enumParam183;
                 }
-                item4._itemData = dataItem2.byId.get(var11);
+                item4._itemData = dataItem2.byId.get(enumParam);
             }
-            var71 = (cast item4._itemData);
+            itemData2 = (cast item4._itemData);
         }
-        var d: Float = cast(var71.props.tick, Float) + 0.1;
+        var d: Float = cast(itemData2.props.tick, Float) + 0.1;
         for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
             e.setAffectS(24, d);
         }
@@ -196,26 +196,26 @@ class TimeDistorsion extends Power {
             this.tick();
         }
         var cd2: tool.Cooldown = this.cd;
-        var var32: Float = 0.06 * this.cd.baseFps;
-        var var9: Bool;
+        var value: Float = 0.06 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(423624704)) {
-            var9 = true;
+            flag = true;
         } else {
-            cd2._setF(423624704, var32, false);
-            var9 = false;
+            cd2._setF(423624704, value, false);
+            flag = false;
         }
-        if (!var9) {
+        if (!flag) {
             this.owner._level.fx.timeDistorsion(this.owner, 5272137, 4414582);
         }
         if (!this.endSfxLaunched) {
             var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
-            var var62: Float = (get3 == null ? 0.0 : get3.frames);
-            var remaining: Float = var62 / this.cd.baseFps;
+            var frames: Float = (get3 == null ? 0.0 : get3.frames);
+            var remaining: Float = frames / this.cd.baseFps;
             var duration: Float = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_timedist_end.wav", hxd.res.Sound); }) : hxd.res.Sound).getData().get_duration();
             if (duration >= remaining) {
-                var audioTmp1 = this.owner._level.lAudio;
-                var loaderTmp1 = hxd.Res.get_loader();
-                audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_timedist_end.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                var audioTmp = this.owner._level.lAudio;
+                var loaderTmp = hxd.Res.get_loader();
+                audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_timedist_end.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
                 this.endSfxLaunched = true;
             }
         }

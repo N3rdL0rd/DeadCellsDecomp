@@ -44,31 +44,31 @@ class MobSelector extends GridSelector {
 
     public override function initGrid(): Void {
         var spr: HSprite;
-        var var61: Null<Float>;
-        var var34: Null<Float>;
+        var centerFactorX: Null<Float>;
+        var centerFactorY: Null<Float>;
         var root3: h2d.Object;
         var sprPivot: SpritePivot;
         this.mobs = ([] : Array<{ var id: String; var spr: HSprite; }>);
         var mobAtlas: SpriteLib = Assets.lib.get("atlas/monsters.atlas");
-        var var11: Null<Float> = 0.5;
-        var var12: Null<Float> = 0.5;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
         var root2: h2d.Object = this.root;
-        if (var12 == null) {
-            var12 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var11 == null) {
-            var11 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
         var hSprite: HSprite = new HSprite(mobAtlas, "Zombie", 0, null);
         if (root2 != null) {
             root2.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var11, Float);
-        pivot2.centerFactorY = cast(var12, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX2, Float);
+        pivot.centerFactorY = cast(centerFactorY2, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -79,23 +79,23 @@ class MobSelector extends GridSelector {
         for (mob in dataMobs) {
             if (this.mobIsFiltered(mob)) {
                 spr = null;
-                var61 = 0.5;
-                var34 = 0.5;
+                centerFactorX = 0.5;
+                centerFactorY = 0.5;
                 var zzSmooth1: Null<Bool> = null;
                 root3 = this.root;
-                if (var34 == null) {
-                    var34 = 0.0;
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var61 == null) {
-                    var61 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
                 spr = new HSprite(mobAtlas, mob.id, 0, null);
                 if (root3 != null) {
                     root3.addChild(spr);
                 }
                 sprPivot = spr.pivot;
-                sprPivot.centerFactorX = cast(var61, Float);
-                sprPivot.centerFactorY = cast(var34, Float);
+                sprPivot.centerFactorX = cast(centerFactorX, Float);
+                sprPivot.centerFactorY = cast(centerFactorY, Float);
                 sprPivot.usingFactor = true;
                 sprPivot.isUndefined = false;
                 if (zzSmooth1 != null) {
@@ -152,32 +152,32 @@ class MobSelector extends GridSelector {
     }
 
     public override function updateRightFlow(): Void {
-        var var3: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-        var var2: HSprite;
-        if (var3 != null) {
+        var mob: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
+        var lockedSprite: HSprite;
+        if (mob != null) {
             var userUserStats: UserStats = pr.Game.ME.user.userStats;
-            var hasSeenMob2: Bool = userUserStats.hasSeenMob((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).id);
-            if (!hasSeenMob2) {
-                var2 = this.lockedSprite;
+            var hasSeenMob: Bool = userUserStats.hasSeenMob((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).id);
+            if (!hasSeenMob) {
+                lockedSprite = this.lockedSprite;
             } else {
-                var var45: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-                var2 = var45.spr;
+                var mob2: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
+                lockedSprite = mob2.spr;
             }
         } else {
-            var2 = this.lockedSprite;
+            lockedSprite = this.lockedSprite;
         }
-        var2.set_visible(true);
-        var nameText2: Text = this.nameText;
-        var var62: String;
+        lockedSprite.set_visible(true);
+        var nameText: Text = this.nameText;
+        var inlineL113: String;
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
-            var62 = GetText.inlineL113(Lang.t, "VERROUILLÉ", null);
+            inlineL113 = GetText.inlineL113(Lang.t, "VERROUILLÉ", null);
         } else {
             var langT: GetText = Lang.t;
             var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
-            var var68: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-            var62 = langT.get((cast dataMob.byId.get(var68.id) : Rows.MobRow).name, null);
+            var mob3: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
+            inlineL113 = langT.get((cast dataMob.byId.get(mob3.id) : Rows.MobRow).name, null);
         }
-        nameText2.set_text(var62);
+        nameText.set_text(inlineL113);
         this.updateTextsPosition();
     }
 
@@ -191,19 +191,19 @@ class MobSelector extends GridSelector {
 
     public override function onResize(): Void {
         super.onResize();
-        var rightFlowWid2: Float = this.rightFlowWid;
-        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * rightFlowWid2)));
-        var rightFlowHei2: Float = this.rightFlowHei;
-        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(Std.int(this.get_pixelScale() * rightFlowHei2)));
+        var rightFlowWid: Float = this.rightFlowWid;
+        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * rightFlowWid)));
+        var rightFlowHei: Float = this.rightFlowHei;
+        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(Std.int(this.get_pixelScale() * rightFlowHei)));
         this.rightFlow.reflow();
         this.mainFlow.reflow();
-        var mainFlow2: h2d.Flow = this.mainFlow;
-        var var50: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var55: Float = var50 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var var60: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var69: Float = var60 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
-        mainFlow2.x = var55;
-        mainFlow2.y = var69;
+        var mainFlow: h2d.Flow = this.mainFlow;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var x: Float = customStageWidth / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var y: Float = customStageHeight / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
+        mainFlow.x = x;
+        mainFlow.y = y;
         var globalRightFlow: h2d.col.Point = Main.ME.localToGlobal(this.rightFlow);
         var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.get_outerWidth() / 2.0;
         var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.get_outerHeight() / 2.0;
@@ -247,10 +247,10 @@ class MobSelector extends GridSelector {
         }
         var nameText4: Text = this.nameText;
         var nameText2: Text = this.nameText;
-        var var46: Float = globalRightFlowCenterX - Std.int(nameText2.get_textWidth() * nameText2.scaleX) / 2.0;
-        var var52: Float = globalRightFlow.y + Std.int(this.get_pixelScale() * 10.0);
-        nameText4.x = var46;
-        nameText4.y = var52;
+        var x: Float = globalRightFlowCenterX - Std.int(nameText2.get_textWidth() * nameText2.scaleX) / 2.0;
+        var y: Float = globalRightFlow.y + Std.int(this.get_pixelScale() * 10.0);
+        nameText4.x = x;
+        nameText4.y = y;
     }
 
     public override function onValidate(): Void {

@@ -12,18 +12,18 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
 
     public function new(h: en.Hero) {
         super(h);
-        var var4: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = ([] : Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>);
-        var4[0] = cast null;
-        this.activeSkills = cast var4;
+        var activeSkills: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = ([] : Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>);
+        activeSkills[0] = cast null;
+        this.activeSkills = cast activeSkills;
         var id = 0;
         var count = this.activeSkills.length;
         while (id < count) {
             var slot = id++;
             this.activeSkills[slot] = new tool.hero.HeroActiveSkillsManager.HeroActiveSkill(slot);
         }
-        var var25: Array<PassivePower> = ([] : Array<PassivePower>);
-        var25[0] = cast null;
-        this.passivePowers = cast var25;
+        var passivePowers: Array<PassivePower> = ([] : Array<PassivePower>);
+        passivePowers[0] = cast null;
+        this.passivePowers = cast passivePowers;
     }
 
     public function set_hearts(v: Int): Int {
@@ -34,8 +34,8 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
 
     public override function initSkills(): Void {
         this.activeSkills[0].key = 3;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_error_l.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.activeSkills[0].uiSnd = loadCache2;
+        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_error_l.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.activeSkills[0].uiSnd = loadCache;
     }
 
     public override function fixedUpdate(): Void {
@@ -82,44 +82,44 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
 
     public override function useSkillItem(id: Int, i: tool.InventItem): Void {
         super.useSkillItem(id, i);
-        var hero2: en.Hero = this.hero;
-        var user = hero2._level == null ? null : hero2._level.game.user;
-        if (user.tutorial.complete("RichterSkill") && hero2.tutoTip != null) {
-            hero2.tutoTip.hide();
+        var hero: en.Hero = this.hero;
+        var user = hero._level == null ? null : hero._level.game.user;
+        if (user.tutorial.complete("RichterSkill") && hero.tutoTip != null) {
+            hero.tutoTip.hide();
         }
         if (i._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iKind: tool.InventItemKind = i.kind;
-            var var18: String;
+            var enumParam: String;
             switch (iKind) {
                 case Weapon(enumParam50):
-                    var18 = enumParam50;
+                    enumParam = enumParam50;
                 case Active(enumParam51):
-                    var18 = enumParam51;
+                    enumParam = enumParam51;
                 case Talisman(enumParam52):
-                    var18 = enumParam52;
+                    enumParam = enumParam52;
                 case BagItem(enumParam53):
-                    var18 = enumParam53;
+                    enumParam = enumParam53;
                 case __D_Passive:
-                    var18 = null;
+                    enumParam = null;
                 case Consumable(enumParam54):
-                    var18 = enumParam54;
+                    enumParam = enumParam54;
                 case PreciousLoot(enumParam55):
-                    var18 = enumParam55;
+                    enumParam = enumParam55;
                 case Meta(enumParam56):
-                    var18 = enumParam56;
+                    enumParam = enumParam56;
                 case Perk(enumParam57):
-                    var18 = enumParam57;
+                    enumParam = enumParam57;
                 case Skin(enumParam58):
-                    var18 = enumParam58;
+                    enumParam = enumParam58;
                 case Head(enumParam59):
-                    var18 = enumParam59;
+                    enumParam = enumParam59;
                 case Aspect(enumParam60):
-                    var18 = enumParam60;
+                    enumParam = enumParam60;
                 case BossRushStatueUnlock(enumParam61):
-                    var18 = enumParam61;
+                    enumParam = enumParam61;
             }
-            i._itemData = dataItem.byId.get(var18);
+            i._itemData = dataItem.byId.get(enumParam);
         }
         var neededHearts: Int = Std.int(i._itemData.castCD / 3.0);
         var mgr: tool.hero.activeSkills.RichterActiveSkillsManager = this;

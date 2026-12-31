@@ -27,9 +27,9 @@ class PurpleTeleport extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/env/reverse_room_use_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/env/reverse_room_use_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("teleport", null, null).stopOnLastFrame();
@@ -77,9 +77,9 @@ class PurpleTeleport extends GameCinematic {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var mask2: h2d.Bitmap = this.mask;
-        if (mask2 != null && mask2.parent != null) {
-            mask2.parent.removeChild(mask2);
+        var mask: h2d.Bitmap = this.mask;
+        if (mask != null && mask.parent != null) {
+            mask.parent.removeChild(mask);
         }
     }
 

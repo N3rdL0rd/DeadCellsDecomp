@@ -132,7 +132,7 @@ class HeroDeathDLCP extends HeroDeathBase {
         Main.ME.writeSave();
     }, 0, null);
             this.cm.__add(function(): Void {
-        var var43: CdInst;
+        var cdInst: CdInst;
         var cd2: Cooldown = Main.ME.cd;
         cd2._setCd(243269632, 25.0 * Main.ME.cd.baseFps, false, null);
         }, 0, null);
@@ -185,13 +185,13 @@ class HeroDeathDLCP extends HeroDeathBase {
     public override function onDispose(): Void {
         super.onDispose();
         this.corpse.destroy();
-        var mask2: h2d.Bitmap = this.mask;
-        if (mask2 != null && mask2.parent != null) {
-            mask2.parent.removeChild(mask2);
+        var mask: h2d.Bitmap = this.mask;
+        if (mask != null && mask.parent != null) {
+            mask.parent.removeChild(mask);
         }
-        var titleMask2: h2d.Bitmap = this.titleMask;
-        if (titleMask2 != null && titleMask2.parent != null) {
-            titleMask2.parent.removeChild(titleMask2);
+        var titleMask: h2d.Bitmap = this.titleMask;
+        if (titleMask != null && titleMask.parent != null) {
+            titleMask.parent.removeChild(titleMask);
         }
     }
 
@@ -207,9 +207,9 @@ class HeroDeathDLCP extends HeroDeathBase {
         titleMask3.y = 0.0;
         if (this.titleScreenBg != null) {
             var wrapper4: h2d.Object = this.wrapper;
-            var var39: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var titleScreenBgBg: HSprite = this.titleScreenBg.bg;
-            var var20: h2d.col.IPoint;
+            var iPoint: h2d.col.IPoint;
             if (!titleScreenBgBg.destroyed && titleScreenBgBg.lib != null && titleScreenBgBg.groupName != null && titleScreenBgBg.frameData != null) {
                 var frameData2: FrameData;
                 frameData2 = titleScreenBgBg.frameData;
@@ -223,16 +223,16 @@ class HeroDeathDLCP extends HeroDeathBase {
                 realWid2 = frameData2.realWid;
                 var realHei2: Float;
                 realHei2 = frameData2.realHei;
-                var20 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var rtBatchPivot = titleScreenBgBg.pivot;
                 if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
-                    var20.x = -Std.int(titleScreenBgBg.pivot.coordX + realX2);
-                    var20.y = -Std.int(titleScreenBgBg.pivot.coordY + realY2);
+                    iPoint.x = -Std.int(titleScreenBgBg.pivot.coordX + realX2);
+                    iPoint.y = -Std.int(titleScreenBgBg.pivot.coordY + realY2);
                 } else {
                     var rtBatchPivot = titleScreenBgBg.pivot;
                     if (!rtBatchPivot.isUndefined && rtBatchPivot.usingFactor) {
-                        var20.x = -Std.int(realWid2 * titleScreenBgBg.pivot.centerFactorX + realX2);
-                        var20.y = -Std.int(realHei2 * titleScreenBgBg.pivot.centerFactorY + realY2);
+                        iPoint.x = -Std.int(realWid2 * titleScreenBgBg.pivot.centerFactorX + realX2);
+                        iPoint.y = -Std.int(realHei2 * titleScreenBgBg.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
@@ -240,26 +240,26 @@ class HeroDeathDLCP extends HeroDeathBase {
                 rawTileWidth = titleScreenBgBg.rawTile.width;
                 var rawTileHeight: Float;
                 rawTileHeight = titleScreenBgBg.rawTile.height;
-                var20 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var rtBatchPivot = titleScreenBgBg.pivot;
                 if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
-                    var20.x = -Std.int(titleScreenBgBg.pivot.coordX);
-                    var20.y = -Std.int(titleScreenBgBg.pivot.coordY);
+                    iPoint.x = -Std.int(titleScreenBgBg.pivot.coordX);
+                    iPoint.y = -Std.int(titleScreenBgBg.pivot.coordY);
                 } else {
                     var rtBatchPivot = titleScreenBgBg.pivot;
                     if (!rtBatchPivot.isUndefined && rtBatchPivot.usingFactor) {
-                        var20.x = -Std.int(rawTileWidth * titleScreenBgBg.pivot.centerFactorX);
-                        var20.y = -Std.int(rawTileHeight * titleScreenBgBg.pivot.centerFactorY);
+                        iPoint.x = -Std.int(rawTileWidth * titleScreenBgBg.pivot.centerFactorX);
+                        iPoint.y = -Std.int(rawTileHeight * titleScreenBgBg.pivot.centerFactorY);
                     }
                 }
             }
-            titleScreenBgBg.rawTile.dx = var20.x;
-            titleScreenBgBg.rawTile.dy = var20.y;
-            wrapper4.scaleX = var39 / titleScreenBgBg.rawTile.width;
+            titleScreenBgBg.rawTile.dx = iPoint.x;
+            titleScreenBgBg.rawTile.dy = iPoint.y;
+            wrapper4.scaleX = customStageWidth / titleScreenBgBg.rawTile.width;
             var wrapper5: h2d.Object = this.wrapper;
-            var var121: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var titleScreenBgBg2: HSprite = this.titleScreenBg.bg;
-            var var144: h2d.col.IPoint;
+            var iPoint2: h2d.col.IPoint;
             if (!titleScreenBgBg2.destroyed && titleScreenBgBg2.lib != null && titleScreenBgBg2.groupName != null && titleScreenBgBg2.frameData != null) {
                 var frameData3: FrameData;
                 frameData3 = titleScreenBgBg2.frameData;
@@ -273,16 +273,16 @@ class HeroDeathDLCP extends HeroDeathBase {
                 realWid3 = frameData3.realWid;
                 var realHei3: Float;
                 realHei3 = frameData3.realHei;
-                var144 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 var rtBatchPivot = titleScreenBgBg2.pivot;
                 if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
-                    var144.x = -Std.int(titleScreenBgBg2.pivot.coordX + realX3);
-                    var144.y = -Std.int(titleScreenBgBg2.pivot.coordY + realY3);
+                    iPoint2.x = -Std.int(titleScreenBgBg2.pivot.coordX + realX3);
+                    iPoint2.y = -Std.int(titleScreenBgBg2.pivot.coordY + realY3);
                 } else {
                     var rtBatchPivot = titleScreenBgBg2.pivot;
                     if (!rtBatchPivot.isUndefined && rtBatchPivot.usingFactor) {
-                        var144.x = -Std.int(realWid3 * titleScreenBgBg2.pivot.centerFactorX + realX3);
-                        var144.y = -Std.int(realHei3 * titleScreenBgBg2.pivot.centerFactorY + realY3);
+                        iPoint2.x = -Std.int(realWid3 * titleScreenBgBg2.pivot.centerFactorX + realX3);
+                        iPoint2.y = -Std.int(realHei3 * titleScreenBgBg2.pivot.centerFactorY + realY3);
                     }
                 }
             } else {
@@ -290,29 +290,29 @@ class HeroDeathDLCP extends HeroDeathBase {
                 rawTileWidth2 = titleScreenBgBg2.rawTile.width;
                 var rawTileHeight2: Float;
                 rawTileHeight2 = titleScreenBgBg2.rawTile.height;
-                var144 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 var rtBatchPivot = titleScreenBgBg2.pivot;
                 if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
-                    var144.x = -Std.int(titleScreenBgBg2.pivot.coordX);
-                    var144.y = -Std.int(titleScreenBgBg2.pivot.coordY);
+                    iPoint2.x = -Std.int(titleScreenBgBg2.pivot.coordX);
+                    iPoint2.y = -Std.int(titleScreenBgBg2.pivot.coordY);
                 } else {
                     var rtBatchPivot = titleScreenBgBg2.pivot;
                     if (!rtBatchPivot.isUndefined && rtBatchPivot.usingFactor) {
-                        var144.x = -Std.int(rawTileWidth2 * titleScreenBgBg2.pivot.centerFactorX);
-                        var144.y = -Std.int(rawTileHeight2 * titleScreenBgBg2.pivot.centerFactorY);
+                        iPoint2.x = -Std.int(rawTileWidth2 * titleScreenBgBg2.pivot.centerFactorX);
+                        iPoint2.y = -Std.int(rawTileHeight2 * titleScreenBgBg2.pivot.centerFactorY);
                     }
                 }
             }
-            titleScreenBgBg2.rawTile.dx = var144.x;
-            titleScreenBgBg2.rawTile.dy = var144.y;
-            wrapper5.scaleY = var121 / titleScreenBgBg2.rawTile.height;
+            titleScreenBgBg2.rawTile.dx = iPoint2.x;
+            titleScreenBgBg2.rawTile.dy = iPoint2.y;
+            wrapper5.scaleY = customStageHeight / titleScreenBgBg2.rawTile.height;
             var titleMaskTile: h2d.Tile = this.titleMask.tile;
-            var var223: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var225: Float = var223;
-            var var226: Int = Std.int(var225);
-            var var231: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var rtBatchSize: Float = var231;
-            titleMaskTile.setSize(var226, Std.int(rtBatchSize));
+            var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth3: Float = customStageWidth2;
+            var customStageWidth4: Int = Std.int(customStageWidth3);
+            var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var rtBatchSize: Float = customStageHeight2;
+            titleMaskTile.setSize(customStageWidth4, Std.int(rtBatchSize));
             this.titleScreenBg.updateTitleScreen();
         }
     }

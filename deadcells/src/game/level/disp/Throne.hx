@@ -15,36 +15,36 @@ class Throne extends BiomeDisp {
     public function new(p: pr.Level, map: LevelMap) {
         super(p, map, null);
         Assets.loadAtlas(DynamicLoadAtlas.FxHandOfTheKing);
-        var var8: Float = 1e+20;
-        var var9: Float = 1e+20;
-        var var10: Float = -1e+20;
-        var var11: Float = -1e+20;
-        var var12: Bool = true;
-        for (var17 in this.level.map.rooms) {
-            for (var21 in (cast var17.markers : Array<Marker>)) {
-                if (var21.kind == "CustomDeco" && var21.customId == "tree") {
-                    var var38: Int;
-                    var38 = var17.x + var21.cx;
-                    var var40: Int;
-                    var40 = var17.y + var21.cy;
-                    if (var12 || var38 < var8) {
-                        var8 = var38;
+        var value: Float = 1e+20;
+        var value2: Float = 1e+20;
+        var value3: Float = -1e+20;
+        var value4: Float = -1e+20;
+        var flag: Bool = true;
+        for (room in this.level.map.rooms) {
+            for (marker in (cast room.markers : Array<Marker>)) {
+                if (marker.kind == "CustomDeco" && marker.customId == "tree") {
+                    var n: Int;
+                    n = room.x + marker.cx;
+                    var n2: Int;
+                    n2 = room.y + marker.cy;
+                    if (flag || n < value) {
+                        value = n;
                     }
-                    if (var12 || var40 < var9) {
-                        var9 = var40;
+                    if (flag || n2 < value2) {
+                        value2 = n2;
                     }
-                    if (var12 || var10 < var38 + var21.width) {
-                        var10 = var38 + var21.width;
+                    if (flag || value3 < n + marker.width) {
+                        value3 = n + marker.width;
                     }
-                    if (var12 || var11 < var40 + var21.height) {
-                        var11 = var40 + var21.height;
+                    if (flag || value4 < n2 + marker.height) {
+                        value4 = n2 + marker.height;
                     }
-                    var12 = false;
+                    flag = false;
                 }
             }
         }
-        this.horizonY = Math.round(var11 * 24.0);
-        this.centerX = Math.round((var10 + var8) * 0.5 * 24.0);
+        this.horizonY = Math.round(value4 * 24.0);
+        this.centerX = Math.round((value3 + value) * 0.5 * 24.0);
     }
 
     public override function render(): Void {
@@ -115,32 +115,32 @@ class Throne extends BiomeDisp {
         var atlasPages = atlas.pages;
         var p1: ParallaxBatch = super.createParallaxBatch(atlasPages[0], Const.DP_BACKGROUND);
         var l: ParallaxLayer = p1.createLayer(1, 0.6, 1.0);
-        var var132: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        for (length2 in (atlas.groups.get("cloudTile") : LibGroup).anim) {
-            var132.push(atlas.getTile("cloudTile", length2, 0.0, 1.0, null));
+        var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        for (length in (atlas.groups.get("cloudTile") : LibGroup).anim) {
+            tiles.push(atlas.getTile("cloudTile", length, 0.0, 1.0, null));
         }
-        l.hfill(var132, this.horizonY, null, null, null, this.rng.random, null);
-        var var52: Null<Int> = 0;
-        if (var52 == null) {
-            var52 = 0;
+        l.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
+        var n: Null<Int> = 0;
+        if (n == null) {
+            n = 0;
         }
-        var tl: h2d.Tile = atlas.getTile("cloudL", var52, 0.0, 1.0, null);
+        var tl: h2d.Tile = atlas.getTile("cloudL", n, 0.0, 1.0, null);
         tl.dx += 72;
         var el: ParallaxElement = l.alloc(tl);
         el.setPosition(vpX, this.horizonY);
-        var var148: Null<Int> = 0;
-        if (var148 == null) {
-            var148 = 0;
+        var n2: Null<Int> = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var tr: h2d.Tile = atlas.getTile("cloudR", var148, 1.0, 1.0, null);
+        var tr: h2d.Tile = atlas.getTile("cloudR", n2, 1.0, 1.0, null);
         var er: ParallaxElement = l.alloc(tr);
         er.setPosition(vpX + vpW, this.horizonY);
         l = p1.createLayer(1, 0.7, 1.0);
-        var var156: Null<Int> = 0;
-        if (var156 == null) {
-            var156 = 0;
+        var n3: Null<Int> = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var e: ParallaxElement = l.alloc(atlas.getTile("observatory", var156, 0.5, 1.0, null));
+        var e: ParallaxElement = l.alloc(atlas.getTile("observatory", n3, 0.5, 1.0, null));
         e.setPosition(this.centerX - 180, this.horizonY);
         l = p1.createLayer(1, 0.8, 1.0);
         e = l.alloc(atlas.getTile("arc", 0, cast 0, 1.0, null));
@@ -150,11 +150,11 @@ class Throne extends BiomeDisp {
         e = l.alloc(t);
         e.setPosition(vpX + vpW - 72, this.horizonY);
         l = p1.createLayer(1, 0.9, 1.0);
-        var var179: Null<Int> = 1;
-        if (var179 == null) {
-            var179 = 0;
+        var n4: Null<Int> = 1;
+        if (n4 == null) {
+            n4 = 0;
         }
-        t = atlas.getTile("murailleL", var179, 0.2, 1.0, null);
+        t = atlas.getTile("murailleL", n4, 0.2, 1.0, null);
         e = l.alloc(t);
         e.setPosition(this.centerX, this.horizonY);
         var x: Int = vpX + 96;
@@ -170,11 +170,11 @@ class Throne extends BiomeDisp {
         e = l.alloc(t1);
         e.setPosition(x, this.horizonY - 288);
         l = p1.createLayer(1, 0.95, 1.0);
-        var var209: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        for (var215 in (atlas.groups.get("bush") : LibGroup).anim) {
-            var209.push(atlas.getTile("bush", var215, 0.0, 1.0, null));
+        var tiles2: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        for (item in (atlas.groups.get("bush") : LibGroup).anim) {
+            tiles2.push(atlas.getTile("bush", item, 0.0, 1.0, null));
         }
-        l.hfill(var209, this.horizonY, null, null, 0.5, this.rng.random, null);
+        l.hfill(tiles2, this.horizonY, null, null, 0.5, this.rng.random, null);
         p = super.createParallax(0, 0.975, 1.0);
         p.x = this.centerX;
         p.y = this.horizonY;

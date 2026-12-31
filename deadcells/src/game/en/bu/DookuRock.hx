@@ -42,22 +42,22 @@ class DookuRock extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(this._level.slib, "towerProjectile", 0.5, 0.5, Const.DP_FOREGROUND_FX, null, null, null);
-        var spr2: HSprite = this.spr;
+        var spr: HSprite = this.spr;
         var rtLib:SpriteLib = null;
         var rtRandom = Std.random;
-        var lib2: SpriteLib = spr2.lib;
+        var lib: SpriteLib = spr.lib;
         var rtFrame = 0;
-        if (rtFrame < 0 || !lib2.groups.exists("towerProjectile") || (lib2.groups.get("towerProjectile") : LibGroup).frames.length <= rtFrame) {
+        if (rtFrame < 0 || !lib.groups.exists("towerProjectile") || (lib.groups.get("towerProjectile") : LibGroup).frames.length <= rtFrame) {
             throw "Unknown group " + "towerProjectile";
         }
-        var var60: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("towerProjectile") : LibGroup).frames.length);
-                spr2.set(rtLib, "towerProjectile", var60);
-        var var129: Null<Float> = 0.5;
-        if (var129 == null) {
-            var129 = 1.0;
+        var n: Int = (rtRandom == null ? Std.random : rtRandom)((lib.groups.get("towerProjectile") : LibGroup).frames.length);
+                spr.set(rtLib, "towerProjectile", n);
+        var value: Null<Float> = 0.5;
+        if (value == null) {
+            value = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(9237234, 1.2 * cast(var129, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(9237234, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
@@ -94,9 +94,9 @@ class DookuRock extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        var var26: Float = spr2.rotation + this.rotationSpeed * super.get_tmod();
-        spr2.rotation = var26;
+        var spr: HSprite = this.spr;
+        var rotation: Float = spr.rotation + this.rotationSpeed * super.get_tmod();
+        spr.rotation = rotation;
         if (!this.cd._hasSetF(1648361472, 0.03 * this.cd.baseFps, false)) {
             var os: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16737860, 0.3, 0.3);
             os.rotation = this.spr.rotation;

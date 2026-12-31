@@ -27,59 +27,59 @@ class Gift extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var6: LevelMap;
-        var var24: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var cx2: Int;
-        var var28: Int;
+        var n: Int;
         var yr2: Float;
-        var var9: LevelMap;
-        var var52: LevelMap;
+        var levelMap3: LevelMap;
+        var levelMap4: LevelMap;
         var cx3: Int;
         var cy2: Int;
-        var var63: Int;
+        var collision: Int;
         if (this.life > 0 && !this.destroyed) {
             if (this._level != null) {
                 if (this._level == null) {
-                    var6 = null;
+                    levelMap = null;
                 } else {
-                    var6 = this._level.map;
+                    levelMap = this._level.map;
                 }
-                if (var6 != null) {
+                if (levelMap != null) {
                     if (this._level == null) {
-                        var24 = null;
+                        levelMap2 = null;
                     } else {
-                        var24 = this._level.map;
+                        levelMap2 = this._level.map;
                     }
                     cx2 = this.cx;
-                    var28 = this.cy + 1;
-                    if (var24.hasColl(cx2, var28)) {
+                    n = this.cy + 1;
+                    if (levelMap2.hasColl(cx2, n)) {
                         yr2 = this.yr;
                         if (this._level == null) {
-                            var9 = null;
+                            levelMap3 = null;
                         } else {
-                            var9 = this._level.map;
+                            levelMap3 = this._level.map;
                         }
-                        if (yr2 >= var9.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        if (yr2 >= levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             return true;
                         }
                     }
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var52 = null;
+                            levelMap4 = null;
                         } else {
-                            var52 = this._level.map;
+                            levelMap4 = this._level.map;
                         }
                     } else {
                         return false;
                     }
                     cx3 = this.cx;
                     cy2 = this.cy;
-                    if (cx3 >= 0 && cx3 < var52.wid && cy2 >= 0 && cy2 < var52.hei) {
-                        var63 = var52.collisions[cx3 + cy2 * var52.wid];
+                    if (cx3 >= 0 && cx3 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei) {
+                        collision = levelMap4.collisions[cx3 + cy2 * levelMap4.wid];
                     } else {
                         return false;
                     }
-                    return var63 & 512 != 0;
+                    return collision & 512 != 0;
                 }
             }
             return false;
@@ -94,9 +94,9 @@ class Gift extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var4: Int = Const.DP_ROOM_MAIN;
+        var dpRoomMain: Int = Const.DP_ROOM_MAIN;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "christmasGift", 0.5, cast 1, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "christmasGift", 0.5, cast 1, dpRoomMain, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainAction");
         super.enableBar(12857172, false);
@@ -105,31 +105,31 @@ class Gift extends en.Interactive {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         super.colorBlink(16708028, cast 1, 0.25);
-        var var22: Bool;
+        var flag: Bool;
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
                 if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var22 = true;
+                    flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var var52: LevelMap = (this._level == null ? null : this._level.map);
-                    var var54: Int = this.cx;
-                    var var55: Int = this.cy;
-                    var22 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
+                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var cx: Int = this.cx;
+                    var cy: Int = this.cy;
+                    flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                 } else {
-                    var22 = false;
+                    flag = false;
                 }
             } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                var var52b: LevelMap = (this._level == null ? null : this._level.map);
-                var var54b: Int = this.cx;
-                var var55b: Int = this.cy;
-                var22 = var54b >= 0 && var54b < var52b.wid && var55b >= 0 && var55b < var52b.hei && var52b.collisions[var54b + var55b * var52b.wid] & 512 != 0;
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
+                flag = cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0;
             } else {
-                var22 = false;
+                flag = false;
             }
         } else {
-            var22 = false;
+            flag = false;
         }
-        if (var22) {
+        if (flag) {
             super.bump(-(Math.random() * 0.1) * a.dirSourceToTarget(), -(0.1 + Math.random() * 0.1), null);
         }
     }
@@ -157,19 +157,19 @@ class Gift extends en.Interactive {
 		e.xr = this.xr;
 		e.yr = this.yr;
 		e.dy = -0.3;
-		var var38: Int = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : Std.random(2) * 2 - 1);
-		e.dx = var38 * (0.2 + Math.random() * 0.2);
+		var dirSourceToTarget: Int = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : Std.random(2) * 2 - 1);
+		e.dx = dirSourceToTarget * (0.2 + Math.random() * 0.2);
 		var fx2: Fx = this._level.fx;
 		fx2.giftExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15523809, 13640757, (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0));
-		var var20: Null<Float> = 0.15;
-		var var21: Null<Float> = 0.3;
-		if (var21 == null) {
-			var21 = 0.1;
+		var value: Null<Float> = 0.15;
+		var value2: Null<Float> = 0.3;
+		if (value2 == null) {
+			value2 = 0.1;
 		}
-		if (var20 == null) {
-			var20 = 0.35;
+		if (value == null) {
+			value = 0.35;
 		}
-		this._level.fx.customMask(5154541, cast(var20, Float), 0.04, cast(var21, Float), cast(var21, Float) * 1.5, null);
+		this._level.fx.customMask(5154541, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
 		this._level.viewport.shakeS(0.1, 0.3, 0.4);
 		var audioRecv = this._level.lAudio;
 		var loader: hxd.res.Loader = hxd.Res.get_loader();

@@ -25,25 +25,25 @@ class EtheralDoorSocle extends en.Active {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-        if (spr2 != null && spr2.parent != null) {
-            spr2.parent.removeChild(spr2);
+        var spr: HSprite = this.spr;
+        if (spr != null && spr.parent != null) {
+            spr.parent.removeChild(spr);
         }
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
-        var var14: Bool;
+        var flag: Bool;
         switch (x) {
             case 89, 90, 91:
             default:
                 if (this.door != null) {
-                    var door2: en.inter.door.EtheralDoor;
-                    door2 = this.door;
-                    var14 = door2.life > 0 && !door2.destroyed;
+                    var door: en.inter.door.EtheralDoor;
+                    door = this.door;
+                    flag = door.life > 0 && !door.destroyed;
                 } else {
-                    var14 = false;
+                    flag = false;
                 }
-                if (var14) {
+                if (flag) {
                     this.door.setAffectS(x, sec, val, ignoreResist);
                 }
         }
@@ -53,14 +53,14 @@ class EtheralDoorSocle extends en.Active {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var9: Bool;
+        var flag: Bool;
         if (this.door != null) {
-            var door2: en.inter.door.EtheralDoor = this.door;
-            var9 = !(door2.life > 0 && !door2.destroyed);
+            var door: en.inter.door.EtheralDoor = this.door;
+            flag = !(door.life > 0 && !door.destroyed);
         } else {
-            var9 = true;
+            flag = true;
         }
-        if (var9) {
+        if (flag) {
             return;
         }
         this.door.applyAttackResult(a);
@@ -68,14 +68,14 @@ class EtheralDoorSocle extends en.Active {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var8: Bool;
+        var flag: Bool;
         if (this.door != null) {
-            var door2: en.inter.door.EtheralDoor = this.door;
-            var8 = !(door2.life > 0 && !door2.destroyed);
+            var door: en.inter.door.EtheralDoor = this.door;
+            flag = !(door.life > 0 && !door.destroyed);
         } else {
-            var8 = true;
+            flag = true;
         }
-        if (var8) {
+        if (flag) {
             super.destroy();
         }
     }

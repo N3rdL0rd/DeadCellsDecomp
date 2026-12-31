@@ -33,39 +33,39 @@ class HeroDeathBase extends GameCinematic {
         if (!lostBody) {
             pr.Game.ME.curLevel.viewport.track(this.corpse, null);
         }
-        var var84: Entity = (this.hero.lastAtkData != null && this.hero.lastAtkData.source != null && Std.is(this.hero.lastAtkData.source, en.Mob) ? this.hero.lastAtkData.source : null);
-        this.attacker = var84;
+        var source: Entity = (this.hero.lastAtkData != null && this.hero.lastAtkData.source != null && Std.is(this.hero.lastAtkData.source, en.Mob) ? this.hero.lastAtkData.source : null);
+        this.attacker = source;
         if (this.attacker != null) {
-            var attacker2: Entity = this.attacker;
-            var mob: en.Mob = Std.downcast(attacker2, en.Mob);
-            var var40: Bool;
+            var attacker: Entity = this.attacker;
+            var mob: en.Mob = Std.downcast(attacker, en.Mob);
+            var flag: Bool;
             if (mob != null) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                var40 = mob._infos.props != null;
+                flag = mob._infos.props != null;
             } else {
-                var40 = false;
+                flag = false;
             }
-            var var43: Bool;
-            if (var40) {
+            var flag2: Bool;
+            if (flag) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                var43 = mob._infos.props.highlightOnKill != null;
+                flag2 = mob._infos.props.highlightOnKill != null;
             } else {
-                var43 = false;
+                flag2 = false;
             }
-            var var111: Bool;
-            if (var43) {
+            var flag3: Bool;
+            if (flag2) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                var111 = !cast(mob._infos.props.highlightOnKill, Bool);
+                flag3 = !cast(mob._infos.props.highlightOnKill, Bool);
             } else {
-                var111 = false;
+                flag3 = false;
             }
-            if (var111) {
+            if (flag3) {
                 this.attacker = null;
             }
         }
@@ -74,12 +74,12 @@ class HeroDeathBase extends GameCinematic {
             dooku[0].deathTaunt();
         }
         if (this.attacker != null && this.attacker.spr != null) {
-            var corpse2: en.HeroDeadCorpse = this.corpse;
-            var var132: Int = (-this.hero.lastAtkData.dirSourceToTarget() >= 0 ? 1 : -1);
-            if (corpse2.onDirChange != null && corpse2.dir != var132) {
-                corpse2.onDirChange(var132);
+            var corpse: en.HeroDeadCorpse = this.corpse;
+            var dir: Int = (-this.hero.lastAtkData.dirSourceToTarget() >= 0 ? 1 : -1);
+            if (corpse.onDirChange != null && corpse.dir != dir) {
+                corpse.onDirChange(dir);
             }
-            @:bypassAccessor corpse2.dir = var132;
+            @:bypassAccessor corpse.dir = dir;
             this.attacker.setSpriteParent(this.container);
         }
         for (e1 in this.hero._level.entities) {
@@ -104,12 +104,12 @@ class HeroDeathBase extends GameCinematic {
         this.hom.hasGravity = false;
         this.hom.disableRepellingForS(99999.0, true);
         this.hom.bodyScale = 0.0;
-        var hom2: en.Homunculus = this.hom;
-        var var26: Int = (-this.corpse.dir >= 0 ? 1 : -1);
-        if (hom2.onDirChange != null && hom2.dir != var26) {
-            hom2.onDirChange(var26);
+        var hom: en.Homunculus = this.hom;
+        var dir: Int = (-this.corpse.dir >= 0 ? 1 : -1);
+        if (hom.onDirChange != null && hom.dir != dir) {
+            hom.onDirChange(dir);
         }
-        @:bypassAccessor hom2.dir = var26;
+        @:bypassAccessor hom.dir = dir;
     }
 
     public function gameOverTitle(): Void {

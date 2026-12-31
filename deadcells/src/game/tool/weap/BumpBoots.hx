@@ -12,30 +12,30 @@ class BumpBoots extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
         var owner2: en.Hero = this.owner;
-        var var32: Float = 0.2 * this.owner.dir;
+        var value: Float = 0.2 * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
-            var var36: Int = (var32 > 0.0 ? 1 : -1);
-            var var44: Float = 0.5 + (owner2.dx + owner2.bdx + (var32 < 0.0 ? -var32 : var32)) * 5.0;
-            var var46: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner2.get_pf() == null) {
-                var46 = 0.0;
+                value3 = 0.0;
             } else {
-                var var50: Float;
-                var50 = owner2.cx + owner2.xr;
-                var var52: Int;
-                if (var36 == -1) {
-                    var52 = owner2.get_pf().left;
+                var value4: Float;
+                value4 = owner2.cx + owner2.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = owner2.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner2.get_pf();
-                    var52 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var59: Float;
-                var59 = var50 - var52;
-                var46 = (var59 < 0.0 ? -var59 : var59);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var44 < var46) {
-                (cast owner2 : Entity).bump(var32, 0.0, true);
+            if (value2 < value3) {
+                (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         var anyHit: Bool = false;
@@ -44,8 +44,8 @@ class BumpBoots extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var64: tool.Team = owner3._team;
-            e = var64.opponentsIterator.reset(var64);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -65,52 +65,52 @@ class BumpBoots extends tool.Cooldown.Weapon {
         if (atk.isSuccess() && Std.is(e, en.Mob)) {
             e.setAffectS(17, 3.0);
             e.setAffectS(65, 5.0);
-            var item2: tool.InventItem = this.item;
-            if (item2._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item2.kind;
-                var var21: String;
-                switch (kind2) {
+                var kind: tool.InventItemKind;
+                kind = item.kind;
+                var enumParam: String;
+                switch (kind) {
                     case Weapon(enumParam133):
-                        var21 = enumParam133;
+                        enumParam = enumParam133;
                     case Active(enumParam134):
-                        var21 = enumParam134;
+                        enumParam = enumParam134;
                     case Talisman(enumParam135):
-                        var21 = enumParam135;
+                        enumParam = enumParam135;
                     case BagItem(enumParam136):
-                        var21 = enumParam136;
+                        enumParam = enumParam136;
                     case __D_Passive:
-                        var21 = null;
+                        enumParam = null;
                     case Consumable(enumParam137):
-                        var21 = enumParam137;
+                        enumParam = enumParam137;
                     case PreciousLoot(enumParam138):
-                        var21 = enumParam138;
+                        enumParam = enumParam138;
                     case Meta(enumParam139):
-                        var21 = enumParam139;
+                        enumParam = enumParam139;
                     case Perk(enumParam140):
-                        var21 = enumParam140;
+                        enumParam = enumParam140;
                     case Skin(enumParam141):
-                        var21 = enumParam141;
+                        enumParam = enumParam141;
                     case Head(enumParam142):
-                        var21 = enumParam142;
+                        enumParam = enumParam142;
                     case Aspect(enumParam143):
-                        var21 = enumParam143;
+                        enumParam = enumParam143;
                     case BossRushStatueUnlock(enumParam144):
-                        var21 = enumParam144;
+                        enumParam = enumParam144;
                 }
-                item2._itemData = dataItem.byId.get(var21);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var var24: Float = Const.scaleHeroValueToTier(item2._itemData.props.power2, this.owner.getRelevantTierFor(this.item));
-            var24 *= 1.0 + this.item.getDamageBonus();
-            e.setAffectS(104, 0.66, var24, null);
+            var scaleHeroValueToTier: Float = Const.scaleHeroValueToTier(item._itemData.props.power2, this.owner.getRelevantTierFor(this.item));
+            scaleHeroValueToTier *= 1.0 + this.item.getDamageBonus();
+            e.setAffectS(104, 0.66, scaleHeroValueToTier, null);
         }
         if (atk.isSuccess() && Std.is(e, en.Mob) && (cast e : en.Mob).hasSkillCharging()) {
             if (e.affects[8].length <= 0) {
-                var var82: Float;
-                var82 = cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(34, 1, 8, null);
-                e.setAffectS(8, var82);
+                var value: Float;
+                value = cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(34, 1, 8, null);
+                e.setAffectS(8, value);
             }
         }
         if (super.isLastCycle() && Std.is(e, en.Mob)) {

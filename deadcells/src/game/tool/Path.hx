@@ -8,9 +8,9 @@ class Path implements hxbit.Serializable {
 
     public function new() {
         this.length = this.offset = 0;
-        var var4: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
-        var4[1] = cast null;
-        this.data = cast var4;
+        var data: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
+        data[1] = cast null;
+        this.data = cast data;
         for (i in 0...this.data.length) {
             this.data[i] = new tool.CPoint(0, 0);
         }
@@ -18,10 +18,10 @@ class Path implements hxbit.Serializable {
 
     public function grow(): Void {
         var end: Int = this.data.length;
-        var var4: Int = end * 2;
+        var n: Int = end * 2;
         var ndata: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
-        if (var4 > 0) {
-            ndata[var4 - 1] = cast null;
+        if (n > 0) {
+            ndata[n - 1] = cast null;
         }
         for (i in 0...ndata.length) {
             ndata[i] = new tool.CPoint(0, 0);

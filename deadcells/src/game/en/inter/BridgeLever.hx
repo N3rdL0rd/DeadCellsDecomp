@@ -32,93 +32,93 @@ class BridgeLever extends en.Interactive {
     }
 
     public function getBridge(): Void {
-        var pivot2: SpritePivot;
+        var pivot: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
-        var var32: LibGroup;
+        var libGroup: LibGroup;
         var lib2: SpriteLib;
         var groupName3: String;
-        var var118: LibGroup;
-        var var37: FrameData;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         if (this.bridge != null) {
             return;
         }
         var bridges: Array<en.inter.PurpleBridge> = ([] : Array<en.inter.PurpleBridge>);
-        for (var49 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4310) : Array<en.inter.PurpleBridge>)) {
-            var var54: Int;
-            if (var49._level == null) {
-                var54 = -1;
+        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4310) : Array<en.inter.PurpleBridge>)) {
+            var n: Int;
+            if (item._level == null) {
+                n = -1;
             } else {
-                var var15: LevelMap;
-                if (var49._level == null) {
-                    var15 = null;
+                var levelMap: LevelMap;
+                if (item._level == null) {
+                    levelMap = null;
                 } else {
-                    var15 = var49._level.map;
+                    levelMap = item._level.map;
                 }
-                var cx2: Int = var49.cx;
-                var cy2: Int = var49.cy;
-                var var63: Int;
-                if (cx2 >= 0 && cx2 < var15.wid && cy2 >= 0 && cy2 < var15.hei) {
-                    var63 = var15.cellToRoom[cx2 + cy2 * var15.wid];
+                var cx2: Int = item.cx;
+                var cy2: Int = item.cy;
+                var cellToRoom: Int;
+                if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
+                    cellToRoom = levelMap.cellToRoom[cx2 + cy2 * levelMap.wid];
                 } else {
-                    var63 = -1;
+                    cellToRoom = -1;
                 }
-                var54 = var63;
+                n = cellToRoom;
             }
-            var var68: Int;
+            var n2: Int;
             if ((this : BridgeLever)._level == null) {
-                var68 = -1;
+                n2 = -1;
             } else {
-                var var70: LevelMap;
+                var levelMap2: LevelMap;
                 if ((this : BridgeLever)._level == null) {
-                    var70 = null;
+                    levelMap2 = null;
                 } else {
-                    var70 = (this : BridgeLever)._level.map;
+                    levelMap2 = (this : BridgeLever)._level.map;
                 }
                 var cx3: Int = (this : BridgeLever).cx;
                 var cy3: Int = (this : BridgeLever).cy;
-                var var82: Int;
-                if (cx3 >= 0 && cx3 < var70.wid && cy3 >= 0 && cy3 < var70.hei) {
-                    var82 = var70.cellToRoom[cx3 + cy3 * var70.wid];
+                var cellToRoom2: Int;
+                if (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei) {
+                    cellToRoom2 = levelMap2.cellToRoom[cx3 + cy3 * levelMap2.wid];
                 } else {
-                    var82 = -1;
+                    cellToRoom2 = -1;
                 }
-                var68 = var82;
+                n2 = cellToRoom2;
             }
-            if (var54 == var68) {
-                bridges.push(var49);
+            if (n == n2) {
+                bridges.push(item);
             }
         }
         this.bridge = bridges[0];
         if (!this.bridge.isBridgeUp) {
             this.spr.set(null, "End");
-            for (var44 in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
-                var var45: Room;
-                if (var44._level == null) {
-                    var45 = null;
+            for (entitiesByCla in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
+                var roomAt: Room;
+                if (entitiesByCla._level == null) {
+                    roomAt = null;
                 } else {
-                    var var169: LevelMap;
-                    if (var44._level == null) {
-                        var169 = null;
+                    var levelMap3: LevelMap;
+                    if (entitiesByCla._level == null) {
+                        levelMap3 = null;
                     } else {
-                        var169 = var44._level.map;
+                        levelMap3 = entitiesByCla._level.map;
                     }
-                    var45 = var169.getRoomAt(var44.cx, var44.cy);
+                    roomAt = levelMap3.getRoomAt(entitiesByCla.cx, entitiesByCla.cy);
                 }
-                var var46: Room;
+                var roomAt2: Room;
                 if (this._level == null) {
-                    var46 = null;
+                    roomAt2 = null;
                 } else {
-                    var var175: LevelMap;
+                    var levelMap4: LevelMap;
                     if (this._level == null) {
-                        var175 = null;
+                        levelMap4 = null;
                     } else {
-                        var175 = this._level.map;
+                        levelMap4 = this._level.map;
                     }
-                    var46 = var175.getRoomAt(this.cx, this.cy);
+                    roomAt2 = levelMap4.getRoomAt(this.cx, this.cy);
                 }
-                if (var45 == var46) {
-                    var44.isActive = false;
+                if (roomAt == roomAt2) {
+                    entitiesByCla.isActive = false;
                 }
             }
         }
@@ -127,9 +127,9 @@ class BridgeLever extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Levier.atlas");
-        var var6: Int = Const.DP_ROOM_BACK;
+        var dpRoomBack: Int = Const.DP_ROOM_BACK;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "Start", 0.5, 0.5, var6, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Levier0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "Start", 0.5, 0.5, dpRoomBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Levier0_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setGlowColor(9459750, null, null, null);
     }
 
@@ -159,9 +159,9 @@ class BridgeLever extends en.Interactive {
         gc.cm.__add(function() {}, 865, null);
         gc.cm.__add(function() { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/purpleDLC_leverBridge.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
         gc.cm.__add(function() {
-        var play2: AnimManager = this.spr.get_anim().play("Activation", null, null);
-        play2.play("End", 1, true);
-        play2.stopOnLastFrame();
+        var play: AnimManager = this.spr.get_anim().play("Activation", null, null);
+        play.play("End", 1, true);
+        play.stopOnLastFrame();
     }, 0, null);
         gc.cm.__add(function() {}, 3000, null);
         gc.cm.__add(function() {
@@ -170,67 +170,67 @@ class BridgeLever extends en.Interactive {
         this._level.viewport.goTo((arg0Bridge.cx + arg0Bridge.xr) * 24.0 + this.bridge.dir * 6 * 24, (arg0Bridge2.cy + arg0Bridge2.yr) * 24.0 - arg0Bridge2.hei * 0.5 - 48.0, null);
     }, 0, null);
         gc.cm.__add(function() {
-        var viewport2: Viewport = this._level.viewport;
-        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 0.7, null, 500.0).update(viewport2.updateSizes);
+        var viewport: Viewport = this._level.viewport;
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 0.7, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
         gc.cm.__add(function() {
-        var viewport2: Viewport = this._level.viewport;
-        viewport2.customSlowSpeed = -1.0;
-        viewport2.cd._setCd(159383552, 4.0 * viewport2.cd.baseFps, false, null);
+        var viewport: Viewport = this._level.viewport;
+        viewport.customSlowSpeed = -1.0;
+        viewport.cd._setCd(159383552, 4.0 * viewport.cd.baseFps, false, null);
     }, 0, null);
         gc.cm.__add(() -> {
-        var bridge2: en.inter.PurpleBridge = this.bridge;
-        var var4: Int = Type.enumIndex(bridge2.triggerability);
-        switch (var4) {
+        var bridge: en.inter.PurpleBridge = this.bridge;
+        var enumIndex: Int = Type.enumIndex(bridge.triggerability);
+        switch (enumIndex) {
             case 0:
             case 1:
-                bridge2.triggerability = Triggerability.Never;
-                var var8: BridgeLever = this;
-                var var6: en.Hero = by;
-                bridge2.onDistantTrigger(var8, var6);
+                bridge.triggerability = Triggerability.Never;
+                var this2: BridgeLever = this;
+                var by2: en.Hero = by;
+                bridge.onDistantTrigger(this2, by2);
             case 2:
-                var var9: BridgeLever = this;
-                var var10: en.Hero = by;
-                bridge2.onDistantTrigger(var9, var10);
+                var this3: BridgeLever = this;
+                var by3: en.Hero = by;
+                bridge.onDistantTrigger(this3, by3);
         }
         return;
     }, 0, null);
         gc.cm.__add(function() {}, 4000, null);
         gc.cm.__add(function() {
-        var var11: Room;
-        var var12: LevelMap;
-        var var13: Room;
-        var var24: LevelMap;
-        for (var9 in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
-            if (var9._level == null) {
-                var11 = null;
+        var roomAt: Room;
+        var levelMap: LevelMap;
+        var roomAt2: Room;
+        var levelMap2: LevelMap;
+        for (this3 in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
+            if (this3._level == null) {
+                roomAt = null;
             } else {
-                if (var9._level == null) {
-                    var12 = null;
+                if (this3._level == null) {
+                    levelMap = null;
                 } else {
-                    var12 = var9._level.map;
+                    levelMap = this3._level.map;
                 }
-                var11 = var12.getRoomAt(var9.cx, var9.cy);
+                roomAt = levelMap.getRoomAt(this3.cx, this3.cy);
             }
             if (this._level == null) {
-                var13 = null;
+                roomAt2 = null;
             } else {
                 if (this._level == null) {
-                    var24 = null;
+                    levelMap2 = null;
                 } else {
-                    var24 = this._level.map;
+                    levelMap2 = this._level.map;
                 }
-                var13 = var24.getRoomAt(this.cx, this.cy);
+                roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
-            if (var11 == var13) {
-                var9.isActive = false;
+            if (roomAt == roomAt2) {
+                this3.isActive = false;
             }
         }
     }, 0, null);
         gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
         gc.cm.__add(function() {
-        var viewport2: Viewport = this._level.viewport;
-        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        var viewport: Viewport = this._level.viewport;
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }

@@ -57,8 +57,8 @@ class SuspendedWeight extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         super.set_easeSpritePos(true);
-        var weightName2: String = this.weightName;
-        switch (weightName2) {
+        var weightName: String = this.weightName;
+        switch (weightName) {
             case "BoxWeight":
                 super.initSprite(Assets.gameElements, this.weightName, 0.51, 0.89, Const.DP_ROOM_MAIN, null, null, null);
             case "cage":
@@ -89,161 +89,161 @@ class SuspendedWeight extends Entity {
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
         if (this.canHit) {
-            var var13: Bool;
+            var flag: Bool;
             if (this.alreadyHitEntities != null) {
-                var var6: Int;
-                var6 = e.__uid;
-                var var7: Int;
-                var7 = -1;
-                var var8: Int;
-                var8 = -1;
-                for (var10 in this.alreadyHitEntities) {
-                    var8++;
-                    if (var10 == var6) {
-                        var7 = var8;
+                var uid: Int;
+                uid = e.__uid;
+                var n: Int;
+                n = -1;
+                var n2: Int;
+                n2 = -1;
+                for (alreadyHitEntity in this.alreadyHitEntities) {
+                    n2++;
+                    if (alreadyHitEntity == uid) {
+                        n = n2;
                         break;
                     }
                 }
-                var13 = var7 >= 0;
+                flag = n >= 0;
             } else {
-                var13 = false;
+                flag = false;
             }
-            if (var13) {
+            if (flag) {
                 return;
             }
             var a: tool.atk.AttackData;
             if (e._team == this._level.teamMob && Std.is(e, en.Mob)) {
-                var var19: Array<Float>;
-                var19 = [30.0];
+                var values: Array<Float>;
+                values = [30.0];
                 var rand: libs.Rand = null;
-                var var60: Float;
-                if (var19.length == 1) {
+                var value: Float;
+                if (values.length == 1) {
                     if (Cdb.NO_RANDOM) {
-                        var60 = var19[0];
+                        value = values[0];
                     } else {
-                        var var63: Float;
-                        var63 = var19[0];
-                        var var24: Float;
+                        var value2: Float;
+                        value2 = values[0];
+                        var value3: Float;
                         if (rand == null) {
-                            var24 = 0.9 + Math.random() * 0.20000000000000007;
+                            value3 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
-                            var var73: Float;
-                            var73 = (rand.seed * 16807.0) % 2147483647.0;
-                            rand.seed = var73;
-                            var24 = 0.9 + ((Std.int(var73) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                            var seed: Float;
+                            seed = (rand.seed * 16807.0) % 2147483647.0;
+                            rand.seed = seed;
+                            value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
-                        var var85: Float;
-                        var85 = var63 * var24;
-                        var var98: Float = (Type.typeof(var19[0]) == Type.ValueType.TInt ? Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0))) : var85);
-                        var60 = var98;
+                        var value4: Float;
+                        value4 = value2 * value3;
+                        var value5: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
+                        value = value5;
                     }
                 } else {
                     if (rand == null) {
-                        var var101: Float;
-                        var101 = var19[0];
-                        var var120: Float;
-                        var120 = var19[1];
-                        var60 = var101 + Math.random() * (var120 - var101);
+                        var value6: Float;
+                        value6 = values[0];
+                        var value7: Float;
+                        value7 = values[1];
+                        value = value6 + Math.random() * (value7 - value6);
                     } else {
-                        var var117: Float;
-                        var117 = var19[0];
-                        var var125: Float;
-                        var125 = (rand.seed * 16807.0) % 2147483647.0;
-                        rand.seed = var125;
-                        var60 = var117 + (((Std.int(var125) & 1073741823) : Int) % 10007 / 10007.0) * (var19[1] - var117);
+                        var value8: Float;
+                        value8 = values[0];
+                        var seed2: Float;
+                        seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                        rand.seed = seed2;
+                        value = value8 + (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0) * (values[1] - value8);
                     }
                 }
-                a = tool.atk.AttackUtils.createFromHeroAndHit(this, var60, null, e);
+                a = tool.atk.AttackUtils.createFromHeroAndHit(this, value, null, e);
                 if (a.isSuccess()) {
                     e.setAffectS(8, cast 4);
                 }
             } else {
                 if (this.source != null && Std.is(this.source, en.Mob) && Std.is(e, en.Hero)) {
-                    var var160: Array<Float>;
-                    var160 = [10.0];
+                    var values2: Array<Float>;
+                    values2 = [10.0];
                     var rand: libs.Rand = null;
-                    var var172: Float;
-                    if (var160.length == 1) {
+                    var value9: Float;
+                    if (values2.length == 1) {
                         if (Cdb.NO_RANDOM) {
-                            var172 = var160[0];
+                            value9 = values2[0];
                         } else {
-                            var var175: Float;
-                            var175 = var160[0];
-                            var var184: Float;
+                            var value10: Float;
+                            value10 = values2[0];
+                            var value11: Float;
                             if (rand == null) {
-                                var184 = 0.9 + Math.random() * 0.20000000000000007;
+                                value11 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var189: Float;
-                                var189 = (rand.seed * 16807.0) % 2147483647.0;
-                                rand.seed = var189;
-                                var184 = 0.9 + ((Std.int(var189) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed3: Float;
+                                seed3 = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed3;
+                                value11 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var202: Float;
-                            var202 = var175 * var184;
-                            var var218: Float = (Type.typeof(var160[0]) == Type.ValueType.TInt ? Std.int((var202 > 0.0 ? var202 + 0.5 : (var202 < 0.0 ? var202 - 0.5 : 0.0))) : var202);
-                            var172 = var218;
+                            var value12: Float;
+                            value12 = value10 * value11;
+                            var value13: Float = (Type.typeof(values2[0]) == Type.ValueType.TInt ? Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) : value12);
+                            value9 = value13;
                         }
                     } else {
                         if (rand == null) {
-                            var var221: Float;
-                            var221 = var160[0];
-                            var var240: Float;
-                            var240 = var160[1];
-                            var172 = var221 + Math.random() * (var240 - var221);
+                            var value14: Float;
+                            value14 = values2[0];
+                            var value15: Float;
+                            value15 = values2[1];
+                            value9 = value14 + Math.random() * (value15 - value14);
                         } else {
-                            var var237: Float;
-                            var237 = var160[0];
-                            var var245: Float;
-                            var245 = (rand.seed * 16807.0) % 2147483647.0;
-                            rand.seed = var245;
-                            var172 = var237 + (((Std.int(var245) & 1073741823) : Int) % 10007 / 10007.0) * (var160[1] - var237);
+                            var value16: Float;
+                            value16 = values2[0];
+                            var seed4: Float;
+                            seed4 = (rand.seed * 16807.0) % 2147483647.0;
+                            rand.seed = seed4;
+                            value9 = value16 + (((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0) * (values2[1] - value16);
                         }
                     }
-                    a = tool.atk.AttackUtils.createFromMobAndHit(this, var172, null, e);
+                    a = tool.atk.AttackUtils.createFromMobAndHit(this, value9, null, e);
                 }
             }
             if (Std.is(e, en.inter.BreakableTile)) {
-                var var274: Array<Float>;
-                var274 = [30.0];
+                var values3: Array<Float>;
+                values3 = [30.0];
                 var rand: libs.Rand = null;
-                var var286: Float;
-                if (var274.length == 1) {
+                var value17: Float;
+                if (values3.length == 1) {
                     if (Cdb.NO_RANDOM) {
-                        var286 = var274[0];
+                        value17 = values3[0];
                     } else {
-                        var var289: Float;
-                        var289 = var274[0];
-                        var var298: Float;
+                        var value18: Float;
+                        value18 = values3[0];
+                        var value19: Float;
                         if (rand == null) {
-                            var298 = 0.9 + Math.random() * 0.20000000000000007;
+                            value19 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
-                            var var303: Float;
-                            var303 = (rand.seed * 16807.0) % 2147483647.0;
-                            rand.seed = var303;
-                            var298 = 0.9 + ((Std.int(var303) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                            var seed5: Float;
+                            seed5 = (rand.seed * 16807.0) % 2147483647.0;
+                            rand.seed = seed5;
+                            value19 = 0.9 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
-                        var var316: Float;
-                        var316 = var289 * var298;
-                        var var332: Float = (Type.typeof(var274[0]) == Type.ValueType.TInt ? Std.int((var316 > 0.0 ? var316 + 0.5 : (var316 < 0.0 ? var316 - 0.5 : 0.0))) : var316);
-                        var286 = var332;
+                        var value20: Float;
+                        value20 = value18 * value19;
+                        var value21: Float = (Type.typeof(values3[0]) == Type.ValueType.TInt ? Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) : value20);
+                        value17 = value21;
                     }
                 } else {
                     if (rand == null) {
-                        var var335: Float;
-                        var335 = var274[0];
-                        var var354: Float;
-                        var354 = var274[1];
-                        var286 = var335 + Math.random() * (var354 - var335);
+                        var value22: Float;
+                        value22 = values3[0];
+                        var value23: Float;
+                        value23 = values3[1];
+                        value17 = value22 + Math.random() * (value23 - value22);
                     } else {
-                        var var351: Float;
-                        var351 = var274[0];
-                        var var359: Float;
-                        var359 = (rand.seed * 16807.0) % 2147483647.0;
-                        rand.seed = var359;
-                        var286 = var351 + (((Std.int(var359) & 1073741823) : Int) % 10007 / 10007.0) * (var274[1] - var351);
+                        var value24: Float;
+                        value24 = values3[0];
+                        var seed6: Float;
+                        seed6 = (rand.seed * 16807.0) % 2147483647.0;
+                        rand.seed = seed6;
+                        value17 = value24 + (((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0) * (values3[1] - value24);
                     }
                 }
-                a = tool.atk.AttackUtils.createFromMobAndHit(this, var286, null, e);
+                a = tool.atk.AttackUtils.createFromMobAndHit(this, value17, null, e);
                 (cast e : en.inter.BreakableTile).applyAttackResult(a);
                 this._level.fx.simpleSmoke((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 1447446);
             }

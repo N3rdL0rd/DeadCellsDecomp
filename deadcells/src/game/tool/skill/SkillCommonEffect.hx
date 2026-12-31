@@ -65,31 +65,31 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
         if (this.cautiousBumpX == 0.0 && this.cautiousBumpY == 0.0) {
             return;
         }
-        var var24: Float = this.cautiousBumpX * this.skill.owner.dir;
+        var value: Float = this.cautiousBumpX * this.skill.owner.dir;
         var cautiousBumpY2: Float = this.cautiousBumpY;
         if (e.life > 0 && !e.destroyed) {
-            var var27: Int = (var24 > 0.0 ? 1 : -1);
-            var var34: Float = 0.5 + (e.dx + e.bdx + (var24 < 0.0 ? -var24 : var24)) * 5.0;
-            var var36: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (e.dx + e.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (!(e.get_pf() == null)) {
-                var var40: Float;
-                var40 = e.cx + e.xr;
-                var var42: Int;
-                if (var27 == -1) {
-                    var42 = e.get_pf().left;
+                var value4: Float;
+                value4 = e.cx + e.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = e.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = e.get_pf();
-                    var42 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var49: Float;
-                var49 = var40 - var42;
-                var36 = (var49 < 0.0 ? -var49 : var49);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             } else {
-                var36 = 0.0;
+                value3 = 0.0;
             }
-            if (var34 < var36) {
-                e.bump(var24, cautiousBumpY2, true);
+            if (value2 < value3) {
+                e.bump(value, cautiousBumpY2, true);
             }
         }
     }
@@ -109,27 +109,27 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
             case "ClosestEnemy":
                 entities.push(this.getClosestOpponent());
             case "Custom":
-                var var46: Int = 0;
+                var n: Int = 0;
                 var customCommonEffectTarget: Array<Entity> = this.skill.getCustomCommonEffectTarget(this.customId);
                 while (true) {
-                    if (var46 >= customCommonEffectTarget.length) {
+                    if (n >= customCommonEffectTarget.length) {
                         break;
                     }
-                    entity = customCommonEffectTarget[var46];
-                    var46++;
+                    entity = customCommonEffectTarget[n];
+                    n++;
                     entities.push(entity);
                 }
             case "Hero":
                 entities.push(pr.Game.ME.hero);
             case "HitEnemy":
-                var var52: Int = 0;
+                var n2: Int = 0;
                 var skillHitEntities: Array<Entity> = cast this.skill.hitEntities;
                 while (true) {
-                    if (var52 >= skillHitEntities.length) {
+                    if (n2 >= skillHitEntities.length) {
                         break;
                     }
-                    entity = skillHitEntities[var52];
-                    var52++;
+                    entity = skillHitEntities[n2];
+                    n2++;
                     entities.push(entity);
                 }
             case "Self":
@@ -146,8 +146,8 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
         if (skillOwner._team == null) {
             opponent = null;
         } else {
-            var var20: tool.Team = skillOwner._team;
-            opponent = var20.opponentsIterator.reset(var20);
+            var team: tool.Team = skillOwner._team;
+            opponent = team.opponentsIterator.reset(team);
         }
         while (opponent.hasNext()) {
             var opponent1: Entity;
@@ -157,11 +157,11 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
             if (opponent1 == null) {
                 dist = 99999.0;
             } else {
-                var var27: Float = (skillOwner2.cx + skillOwner2.xr) * 24.0;
-                var var35: Float = (skillOwner2.cy + skillOwner2.yr) * 24.0 - skillOwner2.hei * 0.5;
-                var var41: Float = (opponent1.cx + opponent1.xr) * 24.0;
-                var var49: Float = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5;
-                dist = Math.sqrt((var27 - var41) * (var27 - var41) + (var35 - var49) * (var35 - var49));
+                var value: Float = (skillOwner2.cx + skillOwner2.xr) * 24.0;
+                var value2: Float = (skillOwner2.cy + skillOwner2.yr) * 24.0 - skillOwner2.hei * 0.5;
+                var value3: Float = (opponent1.cx + opponent1.xr) * 24.0;
+                var value4: Float = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5;
+                dist = Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4));
             }
             if (dist < closestDist) {
                 closestOpponent = opponent1;

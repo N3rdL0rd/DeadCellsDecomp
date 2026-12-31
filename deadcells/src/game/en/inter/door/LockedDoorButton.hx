@@ -32,62 +32,62 @@ class LockedDoorButton extends en.Interactive {
         }
         super.initSprite(Assets.common, "lock", 0.5, 1.0, Const.DP_ROOM_WALLS, null, null, null);
         this._level.lDisp.applyLayerConf(this.spr, "MainProps", true);
-        var lDisp2: LevelDisp = this._level.lDisp;
-        var scrollerAmbientLight: h3d.Vector = lDisp2.level.scroller.ambientLight;
+        var lDisp: LevelDisp = this._level.lDisp;
+        var scrollerAmbientLight: h3d.Vector = lDisp.level.scroller.ambientLight;
         var w2: Float = scrollerAmbientLight.w;
-        var var25: Float = clamp(w2);
-        var var90: Int = Std.int(var25 * 255.0 + 0.499) << 24;
+        var clamp2: Float = clamp(w2);
+        var n: Int = Std.int(clamp2 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerAmbientLight.x;
-        var var30: Float = clamp(x2);
-        var var96: Int = var90 | Std.int(var30 * 255.0 + 0.499) << 16;
+        var clamp3: Float = clamp(x2);
+        var n2: Int = n | Std.int(clamp3 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerAmbientLight.y;
-        var var36: Float = clamp(y2);
-        var var103: Int = var96 | Std.int(var36 * 255.0 + 0.499) << 8;
+        var clamp4: Float = clamp(y2);
+        var n3: Int = n2 | Std.int(clamp4 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerAmbientLight.z;
-        var var41: Float = clamp(z2);
-        var var111: Int = var103 | Std.int(var41 * 255.0 + 0.499) & 16777215;
-        var scrollerFogColor: h3d.Vector = lDisp2.level.scroller.fogColor;
+        var clamp5: Float = clamp(z2);
+        var n4: Int = n3 | Std.int(clamp5 * 255.0 + 0.499) & 16777215;
+        var scrollerFogColor: h3d.Vector = lDisp.level.scroller.fogColor;
         var w3: Float = scrollerFogColor.w;
-        var var45: Float = clamp(w3);
-        var var119: Int = Std.int(var45 * 255.0 + 0.499) << 24;
+        var clamp6: Float = clamp(w3);
+        var n5: Int = Std.int(clamp6 * 255.0 + 0.499) << 24;
         var x3: Float = scrollerFogColor.x;
-        var var50: Float = clamp(x3);
-        var var125: Int = var119 | Std.int(var50 * 255.0 + 0.499) << 16;
+        var clamp7: Float = clamp(x3);
+        var n6: Int = n5 | Std.int(clamp7 * 255.0 + 0.499) << 16;
         var y3: Float = scrollerFogColor.y;
-        var var56: Float = clamp(y3);
-        var var132: Int = var125 | Std.int(var56 * 255.0 + 0.499) << 8;
+        var clamp8: Float = clamp(y3);
+        var n7: Int = n6 | Std.int(clamp8 * 255.0 + 0.499) << 8;
         var z3: Float = scrollerFogColor.z;
-        var var61: Float = clamp(z3);
-        var var140: Int = var132 | Std.int(var61 * 255.0 + 0.499) & 16777215;
-        var var141: Int = Type.enumIndex(Type.typeof(var111));
-        var var189: Int;
-        switch (var141) {
+        var clamp9: Float = clamp(z3);
+        var n8: Int = n7 | Std.int(clamp9 * 255.0 + 0.499) & 16777215;
+        var enumIndex: Int = Type.enumIndex(Type.typeof(n4));
+        var n9: Int;
+        switch (enumIndex) {
             case 1:
-                var var143: Float = ((var111 >>> 16 : UInt));
-                var var68: Float = var143 + ((((var140 >>> 16 : UInt))) - var143) * 0.5;
-                var var152: Float = ((var111 >>> 8 & 255 : UInt));
-                var var159: Float = var152 + ((((var140 >>> 8 & 255 : UInt))) - var152) * 0.5;
-                var var162: Float = (var111 & 255 : UInt);
-                var var167: Float = var162 + (((var140 & 255 : UInt)) - var162) * 0.5;
-                var189 = Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0))) << 16 | Std.int((var159 > 0.0 ? var159 + 0.5 : (var159 < 0.0 ? var159 - 0.5 : 0.0))) << 8 | Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0)));
+                var value: Float = ((n4 >>> 16 : UInt));
+                var value2: Float = value + ((((n8 >>> 16 : UInt))) - value) * 0.5;
+                var value3: Float = ((n4 >>> 8 & 255 : UInt));
+                var value4: Float = value3 + ((((n8 >>> 8 & 255 : UInt))) - value3) * 0.5;
+                var value5: Float = (n4 & 255 : UInt);
+                var value6: Float = value5 + (((n8 & 255 : UInt)) - value5) * 0.5;
+                n9 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) << 16 | Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
             case 4:
-                var var77: { var b: Int; var g: Int; var r: Int; } = cast var111;
-                var var78: { var b: Int; var g: Int; var r: Int; } = cast var140;
-                var var192: Float = clamp(0.5);
-                var var194: Float = var192;
-                var var202: Int = Std.int(var77.r + (var78.r - var77.r) * var192);
-                var var211: Int = Std.int(var77.g + (var78.g - var77.g) * var192);
-                var189 = cast({ r: var202, g: var211, b: Std.int(var77.b + (var78.b - var77.b) * var192) }, Int);
+                var info: { var b: Int; var g: Int; var r: Int; } = cast n4;
+                var info2: { var b: Int; var g: Int; var r: Int; } = cast n8;
+                var clamp10: Float = clamp(0.5);
+                var clamp11: Float = clamp10;
+                var n10: Int = Std.int(info.r + (info2.r - info.r) * clamp10);
+                var n11: Int = Std.int(info.g + (info2.g - info.g) * clamp10);
+                n9 = cast({ r: n10, g: n11, b: Std.int(info.b + (info2.b - info.b) * clamp10) }, Int);
             default:
                 throw "error";
         }
-        var var223: Float = ((var189 >>> 16) : UInt);
-        var var231: Float = var223 + ((((0 : UInt) >>> 16) : UInt) - var223) * 0.6;
-        var var236: Float = ((var189 >>> 8 & 255) : UInt);
-        var var246: Float = var236 + ((((0 : UInt) >>> 8 & 255) : UInt) - var236) * 0.6;
-        var var249: Float = ((var189 & 255) : UInt);
-        var var257: Float = var249 + ((((0 : UInt) & 255) : UInt) - var249) * 0.6;
-        super.colorize(Std.int((var231 > 0.0 ? var231 + 0.5 : (var231 < 0.0 ? var231 - 0.5 : 0.0))) << 16 | Std.int((var246 > 0.0 ? var246 + 0.5 : (var246 < 0.0 ? var246 - 0.5 : 0.0))) << 8 | Std.int((var257 > 0.0 ? var257 + 0.5 : (var257 < 0.0 ? var257 - 0.5 : 0.0))), 0.5);
+        var value7: Float = ((n9 >>> 16) : UInt);
+        var value8: Float = value7 + ((((0 : UInt) >>> 16) : UInt) - value7) * 0.6;
+        var value9: Float = ((n9 >>> 8 & 255) : UInt);
+        var value10: Float = value9 + ((((0 : UInt) >>> 8 & 255) : UInt) - value9) * 0.6;
+        var value11: Float = ((n9 & 255) : UInt);
+        var value12: Float = value11 + ((((0 : UInt) & 255) : UInt) - value11) * 0.6;
+        super.colorize(Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) << 16 | Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) << 8 | Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))), 0.5);
         super.set_sprAlpha(0.75);
     }
 
@@ -113,9 +113,9 @@ class LockedDoorButton extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var226: Float;
+        var frames: Float;
         var kind2: tool.InventItemKind;
-        var var85: Bool;
+        var flag: Bool;
         var kind3: tool.InventItemKind;
         var i: tool.InventItem;
         if (!this.hasKey()) {
@@ -240,19 +240,19 @@ class LockedDoorButton extends en.Interactive {
                     }
                     rtResult917 = (rtName : LocaleString).add(rtSuffix);
             }
-            var var221: String = GetText.inlineL113(langT, "Clé requise : ::name::", { _name: rtResult917 });
+            var inlineL113: String = GetText.inlineL113(langT, "Clé requise : ::name::", { _name: rtResult917 });
             if (by.life > 0 && !by.destroyed) {
-                by.say(var221, null, null, null);
+                by.say(inlineL113, null, null, null);
                 if (by.lastSay != null) {
                     byCd = by.cd;
                     byCd2 = by.cd;
                     get2 = by.cd.fastCheck.get(226492416);
                     if (get2 == null) {
-                        var226 = 0.0;
+                        frames = 0.0;
                     } else {
-                        var226 = get2.frames;
+                        frames = get2.frames;
                     }
-                    byCd._setF(226492416, var226 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -380,78 +380,78 @@ class LockedDoorButton extends en.Interactive {
                     }
                     rtResult6652 = (rtName : LocaleString).add(rtSuffix);
             }
-            var var398: String = rtResult6652;
-            var var32 = rtResult6652;
-            super.popText(GetText.inlineL113(langT2, "Ouvert avec : ::key:: !", { _key: var32 }), 16768768);
+            var rtResult: String = rtResult6652;
+            var rtResult2 = rtResult6652;
+            super.popText(GetText.inlineL113(langT2, "Ouvert avec : ::key:: !", { _key: rtResult2 }), 16768768);
             this._level.game.hero.inventory.removeOne(this.door.keyKind);
-            var var80: HUD = HUD.ME;
-            var80.keyStock.removeChildren();
-            for (var23 in var80.game.hero.inventory.items) {
-                if (!var23.hasTag("Key")) {
-                    kind2 = var23.kind;
+            var me: HUD = HUD.ME;
+            me.keyStock.removeChildren();
+            for (item in me.game.hero.inventory.items) {
+                if (!item.hasTag("Key")) {
+                    kind2 = item.kind;
                     switch (kind2) {
                         case Weapon(enumParam449):
-                            var398 = enumParam449;
+                            rtResult = enumParam449;
                         case Active(enumParam450):
-                            var398 = enumParam450;
+                            rtResult = enumParam450;
                         case Talisman(enumParam451):
-                            var398 = enumParam451;
+                            rtResult = enumParam451;
                         case BagItem(enumParam452):
-                            var398 = enumParam452;
+                            rtResult = enumParam452;
                         case __D_Passive:
-                            var398 = null;
+                            rtResult = null;
                         case Consumable(enumParam453):
-                            var398 = enumParam453;
+                            rtResult = enumParam453;
                         case PreciousLoot(enumParam454):
-                            var398 = enumParam454;
+                            rtResult = enumParam454;
                         case Meta(enumParam455):
-                            var398 = enumParam455;
+                            rtResult = enumParam455;
                         case Perk(enumParam456):
-                            var398 = enumParam456;
+                            rtResult = enumParam456;
                         case Skin(enumParam457):
-                            var398 = enumParam457;
+                            rtResult = enumParam457;
                         case Head(enumParam458):
-                            var398 = enumParam458;
+                            rtResult = enumParam458;
                         case Aspect(enumParam459):
-                            var398 = enumParam459;
+                            rtResult = enumParam459;
                         case BossRushStatueUnlock(enumParam460):
-                            var398 = enumParam460;
+                            rtResult = enumParam460;
                     }
-                    var85 = var398 == "QuarterUp";
+                    flag = rtResult == "QuarterUp";
                 } else {
-                    var85 = true;
+                    flag = true;
                 }
-                if (var85) {
-                    kind3 = var23.kind;
+                if (flag) {
+                    kind3 = item.kind;
                     switch (kind3) {
                         case Weapon(enumParam461):
-                            var398 = enumParam461;
+                            rtResult = enumParam461;
                         case Active(enumParam462):
-                            var398 = enumParam462;
+                            rtResult = enumParam462;
                         case Talisman(enumParam463):
-                            var398 = enumParam463;
+                            rtResult = enumParam463;
                         case BagItem(enumParam464):
-                            var398 = enumParam464;
+                            rtResult = enumParam464;
                         case __D_Passive:
-                            var398 = null;
+                            rtResult = null;
                         case Consumable(enumParam465):
-                            var398 = enumParam465;
+                            rtResult = enumParam465;
                         case PreciousLoot(enumParam466):
-                            var398 = enumParam466;
+                            rtResult = enumParam466;
                         case Meta(enumParam467):
-                            var398 = enumParam467;
+                            rtResult = enumParam467;
                         case Perk(enumParam468):
-                            var398 = enumParam468;
+                            rtResult = enumParam468;
                         case Skin(enumParam469):
-                            var398 = enumParam469;
+                            rtResult = enumParam469;
                         case Head(enumParam470):
-                            var398 = enumParam470;
+                            rtResult = enumParam470;
                         case Aspect(enumParam471):
-                            var398 = enumParam471;
+                            rtResult = enumParam471;
                         case BossRushStatueUnlock(enumParam472):
-                            var398 = enumParam472;
+                            rtResult = enumParam472;
                     }
-                    Icon.createItemIcon(var398, var80.keyStock);
+                    Icon.createItemIcon(rtResult, me.keyStock);
                 }
             }
             HUD.ME.minimap.stopTracking(this.door);

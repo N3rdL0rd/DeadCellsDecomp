@@ -43,8 +43,8 @@ class BecomeBoss extends tool.Cooldown.TwitchVote {
             numVoter++;
         }
         if (this.prevNumVoter < numVoter) {
-            var var20: String = (numVoter == 1 ? GetText.inlineL113(Lang.t, "::num:: personne en lice !", { _num: numVoter }) : GetText.inlineL113(Lang.t, "::num:: personnes en lice !", { _num: numVoter }));
-            this.votes[0].label = var20;
+            var inlineL113: String = (numVoter == 1 ? GetText.inlineL113(Lang.t, "::num:: personne en lice !", { _num: numVoter }) : GetText.inlineL113(Lang.t, "::num:: personnes en lice !", { _num: numVoter }));
+            this.votes[0].label = inlineL113;
             super.onResize();
             this.prevNumVoter = numVoter;
         }

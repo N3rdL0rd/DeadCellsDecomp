@@ -6,13 +6,13 @@ import tool.Cooldown.__ClosureCtx_6839;
 class RedTeleportation extends GameCinematic {
     public function new(hero: en.Hero, teleport: en.inter.RedTeleporter, t: tool.CPoint) {
         super();
-        var var6: Array<en.inter.RedTeleporter> = ([] : Array<en.inter.RedTeleporter>);
-        for (var18 in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 23651) : Array<en.inter.RedTeleporter>)) {
-            if (t != null && t.cx == var18.cx && t.cy == var18.cy) {
-                var6.push(var18);
+        var redTeleporters: Array<en.inter.RedTeleporter> = ([] : Array<en.inter.RedTeleporter>);
+        for (item in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 23651) : Array<en.inter.RedTeleporter>)) {
+            if (t != null && t.cx == item.cx && t.cy == item.cy) {
+                redTeleporters.push(item);
             }
         }
-        var arrival: en.inter.RedTeleporter = var6[0];
+        var arrival: en.inter.RedTeleporter = redTeleporters[0];
         if (arrival == null) {
             throw "Target teleporter not found";
         }
@@ -33,9 +33,9 @@ class RedTeleportation extends GameCinematic {
             pr.Game.ME.curLevel.viewport.stopTracking();
         }, 0, null);
         this.cm.__add(function(): Void {
-            var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioTmp = pr.Game.ME.curLevel.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             hero.spr.get_anim().play("secretPortal", null, null);

@@ -9,13 +9,13 @@ class AdminWeapon extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         var anyHit: Bool = false;
-        var owner2: en.Hero = this.owner;
+        var owner: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
-        if (owner2._team == null) {
+        if (owner._team == null) {
             e = null;
         } else {
-            var var11: tool.Team = owner2._team;
-            e = var11.opponentsIterator.reset(var11);
+            var team: tool.Team = owner._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;

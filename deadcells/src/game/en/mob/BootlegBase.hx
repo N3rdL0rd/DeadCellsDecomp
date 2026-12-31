@@ -77,9 +77,9 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(505413632, 1.5 * this.cd.baseFps, false);
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
         if (this.soulHead != null) {
             this.soulHead.setActive(true);
         }
@@ -105,18 +105,18 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         super.setAffectS(79, 99999.0);
         super.setAttackTarget(_necro.aTarget);
         var fx2: Fx = this._level.fx;
-        var var29: Float = (_necro.cx + _necro.xr) * 24.0;
-        var var39: Float = (_necro.cy + _necro.yr) * 24.0 - _necro.hei * 0.5;
+        var value: Float = (_necro.cx + _necro.xr) * 24.0;
+        var value2: Float = (_necro.cy + _necro.yr) * 24.0 - _necro.hei * 0.5;
         var headX: Float = this.get_headX();
         var headY: Float = this.get_headY();
         if (_necro._infos == null) {
             _necro._infos = Data.mob.byId.get(_necro.type);
         }
-        var glowInnerColor2: Null<Int> = _necro._infos.glowInnerColor;
+        var glowInnerColor: Null<Int> = _necro._infos.glowInnerColor;
         if (_necro._infos == null) {
             _necro._infos = Data.mob.byId.get(_necro.type);
         }
-        fx2.lightningBolt(var29, var39, headX, headY, 0.5, cast(glowInnerColor2, Int), cast(_necro._infos.glowOuterColor, Int), null, null, null);
+        fx2.lightningBolt(value, value2, headX, headY, 0.5, cast(glowInnerColor, Int), cast(_necro._infos.glowOuterColor, Int), null, null, null);
         return this;
     }
 
@@ -170,12 +170,12 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
             this.soulHead.eyeColor = cast(this._infos.props.color, Int);
         }
         if (this.soulHead != null) {
-            var soulHead2: en.SmallSoul = this.soulHead;
-            var var38: Int = (this.dir >= 0 ? 1 : -1);
-            if (soulHead2.onDirChange != null && soulHead2.dir != var38) {
-                soulHead2.onDirChange(var38);
+            var soulHead: en.SmallSoul = this.soulHead;
+            var dir: Int = (this.dir >= 0 ? 1 : -1);
+            if (soulHead.onDirChange != null && soulHead.dir != dir) {
+                soulHead.onDirChange(dir);
             }
-            @:bypassAccessor soulHead2.dir = var38;
+            @:bypassAccessor soulHead.dir = dir;
         }
         super.postUpdate();
         if (this.hidden) {

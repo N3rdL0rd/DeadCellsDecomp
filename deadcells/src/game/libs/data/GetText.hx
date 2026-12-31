@@ -25,19 +25,19 @@ class GetText {
             var s: String = null;
             for (s_it in tRef.split("::")) {
                 s = s_it;
-                var var19: Bool;
-                var19 = !odd;
-                odd = var19;
-                if (!var19) {
+                var flag: Bool;
+                flag = !odd;
+                odd = flag;
+                if (!flag) {
                     strVars.push(s);
                 }
             }
             odd = false;
             for (s in t.split("::")) {
-                var var52: Bool;
-                var52 = !odd;
-                odd = var52;
-                if (!var52 && !strVars.remove(s)) {
+                var flag2: Bool;
+                flag2 = !odd;
+                odd = flag2;
+                if (!flag2 && !strVars.remove(s)) {
                     warnings.push('Invalid variable $s in: "$t" (ref: "$tRef")');
                 }
             }
@@ -72,11 +72,11 @@ class GetText {
         var n: Int = 0;
         if (params != null) {
             for (k in Reflect.fields(params)) {
-                var var44: String = (k.charAt(0) == "_" ? k.substr(1, null) : k);
-                var var47: String = "::" + var44 + "::";
-                var field2: Dynamic = Reflect.field(params, k);
-                var var49: String = (field2 == null ? null : Std.string(field2));
-                str = StringTools.replace(str, var47, var49);
+                var substr: String = (k.charAt(0) == "_" ? k.substr(1, null) : k);
+                var str3: String = "::" + substr + "::";
+                var field: Dynamic = Reflect.field(params, k);
+                var field3: String = (field == null ? null : Std.string(field));
+                str = StringTools.replace(str, str3, field3);
             }
         }
         return str;

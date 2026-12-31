@@ -11,15 +11,15 @@ class S_PrisonStart extends Scoring {
 
     public override function buildSecondaryRooms(): Void {
         var rng2: Rand = this.rng;
-        var var18: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var18;
-        var var9: Null<Int> = (((Std.int(var18) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
-        super.addRooms("Combat", null, var9, 1, "start", this.exits, null);
+        var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed;
+        var n: Null<Int> = (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
+        super.addRooms("Combat", null, n, 1, "start", this.exits, null);
         var rng3: Rand = this.rng;
-        var var33: Float = (rng3.seed * 16807.0) % 2147483647.0;
-        rng3.seed = var33;
-        var var45: Null<Int> = (((Std.int(var33) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
-        super.addRooms("Combat", null, var45, 1, "start", this.exits, null);
+        var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+        rng3.seed = seed2;
+        var n2: Null<Int> = (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
+        super.addRooms("Combat", null, n2, 1, "start", this.exits, null);
         super.addRooms("Combat", null, 15, 6, "start", this.exits, null);
         super.addRooms("Combat", null, null, 6, "start", this.exits, null);
         super.buildSecondaryRooms();

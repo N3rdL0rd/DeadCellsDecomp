@@ -29,124 +29,124 @@ class MobBecomesElite extends pr.InfectionRule {
     }
 
     public override function onActiveUpdate(): Void {
-        var var15: Bool;
-        var var24: tool.Team.TeamMobIterator;
-        var var98: tool.Team;
+        var flag: Bool;
+        var reset: tool.Team.TeamMobIterator;
+        var team: tool.Team;
         var mob: en.Mob;
-        var var28: Float;
-        var var121: Float;
-        var var128: Float;
-        var var141: Float;
-        var var41: Bool;
+        var value: Float;
+        var value2: Float;
+        var value3: Float;
+        var value4: Float;
+        var flag2: Bool;
         var mobCd: tool.Cooldown;
-        var var170: Float;
+        var value5: Float;
         var get2: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: Cooldown;
-        var var191: Float;
-        var onCompleteSpawnElite2: (Void -> Void);
-        var var196: Float;
-        var var50: CdInst;
-        var var217: CdInst;
+        var value6: Float;
+        var onCompleteSpawnElite: (Void -> Void);
+        var frames: Float;
+        var getCdObject: CdInst;
+        var getCdObject2: CdInst;
         if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.get_isInGracePeriod()) {
-            var var8: Null<Int> = 0;
+            var n: Null<Int> = 0;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = super.get_game().curLevel.map.infos.flagsProps;
             if (null != null) {
-                var15 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    var15 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        var15 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        flag = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        if (var8 != null) {
-                            var15 = infosFlagsProps.metaFlags & 1 << cast(var8, Int) != 0;
+                        if (n != null) {
+                            flag = infosFlagsProps.metaFlags & 1 << cast(n, Int) != 0;
                         } else {
-                            var15 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
         } else {
-            var15 = true;
+            flag = true;
         }
-        if (var15 || super.get_game().curLevel.map.infos.group == 1 || this.cd.fastCheck.exists(738197504) || this.currentMobTransformed != null) {
+        if (flag || super.get_game().curLevel.map.infos.group == 1 || this.cd.fastCheck.exists(738197504) || this.currentMobTransformed != null) {
             return;
         }
         var hero: en.Hero = super.get_game().hero;
         if (hero != null && hero.curseCounter <= 0) {
             if (hero._team == null) {
-                var24 = null;
+                reset = null;
             } else {
-                var98 = hero._team;
-                var24 = var98.opponentMobsIterator.reset(var98);
+                team = hero._team;
+                reset = team.opponentMobsIterator.reset(team);
             }
-            while (var24.team.opposingTeams != null) {
-                if (var24.teamIdx >= var24.team.opposingTeams.length) {
+            while (reset.team.opposingTeams != null) {
+                if (reset.teamIdx >= reset.team.opposingTeams.length) {
                     break;
                 }
-                if (var24.team.opposingTeams[var24.teamIdx] != null) {
-                    if (var24.memberIdx >= var24.team.opposingTeams[var24.teamIdx].asMobs.length) {
+                if (reset.team.opposingTeams[reset.teamIdx] != null) {
+                    if (reset.memberIdx >= reset.team.opposingTeams[reset.teamIdx].asMobs.length) {
                         break;
                     }
-                    mob = var24.next();
+                    mob = reset.next();
                     if (hero == null) {
-                        var28 = 99999.0;
+                        value = 99999.0;
                     } else {
                         if (hero == null) {
-                            var121 = 99999.0;
+                            value2 = 99999.0;
                         } else {
-                            var128 = mob.cx + mob.xr - (hero.cx + hero.xr);
-                            var141 = mob.cy + mob.yr - 0.020833333333333332 * mob.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
-                            var121 = var128 * var128 + var141 * var141;
+                            value3 = mob.cx + mob.xr - (hero.cx + hero.xr);
+                            value4 = mob.cy + mob.yr - 0.020833333333333332 * mob.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
+                            value2 = value3 * value3 + value4 * value4;
                         }
-                        var28 = Math.sqrt(var121);
+                        value = Math.sqrt(value2);
                     }
-                    if (var28 < this.infectionRange && !mob.elite && mob.canBeElite()) {
+                    if (value < this.infectionRange && !mob.elite && mob.canBeElite()) {
                         if (mob._infos == null) {
                             mob._infos = Data.mob.byId.get(mob.type);
                         }
-                        var41 = mob._infos.group != 4;
+                        flag2 = mob._infos.group != 4;
                     } else {
-                        var41 = false;
+                        flag2 = false;
                     }
-                    if (var41 && mob.getLifeRatio() > 0.5 && !mob.cd.fastCheck.exists(322961408) && !mob.hidden) {
+                    if (flag2 && mob.getLifeRatio() > 0.5 && !mob.cd.fastCheck.exists(322961408) && !mob.hidden) {
                         this.currentMobTransformed = mob;
                         mob.setAffectS(8, this.infectionDelay);
                         mobCd = mob.cd;
                         mobCd._setF(1134559232, this.infectionDelay * mob.cd.baseFps, false);
                         cd2 = this.cd;
-                        var191 = this.infectionDelay * this.cd.baseFps;
-                        onCompleteSpawnElite2 = this.onCompleteSpawnElite;
-                        var196 = Math.ffloor(var191 * 1000.0) / 1000.0;
-                        var50 = cd2._getCdObject(742391808);
-                        if (var50 != null && var196 < var50.frames && false) {
+                        value6 = this.infectionDelay * this.cd.baseFps;
+                        onCompleteSpawnElite = this.onCompleteSpawnElite;
+                        frames = Math.ffloor(value6 * 1000.0) / 1000.0;
+                        getCdObject = cd2._getCdObject(742391808);
+                        if (getCdObject != null && frames < getCdObject.frames && false) {
                         } else {
-                            if (var196 <= 0.0) {
-                                if (var50 != null) {
-                                    cd2.cdList.remove(var50);
-                                    var50.frames = 0.0;
-                                    var50.cb = null;
-                                    cd2.fastCheck.remove(var50.k);
+                            if (frames <= 0.0) {
+                                if (getCdObject != null) {
+                                    cd2.cdList.remove(getCdObject);
+                                    getCdObject.frames = 0.0;
+                                    getCdObject.cb = null;
+                                    cd2.fastCheck.remove(getCdObject.k);
                                 }
                             } else {
                                 cd2.fastCheck.set(742391808, true);
-                                if (var50 != null) {
-                                    var50.frames = var196;
+                                if (getCdObject != null) {
+                                    getCdObject.frames = frames;
                                 } else {
-                                    cd2.cdList.push(new CdInst(742391808, var196));
+                                    cd2.cdList.push(new CdInst(742391808, frames));
                                 }
                             }
-                            if (onCompleteSpawnElite2 != null) {
-                                if (var196 <= 0.0) {
-                                    onCompleteSpawnElite2();
+                            if (onCompleteSpawnElite != null) {
+                                if (frames <= 0.0) {
+                                    onCompleteSpawnElite();
                                 } else {
-                                    var217 = cd2._getCdObject(742391808);
-                                    if (var217 == null) {
+                                    getCdObject2 = cd2._getCdObject(742391808);
+                                    if (getCdObject2 == null) {
                                         throw 'cannot bind onComplete(${742391808}): cooldown ${742391808} isn\'t running';
                                     }
-                                    var217.cb = onCompleteSpawnElite2;
+                                    getCdObject2.cb = onCompleteSpawnElite;
                                 }
                             }
                         }
@@ -161,14 +161,14 @@ class MobBecomesElite extends pr.InfectionRule {
     }
 
     public function onCompleteSpawnElite(): Void {
-        var var52: Bool;
+        var flag: Bool;
         if (this.currentMobTransformed != null) {
             var currentMobTransformed3: en.Mob = this.currentMobTransformed;
-            var52 = currentMobTransformed3.life > 0 && !currentMobTransformed3.destroyed;
+            flag = currentMobTransformed3.life > 0 && !currentMobTransformed3.destroyed;
         } else {
-            var52 = false;
+            flag = false;
         }
-        if (var52 && this.currentMobTransformed.canBeElite()) {
+        if (flag && this.currentMobTransformed.canBeElite()) {
             var lifeRatio: Float = this.currentMobTransformed.getLifeRatio();
             var currentMobTransformed4: en.Mob = this.currentMobTransformed;
             if (currentMobTransformed4._infos == null) {
@@ -185,16 +185,16 @@ class MobBecomesElite extends pr.InfectionRule {
             if (this.currentMobTransformed.cd.fastCheck.exists(190840832)) {
                 var eliteCd: tool.Cooldown;
                 eliteCd = elite.cd;
-                var var75: Float;
+                var value: Float;
                 eliteCd._setF(190840832, 99999.0 * elite.cd.baseFps, false);
             }
             elite.initLife(elite.maxLife * lifeRatio, elite.maxLife);
             for (loot in this.currentMobTransformed.loots) {
                 elite.addToLoot(loot);
             }
-            var audioTmp1 = this.currentMobTransformed._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioTmp = this.currentMobTransformed._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             this.currentMobTransformed.destroy();
         }
         var cd2: Cooldown = this.cd;

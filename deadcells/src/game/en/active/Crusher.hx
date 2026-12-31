@@ -17,51 +17,51 @@ class Crusher extends en.Active {
     @:s public var maxUses: Int;
 
     public function new(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem) {
-        var var13: String;
+        var enumParam: String;
         super(h, cx, cy, i);
-        var var8: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         if (this.item == null) {
-            var8 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                switch (kind2) {
+                var kind: tool.InventItemKind;
+                kind = item.kind;
+                switch (kind) {
                     case Weapon(enumParam37):
-                        var13 = enumParam37;
+                        enumParam = enumParam37;
                     case Active(enumParam38):
-                        var13 = enumParam38;
+                        enumParam = enumParam38;
                     case Talisman(enumParam39):
-                        var13 = enumParam39;
+                        enumParam = enumParam39;
                     case BagItem(enumParam40):
-                        var13 = enumParam40;
+                        enumParam = enumParam40;
                     case __D_Passive:
-                        var13 = null;
+                        enumParam = null;
                     case Consumable(enumParam41):
-                        var13 = enumParam41;
+                        enumParam = enumParam41;
                     case PreciousLoot(enumParam42):
-                        var13 = enumParam42;
+                        enumParam = enumParam42;
                     case Meta(enumParam43):
-                        var13 = enumParam43;
+                        enumParam = enumParam43;
                     case Perk(enumParam44):
-                        var13 = enumParam44;
+                        enumParam = enumParam44;
                     case Skin(enumParam45):
-                        var13 = enumParam45;
+                        enumParam = enumParam45;
                     case Head(enumParam46):
-                        var13 = enumParam46;
+                        enumParam = enumParam46;
                     case Aspect(enumParam47):
-                        var13 = enumParam47;
+                        enumParam = enumParam47;
                     case BossRushStatueUnlock(enumParam48):
-                        var13 = enumParam48;
+                        enumParam = enumParam48;
                 }
-                item3._itemData = dataItem.byId.get(var13);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var8 = (cast item3._itemData);
+            itemData = (cast item._itemData);
         }
-        this.maxUses = Std.int(cast(var8.props.uses, Int));
+        this.maxUses = Std.int(cast(itemData.props.uses, Int));
     }
 
     public override function initGfx(): Void {
@@ -75,53 +75,53 @@ class Crusher extends en.Active {
     }
 
     public override function initStats(): Void {
-        var var3: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var9: String;
+        var kind: tool.InventItemKind;
+        var enumParam: String;
         super.initStats();
         if (this.item == null) {
-            var3 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 dataItem = Data.item;
-                kind2 = item3.kind;
-                switch (kind2) {
+                kind = item.kind;
+                switch (kind) {
                     case Weapon(enumParam39):
-                        var9 = enumParam39;
+                        enumParam = enumParam39;
                     case Active(enumParam40):
-                        var9 = enumParam40;
+                        enumParam = enumParam40;
                     case Talisman(enumParam41):
-                        var9 = enumParam41;
+                        enumParam = enumParam41;
                     case BagItem(enumParam42):
-                        var9 = enumParam42;
+                        enumParam = enumParam42;
                     case __D_Passive:
-                        var9 = null;
+                        enumParam = null;
                     case Consumable(enumParam43):
-                        var9 = enumParam43;
+                        enumParam = enumParam43;
                     case PreciousLoot(enumParam44):
-                        var9 = enumParam44;
+                        enumParam = enumParam44;
                     case Meta(enumParam45):
-                        var9 = enumParam45;
+                        enumParam = enumParam45;
                     case Perk(enumParam46):
-                        var9 = enumParam46;
+                        enumParam = enumParam46;
                     case Skin(enumParam47):
-                        var9 = enumParam47;
+                        enumParam = enumParam47;
                     case Head(enumParam48):
-                        var9 = enumParam48;
+                        enumParam = enumParam48;
                     case Aspect(enumParam49):
-                        var9 = enumParam49;
+                        enumParam = enumParam49;
                     case BossRushStatueUnlock(enumParam50):
-                        var9 = enumParam50;
+                        enumParam = enumParam50;
                 }
-                item3._itemData = dataItem.byId.get(var9);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var3 = (cast item3._itemData);
+            itemData = (cast item._itemData);
         }
-        var size: Int = Std.int(cast(var3.props.range, Float));
-        var var16: Int = size + 1;
-        for (i in -size...var16) {
+        var size: Int = Std.int(cast(itemData.props.range, Float));
+        var n: Int = size + 1;
+        for (i in -size...n) {
             super.addActiveCell(i, 0);
             super.addActiveCell(i, -1);
             super.addActiveCell(i, -2);
@@ -129,15 +129,15 @@ class Crusher extends en.Active {
     }
 
     public function crush(): Void {
-        var var40: String;
-        var var45: tool.Team.TeamMobIterator;
+        var enumParam: String;
+        var reset: tool.Team.TeamMobIterator;
         var fx2: Fx;
-        var var168: Float;
-        var var173: Float;
-        var var13: Float;
-        var var182: Float;
-        var var189: Float;
-        var var204: Float;
+        var value: Float;
+        var value2: Float;
+        var hei: Float;
+        var value3: Float;
+        var value4: Float;
+        var value5: Float;
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_crusher_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
@@ -146,93 +146,93 @@ class Crusher extends en.Active {
         while (c.hasNext()) {
             var c1: en.Active.DeltaCell;
             c1 = c.next();
-            var var29: Bool;
+            var hasColl: Bool;
             if (c1.dy == 0 && super.sightCheckCase(c1.dx + c1.e.cx, c1.dy + c1.e.cy, false, null)) {
-                var var28: LevelMap = (this._level == null ? null : this._level.map);
-                var var78: Int = c1.dx + c1.e.cx;
-                var var84: Int = c1.dy + c1.e.cy + 1;
-                var29 = var28.hasColl(var78, var84);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var n: Int = c1.dx + c1.e.cx;
+                var n2: Int = c1.dy + c1.e.cy + 1;
+                hasColl = levelMap.hasColl(n, n2);
             } else {
-                var29 = false;
+                hasColl = false;
             }
-            if (var29) {
+            if (hasColl) {
                 this._level.fx.crush((this.cx + this.xr) * 24.0 + c1.dx * 24, (this.cy + this.yr) * 24.0 + c1.dy * 24, 6439167, null);
             }
         }
-        var var36: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         if (this.item == null) {
-            var36 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                switch (kind2) {
+                var kind: tool.InventItemKind;
+                kind = item.kind;
+                switch (kind) {
                     case Weapon(enumParam228):
-                        var40 = enumParam228;
+                        enumParam = enumParam228;
                     case Active(enumParam229):
-                        var40 = enumParam229;
+                        enumParam = enumParam229;
                     case Talisman(enumParam230):
-                        var40 = enumParam230;
+                        enumParam = enumParam230;
                     case BagItem(enumParam231):
-                        var40 = enumParam231;
+                        enumParam = enumParam231;
                     case __D_Passive:
-                        var40 = null;
+                        enumParam = null;
                     case Consumable(enumParam232):
-                        var40 = enumParam232;
+                        enumParam = enumParam232;
                     case PreciousLoot(enumParam233):
-                        var40 = enumParam233;
+                        enumParam = enumParam233;
                     case Meta(enumParam234):
-                        var40 = enumParam234;
+                        enumParam = enumParam234;
                     case Perk(enumParam235):
-                        var40 = enumParam235;
+                        enumParam = enumParam235;
                     case Skin(enumParam236):
-                        var40 = enumParam236;
+                        enumParam = enumParam236;
                     case Head(enumParam237):
-                        var40 = enumParam237;
+                        enumParam = enumParam237;
                     case Aspect(enumParam238):
-                        var40 = enumParam238;
+                        enumParam = enumParam238;
                     case BossRushStatueUnlock(enumParam239):
-                        var40 = enumParam239;
+                        enumParam = enumParam239;
                 }
-                item3._itemData = dataItem.byId.get(var40);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var36 = (cast item3._itemData);
+            itemData = (cast item._itemData);
         }
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, var36.props.power);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, itemData.props.power);
         a.addTag(7);
         if (this._team == null) {
-            var45 = null;
+            reset = null;
         } else {
-            var var138: tool.Team = this._team;
-            var45 = var138.opponentMobsIterator.reset(var138);
+            var team: tool.Team = this._team;
+            reset = team.opponentMobsIterator.reset(team);
         }
-        while (var45.team.opposingTeams != null) {
-            if (var45.teamIdx >= var45.team.opposingTeams.length) {
+        while (reset.team.opposingTeams != null) {
+            if (reset.teamIdx >= reset.team.opposingTeams.length) {
                 break;
             }
-            if (var45.team.opposingTeams[var45.teamIdx] != null) {
-                if (var45.memberIdx >= var45.team.opposingTeams[var45.teamIdx].asMobs.length) {
+            if (reset.team.opposingTeams[reset.teamIdx] != null) {
+                if (reset.memberIdx >= reset.team.opposingTeams[reset.teamIdx].asMobs.length) {
                     break;
                 }
-                var e: en.Mob = var45.next();
+                var e: en.Mob = reset.next();
                 if (this.canAttack(e)) {
                     tool.atk.AttackUtils.hit(a, e);
                     fx2 = this._level.fx;
-                    var168 = e.cx + e.xr;
-                    var173 = e.cy + e.yr;
-                    var13 = e.hei;
-                    fx2.crush(var168 * 24.0, var173 * 24.0 - e.hei * 0.5, 4246527, null);
+                    value = e.cx + e.xr;
+                    value2 = e.cy + e.yr;
+                    hei = e.hei;
+                    fx2.crush(value * 24.0, value2 * 24.0 - e.hei * 0.5, 4246527, null);
                     if (a.isSuccess()) {
-                        var182 = 0.1 + Math.random() * 0.1;
-                        var189 = Std.random(2) * 2 - 1;
-                        var13 = Math.random();
-                        var13 *= 0.09999999999999998;
-                        e.bump(var182 * var189, -(0.2 + var13), null);
-                        var204 = (1.0 + Math.random()) * e.getDiminishingFactor(12, 1, 10, null);
-                        e.setAffectS(8, var204);
+                        value3 = 0.1 + Math.random() * 0.1;
+                        value4 = Std.random(2) * 2 - 1;
+                        hei = Math.random();
+                        hei *= 0.09999999999999998;
+                        e.bump(value3 * value4, -(0.2 + hei), null);
+                        value5 = (1.0 + Math.random()) * e.getDiminishingFactor(12, 1, 10, null);
+                        e.setAffectS(8, value5);
                     }
                 }
             } else {
@@ -254,325 +254,325 @@ class Crusher extends en.Active {
     }
 
     public function canAttack(e: Entity): Bool {
-        var var13: Bool;
+        var hasColl: Bool;
         if (Std.is(e, en.Mob) && e._team == this._level.teamMob && e.canBeHitBy(this) && this.activeCells.exists(Const.coordId(e.cx - this.cx, e.cy - this.cy))) {
-            var var12: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var eCx: Int = e.cx;
-            var var76: Int = this.cy + 1;
-            var13 = var12.hasColl(eCx, var76);
+            var n: Int = this.cy + 1;
+            hasColl = levelMap.hasColl(eCx, n);
         } else {
-            var13 = false;
+            hasColl = false;
         }
-        var var23: Bool;
-        if (var13) {
-            var var89: Bool = false;
-            var var19: Null<Int> = null;
-            var var3: Entity = this;
+        var hasColl2: Bool;
+        if (hasColl) {
+            var flag: Bool = false;
+            var n2: Null<Int> = null;
+            var this2: Entity = this;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                var var92: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var eCx2: Int;
                 eCx2 = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var23 = var92.hasColl(eCx2, eCy);
+                hasColl2 = levelMap2.hasColl(eCx2, eCy);
             } else {
-                var23 = false;
+                hasColl2 = false;
             }
-        if (var23) {
+        if (hasColl2) {
             if (!super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
                 return super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             }
             return true;
         }
-        var var131: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-        var var142: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-        var var151: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-        var var162: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
-        if (var19 != null) {
-            var var163: Int = var131;
-            var var33: Int = var142;
-            var var34: Int = var151;
-            var var35: Int = var162;
-            var var165: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-            var var15: LevelMap;
-            var var41: Bool;
-            if (!(var131 >= 0 && var131 < var165.wid && var142 >= 0 && var142 < var165.hei) || var165.hasColl(var131, var142) && var165.collisions[var131 + var142 * var165.wid] & 4 == 0) {
-                if (var89) {
-                    var15 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                    var rtIndex = var142 - 1;
-                    var41 = var131 >= 0 && var131 < var15.wid && var142 >= 0 && var142 < var15.hei && (var15.collisions[var131 + var142 * var15.wid] & 8 != 0 && (!(var15.hasColl(var131, var142 + 1)) || var131 >= 0 && var131 < var15.wid && rtIndex >= 0 && rtIndex < var15.hei && var15.collisions[var131 + (rtIndex) * var15.wid] & 512 != 0));
+        var n3: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+        var n4: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+        var n5: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+        var n6: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+        if (n2 != null) {
+            var n7: Int = n3;
+            var n8: Int = n4;
+            var n9: Int = n5;
+            var n10: Int = n6;
+            var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+            var levelMap3: LevelMap;
+            var flag2: Bool;
+            if (!(n3 >= 0 && n3 < levelMap4.wid && n4 >= 0 && n4 < levelMap4.hei) || levelMap4.hasColl(n3, n4) && levelMap4.collisions[n3 + n4 * levelMap4.wid] & 4 == 0) {
+                if (flag) {
+                    levelMap3 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var rtIndex = n4 - 1;
+                    flag2 = n3 >= 0 && n3 < levelMap3.wid && n4 >= 0 && n4 < levelMap3.hei && (levelMap3.collisions[n3 + n4 * levelMap3.wid] & 8 != 0 && (!(levelMap3.hasColl(n3, n4 + 1)) || n3 >= 0 && n3 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n3 + (rtIndex) * levelMap3.wid] & 512 != 0));
                 } else {
-                    var41 = false;
+                    flag2 = false;
                 }
             } else {
-                var41 = true;
+                flag2 = true;
             }
-            var var44: Bool;
-            if (!var41) {
-                var var251: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                var var253: Int;
-                var253 = cast(var19, Int);
-                var var256: Int;
-                var256 = var131 + var142 * var251.wid;
-                if (var256 >= var251.fastSpots.length) {
-                    var44 = false;
+            var flag3: Bool;
+            if (!flag2) {
+                var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                var n11: Int;
+                n11 = cast(n2, Int);
+                var n12: Int;
+                n12 = n3 + n4 * levelMap5.wid;
+                if (n12 >= levelMap5.fastSpots.length) {
+                    flag3 = false;
                 } else {
-                    var var45: SpotFlags;
-                    var45 = var251.fastSpots[var256];
-                    if (var45 != null && (var253 > 31 ? var45.high : var45.low) & 1 << var253 != 0) { var44 = true; } else { var44 = false; }
+                    var fastSpot: SpotFlags;
+                    fastSpot = levelMap5.fastSpots[n12];
+                    if (fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0) { flag3 = true; } else { flag3 = false; }
                 }
             } else {
-                var44 = true;
+                flag3 = true;
             }
-            var var377: Bool;
-            if (var44) {
-                var var267: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                var var39: LevelMap;
-                var var47: Bool;
-                if (!(var151 >= 0 && var151 < var267.wid && var162 >= 0 && var162 < var267.hei) || var267.hasColl(var151, var162) && var267.collisions[var151 + var162 * var267.wid] & 4 == 0) {
-                    if (var89) {
-                        var39 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var rtIndex = var162 - 1;
-                        var47 = var151 >= 0 && var151 < var39.wid && var162 >= 0 && var162 < var39.hei && (var39.collisions[var151 + var162 * var39.wid] & 8 != 0 && (!(var39.hasColl(var151, var162 + 1)) || var151 >= 0 && var151 < var39.wid && rtIndex >= 0 && rtIndex < var39.hei && var39.collisions[var151 + (rtIndex) * var39.wid] & 512 != 0));
+            var flag4: Bool;
+            if (flag3) {
+                var levelMap6: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                var levelMap7: LevelMap;
+                var flag5: Bool;
+                if (!(n5 >= 0 && n5 < levelMap6.wid && n6 >= 0 && n6 < levelMap6.hei) || levelMap6.hasColl(n5, n6) && levelMap6.collisions[n5 + n6 * levelMap6.wid] & 4 == 0) {
+                    if (flag) {
+                        levelMap7 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var rtIndex = n6 - 1;
+                        flag5 = n5 >= 0 && n5 < levelMap7.wid && n6 >= 0 && n6 < levelMap7.hei && (levelMap7.collisions[n5 + n6 * levelMap7.wid] & 8 != 0 && (!(levelMap7.hasColl(n5, n6 + 1)) || n5 >= 0 && n5 < levelMap7.wid && rtIndex >= 0 && rtIndex < levelMap7.hei && levelMap7.collisions[n5 + (rtIndex) * levelMap7.wid] & 512 != 0));
                     } else {
-                        var47 = false;
+                        flag5 = false;
                     }
                 } else {
-                    var47 = true;
+                    flag5 = true;
                 }
-                var var48: Bool;
-                if (!var47) {
-                    var var358: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                    var var360: Int;
-                    var360 = cast(var19, Int);
-                    var var363: Int;
-                    var363 = var151 + var162 * var358.wid;
-                    if (var363 >= var358.fastSpots.length) {
-                        var48 = false;
+                var flag6: Bool;
+                if (!flag5) {
+                    var levelMap8: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var n13: Int;
+                    n13 = cast(n2, Int);
+                    var n14: Int;
+                    n14 = n5 + n6 * levelMap8.wid;
+                    if (n14 >= levelMap8.fastSpots.length) {
+                        flag6 = false;
                     } else {
-                        var var368: SpotFlags;
-                        var368 = var358.fastSpots[var363];
-                        if (var368 != null && (var360 > 31 ? var368.high : var368.low) & 1 << var360 != 0) { var48 = true; } else { var48 = false; }
+                        var fastSpot2: SpotFlags;
+                        fastSpot2 = levelMap8.fastSpots[n14];
+                        if (fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0) { flag6 = true; } else { flag6 = false; }
                     }
                 } else {
-                    var48 = true;
+                    flag6 = true;
                 }
-                var377 = !var48;
+                flag4 = !flag6;
             } else {
-                var377 = true;
+                flag4 = true;
             }
-            if (var377) {
+            if (flag4) {
                 return false;
             }
-            var var380: Int = var162 - var142;
-            var var381: Int = var151 - var131;
-            var var383: Int = (var380 < 0 ? -var380 : var380);
-            var var385: Int = (var381 < 0 ? -var381 : var381);
-            var var386: Bool = var383 > var385;
-            if (var386) {
-                var163 = var142;
-                var33 = var131;
-                var34 = var162;
-                var35 = var151;
+            var n15: Int = n6 - n4;
+            var n16: Int = n5 - n3;
+            var n17: Int = (n15 < 0 ? -n15 : n15);
+            var n18: Int = (n16 < 0 ? -n16 : n16);
+            var flag7: Bool = n17 > n18;
+            if (flag7) {
+                n7 = n4;
+                n8 = n3;
+                n9 = n6;
+                n10 = n5;
             }
-            if (var34 < var163) {
-                var var387: Int;
-                var387 = var163;
-                var163 = var34;
-                var34 = var387;
-                var var388: Int;
-                var388 = var33;
-                var33 = var35;
-                var35 = var388;
+            if (n9 < n7) {
+                var n19: Int;
+                n19 = n7;
+                n7 = n9;
+                n9 = n19;
+                var n20: Int;
+                n20 = n8;
+                n8 = n10;
+                n10 = n20;
             }
-            var var389: Int = var34 - var163;
-            var var390: Int = var35 - var33;
-            var var392T: Int = (var390 < 0 ? -var390 : var390);
-            var var392: Int = Math.floor(var392T);
-            var var396: Int = Math.floor(var389 / 2.0);
-            var var52: Int = var33;
-            var var53: Int = (var33 < var35 ? 1 : -1);
-            var var397: Bool = true;
-            if (var386) {
-                for (var398 in var163...var34 + 1) {
-                    var var400: LevelMap = (var3._level == null ? null : var3._level.map);
-                    var var433: LevelMap;
-                    var var61: Bool;
-                    if (!(var52 >= 0 && var52 < var400.wid && var398 >= 0 && var398 < var400.hei) || (var52 >= 0 && var52 < var400.wid && var398 >= 0 && var398 < var400.hei ? var400.collisions[var52 + var398 * var400.wid] & 1 != 0 : true) && var400.collisions[var52 + var398 * var400.wid] & 4 == 0) {
-                        if (var89) {
-                            var433 = (var3._level == null ? null : var3._level.map);
-                            var rtIndex = var398 - 1;
-                            var61 = var52 >= 0 && var52 < var433.wid && var398 >= 0 && var398 < var433.hei && (var433.collisions[var52 + var398 * var433.wid] & 8 != 0 && (!(var433.hasColl(var52, var398 + 1)) || var52 >= 0 && var52 < var433.wid && rtIndex >= 0 && rtIndex < var433.hei && var433.collisions[var52 + (rtIndex) * var433.wid] & 512 != 0));
+            var n21: Int = n9 - n7;
+            var n22: Int = n10 - n8;
+            var n23: Int = (n22 < 0 ? -n22 : n22);
+            var n24: Int = Math.floor(n23);
+            var n25: Int = Math.floor(n21 / 2.0);
+            var n26: Int = n8;
+            var n27: Int = (n8 < n10 ? 1 : -1);
+            var result: Bool = true;
+            if (flag7) {
+                for (i in n7...n9 + 1) {
+                    var levelMap9: LevelMap = (this2._level == null ? null : this2._level.map);
+                    var levelMap10: LevelMap;
+                    var flag8: Bool;
+                    if (!(n26 >= 0 && n26 < levelMap9.wid && i >= 0 && i < levelMap9.hei) || (n26 >= 0 && n26 < levelMap9.wid && i >= 0 && i < levelMap9.hei ? levelMap9.collisions[n26 + i * levelMap9.wid] & 1 != 0 : true) && levelMap9.collisions[n26 + i * levelMap9.wid] & 4 == 0) {
+                        if (flag) {
+                            levelMap10 = (this2._level == null ? null : this2._level.map);
+                            var rtIndex = i - 1;
+                            flag8 = n26 >= 0 && n26 < levelMap10.wid && i >= 0 && i < levelMap10.hei && (levelMap10.collisions[n26 + i * levelMap10.wid] & 8 != 0 && (!(levelMap10.hasColl(n26, i + 1)) || n26 >= 0 && n26 < levelMap10.wid && rtIndex >= 0 && rtIndex < levelMap10.hei && levelMap10.collisions[n26 + (rtIndex) * levelMap10.wid] & 512 != 0));
                         } else {
-                            var61 = false;
+                            flag8 = false;
                         }
                     } else {
-                        var61 = true;
+                        flag8 = true;
                     }
-                    var var63: Bool;
-                    if (!var61) {
-                        var var487: LevelMap = (var3._level == null ? null : var3._level.map);
-                        var var489: Int;
-                        var489 = cast(var19, Int);
+                    var flag9: Bool;
+                    if (!flag8) {
+                        var levelMap11: LevelMap = (this2._level == null ? null : this2._level.map);
+                        var n28: Int;
+                        n28 = cast(n2, Int);
                         var wid4: Int;
-                        var var492: Int;
-                        var492 = var52 + var398 * var487.wid;
-                        if (var492 >= var487.fastSpots.length) {
-                            var63 = false;
+                        var n29: Int;
+                        n29 = n26 + i * levelMap11.wid;
+                        if (n29 >= levelMap11.fastSpots.length) {
+                            flag9 = false;
                         } else {
-                            var var497: SpotFlags;
-                            var497 = var487.fastSpots[var492];
-                            if (var497 != null && (var489 > 31 ? var497.high : var497.low) & 1 << var489 != 0) { var63 = true; } else { var63 = false; }
+                            var fastSpot3: SpotFlags;
+                            fastSpot3 = levelMap11.fastSpots[n29];
+                            if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag9 = true; } else { flag9 = false; }
                         }
                     } else {
-                        var63 = true;
+                        flag9 = true;
                     }
-                    if (!var63) {
-                        var397 = false;
+                    if (!flag9) {
+                        result = false;
                         break;
                     }
-                    var var507: Int;
-                    var507 = var396 - var392;
-                    var396 = var507;
-                    if (var507 < 0) {
-                        var52 += var53;
-                        var396 += var389;
+                    var n30: Int;
+                    n30 = n25 - n24;
+                    n25 = n30;
+                    if (n30 < 0) {
+                        n26 += n27;
+                        n25 += n21;
                     }
                 }
             } else {
-                for (var514 in var163...var34 + 1) {
-                    var var516: LevelMap = (var3._level == null ? null : var3._level.map);
-                    var var552: LevelMap;
-                    var var607: Bool;
-                    if (!(var514 >= 0 && var514 < var516.wid && var52 >= 0 && var52 < var516.hei) || (var514 >= 0 && var514 < var516.wid && var52 >= 0 && var52 < var516.hei ? var516.collisions[var514 + var52 * var516.wid] & 1 != 0 : true) && var516.collisions[var514 + var52 * var516.wid] & 4 == 0) {
-                        if (var89) {
-                            var552 = (var3._level == null ? null : var3._level.map);
-                            var rtIndex = var52 - 1;
-                            var607 = var514 >= 0 && var514 < var552.wid && var52 >= 0 && var52 < var552.hei && (var552.collisions[var514 + var52 * var552.wid] & 8 != 0 && (!(var552.hasColl(var514, var52 + 1)) || var514 >= 0 && var514 < var552.wid && rtIndex >= 0 && rtIndex < var552.hei && var552.collisions[var514 + (rtIndex) * var552.wid] & 512 != 0));
+                for (i2 in n7...n9 + 1) {
+                    var levelMap12: LevelMap = (this2._level == null ? null : this2._level.map);
+                    var levelMap13: LevelMap;
+                    var flag10: Bool;
+                    if (!(i2 >= 0 && i2 < levelMap12.wid && n26 >= 0 && n26 < levelMap12.hei) || (i2 >= 0 && i2 < levelMap12.wid && n26 >= 0 && n26 < levelMap12.hei ? levelMap12.collisions[i2 + n26 * levelMap12.wid] & 1 != 0 : true) && levelMap12.collisions[i2 + n26 * levelMap12.wid] & 4 == 0) {
+                        if (flag) {
+                            levelMap13 = (this2._level == null ? null : this2._level.map);
+                            var rtIndex = n26 - 1;
+                            flag10 = i2 >= 0 && i2 < levelMap13.wid && n26 >= 0 && n26 < levelMap13.hei && (levelMap13.collisions[i2 + n26 * levelMap13.wid] & 8 != 0 && (!(levelMap13.hasColl(i2, n26 + 1)) || i2 >= 0 && i2 < levelMap13.wid && rtIndex >= 0 && rtIndex < levelMap13.hei && levelMap13.collisions[i2 + (rtIndex) * levelMap13.wid] & 512 != 0));
                         } else {
-                            var607 = false;
+                            flag10 = false;
                         }
                     } else {
-                        var607 = true;
+                        flag10 = true;
                     }
-                    var var617: Bool;
-                    if (!var607) {
-                        var var609: LevelMap = (var3._level == null ? null : var3._level.map);
-                        var var611: Int;
-                        var611 = cast(var19, Int);
+                    var flag11: Bool;
+                    if (!flag10) {
+                        var levelMap14: LevelMap = (this2._level == null ? null : this2._level.map);
+                        var n31: Int;
+                        n31 = cast(n2, Int);
                         var wid7: Int;
-                        var var614: Int;
-                        var614 = var514 + var52 * var609.wid;
-                        if (var614 >= var609.fastSpots.length) {
-                            var617 = false;
+                        var n32: Int;
+                        n32 = i2 + n26 * levelMap14.wid;
+                        if (n32 >= levelMap14.fastSpots.length) {
+                            flag11 = false;
                         } else {
-                            var var620: SpotFlags;
-                            var620 = var609.fastSpots[var614];
-                            if (var620 != null && (var611 > 31 ? var620.high : var620.low) & 1 << var611 != 0) { var617 = true; } else { var617 = false; }
+                            var fastSpot4: SpotFlags;
+                            fastSpot4 = levelMap14.fastSpots[n32];
+                            if (fastSpot4 != null && (n31 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n31 != 0) { flag11 = true; } else { flag11 = false; }
                         }
                     } else {
-                        var617 = true;
+                        flag11 = true;
                     }
-                    if (!var617) {
-                        var397 = false;
+                    if (!flag11) {
+                        result = false;
                         break;
                     }
-                    var var630: Int;
-                    var630 = var396 - var392;
-                    var396 = var630;
-                    if (var630 < 0) {
-                        var52 += var53;
-                        var396 += var389;
+                    var n33: Int;
+                    n33 = n25 - n24;
+                    n25 = n33;
+                    if (n33 < 0) {
+                        n26 += n27;
+                        n25 += n21;
                     }
                 }
             }
-            return var397;
+            return result;
         }
-        var var634: Int = var131;
-        var var635: Int = var142;
-        var var636: Int = var151;
-        var var637: Int = var162;
-        var var64: ((Int, Int) -> Bool) = (var89 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-        var var642: Int;
-        var var644: Int;
-        if (!(var64(var131, var142) && var64(var151, var162))) {
+        var n34: Int = n3;
+        var n35: Int = n4;
+        var n36: Int = n5;
+        var n37: Int = n6;
+        var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+        var n38: Int;
+        var n39: Int;
+        if (!(isPositionEmptyWithoutOneWay(n3, n4) && isPositionEmptyWithoutOneWay(n5, n6))) {
             return false;
         } else {
-            var var641: Int = var162 - var142;
-            var642 = var151 - var131;
-            var644 = (var641 < 0 ? -var641 : var641);
+            var n40: Int = n6 - n4;
+            n38 = n5 - n3;
+            n39 = (n40 < 0 ? -n40 : n40);
         }
-        var var646: Int = (var642 < 0 ? -var642 : var642);
-        var var647: Bool = var644 > var646;
-        if (var647) {
-            var634 = var142;
-            var635 = var131;
-            var636 = var162;
-            var637 = var151;
+        var n41: Int = (n38 < 0 ? -n38 : n38);
+        var flag12: Bool = n39 > n41;
+        if (flag12) {
+            n34 = n4;
+            n35 = n3;
+            n36 = n6;
+            n37 = n5;
         }
-        if (var636 < var634) {
-            var var648: Int = var634;
-            var634 = var636;
-            var636 = var648;
-            var var649: Int = var635;
-            var635 = var637;
-            var637 = var649;
+        if (n36 < n34) {
+            var n42: Int = n34;
+            n34 = n36;
+            n36 = n42;
+            var n43: Int = n35;
+            n35 = n37;
+            n37 = n43;
         }
-        var var650: Int = var636 - var634;
-        var var651: Int = var637 - var635;
-        var var655T: Int = (var651 < 0 ? -var651 : var651);
-        var var655: Int = Math.floor(var655T);
-        var var659: Int = Math.floor(var650 / 2.0);
-        var var660: Int = var635;
-        var var661: Int = (var635 < var637 ? 1 : -1);
-        var var662: Bool = true;
-        if (var647) {
-            for (var666 in var634...var636 + 1) {
-                if (!var64(var660, var666)) {
-                    var662 = false;
+        var n44: Int = n36 - n34;
+        var n45: Int = n37 - n35;
+        var n46: Int = (n45 < 0 ? -n45 : n45);
+        var n47: Int = Math.floor(n46);
+        var n48: Int = Math.floor(n44 / 2.0);
+        var n49: Int = n35;
+        var n50: Int = (n35 < n37 ? 1 : -1);
+        var result2: Bool = true;
+        if (flag12) {
+            for (i3 in n34...n36 + 1) {
+                if (!isPositionEmptyWithoutOneWay(n49, i3)) {
+                    result2 = false;
                     break;
                 }
-                var var669: Int;
-                var669 = var659 - var655;
-                var659 = var669;
-                if (var669 < 0) {
-                    var660 += var661;
-                    var659 += var650;
+                var n51: Int;
+                n51 = n48 - n47;
+                n48 = n51;
+                if (n51 < 0) {
+                    n49 += n50;
+                    n48 += n44;
                 }
             }
         } else {
-            for (var676 in var634...var636 + 1) {
-                if (!var64(var676, var660)) {
-                    var662 = false;
+            for (i4 in n34...n36 + 1) {
+                if (!isPositionEmptyWithoutOneWay(i4, n49)) {
+                    result2 = false;
                     break;
                 }
-                var var679: Int;
-                var679 = var659 - var655;
-                var659 = var679;
-                if (var679 < 0) {
-                    var660 += var661;
-                    var659 += var650;
+                var n52: Int;
+                n52 = n48 - n47;
+                n48 = n52;
+                if (n52 < 0) {
+                    n49 += n50;
+                    n48 += n44;
                 }
             }
         }
-        return var662;
+        return result2;
             }
         return false;
 }
 
     public override function fixedUpdate(): Void {
-        var var25: String;
-        var var29: Float;
-        var var31: Bool;
-        var var116: Bool;
-        var var119: Rows.ItemRow2;
-        var var35: Rows.ItemRow2;
-        var var229: Rows.ItemRow2;
-        var var287: Float;
-        var var292: Rows.ItemRow2;
+        var enumParam: String;
+        var value: Float;
+        var flag: Bool;
+        var flag2: Bool;
+        var itemData: Rows.ItemRow2;
+        var itemData2: Rows.ItemRow2;
+        var itemData3: Rows.ItemRow2;
+        var frames: Float;
+        var itemData4: Rows.ItemRow2;
         var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; };
-        var var46: LevelMap;
-        var var48: Bool;
+        var levelMap: LevelMap;
+        var hasColl: Bool;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(134217728)) {
             if (this.affects[37].length > 0) {
@@ -585,8 +585,8 @@ class Crusher extends en.Active {
         if (parent2._team == null) {
             e = null;
         } else {
-            var var67: tool.Team = parent2._team;
-            e = var67.opponentsIterator.reset(var67);
+            var team: tool.Team = parent2._team;
+            e = team.opponentsIterator.reset(team);
         }
         var e1: Entity;
         while (e.hasNext()) {
@@ -594,9 +594,9 @@ class Crusher extends en.Active {
             if (this.canAttack(e1)) {
                 var e1Cd2: tool.Cooldown = e1.cd;
                 var e1Cd: tool.Cooldown = e1.cd;
-                var var20: Rows.ItemRow2;
+                var itemData5: Rows.ItemRow2;
                 if (this.item == null) {
-                    var20 = null;
+                    itemData5 = null;
                 } else {
                     var item3: tool.InventItem = this.item;
                     if (item3._itemData == null) {
@@ -604,43 +604,43 @@ class Crusher extends en.Active {
                         var kind2: tool.InventItemKind = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam454):
-                                var25 = enumParam454;
+                                enumParam = enumParam454;
                             case Active(enumParam455):
-                                var25 = enumParam455;
+                                enumParam = enumParam455;
                             case Talisman(enumParam456):
-                                var25 = enumParam456;
+                                enumParam = enumParam456;
                             case BagItem(enumParam457):
-                                var25 = enumParam457;
+                                enumParam = enumParam457;
                             case __D_Passive:
-                                var25 = null;
+                                enumParam = null;
                             case Consumable(enumParam458):
-                                var25 = enumParam458;
+                                enumParam = enumParam458;
                             case PreciousLoot(enumParam459):
-                                var25 = enumParam459;
+                                enumParam = enumParam459;
                             case Meta(enumParam460):
-                                var25 = enumParam460;
+                                enumParam = enumParam460;
                             case Perk(enumParam461):
-                                var25 = enumParam461;
+                                enumParam = enumParam461;
                             case Skin(enumParam462):
-                                var25 = enumParam462;
+                                enumParam = enumParam462;
                             case Head(enumParam463):
-                                var25 = enumParam463;
+                                enumParam = enumParam463;
                             case Aspect(enumParam464):
-                                var25 = enumParam464;
+                                enumParam = enumParam464;
                             case BossRushStatueUnlock(enumParam465):
-                                var25 = enumParam465;
+                                enumParam = enumParam465;
                         }
-                        item3._itemData = dataItem.byId.get(var25);
+                        item3._itemData = dataItem.byId.get(enumParam);
                     }
-                    var20 = (cast item3._itemData);
+                    itemData5 = (cast item3._itemData);
                 }
-                var116 = !e1Cd2._hasSetF(-1891631104, cast(var20.props.duration, Float) * e1Cd.baseFps, false);
+                flag2 = !e1Cd2._hasSetF(-1891631104, cast(itemData5.props.duration, Float) * e1Cd.baseFps, false);
             } else {
-                var116 = false;
+                flag2 = false;
             }
-            if (var116) {
+            if (flag2) {
                 if (this.item == null) {
-                    var119 = null;
+                    itemData = null;
                 } else {
                     var item4: tool.InventItem = this.item;
                     if (item4._itemData == null) {
@@ -648,39 +648,39 @@ class Crusher extends en.Active {
                         var kind3: tool.InventItemKind = item4.kind;
                         switch (kind3) {
                             case Weapon(enumParam466):
-                                var25 = enumParam466;
+                                enumParam = enumParam466;
                             case Active(enumParam467):
-                                var25 = enumParam467;
+                                enumParam = enumParam467;
                             case Talisman(enumParam468):
-                                var25 = enumParam468;
+                                enumParam = enumParam468;
                             case BagItem(enumParam469):
-                                var25 = enumParam469;
+                                enumParam = enumParam469;
                             case __D_Passive:
-                                var25 = null;
+                                enumParam = null;
                             case Consumable(enumParam470):
-                                var25 = enumParam470;
+                                enumParam = enumParam470;
                             case PreciousLoot(enumParam471):
-                                var25 = enumParam471;
+                                enumParam = enumParam471;
                             case Meta(enumParam472):
-                                var25 = enumParam472;
+                                enumParam = enumParam472;
                             case Perk(enumParam473):
-                                var25 = enumParam473;
+                                enumParam = enumParam473;
                             case Skin(enumParam474):
-                                var25 = enumParam474;
+                                enumParam = enumParam474;
                             case Head(enumParam475):
-                                var25 = enumParam475;
+                                enumParam = enumParam475;
                             case Aspect(enumParam476):
-                                var25 = enumParam476;
+                                enumParam = enumParam476;
                             case BossRushStatueUnlock(enumParam477):
-                                var25 = enumParam477;
+                                enumParam = enumParam477;
                         }
-                        item4._itemData = dataItem2.byId.get(var25);
+                        item4._itemData = dataItem2.byId.get(enumParam);
                     }
-                    var119 = (cast item4._itemData);
+                    itemData = (cast item4._itemData);
                 }
-                var propsDuration2: Null<Float> = var119.props.duration;
+                var propsDuration: Null<Float> = itemData.props.duration;
                 if (this.item == null) {
-                    var35 = null;
+                    itemData2 = null;
                 } else {
                     var item5: tool.InventItem = this.item;
                     if (item5._itemData == null) {
@@ -688,37 +688,37 @@ class Crusher extends en.Active {
                         var kind4: tool.InventItemKind = item5.kind;
                         switch (kind4) {
                             case Weapon(enumParam478):
-                                var25 = enumParam478;
+                                enumParam = enumParam478;
                             case Active(enumParam479):
-                                var25 = enumParam479;
+                                enumParam = enumParam479;
                             case Talisman(enumParam480):
-                                var25 = enumParam480;
+                                enumParam = enumParam480;
                             case BagItem(enumParam481):
-                                var25 = enumParam481;
+                                enumParam = enumParam481;
                             case __D_Passive:
-                                var25 = null;
+                                enumParam = null;
                             case Consumable(enumParam482):
-                                var25 = enumParam482;
+                                enumParam = enumParam482;
                             case PreciousLoot(enumParam483):
-                                var25 = enumParam483;
+                                enumParam = enumParam483;
                             case Meta(enumParam484):
-                                var25 = enumParam484;
+                                enumParam = enumParam484;
                             case Perk(enumParam485):
-                                var25 = enumParam485;
+                                enumParam = enumParam485;
                             case Skin(enumParam486):
-                                var25 = enumParam486;
+                                enumParam = enumParam486;
                             case Head(enumParam487):
-                                var25 = enumParam487;
+                                enumParam = enumParam487;
                             case Aspect(enumParam488):
-                                var25 = enumParam488;
+                                enumParam = enumParam488;
                             case BossRushStatueUnlock(enumParam489):
-                                var25 = enumParam489;
+                                enumParam = enumParam489;
                         }
-                        item5._itemData = dataItem3.byId.get(var25);
+                        item5._itemData = dataItem3.byId.get(enumParam);
                     }
-                    var35 = (cast item5._itemData);
+                    itemData2 = (cast item5._itemData);
                 }
-                e1.setAffectS(133, cast(propsDuration2, Float), var35.props.count, null);
+                e1.setAffectS(133, cast(propsDuration, Float), itemData2.props.count, null);
             }
         }
         if (!this.cd.fastCheck.exists(2101346304) && !({ var cdRecv = this.cd; cdRecv._hasSetF(1463812096, 0.25 * this.cd.baseFps, false); })) {
@@ -727,8 +727,8 @@ class Crusher extends en.Active {
                 if (parent3._team == null) {
                     e = null;
                 } else {
-                    var var221: tool.Team = parent3._team;
-                    e = var221.opponentsIterator.reset(var221);
+                    var team2: tool.Team = parent3._team;
+                    e = team2.opponentsIterator.reset(team2);
                 }
                 while (e.hasNext()) {
                     e1 = e.next();
@@ -736,7 +736,7 @@ class Crusher extends en.Active {
                         var cd4: tool.Cooldown = this.cd;
                         var cd5: tool.Cooldown = this.cd;
                         if (this.item == null) {
-                            var229 = null;
+                            itemData3 = null;
                         } else {
                             var item6: tool.InventItem = this.item;
                             if (item6._itemData == null) {
@@ -744,48 +744,48 @@ class Crusher extends en.Active {
                                 var kind5: tool.InventItemKind = item6.kind;
                                 switch (kind5) {
                                     case Weapon(enumParam490):
-                                        var25 = enumParam490;
+                                        enumParam = enumParam490;
                                     case Active(enumParam491):
-                                        var25 = enumParam491;
+                                        enumParam = enumParam491;
                                     case Talisman(enumParam492):
-                                        var25 = enumParam492;
+                                        enumParam = enumParam492;
                                     case BagItem(enumParam493):
-                                        var25 = enumParam493;
+                                        enumParam = enumParam493;
                                     case __D_Passive:
-                                        var25 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam494):
-                                        var25 = enumParam494;
+                                        enumParam = enumParam494;
                                     case PreciousLoot(enumParam495):
-                                        var25 = enumParam495;
+                                        enumParam = enumParam495;
                                     case Meta(enumParam496):
-                                        var25 = enumParam496;
+                                        enumParam = enumParam496;
                                     case Perk(enumParam497):
-                                        var25 = enumParam497;
+                                        enumParam = enumParam497;
                                     case Skin(enumParam498):
-                                        var25 = enumParam498;
+                                        enumParam = enumParam498;
                                     case Head(enumParam499):
-                                        var25 = enumParam499;
+                                        enumParam = enumParam499;
                                     case Aspect(enumParam500):
-                                        var25 = enumParam500;
+                                        enumParam = enumParam500;
                                     case BossRushStatueUnlock(enumParam501):
-                                        var25 = enumParam501;
+                                        enumParam = enumParam501;
                                 }
-                                item6._itemData = dataItem4.byId.get(var25);
+                                item6._itemData = dataItem4.byId.get(enumParam);
                             }
-                            var229 = (cast item6._itemData);
+                            itemData3 = (cast item6._itemData);
                         }
-                        cd4._setF(134217728, cast(var229.props.effectCharge, Float) * cd5.baseFps, false);
+                        cd4._setF(134217728, cast(itemData3.props.effectCharge, Float) * cd5.baseFps, false);
                         var cd6: tool.Cooldown = this.cd;
                         var cd7: tool.Cooldown = this.cd;
                         var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(134217728);
                         if (get6 == null) {
-                            var287 = 0.0;
+                            frames = 0.0;
                         } else {
-                            var287 = get6.frames;
+                            frames = get6.frames;
                         }
-                        var var290: Float = var287 / this.cd.baseFps;
+                        var value2: Float = frames / this.cd.baseFps;
                         if (this.item == null) {
-                            var292 = null;
+                            itemData4 = null;
                         } else {
                             var item7: tool.InventItem = this.item;
                             if (item7._itemData == null) {
@@ -793,37 +793,37 @@ class Crusher extends en.Active {
                                 var kind6: tool.InventItemKind = item7.kind;
                                 switch (kind6) {
                                     case Weapon(enumParam502):
-                                        var25 = enumParam502;
+                                        enumParam = enumParam502;
                                     case Active(enumParam503):
-                                        var25 = enumParam503;
+                                        enumParam = enumParam503;
                                     case Talisman(enumParam504):
-                                        var25 = enumParam504;
+                                        enumParam = enumParam504;
                                     case BagItem(enumParam505):
-                                        var25 = enumParam505;
+                                        enumParam = enumParam505;
                                     case __D_Passive:
-                                        var25 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam506):
-                                        var25 = enumParam506;
+                                        enumParam = enumParam506;
                                     case PreciousLoot(enumParam507):
-                                        var25 = enumParam507;
+                                        enumParam = enumParam507;
                                     case Meta(enumParam508):
-                                        var25 = enumParam508;
+                                        enumParam = enumParam508;
                                     case Perk(enumParam509):
-                                        var25 = enumParam509;
+                                        enumParam = enumParam509;
                                     case Skin(enumParam510):
-                                        var25 = enumParam510;
+                                        enumParam = enumParam510;
                                     case Head(enumParam511):
-                                        var25 = enumParam511;
+                                        enumParam = enumParam511;
                                     case Aspect(enumParam512):
-                                        var25 = enumParam512;
+                                        enumParam = enumParam512;
                                     case BossRushStatueUnlock(enumParam513):
-                                        var25 = enumParam513;
+                                        enumParam = enumParam513;
                                 }
-                                item7._itemData = dataItem5.byId.get(var25);
+                                item7._itemData = dataItem5.byId.get(enumParam);
                             }
-                            var292 = (cast item7._itemData);
+                            itemData4 = (cast item7._itemData);
                         }
-                        cd6._setF(2101346304, (var290 + cast(var292.props.effectCD, Float)) * cd7.baseFps, false);
+                        cd6._setF(2101346304, (value2 + cast(itemData4.props.effectCD, Float)) * cd7.baseFps, false);
                         break;
                     }
                 }
@@ -836,17 +836,17 @@ class Crusher extends en.Active {
                     var c1: en.Active.DeltaCell = c.next();
                     if (c1.dy == 0 && super.sightCheckCase(c1.dx + c1.e.cx, c1.dy + c1.e.cy, (null : Null<Int>))) {
                         if (this._level == null) {
-                            var46 = null;
+                            levelMap = null;
                         } else {
-                            var46 = this._level.map;
+                            levelMap = this._level.map;
                         }
-                        var var402: Int = c1.dx + c1.e.cx;
-                        var var408: Int = c1.dy + c1.e.cy + 1;
-                        var48 = var46.hasColl(var402, var408);
+                        var n: Int = c1.dx + c1.e.cx;
+                        var n2: Int = c1.dy + c1.e.cy + 1;
+                        hasColl = levelMap.hasColl(n, n2);
                     } else {
-                        var48 = false;
+                        hasColl = false;
                     }
-                    if (var48) {
+                    if (hasColl) {
                         this._level.fx.electricGround((c1.dx + c1.e.cx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - 3.0, 6439167);
                     }
                 }

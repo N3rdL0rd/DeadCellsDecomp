@@ -53,27 +53,27 @@ class BrambleLigament {
                     }
             }
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            var string2: String = Std.string(ind);
-            var var57: String = "ligamentBramble" + string2;
-            var var25: Null<Int> = 0;
-            var var26: Null<Float> = cast 0;
-            var var27: Null<Float> = 0.5;
-            if (var27 == null) {
-                var27 = 0.0;
+            var string: String = Std.string(ind);
+            var str: String = "ligamentBramble" + string;
+            var n2: Null<Int> = 0;
+            var centerFactorX: Null<Float> = cast 0;
+            var centerFactorY: Null<Float> = 0.5;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var26 == null) {
-                var26 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var25 == null) {
-                var25 = 0;
+            if (n2 == null) {
+                n2 = 0;
             }
             if (sb.tile.isDisposed() && assetsGameElements.pages.length == 1) {
                 sb.tile.setTexture(assetsGameElements.pages[0].innerTex);
             }
-            var e2: HSpriteBE = new HSpriteBE(sb, assetsGameElements, var57, var25);
+            var e2: HSpriteBE = new HSpriteBE(sb, assetsGameElements, str, n2);
             var ePivot: SpritePivot = e2.pivot;
-            ePivot.centerFactorX = cast(var26, Float);
-            ePivot.centerFactorY = cast(var27, Float);
+            ePivot.centerFactorX = cast(centerFactorX, Float);
+            ePivot.centerFactorY = cast(centerFactorY, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
             e2.updateTile();
@@ -82,8 +82,8 @@ class BrambleLigament {
             this.parts.push(e2);
         }
         this.visible = true;
-        for (var34 in this.parts) {
-            var34.visible = true;
+        for (part in this.parts) {
+            part.visible = true;
         }
         this.initTime = pr.Game.ME.ftime;
     }
@@ -91,27 +91,27 @@ class BrambleLigament {
     public function render(fx: Float, fy: Float, tx: Float, ty: Float, tension: Float): Void {
         fx += this.offX;
         fy += this.offY;
-        var var34: Int = this.parts.length - 1;
-        for (i in 0...var34) {
+        var n: Int = this.parts.length - 1;
+        for (i in 0...n) {
             var e: HSpriteBE;
             e = this.parts[i];
-            var var18: pr.Game;
-            var18 = pr.Game.ME;
+            var me: pr.Game;
+            me = pr.Game.ME;
             var ftime2: Float;
-            ftime2 = var18.ftime;
-            var var40: Float;
-            var40 = (var18.ftime - this.initTime) / 90.0;
-            var var50: Float;
-            var50 = fy + (ty - fy) * 0.5 + this.curveDist * (1.0 - tension) * (var40 < 0.0 ? 0.0 : (var40 > 1.0 ? 1.0 : var40));
-            var var52: pr.Game;
-            var52 = pr.Game.ME;
+            ftime2 = me.ftime;
+            var value: Float;
+            value = (me.ftime - this.initTime) / 90.0;
+            var value2: Float;
+            value2 = fy + (ty - fy) * 0.5 + this.curveDist * (1.0 - tension) * (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
+            var me2: pr.Game;
+            me2 = pr.Game.ME;
             var ftime3: Float;
-            ftime3 = var52.ftime;
-            var var69: Float;
-            var69 = var50 + Math.cos(var52.ftime * 3.14 * this.oscilSpd + this.offX + this.offY) * (3.0 + 4.0 * (1.0 - tension));
-            var var78: Float = (tension >= 1.0 ? Math.cos(pr.Game.ME.ftime * 0.8) * 8.0 : 0.0);
+            ftime3 = me2.ftime;
+            var value3: Float;
+            value3 = value2 + Math.cos(me2.ftime * 3.14 * this.oscilSpd + this.offX + this.offY) * (3.0 + 4.0 * (1.0 - tension));
+            var value4: Float = (tension >= 1.0 ? Math.cos(pr.Game.ME.ftime * 0.8) * 8.0 : 0.0);
             var curveY: Float;
-            curveY = var69 + var78;
+            curveY = value3 + value4;
             var t: Float;
             t = i / (this.parts.length - 1);
             e.x = fx + t * (tx - fx);

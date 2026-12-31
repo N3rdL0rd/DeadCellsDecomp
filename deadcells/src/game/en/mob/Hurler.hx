@@ -45,17 +45,17 @@ class Hurler extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Hurler0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
+        var flag: Bool;
+        var levelMap3: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -64,54 +64,54 @@ class Hurler extends en.Mob {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var26 = null;
+                    levelMap = null;
                 } else {
-                    var26 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n = this.cy + 1;
+                if ((levelMap.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap3 = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap3 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             return false;
         }
-        return !var71;
+        return !flag2;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
+        var flag: Bool;
+        var levelMap3: LevelMap;
+        var cx: Int;
+        var cy: Int;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -120,35 +120,35 @@ class Hurler extends en.Mob {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var26 = null;
+                    levelMap = null;
                 } else {
-                    var26 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n = this.cy + 1;
+                if ((levelMap.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap3 = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap3 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -158,54 +158,54 @@ class Hurler extends en.Mob {
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var112_src = ["walk", "idle"];
-        var var31: Array<String> = ["loadAtkA"];
-        for (var112 in var112_src) {
-            for (var115 in var31) {
-                anim.registerTransition(var112, var115, "idleLoadAtkA", 1.0, false, null);
+        var value = ["walk", "idle"];
+        var list: Array<String> = ["loadAtkA"];
+        for (item in value) {
+            for (item2 in list) {
+                anim.registerTransition(item, item2, "idleLoadAtkA", 1.0, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var136_src = ["walk", "idle"];
-        var var133: Array<String> = ["loadAtkB"];
-        for (var136 in var136_src) {
-            for (var142 in var133) {
-                anim2.registerTransition(var136, var142, "idleLoadAtkB", 1.0, false, null);
+        var value2 = ["walk", "idle"];
+        var list2: Array<String> = ["loadAtkB"];
+        for (item3 in value2) {
+            for (item4 in list2) {
+                anim2.registerTransition(item3, item4, "idleLoadAtkB", 1.0, false, null);
             }
         }
         this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Hurler_tracks.json", hxd.res.Resource); }));
-        var var153: Null<Int> = 0;
-        var var155: Null<Float> = 0.5;
-        var var157: Null<Float> = 0.5;
+        var n2: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var smoothSprite = null;
         var parentSprite: h2d.Object = null;
-        if (var157 == null) {
-            var157 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var155 == null) {
-            var155 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var153 == null) {
-            var153 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "explosiveBarrel", var153);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "explosiveBarrel", n2);
         if (parentSprite != null) {
             parentSprite.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var155, Float);
-        pivot2.centerFactorY = cast(var157, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (smoothSprite != null) {
             hSprite.smooth = smoothSprite;
         }
         this.barrelSpr = hSprite;
         this._level.scroller.addChildAt(this.barrelSpr, Const.DP_ROOM_BACK);
-        var barrelSpr2: HSprite = this.barrelSpr;
-        var var175: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
-        barrelSpr2.scaleX = var175;
-        barrelSpr2.scaleY = var175;
+        var barrelSpr: HSprite = this.barrelSpr;
+        var scaleX: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
+        barrelSpr.scaleX = scaleX;
+        barrelSpr.scaleY = scaleX;
         this.barrelSpr.set_visible(false);
         var mInf: Rows.MobRow = Data.mob.byId.get("ExplosiveBarrel");
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: cast(mInf.glowInnerColor, Int), outer: mInf.glowOuterColor }];
@@ -248,26 +248,26 @@ class Hurler extends en.Mob {
         this.hurl.addFrontRect(inf.radius, cast(inf.props.height, Float), inf.props.distance, null, null);
         this.hurl.canUse = () -> this.aTarget != null && this.aTarget.cy >= this.cy;
         this.hurl.dynOnChargeStart = function() {
-            var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-            if (!loop2.destroyed && loop2.stack.length > 0) {
-                loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+            var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+            if (!loop.destroyed && loop.stack.length > 0) {
+                loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
             }
             this.hurl.playChargeSfx(null, null);
         };
         this.hurl.dynOnExecute = function(_arg: Float): Void {
-            var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+            var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
             }
             var x: Int = this.cx + this.dir * Math.round(cast(inf.props.x, Float));
             var barrel: en.inter.ExplosiveBarrel = new en.inter.ExplosiveBarrel(this._level, x, this.cy - Math.round(cast(inf.props.y, Float)), false, false);
             barrel.init();
             barrel.activate();
-            var dir2: Int = this.dir >= 0 ? 1 : -1;
-            if (barrel.onDirChange != null && barrel.dir != dir2) {
-                barrel.onDirChange(dir2);
+            var dir: Int = this.dir >= 0 ? 1 : -1;
+            if (barrel.onDirChange != null && barrel.dir != dir) {
+                barrel.onDirChange(dir);
             }
-            @:bypassAccessor barrel.dir = dir2;
+            @:bypassAccessor barrel.dir = dir;
             barrel.bounce(true);
             barrel.setAffectS(5, 0.1);
             this.hurl.playReleaseSfx(null, null);

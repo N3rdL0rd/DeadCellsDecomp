@@ -67,15 +67,15 @@ class CrowManager extends Entity {
             xCrow = viewport3.realX + viewport3.wid * 0.5 + en.CrowManager.xSpawnPadding;
             dxCrow *= -1.0;
         }
-        var hero2: en.Hero = this.hero;
+        var hero: en.Hero = this.hero;
         var crowManagerYSpawnPadding: Int = en.CrowManager.ySpawnPadding;
-        var yCrow: Float = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5 + Math.random() * crowManagerYSpawnPadding * (Std.random(2) * 2 - 1);
+        var yCrow: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + Math.random() * crowManagerYSpawnPadding * (Std.random(2) * 2 - 1);
         var cyCrow: Int = Std.int(yCrow / 24.0);
         if (!this.collideRoomPlatforms(cyCrow) && !this.collideHeroPos(cyCrow)) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var var78: Float = cast 5;
-            cd2._setF(1153433600, (var78 + Math.random() * ((cast 9) - var78)) * cd3.baseFps, false);
+            var value: Float = cast 5;
+            cd2._setF(1153433600, (value + Math.random() * ((cast 9) - value)) * cd3.baseFps, false);
             (new en.mob.FlyingCrow(this._level, Std.int(xCrow / 24.0), cyCrow, this._level.map.mobDmgTier, 1, dxCrow, this.hero, this)).init();
             this.currentCrowNb++;
         }

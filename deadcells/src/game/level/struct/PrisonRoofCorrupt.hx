@@ -14,10 +14,10 @@ class PrisonRoofCorrupt extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var rng2: Rand = this.rng;
-        var var18: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var18;
-        this.exitInBranch = ((Std.int(var18) & 1073741823) : Int) % 100 < 80;
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        this.exitInBranch = ((Std.int(seed) & 1073741823) : Int) % 100 < 80;
         super.createNode(null, "RCEntrance", null, "start").addFlag(RoomFlag.Outside);
         super.createNode(null, "RoofEndNothing", null, "exit").addFlag(RoomFlag.Outside).addAfter(null, "start");
         return this.nodes.get("start");

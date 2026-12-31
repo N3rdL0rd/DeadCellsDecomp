@@ -17,8 +17,8 @@ class TentacleDLC3Cine extends GameCinematic {
         this.note = _note;
         this.tentacle.spot = this.hero.cx - 4;
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
-        var var16: Null<Int> = (userStory.counters.exists("seenStaphyCine") ? userStory.counters.get("seenStaphyCine") : 0);
-        this.allowAutoSkipOption = var16 == 1;
+        var counter: Null<Int> = (userStory.counters.exists("seenStaphyCine") ? userStory.counters.get("seenStaphyCine") : 0);
+        this.allowAutoSkipOption = counter == 1;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
         }, 500, null);

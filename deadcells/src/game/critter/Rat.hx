@@ -95,12 +95,12 @@ class Rat extends Critter {
                 spr6.onAnimManAlloc(spr6._animManager);
             }
         }
-        var var122: AnimManager = spr6._animManager;
-        var var135_src = ["critterRatRun"];
-        var var26: Array<String> = ["critterRatSit", "critterRatSitBack"];
-        for (var135 in var135_src) {
-            for (var31 in var26) {
-                var122.registerTransition(var135, var31, "critterRatTransition", 1.0, false, null);
+        var animManager: AnimManager = spr6._animManager;
+        var value = ["critterRatRun"];
+        var list: Array<String> = ["critterRatSit", "critterRatSitBack"];
+        for (item in value) {
+            for (item2 in list) {
+                animManager.registerTransition(item, item2, "critterRatTransition", 1.0, false, null);
             }
         }
         var spr10: HSpriteBE = this.spr;
@@ -137,20 +137,20 @@ class Rat extends Critter {
         }
         spr8._animManager.stopWithStateAnims();
         var spr9: HSpriteBE = this.spr;
-        var pivot2: SpritePivot = spr9.pivot;
-        pivot2.centerFactorX = 0.5;
-        pivot2.centerFactorY = 1.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = spr9.pivot;
+        pivot.centerFactorX = 0.5;
+        pivot.centerFactorY = 1.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         spr9.updateTile();
         var spr11: HSpriteBE = this.spr;
-        var rtChannelWeight127: Float = 1.0;
-        var var195: Float = (((16777215 : UInt) >>> 16) : UInt);
-        spr11.r = libs.MLib.round(var195 + ((((0 : UInt) >>> 16) : UInt) - var195) * rtChannelWeight127) / 255.0;
-        var var215: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        spr11.g = libs.MLib.round(var215 + ((((0 : UInt) >>> 8 & 255) : UInt) - var215) * rtChannelWeight127) / 255.0;
-        var var235: Float = (((16777215 : UInt) & 255) : UInt);
-        spr11.b = libs.MLib.round(var235 + ((((0 : UInt) & 255) : UInt) - var235) * rtChannelWeight127) / 255.0;
+        var rtChannelWeight: Float = 1.0;
+        var value2: Float = (((16777215 : UInt) >>> 16) : UInt);
+        spr11.r = libs.MLib.round(value2 + ((((0 : UInt) >>> 16) : UInt) - value2) * rtChannelWeight) / 255.0;
+        var value3: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        spr11.g = libs.MLib.round(value3 + ((((0 : UInt) >>> 8 & 255) : UInt) - value3) * rtChannelWeight) / 255.0;
+        var value4: Float = (((16777215 : UInt) & 255) : UInt);
+        spr11.b = libs.MLib.round(value4 + ((((0 : UInt) & 255) : UInt) - value4) * rtChannelWeight) / 255.0;
     }
 
     public override function postUpdate(): Void {
@@ -170,38 +170,38 @@ class Rat extends Critter {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var9: Bool;
+        var hasColl: Bool;
         if (this.yr == 1.0) {
             var levelMap: LevelMap = this.level.map;
             var cx2: Int = this.cx;
-            var var45: Int = this.cy + 1;
-            var9 = levelMap.hasColl(cx2, var45);
+            var n: Int = this.cy + 1;
+            hasColl = levelMap.hasColl(cx2, n);
         } else {
-            var9 = false;
+            hasColl = false;
         }
-        if (!var9 || this.dy != 0.0) {
+        if (!hasColl || this.dy != 0.0) {
             var y: Int = this.cy + 1;
             while (true) {
                 var level2: pr.Level = this.level;
                 var levelMap3: LevelMap = level2.map;
                 var cx3: Int = this.cx;
-                var var67: Int = y + 1;
-                var var83: Bool;
-                if (cx3 >= 0 && cx3 < levelMap3.wid && var67 >= 0 && var67 < levelMap3.hei) {
-                    var83 = levelMap3.collisions[cx3 + var67 * levelMap3.wid] & 1 != 0;
+                var n2: Int = y + 1;
+                var flag: Bool;
+                if (cx3 >= 0 && cx3 < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
+                    flag = levelMap3.collisions[cx3 + n2 * levelMap3.wid] & 1 != 0;
                 } else {
-                    var83 = true;
+                    flag = true;
                 }
-                var var91: Bool;
-                if (!var83) {
+                var flag2: Bool;
+                if (!flag) {
                     var level3: pr.Level = this.level;
                     var levelMap2: LevelMap = level3.map;
                     var cx4: Int = this.cx;
-                    var91 = !!(cx4 >= 0 && cx4 < levelMap2.wid && y >= 0 && y < levelMap2.hei);
+                    flag2 = !!(cx4 >= 0 && cx4 < levelMap2.wid && y >= 0 && y < levelMap2.hei);
                 } else {
-                    var91 = false;
+                    flag2 = false;
                 }
-                if (!var91) {
+                if (!flag2) {
                     break;
                 }
                 y++;
@@ -214,66 +214,66 @@ class Rat extends Critter {
             }
             super.relocate(this.cx, y);
         }
-        var var144: Bool;
+        var flag3: Bool;
         if (!this.cd.fastCheck.exists(381681664)) {
             var cd2: Cooldown = this.cd;
-            var var105: Float = 0.1 * this.cd.baseFps;
-            var var109: Bool;
+            var value: Float = 0.1 * this.cd.baseFps;
+            var flag4: Bool;
             if (cd2.fastCheck.exists(385875968)) {
-                var109 = true;
+                flag4 = true;
             } else {
-                var var112: Float;
-                cd2._setCd(385875968, var105, false, null);
-                var109 = false;
+                var value2: Float;
+                cd2._setCd(385875968, value, false, null);
+                flag4 = false;
             }
-            var144 = !var109;
+            flag3 = !flag4;
         } else {
-            var144 = false;
+            flag3 = false;
         }
-        if (var144) {
+        if (flag3) {
             for (e in this.level.teamHero.members) {
-                var var155 = this.cx + this.xr;
-                var var163 = this.cy + this.yr - this.radius / 24.0;
-                var var167 = e.cx + e.xr;
-                var var175 = e.cy + e.yr - 0.5 * e.hei / 24.0;
-                if ((var155 - var167) * (var155 - var167) + (var163 - var175) * (var163 - var175) <= this.fleeDist2 && e.canBeDetected()) {
+                var value3 = this.cx + this.xr;
+                var value4 = this.cy + this.yr - this.radius / 24.0;
+                var value5 = e.cx + e.xr;
+                var value6 = e.cy + e.yr - 0.5 * e.hei / 24.0;
+                if ((value3 - value5) * (value3 - value5) + (value4 - value6) * (value4 - value6) <= this.fleeDist2 && e.canBeDetected()) {
                     var d: Float = 0.5 + Math.random() * 0.6000000000000001;
                     this.foe = e;
                     var cd3: Cooldown = this.cd;
                     var cd4: Cooldown = cd3;
-                    var var196: Float;
+                    var value7: Float;
                     cd3._setCd(373293056, d * this.cd.baseFps, false, null);
                     var cd5: Cooldown = this.cd;
                     var cd6: Cooldown = cd5;
                     cd5._setCd(381681664, d * this.cd.baseFps, true, null);
                     {
-                    var foe2: Entity = this.foe;
-                    var var296 = -(((foe2.cx + foe2.xr) * 24.0 > (this.cx + this.xr) * 24.0) ? 1 : -1);
-                    @:bypassAccessor this.dir = var296 > 0 ? 1 : (var296 < 0 ? -1 : this.dir);
+                    var foe: Entity = this.foe;
+                    var value8 = -(((foe.cx + foe.xr) * 24.0 > (this.cx + this.xr) * 24.0) ? 1 : -1);
+                    @:bypassAccessor this.dir = value8 > 0 ? 1 : (value8 < 0 ? -1 : this.dir);
                     }
                     this.spd = 1.0 + Math.random() * 0.19999999999999996;
-                    var var318: Bool;
+                    var flag5: Bool;
                     if (this.pf != null) {
                         var pf2: Platform = this.pf;
                         var cx11: Int = this.cx;
-                        var var310: Int;
+                        var n3: Int;
                         if (this.dir == -1) {
-                            var310 = cx11 - pf2.left;
+                            n3 = cx11 - pf2.left;
                         } else {
-                            var310 = pf2.left + pf2.wid - 1 - cx11;
+                            n3 = pf2.left + pf2.wid - 1 - cx11;
                         }
-                        var318 = var310 <= 2.5;
+                        flag5 = n3 <= 2.5;
                     } else {
-                        var318 = false;
+                        flag5 = false;
                     }
-                    if (var318) {
+                    if (flag5) {
                     {
-                        var dir2: Int = (this : Critter).dir;
-                    @:bypassAccessor (this : Critter).dir = dir2 > 0 ? 1 : (dir2 < 0 ? -1 : (this : Critter).dir);
+                        var dir: Int = (this : Critter).dir;
+                    @:bypassAccessor (this : Critter).dir = dir > 0 ? 1 : (dir < 0 ? -1 : (this : Critter).dir);
                     }
                         var cd7: Cooldown = this.cd;
                         var cd8: Cooldown = cd7;
-                        var var333: Float;
+                        var value9: Float;
                         cd7._setCd(381681664, 1.5 * this.cd.baseFps, false, null);
                     }
                     break;
@@ -282,49 +282,49 @@ class Rat extends Critter {
         }
         if (this.cd.fastCheck.exists(373293056)) {
             this.dx += 0.04 * this.dir * this.spd * (this.cd.fastCheck.exists(381681664) ? 1.6 : 1.0);
-            var var408: Bool;
+            var flag6: Bool;
             if (this.cd.fastCheck.exists(381681664) && this.pf != null) {
                 var pf3: Platform = this.pf;
                 var cx12: Int = this.cx;
-                var var401: Int = (this.dir == -1 ? cx12 - pf3.left : pf3.left + pf3.wid - 1 - cx12);
-                var408 = var401 <= 1;
+                var n4: Int = (this.dir == -1 ? cx12 - pf3.left : pf3.left + pf3.wid - 1 - cx12);
+                flag6 = n4 <= 1;
             } else {
-                var408 = false;
+                flag6 = false;
             }
-            if (var408) {
-                var var411: Int = (this : Critter).dir * -1;
-                    @:bypassAccessor (this : Critter).dir = var411 > 0 ? 1 : (var411 < 0 ? -1 : (this : Critter).dir);
+            if (flag6) {
+                var n5: Int = (this : Critter).dir * -1;
+                    @:bypassAccessor (this : Critter).dir = n5 > 0 ? 1 : (n5 < 0 ? -1 : (this : Critter).dir);
             } else {
-                var var43: Bool;
+                var flag7: Bool;
                 if (this.pf != null) {
                     var pf4: Platform = this.pf;
                     var cx13: Int = this.cx;
-                    var var421: Int = (this.dir == -1 ? cx13 - pf4.left : pf4.left + pf4.wid - 1 - cx13);
-                    var43 = var421 == 0;
+                    var n6: Int = (this.dir == -1 ? cx13 - pf4.left : pf4.left + pf4.wid - 1 - cx13);
+                    flag7 = n6 == 0;
                 } else {
-                    var43 = false;
+                    flag7 = false;
                 }
-                if (var43) {
+                if (flag7) {
                     {
-                    var var430: Int = (this : Critter).dir * -1;
-                    @:bypassAccessor (this : Critter).dir = var430 > 0 ? 1 : (var430 < 0 ? -1 : (this : Critter).dir);
+                    var n7: Int = (this : Critter).dir * -1;
+                    @:bypassAccessor (this : Critter).dir = n7 > 0 ? 1 : (n7 < 0 ? -1 : (this : Critter).dir);
                     }
                     var cd9: Cooldown = this.cd;
-                    for (var439 in cd9.cdList) {
-                        if (var439.k == 373293056) {
-                            var cdList5: Array<CdInst> = cast cd9.cdList;
-                            cdList5.remove(var439);
-                            var439.frames = 0.0;
-                            var439.cb = null;
-                            cd9.fastCheck.remove(var439.k);
+                    for (item in cd9.cdList) {
+                        if (item.k == 373293056) {
+                            var cdList: Array<CdInst> = cast cd9.cdList;
+                            cdList.remove(item);
+                            item.frames = 0.0;
+                            item.cb = null;
+                            cd9.fastCheck.remove(item.k);
                             break;
                         }
                     }
                 } else {
                     if (!this.cd.fastCheck.exists(335544320)) {
                     {
-                        var var457: Int = (this : Critter).dir * -1;
-                    @:bypassAccessor (this : Critter).dir = var457 > 0 ? 1 : (var457 < 0 ? -1 : (this : Critter).dir);
+                        var n8: Int = (this : Critter).dir * -1;
+                    @:bypassAccessor (this : Critter).dir = n8 > 0 ? 1 : (n8 < 0 ? -1 : (this : Critter).dir);
                     }
                         var cd10: Cooldown = this.cd;
                     var rpCd = this.cd;
@@ -339,10 +339,10 @@ class Rat extends Critter {
                 cd11._setCd(348127232, (0.3 + Math.random() * 0.3) * rpCd.baseFps, false, null);
                 var cd12: Cooldown = this.cd;
                 var cd13: Cooldown = this.cd;
-                var var576: CdInst = this.cd._getCdObject(348127232);
-                var var577: Float = (var576 == null ? 0.0 : var576.frames);
-                var var594: Float;
-                cd12._setCd(360710144, (var577 / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps, false, null);
+                var getCdObject: CdInst = this.cd._getCdObject(348127232);
+                var frames: Float = (getCdObject == null ? 0.0 : getCdObject.frames);
+                var value10: Float;
+                cd12._setCd(360710144, (frames / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps, false, null);
             }
             if (!this.cd.fastCheck.exists(390070272)) {
                 var cd14: Cooldown = this.cd;
@@ -350,10 +350,10 @@ class Rat extends Critter {
                 cd14._setCd(377487360, (0.5 + Math.random() * 1.5) * rpCd.baseFps, false, null);
                 var cd15: Cooldown = this.cd;
                 var cd16: Cooldown = this.cd;
-                var var695: CdInst = this.cd._getCdObject(377487360);
-                var var696: Float = (var695 == null ? 0.0 : var695.frames);
-                var var711: Float;
-                cd15._setCd(390070272, (var696 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps, false, null);
+                var getCdObject2: CdInst = this.cd._getCdObject(377487360);
+                var frames2: Float = (getCdObject2 == null ? 0.0 : getCdObject2.frames);
+                var value11: Float;
+                cd15._setCd(390070272, (frames2 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps, false, null);
             }
             if (!this.cd.fastCheck.exists(54525952)) {
                 this.spd = 0.6 + Math.random() * 0.7000000000000001;
@@ -362,16 +362,16 @@ class Rat extends Critter {
                 cd17._setCd(373293056, (0.1 + Math.random() * 1.0999999999999999) * rpCd.baseFps, false, null);
                 var cd18: Cooldown = this.cd;
                 var cd19: Cooldown = this.cd;
-                var var818: CdInst = this.cd._getCdObject(373293056);
-                var var819: Float = (var818 == null ? 0.0 : var818.frames);
-                var var836: Float;
-                cd18._setCd(54525952, (var819 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps, false, null);
+                var getCdObject3: CdInst = this.cd._getCdObject(373293056);
+                var frames3: Float = (getCdObject3 == null ? 0.0 : getCdObject3.frames);
+                var value12: Float;
+                cd18._setCd(54525952, (frames3 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps, false, null);
                 var cd20: Cooldown = this.cd;
                 var cd21: Cooldown = this.cd;
-                var var880: CdInst = this.cd._getCdObject(373293056);
-                var var881: Float = (var880 == null ? 0.0 : var880.frames);
-                var var896: Float;
-                cd20._setCd(390070272, (var881 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps, false, null);
+                var getCdObject4: CdInst = this.cd._getCdObject(373293056);
+                var frames4: Float = (getCdObject4 == null ? 0.0 : getCdObject4.frames);
+                var value13: Float;
+                cd20._setCd(390070272, (frames4 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps, false, null);
             }
         }
     }

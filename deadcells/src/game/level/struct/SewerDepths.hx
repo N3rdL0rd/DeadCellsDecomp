@@ -15,22 +15,22 @@ class SewerDepths extends level.LevelStruct {
     public override function buildMainRooms(): RoomNode {
         this.addCorridorsBeforeRunicZDoors = false;
         this.branches = ([] : Array<String>);
-        var createNode2: RoomNode = super.createNode(null, "SewerDepthsEntrance", null, "start");
-        super.createExit("T_BeholderPit", "ExitLiftUp", null, "exit").set_parent(createNode2);
+        var createNode: RoomNode = super.createNode(null, "SewerDepthsEntrance", null, "start");
+        super.createExit("T_BeholderPit", "ExitLiftUp", null, "exit").set_parent(createNode);
         var shopTypes: Array<MerchantType> = [MerchantType.Weapons, MerchantType.Actives];
         super.createNode("Shop", null, null, "shop1").branchBetween("start", "exit", null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
         super.createNode("Shop", null, null, "shop2").branchBetween("start", "exit", null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
         var rng3: Rand = this.rng;
-        var var76: Float = (rng3.seed * 16807.0) % 2147483647.0;
-        rng3.seed = var76;
-        if (((Std.int(var76) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
+        var seed: Float = (rng3.seed * 16807.0) % 2147483647.0;
+        rng3.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
             super.createNode("HealPotion", null, null, null).addBetween("start", "exit", null);
         }
         super.createNode("Treasure", null, null, "mainTreasure").branchBetween("start", "exit", 2, null).addToList(null, cast this.branches);
         var rng2: Rand = this.rng;
-        var var111: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var111;
-        if (((Std.int(var111) & 1073741823) : Int) % 10007 / 10007.0 < 0.3) {
+        var seed2: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed2;
+        if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.3) {
             super.createNode("BuyableTreasure", null, null, null).branchOrAddBetween(this.rng, "start", "exit", null);
         }
         for (node in super.createCursedChestNodes(0.1)) {
@@ -49,23 +49,23 @@ class SewerDepths extends level.LevelStruct {
         super.addRooms("Trap_2", null, 13, 3, "start", "exit", null);
         super.addRooms("Combat", null, 6, 1, "start", branchesOrExit, null);
         var rng2: Rand = this.rng;
-        var var88: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var88;
-        if (((Std.int(var88) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
+        var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
             super.addRooms("Combat", null, 6, 1, "start", branchesOrExit, null);
         }
         var rng3: Rand = this.rng;
-        var var108: Float = (rng3.seed * 16807.0) % 2147483647.0;
-        rng3.seed = var108;
-        if (((Std.int(var108) & 1073741823) : Int) % 10007 / 10007.0 < 0.6) {
+        var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+        rng3.seed = seed2;
+        if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.6) {
             super.addRooms("Combat", null, 7, 1, "start", branchesOrExit, null);
         }
         super.addRooms("Combat", null, 11, 1, "start", this.branches, null);
         super.addRooms("Combat", null, 12, 1, "start", branchesOrExit, null);
         var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var22 in this.all) {
-            if (!var22.isInZBranch() && var22.spawnDistance > 2 && var22.parent != null) {
-                rooms.push(var22);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.spawnDistance > 2 && item.parent != null) {
+                rooms.push(item);
             }
         }
         super.createRunicZDoor(null, super.createNode("Treasure", null, null, null), 2, null, null, 21, rooms);
@@ -74,9 +74,9 @@ class SewerDepths extends level.LevelStruct {
 
     public override function addTeleports(): Void {
         var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (!var10.isInZBranch()) {
-                rooms.push(var10);
+        for (item in this.all) {
+            if (!item.isInZBranch()) {
+                rooms.push(item);
             }
         }
         var r: RoomNode = null;
@@ -90,13 +90,13 @@ class SewerDepths extends level.LevelStruct {
                 e.rType = "Teleport";
             }
         }
-        var var53: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var56 in rooms) {
-            if (var56.rType == "CellTreasure") {
-                var53.push(var56);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (room in rooms) {
+            if (room.rType == "CellTreasure") {
+                roomNodes.push(room);
             }
         }
-        for (r in var53) {
+        for (r in roomNodes) {
             super.createTeleportAfter(r, null);
         }
         rooms.sort((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
@@ -119,39 +119,39 @@ class SewerDepths extends level.LevelStruct {
     public override function finalize(): Void {
         super.finalize();
         var exit: RoomNode = super.getId("exit");
-        var var5: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var13 in this.all) {
-            if (var13.spawnDistance >= 4 && !var13.isInZBranch() && var13.parent != null && var13.children.length > 0 && var13 != exit) {
-                var5.push(var13);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (item.spawnDistance >= 4 && !item.isInZBranch() && item.parent != null && item.children.length > 0 && item != exit) {
+                roomNodes.push(item);
             }
         }
-        var sTargets: Array<RoomNode> = var5;
+        var sTargets: Array<RoomNode> = roomNodes;
         var t: RoomNode = this.rng.arraySplice((cast sTargets : Array<Dynamic>));
         super.createNode(null, "SewerSecret", null, null).addBefore(t, null);
         super.createNode("Corridor", null, null, null).addBefore(t, null);
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast sTargets : Array<RoomNode>));
-        dh.score(function(element1) return element1.calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == "SewerSecret", true) * 2);
+        dh.score(function(element1) return element1.calcDistanceCond((roomNode) -> roomNode.forcedTemplate != null && roomNode.forcedTemplate.id == "SewerSecret", true) * 2);
         dh.score(function(element2) {
             element2;
             var rng2: Rand = this.rng;
-            var var103: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var103;
-            return ((Std.int(var103) & 1073741823) : Int) % 10007 / 10007.0;
+            var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+            rng2.seed = seed;
+            return ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
         });
         super.createNode(null, "SewerSecret2", null, null).addBefore(dh.getBest(), null);
         dh = new tool.DecisionHelper<RoomNode>((cast sTargets : Array<RoomNode>));
-        dh.score(function(element3) return element3.calcDistanceCond(function(var0: RoomNode): Bool {
-            if (var0.forcedTemplate != null && var0.forcedTemplate.id == "SewerSecret") {
+        dh.score(function(element3) return element3.calcDistanceCond(function(roomNode: RoomNode): Bool {
+            if (roomNode.forcedTemplate != null && roomNode.forcedTemplate.id == "SewerSecret") {
                 return true;
             }
-            return var0.forcedTemplate != null && var0.forcedTemplate.id == "SewerSecret2";
+            return roomNode.forcedTemplate != null && roomNode.forcedTemplate.id == "SewerSecret2";
         }, true) * 2);
         dh.score(function(element4) {
             element4;
             var rng3: Rand = this.rng;
-            var var176: Float = (rng3.seed * 16807.0) % 2147483647.0;
-            rng3.seed = var176;
-            return ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0;
+            var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+            rng3.seed = seed2;
+            return ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0;
         });
         super.createNode(null, "HomonculusLabyrinth", null, null).addBefore(dh.getBest(), null);
         super.createNode(null, "SewerDepthsEndItems", null, null).addBefore(super.getId("exit"), null);

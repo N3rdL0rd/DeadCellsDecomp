@@ -13,13 +13,13 @@ class TraceUtils {
     }
 
     public static function extractExceptionInfos(ex: Dynamic): { var message: String; var stack: String; } {
-        var var4: String = null;
-        var var1: String = haxe.CallStack.toString(haxe.CallStack.exceptionStack());
+        var ex2: String = null;
+        var str: String = haxe.CallStack.toString(haxe.CallStack.exceptionStack());
         try {
-            var4 = Std.string(ex);
+            ex2 = Std.string(ex);
         } catch (var3:Dynamic) {
-            var4 = "Unable to read exception";
+            ex2 = "Unable to read exception";
         }
-        return { stack: var1, message: var4 };
+        return { stack: str, message: ex2 };
     }
 }

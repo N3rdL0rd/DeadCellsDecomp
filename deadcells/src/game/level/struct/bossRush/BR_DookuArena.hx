@@ -12,8 +12,8 @@ class BR_DookuArena extends BR_Struct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var addFlag2: RoomNode = super.createNode(null, "BR_DookuArenaEntrance", null, "start").addFlag(RoomFlag.Outside);
-        super.createNode(null, "BR_DookuArena", null, "boss").addFlag(RoomFlag.Outside).addFlag(RoomFlag.NoCritters).set_parent(addFlag2);
+        var addFlag: RoomNode = super.createNode(null, "BR_DookuArenaEntrance", null, "start").addFlag(RoomFlag.Outside);
+        super.createNode(null, "BR_DookuArena", null, "boss").addFlag(RoomFlag.Outside).addFlag(RoomFlag.NoCritters).set_parent(addFlag);
         if (pr.Game.ME != null && pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.currentBossRushData.bossData.boss == "Dooku") {
             super.createExitAfter("BR_DookuArenaExit", super.getId("boss"), "exit").addFlag(RoomFlag.NoCritters);
         } else {

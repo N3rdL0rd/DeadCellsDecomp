@@ -53,69 +53,69 @@ class BulletBomb extends en.LevelTrap {
     public function shoot(): Void {
         var ang: Float = this.baseAng + 6.28 / (cast 10) * (1.0 - this.scount / Std.int(cast 5));
         var n: Int = Std.int(cast 10);
-        var var55: Float = this.scount / Std.int(cast 5);
-        var var58: Float = 16044299 >>> 16;
-        var var65: Float = var58 + ((16273415 >>> 16) - var58) * var55;
-        var var71: Float = 16044299 >>> 8 & 255;
-        var var11: Float = var71 + ((16273415 >>> 8 & 255) - var71) * var55;
-        var var82: Float = 16044299 & 255;
-        var var13: Float = var82 + ((16273415 & 255) - var82) * var55;
-        var c: Int = Std.int((var65 > 0.0 ? var65 + 0.5 : (var65 < 0.0 ? var65 - 0.5 : 0.0))) << 16 | Std.int((var11 > 0.0 ? var11 + 0.5 : (var11 < 0.0 ? var11 - 0.5 : 0.0))) << 8 | Std.int((var13 > 0.0 ? var13 + 0.5 : (var13 < 0.0 ? var13 - 0.5 : 0.0)));
+        var value: Float = this.scount / Std.int(cast 5);
+        var value2: Float = 16044299 >>> 16;
+        var value3: Float = value2 + ((16273415 >>> 16) - value2) * value;
+        var value4: Float = 16044299 >>> 8 & 255;
+        var value5: Float = value4 + ((16273415 >>> 8 & 255) - value4) * value;
+        var value6: Float = 16044299 & 255;
+        var value7: Float = value6 + ((16273415 & 255) - value6) * value;
+        var c: Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
         for (i in 0...n) {
-            var var19: Array<Float>;
-            var19 = [15.0];
-            var var124: Float;
+            var values: Array<Float>;
+            values = [15.0];
+            var value8: Float;
             var rangeRng: libs.Rand = null;
-            if (var19.length == 1) {
+            if (values.length == 1) {
                 if (Cdb.NO_RANDOM) {
-                    var124 = var19[0];
+                    value8 = values[0];
                 } else {
-                    var var127: Float;
-                    var127 = var19[0];
-                    var var25: Float;
+                    var value9: Float;
+                    value9 = values[0];
+                    var value10: Float;
                     if (rangeRng == null) {
-                        var25 = 0.9 + Math.random() * 0.20000000000000007;
+                        value10 = 0.9 + Math.random() * 0.20000000000000007;
                     } else {
-                        var var137: Float;
-                        var137 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                        rangeRng.seed = var137;
-                        var25 = 0.9 + ((Std.int(var137) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                        var seed: Float;
+                        seed = (rangeRng.seed * 16807.0) % 2147483647.0;
+                        rangeRng.seed = seed;
+                        value10 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                     }
-                    var var149: Float;
-                    var149 = var127 * var25;
-                    var var162: Float;
-                    if (Type.typeof(var19[0]) == Type.ValueType.TInt) {
-                        var162 = Std.int((var149 > 0.0 ? var149 + 0.5 : (var149 < 0.0 ? var149 - 0.5 : 0.0)));
+                    var value11: Float;
+                    value11 = value9 * value10;
+                    var value12: Float;
+                    if (Type.typeof(values[0]) == Type.ValueType.TInt) {
+                        value12 = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0)));
                     } else {
-                        var162 = var149;
+                        value12 = value11;
                     }
-                    var124 = var162;
+                    value8 = value12;
                 }
             } else {
                 if (rangeRng == null) {
-                    var var165: Float;
-                    var165 = var19[0];
-                    var rangeUpper: Float = var19[1];
-                    var124 = var165 + Math.random() * (rangeUpper - var165);
+                    var value13: Float;
+                    value13 = values[0];
+                    var rangeUpper: Float = values[1];
+                    value8 = value13 + Math.random() * (rangeUpper - value13);
                 } else {
-                    var var181: Float;
-                    var181 = var19[0];
-                    var var189: Float;
-                    var189 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                    rangeRng.seed = var189;
-                    var124 = var181 + ((Std.int(var189) & 1073741823) : Int) % 10007 / 10007.0 * (var19[1] - var181);
+                    var value14: Float;
+                    value14 = values[0];
+                    var seed2: Float;
+                    seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                    rangeRng.seed = seed2;
+                    value8 = value14 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value14);
                 }
             }
             var a: tool.atk.AttackData;
-            a = tool.atk.AttackUtils.createFromMob(this, var124, null);
+            a = tool.atk.AttackUtils.createFromMob(this, value8, null);
             a.addTag(19);
             var b: en.bu.MagicMissile;
             b = new en.bu.MagicMissile(this, a, ang + 6.28 * i / n, 0.7, c, i % 2 == 0);
             b.init();
             b.maxDist = (cast 11) * 4.0 * 24.0;
-            var var232: Float;
-            var232 = 0.3 * i / (n - 1);
-            b.bulletDelayF = (0.03 + var232 <= 0.0 ? 0.0 : 60.0 * (0.03 + var232));
+            var value15: Float;
+            value15 = 0.3 * i / (n - 1);
+            b.bulletDelayF = (0.03 + value15 <= 0.0 ? 0.0 : 60.0 * (0.03 + value15));
             b.onBulletDelayDone = () -> this._level.fx.bombTrapShoot((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), c);
         }
     }
@@ -127,28 +127,28 @@ class BulletBomb extends en.LevelTrap {
             if (this._team == null) {
                 e = null;
             } else {
-                var var28: tool.Team;
-                var28 = this._team;
-                e = var28.opponentsIterator.reset(var28);
+                var team: tool.Team;
+                team = this._team;
+                e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
                 var e1: Entity;
                 e1 = e.next();
-                var var8: Float;
+                var value: Float;
                 if (e1 == null) {
-                    var8 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var35: Float;
-                    var35 = (this.cx + this.xr) * 24.0;
-                    var var43: Float;
-                    var43 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var49: Float;
-                    var49 = (e1.cx + e1.xr) * 24.0;
-                    var var57: Float;
-                    var57 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                    var8 = Math.sqrt((var35 - var49) * (var35 - var49) + (var43 - var57) * (var43 - var57));
+                    var value2: Float;
+                    value2 = (this.cx + this.xr) * 24.0;
+                    var value3: Float;
+                    value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var value4: Float;
+                    value4 = (e1.cx + e1.xr) * 24.0;
+                    var value5: Float;
+                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
                 }
-                if (this.radius + e1.radius >= var8) {
+                if (this.radius + e1.radius >= value) {
                     this.shootSkill.prepare(null);
                     break;
                 }
@@ -162,8 +162,8 @@ class BulletBomb extends en.LevelTrap {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.y -= this.hei * 0.5;
+        var spr: HSprite = this.spr;
+        spr.y -= this.hei * 0.5;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

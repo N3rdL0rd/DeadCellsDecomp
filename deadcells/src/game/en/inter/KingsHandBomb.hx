@@ -129,27 +129,27 @@ class KingsHandBomb extends en.Interactive {
             this.lastTimer = Std.int(((get3 == null ? 0.0 : get3.frames)) / this.cd.baseFps + 1.0);
             this.pText.set_text(Lang.t.untranslated(this.lastTimer + "s"));
         }
-        var var33: Bool;
+        var flag: Bool;
         if ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) {
             if (!((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && (this.yr >= (((this._level == null ? null : this._level.map)).getGroundYr(this.cx, this.cy, this.xr, this.yr)) && this.dy == 0.0))) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var var106: LevelMap = (this._level == null ? null : this._level.map);
-                    var var108: Int = this.cx;
-                    var var109: Int = this.cy;
-                    var33 = var108 >= 0 && var108 < var106.wid && var109 >= 0 && var109 < var106.hei && var106.collisions[var108 + var109 * var106.wid] & 512 != 0;
+                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var cx: Int = this.cx;
+                    var cy: Int = this.cy;
+                    flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                 } else {
-                    var33 = false;
+                    flag = false;
                 }
             } else {
-                var33 = true;
+                flag = true;
             }
         } else {
-            var33 = false;
+            flag = false;
         }
-        if (var33 && !this.cd._hasSetF(1866465280, 0.03 * this.cd.baseFps, false)) {
+        if (flag && !this.cd._hasSetF(1866465280, 0.03 * this.cd.baseFps, false)) {
             var spr2: HSprite = this.spr;
-            var moved1616: Float = Math.cos(this.__uid * 1.5 + pr.Game.ME.ftime * 0.07) * 0.1;
-            spr2.rotation = moved1616;
+            var moved: Float = Math.cos(this.__uid * 1.5 + pr.Game.ME.ftime * 0.07) * 0.1;
+            spr2.rotation = moved;
         }
         if (this.cd.fastCheck.exists(914358272) && !this.cd._hasSetF(1868562432, 0.03 * this.cd.baseFps, false)) {
             var cy2: Int = this.cy;
@@ -164,8 +164,8 @@ class KingsHandBomb extends en.Interactive {
             if (!this.cd._hasSetF(975175680, 0.5 * this.cd.baseFps, false)) {
                 this._level.fx.grenadeWarning((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1.0, 16711680);
             }
-            var var50: Bool = this.cd._hasSetF(1870659584, 0.03 * this.cd.baseFps, false);
-            if (!var50 && this._level.fx != null && this.inf != null) {
+            var hasSetF: Bool = this.cd._hasSetF(1870659584, 0.03 * this.cd.baseFps, false);
+            if (!hasSetF && this._level.fx != null && this.inf != null) {
                 this._level.fx.khBombRadiusAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.inf.radius * 24.0), (1.0 - ({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps / 3.0), (({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
             }
         }

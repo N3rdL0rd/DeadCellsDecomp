@@ -116,7 +116,7 @@ class HeroDeath extends HeroDeathBase {
         Main.ME.writeSave();
     }, 0, null);
             this.cm.__add(function(): Void {
-        var var43: CdInst;
+        var cdInst: CdInst;
         var cd2: Cooldown = Main.ME.cd;
         cd2._setCd(243269632, 25.0 * Main.ME.cd.baseFps, false, null);
         }, 0, null);
@@ -137,14 +137,14 @@ class HeroDeath extends HeroDeathBase {
             return;
         }
         this.hom.setPosPixel(this.corpse.spr.x - this.corpse.dir * 22, this.corpse.spr.y - 8.0);
-        var var57: Int = this.hom.cx - 2;
-        var var60: Int = this.hom.cx + 3;
+        var n: Int = this.hom.cx - 2;
+        var n2: Int = this.hom.cx + 3;
         var cy: Int;
-        for (cx in var57...var60) {
+        for (cx in n...n2) {
             cy = this.hom.cy - 1;
-            var var64: Int;
-            var64 = this.hom.cy + 1;
-            while (cy < var64) {
+            var n3: Int;
+            n3 = this.hom.cy + 1;
+            while (cy < n3) {
                 cy++;
                 var map2: LevelMap;
                 map2 = this.hom._level.map;
@@ -165,11 +165,11 @@ class HeroDeath extends HeroDeathBase {
         _tween = tw3.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, 0.1, 0.8, TType.TEaseIn, 1100.0);
         this.repeat(function(_arg: Float) {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var var19: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;
+        var value: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;
         var arg0Corpse3: en.HeroDeadCorpse = this.corpse;
-        var var23: Float = arg0Corpse3.cy + arg0Corpse3.yr;
+        var value2: Float = arg0Corpse3.cy + arg0Corpse3.yr;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        this.fxHomunculusExit(var19, var23 * 24.0 - 6.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0, this.hom.dir, Color.brightnessInt(this.hom.color, -0.3));
+        this.fxHomunculusExit(value, value2 * 24.0 - 6.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0, this.hom.dir, Color.brightnessInt(this.hom.color, -0.3));
     }, 0.9, 0.1);
     }
 
@@ -181,44 +181,44 @@ class HeroDeath extends HeroDeathBase {
 
     public function fxHomunculusExit(x: Float, y: Float, groundY: Float, dir: Int, c: Int): Void {
         var i: Int = 0;
-        var var49: Int = 2 + Std.random(9);
-        while (i < var49) {
+        var n: Int = 2 + Std.random(9);
+        while (i < n) {
             i++;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y - Math.random() * 3.0, (null : { var __alloc: Int; }), null);
-            var var65: Float = Math.random() * 0.5;
-            var var68: Float = ((c >>> 16) : UInt);
-            var var75: Float = var68 + ((((0 : UInt) >>> 16) : UInt) - var68) * var65;
-            var var80: Float = ((c >>> 8 & 255) : UInt);
-            var var31: Float = var80 + ((((0 : UInt) >>> 8 & 255) : UInt) - var80) * var65;
-            var var90: Float = ((c & 255) : UInt);
-            var var33: Float = var90 + ((((0 : UInt) & 255) : UInt) - var90) * var65;
-            var var117: Int = Std.int((var75 > 0.0 ? var75 + 0.5 : (var75 < 0.0 ? var75 - 0.5 : 0.0))) << 16 | Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) << 8 | Std.int((var33 > 0.0 ? var33 + 0.5 : (var33 < 0.0 ? var33 - 0.5 : 0.0)));
+            var value: Float = Math.random() * 0.5;
+            var value2: Float = ((c >>> 16) : UInt);
+            var value3: Float = value2 + ((((0 : UInt) >>> 16) : UInt) - value2) * value;
+            var value4: Float = ((c >>> 8 & 255) : UInt);
+            var value5: Float = value4 + ((((0 : UInt) >>> 8 & 255) : UInt) - value4) * value;
+            var value6: Float = ((c & 255) : UInt);
+            var value7: Float = value6 + ((((0 : UInt) & 255) : UInt) - value6) * value;
+            var n2: Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
             var rtChannelWeight20: Float = 1.0;
-            var var122: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var var38: Float = ((var117 >>> 16) : UInt);
-            var var37: Float = var122 + (var38 - var122) * rtChannelWeight20;
-            p.r = Std.int((var37 > 0.0 ? var37 + 0.5 : (var37 < 0.0 ? var37 - 0.5 : 0.0))) / 255.0;
-            var var140: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var var40: Float = ((var117 >>> 8 & 255) : UInt);
-            var var147: Float = var140 + (var40 - var140) * rtChannelWeight20;
-            p.g = Std.int((var147 > 0.0 ? var147 + 0.5 : (var147 < 0.0 ? var147 - 0.5 : 0.0))) / 255.0;
-            var var159: Float = (((16777215 : UInt) & 255) : UInt);
-            var var42: Float = ((var117 & 255) : UInt);
-            var var164: Float = var159 + (var42 - var159) * rtChannelWeight20;
-            p.b = Std.int((var164 > 0.0 ? var164 + 0.5 : (var164 < 0.0 ? var164 - 0.5 : 0.0))) / 255.0;
+            var value8: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value9: Float = ((n2 >>> 16) : UInt);
+            var value10: Float = value8 + (value9 - value8) * rtChannelWeight20;
+            p.r = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) / 255.0;
+            var value11: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var value12: Float = ((n2 >>> 8 & 255) : UInt);
+            var value13: Float = value11 + (value12 - value11) * rtChannelWeight20;
+            p.g = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / 255.0;
+            var value14: Float = (((16777215 : UInt) & 255) : UInt);
+            var value15: Float = ((n2 & 255) : UInt);
+            var value16: Float = value14 + (value15 - value14) * rtChannelWeight20;
+            p.b = Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(1.0, 0.1, 1.5);
             p.scaleX = p.scaleY = 0.35 + Math.random() * 0.4;
             p.rotation = Math.random() * 6.28;
-            var var188: Float = 0.6 + Math.random() * 1.4;
+            var value17: Float = 0.6 + Math.random() * 1.4;
             var pY: Float = p.y;
-            var var190: Float = y - p.y;
+            var value18: Float = y - p.y;
             var pX: Float = p.x;
-            var var193: Float = Math.atan2(var190, x - p.x);
-            var var194: Float = Math.cos(var193);
-            p.dx = -var194 * var188;
-            var var197: Float = Math.sin(var193);
-            p.dy = -var197 * var188;
+            var value19: Float = Math.atan2(value18, x - p.x);
+            var value20: Float = Math.cos(value19);
+            p.dx = -value20 * value17;
+            var value21: Float = Math.sin(value19);
+            p.dy = -value21 * value17;
             p.dx = dir * (0.5 + Math.random() * 2.5);
             p.dy = -(0.5 + Math.random() * 2.0);
             p.gy = 0.3;
@@ -227,27 +227,27 @@ class HeroDeath extends HeroDeathBase {
             p.scaleMul = 0.985;
             p.set_lifeS(1.0 + Math.random() * 2.0);
             p.groundY = groundY;
-            var var243: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+            var value22: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
-            var var246: Float = var243 * pFps2;
-            var var248: Float = (var243 * pFps2 < 0.0 ? 0.0 : var246);
-            p.visible = !p.killed && var248 <= 0.0;
-            p.delayF = var248;
+            var value23: Float = value22 * pFps2;
+            var value24: Float = (value22 * pFps2 < 0.0 ? 0.0 : value23);
+            p.visible = !p.killed && value24 <= 0.0;
+            p.delayF = value24;
             p.onBounce = this._fxHomunculusExit.bind(p);
         }
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var p1: HParticle = this.pool.alloc(this.fxSb, assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
         var rtChannelWeight64: Float = 1.0;
-        var var295: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var301: Float = var295 + (((c >>> 16) : UInt) - var295) * rtChannelWeight64;
-        p1.r = Std.int((var301 > 0.0 ? var301 + 0.5 : (var301 < 0.0 ? var301 - 0.5 : 0.0))) / 255.0;
-        var var316: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var324: Float = var316 + (((c >>> 8 & 255) : UInt) - var316) * rtChannelWeight64;
-        p1.g = Std.int((var324 > 0.0 ? var324 + 0.5 : (var324 < 0.0 ? var324 - 0.5 : 0.0))) / 255.0;
-        var var337: Float = (((16777215 : UInt) & 255) : UInt);
-        var var343: Float = var337 + (((c & 255) : UInt) - var337) * rtChannelWeight64;
-        p1.b = Std.int((var343 > 0.0 ? var343 + 0.5 : (var343 < 0.0 ? var343 - 0.5 : 0.0))) / 255.0;
+        var value25: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value26: Float = value25 + (((c >>> 16) : UInt) - value25) * rtChannelWeight64;
+        p1.r = Std.int((value26 > 0.0 ? value26 + 0.5 : (value26 < 0.0 ? value26 - 0.5 : 0.0))) / 255.0;
+        var value27: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value28: Float = value27 + (((c >>> 8 & 255) : UInt) - value27) * rtChannelWeight64;
+        p1.g = Std.int((value28 > 0.0 ? value28 + 0.5 : (value28 < 0.0 ? value28 - 0.5 : 0.0))) / 255.0;
+        var value29: Float = (((16777215 : UInt) & 255) : UInt);
+        var value30: Float = value29 + (((c & 255) : UInt) - value29) * rtChannelWeight64;
+        p1.b = Std.int((value30 > 0.0 ? value30 + 0.5 : (value30 < 0.0 ? value30 - 0.5 : 0.0))) / 255.0;
         p1.scaleX = p1.scaleY = 0.1 + Math.random() * 0.15;
         p1.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
         p1.ds = 0.1;
@@ -263,15 +263,15 @@ class HeroDeath extends HeroDeathBase {
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p1 = this.pool.alloc(this.fxSb, assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
         var rtChannelWeight88: Float = 1.0;
-        var var437: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var443: Float = var437 + (((c >>> 16) : UInt) - var437) * rtChannelWeight88;
-        p1.r = Std.int((var443 > 0.0 ? var443 + 0.5 : (var443 < 0.0 ? var443 - 0.5 : 0.0))) / 255.0;
-        var var458: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var466: Float = var458 + (((c >>> 8 & 255) : UInt) - var458) * rtChannelWeight88;
-        p1.g = Std.int((var466 > 0.0 ? var466 + 0.5 : (var466 < 0.0 ? var466 - 0.5 : 0.0))) / 255.0;
-        var var479: Float = (((16777215 : UInt) & 255) : UInt);
-        var var485: Float = var479 + (((c & 255) : UInt) - var479) * rtChannelWeight88;
-        p1.b = Std.int((var485 > 0.0 ? var485 + 0.5 : (var485 < 0.0 ? var485 - 0.5 : 0.0))) / 255.0;
+        var value31: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value32: Float = value31 + (((c >>> 16) : UInt) - value31) * rtChannelWeight88;
+        p1.r = Std.int((value32 > 0.0 ? value32 + 0.5 : (value32 < 0.0 ? value32 - 0.5 : 0.0))) / 255.0;
+        var value33: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value34: Float = value33 + (((c >>> 8 & 255) : UInt) - value33) * rtChannelWeight88;
+        p1.g = Std.int((value34 > 0.0 ? value34 + 0.5 : (value34 < 0.0 ? value34 - 0.5 : 0.0))) / 255.0;
+        var value35: Float = (((16777215 : UInt) & 255) : UInt);
+        var value36: Float = value35 + (((c & 255) : UInt) - value35) * rtChannelWeight88;
+        p1.b = Std.int((value36 > 0.0 ? value36 + 0.5 : (value36 < 0.0 ? value36 - 0.5 : 0.0))) / 255.0;
         p1.scaleX = p1.scaleY = 0.1 + Math.random() * 0.15;
         p1.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
         p1.ds = 0.1;
@@ -289,15 +289,15 @@ class HeroDeath extends HeroDeathBase {
     public override function onDispose(): Void {
         super.onDispose();
         this.pool.dispose();
-        var fxSb2: HSpriteBatch = this.fxSb;
-        if (fxSb2 != null && fxSb2.parent != null) {
-            fxSb2.parent.removeChild(fxSb2);
+        var fxSb: HSpriteBatch = this.fxSb;
+        if (fxSb != null && fxSb.parent != null) {
+            fxSb.parent.removeChild(fxSb);
         }
         this.corpse.destroy();
         this.hom.destroy();
-        var mask2: h2d.Bitmap = this.mask;
-        if (mask2 != null && mask2.parent != null) {
-            mask2.parent.removeChild(mask2);
+        var mask: h2d.Bitmap = this.mask;
+        if (mask != null && mask.parent != null) {
+            mask.parent.removeChild(mask);
         }
     }
 

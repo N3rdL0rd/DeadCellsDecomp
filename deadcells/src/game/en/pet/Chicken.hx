@@ -39,54 +39,54 @@ class Chicken extends en.Pet {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, null, null, null, null, null, null);
         this.spr.get_anim().registerStateAnim("chickenFlyFront", 4, null, function(): Bool {
-        var var18: Bool;
-        var var49: LevelMap;
-        var var51: Int;
-        var var52: Int;
+        var flag: Bool;
+        var levelMap: LevelMap;
+        var cx: Int;
+        var cy: Int;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                    flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var49 = (this._level == null ? null : this._level.map);
-                    var51 = this.cx;
-                    var52 = this.cy;
-                    var18 = var51 >= 0 && var51 < var49.wid && var52 >= 0 && var52 < var49.hei && var49.collisions[var51 + var52 * var49.wid] & 512 != 0;
+                    levelMap = (this._level == null ? null : this._level.map);
+                    cx = this.cx;
+                    cy = this.cy;
+                    flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                 } else {
-                    var18 = false;
+                    flag = false;
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        return !var18 && this.delayedDirVal != 0;
+        return !flag && this.delayedDirVal != 0;
     });
         this.spr.get_anim().registerStateAnim("chickenFlySide", 3, null, function(): Bool {
-        var var18: Bool;
-        var var49: LevelMap;
-        var var51: Int;
-        var var52: Int;
+        var flag: Bool;
+        var levelMap: LevelMap;
+        var cx: Int;
+        var cy: Int;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                    flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var49 = (this._level == null ? null : this._level.map);
-                    var51 = this.cx;
-                    var52 = this.cy;
-                    var18 = var51 >= 0 && var51 < var49.wid && var52 >= 0 && var52 < var49.hei && var49.collisions[var51 + var52 * var49.wid] & 512 != 0;
+                    levelMap = (this._level == null ? null : this._level.map);
+                    cx = this.cx;
+                    cy = this.cy;
+                    flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                 } else {
-                    var18 = false;
+                    flag = false;
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        return !var18;
+        return !flag;
     });
         this.spr.get_anim().registerStateAnim("chickenPick", 2, null, () -> this.cd.fastCheck.exists(-1902116864));
         this.spr.get_anim().registerStateAnim("chickenIdleFront", 1, null, () -> this.delayedDirVal != 0);
@@ -96,12 +96,12 @@ class Chicken extends en.Pet {
     }
 
     public override function init(): Void {
-        var var14: Rows.ItemRow2;
-        var var17: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
+        var itemData2: Rows.ItemRow2;
         super.init();
         this.shoot = new OldSkill("shoot", this, null);
-        var shoot2: OldSkill = this.shoot;
-        var var11: String;
+        var shoot: OldSkill = this.shoot;
+        var enumParam: String;
         if (this._baseInfCache == null) {
             var item20: tool.InventItem = this.item;
             if (item20._itemData == null) {
@@ -109,40 +109,40 @@ class Chicken extends en.Pet {
                 var kind12: tool.InventItemKind = item20.kind;
                 switch (kind12) {
                     case Weapon(enumParam78):
-                        var11 = enumParam78;
+                        enumParam = enumParam78;
                     case Active(enumParam79):
-                        var11 = enumParam79;
+                        enumParam = enumParam79;
                     case Talisman(enumParam80):
-                        var11 = enumParam80;
+                        enumParam = enumParam80;
                     case BagItem(enumParam81):
-                        var11 = enumParam81;
+                        enumParam = enumParam81;
                     case __D_Passive:
-                        var11 = null;
+                        enumParam = null;
                     case Consumable(enumParam82):
-                        var11 = enumParam82;
+                        enumParam = enumParam82;
                     case PreciousLoot(enumParam83):
-                        var11 = enumParam83;
+                        enumParam = enumParam83;
                     case Meta(enumParam84):
-                        var11 = enumParam84;
+                        enumParam = enumParam84;
                     case Perk(enumParam85):
-                        var11 = enumParam85;
+                        enumParam = enumParam85;
                     case Skin(enumParam86):
-                        var11 = enumParam86;
+                        enumParam = enumParam86;
                     case Head(enumParam87):
-                        var11 = enumParam87;
+                        enumParam = enumParam87;
                     case Aspect(enumParam88):
-                        var11 = enumParam88;
+                        enumParam = enumParam88;
                     case BossRushStatueUnlock(enumParam89):
-                        var11 = enumParam89;
+                        enumParam = enumParam89;
                 }
-                item20._itemData = dataItem11.byId.get(var11);
+                item20._itemData = dataItem11.byId.get(enumParam);
             }
-            var14 = (cast item20._itemData);
-            this._baseInfCache = var14;
+            itemData = (cast item20._itemData);
+            this._baseInfCache = itemData;
         } else {
-            var14 = this._baseInfCache;
+            itemData = this._baseInfCache;
         }
-        var propsEffectCharge2: Null<Float> = var14.props.effectCharge;
+        var propsEffectCharge2: Null<Float> = itemData.props.effectCharge;
         if (this._baseInfCache == null) {
             var item21: tool.InventItem = this.item;
             if (item21._itemData == null) {
@@ -150,85 +150,85 @@ class Chicken extends en.Pet {
                 var kind13: tool.InventItemKind = item21.kind;
                 switch (kind13) {
                     case Weapon(enumParam90):
-                        var11 = enumParam90;
+                        enumParam = enumParam90;
                     case Active(enumParam91):
-                        var11 = enumParam91;
+                        enumParam = enumParam91;
                     case Talisman(enumParam92):
-                        var11 = enumParam92;
+                        enumParam = enumParam92;
                     case BagItem(enumParam93):
-                        var11 = enumParam93;
+                        enumParam = enumParam93;
                     case __D_Passive:
-                        var11 = null;
+                        enumParam = null;
                     case Consumable(enumParam94):
-                        var11 = enumParam94;
+                        enumParam = enumParam94;
                     case PreciousLoot(enumParam95):
-                        var11 = enumParam95;
+                        enumParam = enumParam95;
                     case Meta(enumParam96):
-                        var11 = enumParam96;
+                        enumParam = enumParam96;
                     case Perk(enumParam97):
-                        var11 = enumParam97;
+                        enumParam = enumParam97;
                     case Skin(enumParam98):
-                        var11 = enumParam98;
+                        enumParam = enumParam98;
                     case Head(enumParam99):
-                        var11 = enumParam99;
+                        enumParam = enumParam99;
                     case Aspect(enumParam100):
-                        var11 = enumParam100;
+                        enumParam = enumParam100;
                     case BossRushStatueUnlock(enumParam101):
-                        var11 = enumParam101;
+                        enumParam = enumParam101;
                 }
-                item21._itemData = dataItem12.byId.get(var11);
+                item21._itemData = dataItem12.byId.get(enumParam);
             }
-            var17 = (cast item21._itemData);
-            this._baseInfCache = var17;
+            itemData2 = (cast item21._itemData);
+            this._baseInfCache = itemData2;
         } else {
-            var17 = this._baseInfCache;
+            itemData2 = this._baseInfCache;
         }
-        shoot2.setTimers(cast(propsEffectCharge2, Float), cast(var17.props.effectCD, Float), null);
+        shoot.setTimers(cast(propsEffectCharge2, Float), cast(itemData2.props.effectCD, Float), null);
         var shootAng: Float = 0.0;
         this.shoot.dynOnChargeStart = () -> {
-        var target2: Entity = this.target;
-        var var4: Float = (target2 == null ? 0.0 : Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - this.get_shootY(), (target2.cx + target2.xr) * 24.0 - this.get_shootX()));
-        shootAng = var4;
+        var target: Entity = this.target;
+        var value: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - this.get_shootY(), (target.cx + target.xr) * 24.0 - this.get_shootX()));
+        shootAng = value;
         return;
     };
         this.shoot.dynOnExecute = (this_) -> {
-        var var62: Rows.ItemRow2;
-        var var16: String;
-        var var19: Rows.ItemRow2;
+        var buffedInfCache: Rows.ItemRow2;
+        var enumParam2: String;
+        var baseInfCache: Rows.ItemRow2;
         var commonProps2: Rows.ItemRowCommonProps;
         var item5: Rows.ItemRow2;
-        var var110: Rows.ItemRow2;
-        var var21: Rows.ItemRow2;
+        var item: Rows.ItemRow2;
+        var baseInfCache2: Rows.ItemRow2;
         var commonProps3: Rows.ItemRowCommonProps;
         var item8: Rows.ItemRow2;
-        var var169: Rows.ItemRow2;
-        var var183: Rows.ItemRow2;
-        var var210: Rows.ItemRow2;
+        var item2: Rows.ItemRow2;
+        var buffedInfCache2: Rows.ItemRow2;
+        var baseInfCache3: Rows.ItemRow2;
         var commonProps4: Rows.ItemRowCommonProps;
         var item10: Rows.ItemRow2;
-        var var240: Rows.ItemRow2;
-        var var24: Rows.ItemRow2;
+        var item22: Rows.ItemRow2;
+        var baseInfCache4: Rows.ItemRow2;
         var commonProps5: Rows.ItemRowCommonProps;
         var item13: Rows.ItemRow2;
-        var var299: Rows.ItemRow2;
-        var var317: Rows.ItemRow2;
-        var var343: Rows.ItemRow2;
+        var item23: Rows.ItemRow2;
+        var buffedInfCache3: Rows.ItemRow2;
+        var baseInfCache5: Rows.ItemRow2;
         var commonProps6: Rows.ItemRowCommonProps;
         var item15: Rows.ItemRow2;
-        var var373: Rows.ItemRow2;
-        var var30: Rows.ItemRow2;
+        var item24: Rows.ItemRow2;
+        var baseInfCache6: Rows.ItemRow2;
         var commonProps7: Rows.ItemRowCommonProps;
         var item18: Rows.ItemRow2;
-        var var432: Rows.ItemRow2;
-        var var605: Rows.ItemRow2;
+        var item25: Rows.ItemRow2;
+        var baseInfCache7: Rows.ItemRow2;
         this.cancelVelocities();
-        var var146: tool.InventItem;
-        var var149: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var var150: tool.InventItemKind;
-        var var168: en.pet.Chicken;
+        var item26: tool.InventItem;
+        var item27: cdb.Types.IndexId<Dynamic, Dynamic>;
+        var kind: tool.InventItemKind;
+        var chicken: en.pet.Chicken;
         if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
             if (this._buffedInfCache != null) {
-                var62 = this._buffedInfCache;
+                buffedInfCache = this._buffedInfCache;
             } else {
                 if (this._baseInfCache == null) {
                     var item3: tool.InventItem = this.item;
@@ -237,39 +237,39 @@ class Chicken extends en.Pet {
                         var kind2: tool.InventItemKind = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam629):
-                                var16 = enumParam629;
+                                enumParam2 = enumParam629;
                             case Active(enumParam630):
-                                var16 = enumParam630;
+                                enumParam2 = enumParam630;
                             case Talisman(enumParam631):
-                                var16 = enumParam631;
+                                enumParam2 = enumParam631;
                             case BagItem(enumParam632):
-                                var16 = enumParam632;
+                                enumParam2 = enumParam632;
                             case __D_Passive:
-                                var16 = null;
+                                enumParam2 = null;
                             case Consumable(enumParam633):
-                                var16 = enumParam633;
+                                enumParam2 = enumParam633;
                             case PreciousLoot(enumParam634):
-                                var16 = enumParam634;
+                                enumParam2 = enumParam634;
                             case Meta(enumParam635):
-                                var16 = enumParam635;
+                                enumParam2 = enumParam635;
                             case Perk(enumParam636):
-                                var16 = enumParam636;
+                                enumParam2 = enumParam636;
                             case Skin(enumParam637):
-                                var16 = enumParam637;
+                                enumParam2 = enumParam637;
                             case Head(enumParam638):
-                                var16 = enumParam638;
+                                enumParam2 = enumParam638;
                             case Aspect(enumParam639):
-                                var16 = enumParam639;
+                                enumParam2 = enumParam639;
                             case BossRushStatueUnlock(enumParam640):
-                                var16 = enumParam640;
+                                enumParam2 = enumParam640;
                         }
-                        item3._itemData = dataItem.byId.get(var16);
+                        item3._itemData = dataItem.byId.get(enumParam2);
                     }
-                    var19 = this._baseInfCache = (cast item3._itemData);
+                    baseInfCache = this._baseInfCache = (cast item3._itemData);
                 } else {
-                    var19 = this._baseInfCache;
+                    baseInfCache = this._baseInfCache;
                 }
-                commonProps2 = var19.commonProps;
+                commonProps2 = baseInfCache.commonProps;
                 item5 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
                 if (item5 == null) {
                     if (this._baseInfCache == null) {
@@ -279,38 +279,38 @@ class Chicken extends en.Pet {
                             var kind3: tool.InventItemKind = item6.kind;
                             switch (kind3) {
                                 case Weapon(enumParam641):
-                                    var16 = enumParam641;
+                                    enumParam2 = enumParam641;
                                 case Active(enumParam642):
-                                    var16 = enumParam642;
+                                    enumParam2 = enumParam642;
                                 case Talisman(enumParam643):
-                                    var16 = enumParam643;
+                                    enumParam2 = enumParam643;
                                 case BagItem(enumParam644):
-                                    var16 = enumParam644;
+                                    enumParam2 = enumParam644;
                                 case __D_Passive:
-                                    var16 = null;
+                                    enumParam2 = null;
                                 case Consumable(enumParam645):
-                                    var16 = enumParam645;
+                                    enumParam2 = enumParam645;
                                 case PreciousLoot(enumParam646):
-                                    var16 = enumParam646;
+                                    enumParam2 = enumParam646;
                                 case Meta(enumParam647):
-                                    var16 = enumParam647;
+                                    enumParam2 = enumParam647;
                                 case Perk(enumParam648):
-                                    var16 = enumParam648;
+                                    enumParam2 = enumParam648;
                                 case Skin(enumParam649):
-                                    var16 = enumParam649;
+                                    enumParam2 = enumParam649;
                                 case Head(enumParam650):
-                                    var16 = enumParam650;
+                                    enumParam2 = enumParam650;
                                 case Aspect(enumParam651):
-                                    var16 = enumParam651;
+                                    enumParam2 = enumParam651;
                                 case BossRushStatueUnlock(enumParam652):
-                                    var16 = enumParam652;
+                                    enumParam2 = enumParam652;
                             }
-                            item6._itemData = dataItem2.byId.get(var16);
+                            item6._itemData = dataItem2.byId.get(enumParam2);
                         }
-                        var110 = this._baseInfCache = (cast item6._itemData);
-                        var62 = var110;
+                        item = this._baseInfCache = (cast item6._itemData);
+                        buffedInfCache = item;
                     } else {
-                        var62 = this._baseInfCache;
+                        buffedInfCache = this._baseInfCache;
                     }
                 } else {
                     if (this._baseInfCache == null) {
@@ -320,91 +320,91 @@ class Chicken extends en.Pet {
                             var kind4: tool.InventItemKind = item7.kind;
                             switch (kind4) {
                                 case Weapon(enumParam653):
-                                    var16 = enumParam653;
+                                    enumParam2 = enumParam653;
                                 case Active(enumParam654):
-                                    var16 = enumParam654;
+                                    enumParam2 = enumParam654;
                                 case Talisman(enumParam655):
-                                    var16 = enumParam655;
+                                    enumParam2 = enumParam655;
                                 case BagItem(enumParam656):
-                                    var16 = enumParam656;
+                                    enumParam2 = enumParam656;
                                 case __D_Passive:
-                                    var16 = null;
+                                    enumParam2 = null;
                                 case Consumable(enumParam657):
-                                    var16 = enumParam657;
+                                    enumParam2 = enumParam657;
                                 case PreciousLoot(enumParam658):
-                                    var16 = enumParam658;
+                                    enumParam2 = enumParam658;
                                 case Meta(enumParam659):
-                                    var16 = enumParam659;
+                                    enumParam2 = enumParam659;
                                 case Perk(enumParam660):
-                                    var16 = enumParam660;
+                                    enumParam2 = enumParam660;
                                 case Skin(enumParam661):
-                                    var16 = enumParam661;
+                                    enumParam2 = enumParam661;
                                 case Head(enumParam662):
-                                    var16 = enumParam662;
+                                    enumParam2 = enumParam662;
                                 case Aspect(enumParam663):
-                                    var16 = enumParam663;
+                                    enumParam2 = enumParam663;
                                 case BossRushStatueUnlock(enumParam664):
-                                    var16 = enumParam664;
+                                    enumParam2 = enumParam664;
                             }
-                            item7._itemData = dataItem3.byId.get(var16);
+                            item7._itemData = dataItem3.byId.get(enumParam2);
                         }
-                        var21 = this._baseInfCache = (cast item7._itemData);
+                        baseInfCache2 = this._baseInfCache = (cast item7._itemData);
                     } else {
-                        var21 = this._baseInfCache;
+                        baseInfCache2 = this._baseInfCache;
                     }
-                    var62 = this._buffedInfCache = (cast ((cast var21.commonProps : Data.Item_commonProps).item));
+                    buffedInfCache = this._buffedInfCache = (cast ((cast baseInfCache2.commonProps : Data.Item_commonProps).item));
                 }
             }
         } else {
             if (this._baseInfCache == null) {
-                var146 = this.item;
-                if (var146._itemData == null) {
-                    var149 = Data.item;
-                    var150 = var146.kind;
-                    switch (var150) {
+                item26 = this.item;
+                if (item26._itemData == null) {
+                    item27 = Data.item;
+                    kind = item26.kind;
+                    switch (kind) {
                         case Weapon(enumParam677):
-                            var16 = enumParam677;
+                            enumParam2 = enumParam677;
                         case Active(enumParam678):
-                            var16 = enumParam678;
+                            enumParam2 = enumParam678;
                         case Talisman(enumParam679):
-                            var16 = enumParam679;
+                            enumParam2 = enumParam679;
                         case BagItem(enumParam680):
-                            var16 = enumParam680;
+                            enumParam2 = enumParam680;
                         case __D_Passive:
-                            var16 = null;
+                            enumParam2 = null;
                         case Consumable(enumParam681):
-                            var16 = enumParam681;
+                            enumParam2 = enumParam681;
                         case PreciousLoot(enumParam682):
-                            var16 = enumParam682;
+                            enumParam2 = enumParam682;
                         case Meta(enumParam683):
-                            var16 = enumParam683;
+                            enumParam2 = enumParam683;
                         case Perk(enumParam684):
-                            var16 = enumParam684;
+                            enumParam2 = enumParam684;
                         case Skin(enumParam685):
-                            var16 = enumParam685;
+                            enumParam2 = enumParam685;
                         case Head(enumParam686):
-                            var16 = enumParam686;
+                            enumParam2 = enumParam686;
                         case Aspect(enumParam687):
-                            var16 = enumParam687;
+                            enumParam2 = enumParam687;
                         case BossRushStatueUnlock(enumParam688):
-                            var16 = enumParam688;
+                            enumParam2 = enumParam688;
                     }
-                    var146._itemData = var149.byId.get(var16);
+                    item26._itemData = item27.byId.get(enumParam2);
                 }
-                var169 = this._baseInfCache = (cast var146._itemData);
-                var62 = var169;
+                item2 = this._baseInfCache = (cast item26._itemData);
+                buffedInfCache = item2;
             } else {
-                var62 = this._baseInfCache;
+                buffedInfCache = this._baseInfCache;
             }
         }
-        var propsEffectCharge: Null<Float> = var62.props.effectCharge;
-        var var276: tool.InventItem;
-        var var279: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var var280: tool.InventItemKind;
-        var var298: en.pet.Chicken;
+        var propsEffectCharge: Null<Float> = buffedInfCache.props.effectCharge;
+        var item28: tool.InventItem;
+        var item29: cdb.Types.IndexId<Dynamic, Dynamic>;
+        var kind14: tool.InventItemKind;
+        var chicken2: en.pet.Chicken;
         if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
             if (this._buffedInfCache != null) {
-                var183 = this._buffedInfCache;
+                buffedInfCache2 = this._buffedInfCache;
             } else {
                 if (this._baseInfCache == null) {
                     var item9: tool.InventItem = this.item;
@@ -413,39 +413,39 @@ class Chicken extends en.Pet {
                         var kind5: tool.InventItemKind = item9.kind;
                         switch (kind5) {
                             case Weapon(enumParam689):
-                                var16 = enumParam689;
+                                enumParam2 = enumParam689;
                             case Active(enumParam690):
-                                var16 = enumParam690;
+                                enumParam2 = enumParam690;
                             case Talisman(enumParam691):
-                                var16 = enumParam691;
+                                enumParam2 = enumParam691;
                             case BagItem(enumParam692):
-                                var16 = enumParam692;
+                                enumParam2 = enumParam692;
                             case __D_Passive:
-                                var16 = null;
+                                enumParam2 = null;
                             case Consumable(enumParam693):
-                                var16 = enumParam693;
+                                enumParam2 = enumParam693;
                             case PreciousLoot(enumParam694):
-                                var16 = enumParam694;
+                                enumParam2 = enumParam694;
                             case Meta(enumParam695):
-                                var16 = enumParam695;
+                                enumParam2 = enumParam695;
                             case Perk(enumParam696):
-                                var16 = enumParam696;
+                                enumParam2 = enumParam696;
                             case Skin(enumParam697):
-                                var16 = enumParam697;
+                                enumParam2 = enumParam697;
                             case Head(enumParam698):
-                                var16 = enumParam698;
+                                enumParam2 = enumParam698;
                             case Aspect(enumParam699):
-                                var16 = enumParam699;
+                                enumParam2 = enumParam699;
                             case BossRushStatueUnlock(enumParam700):
-                                var16 = enumParam700;
+                                enumParam2 = enumParam700;
                         }
-                        item9._itemData = dataItem4.byId.get(var16);
+                        item9._itemData = dataItem4.byId.get(enumParam2);
                     }
-                    var210 = this._baseInfCache = (cast item9._itemData);
+                    baseInfCache3 = this._baseInfCache = (cast item9._itemData);
                 } else {
-                    var210 = this._baseInfCache;
+                    baseInfCache3 = this._baseInfCache;
                 }
-                commonProps4 = var210.commonProps;
+                commonProps4 = baseInfCache3.commonProps;
                 item10 = (cast ((cast commonProps4 : Data.Item_commonProps).item));
                 if (item10 == null) {
                     if (this._baseInfCache == null) {
@@ -455,38 +455,38 @@ class Chicken extends en.Pet {
                             var kind6: tool.InventItemKind = item11.kind;
                             switch (kind6) {
                                 case Weapon(enumParam701):
-                                    var16 = enumParam701;
+                                    enumParam2 = enumParam701;
                                 case Active(enumParam702):
-                                    var16 = enumParam702;
+                                    enumParam2 = enumParam702;
                                 case Talisman(enumParam703):
-                                    var16 = enumParam703;
+                                    enumParam2 = enumParam703;
                                 case BagItem(enumParam704):
-                                    var16 = enumParam704;
+                                    enumParam2 = enumParam704;
                                 case __D_Passive:
-                                    var16 = null;
+                                    enumParam2 = null;
                                 case Consumable(enumParam705):
-                                    var16 = enumParam705;
+                                    enumParam2 = enumParam705;
                                 case PreciousLoot(enumParam706):
-                                    var16 = enumParam706;
+                                    enumParam2 = enumParam706;
                                 case Meta(enumParam707):
-                                    var16 = enumParam707;
+                                    enumParam2 = enumParam707;
                                 case Perk(enumParam708):
-                                    var16 = enumParam708;
+                                    enumParam2 = enumParam708;
                                 case Skin(enumParam709):
-                                    var16 = enumParam709;
+                                    enumParam2 = enumParam709;
                                 case Head(enumParam710):
-                                    var16 = enumParam710;
+                                    enumParam2 = enumParam710;
                                 case Aspect(enumParam711):
-                                    var16 = enumParam711;
+                                    enumParam2 = enumParam711;
                                 case BossRushStatueUnlock(enumParam712):
-                                    var16 = enumParam712;
+                                    enumParam2 = enumParam712;
                             }
-                            item11._itemData = dataItem5.byId.get(var16);
+                            item11._itemData = dataItem5.byId.get(enumParam2);
                         }
-                        var240 = this._baseInfCache = (cast item11._itemData);
-                        var183 = var240;
+                        item22 = this._baseInfCache = (cast item11._itemData);
+                        buffedInfCache2 = item22;
                     } else {
-                        var183 = this._baseInfCache;
+                        buffedInfCache2 = this._baseInfCache;
                     }
                 } else {
                     if (this._baseInfCache == null) {
@@ -496,93 +496,93 @@ class Chicken extends en.Pet {
                             var kind7: tool.InventItemKind = item12.kind;
                             switch (kind7) {
                                 case Weapon(enumParam713):
-                                    var16 = enumParam713;
+                                    enumParam2 = enumParam713;
                                 case Active(enumParam714):
-                                    var16 = enumParam714;
+                                    enumParam2 = enumParam714;
                                 case Talisman(enumParam715):
-                                    var16 = enumParam715;
+                                    enumParam2 = enumParam715;
                                 case BagItem(enumParam716):
-                                    var16 = enumParam716;
+                                    enumParam2 = enumParam716;
                                 case __D_Passive:
-                                    var16 = null;
+                                    enumParam2 = null;
                                 case Consumable(enumParam717):
-                                    var16 = enumParam717;
+                                    enumParam2 = enumParam717;
                                 case PreciousLoot(enumParam718):
-                                    var16 = enumParam718;
+                                    enumParam2 = enumParam718;
                                 case Meta(enumParam719):
-                                    var16 = enumParam719;
+                                    enumParam2 = enumParam719;
                                 case Perk(enumParam720):
-                                    var16 = enumParam720;
+                                    enumParam2 = enumParam720;
                                 case Skin(enumParam721):
-                                    var16 = enumParam721;
+                                    enumParam2 = enumParam721;
                                 case Head(enumParam722):
-                                    var16 = enumParam722;
+                                    enumParam2 = enumParam722;
                                 case Aspect(enumParam723):
-                                    var16 = enumParam723;
+                                    enumParam2 = enumParam723;
                                 case BossRushStatueUnlock(enumParam724):
-                                    var16 = enumParam724;
+                                    enumParam2 = enumParam724;
                             }
-                            item12._itemData = dataItem6.byId.get(var16);
+                            item12._itemData = dataItem6.byId.get(enumParam2);
                         }
-                        var24 = this._baseInfCache = (cast item12._itemData);
+                        baseInfCache4 = this._baseInfCache = (cast item12._itemData);
                     } else {
-                        var24 = this._baseInfCache;
+                        baseInfCache4 = this._baseInfCache;
                     }
-                    var183 = this._buffedInfCache = (cast ((cast var24.commonProps : Data.Item_commonProps).item));
+                    buffedInfCache2 = this._buffedInfCache = (cast ((cast baseInfCache4.commonProps : Data.Item_commonProps).item));
                 }
             }
         } else {
             if (this._baseInfCache == null) {
-                var276 = this.item;
-                if (var276._itemData == null) {
-                    var279 = Data.item;
-                    var280 = var276.kind;
-                    switch (var280) {
+                item28 = this.item;
+                if (item28._itemData == null) {
+                    item29 = Data.item;
+                    kind14 = item28.kind;
+                    switch (kind14) {
                         case Weapon(enumParam737):
-                            var16 = enumParam737;
+                            enumParam2 = enumParam737;
                         case Active(enumParam738):
-                            var16 = enumParam738;
+                            enumParam2 = enumParam738;
                         case Talisman(enumParam739):
-                            var16 = enumParam739;
+                            enumParam2 = enumParam739;
                         case BagItem(enumParam740):
-                            var16 = enumParam740;
+                            enumParam2 = enumParam740;
                         case __D_Passive:
-                            var16 = null;
+                            enumParam2 = null;
                         case Consumable(enumParam741):
-                            var16 = enumParam741;
+                            enumParam2 = enumParam741;
                         case PreciousLoot(enumParam742):
-                            var16 = enumParam742;
+                            enumParam2 = enumParam742;
                         case Meta(enumParam743):
-                            var16 = enumParam743;
+                            enumParam2 = enumParam743;
                         case Perk(enumParam744):
-                            var16 = enumParam744;
+                            enumParam2 = enumParam744;
                         case Skin(enumParam745):
-                            var16 = enumParam745;
+                            enumParam2 = enumParam745;
                         case Head(enumParam746):
-                            var16 = enumParam746;
+                            enumParam2 = enumParam746;
                         case Aspect(enumParam747):
-                            var16 = enumParam747;
+                            enumParam2 = enumParam747;
                         case BossRushStatueUnlock(enumParam748):
-                            var16 = enumParam748;
+                            enumParam2 = enumParam748;
                     }
-                    var276._itemData = var279.byId.get(var16);
+                    item28._itemData = item29.byId.get(enumParam2);
                 }
-                var299 = this._baseInfCache = (cast var276._itemData);
-                var183 = var299;
+                item23 = this._baseInfCache = (cast item28._itemData);
+                buffedInfCache2 = item23;
             } else {
-                var183 = this._baseInfCache;
+                buffedInfCache2 = this._baseInfCache;
             }
         }
-        var t: Float = cast(propsEffectCharge, Float) + cast(var183.props.effectCD, Float);
-        var parent2: Entity = this.parent;
+        var t: Float = cast(propsEffectCharge, Float) + cast(buffedInfCache2.props.effectCD, Float);
+        var parent: Entity = this.parent;
         var item14: tool.InventItem = this.item;
-        var var409: tool.InventItem;
-        var var412: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var var413: tool.InventItemKind;
-        var var431: en.pet.Chicken;
+        var item30: tool.InventItem;
+        var item31: cdb.Types.IndexId<Dynamic, Dynamic>;
+        var kind15: tool.InventItemKind;
+        var chicken3: en.pet.Chicken;
         if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
             if (this._buffedInfCache != null) {
-                var317 = this._buffedInfCache;
+                buffedInfCache3 = this._buffedInfCache;
             } else {
                 if (this._baseInfCache == null) {
                     var item4: tool.InventItem = this.item;
@@ -591,39 +591,39 @@ class Chicken extends en.Pet {
                         var kind8: tool.InventItemKind = item4.kind;
                         switch (kind8) {
                             case Weapon(enumParam749):
-                                var16 = enumParam749;
+                                enumParam2 = enumParam749;
                             case Active(enumParam750):
-                                var16 = enumParam750;
+                                enumParam2 = enumParam750;
                             case Talisman(enumParam751):
-                                var16 = enumParam751;
+                                enumParam2 = enumParam751;
                             case BagItem(enumParam752):
-                                var16 = enumParam752;
+                                enumParam2 = enumParam752;
                             case __D_Passive:
-                                var16 = null;
+                                enumParam2 = null;
                             case Consumable(enumParam753):
-                                var16 = enumParam753;
+                                enumParam2 = enumParam753;
                             case PreciousLoot(enumParam754):
-                                var16 = enumParam754;
+                                enumParam2 = enumParam754;
                             case Meta(enumParam755):
-                                var16 = enumParam755;
+                                enumParam2 = enumParam755;
                             case Perk(enumParam756):
-                                var16 = enumParam756;
+                                enumParam2 = enumParam756;
                             case Skin(enumParam757):
-                                var16 = enumParam757;
+                                enumParam2 = enumParam757;
                             case Head(enumParam758):
-                                var16 = enumParam758;
+                                enumParam2 = enumParam758;
                             case Aspect(enumParam759):
-                                var16 = enumParam759;
+                                enumParam2 = enumParam759;
                             case BossRushStatueUnlock(enumParam760):
-                                var16 = enumParam760;
+                                enumParam2 = enumParam760;
                         }
-                        item4._itemData = dataItem7.byId.get(var16);
+                        item4._itemData = dataItem7.byId.get(enumParam2);
                     }
-                    var343 = this._baseInfCache = (cast item4._itemData);
+                    baseInfCache5 = this._baseInfCache = (cast item4._itemData);
                 } else {
-                    var343 = this._baseInfCache;
+                    baseInfCache5 = this._baseInfCache;
                 }
-                commonProps6 = var343.commonProps;
+                commonProps6 = baseInfCache5.commonProps;
                 item15 = (cast ((cast commonProps6 : Data.Item_commonProps).item));
                 if (item15 == null) {
                     if (this._baseInfCache == null) {
@@ -633,38 +633,38 @@ class Chicken extends en.Pet {
                             var kind9: tool.InventItemKind = item16.kind;
                             switch (kind9) {
                                 case Weapon(enumParam761):
-                                    var16 = enumParam761;
+                                    enumParam2 = enumParam761;
                                 case Active(enumParam762):
-                                    var16 = enumParam762;
+                                    enumParam2 = enumParam762;
                                 case Talisman(enumParam763):
-                                    var16 = enumParam763;
+                                    enumParam2 = enumParam763;
                                 case BagItem(enumParam764):
-                                    var16 = enumParam764;
+                                    enumParam2 = enumParam764;
                                 case __D_Passive:
-                                    var16 = null;
+                                    enumParam2 = null;
                                 case Consumable(enumParam765):
-                                    var16 = enumParam765;
+                                    enumParam2 = enumParam765;
                                 case PreciousLoot(enumParam766):
-                                    var16 = enumParam766;
+                                    enumParam2 = enumParam766;
                                 case Meta(enumParam767):
-                                    var16 = enumParam767;
+                                    enumParam2 = enumParam767;
                                 case Perk(enumParam768):
-                                    var16 = enumParam768;
+                                    enumParam2 = enumParam768;
                                 case Skin(enumParam769):
-                                    var16 = enumParam769;
+                                    enumParam2 = enumParam769;
                                 case Head(enumParam770):
-                                    var16 = enumParam770;
+                                    enumParam2 = enumParam770;
                                 case Aspect(enumParam771):
-                                    var16 = enumParam771;
+                                    enumParam2 = enumParam771;
                                 case BossRushStatueUnlock(enumParam772):
-                                    var16 = enumParam772;
+                                    enumParam2 = enumParam772;
                             }
-                            item16._itemData = dataItem8.byId.get(var16);
+                            item16._itemData = dataItem8.byId.get(enumParam2);
                         }
-                        var373 = this._baseInfCache = (cast item16._itemData);
-                        var317 = var373;
+                        item24 = this._baseInfCache = (cast item16._itemData);
+                        buffedInfCache3 = item24;
                     } else {
-                        var317 = this._baseInfCache;
+                        buffedInfCache3 = this._baseInfCache;
                     }
                 } else {
                     if (this._baseInfCache == null) {
@@ -674,159 +674,159 @@ class Chicken extends en.Pet {
                             var kind10: tool.InventItemKind = item17.kind;
                             switch (kind10) {
                                 case Weapon(enumParam773):
-                                    var16 = enumParam773;
+                                    enumParam2 = enumParam773;
                                 case Active(enumParam774):
-                                    var16 = enumParam774;
+                                    enumParam2 = enumParam774;
                                 case Talisman(enumParam775):
-                                    var16 = enumParam775;
+                                    enumParam2 = enumParam775;
                                 case BagItem(enumParam776):
-                                    var16 = enumParam776;
+                                    enumParam2 = enumParam776;
                                 case __D_Passive:
-                                    var16 = null;
+                                    enumParam2 = null;
                                 case Consumable(enumParam777):
-                                    var16 = enumParam777;
+                                    enumParam2 = enumParam777;
                                 case PreciousLoot(enumParam778):
-                                    var16 = enumParam778;
+                                    enumParam2 = enumParam778;
                                 case Meta(enumParam779):
-                                    var16 = enumParam779;
+                                    enumParam2 = enumParam779;
                                 case Perk(enumParam780):
-                                    var16 = enumParam780;
+                                    enumParam2 = enumParam780;
                                 case Skin(enumParam781):
-                                    var16 = enumParam781;
+                                    enumParam2 = enumParam781;
                                 case Head(enumParam782):
-                                    var16 = enumParam782;
+                                    enumParam2 = enumParam782;
                                 case Aspect(enumParam783):
-                                    var16 = enumParam783;
+                                    enumParam2 = enumParam783;
                                 case BossRushStatueUnlock(enumParam784):
-                                    var16 = enumParam784;
+                                    enumParam2 = enumParam784;
                             }
-                            item17._itemData = dataItem9.byId.get(var16);
+                            item17._itemData = dataItem9.byId.get(enumParam2);
                         }
-                        var30 = this._baseInfCache = (cast item17._itemData);
+                        baseInfCache6 = this._baseInfCache = (cast item17._itemData);
                     } else {
-                        var30 = this._baseInfCache;
+                        baseInfCache6 = this._baseInfCache;
                     }
-                    var317 = this._buffedInfCache = (cast ((cast var30.commonProps : Data.Item_commonProps).item));
+                    buffedInfCache3 = this._buffedInfCache = (cast ((cast baseInfCache6.commonProps : Data.Item_commonProps).item));
                 }
             }
         } else {
             if (this._baseInfCache == null) {
-                var409 = this.item;
-                if (var409._itemData == null) {
-                    var412 = Data.item;
-                    var413 = var409.kind;
-                    switch (var413) {
+                item30 = this.item;
+                if (item30._itemData == null) {
+                    item31 = Data.item;
+                    kind15 = item30.kind;
+                    switch (kind15) {
                         case Weapon(enumParam797):
-                            var16 = enumParam797;
+                            enumParam2 = enumParam797;
                         case Active(enumParam798):
-                            var16 = enumParam798;
+                            enumParam2 = enumParam798;
                         case Talisman(enumParam799):
-                            var16 = enumParam799;
+                            enumParam2 = enumParam799;
                         case BagItem(enumParam800):
-                            var16 = enumParam800;
+                            enumParam2 = enumParam800;
                         case __D_Passive:
-                            var16 = null;
+                            enumParam2 = null;
                         case Consumable(enumParam801):
-                            var16 = enumParam801;
+                            enumParam2 = enumParam801;
                         case PreciousLoot(enumParam802):
-                            var16 = enumParam802;
+                            enumParam2 = enumParam802;
                         case Meta(enumParam803):
-                            var16 = enumParam803;
+                            enumParam2 = enumParam803;
                         case Perk(enumParam804):
-                            var16 = enumParam804;
+                            enumParam2 = enumParam804;
                         case Skin(enumParam805):
-                            var16 = enumParam805;
+                            enumParam2 = enumParam805;
                         case Head(enumParam806):
-                            var16 = enumParam806;
+                            enumParam2 = enumParam806;
                         case Aspect(enumParam807):
-                            var16 = enumParam807;
+                            enumParam2 = enumParam807;
                         case BossRushStatueUnlock(enumParam808):
-                            var16 = enumParam808;
+                            enumParam2 = enumParam808;
                     }
-                    var409._itemData = var412.byId.get(var16);
+                    item30._itemData = item31.byId.get(enumParam2);
                 }
-                var432 = this._baseInfCache = (cast var409._itemData);
-                var317 = var432;
+                item25 = this._baseInfCache = (cast item30._itemData);
+                buffedInfCache3 = item25;
             } else {
-                var317 = this._baseInfCache;
+                buffedInfCache3 = this._baseInfCache;
             }
         }
-        var propsDps: Dynamic = var317.props.dps;
+        var propsDps: Dynamic = buffedInfCache3.props.dps;
         var rpRng: libs.Rand = null;
         var rpMode: Bool = false;
-        var var438: Float;
+        var propsDps3: Float;
         if (propsDps == null) {
-            var438 = 0.0;
+            propsDps3 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(propsDps);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(propsDps);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var438 = cast(propsDps, Float);
+                    propsDps3 = cast(propsDps, Float);
                 case TBool:
-                    var438 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
+                    propsDps3 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
                 case TClass(var38):
                     if (var38 == hl.types.ArrayBase) {
-                        var var41: Array<Float> = propsDps;
-                        if (var41.length == 1) {
+                        var propsDps2: Array<Float> = propsDps;
+                        if (propsDps2.length == 1) {
                             if (!rpMode && !Cdb.NO_RANDOM) {
-                                var var453: Float = var41[0];
-                                var var45: Float;
+                                var propsDp: Float = propsDps2[0];
+                                var value2: Float;
                                 if (rpRng == null) {
-                                    var45 = 0.9 + Math.random() * 0.20000000000000007;
+                                    value2 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var var463: Float = (rpRng.seed * 16807.0) % 2147483647.0;
-                                    rpRng.seed = var463;
-                                    var45 = 0.9 + ((Std.int(var463) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var seed: Float = (rpRng.seed * 16807.0) % 2147483647.0;
+                                    rpRng.seed = seed;
+                                    value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var var475: Float = var453 * var45;
-                                var var488: Float;
-                                if (Type.typeof(var41[0]) == Type.ValueType.TInt) {
-                                    var488 = Std.int((var475 > 0.0 ? var475 + 0.5 : (var475 < 0.0 ? var475 - 0.5 : 0.0)));
+                                var value3: Float = propsDp * value2;
+                                var value4: Float;
+                                if (Type.typeof(propsDps2[0]) == Type.ValueType.TInt) {
+                                    value4 = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
                                 } else {
-                                    var488 = var475;
+                                    value4 = value3;
                                 }
-                                var438 = var488;
+                                propsDps3 = value4;
                             } else {
-                                var438 = var41[0];
+                                propsDps3 = propsDps2[0];
                             }
                         } else {
                             if (rpMode) {
-                                var438 = (var41[0] + var41[1]) * 0.5;
+                                propsDps3 = (propsDps2[0] + propsDps2[1]) * 0.5;
                             } else {
                                 if (rpRng == null) {
-                                    var var506: Float = var41[0];
-                                    var rpHigh: Float = var41[1];
-                                    var438 = var506 + Math.random() * (rpHigh - var506);
+                                    var propsDp2: Float = propsDps2[0];
+                                    var rpHigh: Float = propsDps2[1];
+                                    propsDps3 = propsDp2 + Math.random() * (rpHigh - propsDp2);
                                 } else {
-                                    var var522: Float = var41[0];
-                                    var var530: Float = (rpRng.seed * 16807.0) % 2147483647.0;
-                                    rpRng.seed = var530;
-                                    var438 = var522 + ((Std.int(var530) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var522);
+                                    var propsDp3: Float = propsDps2[0];
+                                    var seed2: Float = (rpRng.seed * 16807.0) % 2147483647.0;
+                                    rpRng.seed = seed2;
+                                    propsDps3 = propsDp3 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsDps2[1] - propsDp3);
                                 }
                             }
                         }
                     } else if (var38 == String) {
-                        var var549: String;
+                        var propsDps4: String;
                         if (propsDps == null) {
-                            var549 = null;
+                            propsDps4 = null;
                         } else {
-                            var549 = Std.string(propsDps);
+                            propsDps4 = Std.string(propsDps);
                         }
-                        var16 = var549.substr(1, 999);
-                        var438 = cast(Std.parseInt("0x" + var16), Int);
+                        enumParam2 = propsDps4.substr(1, 999);
+                        propsDps3 = cast(Std.parseInt("0x" + enumParam2), Int);
                     } else {
-                        var438 = 0.0;
+                        propsDps3 = 0.0;
                     }
                 default:
-                    var438 = 0.0;
+                    propsDps3 = 0.0;
             }
         }
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent2, item14, var438 * t * (1.0 + this.item.getDamageBonus()));
-        var var564: Null<Float> = 0.8;
-        if (var564 == null) {
-            var564 = 1.0;
+        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent, item14, propsDps3 * t * (1.0 + this.item.getDamageBonus()));
+        var value5: Null<Float> = 0.8;
+        if (value5 == null) {
+            value5 = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(this.parent, atk, shootAng, var564, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this.parent, atk, shootAng, value5, "smallArrow");
         b.init();
         var shootX: Float = this.get_shootX();
         var shootY: Float = this.get_shootY();
@@ -838,39 +838,39 @@ class Chicken extends en.Pet {
                 var kind11: tool.InventItemKind = item19.kind;
                 switch (kind11) {
                     case Weapon(enumParam809):
-                        var16 = enumParam809;
+                        enumParam2 = enumParam809;
                     case Active(enumParam810):
-                        var16 = enumParam810;
+                        enumParam2 = enumParam810;
                     case Talisman(enumParam811):
-                        var16 = enumParam811;
+                        enumParam2 = enumParam811;
                     case BagItem(enumParam812):
-                        var16 = enumParam812;
+                        enumParam2 = enumParam812;
                     case __D_Passive:
-                        var16 = null;
+                        enumParam2 = null;
                     case Consumable(enumParam813):
-                        var16 = enumParam813;
+                        enumParam2 = enumParam813;
                     case PreciousLoot(enumParam814):
-                        var16 = enumParam814;
+                        enumParam2 = enumParam814;
                     case Meta(enumParam815):
-                        var16 = enumParam815;
+                        enumParam2 = enumParam815;
                     case Perk(enumParam816):
-                        var16 = enumParam816;
+                        enumParam2 = enumParam816;
                     case Skin(enumParam817):
-                        var16 = enumParam817;
+                        enumParam2 = enumParam817;
                     case Head(enumParam818):
-                        var16 = enumParam818;
+                        enumParam2 = enumParam818;
                     case Aspect(enumParam819):
-                        var16 = enumParam819;
+                        enumParam2 = enumParam819;
                     case BossRushStatueUnlock(enumParam820):
-                        var16 = enumParam820;
+                        enumParam2 = enumParam820;
                 }
-                item19._itemData = dataItem10.byId.get(var16);
+                item19._itemData = dataItem10.byId.get(enumParam2);
             }
-            var605 = this._baseInfCache = (cast item19._itemData);
+            baseInfCache7 = this._baseInfCache = (cast item19._itemData);
         } else {
-            var605 = this._baseInfCache;
+            baseInfCache7 = this._baseInfCache;
         }
-        b.maxDist = cast(var605.props.distance, Float) * 2.0 * 24.0;
+        b.maxDist = cast(baseInfCache7.props.distance, Float) * 2.0 * 24.0;
         b.onScreenPadding = 150;
         if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
             b.tail = en.BulletTail.Line(16728064, 1.0, cast 2);
@@ -880,55 +880,55 @@ class Chicken extends en.Pet {
     }
 
     public function startFlight(): Void {
-        var var21: String;
-        var var23: Rows.ItemRow2;
+        var enumParam: String;
+        var itemData: Rows.ItemRow2;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(838860800, 99999.0 * this.cd.baseFps, false);
         this.hasGravity = false;
         this.collisionMode = CollisionMode.None;
         if (this._baseInfCache == null) {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                switch (kind2) {
+                var kind: tool.InventItemKind;
+                kind = item.kind;
+                switch (kind) {
                     case Weapon(enumParam70):
-                        var21 = enumParam70;
+                        enumParam = enumParam70;
                     case Active(enumParam71):
-                        var21 = enumParam71;
+                        enumParam = enumParam71;
                     case Talisman(enumParam72):
-                        var21 = enumParam72;
+                        enumParam = enumParam72;
                     case BagItem(enumParam73):
-                        var21 = enumParam73;
+                        enumParam = enumParam73;
                     case __D_Passive:
-                        var21 = null;
+                        enumParam = null;
                     case Consumable(enumParam74):
-                        var21 = enumParam74;
+                        enumParam = enumParam74;
                     case PreciousLoot(enumParam75):
-                        var21 = enumParam75;
+                        enumParam = enumParam75;
                     case Meta(enumParam76):
-                        var21 = enumParam76;
+                        enumParam = enumParam76;
                     case Perk(enumParam77):
-                        var21 = enumParam77;
+                        enumParam = enumParam77;
                     case Skin(enumParam78):
-                        var21 = enumParam78;
+                        enumParam = enumParam78;
                     case Head(enumParam79):
-                        var21 = enumParam79;
+                        enumParam = enumParam79;
                     case Aspect(enumParam80):
-                        var21 = enumParam80;
+                        enumParam = enumParam80;
                     case BossRushStatueUnlock(enumParam81):
-                        var21 = enumParam81;
+                        enumParam = enumParam81;
                 }
-                item3._itemData = dataItem.byId.get(var21);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var23 = (cast item3._itemData);
-            this._baseInfCache = var23;
+            itemData = (cast item._itemData);
+            this._baseInfCache = itemData;
         } else {
-            var23 = this._baseInfCache;
+            itemData = this._baseInfCache;
         }
-        var propsFrict: Null<Float> = var23.props.frict;
+        var propsFrict: Null<Float> = itemData.props.frict;
         this.frict = cast(propsFrict, Float);
         this.dx *= 0.3;
         this.dy *= 0.3;
@@ -947,35 +947,35 @@ class Chicken extends en.Pet {
     }
 
     public function getBeneathPf(): Platform {
-        var var2: LevelMap;
-        var var18: Bool;
+        var levelMap: LevelMap;
+        var flag: Bool;
         if (this._level != null) {
-            var2 = (this._level == null ? null : this._level.map);
-            if (var2 != null) {
-                var var28: LevelMap = (this._level == null ? null : this._level.map);
-                if (var28.hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+            levelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                if (levelMap2.hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var var53: LevelMap = (this._level == null ? null : this._level.map);
-                    var18 = this.cx >= 0 && this.cx < var53.wid && this.cy >= 0 && this.cy < var53.hei && var53.collisions[this.cx + this.cy * var53.wid] & 512 != 0;
+                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                 } else {
-                    var18 = false;
+                    flag = false;
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return super.get_pf();
         }
         if (super.distToGroundCase() <= 3.0) {
-            var var74: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
             var cx3: Int = this.cx;
-            var var78: LevelMap = (this._level == null ? null : this._level.map);
-            var groundY: Int = var78.getGroundY(this.cx, this.cy);
-            return var74.platformGrid[cx3 + groundY * var74.wid];
+            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+            var groundY: Int = levelMap5.getGroundY(this.cx, this.cy);
+            return levelMap4.platformGrid[cx3 + groundY * levelMap4.wid];
         }
         return null;
     }
@@ -992,11 +992,11 @@ class Chicken extends en.Pet {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "delayedDir") {
-            var var8: Int = (this.delayedDirVal >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var8) {
-                this.onDirChange(var8);
+            var dir: Int = (this.delayedDirVal >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var8;
+            @:bypassAccessor this.dir = dir;
             this.delayedDirVal = 0;
         }
     }
@@ -1012,11 +1012,11 @@ class Chicken extends en.Pet {
     }
 
     public override function onBuff(buffItem: tool.InventItem): Void {
-        var var24: String;
-        var var26: Rows.ItemRow2;
+        var enumParam: String;
+        var itemData: Rows.ItemRow2;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var37: Rows.ItemRow2;
+        var itemData2: Rows.ItemRow2;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(134217728, 99999.0 * this.cd.baseFps, false);
         var parent2: en.Hero = (cast this.parent : en.Hero);
@@ -1030,40 +1030,40 @@ class Chicken extends en.Pet {
                 kind2 = item4.kind;
                 switch (kind2) {
                     case Weapon(enumParam172):
-                        var24 = enumParam172;
+                        enumParam = enumParam172;
                     case Active(enumParam173):
-                        var24 = enumParam173;
+                        enumParam = enumParam173;
                     case Talisman(enumParam174):
-                        var24 = enumParam174;
+                        enumParam = enumParam174;
                     case BagItem(enumParam175):
-                        var24 = enumParam175;
+                        enumParam = enumParam175;
                     case __D_Passive:
-                        var24 = null;
+                        enumParam = null;
                     case Consumable(enumParam176):
-                        var24 = enumParam176;
+                        enumParam = enumParam176;
                     case PreciousLoot(enumParam177):
-                        var24 = enumParam177;
+                        enumParam = enumParam177;
                     case Meta(enumParam178):
-                        var24 = enumParam178;
+                        enumParam = enumParam178;
                     case Perk(enumParam179):
-                        var24 = enumParam179;
+                        enumParam = enumParam179;
                     case Skin(enumParam180):
-                        var24 = enumParam180;
+                        enumParam = enumParam180;
                     case Head(enumParam181):
-                        var24 = enumParam181;
+                        enumParam = enumParam181;
                     case Aspect(enumParam182):
-                        var24 = enumParam182;
+                        enumParam = enumParam182;
                     case BossRushStatueUnlock(enumParam183):
-                        var24 = enumParam183;
+                        enumParam = enumParam183;
                 }
-                item4._itemData = dataItem.byId.get(var24);
+                item4._itemData = dataItem.byId.get(enumParam);
             }
-            var26 = (cast item4._itemData);
-            this._baseInfCache = var26;
+            itemData = (cast item4._itemData);
+            this._baseInfCache = itemData;
         } else {
-            var26 = this._baseInfCache;
+            itemData = this._baseInfCache;
         }
-        parent2.startCooldownForItem(item3, var26.props.lock);
+        parent2.startCooldownForItem(item3, itemData.props.lock);
         this.startFlight();
         super.disableAllPhysics();
         if (this.target == null) {
@@ -1089,40 +1089,40 @@ class Chicken extends en.Pet {
                 kind3 = item5.kind;
                 switch (kind3) {
                     case Weapon(enumParam184):
-                        var24 = enumParam184;
+                        enumParam = enumParam184;
                     case Active(enumParam185):
-                        var24 = enumParam185;
+                        enumParam = enumParam185;
                     case Talisman(enumParam186):
-                        var24 = enumParam186;
+                        enumParam = enumParam186;
                     case BagItem(enumParam187):
-                        var24 = enumParam187;
+                        enumParam = enumParam187;
                     case __D_Passive:
-                        var24 = null;
+                        enumParam = null;
                     case Consumable(enumParam188):
-                        var24 = enumParam188;
+                        enumParam = enumParam188;
                     case PreciousLoot(enumParam189):
-                        var24 = enumParam189;
+                        enumParam = enumParam189;
                     case Meta(enumParam190):
-                        var24 = enumParam190;
+                        enumParam = enumParam190;
                     case Perk(enumParam191):
-                        var24 = enumParam191;
+                        enumParam = enumParam191;
                     case Skin(enumParam192):
-                        var24 = enumParam192;
+                        enumParam = enumParam192;
                     case Head(enumParam193):
-                        var24 = enumParam193;
+                        enumParam = enumParam193;
                     case Aspect(enumParam194):
-                        var24 = enumParam194;
+                        enumParam = enumParam194;
                     case BossRushStatueUnlock(enumParam195):
-                        var24 = enumParam195;
+                        enumParam = enumParam195;
                 }
-                item5._itemData = dataItem2.byId.get(var24);
+                item5._itemData = dataItem2.byId.get(enumParam);
             }
-            var37 = (cast item5._itemData);
-            this._baseInfCache = var37;
+            itemData2 = (cast item5._itemData);
+            this._baseInfCache = itemData2;
         } else {
-            var37 = this._baseInfCache;
+            itemData2 = this._baseInfCache;
         }
-        fx2.chargeCircleS(tx2, ty2, cast(var37.props.range, Float) * 24.0, 0.5, null);
+        fx2.chargeCircleS(tx2, ty2, cast(itemData2.props.range, Float) * 24.0, 0.5, null);
     }
 
     public function goto(x: Float, y: Float): Void {
@@ -1136,36 +1136,36 @@ class Chicken extends en.Pet {
     }
 
     public override function initTarget(): Void {
-        var var27: String;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var var30: Rows.ItemRow2;
-        var var31: Bool;
-        var var159: Bool;
-        var var303: Int;
-        var var414: Int;
-        var var543: Int;
-        var var666: Int;
-        var var726: Bool;
+        var enumParam: String;
+        var byId: haxe.ds.StringMap<Dynamic>;
+        var itemData: Rows.ItemRow2;
+        var flag: Bool;
+        var ray0Var397_2: Bool;
+        var n: Int;
+        var n2: Int;
+        var n3: Int;
+        var n4: Int;
+        var flag2: Bool;
         super.initTarget();
         var parent2: Entity = this.parent;
         var e: tool.Team.TeamIterator;
         if (parent2._team == null) {
             e = null;
         } else {
-            var var82: tool.Team = parent2._team;
-            e = var82.opponentsIterator.reset(var82);
+            var team: tool.Team = parent2._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.parent) && Std.is(e1, en.Mob)) {
                 var parent3: Entity = this.parent;
-                var var13: Float;
+                var value: Float;
                 if (e1 == null) {
-                    var13 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var88: Float;
+                    var value2: Float;
                     if (e1 == null) {
-                        var88 = 99999.0;
+                        value2 = 99999.0;
                     } else {
                         var cx3: Int;
                         cx3 = parent3.cx;
@@ -1173,94 +1173,94 @@ class Chicken extends en.Pet {
                         cx2 = parent3.cx;
                         var xr2: Float;
                         xr2 = parent3.xr;
-                        var var91: Float;
-                        var91 = cx2 + parent3.xr;
+                        var value3: Float;
+                        value3 = cx2 + parent3.xr;
                         var e1Cx: Int;
                         e1Cx = e1.cx;
                         var e1Cx2: Float;
                         e1Cx2 = e1.cx;
                         var e1Xr: Float;
                         e1Xr = e1.xr;
-                        var var95: Float;
-                        var95 = var91 - (e1Cx2 + e1.xr);
+                        var value4: Float;
+                        value4 = value3 - (e1Cx2 + e1.xr);
                         var cy2: Int;
                         cy2 = parent3.cy;
                         var cy3: Float;
                         cy3 = parent3.cy;
                         var yr2: Float;
                         yr2 = parent3.yr;
-                        var var99: Float;
-                        var99 = cy3 + parent3.yr;
-                        var hei2: Float;
-                        hei2 = parent3.hei;
-                        var var101: Float;
-                        var101 = var99 - 0.020833333333333332 * parent3.hei;
+                        var value5: Float;
+                        value5 = cy3 + parent3.yr;
+                        var hei: Float;
+                        hei = parent3.hei;
+                        var value6: Float;
+                        value6 = value5 - 0.020833333333333332 * parent3.hei;
                         var e1Cy: Int;
                         e1Cy = e1.cy;
                         var e1Cy2: Float;
                         e1Cy2 = e1.cy;
                         var e1Yr: Float;
                         e1Yr = e1.yr;
-                        var var105: Float;
-                        var105 = e1Cy2 + e1.yr;
+                        var value7: Float;
+                        value7 = e1Cy2 + e1.yr;
                         var e1Hei: Float;
                         e1Hei = e1.hei;
-                        var var108: Float;
-                        var108 = var101 - (var105 - 0.020833333333333332 * e1.hei);
-                        var88 = var95 * var95 + var108 * var108;
+                        var value8: Float;
+                        value8 = value6 - (value7 - 0.020833333333333332 * e1.hei);
+                        value2 = value4 * value4 + value8 * value8;
                     }
-                    var13 = Math.sqrt(var88);
+                    value = Math.sqrt(value2);
                 }
                 if (this._baseInfCache == null) {
-                    var item3: tool.InventItem;
-                    item3 = this.item;
-                    if (item3._itemData == null) {
+                    var item: tool.InventItem;
+                    item = this.item;
+                    if (item._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
-                        var kind2: tool.InventItemKind;
-                        kind2 = item3.kind;
-                        switch (kind2) {
+                        var kind: tool.InventItemKind;
+                        kind = item.kind;
+                        switch (kind) {
                             case Weapon(enumParam729):
-                                var27 = enumParam729;
+                                enumParam = enumParam729;
                             case Active(enumParam730):
-                                var27 = enumParam730;
+                                enumParam = enumParam730;
                             case Talisman(enumParam731):
-                                var27 = enumParam731;
+                                enumParam = enumParam731;
                             case BagItem(enumParam732):
-                                var27 = enumParam732;
+                                enumParam = enumParam732;
                             case __D_Passive:
-                                var27 = null;
+                                enumParam = null;
                             case Consumable(enumParam733):
-                                var27 = enumParam733;
+                                enumParam = enumParam733;
                             case PreciousLoot(enumParam734):
-                                var27 = enumParam734;
+                                enumParam = enumParam734;
                             case Meta(enumParam735):
-                                var27 = enumParam735;
+                                enumParam = enumParam735;
                             case Perk(enumParam736):
-                                var27 = enumParam736;
+                                enumParam = enumParam736;
                             case Skin(enumParam737):
-                                var27 = enumParam737;
+                                enumParam = enumParam737;
                             case Head(enumParam738):
-                                var27 = enumParam738;
+                                enumParam = enumParam738;
                             case Aspect(enumParam739):
-                                var27 = enumParam739;
+                                enumParam = enumParam739;
                             case BossRushStatueUnlock(enumParam740):
-                                var27 = enumParam740;
+                                enumParam = enumParam740;
                         }
-                        byId2 = dataItem.byId;
-                        item3._itemData = dataItem.byId.get(var27);
+                        byId = dataItem.byId;
+                        item._itemData = dataItem.byId.get(enumParam);
                     }
-                    var30 = (cast item3._itemData);
-                    this._baseInfCache = var30;
+                    itemData = (cast item._itemData);
+                    this._baseInfCache = itemData;
                 } else {
-                    var30 = this._baseInfCache;
+                    itemData = this._baseInfCache;
                 }
-                var props2: Rows.ItemRowProps = var30.props;
-                var31 = var13 > cast(var30.props.distance, Float);
+                var props: Rows.ItemRowProps = itemData.props;
+                flag = value > cast(itemData.props.distance, Float);
             } else {
-                var31 = true;
+                flag = true;
             }
-            if (!var31) {
+            if (!flag) {
                 var parent4: Entity = this.parent;
                 var ray0Var165: LevelMap;
                 var ray0Var27: LevelMap;
@@ -1283,7 +1283,7 @@ class Chicken extends en.Pet {
                     ray0Var24 = false;
                 }
                 if (ray0Var24) {
-                    var159 = (cast parent4 : Entity).sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || (cast parent4 : Entity).sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    ray0Var397_2 = (cast parent4 : Entity).sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || (cast parent4 : Entity).sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                 } else {
                     var ray0Var132: Int = Std.int((parent4.cx + parent4.xr) * 24.0 / 24.0);
                     var ray0Var140: Int = Std.int(((parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5) / 24.0);
@@ -1403,7 +1403,7 @@ class Chicken extends en.Pet {
                             ray0Var377 = true;
                         }
                         if (ray0Var377) {
-                            var159 = false;
+                            ray0Var397_2 = false;
                         } else {
                             var ray0Var380: Int = ray0Var162 - ray0Var140;
                             var ray0Var381: Int = ray0Var149 - ray0Var132;
@@ -1535,7 +1535,7 @@ class Chicken extends en.Pet {
                                     }
                                 }
                             }
-                            var159 = ray0Var397;
+                            ray0Var397_2 = ray0Var397;
                         }
                     } else {
                         var ray0Var634: Int = ray0Var132;
@@ -1544,7 +1544,7 @@ class Chicken extends en.Pet {
                         var ray0Var637: Int = ray0Var162;
                         var ray0Var66: ((Int, Int) -> Bool) = (ray0RtFlag0 ? parent4.isPositionEmptyWithoutOneWay : parent4.isPositionEmpty);
                         if (!(ray0Var66(ray0Var132, ray0Var140) && ray0Var66(ray0Var149, ray0Var162))) {
-                            var159 = false;
+                            ray0Var397_2 = false;
                         } else {
                             var ray0Var641: Int = ray0Var162 - ray0Var140;
                             var ray0Var642: Int = ray0Var149 - ray0Var132;
@@ -1598,15 +1598,15 @@ class Chicken extends en.Pet {
                                     }
                                 }
                             }
-                            var159 = ray0Var662;
+                            ray0Var397_2 = ray0Var662;
                         }
                     }
                 }
-                var726 = !var159;
+                flag2 = !ray0Var397_2;
             } else {
-                var726 = true;
+                flag2 = true;
             }
-            if (var726) {
+            if (flag2) {
                 continue;
             }
             this.target = e1;
@@ -1614,277 +1614,277 @@ class Chicken extends en.Pet {
     }
 
     public override function fixedUpdate(): Void {
-        var var24: Rows.ItemRow2;
-        var var47: Rows.ItemRow2;
-        var props2: Rows.ItemRowProps;
-        var var292: Rows.ItemRow2;
-        var var322: Rows.ItemRow2;
-        var var384: Rows.ItemRow2;
-        var var62: Bool;
-        var var61: LevelMap;
+        var itemData: Rows.ItemRow2;
+        var itemData2: Rows.ItemRow2;
+        var props: Rows.ItemRowProps;
+        var itemData3: Rows.ItemRow2;
+        var itemData4: Rows.ItemRow2;
+        var itemData5: Rows.ItemRow2;
+        var flag: Bool;
+        var levelMap: LevelMap;
         var cx4: Int;
         var cy4: Int;
-        var var422: Int;
-        var var430: Int;
-        var var439: Int;
-        var var452: Int;
-        var var453: Int;
-        var var71: Int;
-        var var72: Int;
-        var var73: Int;
-        var var455: LevelMap;
-        var var65: LevelMap;
-        var var79: Bool;
-        var var541: LevelMap;
-        var var543: Int;
-        var var546: Int;
-        var var82: Bool;
-        var var83: SpotFlags;
-        var var552: Int;
-        var var558: LevelMap;
-        var var77: LevelMap;
-        var var85: Bool;
-        var var649: LevelMap;
-        var var651: Int;
-        var var654: Int;
-        var var86: Bool;
-        var var659: SpotFlags;
-        var var663: Int;
-        var var668: Bool;
-        var var671: Int;
-        var var672: Int;
-        var var674: Int;
-        var var676: Int;
-        var var677: Bool;
-        var var678: Int;
-        var var679: Int;
-        var var680: Int;
-        var var681: Int;
-        var var683: Int;
-        var var687: Int;
-        var var90: Int;
-        var var91: Int;
-        var var688: Bool;
-        var var93: Int;
-        var var691: LevelMap;
+        var n: Int;
+        var n2: Int;
+        var n3: Int;
+        var n4: Int;
+        var n5: Int;
+        var n6: Int;
+        var n7: Int;
+        var n8: Int;
+        var levelMap2: LevelMap;
+        var levelMap3: LevelMap;
+        var flag2: Bool;
+        var levelMap4: LevelMap;
+        var n9: Int;
+        var n10: Int;
+        var flag3: Bool;
+        var spotFlags: SpotFlags;
+        var n11: Int;
+        var levelMap5: LevelMap;
+        var levelMap6: LevelMap;
+        var flag4: Bool;
+        var levelMap7: LevelMap;
+        var n12: Int;
+        var n13: Int;
+        var flag5: Bool;
+        var spotFlags2: SpotFlags;
+        var n14: Int;
+        var flag6: Bool;
+        var n15: Int;
+        var n16: Int;
+        var n17: Int;
+        var n18: Int;
+        var flag7: Bool;
+        var n19: Int;
+        var n20: Int;
+        var n21: Int;
+        var n22: Int;
+        var n23: Int;
+        var n24: Int;
+        var n25: Int;
+        var n26: Int;
+        var flag8: Bool;
+        var n27: Int;
+        var levelMap8: LevelMap;
         var wid2: Int;
-        var var710: Bool;
+        var flag9: Bool;
         var wid3: Int;
-        var var724: LevelMap;
-        var var730: Array<Int>;
-        var var731: Int;
-        var var733: Int;
-        var var735: Int;
-        var var99: Bool;
-        var var778: LevelMap;
-        var var780: Int;
+        var levelMap9: LevelMap;
+        var list: Array<Int>;
+        var n28: Int;
+        var n29: Int;
+        var n30: Int;
+        var flag10: Bool;
+        var levelMap10: LevelMap;
+        var n31: Int;
         var wid4: Int;
-        var var783: Int;
-        var var101: Bool;
+        var n32: Int;
+        var flag11: Bool;
         var fastSpots2: Array<SpotFlags>;
-        var var788: SpotFlags;
-        var var792: Int;
-        var var798: Int;
-        var var804: Int;
-        var var807: LevelMap;
+        var spotFlags3: SpotFlags;
+        var n33: Int;
+        var n34: Int;
+        var n35: Int;
+        var levelMap11: LevelMap;
         var wid5: Int;
-        var var829: Bool;
+        var flag12: Bool;
         var wid6: Int;
-        var var843: LevelMap;
-        var var849: Array<Int>;
-        var var850: Int;
-        var var852: Int;
-        var var854: Int;
-        var var898: Bool;
-        var var900: LevelMap;
-        var var902: Int;
+        var levelMap12: LevelMap;
+        var list2: Array<Int>;
+        var n36: Int;
+        var n37: Int;
+        var n38: Int;
+        var flag13: Bool;
+        var levelMap13: LevelMap;
+        var n39: Int;
         var wid7: Int;
-        var var905: Int;
-        var var908: Bool;
+        var n40: Int;
+        var flag14: Bool;
         var fastSpots3: Array<SpotFlags>;
-        var var911: SpotFlags;
-        var var915: Int;
-        var var921: Int;
-        var var925: Int;
-        var var926: Int;
-        var var927: Int;
-        var var928: Int;
-        var var102: ((Int, Int) -> Bool);
-        var var932: Int;
-        var var933: Int;
-        var var935: Int;
-        var var937: Int;
-        var var938: Bool;
-        var var939: Int;
-        var var940: Int;
-        var var941: Int;
-        var var942: Int;
-        var var946: Int;
-        var var950: Int;
-        var var951: Int;
-        var var952: Int;
-        var var953: Bool;
-        var var956: Int;
-        var var958: Bool;
-        var var960: Int;
-        var var966: Int;
-        var var968: Bool;
-        var var970: Int;
-        var var1173: Rows.ItemRow2;
-        var var1197: Rows.ItemRow2;
+        var spotFlags4: SpotFlags;
+        var n41: Int;
+        var n42: Int;
+        var n43: Int;
+        var n44: Int;
+        var n45: Int;
+        var n46: Int;
+        var fn: ((Int, Int) -> Bool);
+        var n47: Int;
+        var n48: Int;
+        var n49: Int;
+        var n50: Int;
+        var flag15: Bool;
+        var n51: Int;
+        var n52: Int;
+        var n53: Int;
+        var n54: Int;
+        var n55: Int;
+        var n56: Int;
+        var n57: Int;
+        var n58: Int;
+        var flag16: Bool;
+        var n59: Int;
+        var flag17: Bool;
+        var n60: Int;
+        var n61: Int;
+        var flag18: Bool;
+        var n62: Int;
+        var buffedInfCache: Rows.ItemRow2;
+        var itemData6: Rows.ItemRow2;
         var commonProps2: Rows.ItemRowCommonProps;
         var item10: Rows.ItemRow2;
-        var var1222: Rows.ItemRow2;
-        var var110: Rows.ItemRow2;
+        var itemData7: Rows.ItemRow2;
+        var itemData8: Rows.ItemRow2;
         var commonProps3: Rows.ItemRowCommonProps;
         var item13: Rows.ItemRow2;
-        var var1272: Rows.ItemRow2;
-        var var1288: Rows.ItemRow2;
-        var var1312: Rows.ItemRow2;
+        var itemData9: Rows.ItemRow2;
+        var buffedInfCache2: Rows.ItemRow2;
+        var itemData10: Rows.ItemRow2;
         var commonProps4: Rows.ItemRowCommonProps;
         var item16: Rows.ItemRow2;
-        var var1338: Rows.ItemRow2;
-        var var111: Rows.ItemRow2;
+        var itemData11: Rows.ItemRow2;
+        var itemData12: Rows.ItemRow2;
         var commonProps5: Rows.ItemRowCommonProps;
         var item19: Rows.ItemRow2;
-        var var1388: Rows.ItemRow2;
-        var var1444: LevelMap;
-        var var1447: LevelMap;
+        var itemData13: Rows.ItemRow2;
+        var levelMap14: LevelMap;
+        var levelMap15: LevelMap;
         var cx6: Int;
-        var var1452: Int;
+        var n63: Int;
         var yr3: Float;
-        var var1472: LevelMap;
-        var var1485: LevelMap;
-        var var1487: Int;
-        var var1488: Int;
-        var var1524: Rows.ItemRow2;
-        var var1548: Rows.ItemRow2;
+        var levelMap16: LevelMap;
+        var levelMap17: LevelMap;
+        var n64: Int;
+        var n65: Int;
+        var buffedInfCache3: Rows.ItemRow2;
+        var itemData14: Rows.ItemRow2;
         var commonProps6: Rows.ItemRowCommonProps;
         var item22: Rows.ItemRow2;
-        var var1574: Rows.ItemRow2;
-        var var1599: Rows.ItemRow2;
+        var itemData15: Rows.ItemRow2;
+        var itemData16: Rows.ItemRow2;
         var commonProps7: Rows.ItemRowCommonProps;
         var item25: Rows.ItemRow2;
-        var var1625: Rows.ItemRow2;
-        var var1724: Bool;
-        var var1704: LevelMap;
+        var itemData17: Rows.ItemRow2;
+        var flag19: Bool;
+        var levelMap18: LevelMap;
         var cx7: Int;
         var cy6: Int;
-        var var1749: Int;
-        var var1762: Int;
-        var var1771: Int;
-        var var1784: Int;
-        var var1785: Int;
-        var var1786: Int;
-        var var1787: Int;
-        var var1788: Int;
-        var var1790: LevelMap;
-        var var1826: LevelMap;
-        var var1881: Bool;
-        var var1883: LevelMap;
-        var var1885: Int;
-        var var1888: Int;
-        var var1891: Bool;
-        var var1894: SpotFlags;
-        var var1898: Int;
-        var var1904: LevelMap;
-        var var1940: LevelMap;
-        var var1995: Bool;
-        var var1997: LevelMap;
-        var var1999: Int;
-        var var2002: Int;
-        var var2005: Bool;
-        var var2008: SpotFlags;
-        var var2012: Int;
-        var var2018: Bool;
-        var var2021: Int;
-        var var2022: Int;
-        var var2024: Int;
-        var var2026: Int;
-        var var2027: Bool;
-        var var2028: Int;
-        var var2029: Int;
-        var var2030: Int;
-        var var2031: Int;
-        var var2035: Int;
-        var var2039: Int;
-        var var2040: Int;
-        var var2041: Int;
-        var var2042: Bool;
-        var var2045: Int;
-        var var2048: LevelMap;
+        var n66: Int;
+        var n67: Int;
+        var n68: Int;
+        var n69: Int;
+        var n70: Int;
+        var n71: Int;
+        var n72: Int;
+        var n73: Int;
+        var levelMap19: LevelMap;
+        var levelMap20: LevelMap;
+        var flag20: Bool;
+        var levelMap21: LevelMap;
+        var n74: Int;
+        var n75: Int;
+        var flag21: Bool;
+        var spotFlags5: SpotFlags;
+        var n76: Int;
+        var levelMap22: LevelMap;
+        var levelMap23: LevelMap;
+        var flag22: Bool;
+        var levelMap24: LevelMap;
+        var n77: Int;
+        var n78: Int;
+        var flag23: Bool;
+        var spotFlags6: SpotFlags;
+        var n79: Int;
+        var flag24: Bool;
+        var n80: Int;
+        var n81: Int;
+        var n82: Int;
+        var n83: Int;
+        var flag25: Bool;
+        var n84: Int;
+        var n85: Int;
+        var n86: Int;
+        var n87: Int;
+        var n88: Int;
+        var n89: Int;
+        var n90: Int;
+        var n91: Int;
+        var flag26: Bool;
+        var n92: Int;
+        var levelMap25: LevelMap;
         var wid8: Int;
-        var var2070: Bool;
+        var flag27: Bool;
         var wid9: Int;
-        var var2084: LevelMap;
-        var var2090: Array<Int>;
-        var var2091: Int;
-        var var2093: Int;
-        var var2095: Int;
-        var var2138: Bool;
-        var var2140: LevelMap;
-        var var2142: Int;
+        var levelMap26: LevelMap;
+        var list3: Array<Int>;
+        var n93: Int;
+        var n94: Int;
+        var n95: Int;
+        var flag28: Bool;
+        var levelMap27: LevelMap;
+        var n96: Int;
         var wid10: Int;
-        var var2145: Int;
-        var var115: Bool;
+        var n97: Int;
+        var flag29: Bool;
         var fastSpots4: Array<SpotFlags>;
-        var var2150: SpotFlags;
-        var var2154: Int;
-        var var2160: Int;
-        var var2166: Int;
-        var var2169: LevelMap;
+        var spotFlags7: SpotFlags;
+        var n98: Int;
+        var n99: Int;
+        var n100: Int;
+        var levelMap28: LevelMap;
         var wid11: Int;
-        var var2191: Bool;
+        var flag30: Bool;
         var wid12: Int;
-        var var2205: LevelMap;
-        var var2211: Array<Int>;
-        var var2212: Int;
-        var var2214: Int;
-        var var2216: Int;
-        var var2260: Bool;
-        var var2262: LevelMap;
-        var var2264: Int;
+        var levelMap29: LevelMap;
+        var list4: Array<Int>;
+        var n101: Int;
+        var n102: Int;
+        var n103: Int;
+        var flag31: Bool;
+        var levelMap30: LevelMap;
+        var n104: Int;
         var wid13: Int;
-        var var2267: Int;
-        var var2270: Bool;
+        var n105: Int;
+        var flag32: Bool;
         var fastSpots5: Array<SpotFlags>;
-        var var2273: SpotFlags;
-        var var2277: Int;
-        var var2283: Int;
-        var var2287: Int;
-        var var2288: Int;
-        var var2289: Int;
-        var var2290: Int;
-        var var2291: ((Int, Int) -> Bool);
-        var var2295: Int;
-        var var2296: Int;
-        var var2298: Int;
-        var var2300: Int;
-        var var2301: Bool;
-        var var2302: Int;
-        var var2303: Int;
-        var var2304: Int;
-        var var2305: Int;
-        var var2309: Int;
-        var var2313: Int;
-        var var2314: Int;
-        var var2315: Int;
-        var var2316: Bool;
-        var var2319: Int;
-        var var2321: Bool;
-        var var2323: Int;
-        var var2329: Int;
-        var var2331: Bool;
-        var var2333: Int;
+        var spotFlags8: SpotFlags;
+        var n106: Int;
+        var n107: Int;
+        var n108: Int;
+        var n109: Int;
+        var n110: Int;
+        var n111: Int;
+        var fn2: ((Int, Int) -> Bool);
+        var n112: Int;
+        var n113: Int;
+        var n114: Int;
+        var n115: Int;
+        var flag33: Bool;
+        var n116: Int;
+        var n117: Int;
+        var n118: Int;
+        var n119: Int;
+        var n120: Int;
+        var n121: Int;
+        var n122: Int;
+        var n123: Int;
+        var flag34: Bool;
+        var n124: Int;
+        var flag35: Bool;
+        var n125: Int;
+        var n126: Int;
+        var flag36: Bool;
+        var n127: Int;
         super.fixedUpdate();
-        var var21: String;
+        var enumParam: String;
         var a1: Float;
         if (this.cd.fastCheck.exists(134217728)) {
             var tx2: Float = this.tx;
-            var var7: Float = this.ty;
-            var var8: Float = (this.cx + this.xr) * 24.0;
-            var var125: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            if (Math.sqrt((var8 - tx2) * (var8 - tx2) + (var125 - var7) * (var125 - var7)) <= 30.0) {
+            var ty: Float = this.ty;
+            var value2: Float = (this.cx + this.xr) * 24.0;
+            var value8: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            if (Math.sqrt((value2 - tx2) * (value2 - tx2) + (value8 - ty) * (value8 - ty)) <= 30.0) {
                 if (this._baseInfCache == null) {
                     var item3: tool.InventItem = this.item;
                     if (item3._itemData == null) {
@@ -1892,99 +1892,99 @@ class Chicken extends en.Pet {
                         var kind2: tool.InventItemKind = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam2347):
-                                var21 = enumParam2347;
+                                enumParam = enumParam2347;
                             case Active(enumParam2348):
-                                var21 = enumParam2348;
+                                enumParam = enumParam2348;
                             case Talisman(enumParam2349):
-                                var21 = enumParam2349;
+                                enumParam = enumParam2349;
                             case BagItem(enumParam2350):
-                                var21 = enumParam2350;
+                                enumParam = enumParam2350;
                             case __D_Passive:
-                                var21 = null;
+                                enumParam = null;
                             case Consumable(enumParam2351):
-                                var21 = enumParam2351;
+                                enumParam = enumParam2351;
                             case PreciousLoot(enumParam2352):
-                                var21 = enumParam2352;
+                                enumParam = enumParam2352;
                             case Meta(enumParam2353):
-                                var21 = enumParam2353;
+                                enumParam = enumParam2353;
                             case Perk(enumParam2354):
-                                var21 = enumParam2354;
+                                enumParam = enumParam2354;
                             case Skin(enumParam2355):
-                                var21 = enumParam2355;
+                                enumParam = enumParam2355;
                             case Head(enumParam2356):
-                                var21 = enumParam2356;
+                                enumParam = enumParam2356;
                             case Aspect(enumParam2357):
-                                var21 = enumParam2357;
+                                enumParam = enumParam2357;
                             case BossRushStatueUnlock(enumParam2358):
-                                var21 = enumParam2358;
+                                enumParam = enumParam2358;
                         }
-                        item3._itemData = dataItem.byId.get(var21);
+                        item3._itemData = dataItem.byId.get(enumParam);
                     }
-                    var24 = (cast item3._itemData);
-                    this._baseInfCache = var24;
+                    itemData = (cast item3._itemData);
+                    this._baseInfCache = itemData;
                 } else {
-                    var24 = this._baseInfCache;
+                    itemData = this._baseInfCache;
                 }
-                var r: Null<Float> = var24.props.range;
+                var r: Null<Float> = itemData.props.range;
                 this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(r, Float), 16777088, 16016139);
-                var var29: Null<Float> = 0.2;
-                var var33: Null<Float> = 0.4;
-                if (var33 == null) {
-                    var33 = 0.1;
+                var value: Null<Float> = 0.2;
+                var value9: Null<Float> = 0.4;
+                if (value9 == null) {
+                    value9 = 0.1;
                 }
-                if (var29 == null) {
-                    var29 = 0.35;
+                if (value == null) {
+                    value = 0.35;
                 }
-                this._level.fx.customMask(2451930, cast(var29, Float), 0.04, cast(var33, Float), cast(var33, Float) * 1.5, null);
+                this._level.fx.customMask(2451930, cast(value, Float), 0.04, cast(value9, Float), cast(value9, Float) * 1.5, null);
                 var parent2: Entity = this.parent;
                 var e: tool.Team.TeamIterator;
                 if (parent2._team == null) {
                     e = null;
                 } else {
-                    var var181: tool.Team = parent2._team;
-                    e = var181.opponentsIterator.reset(var181);
+                    var team: tool.Team = parent2._team;
+                    e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
                     var e1: Entity = e.next();
-                    var var46: Bool;
+                    var flag37: Bool;
                     if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
-                        var var187: Float;
+                        var value10: Float;
                         if (e1 == null) {
-                            var187 = 99999.0;
+                            value10 = 99999.0;
                         } else {
-                            var var189: Float;
+                            var value3: Float;
                             if (e1 == null) {
-                                var189 = 99999.0;
+                                value3 = 99999.0;
                             } else {
                                 var cx2: Int = this.cx;
                                 var cx3: Float = cx2;
                                 var xr2: Float = this.xr;
-                                var var194: Float = cx3 + xr2;
+                                var value4: Float = cx3 + xr2;
                                 var e1Cx: Int = e1.cx;
                                 var e1Cx2: Float = e1Cx;
                                 var e1Xr: Float = e1.xr;
-                                var var198: Float = var194 - (e1Cx2 + e1Xr);
+                                var value11: Float = value4 - (e1Cx2 + e1Xr);
                                 var cy2: Int = this.cy;
                                 var cy3: Float = cy2;
                                 var yr2: Float = this.yr;
-                                var var202: Float = cy3 + yr2;
-                                var hei2: Float = this.hei;
-                                var var204: Float = var202 - 0.020833333333333332 * hei2;
+                                var value5: Float = cy3 + yr2;
+                                var hei: Float = this.hei;
+                                var value6: Float = value5 - 0.020833333333333332 * hei;
                                 var e1Cy: Int = e1.cy;
                                 var e1Cy2: Float = e1Cy;
                                 var e1Yr: Float = e1.yr;
-                                var var208: Float = e1Cy2 + e1Yr;
+                                var value7: Float = e1Cy2 + e1Yr;
                                 var e1Hei: Float = e1.hei;
-                                var var210: Float = var208 - 0.020833333333333332 * e1Hei;
-                                var189 = var198 * var198 + (var204 - var210) * (var204 - var210);
+                                var value12: Float = value7 - 0.020833333333333332 * e1Hei;
+                                value3 = value11 * value11 + (value6 - value12) * (value6 - value12);
                             }
-                            var187 = Math.sqrt(var189);
+                            value10 = Math.sqrt(value3);
                         }
-                        var46 = var187 <= cast(r, Float);
+                        flag37 = value10 <= cast(r, Float);
                     } else {
-                        var46 = false;
+                        flag37 = false;
                     }
-                    if (var46) {
+                    if (flag37) {
                         var parent3: Entity = this.parent;
                         var item5: tool.InventItem = this.item;
                         if (this._baseInfCache == null) {
@@ -1994,42 +1994,42 @@ class Chicken extends en.Pet {
                                 var kind3: tool.InventItemKind = item4.kind;
                                 switch (kind3) {
                                     case Weapon(enumParam2359):
-                                        var21 = enumParam2359;
+                                        enumParam = enumParam2359;
                                     case Active(enumParam2360):
-                                        var21 = enumParam2360;
+                                        enumParam = enumParam2360;
                                     case Talisman(enumParam2361):
-                                        var21 = enumParam2361;
+                                        enumParam = enumParam2361;
                                     case BagItem(enumParam2362):
-                                        var21 = enumParam2362;
+                                        enumParam = enumParam2362;
                                     case __D_Passive:
-                                        var21 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam2363):
-                                        var21 = enumParam2363;
+                                        enumParam = enumParam2363;
                                     case PreciousLoot(enumParam2364):
-                                        var21 = enumParam2364;
+                                        enumParam = enumParam2364;
                                     case Meta(enumParam2365):
-                                        var21 = enumParam2365;
+                                        enumParam = enumParam2365;
                                     case Perk(enumParam2366):
-                                        var21 = enumParam2366;
+                                        enumParam = enumParam2366;
                                     case Skin(enumParam2367):
-                                        var21 = enumParam2367;
+                                        enumParam = enumParam2367;
                                     case Head(enumParam2368):
-                                        var21 = enumParam2368;
+                                        enumParam = enumParam2368;
                                     case Aspect(enumParam2369):
-                                        var21 = enumParam2369;
+                                        enumParam = enumParam2369;
                                     case BossRushStatueUnlock(enumParam2370):
-                                        var21 = enumParam2370;
+                                        enumParam = enumParam2370;
                                 }
-                                var byId2: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
-                                item4._itemData = dataItem2.byId.get(var21);
+                                var byId: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
+                                item4._itemData = dataItem2.byId.get(enumParam);
                             }
-                            var47 = (cast item4._itemData);
-                            this._baseInfCache = var47;
+                            itemData2 = (cast item4._itemData);
+                            this._baseInfCache = itemData2;
                         } else {
-                            var47 = this._baseInfCache;
+                            itemData2 = this._baseInfCache;
                         }
-                        props2 = var47.props;
-                        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent3, item5, var47.props.power);
+                        props = itemData2.props;
+                        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent3, item5, itemData2.props.power);
                         a.addTag(7);
                         tool.atk.AttackUtils.hit(a, e1);
                     }
@@ -2039,7 +2039,7 @@ class Chicken extends en.Pet {
             }
             a1 = Math.atan2(this.ty - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), this.tx - (this.cx + this.xr) * 24.0);
             var dx2: Float = (this : Chicken).dx;
-            var var268: Float = Math.cos(a1);
+            var value13: Float = Math.cos(a1);
             if (this._baseInfCache == null) {
                 var item6: tool.InventItem = this.item;
                 if (item6._itemData == null) {
@@ -2047,42 +2047,42 @@ class Chicken extends en.Pet {
                     var kind4: tool.InventItemKind = item6.kind;
                     switch (kind4) {
                         case Weapon(enumParam2371):
-                            var21 = enumParam2371;
+                            enumParam = enumParam2371;
                         case Active(enumParam2372):
-                            var21 = enumParam2372;
+                            enumParam = enumParam2372;
                         case Talisman(enumParam2373):
-                            var21 = enumParam2373;
+                            enumParam = enumParam2373;
                         case BagItem(enumParam2374):
-                            var21 = enumParam2374;
+                            enumParam = enumParam2374;
                         case __D_Passive:
-                            var21 = null;
+                            enumParam = null;
                         case Consumable(enumParam2375):
-                            var21 = enumParam2375;
+                            enumParam = enumParam2375;
                         case PreciousLoot(enumParam2376):
-                            var21 = enumParam2376;
+                            enumParam = enumParam2376;
                         case Meta(enumParam2377):
-                            var21 = enumParam2377;
+                            enumParam = enumParam2377;
                         case Perk(enumParam2378):
-                            var21 = enumParam2378;
+                            enumParam = enumParam2378;
                         case Skin(enumParam2379):
-                            var21 = enumParam2379;
+                            enumParam = enumParam2379;
                         case Head(enumParam2380):
-                            var21 = enumParam2380;
+                            enumParam = enumParam2380;
                         case Aspect(enumParam2381):
-                            var21 = enumParam2381;
+                            enumParam = enumParam2381;
                         case BossRushStatueUnlock(enumParam2382):
-                            var21 = enumParam2382;
+                            enumParam = enumParam2382;
                     }
-                    item6._itemData = dataItem3.byId.get(var21);
+                    item6._itemData = dataItem3.byId.get(enumParam);
                 }
-                var292 = (cast item6._itemData);
-                this._baseInfCache = var292;
+                itemData3 = (cast item6._itemData);
+                this._baseInfCache = itemData3;
             } else {
-                var292 = this._baseInfCache;
+                itemData3 = this._baseInfCache;
             }
-            (this : Chicken).dx = dx2 + var268 * cast(var292.props.speed2, Float);
+            (this : Chicken).dx = dx2 + value13 * cast(itemData3.props.speed2, Float);
             var dy2: Float = (this : Chicken).dy;
-            var var298: Float = Math.sin(a1);
+            var value14: Float = Math.sin(a1);
             if (this._baseInfCache == null) {
                 var item7: tool.InventItem = this.item;
                 if (item7._itemData == null) {
@@ -2090,61 +2090,61 @@ class Chicken extends en.Pet {
                     var kind5: tool.InventItemKind = item7.kind;
                     switch (kind5) {
                         case Weapon(enumParam2383):
-                            var21 = enumParam2383;
+                            enumParam = enumParam2383;
                         case Active(enumParam2384):
-                            var21 = enumParam2384;
+                            enumParam = enumParam2384;
                         case Talisman(enumParam2385):
-                            var21 = enumParam2385;
+                            enumParam = enumParam2385;
                         case BagItem(enumParam2386):
-                            var21 = enumParam2386;
+                            enumParam = enumParam2386;
                         case __D_Passive:
-                            var21 = null;
+                            enumParam = null;
                         case Consumable(enumParam2387):
-                            var21 = enumParam2387;
+                            enumParam = enumParam2387;
                         case PreciousLoot(enumParam2388):
-                            var21 = enumParam2388;
+                            enumParam = enumParam2388;
                         case Meta(enumParam2389):
-                            var21 = enumParam2389;
+                            enumParam = enumParam2389;
                         case Perk(enumParam2390):
-                            var21 = enumParam2390;
+                            enumParam = enumParam2390;
                         case Skin(enumParam2391):
-                            var21 = enumParam2391;
+                            enumParam = enumParam2391;
                         case Head(enumParam2392):
-                            var21 = enumParam2392;
+                            enumParam = enumParam2392;
                         case Aspect(enumParam2393):
-                            var21 = enumParam2393;
+                            enumParam = enumParam2393;
                         case BossRushStatueUnlock(enumParam2394):
-                            var21 = enumParam2394;
+                            enumParam = enumParam2394;
                     }
-                    item7._itemData = dataItem4.byId.get(var21);
+                    item7._itemData = dataItem4.byId.get(enumParam);
                 }
-                var322 = (cast item7._itemData);
-                this._baseInfCache = var322;
+                itemData4 = (cast item7._itemData);
+                this._baseInfCache = itemData4;
             } else {
-                var322 = this._baseInfCache;
+                itemData4 = this._baseInfCache;
             }
-            (this : Chicken).dy = dy2 + var298 * cast(var322.props.speed2, Float);
+            (this : Chicken).dy = dy2 + value14 * cast(itemData4.props.speed2, Float);
             tool.OnionSkin.fromEntity(this, null, 8601536, false);
             return;
         }
-        var var975: Bool;
+        var flag38: Bool;
         if (this.target != null) {
             var parent4: Entity = this.parent;
             var target2: Entity = this.target;
-            var var7: Float;
-            var var333: Float;
+            var ty: Float;
+            var value15: Float;
             if (target2 == null) {
-                var333 = 99999.0;
+                value15 = 99999.0;
             } else {
                 if (target2 == null) {
-                    var7 = 99999.0;
+                    ty = 99999.0;
                 } else {
                     var ctlHalf = 0.020833333333333332;
-                    var var342: Float = parent4.cx + parent4.xr - (target2.cx + target2.xr);
-                    var var357: Float = parent4.cy + parent4.yr - ctlHalf * parent4.hei - (target2.cy + target2.yr - ctlHalf * target2.hei);
-                    var7 = var342 * var342 + var357 * var357;
+                    var value16: Float = parent4.cx + parent4.xr - (target2.cx + target2.xr);
+                    var value17: Float = parent4.cy + parent4.yr - ctlHalf * parent4.hei - (target2.cy + target2.yr - ctlHalf * target2.hei);
+                    ty = value16 * value16 + value17 * value17;
                 }
-                var333 = Math.sqrt(var7);
+                value15 = Math.sqrt(ty);
             }
             if (this._baseInfCache == null) {
                 var item8: tool.InventItem = this.item;
@@ -2153,41 +2153,41 @@ class Chicken extends en.Pet {
                     var kind6: tool.InventItemKind = item8.kind;
                     switch (kind6) {
                         case Weapon(enumParam2395):
-                            var21 = enumParam2395;
+                            enumParam = enumParam2395;
                         case Active(enumParam2396):
-                            var21 = enumParam2396;
+                            enumParam = enumParam2396;
                         case Talisman(enumParam2397):
-                            var21 = enumParam2397;
+                            enumParam = enumParam2397;
                         case BagItem(enumParam2398):
-                            var21 = enumParam2398;
+                            enumParam = enumParam2398;
                         case __D_Passive:
-                            var21 = null;
+                            enumParam = null;
                         case Consumable(enumParam2399):
-                            var21 = enumParam2399;
+                            enumParam = enumParam2399;
                         case PreciousLoot(enumParam2400):
-                            var21 = enumParam2400;
+                            enumParam = enumParam2400;
                         case Meta(enumParam2401):
-                            var21 = enumParam2401;
+                            enumParam = enumParam2401;
                         case Perk(enumParam2402):
-                            var21 = enumParam2402;
+                            enumParam = enumParam2402;
                         case Skin(enumParam2403):
-                            var21 = enumParam2403;
+                            enumParam = enumParam2403;
                         case Head(enumParam2404):
-                            var21 = enumParam2404;
+                            enumParam = enumParam2404;
                         case Aspect(enumParam2405):
-                            var21 = enumParam2405;
+                            enumParam = enumParam2405;
                         case BossRushStatueUnlock(enumParam2406):
-                            var21 = enumParam2406;
+                            enumParam = enumParam2406;
                     }
-                    item8._itemData = dataItem5.byId.get(var21);
+                    item8._itemData = dataItem5.byId.get(enumParam);
                 }
-                var384 = (cast item8._itemData);
-                this._baseInfCache = var384;
+                itemData5 = (cast item8._itemData);
+                this._baseInfCache = itemData5;
             } else {
-                var384 = this._baseInfCache;
+                itemData5 = this._baseInfCache;
             }
-            var var8: Float = cast(var384.props.distance, Float) * 1.33;
-            if (!(var8 < var333)) {
+            var value2: Float = cast(itemData5.props.distance, Float) * 1.33;
+            if (!(value2 < value15)) {
                 var parent5: Entity = this.parent;
                 var target3: Entity = this.target;
                 var tr0_rtFlag0:Bool = false;
@@ -2207,9 +2207,9 @@ class Chicken extends en.Pet {
                 } else {
                     tr0_var13 = false;
                 }
-                var var420: Bool;
+                var tr0_var361_2: Bool;
                 if (tr0_var13) {
-                    var420 = parent5.sightCheckCase(target3.cx - 1, target3.cy, (null : Null<Int>)) || parent5.sightCheckCase(target3.cx + 1, target3.cy, (null : Null<Int>));
+                    tr0_var361_2 = parent5.sightCheckCase(target3.cx - 1, target3.cy, (null : Null<Int>)) || parent5.sightCheckCase(target3.cx + 1, target3.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((parent5.cx + parent5.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((parent5.cy + parent5.yr) * 24.0 - parent5.hei * 0.5) / 24.0);
@@ -2335,7 +2335,7 @@ class Chicken extends en.Pet {
                             tr0_var341 = true;
                         }
                         if (tr0_var341) {
-                            var420 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var344: Int = tr0_var126 - tr0_var106;
                             var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -2500,7 +2500,7 @@ class Chicken extends en.Pet {
                                     }
                                 }
                             }
-                            var420 = tr0_var361;
+                            tr0_var361_2 = tr0_var361;
                         }
                     } else {
                         var tr0_var598: Int = tr0_var95;
@@ -2509,7 +2509,7 @@ class Chicken extends en.Pet {
                         var tr0_var601: Int = tr0_var126;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? parent5.isPositionEmptyWithoutOneWay : parent5.isPositionEmpty);
                         if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                            var420 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var605: Int = tr0_var126 - tr0_var106;
                             var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -2566,18 +2566,18 @@ class Chicken extends en.Pet {
                                     }
                                 }
                             }
-                            var420 = tr0_var626;
+                            tr0_var361_2 = tr0_var626;
                         }
                     }
                 }
-                var975 = !var420;
+                flag38 = !tr0_var361_2;
             } else {
-                var975 = true;
+                flag38 = true;
             }
         } else {
-            var975 = false;
+            flag38 = false;
         }
-        if (var975) {
+        if (flag38) {
             this.target = null;
         }
         if (!super.aiLocked()) {
@@ -2585,50 +2585,50 @@ class Chicken extends en.Pet {
                 if (this.target != null) {
                     var parent6: Entity = this.parent;
                     var target4: Entity = this.target;
-                    var var992: Float = (parent6.cx + parent6.xr) * 24.0 + (target4.cx + target4.xr) * 24.0;
-                    var var7: Float = 0.4 + Math.random() * 0.19999999999999996;
+                    var value18: Float = (parent6.cx + parent6.xr) * 24.0 + (target4.cx + target4.xr) * 24.0;
+                    var ty: Float = 0.4 + Math.random() * 0.19999999999999996;
                     var target5: Entity = this.target;
-                    this.goto(var992 * var7, (target5.cy + target5.yr) * 24.0 - (2.5 + Math.random() * 0.5) * 24.0);
+                    this.goto(value18 * ty, (target5.cy + target5.yr) * 24.0 - (2.5 + Math.random() * 0.5) * 24.0);
                 } else {
                     var bpf: Platform = this.getBeneathPf();
                     var parent7: Entity = this.parent;
-                    var var1010: Float;
+                    var value19: Float;
                     if (parent7 == null) {
-                        var1010 = 99999.0;
+                        value19 = 99999.0;
                     } else {
-                        var var7: Float;
+                        var ty: Float;
                         if (parent7 == null) {
-                            var7 = 99999.0;
+                            ty = 99999.0;
                         } else {
                             var ctlHalf = 0.020833333333333332;
-                            var var1019: Float = this.cx + this.xr - (parent7.cx + parent7.xr);
-                            var var1034: Float = this.cy + this.yr - ctlHalf * this.hei - (parent7.cy + parent7.yr - ctlHalf * parent7.hei);
-                            var7 = var1019 * var1019 + var1034 * var1034;
+                            var value20: Float = this.cx + this.xr - (parent7.cx + parent7.xr);
+                            var value21: Float = this.cy + this.yr - ctlHalf * this.hei - (parent7.cy + parent7.yr - ctlHalf * parent7.hei);
+                            ty = value20 * value20 + value21 * value21;
                         }
-                        var1010 = Math.sqrt(var7);
+                        value19 = Math.sqrt(ty);
                     }
-                    var var1061: Bool;
-                    if (var1010 <= 7.0 && bpf != null && bpf == this.parent.get_pf()) {
-                        var var1040: LevelMap = (this._level == null ? null : this._level.map);
+                    var flag39: Bool;
+                    if (value19 <= 7.0 && bpf != null && bpf == this.parent.get_pf()) {
+                        var levelMap31: LevelMap = (this._level == null ? null : this._level.map);
                         var cx5: Int = this.cx;
                         var cy5: Int = this.cy;
-                        var1061 = !(var1040.hasColl(cx5, cy5));
+                        flag39 = !(levelMap31.hasColl(cx5, cy5));
                     } else {
-                        var1061 = false;
+                        flag39 = false;
                     }
-                    if (var1061) {
+                    if (flag39) {
                         this.stopFlight();
                     } else {
                         var cd2: tool.Cooldown = this.cd;
-                        var var7: Float = 0.3 * this.cd.baseFps;
-                        var var1066: Bool;
+                        var ty: Float = 0.3 * this.cd.baseFps;
+                        var flag40: Bool;
                         if (cd2.fastCheck.exists(694157312)) {
-                            var1066 = true;
+                            flag40 = true;
                         } else {
-                            cd2._setF(694157312, var7, false);
-                            var1066 = false;
+                            cd2._setF(694157312, ty, false);
+                            flag40 = false;
                         }
-                        if (!var1066) {
+                        if (!flag40) {
                             this.dx *= 0.3;
                             this.dy *= 0.3;
                             if ((this.cy + this.yr) * 24.0 < this.ty) {
@@ -2637,24 +2637,24 @@ class Chicken extends en.Pet {
                                 super.bump(0.0, 0.06 + Math.random() * 0.06, null);
                             }
                             var parent8: Entity = this.parent;
-                            var var8: Float = (parent8.cx + parent8.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
+                            var value2: Float = (parent8.cx + parent8.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
                             var parent9: Entity = this.parent;
-                            this.goto(var8, (parent9.cy + parent9.yr) * 24.0 - 48.0);
+                            this.goto(value2, (parent9.cy + parent9.yr) * 24.0 - 48.0);
                         }
                     }
                 }
-                var var1137: Float = (this.cx + this.xr) * 24.0;
-                var var7: Float = (this.cy + this.yr) * 24.0;
-                var var8: Float = this.tx;
+                var value22: Float = (this.cx + this.xr) * 24.0;
+                var ty: Float = (this.cy + this.yr) * 24.0;
+                var value2: Float = this.tx;
                 var ty2: Float = this.ty;
-                var d: Float = Math.sqrt((var1137 - var8) * (var1137 - var8) + (var7 - ty2) * (var7 - ty2));
+                var d: Float = Math.sqrt((value22 - value2) * (value22 - value2) + (ty - ty2) * (ty - ty2));
                 if (d > 5.0) {
                     a1 = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
                     var dx3: Float = (this : Chicken).dx;
-                    var var1165: Float = Math.cos(a1);
+                    var value23: Float = Math.cos(a1);
                     if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
                         if (this._buffedInfCache != null) {
-                            var1173 = this._buffedInfCache;
+                            buffedInfCache = this._buffedInfCache;
                         } else {
                             if (this._baseInfCache == null) {
                                 var item9: tool.InventItem = this.item;
@@ -2663,40 +2663,40 @@ class Chicken extends en.Pet {
                                     var kind7: tool.InventItemKind = item9.kind;
                                     switch (kind7) {
                                         case Weapon(enumParam2407):
-                                            var21 = enumParam2407;
+                                            enumParam = enumParam2407;
                                         case Active(enumParam2408):
-                                            var21 = enumParam2408;
+                                            enumParam = enumParam2408;
                                         case Talisman(enumParam2409):
-                                            var21 = enumParam2409;
+                                            enumParam = enumParam2409;
                                         case BagItem(enumParam2410):
-                                            var21 = enumParam2410;
+                                            enumParam = enumParam2410;
                                         case __D_Passive:
-                                            var21 = null;
+                                            enumParam = null;
                                         case Consumable(enumParam2411):
-                                            var21 = enumParam2411;
+                                            enumParam = enumParam2411;
                                         case PreciousLoot(enumParam2412):
-                                            var21 = enumParam2412;
+                                            enumParam = enumParam2412;
                                         case Meta(enumParam2413):
-                                            var21 = enumParam2413;
+                                            enumParam = enumParam2413;
                                         case Perk(enumParam2414):
-                                            var21 = enumParam2414;
+                                            enumParam = enumParam2414;
                                         case Skin(enumParam2415):
-                                            var21 = enumParam2415;
+                                            enumParam = enumParam2415;
                                         case Head(enumParam2416):
-                                            var21 = enumParam2416;
+                                            enumParam = enumParam2416;
                                         case Aspect(enumParam2417):
-                                            var21 = enumParam2417;
+                                            enumParam = enumParam2417;
                                         case BossRushStatueUnlock(enumParam2418):
-                                            var21 = enumParam2418;
+                                            enumParam = enumParam2418;
                                     }
-                                    item9._itemData = dataItem6.byId.get(var21);
+                                    item9._itemData = dataItem6.byId.get(enumParam);
                                 }
-                                var1197 = (cast item9._itemData);
-                                this._baseInfCache = var1197;
+                                itemData6 = (cast item9._itemData);
+                                this._baseInfCache = itemData6;
                             } else {
-                                var1197 = this._baseInfCache;
+                                itemData6 = this._baseInfCache;
                             }
-                            commonProps2 = var1197.commonProps;
+                            commonProps2 = itemData6.commonProps;
                             item10 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
                             if (item10 == null) {
                                 if (this._baseInfCache == null) {
@@ -2706,39 +2706,39 @@ class Chicken extends en.Pet {
                                         var kind8: tool.InventItemKind = item11.kind;
                                         switch (kind8) {
                                             case Weapon(enumParam2419):
-                                                var21 = enumParam2419;
+                                                enumParam = enumParam2419;
                                             case Active(enumParam2420):
-                                                var21 = enumParam2420;
+                                                enumParam = enumParam2420;
                                             case Talisman(enumParam2421):
-                                                var21 = enumParam2421;
+                                                enumParam = enumParam2421;
                                             case BagItem(enumParam2422):
-                                                var21 = enumParam2422;
+                                                enumParam = enumParam2422;
                                             case __D_Passive:
-                                                var21 = null;
+                                                enumParam = null;
                                             case Consumable(enumParam2423):
-                                                var21 = enumParam2423;
+                                                enumParam = enumParam2423;
                                             case PreciousLoot(enumParam2424):
-                                                var21 = enumParam2424;
+                                                enumParam = enumParam2424;
                                             case Meta(enumParam2425):
-                                                var21 = enumParam2425;
+                                                enumParam = enumParam2425;
                                             case Perk(enumParam2426):
-                                                var21 = enumParam2426;
+                                                enumParam = enumParam2426;
                                             case Skin(enumParam2427):
-                                                var21 = enumParam2427;
+                                                enumParam = enumParam2427;
                                             case Head(enumParam2428):
-                                                var21 = enumParam2428;
+                                                enumParam = enumParam2428;
                                             case Aspect(enumParam2429):
-                                                var21 = enumParam2429;
+                                                enumParam = enumParam2429;
                                             case BossRushStatueUnlock(enumParam2430):
-                                                var21 = enumParam2430;
+                                                enumParam = enumParam2430;
                                         }
-                                        item11._itemData = dataItem7.byId.get(var21);
+                                        item11._itemData = dataItem7.byId.get(enumParam);
                                     }
-                                    var1222 = (cast item11._itemData);
-                                    this._baseInfCache = var1222;
-                                    var1173 = var1222;
+                                    itemData7 = (cast item11._itemData);
+                                    this._baseInfCache = itemData7;
+                                    buffedInfCache = itemData7;
                                 } else {
-                                    var1173 = this._baseInfCache;
+                                    buffedInfCache = this._baseInfCache;
                                 }
                             } else {
                                 if (this._baseInfCache == null) {
@@ -2748,43 +2748,43 @@ class Chicken extends en.Pet {
                                         var kind9: tool.InventItemKind = item12.kind;
                                         switch (kind9) {
                                             case Weapon(enumParam2431):
-                                                var21 = enumParam2431;
+                                                enumParam = enumParam2431;
                                             case Active(enumParam2432):
-                                                var21 = enumParam2432;
+                                                enumParam = enumParam2432;
                                             case Talisman(enumParam2433):
-                                                var21 = enumParam2433;
+                                                enumParam = enumParam2433;
                                             case BagItem(enumParam2434):
-                                                var21 = enumParam2434;
+                                                enumParam = enumParam2434;
                                             case __D_Passive:
-                                                var21 = null;
+                                                enumParam = null;
                                             case Consumable(enumParam2435):
-                                                var21 = enumParam2435;
+                                                enumParam = enumParam2435;
                                             case PreciousLoot(enumParam2436):
-                                                var21 = enumParam2436;
+                                                enumParam = enumParam2436;
                                             case Meta(enumParam2437):
-                                                var21 = enumParam2437;
+                                                enumParam = enumParam2437;
                                             case Perk(enumParam2438):
-                                                var21 = enumParam2438;
+                                                enumParam = enumParam2438;
                                             case Skin(enumParam2439):
-                                                var21 = enumParam2439;
+                                                enumParam = enumParam2439;
                                             case Head(enumParam2440):
-                                                var21 = enumParam2440;
+                                                enumParam = enumParam2440;
                                             case Aspect(enumParam2441):
-                                                var21 = enumParam2441;
+                                                enumParam = enumParam2441;
                                             case BossRushStatueUnlock(enumParam2442):
-                                                var21 = enumParam2442;
+                                                enumParam = enumParam2442;
                                         }
-                                        item12._itemData = dataItem8.byId.get(var21);
+                                        item12._itemData = dataItem8.byId.get(enumParam);
                                     }
-                                    var110 = (cast item12._itemData);
-                                    this._baseInfCache = var110;
+                                    itemData8 = (cast item12._itemData);
+                                    this._baseInfCache = itemData8;
                                 } else {
-                                    var110 = this._baseInfCache;
+                                    itemData8 = this._baseInfCache;
                                 }
-                                commonProps3 = var110.commonProps;
+                                commonProps3 = itemData8.commonProps;
                                 item13 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
                                 this._buffedInfCache = item13;
-                                var1173 = item13;
+                                buffedInfCache = item13;
                             }
                         }
                     } else {
@@ -2795,47 +2795,47 @@ class Chicken extends en.Pet {
                                 var kind10: tool.InventItemKind = item14.kind;
                                 switch (kind10) {
                                     case Weapon(enumParam2443):
-                                        var21 = enumParam2443;
+                                        enumParam = enumParam2443;
                                     case Active(enumParam2444):
-                                        var21 = enumParam2444;
+                                        enumParam = enumParam2444;
                                     case Talisman(enumParam2445):
-                                        var21 = enumParam2445;
+                                        enumParam = enumParam2445;
                                     case BagItem(enumParam2446):
-                                        var21 = enumParam2446;
+                                        enumParam = enumParam2446;
                                     case __D_Passive:
-                                        var21 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam2447):
-                                        var21 = enumParam2447;
+                                        enumParam = enumParam2447;
                                     case PreciousLoot(enumParam2448):
-                                        var21 = enumParam2448;
+                                        enumParam = enumParam2448;
                                     case Meta(enumParam2449):
-                                        var21 = enumParam2449;
+                                        enumParam = enumParam2449;
                                     case Perk(enumParam2450):
-                                        var21 = enumParam2450;
+                                        enumParam = enumParam2450;
                                     case Skin(enumParam2451):
-                                        var21 = enumParam2451;
+                                        enumParam = enumParam2451;
                                     case Head(enumParam2452):
-                                        var21 = enumParam2452;
+                                        enumParam = enumParam2452;
                                     case Aspect(enumParam2453):
-                                        var21 = enumParam2453;
+                                        enumParam = enumParam2453;
                                     case BossRushStatueUnlock(enumParam2454):
-                                        var21 = enumParam2454;
+                                        enumParam = enumParam2454;
                                 }
-                                item14._itemData = dataItem9.byId.get(var21);
+                                item14._itemData = dataItem9.byId.get(enumParam);
                             }
-                            var1272 = (cast item14._itemData);
-                            this._baseInfCache = var1272;
-                            var1173 = var1272;
+                            itemData9 = (cast item14._itemData);
+                            this._baseInfCache = itemData9;
+                            buffedInfCache = itemData9;
                         } else {
-                            var1173 = this._baseInfCache;
+                            buffedInfCache = this._baseInfCache;
                         }
                     }
-                    (this : Chicken).dx = dx3 + var1165 * cast(var1173.props.speed, Float);
+                    (this : Chicken).dx = dx3 + value23 * cast(buffedInfCache.props.speed, Float);
                     var dy3: Float = (this : Chicken).dy;
-                    var var1280: Float = Math.sin(a1);
+                    var value24: Float = Math.sin(a1);
                     if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
                         if (this._buffedInfCache != null) {
-                            var1288 = this._buffedInfCache;
+                            buffedInfCache2 = this._buffedInfCache;
                         } else {
                             if (this._baseInfCache == null) {
                                 var item15: tool.InventItem = this.item;
@@ -2844,40 +2844,40 @@ class Chicken extends en.Pet {
                                     var kind11: tool.InventItemKind = item15.kind;
                                     switch (kind11) {
                                         case Weapon(enumParam2455):
-                                            var21 = enumParam2455;
+                                            enumParam = enumParam2455;
                                         case Active(enumParam2456):
-                                            var21 = enumParam2456;
+                                            enumParam = enumParam2456;
                                         case Talisman(enumParam2457):
-                                            var21 = enumParam2457;
+                                            enumParam = enumParam2457;
                                         case BagItem(enumParam2458):
-                                            var21 = enumParam2458;
+                                            enumParam = enumParam2458;
                                         case __D_Passive:
-                                            var21 = null;
+                                            enumParam = null;
                                         case Consumable(enumParam2459):
-                                            var21 = enumParam2459;
+                                            enumParam = enumParam2459;
                                         case PreciousLoot(enumParam2460):
-                                            var21 = enumParam2460;
+                                            enumParam = enumParam2460;
                                         case Meta(enumParam2461):
-                                            var21 = enumParam2461;
+                                            enumParam = enumParam2461;
                                         case Perk(enumParam2462):
-                                            var21 = enumParam2462;
+                                            enumParam = enumParam2462;
                                         case Skin(enumParam2463):
-                                            var21 = enumParam2463;
+                                            enumParam = enumParam2463;
                                         case Head(enumParam2464):
-                                            var21 = enumParam2464;
+                                            enumParam = enumParam2464;
                                         case Aspect(enumParam2465):
-                                            var21 = enumParam2465;
+                                            enumParam = enumParam2465;
                                         case BossRushStatueUnlock(enumParam2466):
-                                            var21 = enumParam2466;
+                                            enumParam = enumParam2466;
                                     }
-                                    item15._itemData = dataItem10.byId.get(var21);
+                                    item15._itemData = dataItem10.byId.get(enumParam);
                                 }
-                                var1312 = (cast item15._itemData);
-                                this._baseInfCache = var1312;
+                                itemData10 = (cast item15._itemData);
+                                this._baseInfCache = itemData10;
                             } else {
-                                var1312 = this._baseInfCache;
+                                itemData10 = this._baseInfCache;
                             }
-                            commonProps4 = var1312.commonProps;
+                            commonProps4 = itemData10.commonProps;
                             item16 = (cast ((cast commonProps4 : Data.Item_commonProps).item));
                             if (item16 == null) {
                                 if (this._baseInfCache == null) {
@@ -2887,39 +2887,39 @@ class Chicken extends en.Pet {
                                         var kind12: tool.InventItemKind = item17.kind;
                                         switch (kind12) {
                                             case Weapon(enumParam2467):
-                                                var21 = enumParam2467;
+                                                enumParam = enumParam2467;
                                             case Active(enumParam2468):
-                                                var21 = enumParam2468;
+                                                enumParam = enumParam2468;
                                             case Talisman(enumParam2469):
-                                                var21 = enumParam2469;
+                                                enumParam = enumParam2469;
                                             case BagItem(enumParam2470):
-                                                var21 = enumParam2470;
+                                                enumParam = enumParam2470;
                                             case __D_Passive:
-                                                var21 = null;
+                                                enumParam = null;
                                             case Consumable(enumParam2471):
-                                                var21 = enumParam2471;
+                                                enumParam = enumParam2471;
                                             case PreciousLoot(enumParam2472):
-                                                var21 = enumParam2472;
+                                                enumParam = enumParam2472;
                                             case Meta(enumParam2473):
-                                                var21 = enumParam2473;
+                                                enumParam = enumParam2473;
                                             case Perk(enumParam2474):
-                                                var21 = enumParam2474;
+                                                enumParam = enumParam2474;
                                             case Skin(enumParam2475):
-                                                var21 = enumParam2475;
+                                                enumParam = enumParam2475;
                                             case Head(enumParam2476):
-                                                var21 = enumParam2476;
+                                                enumParam = enumParam2476;
                                             case Aspect(enumParam2477):
-                                                var21 = enumParam2477;
+                                                enumParam = enumParam2477;
                                             case BossRushStatueUnlock(enumParam2478):
-                                                var21 = enumParam2478;
+                                                enumParam = enumParam2478;
                                         }
-                                        item17._itemData = dataItem11.byId.get(var21);
+                                        item17._itemData = dataItem11.byId.get(enumParam);
                                     }
-                                    var1338 = (cast item17._itemData);
-                                    this._baseInfCache = var1338;
-                                    var1288 = var1338;
+                                    itemData11 = (cast item17._itemData);
+                                    this._baseInfCache = itemData11;
+                                    buffedInfCache2 = itemData11;
                                 } else {
-                                    var1288 = this._baseInfCache;
+                                    buffedInfCache2 = this._baseInfCache;
                                 }
                             } else {
                                 if (this._baseInfCache == null) {
@@ -2929,43 +2929,43 @@ class Chicken extends en.Pet {
                                         var kind13: tool.InventItemKind = item18.kind;
                                         switch (kind13) {
                                             case Weapon(enumParam2479):
-                                                var21 = enumParam2479;
+                                                enumParam = enumParam2479;
                                             case Active(enumParam2480):
-                                                var21 = enumParam2480;
+                                                enumParam = enumParam2480;
                                             case Talisman(enumParam2481):
-                                                var21 = enumParam2481;
+                                                enumParam = enumParam2481;
                                             case BagItem(enumParam2482):
-                                                var21 = enumParam2482;
+                                                enumParam = enumParam2482;
                                             case __D_Passive:
-                                                var21 = null;
+                                                enumParam = null;
                                             case Consumable(enumParam2483):
-                                                var21 = enumParam2483;
+                                                enumParam = enumParam2483;
                                             case PreciousLoot(enumParam2484):
-                                                var21 = enumParam2484;
+                                                enumParam = enumParam2484;
                                             case Meta(enumParam2485):
-                                                var21 = enumParam2485;
+                                                enumParam = enumParam2485;
                                             case Perk(enumParam2486):
-                                                var21 = enumParam2486;
+                                                enumParam = enumParam2486;
                                             case Skin(enumParam2487):
-                                                var21 = enumParam2487;
+                                                enumParam = enumParam2487;
                                             case Head(enumParam2488):
-                                                var21 = enumParam2488;
+                                                enumParam = enumParam2488;
                                             case Aspect(enumParam2489):
-                                                var21 = enumParam2489;
+                                                enumParam = enumParam2489;
                                             case BossRushStatueUnlock(enumParam2490):
-                                                var21 = enumParam2490;
+                                                enumParam = enumParam2490;
                                         }
-                                        item18._itemData = dataItem12.byId.get(var21);
+                                        item18._itemData = dataItem12.byId.get(enumParam);
                                     }
-                                    var111 = (cast item18._itemData);
-                                    this._baseInfCache = var111;
+                                    itemData12 = (cast item18._itemData);
+                                    this._baseInfCache = itemData12;
                                 } else {
-                                    var111 = this._baseInfCache;
+                                    itemData12 = this._baseInfCache;
                                 }
-                                commonProps5 = var111.commonProps;
+                                commonProps5 = itemData12.commonProps;
                                 item19 = (cast ((cast commonProps5 : Data.Item_commonProps).item));
                                 this._buffedInfCache = item19;
-                                var1288 = item19;
+                                buffedInfCache2 = item19;
                             }
                         }
                     } else {
@@ -2976,42 +2976,42 @@ class Chicken extends en.Pet {
                                 var kind14: tool.InventItemKind = item20.kind;
                                 switch (kind14) {
                                     case Weapon(enumParam2491):
-                                        var21 = enumParam2491;
+                                        enumParam = enumParam2491;
                                     case Active(enumParam2492):
-                                        var21 = enumParam2492;
+                                        enumParam = enumParam2492;
                                     case Talisman(enumParam2493):
-                                        var21 = enumParam2493;
+                                        enumParam = enumParam2493;
                                     case BagItem(enumParam2494):
-                                        var21 = enumParam2494;
+                                        enumParam = enumParam2494;
                                     case __D_Passive:
-                                        var21 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam2495):
-                                        var21 = enumParam2495;
+                                        enumParam = enumParam2495;
                                     case PreciousLoot(enumParam2496):
-                                        var21 = enumParam2496;
+                                        enumParam = enumParam2496;
                                     case Meta(enumParam2497):
-                                        var21 = enumParam2497;
+                                        enumParam = enumParam2497;
                                     case Perk(enumParam2498):
-                                        var21 = enumParam2498;
+                                        enumParam = enumParam2498;
                                     case Skin(enumParam2499):
-                                        var21 = enumParam2499;
+                                        enumParam = enumParam2499;
                                     case Head(enumParam2500):
-                                        var21 = enumParam2500;
+                                        enumParam = enumParam2500;
                                     case Aspect(enumParam2501):
-                                        var21 = enumParam2501;
+                                        enumParam = enumParam2501;
                                     case BossRushStatueUnlock(enumParam2502):
-                                        var21 = enumParam2502;
+                                        enumParam = enumParam2502;
                                 }
-                                item20._itemData = dataItem13.byId.get(var21);
+                                item20._itemData = dataItem13.byId.get(enumParam);
                             }
-                            var1388 = (cast item20._itemData);
-                            this._baseInfCache = var1388;
-                            var1288 = var1388;
+                            itemData13 = (cast item20._itemData);
+                            this._baseInfCache = itemData13;
+                            buffedInfCache2 = itemData13;
                         } else {
-                            var1288 = this._baseInfCache;
+                            buffedInfCache2 = this._baseInfCache;
                         }
                     }
-                    (this : Chicken).dy = dy3 + var1280 * cast(var1288.props.speed, Float);
+                    (this : Chicken).dy = dy3 + value24 * cast(buffedInfCache2.props.speed, Float);
                 }
                 if (d <= 20.0) {
                     this.dx *= 0.75;
@@ -3024,22 +3024,22 @@ class Chicken extends en.Pet {
                 } else {
                     if (this.target.get_pf() == this.getBeneathPf()) {
                         var target6: Entity = this.target;
-                        var var7: Float;
-                        var var1409: Float;
+                        var ty: Float;
+                        var value25: Float;
                         if (target6 == null) {
-                            var1409 = 99999.0;
+                            value25 = 99999.0;
                         } else {
                             if (target6 == null) {
-                                var7 = 99999.0;
+                                ty = 99999.0;
                             } else {
                                 var ctlHalf = 0.020833333333333332;
-                                var var1418: Float = this.cx + this.xr - (target6.cx + target6.xr);
-                                var var1433: Float = this.cy + this.yr - ctlHalf * this.hei - (target6.cy + target6.yr - ctlHalf * target6.hei);
-                                var7 = var1418 * var1418 + var1433 * var1433;
+                                var value26: Float = this.cx + this.xr - (target6.cx + target6.xr);
+                                var value27: Float = this.cy + this.yr - ctlHalf * this.hei - (target6.cy + target6.yr - ctlHalf * target6.hei);
+                                ty = value26 * value26 + value27 * value27;
                             }
-                            var1409 = Math.sqrt(var7);
+                            value25 = Math.sqrt(ty);
                         }
-                        if (var1409 <= 5.0) {
+                        if (value25 <= 5.0) {
                             this.startFlight();
                         } else {
                             var target7: Entity = this.target;
@@ -3052,13 +3052,13 @@ class Chicken extends en.Pet {
                 if (this.getBeneathPf() != this.parent.get_pf()) {
                     this.startFlight();
                 }
-                var var1505: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (var1505) {
-                    var var1513: Float = this.tx - (this.cx + this.xr) * 24.0;
-                    if ((var1513 < 0.0 ? -var1513 : var1513) > 66.0) {
+                var flag41: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                if (flag41) {
+                    var value28: Float = this.tx - (this.cx + this.xr) * 24.0;
+                    if ((value28 < 0.0 ? -value28 : value28) > 66.0) {
                         if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
                             if (this._buffedInfCache != null) {
-                                var1524 = this._buffedInfCache;
+                                buffedInfCache3 = this._buffedInfCache;
                             } else {
                                 if (this._baseInfCache == null) {
                                     var item21: tool.InventItem = this.item;
@@ -3067,40 +3067,40 @@ class Chicken extends en.Pet {
                                         var kind15: tool.InventItemKind = item21.kind;
                                         switch (kind15) {
                                             case Weapon(enumParam2503):
-                                                var21 = enumParam2503;
+                                                enumParam = enumParam2503;
                                             case Active(enumParam2504):
-                                                var21 = enumParam2504;
+                                                enumParam = enumParam2504;
                                             case Talisman(enumParam2505):
-                                                var21 = enumParam2505;
+                                                enumParam = enumParam2505;
                                             case BagItem(enumParam2506):
-                                                var21 = enumParam2506;
+                                                enumParam = enumParam2506;
                                             case __D_Passive:
-                                                var21 = null;
+                                                enumParam = null;
                                             case Consumable(enumParam2507):
-                                                var21 = enumParam2507;
+                                                enumParam = enumParam2507;
                                             case PreciousLoot(enumParam2508):
-                                                var21 = enumParam2508;
+                                                enumParam = enumParam2508;
                                             case Meta(enumParam2509):
-                                                var21 = enumParam2509;
+                                                enumParam = enumParam2509;
                                             case Perk(enumParam2510):
-                                                var21 = enumParam2510;
+                                                enumParam = enumParam2510;
                                             case Skin(enumParam2511):
-                                                var21 = enumParam2511;
+                                                enumParam = enumParam2511;
                                             case Head(enumParam2512):
-                                                var21 = enumParam2512;
+                                                enumParam = enumParam2512;
                                             case Aspect(enumParam2513):
-                                                var21 = enumParam2513;
+                                                enumParam = enumParam2513;
                                             case BossRushStatueUnlock(enumParam2514):
-                                                var21 = enumParam2514;
+                                                enumParam = enumParam2514;
                                         }
-                                        item21._itemData = dataItem14.byId.get(var21);
+                                        item21._itemData = dataItem14.byId.get(enumParam);
                                     }
-                                    var1548 = (cast item21._itemData);
-                                    this._baseInfCache = var1548;
+                                    itemData14 = (cast item21._itemData);
+                                    this._baseInfCache = itemData14;
                                 } else {
-                                    var1548 = this._baseInfCache;
+                                    itemData14 = this._baseInfCache;
                                 }
-                                commonProps6 = var1548.commonProps;
+                                commonProps6 = itemData14.commonProps;
                                 item22 = (cast ((cast commonProps6 : Data.Item_commonProps).item));
                                 if (item22 == null) {
                                     if (this._baseInfCache == null) {
@@ -3110,39 +3110,39 @@ class Chicken extends en.Pet {
                                             var kind16: tool.InventItemKind = item23.kind;
                                             switch (kind16) {
                                                 case Weapon(enumParam2515):
-                                                    var21 = enumParam2515;
+                                                    enumParam = enumParam2515;
                                                 case Active(enumParam2516):
-                                                    var21 = enumParam2516;
+                                                    enumParam = enumParam2516;
                                                 case Talisman(enumParam2517):
-                                                    var21 = enumParam2517;
+                                                    enumParam = enumParam2517;
                                                 case BagItem(enumParam2518):
-                                                    var21 = enumParam2518;
+                                                    enumParam = enumParam2518;
                                                 case __D_Passive:
-                                                    var21 = null;
+                                                    enumParam = null;
                                                 case Consumable(enumParam2519):
-                                                    var21 = enumParam2519;
+                                                    enumParam = enumParam2519;
                                                 case PreciousLoot(enumParam2520):
-                                                    var21 = enumParam2520;
+                                                    enumParam = enumParam2520;
                                                 case Meta(enumParam2521):
-                                                    var21 = enumParam2521;
+                                                    enumParam = enumParam2521;
                                                 case Perk(enumParam2522):
-                                                    var21 = enumParam2522;
+                                                    enumParam = enumParam2522;
                                                 case Skin(enumParam2523):
-                                                    var21 = enumParam2523;
+                                                    enumParam = enumParam2523;
                                                 case Head(enumParam2524):
-                                                    var21 = enumParam2524;
+                                                    enumParam = enumParam2524;
                                                 case Aspect(enumParam2525):
-                                                    var21 = enumParam2525;
+                                                    enumParam = enumParam2525;
                                                 case BossRushStatueUnlock(enumParam2526):
-                                                    var21 = enumParam2526;
+                                                    enumParam = enumParam2526;
                                             }
-                                            item23._itemData = dataItem15.byId.get(var21);
+                                            item23._itemData = dataItem15.byId.get(enumParam);
                                         }
-                                        var1574 = (cast item23._itemData);
-                                        this._baseInfCache = var1574;
-                                        var1524 = var1574;
+                                        itemData15 = (cast item23._itemData);
+                                        this._baseInfCache = itemData15;
+                                        buffedInfCache3 = itemData15;
                                     } else {
-                                        var1524 = this._baseInfCache;
+                                        buffedInfCache3 = this._baseInfCache;
                                     }
                                 } else {
                                     if (this._baseInfCache == null) {
@@ -3152,43 +3152,43 @@ class Chicken extends en.Pet {
                                             var kind17: tool.InventItemKind = item24.kind;
                                             switch (kind17) {
                                                 case Weapon(enumParam2527):
-                                                    var21 = enumParam2527;
+                                                    enumParam = enumParam2527;
                                                 case Active(enumParam2528):
-                                                    var21 = enumParam2528;
+                                                    enumParam = enumParam2528;
                                                 case Talisman(enumParam2529):
-                                                    var21 = enumParam2529;
+                                                    enumParam = enumParam2529;
                                                 case BagItem(enumParam2530):
-                                                    var21 = enumParam2530;
+                                                    enumParam = enumParam2530;
                                                 case __D_Passive:
-                                                    var21 = null;
+                                                    enumParam = null;
                                                 case Consumable(enumParam2531):
-                                                    var21 = enumParam2531;
+                                                    enumParam = enumParam2531;
                                                 case PreciousLoot(enumParam2532):
-                                                    var21 = enumParam2532;
+                                                    enumParam = enumParam2532;
                                                 case Meta(enumParam2533):
-                                                    var21 = enumParam2533;
+                                                    enumParam = enumParam2533;
                                                 case Perk(enumParam2534):
-                                                    var21 = enumParam2534;
+                                                    enumParam = enumParam2534;
                                                 case Skin(enumParam2535):
-                                                    var21 = enumParam2535;
+                                                    enumParam = enumParam2535;
                                                 case Head(enumParam2536):
-                                                    var21 = enumParam2536;
+                                                    enumParam = enumParam2536;
                                                 case Aspect(enumParam2537):
-                                                    var21 = enumParam2537;
+                                                    enumParam = enumParam2537;
                                                 case BossRushStatueUnlock(enumParam2538):
-                                                    var21 = enumParam2538;
+                                                    enumParam = enumParam2538;
                                             }
-                                            item24._itemData = dataItem16.byId.get(var21);
+                                            item24._itemData = dataItem16.byId.get(enumParam);
                                         }
-                                        var1599 = (cast item24._itemData);
-                                        this._baseInfCache = var1599;
+                                        itemData16 = (cast item24._itemData);
+                                        this._baseInfCache = itemData16;
                                     } else {
-                                        var1599 = this._baseInfCache;
+                                        itemData16 = this._baseInfCache;
                                     }
-                                    commonProps7 = var1599.commonProps;
+                                    commonProps7 = itemData16.commonProps;
                                     item25 = (cast ((cast commonProps7 : Data.Item_commonProps).item));
                                     this._buffedInfCache = item25;
-                                    var1524 = item25;
+                                    buffedInfCache3 = item25;
                                 }
                             }
                         } else {
@@ -3199,60 +3199,60 @@ class Chicken extends en.Pet {
                                     var kind18: tool.InventItemKind = item26.kind;
                                     switch (kind18) {
                                         case Weapon(enumParam2539):
-                                            var21 = enumParam2539;
+                                            enumParam = enumParam2539;
                                         case Active(enumParam2540):
-                                            var21 = enumParam2540;
+                                            enumParam = enumParam2540;
                                         case Talisman(enumParam2541):
-                                            var21 = enumParam2541;
+                                            enumParam = enumParam2541;
                                         case BagItem(enumParam2542):
-                                            var21 = enumParam2542;
+                                            enumParam = enumParam2542;
                                         case __D_Passive:
-                                            var21 = null;
+                                            enumParam = null;
                                         case Consumable(enumParam2543):
-                                            var21 = enumParam2543;
+                                            enumParam = enumParam2543;
                                         case PreciousLoot(enumParam2544):
-                                            var21 = enumParam2544;
+                                            enumParam = enumParam2544;
                                         case Meta(enumParam2545):
-                                            var21 = enumParam2545;
+                                            enumParam = enumParam2545;
                                         case Perk(enumParam2546):
-                                            var21 = enumParam2546;
+                                            enumParam = enumParam2546;
                                         case Skin(enumParam2547):
-                                            var21 = enumParam2547;
+                                            enumParam = enumParam2547;
                                         case Head(enumParam2548):
-                                            var21 = enumParam2548;
+                                            enumParam = enumParam2548;
                                         case Aspect(enumParam2549):
-                                            var21 = enumParam2549;
+                                            enumParam = enumParam2549;
                                         case BossRushStatueUnlock(enumParam2550):
-                                            var21 = enumParam2550;
+                                            enumParam = enumParam2550;
                                     }
-                                    item26._itemData = dataItem17.byId.get(var21);
+                                    item26._itemData = dataItem17.byId.get(enumParam);
                                 }
-                                var1625 = (cast item26._itemData);
-                                this._baseInfCache = var1625;
-                                var1524 = var1625;
+                                itemData17 = (cast item26._itemData);
+                                this._baseInfCache = itemData17;
+                                buffedInfCache3 = itemData17;
                             } else {
-                                var1524 = this._baseInfCache;
+                                buffedInfCache3 = this._baseInfCache;
                             }
                         }
-                        super.bump(cast(var1524.props.bump, Float) * (0.9 + Math.random() * 0.20000000000000007) * ((this.cx + this.xr) * 24.0 < this.tx ? 1 : -1), -(0.1 + Math.random() * 0.19999999999999998), null);
+                        super.bump(cast(buffedInfCache3.props.bump, Float) * (0.9 + Math.random() * 0.20000000000000007) * ((this.cx + this.xr) * 24.0 < this.tx ? 1 : -1), -(0.1 + Math.random() * 0.19999999999999998), null);
                     } else {
                         this.dx *= 0.6;
                     }
                 }
             }
-            var var1658: Int;
+            var dir: Int;
             if (this.target != null) {
                 var target8: Entity = this.target;
                 if (target8 == null) {
-                    var1658 = this.dir;
+                    dir = this.dir;
                 } else {
-                    var1658 = ((target8.cx + target8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    dir = ((target8.cx + target8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
             } else {
-                var1658 = ((this.cx + this.xr) * 24.0 + 5.0 < this.tx ? 1 : (this.tx < (this.cx + this.xr) * 24.0 - 5.0 ? -1 : 0));
+                dir = ((this.cx + this.xr) * 24.0 + 5.0 < this.tx ? 1 : (this.tx < (this.cx + this.xr) * 24.0 - 5.0 ? -1 : 0));
             }
-            this.delayedDir(var1658);
-            var var1740: Bool;
+            this.delayedDir(dir);
+            var tr1_var361_2: Bool;
             if (!this.cd.fastCheck.exists(689963008) && this.target != null && this.shoot.isReady()) {
                 var target9: Entity = this.target;
                 var tr1_rtFlag0:Bool = false;
@@ -3273,7 +3273,7 @@ class Chicken extends en.Pet {
                     tr1_var13 = false;
                 }
                 if (tr1_var13) {
-                    var1740 = super.sightCheckCase(target9.cx - 1, target9.cy, (null : Null<Int>)) || super.sightCheckCase(target9.cx + 1, target9.cy, (null : Null<Int>));
+                    tr1_var361_2 = super.sightCheckCase(target9.cx - 1, target9.cy, (null : Null<Int>)) || super.sightCheckCase(target9.cx + 1, target9.cy, (null : Null<Int>));
                 } else {
                     var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -3399,7 +3399,7 @@ class Chicken extends en.Pet {
                             tr1_var341 = true;
                         }
                         if (tr1_var341) {
-                            var1740 = false;
+                            tr1_var361_2 = false;
                         } else {
                             var tr1_var344: Int = tr1_var126 - tr1_var106;
                             var tr1_var345: Int = tr1_var115 - tr1_var95;
@@ -3564,7 +3564,7 @@ class Chicken extends en.Pet {
                                     }
                                 }
                             }
-                            var1740 = tr1_var361;
+                            tr1_var361_2 = tr1_var361;
                         }
                     } else {
                         var tr1_var598: Int = tr1_var95;
@@ -3573,7 +3573,7 @@ class Chicken extends en.Pet {
                         var tr1_var601: Int = tr1_var126;
                         var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
-                            var1740 = false;
+                            tr1_var361_2 = false;
                         } else {
                             var tr1_var605: Int = tr1_var126 - tr1_var106;
                             var tr1_var606: Int = tr1_var115 - tr1_var95;
@@ -3630,14 +3630,14 @@ class Chicken extends en.Pet {
                                     }
                                 }
                             }
-                            var1740 = tr1_var626;
+                            tr1_var361_2 = tr1_var626;
                         }
                     }
                 }
             } else {
-                var1740 = false;
+                tr1_var361_2 = false;
             }
-            if (var1740) {
+            if (tr1_var361_2) {
                 this.shoot.prepare(null);
             }
         }

@@ -23,32 +23,32 @@ class DashSword extends tool.Cooldown.Weapon {
             this.owner.setAffectS(5, cast(super.get_curSkillInf().props.duration, Float));
         } else {
             var owner2: en.Hero = this.owner;
-            var var96: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
+            var value: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var100: Int;
-                var100 = (var96 > 0.0 ? 1 : -1);
-                var var108: Float;
-                var108 = 0.5 + (owner2.dx + owner2.bdx + (var96 < 0.0 ? -var96 : var96)) * 5.0;
-                var var110: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var110 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var114: Float;
-                    var114 = owner2.cx + owner2.xr;
-                    var var116: Int;
-                    if (var100 == -1) {
-                        var116 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var116 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var123: Float;
-                    var123 = var114 - var116;
-                    var110 = (var123 < 0.0 ? -var123 : var123);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var108 < var110) {
-                    (cast owner2 : Entity).bump(var96, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -58,8 +58,8 @@ class DashSword extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var129: tool.Team = owner3._team;
-            e = var129.opponentsIterator.reset(var129);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -73,30 +73,30 @@ class DashSword extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var41: Float;
-        var var42: Float;
-        var var49: Float;
-        var var62: Float;
+        var value: Float;
+        var value2: Float;
+        var value3: Float;
+        var value4: Float;
         super.hitFromWeapon(e, _cycle);
         var dashing: Bool = cast(super.get_curSkillInf().props.threshold, Float) < 0.0;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_cycle() != 0 && e.cd.fastCheck.exists(1537212416));
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && dashing) {
-            var owner2: en.Hero = this.owner;
+            var owner: en.Hero = this.owner;
             if (e == null) {
-                var41 = 99999.0;
+                value = 99999.0;
             } else {
                 if (e == null) {
-                    var42 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var49 = owner2.cx + owner2.xr - (e.cx + e.xr);
-                    var62 = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    var42 = var49 * var49 + var62 * var62;
+                    value3 = owner.cx + owner.xr - (e.cx + e.xr);
+                    value4 = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var41 = Math.sqrt(var42);
+                value = Math.sqrt(value2);
             }
-            if (var41 >= super.get_curSkillInf().area.width * 0.5) {
+            if (value >= super.get_curSkillInf().area.width * 0.5) {
                 e.bump(-this.owner.dir * 0.2, -0.1, null);
             }
             var eCd: tool.Cooldown = e.cd;
@@ -106,15 +106,15 @@ class DashSword extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var9: Bool;
+        var flag: Bool;
         if (this.owner.cd.fastCheck.exists(1038090240)) {
             var anim: AnimManager = this.owner.spr.get_anim();
-            var var10: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
-            var9 = var10 == this.wInfos.strikeChain[0].animId;
+            var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
+            flag = group == this.wInfos.strikeChain[0].animId;
         } else {
-            var9 = false;
+            flag = false;
         }
-        if (var9) {
+        if (flag) {
             this.owner.setAffectS(4, 0.1);
             tool.OnionSkin.fromEntity(this.owner, null, 12851455, cast 1, 0.3, false);
             this.owner._level.fx.tailLine(this.owner, 12851455, 0.6, 2.5, null);

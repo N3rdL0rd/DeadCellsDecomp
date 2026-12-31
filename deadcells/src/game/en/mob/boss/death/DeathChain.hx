@@ -28,45 +28,45 @@ class DeathCustomChain extends tool.Chain {
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
-        var var26: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!hSprite.destroyed && hSprite.lib != null && hSprite.groupName != null && hSprite.frameData != null) {
-            var frameData2: FrameData = hSprite.frameData;
-            hSprite.rawTile.setPosition(frameData2.x, frameData2.y);
-            hSprite.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var26 = new h2d.col.IPoint();
+            var frameData: FrameData = hSprite.frameData;
+            hSprite.rawTile.setPosition(frameData.x, frameData.y);
+            hSprite.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
             var pivot3: SpritePivot = hSprite.pivot;
             if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                var26.x = -Std.int(hSprite.pivot.coordX + realX2);
-                var26.y = -Std.int(hSprite.pivot.coordY + realY2);
+                iPoint.x = -Std.int(hSprite.pivot.coordX + realX2);
+                iPoint.y = -Std.int(hSprite.pivot.coordY + realY2);
             } else {
                 var pivot4: SpritePivot = hSprite.pivot;
                 if (!pivot4.isUndefined && pivot4.usingFactor) {
-                    var26.x = -Std.int(realWid2 * hSprite.pivot.centerFactorX + realX2);
-                    var26.y = -Std.int(realHei2 * hSprite.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * hSprite.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * hSprite.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = hSprite.rawTile.width;
             var rawTileHeight: Float = hSprite.rawTile.height;
-            var26 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var pivot5: SpritePivot = hSprite.pivot;
             if (!pivot5.isUndefined && !pivot5.usingFactor) {
-                var26.x = -Std.int(hSprite.pivot.coordX);
-                var26.y = -Std.int(hSprite.pivot.coordY);
+                iPoint.x = -Std.int(hSprite.pivot.coordX);
+                iPoint.y = -Std.int(hSprite.pivot.coordY);
             } else {
                 var pivot6: SpritePivot = hSprite.pivot;
                 if (!pivot6.isUndefined && pivot6.usingFactor) {
-                    var26.x = -Std.int(rawTileWidth * hSprite.pivot.centerFactorX);
-                    var26.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * hSprite.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
                 }
             }
         }
-        hSprite.rawTile.dx = var26.x;
-        hSprite.rawTile.dy = var26.y;
+        hSprite.rawTile.dx = iPoint.x;
+        hSprite.rawTile.dy = iPoint.y;
         this.segmentLength = Std.int(hSprite.rawTile.width + this.offsetX);
     }
 
@@ -124,19 +124,19 @@ class DeathChain extends Entity {
         var a: Float = Math.atan2(this.originY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), this.originX - (this.cx + this.xr) * 24.0);
         return (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(a) * this.radius;
     };
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        var e: Event = audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        var e: Event = audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         e.holdWhile(() -> !this.targetReached, true, 0.1, null);
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var6: Null<Float> = 0.5;
-        var var7: Null<Float> = 0.5;
-        var var8: Null<Int> = (this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN);
-        super.initSprite(assetsGameElements, "RottingHand", var6, var7, var8, null, null, null);
+        var value: Null<Float> = 0.5;
+        var value2: Null<Float> = 0.5;
+        var dpForegroundFx: Null<Int> = (this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN);
+        super.initSprite(assetsGameElements, "RottingHand", value, value2, dpForegroundFx, null, null, null);
         this._level.scroller.under(this.spr);
     }
 
@@ -150,9 +150,9 @@ class DeathChain extends Entity {
             this.target.removeAllAffects(15);
         }
         if (this.chainGrabSprite != null) {
-            var chainGrabSprite2: HSprite = this.chainGrabSprite;
-            if (chainGrabSprite2 != null && chainGrabSprite2.parent != null) {
-                chainGrabSprite2.parent.removeChild(chainGrabSprite2);
+            var chainGrabSprite: HSprite = this.chainGrabSprite;
+            if (chainGrabSprite != null && chainGrabSprite.parent != null) {
+                chainGrabSprite.parent.removeChild(chainGrabSprite);
             }
             this.chainGrabSprite = null;
         }
@@ -168,23 +168,23 @@ class DeathChain extends Entity {
         }
         if (!this.targetReached) {
             var target3: Entity = this.target;
-            var var9: Float;
+            var value: Float;
             if (target3 == null) {
-                var9 = 99999.0;
+                value = 99999.0;
             } else {
-                var var58: Float;
-                var58 = (this.cx + this.xr) * 24.0;
-                var var66: Float;
-                var66 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var var72: Float;
-                var72 = (target3.cx + target3.xr) * 24.0;
-                var var80: Float;
-                var80 = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5;
-                var9 = Math.sqrt((var58 - var72) * (var58 - var72) + (var66 - var80) * (var66 - var80));
+                var value2: Float;
+                value2 = (this.cx + this.xr) * 24.0;
+                var value3: Float;
+                value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var value4: Float;
+                value4 = (target3.cx + target3.xr) * 24.0;
+                var value5: Float;
+                value5 = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5;
+                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
             }
             var a: Float;
             var speed: Float;
-            if (var9 <= 24.0) {
+            if (value <= 24.0) {
                 this.targetReached = true;
                 this.dx = 0.0;
                 this.dy = 0.0;
@@ -210,11 +210,11 @@ class DeathChain extends Entity {
                     if (this.gameCine != null && Std.is(this.gameCine, EnterDeathArena)) {
                         this.chainGrabSprite.setFrame(this.chainGrabSprite.group.frames.length - 1);
                     } else {
-                        var play2: AnimManager = this.chainGrabSprite.get_anim().play("fx_AdelechainGrab", null, null);
-                        if (!play2.destroyed && play2.stack.length > 0) {
-                            play2.stack[play2.stack.length - 1].speed = 0.5;
+                        var play: AnimManager = this.chainGrabSprite.get_anim().play("fx_AdelechainGrab", null, null);
+                        if (!play.destroyed && play.stack.length > 0) {
+                            play.stack[play.stack.length - 1].speed = 0.5;
                         }
-                        play2.stopOnLastFrame();
+                        play.stopOnLastFrame();
                     }
                     this._level.scroller.addChildAt(this.chainGrabSprite, this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN_FX);
                 }
@@ -226,25 +226,25 @@ class DeathChain extends Entity {
                     a = Math.atan2((target4.cy + target4.yr) * 24.0 - target4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target4.cx + target4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
                 }
                 var target5: Entity = this.target;
-                var var230: Float;
+                var value6: Float;
                 if (target5 == null) {
-                    var230 = 99999.0;
+                    value6 = 99999.0;
                 } else {
-                    var var236: Float = (this.cx + this.xr) * 24.0;
-                    var var246: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var252: Float = (target5.cx + target5.xr) * 24.0;
-                    var var261: Float = (target5.cy + target5.yr) * 24.0 - target5.hei * 0.5;
-                    var230 = Math.sqrt((var236 - var252) * (var236 - var252) + (var246 - var261) * (var246 - var261));
+                    var value7: Float = (this.cx + this.xr) * 24.0;
+                    var value8: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var value9: Float = (target5.cx + target5.xr) * 24.0;
+                    var value10: Float = (target5.cy + target5.yr) * 24.0 - target5.hei * 0.5;
+                    value6 = Math.sqrt((value7 - value9) * (value7 - value9) + (value8 - value10) * (value8 - value10));
                 }
-                var var270: Float = var230 / 240.0;
-                speed = (var270 < 0.7 ? 0.7 : (var270 > 1.5 ? 1.5 : var270));
+                var value11: Float = value6 / 240.0;
+                speed = (value11 < 0.7 ? 0.7 : (value11 > 1.5 ? 1.5 : value11));
                 this.dx = speed * Math.cos(a);
                 this.dy = speed * Math.sin(a);
-                var var288: Int = (((this.cx + this.xr) * 24.0 - this.originX > 0.0 ? 1 : -1) >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != var288) {
-                    this.onDirChange(var288);
+                var dir: Int = (((this.cx + this.xr) * 24.0 - this.originX > 0.0 ? 1 : -1) >= 0 ? 1 : -1);
+                if (this.onDirChange != null && this.dir != dir) {
+                    this.onDirChange(dir);
                 }
-                @:bypassAccessor this.dir = var288;
+                @:bypassAccessor this.dir = dir;
             }
         }
     }
@@ -257,8 +257,8 @@ class DeathChain extends Entity {
         }
         if (this.dx != 0.0 || this.dy != 0.0) {
             var spr2: HSprite = this.spr;
-            var var37: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.originY, (this.cx + this.xr) * 24.0 - this.originX);
-            spr2.rotation = var37;
+            var rotation: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.originY, (this.cx + this.xr) * 24.0 - this.originX);
+            spr2.rotation = rotation;
             if (Math.PI / 2.0 < this.spr.rotation) {
                 var spr3: HSprite;
                 spr3 = this.spr;
@@ -274,12 +274,12 @@ class DeathChain extends Entity {
             }
         }
         if (this.active && this.target != null && this.chainGrabSprite != null) {
-            var target2: Entity = this.target;
-            var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5), (this.cx + this.xr) * 24.0 - (target2.cx + target2.xr) * 24.0);
+            var target: Entity = this.target;
+            var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((target.cy + target.yr) * 24.0 - target.hei * 0.5), (this.cx + this.xr) * 24.0 - (target.cx + target.xr) * 24.0);
             this.setPosPixel(this.target.spr.x + Math.cos(a) * 12.0, this.target.spr.y - this.target.hei * 0.5 + Math.sin(a) * 12.0);
-            var chainGrabSprite2: HSprite = this.chainGrabSprite;
-            chainGrabSprite2.x = this.target.spr.x;
-            chainGrabSprite2.y = this.target.spr.y + 72.0;
+            var chainGrabSprite: HSprite = this.chainGrabSprite;
+            chainGrabSprite.x = this.target.spr.x;
+            chainGrabSprite.y = this.target.spr.y + 72.0;
         }
     }
 
@@ -289,11 +289,11 @@ class DeathChain extends Entity {
         this.xr = (x - this.cx * 24) / 24.0;
         this.yr = (y - this.cy * 24) / 24.0;
         if (this.spr != null) {
-            var spr2: HSprite = this.spr;
+            var spr: HSprite = this.spr;
             var targetSprPosX: Float = super.get_targetSprPosX();
             var targetSprPosY: Float = super.get_targetSprPosY();
-            spr2.x = targetSprPosX;
-            spr2.y = targetSprPosY;
+            spr.x = targetSprPosX;
+            spr.y = targetSprPosY;
         }
     }
 

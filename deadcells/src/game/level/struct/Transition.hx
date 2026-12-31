@@ -22,36 +22,36 @@ class Transition extends level.LevelStruct {
         super.applyDifficulty();
         if (this.nodes.exists("Healing")) {
             var n: RoomNode = super.getId("Healing");
-            var br_healFountainLockLevel2: Int = this.user.br_healFountainLockLevel();
-            var var8: Null<Int>;
+            var br_healFountainLockLevel: Int = this.user.br_healFountainLockLevel();
+            var n2: Null<Int>;
             var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-            var var28: Bool;
-            var var74: Null<Int>;
+            var flag: Bool;
+            var n3: Null<Int>;
             var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-            var var87: Bool;
-            switch (br_healFountainLockLevel2) {
+            var flag2: Bool;
+            switch (br_healFountainLockLevel) {
                 case 0:
                 case 1:
-                    var8 = 4;
+                    n2 = 4;
                     lInfosFlagsProps = this.lInfos.flagsProps;
-                    if (var8 != null) {
-                        var28 = lInfosFlagsProps.genFlags & 1 << cast(var8, Int) != 0;
+                    if (n2 != null) {
+                        flag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
                     } else {
                         if (null != null) {
-                            var28 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                            flag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                var28 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                                flag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    var28 = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                    flag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                                 } else {
-                                    var28 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                    flag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
                     }
-                    if (!var28) {
+                    if (!flag) {
                         n.addGenData({ broken: true });
                         n.addGenData({ flaskRefill: true });
                     }
@@ -60,26 +60,26 @@ class Transition extends level.LevelStruct {
                     n.addGenData({ flaskRefill: true });
                 case 3:
                     n.addGenData({ broken: true });
-                    var74 = 5;
+                    n3 = 5;
                     lInfosFlagsProps2 = this.lInfos.flagsProps;
-                    if (var74 != null) {
-                        var87 = lInfosFlagsProps2.genFlags & 1 << cast(var74, Int) != 0;
+                    if (n3 != null) {
+                        flag2 = lInfosFlagsProps2.genFlags & 1 << cast(n3, Int) != 0;
                     } else {
                         if (null != null) {
-                            var87 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                            flag2 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                var87 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                                flag2 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    var87 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                                    flag2 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
                                 } else {
-                                    var87 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                    flag2 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
                     }
-                    if (var87) {
+                    if (flag2) {
                         n.addGenData({ flaskRefill: true });
                     }
                 case 4:
@@ -98,32 +98,32 @@ class Transition extends level.LevelStruct {
 
     public override function buildSecondaryRooms(): Void {
         super.buildSecondaryRooms();
-        var var3: Null<Int> = 6;
+        var n: Null<Int> = 6;
         var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
-        var var10: Bool;
-        if (var3 != null) {
-            var10 = lInfosFlagsProps.genFlags & 1 << cast(var3, Int) != 0;
+        var flag: Bool;
+        if (n != null) {
+            flag = lInfosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
         } else {
             if (null != null) {
-                var10 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                flag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    var10 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    flag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        var10 = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        flag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        var10 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        flag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (var10) {
+        if (flag) {
             super.createNode("Blacksmith", null, null, null).addBefore(super.getId("Collector"), null);
         } else {
             var userStory: tool.StoryManager = this.user.story;
-            var var66: Null<Int> = (userStory.counters.exists("sawForge") ? userStory.counters.get("sawForge") : 0);
-            if (var66 == 1) {
+            var counter: Null<Int> = (userStory.counters.exists("sawForge") ? userStory.counters.get("sawForge") : 0);
+            if (counter == 1) {
                 super.createNode("SmallBlacksmith", null, null, null).addAfter(super.getId("Collector"), null);
             }
         }
@@ -154,8 +154,8 @@ class Transition extends level.LevelStruct {
         if (pr.Game.ME == null || !pr.Game.ME.data._twitchMode) {
             return;
         }
-        var all2: Array<RoomNode> = cast this.all;
-        for (r in all2) {
+        var all: Array<RoomNode> = cast this.all;
+        for (r in all) {
             if (r.rType == "Exit") {
                 this.createTwitchDoor().addBefore(r, null);
             }
@@ -167,28 +167,28 @@ class Transition extends level.LevelStruct {
     }
 
     public function checkForBank(): Bool {
-        var var8: Null<Int>;
-        var var43: Bool;
+        var counter: Null<Int>;
+        var flag: Bool;
         var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var all2: Array<Dynamic>;
+        var all: Array<Dynamic>;
         var dataLevel2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
-        var var39: Bool;
+        var flag2: Bool;
         var dataLevel3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId3: haxe.ds.StringMap<Dynamic>;
         var get2: Rows.LevelRow2;
         if (!(1.0 < this.get_bankChance())) {
             var userStory: tool.StoryManager = pr.Game.ME.user.story;
             if (userStory.counters.exists("BankUnlockPopUp")) {
-                var8 = userStory.counters.get("BankUnlockPopUp");
+                counter = userStory.counters.get("BankUnlockPopUp");
             } else {
-                var8 = 0;
+                counter = 0;
             }
-            var43 = var8 != 1;
+            flag = counter != 1;
         } else {
-            var43 = true;
+            flag = true;
         }
-        if (var43) {
+        if (flag) {
             return false;
         }
         var seenALevelFromNextDepth: Bool = false;
@@ -196,7 +196,7 @@ class Transition extends level.LevelStruct {
         for (nextLevel_it in this.lInfos.nextLevels) {
             nextLevel = nextLevel_it;
             dataLevel = Data.level;
-            all2 = dataLevel.all;
+            all = dataLevel.all;
             for (lvl in (cast (cast (dataLevel.all)) : Array<Rows.LevelRow2>)) {
                 dataLevel2 = Data.level;
                 byId2 = dataLevel2.byId;
@@ -210,33 +210,33 @@ class Transition extends level.LevelStruct {
         }
         var shouldSpawn: Bool = false;
         var bankChance: Float = this.get_bankChance();
-        var rng2: Rand = this.rng;
-        var var70: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var70;
-        if (((Std.int(var70) & 1073741823) : Int) % 10007 / 10007.0 < (bankChance < 0.0 ? 0.0 : (bankChance > 1.0 ? 1.0 : bankChance)) && !this.user.game.data.hasBankAppeared) {
-            var var84: Null<Int> = 14;
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (bankChance < 0.0 ? 0.0 : (bankChance > 1.0 ? 1.0 : bankChance)) && !this.user.game.data.hasBankAppeared) {
+            var n: Null<Int> = 14;
             var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
-            if (var84 != null) {
-                var39 = lInfosFlagsProps.genFlags & 1 << cast(var84, Int) != 0;
+            if (n != null) {
+                flag2 = lInfosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
             } else {
                 if (null != null) {
-                    var39 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag2 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        var39 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        flag2 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            var39 = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            flag2 = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            var39 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag2 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
         } else {
-            var39 = false;
+            flag2 = false;
         }
-        if (var39) {
+        if (flag2) {
             for (nextLevel in this.lInfos.nextLevels) {
                 dataLevel3 = Data.level;
                 byId3 = dataLevel3.byId;

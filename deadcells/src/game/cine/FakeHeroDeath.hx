@@ -91,11 +91,11 @@ class FakeHeroDeath extends GameCinematic {
         this.hero.setAffectS(13, 99999.0);
         if (this.queen != null && this.queen.spr != null) {
             var corpse2: en.HeroDeadCorpse = this.corpse;
-            var var337: Int = (-this.hero.lastAtkData.dirSourceToTarget() >= 0 ? 1 : -1);
-            if (corpse2.onDirChange != null && corpse2.dir != var337) {
-                corpse2.onDirChange(var337);
+            var dir: Int = (-this.hero.lastAtkData.dirSourceToTarget() >= 0 ? 1 : -1);
+            if (corpse2.onDirChange != null && corpse2.dir != dir) {
+                corpse2.onDirChange(dir);
             }
-            @:bypassAccessor corpse2.dir = var337;
+            @:bypassAccessor corpse2.dir = dir;
             this.queen.setSpriteParent(this.container);
         }
         var homunculus: en.Homunculus = new en.Homunculus(this.hero._level, 0, 0, true, false, null);
@@ -105,12 +105,12 @@ class FakeHeroDeath extends GameCinematic {
         this.hom.hasGravity = false;
         this.hom.disableRepellingForS(99999.0, true);
         this.hom.bodyScale = 0.0;
-        var hom2: en.Homunculus = this.hom;
-        var var361: Int = (-this.corpse.dir >= 0 ? 1 : -1);
-        if (hom2.onDirChange != null && hom2.dir != var361) {
-            hom2.onDirChange(var361);
+        var hom: en.Homunculus = this.hom;
+        var dir2: Int = (-this.corpse.dir >= 0 ? 1 : -1);
+        if (hom.onDirChange != null && hom.dir != dir2) {
+            hom.onDirChange(dir2);
         }
-        @:bypassAccessor hom2.dir = var361;
+        @:bypassAccessor hom.dir = dir2;
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -123,33 +123,33 @@ class FakeHeroDeath extends GameCinematic {
         this.fxSb = new HSpriteBatch(assetsFx2.pages[0], null);
         this.fxSb.hasRotationScale = true;
         this.container.addChild(this.fxSb);
-        var var396: Float = this.hero.maxLife * 0.2;
+        var value: Float = this.hero.maxLife * 0.2;
         var heroHealAmount: Int;
-        if (var396 > 0.0) {
-            var var400: Int = Std.int(var396 + 0.5);
-            heroHealAmount = (var400 < var396 ? var400 + 1 : var400);
+        if (value > 0.0) {
+            var n: Int = Std.int(value + 0.5);
+            heroHealAmount = (n < value ? n + 1 : n);
         } else {
-            if (var396 < 0.0) {
-                var var406: Int = Std.int(var396 - 0.5);
-                heroHealAmount = (var406 < var396 ? var406 + 1 : var406);
+            if (value < 0.0) {
+                var n2: Int = Std.int(value - 0.5);
+                heroHealAmount = (n2 < value ? n2 + 1 : n2);
             } else {
                 heroHealAmount = 0;
             }
         }
-        var var415: Float = this.queen.maxLife * 0.02;
+        var value2: Float = this.queen.maxLife * 0.02;
         var queenDmgAmount: Int;
-        if (var415 >= 0.0) {
-            queenDmgAmount = Std.int(var415);
+        if (value2 >= 0.0) {
+            queenDmgAmount = Std.int(value2);
         } else {
-            var var417: Int = Std.int(var415);
-            queenDmgAmount = (var415 == var417 ? var417 : var417 - 1);
+            var value3: Int = Std.int(value2);
+            queenDmgAmount = (value2 == value3 ? value3 : value3 - 1);
         }
         var startDurationF: Int = 19;
         Audio.ME.fadeMusicToVolume(0.0, cast 4, this.pauseMusic);
         this.cm.__beginNewQueue();
         if (lostBody) {
             this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 2000);
     }, 0, null);
@@ -160,7 +160,7 @@ class FakeHeroDeath extends GameCinematic {
     }, 0, null);
         } else {
             this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 0.6, null, 500.0);
     }, 0, null);
@@ -191,39 +191,39 @@ class FakeHeroDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 0, "corpseStabilized");
             var corpse3: en.HeroDeadCorpse = this.corpse;
-            var var523: Bool;
+            var flag: Bool;
             if (corpse3._level != null) {
-                var var65: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
-                if (var65 != null) {
-                    var var475: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
+                var levelMap: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
+                if (levelMap != null) {
+                    var levelMap2: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
                     var cx2: Int = corpse3.cx;
-                    var var479: Int = corpse3.cy + 1;
-                    var var505: LevelMap;
-                    var var507: Int;
-                    var var508: Int;
-                    if (var475.hasColl(cx2, var479) && corpse3.yr >= (corpse3._level == null ? null : corpse3._level.map).getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr) && corpse3.dy == 0.0) {
-                        var523 = true;
+                    var n3: Int = corpse3.cy + 1;
+                    var levelMap3: LevelMap;
+                    var cx: Int;
+                    var cy: Int;
+                    if (levelMap2.hasColl(cx2, n3) && corpse3.yr >= (corpse3._level == null ? null : corpse3._level.map).getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr) && corpse3.dy == 0.0) {
+                        flag = true;
                     } else {
                         if (!corpse3.ignoreSlopes && Math.abs(corpse3.dy) < 0.1) {
                             if (corpse3._level == null) {
-                                var505 = null;
+                                levelMap3 = null;
                             } else {
-                                var505 = corpse3._level.map;
+                                levelMap3 = corpse3._level.map;
                             }
-                            var507 = corpse3.cx;
-                            var508 = corpse3.cy;
-                            var523 = var507 >= 0 && var507 < var505.wid && var508 >= 0 && var508 < var505.hei && var505.collisions[var507 + var508 * var505.wid] & 512 != 0;
+                            cx = corpse3.cx;
+                            cy = corpse3.cy;
+                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                         } else {
-                            var523 = false;
+                            flag = false;
                         }
                     }
                 } else {
-                    var523 = false;
+                    flag = false;
                 }
             } else {
-                var523 = false;
+                flag = false;
             }
-            if (!var523 || this.corpse.cd.fastCheck.exists(264241152)) {
+            if (!flag || this.corpse.cd.fastCheck.exists(264241152)) {
                 this.cm.__add(function(): Void {
         this.lostBody = true;
     }, 0, null);
@@ -232,13 +232,13 @@ class FakeHeroDeath extends GameCinematic {
         this.delayer.cancelById("inCaseOfLongFall");
     }, 0, null);
             this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, null, 1.0, null, 500.0);
     }, 0, null);
             if (this.queen != null && !this.queen.destroyed) {
                 this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.queen.sprAlpha; }, function(_setV: Dynamic): Void { this.queen.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, null, cast 700);
     }, 0, null);
@@ -258,12 +258,12 @@ class FakeHeroDeath extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.queen, null);
     }, 0, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, null, 0.0, null, 200.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.queen.sprAlpha; }, function(_setV: Dynamic): Void { this.queen.set_sprAlpha(cast(_setV, Float)); }, null, 1.0, null, 200.0);
     }, 0, null);
@@ -290,17 +290,17 @@ class FakeHeroDeath extends GameCinematic {
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;
         var arg0Queen: en.mob.boss.Queen = this.queen;
-        var var5: Int = (arg0Queen == null ? arg0Hero2.dir : ((arg0Queen.cx + arg0Queen.xr) * 24.0 < (arg0Hero2.cx + arg0Hero2.xr) * 24.0 ? -1 : 1));
-        var var20: Int = (var5 >= 0 ? 1 : -1);
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != var20) {
-            arg0Hero.onDirChange(var20);
+        var dir3: Int = (arg0Queen == null ? arg0Hero2.dir : ((arg0Queen.cx + arg0Queen.xr) * 24.0 < (arg0Hero2.cx + arg0Hero2.xr) * 24.0 ? -1 : 1));
+        var dir4: Int = (dir3 >= 0 ? 1 : -1);
+        if (arg0Hero.onDirChange != null && arg0Hero.dir != dir4) {
+            arg0Hero.onDirChange(dir4);
         }
-        @:bypassAccessor arg0Hero.dir = var20;
+        @:bypassAccessor arg0Hero.dir = dir4;
     }, 0, null);
         this.cm.__add(function() {
-        var loop2: AnimManager = this.hero.spr.get_anim().play("Choke", null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = 0.5;
+        var loop: AnimManager = this.hero.spr.get_anim().play("Choke", null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = 0.5;
         }
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -345,11 +345,11 @@ class FakeHeroDeath extends GameCinematic {
         this.queen.grabbedHero = this.hero;
     }, 0, null);
         this.cm.__add(function() {
-        var setPlayRatio2: AnimManager = this.queen.spr.get_anim().play("grab", null, null).setPlayRatio(0.66);
-        if (!setPlayRatio2.destroyed && setPlayRatio2.stack.length > 0) {
-            setPlayRatio2.stack[setPlayRatio2.stack.length - 1].speed = 0.5;
+        var setPlayRatio: AnimManager = this.queen.spr.get_anim().play("grab", null, null).setPlayRatio(0.66);
+        if (!setPlayRatio.destroyed && setPlayRatio.stack.length > 0) {
+            setPlayRatio.stack[setPlayRatio.stack.length - 1].speed = 0.5;
         }
-        setPlayRatio2.stopOnLastFrame().onEnd(() -> this.cm.signal("beheadedRisen"));
+        setPlayRatio.stopOnLastFrame().onEnd(() -> this.cm.signal("beheadedRisen"));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "beheadedRisen");
@@ -378,8 +378,8 @@ class FakeHeroDeath extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 400, null);
         this.cm.__add(() -> {
-        var framesToSec2: Float = this.framesToSec(2 * startDurationF);
-        this.repeat(this.headCharge, framesToSec2, 0.03);
+        var framesToSec: Float = this.framesToSec(2 * startDurationF);
+        this.repeat(this.headCharge, framesToSec, 0.03);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -513,25 +513,25 @@ class FakeHeroDeath extends GameCinematic {
     }
 
     public function restartMusic(): Void {
-        var var1: Audio = Audio.ME;
+        var me: Audio = Audio.ME;
         var queen2: en.mob.boss.Queen = this.queen;
         if (queen2._infos == null) {
             queen2._infos = Data.mob.byId.get(queen2.type);
         }
-        var1.overrideMusic(tool.MusicManager.get(queen2._infos.props.combatMusic, null), null, null);
+        me.overrideMusic(tool.MusicManager.get(queen2._infos.props.combatMusic, null), null, null);
         Audio.ME.musicOverride.set_pause(false);
-        var musicOverride2: hxd.snd.Channel = Audio.ME.musicOverride;
+        var musicOverride: hxd.snd.Channel = Audio.ME.musicOverride;
         var queen3: en.mob.boss.Queen = this.queen;
         if (queen3._infos == null) {
             queen3._infos = Data.mob.byId.get(queen3.type);
         }
-        musicOverride2.set_position(cast(queen3._infos.props.range, Float));
+        musicOverride.set_position(cast(queen3._infos.props.range, Float));
         Audio.ME.fadeOverrideMusicToVolume(1.0, 0.33, null);
     }
 
     public function hitQueenFor(dmg: Int): Void {
-        var queen2: en.mob.boss.Queen = this.queen;
-        queen2.life -= dmg;
+        var queen: en.mob.boss.Queen = this.queen;
+        queen.life -= dmg;
         this.queen.colorBlink(16711680, 0.9, 0.15);
     }
 
@@ -544,31 +544,31 @@ class FakeHeroDeath extends GameCinematic {
 
     public function headCharge(r: Float): Void {
         pr.Game.ME.curLevel.fx.heroHeadCharge(this.hero, r, this.furyColor);
-        var var10: Null<Float> = 0.05;
-        var var11: Null<Float> = 0.03;
-        if (var11 == null) {
-            var11 = 0.1;
+        var value: Null<Float> = 0.05;
+        var value2: Null<Float> = 0.03;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var10 == null) {
-            var10 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(this.baseColor, cast(var10, Float), 0.04, cast(var11, Float), cast(var11, Float) * 1.5, null);
-        var var46: pr.Level = this.hero._level;
+        pr.Game.ME.curLevel.fx.customMask(this.baseColor, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+        var level2: pr.Level = this.hero._level;
         var hero7: en.Hero = this.hero;
-        var var66: Float = (hero7.cx + hero7.xr) * 24.0 + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
+        var value3: Float = (hero7.cx + hero7.xr) * 24.0 + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
         var hero2: en.Hero = this.hero;
         var hero3: en.Hero = this.hero;
-        FlashLight.create(var46, var66, (hero2.cy + hero2.yr) * 24.0 - ((hero3.cy + hero3.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
+        FlashLight.create(level2, value3, (hero2.cy + hero2.yr) * 24.0 - ((hero3.cy + hero3.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
         var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
         var hero8: en.Hero = this.hero;
         var hero4: en.Hero = this.hero;
-        var var118: Float = (hero4.cx + hero4.xr) * 24.0 + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
+        var value4: Float = (hero4.cx + hero4.xr) * 24.0 + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
         var hero5: en.Hero = this.hero;
-        var var122: Float = hero5.cy + hero5.yr;
+        var value5: Float = hero5.cy + hero5.yr;
         var headX: Float = this.hero.get_headX();
         var hero9: en.Hero = this.hero;
         var hero6: en.Hero = this.hero;
-        curLevelFx.heroHeadLightnings(hero8, var118, var122 * 24.0, headX, (hero9.cy + hero9.yr) * 24.0 - ((hero6.cy + hero6.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor);
+        curLevelFx.heroHeadLightnings(hero8, value4, value5 * 24.0, headX, (hero9.cy + hero9.yr) * 24.0 - ((hero6.cy + hero6.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor);
     }
 
     public function holdHeroFx(r: Float): Void {
@@ -601,7 +601,7 @@ class FakeHeroDeath extends GameCinematic {
         var cos: ((Float) -> Float) = Math.cos;
         var fx2: Fx = this.queen._level.fx;
         var fxTile: tool.FxTileCache = Assets.fxTile;
-        var var35: ((HParticle) -> Void) = this.queen._level.fx._trackEntity;
+        var trackEntity: ((HParticle) -> Void) = this.queen._level.fx._trackEntity;
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
         var ceil: ((Float) -> Int) = MLib.ceil;
         var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
@@ -612,7 +612,7 @@ class FakeHeroDeath extends GameCinematic {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var fx: Fx = fx2;
-        var followFunction: ((HParticle) -> Void) = var35;
+        var followFunction: ((HParticle) -> Void) = trackEntity;
         var tracked: en.Hero = this.hero;
         var sizeScale: Float = 2.0;
         var colorHot: Int = 11158783;
@@ -628,18 +628,18 @@ class FakeHeroDeath extends GameCinematic {
             pT.dy = -Std.int(0.5 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.5;
-            var rtRgbMix61: Float = 1.0;
-            var var124: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var var130: Float = ((((0 : UInt) >>> 16) : UInt) - var124) * rtRgbMix61;
-            var var131: Float = var124 + var130;
-            p.r = Std.int((var131 > 0.0 ? var131 + 0.5 : (var131 < 0.0 ? var131 - 0.5 : 0.0))) / 255.0;
-            var var145: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var var153: Float = var145 + ((((0 : UInt) >>> 8 & 255) : UInt) - var145) * rtRgbMix61;
-            p.g = Std.int((var153 > 0.0 ? var153 + 0.5 : (var153 < 0.0 ? var153 - 0.5 : 0.0))) / 255.0;
-            var var165: Float = (((16777215 : UInt) & 255) : UInt);
-            var var170: Float = ((((0 : UInt) & 255) : UInt) - var165) * rtRgbMix61;
-            var var171: Float = var165 + var170;
-            p.b = Std.int((var171 > 0.0 ? var171 + 0.5 : (var171 < 0.0 ? var171 - 0.5 : 0.0))) / 255.0;
+            var rtRgbMix: Float = 1.0;
+            var value: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value2: Float = ((((0 : UInt) >>> 16) : UInt) - value) * rtRgbMix;
+            var value3: Float = value + value2;
+            p.r = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / 255.0;
+            var value4: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var value5: Float = value4 + ((((0 : UInt) >>> 8 & 255) : UInt) - value4) * rtRgbMix;
+            p.g = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
+            var value6: Float = (((16777215 : UInt) & 255) : UInt);
+            var value7: Float = ((((0 : UInt) & 255) : UInt) - value6) * rtRgbMix;
+            var value8: Float = value6 + value7;
+            p.b = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
             p.rotation = rnd(0.0, PI, true);
             p.setFadeS(1.0, 0.0, lifeS);
             p.scaleX = rnd(0.25, 0.4) * sizeScale;
@@ -660,8 +660,8 @@ class FakeHeroDeath extends GameCinematic {
         var startX: Float = (hero2.cx + hero2.xr) * 24.0;
         var hero3: en.Hero = this.hero;
         var startY: Float = (hero3.cy + hero3.yr) * 24.0;
-        var queen2: en.mob.boss.Queen = this.queen;
-        var targetHeight: Float = (queen2.cy + queen2.yr) * 24.0 - 96.0;
+        var queen: en.mob.boss.Queen = this.queen;
+        var targetHeight: Float = (queen.cy + queen.yr) * 24.0 - 96.0;
         var targetX: Float = this.queen.get_handX() + this.hero.dir * cast(this.inf.props.x, Float) * 24.0;
         var targetY: Float = this.queen.get_handY() + cast(this.inf.props.y, Float) * 24.0;
         var firstEnded = false;
@@ -700,8 +700,8 @@ class FakeHeroDeath extends GameCinematic {
         this.hom.setPosPixel(this.corpse.spr.x - this.corpse.dir * 22, this.corpse.spr.y - 8.0);
         for (cx in this.hom.cx - 2...this.hom.cx + 3) {
             var cy: Int = this.hom.cy - 1;
-            var var64: Int = this.hom.cy + 1;
-            while (cy < var64) {
+            var n: Int = this.hom.cy + 1;
+            while (cy < n) {
                 cy++;
                 var map2: LevelMap = this.hom._level.map;
                 var homCy: Int = this.hom.cy;
@@ -709,10 +709,10 @@ class FakeHeroDeath extends GameCinematic {
                 var c: Int = map2.collisions[cx + homCy * wid2];
                 c = c & -3 & -2 | 4;
                 var map3: LevelMap = this.hom._level.map;
-                var collisions2 = map3.collisions;
+                var collisions = map3.collisions;
                 var homCy2: Int = this.hom.cy;
                 var wid3: Int = map3.wid;
-                collisions2[cx + homCy2 * wid3] = c;
+                collisions[cx + homCy2 * wid3] = c;
             }
         }
         var tw2: Tweenie = this.tw;
@@ -722,11 +722,11 @@ class FakeHeroDeath extends GameCinematic {
         _tween = tw3.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, 0.1, 0.8, TType.TEaseIn, 1100.0);
         super.repeat(function(_arg: Float) {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var var19: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;
+        var value: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;
         var arg0Corpse3: en.HeroDeadCorpse = this.corpse;
-        var var23: Float = arg0Corpse3.cy + arg0Corpse3.yr;
+        var value2: Float = arg0Corpse3.cy + arg0Corpse3.yr;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        this.fxHomunculusExit(var19, var23 * 24.0 - 6.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0, this.hom.dir, Color.brightnessInt(this.hom.color, -0.3));
+        this.fxHomunculusExit(value, value2 * 24.0 - 6.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0, this.hom.dir, Color.brightnessInt(this.hom.color, -0.3));
     }, 0.9, 0.1);
     }
 
@@ -738,35 +738,35 @@ class FakeHeroDeath extends GameCinematic {
 
     public function fxHomunculusExit(x: Float, y: Float, groundY: Float, dir: Int, c: Int): Void {
         var i: Int = 0;
-        var var55: Int = 2 + Std.random(9);
-        while (i < var55) {
+        var n: Int = 2 + Std.random(9);
+        while (i < n) {
             i++;
-            var pool2: ParticlePool = this.pool;
-            var fxSb2: HSpriteBatch = this.fxSb;
-            var var17: pr.Game = pr.Game.ME;
-            var curLevel2: pr.Level = var17.curLevel;
-            var p: HParticle = pool2.alloc(fxSb2, (var17.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDirt", (null : ((Int) -> Int)), null), null)), x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y - Math.random() * 3.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
-            var var69: Float = Math.random() * 0.5;
-            var var72: Float = ((c >>> 16) : UInt);
-            var var79: Float = var72 + ((((0 : UInt) >>> 16) : UInt) - var72) * var69;
-            var var84: Float = ((c >>> 8 & 255) : UInt);
-            var var37: Float = var84 + ((((0 : UInt) >>> 8 & 255) : UInt) - var84) * var69;
-            var var94: Float = ((c & 255) : UInt);
-            var var39: Float = var94 + ((((0 : UInt) & 255) : UInt) - var94) * var69;
-            var var121: Int = Std.int((var79 > 0.0 ? var79 + 0.5 : (var79 < 0.0 ? var79 - 0.5 : 0.0))) << 16 | Std.int((var37 > 0.0 ? var37 + 0.5 : (var37 < 0.0 ? var37 - 0.5 : 0.0))) << 8 | Std.int((var39 > 0.0 ? var39 + 0.5 : (var39 < 0.0 ? var39 - 0.5 : 0.0)));
-            p.colorize(var121);
+            var pool: ParticlePool = this.pool;
+            var fxSb: HSpriteBatch = this.fxSb;
+            var me: pr.Game = pr.Game.ME;
+            var curLevel: pr.Level = me.curLevel;
+            var p: HParticle = pool.alloc(fxSb, (me.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDirt", (null : ((Int) -> Int)), null), null)), x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y - Math.random() * 3.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            var value: Float = Math.random() * 0.5;
+            var value2: Float = ((c >>> 16) : UInt);
+            var value3: Float = value2 + ((((0 : UInt) >>> 16) : UInt) - value2) * value;
+            var value4: Float = ((c >>> 8 & 255) : UInt);
+            var value5: Float = value4 + ((((0 : UInt) >>> 8 & 255) : UInt) - value4) * value;
+            var value6: Float = ((c & 255) : UInt);
+            var value7: Float = value6 + ((((0 : UInt) & 255) : UInt) - value6) * value;
+            var n2: Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
+            p.colorize(n2);
             p.setFadeS(1.0, 0.1, 1.5);
             p.scaleX = p.scaleY = 0.35 + (Math.random() * 0.4);
             p.rotation = Math.random() * 6.28;
-            var var192: Float = 0.6 + Math.random() * 1.4;
+            var value8: Float = 0.6 + Math.random() * 1.4;
             var pY: Float = p.y;
-            var var194: Float = y - p.y;
+            var value9: Float = y - p.y;
             var pX: Float = p.x;
-            var var197: Float = Math.atan2(var194, x - p.x);
-            var var198: Float = Math.cos(var197);
-            p.dx = -var198 * var192;
-            var var201: Float = Math.sin(var197);
-            p.dy = -var201 * var192;
+            var value10: Float = Math.atan2(value9, x - p.x);
+            var value11: Float = Math.cos(value10);
+            p.dx = -value11 * value8;
+            var value12: Float = Math.sin(value10);
+            p.dy = -value12 * value8;
             p.dx = dir * (0.5 + Math.random() * 2.5);
             p.dy = -(0.5 + Math.random() * 2.0);
             p.gy = 0.3;
@@ -775,14 +775,14 @@ class FakeHeroDeath extends GameCinematic {
             p.scaleMul = 0.985;
             p.set_lifeS(1.0 + Math.random() * 2.0);
             p.groundY = groundY;
-            var var247: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            p.set_delayS(var247);
+            var value13: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+            p.set_delayS(value13);
             p.onBounce = this._fxHomunculusExit.bind(p);
         }
         var p1: HParticle = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
         p1.colorize(c);
-        var var364: Float = Math.random() * 0.15;
-        p1.scaleX = p1.scaleY = 0.1 + var364;
+        var value14: Float = Math.random() * 0.15;
+        p1.scaleX = p1.scaleY = 0.1 + value14;
         p1.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
         p1.ds = 0.1;
         p1.dsFrict = 0.6;
@@ -796,8 +796,8 @@ class FakeHeroDeath extends GameCinematic {
         p1.set_lifeS(0.3 + Math.random() * 0.2);
         p1 = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
         p1.colorize(c);
-        var var510: Float = Math.random() * 0.15;
-        p1.scaleX = p1.scaleY = 0.1 + var510;
+        var value15: Float = Math.random() * 0.15;
+        p1.scaleX = p1.scaleY = 0.1 + value15;
         p1.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
         p1.ds = 0.1;
         p1.dsFrict = 0.6;
@@ -812,9 +812,9 @@ class FakeHeroDeath extends GameCinematic {
     }
 
     public function gameOverTitle(): GameOver {
-        var hero2: en.Hero = this.hero;
+        var hero: en.Hero = this.hero;
         var t: String;
-        if (hero2._level.game.data.heroInfection >= hero2.getInfectionMax()) {
+        if (hero._level.game.data.heroInfection >= hero.getInfectionMax()) {
             t = GetText.inlineL113(Lang.t, "Mort par infection", null);
         } else {
             if (this.hero.affects[32].length <= 0 && !this.hero.hasWeaponEquipped("EvilSword") && !this.hero.hasWeaponEquippedInBackpack("EvilSword")) {
@@ -837,15 +837,15 @@ class FakeHeroDeath extends GameCinematic {
     public override function onDispose(): Void {
         super.onDispose();
         this.pool.dispose();
-        var fxSb2: HSpriteBatch = this.fxSb;
-        if (fxSb2 != null && fxSb2.parent != null) {
-            fxSb2.parent.removeChild(fxSb2);
+        var fxSb: HSpriteBatch = this.fxSb;
+        if (fxSb != null && fxSb.parent != null) {
+            fxSb.parent.removeChild(fxSb);
         }
         this.hom.destroy();
         this.corpse.destroy();
-        var mask2: h2d.Bitmap = this.mask;
-        if (mask2 != null && mask2.parent != null) {
-            mask2.parent.removeChild(mask2);
+        var mask: h2d.Bitmap = this.mask;
+        if (mask != null && mask.parent != null) {
+            mask.parent.removeChild(mask);
         }
     }
 
@@ -863,10 +863,10 @@ class FakeHeroDeath extends GameCinematic {
         if (this.recoveringHero) {
             this.hero.setPosPixel(this.recoverX, this.recoverY);
             if (this.hero.spr.groupName != "Choke") {
-                var loop2: AnimManager;
-                loop2 = this.hero.spr.get_anim().play("Choke", null, null).loop(null);
-                if (!loop2.destroyed && loop2.stack.length > 0) {
-                    loop2.stack[loop2.stack.length - 1].speed = 0.5;
+                var loop: AnimManager;
+                loop = this.hero.spr.get_anim().play("Choke", null, null).loop(null);
+                if (!loop.destroyed && loop.stack.length > 0) {
+                    loop.stack[loop.stack.length - 1].speed = 0.5;
                 }
             }
         }

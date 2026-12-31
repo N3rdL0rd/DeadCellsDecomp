@@ -47,12 +47,12 @@ class BlobbySpit extends en.Bullet {
             if (frameZero < 0 || !assetsGameElements2.groups.exists("bodyPart") || frameZero >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
             }
-            var var34: Null<Int> = (rtSpriteRandom10 == null ? Std.random : rtSpriteRandom10)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length);
+            var n: Null<Int> = (rtSpriteRandom10 == null ? Std.random : rtSpriteRandom10)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length);
             var rtSpriteSmooth20: Null<Bool> = null;
-            if (var34 == null) {
-                var34 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var sub: HSprite = new HSprite(assetsGameElements2, "bodyPart", var34);
+            var sub: HSprite = new HSprite(assetsGameElements2, "bodyPart", n);
             if (rtSpriteParent20 != null) {
                 rtSpriteParent20.addChild(sub);
             }
@@ -71,19 +71,19 @@ class BlobbySpit extends en.Bullet {
             subPivot2.usingFactor = true;
             subPivot2.isUndefined = false;
             var subColor: h3d.Vector = sub.color;
-            var var42: Null<Float> = 1.0;
-            if (var42 == null) {
-                var42 = 1.0;
+            var value: Null<Float> = 1.0;
+            if (value == null) {
+                value = 1.0;
             }
-            var var9: Int = Std.int(cast(var42, Float) * 255.0) << 24 | 2065076;
-            subColor.x = (var9 >> 16 & 255) / 255.0;
-            subColor.y = (var9 >> 8 & 255) / 255.0;
-            subColor.z = (var9 & 255) / 255.0;
-            subColor.w = (var9 >>> 24) / 255.0;
+            var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 2065076;
+            subColor.x = (n2 >> 16 & 255) / 255.0;
+            subColor.y = (n2 >> 8 & 255) / 255.0;
+            subColor.z = (n2 & 255) / 255.0;
+            subColor.w = (n2 >>> 24) / 255.0;
             sub.scaleX = 1.8;
             sub.scaleY = 1.8;
-            var var174: Float = Math.PI * Std.random(10) * 0.2;
-            sub.rotation = var174;
+            var rotation: Float = Math.PI * Std.random(10) * 0.2;
+            sub.rotation = rotation;
             sub.alpha = 1.0;
             this.subSpr.push(sub);
         }
@@ -91,16 +91,16 @@ class BlobbySpit extends en.Bullet {
             var assetsGameElements3: SpriteLib = Assets.gameElements;
             var rtSpriteRandom58: ((Int) -> Int) = Std.random;
             var rtSpriteParent68: h2d.Object = null;
-            var rtSpriteZero58: Int = 0;
-            if (rtSpriteZero58 < 0 || !assetsGameElements3.groups.exists("bodyPart") || rtSpriteZero58 >= (assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length) {
+            var rtSpriteZero: Int = 0;
+            if (rtSpriteZero < 0 || !assetsGameElements3.groups.exists("bodyPart") || rtSpriteZero >= (assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
             }
-            var var203: Null<Int> = (rtSpriteRandom58 == null ? Std.random : rtSpriteRandom58)((assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length);
+            var n3: Null<Int> = (rtSpriteRandom58 == null ? Std.random : rtSpriteRandom58)((assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length);
             var rtSpriteSmooth68: Null<Bool> = null;
-            if (var203 == null) {
-                var203 = 0;
+            if (n3 == null) {
+                n3 = 0;
             }
-            var sub1: HSprite = new HSprite(assetsGameElements3, "bodyPart", var203);
+            var sub1: HSprite = new HSprite(assetsGameElements3, "bodyPart", n3);
             if (rtSpriteParent68 != null) {
                 rtSpriteParent68.addChild(sub1);
             }
@@ -119,28 +119,28 @@ class BlobbySpit extends en.Bullet {
             sub1Pivot2.usingFactor = true;
             sub1Pivot2.isUndefined = false;
             var sub1Color: h3d.Vector = sub1.color;
-            var var225: Null<Float> = 1.0;
-            if (var225 == null) {
-                var225 = 1.0;
+            var value2: Null<Float> = 1.0;
+            if (value2 == null) {
+                value2 = 1.0;
             }
-            var var235: Int = Std.int(cast(var225, Float) * 255.0) << 24 | 2065076;
-            sub1Color.x = (var235 >> 16 & 255) / 255.0;
-            sub1Color.y = (var235 >> 8 & 255) / 255.0;
-            sub1Color.z = (var235 & 255) / 255.0;
-            sub1Color.w = (var235 >>> 24) / 255.0;
+            var n4: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 2065076;
+            sub1Color.x = (n4 >> 16 & 255) / 255.0;
+            sub1Color.y = (n4 >> 8 & 255) / 255.0;
+            sub1Color.z = (n4 & 255) / 255.0;
+            sub1Color.w = (n4 >>> 24) / 255.0;
             sub1.scaleX = 1.8;
             sub1.scaleY = 1.8;
-            var var268: Float = Math.PI * Std.random(10) * 0.2;
-            sub1.rotation = var268;
+            var rotation2: Float = Math.PI * Std.random(10) * 0.2;
+            sub1.rotation = rotation2;
             sub1.alpha = 1.0;
             this.subSpr.push(sub1);
         }
-        var var276: Null<Float> = 2.0;
-        if (var276 == null) {
-            var276 = 1.0;
+        var value3: Null<Float> = 2.0;
+        if (value3 == null) {
+            value3 = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(1161471, 1.2 * cast(var276, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(1161471, 1.2 * cast(value3, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public override function onOutOfGameChange(): Void {
@@ -154,12 +154,12 @@ class BlobbySpit extends en.Bullet {
 
     public override function dispose(): Void {
         super.dispose();
-        var var2: Int = 0;
-        var subSpr2: Array<HSprite> = cast this.subSpr;
-        while (var2 < subSpr2.length) {
+        var n: Int = 0;
+        var subSpr: Array<HSprite> = cast this.subSpr;
+        while (n < subSpr.length) {
             var sub: HSprite;
-            sub = subSpr2[var2];
-            var2++;
+            sub = subSpr[n];
+            n++;
             if (sub != null && sub.parent != null) {
                 sub.parent.removeChild(sub);
             }
@@ -170,13 +170,13 @@ class BlobbySpit extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.rotation += (this.dx + this.bdx) * 0.2 * super.get_tmod();
-        var spr2: HSprite = this.spr;
-        spr2.rotation = this.rotation;
+        var spr: HSprite = this.spr;
+        spr.rotation = this.rotation;
         for (sub in this.subSpr) {
             sub.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
             sub.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
-            var var56: Float = sub.rotation + (this.dx + this.bdx) * 0.3 * super.get_tmod();
-            sub.rotation = var56;
+            var rotation: Float = sub.rotation + (this.dx + this.bdx) * 0.3 * super.get_tmod();
+            sub.rotation = rotation;
         }
         var cd: tool.Cooldown = this.cd;
         if (!cd._hasSetF(1526726656, (0.03 + Math.random() * 0.03) * cd.baseFps, false)) {

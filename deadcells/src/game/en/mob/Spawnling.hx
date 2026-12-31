@@ -20,8 +20,8 @@ class Spawnling extends en.Mob {
         this.radius = 16.799999999999997;
         this.cd._setS(125829120, 0.3, false);
         var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(125829120);
-        var var56: Float = (get3 == null ? 0.0 : get3.frames);
-        super.lockAiS(var56 / this.cd.baseFps);
+        var frames: Float = (get3 == null ? 0.0 : get3.frames);
+        super.lockAiS(frames / this.cd.baseFps);
         this.oldDir = this.dir;
         this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_spawner_pop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
     }
@@ -80,17 +80,17 @@ class Spawnling extends en.Mob {
         if (this.volteAnim < 1.0) {
             var spr4: HSprite = this.spr;
             var scaleX2: Float = spr4.scaleX;
-            var var43: Float = Math.sin(1.57 + this.volteAnim * 3.14);
-            spr4.scaleX = scaleX2 * -var43;
+            var value: Float = Math.sin(1.57 + this.volteAnim * 3.14);
+            spr4.scaleX = scaleX2 * -value;
             this.volteAnim += 0.16 * super.get_tmod();
         }
     }
 
     public override function behaviourAi(): Void {
         super.behaviourAi();
-        var var86: Bool;
+        var flag: Bool;
         if (!this.destroyed && this.source != null && !this.source.destroyed) {
-            var var20: Bool;
+            var flag2: Bool;
             if (this._level != null && (this._level == null ? null : this._level.map) != null) {
                 var groundMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var groundX: Int = this.cx;
@@ -100,24 +100,24 @@ class Spawnling extends en.Mob {
                         var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
                         var slopeX: Int = this.cx;
                         var slopeY: Int = this.cy;
-                        var20 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                        flag2 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        var20 = false;
+                        flag2 = false;
                     }
                 } else {
-                    var20 = true;
+                    flag2 = true;
                 }
             } else {
-                var20 = false;
+                flag2 = false;
             }
-            var86 = !var20;
+            flag = !flag2;
         } else {
-            var86 = true;
+            flag = true;
         }
-        if (var86 || this.source.get_pf() == null) {
+        if (flag || this.source.get_pf() == null) {
             return;
         }
-        var var151: Bool;
+        var flag3: Bool;
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             var groundMap: LevelMap = (this._level == null ? null : this._level.map);
             var groundX: Int = this.cx;
@@ -127,54 +127,54 @@ class Spawnling extends en.Mob {
                     var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
-                    var151 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                    flag3 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    var151 = false;
+                    flag3 = false;
                 }
             } else {
-                var151 = true;
+                flag3 = true;
             }
         } else {
-            var151 = false;
+            flag3 = false;
         }
-        var var35: Bool;
-        if (var151 && this.source.get_pf() == super.get_pf()) {
+        var flag4: Bool;
+        if (flag3 && this.source.get_pf() == super.get_pf()) {
             var source2: en.mob.Spawner = this.source;
-            var var156: Float;
+            var value: Float;
             if (source2 == null) {
-                var156 = 99999.0;
+                value = 99999.0;
             } else {
-                var var157: Float;
+                var value2: Float;
                 if (source2 == null) {
-                    var157 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var164: Float;
-                    var164 = this.cx + this.xr - (source2.cx + source2.xr);
-                    var var177: Float;
-                    var177 = this.cy + this.yr - roundtripScale * this.hei - (source2.cy + source2.yr - roundtripScale * source2.hei);
-                    var157 = var164 * var164 + var177 * var177;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (source2.cx + source2.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - roundtripScale * this.hei - (source2.cy + source2.yr - roundtripScale * source2.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var156 = Math.sqrt(var157);
+                value = Math.sqrt(value2);
             }
-            var35 = var156 >= 8.0;
+            flag4 = value >= 8.0;
         } else {
-            var35 = false;
+            flag4 = false;
         }
-        var var36: Bool;
-        if (var35 && this.aTarget == null) {
+        var flag5: Bool;
+        if (flag4 && this.aTarget == null) {
             var source3: en.mob.Spawner = this.source;
-            var dir2: Int = this.dir;
-            var var185: Int = (source3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (source3.cx + source3.xr) * 24.0 ? -1 : 1));
-            var36 = dir2 != var185;
+            var dir: Int = this.dir;
+            var dir3: Int = (source3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (source3.cx + source3.xr) * 24.0 ? -1 : 1));
+            flag5 = dir != dir3;
         } else {
-            var36 = false;
+            flag5 = false;
         }
-        if (var36) {
+        if (flag5) {
             this.move.stop();
             var source4: en.mob.Spawner = this.source;
-            var var199: Int = (source4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (source4.cx + source4.xr) * 24.0 ? -1 : 1));
-            super.setDirDelayed(var199);
+            var dir4: Int = (source4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (source4.cx + source4.xr) * 24.0 ? -1 : 1));
+            super.setDirDelayed(dir4);
         }
     }
 

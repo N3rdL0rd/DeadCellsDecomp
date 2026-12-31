@@ -22,45 +22,45 @@ class Blowgun extends tool.Cooldown.Weapon {
     }
 
     public function getAnimRatioFromAng(ang: Float): Float {
-        var var3: Float = (this.owner.dir == 1 ? 0.0 : Math.PI);
-        var var8: Float = ang;
-        while (var8 < -3.141592653589793) {
-            var8 += 6.283185307179586;
+        var pi: Float = (this.owner.dir == 1 ? 0.0 : Math.PI);
+        var ang2: Float = ang;
+        while (ang2 < -3.141592653589793) {
+            ang2 += 6.283185307179586;
         }
-        while (var8 > 3.141592653589793) {
-            var8 -= 6.283185307179586;
+        while (ang2 > 3.141592653589793) {
+            ang2 -= 6.283185307179586;
         }
-        var var19: Float = var3;
-        while (var19 < -3.141592653589793) {
-            var19 += 6.283185307179586;
+        var pi2: Float = pi;
+        while (pi2 < -3.141592653589793) {
+            pi2 += 6.283185307179586;
         }
-        while (var19 > 3.141592653589793) {
-            var19 -= 6.283185307179586;
+        while (pi2 > 3.141592653589793) {
+            pi2 -= 6.283185307179586;
         }
-        var var25: Float = var8 - var19;
-        while (var25 < -3.141592653589793) {
-            var25 += 6.283185307179586;
+        var value: Float = ang2 - pi2;
+        while (value < -3.141592653589793) {
+            value += 6.283185307179586;
         }
-        while (var25 > 3.141592653589793) {
-            var25 -= 6.283185307179586;
+        while (value > 3.141592653589793) {
+            value -= 6.283185307179586;
         }
-        var dist: Float = (var25 < 0.0 ? -var25 : var25);
+        var dist: Float = (value < 0.0 ? -value : value);
         return (ang > 0.0 ? 1 : -1) * dist / Math.PI + 0.5;
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         if (cinf.animId != null) {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId + (this.owner.affects[0].length > 0 ? "Crouch" : ""), null, null);
-            var var18: Float;
+            var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float;
                 cinfAnimSpd = cast(cinf.animSpd, Float);
-                var18 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
+                cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
-                var18 = 1.0;
+                cinfAnimSpd2 = 1.0;
             }
             if (!a.destroyed && a.stack.length > 0) {
-                a.stack[a.stack.length - 1].speed = var18;
+                a.stack[a.stack.length - 1].speed = cinfAnimSpd2;
             }
             if (cinf.animSpd != null && cast(cinf.animSpd, Float) < 0.0) {
                 a.reverse();
@@ -79,19 +79,19 @@ class Blowgun extends tool.Cooldown.Weapon {
                 return true;
             }
             var arg0Owner: en.Hero = this.owner;
-            var dir2: Int = arg0Owner.dir;
-            var var7: Int = (e == null ? arg0Owner.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1));
-            return dir2 != var7;
+            var dir: Int = arg0Owner.dir;
+            var dir3: Int = (e == null ? arg0Owner.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1));
+            return dir != dir3;
         });
         th.filterByDistance(rcase * 2.0, null, null);
         th.filterUntargetables();
         th.removeBreakables();
         th.filterBySight(null, (null : Null<Int>));
-        var var76: Null<Float> = 1.6;
-        if (var76 == null) {
-            var76 = 1.0;
+        var value: Null<Float> = 1.6;
+        if (value == null) {
+            value = 1.0;
         }
-        th.closestTo(th.owner, rcase * 2.0, var76);
+        th.closestTo(th.owner, rcase * 2.0, value);
         th.importantMob(2.0);
         th.is(en.Mob, cast 10);
         var t: Entity = th.getBest();
@@ -103,24 +103,24 @@ class Blowgun extends tool.Cooldown.Weapon {
             ang = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
         }
         var owner4: en.Hero = this.owner;
-        var createFromHeroWeapon2: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var var108: Null<Float> = this.itemInf.props.speed;
-        if (var108 == null) {
-            var108 = 1.0;
+        var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+        var speed: Null<Float> = this.itemInf.props.speed;
+        if (speed == null) {
+            speed = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(owner4, createFromHeroWeapon2, ang, var108, "smallArrow");
+        var b: en.Bullet = new en.Bullet(owner4, createFromHeroWeapon, ang, speed, "smallArrow");
         b.init();
         b.shootFromWeapon(this);
         b.maxDist = rcase * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().props.color, Int), 0.8, null);
         b.spr.set(null, "blowdart");
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var var186: Null<Float> = cast 2;
-        if (var186 == null) {
-            var186 = 1.0;
+        var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
+        var value2: Null<Float> = cast 2;
+        if (value2 == null) {
+            value2 = 1.0;
         }
         b.removeAllLights(true);
-        b.createLight(glowColor2, 1.2 * cast(var186, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
             if (a.isSuccess()) {
                 var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, e, this);
@@ -135,9 +135,9 @@ class Blowgun extends tool.Cooldown.Weapon {
         super.playReleaseSfx(null, null, (null : Null<Bool>), null, null);
         if (!this.cd.fastCheck.exists(1522532352)) {
             var ratio: Float = this.getAnimRatioFromAng(ang);
-            var setPlayRatio2: AnimManager = this.owner.spr.get_anim().play("blowgunAtkShoot", null, null).setPlayRatio(ratio);
-            if (!setPlayRatio2.destroyed && setPlayRatio2.stack.length > 0) {
-                setPlayRatio2.stack[setPlayRatio2.stack.length - 1].speed = 0.0;
+            var setPlayRatio: AnimManager = this.owner.spr.get_anim().play("blowgunAtkShoot", null, null).setPlayRatio(ratio);
+            if (!setPlayRatio.destroyed && setPlayRatio.stack.length > 0) {
+                setPlayRatio.stack[setPlayRatio.stack.length - 1].speed = 0.0;
             }
         }
         return false;

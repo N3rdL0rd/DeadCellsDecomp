@@ -109,8 +109,8 @@ class GameData implements hxbit.Serializable {
         for (k in user.itemMeta.permanentItems) {
             this.inventory.add(tool.InventItem.fromItem(k, null));
         }
-        var var158: Int = (isCustom && this.cgData.numMaxPotions >= 0 ? this.cgData.numMaxPotions : user.itemMeta.getHealingsCount());
-        this.healings = var158;
+        var numMaxPotions: Int = (isCustom && this.cgData.numMaxPotions >= 0 ? this.cgData.numMaxPotions : user.itemMeta.getHealingsCount());
+        this.healings = numMaxPotions;
     }
 
     public function getNextItemPermanentId(): Int {

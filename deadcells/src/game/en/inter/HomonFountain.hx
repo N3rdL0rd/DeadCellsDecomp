@@ -32,25 +32,25 @@ class HomonFountain extends en.Interactive {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(this._level.slib, "fountain", 0.5, 1.0, Const.DP_ROOM_FRONT, null, null, null);
-        var var33: Null<Int> = 0;
-        var var35: Null<Float> = 0.5;
-        var var37: Null<Float> = cast 1;
-        if (var37 == null) {
-            var37 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var35 == null) {
-            var35 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var33 == null) {
-            var33 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "fountain_add", var33);
+        var hSprite: HSprite = new HSprite(this._level.slib, "fountain_add", n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var35, Float);
-        pivot2.centerFactorY = cast(var37, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (__dcNs != null) {
@@ -59,25 +59,25 @@ class HomonFountain extends en.Interactive {
         this.glow = hSprite;
         this.glow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_FRONT);
-        var var52: Null<Int> = 0;
-        var var54: Null<Float> = 0.5;
-        var var26: Null<Float> = cast 1;
-        if (var26 == null) {
-            var26 = 0.0;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = cast 1;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var54 == null) {
-            var54 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var52 == null) {
-            var52 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "fountainFlowers", var52);
+        var hSprite2: HSprite = new HSprite(this._level.slib, "fountainFlowers", n2);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var54, Float);
-        pivot3.centerFactorY = cast(var26, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (__dcNs != null) {
@@ -90,14 +90,14 @@ class HomonFountain extends en.Interactive {
 
     public override function dispose(): Void {
         super.dispose();
-        var glow2: HSprite = this.glow;
-        if (glow2 != null && glow2.parent != null) {
-            glow2.parent.removeChild(glow2);
+        var glow: HSprite = this.glow;
+        if (glow != null && glow.parent != null) {
+            glow.parent.removeChild(glow);
         }
         this.glow = null;
-        var flowers2: HSprite = this.flowers;
-        if (flowers2 != null && flowers2.parent != null) {
-            flowers2.parent.removeChild(flowers2);
+        var flowers: HSprite = this.flowers;
+        if (flowers != null && flowers.parent != null) {
+            flowers.parent.removeChild(flowers);
         }
         this.flowers = null;
     }
@@ -113,8 +113,8 @@ class HomonFountain extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         if (this._level.game.hero.inventory.hasItem("HomKey") && !this._level.game.hasCinematic() && !this._level.game.hero.controlsLocked()) {
-            var var10: User = (this._level == null ? null : this._level.game.user);
-            if (var10.br_numActivated() != 5) {
+            var user: User = (this._level == null ? null : this._level.game.user);
+            if (user.br_numActivated() != 5) {
                 this.homonTip = this._level.game.hero.createTutoControlTip(28, GetText.inlineL113(Lang.t, "Quitter le corps", null));
             }
         }
@@ -131,8 +131,8 @@ class HomonFountain extends en.Interactive {
 
     public override function onActivateHomunculus(by: en.Homunculus): Void {
         super.onActivateHomunculus(by);
-        var var4: User = (this._level == null ? null : this._level.game.user);
-        if (var4.br_numActivated() == 5 && by.attachedToHero) {
+        var user: User = (this._level == null ? null : this._level.game.user);
+        if (user.br_numActivated() == 5 && by.attachedToHero) {
             by.say(GetText.inlineL113(Lang.t, "L'évacuation semble être bouchée...Il doit sûrement y avoir une autre issue.", null), null, null, null);
         } else {
             new HomunculusFountainExit();
@@ -141,43 +141,43 @@ class HomonFountain extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var glow2: HSprite = this.glow;
-        glow2.posChanged = true;
-        var var4: Float;
+        var glow: HSprite = this.glow;
+        glow.posChanged = true;
+        var x: Float;
         if (this.spr != null) {
-            var4 = this.spr.x;
+            x = this.spr.x;
         } else {
-            var4 = (this.cx + this.xr) * 24.0;
+            x = (this.cx + this.xr) * 24.0;
         }
-        @:bypassAccessor glow2.x = var4;
-        glow2.posChanged = true;
-        var var39: Float;
+        @:bypassAccessor glow.x = x;
+        glow.posChanged = true;
+        var y: Float;
         if (this.spr != null) {
-            var39 = this.spr.y;
+            y = this.spr.y;
         } else {
-            var39 = (this.cy + this.yr) * 24.0;
+            y = (this.cy + this.yr) * 24.0;
         }
-        @:bypassAccessor glow2.y = var39;
-        var var50: Float = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.12);
-        var var60: Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-        this.glow.alpha = var50 + var60;
-        var flowers2: HSprite = this.flowers;
-        flowers2.posChanged = true;
-        var var67: Float;
+        @:bypassAccessor glow.y = y;
+        var value: Float = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.12);
+        var value2: Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
+        this.glow.alpha = value + value2;
+        var flowers: HSprite = this.flowers;
+        flowers.posChanged = true;
+        var x2: Float;
         if (this.spr != null) {
-            var67 = this.spr.x;
+            x2 = this.spr.x;
         } else {
-            var67 = (this.cx + this.xr) * 24.0;
+            x2 = (this.cx + this.xr) * 24.0;
         }
-        @:bypassAccessor flowers2.x = var67;
-        flowers2.posChanged = true;
-        var var76: Float;
+        @:bypassAccessor flowers.x = x2;
+        flowers.posChanged = true;
+        var value3: Float;
         if (this.spr != null) {
-            var76 = this.spr.y;
+            value3 = this.spr.y;
         } else {
-            var76 = (this.cy + this.yr) * 24.0;
+            value3 = (this.cy + this.yr) * 24.0;
         }
-        @:bypassAccessor flowers2.y = var76 + 18.0;
+        @:bypassAccessor flowers.y = value3 + 18.0;
         if (!this.cd._hasSetF(1157627904, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.throneFountainDrips((this.cx + this.xr) * 24.0 - 55.199999999999996, (this.cy + this.yr) * 24.0 - 60.0, 1 + Std.random(3), 7979208);
         }
@@ -193,28 +193,28 @@ class HomonFountain extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var15: Bool;
+        var flag: Bool;
         if (this.homonTip != null) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var6: Float;
+            var value: Float;
             if (gameHero == null) {
-                var6 = 99999.0;
+                value = 99999.0;
             } else {
-                var var19: Float;
-                var19 = (this.cx + this.xr) * 24.0;
-                var var27: Float;
-                var27 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var var33: Float;
-                var33 = (gameHero.cx + gameHero.xr) * 24.0;
-                var var41: Float;
-                var41 = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
-                var6 = Math.sqrt((var19 - var33) * (var19 - var33) + (var27 - var41) * (var27 - var41));
+                var value2: Float;
+                value2 = (this.cx + this.xr) * 24.0;
+                var value3: Float;
+                value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var value4: Float;
+                value4 = (gameHero.cx + gameHero.xr) * 24.0;
+                var value5: Float;
+                value5 = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
             }
-            var15 = var6 > 120.0;
+            flag = value > 120.0;
         } else {
-            var15 = false;
+            flag = false;
         }
-        if (var15) {
+        if (flag) {
             this.homonTip.hide();
         }
     }

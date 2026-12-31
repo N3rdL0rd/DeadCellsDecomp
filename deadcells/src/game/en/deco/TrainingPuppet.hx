@@ -19,20 +19,20 @@ class TrainingPuppet extends en.deco.Pendulum {
     public override function initGfx(): Void {
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
-        var slib2: SpriteLib = this._level.slib;
+        var slib: SpriteLib = this._level.slib;
         var rtChooser:Int->Int = null;
         var rtParent:Null<h2d.Object> = null;
         var rtFirst = 0;
-        if (rtFirst < 0 || !slib2.groups.exists("puppet") || (slib2.groups.get("puppet") : LibGroup).frames.length <= rtFirst) {
+        if (rtFirst < 0 || !slib.groups.exists("puppet") || (slib.groups.get("puppet") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "puppet";
         }
-        var var17: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
-        var var18: Null<Int> = var17((slib2.groups.get("puppet") : LibGroup).frames.length);
+        var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
+        var n: Null<Int> = rtChooser2((slib.groups.get("puppet") : LibGroup).frames.length);
         var rtSmooth:Null<Bool> = null;
-        if (var18 == null) {
-            var18 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var dc: HSprite = new HSprite(slib2, "puppet", var18);
+        var dc: HSprite = new HSprite(slib, "puppet", n);
         if (rtParent != null) {
             rtParent.addChild(dc);
         }

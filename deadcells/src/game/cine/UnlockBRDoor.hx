@@ -5,9 +5,9 @@ class UnlockBRDoor extends GameCinematic {
     public function new(hero: en.Hero, doorIdx: Int) {
         super();
         var doorArr: Array<en.inter.door.BossRushDoor> = ([] : Array<en.inter.door.BossRushDoor>);
-        for (var15 in (cast pr.Level.inlineL41(hero._level.entitiesByClass, 64105) : Array<en.inter.door.BossRushDoor>)) {
-            if (var15.typeIdx == doorIdx) {
-                doorArr.push(var15);
+        for (item in (cast pr.Level.inlineL41(hero._level.entitiesByClass, 64105) : Array<en.inter.door.BossRushDoor>)) {
+            if (item.typeIdx == doorIdx) {
+                doorArr.push(item);
             }
         }
         var door: en.inter.door.BossRushDoor = null;

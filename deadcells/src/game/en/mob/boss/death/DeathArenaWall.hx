@@ -39,14 +39,14 @@ class DeathArenaWall extends en.inter.ForceField {
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         this.hide();
         if (this._level.game.isScoring()) {
-            var var9: Room;
+            var roomAt: Room;
             if (this._level == null) {
-                var9 = null;
+                roomAt = null;
             } else {
-                var var10: LevelMap = (this._level == null ? null : this._level.map);
-                var9 = var10.getRoomAt(this.cx, this.cy);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
-            if (var9.rType == "ScoreDoor") {
+            if (roomAt.rType == "ScoreDoor") {
                 HUD.ME.minimap.stopTracking(this);
             }
         }
@@ -60,9 +60,9 @@ class DeathArenaWall extends en.inter.ForceField {
         super.applyCollisions();
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         if (cast(feedbacks, Bool)) {
-            var audioTmp1 = this._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_mamatick_side_charge.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioTmp = this._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_mamatick_side_charge.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         }
         this.show();
     }
@@ -88,12 +88,12 @@ class DeathArenaWall extends en.inter.ForceField {
             if (spriteFrame < 0 || !assetsGameElements.groups.exists("WallCorps") || (assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length <= spriteFrame) {
                 throw "Unknown group " + "WallCorps";
             }
-            var var29: Null<Int> = (rndFunc == null ? Std.random : rndFunc)((assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length);
+            var n2: Null<Int> = (rndFunc == null ? Std.random : rndFunc)((assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length);
             var rtSpriteSmooth25: Null<Bool> = null;
-            if (var29 == null) {
-                var29 = 0;
+            if (n2 == null) {
+                n2 = 0;
             }
-            var spr: HSprite = new HSprite(assetsGameElements, "WallCorps", var29, null);
+            var spr: HSprite = new HSprite(assetsGameElements, "WallCorps", n2, null);
             if (rtSpriteParent25 != null) {
                 rtSpriteParent25.addChild(spr);
             }
@@ -114,7 +114,7 @@ class DeathArenaWall extends en.inter.ForceField {
             spr.rotation += Math.PI / 2.0;
             spr.scaleY = dirToHero;
             spr.x = posX;
-            var var44: h2d.col.IPoint;
+            var iPoint: h2d.col.IPoint;
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
                 var sprFrameData: FrameData = spr.frameData;
                 spr.rawTile.setPosition(sprFrameData.x, sprFrameData.y);
@@ -123,39 +123,39 @@ class DeathArenaWall extends en.inter.ForceField {
                 var realY2: Float = sprFrameData.realY;
                 var realWid2: Float = sprFrameData.realWid;
                 var realHei2: Float = sprFrameData.realHei;
-                var44 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var owner2836 = spr.pivot;
                 if (!owner2836.isUndefined && !owner2836.usingFactor) {
-                    var44.x = -Std.int(spr.pivot.coordX + realX2);
-                    var44.y = -Std.int(spr.pivot.coordY + realY2);
+                    iPoint.x = -Std.int(spr.pivot.coordX + realX2);
+                    iPoint.y = -Std.int(spr.pivot.coordY + realY2);
                 } else {
                     var owner3324 = spr.pivot;
                     if (!owner3324.isUndefined && owner3324.usingFactor) {
-                        var44.x = -Std.int(realWid2 * spr.pivot.centerFactorX + realX2);
-                        var44.y = -Std.int(realHei2 * spr.pivot.centerFactorY + realY2);
+                        iPoint.x = -Std.int(realWid2 * spr.pivot.centerFactorX + realX2);
+                        iPoint.y = -Std.int(realHei2 * spr.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
                 var rawTileWidth: Float = spr.rawTile.width;
                 var rawTileHeight: Float = spr.rawTile.height;
-                var44 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var owner3902 = spr.pivot;
                 if (!owner3902.isUndefined && !owner3902.usingFactor) {
-                        var44.x = -Std.int(spr.pivot.coordX);
-                    var44.y = -Std.int(spr.pivot.coordY);
+                        iPoint.x = -Std.int(spr.pivot.coordX);
+                    iPoint.y = -Std.int(spr.pivot.coordY);
                 } else {
                     var owner4209 = spr.pivot;
                     if (!owner4209.isUndefined && owner4209.usingFactor) {
-                        var44.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
-                        var44.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
+                        iPoint.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
+                        iPoint.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
                     }
                 }
             }
-            spr.rawTile.dx = var44.x;
-            spr.rawTile.dy = var44.y;
+            spr.rawTile.dx = iPoint.x;
+            spr.rawTile.dy = iPoint.y;
             spr.y = curY - spr.rawTile.width * 0.5;
             this._level.scroller.addChildAt(spr, Const.DP_ROOM_MAIN_BACK);
-            var var215: h2d.col.IPoint;
+            var iPoint2: h2d.col.IPoint;
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
                 var sprFrameData2: FrameData = spr.frameData;
                 spr.rawTile.setPosition(sprFrameData2.x, sprFrameData2.y);
@@ -164,36 +164,36 @@ class DeathArenaWall extends en.inter.ForceField {
                 var realY3: Float = sprFrameData2.realY;
                 var realWid3: Float = sprFrameData2.realWid;
                 var realHei3: Float = sprFrameData2.realHei;
-                var215 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 var owner5477 = spr.pivot;
                 if (!owner5477.isUndefined && !owner5477.usingFactor) {
-                    var215.x = -Std.int(spr.pivot.coordX + realX3);
-                    var215.y = -Std.int(spr.pivot.coordY + realY3);
+                    iPoint2.x = -Std.int(spr.pivot.coordX + realX3);
+                    iPoint2.y = -Std.int(spr.pivot.coordY + realY3);
                 } else {
                     { var pv2 = spr.pivot;
                 if (!pv2.isUndefined && pv2.usingFactor) {
-                        var215.x = -Std.int(realWid3 * spr.pivot.centerFactorX + realX3);
-                        var215.y = -Std.int(realHei3 * spr.pivot.centerFactorY + realY3);
+                        iPoint2.x = -Std.int(realWid3 * spr.pivot.centerFactorX + realX3);
+                        iPoint2.y = -Std.int(realHei3 * spr.pivot.centerFactorY + realY3);
                     } }
                 }
             } else {
                 var rawTileWidth2: Float = spr.rawTile.width;
                 var rawTileHeight2: Float = spr.rawTile.height;
-                var215 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 var pv1 = spr.pivot;
                 if (!pv1.isUndefined && !pv1.usingFactor) {
-                    var215.x = -Std.int(spr.pivot.coordX);
-                    var215.y = -Std.int(spr.pivot.coordY);
+                    iPoint2.x = -Std.int(spr.pivot.coordX);
+                    iPoint2.y = -Std.int(spr.pivot.coordY);
                 } else {
                     { var pv3 = spr.pivot;
                 if (!pv3.isUndefined && pv3.usingFactor) {
-                        var215.x = -Std.int(rawTileWidth2 * spr.pivot.centerFactorX);
-                        var215.y = -Std.int(rawTileHeight2 * spr.pivot.centerFactorY);
+                        iPoint2.x = -Std.int(rawTileWidth2 * spr.pivot.centerFactorX);
+                        iPoint2.y = -Std.int(rawTileHeight2 * spr.pivot.centerFactorY);
                     } }
                 }
             }
-            spr.rawTile.dx = var215.x;
-            spr.rawTile.dy = var215.y;
+            spr.rawTile.dx = iPoint2.x;
+            spr.rawTile.dy = iPoint2.y;
             curY -= spr.rawTile.width;
             this.wallSprites.push(spr);
         }
@@ -245,8 +245,8 @@ class DeathArenaWall extends en.inter.ForceField {
                 spr.parent.removeChild(spr);
             }
         }
-        var wallSprites2: Array<HSprite> = cast this.wallSprites;
-        wallSprites2.splice(0, wallSprites2.length);
+        var wallSprites: Array<HSprite> = cast this.wallSprites;
+        wallSprites.splice(0, wallSprites.length);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

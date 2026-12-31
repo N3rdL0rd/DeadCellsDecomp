@@ -15,26 +15,26 @@ class ExitToRichterCastle extends en.Interactive {
     }
 
     public function get_active(): Bool {
-        var var16: Bool;
+        var flag: Bool;
         if (this.richterProgressCheck()) {
             var userStory: tool.StoryManager = this._level.game.user.story;
-            var var7: Null<Int> = (userStory.counters.exists("richterDeath") ? userStory.counters.get("richterDeath") : 0);
-            var16 = var7 != 1;
+            var counter: Null<Int> = (userStory.counters.exists("richterDeath") ? userStory.counters.get("richterDeath") : 0);
+            flag = counter != 1;
         } else {
-            var16 = false;
+            flag = false;
         }
-        var var27: Null<Int>;
-        if (var16) {
+        var counter2: Null<Int>;
+        if (flag) {
             var userStory2: tool.StoryManager = this._level.game.user.story;
             if (userStory2.counters.exists("richterCastleComplete")) {
-                var27 = userStory2.counters.get("richterCastleComplete");
+                counter2 = userStory2.counters.get("richterCastleComplete");
             } else {
-                var27 = 0;
+                counter2 = 0;
             }
         } else {
             return false;
         }
-        return var27 != 1;
+        return counter2 != 1;
     }
 
     public override function init(): Void {
@@ -43,14 +43,14 @@ class ExitToRichterCastle extends en.Interactive {
             (new en.inter.ItemDrop(this._level, this.cx - 4, this.cy, tool.InventItem.fromItem("DeathCells", null), true, false)).init();
         }
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var37: Null<Int> = (userStory.counters.exists("richterCastleComplete") ? userStory.counters.get("richterCastleComplete") : 0);
-        if (var37 == 1 && !this._level.game.user.itemMeta.hasRevealedItem("RichterROB") && !this._level.game.hero.hasBlueprint("RichterROB")) {
+        var counter: Null<Int> = (userStory.counters.exists("richterCastleComplete") ? userStory.counters.get("richterCastleComplete") : 0);
+        if (counter == 1 && !this._level.game.user.itemMeta.hasRevealedItem("RichterROB") && !this._level.game.hero.hasBlueprint("RichterROB")) {
             this._level.game.user.itemMeta.unlockItem("RichterROB");
             this._level.game.log.blueprint("RichterROB", "Enigma", true, false);
         }
         var userStory2: tool.StoryManager = this._level.game.user.story;
-        var var68: Null<Int> = (userStory2.counters.exists("richterCastleTpSword") ? userStory2.counters.get("richterCastleTpSword") : 0);
-        if (var68 == 1 && !this._level.game.user.itemMeta.hasRevealedItem("TPSword") && !this._level.game.hero.hasBlueprint("TPSword")) {
+        var counter2: Null<Int> = (userStory2.counters.exists("richterCastleTpSword") ? userStory2.counters.get("richterCastleTpSword") : 0);
+        if (counter2 == 1 && !this._level.game.user.itemMeta.hasRevealedItem("TPSword") && !this._level.game.hero.hasBlueprint("TPSword")) {
             this._level.game.user.itemMeta.revealItem("TPSword", true);
             this._level.game.log.blueprint("TPSword", "Enigma", true, false);
             this._level.game.user.story.counters.set("richterCastleTpSword", 0);
@@ -83,35 +83,35 @@ class ExitToRichterCastle extends en.Interactive {
     public override function canBeActivated(by: en.Hero): Bool {
         var richterProgress: Null<Int> = this._level.game.user.story.getNpcProgress(NpcId.RichterNpc);
         var userStory2: tool.StoryManager = this._level.game.user.story;
-        var var9: Null<Int> = (userStory2.counters.exists("richterDeath") ? userStory2.counters.get("richterDeath") : 0);
-        var hasRichterDeath: Bool = var9 == 1;
+        var counter: Null<Int> = (userStory2.counters.exists("richterDeath") ? userStory2.counters.get("richterDeath") : 0);
+        var hasRichterDeath: Bool = counter == 1;
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var50: Null<Int> = (userStory.counters.exists("richterCastleComplete") ? userStory.counters.get("richterCastleComplete") : 0);
-        var hasRichterComplete: Bool = var50 == 1;
+        var counter2: Null<Int> = (userStory.counters.exists("richterCastleComplete") ? userStory.counters.get("richterCastleComplete") : 0);
+        var hasRichterComplete: Bool = counter2 == 1;
         var isActive: Bool = this.get_active();
         if (super.canBeActivated(by) && this.get_active()) {
             if (by._level != null) {
-                var var19: LevelMap = (by._level == null ? null : by._level.map);
-                if (var19 != null) {
-                    var var59: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap: LevelMap = (by._level == null ? null : by._level.map);
+                if (levelMap != null) {
+                    var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
                     var byCx: Int;
                     byCx = by.cx;
-                    var var62: Int;
-                    var62 = by.cy + 1;
-                    if (var59.hasColl(byCx, var62)) {
+                    var n: Int;
+                    n = by.cy + 1;
+                    if (levelMap2.hasColl(byCx, n)) {
                         var byYr: Float;
                         byYr = by.yr;
-                        var var23: LevelMap = (by._level == null ? null : by._level.map);
-                        if (byYr >= var23.getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                        var levelMap3: LevelMap = (by._level == null ? null : by._level.map);
+                        if (byYr >= levelMap3.getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
                             return true;
                         }
                     }
-                    var var86: LevelMap;
+                    var levelMap4: LevelMap;
                     if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
                         if (by._level == null) {
-                            var86 = null;
+                            levelMap4 = null;
                         } else {
-                            var86 = by._level.map;
+                            levelMap4 = by._level.map;
                         }
                     } else {
                         return false;
@@ -120,13 +120,13 @@ class ExitToRichterCastle extends en.Interactive {
                     byCx2 = by.cx;
                     var byCy: Int;
                     byCy = by.cy;
-                    var var97: Int;
-                    if (byCx2 >= 0 && byCx2 < var86.wid && byCy >= 0 && byCy < var86.hei) {
-                        var97 = var86.collisions[byCx2 + byCy * var86.wid];
+                    var collision: Int;
+                    if (byCx2 >= 0 && byCx2 < levelMap4.wid && byCy >= 0 && byCy < levelMap4.hei) {
+                        collision = levelMap4.collisions[byCx2 + byCy * levelMap4.wid];
                     } else {
                         return false;
                     }
-                    return var97 & 512 != 0;
+                    return collision & 512 != 0;
                 }
             }
             return false;

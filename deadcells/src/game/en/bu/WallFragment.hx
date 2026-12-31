@@ -21,19 +21,19 @@ class WallFragment extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
+        var spr: HSprite = this.spr;
         var rtLib:SpriteLib = null;
         var rtRandom = Std.random;
-        var lib2: SpriteLib = spr2.lib;
+        var lib: SpriteLib = spr.lib;
         var rtFrame = 0;
-        if (rtFrame < 0 || !lib2.groups.exists("rockStomper") || (lib2.groups.get("rockStomper") : LibGroup).frames.length <= rtFrame) {
+        if (rtFrame < 0 || !lib.groups.exists("rockStomper") || (lib.groups.get("rockStomper") : LibGroup).frames.length <= rtFrame) {
             throw "Unknown group " + "rockStomper";
         }
-        var var46: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("rockStomper") : LibGroup).frames.length);
-                spr2.set(rtLib, "rockStomper", var46);
+        var n: Int = (rtRandom == null ? Std.random : rtRandom)((lib.groups.get("rockStomper") : LibGroup).frames.length);
+                spr.set(rtLib, "rockStomper", n);
         this.bulletRotation = Math.random() * 6.28;
-        var var116: Float = Math.random() * 0.30000000000000004;
-        this.sprScaleX = this.sprScaleY = 1.2 + var116;
+        var value: Float = Math.random() * 0.30000000000000004;
+        this.sprScaleX = this.sprScaleY = 1.2 + value;
         this.dr = (0.03 + Math.random() * 0.04000000000000001) * (Std.random(2) * 2 - 1);
     }
 

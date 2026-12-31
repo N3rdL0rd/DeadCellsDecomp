@@ -74,10 +74,10 @@ class DookuHead extends Entity {
             targetPos3.cy = this.hero.cy;
         } else {
             var targetPos2: tool.CPoint = this.targetPos;
-            var var43: Int = Std.int(this.dooku.headlaserTargetX / 24.0);
-            var var19: Int = Std.int(this.dooku.headlaserTargetY / 24.0);
-            targetPos2.cx = var43;
-            targetPos2.cy = var19;
+            var cx: Int = Std.int(this.dooku.headlaserTargetX / 24.0);
+            var cy: Int = Std.int(this.dooku.headlaserTargetY / 24.0);
+            targetPos2.cx = cx;
+            targetPos2.cy = cy;
         }
         if (this.targetPos.cy < this.cy + 1) {
             if (this.cd.fastCheck.exists(1612709888)) {
@@ -88,8 +88,8 @@ class DookuHead extends Entity {
             } else {
                 this.changeSpr("dookuHeadRightOpen", "dookuHeadRight");
             }
-            var spr2: HSprite = this.spr;
-            spr2.rotation = 0.0;
+            var spr: HSprite = this.spr;
+            spr.rotation = 0.0;
             return;
         }
         this.setAngle();
@@ -124,8 +124,8 @@ class DookuHead extends Entity {
 
     public function setAngle(): Void {
         this.targetAngle = Math.atan2(this.targetPos.cy - (this.cy + this.yr), this.targetPos.cx - (this.cx + this.xr)) * 57.29577951308232;
-        var spr2: HSprite = this.spr;
-        spr2.rotation = 0.01745329238 * (this.targetAngle / 180.0 * 50.0 - 20.0);
+        var spr: HSprite = this.spr;
+        spr.rotation = 0.01745329238 * (this.targetAngle / 180.0 * 50.0 - 20.0);
     }
 
     public function updateSpr(): Void {
@@ -218,9 +218,9 @@ class DookuHead extends Entity {
     }
 
     public function targetAndLock(tCx: Int, tCy: Int): Void {
-        var targetPos2: tool.CPoint = this.targetPos;
-        targetPos2.cx = tCx;
-        targetPos2.cy = tCy;
+        var targetPos: tool.CPoint = this.targetPos;
+        targetPos.cx = tCx;
+        targetPos.cy = tCy;
         this.setAngle();
         this.updateSpr();
         this.lock();
@@ -235,8 +235,8 @@ class DookuHead extends Entity {
         if (forcedTargetAngle != null) {
             this.targetAngle = cast(forcedTargetAngle, Float);
         }
-        var spr2: HSprite = this.spr;
-        spr2.set(null, newSpr);
+        var spr: HSprite = this.spr;
+        spr.set(null, newSpr);
         this.holdCond = cond;
         this.lock();
     }

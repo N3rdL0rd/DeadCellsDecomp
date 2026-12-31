@@ -41,30 +41,30 @@ class GoldDigger extends tool.Cooldown.Weapon {
         }
         {
             var owner2: en.Hero = this.owner;
-            var var87: Float = 0.2 * this.owner.dir;
+            var value: Float = 0.2 * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var91: Int = (var87 > 0.0 ? 1 : -1);
-                var var99: Float = 0.5 + (owner2.dx + owner2.bdx + (var87 < 0.0 ? -var87 : var87)) * 5.0;
-                var var101: Float;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var101 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var104: Float;
-                    var104 = owner2.cx + owner2.xr;
-                    var var106: Int;
-                    if (var91 == -1) {
-                        var106 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var106 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var113: Float;
-                    var113 = var104 - var106;
-                    var101 = (var113 < 0.0 ? -var113 : var113);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var99 < var101) {
-                    (cast owner2 : Entity).bump(var87, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -94,11 +94,11 @@ class GoldDigger extends tool.Cooldown.Weapon {
                 owner5 = this.owner;
                 var item3: tool.InventItem;
                 item3 = this.item;
-                var var199: Int;
-                var199 = (Std.int(cast(this.itemInf.props.range, Float)) : Int) * this.owner.dir;
+                var n2: Int;
+                n2 = (Std.int(cast(this.itemInf.props.range, Float)) : Int) * this.owner.dir;
                 var assetsFxTile: tool.FxTileCache;
                 assetsFxTile = Assets.fxTile;
-                new pow.SeismicStomp(owner5, item3, false, true, var199, 16777215, null, assetsFxTile._fxBigGoldenRock[Std.random(assetsFxTile._fxBigGoldenRock.length)], null);
+                new pow.SeismicStomp(owner5, item3, false, true, n2, 16777215, null, assetsFxTile._fxBigGoldenRock[Std.random(assetsFxTile._fxBigGoldenRock.length)], null);
             }
             var owner6: en.Hero = this.owner;
             var owner7: en.Hero = this.owner;
@@ -107,37 +107,37 @@ class GoldDigger extends tool.Cooldown.Weapon {
         var item4: tool.InventItem = this.item;
         if (item4._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item4.kind;
-            var var55: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item4.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam261):
-                    var55 = enumParam261;
+                    enumParam = enumParam261;
                 case Active(enumParam262):
-                    var55 = enumParam262;
+                    enumParam = enumParam262;
                 case Talisman(enumParam263):
-                    var55 = enumParam263;
+                    enumParam = enumParam263;
                 case BagItem(enumParam264):
-                    var55 = enumParam264;
+                    enumParam = enumParam264;
                 case __D_Passive:
-                    var55 = null;
+                    enumParam = null;
                 case Consumable(enumParam265):
-                    var55 = enumParam265;
+                    enumParam = enumParam265;
                 case PreciousLoot(enumParam266):
-                    var55 = enumParam266;
+                    enumParam = enumParam266;
                 case Meta(enumParam267):
-                    var55 = enumParam267;
+                    enumParam = enumParam267;
                 case Perk(enumParam268):
-                    var55 = enumParam268;
+                    enumParam = enumParam268;
                 case Skin(enumParam269):
-                    var55 = enumParam269;
+                    enumParam = enumParam269;
                 case Head(enumParam270):
-                    var55 = enumParam270;
+                    enumParam = enumParam270;
                 case Aspect(enumParam271):
-                    var55 = enumParam271;
+                    enumParam = enumParam271;
                 case BossRushStatueUnlock(enumParam272):
-                    var55 = enumParam272;
+                    enumParam = enumParam272;
             }
-            item4._itemData = dataItem.byId.get(var55);
+            item4._itemData = dataItem.byId.get(enumParam);
         }
         var inf: Rows.ItemRow2 = item4._itemData;
         var anyHit: Bool = false;
@@ -146,8 +146,8 @@ class GoldDigger extends tool.Cooldown.Weapon {
         if (owner8._team == null) {
             e = null;
         } else {
-            var var252: tool.Team = owner8._team;
-            e = var252.opponentsIterator.reset(var252);
+            var team: tool.Team = owner8._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -162,16 +162,16 @@ class GoldDigger extends tool.Cooldown.Weapon {
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var moneyRef: Float;
-        var var39: Float;
-        var var185: Float;
-        var var218: Float;
+        var value: Float;
+        var propsPrct2: Float;
+        var value2: Float;
         super.hitFromWeapon(e, _cycle);
         var critMul: Float = 1.0;
         if (this.item.hasAffix("FilthyRich")) {
             var money: Int = this.owner._level.game.data.money;
             var propsCount: Null<Int> = (cast Data.affix.byId.get("FilthyRich") : Rows.AffixRow).props.count;
-            var var22: libs.Rand = null;
-            var var58: Bool = false;
+            var rand: libs.Rand = null;
+            var flag: Bool = false;
             if (propsCount == null) {
                 moneyRef = 0.0;
             } else {
@@ -182,32 +182,32 @@ class GoldDigger extends tool.Cooldown.Weapon {
                     case TBool:
                         moneyRef = (cast(propsCount, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                            var var34: Array<Float> = cast cast propsCount;
-                            if (var34.length == 1) {
-                                if (var58 || Cdb.NO_RANDOM) {
-                                    moneyRef = var34[0];
+                            var propsCount2: Array<Float> = cast cast propsCount;
+                            if (propsCount2.length == 1) {
+                                if (flag || Cdb.NO_RANDOM) {
+                                    moneyRef = propsCount2[0];
                                 } else {
-                                    var var72: Float = var34[0];
-                                    if (var22 == null) {
-                                        var39 = 0.9 + Math.random() * 0.20000000000000007;
+                                    var propsCount3: Float = propsCount2[0];
+                                    if (rand == null) {
+                                        value = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var39 = 0.9 + var22.rand() * 0.20000000000000007;
+                                        value = 0.9 + rand.rand() * 0.20000000000000007;
                                     }
-                                    var var94: Float = var72 * var39;
-                                    var var107: Float = (Type.typeof(var34[0]) == Type.ValueType.TInt ? Std.int((var94 > 0.0 ? var94 + 0.5 : (var94 < 0.0 ? var94 - 0.5 : 0.0))) : var94);
-                                    moneyRef = var107;
+                                    var value3: Float = propsCount3 * value;
+                                    var value4: Float = (Type.typeof(propsCount2[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
+                                    moneyRef = value4;
                                 }
                             } else {
-                                if (var58) {
-                                    moneyRef = (var34[0] + var34[1]) * 0.5;
+                                if (flag) {
+                                    moneyRef = (propsCount2[0] + propsCount2[1]) * 0.5;
                                 } else {
-                                    if (var22 == null) {
-                                        var var125: Float = var34[0];
-                                        var var131: Float = var34[1];
-                                        moneyRef = var125 + Math.random() * (var131 - var125);
+                                    if (rand == null) {
+                                        var propsCount4: Float = propsCount2[0];
+                                        var propsCount5: Float = propsCount2[1];
+                                        moneyRef = propsCount4 + Math.random() * (propsCount5 - propsCount4);
                                     } else {
-                                        var var141: Float = var34[0];
-                                        moneyRef = var141 + var22.rand() * (var34[1] - var141);
+                                        var propsCount6: Float = propsCount2[0];
+                                        moneyRef = propsCount6 + rand.rand() * (propsCount2[1] - propsCount6);
                                     }
                                 }
                             }
@@ -220,56 +220,56 @@ class GoldDigger extends tool.Cooldown.Weapon {
                 }
             }
             var propsPrct: Null<Float> = (cast Data.affix.byId.get("FilthyRich") : Rows.AffixRow).props.prct;
-            var var38: libs.Rand = null;
-            var var183: Bool = false;
+            var rand2: libs.Rand = null;
+            var flag2: Bool = false;
             if (propsPrct == null) {
-                var185 = 0.0;
+                propsPrct2 = 0.0;
             } else {
                 var typeof3: Type.ValueType = Type.typeof(propsPrct);
                 switch (typeof3) {
                     case TInt, TFloat:
-                        var185 = cast(propsPrct, Float);
+                        propsPrct2 = cast(propsPrct, Float);
                     case TBool:
-                        var185 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
+                        propsPrct2 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                            var var196: Array<Float> = cast cast propsPrct;
-                            if (var196.length == 1) {
-                                if (var183 || Cdb.NO_RANDOM) {
-                                    var185 = var196[0];
+                            var propsPrct3: Array<Float> = cast cast propsPrct;
+                            if (propsPrct3.length == 1) {
+                                if (flag2 || Cdb.NO_RANDOM) {
+                                    propsPrct2 = propsPrct3[0];
                                 } else {
-                                    var var209: Float = var196[0];
-                                    if (var38 == null) {
-                                        var218 = 0.9 + Math.random() * 0.20000000000000007;
+                                    var propsPrct4: Float = propsPrct3[0];
+                                    if (rand2 == null) {
+                                        value2 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var218 = 0.9 + var38.rand() * 0.20000000000000007;
+                                        value2 = 0.9 + rand2.rand() * 0.20000000000000007;
                                     }
-                                    var var235: Float = var209 * var218;
-                                    var var250: Float = (Type.typeof(var196[0]) == Type.ValueType.TInt ? Std.int((var235 > 0.0 ? var235 + 0.5 : (var235 < 0.0 ? var235 - 0.5 : 0.0))) : var235);
-                                    var185 = var250;
+                                    var value5: Float = propsPrct4 * value2;
+                                    var value6: Float = (Type.typeof(propsPrct3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                    propsPrct2 = value6;
                                 }
                             } else {
-                                if (var183) {
-                                    var185 = (var196[0] + var196[1]) * 0.5;
+                                if (flag2) {
+                                    propsPrct2 = (propsPrct3[0] + propsPrct3[1]) * 0.5;
                                 } else {
-                                    if (var38 == null) {
-                                        var var268: Float = var196[0];
-                                        var var274: Float = var196[1];
-                                        var185 = var268 + Math.random() * (var274 - var268);
+                                    if (rand2 == null) {
+                                        var propsPrct5: Float = propsPrct3[0];
+                                        var propsPrct6: Float = propsPrct3[1];
+                                        propsPrct2 = propsPrct5 + Math.random() * (propsPrct6 - propsPrct5);
                                     } else {
-                                        var var284: Float = var196[0];
-                                        var185 = var284 + var38.rand() * (var196[1] - var284);
+                                        var propsPrct7: Float = propsPrct3[0];
+                                        propsPrct2 = propsPrct7 + rand2.rand() * (propsPrct3[1] - propsPrct7);
                                     }
                                 }
                             }
                     case TClass(String):
-                                var185 = cast(Std.parseInt("0x" + (propsPrct == null ? null : Std.string(propsPrct)).substr(1, 999)), Int);
+                                propsPrct2 = cast(Std.parseInt("0x" + (propsPrct == null ? null : Std.string(propsPrct)).substr(1, 999)), Int);
                     case TClass(_):
-                                var185 = 0.0;
+                                propsPrct2 = 0.0;
                     default:
-                        var185 = 0.0;
+                        propsPrct2 = 0.0;
                 }
             }
-            var prctRef: Float = var185 - 1.0;
+            var prctRef: Float = propsPrct2 - 1.0;
             var bonusCritMul: Float = money / moneyRef * prctRef;
             critMul += bonusCritMul;
         }
@@ -279,19 +279,19 @@ class GoldDigger extends tool.Cooldown.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         e.bump(cast(((super.isLastCycle() ? this.itemInf.props.bump : 0.2) : Null<Float>), Float) * this.owner.dir * e.getDiminishingFactor(52, 2, 10, null), 0.0, null);
         if (atk.inflictedDmg > 0 && Std.is(e, en.Mob) && !(cast e : en.Mob).isTrashMob()) {
-            var var352: Float = 1.0 + Math.random() * cast(this.itemInf.props.prct, Float);
-            this.dropGold(Std.int(cast(this.itemInf.props.count, Int) * var352), Std.int(cast(this.itemInf.props.size, Float) * var352), e);
+            var value7: Float = 1.0 + Math.random() * cast(this.itemInf.props.prct, Float);
+            this.dropGold(Std.int(cast(this.itemInf.props.count, Int) * value7), Std.int(cast(this.itemInf.props.size, Float) * value7), e);
         }
     }
 
     public function drop(amount: Int, from: Entity): Void {
-        var var23: Float = ((from.cy + from.yr) * 24.0 - from.hei * 0.5) / 24.0;
-        var droppedGold: en.Loot = en.Loot.create(LootType.MoneyGold(amount), this.owner._level, from.cx, Std.int(var23));
+        var value: Float = ((from.cy + from.yr) * 24.0 - from.hei * 0.5) / 24.0;
+        var droppedGold: en.Loot = en.Loot.create(LootType.MoneyGold(amount), this.owner._level, from.cx, Std.int(value));
         droppedGold.dy = -(0.3 + Math.random() * 0.2);
-        var var34: Float = -0.15 + Math.random() * 0.55;
-        var owner2: en.Hero = this.owner;
-        droppedGold.dx = var34 * (from == null ? owner2.dir : {
-            var ownerX = (owner2.cx + owner2.xr) * 24.0;
+        var value2: Float = -0.15 + Math.random() * 0.55;
+        var owner: en.Hero = this.owner;
+        droppedGold.dx = value2 * (from == null ? owner.dir : {
+            var ownerX = (owner.cx + owner.xr) * 24.0;
             (from.cx + from.xr) * 24.0 < ownerX ? -1 : 1;
         });
     }
@@ -299,8 +299,8 @@ class GoldDigger extends tool.Cooldown.Weapon {
     public function dropGold(goldAmount: Int, dropNumber: Int, from: Entity): Void {
         var totalDropped: Int = 0;
         var i: Int = 0;
-        var var7: Int = dropNumber - 1;
-        while (i < var7) {
+        var n: Int = dropNumber - 1;
+        while (i < n) {
             i++;
             var droppedAmount: Int = Math.floor(goldAmount / dropNumber);
             totalDropped += droppedAmount;
@@ -317,18 +317,18 @@ class GoldDigger extends tool.Cooldown.Weapon {
             if (evolvedAnim != null) {
                 var a: AnimManager;
                 a = this.owner.spr.get_anim().play(evolvedAnim, null, null).stopOnLastFrame();
-                var var15: Float;
+                var cinfAnimSpd2: Float;
                 if (cinf.animSpd != null) {
                     var cinfAnimSpd: Float;
                     cinfAnimSpd = cast(cinf.animSpd, Float);
-                    var15 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
+                    cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
                 } else {
-                    var15 = 1.0;
+                    cinfAnimSpd2 = 1.0;
                 }
-                var var31: Float;
-                var31 = var15 * super.get_curSkill().getCastSpeed();
+                var speed: Float;
+                speed = cinfAnimSpd2 * super.get_curSkill().getCastSpeed();
                 if (!a.destroyed && a.stack.length > 0) {
-                    a.stack[a.stack.length - 1].speed = var31;
+                    a.stack[a.stack.length - 1].speed = speed;
                 }
                 if (cinf.animSpd != null && cast(cinf.animSpd, Float) < 0.0) {
                     a.reverse();
@@ -343,74 +343,74 @@ class GoldDigger extends tool.Cooldown.Weapon {
         var newItem: tool.InventItem = this.item.clone(true, this.itemInf.commonProps.item);
         this.owner.inventory.replace(this.item, newItem);
         this.item = newItem;
-        var item2: tool.InventItem = this.item;
-        var var15: String;
-        if (item2._itemData == null) {
+        var item: tool.InventItem = this.item;
+        var enumParam: String;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            switch (kind) {
                 case Weapon(enumParam55):
-                    var15 = enumParam55;
+                    enumParam = enumParam55;
                 case Active(enumParam56):
-                    var15 = enumParam56;
+                    enumParam = enumParam56;
                 case Talisman(enumParam57):
-                    var15 = enumParam57;
+                    enumParam = enumParam57;
                 case BagItem(enumParam58):
-                    var15 = enumParam58;
+                    enumParam = enumParam58;
                 case __D_Passive:
-                    var15 = null;
+                    enumParam = null;
                 case Consumable(enumParam59):
-                    var15 = enumParam59;
+                    enumParam = enumParam59;
                 case PreciousLoot(enumParam60):
-                    var15 = enumParam60;
+                    enumParam = enumParam60;
                 case Meta(enumParam61):
-                    var15 = enumParam61;
+                    enumParam = enumParam61;
                 case Perk(enumParam62):
-                    var15 = enumParam62;
+                    enumParam = enumParam62;
                 case Skin(enumParam63):
-                    var15 = enumParam63;
+                    enumParam = enumParam63;
                 case Head(enumParam64):
-                    var15 = enumParam64;
+                    enumParam = enumParam64;
                 case Aspect(enumParam65):
-                    var15 = enumParam65;
+                    enumParam = enumParam65;
                 case BossRushStatueUnlock(enumParam66):
-                    var15 = enumParam66;
+                    enumParam = enumParam66;
             }
-            item2._itemData = dataItem.byId.get(var15);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        this.itemInf = item2._itemData;
+        this.itemInf = item._itemData;
         if (super.get_hudSkill() != null) {
             var hudSkill: Skill = super.get_hudSkill();
             var itemKind: tool.InventItemKind = this.item.kind;
             switch (itemKind) {
                 case Weapon(enumParam67):
-                    var15 = enumParam67;
+                    enumParam = enumParam67;
                 case Active(enumParam68):
-                    var15 = enumParam68;
+                    enumParam = enumParam68;
                 case Talisman(enumParam69):
-                    var15 = enumParam69;
+                    enumParam = enumParam69;
                 case BagItem(enumParam70):
-                    var15 = enumParam70;
+                    enumParam = enumParam70;
                 case __D_Passive:
-                    var15 = null;
+                    enumParam = null;
                 case Consumable(enumParam71):
-                    var15 = enumParam71;
+                    enumParam = enumParam71;
                 case PreciousLoot(enumParam72):
-                    var15 = enumParam72;
+                    enumParam = enumParam72;
                 case Meta(enumParam73):
-                    var15 = enumParam73;
+                    enumParam = enumParam73;
                 case Perk(enumParam74):
-                    var15 = enumParam74;
+                    enumParam = enumParam74;
                 case Skin(enumParam75):
-                    var15 = enumParam75;
+                    enumParam = enumParam75;
                 case Head(enumParam76):
-                    var15 = enumParam76;
+                    enumParam = enumParam76;
                 case Aspect(enumParam77):
-                    var15 = enumParam77;
+                    enumParam = enumParam77;
                 case BossRushStatueUnlock(enumParam78):
-                    var15 = enumParam78;
+                    enumParam = enumParam78;
             }
-            hudSkill.setIcon(Assets.getItem(var15));
+            hudSkill.setIcon(Assets.getItem(enumParam));
         }
     }
 

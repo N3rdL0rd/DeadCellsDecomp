@@ -25,9 +25,9 @@ class Shark extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Shark_Weapon_Thrown.atlas");
-        var var6: Int = Const.DP_ROOM_MAIN;
+        var dpRoomMain: Int = Const.DP_ROOM_MAIN;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "thrown", 0.5, 0.5, var6, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Shark_Weapon_Thrown0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "thrown", 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Shark_Weapon_Thrown0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("thrown", 0, 2.0, null);
     }
 
@@ -39,74 +39,74 @@ class Shark extends en.Bullet {
         if (this.sharknadoed) {
             this.forceRetrieveAmmo = true;
             super.attachFakeBulletBounce();
-            var var12: Bool;
+            var flag: Bool;
             if (Std.is(e, en.Mob)) {
-                var var5: en.Mob;
-                var5 = (cast e : en.Mob);
-                if (var5._infos == null) {
-                    var5._infos = Data.mob.byId.get(var5.type);
+                var mob: en.Mob;
+                mob = (cast e : en.Mob);
+                if (mob._infos == null) {
+                    mob._infos = Data.mob.byId.get(mob.type);
                 }
-                var12 = var5._infos.genTags & 1 << 2 != 0;
+                flag = mob._infos.genTags & 1 << 2 != 0;
             } else {
-                var12 = false;
+                flag = false;
             }
-            if (var12) {
+            if (flag) {
                 var _atk: tool.atk.AttackData;
                 _atk = this.atk;
-                var baseDmg2: Dynamic;
-                baseDmg2 = _atk.baseDmg;
-                var var17: libs.Rand;
-                var17 = null;
-                var var47: Bool;
-                var47 = false;
+                var baseDmg: Dynamic;
+                baseDmg = _atk.baseDmg;
+                var rand: libs.Rand;
+                rand = null;
+                var flag2: Bool;
+                flag2 = false;
                 var baseDamage: Float;
-                if (baseDmg2 == null) {
+                if (baseDmg == null) {
                     baseDamage = 0.0;
                 } else {
-                    var typeof2: Type.ValueType;
-                    typeof2 = Type.typeof(baseDmg2);
-                    switch (typeof2) {
+                    var typeof: Type.ValueType;
+                    typeof = Type.typeof(baseDmg);
+                    switch (typeof) {
                         case TInt, TFloat:
-                            baseDamage = cast(baseDmg2, Float);
+                            baseDamage = cast(baseDmg, Float);
                         case TBool:
-                            baseDamage = (cast(baseDmg2, Bool) == true ? 1.0 : 0.0);
+                            baseDamage = (cast(baseDmg, Bool) == true ? 1.0 : 0.0);
                         case TClass(Array):
-                            var var28: Array<Float>;
-                            var28 = baseDmg2;
-                            if (var28.length == 1) {
-                                if (var47 || Cdb.NO_RANDOM) {
-                                    baseDamage = var28[0];
+                            var baseDmg3: Array<Float>;
+                            baseDmg3 = baseDmg;
+                            if (baseDmg3.length == 1) {
+                                if (flag2 || Cdb.NO_RANDOM) {
+                                    baseDamage = baseDmg3[0];
                                 } else {
-                                    var var63: Float = var28[0];
-                                    var var31: Float;
-                                    if (var17 == null) {
-                                        var31 = 0.9 + Math.random() * 0.20000000000000007;
+                                    var baseDmg4: Float = baseDmg3[0];
+                                    var value: Float;
+                                    if (rand == null) {
+                                        value = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var var73: Float = (var17.seed * 16807.0) % 2147483647.0;
-                                        var17.seed = var73;
-                                        var31 = 0.9 + ((Std.int(var73) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                        rand.seed = seed;
+                                        value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var var85: Float = var63 * var31;
-                                    baseDamage = (Type.typeof(var28[0]) == Type.ValueType.TInt ? Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0))) : var85);
+                                    var value2: Float = baseDmg4 * value;
+                                    baseDamage = (Type.typeof(baseDmg3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                                 }
                             } else {
-                                if (var47) {
-                                    baseDamage = (var28[0] + var28[1]) * 0.5;
+                                if (flag2) {
+                                    baseDamage = (baseDmg3[0] + baseDmg3[1]) * 0.5;
                                 } else {
-                                    if (var17 == null) {
-                                        var var116: Float = var28[0];
-                                        var var122: Float = var28[1];
-                                        baseDamage = var116 + Math.random() * (var122 - var116);
+                                    if (rand == null) {
+                                        var baseDmg5: Float = baseDmg3[0];
+                                        var baseDmg6: Float = baseDmg3[1];
+                                        baseDamage = baseDmg5 + Math.random() * (baseDmg6 - baseDmg5);
                                     } else {
-                                        var var132: Float = var28[0];
-                                        var var140: Float = (var17.seed * 16807.0) % 2147483647.0;
-                                        var17.seed = var140;
-                                        baseDamage = var132 + ((Std.int(var140) & 1073741823) : Int) % 10007 / 10007.0 * (var28[1] - var132);
+                                        var baseDmg7: Float = baseDmg3[0];
+                                        var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                        rand.seed = seed2;
+                                        baseDamage = baseDmg7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (baseDmg3[1] - baseDmg7);
                                     }
                                 }
                             }
                         case TClass(String):
-                            baseDamage = cast(Std.parseInt("0x" + (baseDmg2 == null ? null : Std.string(baseDmg2)).substr(1, 999)), Int);
+                            baseDamage = cast(Std.parseInt("0x" + (baseDmg == null ? null : Std.string(baseDmg)).substr(1, 999)), Int);
                         default:
                             baseDamage = 0.0;
                     }
@@ -136,18 +136,18 @@ class Shark extends en.Bullet {
     }
 
     public override function initAmmo(a: en.loot.Ammo): Void {
-        var var10: Int = (this.dir >= 0 ? 1 : -1);
-        if (a.onDirChange != null && a.dir != var10) {
-            a.onDirChange(var10);
+        var dir: Int = (this.dir >= 0 ? 1 : -1);
+        if (a.onDirChange != null && a.dir != dir) {
+            a.onDirChange(dir);
         }
-        @:bypassAccessor a.dir = var10;
+        @:bypassAccessor a.dir = dir;
         a.cx = this.cx;
         a.cy = this.cy;
         a.xr = this.xr;
         a.yr = this.yr;
         a.baseAng = Math.atan2(this.dy + this.bdy, this.dx + this.bdx) + Math.random() * 0.15 * (Std.random(2) * 2 - 1);
-        var var35: Float = this.sprScaleX + this.sprScaleY;
-        a.sprScaleX = a.sprScaleY = var35 * 0.5;
+        var value: Float = this.sprScaleX + this.sprScaleY;
+        a.sprScaleX = a.sprScaleY = value * 0.5;
         a.ang = a.baseAng + (0.05 + Math.random() * 0.09999999999999999) * (Std.random(2) * 2 - 1);
     }
 
@@ -170,8 +170,8 @@ class Shark extends en.Bullet {
     public override function spriteUpdate(): Void {
         super.spriteUpdate();
         if (this.dir < 0) {
-            var spr2: HSprite = this.spr;
-            spr2.scaleY = -1.0;
+            var spr: HSprite = this.spr;
+            spr.scaleY = -1.0;
         }
     }
 

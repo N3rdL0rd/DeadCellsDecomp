@@ -17,17 +17,17 @@ class PrisonCourtyard extends level.LevelStruct {
         var addFlag2: RoomNode = super.createNode(null, "CEntrance", null, "start").addFlag(RoomFlag.Outside);
         var addFlag3: RoomNode = super.createExit("T_Roof", "CEndExit", null, "eRoof").addFlag(RoomFlag.Outside);
         addFlag3.set_parent(addFlag2);
-        var createNode2: RoomNode = super.createNode(null, "CTeleportGate", null, null);
-        createNode2.set_parent(addFlag3);
-        super.createExit("T_Ossuary", "COssuaryExit", null, "eOss").set_parent(createNode2);
+        var createNode: RoomNode = super.createNode(null, "CTeleportGate", null, null);
+        createNode.set_parent(addFlag3);
+        super.createExit("T_Ossuary", "COssuaryExit", null, "eOss").set_parent(createNode);
         super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Weapons }).branchBetween("start", "eRoof", null, null);
         super.createNode("Shop", null, null, "shop2").addGenData({ forcedMerchantType: MerchantType.Actives }).branchBetween("start", "eRoof", null, null);
         super.createNode("TeleportGate", null, null, null).addBefore(null, "shop2");
         super.createNode("MultiTreasure", null, 2, null).addFlag(RoomFlag.Outside).addBetween("start", "eRoof", 2);
         var rng2: Rand = this.rng;
-        var var109: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var109;
-        if (((Std.int(var109) & 1073741823) : Int) % 10007 / 10007.0 < 0.3) {
+        var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.3) {
             super.createNode("HealPotion", null, 35, null).addFlag(RoomFlag.Outside).addBetween("start", "eRoof", null);
         }
         for (node in super.createCursedChestNodes(0.1)) {
@@ -35,9 +35,9 @@ class PrisonCourtyard extends level.LevelStruct {
             node.addFlag(RoomFlag.Outside).addBetween("start", "eRoof", null);
         }
         var rng3: Rand = this.rng;
-        var var143: Float = (rng3.seed * 16807.0) % 2147483647.0;
-        rng3.seed = var143;
-        if (((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 < 0.2) {
+        var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+        rng3.seed = seed2;
+        if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.2) {
             super.createNode("Treasure", null, null, null).branchBetween("start", "eRoof", null, null);
         }
         if (this.user.itemMeta.hasPermanentItem("LadderKey")) {
@@ -48,44 +48,44 @@ class PrisonCourtyard extends level.LevelStruct {
         var e: RoomNode = super.createExit("T_PrisonDepths", null, null, null).branchBetween("cliff", "eRoof", null, null);
         super.createNode("WallJumpGate", null, null, null).addBefore(e, null);
         var userStory: tool.StoryManager = this.user.story;
-        var var215: Null<Int> = (userStory.counters.exists("greenhouseReached") ? userStory.counters.get("greenhouseReached") : 0);
-        var hasFlag: Bool = var215 == 1;
-        var var34: Bool = tool.DLC.installMaskCacheDirty;
-        if (var34) {
-            var var218: Int = 0;
-            var var219: Int = 1;
-            for (var40 in Type.allEnums(tool.DLCId)) {
-                if (Api.isDlcInstalled(tool.DLC.getSteamId(var40))) {
-                    var218 = var218 | var219;
+        var counter: Null<Int> = (userStory.counters.exists("greenhouseReached") ? userStory.counters.get("greenhouseReached") : 0);
+        var hasFlag: Bool = counter == 1;
+        var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
+        if (installMaskCacheDirty) {
+            var installMask: Int = 0;
+            var n: Int = 1;
+            for (allEnum in Type.allEnums(tool.DLCId)) {
+                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                    installMask = installMask | n;
                 }
-                var219 = var219 << 1;
+                n = n << 1;
             }
-            tool.DLC.installMask = var218;
-            var34 = false;
+            tool.DLC.installMask = installMask;
+            installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var232: tool.DLCId = tool.DLCId.BadSeed;
-        switch (var232) {
+        var badSeed: tool.DLCId = tool.DLCId.BadSeed;
+        switch (badSeed) {
             case RiseOfTheGiant:
-                var34 = tool.DLC.installMask & 1 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:
-                var34 = tool.DLC.installMask & 2 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
             case FatalFalls:
-                var34 = tool.DLC.installMask & 4 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
             case TheQueenAndTheSea:
-                var34 = tool.DLC.installMask & 8 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
             case Purple:
-                var34 = tool.DLC.installMask & 16 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
-        if (var34 && hasFlag) {
+        if (installMaskCacheDirty && hasFlag) {
             var f: RoomNode = super.createExit("T_Swamp", null, null, null).branchBetween("cliff", "eRoof", null, null);
             super.createNode("TeleportGate", null, null, null).addBefore(f, null);
         }
         var exit: RoomNode = super.getId("eRoof");
         var undergrounds: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var284 in this.all) {
-            if (var284 != exit && !var284.isInZBranch() && !var284.isParentOf(exit, null) && !var284.hasParent(exit, null)) {
-                undergrounds.push(var284);
+        for (item in this.all) {
+            if (item != exit && !item.isInZBranch() && !item.isParentOf(exit, null) && !item.hasParent(exit, null)) {
+                undergrounds.push(item);
             }
         }
         super.createRunicZDoor(null, super.createNode("Shop", null, null, null), 1, null, null, null, undergrounds);
@@ -98,9 +98,9 @@ class PrisonCourtyard extends level.LevelStruct {
     public override function buildSecondaryRooms(): Void {
         var exit: RoomNode = super.getId("eRoof");
         var mains: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var12 in this.all) {
-            if (var12.parent != null && var12 != exit && !var12.isInZBranch() && var12.isParentOf(exit, null) && var12.children.length > 1) {
-                mains.push(var12);
+        for (item in this.all) {
+            if (item.parent != null && item != exit && !item.isInZBranch() && item.isParentOf(exit, null) && item.children.length > 1) {
+                mains.push(item);
             }
         }
         var mainsCopy: Array<RoomNode> = cast mains.copy();
@@ -122,38 +122,38 @@ class PrisonCourtyard extends level.LevelStruct {
         super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast mainsCopy : Array<Dynamic>)), null);
         super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(null, "eRoof");
         super.createNode("Combat", null, 10, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arrayPick((cast mains : Array<Dynamic>)), null);
-        var var126: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var130 in this.all) {
-            if (var130.rType == "Combat" && var130.flags & 8 != 0) {
-                var126.push(var130);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item2 in this.all) {
+            if (item2.rType == "Combat" && item2.flags & 8 != 0) {
+                roomNodes.push(item2);
             }
         }
-        var cRooms: Array<RoomNode> = var126;
+        var cRooms: Array<RoomNode> = roomNodes;
         var i: Int = 0;
         var rng2: Rand = this.rng;
-        var var143: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var143;
-        var var149: Int = 2 + ((Std.int(var143) & 1073741823) : Int) % 2;
-        while (i < var149) {
+        var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed;
+        var n: Int = 2 + ((Std.int(seed) & 1073741823) : Int) % 2;
+        while (i < n) {
             i++;
             super.createNode("Trap_1", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast cRooms : Array<Dynamic>)), null);
         }
-        var var25: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var169 in this.all) {
-            if (var169 != exit && !var169.isInZBranch() && !var169.isParentOf(exit, null) && !var169.hasParent(exit, null)) {
-                var25.push(var169);
+        var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item3 in this.all) {
+            if (item3 != exit && !item3.isInZBranch() && !item3.isParentOf(exit, null) && !item3.hasParent(exit, null)) {
+                roomNodes2.push(item3);
             }
         }
-        var branches: Array<RoomNode> = var25;
+        var branches: Array<RoomNode> = roomNodes2;
         super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
         super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
         super.createNode("Combat", null, 11, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
         i = 0;
         var rng3: Rand = this.rng;
-        var var217: Float = (rng3.seed * 16807.0) % 2147483647.0;
-        rng3.seed = var217;
-        var var224: Int = 2 + ((Std.int(var217) & 1073741823) : Int) % 2;
-        while (i < var224) {
+        var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+        rng3.seed = seed2;
+        var n2: Int = 2 + ((Std.int(seed2) & 1073741823) : Int) % 2;
+        while (i < n2) {
             i++;
             super.createNode("Trap_1", null, 13, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
         }
@@ -161,22 +161,22 @@ class PrisonCourtyard extends level.LevelStruct {
 
     public override function addTeleports(): Void {
         var exit: RoomNode = super.getId("eRoof");
-        var var4: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var12 in this.all) {
-            if (!var12.isInZBranch()) {
-                var4.push(var12);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch()) {
+                roomNodes.push(item);
             }
         }
-        var rooms: Array<RoomNode> = var4;
+        var rooms: Array<RoomNode> = roomNodes;
         for (e in rooms) {
             if (e.rType == "Corridor" && e.isParentOf(exit, null) && e.children.length > 1 && e.calcTypeDistance("Teleport", true) > 1) {
                 e.rType = "Teleport";
             }
         }
         var outRooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var55 in this.all) {
-            if (!var55.isInZBranch() && var55.parent != null && var55.isParentOf(exit, null)) {
-                outRooms.push(var55);
+        for (item2 in this.all) {
+            if (!item2.isInZBranch() && item2.parent != null && item2.isParentOf(exit, null)) {
+                outRooms.push(item2);
             }
         }
         if (!this.user.itemMeta.hasRevealedItem("ExplosiveCrossBow") || !this.user.itemMeta.hasRevealedItem("P_EasierCurse")) {
@@ -185,13 +185,13 @@ class PrisonCourtyard extends level.LevelStruct {
             super.createNode(null, "CSecretFlower", null, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast outRooms : Array<Dynamic>)), null);
         }
         super.createNode(null, "CSecretHouse", null, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast outRooms : Array<Dynamic>)), null);
-        var var20: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var121 in rooms) {
-            if (var121.flags & 8 == 0 && (var121.rType == "WallJumpGate" || var121.rType == "LadderGate" || var121.rType == "TeleportGate" || var121.rType == "BreakableGroundGate")) {
-                var20.push(var121);
+        var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (room in rooms) {
+            if (room.flags & 8 == 0 && (room.rType == "WallJumpGate" || room.rType == "LadderGate" || room.rType == "TeleportGate" || room.rType == "BreakableGroundGate")) {
+                roomNodes2.push(room);
             }
         }
-        for (r in var20) {
+        for (r in roomNodes2) {
             if (r.calcTypeDistance("Teleport", false) > 1) {
                 super.createTeleportBefore(r, null);
             }
@@ -206,13 +206,13 @@ class PrisonCourtyard extends level.LevelStruct {
         if (exit.parent.rType != "Teleport") {
             super.createNode("Teleport", null, 35, null).addFlag(RoomFlag.Outside).addBefore(exit, null);
         }
-        var var184: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var189 in rooms) {
-            if (!var189.isInZBranch() && var189.flags & 8 != 0) {
-                var184.push(var189);
+        var roomNodes3: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (room2 in rooms) {
+            if (!room2.isInZBranch() && room2.flags & 8 != 0) {
+                roomNodes3.push(room2);
             }
         }
-        var nodes: Array<RoomNode> = var184;
+        var nodes: Array<RoomNode> = roomNodes3;
         nodes.sort((function(a: RoomNode, b: RoomNode): Int {
             return Reflect.compare(a.spawnDistance, b.spawnDistance);
         } : ((Dynamic, Dynamic) -> Int)));

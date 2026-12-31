@@ -79,13 +79,13 @@ class MLib {
     }
 
     public static function rand(max: Null<Int> = 2147483647, rnd: (Void -> Float)): Int {
-        var var3: Float = (rnd == null ? Math.random() : rnd());
-        return Std.int(var3 * cast(max, Int));
+        var roll: Float = (rnd == null ? Math.random() : rnd());
+        return Std.int(roll * cast(max, Int));
     }
 
     public static function frandRange(min: Float, max: Float, rnd: (Void -> Float)): Float {
-        var var5: Float = (rnd == null ? Math.random() : rnd());
-        return min + (max - min) * var5;
+        var roll: Float = (rnd == null ? Math.random() : rnd());
+        return min + (max - min) * roll;
     }
 
     public static function sMod(n: Float, mod: Float): Float {
@@ -116,23 +116,23 @@ class MLib {
 
     public static function factorial(v: Int): Int {
         var r: Int = 1;
-        var var3: Int = v + 1;
-        for (i in 1...var3) {
+        var n: Int = v + 1;
+        for (i in 1...n) {
             r *= i;
         }
         return r;
     }
 
     public static function floatToStringPrecision(n: Float, prec: Int): String {
-        var var2: Int = Math.round(n * Math.pow(10.0, prec));
-        n = var2;
+        var n2: Int = Math.round(n * Math.pow(10.0, prec));
+        n = n2;
         var str: String = "" + n;
         var len: Int = str.length;
         if (prec >= len) {
             while (len < prec) {
-                var var16: String;
-                var16 = "0" + str;
-                str = var16;
+                var str2: String;
+                str2 = "0" + str;
+                str = str2;
                 len++;
             }
         } else {

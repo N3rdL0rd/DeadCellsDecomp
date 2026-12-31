@@ -31,20 +31,20 @@ class EnterRoomQueenBoss extends GameCinematic {
         var name: String = langT.get(queen6._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var var74: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var81: Int = Std.int(var74 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-        var rpX: Float = var81;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var n: Int = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+        var rpX: Float = n;
         nameBossTxt.x = rpX;
-        var var87: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        nameBossTxt.y = var87 * 0.18;
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        nameBossTxt.y = customStageHeight * 0.18;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
         var musicChanged = false;
-        var var53: Null<Int>;
+        var counter: Null<Int>;
         this.onSkip = () -> {
-        var var5: Bool = musicChanged;
-        if (!var5) {
-            var var8: Audio = Audio.ME;
+        var musicChanged2: Bool = musicChanged;
+        if (!musicChanged2) {
+            var me: Audio = Audio.ME;
             var queen2: en.mob.boss.Queen = this.queen;
             if (queen2._infos == null) {
                 queen2._infos = Data.mob.byId.get(queen2.type);
@@ -54,7 +54,7 @@ class EnterRoomQueenBoss extends GameCinematic {
             if (queen3._infos == null) {
                 queen3._infos = Data.mob.byId.get(queen3.type);
             }
-            var8.overrideMusic(get2, tool.MusicManager.get(queen3._infos.props.combatMusicIntro, null), null);
+            me.overrideMusic(get2, tool.MusicManager.get(queen3._infos.props.combatMusicIntro, null), null);
             musicChanged = true;
         }
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
@@ -75,24 +75,24 @@ class EnterRoomQueenBoss extends GameCinematic {
     };
         var skipCine: Bool = false;
         var queen4: en.mob.boss.Queen = this.queen;
-        var var46: Room;
+        var roomAt: Room;
         if (queen4._level == null) {
-            var46 = null;
+            roomAt = null;
         } else {
-            var var47: LevelMap = (queen4._level == null ? null : queen4._level.map);
-            var46 = var47.getRoomAt(queen4.cx, queen4.cy);
+            var levelMap: LevelMap = (queen4._level == null ? null : queen4._level.map);
+            roomAt = levelMap.getRoomAt(queen4.cx, queen4.cy);
         }
-        var queenCineMarker: tool.CRect = var46.getMarkerRect("CustomEntity", "queenCine");
+        var queenCineMarker: tool.CRect = roomAt.getMarkerRect("CustomEntity", "queenCine");
         var dialogIntro1: String;
         var dialogIntro2: String;
         if (this.hero.hasSkin("king", null)) {
             var userStory: tool.StoryManager = pr.Game.ME.user.story;
             if (userStory.counters.exists("queenMetKing")) {
-                var53 = userStory.counters.get("queenMetKing");
+                counter = userStory.counters.get("queenMetKing");
             } else {
-                var53 = 0;
+                counter = 0;
             }
-            if (var53 == 1) {
+            if (counter == 1) {
                 dialogIntro1 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_1_KING || When seeing the queen again with the king skin", null);
                 dialogIntro2 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_2_KING", null);
             } else {
@@ -102,8 +102,8 @@ class EnterRoomQueenBoss extends GameCinematic {
             pr.Game.ME.user.story.counters.set("queenMetKing", 1);
         } else {
             var userStory2: tool.StoryManager = pr.Game.ME.user.story;
-            var var156: Null<Int> = (userStory2.counters.exists("queenMetNormal") ? userStory2.counters.get("queenMetNormal") : 0);
-            if (var156 == 1) {
+            var counter2: Null<Int> = (userStory2.counters.exists("queenMetNormal") ? userStory2.counters.get("queenMetNormal") : 0);
+            if (counter2 == 1) {
                 dialogIntro1 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_1 || When seeing the queen again", null);
                 dialogIntro2 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_2", null);
             } else {
@@ -196,7 +196,7 @@ class EnterRoomQueenBoss extends GameCinematic {
                 }
                 if (queen5._infos.props.combatMusic != null) {
                     this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me2: Audio = Audio.ME;
         var arg0Queen: en.mob.boss.Queen = this.queen;
         if (arg0Queen._infos == null) {
             arg0Queen._infos = Data.mob.byId.get(arg0Queen.type);
@@ -206,7 +206,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (arg0Queen2._infos == null) {
             arg0Queen2._infos = Data.mob.byId.get(arg0Queen2.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
+        me2.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
                     this.cm.__add(function(): Void {
         musicChanged = true;
@@ -215,7 +215,7 @@ class EnterRoomQueenBoss extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 2000, null);
                 this.cm.__add(function(): Void {
-        var var7: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
         }, 0, null);
@@ -244,7 +244,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         }, 12, null);
                 }
                 this.cm.__add(function(): Void {
-        var var7: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
         _tween.end(nameBossTxt.remove);
@@ -268,7 +268,7 @@ class EnterRoomQueenBoss extends GameCinematic {
                 }
                 if (queen7._infos.props.combatMusic != null) {
                     this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me2: Audio = Audio.ME;
         var arg0Queen: en.mob.boss.Queen = this.queen;
         if (arg0Queen._infos == null) {
             arg0Queen._infos = Data.mob.byId.get(arg0Queen.type);
@@ -278,7 +278,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (arg0Queen2._infos == null) {
             arg0Queen2._infos = Data.mob.byId.get(arg0Queen2.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
+        me2.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
                     this.cm.__add(function(): Void {
         musicChanged = true;
@@ -345,7 +345,7 @@ class EnterRoomQueenBoss extends GameCinematic {
             }
             if (queen8._infos.props.combatMusic != null) {
                 this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me2: Audio = Audio.ME;
         var arg0Queen: en.mob.boss.Queen = this.queen;
         if (arg0Queen._infos == null) {
             arg0Queen._infos = Data.mob.byId.get(arg0Queen.type);
@@ -355,13 +355,13 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (arg0Queen2._infos == null) {
             arg0Queen2._infos = Data.mob.byId.get(arg0Queen2.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
+        me2.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {
         }, 500, null);
             this.cm.__add(function(): Void {
-        var var7: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
         }, 0, null);
@@ -382,7 +382,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         }, 12, null);
             }
             this.cm.__add(function(): Void {
-        var var7: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
         _tween.end(nameBossTxt.remove);

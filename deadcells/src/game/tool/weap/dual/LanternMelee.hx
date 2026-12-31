@@ -18,70 +18,70 @@ class LanternMelee extends tool.Cooldown.Weapon {
         this.owner._level.viewport.shakeS(0.3, 0.7, 0.3);
         {
             var owner2: en.Hero = this.owner;
-            var var50: Float = 0.1 * this.owner.dir;
+            var value: Float = 0.1 * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var54: Int = (var50 > 0.0 ? 1 : -1);
-                var var9: Float = 0.5 + (owner2.dx + owner2.bdx + (var50 < 0.0 ? -var50 : var50)) * 5.0;
-                var var62: Float;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var62 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var66: Float;
-                    var66 = owner2.cx + owner2.xr;
-                    var var68: Int;
-                    if (var54 == -1) {
-                        var68 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var68 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var75: Float;
-                    var75 = var66 - var68;
-                    var62 = (var75 < 0.0 ? -var75 : var75);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var9 < var62) {
-                    (cast owner2 : Entity).bump(var50, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
         if (super.get_cycle() == 2) {
             var owner3: en.Hero = this.owner;
-            var var28: Bool;
+            var flag: Bool;
             if (owner3._level != null) {
-                var var21: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                if (var21 != null) {
-                    var var86: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                if (levelMap != null) {
+                    var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var cx2: Int;
                     cx2 = owner3.cx;
-                    var var91: Int;
-                    var91 = owner3.cy + 1;
-                    var var119: LevelMap;
-                    var var121: Int;
-                    var var122: Int;
-                    if ((var86.hasColl(cx2, var91)) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
-                        var28 = true;
+                    var n2: Int;
+                    n2 = owner3.cy + 1;
+                    var levelMap3: LevelMap;
+                    var cx: Int;
+                    var cy: Int;
+                    if ((levelMap2.hasColl(cx2, n2)) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                        flag = true;
                     } else {
                         if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
                             if (owner3._level == null) {
-                                var119 = null;
+                                levelMap3 = null;
                             } else {
-                                var119 = owner3._level.map;
+                                levelMap3 = owner3._level.map;
                             }
-                            var121 = owner3.cx;
-                            var122 = owner3.cy;
-                            var28 = var121 >= 0 && var121 < var119.wid && var122 >= 0 && var122 < var119.hei && var119.collisions[var121 + var122 * var119.wid] & 512 != 0;
+                            cx = owner3.cx;
+                            cy = owner3.cy;
+                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                         } else {
-                            var28 = false;
+                            flag = false;
                         }
                     }
                 } else {
-                    var28 = false;
+                    flag = false;
                 }
             } else {
-                var28 = false;
+                flag = false;
             }
-            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
+            if (flag && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
                 var owner4: en.Hero;
                 owner4 = this.owner;
                 var owner5: en.Hero;
@@ -95,8 +95,8 @@ class LanternMelee extends tool.Cooldown.Weapon {
         if (owner6._team == null) {
             e = null;
         } else {
-            var var174: tool.Team = owner6._team;
-            e = var174.opponentsIterator.reset(var174);
+            var team: tool.Team = owner6._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -111,8 +111,8 @@ class LanternMelee extends tool.Cooldown.Weapon {
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var eCd: tool.Cooldown;
-        var var28: en.Mob;
-        var var34: Bool;
+        var mob: en.Mob;
+        var flag: Bool;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         tool.atk.AttackUtils.hit(atk, e);
@@ -130,15 +130,15 @@ class LanternMelee extends tool.Cooldown.Weapon {
             var f: Float = e.getDiminishingFactor(33, 5, 20, null);
             e.bump(0.2 * this.owner.dir * f, 0.0, null);
             if (Std.is(e, en.Mob)) {
-                var28 = (cast e : en.Mob);
-                if (var28._infos == null) {
-                    var28._infos = Data.mob.byId.get(var28.type);
+                mob = (cast e : en.Mob);
+                if (mob._infos == null) {
+                    mob._infos = Data.mob.byId.get(mob.type);
                 }
-                var34 = var28._infos.genTags & 1 << 2 != 0;
+                flag = mob._infos.genTags & 1 << 2 != 0;
             } else {
-                var34 = false;
+                flag = false;
             }
-            if (var34) {
+            if (flag) {
                 this.gainSoul(e);
             }
         }

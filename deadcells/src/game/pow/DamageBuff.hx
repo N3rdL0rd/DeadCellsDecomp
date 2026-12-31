@@ -12,55 +12,55 @@ class DamageBuff extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         var spd: Float = 3.0;
-        var play2: AnimManager = this.owner.spr.get_anim().play("headPopStart", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = spd;
+        var play: AnimManager = this.owner.spr.get_anim().play("headPopStart", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = spd;
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd - 0.05;
-        var var24: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         var cdInst: tool.Cooldown.ToolCdInst;
         if (this.item == null) {
-            var24 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind2: tool.InventItemKind = item3.kind;
-                var var28: String;
-                switch (kind2) {
+                var kind: tool.InventItemKind = item.kind;
+                var enumParam: String;
+                switch (kind) {
                     case Weapon(enumParam111):
-                        var28 = enumParam111;
+                        enumParam = enumParam111;
                     case Active(enumParam112):
-                        var28 = enumParam112;
+                        enumParam = enumParam112;
                     case Talisman(enumParam113):
-                        var28 = enumParam113;
+                        enumParam = enumParam113;
                     case BagItem(enumParam114):
-                        var28 = enumParam114;
+                        enumParam = enumParam114;
                     case __D_Passive:
-                        var28 = null;
+                        enumParam = null;
                     case Consumable(enumParam115):
-                        var28 = enumParam115;
+                        enumParam = enumParam115;
                     case PreciousLoot(enumParam116):
-                        var28 = enumParam116;
+                        enumParam = enumParam116;
                     case Meta(enumParam117):
-                        var28 = enumParam117;
+                        enumParam = enumParam117;
                     case Perk(enumParam118):
-                        var28 = enumParam118;
+                        enumParam = enumParam118;
                     case Skin(enumParam119):
-                        var28 = enumParam119;
+                        enumParam = enumParam119;
                     case Head(enumParam120):
-                        var28 = enumParam120;
+                        enumParam = enumParam120;
                     case Aspect(enumParam121):
-                        var28 = enumParam121;
+                        enumParam = enumParam121;
                     case BossRushStatueUnlock(enumParam122):
-                        var28 = enumParam122;
+                        enumParam = enumParam122;
                 }
-                item3._itemData = dataItem.byId.get(var28);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var24 = (cast item3._itemData);
+            itemData = (cast item._itemData);
         }
-        super.setDurationS(d + super.getModifiedDuration(cast(var24.props.duration, Float)));
+        super.setDurationS(d + super.getModifiedDuration(cast(itemData.props.duration, Float)));
         (cast this.owner : en.Hero).lockControlsS(d + 0.03);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(257949696, d * this.cd.baseFps, false);
@@ -75,11 +75,11 @@ class DamageBuff extends Power {
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
-        var var6: String = "casting";
+        var enumParam: String = "casting";
         if (k == "casting") {
-            var var8: Rows.ItemRow2;
+            var itemData: Rows.ItemRow2;
             if (this.item == null) {
-                var8 = null;
+                itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
@@ -90,40 +90,40 @@ class DamageBuff extends Power {
                     kind2 = item3.kind;
                     switch (kind2) {
                         case Weapon(enumParam154):
-                            var6 = enumParam154;
+                            enumParam = enumParam154;
                         case Active(enumParam155):
-                            var6 = enumParam155;
+                            enumParam = enumParam155;
                         case Talisman(enumParam156):
-                            var6 = enumParam156;
+                            enumParam = enumParam156;
                         case BagItem(enumParam157):
-                            var6 = enumParam157;
+                            enumParam = enumParam157;
                         case __D_Passive:
-                            var6 = null;
+                            enumParam = null;
                         case Consumable(enumParam158):
-                            var6 = enumParam158;
+                            enumParam = enumParam158;
                         case PreciousLoot(enumParam159):
-                            var6 = enumParam159;
+                            enumParam = enumParam159;
                         case Meta(enumParam160):
-                            var6 = enumParam160;
+                            enumParam = enumParam160;
                         case Perk(enumParam161):
-                            var6 = enumParam161;
+                            enumParam = enumParam161;
                         case Skin(enumParam162):
-                            var6 = enumParam162;
+                            enumParam = enumParam162;
                         case Head(enumParam163):
-                            var6 = enumParam163;
+                            enumParam = enumParam163;
                         case Aspect(enumParam164):
-                            var6 = enumParam164;
+                            enumParam = enumParam164;
                         case BossRushStatueUnlock(enumParam165):
-                            var6 = enumParam165;
+                            enumParam = enumParam165;
                     }
-                    item3._itemData = dataItem.byId.get(var6);
+                    item3._itemData = dataItem.byId.get(enumParam);
                 }
-                var8 = (cast item3._itemData);
+                itemData = (cast item3._itemData);
             }
-            var duration: Float = super.getModifiedDuration(cast(var8.props.duration, Float));
-            var var17: Rows.ItemRow2;
+            var duration: Float = super.getModifiedDuration(cast(itemData.props.duration, Float));
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var17 = null;
+                itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
@@ -134,44 +134,44 @@ class DamageBuff extends Power {
                     kind3 = item4.kind;
                     switch (kind3) {
                         case Weapon(enumParam166):
-                            var6 = enumParam166;
+                            enumParam = enumParam166;
                         case Active(enumParam167):
-                            var6 = enumParam167;
+                            enumParam = enumParam167;
                         case Talisman(enumParam168):
-                            var6 = enumParam168;
+                            enumParam = enumParam168;
                         case BagItem(enumParam169):
-                            var6 = enumParam169;
+                            enumParam = enumParam169;
                         case __D_Passive:
-                            var6 = null;
+                            enumParam = null;
                         case Consumable(enumParam170):
-                            var6 = enumParam170;
+                            enumParam = enumParam170;
                         case PreciousLoot(enumParam171):
-                            var6 = enumParam171;
+                            enumParam = enumParam171;
                         case Meta(enumParam172):
-                            var6 = enumParam172;
+                            enumParam = enumParam172;
                         case Perk(enumParam173):
-                            var6 = enumParam173;
+                            enumParam = enumParam173;
                         case Skin(enumParam174):
-                            var6 = enumParam174;
+                            enumParam = enumParam174;
                         case Head(enumParam175):
-                            var6 = enumParam175;
+                            enumParam = enumParam175;
                         case Aspect(enumParam176):
-                            var6 = enumParam176;
+                            enumParam = enumParam176;
                         case BossRushStatueUnlock(enumParam177):
-                            var6 = enumParam177;
+                            enumParam = enumParam177;
                     }
-                    item4._itemData = dataItem2.byId.get(var6);
+                    item4._itemData = dataItem2.byId.get(enumParam);
                 }
-                var17 = (cast item4._itemData);
+                itemData2 = (cast item4._itemData);
             }
-            var dmgPrct: Float = cast(var17.props.prct2, Float) * (1.0 + this.item.getDamageBonus());
+            var dmgPrct: Float = cast(itemData2.props.prct2, Float) * (1.0 + this.item.getDamageBonus());
             this.owner.setAffectS(95, duration, dmgPrct, null);
             var anim: AnimManager = this.owner.spr.get_anim();
-            var secToFrames2: Float = super.secToFrames(0.2);
-            if (secToFrames2 > 0.0) {
+            var secToFrames: Float = super.secToFrames(0.2);
+            if (secToFrames > 0.0) {
                 anim.play("headPopLoop", null, null).loop(null);
                 if (!anim.destroyed && anim.stack.length > 0) {
-                    anim.stack[anim.stack.length - 1].playDuration = secToFrames2;
+                    anim.stack[anim.stack.length - 1].playDuration = secToFrames;
                 }
             }
             (cast this.owner : en.Hero).setHeadMode(tool.HeadMode.Electric(this.color, this.color), duration, null);
@@ -186,15 +186,15 @@ class DamageBuff extends Power {
 
     public override function onEnd(): Void {
         super.onEnd();
-        var var3: Null<Float> = 0.2;
-        var var4: Null<Float> = 0.5;
-        if (var4 == null) {
-            var4 = 0.1;
+        var value: Null<Float> = 0.2;
+        var value2: Null<Float> = 0.5;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var3 == null) {
-            var3 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this.owner._level.fx.customMask(this.color, cast(var3, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
+        this.owner._level.fx.customMask(this.color, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         this.owner._level.fx.headDotsExplosion(this.owner.get_headX(), this.owner.get_headY(), this.color);
         var lAudio = this.owner._level.lAudio;
         var loader = hxd.Res.get_loader();
@@ -208,16 +208,16 @@ class DamageBuff extends Power {
         }
         if (!this.cd.fastCheck.exists(257949696)) {
             var cd2: tool.Cooldown = this.cd;
-            var var22: Float = 0.06 * this.cd.baseFps;
-            var var10: Bool;
+            var value: Float = 0.06 * this.cd.baseFps;
+            var flag: Bool;
             if (cd2.fastCheck.exists(423624704)) {
-                var10 = true;
+                flag = true;
             } else {
-                var var28: Float;
-                cd2._setF(423624704, var22, false);
-                var10 = false;
+                var value2: Float;
+                cd2._setF(423624704, value, false);
+                flag = false;
             }
-            if (!var10) {
+            if (!flag) {
                 this.owner._level.fx.superPower(this.owner, 9726645);
             }
         }

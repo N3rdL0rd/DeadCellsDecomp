@@ -59,18 +59,18 @@ class MariaCat extends en.Mob {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Cat0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
-        var var7: Float;
+        var frames: Float;
         if (this.cd.fastCheck.exists(73400320)) {
             var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
             if (get2 == null) {
-                var7 = 0.0;
+                frames = 0.0;
             } else {
-                var7 = get2.frames;
+                frames = get2.frames;
             }
         } else {
             return false;
         }
-        return var7 / this.cd.baseFps >= 0.1;
+        return frames / this.cd.baseFps >= 0.1;
     });
         this.spr.get_anim().registerStateAnim("run", 1, 1.1, () -> this.isWalking() && this.getMoveSpeedMul() > 1.0);
         this.spr.get_anim().registerStateAnim("trot", 1, 1.1, () -> this.isWalking());
@@ -119,12 +119,12 @@ class MariaCat extends en.Mob {
         key.init();
         key.dx = 0.15;
         key.dy = -0.3;
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
-        var var60: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_CAT_MEOW", null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_CAT_MEOW", null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(var60, null, null, null);
+            super.say(inlineL113, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -132,8 +132,8 @@ class MariaCat extends en.Mob {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var67: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var67 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -160,69 +160,69 @@ class MariaCat extends en.Mob {
 
     public function getFleePosition(): { var x: Int; var y: Int; } {
         var self = this;
-        var maxJumpDistance2: Float = this.maxJumpDistance;
+        var maxJumpDistance: Float = this.maxJumpDistance;
         var fleeCandidatePositions: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
-        for (var14 in Bresenham.getDisc(this.cx, this.cy, Std.int(maxJumpDistance2))) {
-            var var16: LevelMap = (self._level == null ? null : self._level.map);
+        for (item in Bresenham.getDisc(this.cx, this.cy, Std.int(maxJumpDistance))) {
+            var levelMap: LevelMap = (self._level == null ? null : self._level.map);
             var spotK: Int = cast 5;
-            var var63: Int;
-            var63 = var14.x + var14.y * var16.wid;
-            var var22: Bool;
-            if (var63 >= var16.fastSpots.length) {
-                var22 = false;
+            var n: Int;
+            n = item.x + item.y * levelMap.wid;
+            var flag: Bool;
+            if (n >= levelMap.fastSpots.length) {
+                flag = false;
             } else {
-                var var23: SpotFlags;
-                var23 = var16.fastSpots[var63];
-                if (var23 != null && (spotK > 31 ? var23.high : var23.low) & 1 << spotK != 0) { var22 = true; } else { var22 = false; }
+                var fastSpot: SpotFlags;
+                fastSpot = levelMap.fastSpots[n];
+                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
             }
-            var var92: Bool;
-            if (!var22) {
-                var var20: LevelMap = (self._level == null ? null : self._level.map);
+            var flag2: Bool;
+            if (!flag) {
+                var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
                 var x3: Int;
-                x3 = var14.x;
-                var var79: Int;
-                var79 = var14.y - 1;
-                var92 = !(var20.hasColl(x3, var79));
+                x3 = item.x;
+                var n2: Int;
+                n2 = item.y - 1;
+                flag2 = !(levelMap2.hasColl(x3, n2));
             } else {
-                var92 = false;
+                flag2 = false;
             }
-            var var114: Bool;
-            if (var92) {
-                var var94: LevelMap = (self._level == null ? null : self._level.map);
+            var flag3: Bool;
+            if (flag2) {
+                var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
                 var x4: Int;
-                x4 = var14.x;
+                x4 = item.x;
                 var y3: Int;
-                y3 = var14.y;
-                var114 = !(var94.hasColl(x4, y3));
+                y3 = item.y;
+                flag3 = !(levelMap3.hasColl(x4, y3));
             } else {
-                var114 = false;
+                flag3 = false;
             }
-            var var136: Bool;
-            if (var114) {
-                var var116: LevelMap = (self._level == null ? null : self._level.map);
+            var flag4: Bool;
+            if (flag3) {
+                var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
                 var x5: Int;
-                x5 = var14.x;
+                x5 = item.x;
                 var y4: Int;
-                y4 = var14.y;
-                var136 = !(x5 >= 0 && x5 < var116.wid && y4 >= 0 && y4 < var116.hei && var116.collisions[x5 + y4 * var116.wid] & 512 != 0);
+                y4 = item.y;
+                flag4 = !(x5 >= 0 && x5 < levelMap4.wid && y4 >= 0 && y4 < levelMap4.hei && levelMap4.collisions[x5 + y4 * levelMap4.wid] & 512 != 0);
             } else {
-                var136 = false;
+                flag4 = false;
             }
-            var var32: Bool;
-            if (var136) {
-                var var138: LevelMap = (self._level == null ? null : self._level.map);
+            var hasColl: Bool;
+            if (flag4) {
+                var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
                 var x6: Int;
-                x6 = var14.x;
-                var var143: Int;
-                var143 = var14.y + 1;
-                var32 = var138.hasColl(x6, var143);
+                x6 = item.x;
+                var n3: Int;
+                n3 = item.y + 1;
+                hasColl = levelMap5.hasColl(x6, n3);
             } else {
-                var32 = false;
+                hasColl = false;
             }
-            if (var32) {
-                var var161: LevelMap = (self._level == null ? null : self._level.map);
-                if (var161.getRoomAt(var14.x, var14.y) != null) {
-                    fleeCandidatePositions.push(var14);
+            if (hasColl) {
+                var levelMap6: LevelMap = (self._level == null ? null : self._level.map);
+                if (levelMap6.getRoomAt(item.x, item.y) != null) {
+                    fleeCandidatePositions.push(item);
                 }
             }
         }
@@ -247,13 +247,13 @@ class MariaCat extends en.Mob {
                 var y5: Float = item3.y;
                 var mariaCx: Float = self.maria.cx;
                 var mariaCy: Float = self.maria.cy;
-                var var249: Float = Math.sqrt((x7 - mariaCx) * (x7 - mariaCx) + (y5 - mariaCy) * (y5 - mariaCy));
-                return (var249 < 20.0 ? var249 * 3.0 : 0.0);
+                var value: Float = Math.sqrt((x7 - mariaCx) * (x7 - mariaCx) + (y5 - mariaCy) * (y5 - mariaCy));
+                return (value < 20.0 ? value * 3.0 : 0.0);
             });
         }
         (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item4) {
-            var var271: LevelMap = (self._level == null ? null : self._level.map);
-            return (var271.platformGrid[item4.x + (item4.y + 1) * var271.wid] != self.get_pf() ? 35.0 : 0.0);
+            var levelMap7: LevelMap = (self._level == null ? null : self._level.map);
+            return (levelMap7.platformGrid[item4.x + (item4.y + 1) * levelMap7.wid] != self.get_pf() ? 35.0 : 0.0);
         });
         (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item5) {
             return ((self._level == null ? null : self._level.map).getRoomAt(item5.x, item5.y).rType == "Lore" ? -10000.0 : 0.0);
@@ -261,9 +261,9 @@ class MariaCat extends en.Mob {
         (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item6) return Math.random() * 40.0);
         var pos: h2d.col.IPoint = (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).getBest();
         if (pos != null && this.lastJumpPos != null) {
-            var lastJumpPos2: tool.CPoint = this.lastJumpPos;
-            lastJumpPos2.cx = pos.x;
-            lastJumpPos2.cy = pos.y;
+            var lastJumpPos: tool.CPoint = this.lastJumpPos;
+            lastJumpPos.cx = pos.x;
+            lastJumpPos.cy = pos.y;
         }
         var best: h2d.col.IPoint = (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).getBest();
         return cast best;
@@ -281,61 +281,61 @@ class MariaCat extends en.Mob {
             return;
         }
         var gameHero: en.Hero = this._level.game.hero;
-        var var48: Float;
+        var value: Float;
         if (gameHero == null) {
-            var48 = 99999.0;
+            value = 99999.0;
         } else {
-            var var49: Float;
+            var value2: Float;
             if (gameHero == null) {
-                var49 = 99999.0;
+                value2 = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var var55: Float;
-                var55 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var var68: Float;
-                var68 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
-                var49 = var55 * var55 + var68 * var68;
+                var value3: Float;
+                value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var value4: Float;
+                value4 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var48 = Math.sqrt(var49);
+            value = Math.sqrt(value2);
         }
-        if (var48 < 2.0 && !this.cd.fastCheck.exists(1610612736)) {
+        if (value < 2.0 && !this.cd.fastCheck.exists(1610612736)) {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(1608515584, 2.0 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(1610612736, 99999.0 * this.cd.baseFps, false);
             this.spr.get_anim().play("jumpLand", null, null);
             var gameHero2: en.Hero = this._level.game.hero;
-            var var123: Int = (gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1));
-            var var133: Float = -var123 * 0.4;
+            var dir: Int = (gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1));
+            var value5: Float = -dir * 0.4;
             if (this.life > 0 && !this.destroyed) {
-                var var137: Int;
-                var137 = (var133 > 0.0 ? 1 : -1);
-                var var13: Float = 0.5 + (this.dx + this.bdx + (var133 < 0.0 ? -var133 : var133)) * 5.0;
-                var var147: Float;
+                var n: Int;
+                n = (value5 > 0.0 ? 1 : -1);
+                var value6: Float = 0.5 + (this.dx + this.bdx + (value5 < 0.0 ? -value5 : value5)) * 5.0;
+                var value7: Float;
                 if (super.get_pf() == null) {
-                    var147 = 0.0;
+                    value7 = 0.0;
                 } else {
-                    var var151: Float;
-                    var151 = this.cx + this.xr;
-                    var var153: Int;
-                    if (var137 == -1) {
-                        var153 = super.get_pf().left;
+                    var value8: Float;
+                    value8 = this.cx + this.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = super.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = super.get_pf();
-                        var153 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var161: Float;
-                    var161 = var151 - var153;
-                    var147 = (var161 < 0.0 ? -var161 : var161);
+                    var value9: Float;
+                    value9 = value8 - left;
+                    value7 = (value9 < 0.0 ? -value9 : value9);
                 }
-                if (var13 < var147) {
-                    super.bump(var133, -0.6, true);
+                if (value6 < value7) {
+                    super.bump(value5, -0.6, true);
                 }
             }
             this._level.fx.attackAnnounce(this);
         }
-        var var40: Bool;
+        var flag: Bool;
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             var groundMap: LevelMap = (this._level == null ? null : this._level.map);
             var groundX: Int = this.cx;
@@ -345,17 +345,17 @@ class MariaCat extends en.Mob {
                     var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
-                    var40 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                    flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    var40 = false;
+                    flag = false;
                 }
             } else {
-                var40 = true;
+                flag = true;
             }
         } else {
-            var40 = false;
+            flag = false;
         }
-        if (var40 && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+        if (flag && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
             this.teleJump.prepare(null);
             return;
         }
@@ -377,30 +377,30 @@ class MariaCat extends en.Mob {
             return;
         }
         if (this.delayedVolte == null) {
-            var move2: tool.AutoMove = this.move;
-            var var23: Int;
+            var move: tool.AutoMove = this.move;
+            var n: Int;
             if (this.dir == -1) {
-                var23 = super.get_pf().left + this.pfEndMinDist;
+                n = super.get_pf().left + this.pfEndMinDist;
             } else {
                 var pf: Platform;
                 pf = super.get_pf();
-                var23 = pf.left + pf.wid - 1 - this.pfEndMinDist;
+                n = pf.left + pf.wid - 1 - this.pfEndMinDist;
             }
-            move2.goto(var23, super.get_pf().walkY);
-            var var38: Int;
+            move.goto(n, super.get_pf().walkY);
+            var n2: Int;
             if (this.dir == -1) {
-                var38 = super.get_pf().left + this.pfEndMinDist;
+                n2 = super.get_pf().left + this.pfEndMinDist;
             } else {
                 var pf2: Platform;
                 pf2 = super.get_pf();
-                var38 = pf2.left + pf2.wid - 1 - this.pfEndMinDist;
+                n2 = pf2.left + pf2.wid - 1 - this.pfEndMinDist;
             }
-            var distToBorder: Float = Math.abs(var38 - this.cx);
+            var distToBorder: Float = Math.abs(n2 - this.cx);
             if (distToBorder <= 2.0) {
                 this.forceTelejump();
             }
-            var wid2: Int = super.get_pf().wid;
-            if (wid2 <= 3) {
+            var wid: Int = super.get_pf().wid;
+            if (wid <= 3) {
                 this.forceTelejump();
             }
         }
@@ -421,12 +421,12 @@ class MariaCat extends en.Mob {
             return;
         }
         var gameHero: en.Hero = this._level.game.hero;
-        var var41: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var var54: Int = (var41 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var54) {
-            this.onDirChange(var54);
+        var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var54;
+        @:bypassAccessor this.dir = dir2;
         if (this.delayedVolte != null) {
             super.onDelayedVolteCancel();
             this.delayedVolte = null;
@@ -444,9 +444,9 @@ class MariaCat extends en.Mob {
             var angle: Float = Math.atan2(diffY, diffX);
             var catAnimAngle: Float = (this.dir == 1 ? -0.9 : -2.3);
             if (Math.abs(angle + 1.57) > 0.1) {
-                var spr2: HSprite;
-                spr2 = this.spr;
-                spr2.rotation = angle - catAnimAngle;
+                var spr: HSprite;
+                spr = this.spr;
+                spr.rotation = angle - catAnimAngle;
             }
         }
     }

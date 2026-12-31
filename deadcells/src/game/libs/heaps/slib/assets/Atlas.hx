@@ -45,13 +45,13 @@ class Atlas {
         var name: String;
         var nameLength: Int;
         var nrmName: String;
-        var var104: h2d.Tile;
+        var tile: h2d.Tile;
         var content: Array<{ var height: Int; var t: h2d.Tile; var width: Int; }>;
         var e: { var height: Int; var t: h2d.Tile; var width: Int; };
         var k: String;
-        var length2: Int;
-        var var193: LibGroup;
-        var var209: Array<Array<Int>>;
+        var length: Int;
+        var currentGroup: LibGroup;
+        var cacheAnims: Array<Array<Int>>;
         var id2: String;
         var group1: LibGroup;
         Atlas.ltick();
@@ -140,8 +140,8 @@ class Atlas {
                     if (notZeroBaseds.exists(k)) {
                         f--;
                     }
-                    length2 = frameReg.matched(2).length;
-                    if (length2 == 0) {
+                    length = frameReg.matched(2).length;
+                    if (length == 0) {
                         regBoth = true;
                     }
                 }
@@ -151,8 +151,8 @@ class Atlas {
                 }
             } else {
                 k = groupName1;
-                var indexOf2: Int = groupName1.indexOf("/", null);
-                if (indexOf2 >= 0) {
+                var indexOf: Int = groupName1.indexOf("/", null);
+                if (indexOf >= 0) {
                     k = groupName1.substr(groupName1.lastIndexOf("/", null) + 1, null);
                 }
                 for (i1 in 0...content.length) {
@@ -171,21 +171,21 @@ class Atlas {
                 throw "Unknown group " + id1;
             }
             if (id1 == null) {
-                var193 = lib.currentGroup;
+                currentGroup = lib.currentGroup;
             } else {
-                var193 = lib.groups.get(id1);
+                currentGroup = lib.groups.get(id1);
             }
-            var nframes: Int = var193.frames.length;
+            var nframes: Int = currentGroup.frames.length;
             var a: Array<Int> = Atlas.CACHE_ANIMS[nframes];
             if (a == null) {
-                var var58: Array<Int> = ([] : Array<Int>);
+                var list: Array<Int> = ([] : Array<Int>);
                 for (i in 0...nframes) {
-                    var58.push(i);
+                    list.push(i);
                 }
-                a = var58;
+                a = list;
                 if (nframes < 256) {
-                    var209 = cast Atlas.CACHE_ANIMS;
-                    var209[nframes] = var58;
+                    cacheAnims = cast Atlas.CACHE_ANIMS;
+                    cacheAnims[nframes] = list;
                 }
             }
             lib.__defineAnim(id1, a);

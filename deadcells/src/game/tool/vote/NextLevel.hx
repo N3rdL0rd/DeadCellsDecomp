@@ -26,8 +26,8 @@ class NextLevel extends tool.Cooldown.TwitchVote {
         exits.sort(function(a: String, b: String) return Reflect.compare(a, b));
         for (eid in exits) {
             var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
-            var byId2: haxe.ds.StringMap<Dynamic> = dataLevel.byId;
-            var get2: Dynamic = byId2.get(eid);
+            var byId: haxe.ds.StringMap<Dynamic> = dataLevel.byId;
+            var get2: Dynamic = byId.get(eid);
             var inf: Rows.LevelRow2;
             inf = get2;
             var label = "L" + i;
@@ -41,8 +41,8 @@ class NextLevel extends tool.Cooldown.TwitchVote {
         if (pr.Game.ME == null || pr.Game.ME.destroyed) {
             return false;
         }
-        var twitchVotes2: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
-        for (v in twitchVotes2) {
+        var twitchVotes: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
+        for (v in twitchVotes) {
             if (!v.isSuspended() && Std.is(v, tool.vote.NextLevel)) {
                 for (best in v.getBests()) {
                     if (best.value == lid) {
@@ -58,8 +58,8 @@ class NextLevel extends tool.Cooldown.TwitchVote {
         if (pr.Game.ME == null || pr.Game.ME.destroyed) {
             return false;
         }
-        var twitchVotes2: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
-        for (v in twitchVotes2) {
+        var twitchVotes: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
+        for (v in twitchVotes) {
             if (!v.isSuspended() && Std.is(v, tool.vote.NextLevel)) {
                 return true;
             }

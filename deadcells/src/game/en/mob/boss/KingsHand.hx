@@ -44,9 +44,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hei = 79.19999999999999;
         this.radius = 21.6;
         this.setAction(en.mob.boss.KHAction.KH_HeavyCC);
-        var var16: Array<en.mob.boss.KHAction> = ([] : Array<en.mob.boss.KHAction>);
-        var16[1] = null;
-        this.lastActions = cast var16;
+        var lastActions: Array<en.mob.boss.KHAction> = ([] : Array<en.mob.boss.KHAction>);
+        lastActions[1] = null;
+        this.lastActions = cast lastActions;
         this.offsetCamY = -96;
         this.lootDropDelay = 1.5;
         super.setAffectResist(15, 0.66);
@@ -57,45 +57,45 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(157286400, 99999.0 * this.cd.baseFps, false);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56619) : Array<en.ltrap.UnstablePF>)) {
-            var var108: Int;
+            var n: Int;
             if (e._level == null) {
-                var108 = -1;
+                n = -1;
             } else {
-                var var29: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap: LevelMap = (e._level == null ? null : e._level.map);
                 var eCx: Int;
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var var117: Int = (eCx >= 0 && eCx < var29.wid && eCy >= 0 && eCy < var29.hei ? var29.cellToRoom[eCx + eCy * var29.wid] : -1);
-                var108 = var117;
+                var cellToRoom: Int = (eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei ? levelMap.cellToRoom[eCx + eCy * levelMap.wid] : -1);
+                n = cellToRoom;
             }
-            var var122: Int;
+            var n2: Int;
             if (this._level == null) {
-                var122 = -1;
+                n2 = -1;
             } else {
-                var var124: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var var136: Int = (cx2 >= 0 && cx2 < var124.wid && cy2 >= 0 && cy2 < var124.hei ? var124.cellToRoom[cx2 + cy2 * var124.wid] : -1);
-                var122 = var136;
+                var cellToRoom2: Int = (cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei ? levelMap2.cellToRoom[cx2 + cy2 * levelMap2.wid] : -1);
+                n2 = cellToRoom2;
             }
-            if (var108 == var122) {
+            if (n == n2) {
                 e.beforeOpenS = 0.55;
                 e.openedDurationS = 5.5;
             }
         }
-        var var37: User = (this._level == null ? null : this._level.game.user);
-        var armoryUnlocked: Bool = var37.itemMeta.hasUnlockedItem("ArmoryUnlock");
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var armoryUnlocked: Bool = user.itemMeta.hasUnlockedItem("ArmoryUnlock");
         var bossCellGreaterThanOne: Bool = pr.Game.ME.user.br_numActivated() >= 1;
         if (bossCellGreaterThanOne && !armoryUnlocked) {
             super.addToLoot(LootType.Blueprint("ArmoryUnlock"));
         }
-        var var151: User = (this._level == null ? null : this._level.game.user);
-        var story2: tool.StoryManager = var151.story;
-        var var45: Null<Int> = (story2.counters.exists("kingKilled") ? story2.counters.get("kingKilled") : 0);
-        if (var45 != 1) {
+        var user2: User = (this._level == null ? null : this._level.game.user);
+        var story2: tool.StoryManager = user2.story;
+        var counter: Null<Int> = (story2.counters.exists("kingKilled") ? story2.counters.get("kingKilled") : 0);
+        if (counter != 1) {
             var i: tool.InventItem = tool.InventItem.fromItem("KingsSpear", null);
             i.setItemLevel(10);
             i.addAffix("BrutalityUp");
@@ -112,12 +112,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.combatPhase = 1;
             super.initLife(this.maxLife * 0.8, null);
         }
-        var var196: User = (this._level == null ? null : this._level.game.user);
-        var story3: tool.StoryManager = var196.story;
-        var var204: Null<Int> = (story3.counters.exists("metHotK") ? story3.counters.get("metHotK") : 0);
-        if (var204 != 1) {
-            var var209: User = (this._level == null ? null : this._level.game.user);
-            var209.story.counters.set("metHotK", 1);
+        var user3: User = (this._level == null ? null : this._level.game.user);
+        var story3: tool.StoryManager = user3.story;
+        var counter2: Null<Int> = (story3.counters.exists("metHotK") ? story3.counters.get("metHotK") : 0);
+        if (counter2 != 1) {
+            var user4: User = (this._level == null ? null : this._level.game.user);
+            user4.story.counters.set("metHotK", 1);
         }
         this.bossRushModifiers = { enabled: false, hasShockers: false, chargeChainAttack: false, stompChain: 0, stompChainNumber: -1, tougherElitePhase: false };
     }
@@ -201,89 +201,89 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     });
         this.spr.get_anim().registerStateAnim("summon", 11, null, function(): Bool {
-        var var2: LevelMap;
-        var var24: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap3: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var49: LevelMap;
+        var flag: Bool;
+        var levelMap4: LevelMap;
         if (this._level != null) {
-            var2 = (this._level == null ? null : this._level.map);
-            if (var2 != null) {
-                var24 = (this._level == null ? null : this._level.map);
-                if (var24.hasColl(this.cx, this.cy + 1)) {
+            levelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                levelMap2 = (this._level == null ? null : this._level.map);
+                if (levelMap2.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    var8 = (this._level == null ? null : this._level.map);
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
+                    levelMap3 = (this._level == null ? null : this._level.map);
+                    groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var49 = (this._level == null ? null : this._level.map);
-                            var18 = this.cx >= 0 && this.cx < var49.wid && this.cy >= 0 && this.cy < var49.hei && var49.collisions[this.cx + this.cy * var49.wid] & 512 != 0;
+                            levelMap4 = (this._level == null ? null : this._level.map);
+                            flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
-                            var18 = false;
+                            flag = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var49 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var49.wid && this.cy >= 0 && this.cy < var49.hei && var49.collisions[this.cx + this.cy * var49.wid] & 512 != 0;
+                        levelMap4 = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        return !var18;
+        return !flag;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
-        var var2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap5: LevelMap;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap3: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
+        var flag: Bool;
+        var levelMap6: LevelMap;
         if (this._level != null) {
-            var2 = (this._level == null ? null : this._level.map);
-            if (var2 != null) {
-                var26 = (this._level == null ? null : this._level.map);
-                if (var26.hasColl(this.cx, this.cy + 1)) {
+            levelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                levelMap5 = (this._level == null ? null : this._level.map);
+                if (levelMap5.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    var8 = (this._level == null ? null : this._level.map);
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
+                    levelMap3 = (this._level == null ? null : this._level.map);
+                    groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var51 = (this._level == null ? null : this._level.map);
-                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                            levelMap6 = (this._level == null ? null : this._level.map);
+                            flag = this.cx >= 0 && this.cx < levelMap6.wid && this.cy >= 0 && this.cy < levelMap6.hei && levelMap6.collisions[this.cx + this.cy * levelMap6.wid] & 512 != 0;
                         } else {
-                            var18 = false;
+                            flag = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var51 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                        levelMap6 = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap6.wid && this.cy >= 0 && this.cy < levelMap6.hei && levelMap6.collisions[this.cx + this.cy * levelMap6.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -292,19 +292,19 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var140_src = ["land"];
-        var var42: Array<String> = ["idle"];
-        for (var140 in var140_src) {
-            for (var145 in var42) {
-                anim.registerTransition(var140, var145, "rise", 1.0, false, null);
+        var value = ["land"];
+        var list: Array<String> = ["idle"];
+        for (item in value) {
+            for (item2 in list) {
+                anim.registerTransition(item, item2, "rise", 1.0, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var172_src = ["stomp"];
-        var var168: Array<String> = ["idle", "walk"];
-        for (var172 in var172_src) {
-            for (var178 in var168) {
-                anim2.registerTransition(var172, var178, "stompIdle", 1.0, false, null);
+        var value2 = ["stomp"];
+        var list2: Array<String> = ["idle", "walk"];
+        for (item3 in value2) {
+            for (item4 in list2) {
+                anim2.registerTransition(item3, item4, "stompIdle", 1.0, false, null);
             }
         }
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
@@ -347,12 +347,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (seg in (cast s.segs : Array<tool.Cooldown.ScarfSegment>)) {
                 var segSpr: HSpriteBE;
                 segSpr = seg.spr;
-                var pivot2: SpritePivot;
-                pivot2 = segSpr.pivot;
-                pivot2.centerFactorX = 0.2;
-                pivot2.centerFactorY = 0.5;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
+                var pivot: SpritePivot;
+                pivot = segSpr.pivot;
+                pivot.centerFactorX = 0.2;
+                pivot.centerFactorY = 0.5;
+                pivot.usingFactor = true;
+                pivot.isUndefined = false;
                 segSpr.updateTile();
             }
         }
@@ -384,7 +384,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var a: tool.Area = new tool.Area(cast(inf.props.distance, Float) * 24.0, 36.0);
             a.setRelativePos(this, -a.widPx * 0.5, 0.0);
             this.delayedHit(atk, a, function(atk: Entity) {
-                var var19: Int;
+                var n2: Int;
                 this.pushScarf(this.dir);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, atk);
                 atk.bump((atk==null ? this.dir : ((this.cx+this.xr)*24.0 > (atk.cx+atk.xr)*24.0  ? -1:1))*cast(inf.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
@@ -393,11 +393,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "ccCircle2";
             }
-            var var67: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-            this.queueAttack(var67, false, null);
+            var downcast: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+            this.queueAttack(downcast, false, null);
         };
         atk.dynOnTouchEntity = (this_) -> {
-            var var9: Int;
+            var n3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
             this_.bump((this_==null ? this.dir : ((this.cx+this.xr)*24.0 > (this_.cx+this_.xr)*24.0  ? -1:1))*cast(inf.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
@@ -427,7 +427,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk1.dynOnTouchEntity = (inf) -> {
-            var var9: Int;
+            var n3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
             inf.bump((inf==null ? this.dir : ((this.cx+this.xr)*24.0 > (inf.cx+inf.xr)*24.0  ? -1:1))*cast(inf1.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
@@ -490,40 +490,40 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk4.dynOnAttackAnim = () -> {
-            var var50: Float;
-            var var71: Int;
+            var dir: Float;
+            var marker: Int;
             var aTarget2: Entity = this.aTarget;
-            var var4 = aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+            var dir2 = aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
             if (this.get_pf() == null) {
-                var50 = 0.0;
+                dir = 0.0;
             } else {
-                var var55: Float = this.cx + this.xr;
-                var var58: Int;
-                if (var4 == -1) {
-                    var58 = this.get_pf().left;
+                var value: Float = this.cx + this.xr;
+                var left: Int;
+                if (dir2 == -1) {
+                    left = this.get_pf().left;
                 } else {
                     var pf: Platform = this.get_pf();
-                    var58 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var66: Float = var55 - var58;
-                var50 = (var66 < 0.0 ? -var66 : var66);
+                var value2: Float = value - left;
+                dir = (value2 < 0.0 ? -value2 : value2);
             }
-            if (var50 > 5.0) {
+            if (dir > 5.0) {
                 var aTarget3: Entity = this.aTarget;
                 this.bump((aTarget3==null?this.dir:((this.cx+this.xr)*24.0 > (aTarget3.cx+aTarget3.xr)*24.0  ? -1:1))*cast(inf4.props.move,Float),0.0,true);
             }
             this.setAffectS(5, inf4.charge * 0.9);
             this.disableRepellingForS(inf4.charge * 0.9, true);
-            var play2: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
+            var play: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
             }
-            play2.stopOnLastFrame();
+            play.stopOnLastFrame();
             atk4.playReleaseSfx(null, null);
             return;
         };
         atk4.dynOnChargeComplete = function() {
-            var var8: LevelMap;
+            var levelMap: LevelMap;
             this.stompStart = this.cx;
             var arg0Cx: Float = this.cx;
             this.stompLeft = this.stompRight = arg0Cx + 0.5;
@@ -531,11 +531,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.bossRushModifiers.stompChainNumber = this.bossRushModifiers.stompChain;
             }
             if (this._level == null) {
-                var8 = null;
+                levelMap = null;
             } else {
-                var8 = this._level.map;
+                levelMap = this._level.map;
             }
-            this.stompY = var8.getGroundY(this.cx, this.cy);
+            this.stompY = levelMap.getGroundY(this.cx, this.cy);
             this.pushScarf(-this.dir * 2);
             this.resetAction();
         };
@@ -561,12 +561,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "ccCharge2";
             }
-            var var17: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-            this.queueAttack(var17, false, null);
+            var downcast2: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+            this.queueAttack(downcast2, false, null);
             return;
         };
         atk5.dynOnTouchEntity = (inf) -> {
-            var var9: Int;
+            var n3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf5.power, null, inf);
             inf.bump((inf==null ? this.dir : ((this.cx+this.xr)*24.0 > (inf.cx+inf.xr)*24.0  ? -1:1))*cast(inf5.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
@@ -591,7 +591,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var a: tool.Area = new tool.Area(cast(inf6.props.distance, Float) * 24.0, 36.0);
             a.setRelativePos(this, -a.widPx * 0.5, 0.0);
             this.delayedHit(atk6, a, function(inf: Entity) {
-                var var19: Int;
+                var n2: Int;
                 this.pushScarf(this.dir);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf6.power, null, inf);
                 inf.bump((inf==null ? this.dir : ((this.cx+this.xr)*24.0 > (inf.cx+inf.xr)*24.0  ? -1:1))*cast(inf6.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
@@ -600,11 +600,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "ccCharge3";
             }
-            var var54: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-            this.queueAttack(var54, false, null);
+            var downcast3: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+            this.queueAttack(downcast3, false, null);
         };
         atk6.dynOnTouchEntity = (inf) -> {
-            var var9: Int;
+            var n3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf6.power, null, inf);
             inf.bump((inf==null ? this.dir : ((this.cx+this.xr)*24.0 > (inf.cx+inf.xr)*24.0  ? -1:1))*cast(inf6.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
@@ -631,7 +631,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk7.dynOnTouchEntity = (inf) -> {
-            var var9: Int;
+            var n3: Int;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf7.power, null, inf);
             inf.bump((inf==null ? this.dir : ((this.cx+this.xr)*24.0 > (inf.cx+inf.xr)*24.0  ? -1:1))*cast(inf7.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
@@ -656,22 +656,22 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk8.dynOnCharging = function(r: Float) {
-            var var10: Bool;
-            var var35: Float;
+            var flag: Bool;
+            var frames: Float;
             var get2: tool.Cooldown.ToolCdInst;
             var cdInst: tool.Cooldown.ToolCdInst;
-            var var51: Bool;
+            var value3: Bool;
             var cdInst2: tool.Cooldown.ToolCdInst;
             if (r <= 0.6) {
                 var arg0Cd: tool.Cooldown = this.cd;
-                var var32: Float = 0.09 * this.cd.baseFps;
+                var value4: Float = 0.09 * this.cd.baseFps;
                 if (arg0Cd.fastCheck.exists(1847590912)) {
-                    var10 = true;
+                    flag = true;
                 } else {
-                    var35 = Math.ffloor(var32 * 1000.0) / 1000.0;
+                    frames = Math.ffloor(value4 * 1000.0) / 1000.0;
                     get2 = arg0Cd.fastCheck.get(1847590912);
-                    if (get2 != null && var35 < get2.frames && false) {} else {
-                        if (var35 <= 0.0 && get2 != null) {
+                    if (get2 != null && frames < get2.frames && false) {} else {
+                        if (frames <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 arg0Cd.cdList.remove(get2);
                                 get2.frames = 0.0;
@@ -679,21 +679,21 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                         } else {
                             if (get2 != null) {
-                                get2.frames = var35;
+                                get2.frames = frames;
                             } else {
-                                cdInst = new tool.Cooldown.ToolCdInst(1847590912, var35);
+                                cdInst = new tool.Cooldown.ToolCdInst(1847590912, frames);
                                 arg0Cd.fastCheck.set(1847590912, cdInst);
                                 arg0Cd.cdList.push(cdInst);
                             }
                         }
                     }
-                    var10 = false;
+                    flag = false;
                 }
-                var51 = !var10;
+                value3 = !flag;
             } else {
-                var51 = false;
+                value3 = false;
             }
-            if (var51) {
+            if (value3) {
                 var arg0PlayZone: Platform = this.playZone;
                 var cx: { function hasNext(): Bool; function next(): Int; } = new IntIterator(arg0PlayZone.left, arg0PlayZone.left + arg0PlayZone.wid - 1 + 1);
                 while (cx.hasNext()) {
@@ -702,15 +702,15 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             if (r <= 0.55 && !this.cd.fastCheck.exists(1849688064)) {
-                var var26: Null<Float> = 0.1;
-                var var27: Null<Float> = 0.2;
-                if (var27 == null) {
-                    var27 = 0.1;
+                var value5: Null<Float> = 0.1;
+                var value6: Null<Float> = 0.2;
+                if (value6 == null) {
+                    value6 = 0.1;
                 }
-                if (var26 == null) {
-                    var26 = 0.35;
+                if (value5 == null) {
+                    value5 = 0.35;
                 }
-                this._level.fx.customMask((r >= 0.4 ? 16762368 : 14688031), cast(var26, Float), 0.04, cast(var27, Float), cast(var27, Float) * 1.5, null);
+                this._level.fx.customMask((r >= 0.4 ? 16762368 : 14688031), cast(value5, Float), 0.04, cast(value6, Float), cast(value6, Float) * 1.5, null);
                 this.cd._setS(1849688064, (0.15 + Math.random() * 0.1), false);
             }
         };
@@ -735,23 +735,23 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lookAt(this.aTarget);
             this.spr.get_anim().play(inf9.chargeAnim, null, null).loop(null);
             atk9.playChargeSfx(null, null);
-            var var43: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
-            this.setAffectS(96, 0.2, var43, null);
+            var n4: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
+            this.setAffectS(96, 0.2, n4, null);
             return;
         };
         atk9.dynOnCharging = function(r: Float) {
             var cdInst: tool.Cooldown.ToolCdInst;
             this.setAffectS(96, 0.1, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
             var arg0Cd: tool.Cooldown = this.cd;
-            var var34: Float = 0.03 * this.cd.baseFps;
-            var var16: Bool;
+            var value7: Float = 0.03 * this.cd.baseFps;
+            var flag2: Bool;
             if (arg0Cd.fastCheck.exists(1851785216)) {
-                var16 = true;
+                flag2 = true;
             } else {
-                var var38: Float = Math.ffloor(var34 * 1000.0) / 1000.0;
+                var frames2: Float = Math.ffloor(value7 * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1851785216);
-                if (get2 != null && var38 < get2.frames && false) {} else {
-                    if (var38 <= 0.0 && get2 != null) {
+                if (get2 != null && frames2 < get2.frames && false) {} else {
+                    if (frames2 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             arg0Cd.cdList.remove(get2);
                             get2.frames = 0.0;
@@ -759,17 +759,17 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                     } else {
                         if (get2 != null) {
-                            get2.frames = var38;
+                            get2.frames = frames2;
                         } else {
-                            cdInst = new tool.Cooldown.ToolCdInst(1851785216, var38);
+                            cdInst = new tool.Cooldown.ToolCdInst(1851785216, frames2);
                             arg0Cd.fastCheck.set(1851785216, cdInst);
                             arg0Cd.cdList.push(cdInst);
                         }
                     }
                 }
-                var16 = false;
+                flag2 = false;
             }
-            if (!var16) {
+            if (!flag2) {
                 this._level.fx.electricCharge((this.cx + this.xr) * 24.0 + this.dir * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 10.0, 15373589, r);
             }
         };
@@ -783,10 +783,10 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cdInst2: tool.Cooldown.ToolCdInst;
             this.shieldChargeCpt = (this.combatPhase >= 2 ? 2 : 1);
             var arg0Cd: tool.Cooldown = this.cd;
-            var var20: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
+            var frames3: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(134217728);
-            if (get2 != null && var20 < get2.frames && false) {} else {
-                if (var20 <= 0.0 && get2 != null) {
+            if (get2 != null && frames3 < get2.frames && false) {} else {
+                if (frames3 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -794,9 +794,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var20;
+                        get2.frames = frames3;
                     } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(134217728, var20);
+                        cdInst = new tool.Cooldown.ToolCdInst(134217728, frames3);
                         arg0Cd.fastCheck.set(134217728, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -804,13 +804,13 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.cd._setS(1853882368, 0.9, false);
             var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(134217728);
-            var var68: Float;
+            var frames4: Float;
             if (get4 == null) {
-                var68 = 0.0;
+                frames4 = 0.0;
             } else {
-                var68 = get4.frames;
+                frames4 = get4.frames;
             }
-            this.lockAiS(var68 / this.cd.baseFps);
+            this.lockAiS(frames4 / this.cd.baseFps);
             this.removeAllAffects(15);
         };
         var inf10: Rows.MobSkillRow = super.getOldSkillInfos("parry");
@@ -824,13 +824,13 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.lockAiS(cast(inf10.props.duration, Float));
             var propsDuration: Null<Float> = inf10.props.duration;
-            var var41: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
-            this.setAffectS(96, cast(propsDuration, Float), var41, null);
+            var n5: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
+            this.setAffectS(96, cast(propsDuration, Float), n5, null);
             var cd2: tool.Cooldown = this.cd;
-            var var54: Float = Math.ffloor(cast(inf10.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
+            var downcast3: Float = Math.ffloor(cast(inf10.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1843396608);
-            if (get2 != null && var54 < get2.frames && false) {} else {
-                if (var54 <= 0.0 && get2 != null) {
+            if (get2 != null && downcast3 < get2.frames && false) {} else {
+                if (downcast3 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -838,9 +838,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var54;
+                        get2.frames = downcast3;
                     } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(1843396608, var54);
+                        cdInst = new tool.Cooldown.ToolCdInst(1843396608, downcast3);
                         cd2.fastCheck.set(1843396608, cdInst);
                         cd2.cdList.push(cdInst);
                     }
@@ -855,55 +855,55 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var lastGrenFx: Array<HParticle> = ([] : Array<HParticle>);
         atk10.lockControlsAfterUseS = 0.0;
         atk10.canUse = function(): Bool {
-            var var2: LevelMap;
+            var levelMap2: LevelMap;
             var arg0Cx: Int;
-            var var25: Int;
-            var var8: LevelMap;
+            var value8: Int;
+            var levelMap: LevelMap;
             if (this._level != null) {
                 if (this._level == null) {
-                    var2 = null;
+                    levelMap2 = null;
                 } else {
-                    var2 = this._level.map;
+                    levelMap2 = this._level.map;
                 }
-                if (var2 != null) {
-                    var var23: LevelMap;
+                if (levelMap2 != null) {
+                    var levelMap3: LevelMap;
                     if (this._level == null) {
-                        var23 = null;
+                        levelMap3 = null;
                     } else {
-                        var23 = this._level.map;
+                        levelMap3 = this._level.map;
                     }
                     arg0Cx = this.cx;
-                    var25 = this.cy + 1;
-                    if (var23.hasColl(arg0Cx, var25)) {
+                    value8 = this.cy + 1;
+                    if (levelMap3.hasColl(arg0Cx, value8)) {
                         var arg0Yr: Float = this.yr;
                         if (this._level == null) {
-                            var8 = null;
+                            levelMap = null;
                         } else {
-                            var8 = this._level.map;
+                            levelMap = this._level.map;
                         }
-                        if (arg0Yr >= var8.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        if (arg0Yr >= levelMap.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             return true;
                         }
                     }
-                    var var48: LevelMap;
+                    var levelMap4: LevelMap;
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var48 = null;
+                            levelMap4 = null;
                         } else {
-                            var48 = this._level.map;
+                            levelMap4 = this._level.map;
                         }
                     } else {
                         return false;
                     }
                     var arg0Cx2: Int = this.cx;
                     var arg0Cy: Int = this.cy;
-                    var var59: Int;
-                    if (arg0Cx2 >= 0 && arg0Cx2 < var48.wid && arg0Cy >= 0 && arg0Cy < var48.hei) {
-                        var59 = var48.collisions[arg0Cx2 + arg0Cy * var48.wid];
+                    var collision: Int;
+                    if (arg0Cx2 >= 0 && arg0Cx2 < levelMap4.wid && arg0Cy >= 0 && arg0Cy < levelMap4.hei) {
+                        collision = levelMap4.collisions[arg0Cx2 + arg0Cy * levelMap4.wid];
                     } else {
                         return false;
                     }
-                    return var59 & 512 != 0;
+                    return collision & 512 != 0;
                 }
             }
             return false;
@@ -919,70 +919,70 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk10.dynOnAttackAnim = () -> {
-            var playDynamicAtlasAnim2: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxHandOfTheKing, "kingsGuardianFxThrow", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk10.getCastSpeed());
-            var var21: Array<HParticle> = lastGrenFx;
-            var21[0] = playDynamicAtlasAnim2;
+            var playDynamicAtlasAnim: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxHandOfTheKing, "kingsGuardianFxThrow", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk10.getCastSpeed());
+            var lastGrenFx3: Array<HParticle> = lastGrenFx;
+            lastGrenFx3[0] = playDynamicAtlasAnim;
             this.spr.get_anim().play(inf11.execAnim, null, null);
             atk10.playReleaseSfx(null, null);
             return;
         };
-        atk10.dynOnCharging = function(__lam0: Float): Void {
-            var var6: HParticle = lastGrenFx[0];
-            if (var6 != null) {
+        atk10.dynOnCharging = function(value9: Float): Void {
+            var lastGrenFx2: HParticle = lastGrenFx[0];
+            if (lastGrenFx2 != null) {
                 lastGrenFx[0].scaleX = this.dir;
             }
             if (!this.cd._hasSetF(1855979520, 0.03 * this.cd.baseFps, false)) {
-                this._level.fx.khGrenade((this.cx + this.xr) * 24.0 - this.dir * 24 * 3.7, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 72.0, 14361737, __lam0);
+                this._level.fx.khGrenade((this.cx + this.xr) * 24.0 - this.dir * 24 * 3.7, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 72.0, 14361737, value9);
             }
-            var var92: Bool = tLocked;
-            if (!var92) {
+            var tLocked2: Bool = tLocked;
+            if (!tLocked2) {
                 this.grenadeTrack(tPoint);
             }
         };
         atk10.dynOnAnnounce = () -> {
             tLocked=true;
-            var var21: Int = ((tPoint.x < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var21) {
-                this.onDirChange(var21);
+            var lastGrenFx3: Int = ((tPoint.x < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != lastGrenFx3) {
+                this.onDirChange(lastGrenFx3);
             }
-            @:bypassAccessor this.dir = var21;
+            @:bypassAccessor this.dir = lastGrenFx3;
             return;
         };
-        atk10.dynOnExecute = function(__lam0: Float): Void {
+        atk10.dynOnExecute = function(value9: Float): Void {
             lastGrenFx[0]=null;
-            var var50: Int = -this.dir;
-            var var51: Float = 1.0 + Math.random();
-            this.pushScarf(var50 * var51);
-            var length2: Int = this.affects[15].length;
-            if (length2 <= 0) {
+            var dir: Int = -this.dir;
+            var value3: Float = 1.0 + Math.random();
+            this.pushScarf(dir * value3);
+            var length: Int = this.affects[15].length;
+            if (length <= 0) {
                 this.shortCautiousJump(this.dir, 1.0, null);
             }
             var g: en.gr.BossGrenade = new en.gr.BossGrenade(this);
             g.init();
             var gCd: tool.Cooldown = g.cd;
             gCd._setF(369098752, cast(inf11.props.triggerDelay, Float) * g.cd.baseFps, false);
-            var var91: Int = Std.int(tPoint.x / 24.0);
-            var var96: Int = Std.int(tPoint.y / 24.0);
-            g.throwUsingFakePhysics(var91, var96);
+            var n6: Int = Std.int(tPoint.x / 24.0);
+            var n7: Int = Std.int(tPoint.y / 24.0);
+            g.throwUsingFakePhysics(n6, n7);
             g.onTrigger = () -> this.grenadeExplosion(inf11, g, 1.0);
             var g1: en.gr.BossGrenade = new en.gr.BossGrenade(this);
             g1.init();
             var g1Cd: tool.Cooldown = g1.cd;
             g1Cd._setF(369098752, cast(inf11.props.triggerDelay2, Float) * g1.cd.baseFps, false);
-            var var135: Int = Std.int(tPoint.x / 24.0);
-            var var138: Float = 3.0 + Math.random();
-            var var143: Int = (Std.int(tPoint.x / 24.0) < this.cx ? 1 : -1);
-            var var147: Int = Std.int(tPoint.y / 24.0);
-            var random2: Int = Std.random(3);
-            g1.throwUsingFakePhysics(var135 + var138 * var143, var147 - random2);
+            var n8: Int = Std.int(tPoint.x / 24.0);
+            var value10: Float = 3.0 + Math.random();
+            var n9: Int = (Std.int(tPoint.x / 24.0) < this.cx ? 1 : -1);
+            var n10: Int = Std.int(tPoint.y / 24.0);
+            var random: Int = Std.random(3);
+            g1.throwUsingFakePhysics(n8 + value10 * n9, n10 - random);
             g1.onTrigger = () -> this.grenadeExplosion(inf11, g1, 1.0);
             if(atk10.data!=null && cast(atk10.data,Int)>0){
                 var oldSkill: OldSkill = this.getOldSkill("grenade");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "grenade";
                 }
-                var var165: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-                this.queueAttack(var165, false, (cast(atk10.data, Int) : Int) - 1);
+                var downcast4: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+                this.queueAttack(downcast4, false, (cast(atk10.data, Int) : Int) - 1);
             } else {
                 this.lockAiS(inf11.lockAiAfter);
                 this.resetAction();
@@ -993,9 +993,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk11.canUse = () -> !this.bossRushModifiers.hasShockers || (pr.Level.inlineL41(this._level.entitiesByClass, 15555) : Array<en.mob.Shocker>).length > 1;
         atk11.dynNeedFacing = () -> false;
         atk11.dynOnChargeStart = () -> {
-            var loop2: AnimManager = this.spr.get_anim().play(inf12.chargeAnim, null, null).loop(null);
-            if (!loop2.destroyed && loop2.stack.length > 0) {
-                loop2.stack[loop2.stack.length - 1].speed = cast(inf12.chargeAnimSpd, Float);
+            var loop: AnimManager = this.spr.get_anim().play(inf12.chargeAnim, null, null).loop(null);
+            if (!loop.destroyed && loop.stack.length > 0) {
+                loop.stack[loop.stack.length - 1].speed = cast(inf12.chargeAnimSpd, Float);
             }
             atk11.playChargeSfx(null, null);
             return;
@@ -1004,29 +1004,29 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play(inf12.execAnim, null, null);
         };
         atk11.dynOnExecute = (inf) -> {
-            var playZone2: Platform;
+            var playZone: Platform;
             var bossRushModifiers3: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; };
             atk11.playReleaseSfx(null, null);
             this._level.viewport.bumpAng(1.57, cast 2);
-            var var57: Int = -this.dir;
-            var var60: Float = 1.0 + Math.random();
-            this.pushScarf(var57 * var60);
-            var var17: Array<Marker> = ([] : Array<Marker>);
-            for (var25 in this.bossRoom.getMarkersOfType("CustomSpot")) {
-                if (var25.customId == "topSpawn") {
-                    var17.push(var25);
+            var n11: Int = -this.dir;
+            var value11: Float = 1.0 + Math.random();
+            this.pushScarf(n11 * value11);
+            var downcast2: Array<Marker> = ([] : Array<Marker>);
+            for (value8 in this.bossRoom.getMarkersOfType("CustomSpot")) {
+                if (value8.customId == "topSpawn") {
+                    downcast2.push(value8);
                 }
             }
-            var var71: Marker = var17[0];
-            var unusedCX = var71.cx + this.bossRoom.x;
-            var var83: Int = var71.cy + this.bossRoom.y;
+            var marker: Marker = downcast2[0];
+            var unusedCX = marker.cx + this.bossRoom.x;
+            var n12: Int = marker.cy + this.bossRoom.y;
             var rpUid = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
-            var spawnY=var83;    var width2: Int = var71.width;
-            var height2: Int = var71.height;
+            var spawnY=n12;    var width: Int = marker.width;
+            var height: Int = marker.height;
             var bossRushModifiers2: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; } = this.bossRushModifiers;
             var n:Null<Int> = if(bossRushModifiers2.hasShockers){ (cast(inf12.props.count,Int):Int)-1; }else{ inf12.props.count; };
             var idx=0;var count=n;while(idx<cast(count,Int)){var i=idx++;
-                var var98:Float=this.playZone.left+5;        var tx: Float = var98 + (this.playZone.wid - 10 - 1) * i / (cast(n, Int) - 1) + Std.random(6) * (Std.random(2) * 2 - 1);
+                var value12:Float=this.playZone.left+5;        var tx: Float = value12 + (this.playZone.wid - 10 - 1) * i / (cast(n, Int) - 1) + Std.random(6) * (Std.random(2) * 2 - 1);
                 bossRushModifiers3 = this.bossRushModifiers;
                 if (bossRushModifiers3.hasShockers) {
                     var shoker: en.mob.Shocker = new en.mob.Shocker(this._level, Std.int(tx), spawnY, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), this.trueLifeTier);
@@ -1042,43 +1042,43 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         return;
                     };
                     b.onTrigger = () -> {
-                        var var70: Float;
-                        var var96: Float;
+                        var value13: Float;
+                        var n7: Float;
                         var r: Float = inf12.radius * 24.0;
                         this._level.fx.khBombExplosion((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, r, 14700575);
                         var e: tool.Team.TeamIterator;
                         if (this._team == null) {
                             e = null;
                         } else {
-                            var var56: tool.Team = this._team;
-                            e = var56.opponentsIterator.reset(var56);
+                            var team: tool.Team = this._team;
+                            e = team.opponentsIterator.reset(team);
                         }
                         while (e.hasNext()) {
                             var e1: Entity = e.next();
-                            var var22: Bool;
+                            var flag3: Bool;
                             if (e1.canBeHitBy(b)) {
-                                var var62: Float;
+                                var value14: Float;
                                 if (e1 == null) {
-                                    var62 = 99999.0;
+                                    value14 = 99999.0;
                                 } else {
-                                    var70 = (b.cx + b.xr) * 24.0;
-                                    var var82: Float = (b.cy + b.yr) * 24.0 - b.hei * 0.5;
-                                    var var88: Float = (e1.cx + e1.xr) * 24.0;
-                                    var96 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                    var62 = (var70 - var88) * (var70 - var88) + (var82 - var96) * (var82 - var96);
+                                    value13 = (b.cx + b.xr) * 24.0;
+                                    var value15: Float = (b.cy + b.yr) * 24.0 - b.hei * 0.5;
+                                    var value16: Float = (e1.cx + e1.xr) * 24.0;
+                                    n7 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                                    value14 = (value13 - value16) * (value13 - value16) + (value15 - n7) * (value15 - n7);
                                 }
-                                var22 = var62 <= r * r;
+                                flag3 = value14 <= r * r;
                             } else {
-                                var22 = false;
+                                flag3 = false;
                             }
-                            if (var22) {
+                            if (flag3) {
                                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf12.props.power2, null);
                                 a.addTag(9);
                                 a.carrier = b;
                                 tool.atk.AttackUtils.hit(a, e1);
                                 if (a.isSuccess()) {
-                                    var var110 = e1 == null ? b.dir : ((b.cx + b.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1);
-                                    e1.bump(var110 * 0.3, -0.2, null);
+                                    var dir3 = e1 == null ? b.dir : ((b.cx + b.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1);
+                                    e1.bump(dir3 * 0.3, -0.2, null);
                                 }
                             }
                         }
@@ -1096,35 +1096,35 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         s.dynOnChargeStart = () -> {
             this.hasGravity = false;
             this.forceIntoPlayZone(1);
-            var var29: Int = -this.dir;
-            var var31: Float = 0.7 + Math.random() * 0.30000000000000004;
-            this.pushScarf(var29 * var31);
+            var n13: Int = -this.dir;
+            var value17: Float = 0.7 + Math.random() * 0.30000000000000004;
+            this.pushScarf(n13 * value17);
             this.spr.get_anim().play(inf13.chargeAnim, null, null).loop(null);
-            var playZone2: Platform = this.playZone;
-            var var45: Float = playZone2.left + playZone2.wid * 0.5;
-            var var50: Int = ((this.cx < Std.int(var45) ? 1 : -1) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var50) {
-                this.onDirChange(var50);
+            var playZone: Platform = this.playZone;
+            var value18: Float = playZone.left + playZone.wid * 0.5;
+            var dir: Int = ((this.cx < Std.int(value18) ? 1 : -1) >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var50;
+            @:bypassAccessor this.dir = dir;
             this.setAffectS(5, inf13.charge + 1.0);
             Audio.ME.playUIEvent(hxd.Res.load(inf13.sfxCharge).toSound(), null);
             return;
         };
         s.dynOnCharging = function(r: Float) {
-            var var10: Bool;
+            var flag: Bool;
             var cdInst: tool.Cooldown.ToolCdInst;
-            var var19: LevelMap;
+            var n2: LevelMap;
             var cdInst2: tool.Cooldown.ToolCdInst;
             var arg0Cd: tool.Cooldown = this.cd;
-            var var32: Float = 0.06 * this.cd.baseFps;
+            var value4: Float = 0.06 * this.cd.baseFps;
             if (arg0Cd.fastCheck.exists(1858076672)) {
-                var10 = true;
+                flag = true;
             } else {
-                var var35: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
+                var frames: Float = Math.ffloor(value4 * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1858076672);
-                if (get2 != null && var35 < get2.frames && false) {} else {
-                    if (var35 <= 0.0 && get2 != null) {
+                if (get2 != null && frames < get2.frames && false) {} else {
+                    if (frames <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             arg0Cd.cdList.remove(get2);
                             get2.frames = 0.0;
@@ -1132,66 +1132,66 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                     } else {
                         if (get2 != null) {
-                            get2.frames = var35;
+                            get2.frames = frames;
                         } else {
-                            cdInst = new tool.Cooldown.ToolCdInst(1858076672, var35);
+                            cdInst = new tool.Cooldown.ToolCdInst(1858076672, frames);
                             arg0Cd.fastCheck.set(1858076672, cdInst);
                             arg0Cd.cdList.push(cdInst);
                         }
                     }
                 }
-                var10 = false;
+                flag = false;
             }
-            if (!var10) {
+            if (!flag) {
                 var fx2: Fx = this._level.fx;
-                var var54: Float = this.cx + this.xr;
+                var downcast3: Float = this.cx + this.xr;
                 if (this._level == null) {
-                    var19 = null;
+                    n2 = null;
                 } else {
-                    var19 = this._level.map;
+                    n2 = this._level.map;
                 }
-                fx2.khRaiseStones(this, var54 * 24.0, (var19.getGroundY(this.cx, this.cy) + 1) * 24, 150.0, 10197186);
+                fx2.khRaiseStones(this, downcast3 * 24.0, (n2.getGroundY(this.cx, this.cy) + 1) * 24, 150.0, 10197186);
             }
             this.dy = 0.3 * (this.playZone.walkY - 8.5 - this.cy) / 24.0;
             if (!this.cd._hasSetS(1860173824, (0.06 + Math.random() * 0.09), false)) {
                 var fx3: Fx = this._level.fx;
-                var var25: Null<Float> = 0.05 + Math.random() * 0.05;
-                var var26: Null<Float> = 0.1;
-                if (var26 == null) {
-                    var26 = 0.1;
+                var value8: Null<Float> = 0.05 + Math.random() * 0.05;
+                var value5: Null<Float> = 0.1;
+                if (value5 == null) {
+                    value5 = 0.1;
                 }
-                if (var25 == null) {
-                    var25 = 0.35;
+                if (value8 == null) {
+                    value8 = 0.35;
                 }
-                fx3.customMask(6858958, cast(var25, Float), 0.04, cast(var26, Float), cast(var26, Float) * 1.5, null);
+                fx3.customMask(6858958, cast(value8, Float), 0.04, cast(value5, Float), cast(value5, Float) * 1.5, null);
             }
             this._level.viewport.shakeS(0.3, 0.3, 0.4);
         };
         s.dynOnExecute = (inf) -> {
             var cdInst: tool.Cooldown.ToolCdInst;
             Audio.ME.playUIEvent(hxd.Res.load(inf13.sfxRelease).toSound(), null);
-            var var35: Null<Float> = 0.35;
-            var var12: Null<Float> = 0.4;
-            if (var12 == null) {
-                var12 = 0.1;
+            var frames: Null<Float> = 0.35;
+            var value19: Null<Float> = 0.4;
+            if (value19 == null) {
+                value19 = 0.1;
             }
-            if (var35 == null) {
-                var35 = 0.35;
+            if (frames == null) {
+                frames = 0.35;
             }
-            this._level.fx.customMask(6858958, cast(var35, Float), 0.04, cast(var12, Float), cast(var12, Float) * 1.5, null);
+            this._level.fx.customMask(6858958, cast(frames, Float), 0.04, cast(value19, Float), cast(value19, Float) * 1.5, null);
             en.loot.Ammo.dropFromEntity(this, null, null);
             this.setTopFloorState(true);
             this.createAllies();
             this.setAction(en.mob.boss.KHAction.KH_OutOfCombat);
             var cd2: tool.Cooldown = this.cd;
-            var combatPhase2: Int = this.combatPhase;
-            var var53: Float;
-            if (combatPhase2 == 1) {
-                var53 = cast(inf13.props.duration, Float);
+            var combatPhase: Int = this.combatPhase;
+            var duration: Float;
+            if (combatPhase == 1) {
+                duration = cast(inf13.props.duration, Float);
             } else {
-                var53 = cast(inf13.props.duration2, Float);
+                duration = cast(inf13.props.duration2, Float);
             }
-            cd2._setF(1862270976, var53 * this.cd.baseFps, false);
+            cd2._setF(1862270976, duration * this.cd.baseFps, false);
             return;
         };
     }
@@ -1296,26 +1296,26 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onReload();
         if (this.action == en.mob.boss.KHAction.KH_NextPhase) {
             if (this.playZone == null) {
-                var var5: Array<Marker>;
-                var5 = ([] : Array<Marker>);
-                for (var14 in this.bossRoom.getMarkersOfType("CustomSpot")) {
-                    if (var14.customId == "playZone") {
-                        var5.push(var14);
+                var markers: Array<Marker>;
+                markers = ([] : Array<Marker>);
+                for (item in this.bossRoom.getMarkersOfType("CustomSpot")) {
+                    if (item.customId == "playZone") {
+                        markers.push(item);
                     }
                 }
-                var var31: Marker;
-                var31 = var5[0];
+                var marker: Marker;
+                marker = markers[0];
                 hxbit.Serializer.SEQ << 24;
                 hxbit.Serializer.UID++;
-                var var44: Int;
-                var44 = var31.cx + this.bossRoom.x;
-                var var47: Int;
-                var47 = var31.cy + this.bossRoom.y;
-                var width2: Int;
-                width2 = var31.width;
-                var height2: Int;
-                height2 = var31.height;
-                this.playZone = new Platform((this._level == null ? null : this._level.map), var44, var47, width2);
+                var n: Int;
+                n = marker.cx + this.bossRoom.x;
+                var n2: Int;
+                n2 = marker.cy + this.bossRoom.y;
+                var width: Int;
+                width = marker.width;
+                var height: Int;
+                height = marker.height;
+                this.playZone = new Platform((this._level == null ? null : this._level.map), n, n2, width);
             }
             super.getOldSkill("castElites").prepare(null);
         }
@@ -1352,260 +1352,260 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._team == null) {
                 e = null;
             } else {
-                var var37: tool.Team = this._team;
-                e = var37.opponentsIterator.reset(var37);
+                var team: tool.Team = this._team;
+                e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
                 var e1: Entity;
                 e1 = e.next();
-                var var47: Bool;
+                var flag: Bool;
                 if (e1.life > 0 && !e1.destroyed) {
-                    var var42: en.mob.boss.KingsHand = this;
-                    if (e1.canBeHitBy(var42)) {
+                    var this2: en.mob.boss.KingsHand = this;
+                    if (e1.canBeHitBy(this2)) {
                         if (e1.life > 0 && !e1.destroyed) {
                             if (e1.useRectHitbox) {
                                 if (area.isCircle) {
-                                    var var21: Float;
+                                    var value: Float;
                                     if (area.relativeTo == null) {
-                                        var21 = area.x;
+                                        value = area.x;
                                     } else {
                                         var relativeTo2: Entity;
                                         relativeTo2 = area.relativeTo;
-                                        var21 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                        value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    var var26: Bool;
-                                    if (var21 >= (e1.cx + e1.xr) * 24.0 - e1.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                        var var86: Float;
+                                    var flag2: Bool;
+                                    if (value >= (e1.cx + e1.xr) * 24.0 - e1.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                        var value2: Float;
                                         if (area.relativeTo == null) {
-                                            var86 = area.x;
+                                            value2 = area.x;
                                         } else {
                                             var relativeTo3: Entity;
                                             relativeTo3 = area.relativeTo;
-                                            var86 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                            value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area.x * area.relativeTo.dir;
                                         }
-                                        var26 = var86 < (e1.cx + e1.xr) * 24.0 + e1.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        flag2 = value2 < (e1.cx + e1.xr) * 24.0 + e1.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var26 = false;
+                                        flag2 = false;
                                     }
-                                    var var31: Bool;
-                                    if (var26) {
-                                        var var123: Float;
+                                    var flag3: Bool;
+                                    if (flag2) {
+                                        var value3: Float;
                                         if (area.relativeTo == null) {
-                                            var123 = area.y;
+                                            value3 = area.y;
                                         } else {
                                             var length2: Int;
                                             length2 = area.relativeTo.affects[0].length;
                                             if (length2 > 0) {
                                                 var relativeTo4: Entity;
                                                 relativeTo4 = area.relativeTo;
-                                                var123 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                                value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
                                                 var relativeTo5: Entity;
                                                 relativeTo5 = area.relativeTo;
-                                                var123 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area.y;
+                                                value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area.y;
                                             }
                                         }
-                                        var31 = var123 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        flag3 = value3 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var31 = false;
+                                        flag3 = false;
                                     }
-                                    if (var31) {
-                                        var var189: Float;
+                                    if (flag3) {
+                                        var value4: Float;
                                         if (area.relativeTo == null) {
-                                            var189 = area.y;
+                                            value4 = area.y;
                                         } else {
                                             var length3: Int;
                                             length3 = area.relativeTo.affects[0].length;
                                             if (length3 > 0) {
                                                 var relativeTo6: Entity;
                                                 relativeTo6 = area.relativeTo;
-                                                var189 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                                value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
                                                 var relativeTo7: Entity;
                                                 relativeTo7 = area.relativeTo;
-                                                var189 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area.y;
+                                                value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area.y;
                                             }
                                         }
-                                        var47 = var189 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        flag = value4 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var47 = false;
+                                        flag = false;
                                     }
                                 } else {
-                                    var var260: Float;
+                                    var value5: Float;
                                     if (area.relativeTo == null) {
-                                        var260 = area.x;
+                                        value5 = area.x;
                                     } else {
                                         var relativeTo8: Entity;
                                         relativeTo8 = area.relativeTo;
-                                        var260 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                        value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    var var321: Bool;
-                                    if (var260 >= (e1.cx + e1.xr) * 24.0 - e1.radius - area.widPx * 0.5) {
-                                        var var292: Float;
+                                    var flag4: Bool;
+                                    if (value5 >= (e1.cx + e1.xr) * 24.0 - e1.radius - area.widPx * 0.5) {
+                                        var value6: Float;
                                         if (area.relativeTo == null) {
-                                            var292 = area.x;
+                                            value6 = area.x;
                                         } else {
                                             var relativeTo9: Entity;
                                             relativeTo9 = area.relativeTo;
-                                            var292 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                            value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area.x * area.relativeTo.dir;
                                         }
-                                        var321 = var292 < (e1.cx + e1.xr) * 24.0 + e1.radius + area.widPx * 0.5;
+                                        flag4 = value6 < (e1.cx + e1.xr) * 24.0 + e1.radius + area.widPx * 0.5;
                                     } else {
-                                        var321 = false;
+                                        flag4 = false;
                                     }
-                                    var var385: Bool;
-                                    if (var321) {
-                                        var var325: Float;
+                                    var flag5: Bool;
+                                    if (flag4) {
+                                        var value7: Float;
                                         if (area.relativeTo == null) {
-                                            var325 = area.y;
+                                            value7 = area.y;
                                         } else {
                                             var length4: Int;
                                             length4 = area.relativeTo.affects[0].length;
                                             if (length4 > 0) {
                                                 var relativeTo10: Entity;
                                                 relativeTo10 = area.relativeTo;
-                                                var325 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                                value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
                                                 var relativeTo11: Entity;
                                                 relativeTo11 = area.relativeTo;
-                                                var325 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area.y;
+                                                value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area.y;
                                             }
                                         }
-                                        var385 = var325 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area.heiPx * 0.5;
+                                        flag5 = value7 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area.heiPx * 0.5;
                                     } else {
-                                        var385 = false;
+                                        flag5 = false;
                                     }
-                                    if (var385) {
-                                        var var389: Float;
+                                    if (flag5) {
+                                        var value8: Float;
                                         if (area.relativeTo == null) {
-                                            var389 = area.y;
+                                            value8 = area.y;
                                         } else {
                                             var length5: Int;
                                             length5 = area.relativeTo.affects[0].length;
                                             if (length5 > 0) {
                                                 var relativeTo12: Entity;
                                                 relativeTo12 = area.relativeTo;
-                                                var389 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                                value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
                                                 var relativeTo13: Entity;
                                                 relativeTo13 = area.relativeTo;
-                                                var389 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area.y;
+                                                value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area.y;
                                             }
                                         }
-                                        var47 = var389 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area.heiPx * 0.5;
+                                        flag = value8 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area.heiPx * 0.5;
                                     } else {
-                                        var47 = false;
+                                        flag = false;
                                     }
                                 }
                             } else {
                                 if (area.isCircle) {
-                                    var var20: Float;
+                                    var value9: Float;
                                     if (area.relativeTo == null) {
-                                        var20 = area.x;
+                                        value9 = area.x;
                                     } else {
                                         var relativeTo14: Entity;
                                         relativeTo14 = area.relativeTo;
-                                        var20 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                        value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    var var477: Float;
+                                    var value10: Float;
                                     if (area.relativeTo == null) {
-                                        var477 = area.y;
+                                        value10 = area.y;
                                     } else {
                                         var length6: Int;
                                         length6 = area.relativeTo.affects[0].length;
                                         if (length6 > 0) {
                                             var relativeTo15: Entity;
                                             relativeTo15 = area.relativeTo;
-                                            var477 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                            value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                         } else {
                                             var relativeTo16: Entity;
                                             relativeTo16 = area.relativeTo;
-                                            var477 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
+                                            value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                                         }
                                     }
-                                    var var525: Float;
-                                    var525 = (e1.cx + e1.xr) * 24.0;
-                                    var var535: Float;
-                                    var535 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                    var47 = (var20 - var525) * (var20 - var525) + (var477 - var535) * (var477 - var535) <= (area.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                    var value11: Float;
+                                    value11 = (e1.cx + e1.xr) * 24.0;
+                                    var value12: Float;
+                                    value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                                    flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
                                 } else {
-                                    var var567: Float;
+                                    var value13: Float;
                                     if (area.relativeTo == null) {
-                                        var567 = area.x;
+                                        value13 = area.x;
                                     } else {
                                         var relativeTo17: Entity;
                                         relativeTo17 = area.relativeTo;
-                                        var567 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                        value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    var var635: Bool;
-                                    if ((e1.cx + e1.xr) * 24.0 >= var567 - area.widPx * 0.5 - e1.radius * 0.75) {
-                                        var var603: Float;
+                                    var flag6: Bool;
+                                    if ((e1.cx + e1.xr) * 24.0 >= value13 - area.widPx * 0.5 - e1.radius * 0.75) {
+                                        var value14: Float;
                                         if (area.relativeTo == null) {
-                                            var603 = area.x;
+                                            value14 = area.x;
                                         } else {
                                             var relativeTo18: Entity;
                                             relativeTo18 = area.relativeTo;
-                                            var603 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area.x * area.relativeTo.dir;
+                                            value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area.x * area.relativeTo.dir;
                                         }
-                                        var635 = (e1.cx + e1.xr) * 24.0 < var603 + area.widPx * 0.5 + e1.radius * 0.75;
+                                        flag6 = (e1.cx + e1.xr) * 24.0 < value14 + area.widPx * 0.5 + e1.radius * 0.75;
                                     } else {
-                                        var635 = false;
+                                        flag6 = false;
                                     }
-                                    var var702: Bool;
-                                    if (var635) {
-                                        var var640: Float;
+                                    var flag7: Bool;
+                                    if (flag6) {
+                                        var value15: Float;
                                         if (area.relativeTo == null) {
-                                            var640 = area.y;
+                                            value15 = area.y;
                                         } else {
                                             var length7: Int;
                                             length7 = area.relativeTo.affects[0].length;
                                             if (length7 > 0) {
                                                 var relativeTo19: Entity;
                                                 relativeTo19 = area.relativeTo;
-                                                var640 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                                value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
                                                 var relativeTo20: Entity;
                                                 relativeTo20 = area.relativeTo;
-                                                var640 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area.y;
+                                                value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area.y;
                                             }
                                         }
-                                        var702 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= var640 - area.heiPx * 0.5 - e1.radius * 0.75;
+                                        flag7 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= value15 - area.heiPx * 0.5 - e1.radius * 0.75;
                                     } else {
-                                        var702 = false;
+                                        flag7 = false;
                                     }
-                                    if (var702) {
-                                        var var707: Float;
+                                    if (flag7) {
+                                        var value16: Float;
                                         if (area.relativeTo == null) {
-                                            var707 = area.y;
+                                            value16 = area.y;
                                         } else {
                                             var length8: Int;
                                             length8 = area.relativeTo.affects[0].length;
                                             if (length8 > 0) {
                                                 var relativeTo21: Entity;
                                                 relativeTo21 = area.relativeTo;
-                                                var707 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
+                                                value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                             } else {
                                                 var relativeTo22: Entity;
                                                 relativeTo22 = area.relativeTo;
-                                                var707 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area.y;
+                                                value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area.y;
                                             }
                                         }
-                                        var47 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < var707 + area.heiPx * 0.5 + e1.radius * 0.75;
+                                        flag = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < value16 + area.heiPx * 0.5 + e1.radius * 0.75;
                                     } else {
-                                        var47 = false;
+                                        flag = false;
                                     }
                                 }
                             }
                         } else {
-                            var47 = false;
+                            flag = false;
                         }
                     } else {
-                        var47 = false;
+                        flag = false;
                     }
                 } else {
-                    var47 = false;
+                    flag = false;
                 }
-                if (var47) {
+                if (flag) {
                     onTouch(e1);
                 }
             }
@@ -1623,90 +1623,90 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function createAlly(k: String, markerId: String, elite: Null<Bool> = false): en.Mob {
-        var var7: Array<Marker> = ([] : Array<Marker>);
-        for (var17 in this.bossRoom.getMarkersOfType("CustomSpot")) {
-            if (var17.customId == markerId) {
-                var7.push(var17);
+        var markers: Array<Marker> = ([] : Array<Marker>);
+        for (item in this.bossRoom.getMarkersOfType("CustomSpot")) {
+            if (item.customId == markerId) {
+                markers.push(item);
             }
         }
-        var var57: Marker = var7[0];
+        var marker: Marker = markers[0];
         hxbit.Serializer.SEQ << 24;
         hxbit.Serializer.UID++;
-        var var70: Int = var57.cx + this.bossRoom.x;
-        var var73: Int = var57.cy + this.bossRoom.y;
-        var width2: Int = var57.width;
-        var height2: Int = var57.height;
+        var n: Int = marker.cx + this.bossRoom.x;
+        var n2: Int = marker.cy + this.bossRoom.y;
+        var width: Int = marker.width;
+        var height: Int = marker.height;
         var xs: Array<Int> = ([] : Array<Int>);
-        for (cx in var70...var70 + width2 - 1 + 1) {
+        for (cx in n...n + width - 1 + 1) {
             xs.push(cx);
         }
         var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast xs : Array<Dynamic>));
-        for (var83 in 0...(dh.elementsCount)) {
-            if (!dh.all[var83].out) {
-                cast(dh.all[var83].item, Int);
-                var var96: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var96 = dh.all[var83];
-                var96.score += Std.random(4);
+        for (i2 in 0...(dh.elementsCount)) {
+            if (!dh.all[i2].out) {
+                cast(dh.all[i2].item, Int);
+                var all: tool.DecisionHelper.DecisionElement<Dynamic>;
+                all = dh.all[i2];
+                all.score += Std.random(4);
             }
         }
         for (e in this._team.members) {
-            var var42: Bool;
+            var flag: Bool;
             if (e != this) {
-                var var109: Int;
+                var n3: Int;
                 if (this._level == null) {
-                    var109 = -1;
+                    n3 = -1;
                 } else {
-                    var var39: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var121: Int = (cx2 >= 0 && cx2 < var39.wid && cy2 >= 0 && cy2 < var39.hei ? var39.cellToRoom[cx2 + cy2 * var39.wid] : -1);
-                    var109 = var121;
+                    var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
+                    n3 = cellToRoom;
                 }
-                var var127: Int;
+                var n4: Int;
                 if (e._level == null) {
-                    var127 = -1;
+                    n4 = -1;
                 } else {
-                    var var129: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    var var141: Int = (eCx >= 0 && eCx < var129.wid && eCy >= 0 && eCy < var129.hei ? var129.cellToRoom[eCx + eCy * var129.wid] : -1);
-                    var127 = var141;
+                    var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
+                    n4 = cellToRoom2;
                 }
-                var42 = var109 == var127;
+                flag = n3 == n4;
             } else {
-                var42 = false;
+                flag = false;
             }
-            if (var42 && e.cy >= var73 && var73 + height2 - 1 >= e.cy) {
-                for (var152 in 0...dh.elementsCount) {
-                    if (!dh.all[var152].out) {
-                        var var167: Float;
-                        var167 = (cast(dh.all[var152].item, Int) : Int) - (e.cx : Int);
-                        var var170: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var170 = dh.all[var152];
-                        var var35: Float;
-                        var35 = var170.score;
-                        var35 = var170.score + ((var167 < 0.0 ? -var167 : var167) <= 4.0 ? -5.0 : 0.0);
-                        var170.score = var35;
+            if (flag && e.cy >= n2 && n2 + height - 1 >= e.cy) {
+                for (i3 in 0...dh.elementsCount) {
+                    if (!dh.all[i3].out) {
+                        var value: Float;
+                        value = (cast(dh.all[i3].item, Int) : Int) - (e.cx : Int);
+                        var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
+                        all2 = dh.all[i3];
+                        var score: Float;
+                        score = all2.score;
+                        score = all2.score + ((value < 0.0 ? -value : value) <= 4.0 ? -5.0 : 0.0);
+                        all2.score = score;
                     }
                 }
             }
         }
         var x: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
-        var var176: pr.Level = this._level;
-        var var177: Int = cast(x, Int);
-        var var178: LevelMap = (this._level == null ? null : this._level.map);
-        var e1: en.Mob = en.Mob.create(k, var176, var177, var73, var178.mobDmgTier);
+        var level2: pr.Level = this._level;
+        var n5: Int = cast(x, Int);
+        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+        var e1: en.Mob = en.Mob.create(k, level2, n5, n2, levelMap3.mobDmgTier);
         var shared99999_0: Float = 99999.0;
         e1.setAffectS(35, shared99999_0);
         e1.setAffectS(63, 3.0);
         e1.setNemesisTarget(this.aTarget);
         var i: Int = 0;
-        var countAffect2: Int = super.countAffect(115);
-        while (i < countAffect2) {
+        var countAffect: Int = super.countAffect(115);
+        while (i < countAffect) {
             i++;
             e1.setAffectS(115, shared99999_0, cast 0, null);
         }
@@ -1772,11 +1772,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var unlockHeadItems: (Void -> Void) = function(): Void {
             var t: Int = 0;
             var bitterHeadItem: String = "Bitter";
-            var var6: User = (this._level == null ? null : this._level.game.user);
-            var hasUnlockedItem2: Bool = var6.itemMeta.hasUnlockedItem(bitterHeadItem);
-            if (!hasUnlockedItem2 && Std.is(a.source, en.mob.S_HeroWorm)) {
-                var var26: User = (this._level == null ? null : this._level.game.user);
-                var26.itemMeta.unlockItem(bitterHeadItem);
+            var user: User = (this._level == null ? null : this._level.game.user);
+            var hasUnlockedItem: Bool = user.itemMeta.hasUnlockedItem(bitterHeadItem);
+            if (!hasUnlockedItem && Std.is(a.source, en.mob.S_HeroWorm)) {
+                var user2: User = (this._level == null ? null : this._level.game.user);
+                user2.itemMeta.unlockItem(bitterHeadItem);
                 this._level.game.log.head(bitterHeadItem);
                 t += 2;
             }
@@ -1791,9 +1791,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(function() {
         var gameHero: en.Hero = this._level.game.hero;
         var fx2: Fx = this._level.fx;
-        var var20: Float = (this.cx + this.xr) * 24.0 + this.dir * 3;
-        var var28: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        fx2.bloodHitFree(var20, var28, -(gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)));
+        var value2: Float = (this.cx + this.xr) * 24.0 + this.dir * 3;
+        var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        fx2.bloodHitFree(value2, value3, -(gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)));
     }, 0, null);
         gc.cm.__add(function() {
         var fx2: Fx = this._level.fx;
@@ -1803,15 +1803,15 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         fx2.bloodHitFree(headX, headY, -(gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)));
     }, 0, null);
         gc.cm.__add(function() {
-        var var2: Null<Float> = 0.35;
-        var var4: Null<Float> = 0.6;
-        if (var4 == null) {
-            var4 = 0.1;
+        var value: Null<Float> = 0.35;
+        var value4: Null<Float> = 0.6;
+        if (value4 == null) {
+            value4 = 0.1;
         }
-        if (var2 == null) {
-            var2 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(11865614, cast(var2, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
+        this._level.fx.customMask(11865614, cast(value, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
     }, 0, null);
         gc.cm.__add(function(): Void {
             gc.cm.__addParallel(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_stunmace_release3.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.35, null, null); }, 1500, null);
@@ -1825,14 +1825,14 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(function(): Void {
         }, 100, null);
         gc.cm.__add(function() {
-        var var9: ((Float) -> Void);
-        var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var6: (Void -> Dynamic) = function(): Dynamic { return viewport2.zoom; };
-        var var7: (Void -> Float) = var6;
-        var var8: ((Dynamic) -> Void) = function(rpZoom: Dynamic): Void { viewport2.set_zoom(cast(rpZoom, Float)); };
-        var9 = var8;
-        tw2.create_(var7, var9, null, 1.4, null, cast 3000).update(viewport2.updateSizes);
+        var fn: ((Float) -> Void);
+        var viewport: Viewport = this._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        var user: (Void -> Dynamic) = function(): Dynamic { return viewport.zoom; };
+        var user3: (Void -> Float) = user;
+        var fn2: ((Dynamic) -> Void) = function(rpZoom: Dynamic): Void { viewport.set_zoom(cast(rpZoom, Float)); };
+        fn = fn2;
+        tw2.create_(user3, fn, null, 1.4, null, cast 3000).update(viewport.updateSizes);
     }, 0, null);
         gc.cm.__add(function(): Void { this._level.viewport.bumpAng(-1.57, cast 1); }, 0, null);
         gc.cm.__add(function(): Void { this._level.fx.khDeathCharge((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0, 3.0); }, 0, null);
@@ -1848,27 +1848,27 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gameHero2.bump((gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)) * 0.7, 0.0, null);
     }, 0, null);
         gc.cm.__add(function() {
-        var var9: ((Float) -> Void);
-        var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var6: (Void -> Dynamic) = function(): Dynamic { return viewport2.zoom; };
-        var var7: (Void -> Float) = var6;
-        var var8: ((Dynamic) -> Void) = function(rpZoom: Dynamic): Void { viewport2.set_zoom(cast(rpZoom, Float)); };
-        var9 = var8;
-        tw2.create_(var7, var9, null, 1.0, null, 60.0).update(viewport2.updateSizes);
+        var fn: ((Float) -> Void);
+        var viewport: Viewport = this._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        var user: (Void -> Dynamic) = function(): Dynamic { return viewport.zoom; };
+        var user3: (Void -> Float) = user;
+        var fn2: ((Dynamic) -> Void) = function(rpZoom: Dynamic): Void { viewport.set_zoom(cast(rpZoom, Float)); };
+        fn = fn2;
+        tw2.create_(user3, fn, null, 1.0, null, 60.0).update(viewport.updateSizes);
     }, 0, null);
         gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/king_shield_off.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
         gc.cm.__add(function(): Void { Boot.ME.slowMo(1.3, 0.6, true, null); }, 0, null);
         gc.cm.__add(function() {
-        var var2: Null<Float> = 0.4;
-        var var4: Null<Float> = 0.6;
-        if (var4 == null) {
-            var4 = 0.1;
+        var value: Null<Float> = 0.4;
+        var value4: Null<Float> = 0.6;
+        if (value4 == null) {
+            value4 = 0.1;
         }
-        if (var2 == null) {
-            var2 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(15053824, cast(var2, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
+        this._level.fx.customMask(15053824, cast(value, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
     }, 0, null);
         gc.cm.__add(function(): Void { this._level.fx.khDeathExplosion((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0); }, 0, null);
         gc.cm.__add(function(): Void { this._level.viewport.shakeS(1.0, 1.0, 2.0); }, 0, null);
@@ -1885,91 +1885,91 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.setSpikesState(false);
         if (!this._level.game.isTraining()) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
-                var var39: Int;
+                var n: Int;
                 if (this._level == null) {
-                    var39 = -1;
+                    n = -1;
                 } else {
-                    var var13: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var48: Int = (cx2 >= 0 && cx2 < var13.wid && cy2 >= 0 && cy2 < var13.hei ? var13.cellToRoom[cx2 + cy2 * var13.wid] : -1);
-                    var39 = var48;
+                    var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
+                    n = cellToRoom;
                 }
-                var var53: Int;
+                var n2: Int;
                 if (e._level == null) {
-                    var53 = -1;
+                    n2 = -1;
                 } else {
-                    var var55: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    var var67: Int = (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei ? var55.cellToRoom[eCx + eCy * var55.wid] : -1);
-                    var53 = var67;
+                    var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
+                    n2 = cellToRoom2;
                 }
-                if (var39 == var53) {
+                if (n == n2) {
                     e.open();
                 }
             }
             for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
-                var var83: Int;
+                var n3: Int;
                 if (this._level == null) {
-                    var83 = -1;
+                    n3 = -1;
                 } else {
-                    var var85: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
                     var cy3: Int;
                     cy3 = this.cy;
-                    var var98: Int = (cx3 >= 0 && cx3 < var85.wid && cy3 >= 0 && cy3 < var85.hei ? var85.cellToRoom[cx3 + cy3 * var85.wid] : -1);
-                    var83 = var98;
+                    var cellToRoom3: Int = (cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei ? levelMap3.cellToRoom[cx3 + cy3 * levelMap3.wid] : -1);
+                    n3 = cellToRoom3;
                 }
-                var var104: Int;
+                var n4: Int;
                 if (e1._level == null) {
-                    var104 = -1;
+                    n4 = -1;
                 } else {
-                    var var106: LevelMap = (e1._level == null ? null : e1._level.map);
+                    var levelMap4: LevelMap = (e1._level == null ? null : e1._level.map);
                     var e1Cx: Int;
                     e1Cx = e1.cx;
                     var e1Cy: Int;
                     e1Cy = e1.cy;
-                    var var119: Int = (e1Cx >= 0 && e1Cx < var106.wid && e1Cy >= 0 && e1Cy < var106.hei ? var106.cellToRoom[e1Cx + e1Cy * var106.wid] : -1);
-                    var104 = var119;
+                    var cellToRoom4: Int = (e1Cx >= 0 && e1Cx < levelMap4.wid && e1Cy >= 0 && e1Cy < levelMap4.hei ? levelMap4.cellToRoom[e1Cx + e1Cy * levelMap4.wid] : -1);
+                    n4 = cellToRoom4;
                 }
-                if (var83 == var104) {
-                    var var123: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    e1.open(var123, null, null);
+                if (n3 == n4) {
+                    var dir: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    e1.open(dir, null, null);
                 }
             }
         }
         for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            var var145: Int;
+            var n5: Int;
             if (this._level == null) {
-                var145 = -1;
+                n5 = -1;
             } else {
-                var var147: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
                 var cx4: Int;
                 cx4 = this.cx;
                 var cy4: Int;
                 cy4 = this.cy;
-                var var160: Int = (cx4 >= 0 && cx4 < var147.wid && cy4 >= 0 && cy4 < var147.hei ? var147.cellToRoom[cx4 + cy4 * var147.wid] : -1);
-                var145 = var160;
+                var cellToRoom5: Int = (cx4 >= 0 && cx4 < levelMap5.wid && cy4 >= 0 && cy4 < levelMap5.hei ? levelMap5.cellToRoom[cx4 + cy4 * levelMap5.wid] : -1);
+                n5 = cellToRoom5;
             }
-            var var166: Int;
+            var n6: Int;
             if (e2._level == null) {
-                var166 = -1;
+                n6 = -1;
             } else {
-                var var168: LevelMap = (e2._level == null ? null : e2._level.map);
+                var levelMap6: LevelMap = (e2._level == null ? null : e2._level.map);
                 var e2Cx: Int;
                 e2Cx = e2.cx;
                 var e2Cy: Int;
                 e2Cy = e2.cy;
-                var var181: Int = (e2Cx >= 0 && e2Cx < var168.wid && e2Cy >= 0 && e2Cy < var168.hei ? var168.cellToRoom[e2Cx + e2Cy * var168.wid] : -1);
-                var166 = var181;
+                var cellToRoom6: Int = (e2Cx >= 0 && e2Cx < levelMap6.wid && e2Cy >= 0 && e2Cy < levelMap6.hei ? levelMap6.cellToRoom[e2Cx + e2Cy * levelMap6.wid] : -1);
+                n6 = cellToRoom6;
             }
-            if (var145 == var166 && e2 != this) {
+            if (n5 == n6 && e2 != this) {
                 e2.kill();
             }
         }
@@ -1997,16 +1997,16 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this._level.game.isTraining()) {
             super.giveAchievements();
         }
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_hand_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, cast 1, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_hand_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, cast 1, null, null);
         this._level.game.hero.noDamageDuringBossBattle = null;
         if (!this._level.game.get_isInSubMode()) {
-            var var27: User = (this._level == null ? null : this._level.game.user);
-            var br_numActivated2: Int = var27.br_numActivated();
-            if (br_numActivated2 == 4) {
-                var var66: User = (this._level == null ? null : this._level.game.user);
-                if (!var66.itemMeta.hasPermanentItem("BossRune5")) {
+            var user: User = (this._level == null ? null : this._level.game.user);
+            var br_numActivated: Int = user.br_numActivated();
+            if (br_numActivated == 4) {
+                var user2: User = (this._level == null ? null : this._level.game.user);
+                if (!user2.itemMeta.hasPermanentItem("BossRune5")) {
                     var spawnX: Int;
                     spawnX = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var spawnY: Int;
@@ -2021,31 +2021,31 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function setTopFloorState(walkable: Bool): Void {
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4391) : Array<en.ltrap.TriggeredPF>)) {
-            var var25: Int;
+            var n: Int;
             if (this._level == null) {
-                var25 = -1;
+                n = -1;
             } else {
-                var var12: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var var34: Int = (cx2 >= 0 && cx2 < var12.wid && cy2 >= 0 && cy2 < var12.hei ? var12.cellToRoom[cx2 + cy2 * var12.wid] : -1);
-                var25 = var34;
+                var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
+                n = cellToRoom;
             }
-            var var39: Int;
+            var n2: Int;
             if (e._level == null) {
-                var39 = -1;
+                n2 = -1;
             } else {
-                var var41: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
                 var eCx: Int;
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var var53: Int = (eCx >= 0 && eCx < var41.wid && eCy >= 0 && eCy < var41.hei ? var41.cellToRoom[eCx + eCy * var41.wid] : -1);
-                var39 = var53;
+                var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
+                n2 = cellToRoom2;
             }
-            if (var25 == var39 && e.cy < this.playZone.walkY) {
+            if (n == n2 && e.cy < this.playZone.walkY) {
                 if (walkable) {
                     e.close();
                 } else {
@@ -2057,31 +2057,31 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function setSideFloorState(walkable: Bool): Void {
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4391) : Array<en.ltrap.TriggeredPF>)) {
-            var var25: Int;
+            var n: Int;
             if (this._level == null) {
-                var25 = -1;
+                n = -1;
             } else {
-                var var12: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var var34: Int = (cx2 >= 0 && cx2 < var12.wid && cy2 >= 0 && cy2 < var12.hei ? var12.cellToRoom[cx2 + cy2 * var12.wid] : -1);
-                var25 = var34;
+                var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
+                n = cellToRoom;
             }
-            var var39: Int;
+            var n2: Int;
             if (e._level == null) {
-                var39 = -1;
+                n2 = -1;
             } else {
-                var var41: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
                 var eCx: Int;
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var var53: Int = (eCx >= 0 && eCx < var41.wid && eCy >= 0 && eCy < var41.hei ? var41.cellToRoom[eCx + eCy * var41.wid] : -1);
-                var39 = var53;
+                var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
+                n2 = cellToRoom2;
             }
-            if (var25 == var39 && e.cy >= this.playZone.walkY) {
+            if (n == n2 && e.cy >= this.playZone.walkY) {
                 if (walkable) {
                     e.close();
                 } else {
@@ -2093,31 +2093,31 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function setSpikesState(out: Bool): Void {
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38199) : Array<en.ltrap.TriggeredSpikes>)) {
-            var var27: Int;
+            var n: Int;
             if (this._level == null) {
-                var27 = -1;
+                n = -1;
             } else {
-                var var12: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var var36: Int = (cx2 >= 0 && cx2 < var12.wid && cy2 >= 0 && cy2 < var12.hei ? var12.cellToRoom[cx2 + cy2 * var12.wid] : -1);
-                var27 = var36;
+                var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
+                n = cellToRoom;
             }
-            var var41: Int;
+            var n2: Int;
             if (e._level == null) {
-                var41 = -1;
+                n2 = -1;
             } else {
-                var var43: LevelMap = (e._level == null ? null : e._level.map);
+                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
                 var eCx: Int;
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var var55: Int = (eCx >= 0 && eCx < var43.wid && eCy >= 0 && eCy < var43.hei ? var43.cellToRoom[eCx + eCy * var43.wid] : -1);
-                var41 = var55;
+                var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
+                n2 = cellToRoom2;
             }
-            if (var27 == var41 && e.cy >= this.playZone.walkY) {
+            if (n == n2 && e.cy >= this.playZone.walkY) {
                 if (out) {
                     e.goOut(false);
                 } else {
@@ -2130,16 +2130,16 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function grenadeTrack(tPoint: tool.FPoint): Void {
         var aTarget2: Entity = this.aTarget;
         var tx: Float = (aTarget2.cx + aTarget2.xr) * 24.0 + Std.int(this.aTarget.dx * 24.0 * 20.0);
-        var var27: Float = tx - (this.cx + this.xr) * 24.0;
-        if ((var27 < 0.0 ? -var27 : var27) <= 48.0) {
+        var value: Float = tx - (this.cx + this.xr) * 24.0;
+        if ((value < 0.0 ? -value : value) <= 48.0) {
             var aTarget3: Entity = this.aTarget;
-            var var35: Float = this.cx + this.xr;
-            var var38: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            tx = var35 * 24.0 + var38 * 24 * 2;
+            var value2: Float = this.cx + this.xr;
+            var dir: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            tx = value2 * 24.0 + dir * 24 * 2;
         }
         var tPointX: Float = tPoint.x;
-        var var58: Float = (tx - tPoint.x) * 0.4;
-        tPoint.x = tPointX + var58;
+        var value3: Float = (tx - tPoint.x) * 0.4;
+        tPoint.x = tPointX + value3;
     }
 
     public function grenadeExplosion(inf: Rows.MobSkillRow, g: en.Grenade, feedBack: Float): Void {
@@ -2150,138 +2150,138 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._team == null) {
             e = null;
         } else {
-            var var68: tool.Team = this._team;
-            e = var68.opponentsIterator.reset(var68);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
-            var var28: Bool;
+            var flag: Bool;
             if (e1.canBeHitBy(g)) {
-                var var73: Float;
+                var value: Float;
                 if (e1 == null) {
-                    var73 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var79: Float;
-                    var79 = (g.cx + g.xr) * 24.0;
-                    var var88: Float;
-                    var88 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                    var var94: Float;
-                    var94 = (e1.cx + e1.xr) * 24.0;
-                    var var102: Float;
-                    var102 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                    var73 = (var79 - var94) * (var79 - var94) + (var88 - var102) * (var88 - var102);
+                    var value2: Float;
+                    value2 = (g.cx + g.xr) * 24.0;
+                    var value3: Float;
+                    value3 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                    var value4: Float;
+                    value4 = (e1.cx + e1.xr) * 24.0;
+                    var value5: Float;
+                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                 }
-                var28 = var73 <= r * r;
+                flag = value <= r * r;
             } else {
-                var28 = false;
+                flag = false;
             }
-            if (var28) {
+            if (flag) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 a.addTag(9);
                 a.carrier = g;
                 tool.atk.AttackUtils.hit(a, e1);
                 if (a.isSuccess()) {
-                    var var112: Int;
+                    var dir: Int;
                     if (e1 == null) {
-                        var112 = g.dir;
+                        dir = g.dir;
                     } else {
-                        var112 = ((g.cx + g.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1);
+                        dir = ((g.cx + g.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1);
                     }
-                    e1.bump(var112 * 0.3, -0.2);
+                    e1.bump(dir * 0.3, -0.2);
                 }
             }
         }
         var infRadius: Float = inf.radius;
         var infPower: Dynamic = inf.power;
-        var var33: libs.Rand = null;
-        var var131: Bool = false;
-        var var133: Float;
+        var rand: libs.Rand = null;
+        var flag2: Bool = false;
+        var infPower2: Float;
         if (infPower == null) {
-            var133 = 0.0;
+            infPower2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(infPower);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(infPower);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var133 = cast(infPower, Float);
+                    infPower2 = cast(infPower, Float);
                 case TBool:
-                    var133 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
+                    infPower2 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var41: Array<Float>;
-                    var41 = infPower;
-                    if (var41.length == 1) {
-                        if (var131 || Cdb.NO_RANDOM) {
-                            var133 = var41[0];
+                    var infPower3: Array<Float>;
+                    infPower3 = infPower;
+                    if (infPower3.length == 1) {
+                        if (flag2 || Cdb.NO_RANDOM) {
+                            infPower2 = infPower3[0];
                         } else {
-                            var var150: Float = var41[0];
-                            var var159: Float;
-                            if (var33 == null) {
-                                var159 = 0.9 + Math.random() * 0.20000000000000007;
+                            var infPower4: Float = infPower3[0];
+                            var value6: Float;
+                            if (rand == null) {
+                                value6 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var164: Float = (var33.seed * 16807.0) % 2147483647.0;
-                                var33.seed = var164;
-                                var159 = 0.9 + ((Std.int(var164) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed;
+                                value6 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var177: Float = var150 * var159;
-                            var133 = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var177 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0))) : var177);
+                            var value7: Float = infPower4 * value6;
+                            infPower2 = (Type.typeof(infPower3[0]) == Type.ValueType.TInt ? Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) : value7);
                         }
                     } else {
-                        if (var131) {
-                            var133 = (var41[0] + var41[1]) * 0.5;
+                        if (flag2) {
+                            infPower2 = (infPower3[0] + infPower3[1]) * 0.5;
                         } else {
-                            if (var33 == null) {
-                                var var208: Float = var41[0];
-                                var var214: Float = var41[1];
-                                var133 = var208 + Math.random() * (var214 - var208);
+                            if (rand == null) {
+                                var infPower5: Float = infPower3[0];
+                                var infPower6: Float = infPower3[1];
+                                infPower2 = infPower5 + Math.random() * (infPower6 - infPower5);
                             } else {
-                                var var224: Float = var41[0];
-                                var var232: Float = (var33.seed * 16807.0) % 2147483647.0;
-                                var33.seed = var232;
-                                var133 = var224 + ((Std.int(var232) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var224);
+                                var infPower7: Float = infPower3[0];
+                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed2;
+                                infPower2 = infPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (infPower3[1] - infPower7);
                             }
                         }
                     }
                 case TClass(String):
-                    var133 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
+                    infPower2 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
                 default:
-                    var133 = 0.0;
+                    infPower2 = 0.0;
             }
         }
-        if (!(0.0 >= var133) && g._level != null) {
-            for (var21 in g._level.listCurrentQuadElements) {
-                var var265: Float;
-                if (var21 == null) {
-                    var265 = 99999.0;
+        if (!(0.0 >= infPower2) && g._level != null) {
+            for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
+                var value8: Float;
+                if (listCurrentQuadElement == null) {
+                    value8 = 99999.0;
                 } else {
-                    var var267: Float;
-                    if (var21 == null) {
-                        var267 = 99999.0;
+                    var value9: Float;
+                    if (listCurrentQuadElement == null) {
+                        value9 = 99999.0;
                     } else {
-                        var var268: Float;
-                        var268 = 0.020833333333333332;
-                        var var277: Float;
-                        var277 = g.cx + g.xr - (var21.cx + var21.xr);
-                        var var290: Float;
-                        var290 = g.cy + g.yr - var268 * g.hei - (var21.cy + var21.yr - var268 * var21.hei);
-                        var267 = var277 * var277 + var290 * var290;
+                        var value10: Float;
+                        value10 = 0.020833333333333332;
+                        var value11: Float;
+                        value11 = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                        var value12: Float;
+                        value12 = g.cy + g.yr - value10 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - value10 * listCurrentQuadElement.hei);
+                        value9 = value11 * value11 + value12 * value12;
                     }
-                    var265 = Math.sqrt(var267);
+                    value8 = Math.sqrt(value9);
                 }
-                if (var265 < infRadius) {
-                    var var296: Float;
-                    var296 = var133 * g.getIntensityFromDist(var21, infRadius);
-                    if (var296 <= 0.0) {
+                if (value8 < infRadius) {
+                    var value13: Float;
+                    value13 = infPower2 * g.getIntensityFromDist(listCurrentQuadElement, infRadius);
+                    if (value13 <= 0.0) {
                         continue;
                     }
-                    var var298: Bool;
-                    var298 = true;
+                    var is2: Bool;
+                    is2 = true;
                     if (g.parent != null) {
-                        var298 = Std.is(g.parent, en.Hero);
+                        is2 = Std.is(g.parent, en.Hero);
                     }
-                    if (var298) {
-                        tool.atk.AttackUtils.createFromHeroAndHit(g.parent, var296, null, var21);
+                    if (is2) {
+                        tool.atk.AttackUtils.createFromHeroAndHit(g.parent, value13, null, listCurrentQuadElement);
                     } else {
-                        tool.atk.AttackUtils.createFromMobAndHit(g.parent, var296, null, var21);
+                        tool.atk.AttackUtils.createFromMobAndHit(g.parent, value13, null, listCurrentQuadElement);
                     }
                 }
             }
@@ -2311,16 +2311,16 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.queuedOldSkill == null) {
             this.doActionAi();
         }
-        var var75: Bool;
+        var flag: Bool;
         if (super.getOldSkill("parry").isReady()) {
             var queuedSkill: tool.skill.OldMobSkill = null;
-            var var14: Bool = (this.queuedOldSkill == null ? false : queuedSkill == null || this.queuedOldSkill.a == queuedSkill);
-            var75 = !var14;
+            var flag2: Bool = (this.queuedOldSkill == null ? false : queuedSkill == null || this.queuedOldSkill.a == queuedSkill);
+            flag = !flag2;
         } else {
-            var75 = false;
+            flag = false;
         }
-        var var32: Bool;
-        if (var75 && this.action != en.mob.boss.KHAction.KH_OutOfCombat) {
+        var flag3: Bool;
+        if (flag && this.action != en.mob.boss.KHAction.KH_OutOfCombat) {
             if (this._level != null && (this._level == null ? null : this._level.map) != null) {
                 var groundMap: LevelMap = (this._level == null ? null : this._level.map);
                 var groundX: Int = this.cx;
@@ -2330,84 +2330,84 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
                         var slopeX: Int = this.cx;
                         var slopeY: Int = this.cy;
-                        var32 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                        flag3 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        var32 = false;
+                        flag3 = false;
                     }
                 } else {
-                    var32 = true;
+                    flag3 = true;
                 }
             } else {
-                var32 = false;
+                flag3 = false;
             }
         } else {
-            var32 = false;
+            flag3 = false;
         }
-        var var41: Bool;
-        if (var32 && !super.aiLocked() && !super.isUnconscious()) {
-            var aTarget2: Entity = this.aTarget;
-            var var129: Float;
-            if (aTarget2 == null) {
-                var129 = 99999.0;
+        var flag4: Bool;
+        if (flag3 && !super.aiLocked() && !super.isUnconscious()) {
+            var aTarget: Entity = this.aTarget;
+            var value: Float;
+            if (aTarget == null) {
+                value = 99999.0;
             } else {
-                var var130: Float;
-                if (aTarget2 == null) {
-                    var130 = 99999.0;
+                var value2: Float;
+                if (aTarget == null) {
+                    value2 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var137: Float;
-                    var137 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
-                    var var150: Float;
-                    var150 = this.cy + this.yr - roundtripScale * this.hei - (aTarget2.cy + aTarget2.yr - roundtripScale * aTarget2.hei);
-                    var130 = var137 * var137 + var150 * var150;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (aTarget.cx + aTarget.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - roundtripScale * this.hei - (aTarget.cy + aTarget.yr - roundtripScale * aTarget.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var129 = Math.sqrt(var130);
+                value = Math.sqrt(value2);
             }
-            var41 = var129 >= cast(super.getOldSkillInfos("parry").props.distance, Float);
+            flag4 = value >= cast(super.getOldSkillInfos("parry").props.distance, Float);
         } else {
-            var41 = false;
+            flag4 = false;
         }
-        if (var41) {
+        if (flag4) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
-                var var51: Bool;
+                var flag5: Bool;
                 if (e.life > 0 && !e.destroyed && e._team == this._level.teamHero) {
-                    var dir2: Int;
-                    dir2 = this.dir;
-                    var var168: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
-                    if (dir2 == var168) {
-                        var var182: Float;
+                    var dir: Int;
+                    dir = this.dir;
+                    var dir3: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+                    if (dir == dir3) {
+                        var value5: Float;
                         if (e == null) {
-                            var182 = 99999.0;
+                            value5 = 99999.0;
                         } else {
-                            var var184: Float;
+                            var value6: Float;
                             if (e == null) {
-                                var184 = 99999.0;
+                                value6 = 99999.0;
                             } else {
                                 var roundtripScale:Float = 0.020833333333333332;
-                                var var194: Float;
-                                var194 = this.cx + this.xr - (e.cx + e.xr);
-                                var var209: Float;
-                                var209 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                                var184 = var194 * var194 + var209 * var209;
+                                var value7: Float;
+                                value7 = this.cx + this.xr - (e.cx + e.xr);
+                                var value8: Float;
+                                value8 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                                value6 = value7 * value7 + value8 * value8;
                             }
-                            var182 = Math.sqrt(var184);
+                            value5 = Math.sqrt(value6);
                         }
-                        var51 = var182 <= 3.0;
+                        flag5 = value5 <= 3.0;
                     } else {
-                        var51 = false;
+                        flag5 = false;
                     }
                 } else {
-                    var51 = false;
+                    flag5 = false;
                 }
-                var var52: Bool;
-                if (var51) {
+                var flag6: Bool;
+                if (flag5) {
                     var eDx: Float;
                     eDx = e.dx;
-                    var52 = (eDx > 0.0 ? 1 : (eDx < 0.0 ? -1 : 0)) == ((e.cx + e.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    flag6 = (eDx > 0.0 ? 1 : (eDx < 0.0 ? -1 : 0)) == ((e.cx + e.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
                 } else {
-                    var52 = false;
+                    flag6 = false;
                 }
-                if (var52) {
+                if (flag6) {
                     super.getOldSkill("parry").prepare(null);
                     break;
                 }
@@ -2419,23 +2419,23 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!force && (this.action != en.mob.boss.KHAction.KH_Wait || this.curActionTimeF / 60.0 <= 1.4)) {
             return;
         }
-        var combatPhase2: Int = this.combatPhase;
+        var combatPhase: Int = this.combatPhase;
         var rlist: RandList;
         var a: en.mob.boss.KHAction;
-        switch (combatPhase2) {
+        switch (combatPhase) {
             case 0:
                 rlist = new RandList(null, cast null);
                 rlist.add(en.mob.boss.KHAction.KH_HeavyCC, 50);
                 rlist.add(en.mob.boss.KHAction.KH_ChargePush, 50);
                 rlist.add(en.mob.boss.KHAction.KH_Grenade, 40);
-                var var66: Int = 0;
+                var n: Int = 0;
                 var lastActions3: Array<en.mob.boss.KHAction> = cast this.lastActions;
                 while (true) {
-                    if (var66 >= lastActions3.length) {
+                    if (n >= lastActions3.length) {
                         break;
                     }
-                    a = lastActions3[var66];
-                    var66++;
+                    a = lastActions3[n];
+                    n++;
                     rlist.setProba(a, 0);
                 }
                 this.setAction(rlist.draw(null));
@@ -2446,14 +2446,14 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 rlist.add(en.mob.boss.KHAction.KH_ChargeCC, 80);
                 rlist.add(en.mob.boss.KHAction.KH_ChargePush, 50);
                 rlist.add(en.mob.boss.KHAction.KH_Grenade, 30);
-                var var99: Int = 0;
+                var n2: Int = 0;
                 var lastActions4: Array<en.mob.boss.KHAction> = cast this.lastActions;
                 while (true) {
-                    if (var99 >= lastActions4.length) {
+                    if (n2 >= lastActions4.length) {
                         break;
                     }
-                    a = lastActions4[var99];
-                    var99++;
+                    a = lastActions4[n2];
+                    n2++;
                     rlist.setProba(a, 0);
                 }
                 this.setAction(rlist.draw(null));
@@ -2465,14 +2465,14 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 rlist.add(en.mob.boss.KHAction.KH_ChargePush, 70);
                 rlist.add(en.mob.boss.KHAction.KH_Grenade, 40);
                 rlist.add(en.mob.boss.KHAction.KH_GlobalStomp, 70);
-                var var45: Int = 0;
+                var n3: Int = 0;
                 var lastActions2: Array<en.mob.boss.KHAction> = cast this.lastActions;
                 while (true) {
-                    if (var45 >= lastActions2.length) {
+                    if (n3 >= lastActions2.length) {
                         break;
                     }
-                    a = lastActions2[var45];
-                    var45++;
+                    a = lastActions2[n3];
+                    n3++;
                     rlist.setProba(a, 0);
                 }
                 this.setAction(rlist.draw(null));
@@ -2486,8 +2486,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function doActionAi(): Void {
-        var var2: Int = Type.enumIndex(this.action);
-        switch (var2) {
+        var enumIndex: Int = Type.enumIndex(this.action);
+        switch (enumIndex) {
             case 0:
                 this.move.stop();
                 super.lookAtDelayed(this.aTarget);
@@ -2495,8 +2495,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (super.lookAtDelayed(this.aTarget)) {
                     var aTarget2: Entity = this.aTarget;
                     var aTargetCx: Int = this.aTarget.cx;
-                    var var8 = aTarget2==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget2.cx + aTarget2.xr)*24.0 ? -1:1);
-                    var moveDestCX = aTargetCx - var8 * 3;
+                    var dir = aTarget2==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget2.cx + aTarget2.xr)*24.0 ? -1:1);
+                    var moveDestCX = aTargetCx - dir * 3;
                     var oldSkill: OldSkill = super.getOldSkill("ccHeavy1");
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "ccHeavy1";
@@ -2508,42 +2508,42 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         Std.downcast(oldSkill2, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                     } else {
-                        var var23: Bool;
+                        var flag: Bool;
                         if (moveDestCX != this.cx) {
-                            var var96: Float = this.aTarget.cx - this.cx;
-                            var23 = (var96 < 0.0 ? -var96 : var96) > 2.0;
+                            var value: Float = this.aTarget.cx - this.cx;
+                            flag = (value < 0.0 ? -value : value) > 2.0;
                         } else {
-                            var23 = false;
+                            flag = false;
                         }
-                        var var25: Bool;
-                        if (var23 && moveDestCX >= this.playZone.left) {
+                        var flag2: Bool;
+                        if (flag && moveDestCX >= this.playZone.left) {
                             var playZone4: Platform = this.playZone;
-                            var25 = moveDestCX <= playZone4.left + playZone4.wid - 1;
+                            flag2 = moveDestCX <= playZone4.left + playZone4.wid - 1;
                         } else {
-                            var25 = false;
+                            flag2 = false;
                         }
-                        if (var25) {
+                        if (flag2) {
                             this.move.goto(moveDestCX, this.cy);
                         } else {
-                            var var112: Float = this.aTarget.cy - this.cy;
-                            var var28: Bool;
-                            if ((var112 < 0.0 ? -var112 : var112) > 2.0 && this.cx > this.playZone.left) {
+                            var value2: Float = this.aTarget.cy - this.cy;
+                            var flag3: Bool;
+                            if ((value2 < 0.0 ? -value2 : value2) > 2.0 && this.cx > this.playZone.left) {
                                 var playZone5: Platform = this.playZone;
-                                var28 = this.cx < playZone5.left + playZone5.wid - 1;
+                                flag3 = this.cx < playZone5.left + playZone5.wid - 1;
                             } else {
-                                var28 = false;
+                                flag3 = false;
                             }
-                            if (var28) {
-                                var var132: Int;
+                            if (flag3) {
+                                var n2: Int;
                                 if (this.dir > 0) {
-                                    var var130: Int = this.playZone.left - this.cx;
-                                    var d = (var130 < 0 ? -var130 : var130); var132=d;
+                                    var n3: Int = this.playZone.left - this.cx;
+                                    var d = (n3 < 0 ? -n3 : n3); n2=d;
                                 } else {
                                     var playZone6: Platform = this.playZone;
-                                    var var140: Int = playZone6.left + playZone6.wid - 1 - this.cx;
-                                    var d = (var140 < 0 ? -var140 : var140); var132=d;
+                                    var n4: Int = playZone6.left + playZone6.wid - 1 - this.cx;
+                                    var d = (n4 < 0 ? -n4 : n4); n2=d;
                                 }
-                                var jumpDir = -this.dir;                             super.shortCautiousJump(jumpDir, (((var132 > 7 ? 7 : var132):Int):Float), cast 2);
+                                var jumpDir = -this.dir;                             super.shortCautiousJump(jumpDir, (((n2 > 7 ? 7 : n2):Int):Float), cast 2);
                             } else {
                                 this.chooseAction(true);
                             }
@@ -2554,8 +2554,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (super.lookAtDelayed(this.aTarget)) {
                     var aTarget3: Entity = this.aTarget;
                     var aTargetCx2: Int = this.aTarget.cx;
-                    var var155 = aTarget3==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget3.cx + aTarget3.xr)*24.0 ? -1:1);
-                    var moveDestCX = aTargetCx2 - var155 * 3;
+                    var dir2 = aTarget3==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget3.cx + aTarget3.xr)*24.0 ? -1:1);
+                    var moveDestCX = aTargetCx2 - dir2 * 3;
                     var oldSkill3: OldSkill = super.getOldSkill("ccCircle1");
                     if (!Std.is(oldSkill3, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "ccCircle1";
@@ -2567,43 +2567,43 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         Std.downcast(oldSkill4, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                     } else {
-                        var var198: Bool;
+                        var flag4: Bool;
                         if (moveDestCX != this.cx) {
-                            var var195: Float = this.aTarget.cx - this.cx;
-                            var198 = (var195 < 0.0 ? -var195 : var195) > 2.0;
+                            var value3: Float = this.aTarget.cx - this.cx;
+                            flag4 = (value3 < 0.0 ? -value3 : value3) > 2.0;
                         } else {
-                            var198 = false;
+                            flag4 = false;
                         }
-                        var var207: Bool;
-                        if (var198 && moveDestCX >= this.playZone.left) {
+                        var flag5: Bool;
+                        if (flag4 && moveDestCX >= this.playZone.left) {
                             var playZone7: Platform = this.playZone;
-                            var207 = moveDestCX <= playZone7.left + playZone7.wid - 1;
+                            flag5 = moveDestCX <= playZone7.left + playZone7.wid - 1;
                         } else {
-                            var207 = false;
+                            flag5 = false;
                         }
-                        if (var207) {
+                        if (flag5) {
                             this.move.goto(moveDestCX, this.cy);
                         } else {
-                            var var215: Float = this.aTarget.cy - this.cy;
-                            if ((var215 < 0.0 ? -var215 : var215) > 2.0) {
-                                var var32: Bool;
+                            var value4: Float = this.aTarget.cy - this.cy;
+                            if ((value4 < 0.0 ? -value4 : value4) > 2.0) {
+                                var flag6: Bool;
                                 if (this.cx > this.playZone.left) {
                                     var playZone8: Platform = this.playZone;
-                                    var32 = this.cx < playZone8.left + playZone8.wid - 1;
+                                    flag6 = this.cx < playZone8.left + playZone8.wid - 1;
                                 } else {
-                                    var32 = false;
+                                    flag6 = false;
                                 }
-                                if (var32) {
-                                    var var236: Int;
+                                if (flag6) {
+                                    var n5: Int;
                                     if (this.dir > 0) {
-                                        var var233: Int = this.playZone.left - this.cx;
-                                        var d = (var233 < 0 ? -var233 : var233); var236=d;
+                                        var n6: Int = this.playZone.left - this.cx;
+                                        var d = (n6 < 0 ? -n6 : n6); n5=d;
                                     } else {
                                         var playZone9: Platform = this.playZone;
-                                        var var244: Int = playZone9.left + playZone9.wid - 1 - this.cx;
-                                        var d = (var244 < 0 ? -var244 : var244); var236=d;
+                                        var n7: Int = playZone9.left + playZone9.wid - 1 - this.cx;
+                                        var d = (n7 < 0 ? -n7 : n7); n5=d;
                                     }
-                                    var jumpDir = -this.dir;                                 super.shortCautiousJump(jumpDir, (((var236 > 3 ? 3 : var236):Int):Float), cast 2);
+                                    var jumpDir = -this.dir;                                 super.shortCautiousJump(jumpDir, (((n5 > 3 ? 3 : n5):Int):Float), cast 2);
                                 }
                                 this.setAction(en.mob.boss.KHAction.KH_HeavyCC);
                             }
@@ -2614,8 +2614,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (super.lookAtDelayed(this.aTarget)) {
                     var aTarget4: Entity = this.aTarget;
                     var aTargetCx3: Int = this.aTarget.cx;
-                    var var260 = aTarget4==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget4.cx + aTarget4.xr)*24.0 ? -1:1);
-                    var moveDestCX = aTargetCx3 - var260 * 3;
+                    var dir3 = aTarget4==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget4.cx + aTarget4.xr)*24.0 ? -1:1);
+                    var moveDestCX = aTargetCx3 - dir3 * 3;
                     var oldSkill5: OldSkill = super.getOldSkill("ccStomp1");
                     if (!Std.is(oldSkill5, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "ccStomp1";
@@ -2627,21 +2627,21 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         Std.downcast(oldSkill6, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                     } else {
-                        var var303: Bool;
+                        var flag7: Bool;
                         if (moveDestCX != this.cx) {
-                            var var300: Float = this.aTarget.cx - this.cx;
-                            var303 = (var300 < 0.0 ? -var300 : var300) > 2.0;
+                            var value5: Float = this.aTarget.cx - this.cx;
+                            flag7 = (value5 < 0.0 ? -value5 : value5) > 2.0;
                         } else {
-                            var303 = false;
+                            flag7 = false;
                         }
-                        var var312: Bool;
-                        if (var303 && moveDestCX >= this.playZone.left) {
+                        var flag8: Bool;
+                        if (flag7 && moveDestCX >= this.playZone.left) {
                             var playZone10: Platform = this.playZone;
-                            var312 = moveDestCX <= playZone10.left + playZone10.wid - 1;
+                            flag8 = moveDestCX <= playZone10.left + playZone10.wid - 1;
                         } else {
-                            var312 = false;
+                            flag8 = false;
                         }
-                        if (var312) {
+                        if (flag8) {
                             this.move.goto(moveDestCX, this.cy);
                         } else {
                             this.chooseAction(true);
@@ -2652,8 +2652,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (super.lookAtDelayed(this.aTarget)) {
                     var aTarget5: Entity = this.aTarget;
                     var aTargetCx4: Int = this.aTarget.cx;
-                    var var323 = aTarget5==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget5.cx + aTarget5.xr)*24.0 ? -1:1);
-                    var moveDestCX = aTargetCx4 - var323 * 3;
+                    var dir4 = aTarget5==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget5.cx + aTarget5.xr)*24.0 ? -1:1);
+                    var moveDestCX = aTargetCx4 - dir4 * 3;
                     var oldSkill7: OldSkill = super.getOldSkill("ccCharge1");
                     if (!Std.is(oldSkill7, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "ccCharge1";
@@ -2665,43 +2665,43 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         Std.downcast(oldSkill8, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                     } else {
-                        var var366: Bool;
+                        var flag9: Bool;
                         if (moveDestCX != this.cx) {
-                            var var363: Float = this.aTarget.cx - this.cx;
-                            var366 = (var363 < 0.0 ? -var363 : var363) > 2.0;
+                            var value6: Float = this.aTarget.cx - this.cx;
+                            flag9 = (value6 < 0.0 ? -value6 : value6) > 2.0;
                         } else {
-                            var366 = false;
+                            flag9 = false;
                         }
-                        var var375: Bool;
-                        if (var366 && moveDestCX >= this.playZone.left) {
+                        var flag10: Bool;
+                        if (flag9 && moveDestCX >= this.playZone.left) {
                             var playZone11: Platform = this.playZone;
-                            var375 = moveDestCX <= playZone11.left + playZone11.wid - 1;
+                            flag10 = moveDestCX <= playZone11.left + playZone11.wid - 1;
                         } else {
-                            var375 = false;
+                            flag10 = false;
                         }
-                        if (var375) {
+                        if (flag10) {
                             this.move.goto(moveDestCX, this.cy);
                         } else {
-                            var var383: Float = this.aTarget.cy - this.cy;
-                            if ((var383 < 0.0 ? -var383 : var383) > 2.0) {
-                                var var33: Bool;
+                            var value7: Float = this.aTarget.cy - this.cy;
+                            if ((value7 < 0.0 ? -value7 : value7) > 2.0) {
+                                var flag11: Bool;
                                 if (this.cx > this.playZone.left) {
                                     var playZone12: Platform = this.playZone;
-                                    var33 = this.cx < playZone12.left + playZone12.wid - 1;
+                                    flag11 = this.cx < playZone12.left + playZone12.wid - 1;
                                 } else {
-                                    var33 = false;
+                                    flag11 = false;
                                 }
-                                if (var33) {
-                                    var var404: Int;
+                                if (flag11) {
+                                    var n8: Int;
                                     if (this.dir > 0) {
-                                        var var401: Int = this.playZone.left - this.cx;
-                                        var d = (var401 < 0 ? -var401 : var401); var404=d;
+                                        var n9: Int = this.playZone.left - this.cx;
+                                        var d = (n9 < 0 ? -n9 : n9); n8=d;
                                     } else {
                                         var playZone13: Platform = this.playZone;
-                                        var var412: Int = playZone13.left + playZone13.wid - 1 - this.cx;
-                                        var d = (var412 < 0 ? -var412 : var412); var404=d;
+                                        var n10: Int = playZone13.left + playZone13.wid - 1 - this.cx;
+                                        var d = (n10 < 0 ? -n10 : n10); n8=d;
                                     }
-                                    var jumpDir = -this.dir;                                 super.shortCautiousJump(jumpDir, (((var404 > 3 ? 3 : var404):Int):Float), cast 2);
+                                    var jumpDir = -this.dir;                                 super.shortCautiousJump(jumpDir, (((n8 > 3 ? 3 : n8):Int):Float), cast 2);
                                 }
                                 this.setAction(en.mob.boss.KHAction.KH_HeavyCC);
                             }
@@ -2709,30 +2709,30 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
             case 5:
-                var var476 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (var476 && !super.hasSkillCharging()) {
+                var value9 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                if (value9 && !super.hasSkillCharging()) {
                     if (this.affects[15].length <= 0) {
-                        var var487: Float = this.aTarget.cy - this.cy;
-                        var var41 = (var487 < 0.0 ? -var487 : var487);
-                        if (var41 >= 3.0) {
+                        var value10: Float = this.aTarget.cy - this.cy;
+                        var value8 = (value10 < 0.0 ? -value10 : value10);
+                        if (value8 >= 3.0) {
                             this.setAction(en.mob.boss.KHAction.KH_HeavyCC);
                         } else {
                             var aTarget6: Entity = this.aTarget;
                             if (aTarget6 == null) {
-                                var41 = 99999.0;
+                                value8 = 99999.0;
                             } else {
-                                var var492: Float;
+                                var value11: Float;
                                 if (aTarget6 == null) {
-                                    var492 = 99999.0;
+                                    value11 = 99999.0;
                                 } else {
                                     var scale=0.020833333333333332;
-                                    var var496: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                                    var var49 = this.cy + this.yr - scale * this.hei - (aTarget6.cy + aTarget6.yr - scale * aTarget6.hei);
-                                    var492 = var496 * var496 + var49 * var49;
+                                    var value13: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                                    var value12 = this.cy + this.yr - scale * this.hei - (aTarget6.cy + aTarget6.yr - scale * aTarget6.hei);
+                                    value11 = value13 * value13 + value12 * value12;
                                 }
-                                var41 = Math.sqrt(var492);
+                                value8 = Math.sqrt(value11);
                             }
-                            if (var41 >= 6.0) {
+                            if (value8 >= 6.0) {
                                 var oldSkill9: OldSkill = super.getOldSkill("shieldCharge");
                                 if (!Std.is(oldSkill9, tool.skill.OldMobSkill)) {
                                     throw "Not a OldMobSkill: " + "shieldCharge";
@@ -2740,8 +2740,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 Std.downcast(oldSkill9, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                             } else {
                                 if (this.cx < this.aTarget.cx) {
-                                    var var529: Float = this.cx - this.playZone.left;
-                                    if ((var529 < 0.0 ? -var529 : var529) >= 4.0) {
+                                    var value14: Float = this.cx - this.playZone.left;
+                                    if ((value14 < 0.0 ? -value14 : value14) >= 4.0) {
                                         if (this.delayedVolte != null) {
                                             super.onDelayedVolteCancel();
                                             this.delayedVolte = null;
@@ -2750,9 +2750,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             this.onDirChange(face);
                                         }
                                         @:bypassAccessor this.dir = face;
-                                        var var539: Int = this.playZone.left - this.cx;
-                                        var var541: Int = (var539 < 0 ? -var539 : var539);
-                                        super.shortCautiousJump(-this.dir, (((var541 > 7 ? 7 : var541):Int):Float), cast 2);
+                                        var n11: Int = this.playZone.left - this.cx;
+                                        var n12: Int = (n11 < 0 ? -n11 : n11);
+                                        super.shortCautiousJump(-this.dir, (((n12 > 7 ? 7 : n12):Int):Float), cast 2);
                                     } else {
                                         var oldSkill10: OldSkill = super.getOldSkill("shieldCharge");
                                         if (!Std.is(oldSkill10, tool.skill.OldMobSkill)) {
@@ -2762,8 +2762,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                 } else {
                                     var playZone14: Platform = this.playZone;
-                                    var var570: Float = this.cx - (playZone14.left + playZone14.wid - 1);
-                                    if ((var570 < 0.0 ? -var570 : var570) >= 4.0) {
+                                    var value15: Float = this.cx - (playZone14.left + playZone14.wid - 1);
+                                    if ((value15 < 0.0 ? -value15 : value15) >= 4.0) {
                                         if (this.delayedVolte != null) {
                                             super.onDelayedVolteCancel();
                                             this.delayedVolte = null;
@@ -2773,9 +2773,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         }
                                         @:bypassAccessor this.dir = face;
                                         var playZone2: Platform = this.playZone;
-                                        var var585: Int = playZone2.left + playZone2.wid - 1 - this.cx;
-                                        var var587: Int = (var585 < 0 ? -var585 : var585);
-                                        super.shortCautiousJump(-this.dir, (((var587 > 7 ? 7 : var587):Int):Float), cast 2);
+                                        var n13: Int = playZone2.left + playZone2.wid - 1 - this.cx;
+                                        var n14: Int = (n13 < 0 ? -n13 : n13);
+                                        super.shortCautiousJump(-this.dir, (((n14 > 7 ? 7 : n14):Int):Float), cast 2);
                                     } else {
                                         var oldSkill11: OldSkill = super.getOldSkill("shieldCharge");
                                         if (!Std.is(oldSkill11, tool.skill.OldMobSkill)) {
@@ -2789,61 +2789,61 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
             case 6:
-                var var670 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                var var683: Bool;
-                if (var670) {
-                    var var675: Float = this.aTarget.cx - this.cx;
-                    if (!((var675 < 0.0 ? -var675 : var675) > 2.0)){
+                var value16 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag12: Bool;
+                if (value16) {
+                    var value17: Float = this.aTarget.cx - this.cx;
+                    if (!((value17 < 0.0 ? -value17 : value17) > 2.0)){
                         var dy:Float=this.aTarget.cy-this.cy;
-                        var683 = (dy < 0.0 ? -dy : dy) < 3.0;
+                        flag12 = (dy < 0.0 ? -dy : dy) < 3.0;
                     } else {
-                        var683 = true;
+                        flag12 = true;
                     }
                 } else {
-                    var683 = false;
+                    flag12 = false;
                 }
-                if (var683) {
+                if (flag12) {
                     var oldSkill12: OldSkill = super.getOldSkill("grenade");
                     if (!Std.is(oldSkill12, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "grenade";
                     }
                     Std.downcast(oldSkill12, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, (cast(super.getOldSkillInfos("grenade").props.count, Int) : Int) - 1);
                 } else {
-                    var var712: Bool;
+                    var flag13: Bool;
                     if (this.cx > this.playZone.left) {
                         var playZone15: Platform = this.playZone;
-                        var712 = this.cx < playZone15.left + playZone15.wid - 1;
+                        flag13 = this.cx < playZone15.left + playZone15.wid - 1;
                     } else {
-                        var712 = false;
+                        flag13 = false;
                     }
-                    if (var712) {
-                        var var721: Int;
+                    if (flag13) {
+                        var n15: Int;
                         if (this.dir > 0) {
-                            var var718: Int = this.playZone.left - this.cx;
-                            var d = (var718 < 0 ? -var718 : var718); var721=d;
+                            var n16: Int = this.playZone.left - this.cx;
+                            var d = (n16 < 0 ? -n16 : n16); n15=d;
                         } else {
                             var playZone16: Platform = this.playZone;
-                            var var729: Int = playZone16.left + playZone16.wid - 1 - this.cx;
-                            var d = (var729 < 0 ? -var729 : var729); var721=d;
+                            var n17: Int = playZone16.left + playZone16.wid - 1 - this.cx;
+                            var d = (n17 < 0 ? -n17 : n17); n15=d;
                         }
-                        var jumpDir = -this.dir;                     super.shortCautiousJump(jumpDir, (((var721 > 7 ? 7 : var721):Int):Float), cast 2);
+                        var jumpDir = -this.dir;                     super.shortCautiousJump(jumpDir, (((n15 > 7 ? 7 : n15):Int):Float), cast 2);
                     } else {
                         this.chooseAction(true);
                     }
                 }
             case 7:
-                var var803 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                var var814: Bool;
-                if (var803) {
+                var value18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var canUse: Bool;
+                if (value18) {
                     var oldSkill13: OldSkill = super.getOldSkill("castMegaBomb");
                     if (!Std.is(oldSkill13, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "castMegaBomb";
                     }
-                    var814 = Std.downcast(oldSkill13, tool.skill.OldMobSkill).canUse();
+                    canUse = Std.downcast(oldSkill13, tool.skill.OldMobSkill).canUse();
                 } else {
-                    var814 = false;
+                    canUse = false;
                 }
-                if (var814) {
+                if (canUse) {
                     var oldSkill14: OldSkill = super.getOldSkill("castMegaBomb");
                     if (!Std.is(oldSkill14, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "castMegaBomb";
@@ -2854,12 +2854,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             case 8:
                 var playZone17: Platform = this.playZone;
-                var var49:Float = this.cx - Std.int(playZone17.left + playZone17.wid * 0.5);
-                if ((var49 < 0.0 ? -var49 : var49) >= 4.0) {
+                var value12:Float = this.cx - Std.int(playZone17.left + playZone17.wid * 0.5);
+                if ((value12 < 0.0 ? -value12 : value12) >= 4.0) {
                     var mover = this.move;                var playZone18: Platform = this.playZone;
-                    var var851: Int = Std.int(playZone18.left + playZone18.wid * 0.5);
+                    var n18: Int = Std.int(playZone18.left + playZone18.wid * 0.5);
                     var playZone3: Platform = this.playZone;
-                    mover.goto(var851 + 4 * (this.cx < Std.int(playZone3.left + playZone3.wid * 0.5) ? 1 : -1), this.cy);
+                    mover.goto(n18 + 4 * (this.cx < Std.int(playZone3.left + playZone3.wid * 0.5) ? 1 : -1), this.cy);
                 } else {
                     var oldSkill15: OldSkill = super.getOldSkill("globalStomp");
                     if (!Std.is(oldSkill15, tool.skill.OldMobSkill)) {
@@ -2868,58 +2868,58 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     Std.downcast(oldSkill15, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                 }
             case 9:
-                var var943 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (var943) {
+                var value19 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                if (value19) {
                     super.getOldSkill("castElites").prepare(null);
                 }
             case 10:
                 var n: Int = 0;
-                var var948: Int = 0;
-                var var952: Array<en.Mob> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
-                while (var948 < var952.length) {
-                    var e: en.Mob = var952[var948];
-                    var948++;
-                    var var959: Int;
+                var n19: Int = 0;
+                var inlineL41: Array<en.Mob> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
+                while (n19 < inlineL41.length) {
+                    var e: en.Mob = inlineL41[n19];
+                    n19++;
+                    var n20: Int;
                     if (this._level == null) {
-                        var959 = -1;
+                        n20 = -1;
                     } else {
-                        var var961: LevelMap;
+                        var levelMap: LevelMap;
                         if (this._level == null) {
-                            var961 = null;
+                            levelMap = null;
                         } else {
-                            var961 = this._level.map;
+                            levelMap = this._level.map;
                         }
                         var cx6: Int = this.cx;
                         var cy2: Int = this.cy;
-                        var var973: Int;
-                        if (cx6 >= 0 && cx6 < var961.wid && cy2 >= 0 && cy2 < var961.hei) {
-                            var973 = var961.cellToRoom[cx6 + cy2 * var961.wid];
+                        var cellToRoom: Int;
+                        if (cx6 >= 0 && cx6 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
+                            cellToRoom = levelMap.cellToRoom[cx6 + cy2 * levelMap.wid];
                         } else {
-                            var973 = -1;
+                            cellToRoom = -1;
                         }
-                        var959 = var973;
+                        n20 = cellToRoom;
                     }
-                    var var979: Int;
+                    var n21: Int;
                     if (e._level == null) {
-                        var979 = -1;
+                        n21 = -1;
                     } else {
-                        var var981: LevelMap;
+                        var levelMap2: LevelMap;
                         if (e._level == null) {
-                            var981 = null;
+                            levelMap2 = null;
                         } else {
-                            var981 = e._level.map;
+                            levelMap2 = e._level.map;
                         }
                         var eCx: Int = e.cx;
                         var eCy: Int = e.cy;
-                        var var993: Int;
-                        if (eCx >= 0 && eCx < var981.wid && eCy >= 0 && eCy < var981.hei) {
-                            var993 = var981.cellToRoom[eCx + eCy * var981.wid];
+                        var cellToRoom2: Int;
+                        if (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei) {
+                            cellToRoom2 = levelMap2.cellToRoom[eCx + eCy * levelMap2.wid];
                         } else {
-                            var993 = -1;
+                            cellToRoom2 = -1;
                         }
-                        var979 = var993;
+                        n21 = cellToRoom2;
                     }
-                    if (var959 == var979 && e.elite && e.life > 0 && !e.destroyed) {
+                    if (n20 == n21 && e.elite && e.life > 0 && !e.destroyed) {
                         n++;
                     }
                 }
@@ -2943,34 +2943,34 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function stompHit(inf: Rows.MobSkillRow, scx: Float, scy: Int): Void {
-        var var7: Float = scx - this.stompStart;
-        var var8: Float = (inf.props.distance == null ? 1.0 : 1.0 - (var7 < 0.0 ? -var7 : var7) / cast(inf.props.distance, Float));
+        var value: Float = scx - this.stompStart;
+        var value2: Float = (inf.props.distance == null ? 1.0 : 1.0 - (value < 0.0 ? -value : value) / cast(inf.props.distance, Float));
         this._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, 5840463, 16204843, null, null);
-        var audioTmp2 = this._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/enm/stomp_char2.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/stomp_char2.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
         this._level.viewport.shakeS(0.0, 0.3, 1.0);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
-            var var74: tool.Team = this._team;
-            e = var74.opponentsIterator.reset(var74);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !(e1.cy + this.yr < scy)) {
-                var var94: Float = (e1.cx + e1.xr) * 24.0 - scx * 24.0;
-                if ((var94 < 0.0 ? -var94 : var94) <= 48.0 && !e1.cd._hasSetF(1386217472, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
+                var value3: Float = (e1.cx + e1.xr) * 24.0 - scx * 24.0;
+                if ((value3 < 0.0 ? -value3 : value3) <= 48.0 && !e1.cd._hasSetF(1386217472, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     a.addTag(7);
                     a.addTag(9);
                     tool.atk.AttackUtils.hit(a, e1);
                     if (a.isSuccess()) {
-                        var var131: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                        e1.bump(var131 * cast(inf.props.bump, Float), 0.3, null);
+                        var dir: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        e1.bump(dir * cast(inf.props.bump, Float), 0.3, null);
                     }
                     if (Std.is(e1, en.Hero)) {
                         (cast e1 : en.Hero).cancelMainSkills(null);
@@ -2992,31 +2992,31 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function beforeRender(): Void {
         super.beforeRender();
         var at: Array<Int> = (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 Head");
-        var var26: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
-        var var30: Int = (at : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
-        this.headPoint.x = var26 + var30;
-        var var42: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
+        var value: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
+        var n: Int = (at : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        this.headPoint.x = value + n;
+        var value2: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
         var y2: Int = (at : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
-        this.headPoint.y = var42 + y2;
+        this.headPoint.y = value2 + y2;
     }
 
     public override function preUpdate(): Void {
         super.preUpdate();
         if (this.playZone == null) {
-            var var3: Array<Marker> = ([] : Array<Marker>);
-            for (var12 in this.bossRoom.getMarkersOfType("CustomSpot")) {
-                if (var12.customId == "playZone") {
-                    var3.push(var12);
+            var markers: Array<Marker> = ([] : Array<Marker>);
+            for (item in this.bossRoom.getMarkersOfType("CustomSpot")) {
+                if (item.customId == "playZone") {
+                    markers.push(item);
                 }
             }
-            var var29: Marker = var3[0];
+            var marker: Marker = markers[0];
             hxbit.Serializer.SEQ << 24;
             hxbit.Serializer.UID++;
-            var var42: Int = var29.cx + this.bossRoom.x;
-            var var45: Int = var29.cy + this.bossRoom.y;
-            var width2: Int = var29.width;
-            var height2: Int = var29.height;
-            this.playZone = new Platform((this._level == null ? null : this._level.map), var42, var45, width2);
+            var n: Int = marker.cx + this.bossRoom.x;
+            var n2: Int = marker.cy + this.bossRoom.y;
+            var width: Int = marker.width;
+            var height: Int = marker.height;
+            this.playZone = new Platform((this._level == null ? null : this._level.map), n, n2, width);
         }
         if (this.aTarget == null) {
             super.setNemesisTarget(this._level.game.hero);
@@ -3026,8 +3026,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.spr.groupName == "volteTaunt" || this.spr.groupName == "tauntCrouch") {
-            var spr2: HSprite = this.spr;
-            spr2.scaleX *= -1.0;
+            var spr: HSprite = this.spr;
+            spr.scaleX *= -1.0;
         }
         this.curActionTimeF += super.get_tmod();
         if (this.action != en.mob.boss.KHAction.KH_OutOfCombat && this.action != en.mob.boss.KHAction.KH_NextPhase) {
@@ -3048,25 +3048,25 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.action == en.mob.boss.KHAction.KH_OutOfCombat && !this.cd._hasSetS(1879048192, 0.03, false)) {
             this._level.fx.khOutOfCombat(this, 5165995, 9069504);
         }
-        var var205: Bool;
+        var flag: Bool;
         if (this.action == en.mob.boss.KHAction.KH_OutOfCombat) {
             var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1862270976);
-            var var200: Float = (get5 == null ? 0.0 : get5.frames);
-            var205 = var200 / this.cd.baseFps <= 7.0;
+            var frames: Float = (get5 == null ? 0.0 : get5.frames);
+            flag = frames / this.cd.baseFps <= 7.0;
         } else {
-            var205 = false;
+            flag = false;
         }
-        if (var205) {
+        if (flag) {
             var cd5: tool.Cooldown = this.cd;
             var cd6: tool.Cooldown = this.cd;
             var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1862270976);
-            var var212: Float = (get6 == null ? 0.0 : get6.frames);
-            if (!cd5._hasSetF(1881145344, (var212 / this.cd.baseFps <= 3.0 ? 0.2 : 1.0) * cd6.baseFps, false)) {
+            var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+            if (!cd5._hasSetF(1881145344, (frames2 / this.cd.baseFps <= 3.0 ? 0.2 : 1.0) * cd6.baseFps, false)) {
                 super.set_sprAlpha(1.0);
                 var get8: tool.Cooldown.ToolCdInst;
                 get8 = this.cd.fastCheck.get(1862270976);
-                var var253: Float = (get8 == null ? 0.0 : get8.frames);
-                super.colorBlink((var253 / this.cd.baseFps <= 3.0 ? 16726272 : 16757504), cast 1, 0.25);
+                var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                super.colorBlink((frames3 / this.cd.baseFps <= 3.0 ? 16726272 : 16757504), cast 1, 0.25);
             }
         }
         this.scarf.postUpdate();
@@ -3080,20 +3080,20 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.setAction(en.mob.boss.KHAction.KH_Wait);
         this.setTopFloorState(false);
         this.spr.get_anim().stopWithStateAnims();
-        var playCustomSequence2: AnimManager = this.spr.get_anim().playCustomSequence("stomp", 18, 22, null);
-        if (!playCustomSequence2.destroyed && playCustomSequence2.stack.length > 0) {
-            playCustomSequence2.stack[playCustomSequence2.stack.length - 1].speed = 0.5;
+        var playCustomSequence: AnimManager = this.spr.get_anim().playCustomSequence("stomp", 18, 22, null);
+        if (!playCustomSequence.destroyed && playCustomSequence.stack.length > 0) {
+            playCustomSequence.stack[playCustomSequence.stack.length - 1].speed = 0.5;
         }
         super.lockAiS(super.getOldSkillInfos("castElites").lockAiAfter);
-        var var20: Null<Float> = 0.2;
-        var var21: Null<Float> = 0.7;
-        if (var21 == null) {
-            var21 = 0.1;
+        var value: Null<Float> = 0.2;
+        var value2: Null<Float> = 0.7;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var20 == null) {
-            var20 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(16372998, cast(var20, Float), 0.04, cast(var21, Float), cast(var21, Float) * 1.5, null);
+        this._level.fx.customMask(16372998, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         Audio.ME.playUIEvent(hxd.Res.load(super.getOldSkillInfos("castElites").sfxHit).toSound(), null);
         if (this.combatPhase == 1) {
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("ccHeavy1");
@@ -3106,9 +3106,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function nextPhase(): Void {
-        var var1: Array<en.mob.boss.KHAction> = ([] : Array<en.mob.boss.KHAction>);
-        var1[2] = null;
-        this.lastActions = cast var1;
+        var lastActions: Array<en.mob.boss.KHAction> = ([] : Array<en.mob.boss.KHAction>);
+        lastActions[2] = null;
+        this.lastActions = cast lastActions;
         super.cancelVelocities();
         if (this.delayedVolte != null) {
             super.onDelayedVolteCancel();
@@ -3134,8 +3134,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.setSideFloorState(false);
             }
             if (this.action != en.mob.boss.KHAction.KH_OutOfCombat && this.action != en.mob.boss.KHAction.KH_NextPhase && !super.aiLocked() && !super.hasSkillCharging() && !super.isUnconscious()) {
-                var combatPhase2: Int = this.combatPhase;
-                switch (combatPhase2) {
+                var combatPhase: Int = this.combatPhase;
+                switch (combatPhase) {
                     case 0:
                         if (this.life / this.maxLife <= 0.85) {
                             this.nextPhase();
@@ -3168,103 +3168,103 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!super.aiLocked() && this.spr.groupName == "stomp") {
                 this.spr.get_anim().stopWithStateAnims();
             }
-            var var254: Bool;
+            var flag: Bool;
             if (this.action != en.mob.boss.KHAction.KH_NextPhase) {
-                var254 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
-                var254 = false;
+                flag = false;
             }
-            var var264: Bool;
-            if (var254) {
+            var flag2: Bool;
+            if (flag) {
                 if (this.cx >= this.playZone.left) {
                     var playZone2: Platform = this.playZone;
-                    var264 = this.cx > playZone2.left + playZone2.wid - 1;
+                    flag2 = this.cx > playZone2.left + playZone2.wid - 1;
                 } else {
-                    var264 = true;
+                    flag2 = true;
                 }
             } else {
-                var264 = false;
+                flag2 = false;
             }
-            if (var264 && !this.cd._hasSetF(1885339648, 0.3 * this.cd.baseFps, false)) {
+            if (flag2 && !this.cd._hasSetF(1885339648, 0.3 * this.cd.baseFps, false)) {
                 this.setAction(en.mob.boss.KHAction.KH_Wait);
                 this.move.stop();
                 var playZone3: Platform = this.playZone;
                 super.bump(0.5 * (this.cx < Std.int(playZone3.left + playZone3.wid * 0.5) ? 1 : -1), -0.85, true);
             }
-            var var374: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (var374 && this.cy < this.playZone.walkY) {
+            var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            if (flag3 && this.cy < this.playZone.walkY) {
                 super.popText(GetText.inlineL113(Lang.t, "Mais que fais-je ici ?!", null), 9353412);
                 this.setAction(en.mob.boss.KHAction.KH_Wait);
                 this.move.stop();
                 var playZone4: Platform = this.playZone;
                 super.bump(0.3 * (this.cx < Std.int(playZone4.left + playZone4.wid * 0.5) ? 1 : -1), -0.1, true);
             }
-            var var430: Bool;
+            var flag4: Bool;
             if (this.stompLeft != -1.0 || this.stompRight != -1.0) {
                 var cd5: tool.Cooldown = this.cd;
-                var rpCd5 = this.cd;
-                var var407: Float = cast(super.getOldSkillInfos("ccStomp2").props.tick, Float) * rpCd5.baseFps;
-                var var59: Bool;
+                var rpCd = this.cd;
+                var value: Float = cast(super.getOldSkillInfos("ccStomp2").props.tick, Float) * rpCd.baseFps;
+                var flag5: Bool;
                 if (cd5.fastCheck.exists(1384120320)) {
-                    var59 = true;
+                    flag5 = true;
                 } else {
-                    cd5._setF(1384120320, var407, false);
-                    var59 = false;
+                    cd5._setF(1384120320, value, false);
+                    flag5 = false;
                 }
-                var430 = !var59;
-            } else var430 = false;
+                flag4 = !flag5;
+            } else flag4 = false;
             var inf: Rows.MobSkillRow;
             var a: tool.atk.AttackData;
-            if (var430) {
+            if (flag4) {
                 inf = super.getOldSkillInfos("ccStomp2");
                 this.stompHit(inf, this.stompLeft, this.stompY);
                 this.stompHit(inf, this.stompRight, this.stompY);
                 if (this.stompLeft != -1.0) {
                     this.stompLeft -= cast(inf.props.speed, Float);
-                    var var471: Bool;
+                    var hasColl: Bool;
                 var rpLeft = this.stompLeft;
                 if (!(this.stompStart - cast(inf.props.distance, Float) >= rpLeft)) {
-                        var var450: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                         var stompLeft2: Int = Std.int(this.stompLeft);
                         var stompY2: Int = this.stompY;
-                        var471 = var450.hasColl(stompLeft2, stompY2);
+                        hasColl = levelMap.hasColl(stompLeft2, stompY2);
                     } else {
-                        var471 = true;
+                        hasColl = true;
                     }
-                    var var496: Bool;
-                    if (!var471) {
-                        var var473: LevelMap = (this._level == null ? null : this._level.map);
+                    var flag6: Bool;
+                    if (!hasColl) {
+                        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                         var stompLeft3: Int = Std.int(this.stompLeft);
-                        var var479: Int = this.stompY + 1;
-                        var496 = !(var473.hasColl(stompLeft3, var479));
+                        var n: Int = this.stompY + 1;
+                        flag6 = !(levelMap2.hasColl(stompLeft3, n));
                     } else {
-                        var496 = true;
+                        flag6 = true;
                     }
-                    if (var496) {
+                    if (flag6) {
                         this.stompLeft = -1.0;
                     }
                 }
                 if (this.stompRight != -1.0) {
                     this.stompRight += cast(inf.props.speed, Float);
-                    var var532: Bool;
+                    var hasColl2: Bool;
                     if (!(this.stompRight >= this.stompStart + cast(inf.props.distance, Float))) {
-                        var var511: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                         var stompRight2: Int = Std.int(this.stompRight);
                         var stompY3: Int = this.stompY;
-                        var532 = var511.hasColl(stompRight2, stompY3);
+                        hasColl2 = levelMap3.hasColl(stompRight2, stompY3);
                     } else {
-                        var532 = true;
+                        hasColl2 = true;
                     }
-                    var var558: Bool;
-                    if (!var532) {
-                        var var534: LevelMap = (this._level == null ? null : this._level.map);
+                    var flag7: Bool;
+                    if (!hasColl2) {
+                        var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                         var stompRight3: Int = Std.int(this.stompRight);
-                        var var540: Int = this.stompY + 1;
-                        var558 = !(var534.hasColl(stompRight3, var540));
+                        var n2: Int = this.stompY + 1;
+                        flag7 = !(levelMap4.hasColl(stompRight3, n2));
                     } else {
-                        var558 = true;
+                        flag7 = true;
                     }
-                    if (var558) {
+                    if (flag7) {
                         this.stompRight = -1.0;
                     }
                 }
@@ -3276,9 +3276,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
                     }
-                    var bossRushModifiers2: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; };
-                    bossRushModifiers2 = this.bossRushModifiers;
-                    bossRushModifiers2.stompChainNumber--;
+                    var bossRushModifiers: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; };
+                    bossRushModifiers = this.bossRushModifiers;
+                    bossRushModifiers.stompChainNumber--;
                 }
             }
             if (this.action == en.mob.boss.KHAction.KH_OutOfCombat) {
@@ -3296,40 +3296,40 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this._team == null) {
                     e = null;
                 } else {
-                    var var620: tool.Team = this._team;
-                    e = var620.opponentsIterator.reset(var620);
+                    var team: tool.Team = this._team;
+                    e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
                     var e1: Entity = e.next();
-                    var var657: Bool;
+                    var flag8: Bool;
                     if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && this.dir == (e1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1))) {
                             var cx6: Int = this.cx;
                             var cx7: Float = cx6;
                             var xr3: Float = this.xr;
-                            var var646: Float = (cx7 + xr3) * 24.0;
+                            var value2: Float = (cx7 + xr3) * 24.0;
                             var e1Cx3: Int = e1.cx;
                             var e1Cx4: Float = e1Cx3;
                             var e1Xr2: Float = e1.xr;
-                            var var653: Float = var646 - (e1Cx4 + e1Xr2) * 24.0;
-                            var657 = ((var653 < 0.0 ? -var653 : var653) <= 86.4);
+                            var value3: Float = value2 - (e1Cx4 + e1Xr2) * 24.0;
+                            flag8 = ((value3 < 0.0 ? -value3 : value3) <= 86.4);
                     } else {
-                        var657 = false;
+                        flag8 = false;
                     }
-                    if (var657 && e1.cy >= this.cy - 2 && e1.cy <= this.cy + 1) {
+                    if (flag8 && e1.cy >= this.cy - 2 && e1.cy <= this.cy + 1) {
                         var e1Cd: tool.Cooldown = e1.cd;
                         var infProps: Rows.MobSkillRowProps;
                         infProps = inf.props;
                         var propsEffectCD: Float = cast(infProps.effectCD, Float);
                         var e1Cd2: tool.Cooldown = e1.cd;
-                        var var672: Float = propsEffectCD * e1Cd2.baseFps;
-                        var var676: Bool;
+                        var value4: Float = propsEffectCD * e1Cd2.baseFps;
+                        var flag9: Bool;
                         if (e1Cd.fastCheck.exists(1887436800)) {
-                            var676 = true;
+                            flag9 = true;
                         } else {
-                            e1Cd._setF(1887436800, var672, false);
-                            var676 = false;
+                            e1Cd._setF(1887436800, value4, false);
+                            flag9 = false;
                         }
-                        if (!var676) {
+                        if (!flag9) {
                             var infPower: Dynamic = inf.power;
                             a = tool.atk.AttackUtils.createFromMob(this, infPower, null);
                             tool.atk.AttackUtils.hit(a, e1);
@@ -3348,25 +3348,25 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     super.bump(-dir5 * 0.3, 0.0, null);
                                     var cd6: tool.Cooldown = this.cd;
                                     var cd3: tool.Cooldown = cd6;
-                                    var var744: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
+                                    var frames: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
                                     var fastCheck5: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = cd6.fastCheck;
                                     var get6: tool.Cooldown.ToolCdInst = fastCheck5.get(1845493760);
-                                    if (!(get6 != null && var744 < get6.frames && false)) {
-                                    if (var744 <= 0.0 && get6 != null) {
+                                    if (!(get6 != null && frames < get6.frames && false)) {
+                                    if (frames <= 0.0 && get6 != null) {
                                         if (get6 != null) {
-                                            var cdList3: Array<tool.Cooldown.ToolCdInst> = cast cd6.cdList;
-                                            cdList3.remove(get6);
+                                            var cdList: Array<tool.Cooldown.ToolCdInst> = cast cd6.cdList;
+                                            cdList.remove(get6);
                                             get6.frames = 0.0;
                                             cd6.fastCheck.remove(get6.k);
                                         }
                                     } else {
                                         if (get6 != null) {
-                                            get6.frames = var744;
+                                            get6.frames = frames;
                                         } else {
-                                            var cdInst5: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1845493760, var744);
+                                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1845493760, frames);
                                             var fastCheck6: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = cd6.fastCheck;
-                                            fastCheck6.set(1845493760, cdInst5);
-                                            cd6.cdList.push(cdInst5);
+                                            fastCheck6.set(1845493760, cdInst);
+                                            cd6.cdList.push(cdInst);
                                         }
                                     }
                     }
@@ -3380,20 +3380,20 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                     }
                 }
-                var var804: Bool;
+                var flag10: Bool;
                 if (this.affects[15].length <= 0) {
                 if (!(this.dir == -1 && this.cx <= this.playZone.left + 1)) {
                         if (this.dir == 1) {
                             var playZone5: Platform = this.playZone;
-                            var804 = (this.cx >= playZone5.left + playZone5.wid - 1 - 1);
+                            flag10 = (this.cx >= playZone5.left + playZone5.wid - 1 - 1);
                         } else {
-                            var804 = false;
+                            flag10 = false;
                         }
-                } else var804 = true;
+                } else flag10 = true;
                 } else {
-                    var804 = false;
+                    flag10 = false;
                 }
-                if (var804) {
+                if (flag10) {
                     var audioTmp3 = this._level.lAudio;
                     var loaderTmp3 = hxd.Res.get_loader();
                     audioTmp3.playEventOn((cast loaderTmp3.loadCache("sfx/inter/forge_piston_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
@@ -3402,11 +3402,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var audioTmp4 = this._level.lAudio;
                         var loaderTmp4 = hxd.Res.get_loader();
                         audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/enm/enm_hand_cccharge2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-                        var var870: Int = ((this : en.mob.boss.KingsHand).dir * -1 >= 0 ? 1 : -1);
-                        if ((this : en.mob.boss.KingsHand).onDirChange != null && (this : en.mob.boss.KingsHand).dir != var870) {
-                            (this : en.mob.boss.KingsHand).onDirChange(var870);
+                        var dir: Int = ((this : en.mob.boss.KingsHand).dir * -1 >= 0 ? 1 : -1);
+                        if ((this : en.mob.boss.KingsHand).onDirChange != null && (this : en.mob.boss.KingsHand).dir != dir) {
+                            (this : en.mob.boss.KingsHand).onDirChange(dir);
                         }
-                        @:bypassAccessor (this : en.mob.boss.KingsHand).dir = var870;
+                        @:bypassAccessor (this : en.mob.boss.KingsHand).dir = dir;
                         this.dx *= 0.3;
                         this._level.viewport.shakeS(0.5, 0.0, 1.0);
                         this._level.viewport.bumpDir(this.dir, cast 3);
@@ -3424,27 +3424,27 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         super.unlockAi();
                         this._level.viewport.shakeS(0.5, 0.0, 1.0);
                         this._level.viewport.bumpDir(this.dir, cast 3);
-                        var var937: Float = -this.dir * 0.55;
+                        var value5: Float = -this.dir * 0.55;
                         if (this.life > 0 && !this.destroyed) {
-                            var var942: Int = (var937 > 0.0 ? 1 : -1);
-                            var var951: Float = 0.5 + (this.dx + this.bdx + (var937 < 0.0 ? -var937 : var937)) * 5.0;
-                            var var954: Float;
+                            var n3: Int = (value5 > 0.0 ? 1 : -1);
+                            var value6: Float = 0.5 + (this.dx + this.bdx + (value5 < 0.0 ? -value5 : value5)) * 5.0;
+                            var value7: Float;
                             if (super.get_pf() == null) {
-                                var954 = 0.0;
+                                value7 = 0.0;
                             } else {
-                                var var958: Float = this.cx + this.xr;
-                                var var961: Int;
-                                if (var942 == -1) {
-                                    var961 = super.get_pf().left;
+                                var value8: Float = this.cx + this.xr;
+                                var left: Int;
+                                if (n3 == -1) {
+                                    left = super.get_pf().left;
                                 } else {
                                     var pf: Platform = super.get_pf();
-                                    var961 = pf.left + pf.wid - 1 + 1;
+                                    left = pf.left + pf.wid - 1 + 1;
                                 }
-                                var var969: Float = var958 - var961;
-                                var954 = (var969 < 0.0 ? -var969 : var969);
+                                var value9: Float = value8 - left;
+                                value7 = (value9 < 0.0 ? -value9 : value9);
                             }
-                            if (var951 < var954) {
-                                super.bump(var937, 0.0, true);
+                            if (value6 < value7) {
+                                super.bump(value5, 0.0, true);
                             }
                         }
                         this.dx *= 0.3;
@@ -3484,9 +3484,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function disposeGfx(): Void {
         super.disposeGfx();
         if (this.sbFx != null) {
-            var sbFx2: HSpriteBatch = this.sbFx;
-            if (sbFx2 != null && sbFx2.parent != null) {
-                sbFx2.parent.removeChild(sbFx2);
+            var sbFx: HSpriteBatch = this.sbFx;
+            if (sbFx != null && sbFx.parent != null) {
+                sbFx.parent.removeChild(sbFx);
             }
             this.sbFx = null;
         }

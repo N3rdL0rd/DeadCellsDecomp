@@ -28,37 +28,37 @@ class GardenerSickleBullet extends en.Bullet {
 
     public function new(from: en.Hero, atk: tool.atk.AttackData, ang: Float, spd: Float, dir: Int) {
         super(from, atk, ang, spd, null);
-        var var7: tool.atk.AttackData = tool.atk.AttackData._create(atk.source, atk.baseDmg, atk.sourceTier);
-        var7.carrier = atk.carrier;
-        var7.lastHitTarget = atk.lastHitTarget;
-        var7.rawFinalDmg = atk.rawFinalDmg;
-        var7.dmgBonusMul = atk.dmgBonusMul;
-        var7.dmgScaledAdd = atk.dmgScaledAdd;
-        var7.breachBonus = atk.breachBonus;
-        var7.targetFreezeCast = atk.targetFreezeCast;
-        var7.dmgMultiplier = atk.dmgMultiplier;
-        var7.useHeroScaling = atk.useHeroScaling;
-        var7.critMul = atk.critMul;
-        var7.hitResult = atk.hitResult;
-        var7.dmgType = atk.dmgType;
-        var7.affixes = atk.affixes;
-        var7.sourceTier = atk.sourceTier;
-        var7.onHit = atk.onHit;
-        var7.volleyDmg = atk.volleyDmg;
-        var7.inflictedDmg = atk.inflictedDmg;
-        var7.tags = atk.tags.copy();
-        var7.sourceItem = atk.sourceItem;
-        var7.sourceWeapon = atk.sourceWeapon;
-        this.baseAtk = var7;
+        var baseAtk: tool.atk.AttackData = tool.atk.AttackData._create(atk.source, atk.baseDmg, atk.sourceTier);
+        baseAtk.carrier = atk.carrier;
+        baseAtk.lastHitTarget = atk.lastHitTarget;
+        baseAtk.rawFinalDmg = atk.rawFinalDmg;
+        baseAtk.dmgBonusMul = atk.dmgBonusMul;
+        baseAtk.dmgScaledAdd = atk.dmgScaledAdd;
+        baseAtk.breachBonus = atk.breachBonus;
+        baseAtk.targetFreezeCast = atk.targetFreezeCast;
+        baseAtk.dmgMultiplier = atk.dmgMultiplier;
+        baseAtk.useHeroScaling = atk.useHeroScaling;
+        baseAtk.critMul = atk.critMul;
+        baseAtk.hitResult = atk.hitResult;
+        baseAtk.dmgType = atk.dmgType;
+        baseAtk.affixes = atk.affixes;
+        baseAtk.sourceTier = atk.sourceTier;
+        baseAtk.onHit = atk.onHit;
+        baseAtk.volleyDmg = atk.volleyDmg;
+        baseAtk.inflictedDmg = atk.inflictedDmg;
+        baseAtk.tags = atk.tags.copy();
+        baseAtk.sourceItem = atk.sourceItem;
+        baseAtk.sourceWeapon = atk.sourceWeapon;
+        this.baseAtk = baseAtk;
         this.itemInf = Data.item.byId.get("GardenerSickles");
         this.deathCountAchievementUnlock = cast(this.itemInf.commonProps.reqUnlocks, Int);
         this.radius = 28.799999999999997;
         this.frict = cast(this.itemInf.props.frict, Float);
-        var var53: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var53) {
-            this.onDirChange(var53);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var53;
+        @:bypassAccessor this.dir = dir2;
         this.hitFrequency = cast(this.itemInf.props.tick, Float);
         this.hitCount = 0;
         this.deathCount = 0;
@@ -70,9 +70,9 @@ class GardenerSickleBullet extends en.Bullet {
     }
 
     public override function playBlockSound(): Void {
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var loader2 = hxd.Res.get_loader();
-        lAudio2.playEventAt(loader2.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        var lAudio: LevelAudio = this._level.lAudio;
+        var loader = hxd.Res.get_loader();
+        lAudio.playEventAt(loader.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public override function init(): Void {
@@ -91,43 +91,43 @@ class GardenerSickleBullet extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
-        var var6: Int = Const.DP_FOREGROUND;
+        var dpForeground: Int = Const.DP_FOREGROUND;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "spin", 0.5, 0.5, null, true, (var6 : Float), ImageExtender.toNormalMap((cast loader.loadCache("atlas/Gardener_Sickle_Bullet0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "spin", 0.5, 0.5, null, true, (dpForeground : Float), ImageExtender.toNormalMap((cast loader.loadCache("atlas/Gardener_Sickle_Bullet0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().play("spin", null, null).loop(null);
         this.sprScaleX = this.sprScaleY = 0.75;
-        var var25: Array<HSprite> = ([] : Array<HSprite>);
-        var25[2] = cast null;
-        this.retinas = var25;
+        var retinas: Array<HSprite> = ([] : Array<HSprite>);
+        retinas[2] = cast null;
+        this.retinas = retinas;
         var groupInfo: LibGroup = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas").groups.get("spin");
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
             var get3: SpriteLib;
             get3 = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
-            var var74: Null<Int>;
-            var74 = 0;
-            var var76: Null<Float>;
-            var76 = 0.5;
-            var var78: Null<Float>;
-            var78 = 0.5;
-            if (var78 == null) {
-                var78 = 0.0;
+            var n: Null<Int>;
+            n = 0;
+            var centerFactorX: Null<Float>;
+            centerFactorX = 0.5;
+            var centerFactorY: Null<Float>;
+            centerFactorY = 0.5;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var76 == null) {
-                var76 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var74 == null) {
-                var74 = 0;
+            if (n == null) {
+                n = 0;
             }
             var e: HSprite;
-            e = new HSprite(get3, "spin", var74);
+            e = new HSprite(get3, "spin", n);
             if (null != null) {
                 null.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
-            ePivot.centerFactorX = cast(var76, Float);
-            ePivot.centerFactorY = cast(var78, Float);
+            ePivot.centerFactorX = cast(centerFactorX, Float);
+            ePivot.centerFactorY = cast(centerFactorY, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
             if (null != null) {
@@ -146,9 +146,9 @@ class GardenerSickleBullet extends en.Bullet {
     public override function setGlowColor(inner: Int, outer: Null<Int>, power: Null<Float>, sspr: HSprite): Void {
         super.setGlowColor(inner, outer, power, sspr);
         if (this.retinas != null) {
-            var var9: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var9[0] = cast { inner: inner, outer: outer };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var9);
+            var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            nativeArray[0] = cast { inner: inner, outer: outer };
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
             for (retina in this.retinas) {
                 var glowShader: GlowKey;
                 glowShader = (cast retina.getShader(GlowKey) : GlowKey);
@@ -205,35 +205,35 @@ class GardenerSickleBullet extends en.Bullet {
                 Achievements.setAchievement(EAchievement.FEAT_COMBO_SICKLES);
             }
         }
-        var baseAtk2: tool.atk.AttackData = this.baseAtk;
-        var var11: tool.atk.AttackData = tool.atk.AttackData._create(baseAtk2.source, baseAtk2.baseDmg, baseAtk2.sourceTier);
-        var11.carrier = baseAtk2.carrier;
-        var11.lastHitTarget = baseAtk2.lastHitTarget;
-        var11.rawFinalDmg = baseAtk2.rawFinalDmg;
-        var11.dmgBonusMul = baseAtk2.dmgBonusMul;
-        var11.dmgScaledAdd = baseAtk2.dmgScaledAdd;
-        var11.breachBonus = baseAtk2.breachBonus;
-        var11.targetFreezeCast = baseAtk2.targetFreezeCast;
-        var11.dmgMultiplier = baseAtk2.dmgMultiplier;
-        var11.useHeroScaling = baseAtk2.useHeroScaling;
-        var11.critMul = baseAtk2.critMul;
-        var11.hitResult = baseAtk2.hitResult;
-        var11.dmgType = baseAtk2.dmgType;
-        var11.affixes = baseAtk2.affixes;
-        var11.sourceTier = baseAtk2.sourceTier;
-        var11.onHit = baseAtk2.onHit;
-        var11.volleyDmg = baseAtk2.volleyDmg;
-        var11.inflictedDmg = baseAtk2.inflictedDmg;
-        var11.tags = baseAtk2.tags.copy();
-        var11.sourceItem = baseAtk2.sourceItem;
-        var11.sourceWeapon = baseAtk2.sourceWeapon;
-        this.atk = var11;
-        var hitCount2: Int = this.hitCount;
+        var baseAtk: tool.atk.AttackData = this.baseAtk;
+        var atk3: tool.atk.AttackData = tool.atk.AttackData._create(baseAtk.source, baseAtk.baseDmg, baseAtk.sourceTier);
+        atk3.carrier = baseAtk.carrier;
+        atk3.lastHitTarget = baseAtk.lastHitTarget;
+        atk3.rawFinalDmg = baseAtk.rawFinalDmg;
+        atk3.dmgBonusMul = baseAtk.dmgBonusMul;
+        atk3.dmgScaledAdd = baseAtk.dmgScaledAdd;
+        atk3.breachBonus = baseAtk.breachBonus;
+        atk3.targetFreezeCast = baseAtk.targetFreezeCast;
+        atk3.dmgMultiplier = baseAtk.dmgMultiplier;
+        atk3.useHeroScaling = baseAtk.useHeroScaling;
+        atk3.critMul = baseAtk.critMul;
+        atk3.hitResult = baseAtk.hitResult;
+        atk3.dmgType = baseAtk.dmgType;
+        atk3.affixes = baseAtk.affixes;
+        atk3.sourceTier = baseAtk.sourceTier;
+        atk3.onHit = baseAtk.onHit;
+        atk3.volleyDmg = baseAtk.volleyDmg;
+        atk3.inflictedDmg = baseAtk.inflictedDmg;
+        atk3.tags = baseAtk.tags.copy();
+        atk3.sourceItem = baseAtk.sourceItem;
+        atk3.sourceWeapon = baseAtk.sourceWeapon;
+        this.atk = atk3;
+        var hitCount: Int = this.hitCount;
         var propsCount: Int = cast(this.itemInf.props.count, Int);
-        var atk2: tool.atk.AttackData = this.atk;
-        var dmgMultiplier2: Float = atk2.dmgMultiplier;
-        var var24: Int = (hitCount2 < propsCount ? hitCount2 : propsCount);
-        atk2.dmgMultiplier = dmgMultiplier2 + var24 * cast(this.itemInf.props.buff, Float);
+        var atk: tool.atk.AttackData = this.atk;
+        var dmgMultiplier: Float = atk.dmgMultiplier;
+        var hitCount3: Int = (hitCount < propsCount ? hitCount : propsCount);
+        atk.dmgMultiplier = dmgMultiplier + hitCount3 * cast(this.itemInf.props.buff, Float);
         this.atk.critMul = 1.0;
         this.atk.setTag(2, this.hitCount >= cast(this.itemInf.props.count, Int));
     }
@@ -242,16 +242,16 @@ class GardenerSickleBullet extends en.Bullet {
         var propsColor: Int = cast(this.itemInf.props.color, Int);
         var propsColor2: Int = cast(this.itemInf.props.color2, Int);
         var hitRatio: Float = this.getHitRatio();
-        var var29: Float = ((propsColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var var36: Float = ((propsColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var var41: Float = ((propsColor & 255) : UInt) / (255 : UInt);
-        var var48: Float = ((propsColor2 >>> 16 & 255) : UInt) / (255 : UInt);
-        var var55: Float = ((propsColor2 >>> 8 & 255) : UInt) / (255 : UInt);
-        var var60: Float = ((propsColor2 & 255) : UInt) / (255 : UInt);
-        var min2: Float = Math.min(1.0, Math.max(0.0, hitRatio));
-        var rf: Float = var29 + (var48 - var29) * min2;
-        var gf: Float = var36 + (var55 - var36) * min2;
-        var bf: Float = var41 + (var60 - var41) * min2;
+        var value: Float = ((propsColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var value2: Float = ((propsColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var value3: Float = ((propsColor & 255) : UInt) / (255 : UInt);
+        var value4: Float = ((propsColor2 >>> 16 & 255) : UInt) / (255 : UInt);
+        var value5: Float = ((propsColor2 >>> 8 & 255) : UInt) / (255 : UInt);
+        var value6: Float = ((propsColor2 & 255) : UInt) / (255 : UInt);
+        var min: Float = Math.min(1.0, Math.max(0.0, hitRatio));
+        var rf: Float = value + (value4 - value) * min;
+        var gf: Float = value2 + (value5 - value2) * min;
+        var bf: Float = value3 + (value6 - value3) * min;
         return Std.int(rf * 255.0) << 16 | Std.int(gf * 255.0) << 8 | Std.int(bf * 255.0);
     }
 
@@ -259,20 +259,20 @@ class GardenerSickleBullet extends en.Bullet {
         var col: Int = this.getAppropriateGlowColor();
         this.setGlowColor(col, null, null, null);
         this.tail = en.BulletTail.Line(col, 0.7, null);
-        var var19: Null<Float> = cast 2;
-        if (var19 == null) {
-            var19 = 1.0;
+        var value: Null<Float> = cast 2;
+        if (value == null) {
+            value = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(col, 1.2 * cast(var19, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(col, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public function getHitRatio(): Float {
-        var var9: Float = this.hitCount / cast(this.itemInf.props.count, Int);
-        if (var9 < 0.0) {
+        var value: Float = this.hitCount / cast(this.itemInf.props.count, Int);
+        if (value < 0.0) {
             return 0.0;
         }
-        return (var9 > 1.0 ? 1.0 : var9);
+        return (value > 1.0 ? 1.0 : value);
     }
 
     public override function block(byEntity: Bool): Void {
@@ -281,9 +281,9 @@ class GardenerSickleBullet extends en.Bullet {
     public override function createFakeBulletSprite(): HSprite {
         var s: HSprite = super.createFakeBulletSprite();
         var glowShader: GlowKey = (cast s.getShader(GlowKey) : GlowKey);
-        var var7: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var7[0] = cast { inner: -16772864 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var7);
+        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        nativeArray[0] = cast { inner: -16772864 };
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         if (glowShader == null) {
             glowShader = new GlowKey(colorsData);
             (cast s.addShader(glowShader) : GlowKey);
@@ -321,11 +321,11 @@ class GardenerSickleBullet extends en.Bullet {
     }
 
     public function accelerateTowardParent(): Void {
-        var var57: Float;
-        var var59: Float;
-        var var66: Float;
-        var var79: Float;
-        var var95: Float;
+        var value: Float;
+        var value2: Float;
+        var value3: Float;
+        var value4: Float;
+        var propsFrict2: Float;
         var parent2: Entity = this.parent;
         var parent3: Entity = this.parent;
         var speedVector: h2d.col.Point = new h2d.col.Point((parent2.cx + parent2.xr) * 24.0 - (this.cx + this.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
@@ -333,31 +333,31 @@ class GardenerSickleBullet extends en.Bullet {
         speedVector.y *= 0.01;
         var parent4: Entity = this.parent;
         if (parent4 == null) {
-            var57 = 99999.0;
+            value = 99999.0;
         } else {
             if (parent4 == null) {
-                var59 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var66 = this.cx + this.xr - (parent4.cx + parent4.xr);
-                var79 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent4.cy + parent4.yr - 0.020833333333333332 * parent4.hei);
-                var59 = var66 * var66 + var79 * var79;
+                value3 = this.cx + this.xr - (parent4.cx + parent4.xr);
+                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent4.cy + parent4.yr - 0.020833333333333332 * parent4.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var57 = Math.sqrt(var59);
+            value = Math.sqrt(value2);
         }
-        var var85: Float = var57 / cast(this.itemInf.props.distance, Float);
-        var ratio: Float = (var85 < 0.0 ? 0.0 : (var85 > 1.0 ? 1.0 : var85));
+        var value5: Float = value / cast(this.itemInf.props.distance, Float);
+        var ratio: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
         var propsFrict: Float = cast(this.itemInf.props.frict, Float);
-        var var93: Float = 1.0 - ratio;
+        var value6: Float = 1.0 - ratio;
         if (propsFrict < 1.0) {
-            var95 = 1.0;
+            propsFrict2 = 1.0;
         } else {
-            if (var93 < propsFrict) {
-                var95 = var93;
+            if (value6 < propsFrict) {
+                propsFrict2 = value6;
             } else {
-                var95 = propsFrict;
+                propsFrict2 = propsFrict;
             }
         }
-        this.frict = var95;
+        this.frict = propsFrict2;
         var speedVectorX: Float = speedVector.x;
         speedVector.x = this.dx + speedVectorX * cast(this.itemInf.props.speed, Float);
         var speedVectorY: Float = speedVector.y;
@@ -365,8 +365,8 @@ class GardenerSickleBullet extends en.Bullet {
         var dx2: Float = this.dx;
         var dy2: Float = this.dy;
         var speedLimit: Float = Math.max(cast(this.itemInf.props.limit, Float), Math.sqrt(dx2 * dx2 + dy2 * dy2));
-        var var126: Float = Math.sqrt(speedVector.x * speedVector.x + speedVector.y * speedVector.y);
-        if (speedLimit < var126) {
+        var value7: Float = Math.sqrt(speedVector.x * speedVector.x + speedVector.y * speedVector.y);
+        if (speedLimit < value7) {
             speedVector.normalize();
             speedVector.x *= speedLimit;
             speedVector.y *= speedLimit;
@@ -376,38 +376,38 @@ class GardenerSickleBullet extends en.Bullet {
     }
 
     public function checkTouchParent(): Void {
-        var var35: Bool;
+        var flag: Bool;
         if (this.parent != null) {
             var parent5: Entity = this.parent;
-            var35 = !(parent5.life > 0 && !parent5.destroyed);
+            flag = !(parent5.life > 0 && !parent5.destroyed);
         } else {
-            var35 = true;
+            flag = true;
         }
-        if (!var35 && !this.cd.fastCheck.exists(-1998585856)) {
+        if (!flag && !this.cd.fastCheck.exists(-1998585856)) {
             if (this.parent.affects[3].length > 0) {
                 return;
             }
             var parent6: Entity;
             parent6 = this.parent;
-            var var54: Float;
-            var54 = (this.cx + this.xr) * 24.0 - (parent6.cx + parent6.xr) * 24.0;
+            var value: Float;
+            value = (this.cx + this.xr) * 24.0 - (parent6.cx + parent6.xr) * 24.0;
             var parent2: Entity;
             parent2 = this.parent;
-            var var73: Float;
-            var73 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
-            if (Math.sqrt(var54 * var54 + var73 * var73) < this.parent.radius + this.pickupWidth) {
+            var value2: Float;
+            value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
+            if (Math.sqrt(value * value + value2 * value2) < this.parent.radius + this.pickupWidth) {
                 this._level.fx.shieldParryStart(this.parent, this.getAppropriateGlowColor(), (this.dx > 0.0 ? -1 : 1));
-                var lAudio2: LevelAudio;
-                lAudio2 = this._level.lAudio;
-                var loadCache2: hxd.res.Sound;
-                loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_sickle_grab.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                var lAudio: LevelAudio;
+                lAudio = this._level.lAudio;
+                var loadCache: hxd.res.Sound;
+                loadCache = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_sickle_grab.wav", hxd.res.Sound); }) : hxd.res.Sound);
                 var parent8: Entity;
                 parent8 = this.parent;
                 var parent3: Entity;
                 parent3 = this.parent;
                 var parent4: Entity;
                 parent4 = this.parent;
-                lAudio2.playEventAt(loadCache2, (parent8.cx + parent8.xr) * 24.0 + ((this.cx + this.xr) * 24.0 < (parent3.cx + parent3.xr) * 24.0 ? -1 : 1) * 10, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5, null, null, null);
+                lAudio.playEventAt(loadCache, (parent8.cx + parent8.xr) * 24.0 + ((this.cx + this.xr) * 24.0 < (parent3.cx + parent3.xr) * 24.0 ? -1 : 1) * 10, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5, null, null, null);
                 super.destroy();
             }
         }

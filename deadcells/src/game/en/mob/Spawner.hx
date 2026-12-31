@@ -150,26 +150,26 @@ class Spawner extends en.Mob {
     public override function onDie(): Void {
         super.onDie();
         this._level.viewport.shakeS(1.0, 1.0, 2.0);
-        var var7: Null<Float> = 0.3;
-        var var8: Null<Float> = 0.2;
-        if (var8 == null) {
-            var8 = 0.1;
+        var value: Null<Float> = 0.3;
+        var value2: Null<Float> = 0.2;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var7 == null) {
-            var7 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(4817699, cast(var7, Float), 0.04, cast(var8, Float), cast(var8, Float) * 1.5, null);
+        this._level.fx.customMask(4817699, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         var fx2: Fx = this._level.fx;
-        var var49: Float = (this.cx + this.xr) * 24.0;
-        var var61: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var value3: Float = (this.cx + this.xr) * 24.0;
+        var value4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var flesh12: Null<Int> = this._infos.flesh1;
+        var flesh: Null<Int> = this._infos.flesh1;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        fx2.solidExplosion(var49, var61, cast(flesh12, Int), cast(this._infos.flesh2, Int));
+        fx2.solidExplosion(value3, value4, cast(flesh, Int), cast(this._infos.flesh2, Int));
         this._level.fx.slimeGroundSpread((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 16088594, 10634812, 40.0);
         Splatter.explosion(this);
         var lAudio = this._level.lAudio;
@@ -184,29 +184,29 @@ class Spawner extends en.Mob {
 
     public override function dispose(): Void {
         super.dispose();
-        var bar2: HSprite = this.bar;
-        if (bar2 != null && bar2.parent != null) {
-            bar2.parent.removeChild(bar2);
+        var bar: HSprite = this.bar;
+        if (bar != null && bar.parent != null) {
+            bar.parent.removeChild(bar);
         }
         this.bar = null;
-        var barBottom2: HSprite = this.barBottom;
-        if (barBottom2 != null && barBottom2.parent != null) {
-            barBottom2.parent.removeChild(barBottom2);
+        var barBottom: HSprite = this.barBottom;
+        if (barBottom != null && barBottom.parent != null) {
+            barBottom.parent.removeChild(barBottom);
         }
         this.barBottom = null;
-        var barTop2: HSprite = this.barTop;
-        if (barTop2 != null && barTop2.parent != null) {
-            barTop2.parent.removeChild(barTop2);
+        var barTop: HSprite = this.barTop;
+        if (barTop != null && barTop.parent != null) {
+            barTop.parent.removeChild(barTop);
         }
         this.barTop = null;
-        var meat2: HSprite = this.meat;
-        if (meat2 != null && meat2.parent != null) {
-            meat2.parent.removeChild(meat2);
+        var meat: HSprite = this.meat;
+        if (meat != null && meat.parent != null) {
+            meat.parent.removeChild(meat);
         }
         this.meat = null;
-        var pipe2: HSprite = this.pipe;
-        if (pipe2 != null && pipe2.parent != null) {
-            pipe2.parent.removeChild(pipe2);
+        var pipe: HSprite = this.pipe;
+        if (pipe != null && pipe.parent != null) {
+            pipe.parent.removeChild(pipe);
         }
         this.pipe = null;
     }
@@ -220,40 +220,40 @@ class Spawner extends en.Mob {
         super.postUpdate();
         var meat2: HSprite = this.meat;
         meat2.posChanged = true;
-        var var5: Float;
+        var value: Float;
         if (this.spr != null) {
-            var5 = this.spr.x;
+            value = this.spr.x;
         } else {
-            var5 = (this.cx + this.xr) * 24.0;
+            value = (this.cx + this.xr) * 24.0;
         }
-        @:bypassAccessor meat2.x = var5 - this.dir * 35;
+        @:bypassAccessor meat2.x = value - this.dir * 35;
         meat2.posChanged = true;
-        var var46: Float;
+        var y: Float;
         if (this.spr != null) {
-            var46 = this.spr.y;
+            y = this.spr.y;
         } else {
-            var46 = (this.cy + this.yr) * 24.0;
+            y = (this.cy + this.yr) * 24.0;
         }
-        @:bypassAccessor meat2.y = var46;
+        @:bypassAccessor meat2.y = y;
         var meat3: HSprite = this.meat;
         var damped = this;
-        var var58: Float = 0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.1);
+        var scaleX: Float = 0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.1);
         meat3.posChanged = true;
-        @:bypassAccessor meat3.scaleX = var58;
+        @:bypassAccessor meat3.scaleX = scaleX;
         var meat4: HSprite = this.meat;
         meat4.posChanged = true;
         @:bypassAccessor meat4.scaleY = 1.0 / this.meat.scaleX;
         var pipe2: HSprite = this.pipe;
-        var var69: Float = this.meat.x - 2.0;
-        var var80: Float = this.meat.y - 18.0 + Math.cos(pr.Game.ME.ftime * 0.1);
+        var x: Float = this.meat.x - 2.0;
+        var y2: Float = this.meat.y - 18.0 + Math.cos(pr.Game.ME.ftime * 0.1);
         pipe2.posChanged = true;
-        @:bypassAccessor pipe2.x = var69;
+        @:bypassAccessor pipe2.x = x;
         pipe2.posChanged = true;
-        @:bypassAccessor pipe2.y = var80;
+        @:bypassAccessor pipe2.y = y2;
         var pipe3: HSprite = this.pipe;
-        var var93: Float = 0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2);
+        var scaleX2: Float = 0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2);
         pipe3.posChanged = true;
-        @:bypassAccessor pipe3.scaleX = var93;
+        @:bypassAccessor pipe3.scaleX = scaleX2;
         var pipe4: HSprite = this.pipe;
         pipe4.posChanged = true;
         @:bypassAccessor pipe4.scaleY = 1.0 / this.pipe.scaleX;
@@ -261,9 +261,9 @@ class Spawner extends en.Mob {
         if ((sprRotation < 0.0 ? -sprRotation : sprRotation) > 0.03) {
             this.dr += 0.003 * (this.spr.rotation > 0.0 ? -1 : 1) * super.get_tmod();
         } else {
-            var var120: Float = damped.dr * Math.pow(0.9, super.get_tmod());
-            damped.dr = var120;
-            if ((var120 < 0.0 ? -var120 : var120) <= 0.01) {
+            var dr: Float = damped.dr * Math.pow(0.9, super.get_tmod());
+            damped.dr = dr;
+            if ((dr < 0.0 ? -dr : dr) <= 0.01) {
                 var spr2: HSprite;
                 spr2 = this.spr;
                 spr2.posChanged = true;
@@ -280,114 +280,114 @@ class Spawner extends en.Mob {
         var r: Float = this.life / this.maxLife;
         var a: Float = this.spr.rotation - 1.5707963267948966;
         var bar2: HSprite = this.bar;
-        var var160: Float;
+        var value2: Float;
         if (this.spr != null) {
-            var160 = this.spr.x;
+            value2 = this.spr.x;
         } else {
-            var160 = (this.cx + this.xr) * 24.0;
+            value2 = (this.cx + this.xr) * 24.0;
         }
-        var var168: Float = var160 + Math.cos(a) * 37.0;
-        var var171: Float;
+        var x2: Float = value2 + Math.cos(a) * 37.0;
+        var value3: Float;
         if (this.spr != null) {
-            var171 = this.spr.y;
+            value3 = this.spr.y;
         } else {
-            var171 = (this.cy + this.yr) * 24.0;
+            value3 = (this.cy + this.yr) * 24.0;
         }
-        var var179: Float = var171 + Math.sin(a) * 37.0;
+        var y3: Float = value3 + Math.sin(a) * 37.0;
         bar2.posChanged = true;
-        @:bypassAccessor bar2.x = var168;
+        @:bypassAccessor bar2.x = x2;
         bar2.posChanged = true;
-        @:bypassAccessor bar2.y = var179;
+        @:bypassAccessor bar2.y = y3;
         var bar3: HSprite = this.bar;
         bar3.posChanged = true;
         var scaleY2: Float = bar3.scaleY;
-        var var189: Float = (r - this.bar.scaleY) * 0.1;
-        @:bypassAccessor bar3.scaleY = scaleY2 + var189;
+        var value4: Float = (r - this.bar.scaleY) * 0.1;
+        @:bypassAccessor bar3.scaleY = scaleY2 + value4;
         var bar4: HSprite = this.bar;
         bar4.posChanged = true;
         @:bypassAccessor bar4.rotation = this.spr.rotation;
         var barBottom2: HSprite = this.barBottom;
-        var var198: Float;
+        var value5: Float;
         if (this.spr != null) {
-            var198 = this.spr.x;
+            value5 = this.spr.x;
         } else {
-            var198 = (this.cx + this.xr) * 24.0;
+            value5 = (this.cx + this.xr) * 24.0;
         }
-        var var207: Float = var198 + Math.cos(a) * 37.0;
-        var var210: Float;
+        var x3: Float = value5 + Math.cos(a) * 37.0;
+        var value6: Float;
         if (this.spr != null) {
-            var210 = this.spr.y;
+            value6 = this.spr.y;
         } else {
-            var210 = (this.cy + this.yr) * 24.0;
+            value6 = (this.cy + this.yr) * 24.0;
         }
-        var var219: Float = var210 + Math.sin(a) * 37.0;
+        var y4: Float = value6 + Math.sin(a) * 37.0;
         barBottom2.posChanged = true;
-        @:bypassAccessor barBottom2.x = var207;
+        @:bypassAccessor barBottom2.x = x3;
         barBottom2.posChanged = true;
-        @:bypassAccessor barBottom2.y = var219;
+        @:bypassAccessor barBottom2.y = y4;
         var barBottom3: HSprite = this.barBottom;
         barBottom3.posChanged = true;
         @:bypassAccessor barBottom3.rotation = this.spr.rotation;
         var bar5: HSprite = this.bar;
-        var var25: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!bar5.destroyed && bar5.lib != null && bar5.groupName != null && bar5.frameData != null) {
-            var frameData2: FrameData = bar5.frameData;
-            bar5.rawTile.setPosition(frameData2.x, frameData2.y);
-            bar5.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var25 = new h2d.col.IPoint();
+            var frameData: FrameData = bar5.frameData;
+            bar5.rawTile.setPosition(frameData.x, frameData.y);
+            bar5.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
             var checkedPivot = bar5.pivot;
             if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
-                @:bypassAccessor var25.x = -Std.int(bar5.pivot.coordX + realX2);
-                @:bypassAccessor var25.y = -Std.int(bar5.pivot.coordY + realY2);
+                @:bypassAccessor iPoint.x = -Std.int(bar5.pivot.coordX + realX2);
+                @:bypassAccessor iPoint.y = -Std.int(bar5.pivot.coordY + realY2);
             } else {
                 var checkedPivot2 = bar5.pivot;
                 if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
-                    @:bypassAccessor var25.x = -Std.int(realWid2 * bar5.pivot.centerFactorX + realX2);
-                    @:bypassAccessor var25.y = -Std.int(realHei2 * bar5.pivot.centerFactorY + realY2);
+                    @:bypassAccessor iPoint.x = -Std.int(realWid * bar5.pivot.centerFactorX + realX2);
+                    @:bypassAccessor iPoint.y = -Std.int(realHei * bar5.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = bar5.rawTile.width;
             var rawTileHeight: Float = bar5.rawTile.height;
-            var25 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var checkedPivot3 = bar5.pivot;
             if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
-                @:bypassAccessor var25.x = -Std.int(bar5.pivot.coordX);
-                @:bypassAccessor var25.y = -Std.int(bar5.pivot.coordY);
+                @:bypassAccessor iPoint.x = -Std.int(bar5.pivot.coordX);
+                @:bypassAccessor iPoint.y = -Std.int(bar5.pivot.coordY);
             } else {
                 var checkedPivot4 = bar5.pivot;
                 if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
-                    @:bypassAccessor var25.x = -Std.int(rawTileWidth * bar5.pivot.centerFactorX);
-                    @:bypassAccessor var25.y = -Std.int(rawTileHeight * bar5.pivot.centerFactorY);
+                    @:bypassAccessor iPoint.x = -Std.int(rawTileWidth * bar5.pivot.centerFactorX);
+                    @:bypassAccessor iPoint.y = -Std.int(rawTileHeight * bar5.pivot.centerFactorY);
                 }
             }
         }
-        bar5.rawTile.dx = var25.x;
-        bar5.rawTile.dy = var25.y;
+        bar5.rawTile.dx = iPoint.x;
+        bar5.rawTile.dy = iPoint.y;
         var d: Float = 37.0 + bar5.rawTile.height * this.bar.scaleY;
         var barTop2: HSprite = this.barTop;
-        var var310: Float;
+        var value7: Float;
         if (this.spr != null) {
-            var310 = this.spr.x;
+            value7 = this.spr.x;
         } else {
-            var310 = (this.cx + this.xr) * 24.0;
+            value7 = (this.cx + this.xr) * 24.0;
         }
-        var var318: Float = var310 + Math.cos(a) * d;
-        var var321: Float;
+        var x4: Float = value7 + Math.cos(a) * d;
+        var value8: Float;
         if (this.spr != null) {
-            var321 = this.spr.y;
+            value8 = this.spr.y;
         } else {
-            var321 = (this.cy + this.yr) * 24.0;
+            value8 = (this.cy + this.yr) * 24.0;
         }
-        var var329: Float = var321 + Math.sin(a) * d;
+        var y5: Float = value8 + Math.sin(a) * d;
         barTop2.posChanged = true;
-        @:bypassAccessor barTop2.x = var318;
+        @:bypassAccessor barTop2.x = x4;
         barTop2.posChanged = true;
-        @:bypassAccessor barTop2.y = var329;
+        @:bypassAccessor barTop2.y = y5;
         var barTop3: HSprite = this.barTop;
         barTop3.posChanged = true;
         @:bypassAccessor barTop3.scaleY = 0.3 + 0.7 * r;
@@ -400,20 +400,20 @@ class Spawner extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var spr2: HSprite = this.spr;
+        var spr: HSprite = this.spr;
         var sprScaleX: Float = this.spr.scaleX;
-        spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
-        var var24: Bool;
+        spr.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
+        var flag: Bool;
         if (!this.cd._hasSetF(1002438656, 0.1 * this.cd.baseFps, false)) {
-            var life2: Int = this.life;
+            var life: Int = this.life;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var24 = life2 >= cast(this._infos.props.actionCost, Float) * 1.5;
+            flag = life >= cast(this._infos.props.actionCost, Float) * 1.5;
         } else {
-            var24 = false;
+            flag = false;
         }
-        if (var24) {
+        if (flag) {
             if (this.dh == null && super.get_pf() != null) {
                 var all: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
                 var pf: Platform = super.get_pf();
@@ -422,23 +422,23 @@ class Spawner extends en.Mob {
                 while (x.hasNext()) {
                     var x1: Int = x.next();
                     var walkY2: Float = super.get_pf().walkY;
-                    var var116: Float = this.cx + this.xr;
-                    var var122: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                    var var125: Float = x1 + 0.5;
-                    var var44: Bool;
+                    var value: Float = this.cx + this.xr;
+                    var value2: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var value3: Float = x1 + 0.5;
+                    var flag2: Bool;
                     var ty2: Float = walkY2 + 0.5;
-                    if (Math.sqrt((var116 - var125) * (var116 - var125) + (var122 - ty2) * (var122 - ty2)) >= 2.0) {
+                    if (Math.sqrt((value - value3) * (value - value3) + (value2 - ty2) * (value2 - ty2)) >= 2.0) {
                         var walkY3: Float = super.get_pf().walkY;
                         var ty3: Float;
-                        var var140: Float = this.cx + this.xr;
-                        var var146: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                        var var149: Float = x1 + 0.5;
+                        var value4: Float = this.cx + this.xr;
+                        var value5: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                        var value6: Float = x1 + 0.5;
                         ty3 = walkY3 + 0.5;
-                        var44 = Math.sqrt((var140 - var149) * (var140 - var149) + (var146 - ty3) * (var146 - ty3)) <= this.range;
+                        flag2 = Math.sqrt((value4 - value6) * (value4 - value6) + (value5 - ty3) * (value5 - ty3)) <= this.range;
                     } else {
-                        var44 = false;
+                        flag2 = false;
                     }
-                    if (var44) {
+                    if (flag2) {
                         all.push(new tool.CPoint(x1, super.get_pf().walkY));
                     }
                 }
@@ -454,59 +454,59 @@ class Spawner extends en.Mob {
                 }
                 var closest: en.Hero = null;
                 for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-                    var var187: Float;
+                    var value7: Float;
                     if (e1 == null) {
-                        var187 = 99999.0;
+                        value7 = 99999.0;
                     } else {
-                        var var189: Float;
+                        var value8: Float;
                         if (e1 == null) {
-                            var189 = 99999.0;
+                            value8 = 99999.0;
                         } else {
                             var k0: Float = 0.020833333333333332;
-                            var var199: Float = this.cx + this.xr - (e1.cx + e1.xr);
-                            var var214: Float = this.cy + this.yr - k0 * this.hei - (e1.cy + e1.yr - k0 * e1.hei);
-                            var189 = var199 * var199 + var214 * var214;
+                            var value9: Float = this.cx + this.xr - (e1.cx + e1.xr);
+                            var value10: Float = this.cy + this.yr - k0 * this.hei - (e1.cy + e1.yr - k0 * e1.hei);
+                            value8 = value9 * value9 + value10 * value10;
                         }
-                        var187 = Math.sqrt(var189);
+                        value7 = Math.sqrt(value8);
                     }
-                    if (this.range >= var187) {
-                        var var281: Bool;
+                    if (this.range >= value7) {
+                        var flag3: Bool;
                         if (closest != null) {
-                            var var222: Float;
+                            var value11: Float;
                             if (closest == null) {
-                                var222 = 99999.0;
+                                value11 = 99999.0;
                             } else {
                                 var k1: Float = 0.020833333333333332;
-                                var var232: Float = this.cx + this.xr - (closest.cx + closest.xr);
-                                var var247: Float = this.cy + this.yr - k1 * this.hei - (closest.cy + closest.yr - k1 * closest.hei);
-                                var222 = var232 * var232 + var247 * var247;
+                                var value12: Float = this.cx + this.xr - (closest.cx + closest.xr);
+                                var value13: Float = this.cy + this.yr - k1 * this.hei - (closest.cy + closest.yr - k1 * closest.hei);
+                                value11 = value12 * value12 + value13 * value13;
                             }
-                            var var252: Float;
+                            var value14: Float;
                             if (e1 == null) {
-                                var252 = 99999.0;
+                                value14 = 99999.0;
                             } else {
                                 var k2: Float = 0.020833333333333332;
-                                var var262: Float = this.cx + this.xr - (e1.cx + e1.xr);
-                                var var277: Float = this.cy + this.yr - k2 * this.hei - (e1.cy + e1.yr - k2 * e1.hei);
-                                var252 = var262 * var262 + var277 * var277;
+                                var value15: Float = this.cx + this.xr - (e1.cx + e1.xr);
+                                var value16: Float = this.cy + this.yr - k2 * this.hei - (e1.cy + e1.yr - k2 * e1.hei);
+                                value14 = value15 * value15 + value16 * value16;
                             }
-                            var281 = var222 > var252;
+                            flag3 = value11 > value14;
                         } else {
-                            var281 = true;
+                            flag3 = true;
                         }
-                        if (var281) {
+                        if (flag3) {
                             closest = e1;
                         }
                         this.cd._setF(-2082471936, 5.0 * this.cd.baseFps, false);
-                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).remove(function(element1) {
-                            var var325: Float = element1.cx - e1.cx;
-                            return (var325 < 0.0 ? -var325 : var325) <= 2.0;
+                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).remove(function(element) {
+                            var value17: Float = element.cx - e1.cx;
+                            return (value17 < 0.0 ? -value17 : value17) <= 2.0;
                         });
-                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element1) {
-                            var var355: Float = element1.cx - e1.cx;
-                            return -(var355 < 0.0 ? -var355 : var355) + Std.random(3);
+                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element) {
+                            var value18: Float = element.cx - e1.cx;
+                            return -(value18 < 0.0 ? -value18 : value18) + Std.random(3);
                         });
-                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element1) return this.cd.fastCheck.exists(436207616 | (element1.cx & 2097151)) ? -6.0 : 0.0);
+                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element) return this.cd.fastCheck.exists(436207616 | (element.cx & 2097151)) ? -6.0 : 0.0);
                         break;
                     }
                 }

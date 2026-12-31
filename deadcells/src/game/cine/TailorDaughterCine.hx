@@ -12,22 +12,22 @@ class TailorDaughterCine extends GameCinematic {
         var story: tool.StoryManager = pr.Game.ME.user.story;
         this.hero = h;
         var tailor: en.inter.npc.Tailor = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 21542) : Array<en.inter.npc.Tailor>)[0];
-        var var21: Room;
+        var roomAt: Room;
         for (fe in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
-            var var19: Room;
+            var roomAt2: Room;
             if (fe._level == null) {
-                var19 = null;
+                roomAt2 = null;
             } else {
-                var var20: LevelMap = (fe._level == null ? null : fe._level.map);
-                var19 = var20.getRoomAt(fe.cx, fe.cy);
+                var levelMap: LevelMap = (fe._level == null ? null : fe._level.map);
+                roomAt2 = levelMap.getRoomAt(fe.cx, fe.cy);
             }
             if (tailor._level == null) {
-                var21 = null;
+                roomAt = null;
             } else {
-                var var49: LevelMap = (tailor._level == null ? null : tailor._level.map);
-                var21 = var49.getRoomAt(tailor.cx, tailor.cy);
+                var levelMap2: LevelMap = (tailor._level == null ? null : tailor._level.map);
+                roomAt = levelMap2.getRoomAt(tailor.cx, tailor.cy);
             }
-            if (var21 == var19) {
+            if (roomAt == roomAt2) {
                 fe.isActive = false;
             }
         }
@@ -36,8 +36,8 @@ class TailorDaughterCine extends GameCinematic {
         this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var hero2: en.Hero = this.hero;
-        this.heroWalkUntil(this.hero, (daughter.cx - 3) * 24, cast((daughter == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (daughter.cx + daughter.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
+        var hero: en.Hero = this.hero;
+        this.heroWalkUntil(this.hero, (daughter.cx - 3) * 24, cast((daughter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (daughter.cx + daughter.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");

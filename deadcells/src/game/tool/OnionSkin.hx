@@ -32,11 +32,11 @@ class OnionSkin extends h2d.Bitmap {
                 e.dispose();
             }
         }
-        var var17: Array<tool.OnionSkin> = ([] : Array<tool.OnionSkin>);
+        var onionSkins: Array<tool.OnionSkin> = ([] : Array<tool.OnionSkin>);
         if (n > 0) {
-            var17[n - 1] = cast null;
+            onionSkins[n - 1] = cast null;
         }
-        level_.onionSkins = var17;
+        level_.onionSkins = onionSkins;
         for (i in 0...n) {
             level_.onionSkins[i] = new tool.OnionSkin(level_);
         }
@@ -57,33 +57,33 @@ class OnionSkin extends h2d.Bitmap {
 
     public static function fromEntity(e: Entity, custTile: h2d.Tile, c: Null<Int>, alpha: Float = 0.3, sec: Float = 1.0, fadeOutMovement: Bool = true, useColorAdjust: Bool = false, colorAdjustAlpha: Float = 1.0): tool.OnionSkin {
         var o: tool.OnionSkin = tool.OnionSkin.getOne(e._level);
-        var var128: h2d.Tile;
+        var custTile2: h2d.Tile;
         if (custTile == null) {
             var eSpr: HSprite = e.spr;
-            var var28: h2d.col.IPoint;
+            var iPoint: h2d.col.IPoint;
             if (!eSpr.destroyed && eSpr.lib != null && eSpr.groupName != null && eSpr.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = eSpr.frameData;
-                eSpr.rawTile.setPosition(frameData2.x, frameData2.y);
-                eSpr.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var frameData: FrameData;
+                frameData = eSpr.frameData;
+                eSpr.rawTile.setPosition(frameData.x, frameData.y);
+                eSpr.rawTile.setSize(frameData.wid, frameData.hei);
                 var realX2: Float;
-                realX2 = frameData2.realX;
+                realX2 = frameData.realX;
                 var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
-                var28 = new h2d.col.IPoint();
+                realY2 = frameData.realY;
+                var realWid: Float;
+                realWid = frameData.realWid;
+                var realHei: Float;
+                realHei = frameData.realHei;
+                iPoint = new h2d.col.IPoint();
                 var pivot2: libs.heaps.slib.SpritePivot = eSpr.pivot;
                 if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                    var28.x = -Std.int(eSpr.pivot.coordX + realX2);
-                    var28.y = -Std.int(eSpr.pivot.coordY + realY2);
+                    iPoint.x = -Std.int(eSpr.pivot.coordX + realX2);
+                    iPoint.y = -Std.int(eSpr.pivot.coordY + realY2);
                 } else {
                     var pivot3: libs.heaps.slib.SpritePivot = eSpr.pivot;
                     if (!pivot3.isUndefined && pivot3.usingFactor) {
-                        var28.x = -Std.int(realWid2 * eSpr.pivot.centerFactorX + realX2);
-                        var28.y = -Std.int(realHei2 * eSpr.pivot.centerFactorY + realY2);
+                        iPoint.x = -Std.int(realWid * eSpr.pivot.centerFactorX + realX2);
+                        iPoint.y = -Std.int(realHei * eSpr.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
@@ -91,26 +91,26 @@ class OnionSkin extends h2d.Bitmap {
                 rawTileWidth = eSpr.rawTile.width;
                 var rawTileHeight: Float;
                 rawTileHeight = eSpr.rawTile.height;
-                var28 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var pivot4: libs.heaps.slib.SpritePivot = eSpr.pivot;
                 if (!pivot4.isUndefined && !pivot4.usingFactor) {
-                    var28.x = -Std.int(eSpr.pivot.coordX);
-                    var28.y = -Std.int(eSpr.pivot.coordY);
+                    iPoint.x = -Std.int(eSpr.pivot.coordX);
+                    iPoint.y = -Std.int(eSpr.pivot.coordY);
                 } else {
                     var pivot5: libs.heaps.slib.SpritePivot = eSpr.pivot;
                     if (!pivot5.isUndefined && pivot5.usingFactor) {
-                        var28.x = -Std.int(rawTileWidth * eSpr.pivot.centerFactorX);
-                        var28.y = -Std.int(rawTileHeight * eSpr.pivot.centerFactorY);
+                        iPoint.x = -Std.int(rawTileWidth * eSpr.pivot.centerFactorX);
+                        iPoint.y = -Std.int(rawTileHeight * eSpr.pivot.centerFactorY);
                     }
                 }
             }
-            eSpr.rawTile.dx = var28.x;
-            eSpr.rawTile.dy = var28.y;
-            var128 = eSpr.rawTile.clone();
+            eSpr.rawTile.dx = iPoint.x;
+            eSpr.rawTile.dy = iPoint.y;
+            custTile2 = eSpr.rawTile.clone();
         } else {
-            var128 = custTile;
+            custTile2 = custTile;
         }
-        o.init(var128, sec);
+        o.init(custTile2, sec);
         if (fadeOutMovement) {
             o.dx = 24.0 * (e.dx + e.bdx) * (0.05 + Math.random() * 0.05);
             o.dy = 24.0 * (e.dy + e.bdy) * (0.05 + Math.random() * 0.05);
@@ -132,80 +132,80 @@ class OnionSkin extends h2d.Bitmap {
                 oColor.w = 1.0;
                 o.blendMode = h2d.BlendMode.Alpha;
                 o.maxAlpha = alpha;
-                var var186: Int;
-                var186 = cast(c, Int);
-                var var196r: Int;
-                var196r = var186 >> 16 & 255;
-                var var199r: Int;
-                var199r = var186 >> 8 & 255;
-                var var202r: Int;
-                var202r = var186 & 255;
-                var var196: Float;
-                var196 = var196r / 255.0;
-                var var199: Float;
-                var199 = var199r / 255.0;
-                var var202: Float;
-                var202 = var202r / 255.0;
-                var var203: Float;
-                if (var199 >= var196 && var202 >= var196) {
-                    var203 = var196;
+                var n: Int;
+                n = cast(c, Int);
+                var n2: Int;
+                n2 = n >> 16 & 255;
+                var n3: Int;
+                n3 = n >> 8 & 255;
+                var n4: Int;
+                n4 = n & 255;
+                var value: Float;
+                value = n2 / 255.0;
+                var value2: Float;
+                value2 = n3 / 255.0;
+                var value3: Float;
+                value3 = n4 / 255.0;
+                var value4: Float;
+                if (value2 >= value && value3 >= value) {
+                    value4 = value;
                 } else {
-                    if (var202 >= var199) {
-                        var203 = var199;
+                    if (value3 >= value2) {
+                        value4 = value2;
                     } else {
-                        var203 = var202;
+                        value4 = value3;
                     }
                 }
-                var var204: Float;
-                if (var196 >= var199 && var196 >= var202) {
-                    var204 = var196;
+                var value5: Float;
+                if (value >= value2 && value >= value3) {
+                    value5 = value;
                 } else {
-                    if (var199 >= var202) {
-                        var204 = var199;
+                    if (value2 >= value3) {
+                        value5 = value2;
                     } else {
-                        var204 = var202;
+                        value5 = value3;
                     }
                 }
-                var var205: Float;
-                var205 = var204 - var203;
-                var var206: Float;
-                var206 = 0.0;
-                var var207: Float;
-                var207 = 0.0;
-                var var208: Float;
-                var208 = 0.0;
-                var var209: Float;
-                var209 = 0.0;
-                if (var205 != 0.0) {
-                    var205 / var204;
-                    var var212: Float;
-                    var212 = ((var204 - var196) / 6.0 + var205 / 2.0) / var205;
-                    var var218: Float;
-                    var218 = ((var204 - var199) / 6.0 + var205 / 2.0) / var205;
-                    var var224: Float;
-                    var224 = ((var204 - var202) / 6.0 + var205 / 2.0) / var205;
-                    if (var196 == var204) {
-                        var206 = var224 - var218;
+                var value6: Float;
+                value6 = value5 - value4;
+                var value7: Float;
+                value7 = 0.0;
+                var value8: Float;
+                value8 = 0.0;
+                var value9: Float;
+                value9 = 0.0;
+                var value10: Float;
+                value10 = 0.0;
+                if (value6 != 0.0) {
+                    value6 / value5;
+                    var value11: Float;
+                    value11 = ((value5 - value) / 6.0 + value6 / 2.0) / value6;
+                    var value12: Float;
+                    value12 = ((value5 - value2) / 6.0 + value6 / 2.0) / value6;
+                    var value13: Float;
+                    value13 = ((value5 - value3) / 6.0 + value6 / 2.0) / value6;
+                    if (value == value5) {
+                        value7 = value13 - value12;
                     } else {
-                        if (var199 == var204) {
-                            var206 = 0.3333333333333333 + var212 - var224;
+                        if (value2 == value5) {
+                            value7 = 0.3333333333333333 + value11 - value13;
                         } else {
-                            if (var202 == var204) {
-                                var206 = 0.6666666666666666 + var218 - var212;
+                            if (value3 == value5) {
+                                value7 = 0.6666666666666666 + value12 - value11;
                             }
                         }
                     }
-                    if (var206 < 0.0) {
-                        var206 += 1.0;
+                    if (value7 < 0.0) {
+                        value7 += 1.0;
                     }
-                    if (var206 > 1.0) {
-                        var206 -= 1.0;
+                    if (value7 > 1.0) {
+                        value7 -= 1.0;
                     }
                 }
-                var var52: { var alpha: Float; var color: Int; };
-                var52 = { color: cast(c, Int), alpha: colorAdjustAlpha };
+                var info: { var alpha: Float; var color: Int; };
+                info = { color: cast(c, Int), alpha: colorAdjustAlpha };
                 var colorAdjust: { @:optional var contrast: Null<Float>; @:optional var gain: { var alpha: Float; var color: Int; }; @:optional var hue: Null<Float>; @:optional var lightness: Null<Float>; @:optional var saturation: Null<Float>; };
-                colorAdjust = cast { gain: var52 };
+                colorAdjust = cast { gain: info };
                 if (o.get_colorMatrix() == null) {
                     var colorMatrixShader: h3d.shader.ColorMatrix;
                     colorMatrixShader = new h3d.shader.ColorMatrix(null);
@@ -219,17 +219,17 @@ class OnionSkin extends h2d.Bitmap {
                 o.maxAlpha = 1.0;
                 var oColor2: h3d.Vector;
                 oColor2 = o.color;
-                var var59: Null<Float>;
-                var59 = alpha;
-                if (var59 == null) {
-                    var59 = 1.0;
+                var alpha2: Null<Float>;
+                alpha2 = alpha;
+                if (alpha2 == null) {
+                    alpha2 = 1.0;
                 }
-                var var252: Int;
-                var252 = Std.int(cast(var59, Float) * 255.0) << 24 | cast(c, Int);
-                oColor2.x = (var252 >> 16 & 255) / 255.0;
-                oColor2.y = (var252 >> 8 & 255) / 255.0;
-                oColor2.z = (var252 & 255) / 255.0;
-                oColor2.w = (var252 >>> 24) / 255.0;
+                var n5: Int;
+                n5 = Std.int(cast(alpha2, Float) * 255.0) << 24 | cast(c, Int);
+                oColor2.x = (n5 >> 16 & 255) / 255.0;
+                oColor2.y = (n5 >> 8 & 255) / 255.0;
+                oColor2.z = (n5 & 255) / 255.0;
+                oColor2.w = (n5 >>> 24) / 255.0;
             }
         }
         return o;
@@ -277,9 +277,9 @@ class OnionSkin extends h2d.Bitmap {
     }
 
     public function setCenterRatio(px: Float, py: Float): Void {
-        var tile2: h2d.Tile = this.tile;
-        tile2.dx = -Std.int(px * tile2.width);
-        tile2.dy = -Std.int(py * tile2.height);
+        var tile: h2d.Tile = this.tile;
+        tile.dx = -Std.int(px * tile.width);
+        tile.dy = -Std.int(py * tile.height);
     }
 
     public function dispose(): Void {
@@ -292,10 +292,10 @@ class OnionSkin extends h2d.Bitmap {
     public function update(dt: Float): Void {
         super.set_visible(true);
         this.alpha = this.curLifeF / this.maxLifeF * this.maxAlpha;
-        var var14: Float = 1.0 + this.ds * dt;
+        var value: Float = 1.0 + this.ds * dt;
         var skin = this;
-        skin.scaleX *= var14;
-        skin.scaleY *= var14;
+        skin.scaleX *= value;
+        skin.scaleY *= value;
         skin.x += this.dx * dt;
         skin.y += this.dy * dt;
         this.dx *= Math.pow(this.frict, dt);

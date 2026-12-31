@@ -37,25 +37,25 @@ class TrainingDoor extends en.Interactive {
         super.initSprite(Assets.common, "smallDoorMetaBack", 0.5, cast 1, layer, true, 0.85, Assets.common.getNormalMapFromGroup("smallDoorMetaBack"));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var var64: Null<Int> = 0;
-        var var66: Null<Float> = cast 1;
-        var var68: Null<Float> = cast 1;
-        if (var68 == null) {
-            var68 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = cast 1;
+        var centerFactorY: Null<Float> = cast 1;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var66 == null) {
-            var66 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var64 == null) {
-            var64 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", var64);
+        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", n);
         if (null != null) {
             null.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var66, Float);
-        pivot2.centerFactorY = cast(var68, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (null != null) {
@@ -67,25 +67,25 @@ class TrainingDoor extends en.Interactive {
         (cast this.hsDoor.addShader(new NormalMap(this.hsDoor.lib.getNormalMapFromSprite(this.hsDoor))) : NormalMap);
         this._level.lDisp.applyLayerConf(this.hsDoor, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsDoor, this.curLayer);
-        var var101: Null<Int> = 0;
-        var var103: Null<Float> = cast 1;
-        var var41: Null<Float> = cast 1;
-        if (var41 == null) {
-            var41 = 0.0;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = cast 1;
+        var centerFactorY2: Null<Float> = cast 1;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var103 == null) {
-            var103 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var101 == null) {
-            var101 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var101);
+        var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", n2);
         if (null != null) {
             null.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var103, Float);
-        pivot3.centerFactorY = cast(var41, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (null != null) {
@@ -93,30 +93,30 @@ class TrainingDoor extends en.Interactive {
         }
         this.hsDarkDoor = hSprite2;
         this.hsDarkDoor.set_visible(false);
-        var hsDarkDoor2: HSprite = this.hsDarkDoor;
-        hsDarkDoor2.x = -1.0;
+        var hsDarkDoor: HSprite = this.hsDarkDoor;
+        hsDarkDoor.x = -1.0;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
         this.hsDoor.addChild(this.hsDarkDoor);
-        var var134: Null<Int> = 0;
-        var var136: Null<Float> = 0.5;
-        var var48: Null<Float> = cast 1;
-        if (var48 == null) {
-            var48 = 0.0;
+        var n3: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = cast 1;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var136 == null) {
-            var136 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var134 == null) {
-            var134 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite3: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var134);
+        var hSprite3: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", n3);
         if (null != null) {
             null.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var136, Float);
-        pivot4.centerFactorY = cast(var48, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (null != null) {
@@ -130,31 +130,31 @@ class TrainingDoor extends en.Interactive {
         this._level.scroller.addChildAt(this.hsFront, this.curLayer);
         if (this.isOpen) {
             this.hsDarkDoor.set_visible(true);
-            var hsDoor2: HSprite = this.hsDoor;
-            hsDoor2.scaleX = 0.25;
+            var hsDoor: HSprite = this.hsDoor;
+            hsDoor.scaleX = 0.25;
         }
     }
 
     public override function disposeGfx(): Void {
         super.disposeGfx();
         if (this.hsDoor != null) {
-            var hsDoor2: HSprite = this.hsDoor;
-            if (hsDoor2 != null && hsDoor2.parent != null) {
-                hsDoor2.parent.removeChild(hsDoor2);
+            var hsDoor: HSprite = this.hsDoor;
+            if (hsDoor != null && hsDoor.parent != null) {
+                hsDoor.parent.removeChild(hsDoor);
             }
             this.hsDoor = null;
         }
         if (this.hsDarkDoor != null) {
-            var hsDarkDoor2: HSprite = this.hsDarkDoor;
-            if (hsDarkDoor2 != null && hsDarkDoor2.parent != null) {
-                hsDarkDoor2.parent.removeChild(hsDarkDoor2);
+            var hsDarkDoor: HSprite = this.hsDarkDoor;
+            if (hsDarkDoor != null && hsDarkDoor.parent != null) {
+                hsDarkDoor.parent.removeChild(hsDarkDoor);
             }
             this.hsDarkDoor = null;
         }
         if (this.hsFront != null) {
-            var hsFront2: HSprite = this.hsFront;
-            if (hsFront2 != null && hsFront2.parent != null) {
-                hsFront2.parent.removeChild(hsFront2);
+            var hsFront: HSprite = this.hsFront;
+            if (hsFront != null && hsFront.parent != null) {
+                hsFront.parent.removeChild(hsFront);
             }
             this.hsFront = null;
         }
@@ -182,8 +182,8 @@ class TrainingDoor extends en.Interactive {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.addActivate(GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);
-        var var12: User = (this._level == null ? null : this._level.game.user);
-        if (var12.itemMeta.hasPermanentItem("TrainingUnlock") && !this.isOpen) {
+        var user: User = (this._level == null ? null : this._level.game.user);
+        if (user.itemMeta.hasPermanentItem("TrainingUnlock") && !this.isOpen) {
             this.open();
         }
     }
@@ -228,9 +228,9 @@ class TrainingDoor extends en.Interactive {
         hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var hsFront3: HSprite = this.hsFront;
         hsFront3.scaleX = this.dir;
-        var hsDoor2: HSprite = this.hsDoor;
-        hsDoor2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 27.0;
-        hsDoor2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var hsDoor: HSprite = this.hsDoor;
+        hsDoor.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 27.0;
+        hsDoor.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         if (!this.cd._hasSetF(918552576, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.challengeDoorBrasero((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 6650264);
         }

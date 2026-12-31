@@ -39,13 +39,13 @@ class LevelLogos {
     public function initLogoTexture(): Void {
         var columnCount: Int;
         var canLevelBeDisplayed = WorldMap.canLevelBeDisplayed;
-        var var3: Array<Rows.LevelRow2> = ([] : Array<Rows.LevelRow2>);
-        for (var14 in (cast (cast (Data.level.all)) : Array<Rows.LevelRow2>)) {
-            if (canLevelBeDisplayed(var14)) {
-                var3.push(var14);
+        var levels: Array<Rows.LevelRow2> = ([] : Array<Rows.LevelRow2>);
+        for (item in (cast (cast (Data.level.all)) : Array<Rows.LevelRow2>)) {
+            if (canLevelBeDisplayed(item)) {
+                levels.push(item);
             }
         }
-        var validLevels: Array<Rows.LevelRow2> = var3;
+        var validLevels: Array<Rows.LevelRow2> = levels;
         var i: Int = 0;
         var yOffset: Int = 0;
         var levelPixels: hxd.Pixels = null;

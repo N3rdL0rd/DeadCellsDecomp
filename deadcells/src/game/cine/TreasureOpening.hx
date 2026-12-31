@@ -14,7 +14,7 @@ class TreasureOpening extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.5, null, 500.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.5, null, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 100, null);
@@ -37,9 +37,9 @@ class TreasureOpening extends GameCinematic {
         pr.Game.ME.curLevel.fx.footKick(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);
@@ -59,7 +59,7 @@ class TreasureOpening extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().stopWithStateAnims();

@@ -17,42 +17,42 @@ class RevengeSword extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerDamaged(a: tool.atk.AttackData): Void {
-        var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            var var10: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam59):
-                    var10 = enumParam59;
+                    enumParam = enumParam59;
                 case Active(enumParam60):
-                    var10 = enumParam60;
+                    enumParam = enumParam60;
                 case Talisman(enumParam61):
-                    var10 = enumParam61;
+                    enumParam = enumParam61;
                 case BagItem(enumParam62):
-                    var10 = enumParam62;
+                    enumParam = enumParam62;
                 case __D_Passive:
-                    var10 = null;
+                    enumParam = null;
                 case Consumable(enumParam63):
-                    var10 = enumParam63;
+                    enumParam = enumParam63;
                 case PreciousLoot(enumParam64):
-                    var10 = enumParam64;
+                    enumParam = enumParam64;
                 case Meta(enumParam65):
-                    var10 = enumParam65;
+                    enumParam = enumParam65;
                 case Perk(enumParam66):
-                    var10 = enumParam66;
+                    enumParam = enumParam66;
                 case Skin(enumParam67):
-                    var10 = enumParam67;
+                    enumParam = enumParam67;
                 case Head(enumParam68):
-                    var10 = enumParam68;
+                    enumParam = enumParam68;
                 case Aspect(enumParam69):
-                    var10 = enumParam69;
+                    enumParam = enumParam69;
                 case BossRushStatueUnlock(enumParam70):
-                    var10 = enumParam70;
+                    enumParam = enumParam70;
             }
-            item2._itemData = dataItem.byId.get(var10);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var d: Null<Float> = item2._itemData.props.duration;
+        var d: Null<Float> = item._itemData.props.duration;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1272971264, cast(d, Float) * this.cd.baseFps, false);
         this.setWeaponGlow();
@@ -62,65 +62,65 @@ class RevengeSword extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
-        var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
-        if (props2.bump != null) {
+        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        if (props.bump != null) {
             var owner2: en.Hero = this.owner;
-            var var38: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
+            var value: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var41: Int;
-                var41 = (var38 > 0.0 ? 1 : -1);
-                var var49: Float;
-                var49 = 0.5 + (owner2.dx + owner2.bdx + (var38 < 0.0 ? -var38 : var38)) * 5.0;
-                var var51: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var51 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var55: Float;
-                    var55 = owner2.cx + owner2.xr;
-                    var var57: Int;
-                    if (var41 == -1) {
-                        var57 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var57 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var64: Float;
-                    var64 = var55 - var57;
-                    var51 = (var64 < 0.0 ? -var64 : var64);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var49 < var51) {
-                    (cast owner2 : Entity).bump(var38, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         } else {
             var owner3: en.Hero = this.owner;
-            var var73: Float = 0.1 * this.owner.dir;
+            var value6: Float = 0.1 * this.owner.dir;
             if (owner3.life > 0 && !owner3.destroyed) {
-                var var78: Int;
-                var78 = (var73 > 0.0 ? 1 : -1);
-                var var88: Float;
-                var88 = 0.5 + (owner3.dx + owner3.bdx + (var73 < 0.0 ? -var73 : var73)) * 5.0;
-                var var91: Float;
+                var n2: Int;
+                n2 = (value6 > 0.0 ? 1 : -1);
+                var value7: Float;
+                value7 = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
+                var value8: Float;
                 if (owner3.get_pf() == null) {
-                    var91 = 0.0;
+                    value8 = 0.0;
                 } else {
-                    var var95: Float;
-                    var95 = owner3.cx + owner3.xr;
-                    var var98: Int;
-                    if (var78 == -1) {
-                        var98 = owner3.get_pf().left;
+                    var value9: Float;
+                    value9 = owner3.cx + owner3.xr;
+                    var left2: Int;
+                    if (n2 == -1) {
+                        left2 = owner3.get_pf().left;
                     } else {
                         var pf2: Platform;
                         pf2 = owner3.get_pf();
-                        var98 = pf2.left + pf2.wid - 1 + 1;
+                        left2 = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var var107: Float;
-                    var107 = var95 - var98;
-                    var91 = (var107 < 0.0 ? -var107 : var107);
+                    var value10: Float;
+                    value10 = value9 - left2;
+                    value8 = (value10 < 0.0 ? -value10 : value10);
                 }
-                if (var88 < var91) {
-                    (cast owner3 : Entity).bump(var73, 0.0, true);
+                if (value7 < value8) {
+                    (cast owner3 : Entity).bump(value6, 0.0, true);
                 }
             }
         }
@@ -130,8 +130,8 @@ class RevengeSword extends tool.Cooldown.Weapon {
         if (owner4._team == null) {
             e = null;
         } else {
-            var var114: tool.Team = owner4._team;
-            e = var114.opponentsIterator.reset(var114);
+            var team: tool.Team = owner4._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;

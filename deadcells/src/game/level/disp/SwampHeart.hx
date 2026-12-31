@@ -57,27 +57,27 @@ class SwampHeart extends BiomeDisp {
         super(p, map, (cast Data.level.byId.get("SwampHeart") : Rows.LevelRow2).parallax);
         var levelMap: LevelMap = this.level.map;
         var bounds: h2d.col.Bounds = new h2d.col.Bounds();
-        var var15: Bool = true;
-        for (var20 in levelMap.rooms) {
-            for (var23 in (cast var20.markers : Array<Marker>)) {
-                if (var23.kind == "ReflectWater") {
-                    var var66: Int;
-                    var66 = var20.x + var23.cx;
-                    var var68: Int;
-                    var68 = var20.y + var23.cy;
-                    if (var15 || var66 < bounds.xMin) {
-                        bounds.xMin = var66;
+        var flag: Bool = true;
+        for (room in levelMap.rooms) {
+            for (marker in (cast room.markers : Array<Marker>)) {
+                if (marker.kind == "ReflectWater") {
+                    var xMin: Int;
+                    xMin = room.x + marker.cx;
+                    var yMin: Int;
+                    yMin = room.y + marker.cy;
+                    if (flag || xMin < bounds.xMin) {
+                        bounds.xMin = xMin;
                     }
-                    if (var15 || var68 < bounds.yMin) {
-                        bounds.yMin = var68;
+                    if (flag || yMin < bounds.yMin) {
+                        bounds.yMin = yMin;
                     }
-                    if (var15 || bounds.xMax < var66 + var23.width) {
-                        bounds.xMax = var66 + var23.width;
+                    if (flag || bounds.xMax < xMin + marker.width) {
+                        bounds.xMax = xMin + marker.width;
                     }
-                    if (var15 || bounds.yMax < var68 + var23.height) {
-                        bounds.yMax = var68 + var23.height;
+                    if (flag || bounds.yMax < yMin + marker.height) {
+                        bounds.yMax = yMin + marker.height;
                     }
-                    var15 = false;
+                    flag = false;
                 }
             }
         }
@@ -133,9 +133,9 @@ class SwampHeart extends BiomeDisp {
         this.fxCauldron = "fxTorchYellow";
         this.fxBrasero = "fxTorchYellow";
         this.junkMode = JunkMode.None;
-        var var199: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var199[0] = cast { inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsOuterGlow };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var199);
+        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        nativeArray[0] = cast { inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsOuterGlow };
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glowShader: GlowKey = new GlowKey(colorsData);
         this.groupBackWallProps.addShader(glowShader);
         this.flyingInsects = new Array();
@@ -177,36 +177,36 @@ class SwampHeart extends BiomeDisp {
         p.y = this.horizonY;
         f.addChild(p);
         var levelFx: Fx = this.level.fx;
-        var var100: Null<Float> = null;
-        var var101: Null<Float> = null;
-        var var32: Null<Float> = null;
+        var x3: Null<Float> = null;
+        var y5: Null<Float> = null;
+        var tickS: Null<Float> = null;
         var e: libs.heaps.Emitter = new libs.heaps.Emitter("waterWave", 60);
-        if (var100 != null) {
-            e.x = cast(var100, Float);
+        if (x3 != null) {
+            e.x = cast(x3, Float);
         }
-        if (var101 != null) {
-            e.y = cast(var101, Float);
+        if (y5 != null) {
+            e.y = cast(y5, Float);
         }
-        if (var32 != null) {
-            e.tickS = cast(var32, Float);
+        if (tickS != null) {
+            e.tickS = cast(tickS, Float);
         }
         e.padding = 100;
         levelFx.emitters.push(e);
         e.activeCond = () -> {
-        var viewport2: Viewport = levelFx.viewport;
+        var viewport: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
+        var padding: Int = e.padding;
+        if (!(viewport.x + (viewport.wid >> 1) + padding < x2)) {
+            var value: Float = viewport.x - (viewport.wid >> 1) - padding;
             var wid2: Float = e.wid;
-            if (!(x2 + wid2 < var25)) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var var44: Float;
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+            if (!(x2 + wid2 < value)) {
+                if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
+                    var wid: Float;
+                    wid = viewport.y - (viewport.hei >> 1) - padding;
                     var hei2: Float;
                     hei2 = e.hei;
-                    if (!(y2 + hei2 < var44)) {
+                    if (!(y2 + hei2 < wid)) {
                         return true;
                     }
                 }
@@ -216,86 +216,86 @@ class SwampHeart extends BiomeDisp {
         return false;
     };
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
-        var var34: Null<Float> = lmapBounds3.xMax - lmapBounds3.xMin;
-        var var39: Null<Float> = this.frontY - this.horizonY;
+        var wid5: Null<Float> = lmapBounds3.xMax - lmapBounds3.xMin;
+        var hei: Null<Float> = this.frontY - this.horizonY;
         e.x = 0.0;
         e.y = this.horizonY;
-        if (var34 != null) {
-            e.wid = cast(var34, Float);
+        if (wid5 != null) {
+            e.wid = cast(wid5, Float);
         }
-        if (var39 != null) {
-            e.hei = cast(var39, Float);
+        if (hei != null) {
+            e.hei = cast(hei, Float);
         }
-        if (var39 == null && var34 != null) {
-            e.hei = cast(var34, Float);
+        if (hei == null && wid5 != null) {
+            e.hei = cast(wid5, Float);
         }
         e.tickS = 0.25;
         e.onUpdate = () -> {
         var i: Int = 0;
         while (i < 8) {
             i++;
-            var var6: level.disp.SwampHeart = this;
-            var level2: pr.Level = var6.level;
-            var levelViewport: Viewport = var6.level.viewport;
+            var this2: level.disp.SwampHeart = this;
+            var level2: pr.Level = this2.level;
+            var levelViewport: Viewport = this2.level.viewport;
             var wid2: Int = levelViewport.wid;
-            var var23: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
-            var var24: level.disp.SwampHeart = this;
-            var level3: pr.Level = var24.level;
-            var levelViewport2: Viewport = var24.level.viewport;
+            var value2: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
+            var this3: level.disp.SwampHeart = this;
+            var level3: pr.Level = this3.level;
+            var levelViewport2: Viewport = this3.level.viewport;
             var realX2: Float = levelViewport2.realX;
             var wid3: Int = levelViewport2.wid;
             var wid4: Float = levelViewport2.wid;
-            var var34: Float = Math.random() * (realX2 + wid4 * 0.5 + 100.0 - var23);
-            var x: Float = var23 + var34;
+            var wid5: Float = Math.random() * (realX2 + wid4 * 0.5 + 100.0 - value2);
+            var x: Float = value2 + wid5;
             var y2: Float = e.y;
             var y3: Float = e.y;
-            var var38: libs.heaps.Emitter = e;
-            var hei2: Float = var38.hei;
-            var var39: Float = y3 + var38.hei;
-            var var42: Float = Math.random() * (var39 - 1.0 - y2);
-            var y: Float = y2 + var42;
-            var var43: libs.heaps.Emitter = e;
-            var y4: Float = var43.y;
-            var var45: Float = y - var43.y;
-            var var46: libs.heaps.Emitter = e;
-            var hei3: Float = var46.hei;
-            var z: Float = var45 / var46.hei;
-            var var48: level.disp.SwampHeart = this;
-            var level4: pr.Level = var48.level;
-            var48.level.fx.waterWave(this.sbWaterFx, x, y, z);
+            var emitter: libs.heaps.Emitter = e;
+            var hei2: Float = emitter.hei;
+            var hei: Float = y3 + emitter.hei;
+            var value3: Float = Math.random() * (hei - 1.0 - y2);
+            var y: Float = y2 + value3;
+            var emitter2: libs.heaps.Emitter = e;
+            var y4: Float = emitter2.y;
+            var hei4: Float = y - emitter2.y;
+            var emitter3: libs.heaps.Emitter = e;
+            var hei3: Float = emitter3.hei;
+            var z: Float = hei4 / emitter3.hei;
+            var this4: level.disp.SwampHeart = this;
+            var level4: pr.Level = this4.level;
+            this4.level.fx.waterWave(this.sbWaterFx, x, y, z);
         }
     };
         var levelFx2: Fx = this.level.fx;
-        var var124: Null<Float> = null;
-        var var125: Null<Float> = null;
-        var var41: Null<Float> = null;
+        var x4: Null<Float> = null;
+        var y6: Null<Float> = null;
+        var tickS2: Null<Float> = null;
         var e1: libs.heaps.Emitter = new libs.heaps.Emitter("waterHalo", 60);
-        if (var124 != null) {
-            e1.x = cast(var124, Float);
+        if (x4 != null) {
+            e1.x = cast(x4, Float);
         }
-        if (var125 != null) {
-            e1.y = cast(var125, Float);
+        if (y6 != null) {
+            e1.y = cast(y6, Float);
         }
-        if (var41 != null) {
-            e1.tickS = cast(var41, Float);
+        if (tickS2 != null) {
+            e1.tickS = cast(tickS2, Float);
         }
         e1.padding = 100;
         levelFx2.emitters.push(e1);
         e1.activeCond = () -> {
-        var viewport2: Viewport = levelFx2.viewport;
+        var viewport: Viewport = levelFx2.viewport;
         var x2: Float = e1.x;
         var y2: Float = e1.y;
-        var padding2: Int = e1.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
+        var padding: Int = e1.padding;
+        if (!(viewport.x + (viewport.wid >> 1) + padding < x2)) {
+            var value: Float = viewport.x - (viewport.wid >> 1) - padding;
             var wid2: Float = e1.wid;
-            if (!(x2 + wid2 < var25)) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var var44: Float;
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+            if (!(x2 + wid2 < value)) {
+                if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
+                    var wid: Float;
+                    wid = viewport.y - (viewport.hei >> 1) - padding;
                     var hei2: Float;
                     hei2 = e1.hei;
-                    if (!(y2 + hei2 < var44)) {
+                    if (!(y2 + hei2 < wid)) {
                         return true;
                     }
                 }
@@ -305,29 +305,29 @@ class SwampHeart extends BiomeDisp {
         return false;
     };
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
-        var var44: Null<Float> = lmapBounds4.xMax - lmapBounds4.xMin;
-        var var45: Null<Float> = this.frontY - this.horizonY;
+        var wid: Null<Float> = lmapBounds4.xMax - lmapBounds4.xMin;
+        var hei4: Null<Float> = this.frontY - this.horizonY;
         e1.x = 0.0;
         e1.y = this.horizonY;
-        if (var44 != null) {
-            e1.wid = cast(var44, Float);
+        if (wid != null) {
+            e1.wid = cast(wid, Float);
         }
-        if (var45 != null) {
-            e1.hei = cast(var45, Float);
+        if (hei4 != null) {
+            e1.hei = cast(hei4, Float);
         }
-        if (var45 == null && var44 != null) {
-            e1.hei = cast(var44, Float);
+        if (hei4 == null && wid != null) {
+            e1.hei = cast(wid, Float);
         }
         e1.tickS = 0.25;
         e1.onUpdate = () -> {
         var levelViewport: Viewport = _capturedThis.level.viewport;
-        var var22: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
+        var value4: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
         var levelViewport2: Viewport = _capturedThis.level.viewport;
         var levelFx: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
-        var x: Float = var22 + Math.random() * (levelFx - var22);
+        var x: Float = value4 + Math.random() * (levelFx - value4);
         var y2: Float = e1.y;
-        var var38: Float = e1.y + e1.hei;
-        var y: Float = y2 + Math.random() * (var38 - 1.0 - y2);
+        var emitter: Float = e1.y + e1.hei;
+        var y: Float = y2 + Math.random() * (emitter - 1.0 - y2);
         var z: Float = (y - e1.y) / e1.hei;
         _capturedThis.level.fx.waterHalo(_capturedThis.sbWaterFx, x, y, z, null);
     };
@@ -345,11 +345,11 @@ class SwampHeart extends BiomeDisp {
         var t: h2d.Tile = atlas.pages[0];
         var self: SwampHeart = this;
         var levelSlib: SpriteLib = this.level.slib;
-        var var87: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        for (var91 in (levelSlib.groups.get("waterJunk/waterJunk") : LibGroup).anim) {
-            var87.push(self.level.slib.getTile("waterJunk/waterJunk", var91, 0.0, 1.0, null));
+        var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        for (item in (levelSlib.groups.get("waterJunk/waterJunk") : LibGroup).anim) {
+            tiles.push(self.level.slib.getTile("waterJunk/waterJunk", item, 0.0, 1.0, null));
         }
-        var waterJunk: Array<h2d.Tile> = var87;
+        var waterJunk: Array<h2d.Tile> = tiles;
         var nlayers: Int = 3;
         var p: ParallaxBatch = super.createParallaxBatch(t, Const.DP_FOREGROUND);
         p.blendMode = h2d.BlendMode.None;
@@ -361,49 +361,49 @@ class SwampHeart extends BiomeDisp {
         for (i in 0...nlayers) {
             var sx: Float = 1.0 + i * 0.1;
             l = p.createLayer(0, sx, 1.0);
-            var var38: Float = (this.water.yMin + i + 2.0) * 24.0;
+            var value: Float = (this.water.yMin + i + 2.0) * 24.0;
             var rng2: Rand = this.rng;
-            var var46: Null<Bool> = true;
-            if (var46 == null) {
-                var46 = false;
+            var flag: Null<Bool> = true;
+            if (flag == null) {
+                flag = false;
             }
-            var var39: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var39;
-            var var36: Int = (Std.int(var39) & 1073741823) % 10007;
-            var var50: Float = var36 / 10007.0 * 6.0;
-            var var113: Int;
-            if (cast(var46, Bool)) {
-                var var105: Float = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var105;
-                var113 = ((Std.int(var105) & 1073741823) : Int) % 2 * 2 - 1;
+            var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+            rng2.seed = seed;
+            var n: Int = (Std.int(seed) & 1073741823) % 10007;
+            var value2: Float = n / 10007.0 * 6.0;
+            var n2: Int;
+            if (cast(flag, Bool)) {
+                var seed2: Float = (rng2.seed * 16807.0) % 2147483647.0;
+                rng2.seed = seed2;
+                n2 = ((Std.int(seed2) & 1073741823) : Int) % 2 * 2 - 1;
             } else {
-                var113 = 1;
+                n2 = 1;
             }
-            y = var38 + var50 * var113;
+            y = value + value2 * n2;
             var rng3: Rand = this.rng;
-            var var119: Float = (rng3.seed * 16807.0) % 2147483647.0;
-            rng3.seed = var119;
-            from = (this.water.xMin + (3 + ((Std.int(var119) & 1073741823) : Int) % 5)) * 24.0;
+            var seed3: Float = (rng3.seed * 16807.0) % 2147483647.0;
+            rng3.seed = seed3;
+            from = (this.water.xMin + (3 + ((Std.int(seed3) & 1073741823) : Int) % 5)) * 24.0;
             var rng4: Rand = this.rng;
-            var var133: Float = (rng4.seed * 16807.0) % 2147483647.0;
-            rng4.seed = var133;
-            to = (this.water.xMax + ((Std.int(var133) & 1073741823) : Int) % 5) * 24.0;
+            var seed4: Float = (rng4.seed * 16807.0) % 2147483647.0;
+            rng4.seed = seed4;
+            to = (this.water.xMax + ((Std.int(seed4) & 1073741823) : Int) % 5) * 24.0;
             var randMin: Int = -10;
             var randMax: Int = 150;
             l.hfillRand(waterJunk, y, from, to, randMin, randMax, this.rng.random);
         }
         var self2: SwampHeart = this;
         var levelSlib2: SpriteLib = this.level.slib;
-        var var61: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        for (var156 in (levelSlib2.groups.get("waterRock") : LibGroup).anim) {
-            var61.push(self2.level.slib.getTile("waterRock", var156, 0.0, 1.0, null));
+        var tiles2: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        for (item2 in (levelSlib2.groups.get("waterRock") : LibGroup).anim) {
+            tiles2.push(self2.level.slib.getTile("waterRock", item2, 0.0, 1.0, null));
         }
-        var rocks: Array<h2d.Tile> = var61;
+        var rocks: Array<h2d.Tile> = tiles2;
         var self3: SwampHeart = this;
         var levelSlib3: SpriteLib = this.level.slib;
         var boats: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        for (var176 in (levelSlib3.groups.get("boat") : LibGroup).anim) {
-            boats.push(self3.level.slib.getTile("boat", var176, 0.0, 1.0, null));
+        for (item3 in (levelSlib3.groups.get("boat") : LibGroup).anim) {
+            boats.push(self3.level.slib.getTile("boat", item3, 0.0, 1.0, null));
         }
         var rocksAndBoats: Array<h2d.Tile> = rocks.concat(boats);
         nlayers = 3;
@@ -417,13 +417,13 @@ class SwampHeart extends BiomeDisp {
             l = p.createLayer(0, sx, 1.0);
             y = (this.water.yMin + i + 2.0) * 24.0;
             var rng5: Rand = this.rng;
-            var var221: Float = (rng5.seed * 16807.0) % 2147483647.0;
-            rng5.seed = var221;
-            from = (this.water.xMin + (3 + ((Std.int(var221) & 1073741823) : Int) % 5)) * 24.0;
+            var seed5: Float = (rng5.seed * 16807.0) % 2147483647.0;
+            rng5.seed = seed5;
+            from = (this.water.xMin + (3 + ((Std.int(seed5) & 1073741823) : Int) % 5)) * 24.0;
             var rng6: Rand = this.rng;
-            var var238: Float = (rng6.seed * 16807.0) % 2147483647.0;
-            rng6.seed = var238;
-            to = (this.water.xMax + ((Std.int(var238) & 1073741823) : Int) % 5) * 24.0;
+            var seed6: Float = (rng6.seed * 16807.0) % 2147483647.0;
+            rng6.seed = seed6;
+            to = (this.water.xMax + ((Std.int(seed6) & 1073741823) : Int) % 5) * 24.0;
             l.hfill(i > 0 ? rocksAndBoats : rocks, y + 3.0, from, to, 0.1 * (nlayers - i) / (nlayers - 1), this.rng.random, null);
         }
         this.createInsects(InsectType.Big, 1);
@@ -434,65 +434,65 @@ class SwampHeart extends BiomeDisp {
         if (!this.cd.fastCheck.exists(675282944)) {
             var cd2: Cooldown = this.cd;
             cd2._setCd(675282944, Math.POSITIVE_INFINITY * this.cd.baseFps, false, null);
-            var var70: Bool = tool.DLC.installMaskCacheDirty;
-            if (var70) {
-                var var71: Int;
-                var71 = 0;
-                var var23: Int;
-                var23 = 1;
-                for (var29 in Type.allEnums(tool.DLCId)) {
-                    if (Api.isDlcInstalled(tool.DLC.getSteamId(var29))) {
-                        var71 = var71 | var23;
+            var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
+            if (installMaskCacheDirty) {
+                var installMask: Int;
+                installMask = 0;
+                var n: Int;
+                n = 1;
+                for (allEnum in Type.allEnums(tool.DLCId)) {
+                    if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                        installMask = installMask | n;
                     }
-                    var23 = var23 << 1;
+                    n = n << 1;
                 }
-                tool.DLC.installMask = var71;
-                var70 = false;
+                tool.DLC.installMask = installMask;
+                installMaskCacheDirty = false;
                 tool.DLC.installMaskCacheDirty = false;
             }
-            var var82: tool.DLCId = tool.DLCId.BadSeed;
-            switch (var82) {
+            var badSeed: tool.DLCId = tool.DLCId.BadSeed;
+            switch (badSeed) {
                 case RiseOfTheGiant:
-                    var70 = tool.DLC.installMask & 1 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
-                    var70 = tool.DLC.installMask & 2 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                 case FatalFalls:
-                    var70 = tool.DLC.installMask & 4 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                 case TheQueenAndTheSea:
-                    var70 = tool.DLC.installMask & 8 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                 case Purple:
-                    var70 = tool.DLC.installMask & 16 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
             }
-            if (!var70) {
+            if (!installMaskCacheDirty) {
                 this.delayer.addS(null, function() {
-        var var2: Bool = tool.DLC.installMaskCacheDirty;
-        if (var2) {
-            var var4: Int = 0;
-            var var5: Int = 1;
-            for (var12 in Type.allEnums(tool.DLCId)) {
-                if (Api.isDlcInstalled(tool.DLC.getSteamId(var12))) {
-                    var4 = var4 | var5;
+        var installMaskCacheDirty2: Bool = tool.DLC.installMaskCacheDirty;
+        if (installMaskCacheDirty2) {
+            var installMask2: Int = 0;
+            var n2: Int = 1;
+            for (allEnum2 in Type.allEnums(tool.DLCId)) {
+                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum2))) {
+                    installMask2 = installMask2 | n2;
                 }
-                var5 = var5 << 1;
+                n2 = n2 << 1;
             }
-            tool.DLC.installMask = var4;
-            var2 = false;
+            tool.DLC.installMask = installMask2;
+            installMaskCacheDirty2 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var24: tool.DLCId = tool.DLCId.BadSeed;
-        switch (var24) {
+        var badSeed2: tool.DLCId = tool.DLCId.BadSeed;
+        switch (badSeed2) {
             case RiseOfTheGiant:
-                var2 = tool.DLC.installMask & 1 != 0;
+                installMaskCacheDirty2 = tool.DLC.installMask & 1 != 0;
             case BadSeed:
-                var2 = tool.DLC.installMask & 2 != 0;
+                installMaskCacheDirty2 = tool.DLC.installMask & 2 != 0;
             case FatalFalls:
-                var2 = tool.DLC.installMask & 4 != 0;
+                installMaskCacheDirty2 = tool.DLC.installMask & 4 != 0;
             case TheQueenAndTheSea:
-                var2 = tool.DLC.installMask & 8 != 0;
+                installMaskCacheDirty2 = tool.DLC.installMask & 8 != 0;
             case Purple:
-                var2 = tool.DLC.installMask & 16 != 0;
+                installMaskCacheDirty2 = tool.DLC.installMask & 16 != 0;
         }
-        if (!var2) {
+        if (!installMaskCacheDirty2) {
             this.spawnPirates();
         }
     }, 10.0 + 10.0 * (null == null ? Math.random() : (null : () -> Dynamic)()));
@@ -505,10 +505,10 @@ class SwampHeart extends BiomeDisp {
         super.postUpdate();
         for (insect in this.flyingInsects) {
             insect.hbe.visible = false;
-            var var23: Float;
-            var23 = insect.cd - 1.0;
-            insect.cd = var23;
-            if (var23 > 0.0) {
+            var cd: Float;
+            cd = insect.cd - 1.0;
+            insect.cd = cd;
+            if (cd > 0.0) {
                 continue;
             }
             if (insect.cd == 0.0) {
@@ -524,27 +524,27 @@ class SwampHeart extends BiomeDisp {
             insectHbe = insect.hbe;
             insectHbe.x = x;
             insectHbe.y = y;
-            var var18: Bool;
+            var flag: Bool;
             if (insect.dx > 0.0) {
                 var levelViewport: Viewport;
                 levelViewport = this.level.viewport;
-                var18 = x > levelViewport.realX + levelViewport.wid * 0.5 + 50.0;
+                flag = x > levelViewport.realX + levelViewport.wid * 0.5 + 50.0;
             } else {
-                var18 = false;
+                flag = false;
             }
-            var var21: Bool;
-            if (!var18) {
+            var flag2: Bool;
+            if (!flag) {
                 if (insect.dx < 0.0) {
                     var levelViewport2: Viewport;
                     levelViewport2 = this.level.viewport;
-                    var21 = x < levelViewport2.realX - levelViewport2.wid * 0.5 - 50.0;
+                    flag2 = x < levelViewport2.realX - levelViewport2.wid * 0.5 - 50.0;
                 } else {
-                    var21 = false;
+                    flag2 = false;
                 }
             } else {
-                var21 = true;
+                flag2 = true;
             }
-            if (var21) {
+            if (flag2) {
                 insect.cd = 50 + Std.random(351);
             }
         }
@@ -556,70 +556,70 @@ class SwampHeart extends BiomeDisp {
     }
 
     public override function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow): ((Float, Null<Float>, Int) -> Void) {
-        var var4: ((Float, Float, Int) -> Void) = (function(__a0: Float, __a1: Float, __a2: Int): Void {
+        var fn: ((Float, Float, Int) -> Void) = (function(value: Float, __a1: Float, __a2: Int): Void {
             var vTiles: Array<h2d.Tile> = cast tiles;
             var props2: Rows.LevelParallaxRowProps = inf.props;
             if (props2.vFillAngle != null) {
                 vTiles = [this.level.slib.getTile(this.parallaxVFillName, __a2, 0.0, 1.0, null)];
             } else {
                 if (this.parallaxVFillName != null) {
-                    var var62: String;
-                    var62 = '${this.parallaxVFillName}_${__a2}_Top';
-                    var var63: SwampHeart;
-                    var63 = this;
-                    var levelSlib2: SpriteLib;
-                    levelSlib2 = this.level.slib;
-                    var var68: Array<h2d.Tile>;
-                    var68 = ([] : Array<h2d.Tile>);
-                    for (var33 in (var62 == null ? levelSlib2.currentGroup : levelSlib2.groups.get(var62)).anim) {
-                        var68.push(var63.level.slib.getTile(var62, var33, 0.0, 1.0, null));
+                    var str: String;
+                    str = '${this.parallaxVFillName}_${__a2}_Top';
+                    var this2: SwampHeart;
+                    this2 = this;
+                    var levelSlib: SpriteLib;
+                    levelSlib = this.level.slib;
+                    var tiles2: Array<h2d.Tile>;
+                    tiles2 = ([] : Array<h2d.Tile>);
+                    for (item in (str == null ? levelSlib.currentGroup : levelSlib.groups.get(str)).anim) {
+                        tiles2.push(this2.level.slib.getTile(str, item, 0.0, 1.0, null));
                     }
-                    vTiles = cast var68;
+                    vTiles = cast tiles2;
                 }
             }
             var props3: Rows.LevelParallaxRowProps = inf.props;
             var xOffset: Float = (props3.vFillAngle != null ? -tiles[__a2].height * Math.tan(cast(inf.props.vFillAngle, Float) * 0.01745329238) : 0.0);
-            p.vfill(vTiles, __a0, __a1 - tiles[__a2].height, p.bounds.yMin, null, this.rng.random, null, xOffset);
+            p.vfill(vTiles, value, __a1 - tiles[__a2].height, p.bounds.yMin, null, this.rng.random, null, xOffset);
         });
-        var var6: ((Float, Null<Float>, Int) -> Void);
-        var6 = var4;
-        return var6;
+        var fn2: ((Float, Null<Float>, Int) -> Void);
+        fn2 = fn;
+        return fn2;
     }
 
     public override function initCloudShader(): Void {
         super.initCloudShader();
         this.cloudShader.speed = 0.033;
         this.cloudShader.contrib = 0.75;
-        var cloudShader2: Foggy = this.cloudShader;
-        cloudShader2.mode = 2;
+        var cloudShader: Foggy = this.cloudShader;
+        cloudShader.mode = 2;
         this.cloudShader.alpha = 0.5;
     }
 
     public override function updateBiomeFx(): Void {
         super.updateBiomeFx();
         var cd2: Cooldown = this.cd;
-        var var11: Bool;
+        var flag: Bool;
         var cd90: Cooldown = this.cd;
-        var var90: Float = (0.5 + Math.random() * 0.4) * cd90.baseFps;
+        var value: Float = (0.5 + Math.random() * 0.4) * cd90.baseFps;
         if (cd2.fastCheck.exists(683671552)) {
-            var11 = true;
+            flag = true;
         } else {
-            cd2._setCd(683671552, var90, false, null);
-            var11 = false;
+            cd2._setCd(683671552, value, false, null);
+            flag = false;
         }
-        if (!var11) {
-            var var111: Int = ++this.swampSeq;
-            var z: Float = (var111 % 2 == 0 ? 0.3 + Math.random() * 0.2 : 0.1 + Math.random() * 0.1);
+        if (!flag) {
+            var swampSeq: Int = ++this.swampSeq;
+            var z: Float = (swampSeq % 2 == 0 ? 0.3 + Math.random() * 0.2 : 0.1 + Math.random() * 0.1);
             var levelFx: Fx = this.level.fx;
-            var var26: Null<Float> = cast 24;
-            if (var26 == null) {
-                var26 = 200.0;
+            var value2: Null<Float> = cast 24;
+            if (value2 == null) {
+                value2 = 200.0;
             }
             var viewport2: Viewport = levelFx.viewport;
-            var var131: Float = viewport2.realX - viewport2.wid * 0.5 - cast(var26, Float);
+            var value3: Float = viewport2.realX - viewport2.wid * 0.5 - cast(value2, Float);
             var viewport3: Viewport = levelFx.viewport;
-            var var138: Float = viewport3.realX + viewport3.wid * 0.5 + cast(var26, Float);
-            var px: Float = var131 + Math.random() * (var138 - var131) + levelFx.viewport.dx * 65.0;
+            var value4: Float = viewport3.realX + viewport3.wid * 0.5 + cast(value2, Float);
+            var px: Float = value3 + Math.random() * (value4 - value3) + levelFx.viewport.dx * 65.0;
             var levelViewport: Viewport = this.level.viewport;
             var py: Float = levelViewport.realY - levelViewport.hei * 0.5 - 24.0 + this.level.viewport.dy * 65.0;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -641,87 +641,87 @@ class SwampHeart extends BiomeDisp {
             p.onUpdate = this.level.fx._parallax;
         }
         var cd3: Cooldown = this.cd;
-        var var218: Float = 0.1 * this.cd.baseFps;
-        var var54: Bool;
+        var value5: Float = 0.1 * this.cd.baseFps;
+        var flag2: Bool;
         if (cd3.fastCheck.exists(687865856)) {
-            var54 = true;
+            flag2 = true;
         } else {
-            cd3._setCd(687865856, var218, false, null);
-            var54 = false;
+            cd3._setCd(687865856, value5, false, null);
+            flag2 = false;
         }
-        if (!var54) {
+        if (!flag2) {
             var i: Int = 0;
             while (i < 10) {
                 i++;
                 var levelViewport2: Viewport;
                 levelViewport2 = this.level.viewport;
-                var var276: Float;
-                var276 = levelViewport2.realX - levelViewport2.wid * 0.5 - 300.0;
+                var value6: Float;
+                value6 = levelViewport2.realX - levelViewport2.wid * 0.5 - 300.0;
                 var levelViewport3: Viewport;
                 levelViewport3 = this.level.viewport;
                 var hiX: Float = levelViewport3.realX + levelViewport3.wid * 0.5 + 300.0;
-                var x: Float = var276 + Math.random() * (hiX - var276);
-                var var293: Float;
-                var293 = this.level.scroller.reflectFarY - 24.0;
-                var var298: Float;
-                var298 = this.level.scroller.reflectNearY - 10.0;
-                var var301: Float;
-                var301 = Math.random() * (var298 - var293);
+                var x: Float = value6 + Math.random() * (hiX - value6);
+                var value7: Float;
+                value7 = this.level.scroller.reflectFarY - 24.0;
+                var value8: Float;
+                value8 = this.level.scroller.reflectNearY - 10.0;
+                var value9: Float;
+                value9 = Math.random() * (value8 - value7);
                 var y: Float;
-                y = var293 + var301;
+                y = value7 + value9;
                 var levelViewport4: Viewport;
                 levelViewport4 = this.level.viewport;
-                var var305: Float;
-                var305 = x - levelViewport4.x;
-                var var307: Float;
-                var307 = (var305 < 0.0 ? -var305 : var305);
-                var var58: Bool;
-                if ((levelViewport4.wid >> 1) + 240 >= var307) {
-                    var var314: Float;
-                    var314 = y - levelViewport4.y;
-                    var58 = (var314 < 0.0 ? -var314 : var314) <= ((levelViewport4.hei >> 1) + 240 : Float);
+                var value10: Float;
+                value10 = x - levelViewport4.x;
+                var value11: Float;
+                value11 = (value10 < 0.0 ? -value10 : value10);
+                var flag3: Bool;
+                if ((levelViewport4.wid >> 1) + 240 >= value11) {
+                    var value12: Float;
+                    value12 = y - levelViewport4.y;
+                    flag3 = (value12 < 0.0 ? -value12 : value12) <= ((levelViewport4.hei >> 1) + 240 : Float);
                 } else {
-                    var58 = false;
+                    flag3 = false;
                 }
-                if (var58) {
+                if (flag3) {
                     this.level.fx.swampInsects(x, y, 0);
                 }
             }
         }
         var cd4: Cooldown = this.cd;
-        var var328: Float = 0.2 * this.cd.baseFps;
-        var var332: Bool;
+        var value13: Float = 0.2 * this.cd.baseFps;
+        var flag4: Bool;
         if (cd4.fastCheck.exists(692060160)) {
-            var332 = true;
+            flag4 = true;
         } else {
-            cd4._setCd(692060160, var328, false, null);
-            var332 = false;
+            cd4._setCd(692060160, value13, false, null);
+            flag4 = false;
         }
-        var var61: Bool;
-        if (!var332) {
+        var flag5: Bool;
+        if (!flag4) {
             var levelViewport5: Viewport = this.level.viewport;
-            var61 = this.level.scroller.reflectFarY - 300.0 <= levelViewport5.realY + levelViewport5.hei * 0.5;
+            flag5 = this.level.scroller.reflectFarY - 300.0 <= levelViewport5.realY + levelViewport5.hei * 0.5;
         } else {
-            var61 = false;
+            flag5 = false;
         }
-        if (var61) {
+        if (flag5) {
             var k: Int = 0;
-            var var397: Float = this.level.viewport.wid / 24.0;
-            var var404: Int;
-            if (var397 > 0.0) {
-                var var401: Int;
-                var401 = Std.int(var397 + 0.5);
-                var404 = (var401 < var397 ? var401 + 1 : var401);
+            var value14: Float = this.level.viewport.wid / 24.0;
+            var n: Int;
+            if (value14 > 0.0) {
+                var n2: Int;
+                n2 = Std.int(value14 + 0.5);
+                n = (n2 < value14 ? n2 + 1 : n2);
             } else {
-                if (var397 < 0.0) {
-                    var var408: Int;
-                    var408 = Std.int(var397 - 0.5);
-                    var404 = (var408 < var397 ? var408 + 1 : var408);
+                if (value14 < 0.0) {
+                    var n3: Int;
+                    n3 = Std.int(value14 - 0.5);
+                    n = (n3 < value14 ? n3 + 1 : n3);
                 } else {
-                    var404 = 0;
+                    n = 0;
                 }
             }
-            while (k < var404) {
+            while (k < n) {
                 var i: Int = k;
                 k++;
                 var levelViewport6: Viewport;
@@ -730,19 +730,19 @@ class SwampHeart extends BiomeDisp {
                 cx = Std.int((levelViewport6.realX - levelViewport6.wid * 0.5) / 24.0) + i;
                 var cy: Int;
                 cy = Std.int(this.level.scroller.reflectFarY / 24.0) - 1;
-                var var461: Bool;
+                var flag6: Bool;
                 if (!(this.lmap.hasCollEq(cx, cy, 225, 1))) {
-                    var461 = !(this.lmap.hasCollEq(cx - 1, cy, 225, 1));
+                    flag6 = !(this.lmap.hasCollEq(cx - 1, cy, 225, 1));
                 } else {
-                    var461 = false;
+                    flag6 = false;
                 }
-                var var481: Bool;
-                if (var461) {
-                    var481 = !(this.lmap.hasCollEq(cx + 1, cy, 225, 1));
+                var flag7: Bool;
+                if (flag6) {
+                    flag7 = !(this.lmap.hasCollEq(cx + 1, cy, 225, 1));
                 } else {
-                    var481 = false;
+                    flag7 = false;
                 }
-                if (var481) {
+                if (flag7) {
                     this.level.fx.dispSwamp((cx + 0.5) * 24.0, cy * 24, this.sbDisplaceFx);
                 }
             }
@@ -751,25 +751,25 @@ class SwampHeart extends BiomeDisp {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var sbPollenFx2: HSpriteBatch = this.sbPollenFx;
-        if (sbPollenFx2 != null && sbPollenFx2.parent != null) {
-            sbPollenFx2.parent.removeChild(sbPollenFx2);
+        var sbPollenFx: HSpriteBatch = this.sbPollenFx;
+        if (sbPollenFx != null && sbPollenFx.parent != null) {
+            sbPollenFx.parent.removeChild(sbPollenFx);
         }
-        var sbWaterFx2: HSpriteBatch = this.sbWaterFx;
-        if (sbWaterFx2 != null && sbWaterFx2.parent != null) {
-            sbWaterFx2.parent.removeChild(sbWaterFx2);
+        var sbWaterFx: HSpriteBatch = this.sbWaterFx;
+        if (sbWaterFx != null && sbWaterFx.parent != null) {
+            sbWaterFx.parent.removeChild(sbWaterFx);
         }
-        var sbDisplaceFx2: HSpriteBatch = this.sbDisplaceFx;
-        if (sbDisplaceFx2 != null && sbDisplaceFx2.parent != null) {
-            sbDisplaceFx2.parent.removeChild(sbDisplaceFx2);
+        var sbDisplaceFx: HSpriteBatch = this.sbDisplaceFx;
+        if (sbDisplaceFx != null && sbDisplaceFx.parent != null) {
+            sbDisplaceFx.parent.removeChild(sbDisplaceFx);
         }
-        var mTickVfxTop2: HSpriteBatch = this.mTickVfxTop;
-        if (mTickVfxTop2 != null && mTickVfxTop2.parent != null) {
-            mTickVfxTop2.parent.removeChild(mTickVfxTop2);
+        var mTickVfxTop: HSpriteBatch = this.mTickVfxTop;
+        if (mTickVfxTop != null && mTickVfxTop.parent != null) {
+            mTickVfxTop.parent.removeChild(mTickVfxTop);
         }
-        var mTickVfxNormal2: HSpriteBatch = this.mTickVfxNormal;
-        if (mTickVfxNormal2 != null && mTickVfxNormal2.parent != null) {
-            mTickVfxNormal2.parent.removeChild(mTickVfxNormal2);
+        var mTickVfxNormal: HSpriteBatch = this.mTickVfxNormal;
+        if (mTickVfxNormal != null && mTickVfxNormal.parent != null) {
+            mTickVfxNormal.parent.removeChild(mTickVfxNormal);
         }
         Assets.disposeAtlas(DynamicLoadAtlas.FxMamaTick);
     }
@@ -810,7 +810,7 @@ class SwampHeart extends BiomeDisp {
         var rmap: RandMap;
         var th: Float;
         var i: Int;
-        var var29: Float;
+        var data: Float;
         var px: Int;
         var py: Int;
         var t: h2d.Tile;
@@ -826,8 +826,8 @@ class SwampHeart extends BiomeDisp {
             th = rmap.getDensityThreshold(density);
             i = 0;
             while (i < s.b.y - s.a.y) {
-                var29 = rmap.data[i];
-                if (var29 >= th) {
+                data = rmap.data[i];
+                if (data >= th) {
                     px = s.a.x * 24;
                     py = (s.a.y + i) * 24;
                     t = this.level.slib.getTileRandom((Math.random() >= 0.7 ? "sideCabin" : "sideBranch"), cast 1, cast 0, this.rng.random, null);
@@ -848,48 +848,48 @@ class SwampHeart extends BiomeDisp {
     }
 
     public function createInsects(type: InsectType, count: Int): Void {
-        var var10: String = "";
-        var var101: String;
+        var str: String = "";
+        var group2: String;
         var group: String;
         var levelSlib: SpriteLib = this.level.slib;
         if (levelSlib.pages.length > 1) {
-            var10 = "Cannot access tile when there is multiple pages";
+            str = "Cannot access tile when there is multiple pages";
             throw "Cannot access tile when there is multiple pages";
         }
         var hSpriteBatch: HSpriteBatch = new HSpriteBatch(levelSlib.pages[0], null);
         hSpriteBatch.hasRotationScale = true;
         var levelScroller: LightedLayers = this.level.scroller;
-        var var39: Int = Type.enumIndex(type);
-        switch (var39) {
+        var enumIndex: Int = Type.enumIndex(type);
+        switch (enumIndex) {
             case 0:
-                var39 = Const.DP_FOREGROUND;
+                enumIndex = Const.DP_FOREGROUND;
             case 1:
-                var39 = Const.DP_FOREGROUND;
+                enumIndex = Const.DP_FOREGROUND;
             case 2:
-                var39 = Const.DP_BACKGROUND;
+                enumIndex = Const.DP_BACKGROUND;
         }
-        levelScroller.addChildAt(hSpriteBatch, var39);
+        levelScroller.addChildAt(hSpriteBatch, enumIndex);
         var i: Int = 0;
         while (i < count) {
             i++;
             switch (type) {
                 case Big:
                     group = "insectBig";
-                    var101 = group;
+                    group2 = group;
                 case Medium:
                     group = "insectMedium";
-                    var101 = group;
+                    group2 = group;
                 case Small:
                     group = "insectSmall";
-                    var101 = group;
+                    group2 = group;
                 default:
-                    var101 = var10;
+                    group2 = str;
             }
             var levelSlib2: SpriteLib = this.level.slib;
             if (hSpriteBatch.tile.isDisposed() && levelSlib2.pages.length == 1) {
                 hSpriteBatch.tile.setTexture(levelSlib2.pages[0].innerTex);
             }
-            var hbe: HSpriteBE = new HSpriteBE(hSpriteBatch, levelSlib2, var101, 0);
+            var hbe: HSpriteBE = new HSpriteBE(hSpriteBatch, levelSlib2, group2, 0);
             var hbePivot: SpritePivot = hbe.pivot;
             hbePivot.centerFactorX = 0.0;
             hbePivot.centerFactorY = 0.0;
@@ -905,9 +905,9 @@ class SwampHeart extends BiomeDisp {
                     hbe.onAnimManAlloc(hbe._animManager);
                 }
             }
-            var var68: AnimManager = hbe._animManager;
-            var play2: AnimManager = hbe._animManager.play(var101, null, null);
-            play2.loop(null);
+            var animManager: AnimManager = hbe._animManager;
+            var play: AnimManager = hbe._animManager.play(group2, null, null);
+            play.loop(null);
             if (hbe._animManager == null) {
                 hbe._animManager = new AnimManager(hbe);
                 if (hbe.batch != null) {
@@ -917,7 +917,7 @@ class SwampHeart extends BiomeDisp {
                     hbe.onAnimManAlloc(hbe._animManager);
                 }
             }
-            var var81: AnimManager = hbe._animManager;
+            var animManager2: AnimManager = hbe._animManager;
             hbe._animManager.genSpeed = 1.0;
             var hbePivot2: SpritePivot = hbe.pivot;
             hbePivot2.centerFactorX = 0.5;

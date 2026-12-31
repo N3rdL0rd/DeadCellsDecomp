@@ -14,48 +14,48 @@ class DookuInteractionSpawnBats extends en.dookuInteractions.DookuInteraction {
     }
 
     public override function initTexts(): Void {
-        var var2: hl.NativeArray<String> = new hl.NativeArray<String>(5);
+        var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(5);
         var langT: GetText = Lang.t;
-        var2[0] = GetText.inlineL113(langT, "DLCP_DOOKU_INTERACTION_SPAWNBATS_01", null);
+        nativeArray[0] = GetText.inlineL113(langT, "DLCP_DOOKU_INTERACTION_SPAWNBATS_01", null);
         var langT2: GetText = Lang.t;
-        var2[1] = GetText.inlineL113(langT2, "DLCP_DOOKU_INTERACTION_SPAWNBATS_02", null);
+        nativeArray[1] = GetText.inlineL113(langT2, "DLCP_DOOKU_INTERACTION_SPAWNBATS_02", null);
         var langT3: GetText = Lang.t;
-        var2[2] = GetText.inlineL113(langT3, "DLCP_DOOKU_INTERACTION_SPAWNBATS_03", null);
+        nativeArray[2] = GetText.inlineL113(langT3, "DLCP_DOOKU_INTERACTION_SPAWNBATS_03", null);
         var langT4: GetText = Lang.t;
-        var2[3] = GetText.inlineL113(langT4, "DLCP_DOOKU_INTERACTION_SPAWNBATS_04", null);
+        nativeArray[3] = GetText.inlineL113(langT4, "DLCP_DOOKU_INTERACTION_SPAWNBATS_04", null);
         var langT5: GetText = Lang.t;
-        var2[4] = GetText.inlineL113(langT5, "DLCP_DOOKU_INTERACTION_SPAWNBATS_05", null);
-        this.textsToSay = cast hl.types.ArrayObj.alloc(var2);
+        nativeArray[4] = GetText.inlineL113(langT5, "DLCP_DOOKU_INTERACTION_SPAWNBATS_05", null);
+        this.textsToSay = cast hl.types.ArrayObj.alloc(nativeArray);
     }
 
     public override function canTrigger(): Bool {
-        var var4: Bool;
+        var flag: Bool;
         if (super.canTrigger() && this.parent.hero != null) {
             var parentHero: en.Hero = this.parent.hero;
-            var var5: Room;
+            var roomAt: Room;
             if (parentHero._level == null) {
-                var5 = null;
+                roomAt = null;
             } else {
-                var var7: LevelMap = (parentHero._level == null ? null : parentHero._level.map);
-                var5 = var7.getRoomAt(parentHero.cx, parentHero.cy);
+                var levelMap: LevelMap = (parentHero._level == null ? null : parentHero._level.map);
+                roomAt = levelMap.getRoomAt(parentHero.cx, parentHero.cy);
             }
-            var4 = var5 != null;
+            flag = roomAt != null;
         } else {
-            var4 = false;
+            flag = false;
         }
-        var var20: Room;
-        if (var4) {
+        var roomAt2: Room;
+        if (flag) {
             var parentHero2: en.Hero = this.parent.hero;
             if (parentHero2._level == null) {
-                var20 = null;
+                roomAt2 = null;
             } else {
-                var var22: LevelMap = (parentHero2._level == null ? null : parentHero2._level.map);
-                var20 = var22.getRoomAt(parentHero2.cx, parentHero2.cy);
+                var levelMap2: LevelMap = (parentHero2._level == null ? null : parentHero2._level.map);
+                roomAt2 = levelMap2.getRoomAt(parentHero2.cx, parentHero2.cy);
             }
         } else {
             return false;
         }
-        return var20.rType == "Combat";
+        return roomAt2.rType == "Combat";
     }
 
     public override function dynOnExecute(): Void {
@@ -70,10 +70,10 @@ class DookuInteractionSpawnBats extends en.dookuInteractions.DookuInteraction {
             parentDelayer.addS(null, () -> {
         var bat: en.Mob = en.Mob.create("BatDasherPurple", this.parent._level, cx, cy, dmgTier, lifeTier);
         bat.setPosCase(cx, cy, null, null);
-        var var35: Float = cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpX, Float) * this.parent.dir;
-        var var46: Float = -cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpY, Float);
+        var value: Float = cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpX, Float) * this.parent.dir;
+        var value2: Float = -cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpY, Float);
         var propsBumpY: Float = cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpY, Float);
-        bat.bump(var35, var46 + Math.random() * (propsBumpY - var46), null);
+        bat.bump(value, value2 + Math.random() * (propsBumpY - value2), null);
     }, cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.delay, Float) * i);
         }
     }

@@ -18,22 +18,22 @@ class User implements hxbit.Serializable {
     @:s public var heroSkin(default, set): String;
 
     @:extern inline function set_heroSkin(v: String): String {
-        var var25: String = v;
+        var heroSkin: String = v;
                 if (v == null) {
-                    var25 = "PrisonerDefault";
+                    heroSkin = "PrisonerDefault";
                 }
                 try {
-                    var row: Rows.ItemRow2 = (cast Data.item.byId.get(var25));
+                    var row: Rows.ItemRow2 = (cast Data.item.byId.get(heroSkin));
                     if (row == null) {
-                        var25 = "PrisonerDefault";
+                        heroSkin = "PrisonerDefault";
                     }
                 } catch (var13:Dynamic) {
-                    var25 = "PrisonerDefault";
+                    heroSkin = "PrisonerDefault";
                 }
-                                if ((cast Data.item.byId.get(var25) : Rows.ItemRow2).group != 13) {
-                    throw var25 + " is not a Skin ID !";
+                                if ((cast Data.item.byId.get(heroSkin) : Rows.ItemRow2).group != 13) {
+                    throw heroSkin + " is not a Skin ID !";
                 }
-        return this.heroSkin = var25;
+        return this.heroSkin = heroSkin;
     }
 
     @:s public var localAchievements: Array<EAchievement>;
@@ -48,22 +48,22 @@ class User implements hxbit.Serializable {
     @:s public var heroHeadSkin(default, set): String;
 
     @:extern inline function set_heroHeadSkin(v: String): String {
-        var var389: String = v;
+        var heroHeadSkin: String = v;
                 if (v == null) {
-                    var389 = "BaseFlame";
+                    heroHeadSkin = "BaseFlame";
                 }
                 try {
-                    var row: Rows.ItemRow2 = (cast Data.item.byId.get(var389));
+                    var row: Rows.ItemRow2 = (cast Data.item.byId.get(heroHeadSkin));
                     if (row == null) {
-                        var389 = "BaseFlame";
+                        heroHeadSkin = "BaseFlame";
                     }
                 } catch (var13:Dynamic) {
-                    var389 = "BaseFlame";
+                    heroHeadSkin = "BaseFlame";
                 }
-                                if ((cast Data.item.byId.get(var389) : Rows.ItemRow2).group != 14) {
-                    throw var389 + " is not a Skin ID !";
+                                if ((cast Data.item.byId.get(heroHeadSkin) : Rows.ItemRow2).group != 14) {
+                    throw heroHeadSkin + " is not a Skin ID !";
                 }
-        return this.heroHeadSkin = var389;
+        return this.heroHeadSkin = heroHeadSkin;
     }
 
     public var userSignals: tool.signals.UserSignals;
@@ -78,23 +78,23 @@ class User implements hxbit.Serializable {
         this.story = new tool.StoryManager();
         this.itemMeta = new tool.ItemMetaManager(this);
         {
-            var var33: String = cast "PrisonerDefault";
-            if (var33 == null) {
-                var33 = "PrisonerDefault";
+            var heroSkin: String = cast "PrisonerDefault";
+            if (heroSkin == null) {
+                heroSkin = "PrisonerDefault";
             }
             try {
-                var var10: Rows.ItemRow2 = (cast Data.item.byId.get(var33));
-                if (var10 == null) {
-                    var33 = "PrisonerDefault";
+                var item: Rows.ItemRow2 = (cast Data.item.byId.get(heroSkin));
+                if (item == null) {
+                    heroSkin = "PrisonerDefault";
                 }
-            } catch (var10:Dynamic) {
-                var33 = "PrisonerDefault";
+            } catch (item:Dynamic) {
+                heroSkin = "PrisonerDefault";
             }
-            var group2: Int = (cast Data.item.byId.get(var33) : Rows.ItemRow2).group;
+            var group2: Int = (cast Data.item.byId.get(heroSkin) : Rows.ItemRow2).group;
             if (group2 != 13) {
-                throw var33 + " is not a Skin ID !";
+                throw heroSkin + " is not a Skin ID !";
             }
-            @:bypassAccessor this.heroSkin = var33;
+            @:bypassAccessor this.heroSkin = heroSkin;
         }
         this.flags = new hxbit.EnumFlagsProxy(0);
         this.userStats = new UserStats();
@@ -102,23 +102,23 @@ class User implements hxbit.Serializable {
         this.localAchievements = ([] : Array<EAchievement>);
         this.bossRuneActivated = 0;
         {
-            var var47: String = cast null;
-            if (var47 == null) {
-                var47 = "BaseFlame";
+            var heroHeadSkin: String = cast null;
+            if (heroHeadSkin == null) {
+                heroHeadSkin = "BaseFlame";
             }
             try {
-                var var10: Rows.ItemRow2 = (cast Data.item.byId.get(var47));
-                if (var10 == null) {
-                    var47 = "BaseFlame";
+                var item: Rows.ItemRow2 = (cast Data.item.byId.get(heroHeadSkin));
+                if (item == null) {
+                    heroHeadSkin = "BaseFlame";
                 }
-            } catch (var10:Dynamic) {
-                var47 = "BaseFlame";
+            } catch (item:Dynamic) {
+                heroHeadSkin = "BaseFlame";
             }
-            var group3: Int = (cast Data.item.byId.get(var47) : Rows.ItemRow2).group;
+            var group3: Int = (cast Data.item.byId.get(heroHeadSkin) : Rows.ItemRow2).group;
             if (group3 != 14) {
-                throw var47 + " is not a Skin ID !";
+                throw heroHeadSkin + " is not a Skin ID !";
             }
-            @:bypassAccessor this.heroHeadSkin = var47;
+            @:bypassAccessor this.heroHeadSkin = heroHeadSkin;
         }
         this.itemMeta.revealAllBaseItems();
         this.init();
@@ -199,10 +199,10 @@ class User implements hxbit.Serializable {
 
     public function getDailyRewards(): Array<String> {
         var out: Array<String> = ([] : Array<String>);
-        var copy2: Array<{ var item: String; var step: Int; }> = (cast Data.dailyReward.all : Array<{ var item: String; var step: Int; }>).copy();
-        var var12: ({ var item: String; var step: Int; }, { var item: String; var step: Int; }) -> Int = (a, b) -> a.step - b.step;
-        copy2.sort(var12);
-        for (dr in copy2) {
+        var copy: Array<{ var item: String; var step: Int; }> = (cast Data.dailyReward.all : Array<{ var item: String; var step: Int; }>).copy();
+        var fn: ({ var item: String; var step: Int; }, { var item: String; var step: Int; }) -> Int = (a, b) -> a.step - b.step;
+        copy.sort(fn);
+        for (dr in copy) {
             if (this.itemMeta.hasUnlockedItem(dr.item) || this.userStats.dailyRunWon + 1 < dr.step) {
                 continue;
             }
@@ -212,10 +212,10 @@ class User implements hxbit.Serializable {
     }
 
     public function getNextStepDailyReward(): Null<Int> {
-        var copy2: Array<{ var item: String; var step: Int; }> = (cast Data.dailyReward.all : Array<{ var item: String; var step: Int; }>).copy();
-        var var9: ((Dynamic, Dynamic) -> Int) = (var0: { var item: String; var step: Int; }, var1: { var item: String; var step: Int; }) -> var0.step - var1.step;
-        copy2.sort(var9);
-        for (dr in copy2) {
+        var copy: Array<{ var item: String; var step: Int; }> = (cast Data.dailyReward.all : Array<{ var item: String; var step: Int; }>).copy();
+        var fn: ((Dynamic, Dynamic) -> Int) = (var0: { var item: String; var step: Int; }, var1: { var item: String; var step: Int; }) -> var0.step - var1.step;
+        copy.sort(fn);
+        for (dr in copy) {
             if (this.itemMeta.hasRevealedItem(dr.item)) {
                 continue;
             }
@@ -238,8 +238,8 @@ class User implements hxbit.Serializable {
 
     public function br_enableOne(): Void {
         this.bossRuneActivated++;
-        var bossRuneActivated2: Int = this.bossRuneActivated;
-        if (bossRuneActivated2 >= ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length) {
+        var bossRuneActivated: Int = this.bossRuneActivated;
+        if (bossRuneActivated >= ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length) {
             this.bossRuneActivated = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length - 1;
         }
     }
@@ -256,8 +256,8 @@ class User implements hxbit.Serializable {
         if (this.bossRuneActivated < 0) {
             this.bossRuneActivated = 0;
         }
-        var bossRuneActivated2: Int = this.bossRuneActivated;
-        if (bossRuneActivated2 >= ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length) {
+        var bossRuneActivated: Int = this.bossRuneActivated;
+        if (bossRuneActivated >= ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length) {
             this.bossRuneActivated = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length - 1;
         }
     }
@@ -414,48 +414,48 @@ class User implements hxbit.Serializable {
         var i = 0;
         while (i < all.length) {
             var m = all[i++];
-            var var46: Bool;
+            var installMaskCacheDirty: Bool;
             if (m.blueprints.length > 0 && m.active && this.userStats.hasSeenMob(m.id)) {
                 var mDlc: String;
                 mDlc = m.dlc;
                 if (mDlc != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(mDlc);
-                    var46 = tool.DLC.installMaskCacheDirty;
-                    if (var46) {
-                        var var47: Int;
-                        var47 = 0;
-                        var var48: Int;
-                        var48 = 1;
-                        for (var28 in Type.allEnums(tool.DLCId)) {
-                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var28))) {
-                                var47 = var47 | var48;
+                    installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+                    if (installMaskCacheDirty) {
+                        var installMask: Int;
+                        installMask = 0;
+                        var n: Int;
+                        n = 1;
+                        for (allEnum in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                                installMask = installMask | n;
                             }
-                            var48 = var48 << 1;
+                            n = n << 1;
                         }
-                        tool.DLC.installMask = var47;
-                        var46 = false;
+                        tool.DLC.installMask = installMask;
+                        installMaskCacheDirty = false;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId) {
                         case RiseOfTheGiant:
-                            var46 = tool.DLC.installMask & 1 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                         case BadSeed:
-                            var46 = tool.DLC.installMask & 2 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                         case FatalFalls:
-                            var46 = tool.DLC.installMask & 4 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                         case TheQueenAndTheSea:
-                            var46 = tool.DLC.installMask & 8 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                         case Purple:
-                            var46 = tool.DLC.installMask & 16 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
                     }
                 } else {
-                    var46 = true;
+                    installMaskCacheDirty = true;
                 }
             } else {
-                var46 = false;
+                installMaskCacheDirty = false;
             }
-            if (var46) {
+            if (installMaskCacheDirty) {
                 var bps = (cast m.blueprints : Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>);
                 var j = 0;
                 while (j < bps.length) {
@@ -470,13 +470,13 @@ class User implements hxbit.Serializable {
     }
 
     public function countUnlockedSkin(): Int {
-        var var1: Array<Rows.SkinRow> = ([] : Array<Rows.SkinRow>);
-        for (var11 in (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>)) {
-            if (var11.group == 1 && !ItemTools.hasTag((cast ((cast var11 : Data.Skin).item)), "NotRealItem")) {
-                var1.push(var11);
+        var skins: Array<Rows.SkinRow> = ([] : Array<Rows.SkinRow>);
+        for (item in (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>)) {
+            if (item.group == 1 && !ItemTools.hasTag((cast ((cast item : Data.Skin).item)), "NotRealItem")) {
+                skins.push(item);
             }
         }
-        var availableSkins: Array<Rows.SkinRow> = var1;
+        var availableSkins: Array<Rows.SkinRow> = skins;
         var count: Int = 0;
         for (s in availableSkins) {
             if (this.itemMeta.hasUnlockedItem(s.item)) {
@@ -487,13 +487,13 @@ class User implements hxbit.Serializable {
     }
 
     public function newGame(seed: Int, lvl: Rows.LevelRow2, isTwitch: Bool, isCustom: Bool, mode: LaunchMode): Void {
-        var var61: String = 'New game with seed : $seed in level ${lvl.id}, twitch : ${Std.string(isTwitch)}, custom mode : ';
-        var var13: Dynamic = isCustom;
-        var var63: String = var61 + Std.string(var13);
-        var var65: String = var63 + ", mode : ";
-        var var67: String = var65 + Std.string(mode);
-        var var14 = {fileName: "src/User.hx", lineNumber: 510, className: "User", methodName: "newGame"};
-        tool.log.LogUtils.logInformation(var67, var14);
+        var str: String = 'New game with seed : $seed in level ${lvl.id}, twitch : ${Std.string(isTwitch)}, custom mode : ';
+        var isCustom2: Dynamic = isCustom;
+        var str2: String = str + Std.string(isCustom2);
+        var str3: String = str2 + ", mode : ";
+        var str4: String = str3 + Std.string(mode);
+        var value = {fileName: "src/User.hx", lineNumber: 510, className: "User", methodName: "newGame"};
+        tool.log.LogUtils.logInformation(str4, value);
         if (this.activeMods == null) {
             this.activeMods = ([] : Array<haxe.Int64>);
         }
@@ -505,78 +505,78 @@ class User implements hxbit.Serializable {
                 var userStats2: UserStats = this.userStats;
                 userStats2.scoringRuns++;
             default:
-                var var24: Bool;
+                var flag: Bool;
                 switch (mode) {
                     case NewTrainingGame(_):
-                        var24 = true;
+                        flag = true;
                     default:
-                        var24 = false;
+                        flag = false;
                 }
-                var var82: Bool;
-                if (!var24) {
-                    var var79: Bool;
+                var flag2: Bool;
+                if (!flag) {
+                    var flag3: Bool;
                     switch (mode) {
                         case NewBossRushGame(_, _, _, _):
-                            var79 = true;
+                            flag3 = true;
                         default:
-                            var79 = false;
+                            flag3 = false;
                     }
-                    var82 = !var79;
+                    flag2 = !flag3;
                 } else {
-                    var82 = false;
+                    flag2 = false;
                 }
-                if (var82) {
+                if (flag2) {
                     var userStats3: UserStats = this.userStats;
                     userStats3.set_runs(userStats3.runs + 1);
                 }
         }
         if (this.heroSkin == "KingDefault" && !this.itemMeta.hasUnlockedItem("KingDefault")) {
-            var var90: String = "PrisonerDefault";
-            if (var90 == null) {
-                var90 = "PrisonerDefault";
+            var heroSkin: String = "PrisonerDefault";
+            if (heroSkin == null) {
+                heroSkin = "PrisonerDefault";
             }
             try {
-                var ctlSkin:Rows.ItemRow2 = Data.item.byId.get(var90);
+                var ctlSkin:Rows.ItemRow2 = Data.item.byId.get(heroSkin);
                 if (ctlSkin == null) {
-                    var90 = "PrisonerDefault";
+                    heroSkin = "PrisonerDefault";
                 }
-            } catch (var13:Dynamic) {
-                var90 = "PrisonerDefault";
+            } catch (isCustom2:Dynamic) {
+                heroSkin = "PrisonerDefault";
             }
-            var var8: Int = (cast Data.item.byId.get(var90) : Rows.ItemRow2).group;
-            if (var8 != 13) {
-                throw var90 + " is not a Skin ID !";
+            var group: Int = (cast Data.item.byId.get(heroSkin) : Rows.ItemRow2).group;
+            if (group != 13) {
+                throw heroSkin + " is not a Skin ID !";
             }
-            @:bypassAccessor this.heroSkin = var90;
+            @:bypassAccessor this.heroSkin = heroSkin;
         }
         var gdata: tool.GameData = new tool.GameData(this, seed, lvl, isTwitch, isCustom);
-        var var107: Bool;
+        var flag4: Bool;
         if (!mode.match(LaunchMode.NewScoringGame)) {
-            var var104: Bool;
+            var flag5: Bool;
             switch (mode) {
                 case NewTrainingGame(_):
-                    var104 = true;
+                    flag5 = true;
                 default:
-                    var104 = false;
+                    flag5 = false;
             }
-            var107 = !var104;
+            flag4 = !flag5;
         } else {
-            var107 = false;
+            flag4 = false;
         }
-        var var118: Bool;
-        if (var107) {
-            var var115: Bool;
+        var flag6: Bool;
+        if (flag4) {
+            var flag7: Bool;
             switch (mode) {
                 case NewBossRushGame(_, _, _, _):
-                    var115 = true;
+                    flag7 = true;
                 default:
-                    var115 = false;
+                    flag7 = false;
             }
-            var118 = !var115;
+            flag6 = !flag7;
         } else {
-            var118 = false;
+            flag6 = false;
         }
-        if (var118) {
+        if (flag6) {
             if (this.mainGame != null && this.mainGame.serverStats != null) {
                 this.mainGame.updateServerStatsHistory();
                 this.mainGame.serverStats.endKind = "Abandon";
@@ -594,25 +594,25 @@ class User implements hxbit.Serializable {
             }
             if (d != null) {
                 if (gdata.isCustom && gdata.cgData.numSaveMoney >= 0) {
-                    var var8: Int = this.itemMeta.getDeathMoneyRetrieval(gdata.cgData.numSaveMoney);
-                    var var43: Int = cast(d, Int);
-                    var var44: Int;
-                    if (var8 < var43) {
-                        var44 = var8;
+                    var group: Int = this.itemMeta.getDeathMoneyRetrieval(gdata.cgData.numSaveMoney);
+                    var n: Int = cast(d, Int);
+                    var group2: Int;
+                    if (group < n) {
+                        group2 = group;
                     } else {
-                        var44 = var43;
+                        group2 = n;
                     }
-                    this.deathMoney = var44;
+                    this.deathMoney = group2;
                 } else {
                     var deathMoneyRetrieval: Int = this.itemMeta.getDeathMoneyRetrieval();
-                    var var145: Int = cast(d, Int);
-                    var var146: Int;
-                    if (deathMoneyRetrieval < var145) {
-                        var146 = deathMoneyRetrieval;
+                    var n2: Int = cast(d, Int);
+                    var deathMoneyRetrieval2: Int;
+                    if (deathMoneyRetrieval < n2) {
+                        deathMoneyRetrieval2 = deathMoneyRetrieval;
                     } else {
-                        var146 = var145;
+                        deathMoneyRetrieval2 = n2;
                     }
-                    this.deathMoney = var146;
+                    this.deathMoney = deathMoneyRetrieval2;
                 }
             }
         }
@@ -624,29 +624,29 @@ class User implements hxbit.Serializable {
             default:
         }
         if (this.userStats != null && this.userStats.speedrunData != null) {
-            var var157: Bool;
+            var flag8: Bool;
             if (!mode.match(LaunchMode.NewScoringGame)) {
                 switch (mode) {
                     case NewTrainingGame(_):
-                        var157 = true;
+                        flag8 = true;
                     default:
-                        var157 = false;
+                        flag8 = false;
                 }
             } else {
-                var157 = true;
+                flag8 = true;
             }
-            var var166: Bool;
-            if (!var157) {
+            var flag9: Bool;
+            if (!flag8) {
                 switch (mode) {
                     case NewBossRushGame(_, _, _, _):
-                        var166 = true;
+                        flag9 = true;
                     default:
-                        var166 = false;
+                        flag9 = false;
                 }
             } else {
-                var166 = true;
+                flag9 = true;
             }
-            this.userStats.speedrunData.newGame(var166);
+            this.userStats.speedrunData.newGame(flag9);
         }
         game.transitionToLevel();
     }
@@ -706,41 +706,41 @@ class User implements hxbit.Serializable {
             }
             if (!e.unlocked && e.n > 0 && e.investedCells == 0) {
                 var eN: Int = e.n;
-                var var56: Int;
+                var cellCost: Int;
                 if (!e.unlocked) {
-                    var56 = (cast Data.item.byId.get(e.itemId) : Rows.ItemRow2).cellCost;
+                    cellCost = (cast Data.item.byId.get(e.itemId) : Rows.ItemRow2).cellCost;
                 } else {
-                    var56 = 999;
+                    cellCost = 999;
                 }
-                var var57: Int = var56 - 1;
-                var var58: Int;
-                if (var57 < eN) {
-                    var58 = var57;
+                var n: Int = cellCost - 1;
+                var investedCells: Int;
+                if (n < eN) {
+                    investedCells = n;
                 } else {
-                    var58 = eN;
+                    investedCells = eN;
                 }
-                e.investedCells = var58;
+                e.investedCells = investedCells;
                 e.n = 0;
             }
         }
     }
     if (this.heroSkin == null) {
-        var var61: String = "PrisonerDefault";
-        if (var61 == null) {
-            var61 = "PrisonerDefault";
+        var heroSkin: String = "PrisonerDefault";
+        if (heroSkin == null) {
+            heroSkin = "PrisonerDefault";
         }
         try {
-            if ((cast Data.item.byId.get(var61) : Rows.ItemRow2) == null) {
-                var61 = "PrisonerDefault";
+            if ((cast Data.item.byId.get(heroSkin) : Rows.ItemRow2) == null) {
+                heroSkin = "PrisonerDefault";
             }
         } catch (var7: Dynamic) {
-            var61 = "PrisonerDefault";
+            heroSkin = "PrisonerDefault";
         }
-        var group2: Int = (cast Data.item.byId.get(var61) : Rows.ItemRow2).group;
-        if (group2 != 13) {
-            throw var61 + " is not a Skin ID !";
+        var group: Int = (cast Data.item.byId.get(heroSkin) : Rows.ItemRow2).group;
+        if (group != 13) {
+            throw heroSkin + " is not a Skin ID !";
         }
-        @:bypassAccessor this.heroSkin = var61;
+        @:bypassAccessor this.heroSkin = heroSkin;
     }
     if (this.story == null) {
         this.story = new tool.StoryManager();

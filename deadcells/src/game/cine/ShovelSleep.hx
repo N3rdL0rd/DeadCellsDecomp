@@ -33,18 +33,18 @@ class ShovelSleep extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         this.walkUntil(hero, (campFire.cx - 4) * 24, -1, 0.1, true, function() {
-        var var1: Int;
+        var dir: Int;
         if (campFire == null) {
-            var1 = hero.dir;
+            dir = hero.dir;
         } else {
-            var var16: Float = hero.cx + hero.xr;
-            var1 = ((campFire.cx + campFire.xr) * 24.0 < var16 * 24.0 ? -1 : 1);
+            var value: Float = hero.cx + hero.xr;
+            dir = ((campFire.cx + campFire.xr) * 24.0 < value * 24.0 ? -1 : 1);
         }
-        var var26: Int = (var1 >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != var26) {
-            hero.onDirChange(var26);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (hero.onDirChange != null && hero.dir != dir2) {
+            hero.onDirChange(dir2);
         }
-        @:bypassAccessor hero.dir = var26;
+        @:bypassAccessor hero.dir = dir2;
         this.cm.signal("continue");
     });
         }, 0, null);
@@ -64,11 +64,11 @@ class ShovelSleep extends GameCinematic {
         hero._level.scroller.croppingWidthFactor = 1.5;
     }, 0, null);
         this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("sitSleep", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.4;
+        var play: AnimManager = hero.spr.get_anim().play("sitSleep", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.4;
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
         hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
@@ -101,10 +101,10 @@ class ShovelSleep extends GameCinematic {
         campFire.fireSfx.stop();
     }, 0, null);
         this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var value: LibGroup;
+        var libGroup: LibGroup;
+        var frameData: FrameData;
         var campFireSpr: HSprite = campFire.spr;
                 campFireSpr.set(null, "SKR_ash");
     }, 0, null);

@@ -33,32 +33,32 @@ class ToolTipBossRune extends Pkg_ui_Process {
         super(sbr._level);
         this.sbr = sbr;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
-        var var10: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var10[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
-        var10[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var10));
+        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
+        nativeArray[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+        nativeArray[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
+        super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
         this.onResize();
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 150.0);
         var tw3: Tweenie = this.tw;
         var fbY: Float = this.fb.y;
-        var var71: Float = this.get_pixelScale() * 20.0;
+        var value: Float = this.get_pixelScale() * 20.0;
 
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.y = cast(_setV, Float);
-    }, fbY + Std.int(var71), this.fb.y, 150.0);
+    }, fbY + Std.int(value), this.fb.y, 150.0);
     }
 
     public override function onDispose(): Void {
         super.onDispose();
-        var iconLeft2: ControlIcon = this.iconLeft;
-        if (iconLeft2 != null && iconLeft2.parent != null) {
-            iconLeft2.parent.removeChild(iconLeft2);
+        var iconLeft: ControlIcon = this.iconLeft;
+        if (iconLeft != null && iconLeft.parent != null) {
+            iconLeft.parent.removeChild(iconLeft);
         }
-        var iconRight2: ControlIcon = this.iconRight;
-        if (iconRight2 != null && iconRight2.parent != null) {
-            iconRight2.parent.removeChild(iconRight2);
+        var iconRight: ControlIcon = this.iconRight;
+        if (iconRight != null && iconRight.parent != null) {
+            iconRight.parent.removeChild(iconRight);
         }
         if (this.oldFb != null) {
             this.oldFb.removeChildren();
@@ -120,31 +120,31 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 this.fb.addChild(Assets.makeMedievalText(GetText.inlineL113(Lang.t, "::rune:: CELLULES SOUCHES DE BOSS ACTIVÉES", { _rune: user.br_numActivated() }), null, null, null));
             }
         }
-        var var42: Null<Int> = 0;
-        var var130: Null<Float> = cast 0;
-        var var132: Null<Float> = cast 0;
-        var rtSpriteSmooth74: Null<Bool> = null;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = cast 0;
+        var centerFactorY: Null<Float> = cast 0;
+        var rtSpriteSmooth: Null<Bool> = null;
         var fb2: h2d.Object = this.fb;
-        if (var132 == null) {
-            var132 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var130 == null) {
-            var130 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var42 == null) {
-            var42 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", var42);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite", n);
         if (fb2 != null) {
             fb2.addChild(line);
         }
         var linePivot: SpritePivot = line.pivot;
-        linePivot.centerFactorX = cast(var130, Float);
-        linePivot.centerFactorY = cast(var132, Float);
+        linePivot.centerFactorX = cast(centerFactorX, Float);
+        linePivot.centerFactorY = cast(centerFactorY, Float);
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (rtSpriteSmooth74 != null) {
-            line.smooth = rtSpriteSmooth74;
+        if (rtSpriteSmooth != null) {
+            line.smooth = rtSpriteSmooth;
         }
         var layoutKey: String = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -175,18 +175,18 @@ class ToolTipBossRune extends Pkg_ui_Process {
             bitmap.scaleY = pixelScale2;
             flowDetail.addChild(flow);
         }
-        var br_healFountainLockLevel2: Int = user.br_healFountainLockLevel();
-        switch (br_healFountainLockLevel2) {
+        var br_healFountainLockLevel: Int = user.br_healFountainLockLevel();
+        switch (br_healFountainLockLevel) {
             case 0:
             case 1:
                 var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain1");
                 var sub3: h2d.Tile = Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
-                var var271: String = GetText.inlineL113(Lang.t, "Réduit le nombre de fontaines de soin", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "Réduit le nombre de fontaines de soin", null);
                 var flow3: h2d.Flow = new h2d.Flow(null);
                 flow3.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap3: h2d.Bitmap = new h2d.Bitmap(sub3, flow3);
-                var makeText4: Text = Assets.makeText(var271, 16777215, false, flow3);
+                var makeText4: Text = Assets.makeText(inlineL113, 16777215, false, flow3);
                 var w4: Float = Std.int(this.get_pixelScale() * 150.0);
                 makeText4.maxWidthWanted = w4;
                 makeText4.onResize();
@@ -196,12 +196,12 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 flowDetail.addChild(flow3);
             case 2:
                 var item: h2d.Tile = Assets.getItem("FlaskRefill");
-                var var304: String = GetText.inlineL113(Lang.t, "Retire toutes les fontaines de soin (mais laisse des recharges unitaires de fiole de soin à la place)", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "Retire toutes les fontaines de soin (mais laisse des recharges unitaires de fiole de soin à la place)", null);
                 var flow4: h2d.Flow = new h2d.Flow(null);
                 flow4.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow4.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap4: h2d.Bitmap = new h2d.Bitmap(item, flow4);
-                var makeText5: Text = Assets.makeText(var304, 16777215, false, flow4);
+                var makeText5: Text = Assets.makeText(inlineL113_2, 16777215, false, flow4);
                 var w5: Float = Std.int(this.get_pixelScale() * 150.0);
                 makeText5.maxWidthWanted = w5;
                 makeText5.onResize();
@@ -212,12 +212,12 @@ class ToolTipBossRune extends Pkg_ui_Process {
             case 3:
                 var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
                 var sub4: h2d.Tile = Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
-                var var360: String = GetText.inlineL113(Lang.t, "Retire toutes les fontaines de soin (ne laisse que quelques recharges unitaires de fiole de soin)", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "Retire toutes les fontaines de soin (ne laisse que quelques recharges unitaires de fiole de soin)", null);
                 var flow5: h2d.Flow = new h2d.Flow(null);
                 flow5.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow5.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap5: h2d.Bitmap = new h2d.Bitmap(sub4, flow5);
-                var makeText6: Text = Assets.makeText(var360, 16777215, false, flow5);
+                var makeText6: Text = Assets.makeText(inlineL113_3, 16777215, false, flow5);
                 var w6: Float = Std.int(this.get_pixelScale() * 150.0);
                 makeText6.maxWidthWanted = w6;
                 makeText6.onResize();
@@ -228,12 +228,12 @@ class ToolTipBossRune extends Pkg_ui_Process {
             default:
                 var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
                 var sub2: h2d.Tile = Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
-                var var215: String = GetText.inlineL113(Lang.t, "Retire tous moyens de remplir votre fiole de soin.", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "Retire tous moyens de remplir votre fiole de soin.", null);
                 var flow2: h2d.Flow = new h2d.Flow(null);
                 flow2.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow2.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap2: h2d.Bitmap = new h2d.Bitmap(sub2, flow2);
-                var makeText3: Text = Assets.makeText(var215, 16777215, false, flow2);
+                var makeText3: Text = Assets.makeText(inlineL113_4, 16777215, false, flow2);
                 var w3: Float = Std.int(this.get_pixelScale() * 150.0);
                 makeText3.maxWidthWanted = w3;
                 makeText3.onResize();
@@ -242,18 +242,18 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 bitmap2.scaleY = pixelScale3;
                 flowDetail.addChild(flow2);
         }
-        var br_getCellMultiplier2: Int = user.br_getCellMultiplier();
-        switch (br_getCellMultiplier2) {
+        var br_getCellMultiplier: Int = user.br_getCellMultiplier();
+        switch (br_getCellMultiplier) {
             case 1:
             case 2:
                 var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell2");
                 var sub6: h2d.Tile = Assets.truelleIcons.sub(get6.tile.x * get6.tile.size, get6.tile.y * get6.tile.size, get6.tile.size, get6.tile.size);
-                var var473: String = GetText.inlineL113(Lang.t, "2x plus de cellules sur les ennemis", null);
+                var inlineL113_5: String = GetText.inlineL113(Lang.t, "2x plus de cellules sur les ennemis", null);
                 var flow7: h2d.Flow = new h2d.Flow(null);
                 flow7.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow7.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap7: h2d.Bitmap = new h2d.Bitmap(sub6, flow7);
-                var makeText8: Text = Assets.makeText(var473, 16777215, false, flow7);
+                var makeText8: Text = Assets.makeText(inlineL113_5, 16777215, false, flow7);
                 var w8: Float = Std.int(this.get_pixelScale() * 150.0);
                 makeText8.maxWidthWanted = w8;
                 makeText8.onResize();
@@ -264,12 +264,12 @@ class ToolTipBossRune extends Pkg_ui_Process {
             default:
                 var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell3");
                 var sub5: h2d.Tile = Assets.truelleIcons.sub(get5.tile.x * get5.tile.size, get5.tile.y * get5.tile.size, get5.tile.size, get5.tile.size);
-                var var417: String = GetText.inlineL113(Lang.t, "3x plus de cellules sur les ennemis", null);
+                var inlineL113_6: String = GetText.inlineL113(Lang.t, "3x plus de cellules sur les ennemis", null);
                 var flow6: h2d.Flow = new h2d.Flow(null);
                 flow6.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow6.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap6: h2d.Bitmap = new h2d.Bitmap(sub5, flow6);
-                var makeText7: Text = Assets.makeText(var417, 16777215, false, flow6);
+                var makeText7: Text = Assets.makeText(inlineL113_6, 16777215, false, flow6);
                 var w7: Float = Std.int(this.get_pixelScale() * 150.0);
                 makeText7.maxWidthWanted = w7;
                 makeText7.onResize();
@@ -287,8 +287,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 get7 = Data.truelle.byId.get("Forge");
                 var sub7: h2d.Tile;
                 sub7 = Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size);
-                var var545: String;
-                var545 = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}\n{::rang3::%@PE} maximum pour le rang {\"::name3::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false), _rang3: prctS, _name3: Lang.getRawItemUpgradeSuffix(3, false) });
+                var inlineL113_7: String;
+                inlineL113_7 = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}\n{::rang3::%@PE} maximum pour le rang {\"::name3::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false), _rang3: prctS, _name3: Lang.getRawItemUpgradeSuffix(3, false) });
                 var flow8: h2d.Flow;
                 flow8 = new h2d.Flow(null);
                 flow8.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
@@ -296,7 +296,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 var bitmap8: h2d.Bitmap;
                 bitmap8 = new h2d.Bitmap(sub7, flow8);
                 var makeText9: Text;
-                makeText9 = Assets.makeText(var545, 16777215, false, flow8);
+                makeText9 = Assets.makeText(inlineL113_7, 16777215, false, flow8);
                 var w9: Float = Std.int(this.get_pixelScale() * 150.0);
                 makeText9.maxWidthWanted = w9;
                 makeText9.onResize();
@@ -310,8 +310,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 get8 = Data.truelle.byId.get("Forge");
                 var sub8: h2d.Tile;
                 sub8 = Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size);
-                var var605: String;
-                var605 = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false) });
+                var inlineL113_8: String;
+                inlineL113_8 = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false) });
                 var flow9: h2d.Flow;
                 flow9 = new h2d.Flow(null);
                 flow9.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
@@ -319,7 +319,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 var bitmap9: h2d.Bitmap;
                 bitmap9 = new h2d.Bitmap(sub8, flow9);
                 var makeText10: Text;
-                makeText10 = Assets.makeText(var605, 16777215, false, flow9);
+                makeText10 = Assets.makeText(inlineL113_8, 16777215, false, flow9);
                 var w10: Float = Std.int(this.get_pixelScale() * 150.0);
                 makeText10.maxWidthWanted = w10;
                 makeText10.onResize();
@@ -333,12 +333,12 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (user.br_hasDifficultyBonus()) {
             var get9: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("QuarterUp");
             var sub9: h2d.Tile = Assets.truelleIcons.sub(get9.tile.x * get9.tile.size, get9.tile.y * get9.tile.size, get9.tile.size, get9.tile.size);
-            var var662: String = GetText.inlineL113(Lang.t, "Ramassez quatre quarts de parchemin pour gagner un point d'amélioration au choix !", null);
+            var inlineL113_9: String = GetText.inlineL113(Lang.t, "Ramassez quatre quarts de parchemin pour gagner un point d'amélioration au choix !", null);
             var flow10: h2d.Flow = new h2d.Flow(null);
             flow10.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             flow10.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             var bitmap10: h2d.Bitmap = new h2d.Bitmap(sub9, flow10);
-            var makeText11: Text = Assets.makeText(var662, 16777215, false, flow10);
+            var makeText11: Text = Assets.makeText(inlineL113_9, 16777215, false, flow10);
             var w11: Float = Std.int(this.get_pixelScale() * 150.0);
             makeText11.maxWidthWanted = w11;
             makeText11.onResize();
@@ -350,12 +350,12 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (user.br_hasInfection()) {
             var get10: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
             var sub10: h2d.Tile = Assets.truelleIcons.sub(get10.tile.x * get10.tile.size, get10.tile.y * get10.tile.size, get10.tile.size, get10.tile.size);
-            var var719: String = GetText.inlineL113(Lang.t, "Les ennemis sont porteurs du Mal-être et une grande partie de la nourriture est infectée !", null);
+            var inlineL113_10: String = GetText.inlineL113(Lang.t, "Les ennemis sont porteurs du Mal-être et une grande partie de la nourriture est infectée !", null);
             var flow11: h2d.Flow = new h2d.Flow(null);
             flow11.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             flow11.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             var bitmap11: h2d.Bitmap = new h2d.Bitmap(sub10, flow11);
-            var makeText12: Text = Assets.makeText(var719, 16777215, false, flow11);
+            var makeText12: Text = Assets.makeText(inlineL113_10, 16777215, false, flow11);
             var w12: Float = Std.int(this.get_pixelScale() * 150.0);
             makeText12.maxWidthWanted = w12;
             makeText12.onResize();
@@ -368,12 +368,12 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (maxLevelsWithCursedMobs > 0) {
             var get11: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
             var sub11: h2d.Tile = Assets.truelleIcons.sub(get11.tile.x * get11.tile.size, get11.tile.y * get11.tile.size, get11.tile.size, get11.tile.size);
-            var var774: String = GetText.inlineL113(Lang.t, "U35_BOSS_CELL_SELECT_CURSED_MOBS - Cursed mobs can spawn in up to {::count::@PE} biomes!", { _count: maxLevelsWithCursedMobs });
+            var inlineL113_11: String = GetText.inlineL113(Lang.t, "U35_BOSS_CELL_SELECT_CURSED_MOBS - Cursed mobs can spawn in up to {::count::@PE} biomes!", { _count: maxLevelsWithCursedMobs });
             var flow12: h2d.Flow = new h2d.Flow(null);
             flow12.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             flow12.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             var bitmap12: h2d.Bitmap = new h2d.Bitmap(sub11, flow12);
-            var makeText13: Text = Assets.makeText(var774, 16777215, false, flow12);
+            var makeText13: Text = Assets.makeText(inlineL113_11, 16777215, false, flow12);
             var w13: Float = Std.int(this.get_pixelScale() * 150.0);
             makeText13.maxWidthWanted = w13;
             makeText13.onResize();
@@ -385,12 +385,12 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (user.br_hasAnyActivated() && user.br_numGot() == user.br_numActivated() && user.br_numGot() < 5) {
             var get12: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BossCell");
             var sub12: h2d.Tile = Assets.truelleIcons.sub(get12.tile.x * get12.tile.size, get12.tile.y * get12.tile.size, get12.tile.size, get12.tile.size);
-            var var835: String = GetText.inlineL113(Lang.t, "Permet d'obtenir la prochaine Cellule Souche de Boss !", null);
+            var inlineL113_12: String = GetText.inlineL113(Lang.t, "Permet d'obtenir la prochaine Cellule Souche de Boss !", null);
             var flow13: h2d.Flow = new h2d.Flow(null);
             flow13.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             flow13.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             var bitmap13: h2d.Bitmap = new h2d.Bitmap(sub12, flow13);
-            var makeText14: Text = Assets.makeText(var835, 16777215, false, flow13);
+            var makeText14: Text = Assets.makeText(inlineL113_12, 16777215, false, flow13);
             var w14: Float = Std.int(this.get_pixelScale() * 150.0);
             makeText14.maxWidthWanted = w14;
             makeText14.onResize();
@@ -402,26 +402,26 @@ class ToolTipBossRune extends Pkg_ui_Process {
         flowDetail.reflow();
         if (line != null) {
             var innerWidth: Int = flowDetail.get_innerWidth();
-            var var867: Int = Std.int(this.get_pixelScale() * 6.0);
-            var lineScale: Float = innerWidth - var867;
+            var n2: Int = Std.int(this.get_pixelScale() * 6.0);
+            var lineScale: Float = innerWidth - n2;
             line.scaleX = lineScale;
         }
         this.fb.reflow();
         var fb3: FlowBox = this.fb;
-        var var877: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var880: Int = var877 - this.fb.get_outerWidth();
-        var fbLeft: Float = var880 >> 1;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var n3: Int = customStageWidth - this.fb.get_outerWidth();
+        var fbLeft: Float = n3 >> 1;
         fb3.x = fbLeft;
         var fb4: FlowBox = this.fb;
-        var var891: Float = this.sbr.get_globalSprY() - this.fb.get_outerHeight();
+        var value: Float = this.sbr.get_globalSprY() - this.fb.get_outerHeight();
         var sbrHei: Float = this.sbr.hei;
-        var var899: Float = var891 - Std.int(this.get_pixelScale() * sbrHei);
-        fb4.y = var899;
+        var y: Float = value - Std.int(this.get_pixelScale() * sbrHei);
+        fb4.y = y;
         if (add != null) {
             var fb5: FlowBox = this.fb;
             var x2: Float = fb5.x;
-            var var907: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            fb5.x = x2 - var907 * (cast(add, Bool) ? 1 : -1);
+            var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            fb5.x = x2 - customStageWidth2 * (cast(add, Bool) ? 1 : -1);
             var sbrTw2: Tweenie = this.sbr.tw;
 
             _tween = sbrTw2.create_(function(): Dynamic { return this.fb.x; }, function(_setV: Dynamic) {
@@ -434,14 +434,14 @@ class ToolTipBossRune extends Pkg_ui_Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var iconLeft2: ControlIcon = this.iconLeft;
-        var var27: Float = this.sbr.get_globalSprX() - Std.int(this.get_pixelScale() * 130.0) + Math.cos(Std.int(this.ftime) / 15.0) * Std.int(this.get_pixelScale() * 3.0);
-        iconLeft2.x = var27;
+        var x: Float = this.sbr.get_globalSprX() - Std.int(this.get_pixelScale() * 130.0) + Math.cos(Std.int(this.ftime) / 15.0) * Std.int(this.get_pixelScale() * 3.0);
+        iconLeft2.x = x;
         var iconLeft3: ControlIcon = this.iconLeft;
-        var var37: Float = this.sbr.get_globalSprY() - Std.int(this.get_pixelScale() * 85.0);
-        iconLeft3.y = var37;
+        var y: Float = this.sbr.get_globalSprY() - Std.int(this.get_pixelScale() * 85.0);
+        iconLeft3.y = y;
         var iconRight2: ControlIcon = this.iconRight;
-        var var62: Float = this.sbr.get_globalSprX() + Std.int(this.get_pixelScale() * 135.0) - Math.cos(Std.int(this.ftime) / 15.0) * Std.int(this.get_pixelScale() * 3.0);
-        iconRight2.x = var62;
+        var x2: Float = this.sbr.get_globalSprX() + Std.int(this.get_pixelScale() * 135.0) - Math.cos(Std.int(this.ftime) / 15.0) * Std.int(this.get_pixelScale() * 3.0);
+        iconRight2.x = x2;
         var iconRight3: ControlIcon = this.iconRight;
         iconRight3.y = this.iconLeft.y;
     }
@@ -493,48 +493,48 @@ class SwitchBossRune extends en.Interactive {
         this.cellsContainer = new h2d.Object(null);
         this._level.scroller.addChildAt(this.cellsContainer, Const.DP_ROOM_BACK);
         this.cells = ([] : Array<BossCell>);
-        var length2: Int = (cast Data.difficulty.all : hl.types.ArrayObj<Dynamic>).length;
-        for (n in 0...length2) {
+        var length: Int = (cast Data.difficulty.all : hl.types.ArrayObj<Dynamic>).length;
+        for (n in 0...length) {
             var cell: BossCell = new BossCell(this._level);
             var cellRoot: h2d.Layers = cell.root;
-            var var76: Float = 0.64 + Math.random() * 0.05999999999999994;
-            cellRoot.scaleX = var76;
-            cellRoot.scaleY = var76;
+            var scaleX: Float = 0.64 + Math.random() * 0.05999999999999994;
+            cellRoot.scaleX = scaleX;
+            cellRoot.scaleY = scaleX;
             cell.inTube = true;
             this.cells.push(cell);
             this.cellsContainer.addChild(cell.root);
         }
-        var var83: Null<Int> = 0;
-        var var85: Null<Float> = 0.5;
-        var var87: Null<Float> = 0.5;
-        var rtSpriteSmooth37: Null<Bool> = null;
-        var rtSpriteParent37: h2d.Object = null;
-        if (var87 == null) {
-            var87 = 0.0;
+        var n2: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        var rtSpriteSmooth: Null<Bool> = null;
+        var rtSpriteParent: h2d.Object = null;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var85 == null) {
-            var85 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var83 == null) {
-            var83 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "alchemyAlcoveMask", var83);
-        if (rtSpriteParent37 != null) {
-            rtSpriteParent37.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(this._level.slib, "alchemyAlcoveMask", n2);
+        if (rtSpriteParent != null) {
+            rtSpriteParent.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var85, Float);
-        pivot2.centerFactorY = cast(var87, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rtSpriteSmooth37 != null) {
-            hSprite.smooth = rtSpriteSmooth37;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (rtSpriteSmooth != null) {
+            hSprite.smooth = rtSpriteSmooth;
         }
         this.mask = hSprite;
         super.setNormal(this.mask, this._level.norm, 0.76, "MainBackWalls");
         this._level.scroller.addChildAt(this.mask, Const.DP_ROOM_BACK_FX);
-        var var41: User = (this._level == null ? null : this._level.game.user);
-        var max: Int = var41.br_numActivated();
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var max: Int = user.br_numActivated();
         var i: Int = 0;
         for (c in this.cells) {
             if (i < max) {
@@ -583,9 +583,9 @@ class SwitchBossRune extends en.Interactive {
         this.isActivated = true;
         this.needToDropStick = true;
         this.needToDropValidate = false;
-        var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.25, null, 200.0).update(viewport2.updateSizes);
+        var viewport: Viewport = this._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.25, null, 200.0).update(viewport.updateSizes);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 100.0);
         HUD.ME.hide(null);
         this._level.game.hero.spr.get_anim().play("remain", null, null).loop(null);
@@ -597,8 +597,8 @@ class SwitchBossRune extends en.Interactive {
 
     public function close(): Void {
         this.isActivated = false;
-        var viewport2: Viewport = this._level.viewport;
-        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        var viewport: Viewport = this._level.viewport;
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
         this._level.viewport.closeFocus();
         this._level.viewport.track(pr.Game.ME.hero, null);
         this._level.game.hero.spr.get_anim().stopWithStateAnims();
@@ -609,8 +609,8 @@ class SwitchBossRune extends en.Interactive {
         }
         if (this.previousBossRuneActivated != (this._level == null ? null : this._level.game.user).br_numActivated()) {
             var userStory: tool.StoryManager = this._level.game.user.story;
-            var var32: Null<Int> = (userStory.counters.exists("1BCPopUp") ? userStory.counters.get("1BCPopUp") : 0);
-            if (var32 == 1) {
+            var counter: Null<Int> = (userStory.counters.exists("1BCPopUp") ? userStory.counters.get("1BCPopUp") : 0);
+            if (counter == 1) {
                 if ((this._level == null ? null : this._level.game.user).br_numActivated() >= 1) {
                     this._level.game.user.story.counters.set("1BCPopUp", 0);
                 }
@@ -634,17 +634,17 @@ class SwitchBossRune extends en.Interactive {
             this.controller.dispose();
         }
         if (this.summary != null) {
-            var summary2: SummaryBossRuneEffect = this.summary;
-            summary2.removeChildren();
-            if (summary2 != null && summary2.parent != null) {
-                summary2.parent.removeChild(summary2);
+            var summary: SummaryBossRuneEffect = this.summary;
+            summary.removeChildren();
+            if (summary != null && summary.parent != null) {
+                summary.parent.removeChild(summary);
             }
         }
     }
 
     public function updateCells(add: Bool): Void {
-        var var5: User = (this._level == null ? null : this._level.game.user);
-        var max: Int = var5.br_numActivated();
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var max: Int = user.br_numActivated();
         var i: Int = 0;
         for (c in this.cells) {
             if (i < max) {
@@ -718,108 +718,108 @@ class SwitchBossRune extends en.Interactive {
         }
         if (this.isActivated && !this.cd.fastCheck.exists(891289600)) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var var83: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = controller2.getMovementSticks(null);
             var rpButton = 11;
             var rpButton2 = 13;
             var leftDeadZone2: Null<Float> = controller2.leftDeadZone;
-            var var91: Float;
+            var value: Float;
             if (controller2.isInputLocked()) {
-                var91 = 0.0;
+                value = 0.0;
             } else if (controller2.parent.isHeld(rpButton)) {
-                var91 = -1.0 * var83;
+                value = -1.0 * n;
             } else if (controller2.parent.isHeld(rpButton2)) {
-                var91 = 1.0 * var83;
+                value = 1.0 * n;
             } else if (controller2.parent.gc == null) {
-                var91 = 0.0;
+                value = 0.0;
             } else {
                 var rpSum: Float = 0.0;
                 for (rpStick in movementSticks) {
                     rpSum += controller2.parent.gc.stickValue(rpStick, leftDeadZone2);
                 }
-                var91 = rpSum * var83;
+                value = rpSum * n;
             }
-            var var352: Bool;
-            if (!(var91 >= 0.9)) {
+            var isDownDir: Bool;
+            if (!(value >= 0.9)) {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
-                var352 = controller3.isDownDir(13);
+                isDownDir = controller3.isDownDir(13);
             } else {
-                var352 = true;
+                isDownDir = true;
             }
-            var var435: Bool;
-            if (!var352) {
+            var isDown: Bool;
+            if (!isDownDir) {
                 var controller5: tool.Controller.ControllerAccess = this.controller;
-                var435 = controller5.isDown(23);
+                isDown = controller5.isDown(23);
             } else {
-                var435 = true;
+                isDown = true;
             }
-            if (var435 && !this.needToDropStick && (this._level == null ? null : this._level.game.user).br_numActivated() < (this._level == null ? null : this._level.game.user).br_numGot()) {
+            if (isDown && !this.needToDropStick && (this._level == null ? null : this._level.game.user).br_numActivated() < (this._level == null ? null : this._level.game.user).br_numGot()) {
                 var audioRecv2 = Audio.ME;
                 var loader2: hxd.res.Loader = hxd.Res.get_loader();
                 audioRecv2.playUIEvent((cast loader2.loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
-                var var451: User = (this._level == null ? null : this._level.game.user);
-                var451.br_enableOne();
+                var user: User = (this._level == null ? null : this._level.game.user);
+                user.br_enableOne();
                 if (this.ttbr != null) {
                     this.ttbr.updateDetails(true);
                 }
                 this.updateCells(true);
                 this.needToDropStick = true;
             } else {
-                var var459 = this.controller;
-                var var464 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var var466 = var459.getMovementSticks(null);
+                var controller = this.controller;
+                var value2 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks4 = controller.getMovementSticks(null);
                 var back = 11;
                 var forward = 13;
-                var var469:Null<Float> = var459.leftDeadZone;
-                var var482: Float;
-                if (var459.isInputLocked()) {
-                    var482 = 0.0;
-                } else if (var459.parent.isHeld(back)) {
-                    var482 = -1.0 * var464;
-                } else if (var459.parent.isHeld(forward)) {
-                    var482 = 1.0 * var464;
-                } else if (var459.parent.gc == null) {
-                    var482 = 0.0;
+                var leftDeadZone:Null<Float> = controller.leftDeadZone;
+                var value3: Float;
+                if (controller.isInputLocked()) {
+                    value3 = 0.0;
+                } else if (controller.parent.isHeld(back)) {
+                    value3 = -1.0 * value2;
+                } else if (controller.parent.isHeld(forward)) {
+                    value3 = 1.0 * value2;
+                } else if (controller.parent.gc == null) {
+                    value3 = 0.0;
                 } else {
                     var rpSum2: Float = 0.0;
-                    for (rpStick2 in var466) {
-                        rpSum2 += var459.parent.gc.stickValue(rpStick2, var469);
+                    for (rpStick2 in movementSticks4) {
+                        rpSum2 += controller.parent.gc.stickValue(rpStick2, leftDeadZone);
                     }
-                    var482 = rpSum2 * var464;
+                    value3 = rpSum2 * value2;
                 }
-                var var763:Bool;
-                if (!(var482 <= -0.9)) {
-                    var var50 = this.controller;
-                    var763 = var50.isDownDir(11);
+                var isDownDir2:Bool;
+                if (!(value3 <= -0.9)) {
+                    var controller13 = this.controller;
+                    isDownDir2 = controller13.isDownDir(11);
                 } else {
-                    var763 = true;
+                    isDownDir2 = true;
                 }
-                var var846:Bool;
-                if (!var763) {
-                    var var766 = this.controller;
-                    var846 = var766.isDown(22);
+                var isDown2:Bool;
+                if (!isDownDir2) {
+                    var controller14 = this.controller;
+                    isDown2 = controller14.isDown(22);
                 } else {
-                    var846 = true;
+                    isDown2 = true;
                 }
-                if (var846 && !this.needToDropStick) {
-                    var var853: User;
+                if (isDown2 && !this.needToDropStick) {
+                    var user2: User;
                     if (this._level == null) {
-                        var853 = null;
+                        user2 = null;
                     } else {
-                        var853 = this._level.game.user;
+                        user2 = this._level.game.user;
                     }
-                    var var856 = var853.br_numActivated();
-                    if (var856 > 0) {
+                    var br_numActivated = user2.br_numActivated();
+                    if (br_numActivated > 0) {
                         var audioRecv = Audio.ME;
                         var loader: hxd.res.Loader = hxd.Res.get_loader();
                         audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
-                        var var868: User;
+                        var user3: User;
                         if (this._level == null) {
-                            var868 = null;
+                            user3 = null;
                         } else {
-                            var868 = this._level.game.user;
+                            user3 = this._level.game.user;
                         }
-                        var868.br_disableOne();
+                        user3.br_disableOne();
                         if (this.ttbr != null) {
                             this.ttbr.updateDetails(false);
                         }
@@ -829,98 +829,98 @@ class SwitchBossRune extends en.Interactive {
                 }
             }
             var controller6: tool.Controller.ControllerAccess = this.controller;
-            var var882: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = controller6.getMovementSticks(null);
             var rpButton3 = 11;
             var rpButton4 = 13;
             var leftDeadZone3: Null<Float> = controller6.leftDeadZone;
-            var var900: Float;
+            var value4: Float;
             if (controller6.isInputLocked()) {
-                var900 = 0.0;
+                value4 = 0.0;
             } else if (controller6.parent.isHeld(rpButton3)) {
-                var900 = -1.0 * var882;
+                value4 = -1.0 * n2;
             } else if (controller6.parent.isHeld(rpButton4)) {
-                var900 = 1.0 * var882;
+                value4 = 1.0 * n2;
             } else if (controller6.parent.gc == null) {
-                var900 = 0.0;
+                value4 = 0.0;
             } else {
                 var rpSum3: Float = 0.0;
                 for (rpStick3 in movementSticks2) {
                     rpSum3 += controller6.parent.gc.stickValue(rpStick3, leftDeadZone3);
                 }
-                var900 = rpSum3 * var882;
+                value4 = rpSum3 * n2;
             }
-            var var1296: Bool;
-            if (var900 <= 0.9) {
+            var flag: Bool;
+            if (value4 <= 0.9) {
                 var controller7: tool.Controller.ControllerAccess = this.controller;
-                var var1094: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var n3: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks3: Array<Int> = controller7.getMovementSticks(null);
                 var rpButton5 = 11;
                 var rpButton6 = 13;
                 var leftDeadZone4: Null<Float> = controller7.leftDeadZone;
-                var var1112: Float;
+                var value5: Float;
                 if (controller7.isInputLocked()) {
-                    var1112 = 0.0;
+                    value5 = 0.0;
                 } else if (controller7.parent.isHeld(rpButton5)) {
-                    var1112 = -1.0 * var1094;
+                    value5 = -1.0 * n3;
                 } else if (controller7.parent.isHeld(rpButton6)) {
-                    var1112 = 1.0 * var1094;
+                    value5 = 1.0 * n3;
                 } else if (controller7.parent.gc == null) {
-                    var1112 = 0.0;
+                    value5 = 0.0;
                 } else {
                     var rpSum4: Float = 0.0;
                     for (rpStick4 in movementSticks3) {
                         rpSum4 += controller7.parent.gc.stickValue(rpStick4, leftDeadZone4);
                     }
-                    var1112 = rpSum4 * var1094;
+                    value5 = rpSum4 * n3;
                 }
-                var1296 = var1112 >= -0.9;
+                flag = value5 >= -0.9;
             } else {
-                var1296 = false;
+                flag = false;
             }
-            var var1400: Bool;
-            if (var1296) {
+            var flag2: Bool;
+            if (flag) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var var1397: Bool = controller8.isDownDir(11);
-                var1400 = !var1397;
+                var isDownDir3: Bool = controller8.isDownDir(11);
+                flag2 = !isDownDir3;
             } else {
-                var1400 = false;
+                flag2 = false;
             }
-            var var1505: Bool;
-            if (var1400) {
+            var flag3: Bool;
+            if (flag2) {
                 var controller9: tool.Controller.ControllerAccess = this.controller;
-                var var1502: Bool = controller9.isDownDir(13);
-                var1505 = !var1502;
+                var isDownDir4: Bool = controller9.isDownDir(13);
+                flag3 = !isDownDir4;
             } else {
-                var1505 = false;
+                flag3 = false;
             }
-            var var1591: Bool;
-            if (var1505) {
+            var flag4: Bool;
+            if (flag3) {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
-                var var1586: Bool = controller10.isDown(23);
-                var1591 = !var1586;
+                var isDown3: Bool = controller10.isDown(23);
+                flag4 = !isDown3;
             } else {
-                var1591 = false;
+                flag4 = false;
             }
-            var var1677: Bool;
-            if (var1591) {
+            var flag5: Bool;
+            if (flag4) {
                 var controller11: tool.Controller.ControllerAccess = this.controller;
-                var var1672: Bool = controller11.isDown(22);
-                var1677 = !var1672;
+                var isDown4: Bool = controller11.isDown(22);
+                flag5 = !isDown4;
             } else {
-                var1677 = false;
+                flag5 = false;
             }
-            if (var1677) {
+            if (flag5) {
                 this.needToDropStick = false;
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
-            var var1759: Bool = controller12.isDown(14);
-            if (var1759) {
+            var isDown5: Bool = controller12.isDown(14);
+            if (isDown5) {
                 this.close();
             } else {
                 var controller4: tool.Controller.ControllerAccess = this.controller;
-                var var1841: Bool = controller4.isDown(16);
-                if (var1841) {
+                var isDown6: Bool = controller4.isDown(16);
+                if (isDown6) {
                     if (this._level.game.user.br_numActivated() != this.previousBossRuneActivated) {
                         this._level.game.user.br_setActivated(this.previousBossRuneActivated);
                         this.updateCells(false);
@@ -933,18 +933,18 @@ class SwitchBossRune extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var59: Bool;
+        var flag: Bool;
         if (this.summary != null && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
-            var59 = !(gameHero.focused != null && this == gameHero.focused);
+            flag = !(gameHero.focused != null && this == gameHero.focused);
         } else {
-            var59 = false;
+            flag = false;
         }
-        if (var59) {
+        if (flag) {
             var summary2: SummaryBossRuneEffect = this.summary;
             var parentProcessTw: Tweenie = summary2.parentProcess.tw;
 
-            parentProcessTw.create_(function(): Dynamic { return summary2.alpha; }, function(var1: Dynamic): Void { summary2.alpha = cast(var1, Float); }, null, 0.0, null, 200.0).onEnd = summary2.destroy;
+            parentProcessTw.create_(function(): Dynamic { return summary2.alpha; }, function(alpha: Dynamic): Void { summary2.alpha = cast(alpha, Float); }, null, 0.0, null, 200.0).onEnd = summary2.destroy;
             this.summary = null;
         }
         if (this.summary != null) {
@@ -952,43 +952,43 @@ class SwitchBossRune extends en.Interactive {
             var globalSprX: Float = super.get_globalSprX();
             summary3.x = globalSprX - (this.summary.wid >> 1);
             var summary4: SummaryBossRuneEffect = this.summary;
-            var var72: Float = super.get_globalSprY() - this.summary.hei;
-            summary4.y = var72 - 120.0 * Main.ME.pixelScale;
+            var value: Float = super.get_globalSprY() - this.summary.hei;
+            summary4.y = value - 120.0 * Main.ME.pixelScale;
         }
-        var mask2: HSprite = this.mask;
-        mask2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        mask2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 65.0;
-        var cellsContainer2: h2d.Object = this.cellsContainer;
-        cellsContainer2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        cellsContainer2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 66.0;
+        var mask: HSprite = this.mask;
+        mask.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        mask.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 65.0;
+        var cellsContainer: h2d.Object = this.cellsContainer;
+        cellsContainer.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        cellsContainer.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 66.0;
         var i: Int = 0;
         for (c in this.cells) {
             var cRoot: h2d.Layers;
             cRoot = c.root;
             var varY2: Float;
             varY2 = this.dataCells[i].varY;
-            var var135: Float;
-            var135 = Math.cos((c.ftime % 376.8 + i * 20) / this.dataCells[i].speedY);
-            cRoot.y = varY2 * var135;
+            var value2: Float;
+            value2 = Math.cos((c.ftime % 376.8 + i * 20) / this.dataCells[i].speedY);
+            cRoot.y = varY2 * value2;
             var cRoot2: h2d.Layers;
             cRoot2 = c.root;
-            var baseScale2: Float;
-            baseScale2 = this.dataCells[i].baseScale;
-            var var159: Float;
-            var159 = Math.sin((c.ftime % 376.8 + i * 20) / this.dataCells[i].speedY);
-            var var162: Float;
-            var162 = baseScale2 + var159 * 0.05;
-            cRoot2.scaleX = var162;
-            cRoot2.scaleY = var162;
+            var baseScale: Float;
+            baseScale = this.dataCells[i].baseScale;
+            var value3: Float;
+            value3 = Math.sin((c.ftime % 376.8 + i * 20) / this.dataCells[i].speedY);
+            var scaleX: Float;
+            scaleX = baseScale + value3 * 0.05;
+            cRoot2.scaleX = scaleX;
+            cRoot2.scaleY = scaleX;
             i++;
         }
         if (!this.cd._hasSetF(541065216, 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
-            var var196: Float = this.cx + this.xr;
-            var var204: Float = this.cy + this.yr;
-            var var49: User = (this._level == null ? null : this._level.game.user);
-            var var214: Float = var49.br_numActivated() / 3.0;
-            fx2.runeTube(var196 * 24.0 - 72.0, var204 * 24.0 - 76.80000000000001, 146.39999999999998, 24.0, (var214 < 0.0 ? 0.0 : (var214 > 1.0 ? 1.0 : var214)));
+            var value4: Float = this.cx + this.xr;
+            var value5: Float = this.cy + this.yr;
+            var user: User = (this._level == null ? null : this._level.game.user);
+            var value6: Float = user.br_numActivated() / 3.0;
+            fx2.runeTube(value4 * 24.0 - 72.0, value5 * 24.0 - 76.80000000000001, 146.39999999999998, 24.0, (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6)));
         }
     }
 

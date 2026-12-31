@@ -99,7 +99,7 @@ class BoilerRoom extends en.Mob {
             return this.animPositionY;
         }
         if (!super.hasSkillCharging() && !super.aiLocked() && !this.isCrawling() && this.aTarget != null) {
-            var var28: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var value: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -108,11 +108,11 @@ class BoilerRoom extends en.Mob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            return var28 + cast(propsBounceMagnitude, Float) * Math.cos(t2 * cast(this._infos.props.bounceFrequence, Float) * 2.0);
+            return value + cast(propsBounceMagnitude, Float) * Math.cos(t2 * cast(this._infos.props.bounceFrequence, Float) * 2.0);
         }
-        var var58: Float;
+        var value2: Float;
         if (!super.hasSkillCharging() && !super.aiLocked() && !this.isCrawling()) {
-            var58 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -124,7 +124,7 @@ class BoilerRoom extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        return var58 + cast(propsBounceMagnitude2, Float) * Math.cos(t3 * cast(this._infos.props.bounceFrequence, Float));
+        return value2 + cast(propsBounceMagnitude2, Float) * Math.cos(t3 * cast(this._infos.props.bounceFrequence, Float));
     }
 
     public override function get_globalUiX(): Float {
@@ -154,11 +154,11 @@ class BoilerRoom extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var var60: Int = -16777216 | cast(this._infos.props.color, Int);
+        var n: Int = -16777216 | cast(this._infos.props.color, Int);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        super.setGlowColor(var60, -16777216 | cast(this._infos.props.color2, Int), null, null);
+        super.setGlowColor(n, -16777216 | cast(this._infos.props.color2, Int), null, null);
         this.path = ([] : Array<tool.CPoint>);
         this.moveTo = null;
         this.targetPoint = null;
@@ -183,19 +183,19 @@ class BoilerRoom extends en.Mob {
     }
 
     public function updateIsInCeilingState(): Void {
-        var var13: Bool;
+        var hasColl: Bool;
         var map2: LevelMap = this._level.map;
         var cx2: Int = this.cx;
-        var var16: Int = this.cy + 1;
-        if (map2.hasColl(cx2, var16)) {
+        var n: Int = this.cy + 1;
+        if (map2.hasColl(cx2, n)) {
             var map3: LevelMap = this._level.map;
             var cx3: Int = this.cx;
-            var var33: Int = this.cy - 1;
-            var13 = map3.hasColl(cx3, var33);
+            var n2: Int = this.cy - 1;
+            hasColl = map3.hasColl(cx3, n2);
         } else {
-            var13 = false;
+            hasColl = false;
         }
-        if (var13) {
+        if (hasColl) {
             this.inCeiling = true;
         }
     }
@@ -208,27 +208,27 @@ class BoilerRoom extends en.Mob {
             }
         }
         var get2: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
-        var var10: Null<Int> = 0;
-        var var12: Null<Float> = 0.5;
-        var var13: Null<Float> = 0.5;
-        if (var13 == null) {
-            var13 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var12 == null) {
-            var12 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var10 == null) {
-            var10 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(get2, "fxEyeGlow", var10);
+        var hSprite: HSprite = new HSprite(get2, "fxEyeGlow", n);
         if (null != null) {
             null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var12, Float);
-        pivot2.centerFactorY = cast(var13, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (null != null) {
             hSprite.smooth = null;
         }
@@ -251,14 +251,14 @@ class BoilerRoom extends en.Mob {
     }
 
     public override function canCrawlThrought(x: Int, y: Int): Bool {
-        var var3: LevelMap = (this._level == null ? null : this._level.map);
-        var var17: Int;
-        if (x >= 0 && x < var3.wid && y >= 0 && y < var3.hei) {
-            var17 = var3.collisions[x + y * var3.wid];
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var collision: Int;
+        if (x >= 0 && x < levelMap.wid && y >= 0 && y < levelMap.hei) {
+            collision = levelMap.collisions[x + y * levelMap.wid];
         } else {
             return false;
         }
-        return var17 & 64 != 0;
+        return collision & 64 != 0;
     }
 
     public function initPaws(): Void {
@@ -304,18 +304,18 @@ class BoilerRoom extends en.Mob {
 
     public override function dispose(): Void {
         super.dispose();
-        var tentacleCount2: Int = this.tentacleCount;
-        for (i in 0...tentacleCount2) {
+        var tentacleCount: Int = this.tentacleCount;
+        for (i in 0...tentacleCount) {
             if (this.tentacles[i] != null) {
                 this.tentacles[i].dispose();
             }
             this.tentacles[i] = null;
         }
-        var path2: Array<tool.CPoint> = cast this.path;
-        path2.splice(0, path2.length);
-        var eye2: HSprite = this.eye;
-        if (eye2 != null && eye2.parent != null) {
-            eye2.parent.removeChild(eye2);
+        var path: Array<tool.CPoint> = cast this.path;
+        path.splice(0, path.length);
+        var eye: HSprite = this.eye;
+        if (eye != null && eye.parent != null) {
+            eye.parent.removeChild(eye);
         }
         this.eye = null;
     }
@@ -331,10 +331,10 @@ class BoilerRoom extends en.Mob {
             var loader2: hxd.res.Loader = hxd.Res.get_loader();
             super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader2.loadCache("atlas/boilerroom_n.png", hxd.res.Image) : hxd.res.Image)));
         }
-        var spr2: HSprite = this.spr;
-        var var59: Float = 0.9 + Math.random() * 0.09999999999999998;
-        spr2.scaleX = var59;
-        spr2.scaleY = var59;
+        var spr: HSprite = this.spr;
+        var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
+        spr.scaleX = scaleX;
+        spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15 || this.moveBlocked());
         var anim: AnimManager = this.spr.get_anim();
         if (this._infos == null) {
@@ -375,241 +375,241 @@ class BoilerRoom extends en.Mob {
         atk.useSoundsFromMob(inf);
         atk.dynOnChargeStart = function(): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-                if (!loop2.destroyed && loop2.stack.length > 0) {
-                    loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+                var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+                if (!loop.destroyed && loop.stack.length > 0) {
+                    loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
                 }
             }
             atk.playChargeSfx(null, null);
             announced= false;
-            var oneWayToDestroyCandidates2: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
-            oneWayToDestroyCandidates2.splice(0, oneWayToDestroyCandidates2.length);
+            var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
+            oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
             for (entity in this._level.listCurrentQuadElements) {
-                var areaVertUp2: tool.Area;
-                areaVertUp2 = this.areaVertUp;
-                var var87: Bool;
-                if(entity.life<=0 || entity.destroyed){var87=false;} else {
+                var areaVertUp: tool.Area;
+                areaVertUp = this.areaVertUp;
+                var flag: Bool;
+                if(entity.life<=0 || entity.destroyed){flag=false;} else {
                     if (entity.useRectHitbox) {
-                        if (areaVertUp2.isCircle) {
-                            var var31: Float;
-                            if (areaVertUp2.relativeTo == null) {
-                                var31 = areaVertUp2.x;
+                        if (areaVertUp.isCircle) {
+                            var value: Float;
+                            if (areaVertUp.relativeTo == null) {
+                                value = areaVertUp.x;
                             } else {
                                 var relativeTo2: Entity;
-                                relativeTo2 = areaVertUp2.relativeTo;
-                                var31 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                relativeTo2 = areaVertUp.relativeTo;
+                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
-                            var var36: Bool;
-                            if (var31 >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                var var117: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var117 = areaVertUp2.x;
+                            var flag2: Bool;
+                            if (value >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var value2: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value2 = areaVertUp.x;
                                 } else {
                                     var relativeTo3: Entity;
-                                    relativeTo3 = areaVertUp2.relativeTo;
-                                    var117 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                    relativeTo3 = areaVertUp.relativeTo;
+                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                var36 = var117 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var36 = false;
+                                flag2 = false;
                             }
-                            var var38: Bool;
-                            if (var36) {
-                                var var148: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var148 = areaVertUp2.y;
+                            var flag3: Bool;
+                            if (flag2) {
+                                var value3: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value3 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity;
-                                        relativeTo4 = areaVertUp2.relativeTo;
-                                        var148 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo4 = areaVertUp.relativeTo;
+                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo5: Entity;
-                                        relativeTo5 = areaVertUp2.relativeTo;
-                                        var148 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo5 = areaVertUp.relativeTo;
+                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var38 = var148 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var38 = false;
+                                flag3 = false;
                             }
-                            if (var38) {
-                                var var208: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var208 = areaVertUp2.y;
+                            if (flag3) {
+                                var value4: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value4 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity;
-                                        relativeTo6 = areaVertUp2.relativeTo;
-                                        var208 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo6 = areaVertUp.relativeTo;
+                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo7: Entity;
-                                        relativeTo7 = areaVertUp2.relativeTo;
-                                        var208 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo7 = areaVertUp.relativeTo;
+                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var87 = var208 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value4 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var87 = false;
+                                flag = false;
                             }
                         } else {
-                            var var270: Float;
-                            if (areaVertUp2.relativeTo == null) {
-                                var270 = areaVertUp2.x;
+                            var value5: Float;
+                            if (areaVertUp.relativeTo == null) {
+                                value5 = areaVertUp.x;
                             } else {
                                 var relativeTo8: Entity;
-                                relativeTo8 = areaVertUp2.relativeTo;
-                                var270 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                relativeTo8 = areaVertUp.relativeTo;
+                                value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
-                            var var321: Bool;
-                            if (var270 >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertUp2.widPx * 0.5) {
-                                var var296: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var296 = areaVertUp2.x;
+                            var flag4: Bool;
+                            if (value5 >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertUp.widPx * 0.5) {
+                                var value7: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value7 = areaVertUp.x;
                                 } else {
                                     var relativeTo9: Entity;
-                                    relativeTo9 = areaVertUp2.relativeTo;
-                                    var296 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                    relativeTo9 = areaVertUp.relativeTo;
+                                    value7 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                var321 = var296 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertUp2.widPx * 0.5;
+                                flag4 = value7 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertUp.widPx * 0.5;
                             } else {
-                                var321 = false;
+                                flag4 = false;
                             }
-                            var var376: Bool;
-                            if (var321) {
-                                var var323: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var323 = areaVertUp2.y;
+                            var flag6: Bool;
+                            if (flag4) {
+                                var value8: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value8 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity;
-                                        relativeTo10 = areaVertUp2.relativeTo;
-                                        var323 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo10 = areaVertUp.relativeTo;
+                                        value8 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo11: Entity;
-                                        relativeTo11 = areaVertUp2.relativeTo;
-                                        var323 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo11 = areaVertUp.relativeTo;
+                                        value8 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var376 = var323 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertUp2.heiPx * 0.5;
+                                flag6 = value8 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertUp.heiPx * 0.5;
                             } else {
-                                var376 = false;
+                                flag6 = false;
                             }
-                            if (var376) {
-                                var var378: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var378 = areaVertUp2.y;
+                            if (flag6) {
+                                var value9: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value9 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity;
-                                        relativeTo12 = areaVertUp2.relativeTo;
-                                        var378 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo12 = areaVertUp.relativeTo;
+                                        value9 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo13: Entity;
-                                        relativeTo13 = areaVertUp2.relativeTo;
-                                        var378 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo13 = areaVertUp.relativeTo;
+                                        value9 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var87 = var378 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertUp2.heiPx * 0.5;
+                                flag = value9 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertUp.heiPx * 0.5;
                             } else {
-                                var87 = false;
+                                flag = false;
                             }
                         }
                     } else {
-                        if (areaVertUp2.isCircle) {
-                            var var436: Float;
-                            if (areaVertUp2.relativeTo == null) {
-                                var436 = areaVertUp2.x;
+                        if (areaVertUp.isCircle) {
+                            var value10: Float;
+                            if (areaVertUp.relativeTo == null) {
+                                value10 = areaVertUp.x;
                             } else {
                                 var relativeTo14: Entity;
-                                relativeTo14 = areaVertUp2.relativeTo;
-                                var436 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                relativeTo14 = areaVertUp.relativeTo;
+                                value10 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
-                            var var452: Float;
-                            if (areaVertUp2.relativeTo == null) {
-                                var452 = areaVertUp2.y;
+                            var value11: Float;
+                            if (areaVertUp.relativeTo == null) {
+                                value11 = areaVertUp.y;
                             } else {
-                                if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                if (areaVertUp.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity;
-                                    relativeTo15 = areaVertUp2.relativeTo;
-                                    var452 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    relativeTo15 = areaVertUp.relativeTo;
+                                    value11 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                 } else {
                                     var relativeTo16: Entity;
-                                    relativeTo16 = areaVertUp2.relativeTo;
-                                    var452 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp2.y;
+                                    relativeTo16 = areaVertUp.relativeTo;
+                                    value11 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp.y;
                                 }
                             }
-                            var var494: Float;
-                            var494 = (entity.cx + entity.xr) * 24.0;
-                            var var504: Float;
-                            var504 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
-                            var87 = (var436 - var494) * (var436 - var494) + (var452 - var504) * (var452 - var504) <= (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
+                            var value12: Float;
+                            value12 = (entity.cx + entity.xr) * 24.0;
+                            var value13: Float;
+                            value13 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+                            flag = (value10 - value12) * (value10 - value12) + (value11 - value13) * (value11 - value13) <= (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                         } else {
-                            var var532: Float;
-                            if (areaVertUp2.relativeTo == null) {
-                                var532 = areaVertUp2.x;
+                            var value14: Float;
+                            if (areaVertUp.relativeTo == null) {
+                                value14 = areaVertUp.x;
                             } else {
                                 var relativeTo17: Entity;
-                                relativeTo17 = areaVertUp2.relativeTo;
-                                var532 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                relativeTo17 = areaVertUp.relativeTo;
+                                value14 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
-                            var var590: Bool;
-                            if ((entity.cx + entity.xr) * 24.0 >= var532 - areaVertUp2.widPx * 0.5 - entity.radius * 0.75) {
-                                var var562: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var562 = areaVertUp2.x;
+                            var flag7: Bool;
+                            if ((entity.cx + entity.xr) * 24.0 >= value14 - areaVertUp.widPx * 0.5 - entity.radius * 0.75) {
+                                var value15: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value15 = areaVertUp.x;
                                 } else {
                                     var relativeTo18: Entity;
-                                    relativeTo18 = areaVertUp2.relativeTo;
-                                    var562 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                    relativeTo18 = areaVertUp.relativeTo;
+                                    value15 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                var590 = (entity.cx + entity.xr) * 24.0 < var562 + areaVertUp2.widPx * 0.5 + entity.radius * 0.75;
+                                flag7 = (entity.cx + entity.xr) * 24.0 < value15 + areaVertUp.widPx * 0.5 + entity.radius * 0.75;
                             } else {
-                                var590 = false;
+                                flag7 = false;
                             }
-                            var var648: Bool;
-                            if (var590) {
-                                var var593: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var593 = areaVertUp2.y;
+                            var flag8: Bool;
+                            if (flag7) {
+                                var value16: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value16 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity;
-                                        relativeTo19 = areaVertUp2.relativeTo;
-                                        var593 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo19 = areaVertUp.relativeTo;
+                                        value16 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo20: Entity;
-                                        relativeTo20 = areaVertUp2.relativeTo;
-                                        var593 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo20 = areaVertUp.relativeTo;
+                                        value16 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var648 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 >= var593 - areaVertUp2.heiPx * 0.5 - entity.radius * 0.75;
+                                flag8 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 >= value16 - areaVertUp.heiPx * 0.5 - entity.radius * 0.75;
                             } else {
-                                var648 = false;
+                                flag8 = false;
                             }
-                            if (var648) {
-                                var var651: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var651 = areaVertUp2.y;
+                            if (flag8) {
+                                var value17: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value17 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity;
-                                        relativeTo21 = areaVertUp2.relativeTo;
-                                        var651 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo21 = areaVertUp.relativeTo;
+                                        value17 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
                                         var relativeTo22: Entity;
-                                        relativeTo22 = areaVertUp2.relativeTo;
-                                        var651 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp2.y;
+                                        relativeTo22 = areaVertUp.relativeTo;
+                                        value17 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var87 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 < var651 + areaVertUp2.heiPx * 0.5 + entity.radius * 0.75;
+                                flag = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 < value17 + areaVertUp.heiPx * 0.5 + entity.radius * 0.75;
                             } else {
-                                var87 = false;
+                                flag = false;
                             }
                         }
                     }
                 }
-                if (var87 && Std.is(entity, en.inter.BreakableOneWay)) {
+                if (flag && Std.is(entity, en.inter.BreakableOneWay)) {
                     this.oneWayToDestroyCandidates.push((cast entity : en.inter.BreakableOneWay));
                 }
             }
@@ -621,33 +621,33 @@ class BoilerRoom extends en.Mob {
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
         };
-        atk.dynOnCharging = function(__lam0: Float): Void {
-            var var6: Bool = announced;
-            if (!var6) {
+        atk.dynOnCharging = function(animPositionY: Float): Void {
+            var announced3: Bool = announced;
+            if (!announced3) {
                 var chargeF2: Float = atk.chargeF;
-                var var47: Float = (chargeF2 > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0);
-                if (var47 <= 0.32) {
+                var framesToSec2: Float = (chargeF2 > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0);
+                if (framesToSec2 <= 0.32) {
                     announced= true;
                     this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
                 }
             }
             var propsStayDuration: Float = cast(inf.props.stayDuration, Float);
-            if (propsStayDuration < __lam0 && !this.hasCCTarget) {
-                var var21: LevelMap = (this._level == null ? null : this._level.map);
-                var ceilY: Int = var21.getCeilY(this.cx, this.cy, null, null);
+            if (propsStayDuration < animPositionY && !this.hasCCTarget) {
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null);
                 var extraY = (ceilY+1)*24; var targetSprPosY: Float = this.get_targetSprPosY();
-                var var78: en.mob.BoilerRoom = this;
-                var78.bodyHitPositionY = Math.max(extraY, targetSprPosY - cast(inf.props.height,Float)*24.0);
+                var this2: en.mob.BoilerRoom = this;
+                this2.bodyHitPositionY = Math.max(extraY, targetSprPosY - cast(inf.props.height,Float)*24.0);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
                 var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(__lam0: Dynamic): Void { this.animPositionY = cast(__lam0, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
+                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(animPositionY: Dynamic): Void { this.animPositionY = cast(animPositionY, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.get_targetSprPosX(), this.animPositionY, this.get_targetSprPosX(), this.bodyHitPositionY, 9109564);
                 if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                    var loop2: AnimManager;
-                    loop2 = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
-                    if (!loop2.destroyed && loop2.stack.length > 0) {
-                        loop2.stack[loop2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+                    var loop: AnimManager;
+                    loop = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
+                    if (!loop.destroyed && loop.stack.length > 0) {
+                        loop.stack[loop.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                     }
                 }
             }
@@ -664,9 +664,9 @@ class BoilerRoom extends en.Mob {
         };
         atk.dynOnExecute = function(this_: Float): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play2.destroyed && play2.stack.length > 0) {
-                    play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+                var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                 }
             }
             this.lockAiS(inf.lockAiAfter);
@@ -674,214 +674,214 @@ class BoilerRoom extends en.Mob {
             if (this._team == null) {
                 o = null;
             } else {
-                var var66: tool.Team = this._team;
-                o = var66.opponentsIterator.reset(var66);
+                var team: tool.Team = this._team;
+                o = team.opponentsIterator.reset(team);
             }
             while (o.hasNext()) {
                 var o1: Entity = o.next();
-                var areaVertUp2: tool.Area = this.areaVertUp;
-                var var74: Bool;
+                var areaVertUp: tool.Area = this.areaVertUp;
+                var flag9: Bool;
                 if (o1.life > 0 && !o1.destroyed) {
                     if (o1.useRectHitbox) {
-                        if (areaVertUp2.isCircle) {
-                            var var27: Float;
-                            if (areaVertUp2.relativeTo == null) {
-                                var27 = areaVertUp2.x;
+                        if (areaVertUp.isCircle) {
+                            var value6: Float;
+                            if (areaVertUp.relativeTo == null) {
+                                value6 = areaVertUp.x;
                             } else {
-                                var relativeTo2: Entity = areaVertUp2.relativeTo;
-                                var27 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                var relativeTo2: Entity = areaVertUp.relativeTo;
+                                value6 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
-                            var var32: Bool;
-                            if (var27 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                var var104: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var104 = areaVertUp2.x;
+                            var flag5: Bool;
+                            if (value6 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var value18: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value18 = areaVertUp.x;
                                 } else {
-                                    var relativeTo3: Entity = areaVertUp2.relativeTo;
-                                    var104 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                    var relativeTo3: Entity = areaVertUp.relativeTo;
+                                    value18 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                var32 = var104 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag5 = value18 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var32 = false;
+                                flag5 = false;
                             }
-                            var var34: Bool;
-                            if (var32) {
-                                var var135: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var135 = areaVertUp2.y;
+                            var flag10: Bool;
+                            if (flag5) {
+                                var value19: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value19 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo4: Entity = areaVertUp2.relativeTo;
-                                        var135 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
+                                        var relativeTo4: Entity = areaVertUp.relativeTo;
+                                        value19 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
-                                        var relativeTo5: Entity = areaVertUp2.relativeTo;
-                                        var135 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp2.y;
+                                        var relativeTo5: Entity = areaVertUp.relativeTo;
+                                        value19 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var34 = var135 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag10 = value19 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var34 = false;
+                                flag10 = false;
                             }
-                            if (var34) {
-                                var var195: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var195 = areaVertUp2.y;
+                            if (flag10) {
+                                var value20: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value20 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo6: Entity = areaVertUp2.relativeTo;
-                                        var195 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
+                                        var relativeTo6: Entity = areaVertUp.relativeTo;
+                                        value20 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
-                                        var relativeTo7: Entity = areaVertUp2.relativeTo;
-                                        var195 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp2.y;
+                                        var relativeTo7: Entity = areaVertUp.relativeTo;
+                                        value20 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var74 = var195 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag9 = value20 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var74 = false;
+                                flag9 = false;
                             }
                         } else {
-                            var var257: Float;
-                            if (areaVertUp2.relativeTo == null) {
-                                var257 = areaVertUp2.x;
+                            var value21: Float;
+                            if (areaVertUp.relativeTo == null) {
+                                value21 = areaVertUp.x;
                             } else {
-                                var relativeTo8: Entity = areaVertUp2.relativeTo;
-                                var257 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                var relativeTo8: Entity = areaVertUp.relativeTo;
+                                value21 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
-                            var var308: Bool;
-                            if (var257 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp2.widPx * 0.5) {
-                                var var283: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var283 = areaVertUp2.x;
+                            var flag11: Bool;
+                            if (value21 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp.widPx * 0.5) {
+                                var value22: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value22 = areaVertUp.x;
                                 } else {
-                                    var relativeTo9: Entity = areaVertUp2.relativeTo;
-                                    var283 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                    var relativeTo9: Entity = areaVertUp.relativeTo;
+                                    value22 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                var308 = var283 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp2.widPx * 0.5;
+                                flag11 = value22 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp.widPx * 0.5;
                             } else {
-                                var308 = false;
+                                flag11 = false;
                             }
-                            var var363: Bool;
-                            if (var308) {
-                                var var310: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var310 = areaVertUp2.y;
+                            var flag12: Bool;
+                            if (flag11) {
+                                var value23: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value23 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo10: Entity = areaVertUp2.relativeTo;
-                                        var310 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
+                                        var relativeTo10: Entity = areaVertUp.relativeTo;
+                                        value23 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
-                                        var relativeTo11: Entity = areaVertUp2.relativeTo;
-                                        var310 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp2.y;
+                                        var relativeTo11: Entity = areaVertUp.relativeTo;
+                                        value23 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var363 = var310 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp2.heiPx * 0.5;
+                                flag12 = value23 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp.heiPx * 0.5;
                             } else {
-                                var363 = false;
+                                flag12 = false;
                             }
-                            if (var363) {
-                                var var365: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var365 = areaVertUp2.y;
+                            if (flag12) {
+                                var value24: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value24 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo12: Entity = areaVertUp2.relativeTo;
-                                        var365 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
+                                        var relativeTo12: Entity = areaVertUp.relativeTo;
+                                        value24 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
-                                        var relativeTo13: Entity = areaVertUp2.relativeTo;
-                                        var365 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp2.y;
+                                        var relativeTo13: Entity = areaVertUp.relativeTo;
+                                        value24 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var74 = var365 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp2.heiPx * 0.5;
+                                flag9 = value24 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp.heiPx * 0.5;
                             } else {
-                                var74 = false;
+                                flag9 = false;
                             }
                         }
                     } else {
-                        if (areaVertUp2.isCircle) {
-                            var var423: Float;
-                            if (areaVertUp2.relativeTo == null) {
-                                var423 = areaVertUp2.x;
+                        if (areaVertUp.isCircle) {
+                            var value25: Float;
+                            if (areaVertUp.relativeTo == null) {
+                                value25 = areaVertUp.x;
                             } else {
-                                var relativeTo14: Entity = areaVertUp2.relativeTo;
-                                var423 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                var relativeTo14: Entity = areaVertUp.relativeTo;
+                                value25 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
-                            var var439: Float;
-                            if (areaVertUp2.relativeTo == null) {
-                                var439 = areaVertUp2.y;
+                            var value26: Float;
+                            if (areaVertUp.relativeTo == null) {
+                                value26 = areaVertUp.y;
                             } else {
-                                if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                    var relativeTo15: Entity = areaVertUp2.relativeTo;
-                                    var439 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                if (areaVertUp.relativeTo.affects[0].length > 0) {
+                                    var relativeTo15: Entity = areaVertUp.relativeTo;
+                                    value26 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                 } else {
-                                    var relativeTo16: Entity = areaVertUp2.relativeTo;
-                                    var439 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp2.y;
+                                    var relativeTo16: Entity = areaVertUp.relativeTo;
+                                    value26 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp.y;
                                 }
                             }
-                            var var481: Float = (o1.cx + o1.xr) * 24.0;
-                            var var491: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                            var74 = (var423 - var481) * (var423 - var481) + (var439 - var491) * (var439 - var491) <= (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                            var value27: Float = (o1.cx + o1.xr) * 24.0;
+                            var value28: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
+                            flag9 = (value25 - value27) * (value25 - value27) + (value26 - value28) * (value26 - value28) <= (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
                         } else {
-                            var var519: Float;
-                            if (areaVertUp2.relativeTo == null) {
-                                var519 = areaVertUp2.x;
+                            var value29: Float;
+                            if (areaVertUp.relativeTo == null) {
+                                value29 = areaVertUp.x;
                             } else {
-                                var relativeTo17: Entity = areaVertUp2.relativeTo;
-                                var519 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                var relativeTo17: Entity = areaVertUp.relativeTo;
+                                value29 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
-                            var var577: Bool;
-                            if ((o1.cx + o1.xr) * 24.0 >= var519 - areaVertUp2.widPx * 0.5 - o1.radius * 0.75) {
-                                var var549: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var549 = areaVertUp2.x;
+                            var flag13: Bool;
+                            if ((o1.cx + o1.xr) * 24.0 >= value29 - areaVertUp.widPx * 0.5 - o1.radius * 0.75) {
+                                var value30: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value30 = areaVertUp.x;
                                 } else {
-                                    var relativeTo18: Entity = areaVertUp2.relativeTo;
-                                    var549 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                    var relativeTo18: Entity = areaVertUp.relativeTo;
+                                    value30 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                var577 = (o1.cx + o1.xr) * 24.0 < var549 + areaVertUp2.widPx * 0.5 + o1.radius * 0.75;
+                                flag13 = (o1.cx + o1.xr) * 24.0 < value30 + areaVertUp.widPx * 0.5 + o1.radius * 0.75;
                             } else {
-                                var577 = false;
+                                flag13 = false;
                             }
-                            var var635: Bool;
-                            if (var577) {
-                                var var580: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var580 = areaVertUp2.y;
+                            var flag14: Bool;
+                            if (flag13) {
+                                var value31: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value31 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo19: Entity = areaVertUp2.relativeTo;
-                                        var580 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
+                                        var relativeTo19: Entity = areaVertUp.relativeTo;
+                                        value31 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
-                                        var relativeTo20: Entity = areaVertUp2.relativeTo;
-                                        var580 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp2.y;
+                                        var relativeTo20: Entity = areaVertUp.relativeTo;
+                                        value31 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var635 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var580 - areaVertUp2.heiPx * 0.5 - o1.radius * 0.75;
+                                flag14 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value31 - areaVertUp.heiPx * 0.5 - o1.radius * 0.75;
                             } else {
-                                var635 = false;
+                                flag14 = false;
                             }
-                            if (var635) {
-                                var var638: Float;
-                                if (areaVertUp2.relativeTo == null) {
-                                    var638 = areaVertUp2.y;
+                            if (flag14) {
+                                var value32: Float;
+                                if (areaVertUp.relativeTo == null) {
+                                    value32 = areaVertUp.y;
                                 } else {
-                                    if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                        var relativeTo21: Entity = areaVertUp2.relativeTo;
-                                        var638 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    if (areaVertUp.relativeTo.affects[0].length > 0) {
+                                        var relativeTo21: Entity = areaVertUp.relativeTo;
+                                        value32 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                     } else {
-                                        var relativeTo22: Entity = areaVertUp2.relativeTo;
-                                        var638 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp2.y;
+                                        var relativeTo22: Entity = areaVertUp.relativeTo;
+                                        value32 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                var74 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var638 + areaVertUp2.heiPx * 0.5 + o1.radius * 0.75;
+                                flag9 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value32 + areaVertUp.heiPx * 0.5 + o1.radius * 0.75;
                             } else {
-                                var74 = false;
+                                flag9 = false;
                             }
                         }
                     }
                 } else {
-                    var74 = false;
+                    flag9 = false;
                 }
-                if (var74) {
+                if (flag9) {
                     var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     ad.addTag(7);
                     tool.atk.AttackUtils.hit(ad, o1);
@@ -897,8 +897,8 @@ class BoilerRoom extends en.Mob {
                 for (e in this.oneWayToDestroyCandidates) {
                     e.kill();
                 }
-                var oneWayToDestroyCandidates2: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
-                oneWayToDestroyCandidates2.splice(0, oneWayToDestroyCandidates2.length);
+                var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
+                oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
             }
         };
         atk.dynOnAttackAnim = function(): Void {
@@ -919,241 +919,241 @@ class BoilerRoom extends en.Mob {
         atk2.useSoundsFromMob(inf);
         atk2.dynOnChargeStart = function(): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-                if (!loop2.destroyed && loop2.stack.length > 0) {
-                    loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+                var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+                if (!loop.destroyed && loop.stack.length > 0) {
+                    loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
                 }
             }
             atk2.playChargeSfx(null, null);
             announced1= false;
-            var oneWayToDestroyCandidates2: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
-            oneWayToDestroyCandidates2.splice(0, oneWayToDestroyCandidates2.length);
+            var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
+            oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
             for (entity in this._level.listCurrentQuadElements) {
-                var areaVertBot2: tool.Area;
-                areaVertBot2 = this.areaVertBot;
-                var var87: Bool;
-                if(entity.life<=0 || entity.destroyed){var87=false;} else {
+                var areaVertBot: tool.Area;
+                areaVertBot = this.areaVertBot;
+                var flag: Bool;
+                if(entity.life<=0 || entity.destroyed){flag=false;} else {
                     if (entity.useRectHitbox) {
-                        if (areaVertBot2.isCircle) {
-                            var var31: Float;
-                            if (areaVertBot2.relativeTo == null) {
-                                var31 = areaVertBot2.x;
+                        if (areaVertBot.isCircle) {
+                            var value: Float;
+                            if (areaVertBot.relativeTo == null) {
+                                value = areaVertBot.x;
                             } else {
                                 var relativeTo2: Entity;
-                                relativeTo2 = areaVertBot2.relativeTo;
-                                var31 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                relativeTo2 = areaVertBot.relativeTo;
+                                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                             }
-                            var var36: Bool;
-                            if (var31 >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                var var117: Float;
-                                if (areaVertBot2.relativeTo == null) {
-                                    var117 = areaVertBot2.x;
+                            var flag2: Bool;
+                            if (value >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var value2: Float;
+                                if (areaVertBot.relativeTo == null) {
+                                    value2 = areaVertBot.x;
                                 } else {
                                     var relativeTo3: Entity;
-                                    relativeTo3 = areaVertBot2.relativeTo;
-                                    var117 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                    relativeTo3 = areaVertBot.relativeTo;
+                                    value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                 }
-                                var36 = var117 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var36 = false;
+                                flag2 = false;
                             }
-                            var var38: Bool;
-                            if (var36) {
-                                var var148: Float;
-                                if (areaVertBot2.relativeTo == null) {
-                                    var148 = areaVertBot2.y;
+                            var flag3: Bool;
+                            if (flag2) {
+                                var value3: Float;
+                                if (areaVertBot.relativeTo == null) {
+                                    value3 = areaVertBot.y;
                                 } else {
-                                    if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo4: Entity;
-                                        relativeTo4 = areaVertBot2.relativeTo;
-                                        var148 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo4 = areaVertBot.relativeTo;
+                                        value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo5: Entity;
-                                        relativeTo5 = areaVertBot2.relativeTo;
-                                        var148 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo5 = areaVertBot.relativeTo;
+                                        value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertBot.y;
                                     }
                                 }
-                                var38 = var148 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var38 = false;
+                                flag3 = false;
                             }
-                            if (var38) {
-                                var var208: Float;
-                                if (areaVertBot2.relativeTo == null) {
-                                    var208 = areaVertBot2.y;
+                            if (flag3) {
+                                var value4: Float;
+                                if (areaVertBot.relativeTo == null) {
+                                    value4 = areaVertBot.y;
                                 } else {
-                                    if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo6: Entity;
-                                        relativeTo6 = areaVertBot2.relativeTo;
-                                        var208 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo6 = areaVertBot.relativeTo;
+                                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo7: Entity;
-                                        relativeTo7 = areaVertBot2.relativeTo;
-                                        var208 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo7 = areaVertBot.relativeTo;
+                                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertBot.y;
                                     }
                                 }
-                                var87 = var208 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value4 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var87 = false;
+                                flag = false;
                             }
                         } else {
-                            var var270: Float;
-                            if (areaVertBot2.relativeTo == null) {
-                                var270 = areaVertBot2.x;
+                            var value5: Float;
+                            if (areaVertBot.relativeTo == null) {
+                                value5 = areaVertBot.x;
                             } else {
                                 var relativeTo8: Entity;
-                                relativeTo8 = areaVertBot2.relativeTo;
-                                var270 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                relativeTo8 = areaVertBot.relativeTo;
+                                value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                             }
-                            var var321: Bool;
-                            if (var270 >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertBot2.widPx * 0.5) {
-                                var var296: Float;
-                                if (areaVertBot2.relativeTo == null) {
-                                    var296 = areaVertBot2.x;
+                            var flag4: Bool;
+                            if (value5 >= (entity.cx + entity.xr) * 24.0 - entity.radius - areaVertBot.widPx * 0.5) {
+                                var value7: Float;
+                                if (areaVertBot.relativeTo == null) {
+                                    value7 = areaVertBot.x;
                                 } else {
                                     var relativeTo9: Entity;
-                                    relativeTo9 = areaVertBot2.relativeTo;
-                                    var296 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                    relativeTo9 = areaVertBot.relativeTo;
+                                    value7 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                 }
-                                var321 = var296 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertBot2.widPx * 0.5;
+                                flag4 = value7 < (entity.cx + entity.xr) * 24.0 + entity.radius + areaVertBot.widPx * 0.5;
                             } else {
-                                var321 = false;
+                                flag4 = false;
                             }
-                            var var376: Bool;
-                            if (var321) {
-                                var var323: Float;
-                                if (areaVertBot2.relativeTo == null) {
-                                    var323 = areaVertBot2.y;
+                            var flag6: Bool;
+                            if (flag4) {
+                                var value8: Float;
+                                if (areaVertBot.relativeTo == null) {
+                                    value8 = areaVertBot.y;
                                 } else {
-                                    if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo10: Entity;
-                                        relativeTo10 = areaVertBot2.relativeTo;
-                                        var323 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo10 = areaVertBot.relativeTo;
+                                        value8 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo11: Entity;
-                                        relativeTo11 = areaVertBot2.relativeTo;
-                                        var323 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo11 = areaVertBot.relativeTo;
+                                        value8 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertBot.y;
                                     }
                                 }
-                                var376 = var323 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertBot2.heiPx * 0.5;
+                                flag6 = value8 >= (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 - entity.hei * 0.5 - areaVertBot.heiPx * 0.5;
                             } else {
-                                var376 = false;
+                                flag6 = false;
                             }
-                            if (var376) {
-                                var var378: Float;
-                                if (areaVertBot2.relativeTo == null) {
-                                    var378 = areaVertBot2.y;
+                            if (flag6) {
+                                var value9: Float;
+                                if (areaVertBot.relativeTo == null) {
+                                    value9 = areaVertBot.y;
                                 } else {
-                                    if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo12: Entity;
-                                        relativeTo12 = areaVertBot2.relativeTo;
-                                        var378 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo12 = areaVertBot.relativeTo;
+                                        value9 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo13: Entity;
-                                        relativeTo13 = areaVertBot2.relativeTo;
-                                        var378 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo13 = areaVertBot.relativeTo;
+                                        value9 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertBot.y;
                                     }
                                 }
-                                var87 = var378 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertBot2.heiPx * 0.5;
+                                flag = value9 < (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 + entity.hei * 0.5 + areaVertBot.heiPx * 0.5;
                             } else {
-                                var87 = false;
+                                flag = false;
                             }
                         }
                     } else {
-                        if (areaVertBot2.isCircle) {
-                            var var436: Float;
-                            if (areaVertBot2.relativeTo == null) {
-                                var436 = areaVertBot2.x;
+                        if (areaVertBot.isCircle) {
+                            var value10: Float;
+                            if (areaVertBot.relativeTo == null) {
+                                value10 = areaVertBot.x;
                             } else {
                                 var relativeTo14: Entity;
-                                relativeTo14 = areaVertBot2.relativeTo;
-                                var436 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                relativeTo14 = areaVertBot.relativeTo;
+                                value10 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                             }
-                            var var452: Float;
-                            if (areaVertBot2.relativeTo == null) {
-                                var452 = areaVertBot2.y;
+                            var value11: Float;
+                            if (areaVertBot.relativeTo == null) {
+                                value11 = areaVertBot.y;
                             } else {
-                                if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                if (areaVertBot.relativeTo.affects[0].length > 0) {
                                     var relativeTo15: Entity;
-                                    relativeTo15 = areaVertBot2.relativeTo;
-                                    var452 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                    relativeTo15 = areaVertBot.relativeTo;
+                                    value11 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                 } else {
                                     var relativeTo16: Entity;
-                                    relativeTo16 = areaVertBot2.relativeTo;
-                                    var452 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertBot2.y;
+                                    relativeTo16 = areaVertBot.relativeTo;
+                                    value11 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertBot.y;
                                 }
                             }
-                            var var494: Float;
-                            var494 = (entity.cx + entity.xr) * 24.0;
-                            var var504: Float;
-                            var504 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
-                            var87 = (var436 - var494) * (var436 - var494) + (var452 - var504) * (var452 - var504) <= (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
+                            var value12: Float;
+                            value12 = (entity.cx + entity.xr) * 24.0;
+                            var value13: Float;
+                            value13 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+                            flag = (value10 - value12) * (value10 - value12) + (value11 - value13) * (value11 - value13) <= (areaVertBot.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (areaVertBot.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                         } else {
-                            var var532: Float;
-                            if (areaVertBot2.relativeTo == null) {
-                                var532 = areaVertBot2.x;
+                            var value14: Float;
+                            if (areaVertBot.relativeTo == null) {
+                                value14 = areaVertBot.x;
                             } else {
                                 var relativeTo17: Entity;
-                                relativeTo17 = areaVertBot2.relativeTo;
-                                var532 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                relativeTo17 = areaVertBot.relativeTo;
+                                value14 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                             }
-                            var var590: Bool;
-                            if ((entity.cx + entity.xr) * 24.0 >= var532 - areaVertBot2.widPx * 0.5 - entity.radius * 0.75) {
-                                var var562: Float;
-                                if (areaVertBot2.relativeTo == null) {
-                                    var562 = areaVertBot2.x;
+                            var flag7: Bool;
+                            if ((entity.cx + entity.xr) * 24.0 >= value14 - areaVertBot.widPx * 0.5 - entity.radius * 0.75) {
+                                var value15: Float;
+                                if (areaVertBot.relativeTo == null) {
+                                    value15 = areaVertBot.x;
                                 } else {
                                     var relativeTo18: Entity;
-                                    relativeTo18 = areaVertBot2.relativeTo;
-                                    var562 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                    relativeTo18 = areaVertBot.relativeTo;
+                                    value15 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                 }
-                                var590 = (entity.cx + entity.xr) * 24.0 < var562 + areaVertBot2.widPx * 0.5 + entity.radius * 0.75;
+                                flag7 = (entity.cx + entity.xr) * 24.0 < value15 + areaVertBot.widPx * 0.5 + entity.radius * 0.75;
                             } else {
-                                var590 = false;
+                                flag7 = false;
                             }
-                            var var648: Bool;
-                            if (var590) {
-                                var var593: Float;
-                                if (areaVertBot2.relativeTo == null) {
-                                    var593 = areaVertBot2.y;
+                            var flag8: Bool;
+                            if (flag7) {
+                                var value16: Float;
+                                if (areaVertBot.relativeTo == null) {
+                                    value16 = areaVertBot.y;
                                 } else {
-                                    if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo19: Entity;
-                                        relativeTo19 = areaVertBot2.relativeTo;
-                                        var593 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo19 = areaVertBot.relativeTo;
+                                        value16 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo20: Entity;
-                                        relativeTo20 = areaVertBot2.relativeTo;
-                                        var593 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo20 = areaVertBot.relativeTo;
+                                        value16 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertBot.y;
                                     }
                                 }
-                                var648 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 >= var593 - areaVertBot2.heiPx * 0.5 - entity.radius * 0.75;
+                                flag8 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 >= value16 - areaVertBot.heiPx * 0.5 - entity.radius * 0.75;
                             } else {
-                                var648 = false;
+                                flag8 = false;
                             }
-                            if (var648) {
-                                var var651: Float;
-                                if (areaVertBot2.relativeTo == null) {
-                                    var651 = areaVertBot2.y;
+                            if (flag8) {
+                                var value17: Float;
+                                if (areaVertBot.relativeTo == null) {
+                                    value17 = areaVertBot.y;
                                 } else {
-                                    if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                    if (areaVertBot.relativeTo.affects[0].length > 0) {
                                         var relativeTo21: Entity;
-                                        relativeTo21 = areaVertBot2.relativeTo;
-                                        var651 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo21 = areaVertBot.relativeTo;
+                                        value17 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                     } else {
                                         var relativeTo22: Entity;
-                                        relativeTo22 = areaVertBot2.relativeTo;
-                                        var651 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertBot2.y;
+                                        relativeTo22 = areaVertBot.relativeTo;
+                                        value17 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertBot.y;
                                     }
                                 }
-                                var87 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 < var651 + areaVertBot2.heiPx * 0.5 + entity.radius * 0.75;
+                                flag = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5 < value17 + areaVertBot.heiPx * 0.5 + entity.radius * 0.75;
                             } else {
-                                var87 = false;
+                                flag = false;
                             }
                         }
                     }
                 }
-                if (var87 && Std.is(entity, en.inter.BreakableOneWay)) {
+                if (flag && Std.is(entity, en.inter.BreakableOneWay)) {
                     this.oneWayToDestroyCandidates.push((cast entity : en.inter.BreakableOneWay));
                 }
             }
@@ -1165,34 +1165,34 @@ class BoilerRoom extends en.Mob {
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
         };
-        atk2.dynOnCharging = function(__lam0: Float): Void {
-            var var6: Bool = announced1;
-            if (!var6) {
+        atk2.dynOnCharging = function(animPositionY: Float): Void {
+            var announced3: Bool = announced1;
+            if (!announced3) {
                 var chargeF2: Float = atk2.chargeF;
-                var var46: Float = (chargeF2 > 0.0 ? atk2.framesToSec(atk2.chargeF) : 0.0);
-                if (var46 <= 0.32) {
+                var framesToSec3: Float = (chargeF2 > 0.0 ? atk2.framesToSec(atk2.chargeF) : 0.0);
+                if (framesToSec3 <= 0.32) {
                     announced1= true;
                     this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
                 }
             }
             var propsStayDuration: Float = cast(inf.props.stayDuration, Float);
-            if (propsStayDuration < __lam0 && !this.hasCCTarget) {
-                var var21: LevelMap = (this._level == null ? null : this._level.map);
-                var groundY: Int = var21.getGroundY(this.cx, this.cy);
+            if (propsStayDuration < animPositionY && !this.hasCCTarget) {
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var groundY: Int = levelMap.getGroundY(this.cx, this.cy);
                 var targetSprPosY: Float = this.get_targetSprPosY();
-                var var75: en.mob.BoilerRoom = this;
-                var var80: Float = cast(inf.props.height, Float) * 24.0;
-                var75.bodyHitPositionY = Math.min(groundY * 24, targetSprPosY + var80);
+                var this3: en.mob.BoilerRoom = this;
+                var value33: Float = cast(inf.props.height, Float) * 24.0;
+                this3.bodyHitPositionY = Math.min(groundY * 24, targetSprPosY + value33);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
                 var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(__lam0: Dynamic): Void { this.animPositionY = cast(__lam0, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
+                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(animPositionY: Dynamic): Void { this.animPositionY = cast(animPositionY, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.get_targetSprPosX(), this.animPositionY, this.get_targetSprPosX(), this.bodyHitPositionY, 9109564);
                 if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                    var loop2: AnimManager;
-                    loop2 = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
-                    if (!loop2.destroyed && loop2.stack.length > 0) {
-                        loop2.stack[loop2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+                    var loop: AnimManager;
+                    loop = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
+                    if (!loop.destroyed && loop.stack.length > 0) {
+                        loop.stack[loop.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                     }
                 }
             }
@@ -1207,11 +1207,11 @@ class BoilerRoom extends en.Mob {
             var tweenieY: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedY = false; };
         };
-        atk2.dynOnExecute = function(rtLiftedArg0: Float): Void {
+        atk2.dynOnExecute = function(rtLiftedArg: Float): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-                if (!play2.destroyed && play2.stack.length > 0) {
-                    play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+                var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                 }
             }
             this.lockAiS(inf.lockAiAfter);
@@ -1221,8 +1221,8 @@ class BoilerRoom extends en.Mob {
                 for (e in this.oneWayToDestroyCandidates) {
                     e.kill();
                 }
-                var oneWayToDestroyCandidates2: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
-                oneWayToDestroyCandidates2.splice(0, oneWayToDestroyCandidates2.length);
+                var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
+                oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
             }
             this.setAffectS(63, cast(inf.props.duration, Float));
             this.inCeiling = false;
@@ -1248,15 +1248,15 @@ class BoilerRoom extends en.Mob {
         };
         atk1.dynOnChargeStart = function(): Void {
             if (inf1.chargeAnim != null && inf1.chargeAnimSpd != null) {
-                var loop2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
-                if (!loop2.destroyed && loop2.stack.length > 0) {
-                    loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+                var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+                if (!loop.destroyed && loop.stack.length > 0) {
+                    loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
                 }
             }
             atk1.playChargeSfx(null, null);
             announced2= false;
-            var oneWayToDestroyCandidates2: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
-            oneWayToDestroyCandidates2.splice(0, oneWayToDestroyCandidates2.length);
+            var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
+            oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
             for (entity in this._level.listCurrentQuadElements) {
                 if (atk1.getTouchingAreaFor(entity) != null && Std.is(entity, en.inter.BreakableOneWay)) {
                     this.oneWayToDestroyCandidates.push((cast entity : en.inter.BreakableOneWay));
@@ -1276,20 +1276,20 @@ class BoilerRoom extends en.Mob {
             this.hasCCTarget = false;
         };
         atk1.dynOnCharging = function(inf: Float): Void {
-            var var6: Bool = announced2;
-            if (!var6) {
+            var announced3: Bool = announced2;
+            if (!announced3) {
                 var chargeF2: Float = atk1.chargeF;
-                var var45: Float = (chargeF2 > 0.0 ? atk1.framesToSec(atk1.chargeF) : 0.0);
-                if (var45 <= 0.32) {
+                var framesToSec: Float = (chargeF2 > 0.0 ? atk1.framesToSec(atk1.chargeF) : 0.0);
+                if (framesToSec <= 0.32) {
                     announced2= true;
                     this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
                 }
             }
             var propsStayDuration: Float = cast(inf1.props.stayDuration, Float);
             if (inf < propsStayDuration) {
-                var charge2: Float = inf1.charge;
+                var charge: Float = inf1.charge;
                 var propsDelay: Float = cast(inf1.props.delay, Float);
-                if (charge2 * propsDelay < inf) {
+                if (charge * propsDelay < inf) {
                     this.animPositionX = this.get_targetSprPosX();
                     this.animPositionY = this.get_targetSprPosY();
                 }
@@ -1310,9 +1310,9 @@ class BoilerRoom extends en.Mob {
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.animPositionX, this.animPositionY, this.bodyHitPositionX, this.bodyHitPositionY, 9109564);
                 if (inf1.chargeAnim != null && inf1.chargeAnimSpd != null) {
-                    var loop2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null).loop(null);
-                    if (!loop2.destroyed && loop2.stack.length > 0) {
-                        loop2.stack[loop2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+                    var loop: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null).loop(null);
+                    if (!loop.destroyed && loop.stack.length > 0) {
+                        loop.stack[loop.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
                     }
                 }
             }
@@ -1325,14 +1325,14 @@ class BoilerRoom extends en.Mob {
             var currentCX: Int = Std.int(this.get_targetSprPosX() * 0.041666666666666664);
             var currentCY: Int = Std.int(this.get_targetSprPosY() * 0.041666666666666664);
             var map2: LevelMap = this._level.map;
-            var var26: Bool;
+            var hasColl: Bool;
             if (!(map2.hasColl(currentCX, currentCY))) {
                 var map3: LevelMap = this._level.map;
-                var26 = map3.hasColl(currentCX, currentCY + 1);
+                hasColl = map3.hasColl(currentCX, currentCY + 1);
             } else {
-                var26 = true;
+                hasColl = true;
             }
-            if (var26) {
+            if (hasColl) {
                 this._level.fx.wood(this.get_targetSprPosX(), this.get_targetSprPosY(), 100, null);
             }
             var tw2: Tweenie = this.tw;
@@ -1356,14 +1356,14 @@ class BoilerRoom extends en.Mob {
         atk1.dynOnExecute = (inf) -> {
             var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
             if (oneWayToDestroyCandidatesLength != 0) {
-                var audioTmp1 = this._level.lAudio;
-                var loaderTmp1 = hxd.Res.get_loader();
-                audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var audioTmp = this._level.lAudio;
+                var loaderTmp = hxd.Res.get_loader();
+                audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 for (e in this.oneWayToDestroyCandidates) {
                     e.kill();
                 }
-                var oneWayToDestroyCandidates2: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
-                oneWayToDestroyCandidates2.splice(0, oneWayToDestroyCandidates2.length);
+                var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
+                oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
             }
             this.lockAiS(inf1.lockAiAfter);
             return;
@@ -1384,116 +1384,116 @@ class BoilerRoom extends en.Mob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var var9: Null<Float>;
+        var runFactor: Null<Float>;
         if (this.aTarget != null) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var9 = this._infos.props.runFactor;
+            runFactor = this._infos.props.runFactor;
         } else {
-            var9 = cast 1;
+            runFactor = cast 1;
         }
-        var var29: Null<Float>;
+        var runFactor2: Null<Float>;
         if (this.isCrawling()) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var29 = this._infos.props.runFactor;
+            runFactor2 = this._infos.props.runFactor;
         } else {
-            var29 = cast 1;
+            runFactor2 = cast 1;
         }
-        return moveSpeedMul * cast(var9, Float) * cast(var29, Float);
+        return moveSpeedMul * cast(runFactor, Float) * cast(runFactor2, Float);
     }
 
     public function isCrawling(): Bool {
-        var var1: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        var var17: Int;
-        if (cx2 >= 0 && cx2 < var1.wid && cy2 >= 0 && cy2 < var1.hei) {
-            var17 = var1.collisions[cx2 + cy2 * var1.wid];
+        var collision: Int;
+        if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
+            collision = levelMap.collisions[cx2 + cy2 * levelMap.wid];
         } else {
             return false;
         }
-        return var17 & 64 != 0;
+        return collision & 64 != 0;
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var var90: Bool;
+        var flag: Bool;
         if (!this.black) {
-            var var3: Room;
+            var roomAt: Room;
             if (this._level == null) {
-                var3 = null;
+                roomAt = null;
             } else {
-                var var5: LevelMap = (this._level == null ? null : this._level.map);
-                var3 = var5.getRoomAt(this.cx, this.cy);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
-            if (var3 != null) {
-                var var36: Room;
+            if (roomAt != null) {
+                var roomAt2: Room;
                 if (e._level == null) {
-                    var36 = null;
+                    roomAt2 = null;
                 } else {
-                    var var38: LevelMap = (e._level == null ? null : e._level.map);
-                    var36 = var38.getRoomAt(e.cx, e.cy);
+                    var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                    roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
                 }
-                if (var36 != null) {
-                    var var44: Int;
+                if (roomAt2 != null) {
+                    var n: Int;
                     if (this._level == null) {
-                        var44 = -1;
+                        n = -1;
                     } else {
-                        var var46: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                         var cx2: Int;
                         cx2 = this.cx;
                         var cy2: Int;
                         cy2 = this.cy;
-                        var var54: Int = (cx2 >= 0 && cx2 < var46.wid && cy2 >= 0 && cy2 < var46.hei ? var46.cellToRoom[cx2 + cy2 * var46.wid] : -1);
-                        var44 = var54;
+                        var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
+                        n = cellToRoom;
                     }
-                    var var59: Int;
+                    var n2: Int;
                     if (e._level == null) {
-                        var59 = -1;
+                        n2 = -1;
                     } else {
-                        var var61: LevelMap = (e._level == null ? null : e._level.map);
+                        var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
                         var eCx: Int;
                         eCx = e.cx;
                         var eCy: Int;
                         eCy = e.cy;
-                        var var73: Int = (eCx >= 0 && eCx < var61.wid && eCy >= 0 && eCy < var61.hei ? var61.cellToRoom[eCx + eCy * var61.wid] : -1);
-                        var59 = var73;
+                        var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
+                        n2 = cellToRoom2;
                     }
-                    var90 = var44 == var59 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                    flag = n == n2 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
                 } else {
-                    var90 = false;
+                    flag = false;
                 }
             } else {
-                var90 = false;
+                flag = false;
             }
         } else {
-            var90 = false;
+            flag = false;
         }
-        var var17: Float;
-        if (var90) {
+        var value: Float;
+        if (flag) {
             if (e == null) {
-                var17 = 99999.0;
+                value = 99999.0;
             } else {
-                var var91: Float;
+                var value2: Float;
                 if (e == null) {
-                    var91 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var98: Float;
-                    var98 = this.cx + this.xr - (e.cx + e.xr);
-                    var var111: Float;
-                    var111 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    var91 = var98 * var98 + var111 * var111;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (e.cx + e.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var17 = Math.sqrt(var91);
+                value = Math.sqrt(value2);
             }
 
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        return var17 <= (cast 15) * cast(this._infos.props.range, Float);
+        return value <= (cast 15) * cast(this._infos.props.range, Float);
         } else {
             return false;
         }
@@ -1507,14 +1507,14 @@ class BoilerRoom extends en.Mob {
             var boilerRoomNavigationInstance: tool.BoilerRoomNavigation = tool.BoilerRoomNavigation.instance;
             var cy2: Int = this.cy;
             var aTargetCy: Int = this.aTarget.cy;
-            var var93: Int = Std.int(Math.abs(this.cx - this.aTarget.cx));
-            var var96: Int = Std.int(Math.abs(cy2 - aTargetCy));
-            var var102: Int = (var93 != 0 && var96 != 0 ? Std.int(10.0 * Math.sqrt(var93 * var93 + var96 * var96)) : 10 * (var93 + var96));
-            if (var102 > 250) {
+            var n: Int = Std.int(Math.abs(this.cx - this.aTarget.cx));
+            var n2: Int = Std.int(Math.abs(cy2 - aTargetCy));
+            var n3: Int = (n != 0 && n2 != 0 ? Std.int(10.0 * Math.sqrt(n * n + n2 * n2)) : 10 * (n + n2));
+            if (n3 > 250) {
                 tool.BoilerRoomNavigation.instance.cancelPathRequest(this);
-                var path2: Array<tool.CPoint>;
-                path2 = cast this.path;
-                path2.splice(0, path2.length);
+                var path: Array<tool.CPoint>;
+                path = cast this.path;
+                path.splice(0, path.length);
             } else {
                 tool.BoilerRoomNavigation.instance.pushOrUpdatePathRequest(this, new tool.CPoint(this.aTarget.cx, this.aTarget.cy));
             }
@@ -1536,31 +1536,31 @@ class BoilerRoom extends en.Mob {
             if (this._team == null) {
                 o = null;
             } else {
-                var var121: tool.Team;
-                var121 = this._team;
-                o = var121.opponentsIterator.reset(var121);
+                var team: tool.Team;
+                team = this._team;
+                o = team.opponentsIterator.reset(team);
             }
             while (o.hasNext()) {
                 var o1: Entity;
                 o1 = o.next();
-                var inSanctuaryRoom2: Bool;
-                inSanctuaryRoom2 = o1.inSanctuaryRoom(this);
-                if (inSanctuaryRoom2) {
-                    var var30: Room;
+                var inSanctuaryRoom: Bool;
+                inSanctuaryRoom = o1.inSanctuaryRoom(this);
+                if (inSanctuaryRoom) {
+                    var roomAt: Room;
                     if (this._level == null) {
-                        var30 = null;
+                        roomAt = null;
                     } else {
-                        var var32: LevelMap = (this._level == null ? null : this._level.map);
-                        var30 = var32.getRoomAt(this.cx, this.cy);
+                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        roomAt = levelMap.getRoomAt(this.cx, this.cy);
                     }
-                    var var33: Room;
+                    var roomAt2: Room;
                     if (o1._level == null) {
-                        var33 = null;
+                        roomAt2 = null;
                     } else {
-                        var var132: LevelMap = (o1._level == null ? null : o1._level.map);
-                        var33 = var132.getRoomAt(o1.cx, o1.cy);
+                        var levelMap2: LevelMap = (o1._level == null ? null : o1._level.map);
+                        roomAt2 = levelMap2.getRoomAt(o1.cx, o1.cy);
                     }
-                    if (var30 != var33) {
+                    if (roomAt != roomAt2) {
                         continue;
                     }
                 }
@@ -1571,30 +1571,30 @@ class BoilerRoom extends en.Mob {
                     ccBotSkill = super.getOldSkill("ccBot");
                     var isReady2: Bool;
                     isReady2 = ccTopSkill.isReady();
-                    var var148: Bool;
+                    var flag: Bool;
                     if (isReady2) {
-                        var areaVertUp2: tool.Area;
-                        areaVertUp2 = this.areaVertUp;
+                        var areaVertUp: tool.Area;
+                        areaVertUp = this.areaVertUp;
                         if (o1.life > 0 && !o1.destroyed) {
                             if (o1.useRectHitbox) {
-                                if (areaVertUp2.isCircle) {
-                                    var var151: Float;
-                                    if (areaVertUp2.relativeTo == null) {
-                                        var151 = areaVertUp2.x;
+                                if (areaVertUp.isCircle) {
+                                    var value: Float;
+                                    if (areaVertUp.relativeTo == null) {
+                                        value = areaVertUp.x;
                                     } else {
                                         var relativeTo3: Entity;
-                                        relativeTo3 = areaVertUp2.relativeTo;
+                                        relativeTo3 = areaVertUp.relativeTo;
                                         var cx2: Int;
                                         cx2 = relativeTo3.cx;
                                         var cx3: Float;
                                         cx3 = relativeTo3.cx;
                                         var xr2: Float;
                                         xr2 = relativeTo3.xr;
-                                        var var158: Float;
-                                        var158 = (cx3 + relativeTo3.xr) * 24.0;
+                                        var value2: Float;
+                                        value2 = (cx3 + relativeTo3.xr) * 24.0;
                                         var relativeTo2: Entity;
-                                        relativeTo2 = areaVertUp2.relativeTo;
-                                        var151 = var158 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                        relativeTo2 = areaVertUp.relativeTo;
+                                        value = value2 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                     }
                                     var o1Cx: Int;
                                     o1Cx = o1.cx;
@@ -1602,33 +1602,33 @@ class BoilerRoom extends en.Mob {
                                     o1Cx2 = o1.cx;
                                     var o1Xr: Float;
                                     o1Xr = o1.xr;
-                                    var var168: Float;
-                                    var168 = (o1Cx2 + o1.xr) * 24.0;
+                                    var value3: Float;
+                                    value3 = (o1Cx2 + o1.xr) * 24.0;
                                     var o1Radius: Float;
                                     o1Radius = o1.radius;
-                                    var var170: Float;
-                                    var170 = var168 - o1.radius;
+                                    var value4: Float;
+                                    value4 = value3 - o1.radius;
                                     var widPx2: Float;
-                                    widPx2 = areaVertUp2.widPx;
-                                    var var43: Bool;
-                                    if (var151 >= var170 - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                        var var181: Float;
-                                        if (areaVertUp2.relativeTo == null) {
-                                            var181 = areaVertUp2.x;
+                                    widPx2 = areaVertUp.widPx;
+                                    var flag2: Bool;
+                                    if (value >= value4 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                        var value5: Float;
+                                        if (areaVertUp.relativeTo == null) {
+                                            value5 = areaVertUp.x;
                                         } else {
                                             var relativeTo4: Entity;
-                                            relativeTo4 = areaVertUp2.relativeTo;
+                                            relativeTo4 = areaVertUp.relativeTo;
                                             var cx4: Int;
                                             cx4 = relativeTo4.cx;
                                             var cx5: Float;
                                             cx5 = relativeTo4.cx;
                                             var xr3: Float;
                                             xr3 = relativeTo4.xr;
-                                            var var188: Float;
-                                            var188 = (cx5 + relativeTo4.xr) * 24.0;
+                                            var value6: Float;
+                                            value6 = (cx5 + relativeTo4.xr) * 24.0;
                                             var relativeTo5: Entity;
-                                            relativeTo5 = areaVertUp2.relativeTo;
-                                            var181 = var188 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                            relativeTo5 = areaVertUp.relativeTo;
+                                            value5 = value6 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                         }
                                         var o1Cx3: Int;
                                         o1Cx3 = o1.cx;
@@ -1636,54 +1636,54 @@ class BoilerRoom extends en.Mob {
                                         o1Cx4 = o1.cx;
                                         var o1Xr2: Float;
                                         o1Xr2 = o1.xr;
-                                        var var199: Float;
-                                        var199 = (o1Cx4 + o1.xr) * 24.0;
+                                        var value7: Float;
+                                        value7 = (o1Cx4 + o1.xr) * 24.0;
                                         var o1Radius2: Float;
                                         o1Radius2 = o1.radius;
-                                        var var201: Float;
-                                        var201 = var199 + o1.radius;
+                                        var value8: Float;
+                                        value8 = value7 + o1.radius;
                                         var widPx3: Float;
-                                        widPx3 = areaVertUp2.widPx;
-                                        var43 = var181 < var201 + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        widPx3 = areaVertUp.widPx;
+                                        flag2 = value5 < value8 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var43 = false;
+                                        flag2 = false;
                                     }
-                                    var var45: Bool;
-                                    if (var43) {
-                                        var var212: Float;
-                                        if (areaVertUp2.relativeTo == null) {
-                                            var212 = areaVertUp2.y;
+                                    var flag3: Bool;
+                                    if (flag2) {
+                                        var value9: Float;
+                                        if (areaVertUp.relativeTo == null) {
+                                            value9 = areaVertUp.y;
                                         } else {
                                             var relativeTo6: Entity;
-                                            relativeTo6 = areaVertUp2.relativeTo;
-                                            if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                            relativeTo6 = areaVertUp.relativeTo;
+                                            if (areaVertUp.relativeTo.affects[0].length > 0) {
                                                 var relativeTo7: Entity;
-                                                relativeTo7 = areaVertUp2.relativeTo;
+                                                relativeTo7 = areaVertUp.relativeTo;
                                                 var cy3: Int;
                                                 cy3 = relativeTo7.cy;
                                                 var cy4: Float;
                                                 cy4 = relativeTo7.cy;
                                                 var yr2: Float;
                                                 yr2 = relativeTo7.yr;
-                                                var var228: Float;
-                                                var228 = (cy4 + relativeTo7.yr) * 24.0;
+                                                var value10: Float;
+                                                value10 = (cy4 + relativeTo7.yr) * 24.0;
                                                 var relativeTo8: Entity;
-                                                relativeTo8 = areaVertUp2.relativeTo;
-                                                var212 = var228 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                                relativeTo8 = areaVertUp.relativeTo;
+                                                value9 = value10 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                             } else {
                                                 var relativeTo9: Entity;
-                                                relativeTo9 = areaVertUp2.relativeTo;
+                                                relativeTo9 = areaVertUp.relativeTo;
                                                 var cy5: Int;
                                                 cy5 = relativeTo9.cy;
                                                 var cy6: Float;
                                                 cy6 = relativeTo9.cy;
                                                 var yr3: Float;
                                                 yr3 = relativeTo9.yr;
-                                                var var241: Float;
-                                                var241 = (cy6 + relativeTo9.yr) * 24.0;
+                                                var value11: Float;
+                                                value11 = (cy6 + relativeTo9.yr) * 24.0;
                                                 var hei2: Float;
                                                 hei2 = relativeTo9.hei;
-                                                var212 = var241 - relativeTo9.hei * 0.5 + areaVertUp2.y;
+                                                value9 = value11 - relativeTo9.hei * 0.5 + areaVertUp.y;
                                             }
                                         }
                                         var o1Cy: Int;
@@ -1692,57 +1692,57 @@ class BoilerRoom extends en.Mob {
                                         o1Cy2 = o1.cy;
                                         var o1Yr: Float;
                                         o1Yr = o1.yr;
-                                        var var252: Float;
-                                        var252 = (o1Cy2 + o1.yr) * 24.0;
+                                        var value12: Float;
+                                        value12 = (o1Cy2 + o1.yr) * 24.0;
                                         var o1Hei: Float;
                                         o1Hei = o1.hei;
-                                        var var256: Float;
-                                        var256 = var252 - o1.hei * 0.5;
+                                        var value13: Float;
+                                        value13 = value12 - o1.hei * 0.5;
                                         var o1Hei2: Float;
                                         o1Hei2 = o1.hei;
-                                        var var260: Float;
-                                        var260 = var256 - o1.hei * 0.5;
+                                        var value14: Float;
+                                        value14 = value13 - o1.hei * 0.5;
                                         var widPx4: Float;
-                                        widPx4 = areaVertUp2.widPx;
-                                        var45 = var212 >= var260 - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        widPx4 = areaVertUp.widPx;
+                                        flag3 = value9 >= value14 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var45 = false;
+                                        flag3 = false;
                                     }
-                                    if (var45) {
-                                        var var272: Float;
-                                        if (areaVertUp2.relativeTo == null) {
-                                            var272 = areaVertUp2.y;
+                                    if (flag3) {
+                                        var value15: Float;
+                                        if (areaVertUp.relativeTo == null) {
+                                            value15 = areaVertUp.y;
                                         } else {
                                             var relativeTo10: Entity;
-                                            relativeTo10 = areaVertUp2.relativeTo;
-                                            if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                            relativeTo10 = areaVertUp.relativeTo;
+                                            if (areaVertUp.relativeTo.affects[0].length > 0) {
                                                 var relativeTo11: Entity;
-                                                relativeTo11 = areaVertUp2.relativeTo;
+                                                relativeTo11 = areaVertUp.relativeTo;
                                                 var cy7: Int;
                                                 cy7 = relativeTo11.cy;
                                                 var cy8: Float;
                                                 cy8 = relativeTo11.cy;
                                                 var yr4: Float;
                                                 yr4 = relativeTo11.yr;
-                                                var var288: Float;
-                                                var288 = (cy8 + relativeTo11.yr) * 24.0;
+                                                var value16: Float;
+                                                value16 = (cy8 + relativeTo11.yr) * 24.0;
                                                 var relativeTo12: Entity;
-                                                relativeTo12 = areaVertUp2.relativeTo;
-                                                var272 = var288 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                                relativeTo12 = areaVertUp.relativeTo;
+                                                value15 = value16 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                             } else {
                                                 var relativeTo13: Entity;
-                                                relativeTo13 = areaVertUp2.relativeTo;
+                                                relativeTo13 = areaVertUp.relativeTo;
                                                 var cy9: Int;
                                                 cy9 = relativeTo13.cy;
                                                 var cy10: Float;
                                                 cy10 = relativeTo13.cy;
                                                 var yr5: Float;
                                                 yr5 = relativeTo13.yr;
-                                                var var301: Float;
-                                                var301 = (cy10 + relativeTo13.yr) * 24.0;
+                                                var value17: Float;
+                                                value17 = (cy10 + relativeTo13.yr) * 24.0;
                                                 var hei3: Float;
                                                 hei3 = relativeTo13.hei;
-                                                var272 = var301 - relativeTo13.hei * 0.5 + areaVertUp2.y;
+                                                value15 = value17 - relativeTo13.hei * 0.5 + areaVertUp.y;
                                             }
                                         }
                                         var o1Cy3: Int;
@@ -1751,40 +1751,40 @@ class BoilerRoom extends en.Mob {
                                         o1Cy4 = o1.cy;
                                         var o1Yr2: Float;
                                         o1Yr2 = o1.yr;
-                                        var var312: Float;
-                                        var312 = (o1Cy4 + o1.yr) * 24.0;
+                                        var value18: Float;
+                                        value18 = (o1Cy4 + o1.yr) * 24.0;
                                         var o1Hei3: Float;
                                         o1Hei3 = o1.hei;
-                                        var var316: Float;
-                                        var316 = var312 - o1.hei * 0.5;
+                                        var value19: Float;
+                                        value19 = value18 - o1.hei * 0.5;
                                         var o1Hei4: Float;
                                         o1Hei4 = o1.hei;
-                                        var var320: Float;
-                                        var320 = var316 + o1.hei * 0.5;
+                                        var value20: Float;
+                                        value20 = value19 + o1.hei * 0.5;
                                         var widPx5: Float;
-                                        widPx5 = areaVertUp2.widPx;
-                                        var148 = var272 < var320 + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        widPx5 = areaVertUp.widPx;
+                                        flag = value15 < value20 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var148 = false;
+                                        flag = false;
                                     }
                                 } else {
-                                    var var334: Float;
-                                    if (areaVertUp2.relativeTo == null) {
-                                        var334 = areaVertUp2.x;
+                                    var value21: Float;
+                                    if (areaVertUp.relativeTo == null) {
+                                        value21 = areaVertUp.x;
                                     } else {
                                         var relativeTo14: Entity;
-                                        relativeTo14 = areaVertUp2.relativeTo;
+                                        relativeTo14 = areaVertUp.relativeTo;
                                         var cx6: Int;
                                         cx6 = relativeTo14.cx;
                                         var cx7: Float;
                                         cx7 = relativeTo14.cx;
                                         var xr4: Float;
                                         xr4 = relativeTo14.xr;
-                                        var var341: Float;
-                                        var341 = (cx7 + relativeTo14.xr) * 24.0;
+                                        var value22: Float;
+                                        value22 = (cx7 + relativeTo14.xr) * 24.0;
                                         var relativeTo15: Entity;
-                                        relativeTo15 = areaVertUp2.relativeTo;
-                                        var334 = var341 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                        relativeTo15 = areaVertUp.relativeTo;
+                                        value21 = value22 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                     }
                                     var o1Cx5: Int;
                                     o1Cx5 = o1.cx;
@@ -1792,33 +1792,33 @@ class BoilerRoom extends en.Mob {
                                     o1Cx6 = o1.cx;
                                     var o1Xr3: Float;
                                     o1Xr3 = o1.xr;
-                                    var var352: Float;
-                                    var352 = (o1Cx6 + o1.xr) * 24.0;
+                                    var value23: Float;
+                                    value23 = (o1Cx6 + o1.xr) * 24.0;
                                     var o1Radius3: Float;
                                     o1Radius3 = o1.radius;
-                                    var var354: Float;
-                                    var354 = var352 - o1.radius;
+                                    var value24: Float;
+                                    value24 = value23 - o1.radius;
                                     var widPx6: Float;
-                                    widPx6 = areaVertUp2.widPx;
-                                    var var385: Bool;
-                                    if (var334 >= var354 - areaVertUp2.widPx * 0.5) {
-                                        var var360: Float;
-                                        if (areaVertUp2.relativeTo == null) {
-                                            var360 = areaVertUp2.x;
+                                    widPx6 = areaVertUp.widPx;
+                                    var flag4: Bool;
+                                    if (value21 >= value24 - areaVertUp.widPx * 0.5) {
+                                        var value25: Float;
+                                        if (areaVertUp.relativeTo == null) {
+                                            value25 = areaVertUp.x;
                                         } else {
                                             var relativeTo16: Entity;
-                                            relativeTo16 = areaVertUp2.relativeTo;
+                                            relativeTo16 = areaVertUp.relativeTo;
                                             var cx8: Int;
                                             cx8 = relativeTo16.cx;
                                             var cx9: Float;
                                             cx9 = relativeTo16.cx;
                                             var xr5: Float;
                                             xr5 = relativeTo16.xr;
-                                            var var367: Float;
-                                            var367 = (cx9 + relativeTo16.xr) * 24.0;
+                                            var value26: Float;
+                                            value26 = (cx9 + relativeTo16.xr) * 24.0;
                                             var relativeTo17: Entity;
-                                            relativeTo17 = areaVertUp2.relativeTo;
-                                            var360 = var367 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                            relativeTo17 = areaVertUp.relativeTo;
+                                            value25 = value26 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                         }
                                         var o1Cx7: Int;
                                         o1Cx7 = o1.cx;
@@ -1826,54 +1826,54 @@ class BoilerRoom extends en.Mob {
                                         o1Cx8 = o1.cx;
                                         var o1Xr4: Float;
                                         o1Xr4 = o1.xr;
-                                        var var378: Float;
-                                        var378 = (o1Cx8 + o1.xr) * 24.0;
+                                        var value27: Float;
+                                        value27 = (o1Cx8 + o1.xr) * 24.0;
                                         var o1Radius4: Float;
                                         o1Radius4 = o1.radius;
-                                        var var380: Float;
-                                        var380 = var378 + o1.radius;
+                                        var value28: Float;
+                                        value28 = value27 + o1.radius;
                                         var widPx7: Float;
-                                        widPx7 = areaVertUp2.widPx;
-                                        var385 = var360 < var380 + areaVertUp2.widPx * 0.5;
+                                        widPx7 = areaVertUp.widPx;
+                                        flag4 = value25 < value28 + areaVertUp.widPx * 0.5;
                                     } else {
-                                        var385 = false;
+                                        flag4 = false;
                                     }
-                                    var var440: Bool;
-                                    if (var385) {
-                                        var var387: Float;
-                                        if (areaVertUp2.relativeTo == null) {
-                                            var387 = areaVertUp2.y;
+                                    var flag5: Bool;
+                                    if (flag4) {
+                                        var value29: Float;
+                                        if (areaVertUp.relativeTo == null) {
+                                            value29 = areaVertUp.y;
                                         } else {
                                             var relativeTo18: Entity;
-                                            relativeTo18 = areaVertUp2.relativeTo;
-                                            if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                            relativeTo18 = areaVertUp.relativeTo;
+                                            if (areaVertUp.relativeTo.affects[0].length > 0) {
                                                 var relativeTo19: Entity;
-                                                relativeTo19 = areaVertUp2.relativeTo;
+                                                relativeTo19 = areaVertUp.relativeTo;
                                                 var cy11: Int;
                                                 cy11 = relativeTo19.cy;
                                                 var cy12: Float;
                                                 cy12 = relativeTo19.cy;
                                                 var yr6: Float;
                                                 yr6 = relativeTo19.yr;
-                                                var var403: Float;
-                                                var403 = (cy12 + relativeTo19.yr) * 24.0;
+                                                var value30: Float;
+                                                value30 = (cy12 + relativeTo19.yr) * 24.0;
                                                 var relativeTo20: Entity;
-                                                relativeTo20 = areaVertUp2.relativeTo;
-                                                var387 = var403 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                                relativeTo20 = areaVertUp.relativeTo;
+                                                value29 = value30 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                             } else {
                                                 var relativeTo21: Entity;
-                                                relativeTo21 = areaVertUp2.relativeTo;
+                                                relativeTo21 = areaVertUp.relativeTo;
                                                 var cy13: Int;
                                                 cy13 = relativeTo21.cy;
                                                 var cy14: Float;
                                                 cy14 = relativeTo21.cy;
                                                 var yr7: Float;
                                                 yr7 = relativeTo21.yr;
-                                                var var416: Float;
-                                                var416 = (cy14 + relativeTo21.yr) * 24.0;
+                                                var value31: Float;
+                                                value31 = (cy14 + relativeTo21.yr) * 24.0;
                                                 var hei4: Float;
                                                 hei4 = relativeTo21.hei;
-                                                var387 = var416 - relativeTo21.hei * 0.5 + areaVertUp2.y;
+                                                value29 = value31 - relativeTo21.hei * 0.5 + areaVertUp.y;
                                             }
                                         }
                                         var o1Cy5: Int;
@@ -1882,57 +1882,57 @@ class BoilerRoom extends en.Mob {
                                         o1Cy6 = o1.cy;
                                         var o1Yr3: Float;
                                         o1Yr3 = o1.yr;
-                                        var var427: Float;
-                                        var427 = (o1Cy6 + o1.yr) * 24.0;
+                                        var value32: Float;
+                                        value32 = (o1Cy6 + o1.yr) * 24.0;
                                         var o1Hei5: Float;
                                         o1Hei5 = o1.hei;
-                                        var var431: Float;
-                                        var431 = var427 - o1.hei * 0.5;
+                                        var value33: Float;
+                                        value33 = value32 - o1.hei * 0.5;
                                         var o1Hei6: Float;
                                         o1Hei6 = o1.hei;
-                                        var var435: Float;
-                                        var435 = var431 - o1.hei * 0.5;
+                                        var value34: Float;
+                                        value34 = value33 - o1.hei * 0.5;
                                         var heiPx2: Float;
-                                        heiPx2 = areaVertUp2.heiPx;
-                                        var440 = var387 >= var435 - areaVertUp2.heiPx * 0.5;
+                                        heiPx2 = areaVertUp.heiPx;
+                                        flag5 = value29 >= value34 - areaVertUp.heiPx * 0.5;
                                     } else {
-                                        var440 = false;
+                                        flag5 = false;
                                     }
-                                    if (var440) {
-                                        var var442: Float;
-                                        if (areaVertUp2.relativeTo == null) {
-                                            var442 = areaVertUp2.y;
+                                    if (flag5) {
+                                        var value35: Float;
+                                        if (areaVertUp.relativeTo == null) {
+                                            value35 = areaVertUp.y;
                                         } else {
                                             var relativeTo22: Entity;
-                                            relativeTo22 = areaVertUp2.relativeTo;
-                                            if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                            relativeTo22 = areaVertUp.relativeTo;
+                                            if (areaVertUp.relativeTo.affects[0].length > 0) {
                                                 var relativeTo23: Entity;
-                                                relativeTo23 = areaVertUp2.relativeTo;
+                                                relativeTo23 = areaVertUp.relativeTo;
                                                 var cy15: Int;
                                                 cy15 = relativeTo23.cy;
                                                 var cy16: Float;
                                                 cy16 = relativeTo23.cy;
                                                 var yr8: Float;
                                                 yr8 = relativeTo23.yr;
-                                                var var458: Float;
-                                                var458 = (cy16 + relativeTo23.yr) * 24.0;
+                                                var value36: Float;
+                                                value36 = (cy16 + relativeTo23.yr) * 24.0;
                                                 var relativeTo24: Entity;
-                                                relativeTo24 = areaVertUp2.relativeTo;
-                                                var442 = var458 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                                relativeTo24 = areaVertUp.relativeTo;
+                                                value35 = value36 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                             } else {
                                                 var relativeTo25: Entity;
-                                                relativeTo25 = areaVertUp2.relativeTo;
+                                                relativeTo25 = areaVertUp.relativeTo;
                                                 var cy17: Int;
                                                 cy17 = relativeTo25.cy;
                                                 var cy18: Float;
                                                 cy18 = relativeTo25.cy;
                                                 var yr9: Float;
                                                 yr9 = relativeTo25.yr;
-                                                var var471: Float;
-                                                var471 = (cy18 + relativeTo25.yr) * 24.0;
+                                                var value37: Float;
+                                                value37 = (cy18 + relativeTo25.yr) * 24.0;
                                                 var hei5: Float;
                                                 hei5 = relativeTo25.hei;
-                                                var442 = var471 - relativeTo25.hei * 0.5 + areaVertUp2.y;
+                                                value35 = value37 - relativeTo25.hei * 0.5 + areaVertUp.y;
                                             }
                                         }
                                         var o1Cy7: Int;
@@ -1941,77 +1941,77 @@ class BoilerRoom extends en.Mob {
                                         o1Cy8 = o1.cy;
                                         var o1Yr4: Float;
                                         o1Yr4 = o1.yr;
-                                        var var482: Float;
-                                        var482 = (o1Cy8 + o1.yr) * 24.0;
+                                        var value38: Float;
+                                        value38 = (o1Cy8 + o1.yr) * 24.0;
                                         var o1Hei7: Float;
                                         o1Hei7 = o1.hei;
-                                        var var486: Float;
-                                        var486 = var482 - o1.hei * 0.5;
+                                        var value39: Float;
+                                        value39 = value38 - o1.hei * 0.5;
                                         var o1Hei8: Float;
                                         o1Hei8 = o1.hei;
-                                        var var490: Float;
-                                        var490 = var486 + o1.hei * 0.5;
+                                        var value40: Float;
+                                        value40 = value39 + o1.hei * 0.5;
                                         var heiPx3: Float;
-                                        heiPx3 = areaVertUp2.heiPx;
-                                        var148 = var442 < var490 + areaVertUp2.heiPx * 0.5;
+                                        heiPx3 = areaVertUp.heiPx;
+                                        flag = value35 < value40 + areaVertUp.heiPx * 0.5;
                                     } else {
-                                        var148 = false;
+                                        flag = false;
                                     }
                                 }
                             } else {
-                                if (areaVertUp2.isCircle) {
-                                    var var500: Float;
-                                    if (areaVertUp2.relativeTo == null) {
-                                        var500 = areaVertUp2.x;
+                                if (areaVertUp.isCircle) {
+                                    var value41: Float;
+                                    if (areaVertUp.relativeTo == null) {
+                                        value41 = areaVertUp.x;
                                     } else {
                                         var relativeTo26: Entity;
-                                        relativeTo26 = areaVertUp2.relativeTo;
+                                        relativeTo26 = areaVertUp.relativeTo;
                                         var cx10: Int;
                                         cx10 = relativeTo26.cx;
                                         var cx11: Float;
                                         cx11 = relativeTo26.cx;
                                         var xr6: Float;
                                         xr6 = relativeTo26.xr;
-                                        var var505: Float;
-                                        var505 = cx11 + relativeTo26.xr;
+                                        var value42: Float;
+                                        value42 = cx11 + relativeTo26.xr;
                                         var relativeTo27: Entity;
-                                        relativeTo27 = areaVertUp2.relativeTo;
-                                        var500 = var505 * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                        relativeTo27 = areaVertUp.relativeTo;
+                                        value41 = value42 * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                     }
-                                    var var516: Float;
-                                    if (areaVertUp2.relativeTo == null) {
-                                        var516 = areaVertUp2.y;
+                                    var value43: Float;
+                                    if (areaVertUp.relativeTo == null) {
+                                        value43 = areaVertUp.y;
                                     } else {
                                         var relativeTo28: Entity;
-                                        relativeTo28 = areaVertUp2.relativeTo;
-                                        if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                        relativeTo28 = areaVertUp.relativeTo;
+                                        if (areaVertUp.relativeTo.affects[0].length > 0) {
                                             var relativeTo29: Entity;
-                                            relativeTo29 = areaVertUp2.relativeTo;
+                                            relativeTo29 = areaVertUp.relativeTo;
                                             var cy19: Int;
                                             cy19 = relativeTo29.cy;
                                             var cy20: Float;
                                             cy20 = relativeTo29.cy;
                                             var yr10: Float;
                                             yr10 = relativeTo29.yr;
-                                            var var530: Float;
-                                            var530 = cy20 + relativeTo29.yr;
+                                            var value44: Float;
+                                            value44 = cy20 + relativeTo29.yr;
                                             var relativeTo30: Entity;
-                                            relativeTo30 = areaVertUp2.relativeTo;
-                                            var516 = var530 * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                            relativeTo30 = areaVertUp.relativeTo;
+                                            value43 = value44 * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                         } else {
                                             var relativeTo31: Entity;
-                                            relativeTo31 = areaVertUp2.relativeTo;
+                                            relativeTo31 = areaVertUp.relativeTo;
                                             var cy21: Int;
                                             cy21 = relativeTo31.cy;
                                             var cy22: Float;
                                             cy22 = relativeTo31.cy;
                                             var yr11: Float;
                                             yr11 = relativeTo31.yr;
-                                            var var544: Float;
-                                            var544 = cy22 + relativeTo31.yr;
+                                            var value45: Float;
+                                            value45 = cy22 + relativeTo31.yr;
                                             var hei6: Float;
                                             hei6 = relativeTo31.hei;
-                                            var516 = var544 * 24.0 - relativeTo31.hei * 0.5 + areaVertUp2.y;
+                                            value43 = value45 * 24.0 - relativeTo31.hei * 0.5 + areaVertUp.y;
                                         }
                                     }
                                     var o1Cx9: Int;
@@ -2020,53 +2020,53 @@ class BoilerRoom extends en.Mob {
                                     o1Cx10 = o1.cx;
                                     var o1Xr5: Float;
                                     o1Xr5 = o1.xr;
-                                    var var558: Float;
-                                    var558 = (o1Cx10 + o1.xr) * 24.0;
+                                    var value46: Float;
+                                    value46 = (o1Cx10 + o1.xr) * 24.0;
                                     var o1Cy9: Int;
                                     o1Cy9 = o1.cy;
                                     var o1Cy10: Float;
                                     o1Cy10 = o1.cy;
                                     var o1Yr5: Float;
                                     o1Yr5 = o1.yr;
-                                    var var564: Float;
-                                    var564 = (o1Cy10 + o1.yr) * 24.0;
+                                    var value47: Float;
+                                    value47 = (o1Cy10 + o1.yr) * 24.0;
                                     var o1Hei9: Float;
                                     o1Hei9 = o1.hei;
-                                    var var568: Float;
-                                    var568 = var564 - o1.hei * 0.5;
+                                    var value48: Float;
+                                    value48 = value47 - o1.hei * 0.5;
                                     var widPx8: Float;
-                                    widPx8 = areaVertUp2.widPx;
-                                    var var581: Float;
-                                    var581 = areaVertUp2.widPx / 24.0 * 24.0 * 0.5;
+                                    widPx8 = areaVertUp.widPx;
+                                    var value49: Float;
+                                    value49 = areaVertUp.widPx / 24.0 * 24.0 * 0.5;
                                     var o1Radius5: Float;
                                     o1Radius5 = o1.radius;
-                                    var var583: Float;
-                                    var583 = var581 + o1.radius;
+                                    var value50: Float;
+                                    value50 = value49 + o1.radius;
                                     var widPx9: Float;
-                                    widPx9 = areaVertUp2.widPx;
-                                    var var585: Float;
-                                    var585 = areaVertUp2.widPx / 24.0;
+                                    widPx9 = areaVertUp.widPx;
+                                    var value51: Float;
+                                    value51 = areaVertUp.widPx / 24.0;
                                     var o1Radius6: Float;
                                     o1Radius6 = o1.radius;
-                                    var148 = (var500 - var558) * (var500 - var558) + (var516 - var568) * (var516 - var568) <= var583 * (var585 * 24.0 * 0.5 + o1.radius);
+                                    flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + o1.radius);
                                 } else {
-                                    var var596: Float;
-                                    if (areaVertUp2.relativeTo == null) {
-                                        var596 = areaVertUp2.x;
+                                    var value52: Float;
+                                    if (areaVertUp.relativeTo == null) {
+                                        value52 = areaVertUp.x;
                                     } else {
                                         var relativeTo32: Entity;
-                                        relativeTo32 = areaVertUp2.relativeTo;
+                                        relativeTo32 = areaVertUp.relativeTo;
                                         var cx12: Int;
                                         cx12 = relativeTo32.cx;
                                         var cx13: Float;
                                         cx13 = relativeTo32.cx;
                                         var xr7: Float;
                                         xr7 = relativeTo32.xr;
-                                        var var601: Float;
-                                        var601 = cx13 + relativeTo32.xr;
+                                        var value53: Float;
+                                        value53 = cx13 + relativeTo32.xr;
                                         var relativeTo33: Entity;
-                                        relativeTo33 = areaVertUp2.relativeTo;
-                                        var596 = var601 * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                        relativeTo33 = areaVertUp.relativeTo;
+                                        value52 = value53 * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                     }
                                     var o1Cx11: Int;
                                     o1Cx11 = o1.cx;
@@ -2074,33 +2074,33 @@ class BoilerRoom extends en.Mob {
                                     o1Cx12 = o1.cx;
                                     var o1Xr6: Float;
                                     o1Xr6 = o1.xr;
-                                    var var615: Float;
-                                    var615 = (o1Cx12 + o1.xr) * 24.0;
+                                    var value54: Float;
+                                    value54 = (o1Cx12 + o1.xr) * 24.0;
                                     var widPx10: Float;
-                                    widPx10 = areaVertUp2.widPx;
-                                    var var619: Float;
-                                    var619 = var596 - areaVertUp2.widPx * 0.5;
+                                    widPx10 = areaVertUp.widPx;
+                                    var value55: Float;
+                                    value55 = value52 - areaVertUp.widPx * 0.5;
                                     var o1Radius7: Float;
                                     o1Radius7 = o1.radius;
-                                    var var654: Bool;
-                                    if (var615 >= var619 - o1.radius * 0.75) {
-                                        var var626: Float;
-                                        if (areaVertUp2.relativeTo == null) {
-                                            var626 = areaVertUp2.x;
+                                    var flag6: Bool;
+                                    if (value54 >= value55 - o1.radius * 0.75) {
+                                        var value56: Float;
+                                        if (areaVertUp.relativeTo == null) {
+                                            value56 = areaVertUp.x;
                                         } else {
                                             var relativeTo34: Entity;
-                                            relativeTo34 = areaVertUp2.relativeTo;
+                                            relativeTo34 = areaVertUp.relativeTo;
                                             var cx14: Int;
                                             cx14 = relativeTo34.cx;
                                             var cx15: Float;
                                             cx15 = relativeTo34.cx;
                                             var xr8: Float;
                                             xr8 = relativeTo34.xr;
-                                            var var631: Float;
-                                            var631 = cx15 + relativeTo34.xr;
+                                            var value57: Float;
+                                            value57 = cx15 + relativeTo34.xr;
                                             var relativeTo35: Entity;
-                                            relativeTo35 = areaVertUp2.relativeTo;
-                                            var626 = var631 * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                            relativeTo35 = areaVertUp.relativeTo;
+                                            value56 = value57 * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                         }
                                         var o1Cx13: Int;
                                         o1Cx13 = o1.cx;
@@ -2108,54 +2108,54 @@ class BoilerRoom extends en.Mob {
                                         o1Cx14 = o1.cx;
                                         var o1Xr7: Float;
                                         o1Xr7 = o1.xr;
-                                        var var643: Float;
-                                        var643 = o1Cx14 + o1.xr;
+                                        var value58: Float;
+                                        value58 = o1Cx14 + o1.xr;
                                         var widPx11: Float;
-                                        widPx11 = areaVertUp2.widPx;
-                                        var var649: Float;
-                                        var649 = var626 + areaVertUp2.widPx * 0.5;
+                                        widPx11 = areaVertUp.widPx;
+                                        var value59: Float;
+                                        value59 = value56 + areaVertUp.widPx * 0.5;
                                         var o1Radius8: Float;
                                         o1Radius8 = o1.radius;
-                                        var654 = var643 * 24.0 < var649 + o1.radius * 0.75;
+                                        flag6 = value58 * 24.0 < value59 + o1.radius * 0.75;
                                     } else {
-                                        var654 = false;
+                                        flag6 = false;
                                     }
-                                    var var712: Bool;
-                                    if (var654) {
-                                        var var657: Float;
-                                        if (areaVertUp2.relativeTo == null) {
-                                            var657 = areaVertUp2.y;
+                                    var flag7: Bool;
+                                    if (flag6) {
+                                        var value60: Float;
+                                        if (areaVertUp.relativeTo == null) {
+                                            value60 = areaVertUp.y;
                                         } else {
                                             var relativeTo36: Entity;
-                                            relativeTo36 = areaVertUp2.relativeTo;
-                                            if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                            relativeTo36 = areaVertUp.relativeTo;
+                                            if (areaVertUp.relativeTo.affects[0].length > 0) {
                                                 var relativeTo37: Entity;
-                                                relativeTo37 = areaVertUp2.relativeTo;
+                                                relativeTo37 = areaVertUp.relativeTo;
                                                 var cy23: Int;
                                                 cy23 = relativeTo37.cy;
                                                 var cy24: Float;
                                                 cy24 = relativeTo37.cy;
                                                 var yr12: Float;
                                                 yr12 = relativeTo37.yr;
-                                                var var671: Float;
-                                                var671 = cy24 + relativeTo37.yr;
+                                                var value61: Float;
+                                                value61 = cy24 + relativeTo37.yr;
                                                 var relativeTo38: Entity;
-                                                relativeTo38 = areaVertUp2.relativeTo;
-                                                var657 = var671 * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                                relativeTo38 = areaVertUp.relativeTo;
+                                                value60 = value61 * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                             } else {
                                                 var relativeTo39: Entity;
-                                                relativeTo39 = areaVertUp2.relativeTo;
+                                                relativeTo39 = areaVertUp.relativeTo;
                                                 var cy25: Int;
                                                 cy25 = relativeTo39.cy;
                                                 var cy26: Float;
                                                 cy26 = relativeTo39.cy;
                                                 var yr13: Float;
                                                 yr13 = relativeTo39.yr;
-                                                var var685: Float;
-                                                var685 = cy26 + relativeTo39.yr;
+                                                var value62: Float;
+                                                value62 = cy26 + relativeTo39.yr;
                                                 var hei7: Float;
                                                 hei7 = relativeTo39.hei;
-                                                var657 = var685 * 24.0 - relativeTo39.hei * 0.5 + areaVertUp2.y;
+                                                value60 = value62 * 24.0 - relativeTo39.hei * 0.5 + areaVertUp.y;
                                             }
                                         }
                                         var o1Cy11: Int;
@@ -2164,57 +2164,57 @@ class BoilerRoom extends en.Mob {
                                         o1Cy12 = o1.cy;
                                         var o1Yr6: Float;
                                         o1Yr6 = o1.yr;
-                                        var var699: Float;
-                                        var699 = (o1Cy12 + o1.yr) * 24.0;
+                                        var value63: Float;
+                                        value63 = (o1Cy12 + o1.yr) * 24.0;
                                         var o1Hei10: Float;
                                         o1Hei10 = o1.hei;
-                                        var var703: Float;
-                                        var703 = var699 - o1.hei * 0.5;
+                                        var value64: Float;
+                                        value64 = value63 - o1.hei * 0.5;
                                         var heiPx4: Float;
-                                        heiPx4 = areaVertUp2.heiPx;
-                                        var var707: Float;
-                                        var707 = var657 - areaVertUp2.heiPx * 0.5;
+                                        heiPx4 = areaVertUp.heiPx;
+                                        var value65: Float;
+                                        value65 = value60 - areaVertUp.heiPx * 0.5;
                                         var o1Radius9: Float;
                                         o1Radius9 = o1.radius;
-                                        var712 = var703 >= var707 - o1.radius * 0.75;
+                                        flag7 = value64 >= value65 - o1.radius * 0.75;
                                     } else {
-                                        var712 = false;
+                                        flag7 = false;
                                     }
-                                    if (var712) {
-                                        var var715: Float;
-                                        if (areaVertUp2.relativeTo == null) {
-                                            var715 = areaVertUp2.y;
+                                    if (flag7) {
+                                        var value66: Float;
+                                        if (areaVertUp.relativeTo == null) {
+                                            value66 = areaVertUp.y;
                                         } else {
                                             var relativeTo40: Entity;
-                                            relativeTo40 = areaVertUp2.relativeTo;
-                                            if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                            relativeTo40 = areaVertUp.relativeTo;
+                                            if (areaVertUp.relativeTo.affects[0].length > 0) {
                                                 var relativeTo41: Entity;
-                                                relativeTo41 = areaVertUp2.relativeTo;
+                                                relativeTo41 = areaVertUp.relativeTo;
                                                 var cy27: Int;
                                                 cy27 = relativeTo41.cy;
                                                 var cy28: Float;
                                                 cy28 = relativeTo41.cy;
                                                 var yr14: Float;
                                                 yr14 = relativeTo41.yr;
-                                                var var729: Float;
-                                                var729 = cy28 + relativeTo41.yr;
+                                                var value67: Float;
+                                                value67 = cy28 + relativeTo41.yr;
                                                 var relativeTo42: Entity;
-                                                relativeTo42 = areaVertUp2.relativeTo;
-                                                var715 = var729 * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                                relativeTo42 = areaVertUp.relativeTo;
+                                                value66 = value67 * 24.0 - areaVertUp.relativeTo.hei * 0.5 + areaVertUp.y;
                                             } else {
                                                 var relativeTo43: Entity;
-                                                relativeTo43 = areaVertUp2.relativeTo;
+                                                relativeTo43 = areaVertUp.relativeTo;
                                                 var cy29: Int;
                                                 cy29 = relativeTo43.cy;
                                                 var cy30: Float;
                                                 cy30 = relativeTo43.cy;
                                                 var yr15: Float;
                                                 yr15 = relativeTo43.yr;
-                                                var var743: Float;
-                                                var743 = cy30 + relativeTo43.yr;
+                                                var value68: Float;
+                                                value68 = cy30 + relativeTo43.yr;
                                                 var hei8: Float;
                                                 hei8 = relativeTo43.hei;
-                                                var715 = var743 * 24.0 - relativeTo43.hei * 0.5 + areaVertUp2.y;
+                                                value66 = value68 * 24.0 - relativeTo43.hei * 0.5 + areaVertUp.y;
                                             }
                                         }
                                         var o1Cy13: Int;
@@ -2223,34 +2223,34 @@ class BoilerRoom extends en.Mob {
                                         o1Cy14 = o1.cy;
                                         var o1Yr7: Float;
                                         o1Yr7 = o1.yr;
-                                        var var757: Float;
-                                        var757 = (o1Cy14 + o1.yr) * 24.0;
+                                        var value69: Float;
+                                        value69 = (o1Cy14 + o1.yr) * 24.0;
                                         var o1Hei11: Float;
                                         o1Hei11 = o1.hei;
-                                        var var761: Float;
-                                        var761 = var757 - o1.hei * 0.5;
+                                        var value70: Float;
+                                        value70 = value69 - o1.hei * 0.5;
                                         var heiPx5: Float;
-                                        heiPx5 = areaVertUp2.heiPx;
-                                        var var765: Float;
-                                        var765 = var715 + areaVertUp2.heiPx * 0.5;
+                                        heiPx5 = areaVertUp.heiPx;
+                                        var value71: Float;
+                                        value71 = value66 + areaVertUp.heiPx * 0.5;
                                         var o1Radius10: Float;
                                         o1Radius10 = o1.radius;
-                                        var148 = var761 < var765 + o1.radius * 0.75;
+                                        flag = value70 < value71 + o1.radius * 0.75;
                                     } else {
-                                        var148 = false;
+                                        flag = false;
                                     }
                                 }
                             }
                         } else {
-                            var148 = false;
+                            flag = false;
                         }
                     } else {
-                        var148 = false;
+                        flag = false;
                     }
-                    var var1380: Bool;
-                    if (var148) {
+                    var flag8: Bool;
+                    if (flag) {
                         var is2: Bool;
-                        var var809: Bool;
+                        var tr0_var361_2: Bool;
                         var tr0_var9: level.LevelMap;
                         var tr0_var129: level.LevelMap;
                         var tr0_var16: level.LevelMap;
@@ -2287,7 +2287,7 @@ class BoilerRoom extends en.Mob {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            var809 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
+                            tr0_var361_2 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -2407,7 +2407,7 @@ class BoilerRoom extends en.Mob {
                                     tr0_var341 = true;
                                 }
                                 if (tr0_var341) {
-                                    var809 = false;
+                                    tr0_var361_2 = false;
                                 } else {
                                     var tr0_var344: Int = tr0_var126 - tr0_var106;
                                     var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -2565,7 +2565,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                     }
-                                    var809 = tr0_var361;
+                                    tr0_var361_2 = tr0_var361;
                                 }
                             } else {
                                 var tr0_var598: Int = tr0_var95;
@@ -2574,7 +2574,7 @@ class BoilerRoom extends en.Mob {
                                 var tr0_var601: Int = tr0_var126;
                                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                                    var809 = false;
+                                    tr0_var361_2 = false;
                                 } else {
                                     var tr0_var605: Int = tr0_var126 - tr0_var106;
                                     var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -2630,16 +2630,16 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                     }
-                                    var809 = tr0_var626;
+                                    tr0_var361_2 = tr0_var626;
                                 }
                             }
                         }
-                        var1380 = !var809;
+                        flag8 = !tr0_var361_2;
                     } else {
-                        var1380 = false;
+                        flag8 = false;
                     }
-                    var var1425: Bool;
-                    if (var1380) {
+                    var tr1_var361_2: Bool;
+                    if (flag8) {
                         var is3: Bool;
                         var tr1_var9: level.LevelMap;
                         var tr1_var129: level.LevelMap;
@@ -2677,7 +2677,7 @@ class BoilerRoom extends en.Mob {
                             tr1_var13 = false;
                         }
                         if (tr1_var13) {
-                            var1425 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
+                            tr1_var361_2 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
                         } else {
                             var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -2797,7 +2797,7 @@ class BoilerRoom extends en.Mob {
                                     tr1_var341 = true;
                                 }
                                 if (tr1_var341) {
-                                    var1425 = false;
+                                    tr1_var361_2 = false;
                                 } else {
                                     var tr1_var344: Int = tr1_var126 - tr1_var106;
                                     var tr1_var345: Int = tr1_var115 - tr1_var95;
@@ -2955,7 +2955,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                     }
-                                    var1425 = tr1_var361;
+                                    tr1_var361_2 = tr1_var361;
                                 }
                             } else {
                                 var tr1_var598: Int = tr1_var95;
@@ -2964,7 +2964,7 @@ class BoilerRoom extends en.Mob {
                                 var tr1_var601: Int = tr1_var126;
                                 var tr1_var61: ((Int, Int) -> Bool) = (true ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
-                                    var1425 = false;
+                                    tr1_var361_2 = false;
                                 } else {
                                     var tr1_var605: Int = tr1_var126 - tr1_var106;
                                     var tr1_var606: Int = tr1_var115 - tr1_var95;
@@ -3020,14 +3020,14 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                     }
-                                    var1425 = tr1_var626;
+                                    tr1_var361_2 = tr1_var626;
                                 }
                             }
                         }
                     } else {
-                        var1425 = false;
+                        tr1_var361_2 = false;
                     }
-                    if (var1425 && o1.canBeHitBy(this) && o1.canBeDetected() && o1.get_pf() != null && this.checkSkillNearby("ccTop")) {
+                    if (tr1_var361_2 && o1.canBeHitBy(this) && o1.canBeDetected() && o1.get_pf() != null && this.checkSkillNearby("ccTop")) {
                         var oldSkill: OldSkill;
                         oldSkill = super.getOldSkill("ccTop");
                         oldSkill.prepare(null);
@@ -3035,30 +3035,30 @@ class BoilerRoom extends en.Mob {
                     }
                     var isReady3: Bool;
                     isReady3 = ccBotSkill.isReady();
-                    var var2038: Bool;
+                    var flag9: Bool;
                     if (isReady3) {
-                        var areaVertBot2: tool.Area;
-                        areaVertBot2 = this.areaVertBot;
+                        var areaVertBot: tool.Area;
+                        areaVertBot = this.areaVertBot;
                         if (o1.life > 0 && !o1.destroyed) {
                             if (o1.useRectHitbox) {
-                                if (areaVertBot2.isCircle) {
-                                    var var2042: Float;
-                                    if (areaVertBot2.relativeTo == null) {
-                                        var2042 = areaVertBot2.x;
+                                if (areaVertBot.isCircle) {
+                                    var value72: Float;
+                                    if (areaVertBot.relativeTo == null) {
+                                        value72 = areaVertBot.x;
                                     } else {
                                         var relativeTo44: Entity;
-                                        relativeTo44 = areaVertBot2.relativeTo;
+                                        relativeTo44 = areaVertBot.relativeTo;
                                         var cx20: Int;
                                         cx20 = relativeTo44.cx;
                                         var cx21: Float;
                                         cx21 = relativeTo44.cx;
                                         var xr11: Float;
                                         xr11 = relativeTo44.xr;
-                                        var var2049: Float;
-                                        var2049 = (cx21 + relativeTo44.xr) * 24.0;
+                                        var value73: Float;
+                                        value73 = (cx21 + relativeTo44.xr) * 24.0;
                                         var relativeTo45: Entity;
-                                        relativeTo45 = areaVertBot2.relativeTo;
-                                        var2042 = var2049 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                        relativeTo45 = areaVertBot.relativeTo;
+                                        value72 = value73 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                     }
                                     var o1Cx23: Int;
                                     o1Cx23 = o1.cx;
@@ -3066,33 +3066,33 @@ class BoilerRoom extends en.Mob {
                                     o1Cx24 = o1.cx;
                                     var o1Xr10: Float;
                                     o1Xr10 = o1.xr;
-                                    var var2060: Float;
-                                    var2060 = (o1Cx24 + o1.xr) * 24.0;
+                                    var value74: Float;
+                                    value74 = (o1Cx24 + o1.xr) * 24.0;
                                     var o1Radius11: Float;
                                     o1Radius11 = o1.radius;
-                                    var var2062: Float;
-                                    var2062 = var2060 - o1.radius;
+                                    var value75: Float;
+                                    value75 = value74 - o1.radius;
                                     var widPx12: Float;
-                                    widPx12 = areaVertBot2.widPx;
-                                    var var2105: Bool;
-                                    if (var2042 >= var2062 - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                        var var2074: Float;
-                                        if (areaVertBot2.relativeTo == null) {
-                                            var2074 = areaVertBot2.x;
+                                    widPx12 = areaVertBot.widPx;
+                                    var flag10: Bool;
+                                    if (value72 >= value75 - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                        var value76: Float;
+                                        if (areaVertBot.relativeTo == null) {
+                                            value76 = areaVertBot.x;
                                         } else {
                                             var relativeTo46: Entity;
-                                            relativeTo46 = areaVertBot2.relativeTo;
+                                            relativeTo46 = areaVertBot.relativeTo;
                                             var cx22: Int;
                                             cx22 = relativeTo46.cx;
                                             var cx23: Float;
                                             cx23 = relativeTo46.cx;
                                             var xr12: Float;
                                             xr12 = relativeTo46.xr;
-                                            var var2081: Float;
-                                            var2081 = (cx23 + relativeTo46.xr) * 24.0;
+                                            var value77: Float;
+                                            value77 = (cx23 + relativeTo46.xr) * 24.0;
                                             var relativeTo47: Entity;
-                                            relativeTo47 = areaVertBot2.relativeTo;
-                                            var2074 = var2081 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                            relativeTo47 = areaVertBot.relativeTo;
+                                            value76 = value77 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                         }
                                         var o1Cx25: Int;
                                         o1Cx25 = o1.cx;
@@ -3100,54 +3100,54 @@ class BoilerRoom extends en.Mob {
                                         o1Cx26 = o1.cx;
                                         var o1Xr11: Float;
                                         o1Xr11 = o1.xr;
-                                        var var2092: Float;
-                                        var2092 = (o1Cx26 + o1.xr) * 24.0;
+                                        var value78: Float;
+                                        value78 = (o1Cx26 + o1.xr) * 24.0;
                                         var o1Radius12: Float;
                                         o1Radius12 = o1.radius;
-                                        var var2094: Float;
-                                        var2094 = var2092 + o1.radius;
+                                        var value79: Float;
+                                        value79 = value78 + o1.radius;
                                         var widPx13: Float;
-                                        widPx13 = areaVertBot2.widPx;
-                                        var2105 = var2074 < var2094 + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        widPx13 = areaVertBot.widPx;
+                                        flag10 = value76 < value79 + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var2105 = false;
+                                        flag10 = false;
                                     }
-                                    var var2166: Bool;
-                                    if (var2105) {
-                                        var var2107: Float;
-                                        if (areaVertBot2.relativeTo == null) {
-                                            var2107 = areaVertBot2.y;
+                                    var flag11: Bool;
+                                    if (flag10) {
+                                        var value80: Float;
+                                        if (areaVertBot.relativeTo == null) {
+                                            value80 = areaVertBot.y;
                                         } else {
                                             var relativeTo48: Entity;
-                                            relativeTo48 = areaVertBot2.relativeTo;
-                                            if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                            relativeTo48 = areaVertBot.relativeTo;
+                                            if (areaVertBot.relativeTo.affects[0].length > 0) {
                                                 var relativeTo49: Entity;
-                                                relativeTo49 = areaVertBot2.relativeTo;
+                                                relativeTo49 = areaVertBot.relativeTo;
                                                 var cy35: Int;
                                                 cy35 = relativeTo49.cy;
                                                 var cy36: Float;
                                                 cy36 = relativeTo49.cy;
                                                 var yr18: Float;
                                                 yr18 = relativeTo49.yr;
-                                                var var2123: Float;
-                                                var2123 = (cy36 + relativeTo49.yr) * 24.0;
+                                                var value81: Float;
+                                                value81 = (cy36 + relativeTo49.yr) * 24.0;
                                                 var relativeTo50: Entity;
-                                                relativeTo50 = areaVertBot2.relativeTo;
-                                                var2107 = var2123 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                                relativeTo50 = areaVertBot.relativeTo;
+                                                value80 = value81 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                             } else {
                                                 var relativeTo51: Entity;
-                                                relativeTo51 = areaVertBot2.relativeTo;
+                                                relativeTo51 = areaVertBot.relativeTo;
                                                 var cy37: Int;
                                                 cy37 = relativeTo51.cy;
                                                 var cy38: Float;
                                                 cy38 = relativeTo51.cy;
                                                 var yr19: Float;
                                                 yr19 = relativeTo51.yr;
-                                                var var2136: Float;
-                                                var2136 = (cy38 + relativeTo51.yr) * 24.0;
+                                                var value82: Float;
+                                                value82 = (cy38 + relativeTo51.yr) * 24.0;
                                                 var hei11: Float;
                                                 hei11 = relativeTo51.hei;
-                                                var2107 = var2136 - relativeTo51.hei * 0.5 + areaVertBot2.y;
+                                                value80 = value82 - relativeTo51.hei * 0.5 + areaVertBot.y;
                                             }
                                         }
                                         var o1Cy23: Int;
@@ -3156,57 +3156,57 @@ class BoilerRoom extends en.Mob {
                                         o1Cy24 = o1.cy;
                                         var o1Yr10: Float;
                                         o1Yr10 = o1.yr;
-                                        var var2147: Float;
-                                        var2147 = (o1Cy24 + o1.yr) * 24.0;
+                                        var value83: Float;
+                                        value83 = (o1Cy24 + o1.yr) * 24.0;
                                         var o1Hei14: Float;
                                         o1Hei14 = o1.hei;
-                                        var var2151: Float;
-                                        var2151 = var2147 - o1.hei * 0.5;
+                                        var value84: Float;
+                                        value84 = value83 - o1.hei * 0.5;
                                         var o1Hei15: Float;
                                         o1Hei15 = o1.hei;
-                                        var var2155: Float;
-                                        var2155 = var2151 - o1.hei * 0.5;
+                                        var value85: Float;
+                                        value85 = value84 - o1.hei * 0.5;
                                         var widPx14: Float;
-                                        widPx14 = areaVertBot2.widPx;
-                                        var2166 = var2107 >= var2155 - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        widPx14 = areaVertBot.widPx;
+                                        flag11 = value80 >= value85 - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var2166 = false;
+                                        flag11 = false;
                                     }
-                                    if (var2166) {
-                                        var var2168: Float;
-                                        if (areaVertBot2.relativeTo == null) {
-                                            var2168 = areaVertBot2.y;
+                                    if (flag11) {
+                                        var value86: Float;
+                                        if (areaVertBot.relativeTo == null) {
+                                            value86 = areaVertBot.y;
                                         } else {
                                             var relativeTo52: Entity;
-                                            relativeTo52 = areaVertBot2.relativeTo;
-                                            if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                            relativeTo52 = areaVertBot.relativeTo;
+                                            if (areaVertBot.relativeTo.affects[0].length > 0) {
                                                 var relativeTo53: Entity;
-                                                relativeTo53 = areaVertBot2.relativeTo;
+                                                relativeTo53 = areaVertBot.relativeTo;
                                                 var cy39: Int;
                                                 cy39 = relativeTo53.cy;
                                                 var cy40: Float;
                                                 cy40 = relativeTo53.cy;
                                                 var yr20: Float;
                                                 yr20 = relativeTo53.yr;
-                                                var var2184: Float;
-                                                var2184 = (cy40 + relativeTo53.yr) * 24.0;
+                                                var value87: Float;
+                                                value87 = (cy40 + relativeTo53.yr) * 24.0;
                                                 var relativeTo54: Entity;
-                                                relativeTo54 = areaVertBot2.relativeTo;
-                                                var2168 = var2184 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                                relativeTo54 = areaVertBot.relativeTo;
+                                                value86 = value87 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                             } else {
                                                 var relativeTo55: Entity;
-                                                relativeTo55 = areaVertBot2.relativeTo;
+                                                relativeTo55 = areaVertBot.relativeTo;
                                                 var cy41: Int;
                                                 cy41 = relativeTo55.cy;
                                                 var cy42: Float;
                                                 cy42 = relativeTo55.cy;
                                                 var yr21: Float;
                                                 yr21 = relativeTo55.yr;
-                                                var var2197: Float;
-                                                var2197 = (cy42 + relativeTo55.yr) * 24.0;
+                                                var value88: Float;
+                                                value88 = (cy42 + relativeTo55.yr) * 24.0;
                                                 var hei12: Float;
                                                 hei12 = relativeTo55.hei;
-                                                var2168 = var2197 - relativeTo55.hei * 0.5 + areaVertBot2.y;
+                                                value86 = value88 - relativeTo55.hei * 0.5 + areaVertBot.y;
                                             }
                                         }
                                         var o1Cy25: Int;
@@ -3215,40 +3215,40 @@ class BoilerRoom extends en.Mob {
                                         o1Cy26 = o1.cy;
                                         var o1Yr11: Float;
                                         o1Yr11 = o1.yr;
-                                        var var2208: Float;
-                                        var2208 = (o1Cy26 + o1.yr) * 24.0;
+                                        var value89: Float;
+                                        value89 = (o1Cy26 + o1.yr) * 24.0;
                                         var o1Hei16: Float;
                                         o1Hei16 = o1.hei;
-                                        var var2212: Float;
-                                        var2212 = var2208 - o1.hei * 0.5;
+                                        var value90: Float;
+                                        value90 = value89 - o1.hei * 0.5;
                                         var o1Hei17: Float;
                                         o1Hei17 = o1.hei;
-                                        var var2216: Float;
-                                        var2216 = var2212 + o1.hei * 0.5;
+                                        var value91: Float;
+                                        value91 = value90 + o1.hei * 0.5;
                                         var widPx15: Float;
-                                        widPx15 = areaVertBot2.widPx;
-                                        var2038 = var2168 < var2216 + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        widPx15 = areaVertBot.widPx;
+                                        flag9 = value86 < value91 + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var2038 = false;
+                                        flag9 = false;
                                     }
                                 } else {
-                                    var var2230: Float;
-                                    if (areaVertBot2.relativeTo == null) {
-                                        var2230 = areaVertBot2.x;
+                                    var value92: Float;
+                                    if (areaVertBot.relativeTo == null) {
+                                        value92 = areaVertBot.x;
                                     } else {
                                         var relativeTo56: Entity;
-                                        relativeTo56 = areaVertBot2.relativeTo;
+                                        relativeTo56 = areaVertBot.relativeTo;
                                         var cx24: Int;
                                         cx24 = relativeTo56.cx;
                                         var cx25: Float;
                                         cx25 = relativeTo56.cx;
                                         var xr13: Float;
                                         xr13 = relativeTo56.xr;
-                                        var var2237: Float;
-                                        var2237 = (cx25 + relativeTo56.xr) * 24.0;
+                                        var value93: Float;
+                                        value93 = (cx25 + relativeTo56.xr) * 24.0;
                                         var relativeTo57: Entity;
-                                        relativeTo57 = areaVertBot2.relativeTo;
-                                        var2230 = var2237 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                        relativeTo57 = areaVertBot.relativeTo;
+                                        value92 = value93 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                     }
                                     var o1Cx27: Int;
                                     o1Cx27 = o1.cx;
@@ -3256,33 +3256,33 @@ class BoilerRoom extends en.Mob {
                                     o1Cx28 = o1.cx;
                                     var o1Xr12: Float;
                                     o1Xr12 = o1.xr;
-                                    var var2248: Float;
-                                    var2248 = (o1Cx28 + o1.xr) * 24.0;
+                                    var value94: Float;
+                                    value94 = (o1Cx28 + o1.xr) * 24.0;
                                     var o1Radius13: Float;
                                     o1Radius13 = o1.radius;
-                                    var var2250: Float;
-                                    var2250 = var2248 - o1.radius;
+                                    var value95: Float;
+                                    value95 = value94 - o1.radius;
                                     var widPx16: Float;
-                                    widPx16 = areaVertBot2.widPx;
-                                    var var2281: Bool;
-                                    if (var2230 >= var2250 - areaVertBot2.widPx * 0.5) {
-                                        var var2256: Float;
-                                        if (areaVertBot2.relativeTo == null) {
-                                            var2256 = areaVertBot2.x;
+                                    widPx16 = areaVertBot.widPx;
+                                    var flag12: Bool;
+                                    if (value92 >= value95 - areaVertBot.widPx * 0.5) {
+                                        var value96: Float;
+                                        if (areaVertBot.relativeTo == null) {
+                                            value96 = areaVertBot.x;
                                         } else {
                                             var relativeTo58: Entity;
-                                            relativeTo58 = areaVertBot2.relativeTo;
+                                            relativeTo58 = areaVertBot.relativeTo;
                                             var cx26: Int;
                                             cx26 = relativeTo58.cx;
                                             var cx27: Float;
                                             cx27 = relativeTo58.cx;
                                             var xr14: Float;
                                             xr14 = relativeTo58.xr;
-                                            var var2263: Float;
-                                            var2263 = (cx27 + relativeTo58.xr) * 24.0;
+                                            var value97: Float;
+                                            value97 = (cx27 + relativeTo58.xr) * 24.0;
                                             var relativeTo59: Entity;
-                                            relativeTo59 = areaVertBot2.relativeTo;
-                                            var2256 = var2263 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                            relativeTo59 = areaVertBot.relativeTo;
+                                            value96 = value97 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                         }
                                         var o1Cx29: Int;
                                         o1Cx29 = o1.cx;
@@ -3290,54 +3290,54 @@ class BoilerRoom extends en.Mob {
                                         o1Cx30 = o1.cx;
                                         var o1Xr13: Float;
                                         o1Xr13 = o1.xr;
-                                        var var2274: Float;
-                                        var2274 = (o1Cx30 + o1.xr) * 24.0;
+                                        var value98: Float;
+                                        value98 = (o1Cx30 + o1.xr) * 24.0;
                                         var o1Radius14: Float;
                                         o1Radius14 = o1.radius;
-                                        var var2276: Float;
-                                        var2276 = var2274 + o1.radius;
+                                        var value99: Float;
+                                        value99 = value98 + o1.radius;
                                         var widPx17: Float;
-                                        widPx17 = areaVertBot2.widPx;
-                                        var2281 = var2256 < var2276 + areaVertBot2.widPx * 0.5;
+                                        widPx17 = areaVertBot.widPx;
+                                        flag12 = value96 < value99 + areaVertBot.widPx * 0.5;
                                     } else {
-                                        var2281 = false;
+                                        flag12 = false;
                                     }
-                                    var var2336: Bool;
-                                    if (var2281) {
-                                        var var2283: Float;
-                                        if (areaVertBot2.relativeTo == null) {
-                                            var2283 = areaVertBot2.y;
+                                    var flag13: Bool;
+                                    if (flag12) {
+                                        var value100: Float;
+                                        if (areaVertBot.relativeTo == null) {
+                                            value100 = areaVertBot.y;
                                         } else {
                                             var relativeTo60: Entity;
-                                            relativeTo60 = areaVertBot2.relativeTo;
-                                            if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                            relativeTo60 = areaVertBot.relativeTo;
+                                            if (areaVertBot.relativeTo.affects[0].length > 0) {
                                                 var relativeTo61: Entity;
-                                                relativeTo61 = areaVertBot2.relativeTo;
+                                                relativeTo61 = areaVertBot.relativeTo;
                                                 var cy43: Int;
                                                 cy43 = relativeTo61.cy;
                                                 var cy44: Float;
                                                 cy44 = relativeTo61.cy;
                                                 var yr22: Float;
                                                 yr22 = relativeTo61.yr;
-                                                var var2299: Float;
-                                                var2299 = (cy44 + relativeTo61.yr) * 24.0;
+                                                var value101: Float;
+                                                value101 = (cy44 + relativeTo61.yr) * 24.0;
                                                 var relativeTo62: Entity;
-                                                relativeTo62 = areaVertBot2.relativeTo;
-                                                var2283 = var2299 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                                relativeTo62 = areaVertBot.relativeTo;
+                                                value100 = value101 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                             } else {
                                                 var relativeTo63: Entity;
-                                                relativeTo63 = areaVertBot2.relativeTo;
+                                                relativeTo63 = areaVertBot.relativeTo;
                                                 var cy45: Int;
                                                 cy45 = relativeTo63.cy;
                                                 var cy46: Float;
                                                 cy46 = relativeTo63.cy;
                                                 var yr23: Float;
                                                 yr23 = relativeTo63.yr;
-                                                var var2312: Float;
-                                                var2312 = (cy46 + relativeTo63.yr) * 24.0;
+                                                var value102: Float;
+                                                value102 = (cy46 + relativeTo63.yr) * 24.0;
                                                 var hei13: Float;
                                                 hei13 = relativeTo63.hei;
-                                                var2283 = var2312 - relativeTo63.hei * 0.5 + areaVertBot2.y;
+                                                value100 = value102 - relativeTo63.hei * 0.5 + areaVertBot.y;
                                             }
                                         }
                                         var o1Cy27: Int;
@@ -3346,57 +3346,57 @@ class BoilerRoom extends en.Mob {
                                         o1Cy28 = o1.cy;
                                         var o1Yr12: Float;
                                         o1Yr12 = o1.yr;
-                                        var var2323: Float;
-                                        var2323 = (o1Cy28 + o1.yr) * 24.0;
+                                        var value103: Float;
+                                        value103 = (o1Cy28 + o1.yr) * 24.0;
                                         var o1Hei18: Float;
                                         o1Hei18 = o1.hei;
-                                        var var2327: Float;
-                                        var2327 = var2323 - o1.hei * 0.5;
+                                        var value104: Float;
+                                        value104 = value103 - o1.hei * 0.5;
                                         var o1Hei19: Float;
                                         o1Hei19 = o1.hei;
-                                        var var2331: Float;
-                                        var2331 = var2327 - o1.hei * 0.5;
+                                        var value105: Float;
+                                        value105 = value104 - o1.hei * 0.5;
                                         var heiPx6: Float;
-                                        heiPx6 = areaVertBot2.heiPx;
-                                        var2336 = var2283 >= var2331 - areaVertBot2.heiPx * 0.5;
+                                        heiPx6 = areaVertBot.heiPx;
+                                        flag13 = value100 >= value105 - areaVertBot.heiPx * 0.5;
                                     } else {
-                                        var2336 = false;
+                                        flag13 = false;
                                     }
-                                    if (var2336) {
-                                        var var2338: Float;
-                                        if (areaVertBot2.relativeTo == null) {
-                                            var2338 = areaVertBot2.y;
+                                    if (flag13) {
+                                        var value106: Float;
+                                        if (areaVertBot.relativeTo == null) {
+                                            value106 = areaVertBot.y;
                                         } else {
                                             var relativeTo64: Entity;
-                                            relativeTo64 = areaVertBot2.relativeTo;
-                                            if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                            relativeTo64 = areaVertBot.relativeTo;
+                                            if (areaVertBot.relativeTo.affects[0].length > 0) {
                                                 var relativeTo65: Entity;
-                                                relativeTo65 = areaVertBot2.relativeTo;
+                                                relativeTo65 = areaVertBot.relativeTo;
                                                 var cy47: Int;
                                                 cy47 = relativeTo65.cy;
                                                 var cy48: Float;
                                                 cy48 = relativeTo65.cy;
                                                 var yr24: Float;
                                                 yr24 = relativeTo65.yr;
-                                                var var2354: Float;
-                                                var2354 = (cy48 + relativeTo65.yr) * 24.0;
+                                                var value107: Float;
+                                                value107 = (cy48 + relativeTo65.yr) * 24.0;
                                                 var relativeTo66: Entity;
-                                                relativeTo66 = areaVertBot2.relativeTo;
-                                                var2338 = var2354 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                                relativeTo66 = areaVertBot.relativeTo;
+                                                value106 = value107 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                             } else {
                                                 var relativeTo67: Entity;
-                                                relativeTo67 = areaVertBot2.relativeTo;
+                                                relativeTo67 = areaVertBot.relativeTo;
                                                 var cy49: Int;
                                                 cy49 = relativeTo67.cy;
                                                 var cy50: Float;
                                                 cy50 = relativeTo67.cy;
                                                 var yr25: Float;
                                                 yr25 = relativeTo67.yr;
-                                                var var2367: Float;
-                                                var2367 = (cy50 + relativeTo67.yr) * 24.0;
+                                                var value108: Float;
+                                                value108 = (cy50 + relativeTo67.yr) * 24.0;
                                                 var hei14: Float;
                                                 hei14 = relativeTo67.hei;
-                                                var2338 = var2367 - relativeTo67.hei * 0.5 + areaVertBot2.y;
+                                                value106 = value108 - relativeTo67.hei * 0.5 + areaVertBot.y;
                                             }
                                         }
                                         var o1Cy29: Int;
@@ -3405,77 +3405,77 @@ class BoilerRoom extends en.Mob {
                                         o1Cy30 = o1.cy;
                                         var o1Yr13: Float;
                                         o1Yr13 = o1.yr;
-                                        var var2378: Float;
-                                        var2378 = (o1Cy30 + o1.yr) * 24.0;
+                                        var value109: Float;
+                                        value109 = (o1Cy30 + o1.yr) * 24.0;
                                         var o1Hei20: Float;
                                         o1Hei20 = o1.hei;
-                                        var var2382: Float;
-                                        var2382 = var2378 - o1.hei * 0.5;
+                                        var value110: Float;
+                                        value110 = value109 - o1.hei * 0.5;
                                         var o1Hei21: Float;
                                         o1Hei21 = o1.hei;
-                                        var var2386: Float;
-                                        var2386 = var2382 + o1.hei * 0.5;
+                                        var value111: Float;
+                                        value111 = value110 + o1.hei * 0.5;
                                         var heiPx7: Float;
-                                        heiPx7 = areaVertBot2.heiPx;
-                                        var2038 = var2338 < var2386 + areaVertBot2.heiPx * 0.5;
+                                        heiPx7 = areaVertBot.heiPx;
+                                        flag9 = value106 < value111 + areaVertBot.heiPx * 0.5;
                                     } else {
-                                        var2038 = false;
+                                        flag9 = false;
                                     }
                                 }
                             } else {
-                                if (areaVertBot2.isCircle) {
-                                    var var2396: Float;
-                                    if (areaVertBot2.relativeTo == null) {
-                                        var2396 = areaVertBot2.x;
+                                if (areaVertBot.isCircle) {
+                                    var value112: Float;
+                                    if (areaVertBot.relativeTo == null) {
+                                        value112 = areaVertBot.x;
                                     } else {
                                         var relativeTo68: Entity;
-                                        relativeTo68 = areaVertBot2.relativeTo;
+                                        relativeTo68 = areaVertBot.relativeTo;
                                         var cx28: Int;
                                         cx28 = relativeTo68.cx;
                                         var cx29: Float;
                                         cx29 = relativeTo68.cx;
                                         var xr15: Float;
                                         xr15 = relativeTo68.xr;
-                                        var var2401: Float;
-                                        var2401 = cx29 + relativeTo68.xr;
+                                        var value113: Float;
+                                        value113 = cx29 + relativeTo68.xr;
                                         var relativeTo69: Entity;
-                                        relativeTo69 = areaVertBot2.relativeTo;
-                                        var2396 = var2401 * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                        relativeTo69 = areaVertBot.relativeTo;
+                                        value112 = value113 * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                     }
-                                    var var2412: Float;
-                                    if (areaVertBot2.relativeTo == null) {
-                                        var2412 = areaVertBot2.y;
+                                    var value114: Float;
+                                    if (areaVertBot.relativeTo == null) {
+                                        value114 = areaVertBot.y;
                                     } else {
                                         var relativeTo70: Entity;
-                                        relativeTo70 = areaVertBot2.relativeTo;
-                                        if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                        relativeTo70 = areaVertBot.relativeTo;
+                                        if (areaVertBot.relativeTo.affects[0].length > 0) {
                                             var relativeTo71: Entity;
-                                            relativeTo71 = areaVertBot2.relativeTo;
+                                            relativeTo71 = areaVertBot.relativeTo;
                                             var cy51: Int;
                                             cy51 = relativeTo71.cy;
                                             var cy52: Float;
                                             cy52 = relativeTo71.cy;
                                             var yr26: Float;
                                             yr26 = relativeTo71.yr;
-                                            var var2426: Float;
-                                            var2426 = cy52 + relativeTo71.yr;
+                                            var value115: Float;
+                                            value115 = cy52 + relativeTo71.yr;
                                             var relativeTo72: Entity;
-                                            relativeTo72 = areaVertBot2.relativeTo;
-                                            var2412 = var2426 * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                            relativeTo72 = areaVertBot.relativeTo;
+                                            value114 = value115 * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                         } else {
                                             var relativeTo73: Entity;
-                                            relativeTo73 = areaVertBot2.relativeTo;
+                                            relativeTo73 = areaVertBot.relativeTo;
                                             var cy53: Int;
                                             cy53 = relativeTo73.cy;
                                             var cy54: Float;
                                             cy54 = relativeTo73.cy;
                                             var yr27: Float;
                                             yr27 = relativeTo73.yr;
-                                            var var2440: Float;
-                                            var2440 = cy54 + relativeTo73.yr;
+                                            var value116: Float;
+                                            value116 = cy54 + relativeTo73.yr;
                                             var hei15: Float;
                                             hei15 = relativeTo73.hei;
-                                            var2412 = var2440 * 24.0 - relativeTo73.hei * 0.5 + areaVertBot2.y;
+                                            value114 = value116 * 24.0 - relativeTo73.hei * 0.5 + areaVertBot.y;
                                         }
                                     }
                                     var o1Cx31: Int;
@@ -3484,53 +3484,53 @@ class BoilerRoom extends en.Mob {
                                     o1Cx32 = o1.cx;
                                     var o1Xr14: Float;
                                     o1Xr14 = o1.xr;
-                                    var var2454: Float;
-                                    var2454 = (o1Cx32 + o1.xr) * 24.0;
+                                    var value117: Float;
+                                    value117 = (o1Cx32 + o1.xr) * 24.0;
                                     var o1Cy31: Int;
                                     o1Cy31 = o1.cy;
                                     var o1Cy32: Float;
                                     o1Cy32 = o1.cy;
                                     var o1Yr14: Float;
                                     o1Yr14 = o1.yr;
-                                    var var2460: Float;
-                                    var2460 = (o1Cy32 + o1.yr) * 24.0;
+                                    var value118: Float;
+                                    value118 = (o1Cy32 + o1.yr) * 24.0;
                                     var o1Hei22: Float;
                                     o1Hei22 = o1.hei;
-                                    var var2464: Float;
-                                    var2464 = var2460 - o1.hei * 0.5;
+                                    var value119: Float;
+                                    value119 = value118 - o1.hei * 0.5;
                                     var widPx18: Float;
-                                    widPx18 = areaVertBot2.widPx;
-                                    var var2478: Float;
-                                    var2478 = areaVertBot2.widPx / 24.0 * 24.0 * 0.5;
+                                    widPx18 = areaVertBot.widPx;
+                                    var value120: Float;
+                                    value120 = areaVertBot.widPx / 24.0 * 24.0 * 0.5;
                                     var o1Radius15: Float;
                                     o1Radius15 = o1.radius;
-                                    var var2480: Float;
-                                    var2480 = var2478 + o1.radius;
+                                    var value121: Float;
+                                    value121 = value120 + o1.radius;
                                     var widPx19: Float;
-                                    widPx19 = areaVertBot2.widPx;
-                                    var var2483: Float;
-                                    var2483 = areaVertBot2.widPx / 24.0;
+                                    widPx19 = areaVertBot.widPx;
+                                    var value122: Float;
+                                    value122 = areaVertBot.widPx / 24.0;
                                     var o1Radius16: Float;
                                     o1Radius16 = o1.radius;
-                                    var2038 = (var2396 - var2454) * (var2396 - var2454) + (var2412 - var2464) * (var2412 - var2464) <= var2480 * (var2483 * 24.0 * 0.5 + o1.radius);
+                                    flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + o1.radius);
                                 } else {
-                                    var var2494: Float;
-                                    if (areaVertBot2.relativeTo == null) {
-                                        var2494 = areaVertBot2.x;
+                                    var value123: Float;
+                                    if (areaVertBot.relativeTo == null) {
+                                        value123 = areaVertBot.x;
                                     } else {
                                         var relativeTo74: Entity;
-                                        relativeTo74 = areaVertBot2.relativeTo;
+                                        relativeTo74 = areaVertBot.relativeTo;
                                         var cx30: Int;
                                         cx30 = relativeTo74.cx;
                                         var cx31: Float;
                                         cx31 = relativeTo74.cx;
                                         var xr16: Float;
                                         xr16 = relativeTo74.xr;
-                                        var var2499: Float;
-                                        var2499 = cx31 + relativeTo74.xr;
+                                        var value124: Float;
+                                        value124 = cx31 + relativeTo74.xr;
                                         var relativeTo75: Entity;
-                                        relativeTo75 = areaVertBot2.relativeTo;
-                                        var2494 = var2499 * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                        relativeTo75 = areaVertBot.relativeTo;
+                                        value123 = value124 * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                     }
                                     var o1Cx33: Int;
                                     o1Cx33 = o1.cx;
@@ -3538,33 +3538,33 @@ class BoilerRoom extends en.Mob {
                                     o1Cx34 = o1.cx;
                                     var o1Xr15: Float;
                                     o1Xr15 = o1.xr;
-                                    var var2513: Float;
-                                    var2513 = (o1Cx34 + o1.xr) * 24.0;
+                                    var value125: Float;
+                                    value125 = (o1Cx34 + o1.xr) * 24.0;
                                     var widPx20: Float;
-                                    widPx20 = areaVertBot2.widPx;
-                                    var var2517: Float;
-                                    var2517 = var2494 - areaVertBot2.widPx * 0.5;
+                                    widPx20 = areaVertBot.widPx;
+                                    var value126: Float;
+                                    value126 = value123 - areaVertBot.widPx * 0.5;
                                     var o1Radius17: Float;
                                     o1Radius17 = o1.radius;
-                                    var var2552: Bool;
-                                    if (var2513 >= var2517 - o1.radius * 0.75) {
-                                        var var2524: Float;
-                                        if (areaVertBot2.relativeTo == null) {
-                                            var2524 = areaVertBot2.x;
+                                    var flag14: Bool;
+                                    if (value125 >= value126 - o1.radius * 0.75) {
+                                        var value127: Float;
+                                        if (areaVertBot.relativeTo == null) {
+                                            value127 = areaVertBot.x;
                                         } else {
                                             var relativeTo76: Entity;
-                                            relativeTo76 = areaVertBot2.relativeTo;
+                                            relativeTo76 = areaVertBot.relativeTo;
                                             var cx32: Int;
                                             cx32 = relativeTo76.cx;
                                             var cx33: Float;
                                             cx33 = relativeTo76.cx;
                                             var xr17: Float;
                                             xr17 = relativeTo76.xr;
-                                            var var2529: Float;
-                                            var2529 = cx33 + relativeTo76.xr;
+                                            var value128: Float;
+                                            value128 = cx33 + relativeTo76.xr;
                                             var relativeTo77: Entity;
-                                            relativeTo77 = areaVertBot2.relativeTo;
-                                            var2524 = var2529 * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                            relativeTo77 = areaVertBot.relativeTo;
+                                            value127 = value128 * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                         }
                                         var o1Cx35: Int;
                                         o1Cx35 = o1.cx;
@@ -3572,54 +3572,54 @@ class BoilerRoom extends en.Mob {
                                         o1Cx36 = o1.cx;
                                         var o1Xr16: Float;
                                         o1Xr16 = o1.xr;
-                                        var var2541: Float;
-                                        var2541 = o1Cx36 + o1.xr;
+                                        var value129: Float;
+                                        value129 = o1Cx36 + o1.xr;
                                         var widPx21: Float;
-                                        widPx21 = areaVertBot2.widPx;
-                                        var var2547: Float;
-                                        var2547 = var2524 + areaVertBot2.widPx * 0.5;
+                                        widPx21 = areaVertBot.widPx;
+                                        var value130: Float;
+                                        value130 = value127 + areaVertBot.widPx * 0.5;
                                         var o1Radius18: Float;
                                         o1Radius18 = o1.radius;
-                                        var2552 = var2541 * 24.0 < var2547 + o1.radius * 0.75;
+                                        flag14 = value129 * 24.0 < value130 + o1.radius * 0.75;
                                     } else {
-                                        var2552 = false;
+                                        flag14 = false;
                                     }
-                                    var var2610: Bool;
-                                    if (var2552) {
-                                        var var2555: Float;
-                                        if (areaVertBot2.relativeTo == null) {
-                                            var2555 = areaVertBot2.y;
+                                    var flag15: Bool;
+                                    if (flag14) {
+                                        var value131: Float;
+                                        if (areaVertBot.relativeTo == null) {
+                                            value131 = areaVertBot.y;
                                         } else {
                                             var relativeTo78: Entity;
-                                            relativeTo78 = areaVertBot2.relativeTo;
-                                            if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                            relativeTo78 = areaVertBot.relativeTo;
+                                            if (areaVertBot.relativeTo.affects[0].length > 0) {
                                                 var relativeTo79: Entity;
-                                                relativeTo79 = areaVertBot2.relativeTo;
+                                                relativeTo79 = areaVertBot.relativeTo;
                                                 var cy55: Int;
                                                 cy55 = relativeTo79.cy;
                                                 var cy56: Float;
                                                 cy56 = relativeTo79.cy;
                                                 var yr28: Float;
                                                 yr28 = relativeTo79.yr;
-                                                var var2569: Float;
-                                                var2569 = cy56 + relativeTo79.yr;
+                                                var value132: Float;
+                                                value132 = cy56 + relativeTo79.yr;
                                                 var relativeTo80: Entity;
-                                                relativeTo80 = areaVertBot2.relativeTo;
-                                                var2555 = var2569 * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                                relativeTo80 = areaVertBot.relativeTo;
+                                                value131 = value132 * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                             } else {
                                                 var relativeTo81: Entity;
-                                                relativeTo81 = areaVertBot2.relativeTo;
+                                                relativeTo81 = areaVertBot.relativeTo;
                                                 var cy57: Int;
                                                 cy57 = relativeTo81.cy;
                                                 var cy58: Float;
                                                 cy58 = relativeTo81.cy;
                                                 var yr29: Float;
                                                 yr29 = relativeTo81.yr;
-                                                var var2583: Float;
-                                                var2583 = cy58 + relativeTo81.yr;
+                                                var value133: Float;
+                                                value133 = cy58 + relativeTo81.yr;
                                                 var hei16: Float;
                                                 hei16 = relativeTo81.hei;
-                                                var2555 = var2583 * 24.0 - relativeTo81.hei * 0.5 + areaVertBot2.y;
+                                                value131 = value133 * 24.0 - relativeTo81.hei * 0.5 + areaVertBot.y;
                                             }
                                         }
                                         var o1Cy33: Int;
@@ -3628,57 +3628,57 @@ class BoilerRoom extends en.Mob {
                                         o1Cy34 = o1.cy;
                                         var o1Yr15: Float;
                                         o1Yr15 = o1.yr;
-                                        var var2597: Float;
-                                        var2597 = (o1Cy34 + o1.yr) * 24.0;
+                                        var value134: Float;
+                                        value134 = (o1Cy34 + o1.yr) * 24.0;
                                         var o1Hei23: Float;
                                         o1Hei23 = o1.hei;
-                                        var var2601: Float;
-                                        var2601 = var2597 - o1.hei * 0.5;
+                                        var value135: Float;
+                                        value135 = value134 - o1.hei * 0.5;
                                         var heiPx8: Float;
-                                        heiPx8 = areaVertBot2.heiPx;
-                                        var var2605: Float;
-                                        var2605 = var2555 - areaVertBot2.heiPx * 0.5;
+                                        heiPx8 = areaVertBot.heiPx;
+                                        var value136: Float;
+                                        value136 = value131 - areaVertBot.heiPx * 0.5;
                                         var o1Radius19: Float;
                                         o1Radius19 = o1.radius;
-                                        var2610 = var2601 >= var2605 - o1.radius * 0.75;
+                                        flag15 = value135 >= value136 - o1.radius * 0.75;
                                     } else {
-                                        var2610 = false;
+                                        flag15 = false;
                                     }
-                                    if (var2610) {
-                                        var var2613: Float;
-                                        if (areaVertBot2.relativeTo == null) {
-                                            var2613 = areaVertBot2.y;
+                                    if (flag15) {
+                                        var value137: Float;
+                                        if (areaVertBot.relativeTo == null) {
+                                            value137 = areaVertBot.y;
                                         } else {
                                             var relativeTo82: Entity;
-                                            relativeTo82 = areaVertBot2.relativeTo;
-                                            if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                            relativeTo82 = areaVertBot.relativeTo;
+                                            if (areaVertBot.relativeTo.affects[0].length > 0) {
                                                 var relativeTo83: Entity;
-                                                relativeTo83 = areaVertBot2.relativeTo;
+                                                relativeTo83 = areaVertBot.relativeTo;
                                                 var cy59: Int;
                                                 cy59 = relativeTo83.cy;
                                                 var cy60: Float;
                                                 cy60 = relativeTo83.cy;
                                                 var yr30: Float;
                                                 yr30 = relativeTo83.yr;
-                                                var var2627: Float;
-                                                var2627 = cy60 + relativeTo83.yr;
+                                                var value138: Float;
+                                                value138 = cy60 + relativeTo83.yr;
                                                 var relativeTo84: Entity;
-                                                relativeTo84 = areaVertBot2.relativeTo;
-                                                var2613 = var2627 * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                                relativeTo84 = areaVertBot.relativeTo;
+                                                value137 = value138 * 24.0 - areaVertBot.relativeTo.hei * 0.5 + areaVertBot.y;
                                             } else {
                                                 var relativeTo85: Entity;
-                                                relativeTo85 = areaVertBot2.relativeTo;
+                                                relativeTo85 = areaVertBot.relativeTo;
                                                 var cy61: Int;
                                                 cy61 = relativeTo85.cy;
                                                 var cy62: Float;
                                                 cy62 = relativeTo85.cy;
                                                 var yr31: Float;
                                                 yr31 = relativeTo85.yr;
-                                                var var2641: Float;
-                                                var2641 = cy62 + relativeTo85.yr;
+                                                var value139: Float;
+                                                value139 = cy62 + relativeTo85.yr;
                                                 var hei17: Float;
                                                 hei17 = relativeTo85.hei;
-                                                var2613 = var2641 * 24.0 - relativeTo85.hei * 0.5 + areaVertBot2.y;
+                                                value137 = value139 * 24.0 - relativeTo85.hei * 0.5 + areaVertBot.y;
                                             }
                                         }
                                         var o1Cy35: Int;
@@ -3687,34 +3687,34 @@ class BoilerRoom extends en.Mob {
                                         o1Cy36 = o1.cy;
                                         var o1Yr16: Float;
                                         o1Yr16 = o1.yr;
-                                        var var2655: Float;
-                                        var2655 = (o1Cy36 + o1.yr) * 24.0;
+                                        var value140: Float;
+                                        value140 = (o1Cy36 + o1.yr) * 24.0;
                                         var o1Hei24: Float;
                                         o1Hei24 = o1.hei;
-                                        var var2659: Float;
-                                        var2659 = var2655 - o1.hei * 0.5;
+                                        var value141: Float;
+                                        value141 = value140 - o1.hei * 0.5;
                                         var heiPx9: Float;
-                                        heiPx9 = areaVertBot2.heiPx;
-                                        var var2663: Float;
-                                        var2663 = var2613 + areaVertBot2.heiPx * 0.5;
+                                        heiPx9 = areaVertBot.heiPx;
+                                        var value142: Float;
+                                        value142 = value137 + areaVertBot.heiPx * 0.5;
                                         var o1Radius20: Float;
                                         o1Radius20 = o1.radius;
-                                        var2038 = var2659 < var2663 + o1.radius * 0.75;
+                                        flag9 = value141 < value142 + o1.radius * 0.75;
                                     } else {
-                                        var2038 = false;
+                                        flag9 = false;
                                     }
                                 }
                             }
                         } else {
-                            var2038 = false;
+                            flag9 = false;
                         }
                     } else {
-                        var2038 = false;
+                        flag9 = false;
                     }
-                    var var3312: Bool;
-                    if (var2038) {
+                    var flag16: Bool;
+                    if (flag9) {
                         var is4: Bool;
-                        var var2715: Bool;
+                        var tr2_var361_2: Bool;
                         var tr2_var9: level.LevelMap;
                         var tr2_var129: level.LevelMap;
                         var tr2_var16: level.LevelMap;
@@ -3751,7 +3751,7 @@ class BoilerRoom extends en.Mob {
                             tr2_var13 = false;
                         }
                         if (tr2_var13) {
-                            var2715 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
+                            tr2_var361_2 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
                         } else {
                             var tr2_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr2_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -3871,7 +3871,7 @@ class BoilerRoom extends en.Mob {
                                     tr2_var341 = true;
                                 }
                                 if (tr2_var341) {
-                                    var2715 = false;
+                                    tr2_var361_2 = false;
                                 } else {
                                     var tr2_var344: Int = tr2_var126 - tr2_var106;
                                     var tr2_var345: Int = tr2_var115 - tr2_var95;
@@ -4029,7 +4029,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                     }
-                                    var2715 = tr2_var361;
+                                    tr2_var361_2 = tr2_var361;
                                 }
                             } else {
                                 var tr2_var598: Int = tr2_var95;
@@ -4038,7 +4038,7 @@ class BoilerRoom extends en.Mob {
                                 var tr2_var601: Int = tr2_var126;
                                 var tr2_var61: ((Int, Int) -> Bool) = (tr2_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (!(tr2_var61(tr2_var95, tr2_var106) && tr2_var61(tr2_var115, tr2_var126))) {
-                                    var2715 = false;
+                                    tr2_var361_2 = false;
                                 } else {
                                     var tr2_var605: Int = tr2_var126 - tr2_var106;
                                     var tr2_var606: Int = tr2_var115 - tr2_var95;
@@ -4094,18 +4094,18 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                     }
-                                    var2715 = tr2_var626;
+                                    tr2_var361_2 = tr2_var626;
                                 }
                             }
                         }
-                        var3312 = !var2715;
+                        flag16 = !tr2_var361_2;
                     } else {
-                        var3312 = false;
+                        flag16 = false;
                     }
-                    var var3958: Bool;
-                    if (var3312) {
+                    var flag17: Bool;
+                    if (flag16) {
                         var is5: Bool;
-                        var var3357: Bool;
+                        var tr3_var361_2: Bool;
                         var tr3_var9: level.LevelMap;
                         var tr3_var129: level.LevelMap;
                         var tr3_var16: level.LevelMap;
@@ -4142,7 +4142,7 @@ class BoilerRoom extends en.Mob {
                             tr3_var13 = false;
                         }
                         if (tr3_var13) {
-                            var3357 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
+                            tr3_var361_2 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
                         } else {
                             var tr3_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr3_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -4262,7 +4262,7 @@ class BoilerRoom extends en.Mob {
                                     tr3_var341 = true;
                                 }
                                 if (tr3_var341) {
-                                    var3357 = false;
+                                    tr3_var361_2 = false;
                                 } else {
                                     var tr3_var344: Int = tr3_var126 - tr3_var106;
                                     var tr3_var345: Int = tr3_var115 - tr3_var95;
@@ -4420,7 +4420,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                     }
-                                    var3357 = tr3_var361;
+                                    tr3_var361_2 = tr3_var361;
                                 }
                             } else {
                                 var tr3_var598: Int = tr3_var95;
@@ -4429,7 +4429,7 @@ class BoilerRoom extends en.Mob {
                                 var tr3_var601: Int = tr3_var126;
                                 var tr3_var61: ((Int, Int) -> Bool) = (true ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (!(tr3_var61(tr3_var95, tr3_var106) && tr3_var61(tr3_var115, tr3_var126))) {
-                                    var3357 = false;
+                                    tr3_var361_2 = false;
                                 } else {
                                     var tr3_var605: Int = tr3_var126 - tr3_var106;
                                     var tr3_var606: Int = tr3_var115 - tr3_var95;
@@ -4485,15 +4485,15 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                     }
-                                    var3357 = tr3_var626;
+                                    tr3_var361_2 = tr3_var626;
                                 }
                             }
                         }
-                        var3958 = var3357 || this.inCeiling;
+                        flag17 = tr3_var361_2 || this.inCeiling;
                     } else {
-                        var3958 = false;
+                        flag17 = false;
                     }
-                    if (var3958 && o1.canBeHitBy(this) && o1.canBeDetected() && o1.get_pf() != null && this.checkSkillNearby("ccBot")) {
+                    if (flag17 && o1.canBeHitBy(this) && o1.canBeDetected() && o1.get_pf() != null && this.checkSkillNearby("ccBot")) {
                         var oldSkill2: OldSkill;
                         oldSkill2 = super.getOldSkill("ccBot");
                         oldSkill2.prepare(null);
@@ -4511,15 +4511,15 @@ class BoilerRoom extends en.Mob {
         this.path = genPath;
         if (this.path.length == 0) {
             if (this.aTarget != null) {
-                var var19: Float;
-                var19 = this.cx + this.xr;
-                var var25: Float;
-                var25 = this.cy + this.yr - this.hei * 0.020833333333333332;
-                var var30: Float;
-                var30 = this.aTarget.cx + 0.5;
-                var var34: Float;
-                var34 = this.aTarget.cy + 0.5;
-                if ((var19 - var30) * (var19 - var30) + (var25 - var34) * (var25 - var34) >= 3.0) {
+                var value: Float;
+                value = this.cx + this.xr;
+                var value2: Float;
+                value2 = this.cy + this.yr - this.hei * 0.020833333333333332;
+                var value3: Float;
+                value3 = this.aTarget.cx + 0.5;
+                var value4: Float;
+                value4 = this.aTarget.cy + 0.5;
+                if ((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4) >= 3.0) {
                     this.aTarget = null;
                 }
             } else {
@@ -4533,23 +4533,23 @@ class BoilerRoom extends en.Mob {
     public function checkSkillNearby(id: String): Bool {
         var result: Bool = true;
         for (e in this._team.asMobs) {
-            var var22: Bool;
+            var flag: Bool;
             if (e != this && e.type == this.type && e.life > 0) {
-                var var15: Float;
+                var value: Float;
                 if (e == null) {
-                    var15 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var35: Float;
-                    var35 = this.cx + this.xr - (e.cx + e.xr);
-                    var var48: Float;
-                    var48 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    var15 = var35 * var35 + var48 * var48;
+                    var value2: Float;
+                    value2 = this.cx + this.xr - (e.cx + e.xr);
+                    var value3: Float;
+                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    value = value2 * value2 + value3 * value3;
                 }
-                var22 = var15 <= 25.0;
+                flag = value <= 25.0;
             } else {
-                var22 = false;
+                flag = false;
             }
-            if (var22) {
+            if (flag) {
                 for (a in (cast e.oldSkills : Array<OldSkill>)) {
                     if (a.id == id && a.chargeF > 0.0) {
                         var t: Float;
@@ -4567,48 +4567,48 @@ class BoilerRoom extends en.Mob {
     }
 
     public function randomPointInTheRoom(): tool.CPoint {
-        var var2: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var2 = null;
+            roomAt = null;
         } else {
-            var var4: LevelMap = (this._level == null ? null : this._level.map);
-            var2 = var4.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        if (var2 == null) {
+        if (roomAt == null) {
             return null;
         }
-        var var19: Room;
+        var roomAt2: Room;
         if (this._level == null) {
-            var19 = null;
+            roomAt2 = null;
         } else {
-            var var21: LevelMap = (this._level == null ? null : this._level.map);
-            var19 = var21.getRoomAt(this.cx, this.cy);
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
         }
-        var x2: Int = var19.x;
-        var var27: Room;
+        var x2: Int = roomAt2.x;
+        var roomAt3: Room;
         if (this._level == null) {
-            var27 = null;
+            roomAt3 = null;
         } else {
-            var var29: LevelMap = (this._level == null ? null : this._level.map);
-            var27 = var29.getRoomAt(this.cx, this.cy);
+            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
         }
-        var cx: Int = x2 + 1 + Std.random(var27.wid - 1 - 1 + 1);
-        var var40: Room;
+        var cx: Int = x2 + 1 + Std.random(roomAt3.wid - 1 - 1 + 1);
+        var roomAt4: Room;
         if (this._level == null) {
-            var40 = null;
+            roomAt4 = null;
         } else {
-            var var42: LevelMap = (this._level == null ? null : this._level.map);
-            var40 = var42.getRoomAt(this.cx, this.cy);
+            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt4 = levelMap4.getRoomAt(this.cx, this.cy);
         }
-        var y2: Int = var40.y;
-        var var48: Room;
+        var y2: Int = roomAt4.y;
+        var roomAt5: Room;
         if (this._level == null) {
-            var48 = null;
+            roomAt5 = null;
         } else {
-            var var50: LevelMap = (this._level == null ? null : this._level.map);
-            var48 = var50.getRoomAt(this.cx, this.cy);
+            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt5 = levelMap5.getRoomAt(this.cx, this.cy);
         }
-        var cy: Int = y2 + 1 + Std.random(var48.hei - 1 - 1 + 1);
+        var cy: Int = y2 + 1 + Std.random(roomAt5.hei - 1 - 1 + 1);
         if (!this.forbiddenPosition(cx, cy)) {
             return new tool.CPoint(cx, cy);
         }
@@ -4616,13 +4616,13 @@ class BoilerRoom extends en.Mob {
     }
 
     public function forbiddenPosition(x: Int, y: Int): Bool {
-        var var17: Int = x + 2;
-        for (cx in x - 1...var17) {
-            var var18: Int;
-            var18 = y + 2;
-            for (cy in y - 1...var18) {
-                var var10: LevelMap = (this._level == null ? null : this._level.map);
-                if (var10.hasColl(cx, cy)) {
+        var n: Int = x + 2;
+        for (cx in x - 1...n) {
+            var n2: Int;
+            n2 = y + 2;
+            for (cy in y - 1...n2) {
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                if (levelMap.hasColl(cx, cy)) {
                     return true;
                 }
             }
@@ -4754,9 +4754,9 @@ class BoilerRoom extends en.Mob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var var100: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var100[0] = cast { inner: propsColor, outer: this._infos.props.color2 };
-            colorsData = cast hl.types.ArrayObj.alloc(var100);
+            var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            nativeArray[0] = cast { inner: propsColor, outer: this._infos.props.color2 };
+            colorsData = cast hl.types.ArrayObj.alloc(nativeArray);
             this.eyeGlowShader.setGlowDatas(colorsData);
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -4767,8 +4767,8 @@ class BoilerRoom extends en.Mob {
             }
             super.setGlowColor(cast(propsColor2, Int), this._infos.props.color2, null, null);
             for (i in 0...(this.tentacleCount)) {
-                var var135: en.mob.AnimatedPaw;
-                var135 = this.tentacles[i];
+                var tentacle: en.mob.AnimatedPaw;
+                tentacle = this.tentacles[i];
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -4777,13 +4777,13 @@ class BoilerRoom extends en.Mob {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var var155: Int;
-                var155 = cast(propsColor3, Int);
-                var props2: Rows.MobRowProps;
-                props2 = this._infos.props;
-                var color22: Null<Int>;
-                color22 = props2.color2;
-                var135.setGlowColor(var155, cast(props2.color2, Int));
+                var propsColor4: Int;
+                propsColor4 = cast(propsColor3, Int);
+                var props: Rows.MobRowProps;
+                props = this._infos.props;
+                var color: Null<Int>;
+                color = props.color2;
+                tentacle.setGlowColor(propsColor4, cast(props.color2, Int));
             }
         } else {
             if (this._infos == null) {
@@ -4793,9 +4793,9 @@ class BoilerRoom extends en.Mob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var var13: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var13[0] = cast { inner: glowInnerColor2, outer: this._infos.glowOuterColor };
-            colorsData = cast hl.types.ArrayObj.alloc(var13);
+            var nativeArray2: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            nativeArray2[0] = cast { inner: glowInnerColor2, outer: this._infos.glowOuterColor };
+            colorsData = cast hl.types.ArrayObj.alloc(nativeArray2);
             this.eyeGlowShader.setGlowDatas(colorsData);
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -4806,8 +4806,8 @@ class BoilerRoom extends en.Mob {
             }
             super.setGlowColor(cast(glowInnerColor3, Int), this._infos.glowOuterColor, null, null);
             for (i in 0...(this.tentacleCount)) {
-                var var27: en.mob.AnimatedPaw;
-                var27 = this.tentacles[i];
+                var tentacle2: en.mob.AnimatedPaw;
+                tentacle2 = this.tentacles[i];
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -4816,7 +4816,7 @@ class BoilerRoom extends en.Mob {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var27.setGlowColor(cast(glowInnerColor4, Int), cast(this._infos.glowOuterColor, Int));
+                tentacle2.setGlowColor(cast(glowInnerColor4, Int), cast(this._infos.glowOuterColor, Int));
             }
         }
     }
@@ -4827,212 +4827,212 @@ class BoilerRoom extends en.Mob {
 
     public override function sightCheckCase(tx: Int, ty: Int, ignoreOneWay: Bool = false, ignoreSpotType: Null<Int>): Bool {
         var self = this;
-        var var7: Int = this.cx;
-        var var57: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-        var var12: Int = tx;
-        var var13: Int = ty;
-        var var14: LevelMap = (self._level == null ? null : self._level.map);
-        var var18: LevelMap;
-        var var25: Bool;
-        if (!(var7 >= 0 && var7 < var14.wid && var57 >= 0 && var57 < var14.hei) || var14.hasColl(var7, var57) && var14.collisions[var7 + var57 * var14.wid] & 4 == 0) {
+        var cx: Int = this.cx;
+        var n: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+        var tx2: Int = tx;
+        var ty2: Int = ty;
+        var levelMap: LevelMap = (self._level == null ? null : self._level.map);
+        var levelMap2: LevelMap;
+        var flag: Bool;
+        if (!(cx >= 0 && cx < levelMap.wid && n >= 0 && n < levelMap.hei) || levelMap.hasColl(cx, n) && levelMap.collisions[cx + n * levelMap.wid] & 4 == 0) {
             if (ignoreOneWay) {
-                var18 = (self._level == null ? null : self._level.map);
-                var25 = var7 >= 0 && var7 < var18.wid && var57 >= 0 && var57 < var18.hei && (var18.collisions[var7 + var57 * var18.wid] & 8 != 0 && (!(var18.hasColl(var7, var57 + 1)) || ({ var probeY: Int = var57 - 1; var7 >= 0 && var7 < var18.wid && probeY >= 0 && probeY < var18.hei && var18.collisions[var7 + probeY * var18.wid] & 512 != 0; })));
+                levelMap2 = (self._level == null ? null : self._level.map);
+                flag = cx >= 0 && cx < levelMap2.wid && n >= 0 && n < levelMap2.hei && (levelMap2.collisions[cx + n * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(cx, n + 1)) || ({ var probeY: Int = n - 1; cx >= 0 && cx < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[cx + probeY * levelMap2.wid] & 512 != 0; })));
             } else {
-                var25 = false;
+                flag = false;
             }
         } else {
-            var25 = true;
+            flag = true;
         }
-        var var28: Bool;
-        if (!var25) {
+        var flag2: Bool;
+        if (!flag) {
             if (ignoreSpotType != null) {
-                var var140: LevelMap = (self._level == null ? null : self._level.map);
-                var var142: Int;
-                var142 = cast(ignoreSpotType, Int);
-                var var145: Int;
-                var145 = var7 + var57 * var140.wid;
-                if (var145 >= var140.fastSpots.length) {
-                    var28 = false;
+                var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
+                var ignoreSpotType2: Int;
+                ignoreSpotType2 = cast(ignoreSpotType, Int);
+                var n2: Int;
+                n2 = cx + n * levelMap3.wid;
+                if (n2 >= levelMap3.fastSpots.length) {
+                    flag2 = false;
                 } else {
-                    var var29: SpotFlags;
-                    var29 = var140.fastSpots[var145];
-                    if (var29 != null && (var142 > 31 ? var29.high : var29.low) & 1 << var142 != 0) { var28 = true; } else { var28 = false; }
+                    var fastSpot: SpotFlags;
+                    fastSpot = levelMap3.fastSpots[n2];
+                    if (fastSpot != null && (ignoreSpotType2 > 31 ? fastSpot.high : fastSpot.low) & 1 << ignoreSpotType2 != 0) { flag2 = true; } else { flag2 = false; }
                 }
             } else {
-                var28 = false;
+                flag2 = false;
             }
         } else {
-            var28 = true;
+            flag2 = true;
         }
-        var var266: Bool;
-        if (var28) {
-            var var156: LevelMap = (self._level == null ? null : self._level.map);
-            var var23: LevelMap;
-            var var32: Bool;
-            if ((tx >= 0 && tx < var156.wid && ty >= 0 && ty < var156.hei) && (!(var156.hasColl(tx, ty) && var156.collisions[tx + ty * var156.wid] & 4 == 0))) {
-                var32 = true;
+        var flag3: Bool;
+        if (flag2) {
+            var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
+            var levelMap5: LevelMap;
+            var flag4: Bool;
+            if ((tx >= 0 && tx < levelMap4.wid && ty >= 0 && ty < levelMap4.hei) && (!(levelMap4.hasColl(tx, ty) && levelMap4.collisions[tx + ty * levelMap4.wid] & 4 == 0))) {
+                flag4 = true;
             } else {
                 if (ignoreOneWay) {
-                    var23 = (self._level == null ? null : self._level.map);
-                    var32 = tx >= 0 && tx < var23.wid && ty >= 0 && ty < var23.hei && (var23.collisions[tx + ty * var23.wid] & 8 != 0 && (!(var23.hasColl(tx, ty + 1)) || ({ var probeY: Int = ty - 1; tx >= 0 && tx < var23.wid && probeY >= 0 && probeY < var23.hei && var23.collisions[tx + probeY * var23.wid] & 512 != 0; })));
+                    levelMap5 = (self._level == null ? null : self._level.map);
+                    flag4 = tx >= 0 && tx < levelMap5.wid && ty >= 0 && ty < levelMap5.hei && (levelMap5.collisions[tx + ty * levelMap5.wid] & 8 != 0 && (!(levelMap5.hasColl(tx, ty + 1)) || ({ var probeY: Int = ty - 1; tx >= 0 && tx < levelMap5.wid && probeY >= 0 && probeY < levelMap5.hei && levelMap5.collisions[tx + probeY * levelMap5.wid] & 512 != 0; })));
                 } else {
-                    var32 = false;
+                    flag4 = false;
                 }
             }
-            var var33: Bool;
-            if (!var32) {
+            var flag5: Bool;
+            if (!flag4) {
                 if (ignoreSpotType != null) {
-                    var var247: LevelMap = (self._level == null ? null : self._level.map);
-                    var var249: Int;
-                    var249 = cast(ignoreSpotType, Int);
-                    var var252: Int;
-                    var252 = tx + ty * var247.wid;
-                    if (var252 >= var247.fastSpots.length) {
-                        var33 = false;
+                    var levelMap6: LevelMap = (self._level == null ? null : self._level.map);
+                    var ignoreSpotType3: Int;
+                    ignoreSpotType3 = cast(ignoreSpotType, Int);
+                    var n3: Int;
+                    n3 = tx + ty * levelMap6.wid;
+                    if (n3 >= levelMap6.fastSpots.length) {
+                        flag5 = false;
                     } else {
-                        var var257: SpotFlags;
-                        var257 = var247.fastSpots[var252];
-                        if (var257 != null && (var249 > 31 ? var257.high : var257.low) & 1 << var249 != 0) { var33 = true; } else { var33 = false; }
+                        var fastSpot2: SpotFlags;
+                        fastSpot2 = levelMap6.fastSpots[n3];
+                        if (fastSpot2 != null && (ignoreSpotType3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << ignoreSpotType3 != 0) { flag5 = true; } else { flag5 = false; }
                     }
                 } else {
-                    var33 = false;
+                    flag5 = false;
                 }
             } else {
-                var33 = true;
+                flag5 = true;
             }
-            var266 = !var33;
+            flag3 = !flag5;
         } else {
-            var266 = true;
+            flag3 = true;
         }
-        if (var266) {
+        if (flag3) {
             return false;
         }
-        var var269: Int = ty - var57;
-        var var270: Int = tx - var7;
-        var var272: Int = (var269 < 0 ? -var269 : var269);
-        var var274: Int = (var270 < 0 ? -var270 : var270);
-        var var275: Bool = var272 > var274;
-        if (var275) {
-            var var276: Int = var7;
-            var7 = var57;
-            var57 = var276;
-            var12 = ty;
-            var13 = tx;
+        var n4: Int = ty - n;
+        var n5: Int = tx - cx;
+        var n6: Int = (n4 < 0 ? -n4 : n4);
+        var n7: Int = (n5 < 0 ? -n5 : n5);
+        var flag6: Bool = n6 > n7;
+        if (flag6) {
+            var cx2: Int = cx;
+            cx = n;
+            n = cx2;
+            tx2 = ty;
+            ty2 = tx;
         }
-        if (var12 < var7) {
-            var var277: Int = var7;
-            var7 = var12;
-            var12 = var277;
-            var var278: Int = var57;
-            var57 = var13;
-            var13 = var278;
+        if (tx2 < cx) {
+            var cx3: Int = cx;
+            cx = tx2;
+            tx2 = cx3;
+            var n8: Int = n;
+            n = ty2;
+            ty2 = n8;
         }
-        var var279: Int = var12 - var7;
-        var var280: Int = var13 - var57;
-        var var282: Int = Math.floor(((var13 - var57 < 0 ? -var280 : var280) : Int));
-        var var286: Int = Math.floor(var279 / 2.0);
-        var var37: Int = var57;
-        var var38: Int = (var57 < var13 ? 1 : -1);
-        var var287: Bool = true;
-        if (var275) {
-            for (var288 in var7...var12 + 1) {
-                var var290: LevelMap = (self._level == null ? null : self._level.map);
-                var var323: LevelMap;
-                var var46: Bool;
-                if ((var37 >= 0 && var37 < var290.wid && var288 >= 0 && var288 < var290.hei) && (!(var290.hasColl(var37, var288) && var290.collisions[var37 + var288 * var290.wid] & 4 == 0))) {
-                    var46 = true;
+        var n9: Int = tx2 - cx;
+        var n10: Int = ty2 - n;
+        var n11: Int = Math.floor(((ty2 - n < 0 ? -n10 : n10) : Int));
+        var n12: Int = Math.floor(n9 / 2.0);
+        var n13: Int = n;
+        var n14: Int = (n < ty2 ? 1 : -1);
+        var result: Bool = true;
+        if (flag6) {
+            for (i in cx...tx2 + 1) {
+                var levelMap7: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap8: LevelMap;
+                var flag7: Bool;
+                if ((n13 >= 0 && n13 < levelMap7.wid && i >= 0 && i < levelMap7.hei) && (!(levelMap7.hasColl(n13, i) && levelMap7.collisions[n13 + i * levelMap7.wid] & 4 == 0))) {
+                    flag7 = true;
                 } else {
                     if (ignoreOneWay) {
-                        var323 = (self._level == null ? null : self._level.map);
-                        var46 = var37 >= 0 && var37 < var323.wid && var288 >= 0 && var288 < var323.hei && (var323.collisions[var37 + var288 * var323.wid] & 8 != 0 && (!(var323.hasColl(var37, var288 + 1)) || ({ var probeY: Int = var288 - 1; var37 >= 0 && var37 < var323.wid && probeY >= 0 && probeY < var323.hei && var323.collisions[var37 + probeY * var323.wid] & 512 != 0; })));
+                        levelMap8 = (self._level == null ? null : self._level.map);
+                        flag7 = n13 >= 0 && n13 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (levelMap8.collisions[n13 + i * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(n13, i + 1)) || ({ var probeY: Int = i - 1; n13 >= 0 && n13 < levelMap8.wid && probeY >= 0 && probeY < levelMap8.hei && levelMap8.collisions[n13 + probeY * levelMap8.wid] & 512 != 0; })));
                     } else {
-                        var46 = false;
+                        flag7 = false;
                     }
                 }
-                var var48: Bool;
-                if (!var46) {
+                var flag8: Bool;
+                if (!flag7) {
                     if (ignoreSpotType != null) {
-                        var var377: LevelMap = (self._level == null ? null : self._level.map);
-                        var var379: Int;
-                        var379 = cast(ignoreSpotType, Int);
-                        var var382: Int;
-                        var382 = var37 + var288 * var377.wid;
-                        if (var382 >= var377.fastSpots.length) {
-                            var48 = false;
+                        var levelMap9: LevelMap = (self._level == null ? null : self._level.map);
+                        var ignoreSpotType4: Int;
+                        ignoreSpotType4 = cast(ignoreSpotType, Int);
+                        var n15: Int;
+                        n15 = n13 + i * levelMap9.wid;
+                        if (n15 >= levelMap9.fastSpots.length) {
+                            flag8 = false;
                         } else {
-                            var var387: SpotFlags;
-                            var387 = var377.fastSpots[var382];
-                            if (var387 != null && (var379 > 31 ? var387.high : var387.low) & 1 << var379 != 0) { var48 = true; } else { var48 = false; }
+                            var fastSpot3: SpotFlags;
+                            fastSpot3 = levelMap9.fastSpots[n15];
+                            if (fastSpot3 != null && (ignoreSpotType4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << ignoreSpotType4 != 0) { flag8 = true; } else { flag8 = false; }
                         }
                     } else {
-                        var48 = false;
+                        flag8 = false;
                     }
                 } else {
-                    var48 = true;
+                    flag8 = true;
                 }
-                if (!var48) {
-                    var287 = false;
+                if (!flag8) {
+                    result = false;
                     break;
                 }
-                var var397: Int;
-                var397 = var286 - var282;
-                var286 = var397;
-                if (var397 < 0) {
-                    var37 += var38;
-                    var286 += var279;
+                var n16: Int;
+                n16 = n12 - n11;
+                n12 = n16;
+                if (n16 < 0) {
+                    n13 += n14;
+                    n12 += n9;
                 }
             }
         } else {
-            for (var404 in var7...var12 + 1) {
-                var var406: LevelMap = (self._level == null ? null : self._level.map);
-                var var442: LevelMap;
-                var var497: Bool;
-                if ((var404 >= 0 && var404 < var406.wid && var37 >= 0 && var37 < var406.hei) && (!(var406.hasColl(var404, var37) && var406.collisions[var404 + var37 * var406.wid] & 4 == 0))) {
-                    var497 = true;
+            for (i2 in cx...tx2 + 1) {
+                var levelMap10: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap11: LevelMap;
+                var flag9: Bool;
+                if ((i2 >= 0 && i2 < levelMap10.wid && n13 >= 0 && n13 < levelMap10.hei) && (!(levelMap10.hasColl(i2, n13) && levelMap10.collisions[i2 + n13 * levelMap10.wid] & 4 == 0))) {
+                    flag9 = true;
                 } else {
                     if (ignoreOneWay) {
-                        var442 = (self._level == null ? null : self._level.map);
-                        var497 = var404 >= 0 && var404 < var442.wid && var37 >= 0 && var37 < var442.hei && (var442.collisions[var404 + var37 * var442.wid] & 8 != 0 && (!(var442.hasColl(var404, var37 + 1)) || ({ var probeY: Int = var37 - 1; var404 >= 0 && var404 < var442.wid && probeY >= 0 && probeY < var442.hei && var442.collisions[var404 + probeY * var442.wid] & 512 != 0; })));
+                        levelMap11 = (self._level == null ? null : self._level.map);
+                        flag9 = i2 >= 0 && i2 < levelMap11.wid && n13 >= 0 && n13 < levelMap11.hei && (levelMap11.collisions[i2 + n13 * levelMap11.wid] & 8 != 0 && (!(levelMap11.hasColl(i2, n13 + 1)) || ({ var probeY: Int = n13 - 1; i2 >= 0 && i2 < levelMap11.wid && probeY >= 0 && probeY < levelMap11.hei && levelMap11.collisions[i2 + probeY * levelMap11.wid] & 512 != 0; })));
                     } else {
-                        var497 = false;
+                        flag9 = false;
                     }
                 }
-                var var507: Bool;
-                if (!var497) {
+                var flag10: Bool;
+                if (!flag9) {
                     if (ignoreSpotType != null) {
-                        var var499: LevelMap = (self._level == null ? null : self._level.map);
-                        var var501: Int;
-                        var501 = cast(ignoreSpotType, Int);
-                        var var504: Int;
-                        var504 = var404 + var37 * var499.wid;
-                        if (var504 >= var499.fastSpots.length) {
-                            var507 = false;
+                        var levelMap12: LevelMap = (self._level == null ? null : self._level.map);
+                        var ignoreSpotType5: Int;
+                        ignoreSpotType5 = cast(ignoreSpotType, Int);
+                        var n17: Int;
+                        n17 = i2 + n13 * levelMap12.wid;
+                        if (n17 >= levelMap12.fastSpots.length) {
+                            flag10 = false;
                         } else {
-                            var var510: SpotFlags;
-                            var510 = var499.fastSpots[var504];
-                            if (var510 != null && (var501 > 31 ? var510.high : var510.low) & 1 << var501 != 0) { var507 = true; } else { var507 = false; }
+                            var fastSpot4: SpotFlags;
+                            fastSpot4 = levelMap12.fastSpots[n17];
+                            if (fastSpot4 != null && (ignoreSpotType5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << ignoreSpotType5 != 0) { flag10 = true; } else { flag10 = false; }
                         }
                     } else {
-                        var507 = false;
+                        flag10 = false;
                     }
                 } else {
-                    var507 = true;
+                    flag10 = true;
                 }
-                if (!var507) {
-                    var287 = false;
+                if (!flag10) {
+                    result = false;
                     break;
                 }
-                var var520: Int;
-                var520 = var286 - var282;
-                var286 = var520;
-                if (var520 < 0) {
-                    var37 += var38;
-                    var286 += var279;
+                var n18: Int;
+                n18 = n12 - n11;
+                n12 = n18;
+                if (n18 < 0) {
+                    n13 += n14;
+                    n12 += n9;
                 }
             }
         }
-        return var287;
+        return result;
     }
 
     public override function minimapTracking(): Void {
@@ -5051,17 +5051,17 @@ class BoilerRoom extends en.Mob {
     }
 
     public override function dropLoot(): Void {
-        var var17: LevelMap;
+        var levelMap: LevelMap;
         var pointX2: Int;
         var pointY2: Int;
-        var var20: LevelMap;
+        var levelMap2: LevelMap;
         var groundY: Int;
-        var var59: LevelMap;
-        var var63: Int;
-        var var27: Bool;
-        var var28: SpotFlags;
-        var var70: Int;
-        var var26: LevelMap;
+        var levelMap3: LevelMap;
+        var n: Int;
+        var flag: Bool;
+        var fastSpot: SpotFlags;
+        var n2: Int;
+        var levelMap4: LevelMap;
         var lastStablePt2: tool.CPoint;
         var potentialPoints: Array<{ var x: Int; var y: Int; }> = Bresenham.getFatLine(this.cx, this.cy, this._level.game.hero.cx, this._level.game.hero.cy, true);
         var debugPoint: ((Int, Int, Int) -> Void) = function(pointX: Int, pointY: Int, c: Int) {
@@ -5072,43 +5072,43 @@ class BoilerRoom extends en.Mob {
         var foundSpot: Bool = false;
         for (point in potentialPoints) {
             if (this._level == null) {
-                var17 = null;
+                levelMap = null;
             } else {
-                var17 = this._level.map;
+                levelMap = this._level.map;
             }
             pointX2 = point.x;
             pointY2 = point.y;
-            if (var17.hasColl(pointX2, pointY2)) {
+            if (levelMap.hasColl(pointX2, pointY2)) {
                 continue;
             }
             if (this._level == null) {
-                var20 = null;
+                levelMap2 = null;
             } else {
-                var20 = this._level.map;
+                levelMap2 = this._level.map;
             }
-            groundY = var20.getGroundY(point.x, point.y);
+            groundY = levelMap2.getGroundY(point.x, point.y);
             if (this._level == null) {
-                var59 = null;
+                levelMap3 = null;
             } else {
-                var59 = this._level.map;
+                levelMap3 = this._level.map;
             }
-            var63 = point.x + groundY * var59.wid;
-            if (var63 >= var59.fastSpots.length) {
-                var27 = false;
+            n = point.x + groundY * levelMap3.wid;
+            if (n >= levelMap3.fastSpots.length) {
+                flag = false;
             } else {
-                var28 = var59.fastSpots[var63];
+                fastSpot = levelMap3.fastSpots[n];
                 var spotK: Int = 17;
-                if (var28 != null && (spotK > 31 ? var28.high : var28.low) & 1 << spotK != 0) { var27 = true; } else { var27 = false; }
+                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
             }
-            if (var27) {
+            if (flag) {
                 continue;
             }
             if (this._level == null) {
-                var26 = null;
+                levelMap4 = null;
             } else {
-                var26 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (var26.hasMarker("SecretBlackWall", point.x, point.y)) {
+            if (levelMap4.hasMarker("SecretBlackWall", point.x, point.y)) {
                 continue;
             }
             foundSpot = true;

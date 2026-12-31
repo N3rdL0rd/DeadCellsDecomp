@@ -38,11 +38,11 @@ class Werewolf extends en.mob.Rampager {
     public override function initSkills(): Void {
         super.initSkills();
         this.teleJump.listAlikes = function(): Array<Entity> {
-        var var1: Array<Entity> = ([] : Array<Entity>);
-        for (var8 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 28900) : Array<en.mob.Werewolf>)) {
-            var1.push(var8);
+        var result: Array<Entity> = ([] : Array<Entity>);
+        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 28900) : Array<en.mob.Werewolf>)) {
+            result.push(item);
         }
-        return var1;
+        return result;
     };
     }
 
@@ -67,9 +67,9 @@ class Werewolf extends en.mob.Rampager {
     };
         } else {
             atk.dynOnAttackAnim = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         atk.playReleaseSfx(null, null);
         var p: HParticle = this._level.fx.playMobAttackAnim(this, fxId, 16777215, null, null);

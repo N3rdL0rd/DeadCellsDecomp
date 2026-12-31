@@ -29,8 +29,8 @@ class TierInfoFree extends TierInfo {
         super(parent, hero, wid, hei, ii, mainTier);
         this.statCountText = new Text(this.fName, false, true);
         this.statCountText.set_text(Lang.t.untranslated("00"));
-        var var29: Int = Std.int(super.get_pixelScale() * 10.0);
-        this.fName.getProperties(this.statCountText).paddingLeft = var29;
+        var paddingLeft: Int = Std.int(super.get_pixelScale() * 10.0);
+        this.fName.getProperties(this.statCountText).paddingLeft = paddingLeft;
         this.fName.reflow();
         this.updateTexts();
     }
@@ -56,18 +56,18 @@ class TierInfoFree extends TierInfo {
         var totalScale: Array<Float> = ([] : Array<Float>);
         var scaledLife: Array<Int> = ([] : Array<Int>);
         var calculateScale: ((Int) -> Void) = function(totalScale2: Int): Void {
-            var var20: Float = 100.0 * (Math.pow(scaleFactor, totalScale2 - 1) - 1.0);
-            var var26: Int = Std.int((var20 > 0.0 ? var20 + 0.5 : (var20 < 0.0 ? var20 - 0.5 : 0.0)));
-            totalScale[0] = var26;
+            var value: Float = 100.0 * (Math.pow(scaleFactor, totalScale2 - 1) - 1.0);
+            var n: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+            totalScale[0] = n;
             var heroInventory: tool.Inventory = this.hero.inventory;
             var brutTier: Int = this.get_brutTier();
             var tactTier: Int = this.get_tactTier();
             var survTier: Int = this.get_survTier();
-            var scaleHeroLifeToTier2: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, brutTier, tactTier, survTier);
-            scaledLife[0] = scaleHeroLifeToTier2;
+            var scaleHeroLifeToTier: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, brutTier, tactTier, survTier);
+            scaledLife[0] = scaleHeroLifeToTier;
         };
-        var tier2: String = this.tier;
-        switch (tier2) {
+        var tier: String = this.tier;
+        switch (tier) {
             case "Brutality":
                 calculateScale(this.get_brutTier());
                 this.mainInfo.set_text(Lang.t.get("U34_FREE_TIER_SELECT_DMG +::prct::% dmg {BRUTALITY@BR}", { _prct: totalScale[0] }));
@@ -135,10 +135,10 @@ class TierSelectFree extends TierSelect {
         this.chosenSurv = hero.survivalTier;
         super(hero, sourceEnt, tool.InventItem.fromItem("AnyUp", null));
         this.title.set_text(GetText.inlineL113(Lang.t, "U34_CHOOSE_SCROLLS", null));
-        var var18: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var18[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
-        var18[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var18));
+        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
+        nativeArray[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+        nativeArray[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
+        super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
         this.updateTexts();
     }
 
@@ -152,22 +152,22 @@ class TierSelectFree extends TierSelect {
 
     public override function firstOnResize(): Void {
     var zzSmooth0: Null<Bool> = null;
-    var var2: Null<Float> = 0.5;
-    var var4: Null<Float> = 1.0;
+    var centerFactorX: Null<Float> = 0.5;
+    var centerFactorY: Null<Float> = 1.0;
     var selection2: h2d.ScaleGrid = this.selection;
-    if (var4 == null) {
-        var4 = 0.0;
+    if (centerFactorY == null) {
+        centerFactorY = 0.0;
     }
-    if (var2 == null) {
-        var2 = 0.0;
+    if (centerFactorX == null) {
+        centerFactorX = 0.0;
     }
     var hSprite: HSprite = new HSprite(Assets.ui, "selectArrowUpOff", 0, null);
     if (selection2 != null) {
         selection2.addChild(hSprite);
     }
     var pivot2: SpritePivot = hSprite.pivot;
-    pivot2.centerFactorX = cast(var2, Float);
-    pivot2.centerFactorY = cast(var4, Float);
+    pivot2.centerFactorX = cast(centerFactorX, Float);
+    pivot2.centerFactorY = cast(centerFactorY, Float);
     pivot2.usingFactor = true;
     pivot2.isUndefined = false;
     if (zzSmooth0 != null) {
@@ -175,22 +175,22 @@ class TierSelectFree extends TierSelect {
     }
     this.arrowUp = hSprite;
     var zzSmooth1: Null<Bool> = null;
-    var var62: Null<Float> = 0.5;
-    var var19: Null<Float> = 1.0;
+    var centerFactorX2: Null<Float> = 0.5;
+    var centerFactorY2: Null<Float> = 1.0;
     var arrowUp3: h2d.Object = this.arrowUp;
-    if (var19 == null) {
-        var19 = 0.0;
+    if (centerFactorY2 == null) {
+        centerFactorY2 = 0.0;
     }
-    if (var62 == null) {
-        var62 = 0.0;
+    if (centerFactorX2 == null) {
+        centerFactorX2 = 0.0;
     }
     var hSprite2: HSprite = new HSprite(Assets.ui, "selectArrowUp", 0, null);
     if (arrowUp3 != null) {
         arrowUp3.addChild(hSprite2);
     }
     var pivot3: SpritePivot = hSprite2.pivot;
-    pivot3.centerFactorX = cast(var62, Float);
-    pivot3.centerFactorY = cast(var19, Float);
+    pivot3.centerFactorX = cast(centerFactorX2, Float);
+    pivot3.centerFactorY = cast(centerFactorY2, Float);
     pivot3.usingFactor = true;
     pivot3.isUndefined = false;
     if (zzSmooth1 != null) {
@@ -201,22 +201,22 @@ class TierSelectFree extends TierSelect {
     arrowUp2.x = this.selection.width / 2.0;
     this.arrowUpOn.alpha = 0.0;
     var zzSmooth2: Null<Bool> = null;
-    var var85: Null<Float> = 0.5;
-    var var28: Null<Float> = 0.0;
+    var centerFactorX3: Null<Float> = 0.5;
+    var centerFactorY3: Null<Float> = 0.0;
     var selection3: h2d.ScaleGrid = this.selection;
-    if (var28 == null) {
-        var28 = 0.0;
+    if (centerFactorY3 == null) {
+        centerFactorY3 = 0.0;
     }
-    if (var85 == null) {
-        var85 = 0.0;
+    if (centerFactorX3 == null) {
+        centerFactorX3 = 0.0;
     }
     var hSprite3: HSprite = new HSprite(Assets.ui, "selectArrowDownOff", 0, null);
     if (selection3 != null) {
         selection3.addChild(hSprite3);
     }
     var pivot4: SpritePivot = hSprite3.pivot;
-    pivot4.centerFactorX = cast(var85, Float);
-    pivot4.centerFactorY = cast(var28, Float);
+    pivot4.centerFactorX = cast(centerFactorX3, Float);
+    pivot4.centerFactorY = cast(centerFactorY3, Float);
     pivot4.usingFactor = true;
     pivot4.isUndefined = false;
     if (zzSmooth2 != null) {
@@ -224,22 +224,22 @@ class TierSelectFree extends TierSelect {
     }
     this.arrowDown = hSprite3;
     var zzSmooth3: Null<Bool> = null;
-    var var102: Null<Float> = 0.5;
-    var var32: Null<Float> = 0.0;
+    var centerFactorX4: Null<Float> = 0.5;
+    var centerFactorY4: Null<Float> = 0.0;
     var arrowDown3: h2d.Object = this.arrowDown;
-    if (var32 == null) {
-        var32 = 0.0;
+    if (centerFactorY4 == null) {
+        centerFactorY4 = 0.0;
     }
-    if (var102 == null) {
-        var102 = 0.0;
+    if (centerFactorX4 == null) {
+        centerFactorX4 = 0.0;
     }
     var hSprite4: HSprite = new HSprite(Assets.ui, "selectArrowDown", 0, null);
     if (arrowDown3 != null) {
         arrowDown3.addChild(hSprite4);
     }
     var pivot5: SpritePivot = hSprite4.pivot;
-    pivot5.centerFactorX = cast(var102, Float);
-    pivot5.centerFactorY = cast(var32, Float);
+    pivot5.centerFactorX = cast(centerFactorX4, Float);
+    pivot5.centerFactorY = cast(centerFactorY4, Float);
     pivot5.usingFactor = true;
     pivot5.isUndefined = false;
     if (zzSmooth3 != null) {
@@ -283,10 +283,10 @@ class TierSelectFree extends TierSelect {
     public override function addTier(wid: Int, hei: Int, ii: tool.InventItem, mainTier: String): Void {
         var tierInfo: Pkg_ui_TierSelectFree_TierInfoFree = new Pkg_ui_TierSelectFree_TierInfoFree(this.fTier, this.hero, wid, hei, ii, mainTier, this);
         tierInfo.inter.onMove = (this_) -> {
-        var curTierId2: Int = this.curTierId;
-        if (curTierId2 != this.tiers.indexOf(tierInfo, null)) {
-            var indexOf2: Int = this.tiers.indexOf(tierInfo, null);
-            this.select(indexOf2);
+        var curTierId: Int = this.curTierId;
+        if (curTierId != this.tiers.indexOf(tierInfo, null)) {
+            var indexOf: Int = this.tiers.indexOf(tierInfo, null);
+            this.select(indexOf);
         }
         return;
     };
@@ -303,15 +303,15 @@ class TierSelectFree extends TierSelect {
         var layoutKey: String;
         super.select(id, instant);
         if (instant) {
-            var arrowUp2: HSprite = this.arrowUp;
-            arrowUp2.x = this.selection.width / 2.0;
+            var arrowUp: HSprite = this.arrowUp;
+            arrowUp.x = this.selection.width / 2.0;
             var arrowDown2: HSprite = this.arrowDown;
             arrowDown2.x = this.selection.width / 2.0;
             var arrowDown3: HSprite = this.arrowDown;
             arrowDown3.y = this.selection.height;
         } else {
             var tw2: Tweenie = this.tw;
-            var var48: Float = this.selection.width / 2.0;
+            var value: Float = this.selection.width / 2.0;
             layoutKey = "ts_speedCursor";
             var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
@@ -321,9 +321,9 @@ class TierSelectFree extends TierSelect {
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.arrowUp.x; }, function(_setV: Dynamic) {
         var arg0ArrowUp: HSprite = this.arrowUp;
         arg0ArrowUp.x = cast(_setV, Float);
-    }, null, var48, TType.TEaseOut, cast(v02, Float) * 1000.0);
+    }, null, value, TType.TEaseOut, cast(v02, Float) * 1000.0);
             var tw3: Tweenie = this.tw;
-            var var56: Float = this.selection.width / 2.0;
+            var value2: Float = this.selection.width / 2.0;
             layoutKey = "ts_speedCursor";
             var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
@@ -333,7 +333,7 @@ class TierSelectFree extends TierSelect {
             _tween = tw3.create_(function(): Dynamic { return this.arrowDown.x; }, function(_setV: Dynamic) {
         var arg0ArrowDown: HSprite = this.arrowDown;
         arg0ArrowDown.x = cast(_setV, Float);
-    }, null, var56, TType.TEaseOut, cast(v03, Float) * 1000.0);
+    }, null, value2, TType.TEaseOut, cast(v03, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
             var selectionHeight: Int = this.selection.height;
             layoutKey = "ts_speedCursor";
@@ -342,11 +342,11 @@ class TierSelectFree extends TierSelect {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            var var94: TType = TType.TEaseOut;
+            var tEaseOut: TType = TType.TEaseOut;
             _tween = tw4.create_(function(): Dynamic { return this.arrowDown.y; }, function(_setV: Dynamic) {
         var arg0ArrowDown: HSprite = this.arrowDown;
         arg0ArrowDown.y = cast(_setV, Float);
-    }, null, selectionHeight, var94, cast(v04, Float) * 1000.0);
+    }, null, selectionHeight, tEaseOut, cast(v04, Float) * 1000.0);
         }
         this.updateArrowsVisuals();
     }
@@ -359,8 +359,8 @@ class TierSelectFree extends TierSelect {
         }
         var movementTime: Float = cast(v02, Float);
         var curSelectionY: Float = this.selection.y;
-        var selection2: h2d.ScaleGrid = this.selection;
-        selection2.y += offset;
+        var selection: h2d.ScaleGrid = this.selection;
+        selection.y += offset;
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.selection.y; }, function(_setV: Dynamic) {
@@ -392,8 +392,8 @@ class TierSelectFree extends TierSelect {
         super.update();
         if (this.controller != null) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var var124: Bool = controller4.isDownDir(10);
-            if (var124 && !this.cd.fastCheck.exists(54525952)) {
+            var isDownDir: Bool = controller4.isDownDir(10);
+            if (isDownDir && !this.cd.fastCheck.exists(54525952)) {
                 this.increaseChosenTier(1, this.tiers[this.curTierId].tier);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
@@ -401,8 +401,8 @@ class TierSelectFree extends TierSelect {
                 this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var var325: Bool = controller2.isDownDir(12);
-            if (var325 && !this.cd.fastCheck.exists(54525952)) {
+            var isDownDir2: Bool = controller2.isDownDir(12);
+            if (isDownDir2 && !this.cd.fastCheck.exists(54525952)) {
                 this.increaseChosenTier(-1, this.tiers[this.curTierId].tier);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
@@ -410,8 +410,8 @@ class TierSelectFree extends TierSelect {
                 this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            var var520: Bool = controller3.isPressed(16);
-            if (var520) {
+            var isPressed: Bool = controller3.isPressed(16);
+            if (isPressed) {
                 this.cancel();
             }
         }
@@ -419,54 +419,54 @@ class TierSelectFree extends TierSelect {
     }
 
     public override function checkForFastCancel(): Void {
-        var var18: Bool;
-        var var95: Bool;
-        var var180: Bool;
-        var var194: Bool;
-        var var214: Bool;
-        var var217: Bool;
-        var var284: Bool;
-        var var298: Bool;
-        var var318: Bool;
-        var var321: Bool;
-        var var388: Bool;
-        var var402: Bool;
-        var var422: Bool;
-        var var425: Bool;
+        var flag: Bool;
+        var flag2: Bool;
+        var flag3: Bool;
+        var flag4: Bool;
+        var isDownDir: Bool;
+        var flag5: Bool;
+        var flag6: Bool;
+        var flag7: Bool;
+        var isDownDir2: Bool;
+        var flag8: Bool;
+        var flag9: Bool;
+        var flag10: Bool;
+        var isDownDir3: Bool;
+        var flag11: Bool;
         var controller2: tool.Controller.ControllerAccess = this.controller;
-        var var115: Bool = controller2.isDownDir(13);
-        if (!var115) {
+        var isDownDir4: Bool = controller2.isDownDir(13);
+        if (!isDownDir4) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction2781: Int = 11;
-            var214 = controller3.isDownDir(11);
-            var217 = !var214;
+            isDownDir = controller3.isDownDir(11);
+            flag5 = !isDownDir;
         } else {
-            var217 = false;
+            flag5 = false;
         }
-        if (var217) {
+        if (flag5) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction5004: Int = 10;
-            var318 = controller4.isDownDir(10);
-            var321 = !var318;
+            isDownDir2 = controller4.isDownDir(10);
+            flag8 = !isDownDir2;
         } else {
-            var321 = false;
+            flag8 = false;
         }
-        if (var321) {
+        if (flag8) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction7227: Int = 12;
-            var422 = controller5.isDownDir(12);
-            var425 = !var422;
+            isDownDir3 = controller5.isDownDir(12);
+            flag11 = !isDownDir3;
         } else {
-            var425 = false;
+            flag11 = false;
         }
-        if (var425) {
+        if (flag11) {
             var cd2: Cooldown = this.cd;
-            for (var28 in cd2.cdList) {
-                if (var28.k == 218103808) {
-                    cd2.cdList.remove(var28);
-                    var28.frames = 0.0;
-                    var28.cb = null;
-                    cd2.fastCheck.remove(var28.k);
+            for (item in cd2.cdList) {
+                if (item.k == 218103808) {
+                    cd2.cdList.remove(item);
+                    item.frames = 0.0;
+                    item.cb = null;
+                    cd2.fastCheck.remove(item.k);
                     break;
                 }
             }
@@ -528,12 +528,12 @@ class TierSelectFree extends TierSelect {
         if (cast(this.maxTotalScrolls, Int) < this.curTotalScrolls + delta || this.curTotalScrolls + delta < cast(this.minTotalScrolls, Int)) {
             return false;
         }
-        var var9: TierInfo = this.tiers[this.curTierId];
-        if (Std.downcast(var9, Pkg_ui_TierSelectFree_TierInfoFree).get_curTier() == this.maxScrollsForOne && delta > 0) {
+        var tier2: TierInfo = this.tiers[this.curTierId];
+        if (Std.downcast(tier2, Pkg_ui_TierSelectFree_TierInfoFree).get_curTier() == this.maxScrollsForOne && delta > 0) {
             return false;
         }
-        var var28: TierInfo = this.tiers[this.curTierId];
-        if (Std.downcast(var28, Pkg_ui_TierSelectFree_TierInfoFree).get_curTier() == 1 && delta < 0) {
+        var tier3: TierInfo = this.tiers[this.curTierId];
+        if (Std.downcast(tier3, Pkg_ui_TierSelectFree_TierInfoFree).get_curTier() == 1 && delta < 0) {
             return false;
         }
         return true;
@@ -598,8 +598,8 @@ class TierSelectFree extends TierSelect {
         var delta: Int = count - equippedCount;
         var remove: Bool = delta < 0;
         var i: Int = 0;
-        var var16: Int = (delta < 0 ? -delta : delta);
-        while (i < var16) {
+        var delta2: Int = (delta < 0 ? -delta : delta);
+        while (i < delta2) {
             i++;
             if (remove) {
                 this.hero.inventory.removeOne(itemKind);

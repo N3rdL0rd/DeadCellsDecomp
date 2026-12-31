@@ -122,15 +122,15 @@ class Main extends Process {
         var d: Float = (this.options.debug == null ? 1.4 : 0.0);
         var p: pr.LogoSplashscreen = new pr.LogoSplashscreen(d);
         p.nextProcess = function() {
-        var var8: LaunchMode;
+        var loadSave: LaunchMode;
         Main.ME.prepareAssets = true;
         if (this.options.debug != null && !cast(this.options.debug.gotoTitleScreen, Bool)) {
             if (cast(this.options.debug.autoLoad, Bool)) {
-                var8 = LaunchMode.LoadSave;
+                loadSave = LaunchMode.LoadSave;
             } else {
-                var8 = LaunchMode.Debug(this.options.debug.resetUser == true, this.options.debug.isInCustomMode == true, this.options.debug.isInTwitchMode == true);
+                loadSave = LaunchMode.Debug(this.options.debug.resetUser == true, this.options.debug.isInCustomMode == true, this.options.debug.isInTwitchMode == true);
             }
-            this.launchGame(var8, null, null);
+            this.launchGame(loadSave, null, null);
         } else {
             Main.ME.transition(pr.LogoSplashscreen.BG, () -> new TitleScreen(false), true, cast 1, null);
         }
@@ -237,8 +237,8 @@ class Main extends Process {
                     if (this.options.debug != null && this.options.debug.level != null) {
                         var lvl: Rows.LevelRow2;
                         lvl = Data.level.resolve(this.options.debug.level, true);
-                        var var76: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (lvl == null ? null : cast { level: lvl.id, bossRuneActivated: (null:Null<Int>) });
-                        dispData = var76;
+                        var info: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (lvl == null ? null : cast { level: lvl.id, bossRuneActivated: (null:Null<Int>) });
+                        dispData = info;
                     } else {
                         dispData = cast { level: "PrisonStart", bossRuneActivated: (null:Null<Int>) };
                     }
@@ -252,11 +252,11 @@ class Main extends Process {
             } else {
                 this.transition(null, function(): Process {
             this.loadDailySeed(function() {
-            var var18: (Void -> pr.Game);
+            var bind: (Void -> pr.Game);
             var canLaunch: Bool = this.dailyParam.validVersion;
             var showWarning: Bool = false;
-            var dailyParam2: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; } = this.dailyParam;
-            if (dailyParam2.runId == null) {
+            var dailyParam: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; } = this.dailyParam;
+            if (dailyParam.runId == null) {
                 canLaunch = true;
                 showWarning = !Main.saveScoreUnavailableWarningShown;
             }
@@ -279,8 +279,8 @@ class Main extends Process {
             }, tpause, fadeOutS, null);
             } else {
                 if (canLaunch) {
-                    var18 = this.getGame.bind(mode);
-                    this.transition(null, var18, tpause, fadeOutS, null);
+                    bind = this.getGame.bind(mode);
+                    this.transition(null, bind, tpause, fadeOutS, null);
                 } else {
                     this.transition(null, function():Process {
             var mp: ModalPopUp = new ModalPopUp((null:Null<Int>));
@@ -533,11 +533,11 @@ class Main extends Process {
         this.pixelScale = Math.max(1.0, (cast 3) * (Math.min(stage.get_width() / 1920.0, stage.get_height() / 1080.0)));
         this.pixelScale = Math.floor(this.pixelScale * 4.0) / 4.0;
         var width: Int = stage.get_width();
-        var var50: Int = Std.int(this.pixelScale * Viewport.NATIVE_WIDTH);
-        Process.CUSTOM_STAGE_WIDTH = ((var50 < width ? var50 : width));
+        var n: Int = Std.int(this.pixelScale * Viewport.NATIVE_WIDTH);
+        Process.CUSTOM_STAGE_WIDTH = ((n < width ? n : width));
         var height: Int = stage.get_height();
-        var var56: Int = Std.int(this.pixelScale * Viewport.NATIVE_HEIGHT);
-        Process.CUSTOM_STAGE_HEIGHT = ((var56 < height ? var56 : height));
+        var n2: Int = Std.int(this.pixelScale * Viewport.NATIVE_HEIGHT);
+        Process.CUSTOM_STAGE_HEIGHT = ((n2 < height ? n2 : height));
         var pad: Int = 2;
         this.vpMask.clear();
         if ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) < stage.get_width()) {
@@ -594,9 +594,9 @@ class Main extends Process {
 
     public function isStreamConfigured(): Bool {
         if (this.options.useTwitch && this.streamStatus != null) {
-            var streamStatus2: tool.Result = this.streamStatus;
+            var streamStatus: tool.Result = this.streamStatus;
             var d: { var nick: String; var service: String; var serviceName: String; var url: String; };
-            switch (streamStatus2) {
+            switch (streamStatus) {
                 case Error(_):
                     return false;
                 case Data(enumParam15):

@@ -39,9 +39,9 @@ class GiftSub extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var4: Int = Const.DP_ROOM_MAIN;
+        var dpRoomMain: Int = Const.DP_ROOM_MAIN;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "christmasGiftSmall", 0.5, cast 1, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "christmasGiftSmall", 0.5, cast 1, dpRoomMain, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainAction");
     }
@@ -60,27 +60,27 @@ class GiftSub extends en.Interactive {
             zombie.setAffectS(66, 99999.0);
             zombie.addToLoot(LootType.InvItem(tool.InventItem.fromItem("HugeGem", null)));
             zombie.addToLoot(LootType.InvItem(tool.InventItem.fromItem("ChristmasKey", null)));
-            var mage360: en.mob.Mage360 = new en.mob.Mage360(this._level, this.cx, this.cy, (this._level == null ? null : this._level.map).mobDmgTier, (this._level == null ? null : this._level.map).mobLifeTier);
-            mage360.init();
-            mage360.setElite(true);
-            mage360.eliteAnger();
-            mage360.dx = 0.2;
-            mage360.dy = -0.5;
-            mage360.setAffectS(8, 2.0);
-            mage360.setAffectS(66, 99999.0);
-            mage360.setNemesisTarget(this._level.game.hero);
-            mage360.addToLoot(LootType.InvItem(tool.InventItem.fromItem("BigGem", null)));
-            mage360.addToLoot(LootType.InvItem(tool.InventItem.fromItem("ChristmasKey", null)));
+            var mage: en.mob.Mage360 = new en.mob.Mage360(this._level, this.cx, this.cy, (this._level == null ? null : this._level.map).mobDmgTier, (this._level == null ? null : this._level.map).mobLifeTier);
+            mage.init();
+            mage.setElite(true);
+            mage.eliteAnger();
+            mage.dx = 0.2;
+            mage.dy = -0.5;
+            mage.setAffectS(8, 2.0);
+            mage.setAffectS(66, 99999.0);
+            mage.setNemesisTarget(this._level.game.hero);
+            mage.addToLoot(LootType.InvItem(tool.InventItem.fromItem("BigGem", null)));
+            mage.addToLoot(LootType.InvItem(tool.InventItem.fromItem("ChristmasKey", null)));
             this._level.fx.giftExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15523809, 13640757, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
-            var var30: Null<Float> = 0.15;
-            var var31: Null<Float> = 0.6;
-            if (var31 == null) {
-                var31 = 0.1;
+            var value: Null<Float> = 0.15;
+            var value2: Null<Float> = 0.6;
+            if (value2 == null) {
+                value2 = 0.1;
             }
-            if (var30 == null) {
-                var30 = 0.35;
+            if (value == null) {
+                value = 0.35;
             }
-            this._level.fx.customMask(5154541, cast(var30, Float), 0.04, cast(var31, Float), cast(var31, Float) * 1.5, null);
+            this._level.fx.customMask(5154541, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
             this._level.viewport.shakeS(0.1, 0.5, 1.0);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();

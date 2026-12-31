@@ -75,15 +75,15 @@ class Pendulum extends en.Deco {
     public function initChain(offset: Int = 0): Void {
         this.offsetY = offset;
         this.ceilX = (this.cx + this.xr) * 24.0;
-        var var47: Float = (this.forcedCeilY == null ? this._level.map.getCeilY(this.cx, this.cy, null, null) * 24 : cast(this.forcedCeilY, Float));
-        this.ceilY = var47;
+        var forcedCeilY: Float = (this.forcedCeilY == null ? this._level.map.getCeilY(this.cx, this.cy, null, null) * 24 : cast(this.forcedCeilY, Float));
+        this.ceilY = forcedCeilY;
         this.distToCeil = Std.int((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.ceilY);
         this.onScreenPadding = this.distToCeil;
         this.x = this.ceilX;
         this.y = this.ceilY + this.distToCeil;
-        var cont2: h2d.Layers = this.cont;
-        cont2.x = this.x;
-        cont2.y = this.y;
+        var cont: h2d.Layers = this.cont;
+        cont.x = this.x;
+        cont.y = this.y;
         this.heiTileChain = this._level.slib.getTile(this.idChain).height;
         if (this.chains != null) {
             var max: Int = Std.int(this.distToCeil / this.heiTileChain);
@@ -91,33 +91,33 @@ class Pendulum extends en.Deco {
                 var c: HSpriteBE;
                 c = this.chains[i];
                 if (c == null) {
-                    var slib2: SpriteLib;
-                    slib2 = this._level.slib;
-                    var sbChain2: HSpriteBatch;
-                    sbChain2 = this.sbChain;
-                    var idChain2: String;
-                    idChain2 = this.idChain;
-                    var var83: Null<Float>;
-                    var83 = 0.5;
-                    var var32: Null<Float>;
-                    var32 = cast 1;
-                    if (var32 == null) {
-                        var32 = 0.0;
+                    var slib: SpriteLib;
+                    slib = this._level.slib;
+                    var sbChain: HSpriteBatch;
+                    sbChain = this.sbChain;
+                    var idChain: String;
+                    idChain = this.idChain;
+                    var centerFactorX: Null<Float>;
+                    centerFactorX = 0.5;
+                    var centerFactorY: Null<Float>;
+                    centerFactorY = cast 1;
+                    if (centerFactorY == null) {
+                        centerFactorY = 0.0;
                     }
-                    if (var83 == null) {
-                        var83 = 0.0;
+                    if (centerFactorX == null) {
+                        centerFactorX = 0.0;
                     }
-                    if (sbChain2.tile.isDisposed() && slib2.pages.length == 1) {
-                        sbChain2.tile.setTexture(slib2.pages[0].innerTex);
+                    if (sbChain.tile.isDisposed() && slib.pages.length == 1) {
+                        sbChain.tile.setTexture(slib.pages[0].innerTex);
                     }
                     var hSpriteBE: HSpriteBE;
-                    hSpriteBE = new HSpriteBE(sbChain2, slib2, idChain2, 0);
-                    var pivot2: SpritePivot;
-                    pivot2 = hSpriteBE.pivot;
-                    pivot2.centerFactorX = cast(var83, Float);
-                    pivot2.centerFactorY = cast(var32, Float);
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    hSpriteBE = new HSpriteBE(sbChain, slib, idChain, 0);
+                    var pivot: SpritePivot;
+                    pivot = hSpriteBE.pivot;
+                    pivot.centerFactorX = cast(centerFactorX, Float);
+                    pivot.centerFactorY = cast(centerFactorY, Float);
+                    pivot.usingFactor = true;
+                    pivot.isUndefined = false;
                     hSpriteBE.updateTile();
                     c = hSpriteBE;
                     this.chains.push(c);
@@ -129,15 +129,15 @@ class Pendulum extends en.Deco {
     }
 
     public function initTingle(dir: Int, fromEntity: Bool): Void {
-        var var12: Float = (fromEntity ? 0.02 + Math.random() * 0.02 : 0.001 + Math.random() * 0.002);
-        this.tingle = var12;
+        var tingle: Float = (fromEntity ? 0.02 + Math.random() * 0.02 : 0.001 + Math.random() * 0.002);
+        this.tingle = tingle;
         this.tingle *= 1.0 / this.weightMult;
         this.tingle *= Math.min(1.0, 1.0 / (this.distToCeil / 240.0));
         this.dAng += this.tingle * dir;
         this.frictAng = 0.9 + Math.random() * 0.07999999999999996;
         this.frictWeight = 0.01 + Math.random() * 0.01;
-        var var48: Float = (fromEntity ? 8.0 + Math.random() * 4.0 : 2.0 + Math.random() * 2.0);
-        this.dChain = var48;
+        var dChain: Float = (fromEntity ? 8.0 + Math.random() * 4.0 : 2.0 + Math.random() * 2.0);
+        this.dChain = dChain;
         this.dChain *= super.get_tmod();
         this.frictChain = this.frictAng;
         this.isTingling = true;
@@ -146,41 +146,41 @@ class Pendulum extends en.Deco {
     public override function postUpdate(): Void {
         super.postUpdate();
         var gameHero: en.Hero = this._level.game.hero;
-        var var5: Float;
+        var value: Float;
         if (gameHero == null) {
-            var5 = 99999.0;
+            value = 99999.0;
         } else {
-            var var43: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-            var var56: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-            var5 = var43 * var43 + var56 * var56;
+            var value2: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+            var value3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+            value = value2 * value2 + value3 * value3;
         }
-        if (var5 < 2.25 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
+        if (value < 2.25 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var var90: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            this.initTingle(var90, true);
+            var dir: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            this.initTingle(dir, true);
         }
         if (!this.isTingling) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
-                var var113: Float;
+                var value4: Float;
                 if (e == null) {
-                    var113 = 99999.0;
+                    value4 = 99999.0;
                 } else {
-                    var var123: Float;
-                    var123 = this.cx + this.xr - (e.cx + e.xr);
-                    var var137: Float;
-                    var137 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    var113 = var123 * var123 + var137 * var137;
+                    var value5: Float;
+                    value5 = this.cx + this.xr - (e.cx + e.xr);
+                    var value6: Float;
+                    value6 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    value4 = value5 * value5 + value6 * value6;
                 }
-                if (var113 < 2.25 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
-                    var var176: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    this.initTingle(var176, true);
+                if (value4 < 2.25 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
+                    var dir2: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    this.initTingle(dir2, true);
                     break;
                 }
             }
         }
         if (!this.isTingling && Std.random(10000) == 0) {
-            var var199: Int = Std.random(2) * 2 - 1;
-            this.initTingle(var199, false);
+            var n2: Int = Std.random(2) * 2 - 1;
+            this.initTingle(n2, false);
         }
         if (!this.isTingling) {
             return;
@@ -206,9 +206,9 @@ class Pendulum extends en.Deco {
         for (i in 0...chainsLength) {
             var n1: Float;
             n1 = (i - this.chains.length * 0.5) / this.chains.length;
-            var var289: Float;
-            var289 = Math.abs(n1);
-            n1 = (var289 * 2.0 - 1.0) * -1.0;
+            var n1_2: Float;
+            n1_2 = Math.abs(n1);
+            n1 = (n1_2 * 2.0 - 1.0) * -1.0;
             if (i == 0 || i == this.chains.length - 1) {
                 n1 = 0.0;
             }

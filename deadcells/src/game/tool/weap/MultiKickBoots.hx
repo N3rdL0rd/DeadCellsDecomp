@@ -11,34 +11,34 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         var bump: Null<Float>;
-        var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
-        bump = (props2.bump != null ? super.get_curSkillInf().props.bump : cast 0);
+        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        bump = (props.bump != null ? super.get_curSkillInf().props.bump : cast 0);
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
         {
         var owner2: en.Hero = this.owner;
-        var var58: Float = (super.isLastCycle() ? 0.5 : 0.75) * cast(bump, Float) * this.owner.dir;
+        var value: Float = (super.isLastCycle() ? 0.5 : 0.75) * cast(bump, Float) * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
-            var var62: Int = (var58 > 0.0 ? 1 : -1);
-            var var68: Float = 0.5 + (owner2.dx + owner2.bdx + (var58 < 0.0 ? -var58 : var58)) * 5.0;
-            var var69: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner2.get_pf() == null) {
-                var69 = 0.0;
+                value3 = 0.0;
             } else {
-                var var16: Float = owner2.cx + owner2.xr;
-                var var73: Int;
-                if (var62 == -1) {
-                    var73 = owner2.get_pf().left;
+                var value4: Float = owner2.cx + owner2.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = owner2.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner2.get_pf();
-                    var73 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var80: Float;
-                var80 = var16 - var73;
-                var69 = (var80 < 0.0 ? -var80 : var80);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var68 < var69) {
-                (cast owner2 : Entity).bump(var58, 0.0, true);
+            if (value2 < value3) {
+                (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         }
@@ -48,8 +48,8 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var85: tool.Team = owner3._team;
-            e = var85.opponentsIterator.reset(var85);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         var e1: Entity;
         while (e.hasNext()) {
@@ -61,38 +61,38 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
         }
         if (super.isLastCycle()) {
             var fx2: Fx = this.owner._level.fx;
-            var var96: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-            var var98: Float;
-            if (var96.relativeTo == null) {
-                var98 = var96.x;
+            var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
+            var value6: Float;
+            if (area.relativeTo == null) {
+                value6 = area.x;
             } else {
                 var relativeTo2: Entity;
-                relativeTo2 = var96.relativeTo;
-                var98 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + var96.x * var96.relativeTo.dir;
+                relativeTo2 = area.relativeTo;
+                value6 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
             }
-            var var36: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-            var var118: Float;
-            if (var36.relativeTo == null) {
-                var118 = var36.y;
+            var area2: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
+            var value7: Float;
+            if (area2.relativeTo == null) {
+                value7 = area2.y;
             } else {
-                if (var36.relativeTo.affects[0].length > 0) {
+                if (area2.relativeTo.affects[0].length > 0) {
                     var relativeTo3: Entity;
-                    relativeTo3 = var36.relativeTo;
-                    var118 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - var36.relativeTo.hei * 0.5 + var36.y;
+                    relativeTo3 = area2.relativeTo;
+                    value7 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                 } else {
                     var relativeTo4: Entity;
-                    relativeTo4 = var36.relativeTo;
-                    var118 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + var36.y;
+                    relativeTo4 = area2.relativeTo;
+                    value7 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + area2.y;
                 }
             }
-            fx2.kickShockWave(var98, var118, ((this.areas != null ? this.areas[super.get_cycle()] : null)).widPx / 24.0 * 24.0 * 0.5, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
+            fx2.kickShockWave(value6, value7, ((this.areas != null ? this.areas[super.get_cycle()] : null)).widPx / 24.0 * 24.0 * 0.5, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
             var owner4: en.Hero = this.owner;
             if (owner4._team == null) {
                 e = null;
             } else {
-                var var163: tool.Team;
-                var163 = owner4._team;
-                e = var163.opponentsIterator.reset(var163);
+                var team2: tool.Team;
+                team2 = owner4._team;
+                e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
                 e1 = e.next();
@@ -101,12 +101,12 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
                     e1.setAffectS(104, 0.66, Const.scaleHeroValueToTier(this.itemInf.props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
                     var owner5: en.Hero;
                     owner5 = this.owner;
-                    var var184: Float;
-                    var184 = cast(bump, Float);
-                    var var185: Int = (e1 == null ? owner5.dir : ((owner5.cx + owner5.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1));
-                    var var205: Float;
-                    var205 = var184 * var185 * e1.getDiminishingFactor(42, 5, 40, null);
-                    e1.bump(var205, 0.0, null);
+                    var bump2: Float;
+                    bump2 = cast(bump, Float);
+                    var dir: Int = (e1 == null ? owner5.dir : ((owner5.cx + owner5.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1));
+                    var value8: Float;
+                    value8 = bump2 * dir * e1.getDiminishingFactor(42, 5, 40, null);
+                    e1.bump(value8, 0.0, null);
                 }
             }
             this.owner.tryToKickGrenades((this.areas != null ? this.areas[super.get_cycle()] : null), this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(bump, Float), this.owner.getRelevantTierFor(this.item), null, null);

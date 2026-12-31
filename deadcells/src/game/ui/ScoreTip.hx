@@ -53,18 +53,18 @@ class ScoreTip extends Process {
                 };
             }
             var hSprite: HSprite = new HSprite(Assets.gameElements, t, 0);
-            var zzParent0: h2d.Object = null;
-            if (zzParent0 != null) {
-                zzParent0.addChild(hSprite);
+            var zzParent: h2d.Object = null;
+            if (zzParent != null) {
+                zzParent.addChild(hSprite);
             }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            var zzSmooth0: Null<Bool> = null;
-            if (zzSmooth0 != null) {
-                hSprite.smooth = zzSmooth0;
+            var pivot: SpritePivot = hSprite.pivot;
+            pivot.centerFactorX = 0.0;
+            pivot.centerFactorY = 0.0;
+            pivot.usingFactor = true;
+            pivot.isUndefined = false;
+            var zzSmooth: Null<Bool> = null;
+            if (zzSmooth != null) {
+                hSprite.smooth = zzSmooth;
             }
             this.hs = hSprite;
             var hs2: HSprite = this.hs;
@@ -101,34 +101,34 @@ class ScoreTip extends Process {
         super.postUpdate();
         this.root.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
         var f2: h2d.Flow = this.f;
-        var var24: Int = Std.int(-this.f.get_innerWidth() * 0.5);
-        f2.x = var24;
+        var x: Int = Std.int(-this.f.get_innerWidth() * 0.5);
+        f2.x = x;
         if (this.isTop) {
             var f3: h2d.Flow = this.f;
-            var var37: Int = Std.int(-this.offY * this.get_pixelScale() - this.f.get_outerHeight());
-            f3.y = var37;
+            var y: Int = Std.int(-this.offY * this.get_pixelScale() - this.f.get_outerHeight());
+            f3.y = y;
             var root2: h2d.Layers = this.root;
             var globalUiX: Float = this.e.get_globalUiX();
             root2.x = globalUiX;
             var root3: h2d.Layers = this.root;
-            var var49: Float = this.e.get_globalUiY() - 84.0 * this.get_pixelScale();
-            root3.y = var49;
+            var y2: Float = this.e.get_globalUiY() - 84.0 * this.get_pixelScale();
+            root3.y = y2;
         } else {
             var f4: h2d.Flow = this.f;
-            var var56: Int = Std.int(this.offY * this.get_pixelScale());
-            f4.y = var56;
+            var y3: Int = Std.int(this.offY * this.get_pixelScale());
+            f4.y = y3;
             var root4: h2d.Layers = this.root;
             var toGlobalX2: Float = this.level.toGlobalX(this.fromX);
             root4.x = toGlobalX2;
             var root5: h2d.Layers = this.root;
-            var var71: Float = this.level.toGlobalY(this.fromY) + this.distance * this.get_pixelScale();
-            root5.y = var71;
+            var y4: Float = this.level.toGlobalY(this.fromY) + this.distance * this.get_pixelScale();
+            root5.y = y4;
         }
         if (!this.cd.fastCheck.exists(8388608)) {
             var f5: h2d.Flow = this.f;
-            var alpha2: Float = f5.alpha;
-            var var82: Float = (0.0 - this.f.alpha) * 0.075;
-            f5.alpha = alpha2 + var82 * this.tmod;
+            var alpha: Float = f5.alpha;
+            var value: Float = (0.0 - this.f.alpha) * 0.075;
+            f5.alpha = alpha + value * this.tmod;
             if (this.f.alpha <= 0.03) {
                 this.destroyed = true;
             }

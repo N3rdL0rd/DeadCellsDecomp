@@ -12,11 +12,11 @@ class RandDeck {
         this.cur = 0;
         this.max = max;
         if (max != 0) {
-            var var7: Array<Dynamic> = [];
+            var a: Array<Dynamic> = [];
             if (max > 0) {
-                var7[max - 1] = null;
+                a[max - 1] = null;
             }
-            this.a = var7;
+            this.a = a;
         }
         this.size = 0;
         this.rnd = (rnd == null ? Std.random : rnd);
@@ -28,12 +28,12 @@ class RandDeck {
             this.max = min;
         }
         var old: Array<Dynamic> = this.a;
-        var max2: Int = this.max;
-        var var7: Array<Dynamic> = [];
-        if (max2 > 0) {
-            var7[max2 - 1] = null;
+        var max: Int = this.max;
+        var a: Array<Dynamic> = [];
+        if (max > 0) {
+            a[max - 1] = null;
         }
-        this.a = var7;
+        this.a = a;
         if (old != null && this.size > 0) {
             (cast this.a : hl.types.ArrayDyn).blit(0, cast old, 0, this.size);
         }
@@ -73,8 +73,8 @@ class RandDeck {
 
     public function shuffle(): Void {
         this.cur = 0;
-        var var14: Int = this.size - 1;
-        for (i in 0...var14) {
+        var n: Int = this.size - 1;
+        for (i in 0...n) {
             var j: Int;
             j = this.rnd(this.size - i);
             var tmp: Dynamic;

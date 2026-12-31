@@ -16,13 +16,13 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
     }
 
     public function onResume(): Void {
-        var var12: LevelDisp;
+        var lDisp: LevelDisp;
         var disp: AncientTemple;
         if (!this.isOpened) {
             if (this.lvl.game.subLevels[0] != this.lvl) {
                 if (this.lvl.game.subLevels[0].atManager.isOpened) {
-                    var12 = this.lvl.lDisp;
-                    disp = Std.downcast(var12, AncientTemple);
+                    lDisp = this.lvl.lDisp;
+                    disp = Std.downcast(lDisp, AncientTemple);
                     if (disp == null) {
                         throw "nope, should be disp.AncientTemple";
                     }
@@ -34,8 +34,8 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
                 }
             }
         } else {
-            var12 = this.lvl.lDisp;
-            disp = Std.downcast(var12, AncientTemple);
+            lDisp = this.lvl.lDisp;
+            disp = Std.downcast(lDisp, AncientTemple);
             if (disp == null) {
                 throw "nope, should be disp.AncientTemple";
             }
@@ -53,20 +53,20 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
     }
 
     public function updateState(): Void {
-        var var16: Bool;
+        var flag: Bool;
         if (!this.isOpened) {
-            var length2: Int = (cast this.lvl.entitiesByClass.get(54511) : Array<en.inter.button.ATSwitch>).length;
-            var var41: Array<en.inter.button.ATSwitch> = ([] : Array<en.inter.button.ATSwitch>);
-            for (var15 in (cast this.lvl.entitiesByClass.get(54511) : Array<en.inter.button.ATSwitch>)) {
-                if (var15.isActivated()) {
-                    var41.push(var15);
+            var length: Int = (cast this.lvl.entitiesByClass.get(54511) : Array<en.inter.button.ATSwitch>).length;
+            var atSwitches: Array<en.inter.button.ATSwitch> = ([] : Array<en.inter.button.ATSwitch>);
+            for (entitiesByCla in (cast this.lvl.entitiesByClass.get(54511) : Array<en.inter.button.ATSwitch>)) {
+                if (entitiesByCla.isActivated()) {
+                    atSwitches.push(entitiesByCla);
                 }
             }
-            var16 = length2 - var41.length <= 0;
+            flag = length - atSwitches.length <= 0;
         } else {
-            var16 = false;
+            flag = false;
         }
-        if (var16) {
+        if (flag) {
             Audio.ME.stopMusic(cast 1);
             var disp: AncientTemple = Std.downcast(this.lvl.lDisp, AncientTemple);
             if (disp == null) {
@@ -79,15 +79,15 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
         this.isOpened = true;
     }, 0, null);
             this.lvl.cm.__add(function() {
-        var var2: Null<Float> = 0.5;
-        var var4: Null<Float> = 0.25;
-        if (var4 == null) {
-            var4 = 0.1;
+        var value2: Null<Float> = 0.5;
+        var value: Null<Float> = 0.25;
+        if (value == null) {
+            value = 0.1;
         }
-        if (var2 == null) {
-            var2 = 0.35;
+        if (value2 == null) {
+            value2 = 0.35;
         }
-        this.lvl.fx.customMask(16744448, cast(var2, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
+        this.lvl.fx.customMask(16744448, cast(value2, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
     }, 0, null);
             this.lvl.cm.__add(function(): Void {
         this.lvl.viewport.shakeS(0.0, 1.0, 5.5);
@@ -96,9 +96,9 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
         disp.switchColors(this.isOpened);
     }, 0, null);
             this.lvl.cm.__add(function(): Void {
-        var audioTmp1 = this.lvl.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/temple_change.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = this.lvl.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/temple_change.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
             this.lvl.cm.__add(function(): Void {
         }, 5500, null);
@@ -113,20 +113,20 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
                     atst.isReleased = true;
                     var atstCd: tool.Cooldown;
                     atstCd = atst.cd;
-                    var var124: Float;
+                    var value3: Float;
                     atstCd._setF(52428800, 0.2 * atst.cd.baseFps, false);
-                    var attachMob2: en.Mob;
-                    attachMob2 = atst._level.attachMob(atst.lMob);
-                    attachMob2.setPosCase(atst.cx, atst.cy, null, null);
-                    var var149: Int;
-                    var149 = (atst.dir >= 0 ? 1 : -1);
-                    if (attachMob2.onDirChange != null && attachMob2.dir != var149) {
-                        attachMob2.onDirChange(var149);
+                    var attachMob: en.Mob;
+                    attachMob = atst._level.attachMob(atst.lMob);
+                    attachMob.setPosCase(atst.cx, atst.cy, null, null);
+                    var dir: Int;
+                    dir = (atst.dir >= 0 ? 1 : -1);
+                    if (attachMob.onDirChange != null && attachMob.dir != dir) {
+                        attachMob.onDirChange(dir);
                     }
-                    @:bypassAccessor attachMob2.dir = var149;
-                    attachMob2.hidden = false;
-                    attachMob2.enableRepelling();
-                    attachMob2.visible = true;
+                    @:bypassAccessor attachMob.dir = dir;
+                    attachMob.hidden = false;
+                    attachMob.enableRepelling();
+                    attachMob.visible = true;
                 }
             }
         }

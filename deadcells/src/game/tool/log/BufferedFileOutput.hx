@@ -49,7 +49,7 @@ class BufferedFileOutput implements tool.log.ILogOutput {
     }
 
     public function saveLogs(): Void {
-        var next2: Dynamic = null;
+        var next: Dynamic = null;
         var log1: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; } = null;
         var logText: String;
         var f: sys.io.FileOutput = null;
@@ -57,14 +57,14 @@ class BufferedFileOutput implements tool.log.ILogOutput {
             f = sys.io.File.append(this.logDir + this.logFile);
             var log: tool.RingBuffer = this.buffer;
             while (log.hasNext()) {
-                next2 = log.next();
-                log1 = next2;
+                next = log.next();
+                log1 = next;
                 logText = tool.log.LogUtils.formatOutput(log1);
                 f.writeString("" + logText + "\n", null);
                 continue;
             }
-        } catch (next2:Dynamic) {
-            tool.TraceUtils.traceWithException(next2, "Could not write log file" /* pos: tool/log/BufferedFileOutput.hx:65 */);
+        } catch (next:Dynamic) {
+            tool.TraceUtils.traceWithException(next, "Could not write log file" /* pos: tool/log/BufferedFileOutput.hx:65 */);
         }
         if (f != null) {
             f.close();
@@ -73,17 +73,17 @@ class BufferedFileOutput implements tool.log.ILogOutput {
     }
 
     public function getLogs(): String {
-        var var15: String;
+        var str: String;
         var allLogs: String = "";
         this.saveLogs();
         try {
-            var exists2: Bool = sys.FileSystem.exists(this.logDir + this.logFile);
-            if (exists2) {
-                var15 = sys.io.File.getBytes(this.logDir + this.logFile).toString();
+            var exists: Bool = sys.FileSystem.exists(this.logDir + this.logFile);
+            if (exists) {
+                str = sys.io.File.getBytes(this.logDir + this.logFile).toString();
             } else {
-                var15 = "";
+                str = "";
             }
-            allLogs = var15;
+            allLogs = str;
         } catch (var3:Dynamic) {
             tool.TraceUtils.traceWithException(var3, "Could not read log file" /* pos: tool/log/BufferedFileOutput.hx:82 */);
         }

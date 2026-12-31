@@ -104,8 +104,8 @@ class AncientTemple extends BiomeDisp {
                     var noise: Float = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
                     if (threshold < noise) {
                     var t: h2d.Tile = this.level.slib.getTileRandom("stampWallFront", cast 0, cast 0, this.rng.random, null);
-                    var rng2: Rand = this.rng;
-                    if (rng2.random(2) == 0) {
+                    var rng: Rand = this.rng;
+                    if (rng.random(2) == 0) {
                         t.flipX();
                         t.dx = -Std.int(0.0 * t.width);
                         t.dy = -Std.int(0.0 * t.height);
@@ -131,43 +131,43 @@ class AncientTemple extends BiomeDisp {
             var remainingWid: Int = z.xmax - z.xmin;
             var xmin: Int = z.xmin;
             var xmax: Int = z.xmax;
-            var rng2: Rand = this.rng;
-            var var59: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var59;
-            var leftFirst: Bool = ((Std.int(var59) & 1073741823) : Int) % 10007 / 10007.0 > 0.5;
+            var rng: Rand = this.rng;
+            var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+            rng.seed = seed;
+            var leftFirst: Bool = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 > 0.5;
             if (leftFirst) {
                 var min2: Int;
                 min2 = Std.int(Math.min(remainingWid, 3.0));
-                var var18: Bool;
+                var flag: Bool;
                 if (min2 >= 2) {
                     var lmap2: LevelMap;
                     lmap2 = (this : level.LevelDisp).lmap;
                     var zXmin: Int;
                     zXmin = z.xmin;
-                    var var72: Int;
-                    var72 = z.ymax - thei;
-                    var var78: Int = (zXmin >= 0 && zXmin < lmap2.wid && var72 >= 0 && var72 < lmap2.hei ? lmap2.decoGrid[zXmin + var72 * lmap2.wid] : 0);
-                    var18 = var78 & 65536 != 0;
+                    var n: Int;
+                    n = z.ymax - thei;
+                    var decoGrid: Int = (zXmin >= 0 && zXmin < lmap2.wid && n >= 0 && n < lmap2.hei ? lmap2.decoGrid[zXmin + n * lmap2.wid] : 0);
+                    flag = decoGrid & 65536 != 0;
                 } else {
-                    var18 = false;
+                    flag = false;
                 }
-                var var23: Bool;
-                if (var18) {
+                var flag2: Bool;
+                if (flag) {
                     var lmap3: LevelMap;
                     lmap3 = (this : level.LevelDisp).lmap;
                     var zXmin2: Int;
                     zXmin2 = z.xmin;
-                    var var88: Int;
-                    var88 = z.ymax - 1;
-                    var var98: Int = (zXmin2 >= 0 && zXmin2 < lmap3.wid && var88 >= 0 && var88 < lmap3.hei ? lmap3.decoGrid[zXmin2 + var88 * lmap3.wid] : 0);
-                    var23 = var98 & 65536 != 0;
+                    var n2: Int;
+                    n2 = z.ymax - 1;
+                    var decoGrid2: Int = (zXmin2 >= 0 && zXmin2 < lmap3.wid && n2 >= 0 && n2 < lmap3.hei ? lmap3.decoGrid[zXmin2 + n2 * lmap3.wid] : 0);
+                    flag2 = decoGrid2 & 65536 != 0;
                 } else {
-                    var23 = false;
+                    flag2 = false;
                 }
-                if (var23) {
-                    var var112: String;
-                    var112 = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min2 > 2 ? "Big" : "Medium")}';
-                    super.addTile((this : level.LevelDisp).groupBackProps, var112, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
+                if (flag2) {
+                    var str: String;
+                    str = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min2 > 2 ? "Big" : "Medium")}';
+                    super.addTile((this : level.LevelDisp).groupBackProps, str, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     var xmin1: Int;
                     xmin1 = xmin + min2;
@@ -175,36 +175,36 @@ class AncientTemple extends BiomeDisp {
                 }
                 var min3: Int;
                 min3 = Std.int(Math.min(remainingWid, 3.0));
-                var var163: Bool;
+                var flag3: Bool;
                 if (min3 >= 2) {
                     var lmap4: LevelMap;
                     lmap4 = (this : level.LevelDisp).lmap;
-                    var var144: Int;
-                    var144 = z.xmax - 1;
-                    var var146: Int;
-                    var146 = z.ymax - thei;
-                    var var156: Int = (var144 >= 0 && var144 < lmap4.wid && var146 >= 0 && var146 < lmap4.hei ? lmap4.decoGrid[var144 + var146 * lmap4.wid] : 0);
-                    var163 = var156 & 65536 != 0;
+                    var n3: Int;
+                    n3 = z.xmax - 1;
+                    var n4: Int;
+                    n4 = z.ymax - thei;
+                    var decoGrid3: Int = (n3 >= 0 && n3 < lmap4.wid && n4 >= 0 && n4 < lmap4.hei ? lmap4.decoGrid[n3 + n4 * lmap4.wid] : 0);
+                    flag3 = decoGrid3 & 65536 != 0;
                 } else {
-                    var163 = false;
+                    flag3 = false;
                 }
-                var var187: Bool;
-                if (var163) {
+                var flag4: Bool;
+                if (flag3) {
                     var lmap5: LevelMap;
                     lmap5 = (this : level.LevelDisp).lmap;
-                    var var167: Int;
-                    var167 = z.xmax - 1;
-                    var var170: Int;
-                    var170 = z.ymax - 1;
-                    var var180: Int = (var167 >= 0 && var167 < lmap5.wid && var170 >= 0 && var170 < lmap5.hei ? lmap5.decoGrid[var167 + var170 * lmap5.wid] : 0);
-                    var187 = var180 & 65536 != 0;
+                    var n5: Int;
+                    n5 = z.xmax - 1;
+                    var n6: Int;
+                    n6 = z.ymax - 1;
+                    var decoGrid4: Int = (n5 >= 0 && n5 < lmap5.wid && n6 >= 0 && n6 < lmap5.hei ? lmap5.decoGrid[n5 + n6 * lmap5.wid] : 0);
+                    flag4 = decoGrid4 & 65536 != 0;
                 } else {
-                    var187 = false;
+                    flag4 = false;
                 }
-                if (var187) {
-                    var var197: String;
-                    var197 = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min3 > 2 ? "Big" : "Medium")}';
-                    super.addTile((this : level.LevelDisp).groupBackProps, var197, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
+                if (flag4) {
+                    var str2: String;
+                    str2 = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min3 > 2 ? "Big" : "Medium")}';
+                    super.addTile((this : level.LevelDisp).groupBackProps, str2, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     var xmax1: Int;
                     xmax1 = xmax - min3;
@@ -213,72 +213,72 @@ class AncientTemple extends BiomeDisp {
             } else {
                 var min4: Int;
                 min4 = Std.int(Math.min(remainingWid, 3.0));
-                var var265: Bool;
+                var flag5: Bool;
                 if (min4 >= 2) {
                     var lmap6: LevelMap;
                     lmap6 = (this : level.LevelDisp).lmap;
-                    var var246: Int;
-                    var246 = z.xmax - 1;
-                    var var248: Int;
-                    var248 = z.ymax - thei;
-                    var var258: Int = (var246 >= 0 && var246 < lmap6.wid && var248 >= 0 && var248 < lmap6.hei ? lmap6.decoGrid[var246 + var248 * lmap6.wid] : 0);
-                    var265 = var258 & 65536 != 0;
+                    var n7: Int;
+                    n7 = z.xmax - 1;
+                    var n8: Int;
+                    n8 = z.ymax - thei;
+                    var decoGrid5: Int = (n7 >= 0 && n7 < lmap6.wid && n8 >= 0 && n8 < lmap6.hei ? lmap6.decoGrid[n7 + n8 * lmap6.wid] : 0);
+                    flag5 = decoGrid5 & 65536 != 0;
                 } else {
-                    var265 = false;
+                    flag5 = false;
                 }
-                var var289: Bool;
-                if (var265) {
+                var flag6: Bool;
+                if (flag5) {
                     var lmap7: LevelMap;
                     lmap7 = (this : level.LevelDisp).lmap;
-                    var var269: Int;
-                    var269 = z.xmax - 1;
-                    var var272: Int;
-                    var272 = z.ymax - 1;
-                    var var282: Int = (var269 >= 0 && var269 < lmap7.wid && var272 >= 0 && var272 < lmap7.hei ? lmap7.decoGrid[var269 + var272 * lmap7.wid] : 0);
-                    var289 = var282 & 65536 != 0;
+                    var n9: Int;
+                    n9 = z.xmax - 1;
+                    var n10: Int;
+                    n10 = z.ymax - 1;
+                    var decoGrid6: Int = (n9 >= 0 && n9 < lmap7.wid && n10 >= 0 && n10 < lmap7.hei ? lmap7.decoGrid[n9 + n10 * lmap7.wid] : 0);
+                    flag6 = decoGrid6 & 65536 != 0;
                 } else {
-                    var289 = false;
+                    flag6 = false;
                 }
-                if (var289) {
-                    var var299: String;
-                    var299 = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min4 > 2 ? "Big" : "Medium")}';
-                    super.addTile((this : level.LevelDisp).groupBackProps, var299, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
+                if (flag6) {
+                    var str3: String;
+                    str3 = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min4 > 2 ? "Big" : "Medium")}';
+                    super.addTile((this : level.LevelDisp).groupBackProps, str3, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmax -= min4;
                     remainingWid -= min4 + 1;
                 }
                 var min5: Int;
                 min5 = Std.int(Math.min(remainingWid, 3.0));
-                var var365: Bool;
+                var flag7: Bool;
                 if (min5 >= 2) {
                     var lmap8: LevelMap;
                     lmap8 = (this : level.LevelDisp).lmap;
                     var zXmin3: Int;
                     zXmin3 = z.xmin;
-                    var var348: Int;
-                    var348 = z.ymax - thei;
-                    var var358: Int = (zXmin3 >= 0 && zXmin3 < lmap8.wid && var348 >= 0 && var348 < lmap8.hei ? lmap8.decoGrid[zXmin3 + var348 * lmap8.wid] : 0);
-                    var365 = var358 & 65536 != 0;
+                    var n11: Int;
+                    n11 = z.ymax - thei;
+                    var decoGrid7: Int = (zXmin3 >= 0 && zXmin3 < lmap8.wid && n11 >= 0 && n11 < lmap8.hei ? lmap8.decoGrid[zXmin3 + n11 * lmap8.wid] : 0);
+                    flag7 = decoGrid7 & 65536 != 0;
                 } else {
-                    var365 = false;
+                    flag7 = false;
                 }
-                var var387: Bool;
-                if (var365) {
+                var flag8: Bool;
+                if (flag7) {
                     var lmap9: LevelMap;
                     lmap9 = (this : level.LevelDisp).lmap;
                     var zXmin4: Int;
                     zXmin4 = z.xmin;
-                    var var370: Int;
-                    var370 = z.ymax - 1;
-                    var var380: Int = (zXmin4 >= 0 && zXmin4 < lmap9.wid && var370 >= 0 && var370 < lmap9.hei ? lmap9.decoGrid[zXmin4 + var370 * lmap9.wid] : 0);
-                    var387 = var380 & 65536 != 0;
+                    var n12: Int;
+                    n12 = z.ymax - 1;
+                    var decoGrid8: Int = (zXmin4 >= 0 && zXmin4 < lmap9.wid && n12 >= 0 && n12 < lmap9.hei ? lmap9.decoGrid[zXmin4 + n12 * lmap9.wid] : 0);
+                    flag8 = decoGrid8 & 65536 != 0;
                 } else {
-                    var387 = false;
+                    flag8 = false;
                 }
-                if (var387) {
-                    var var397: String;
-                    var397 = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min5 > 2 ? "Big" : "Medium")}';
-                    super.addTile((this : level.LevelDisp).groupBackProps, var397, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
+                if (flag8) {
+                    var str4: String;
+                    str4 = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min5 > 2 ? "Big" : "Medium")}';
+                    super.addTile((this : level.LevelDisp).groupBackProps, str4, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmin += min5;
                     remainingWid -= min5 + 1;
@@ -310,16 +310,16 @@ class AncientTemple extends BiomeDisp {
         var lightY: Int = floorY - 72;
         for (i in 0...nalcoves) {
             tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);
-            var var27: Float;
-            var27 = z.xmin * 24;
+            var value: Float;
+            value = z.xmin * 24;
             var tileWidth: Int;
             tileWidth = tile.width;
-            var var76: Float;
-            var76 = var27 + (margin + tile.width) * (i + 1);
+            var value2: Float;
+            value2 = value + (margin + tile.width) * (i + 1);
             var tileWidth2: Int;
             tileWidth2 = tile.width;
             var px: Int;
-            px = Std.int(var76 - (tile.width >> 1));
+            px = Std.int(value2 - (tile.width >> 1));
             this.groupBackWallProps.add(px, floorY, tile);
             var lightX: Int;
             if (i < nalcoves - 1) {
@@ -327,51 +327,51 @@ class AncientTemple extends BiomeDisp {
                 this.addLightHole(lightX, lightY);
             }
             if (nalcoves == 1) {
-                var var105: Int;
-                var105 = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
-                var rng2: Rand;
-                rng2 = this.rng;
-                var var111: Float;
-                var111 = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var111;
-                lightX = px + var105 * (((Std.int(var111) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
+                var n: Int;
+                n = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
+                var rng: Rand;
+                rng = this.rng;
+                var seed: Float;
+                seed = (rng.seed * 16807.0) % 2147483647.0;
+                rng.seed = seed;
+                lightX = px + n * (((Std.int(seed) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
                 this.addLightHole(lightX, lightY);
             }
         }
-        var lmap2: LevelMap = this.lmap;
-        var var39: DecoFlag = DecoFlag.WallUsed;
+        var lmap: LevelMap = this.lmap;
+        var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var var122: Int = z.xmax - z.xmin;
-        var var126: Int = z.ymax - z.ymin;
-        for (var127 in 0...var126) {
-            for (var130 in 0...var122) {
-                var var132: Int;
-                var132 = zXmin + var130 + (zYmin + var127) * lmap2.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                var var135: Int;
-                var135 = 1 << Type.enumIndex(var39);
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var132];
-                decoGrid2[var132] = varrmw0 | var135;
+        var n2: Int = z.xmax - z.xmin;
+        var n3: Int = z.ymax - z.ymin;
+        for (i2 in 0...n3) {
+            for (i3 in 0...n2) {
+                var n4: Int;
+                n4 = zXmin + i3 + (zYmin + i2) * lmap.wid;
+                var decoGrid: Array<Int>;
+                decoGrid = lmap.decoGrid;
+                var n5: Int;
+                n5 = 1 << Type.enumIndex(wallUsed);
+                var varrmw: Int;
+                varrmw = decoGrid[n4];
+                decoGrid[n4] = varrmw | n5;
             }
         }
     }
 
     public function addLightHole(px: Float, py: Float): Void {
         var lmap2: LevelMap = this.lmap;
-        var var5: Int = Std.int(px / 24.0);
-        var var58: Int = Std.int(py / 24.0) - 1;
-        var var65: Int = (var5 >= 0 && var5 < lmap2.wid && var58 >= 0 && var58 < lmap2.hei ? lmap2.decoGrid[var5 + var58 * lmap2.wid] : 0);
-        if (var65 & 262144 != 0) {
+        var n: Int = Std.int(px / 24.0);
+        var n2: Int = Std.int(py / 24.0) - 1;
+        var decoGrid: Int = (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei ? lmap2.decoGrid[n + n2 * lmap2.wid] : 0);
+        if (decoGrid & 262144 != 0) {
             return;
         }
         var lmap3: LevelMap = this.lmap;
-        var var71: Int = Std.int(px / 24.0);
-        var var74: Int = Std.int(py / 24.0) - 1;
-        var var82: Int = (var71 >= 0 && var71 < lmap3.wid && var74 >= 0 && var74 < lmap3.hei ? lmap3.decoGrid[var71 + var74 * lmap3.wid] : 0);
-        if (var82 & 64 != 0) {
+        var n3: Int = Std.int(px / 24.0);
+        var n4: Int = Std.int(py / 24.0) - 1;
+        var decoGrid2: Int = (n3 >= 0 && n3 < lmap3.wid && n4 >= 0 && n4 < lmap3.hei ? lmap3.decoGrid[n3 + n4 * lmap3.wid] : 0);
+        if (decoGrid2 & 64 != 0) {
             return;
         }
         var px1: Int = Std.int(px);
@@ -381,28 +381,28 @@ class AncientTemple extends BiomeDisp {
         super.addPixelTile(this.groupBackWallProps, t, px1, py1, 262144, null, null, null, null, null);
         var l: PointLight = super.addDecoLight(px1, py1, "Torch");
         var assetsFx: SpriteLib = Assets.fx;
-        var sbAddProps2: HSpriteBatch = this.sbAddProps;
-        var var95: Null<Int> = 0;
-        var var41: Null<Float> = 0.5;
-        var var42: Null<Float> = 0.5;
-        if (var42 == null) {
-            var42 = 0.0;
+        var sbAddProps: HSpriteBatch = this.sbAddProps;
+        var n5: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var41 == null) {
-            var41 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var95 == null) {
-            var95 = 0;
+        if (n5 == null) {
+            n5 = 0;
         }
-        if (sbAddProps2.tile.isDisposed() && assetsFx.pages.length == 1) {
-            sbAddProps2.tile.setTexture(assetsFx.pages[0].innerTex);
+        if (sbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
+            sbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(sbAddProps2, assetsFx, "torchATFxBlue", var95);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = cast(var41, Float);
-        pivot2.centerFactorY = cast(var42, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var hSpriteBE: HSpriteBE = new HSpriteBE(sbAddProps, assetsFx, "torchATFxBlue", n5);
+        var pivot: SpritePivot = hSpriteBE.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         hSpriteBE.updateTile();
         hSpriteBE.x = px1;
         hSpriteBE.y = py1;
@@ -415,10 +415,10 @@ class AncientTemple extends BiomeDisp {
     public override function createHoleGrid(r: Room, rGrid: Array<Bool>): Array<Bool> {
         for (y in 0...r.hei) {
             for (x in 0...r.wid) {
-                var lmap2: LevelMap = this.lmap;
+                var lmap: LevelMap = this.lmap;
                 var cx: Int = r.x + x;
                 var cy: Int = r.y + y;
-                rGrid[x + y * r.wid] = (((cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0) & 32) == 0;
+                rGrid[x + y * r.wid] = (((cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei) ? lmap.decoGrid[cx + cy * lmap.wid] : 0) & 32) == 0;
             }
         }
         return rGrid;
@@ -463,21 +463,21 @@ class AncientTemple extends BiomeDisp {
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = -15033612;
         var assetsFx2: SpriteLib = Assets.fx;
-        var var246: Null<Float> = 0.5;
-        var var248: Null<Float> = 0.5;
-        if (var248 == null) {
-            var248 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var246 == null) {
-            var246 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         if (hSpriteBatch.tile.isDisposed() && assetsFx2.pages.length == 1) {
             hSpriteBatch.tile.setTexture(assetsFx2.pages[0].innerTex);
         }
         var be: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx2, "fxRadial", 0);
         var bePivot: SpritePivot = be.pivot;
-        bePivot.centerFactorX = cast(var246, Float);
-        bePivot.centerFactorY = cast(var248, Float);
+        bePivot.centerFactorX = cast(centerFactorX, Float);
+        bePivot.centerFactorY = cast(centerFactorY, Float);
         bePivot.usingFactor = true;
         bePivot.isUndefined = false;
         be.updateTile();
@@ -486,31 +486,31 @@ class AncientTemple extends BiomeDisp {
         be.scaleX = (xmax - xmin) * 24 / be.t.width;
         be.scaleY = (ymax - ymin) * 24 / be.t.height * 1.5;
         var rtChannelWeight71: Float = 1.0;
-        var var299: Float = (((16777215 : UInt) >>> 16) : UInt);
-        be.r = libs.MLib.round(var299 + (((addColor >>> 16) : UInt) - var299) * rtChannelWeight71) / 255.0;
-        var var318: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        be.g = libs.MLib.round(var318 + (((addColor >>> 8 & 255) : UInt) - var318) * rtChannelWeight71) / 255.0;
-        var var337: Float = (((16777215 : UInt) & 255) : UInt);
-        be.b = libs.MLib.round(var337 + (((addColor & 255) : UInt) - var337) * rtChannelWeight71) / 255.0;
+        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
+        be.r = libs.MLib.round(value + (((addColor >>> 16) : UInt) - value) * rtChannelWeight71) / 255.0;
+        var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        be.g = libs.MLib.round(value2 + (((addColor >>> 8 & 255) : UInt) - value2) * rtChannelWeight71) / 255.0;
+        var value3: Float = (((16777215 : UInt) & 255) : UInt);
+        be.b = libs.MLib.round(value3 + (((addColor & 255) : UInt) - value3) * rtChannelWeight71) / 255.0;
         var nrays: Int = (xmax - xmin) * 4;
         var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
         for (i in 0...nrays) {
             var assetsFx3: SpriteLib = Assets.fx;
-            var var358: Null<Float> = 0.5;
-            var var360: Null<Float> = 0.0;
-            if (var360 == null) {
-                var360 = 0.0;
+            var centerFactorX2: Null<Float> = 0.5;
+            var centerFactorY2: Null<Float> = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var358 == null) {
-                var358 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
             if (hSpriteBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
                 hSpriteBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
             }
             var be1: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx3, "fxGodray", 0);
             var be1Pivot: SpritePivot = be1.pivot;
-            be1Pivot.centerFactorX = cast(var358, Float);
-            be1Pivot.centerFactorY = cast(var360, Float);
+            be1Pivot.centerFactorX = cast(centerFactorX2, Float);
+            be1Pivot.centerFactorY = cast(centerFactorY2, Float);
             be1Pivot.usingFactor = true;
             be1Pivot.isUndefined = false;
             be1.updateTile();
@@ -524,25 +524,25 @@ class AncientTemple extends BiomeDisp {
             var rng4: Rand = this.rng;
             be1.scaleX = (z + 0.1) * (0.5 + rng4.rand() * 0.5);
             var rng5: Rand = this.rng;
-            var var449: Float = (rng5.seed * 16807.0) % 2147483647.0;
-            rng5.seed = var449;
-            var var453: Float = (ymax - cy) * 24.0;
-            be1.scaleY = var453 / be1.t.height * (0.5 + ((Std.int(var449) & 1073741823) : Int) % 10007 / 10007.0 * 0.25);
+            var seed: Float = (rng5.seed * 16807.0) % 2147483647.0;
+            rng5.seed = seed;
+            var value4: Float = (ymax - cy) * 24.0;
+            be1.scaleY = value4 / be1.t.height * (0.5 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.25);
             var rtChannelWeight129: Float = 1.0;
-            var var474: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var var479: Float = (((addColor >>> 16) : UInt) - var474) * rtChannelWeight129;
-            be1.r = libs.MLib.round(var474 + var479) / 255.0;
-            var var494: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            be1.g = libs.MLib.round(var494 + (((addColor >>> 8 & 255) : UInt) - var494) * rtChannelWeight129) / 255.0;
-            var var513: Float = (((16777215 : UInt) & 255) : UInt);
-            var var517: Float = (((addColor & 255) : UInt) - var513) * rtChannelWeight129;
-            be1.b = libs.MLib.round(var513 + var517) / 255.0;
+            var value5: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value6: Float = (((addColor >>> 16) : UInt) - value5) * rtChannelWeight129;
+            be1.r = libs.MLib.round(value5 + value6) / 255.0;
+            var value7: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            be1.g = libs.MLib.round(value7 + (((addColor >>> 8 & 255) : UInt) - value7) * rtChannelWeight129) / 255.0;
+            var value8: Float = (((16777215 : UInt) & 255) : UInt);
+            var value9: Float = (((addColor & 255) : UInt) - value8) * rtChannelWeight129;
+            be1.b = libs.MLib.round(value8 + value9) / 255.0;
             var rng6: Rand = this.rng;
-            var var539: Float = rng6.rand();
+            var rand: Float = rng6.rand();
             var rng7: Rand = this.rng;
-            var var546: Float = (rng7.seed * 16807.0) % 2147483647.0;
-            rng7.seed = var546;
-            rays.push({ be: be1, t: var539 * 6.28, x: be1.x, y: be1.y, z: z, speed: 1.0 + ((Std.int(var546) & 1073741823) : Int) % 10007 / 10007.0 });
+            var seed2: Float = (rng7.seed * 16807.0) % 2147483647.0;
+            rng7.seed = seed2;
+            rays.push({ be: be1, t: rand * 6.28, x: be1.x, y: be1.y, z: z, speed: 1.0 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 });
         }
         this.godRays.push(cast { room: r, mask: bgAddMask, rays: rays });
     }
@@ -553,13 +553,13 @@ class AncientTemple extends BiomeDisp {
         for (gr in this.godRays) {
             var levelViewport: Viewport;
             levelViewport = this.level.viewport;
-            var var14: Float;
-            var14 = (gr.room.x : Int) * 24;
-            var var15: Float;
-            var15 = (gr.room.y : Int) * 24;
-            var wid2: Int;
-            wid2 = levelViewport.wid;
-            gr.mask.set_visible(!(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < var14) && !(var14 + (gr.room.wid : Int) * 24 < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < var15) && !(var15 + (gr.room.hei : Int) * 24 < levelViewport.y - (levelViewport.hei >> 1) - (cast 100)));
+            var value: Float;
+            value = (gr.room.x : Int) * 24;
+            var value2: Float;
+            value2 = (gr.room.y : Int) * 24;
+            var wid: Int;
+            wid = levelViewport.wid;
+            gr.mask.set_visible(!(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < value) && !(value + (gr.room.wid : Int) * 24 < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < value2) && !(value2 + (gr.room.hei : Int) * 24 < levelViewport.y - (levelViewport.hei >> 1) - (cast 100)));
             if (gr.mask.visible) {
                 var grRoom: Room;
                 grRoom = gr.room;
@@ -570,9 +570,9 @@ class AncientTemple extends BiomeDisp {
                 var ymid: Float;
                 ymid = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
                 for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
-                    var var112: Float;
-                    var112 = Math.cos(e.t + this.ftime / 60.0 * e.speed);
-                    e.be.a = (var112 + 1.0) * 0.5 * 0.1;
+                    var value3: Float;
+                    value3 = Math.cos(e.t + this.ftime / 60.0 * e.speed);
+                    e.be.a = (value3 + 1.0) * 0.5 * 0.1;
                     var dx: Float;
                     dx = (vp.x - xmid) * (1.0 - e.z);
                     var dy: Float;
@@ -590,29 +590,29 @@ class AncientTemple extends BiomeDisp {
             this.level.fx.biomeAncientTemple(this.biomeFxColor);
             var levelFx7: Fx = this.level.fx;
             var viewport2: Viewport = levelFx7.viewport;
-            var var55: Float = viewport2.realX - viewport2.wid * 0.5 - 200.0;
+            var value: Float = viewport2.realX - viewport2.wid * 0.5 - 200.0;
             var viewport3: Viewport = levelFx7.viewport;
-            var var62: Float = viewport3.realX + viewport3.wid * 0.5 + 200.0;
-            var px: Float = var55 + Math.random() * (var62 - var55) + levelFx7.viewport.dx * 65.0;
+            var value2: Float = viewport3.realX + viewport3.wid * 0.5 + 200.0;
+            var px: Float = value + Math.random() * (value2 - value) + levelFx7.viewport.dx * 65.0;
             var levelFx: Fx = this.level.fx;
             var viewport5: Viewport = levelFx.viewport;
-            var var77: Float = viewport5.realY - viewport5.hei * 0.5 - 200.0;
+            var value3: Float = viewport5.realY - viewport5.hei * 0.5 - 200.0;
             var viewport4: Viewport = levelFx.viewport;
-            var var84: Float = viewport4.realY + viewport4.hei * 0.5 + 200.0;
-            var py: Float = var77 + Math.random() * (var84 - var77) + levelFx.viewport.dy * 65.0;
+            var value4: Float = viewport4.realY + viewport4.hei * 0.5 + 200.0;
+            var py: Float = value3 + Math.random() * (value4 - value3) + levelFx.viewport.dy * 65.0;
             var p: HParticle = this.level.fx.allocExternal(this.fxBgBatch, this.level.fx.getTile("foliageParallaxC"), px, py, (null : { var __alloc: Int; }));
             var levelFx8: Fx = this.level.fx;
-            var var99: Float = (1.0 + Math.random()) * -1.0;
+            var animYr: Float = (1.0 + Math.random()) * -1.0;
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
-            pT.dy = -Std.int(var99 * pT.height);
+            pT.dy = -Std.int(animYr * pT.height);
             p.animXr = 0.5;
-            p.animYr = var99;
-            var var114: Float = 0.7 + Math.random() * 0.20000000000000007;
+            p.animYr = animYr;
+            var value5: Float = 0.7 + Math.random() * 0.20000000000000007;
             var levelFx9: Fx = this.level.fx;
-            var var121: Float = 0.2 + Math.random() * 0.09999999999999998;
+            var value6: Float = 0.2 + Math.random() * 0.09999999999999998;
             var levelFx10: Fx = this.level.fx;
-            p.setFadeS(var114, var121, 0.4 + Math.random() * 0.29999999999999993);
+            p.setFadeS(value5, value6, 0.4 + Math.random() * 0.29999999999999993);
             var levelFx2: Fx = this.level.fx;
             p.dx = (1.0 + Math.random()) * -1.0;
             var levelFx3: Fx = this.level.fx;
@@ -627,29 +627,29 @@ class AncientTemple extends BiomeDisp {
             p.onUpdate = this.level.fx._ash;
             var levelFx11: Fx = this.level.fx;
             var viewport6: Viewport = levelFx11.viewport;
-            var var180: Float = viewport6.realX - viewport6.wid * 0.5 - 200.0;
+            var value7: Float = viewport6.realX - viewport6.wid * 0.5 - 200.0;
             var viewport7: Viewport = levelFx11.viewport;
-            var var189: Float = viewport7.realX + viewport7.wid * 0.5 + 200.0;
-            px = var180 + Math.random() * (var189 - var180) + levelFx11.viewport.dx * 65.0;
+            var value8: Float = viewport7.realX + viewport7.wid * 0.5 + 200.0;
+            px = value7 + Math.random() * (value8 - value7) + levelFx11.viewport.dx * 65.0;
             var levelFx12: Fx = this.level.fx;
             var viewport8: Viewport = levelFx12.viewport;
-            var var208: Float = viewport8.realY - viewport8.hei * 0.5 - 200.0;
+            var value9: Float = viewport8.realY - viewport8.hei * 0.5 - 200.0;
             var viewport9: Viewport = levelFx12.viewport;
-            var var217: Float = viewport9.realY + viewport9.hei * 0.5 + 200.0;
-            py = var208 + Math.random() * (var217 - var208) + levelFx12.viewport.dy * 65.0;
+            var value10: Float = viewport9.realY + viewport9.hei * 0.5 + 200.0;
+            py = value9 + Math.random() * (value10 - value9) + levelFx12.viewport.dy * 65.0;
             p = this.level.fx.allocExternal(this.fxBgBatch, this.level.fx.getTile("foliageParallaxC"), px, py, (null : { var __alloc: Int; }));
             var levelFx13: Fx = this.level.fx;
-            var var244: Float = (1.0 + Math.random()) * -1.0;
+            var animYr2: Float = (1.0 + Math.random()) * -1.0;
             var pT2: h2d.Tile = p.t;
             pT2.dx = -Std.int(0.5 * pT2.width);
-            pT2.dy = -Std.int(var244 * pT2.height);
+            pT2.dy = -Std.int(animYr2 * pT2.height);
             p.animXr = 0.5;
-            p.animYr = var244;
-            var var262: Float = 0.7 + Math.random() * 0.20000000000000007;
+            p.animYr = animYr2;
+            var value11: Float = 0.7 + Math.random() * 0.20000000000000007;
             var levelFx14: Fx = this.level.fx;
-            var var269: Float = 0.2 + Math.random() * 0.09999999999999998;
+            var value12: Float = 0.2 + Math.random() * 0.09999999999999998;
             var levelFx15: Fx = this.level.fx;
-            p.setFadeS(var262, var269, 0.4 + Math.random() * 0.29999999999999993);
+            p.setFadeS(value11, value12, 0.4 + Math.random() * 0.29999999999999993);
             var levelFx16: Fx = this.level.fx;
             p.dx = (1.0 + Math.random()) * -1.0;
             var levelFx17: Fx = this.level.fx;
@@ -667,9 +667,9 @@ class AncientTemple extends BiomeDisp {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var fxBgBatch2: HSpriteBatch = this.fxBgBatch;
-        if (fxBgBatch2 != null && fxBgBatch2.parent != null) {
-            fxBgBatch2.parent.removeChild(fxBgBatch2);
+        var fxBgBatch: HSpriteBatch = this.fxBgBatch;
+        if (fxBgBatch != null && fxBgBatch.parent != null) {
+            fxBgBatch.parent.removeChild(fxBgBatch);
         }
         for (spr in this.sprGc) {
             if (spr != null && spr.parent != null) {
@@ -783,11 +783,11 @@ class AncientTemple extends BiomeDisp {
         this.camFogShader.topColor.w = topAlpha;
         this.camFogShader.botColor.w = botAlpha;
         var tgSmokeColor: h3d.Vector = this.tgSmoke.color;
-        var var153: Int = -16777216 | groundSmoke;
-        tgSmokeColor.x = (var153 >> 16 & 255) / 255.0;
-        tgSmokeColor.y = (var153 >> 8 & 255) / 255.0;
-        tgSmokeColor.z = (var153 & 255) / 255.0;
-        tgSmokeColor.w = (var153 >>> 24) / 255.0;
+        var n: Int = -16777216 | groundSmoke;
+        tgSmokeColor.x = (n >> 16 & 255) / 255.0;
+        tgSmokeColor.y = (n >> 8 & 255) / 255.0;
+        tgSmokeColor.z = (n & 255) / 255.0;
+        tgSmokeColor.w = (n >>> 24) / 255.0;
         for (fx in this.lightFxs) {
             var assetsFx: SpriteLib = Assets.fx;
             var rpFrame = 0;
@@ -807,12 +807,12 @@ class AncientTemple extends BiomeDisp {
                     fx.lib.addChild(fx);
                 }
                 if (fx.pivot.isUndefined) {
-                    var pivot2: libs.heaps.slib.SpritePivot;
-                    pivot2 = fx.pivot;
-                    pivot2.centerFactorX = fx.lib.defaultCenterX;
-                    pivot2.centerFactorY = fx.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    var pivot: libs.heaps.slib.SpritePivot;
+                    pivot = fx.pivot;
+                    pivot.centerFactorX = fx.lib.defaultCenterX;
+                    pivot.centerFactorY = fx.lib.defaultCenterY;
+                    pivot.usingFactor = true;
+                    pivot.isUndefined = false;
                     fx.updateTile();
                 }
             }
@@ -827,12 +827,12 @@ class AncientTemple extends BiomeDisp {
             if (!fx.destroyed && fx.groupName != null && changed) {
                 var lib3: libs.heaps.slib.AnimManager.SpriteLib = fx.lib;
                 var groupName2: String = fx.groupName;
-                var var61: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                fx.group = var61;
+                var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                fx.group = currentGroup;
                 var lib2: libs.heaps.slib.AnimManager.SpriteLib = fx.lib;
                 var groupName3: String = fx.groupName;
-                var var63: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                fx.frameData = (var63 == null ? null : var63.frames[rpFrame]);
+                var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                fx.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);
                 if (fx.frameData == null) {
                     throw 'Unknown frame: ${fx.groupName}($rpFrame)';
                 }

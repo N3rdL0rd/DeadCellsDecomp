@@ -39,49 +39,49 @@ class Pointer extends Process {
         Pointer.ALL.push(this);
         this.e = e;
         this.timer = super.secToFrames(sec);
-        var var18: Null<Int> = 0;
-        var var19: Null<Float> = cast 0;
-        var var20: Null<Float> = 0.5;
-        var zzSmooth0: Null<Bool> = null;
-        var root2: h2d.Layers = this.root;
-        if (var20 == null) {
-            var20 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = cast 0;
+        var centerFactorY: Null<Float> = 0.5;
+        var zzSmooth: Null<Bool> = null;
+        var root: h2d.Layers = this.root;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var19 == null) {
-            var19 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var18 == null) {
-            var18 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", var18);
-        if (root2 != null) {
-            root2.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", n);
+        if (root != null) {
+            root.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var19, Float);
-        pivot2.centerFactorY = cast(var20, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.arrow = hSprite;
-        var var67: Null<Float> = cast 1;
-        var var34: Null<Float> = cast 0;
-        if (var67 == null) {
-            var67 = 1.0;
+        var value: Null<Float> = cast 1;
+        var value2: Null<Float> = cast 0;
+        if (value == null) {
+            value = 1.0;
         }
-        if (var34 == null) {
-            var34 = 1.0 - cast(var67, Float);
+        if (value2 == null) {
+            value2 = 1.0 - cast(value, Float);
         }
-        var var86: Float = cast(var67, Float) * (col >>> 16 & 255) / 255.0;
-        var var90: Float = cast(var67, Float) * (col >>> 8 & 255) / 255.0;
-        var var94: Float = cast(var67, Float) * (col & 255) / 255.0;
-        var var41: Array<Float> = [cast(var34, Float) + var86, var90, var94, 0.0, var86, cast(var34, Float) + var90, var94, 0.0, var86, var90, cast(var34, Float) + var94, 0.0, 0.0, 0.0, 0.0, 1.0];
-        this.arrow.set_colorMatrix(h3d.Matrix.L(var41));
-        var arrow2: HSprite = this.arrow;
-        arrow2.scaleX = 2.0;
-        arrow2.scaleY = 2.0;
+        var value3: Float = cast(value, Float) * (col >>> 16 & 255) / 255.0;
+        var value4: Float = cast(value, Float) * (col >>> 8 & 255) / 255.0;
+        var value5: Float = cast(value, Float) * (col & 255) / 255.0;
+        var values: Array<Float> = [cast(value2, Float) + value3, value4, value5, 0.0, value3, cast(value2, Float) + value4, value5, 0.0, value3, value4, cast(value2, Float) + value5, 0.0, 0.0, 0.0, 0.0, 1.0];
+        this.arrow.set_colorMatrix(h3d.Matrix.L(values));
+        var arrow: HSprite = this.arrow;
+        arrow.scaleX = 2.0;
+        arrow.scaleY = 2.0;
         this.root.alpha = 0.0;
         var h: Entity = this.getPlayerEntity();
         this.x = h.get_globalSprX();
@@ -103,9 +103,9 @@ class Pointer extends Process {
     public override function onDispose(): Void {
         super.onDispose();
         if (this.label != null) {
-            var label2: Text = this.label;
-            if (label2 != null && label2.parent != null) {
-                label2.parent.removeChild(label2);
+            var label: Text = this.label;
+            if (label != null && label.parent != null) {
+                label.parent.removeChild(label);
             }
             this.label = null;
         }
@@ -143,7 +143,7 @@ class Pointer extends Process {
         }
         super.update();
         var from: Entity = this.getPlayerEntity();
-        var var23: Bool;
+        var flag: Bool;
         if (from == null || from.destroyed || this.e == null || this.e.destroyed) {
             this.destroyed = true;
             return;
@@ -157,52 +157,52 @@ class Pointer extends Process {
                 if (!this.killOnReach) {
                     var e3: Entity;
                     e3 = this.e;
-                    var var73: Float;
+                    var value: Float;
                     if (e3 == null) {
-                        var73 = 99999.0;
+                        value = 99999.0;
                     } else {
-                        var var74: Float;
+                        var value2: Float;
                         if (e3 == null) {
-                            var74 = 99999.0;
+                            value2 = 99999.0;
                         } else {
                             var feet: Float = 0.020833333333333332;
-                            var var80: Float = from.cx + from.xr - (e3.cx + e3.xr);
+                            var value3: Float = from.cx + from.xr - (e3.cx + e3.xr);
                             var y1: Float = from.cy + from.yr - feet * from.hei;
                             var y2: Float = e3.cy + e3.yr - feet * e3.hei;
-                            var var93: Float = y1 - y2;
-                            var74 = var80 * var80 + var93 * var93;
+                            var value4: Float = y1 - y2;
+                            value2 = value3 * value3 + value4 * value4;
                         }
-                        var73 = Math.sqrt(var74);
+                        value = Math.sqrt(value2);
                     }
-                    var23 = var73 > this.closeDistCase;
+                    flag = value > this.closeDistCase;
                 } else {
-                    var23 = true;
+                    flag = true;
                 }
             } else {
-                var23 = false;
+                flag = false;
             }
-                if (var23) {
-            var var101: Float = 0.2 * this.tmod;
-            var spd: Float = (var101 < 0.8 ? var101 : 0.8);
+                if (flag) {
+            var value5: Float = 0.2 * this.tmod;
+            var spd: Float = (value5 < 0.8 ? value5 : 0.8);
             var e4: Entity = this.e;
-            var var105: Float;
+            var value6: Float;
             if (e4 == null) {
-                var105 = 99999.0;
+                value6 = 99999.0;
             } else {
-                var var107: Float;
+                var value7: Float;
                 if (e4 == null) {
-                    var107 = 99999.0;
+                    value7 = 99999.0;
                 } else {
                     var feet: Float = 0.020833333333333332;
-                    var var117: Float = from.cx + from.xr - (e4.cx + e4.xr);
+                    var value8: Float = from.cx + from.xr - (e4.cx + e4.xr);
                     var y1: Float = from.cy + from.yr - feet * from.hei;
                     var y2: Float = e4.cy + e4.yr - feet * e4.hei;
-                    var var130: Float = y1 - y2;
-                    var107 = var117 * var117 + var130 * var130;
+                    var value9: Float = y1 - y2;
+                    value7 = value8 * value8 + value9 * value9;
                 }
-                var105 = Math.sqrt(var107);
+                value6 = Math.sqrt(value7);
             }
-            var d: Float = ({ var v: Float = var105 * 0.5; v < 5.0 ? v : 5.0; }) * 24.0 * this.get_pixelScale();
+            var d: Float = ({ var v: Float = value6 * 0.5; v < 5.0 ? v : 5.0; }) * 24.0 * this.get_pixelScale();
             this.x += ((fx + Math.cos(a) * d - this.x) * spd);
             this.y += (fy + Math.sin(a) * d - this.y) * spd;
             var arrow2: HSprite = this.arrow;
@@ -221,21 +221,21 @@ class Pointer extends Process {
         setArrowX(this.arrow, Math.cos(this.arrow.rotation) * ({ var v: Float = 12.0 * Math.cos(this.ftime * 0.2); v < 0.0 ? -v : v; }));
         setArrowY(this.arrow, Math.sin(this.arrow.rotation) * ({ var v: Float = 12.0 * Math.cos(this.ftime * 0.2); v < 0.0 ? -v : v; }));
         if (this.label != null) {
-            var var216: Float = this.label.get_textWidth() * this.label.scaleX;
-            var var222: Float = this.label.get_textHeight() * this.label.scaleY;
-            setX(this.label, -Math.cos(this.arrow.rotation) * (20.0 + var216 * 0.5) - var216 * 0.5);
-            setY(this.label, -Math.sin(this.arrow.rotation) * (20.0 + var222 * 0.5) - var222 * 0.5);
+            var value10: Float = this.label.get_textWidth() * this.label.scaleX;
+            var value11: Float = this.label.get_textHeight() * this.label.scaleY;
+            setX(this.label, -Math.cos(this.arrow.rotation) * (20.0 + value10 * 0.5) - value10 * 0.5);
+            setY(this.label, -Math.sin(this.arrow.rotation) * (20.0 + value11 * 0.5) - value11 * 0.5);
         }
         var cd2: Cooldown = this.cd;
-        var var253: Float = 0.06 * this.cd.baseFps;
-        var var35: Bool;
+        var value12: Float = 0.06 * this.cd.baseFps;
+        var flag2: Bool;
         if (cd2.fastCheck.exists(188743680)) {
-            var35 = true;
+            flag2 = true;
         } else {
-            cd2._setCd(188743680, var253, false, null);
-            var35 = false;
+            cd2._setCd(188743680, value12, false, null);
+            flag2 = false;
         }
-        if (!var35) {
+        if (!flag2) {
             if (Std.is(this.e, en.Loot)) {
                 var e5: Entity;
                 e5 = this.e;
@@ -258,39 +258,39 @@ class Pointer extends Process {
                 }
             }
         }
-        var var50: Bool;
+        var flag3: Bool;
         if (this.killOnReach) {
             var e10: Entity = this.e;
-            var var378: Float;
+            var value13: Float;
             if (e10 == null) {
-                var378 = 99999.0;
+                value13 = 99999.0;
             } else {
-                var var380: Float;
+                var value14: Float;
                 if (e10 == null) {
-                    var380 = 99999.0;
+                    value14 = 99999.0;
                 } else {
                     var feet: Float = 0.020833333333333332;
-                    var var390: Float = from.cx + from.xr - (e10.cx + e10.xr);
+                    var value15: Float = from.cx + from.xr - (e10.cx + e10.xr);
                     var y1: Float = from.cy + from.yr - feet * from.hei;
                     var y2: Float = e10.cy + e10.yr - feet * e10.hei;
-                    var var405: Float = y1 - y2;
-                    var380 = var390 * var390 + var405 * var405;
+                    var value16: Float = y1 - y2;
+                    value14 = value15 * value15 + value16 * value16;
                 }
-                var378 = Math.sqrt(var380);
+                value13 = Math.sqrt(value14);
             }
-            var50 = var378 <= this.closeDistCase;
+            flag3 = value13 <= this.closeDistCase;
         } else {
-            var50 = false;
+            flag3 = false;
         }
-        if (var50) {
+        if (flag3) {
             this.timer = 0.0;
         }
         if (this.timer >= 0.0) {
             this.timer -= this.tmod;
             var root3: h2d.Layers = this.root;
-            var alpha2: Float = root3.alpha;
-            var var423: Float = (1.0 - this.root.alpha) * 0.15;
-            root3.alpha = alpha2 + var423;
+            var alpha: Float = root3.alpha;
+            var value17: Float = (1.0 - this.root.alpha) * 0.15;
+            root3.alpha = alpha + value17;
             if (this.timer <= 0.0) {
                 this.timer = 0.0;
                 var root4: h2d.Layers;

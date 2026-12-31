@@ -15,31 +15,31 @@ class SpacerLine extends WindowElement {
         super(win);
         this.uHei = cast(uHei, Float);
         this.contentWrapper.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        var zzSmooth0: Null<Bool> = null;
-        var var10: Null<Int> = 0;
-        var var6: Null<Float> = cast 0;
-        var var11: Null<Float> = cast 0;
-        var contentWrapper2 = this.contentWrapper;
-        if (var11 == null) {
-            var11 = 0.0;
+        var zzSmooth: Null<Bool> = null;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = cast 0;
+        var centerFactorY: Null<Float> = cast 0;
+        var contentWrapper = this.contentWrapper;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var6 == null) {
-            var6 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var10 == null) {
-            var10 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", var10);
-        if (contentWrapper2 != null) {
-            contentWrapper2.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", n);
+        if (contentWrapper != null) {
+            contentWrapper.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var6, Float);
-        pivot2.centerFactorY = cast(var11, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.line = hSprite;
         var id: String = "co_alphaLine";
@@ -49,63 +49,63 @@ class SpacerLine extends WindowElement {
         }
         this.line.alpha = cast(v02, Float);
         var lineColor2: h3d.Vector = this.line.color;
-        var var30: Null<Float> = 1.0;
-        if (var30 == null) {
-            var30 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var58: Int = Std.int(cast(var30, Float) * 255.0) << 24 | lineColor;
-        lineColor2.x = (var58 >> 16 & 255) / 255.0;
-        lineColor2.y = (var58 >> 8 & 255) / 255.0;
-        lineColor2.z = (var58 & 255) / 255.0;
-        lineColor2.w = (var58 >>> 24) / 255.0;
+        var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | lineColor;
+        lineColor2.x = (n2 >> 16 & 255) / 255.0;
+        lineColor2.y = (n2 >> 8 & 255) / 255.0;
+        lineColor2.z = (n2 & 255) / 255.0;
+        lineColor2.w = (n2 >>> 24) / 255.0;
     }
 
     public override function beforeReflow(): Void {
         super.beforeReflow();
         this.contentWrapper.set_minHeight(Std.int(this.uHei * super.get_pixelScale()));
         var line2: HSprite = this.line;
-        var win2: Window = this.win;
-        var var35: Int = Std.int(win2.uMaxWid * win2.get_pixelScale());
+        var win: Window = this.win;
+        var n: Int = Std.int(win.uMaxWid * win.get_pixelScale());
         var line3: HSprite = this.line;
-        var var22: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!line3.destroyed && line3.lib != null && line3.groupName != null && line3.frameData != null) {
-            var frameData2: FrameData = line3.frameData;
-            line3.rawTile.setPosition(frameData2.x, frameData2.y);
-            line3.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var22 = new h2d.col.IPoint();
+            var frameData: FrameData = line3.frameData;
+            line3.rawTile.setPosition(frameData.x, frameData.y);
+            line3.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
             var pivot1: SpritePivot = line3.pivot;
             if (!pivot1.isUndefined && !pivot1.usingFactor) {
-                var22.x = -Std.int(line3.pivot.coordX + realX2);
-                var22.y = -Std.int(line3.pivot.coordY + realY2);
+                iPoint.x = -Std.int(line3.pivot.coordX + realX2);
+                iPoint.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
                 var pivot2: SpritePivot = line3.pivot;
                 if (!pivot2.isUndefined && pivot2.usingFactor) {
-                    var22.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
-                    var22.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * line3.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * line3.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = line3.rawTile.width;
             var rawTileHeight: Float = line3.rawTile.height;
-            var22 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var pivot3: SpritePivot = line3.pivot;
             if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                var22.x = -Std.int(line3.pivot.coordX);
-                var22.y = -Std.int(line3.pivot.coordY);
+                iPoint.x = -Std.int(line3.pivot.coordX);
+                iPoint.y = -Std.int(line3.pivot.coordY);
             } else {
                 var pivot4: SpritePivot = line3.pivot;
                 if (!pivot4.isUndefined && pivot4.usingFactor) {
-                    var22.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
-                    var22.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
                 }
             }
         }
-        line3.rawTile.dx = var22.x;
-        line3.rawTile.dy = var22.y;
-        line2.scaleX = var35 / line3.rawTile.width;
+        line3.rawTile.dx = iPoint.x;
+        line3.rawTile.dy = iPoint.y;
+        line2.scaleX = n / line3.rawTile.width;
     }
 }

@@ -33,37 +33,37 @@ class SuspendedCage extends en.deco.Pendulum {
         var dcFrame: Null<Int>;
         if (this.forcedFrame == null) {
             var slib2: SpriteLib = this._level.slib;
-            var bottomName2: String = this.bottomName;
-            var rnd1: ((Int) -> Int) = null;
+            var bottomName: String = this.bottomName;
+            var rnd: ((Int) -> Int) = null;
             var zero: Int = 0;
-            if (bottomName2 == null || zero < 0 || !slib2.groups.exists(bottomName2) || (slib2.groups.get(bottomName2) : LibGroup).frames.length <= zero) {
-                throw "Unknown group " + bottomName2;
+            if (bottomName == null || zero < 0 || !slib2.groups.exists(bottomName) || (slib2.groups.get(bottomName) : LibGroup).frames.length <= zero) {
+                throw "Unknown group " + bottomName;
             }
-            var var45: LibGroup = (bottomName2 == null ? slib2.currentGroup : slib2.groups.get(bottomName2));
-            dcFrame = (rnd1 == null ? Std.random : rnd1)(var45.frames.length);
+            var currentGroup: LibGroup = (bottomName == null ? slib2.currentGroup : slib2.groups.get(bottomName));
+            dcFrame = (rnd == null ? Std.random : rnd)(currentGroup.frames.length);
         } else {
             dcFrame = this.forcedFrame;
         }
-        var var60: Bool;
+        var flag: Bool;
         if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
             var slib3: SpriteLib = this._level.slib;
-            var var56: String = this.bottomName + "_noblood";
-            var var9: Int = cast(dcFrame, Int);
-            if (!(var56 != null && var9 >= 0 && slib3.groups.exists(var56))) {
-                var60 = false;
+            var str: String = this.bottomName + "_noblood";
+            var dcFrame2: Int = cast(dcFrame, Int);
+            if (!(str != null && dcFrame2 >= 0 && slib3.groups.exists(str))) {
+                flag = false;
             } else {
                 var get2: LibGroup;
-                get2 = slib3.groups.get(var56);
-                var60 = var9 < get2.frames.length && get2.frames[var9] != null;
+                get2 = slib3.groups.get(str);
+                flag = dcFrame2 < get2.frames.length && get2.frames[dcFrame2] != null;
             }
         } else {
-            var60 = false;
+            flag = false;
         }
-        if (var60) {
-            var var191: Null<Int> = (dcFrame == null ? 0 : dcFrame);
+        if (flag) {
+            var dcFrame3: Null<Int> = (dcFrame == null ? 0 : dcFrame);
             var rtSpriteSmooth33: Null<Bool> = null;
             var rtSpriteParent33: h2d.Object = null;
-            var hSprite: HSprite = new HSprite(this._level.slib, this.bottomName + "_noblood", var191);
+            var hSprite: HSprite = new HSprite(this._level.slib, this.bottomName + "_noblood", dcFrame3);
             if (rtSpriteParent33 != null) {
                 rtSpriteParent33.addChild(hSprite);
             }
@@ -77,10 +77,10 @@ class SuspendedCage extends en.deco.Pendulum {
             }
             this.dc = hSprite;
         } else {
-            var var192: Null<Int> = (dcFrame == null ? 0 : dcFrame);
+            var dcFrame4: Null<Int> = (dcFrame == null ? 0 : dcFrame);
             var rtSpriteSmooth48: Null<Bool> = null;
             var rtSpriteParent48: h2d.Object = null;
-            var hSprite2: HSprite = new HSprite(this._level.slib, this.bottomName, var192);
+            var hSprite2: HSprite = new HSprite(this._level.slib, this.bottomName, dcFrame4);
             if (rtSpriteParent48 != null) {
                 rtSpriteParent48.addChild(hSprite2);
             }

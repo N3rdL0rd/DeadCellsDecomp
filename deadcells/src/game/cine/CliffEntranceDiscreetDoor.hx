@@ -85,8 +85,8 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
         var heroCd: tool.Cooldown;
         var heroCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var18: Float;
-        var var37: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var get4: String = Lang.t.get("Comdemned to protect our dead.", null);
@@ -97,11 +97,11 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
                 heroCd2 = hero.cd;
                 get2 = hero.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var18 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var18 = get2.frames;
+                    frames = get2.frames;
                 }
-                heroCd._setF(226492416, var18 / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
+                heroCd._setF(226492416, frames / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
                 hero.lastSay.hideBg();
                 hero.lastSay.tf.set_textColor(16777215);
             }
@@ -113,8 +113,8 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
         var heroCd: tool.Cooldown;
         var heroCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var18: Float;
-        var var37: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var get4: String = Lang.t.get("The wardens will recognize their own.", null);
@@ -125,11 +125,11 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
                 heroCd2 = hero.cd;
                 get2 = hero.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var18 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var18 = get2.frames;
+                    frames = get2.frames;
                 }
-                heroCd._setF(226492416, var18 / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
+                heroCd._setF(226492416, frames / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
                 hero.lastSay.hideBg();
                 hero.lastSay.tf.set_textColor(16777215);
             }

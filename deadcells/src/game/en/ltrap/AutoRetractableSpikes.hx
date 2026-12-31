@@ -14,18 +14,18 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
 
     public function new(l: pr.Level, x: Int, y: Int, ang: Float, spikeDirection: Int, natural: Null<Bool> = false, variant: String, tIn: Float = -1.0, tOut: Float = -1.0) {
         super(l, x, y, ang, spikeDirection, natural, true, variant);
-        var var15: Float = (tIn != -1.0 ? tIn : cast 1);
-        this.tIn = var15;
+        var tIn2: Float = (tIn != -1.0 ? tIn : cast 1);
+        this.tIn = tIn2;
         this.tOut = (tOut != -1.0 ? tOut : 0.5);
     }
 
     public override function goIn(instant: Bool): Void {
         super.goIn(instant);
         var cd2: tool.Cooldown = this.cd;
-        var tIn2: Float = this.tIn;
-        var var19: Float = (Main.ME.options.assistMode.easyTrap ? this.tIn / 2.0 : 0.0);
-        var var22: Float = (tIn2 + var19) * this.cd.baseFps;
-        cd2._setF(167772160, var22, false);
+        var tIn: Float = this.tIn;
+        var value: Float = (Main.ME.options.assistMode.easyTrap ? this.tIn / 2.0 : 0.0);
+        var value2: Float = (tIn + value) * this.cd.baseFps;
+        cd2._setF(167772160, value2, false);
     }
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
@@ -47,19 +47,19 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         }
         return false;
     }, false, 0.25, function(chan: hxd.snd.Channel) {
-        var var6: Float;
+        var value: Float;
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero == null) {
-            var6 = 99999.0;
+            value = 99999.0;
         } else {
-            var var18: Float = (this.cx + this.xr) * 24.0;
-            var var26: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var var32: Float = (gameHero.cx + gameHero.xr) * 24.0;
-            var var40: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
-            var6 = Math.sqrt((var18 - var32) * (var18 - var32) + (var26 - var40) * (var26 - var40));
+            var value2: Float = (this.cx + this.xr) * 24.0;
+            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var value4: Float = (gameHero.cx + gameHero.xr) * 24.0;
+            var value5: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+            value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
         }
-        var var49: Float = var6 / 240.0;
-        chan.set_volume(1.0 - (var49 < 0.0 ? 0.0 : (var49 > 1.0 ? 1.0 : var49)));
+        var value6: Float = value / 240.0;
+        chan.set_volume(1.0 - (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6)));
     });
         if (!ignoreOnOut && this.onOut != null) {
             this.onOut();

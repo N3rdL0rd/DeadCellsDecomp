@@ -25,11 +25,11 @@ class UsableBody extends en.Interactive {
         super(lvl, x, y);
         this.skinId = sk;
         this.skin = cast Cdb.getSkinInfo(this.skinId);
-        var var8: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var8) {
-            this.onDirChange(var8);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var8;
+        @:bypassAccessor this.dir = dir2;
         this.xr = 0.5;
         super.set_targetable(true);
         super.set_team(this._level.teamHero);

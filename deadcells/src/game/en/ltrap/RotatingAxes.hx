@@ -27,11 +27,11 @@ class RotatingAxes extends en.LevelTrap {
             this.syncGroup = syncGroup;
         }
         this.speed = 1.0;
-        var var18: Int = ((syncGroup % 2 == 0 ? 1 : -1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var18) {
-            this.onDirChange(var18);
+        var dir: Int = ((syncGroup % 2 == 0 ? 1 : -1) >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var18;
+        @:bypassAccessor this.dir = dir;
         this.bRadius = 16.799999999999997;
         this.ang = 0.0;
         this.angOffset = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
@@ -41,59 +41,59 @@ class RotatingAxes extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         this.secondLastTail = { tailX: 0.0, tailY: 0.0, tailTime: 0.0 };
-        var var73: Float = Sys.time();
-        this.secondLastTail.tailTime = var73 - 99.0;
+        var time: Float = Sys.time();
+        this.secondLastTail.tailTime = time - 99.0;
         super.initSprite(Assets.gameElements, "fixation", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
-        var var82: Float = this.radius / Assets.gameElements.getTile("stick").width;
-        var var23: Int;
-        if (var82 > 0.0) {
-            var var52: Int = Std.int(var82 + 0.5);
-            var23 = (var52 < var82 ? var52 + 1 : var52);
+        var value: Float = this.radius / Assets.gameElements.getTile("stick").width;
+        var n: Int;
+        if (value > 0.0) {
+            var n2: Int = Std.int(value + 0.5);
+            n = (n2 < value ? n2 + 1 : n2);
         } else {
-            if (var82 < 0.0) {
-                var var57: Int = Std.int(var82 - 0.5);
-                var23 = (var57 < var82 ? var57 + 1 : var57);
+            if (value < 0.0) {
+                var n3: Int = Std.int(value - 0.5);
+                n = (n3 < value ? n3 + 1 : n3);
             } else {
-                var23 = 0;
+                n = 0;
             }
         }
-        var var26: Array<HSprite> = ([] : Array<HSprite>);
-        if (var23 > 0) {
-            var26[var23 - 1] = cast null;
+        var chains: Array<HSprite> = ([] : Array<HSprite>);
+        if (n > 0) {
+            chains[n - 1] = cast null;
         }
-        this.chains0 = var26;
+        this.chains0 = chains;
         for (i in 0...this.chains0.length) {
-            var var24: Null<Int> = 0;
-            var var25: Null<Float> = cast 0;
-            var var26f: Null<Float> = 0.5;
+            var n4: Null<Int> = 0;
+            var centerFactorX: Null<Float> = cast 0;
+            var centerFactorY: Null<Float> = 0.5;
             var __dcNs: Null<Bool> = null;
             var __dcNp: Null<h2d.Object> = null;
-            if (var26f == null) {
-                var26f = 0.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var25 == null) {
-                var25 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var24 == null) {
-                var24 = 0;
+            if (n4 == null) {
+                n4 = 0;
             }
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "stick", var24);
+            e = new HSprite(Assets.gameElements, "stick", n4);
             if (__dcNp != null) {
                 __dcNp.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
-            ePivot.centerFactorX = cast(var25, Float);
-            ePivot.centerFactorY = cast(var26f, Float);
+            ePivot.centerFactorX = cast(centerFactorX, Float);
+            ePivot.centerFactorY = cast(centerFactorY, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
             if (__dcNs != null) {
                 e.smooth = __dcNs;
             }
-            var var116: Float;
-            var116 = this.radius / this.chains0.length;
-            var var41: h2d.col.IPoint;
+            var value2: Float;
+            value2 = this.radius / this.chains0.length;
+            var iPoint: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData: FrameData;
                 eFrameData = e.frameData;
@@ -107,14 +107,14 @@ class RotatingAxes extends en.LevelTrap {
                 realWid2 = eFrameData.realWid;
                 var realHei2: Float;
                 realHei2 = eFrameData.realHei;
-                var41 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 if (e.pivot.isUsingCoord()) {
-                    var41.x = -Std.int(e.pivot.coordX + realX2);
-                    var41.y = -Std.int(e.pivot.coordY + realY2);
+                    iPoint.x = -Std.int(e.pivot.coordX + realX2);
+                    iPoint.y = -Std.int(e.pivot.coordY + realY2);
                 } else {
                     if (e.pivot.isUsingFactor()) {
-                        var41.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
-                        var41.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
+                        iPoint.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
+                        iPoint.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
@@ -122,76 +122,76 @@ class RotatingAxes extends en.LevelTrap {
                 rawTileWidth = e.rawTile.width;
                 var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
-                var41 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 if (e.pivot.isUsingCoord()) {
-                    var41.x = -Std.int(e.pivot.coordX);
-                    var41.y = -Std.int(e.pivot.coordY);
+                    iPoint.x = -Std.int(e.pivot.coordX);
+                    iPoint.y = -Std.int(e.pivot.coordY);
                 } else {
                     if (e.pivot.isUsingFactor()) {
-                        var41.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
-                        var41.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
+                        iPoint.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
+                        iPoint.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                     }
                 }
             }
-            e.rawTile.dx = var41.x;
-            e.rawTile.dy = var41.y;
-            var var163: Float;
-            var163 = var116 / e.rawTile.width;
-            e.scaleX = var163;
-            e.scaleY = var163;
+            e.rawTile.dx = iPoint.x;
+            e.rawTile.dy = iPoint.y;
+            var scaleX: Float;
+            scaleX = value2 / e.rawTile.width;
+            e.scaleX = scaleX;
+            e.scaleY = scaleX;
             this._level.scroller.addChildAt(e, this.curLayer);
             this.chains0[i] = e;
         }
-        var var209: Float = this.radius / Assets.gameElements.getTile("stick").width;
-        var var215: Int;
-        if (var209 > 0.0) {
-            var var62: Int = Std.int(var209 + 0.5);
-            var215 = (var62 < var209 ? var62 + 1 : var62);
+        var value3: Float = this.radius / Assets.gameElements.getTile("stick").width;
+        var n5: Int;
+        if (value3 > 0.0) {
+            var n6: Int = Std.int(value3 + 0.5);
+            n5 = (n6 < value3 ? n6 + 1 : n6);
         } else {
-            if (var209 < 0.0) {
-                var var67: Int = Std.int(var209 - 0.5);
-                var215 = (var67 < var209 ? var67 + 1 : var67);
+            if (value3 < 0.0) {
+                var n7: Int = Std.int(value3 - 0.5);
+                n5 = (n7 < value3 ? n7 + 1 : n7);
             } else {
-                var215 = 0;
+                n5 = 0;
             }
         }
-        var var223: Array<HSprite> = ([] : Array<HSprite>);
-        if (var215 > 0) {
-            var223[var215 - 1] = cast null;
+        var chains2: Array<HSprite> = ([] : Array<HSprite>);
+        if (n5 > 0) {
+            chains2[n5 - 1] = cast null;
         }
-        this.chains1 = var223;
+        this.chains1 = chains2;
         for (i in 0...this.chains1.length) {
-            var var227: Null<Int> = 0;
-            var var229: Null<Float> = cast 0;
-            var var231: Null<Float> = 0.5;
+            var n8: Null<Int> = 0;
+            var centerFactorX2: Null<Float> = cast 0;
+            var centerFactorY2: Null<Float> = 0.5;
             var __dcNs2: Null<Bool> = null;
             var __dcNp2: Null<h2d.Object> = null;
-            if (var231 == null) {
-                var231 = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var229 == null) {
-                var229 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
-            if (var227 == null) {
-                var227 = 0;
+            if (n8 == null) {
+                n8 = 0;
             }
             var e1: HSprite;
-            e1 = new HSprite(Assets.gameElements, "stick", var227);
+            e1 = new HSprite(Assets.gameElements, "stick", n8);
             if (__dcNp2 != null) {
                 __dcNp2.addChild(e1);
             }
             var e1Pivot: SpritePivot;
             e1Pivot = e1.pivot;
-            e1Pivot.centerFactorX = cast(var229, Float);
-            e1Pivot.centerFactorY = cast(var231, Float);
+            e1Pivot.centerFactorX = cast(centerFactorX2, Float);
+            e1Pivot.centerFactorY = cast(centerFactorY2, Float);
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
             if (__dcNs2 != null) {
                 e1.smooth = __dcNs2;
             }
-            var var252: Float;
-            var252 = this.radius / this.chains1.length;
-            var var271: h2d.col.IPoint;
+            var value4: Float;
+            value4 = this.radius / this.chains1.length;
+            var iPoint2: h2d.col.IPoint;
             if (!e1.destroyed && e1.lib != null && e1.groupName != null && e1.frameData != null) {
                 var e1FrameData: FrameData;
                 e1FrameData = e1.frameData;
@@ -205,14 +205,14 @@ class RotatingAxes extends en.LevelTrap {
                 realWid3 = e1FrameData.realWid;
                 var realHei3: Float;
                 realHei3 = e1FrameData.realHei;
-                var271 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 if (e1.pivot.isUsingCoord()) {
-                    var271.x = -Std.int(e1.pivot.coordX + realX3);
-                    var271.y = -Std.int(e1.pivot.coordY + realY3);
+                    iPoint2.x = -Std.int(e1.pivot.coordX + realX3);
+                    iPoint2.y = -Std.int(e1.pivot.coordY + realY3);
                 } else {
                     if (e1.pivot.isUsingFactor()) {
-                        var271.x = -Std.int(realWid3 * e1.pivot.centerFactorX + realX3);
-                        var271.y = -Std.int(realHei3 * e1.pivot.centerFactorY + realY3);
+                        iPoint2.x = -Std.int(realWid3 * e1.pivot.centerFactorX + realX3);
+                        iPoint2.y = -Std.int(realHei3 * e1.pivot.centerFactorY + realY3);
                     }
                 }
             } else {
@@ -220,47 +220,47 @@ class RotatingAxes extends en.LevelTrap {
                 rawTileWidth2 = e1.rawTile.width;
                 var rawTileHeight2: Float;
                 rawTileHeight2 = e1.rawTile.height;
-                var271 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 if (e1.pivot.isUsingCoord()) {
-                    var271.x = -Std.int(e1.pivot.coordX);
-                    var271.y = -Std.int(e1.pivot.coordY);
+                    iPoint2.x = -Std.int(e1.pivot.coordX);
+                    iPoint2.y = -Std.int(e1.pivot.coordY);
                 } else {
                     if (e1.pivot.isUsingFactor()) {
-                        var271.x = -Std.int(rawTileWidth2 * e1.pivot.centerFactorX);
-                        var271.y = -Std.int(rawTileHeight2 * e1.pivot.centerFactorY);
+                        iPoint2.x = -Std.int(rawTileWidth2 * e1.pivot.centerFactorX);
+                        iPoint2.y = -Std.int(rawTileHeight2 * e1.pivot.centerFactorY);
                     }
                 }
             }
-            e1.rawTile.dx = var271.x;
-            e1.rawTile.dy = var271.y;
-            var var340: Float;
-            var340 = var252 / e1.rawTile.width;
-            e1.scaleX = var340;
-            e1.scaleY = var340;
+            e1.rawTile.dx = iPoint2.x;
+            e1.rawTile.dy = iPoint2.y;
+            var scaleX2: Float;
+            scaleX2 = value4 / e1.rawTile.width;
+            e1.scaleX = scaleX2;
+            e1.scaleY = scaleX2;
             this._level.scroller.addChildAt(e1, this.curLayer);
             this.chains1[i] = e1;
         }
-        var var349: Null<Int> = 0;
-        var var351: Null<Float> = 0.5;
-        var var353: Null<Float> = 0.5;
+        var n9: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = 0.5;
         var __dcNs3: Null<Bool> = null;
         var __dcNp3: Null<h2d.Object> = null;
-        if (var353 == null) {
-            var353 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var351 == null) {
-            var351 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var349 == null) {
-            var349 = 0;
+        if (n9 == null) {
+            n9 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "axeBall", var349);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "axeBall", n9);
         if (__dcNp3 != null) {
             __dcNp3.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var351, Float);
-        pivot2.centerFactorY = cast(var353, Float);
+        pivot2.centerFactorX = cast(centerFactorX3, Float);
+        pivot2.centerFactorY = cast(centerFactorY3, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (__dcNs3 != null) {
@@ -269,9 +269,9 @@ class RotatingAxes extends en.LevelTrap {
         this.axe0 = hSprite;
         this._level.scroller.addChildAt(this.axe0, this.curLayer);
         var axe03: HSprite = this.axe0;
-        var var377: Float = this.bRadius * 2.0;
+        var value5: Float = this.bRadius * 2.0;
         var axe02: HSprite = this.axe0;
-        var var391: h2d.col.IPoint;
+        var iPoint3: h2d.col.IPoint;
         if (!axe02.destroyed && axe02.lib != null && axe02.groupName != null && axe02.frameData != null) {
             var frameData2: FrameData = axe02.frameData;
             axe02.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -280,56 +280,56 @@ class RotatingAxes extends en.LevelTrap {
             var realY4: Float = frameData2.realY;
             var realWid4: Float = frameData2.realWid;
             var realHei4: Float = frameData2.realHei;
-            var391 = new h2d.col.IPoint();
+            iPoint3 = new h2d.col.IPoint();
             if (axe02.pivot.isUsingCoord()) {
-                var391.x = -Std.int(axe02.pivot.coordX + realX4);
-                var391.y = -Std.int(axe02.pivot.coordY + realY4);
+                iPoint3.x = -Std.int(axe02.pivot.coordX + realX4);
+                iPoint3.y = -Std.int(axe02.pivot.coordY + realY4);
             } else {
                 if (axe02.pivot.isUsingFactor()) {
-                    var391.x = -Std.int(realWid4 * axe02.pivot.centerFactorX + realX4);
-                    var391.y = -Std.int(realHei4 * axe02.pivot.centerFactorY + realY4);
+                    iPoint3.x = -Std.int(realWid4 * axe02.pivot.centerFactorX + realX4);
+                    iPoint3.y = -Std.int(realHei4 * axe02.pivot.centerFactorY + realY4);
                 }
             }
         } else {
             var rawTileWidth3: Float = axe02.rawTile.width;
             var rawTileHeight3: Float = axe02.rawTile.height;
-            var391 = new h2d.col.IPoint();
+            iPoint3 = new h2d.col.IPoint();
             if (axe02.pivot.isUsingCoord()) {
-                var391.x = -Std.int(axe02.pivot.coordX);
-                var391.y = -Std.int(axe02.pivot.coordY);
+                iPoint3.x = -Std.int(axe02.pivot.coordX);
+                iPoint3.y = -Std.int(axe02.pivot.coordY);
             } else {
                 if (axe02.pivot.isUsingFactor()) {
-                    var391.x = -Std.int(rawTileWidth3 * axe02.pivot.centerFactorX);
-                    var391.y = -Std.int(rawTileHeight3 * axe02.pivot.centerFactorY);
+                    iPoint3.x = -Std.int(rawTileWidth3 * axe02.pivot.centerFactorX);
+                    iPoint3.y = -Std.int(rawTileHeight3 * axe02.pivot.centerFactorY);
                 }
             }
         }
-        axe02.rawTile.dx = var391.x;
-        axe02.rawTile.dy = var391.y;
-        var var442: Float = var377 / axe02.rawTile.width + 0.2;
-        axe03.scaleX = var442;
-        axe03.scaleY = var442;
-        var var445: Null<Int> = 0;
-        var var447: Null<Float> = 0.5;
-        var var61: Null<Float> = 0.5;
+        axe02.rawTile.dx = iPoint3.x;
+        axe02.rawTile.dy = iPoint3.y;
+        var scaleX3: Float = value5 / axe02.rawTile.width + 0.2;
+        axe03.scaleX = scaleX3;
+        axe03.scaleY = scaleX3;
+        var n10: Null<Int> = 0;
+        var centerFactorX4: Null<Float> = 0.5;
+        var centerFactorY4: Null<Float> = 0.5;
         var __dcNs4: Null<Bool> = null;
         var __dcNp4: Null<h2d.Object> = null;
-        if (var61 == null) {
-            var61 = 0.0;
+        if (centerFactorY4 == null) {
+            centerFactorY4 = 0.0;
         }
-        if (var447 == null) {
-            var447 = 0.0;
+        if (centerFactorX4 == null) {
+            centerFactorX4 = 0.0;
         }
-        if (var445 == null) {
-            var445 = 0;
+        if (n10 == null) {
+            n10 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "axeBall", var445);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "axeBall", n10);
         if (__dcNp4 != null) {
             __dcNp4.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var447, Float);
-        pivot3.centerFactorY = cast(var61, Float);
+        pivot3.centerFactorX = cast(centerFactorX4, Float);
+        pivot3.centerFactorY = cast(centerFactorY4, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (__dcNs4 != null) {
@@ -338,9 +338,9 @@ class RotatingAxes extends en.LevelTrap {
         this.axe1 = hSprite2;
         this._level.scroller.addChildAt(this.axe1, this.curLayer);
         var axe13: HSprite = this.axe1;
-        var var470: Float = this.bRadius * 2.0;
+        var value6: Float = this.bRadius * 2.0;
         var axe12: HSprite = this.axe1;
-        var var490: h2d.col.IPoint;
+        var iPoint4: h2d.col.IPoint;
         if (!axe12.destroyed && axe12.lib != null && axe12.groupName != null && axe12.frameData != null) {
             var frameData3: FrameData = axe12.frameData;
             axe12.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -349,35 +349,35 @@ class RotatingAxes extends en.LevelTrap {
             var realY5: Float = frameData3.realY;
             var realWid5: Float = frameData3.realWid;
             var realHei5: Float = frameData3.realHei;
-            var490 = new h2d.col.IPoint();
+            iPoint4 = new h2d.col.IPoint();
             if (axe12.pivot.isUsingCoord()) {
-                var490.x = -Std.int(axe12.pivot.coordX + realX5);
-                var490.y = -Std.int(axe12.pivot.coordY + realY5);
+                iPoint4.x = -Std.int(axe12.pivot.coordX + realX5);
+                iPoint4.y = -Std.int(axe12.pivot.coordY + realY5);
             } else {
                 if (axe12.pivot.isUsingFactor()) {
-                    var490.x = -Std.int(realWid5 * axe12.pivot.centerFactorX + realX5);
-                    var490.y = -Std.int(realHei5 * axe12.pivot.centerFactorY + realY5);
+                    iPoint4.x = -Std.int(realWid5 * axe12.pivot.centerFactorX + realX5);
+                    iPoint4.y = -Std.int(realHei5 * axe12.pivot.centerFactorY + realY5);
                 }
             }
         } else {
             var rawTileWidth4: Float = axe12.rawTile.width;
             var rawTileHeight4: Float = axe12.rawTile.height;
-            var490 = new h2d.col.IPoint();
+            iPoint4 = new h2d.col.IPoint();
             if (axe12.pivot.isUsingCoord()) {
-                var490.x = -Std.int(axe12.pivot.coordX);
-                var490.y = -Std.int(axe12.pivot.coordY);
+                iPoint4.x = -Std.int(axe12.pivot.coordX);
+                iPoint4.y = -Std.int(axe12.pivot.coordY);
             } else {
                 if (axe12.pivot.isUsingFactor()) {
-                    var490.x = -Std.int(rawTileWidth4 * axe12.pivot.centerFactorX);
-                    var490.y = -Std.int(rawTileHeight4 * axe12.pivot.centerFactorY);
+                    iPoint4.x = -Std.int(rawTileWidth4 * axe12.pivot.centerFactorX);
+                    iPoint4.y = -Std.int(rawTileHeight4 * axe12.pivot.centerFactorY);
                 }
             }
         }
-        axe12.rawTile.dx = var490.x;
-        axe12.rawTile.dy = var490.y;
-        var var562: Float = var470 / axe12.rawTile.width + 0.2;
-        axe13.scaleX = var562;
-        axe13.scaleY = var562;
+        axe12.rawTile.dx = iPoint4.x;
+        axe12.rawTile.dy = iPoint4.y;
+        var scaleX4: Float = value6 / axe12.rawTile.width + 0.2;
+        axe13.scaleX = scaleX4;
+        axe13.scaleY = scaleX4;
         this._level.scroller.over(this.spr);
         this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_axe_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
     }
@@ -432,67 +432,67 @@ class RotatingAxes extends en.LevelTrap {
         if (this._team == null) {
             e = null;
         } else {
-            var var30: tool.Team = this._team;
-            e = var30.opponentsIterator.reset(var30);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
-            var var39: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
-            var var53: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-            var var59: Float = (e1.cx + e1.xr) * 24.0;
-            var var67: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-            var var74: Float = Math.sqrt((var59 - var39) * (var59 - var39) + (var67 - var53) * (var67 - var53));
-            if (this.bRadius + e1.radius >= var74 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
+            var value: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
+            var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
+            var value3: Float = (e1.cx + e1.xr) * 24.0;
+            var value4: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var value5: Float = Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2));
+            if (this.bRadius + e1.radius >= value5 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
                 this.hitHero(e1, 0);
             }
-            var var116: Float = (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius;
-            var var131: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius;
-            var var137: Float = (e1.cx + e1.xr) * 24.0;
-            var var145: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-            var var152: Float;
-            var152 = Math.sqrt((var137 - var116) * (var137 - var116) + (var145 - var131) * (var145 - var131));
-            if (this.bRadius + e1.radius >= var152 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
+            var value6: Float = (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius;
+            var value7: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius;
+            var value8: Float = (e1.cx + e1.xr) * 24.0;
+            var value9: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var value10: Float;
+            value10 = Math.sqrt((value8 - value6) * (value8 - value6) + (value9 - value7) * (value9 - value7));
+            if (this.bRadius + e1.radius >= value10 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
                 this.hitHero(e1, 1);
             }
         }
     }
 
     public function hitHero(e: Entity, axeID: Int): Void {
-        var var3: Array<Float> = [15.0];
-        var var9: libs.Rand = null;
-        var var74: Float;
-        if (var3.length == 1) {
+        var values: Array<Float> = [15.0];
+        var rand: libs.Rand = null;
+        var value: Float;
+        if (values.length == 1) {
             if (Cdb.NO_RANDOM) {
-                var74 = var3[0];
+                value = values[0];
             } else {
-                var var77: Float;
-                var77 = var3[0];
-                var var13: Float;
-                if (var9 == null) {
-                    var13 = 0.9 + Math.random() * 0.20000000000000007;
+                var value2: Float;
+                value2 = values[0];
+                var value3: Float;
+                if (rand == null) {
+                    value3 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
-                    var13 = 0.9 + var9.rand() * 0.20000000000000007;
+                    value3 = 0.9 + rand.rand() * 0.20000000000000007;
                 }
-                var var99: Float;
-                var99 = var77 * var13;
-                var var112: Float = (Type.typeof(var3[0]) == Type.ValueType.TInt ? Std.int((var99 > 0.0 ? var99 + 0.5 : (var99 < 0.0 ? var99 - 0.5 : 0.0))) : var99);
-                var74 = var112;
+                var value4: Float;
+                value4 = value2 * value3;
+                var value5: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
+                value = value5;
             }
         } else {
-            if (var9 == null) {
-                var var115: Float;
-                var115 = var3[0];
-                var var121: Float;
-                var121 = var3[1];
-                var74 = var115 + Math.random() * (var121 - var115);
+            if (rand == null) {
+                var value6: Float;
+                value6 = values[0];
+                var value7: Float;
+                value7 = values[1];
+                value = value6 + Math.random() * (value7 - value6);
             } else {
-                var var131: Float;
-                var131 = var3[0];
-                var74 = var131 + var9.rand() * (var3[1] - var131);
+                var value8: Float;
+                value8 = values[0];
+                value = value8 + rand.rand() * (values[1] - value8);
             }
         }
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var74, null);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, value, null);
         a.addTag(19);
         tool.atk.AttackUtils.hit(a, e);
         if (a.isSuccess()) {
@@ -501,8 +501,8 @@ class RotatingAxes extends en.LevelTrap {
                 (cast e : en.Hero).cancelMainSkills(null);
             }
             e.setAffectS(8, 0.15);
-            var var163: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
-            e.bump(var163 * 0.35, -0.15, null);
+            var dir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
+            e.bump(dir * 0.35, -0.15, null);
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, null, null);
                 if (axeID == 0) {
@@ -511,16 +511,16 @@ class RotatingAxes extends en.LevelTrap {
                     cd2._setF(991952896, this.cd.baseFps, false);
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    var var212: Float;
-                    var212 = 99999.0 * this.cd.baseFps;
-                    var var37: Bool;
+                    var value9: Float;
+                    value9 = 99999.0 * this.cd.baseFps;
+                    var flag: Bool;
                     if (cd3.fastCheck.exists(994050048)) {
-                        var37 = true;
+                        flag = true;
                     } else {
-                        cd3._setF(994050048, var212, false);
-                        var37 = false;
+                        cd3._setF(994050048, value9, false);
+                        flag = false;
                     }
-                    if (!var37 && Main.ME != null && Main.ME.options.noBlood == false) {
+                    if (!flag && Main.ME != null && Main.ME.options.noBlood == false) {
                         var axe02: HSprite;
                         axe02 = this.axe0;
                         var rtVisualLibrary71:SpriteLib = null;
@@ -553,15 +553,15 @@ class RotatingAxes extends en.LevelTrap {
                             lib3 = axe02.lib;
                             var groupName2: String;
                             groupName2 = axe02.groupName;
-                            var var50: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                            axe02.group = var50;
+                            var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                            axe02.group = currentGroup;
                             var lib2: SpriteLib;
                             lib2 = axe02.lib;
                             var groupName3: String;
                             groupName3 = axe02.groupName;
-                            var var269: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                            var var55: FrameData = (var269 == null ? null : var269.frames[rtVisualFrame71]);
-                            axe02.frameData = var55;
+                            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                            var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[rtVisualFrame71]);
+                            axe02.frameData = frame;
                             if (axe02.frameData == null) {
                                 throw 'Unknown frame: ${axe02.groupName}(${rtVisualFrame71})';
                             }
@@ -585,16 +585,16 @@ class RotatingAxes extends en.LevelTrap {
                     cd4._setF(996147200, this.cd.baseFps, false);
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var var338: Float;
-                    var338 = 99999.0 * this.cd.baseFps;
-                    var var342: Bool;
+                    var value10: Float;
+                    value10 = 99999.0 * this.cd.baseFps;
+                    var flag2: Bool;
                     if (cd5.fastCheck.exists(998244352)) {
-                        var342 = true;
+                        flag2 = true;
                     } else {
-                        cd5._setF(998244352, var338, false);
-                        var342 = false;
+                        cd5._setF(998244352, value10, false);
+                        flag2 = false;
                     }
-                    if (!var342 && Main.ME != null && Main.ME.options.noBlood == false) {
+                    if (!flag2 && Main.ME != null && Main.ME.options.noBlood == false) {
                         var axe12: HSprite;
                         axe12 = this.axe1;
                         var rtVisualLibrary143:SpriteLib = null;
@@ -627,15 +627,15 @@ class RotatingAxes extends en.LevelTrap {
                             lib4 = axe12.lib;
                             var groupName4: String;
                             groupName4 = axe12.groupName;
-                            var var406: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-                            axe12.group = var406;
+                            var currentGroup3: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
+                            axe12.group = currentGroup3;
                             var lib5: SpriteLib;
                             lib5 = axe12.lib;
                             var groupName5: String;
                             groupName5 = axe12.groupName;
-                            var var411: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                            var var414: FrameData = (var411 == null ? null : var411.frames[rtVisualFrame143]);
-                            axe12.frameData = var414;
+                            var currentGroup4: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                            var frame2: FrameData = (currentGroup4 == null ? null : currentGroup4.frames[rtVisualFrame143]);
+                            axe12.frameData = frame2;
                             if (axe12.frameData == null) {
                                 throw 'Unknown frame: ${axe12.groupName}(${rtVisualFrame143})';
                             }
@@ -660,66 +660,66 @@ class RotatingAxes extends en.LevelTrap {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.x = (this.cx + this.xr) * 24.0;
-        spr2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var52: Float = this.dir * pr.Game.ME.ftime * 0.035 * this.speed + this.syncGroup * 1.57 + this.angOffset;
-        while (var52 < -3.141592653589793) {
-            var52 += 6.283185307179586;
+        var spr: HSprite = this.spr;
+        spr.x = (this.cx + this.xr) * 24.0;
+        spr.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var ang: Float = this.dir * pr.Game.ME.ftime * 0.035 * this.speed + this.syncGroup * 1.57 + this.angOffset;
+        while (ang < -3.141592653589793) {
+            ang += 6.283185307179586;
         }
-        while (var52 > 3.141592653589793) {
-            var52 -= 6.283185307179586;
+        while (ang > 3.141592653589793) {
+            ang -= 6.283185307179586;
         }
-        this.ang = var52;
+        this.ang = ang;
         var chains0Length: Int = this.chains0.length;
         var e: HSprite;
         for (i in 0...chains0Length) {
             e = this.chains0[i];
-            var var63: Float;
-            var63 = this.cx + this.xr;
-            var var74: Float;
-            var74 = Math.cos(this.ang) * i * this.radius / this.chains0.length;
-            e.x = var63 * 24.0 + var74;
-            var var86: Float;
-            var86 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var var96: Float;
-            var96 = Math.sin(this.ang) * i * this.radius / this.chains0.length;
-            e.y = var86 + var96;
+            var value: Float;
+            value = this.cx + this.xr;
+            var value2: Float;
+            value2 = Math.cos(this.ang) * i * this.radius / this.chains0.length;
+            e.x = value * 24.0 + value2;
+            var value3: Float;
+            value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var value4: Float;
+            value4 = Math.sin(this.ang) * i * this.radius / this.chains0.length;
+            e.y = value3 + value4;
             e.rotation = this.ang;
         }
         var chains1Length: Int = this.chains1.length;
         for (i in 0...chains1Length) {
             e = this.chains1[i];
-            var var111: Float;
-            var111 = this.cx + this.xr;
-            var var125: Float;
-            var125 = Math.cos(this.ang) * (i + 1) * this.radius / this.chains1.length;
-            e.x = var111 * 24.0 - var125;
-            var var137: Float;
-            var137 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var var149: Float;
-            var149 = Math.sin(this.ang) * (i + 1) * this.radius / this.chains1.length;
-            e.y = var137 - var149;
+            var value5: Float;
+            value5 = this.cx + this.xr;
+            var value6: Float;
+            value6 = Math.cos(this.ang) * (i + 1) * this.radius / this.chains1.length;
+            e.x = value5 * 24.0 - value6;
+            var value7: Float;
+            value7 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var value8: Float;
+            value8 = Math.sin(this.ang) * (i + 1) * this.radius / this.chains1.length;
+            e.y = value7 - value8;
             e.rotation = this.ang;
         }
         var axe02: HSprite = this.axe0;
-        var var165: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
-        axe02.x = var165;
+        var x: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
+        axe02.x = x;
         var axe03: HSprite = this.axe0;
-        var var182: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-        axe03.y = var182;
+        var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
+        axe03.y = y;
         var axe04: HSprite = this.axe0;
-        var var195: Float = 1.57 + this.ang + 0.1 * Math.cos(pr.Game.ME.ftime * 0.1);
-        axe04.rotation = var195;
+        var rotation: Float = 1.57 + this.ang + 0.1 * Math.cos(pr.Game.ME.ftime * 0.1);
+        axe04.rotation = rotation;
         var axe12: HSprite = this.axe1;
-        var var208: Float = (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius;
-        axe12.x = var208;
+        var x2: Float = (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius;
+        axe12.x = x2;
         var axe13: HSprite = this.axe1;
-        var var225: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius;
-        axe13.y = var225;
+        var y2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius;
+        axe13.y = y2;
         var axe14: HSprite = this.axe1;
-        var var239: Float = 1.57 + this.ang + 0.1 * Math.cos(pr.Game.ME.ftime * 0.1);
-        axe14.rotation = var239;
+        var rotation2: Float = 1.57 + this.ang + 0.1 * Math.cos(pr.Game.ME.ftime * 0.1);
+        axe14.rotation = rotation2;
         this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, 16711680, this.cd.fastCheck.exists(991952896), 0.4, null);
         this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius, 16711680, this.cd.fastCheck.exists(996147200), this.secondLastTail);
     }

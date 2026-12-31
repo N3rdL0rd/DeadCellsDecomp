@@ -127,26 +127,26 @@ class Tumulus extends BiomeDisp {
         super.onDispose();
         this.groupAlpha.dispose();
         this.groupOutsideBackWalls.dispose();
-        var godrayLayer2: h2d.Object = this.godrayLayer;
-        if (godrayLayer2 != null && godrayLayer2.parent != null) {
-            godrayLayer2.parent.removeChild(godrayLayer2);
+        var godrayLayer: h2d.Object = this.godrayLayer;
+        if (godrayLayer != null && godrayLayer.parent != null) {
+            godrayLayer.parent.removeChild(godrayLayer);
         }
-        var rainLayer2: h2d.Object = this.rainLayer;
-        if (rainLayer2 != null && rainLayer2.parent != null) {
-            rainLayer2.parent.removeChild(rainLayer2);
+        var rainLayer: h2d.Object = this.rainLayer;
+        if (rainLayer != null && rainLayer.parent != null) {
+            rainLayer.parent.removeChild(rainLayer);
         }
         var sbNormalPropsChildren: Array<h2d.Object> = cast this.sbNormalProps.children;
-        var length2: Int = sbNormalPropsChildren.length;
-        for (var9 in 0...length2) {
+        var length: Int = sbNormalPropsChildren.length;
+        for (i in 0...length) {
             var e: h2d.Object;
-            e = sbNormalPropsChildren[var9];
+            e = sbNormalPropsChildren[i];
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
             }
         }
-        var sbNormalProps2: HSpriteBatch = this.sbNormalProps;
-        if (sbNormalProps2 != null && sbNormalProps2.parent != null) {
-            sbNormalProps2.parent.removeChild(sbNormalProps2);
+        var sbNormalProps: HSpriteBatch = this.sbNormalProps;
+        if (sbNormalProps != null && sbNormalProps.parent != null) {
+            sbNormalProps.parent.removeChild(sbNormalProps);
         }
     }
 
@@ -177,11 +177,11 @@ class Tumulus extends BiomeDisp {
         var p: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 1.0, 1.0);
         p.blendMode = h2d.BlendMode.Add;
         var pColor: h3d.Vector = p.color;
-        var cloudColor2: h3d.Vector = this.cloudColor;
-        pColor.x = cloudColor2.x;
-        pColor.y = cloudColor2.y;
-        pColor.z = cloudColor2.z;
-        pColor.w = cloudColor2.w;
+        var cloudColor: h3d.Vector = this.cloudColor;
+        pColor.x = cloudColor.x;
+        pColor.y = cloudColor.y;
+        pColor.z = cloudColor.z;
+        pColor.w = cloudColor.w;
         (cast p.addShader(cloudShader) : Foggy);
         var frameNull: Null<Int> = null;
         var fog3: h2d.Tile = this.level.slib.getTile("bg/fog3", frameNull, 0.5, 0.75, null);
@@ -267,8 +267,8 @@ class Tumulus extends BiomeDisp {
                         flipMode = TileFlipMode.None;
                     }
                     var groupOutsideBackWalls2: StaticGeometryGroup = this.groupOutsideBackWalls;
-                    var var127 = "dirtExtTopHorizontal" + sample;
-                    super.addTile(groupOutsideBackWalls2, var127, cxOrigin, cyOrigin, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    var value2 = "dirtExtTopHorizontal" + sample;
+                    super.addTile(groupOutsideBackWalls2, value2, cxOrigin, cyOrigin, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
                     cxOrigin+=sample;
                 }
             } }
@@ -309,16 +309,16 @@ class Tumulus extends BiomeDisp {
             for(rect in rects1){var grassDistribution:Array<Int>; grassDistribution=this.cutValueInSmallParts(rect.wid,3); for(value in grassDistribution){
                     var rng4: Rand = this.rng;
                     var seed2: Float = rng4.seed;
-                    var var214: Float = (seed2 * 16807.0) % 2147483647.0;
-                    rng4.seed = var214;
-                    if(((Std.int(var214)&1073741823)%10007)/10007.0>0.5){
+                    var seed: Float = (seed2 * 16807.0) % 2147483647.0;
+                    rng4.seed = seed;
+                    if(((Std.int(seed)&1073741823)%10007)/10007.0>0.5){
                         flipMode = TileFlipMode.FlipX;
                     } else {
                         flipMode = TileFlipMode.None;
                     }
                     var groupOutsideBackWalls3: StaticGeometryGroup = this.groupOutsideBackWalls;
-                    var var225 = "grass" + value;
-                    super.addTile(groupOutsideBackWalls3, var225, rect.x+horizontalOffset, rect.y, 0.0, 1.0, 0.0, 1.0, 0, 0, null, flipMode, null, null); horizontalOffset+=value;
+                    var value3 = "grass" + value;
+                    super.addTile(groupOutsideBackWalls3, value3, rect.x+horizontalOffset, rect.y, 0.0, 1.0, 0.0, 1.0, 0, 0, null, flipMode, null, null); horizontalOffset+=value;
                 }
                 horizontalOffset=0;
             } }
@@ -327,13 +327,13 @@ class Tumulus extends BiomeDisp {
             var rects=rects1.filter(function(obj) return obj.wid>4);
             for(rect in rects){
                 var lmap6=this.lmap;var x=rect.x; var y=rect.y-2;
-                var var270:Bool;
+                var flag:Bool;
                 if(x>=0 && x<lmap6.wid && y>=0 && y<lmap6.hei){
-                    var270=(lmap6.collisions[x+y*lmap6.wid]&1)!=0;
+                    flag=(lmap6.collisions[x+y*lmap6.wid]&1)!=0;
                 } else {
-                    var270 = true;
+                    flag = true;
                 }
-                if (var270) {
+                if (flag) {
                     continue;
                 }
                 this.displayPlatformBottom(rect);
@@ -355,7 +355,7 @@ class Tumulus extends BiomeDisp {
                         var cx:Int; cx=r1001.x+m.cx; var cy:Int; cy=r1001.y+m.cy;var numberOfMid=Std.int((m.height-4)/2.0);
                         var groupBackWallProps2: StaticGeometryGroup = this.groupBackWallProps;
                         super.addTile(groupBackWallProps2, "colonneTop", cx, cy, 0.0, 0.0, 0.0, 0.0, 262144, 0, null, TileFlipMode.None, null, null);
-                        var var373: Int = numberOfMid;
+                        var numberOfMid2: Int = numberOfMid;
                         for (i in 0...numberOfMid) {
                             var spriteName: String = (i % 2 == 0 && i < numberOfMid - 1 ? "colonneMidSnake" : "colonneMid");
                             var groupBackWallProps3: StaticGeometryGroup = this.groupBackWallProps;
@@ -366,64 +366,64 @@ class Tumulus extends BiomeDisp {
                     }
                 }
             } }
-        var var447: Compare;
-        var var448: Null<Int>;
-        var var456: Array<Rectangle>;
-        var var457: Int;
-        var var459: Rectangle;
-        var var462: Int;
-        var var465: Int;
-        var var468: Rand;
-        var var469: Float;
-        var var471: Float;
-        var var473: Float;
-        var var474: Int;
-        var var475: Int;
-        var var476: Int;
-        var var479: StaticGeometryGroup;
-        var var481: hl.Ref<Int>;
-        var var482: hl.Bytes;
-        var var484: String;
-        var var485: Int;
-        var var487: Null<Float>;
-        var var489: Null<Float>;
-        var var491: Null<Float>;
-        var var493: Null<Float>;
-        var var494: Null<Int>;
-        var var495: Null<Int>;
-        var var499: h2d.Tile;
-        var var501: hl.Ref<Int>;
-        var var502: hl.Bytes;
-        var var504: String;
-        var var505: Int;
+        var compare: Compare;
+        var n: Null<Int>;
+        var rectangles: Array<Rectangle>;
+        var n2: Int;
+        var rectangle: Rectangle;
+        var n3: Int;
+        var n4: Int;
+        var rand: Rand;
+        var value4: Float;
+        var value5: Float;
+        var value6: Float;
+        var n5: Int;
+        var n6: Int;
+        var value7: Int;
+        var groupBackWalls: StaticGeometryGroup;
+        var ref: hl.Ref<Int>;
+        var bytes: hl.Bytes;
+        var value8: String;
+        var n7: Int;
+        var value9: Null<Float>;
+        var value10: Null<Float>;
+        var value11: Null<Float>;
+        var value12: Null<Float>;
+        var n8: Null<Int>;
+        var n9: Null<Int>;
+        var addTile: h2d.Tile;
+        var ref2: hl.Ref<Int>;
+        var bytes2: hl.Bytes;
+        var value13: String;
+        var n10: Int;
         var beGlow: HSpriteBE;
-        var var509: Float;
-        var var511: Float;
-        var var514: hl.Ref<Int>;
-        var var515: hl.Bytes;
-        var var517: String;
-        var var518: Int;
+        var value14: Float;
+        var value15: Float;
+        var ref3: hl.Ref<Int>;
+        var bytes3: hl.Bytes;
+        var value16: String;
+        var n11: Int;
         var beRay: HSpriteBE;
-        var var522: Float;
-        var var524: Float;
-        var var526: Float;
-        var var531: Float;
+        var value17: Float;
+        var value18: Float;
+        var value19: Float;
+        var value20: Float;
         { var r: Rectangle;
             if (this.lmap == null || this.lmap.rooms[0] == null || this.lmap.rooms[0].genData.specificBiome == null || this.lmap.rooms[0].genData.specificBiome != "TumulusInt") {
                 var ncolSelector1 = new Selector(8, 268697626, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
                 var rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
                 rects=rects.filter(function(obj) return obj.hei>3 && obj.wid>3);
                 var flipMode=TileFlipMode.None;
-                for(r in rects){var rng=this.rng;var s=(rng.seed*16807.0)%2147483647.0; rng.seed=s; var var476=(Std.int(s)&1073741823)%4;
+                for(r in rects){var rng=this.rng;var s=(rng.seed*16807.0)%2147483647.0; rng.seed=s; var value7=(Std.int(s)&1073741823)%4;
                     if(r.wid>5 && r.hei>5){
-                        var var479 = this.groupBackWalls;
-                        var var484 = "ouverture" + var476;
-                        var var499 = super.addTile(var479, var484, r.x, r.y, 0.0, 0.0, 0.0, 0.0, 786448, 262144, null, flipMode, null, null);
-                        if (var499 != null) {
-                            var var504 = "tmOuvertureGlow" + var476;
-                            var beGlow=super.addFX(var504,r.x,r.y,0.0,0.0); beGlow.x=r.x*24; beGlow.y=r.y*24; beGlow.a=0.25;
-                            var var517 = "tmOuvertureRay" + var476;
-                            var beRay=super.addFX(var517,r.x,r.x,0.0,0.0); beRay.x=r.x*24; beRay.y=r.y*24; beRay.a=0.15;
+                        var groupBackWalls = this.groupBackWalls;
+                        var value8 = "ouverture" + value7;
+                        var addTile = super.addTile(groupBackWalls, value8, r.x, r.y, 0.0, 0.0, 0.0, 0.0, 786448, 262144, null, flipMode, null, null);
+                        if (addTile != null) {
+                            var value13 = "tmOuvertureGlow" + value7;
+                            var beGlow=super.addFX(value13,r.x,r.y,0.0,0.0); beGlow.x=r.x*24; beGlow.y=r.y*24; beGlow.a=0.25;
+                            var value16 = "tmOuvertureRay" + value7;
+                            var beRay=super.addFX(value16,r.x,r.x,0.0,0.0); beRay.x=r.x*24; beRay.y=r.y*24; beRay.a=0.15;
                             super.addDecoLight((r.x+5.5)*24.0,(r.y+5.5)*24.0,"TumulusCandle");
                         }
                     }
@@ -435,19 +435,19 @@ class Tumulus extends BiomeDisp {
             for (i in 0...rect.wid) {
                 var rng5: Rand = this.rng;
                 var seed3: Float = rng5.seed;
-                var var554: Float = (seed3 * 16807.0) % 2147483647.0;
-                rng5.seed = var554;
-                if(((Std.int(var554)&1073741823)%10007)/10007.0>0.9){
-                    var var25 = rect.y;
-                    var groundY: Int = this.lmap.getGroundY(rect.x + i, var25);
-                    var var565: Int = groundY - var25;
-                    if (var565 < 4) {
+                var seed4: Float = (seed3 * 16807.0) % 2147483647.0;
+                rng5.seed = seed4;
+                if(((Std.int(seed4)&1073741823)%10007)/10007.0>0.9){
+                    var y2 = rect.y;
+                    var groundY: Int = this.lmap.getGroundY(rect.x + i, y2);
+                    var n12: Int = groundY - y2;
+                    if (n12 < 4) {
                         continue;
                     }
                     var rectX3: Int = rect.x;
-                    var var568: Int = rectX3 + i;
+                    var n13: Int = rectX3 + i;
                     var rectY3: Int = rect.y;
-                    this.addHangedDeadBody(var568, rectY3 + 2);
+                    this.addHangedDeadBody(n13, rectY3 + 2);
                 }
             }
         }
@@ -468,11 +468,11 @@ class Tumulus extends BiomeDisp {
             if (integerDeck.length <= 0) {
                 break;
             }
-            var rng2: Rand = this.rng;
-            var var71: Int = integerDeck.length - 1;
-            var var74: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var74;
-            lastPickedInteger = integerDeck[((Std.int(var74) & 1073741823) : Int) % ((var71 + 1) : Int)];
+            var rng: Rand = this.rng;
+            var n: Int = integerDeck.length - 1;
+            var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+            rng.seed = seed;
+            lastPickedInteger = integerDeck[((Std.int(seed) & 1073741823) : Int) % ((n + 1) : Int)];
             sampleArray.push(lastPickedInteger);
             innerWidth -= lastPickedInteger;
             while (integerDeck.length > 0) {
@@ -500,10 +500,10 @@ class Tumulus extends BiomeDisp {
             if (value < maxPart) {
                 maxPart = value;
             }
-            var rng2: Rand = this.rng;
-            var var17: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var17;
-            var currentPart: Int = 1 + ((Std.int(var17) & 1073741823) : Int) % ((maxPart - 1 + 1) : Int);
+            var rng: Rand = this.rng;
+            var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+            rng.seed = seed;
+            var currentPart: Int = 1 + ((Std.int(seed) & 1073741823) : Int) % ((maxPart - 1 + 1) : Int);
             value -= currentPart;
             result.push(currentPart);
         }
@@ -567,14 +567,14 @@ class Tumulus extends BiomeDisp {
             var rWid: Int;
             rWid = r.wid;
             for (cx in 0...rWid) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var var40: Int;
-                var40 = r.x + cx;
-                var var43: Int;
-                var43 = r.y + r.hei - 1;
-                var var50: Int = (var40 >= 0 && var40 < lmap2.wid && var43 >= 0 && var43 < lmap2.hei ? lmap2.decoGrid[var40 + var43 * lmap2.wid] : 0);
-                if (var50 & 512 == 0) {
+                var lmap: LevelMap;
+                lmap = this.lmap;
+                var n: Int;
+                n = r.x + cx;
+                var n2: Int;
+                n2 = r.y + r.hei - 1;
+                var decoGrid: Int = (n >= 0 && n < lmap.wid && n2 >= 0 && n2 < lmap.hei ? lmap.decoGrid[n + n2 * lmap.wid] : 0);
+                if (decoGrid & 512 == 0) {
                     isOnGround = false;
                     break;
                 }
@@ -583,14 +583,14 @@ class Tumulus extends BiomeDisp {
                 var spriteOffset: Int;
                 spriteOffset = 0;
                 if (spriteWidth < r.wid) {
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var59: Int;
-                    var59 = r.wid - spriteWidth;
-                    var var62: Float;
-                    var62 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var62;
-                    spriteOffset = ((Std.int(var62) & 1073741823) : Int) % ((var59 + 1) : Int);
+                    var rng: Rand;
+                    rng = this.rng;
+                    var n3: Int;
+                    n3 = r.wid - spriteWidth;
+                    var seed: Float;
+                    seed = (rng.seed * 16807.0) % 2147483647.0;
+                    rng.seed = seed;
+                    spriteOffset = ((Std.int(seed) & 1073741823) : Int) % ((n3 + 1) : Int);
                 }
                 super.addTile(this.groupBackWallProps, spriteName, r.x + spriteOffset, r.y + r.hei, 0.0, cast 1, 0.0, cast 1, 262152, null, null, null, null, null);
             }
@@ -600,11 +600,11 @@ class Tumulus extends BiomeDisp {
     public function addTumulusCandle(px: Float, py: Float, variant: String): Void {
         if (variant == null) {
             var variants: Array<String> = ["A", "B"];
-            var rng2: Rand = this.rng;
+            var rng: Rand = this.rng;
             var variantsLength: Int = variants.length;
-            var var12: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var12;
-            variant = variants[((Std.int(var12) & 1073741823) : Int) % variantsLength];
+            var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+            rng.seed = seed;
+            variant = variants[((Std.int(seed) & 1073741823) : Int) % variantsLength];
         }
         var t: h2d.Tile = this.level.slib.getTile("candle" + variant, 0, 0.5, 1.0, null);
         this.groupMainProps.add(Std.int(px), Std.int(py), t);
@@ -626,9 +626,9 @@ class Tumulus extends BiomeDisp {
                 fx.onAnimManAlloc(fx._animManager);
             }
         }
-        var var56: AnimManager = fx._animManager;
-        if (!var56.destroyed && var56.stack.length > 0) {
-            var56.stack[var56.stack.length - 1].speed = 0.25;
+        var animManager: AnimManager = fx._animManager;
+        if (!animManager.destroyed && animManager.stack.length > 0) {
+            animManager.stack[animManager.stack.length - 1].speed = 0.25;
         }
         if (fx._animManager == null) {
             fx._animManager = new AnimManager(fx);
@@ -667,9 +667,9 @@ class Tumulus extends BiomeDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var var63: AnimManager = fx._animManager;
-                if (!var63.destroyed && var63.stack.length > 0) {
-                    var63.stack[var63.stack.length - 1].speed = 0.25;
+                var animManager: AnimManager = fx._animManager;
+                if (!animManager.destroyed && animManager.stack.length > 0) {
+                    animManager.stack[animManager.stack.length - 1].speed = 0.25;
                 }
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
@@ -701,9 +701,9 @@ class Tumulus extends BiomeDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var var109: AnimManager = fx._animManager;
-                if (!var109.destroyed && var109.stack.length > 0) {
-                    var109.stack[var109.stack.length - 1].speed = 0.25;
+                var animManager2: AnimManager = fx._animManager;
+                if (!animManager2.destroyed && animManager2.stack.length > 0) {
+                    animManager2.stack[animManager2.stack.length - 1].speed = 0.25;
                 }
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
@@ -737,10 +737,10 @@ class Tumulus extends BiomeDisp {
                             fx.onAnimManAlloc(fx._animManager);
                         }
                     }
-                    var var170: AnimManager;
-                    var170 = fx._animManager;
-                    if (!var170.destroyed && var170.stack.length > 0) {
-                        var170.stack[var170.stack.length - 1].speed = 0.25;
+                    var animManager3: AnimManager;
+                    animManager3 = fx._animManager;
+                    if (!animManager3.destroyed && animManager3.stack.length > 0) {
+                        animManager3.stack[animManager3.stack.length - 1].speed = 0.25;
                     }
                     super.addDecoLight(px + deckEntry.tile.width / 2.0, py - deckEntry.tile.height, "TumulusCandle");
                     super.addDecoLight(px + deckEntry.tile.width / 2.0, py - deckEntry.tile.height / 3.0, "TumulusCandle");
@@ -766,10 +766,10 @@ class Tumulus extends BiomeDisp {
                             fx.onAnimManAlloc(fx._animManager);
                         }
                     }
-                    var var229: AnimManager;
-                    var229 = fx._animManager;
-                    if (!var229.destroyed && var229.stack.length > 0) {
-                        var229.stack[var229.stack.length - 1].speed = 0.25;
+                    var animManager4: AnimManager;
+                    animManager4 = fx._animManager;
+                    if (!animManager4.destroyed && animManager4.stack.length > 0) {
+                        animManager4.stack[animManager4.stack.length - 1].speed = 0.25;
                     }
                     super.addDecoLight(px + deckEntry.tile.width / 2.0, py - deckEntry.tile.height, "TumulusCandle");
                     super.addDecoLight(px + deckEntry.tile.width / 2.0, py - deckEntry.tile.height / 2.0, "TumulusCandle");
@@ -803,12 +803,12 @@ class Tumulus extends BiomeDisp {
                     if (infos.color != null) {
                         var pColor: h3d.Vector;
                         pColor = p.color;
-                        var var79: Int;
-                        var79 = -16777216 | cast(infos.color, Int);
-                        pColor.x = (var79 >> 16 & 255) / 255.0;
-                        pColor.y = (var79 >> 8 & 255) / 255.0;
-                        pColor.z = (var79 & 255) / 255.0;
-                        pColor.w = (var79 >>> 24) / 255.0;
+                        var n: Int;
+                        n = -16777216 | cast(infos.color, Int);
+                        pColor.x = (n >> 16 & 255) / 255.0;
+                        pColor.y = (n >> 8 & 255) / 255.0;
+                        pColor.z = (n & 255) / 255.0;
+                        pColor.w = (n >>> 24) / 255.0;
                     }
                     if (infos.props.alpha != null) {
                         var propsAlpha: Null<Float>;
@@ -820,17 +820,17 @@ class Tumulus extends BiomeDisp {
                     var lmapBounds: h2d.col.Bounds;
                     var bounds: h2d.col.Bounds;
                     lmapBounds = this.lmap.bounds;
-                    var var98: Float;
-                    var98 = lmapBounds.xMax - lmapBounds.xMin;
+                    var xMax: Float;
+                    xMax = lmapBounds.xMax - lmapBounds.xMin;
                     var lmapBounds2: h2d.col.Bounds;
                     lmapBounds2 = this.lmap.bounds;
-                    var var101: Float;
-                    var101 = lmapBounds2.yMax - lmapBounds2.yMin;
+                    var yMax: Float;
+                    yMax = lmapBounds2.yMax - lmapBounds2.yMin;
                     bounds = new h2d.col.Bounds();
                     bounds.xMin = 0.0;
                     bounds.yMin = 0.0;
-                    bounds.xMax = var98;
-                    bounds.yMax = var101;
+                    bounds.xMax = xMax;
+                    bounds.yMax = yMax;
                     var highDensity: Float;
                     highDensity = cast(infos.props.topDensity, Float) / 10.0;
                     var midDensity: Float;
@@ -905,40 +905,40 @@ class Tumulus extends BiomeDisp {
                         cy = r.y + y;
                         var lmap2: LevelMap;
                         lmap2 = this.lmap;
-                        var var81: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                        var var24: Bool;
-                        if (var81 & 512 != 0) {
+                        var decoGrid3: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
+                        var flag: Bool;
+                        if (decoGrid3 & 512 != 0) {
                             var lmap3: LevelMap;
                             lmap3 = this.lmap;
-                            var var97: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
-                            var24 = var97 & 2 == 0;
+                            var decoGrid4: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
+                            flag = decoGrid4 & 2 == 0;
                         } else {
-                            var24 = false;
+                            flag = false;
                         }
-                        if (var24 && Math.random() < 0.5) {
+                        if (flag && Math.random() < 0.5) {
                             this.addTumulusCandle((cx + 0.5) * 24.0, (cy + 1) * 24, null);
                             var lmap4: LevelMap;
                             lmap4 = this.lmap;
-                            var var120: Int;
-                            var120 = cx + cy * lmap4.wid;
-                            var decoGrid2: Array<Int>;
-                            decoGrid2 = lmap4.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid2[var120];
-                            decoGrid2[var120] = varrmw0 | 4;
+                            var n: Int;
+                            n = cx + cy * lmap4.wid;
+                            var decoGrid: Array<Int>;
+                            decoGrid = lmap4.decoGrid;
+                            var varrmw: Int;
+                            varrmw = decoGrid[n];
+                            decoGrid[n] = varrmw | 4;
                         }
                     }
                 }
             case "TU_BasicEntrance":
                 var ms: Array<Marker> = r.getMarkersOfType("CustomDeco");
-                var var133: Int = 0;
+                var n2: Int = 0;
                 while (true) {
-                    if (var133 >= ms.length) {
+                    if (n2 >= ms.length) {
                         break;
                     }
                     var m: Marker;
-                    m = ms[var133];
-                    var133++;
+                    m = ms[n2];
+                    n2++;
                     if (m.customId == "golgoth") {
                         cx = r.x + m.cx;
                         cy = r.y + m.cy;
@@ -963,19 +963,19 @@ class Tumulus extends BiomeDisp {
         var ncolSelector: Selector = new Selector(8, 8, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
         var rects1: Array<Rectangle> = ([] : Array<Rectangle>);
-        for (var19 in rects) {
-            if (var19.wid > 1) {
-                rects1.push(var19);
+        for (rect in rects) {
+            if (rect.wid > 1) {
+                rects1.push(rect);
             }
         }
-        var var49: Array<Rectangle> = ([] : Array<Rectangle>);
-        for (var53 in rects1) {
-            roomAt = self.lmap.getRoomAt(var53.x, var53.y);
+        var rectangles: Array<Rectangle> = ([] : Array<Rectangle>);
+        for (rect2 in rects1) {
+            roomAt = self.lmap.getRoomAt(rect2.x, rect2.y);
             if (roomAt != null && roomAt.rGroup == 94) {
-                var49.push(var53);
+                rectangles.push(rect2);
             }
         }
-        rects = var49;
+        rects = rectangles;
         for (r in rects) {
             cx = r.x + Std.int(r.wid / 2.0);
             cy = r.y + r.hei;
@@ -992,148 +992,148 @@ class Tumulus extends BiomeDisp {
                 cx = rx + room.x;
                 cy = ry + room.y;
                 var lmap2: LevelMap = this.lmap;
-                var var19: Bool = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.collisions[cx + cy * lmap2.wid] & 225 == 1 : true);
-                if (var19) {
+                var flag: Bool = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.collisions[cx + cy * lmap2.wid] & 225 == 1 : true);
+                if (flag) {
                     continue;
                 }
                 var lmap3: LevelMap = this.lmap;
-                var var85: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
-                if (var85 & 8 != 0) {
+                var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
+                if (decoGrid & 8 != 0) {
                     continue;
                 }
                 var lmap4: LevelMap = this.lmap;
                 var rpPos = cx - 1;
-                var var109: Bool = (rpPos >= 0 && rpPos < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.collisions[rpPos + cy * lmap4.wid] & 225 == 1 : true);
-                var var27: Bool;
-                if (!var109) {
+                var flag2: Bool = (rpPos >= 0 && rpPos < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.collisions[rpPos + cy * lmap4.wid] & 225 == 1 : true);
+                var flag3: Bool;
+                if (!flag2) {
                     var lmap5: LevelMap = this.lmap;
                     var rpPos = cx - 1;
-                    var var120: Int = (rpPos >= 0 && rpPos < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[rpPos + cy * lmap5.wid] : 0);
-                    var27 = var120 & 131072 != 0;
+                    var decoGrid2: Int = (rpPos >= 0 && rpPos < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[rpPos + cy * lmap5.wid] : 0);
+                    flag3 = decoGrid2 & 131072 != 0;
                 } else {
-                    var27 = true;
+                    flag3 = true;
                 }
-                var var30: Bool;
-                if (!var27) {
+                var flag4: Bool;
+                if (!flag3) {
                     var lmap8: LevelMap = this.lmap;
                     var rpPos = cx - 1;
-                    var var139: Int = (rpPos >= 0 && rpPos < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[rpPos + cy * lmap8.wid] : 0);
-                    var30 = var139 & 256 != 0;
+                    var decoGrid3: Int = (rpPos >= 0 && rpPos < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[rpPos + cy * lmap8.wid] : 0);
+                    flag4 = decoGrid3 & 256 != 0;
                 } else {
-                    var30 = true;
+                    flag4 = true;
                 }
-                var var31: Bool;
-                if (!var30) {
+                var flag5: Bool;
+                if (!flag4) {
                     var lmap9: LevelMap = this.lmap;
                     var rpPos = cx - 1;
-                    var31 = rpPos >= 0 && rpPos < lmap9.wid && cy >= 0 && cy < lmap9.hei && lmap9.collisions[rpPos + cy * lmap9.wid] & 64 != 0;
+                    flag5 = rpPos >= 0 && rpPos < lmap9.wid && cy >= 0 && cy < lmap9.hei && lmap9.collisions[rpPos + cy * lmap9.wid] & 64 != 0;
                 } else {
-                    var31 = true;
+                    flag5 = true;
                 }
-                var var32: Bool;
-                if (var31) {
+                var flag6: Bool;
+                if (flag5) {
                     var lmap10: LevelMap = this.lmap;
                     var rpPos = cy + 1;
                     if (cx >= 0 && cx < lmap10.wid && rpPos >= 0 && rpPos < lmap10.hei) {
-                        var32 = lmap10.collisions[cx + (rpPos) * lmap10.wid] & 225 == 1;
+                        flag6 = lmap10.collisions[cx + (rpPos) * lmap10.wid] & 225 == 1;
                     } else {
-                        var32 = true;
+                        flag6 = true;
                     }
                 } else {
-                    var32 = false;
+                    flag6 = false;
                 }
-                var var228: Bool;
-                if (var32) {
+                var flag7: Bool;
+                if (flag6) {
                     var lmap11: LevelMap = this.lmap;
-                    var var186: Int = cy + 1;
-                    var var34: Bool;
-                    if (cx >= 0 && cx < lmap11.wid && var186 >= 0 && var186 < lmap11.hei) {
-                        if (lmap11.collisions[cx + var186 * lmap11.wid] & 8 != 0) {
-                            if (lmap11.hasColl(cx, var186 + 1)) {
-                                var rpAbove = var186 - 1;
-                                var34 = cx >= 0 && cx < lmap11.wid && rpAbove >= 0 && rpAbove < lmap11.hei && lmap11.collisions[cx + rpAbove * lmap11.wid] & 512 != 0;
+                    var n: Int = cy + 1;
+                    var flag8: Bool;
+                    if (cx >= 0 && cx < lmap11.wid && n >= 0 && n < lmap11.hei) {
+                        if (lmap11.collisions[cx + n * lmap11.wid] & 8 != 0) {
+                            if (lmap11.hasColl(cx, n + 1)) {
+                                var rpAbove = n - 1;
+                                flag8 = cx >= 0 && cx < lmap11.wid && rpAbove >= 0 && rpAbove < lmap11.hei && lmap11.collisions[cx + rpAbove * lmap11.wid] & 512 != 0;
                             } else {
-                                var34 = true;
+                                flag8 = true;
                             }
                         } else {
-                            var34 = false;
+                            flag8 = false;
                         }
                     } else {
-                        var34 = false;
+                        flag8 = false;
                     }
-                    var228 = !var34;
+                    flag7 = !flag8;
                 } else {
-                    var228 = false;
+                    flag7 = false;
                 }
-                var var44: Int;
-                var var33: Int;
-                var var35: Int;
-                if (var228) {
+                var value: Int;
+                var value2: Int;
+                var n2: Int;
+                if (flag7) {
                     type = CornerType.BotLeft;
                 } else {
                     var lmap12: LevelMap = this.lmap;
                     var rpPos = cx + 1;
-                    var var249: Bool = (rpPos >= 0 && rpPos < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.collisions[rpPos + cy * lmap12.wid] & 225 == 1 : true);
-                    var var267: Bool;
-                    if (!var249) {
+                    var flag9: Bool = (rpPos >= 0 && rpPos < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.collisions[rpPos + cy * lmap12.wid] & 225 == 1 : true);
+                    var flag10: Bool;
+                    if (!flag9) {
                         var lmap6: LevelMap = this.lmap;
                         var rpPos = cx + 1;
-                        var267 = (rpPos >= 0 && rpPos < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[rpPos + cy * lmap6.wid] : 0) & 131072 != 0;
+                        flag10 = (rpPos >= 0 && rpPos < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[rpPos + cy * lmap6.wid] : 0) & 131072 != 0;
                     } else {
-                        var267 = true;
+                        flag10 = true;
                     }
-                    var var40: Bool;
-                    if (!var267) {
+                    var flag11: Bool;
+                    if (!flag10) {
                         var lmap13: LevelMap = this.lmap;
                         var rpPos = cx + 1;
-                        var40 = (rpPos >= 0 && rpPos < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[rpPos + cy * lmap13.wid] : 0) & 256 != 0;
+                        flag11 = (rpPos >= 0 && rpPos < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[rpPos + cy * lmap13.wid] : 0) & 256 != 0;
                     } else {
-                        var40 = true;
+                        flag11 = true;
                     }
-                    var var41: Bool;
-                    if (!var40) {
+                    var flag12: Bool;
+                    if (!flag11) {
                         var lmap14: LevelMap = this.lmap;
                         var rpPos = cx + 1;
-                        var41 = rpPos >= 0 && rpPos < lmap14.wid && cy >= 0 && cy < lmap14.hei && lmap14.collisions[rpPos + cy * lmap14.wid] & 64 != 0;
+                        flag12 = rpPos >= 0 && rpPos < lmap14.wid && cy >= 0 && cy < lmap14.hei && lmap14.collisions[rpPos + cy * lmap14.wid] & 64 != 0;
                     } else {
-                        var41 = true;
+                        flag12 = true;
                     }
-                    var var42: Bool;
-                    if (var41) {
+                    var flag13: Bool;
+                    if (flag12) {
                         var lmap15: LevelMap = this.lmap;
                         var rpPos = cy + 1;
                         if (cx >= 0 && cx < lmap15.wid && rpPos >= 0 && rpPos < lmap15.hei) {
-                            var42 = lmap15.collisions[cx + (rpPos) * lmap15.wid] & 225 == 1;
+                            flag13 = lmap15.collisions[cx + (rpPos) * lmap15.wid] & 225 == 1;
                         } else {
-                            var42 = true;
+                            flag13 = true;
                         }
                     } else {
-                        var42 = false;
+                        flag13 = false;
                     }
-                    var var351: Bool;
-                    if (var42) {
+                    var flag14: Bool;
+                    if (flag13) {
                         var lmap16: LevelMap = this.lmap;
-                        var var324: Int = cy + 1;
-                        var var43: Bool;
-                        if (cx >= 0 && cx < lmap16.wid && var324 >= 0 && var324 < lmap16.hei) {
-                            if (lmap16.collisions[cx + var324 * lmap16.wid] & 8 != 0) {
-                                if (lmap16.hasColl(cx, var324 + 1)) {
-                                    var rpAbove = var324 - 1;
-                                    var43 = cx >= 0 && cx < lmap16.wid && rpAbove >= 0 && rpAbove < lmap16.hei && lmap16.collisions[cx + rpAbove * lmap16.wid] & 512 != 0;
+                        var n3: Int = cy + 1;
+                        var flag15: Bool;
+                        if (cx >= 0 && cx < lmap16.wid && n3 >= 0 && n3 < lmap16.hei) {
+                            if (lmap16.collisions[cx + n3 * lmap16.wid] & 8 != 0) {
+                                if (lmap16.hasColl(cx, n3 + 1)) {
+                                    var rpAbove = n3 - 1;
+                                    flag15 = cx >= 0 && cx < lmap16.wid && rpAbove >= 0 && rpAbove < lmap16.hei && lmap16.collisions[cx + rpAbove * lmap16.wid] & 512 != 0;
                                 } else {
-                                    var43 = true;
+                                    flag15 = true;
                                 }
                             } else {
-                                var43 = false;
+                                flag15 = false;
                             }
                         } else {
-                            var43 = false;
+                            flag15 = false;
                         }
-                        var351 = !var43;
+                        flag14 = !flag15;
                     } else {
-                        var351 = false;
+                        flag14 = false;
                     }
-                    if (var351) {
+                    if (flag14) {
                         type = CornerType.BotRight;
                     } else { continue; }
                 }
@@ -1154,27 +1154,27 @@ class Tumulus extends BiomeDisp {
                     currentWidth++;
                     var tx: Int = cx + currentWidth * dx;
                     var lmap17: LevelMap = this.lmap;
-                    var var361: Bool;
+                    var flag16: Bool;
                     if (tx >= 0 && tx < lmap17.wid && cy >= 0 && cy < lmap17.hei) {
-                        var361 = lmap17.collisions[tx + cy*lmap17.wid] & 225 == 1;
+                        flag16 = lmap17.collisions[tx + cy*lmap17.wid] & 225 == 1;
                     } else {
-                        var361 = true;
+                        flag16 = true;
                     }
-                    var var365: Bool;
-                    if (!var361) {
+                    var flag17: Bool;
+                    if (!flag16) {
                         var lmap18: LevelMap = this.lmap;
-                        var var33 = cy - dy;
-                        if (tx >= 0 && tx < lmap18.wid && var33 >= 0 && var33 < lmap18.hei) {
-                            var365 = lmap18.collisions[tx + var33*lmap18.wid] & 225 == 1;
+                        var value2 = cy - dy;
+                        if (tx >= 0 && tx < lmap18.wid && value2 >= 0 && value2 < lmap18.hei) {
+                            flag17 = lmap18.collisions[tx + value2*lmap18.wid] & 225 == 1;
                         } else {
-                            var365 = true;
+                            flag17 = true;
                         }
-                        valid = var365;
+                        valid = flag17;
                     } else {
-                        var365 = false;
-                        valid = var365;
+                        flag17 = false;
+                        valid = flag17;
                     }
-                    if (!var365) {
+                    if (!flag17) {
                         currentWidth--;
                     }
                 }
@@ -1184,61 +1184,61 @@ class Tumulus extends BiomeDisp {
                     currentHeight++;
                     var ty: Int = cy + currentHeight * dy;
                     var lmap19: LevelMap = this.lmap;
-                    var var370: Bool;
+                    var flag18: Bool;
                     if (cx >= 0 && cx < lmap19.wid && ty >= 0 && ty < lmap19.hei) {
-                        var370 = lmap19.collisions[cx + ty*lmap19.wid] & 225 == 1;
+                        flag18 = lmap19.collisions[cx + ty*lmap19.wid] & 225 == 1;
                     } else {
-                        var370 = true;
+                        flag18 = true;
                     }
-                    var var394:Bool;
-                    if (var370) {
+                    var flag19:Bool;
+                    if (flag18) {
                         var lmap20: LevelMap = this.lmap;
                         if (cx >= 0 && cx < lmap20.wid && ty >= 0 && ty < lmap20.hei) {
                             if (lmap20.collisions[cx + ty * lmap20.wid] & 8 != 0) {
                                 if (lmap20.hasColl(cx, ty + 1)) {
                                     var rpAbove = ty - 1;
-                                    var394 = cx >= 0 && cx < lmap20.wid && rpAbove >= 0 && rpAbove < lmap20.hei && lmap20.collisions[cx + rpAbove * lmap20.wid] & 512 != 0;
+                                    flag19 = cx >= 0 && cx < lmap20.wid && rpAbove >= 0 && rpAbove < lmap20.hei && lmap20.collisions[cx + rpAbove * lmap20.wid] & 512 != 0;
                                 } else {
-                                    var394 = true;
+                                    flag19 = true;
                                 }
                             } else {
-                                var394 = false;
+                                flag19 = false;
                             }
                         } else {
-                            var394 = false;
+                            flag19 = false;
                         }
                     } else {
-                        var394 = true;
+                        flag19 = true;
                     }
-                    if (var394) {
+                    if (flag19) {
                         var lmap21: LevelMap = this.lmap;
-                        var var408: Bool;
+                        var flag20: Bool;
                         var rpPos = cx - dx;
                         if (rpPos >= 0 && rpPos < lmap21.wid && ty >= 0 && ty < lmap21.hei) {
-                            var408 = lmap21.collisions[rpPos + ty*lmap21.wid] & 225 == 1;
+                            flag20 = lmap21.collisions[rpPos + ty*lmap21.wid] & 225 == 1;
                         } else {
-                            var408 = true;
+                            flag20 = true;
                         }
-                        var var414: Bool;
-                        if (!var408) {
+                        var flag21: Bool;
+                        if (!flag20) {
                             var lmap7: LevelMap = this.lmap;
-                            var var44 = cx - dx;
-                            var414 = (var44 >= 0 && var44 < lmap7.wid && ty >= 0 && ty < lmap7.hei ? lmap7.decoGrid[var44 + ty * lmap7.wid] : 0) & 131072 != 0;
+                            var value = cx - dx;
+                            flag21 = (value >= 0 && value < lmap7.wid && ty >= 0 && ty < lmap7.hei ? lmap7.decoGrid[value + ty * lmap7.wid] : 0) & 131072 != 0;
                         } else {
-                            var414 = true;
+                            flag21 = true;
                         }
-                        var var421: Bool;
-                        if (!var414) {
+                        var flag22: Bool;
+                        if (!flag21) {
                             var lmap22: LevelMap = this.lmap;
-                            var var44 = cx - dx;
-                            var421 = (var44 >= 0 && var44 < lmap22.wid && ty >= 0 && ty < lmap22.hei ? lmap22.decoGrid[var44 + ty * lmap22.wid] : 0) & 256 != 0;
+                            var value = cx - dx;
+                            flag22 = (value >= 0 && value < lmap22.wid && ty >= 0 && ty < lmap22.hei ? lmap22.decoGrid[value + ty * lmap22.wid] : 0) & 256 != 0;
                         } else {
-                            var421 = true;
+                            flag22 = true;
                         }
-                        if (!var421) {
+                        if (!flag22) {
                             var lmap23: LevelMap = this.lmap;
-                            var var44 = cx - dx;
-                            valid = var44 >= 0 && var44 < lmap23.wid && ty >= 0 && ty < lmap23.hei && lmap23.collisions[var44 + ty * lmap23.wid] & 64 != 0;
+                            var value = cx - dx;
+                            valid = value >= 0 && value < lmap23.wid && ty >= 0 && ty < lmap23.hei && lmap23.collisions[value + ty * lmap23.wid] & 64 != 0;
                         } else {
                             valid = true;
                         }
@@ -1332,7 +1332,7 @@ class Tumulus extends BiomeDisp {
         var type: CornerType;
         var rect: Rectangle;
         var flipMode: TileFlipMode;
-        var var4: Int;
+        var enumIndex: Int;
         var candidate: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = null;
         for (candidate in rectCanditates) {
             type = candidate.cornerType;
@@ -1342,10 +1342,10 @@ class Tumulus extends BiomeDisp {
             } else {
                 flipMode = TileFlipMode.None;
             }
-            var4 = Type.enumIndex(candidate.type);
+            enumIndex = Type.enumIndex(candidate.type);
             var rectX: Int;
             var rectY: Int;
-            switch (var4) {
+            switch (enumIndex) {
                 case 0:
                     rectX = rect.x;
                     rectY = rect.y;
@@ -1391,20 +1391,20 @@ class Tumulus extends BiomeDisp {
                 px = 0.0;
             }
             var cy: Int = 0;
-            var var53: Int = room.hei - 1;
-            for (i in 0...var53) {
+            var n: Int = room.hei - 1;
+            for (i in 0...n) {
                 var ry: Int;
                 ry = room.hei - 1 - i;
                 ry += room.y;
                 cy = ry;
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var var59: Int;
-                var59 = (cast(room.genData.shouldBeFlipped, Bool) ? -1 : 1);
-                var var60: Int;
-                var60 = cx + var59;
-                var var67: Int = (cx + var59 >= 0 && cx + var59 < lmap2.wid && ry >= 0 && ry < lmap2.hei ? lmap2.decoGrid[var60 + ry * lmap2.wid] : 0);
-                if (var67 & 4194304 != 0) {
+                var lmap: LevelMap;
+                lmap = this.lmap;
+                var n2: Int;
+                n2 = (cast(room.genData.shouldBeFlipped, Bool) ? -1 : 1);
+                var n3: Int;
+                n3 = cx + n2;
+                var decoGrid: Int = (cx + n2 >= 0 && cx + n2 < lmap.wid && ry >= 0 && ry < lmap.hei ? lmap.decoGrid[n3 + ry * lmap.wid] : 0);
+                if (decoGrid & 4194304 != 0) {
                     break;
                 }
             }
@@ -1462,12 +1462,12 @@ class Tumulus extends BiomeDisp {
             for (cb in this.cloudGroups) {
                 var cbColor: h3d.Vector;
                 cbColor = cb.color;
-                var cloudColor2: h3d.Vector;
-                cloudColor2 = this.cloudColor;
-                cbColor.x = cloudColor2.x;
-                cbColor.y = cloudColor2.y;
-                cbColor.z = cloudColor2.z;
-                cbColor.w = cloudColor2.w;
+                var cloudColor: h3d.Vector;
+                cloudColor = this.cloudColor;
+                cbColor.x = cloudColor.x;
+                cbColor.y = cloudColor.y;
+                cbColor.z = cloudColor.z;
+                cbColor.w = cloudColor.w;
             }
         }
     }

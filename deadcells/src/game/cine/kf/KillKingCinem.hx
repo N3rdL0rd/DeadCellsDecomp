@@ -32,9 +32,9 @@ class KillKingCinem extends KeyframesCinematic {
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.endMask.alpha; }, function(this_: Dynamic): Void { this.endMask.alpha = cast(this_, Float); }, cast 1, 0.0, 500.0);
-        var var16: Audio = Audio.ME;
+        var me: Audio = Audio.ME;
         var get2: hxd.res.Sound = tool.MusicManager.get("ending_cutscene", null);
-        this.music = var16.playUIEvent(get2, null);
+        this.music = me.playUIEvent(get2, null);
         if (onStarted != null) {
             onStarted();
         }
@@ -75,48 +75,48 @@ class KillKingCinem extends KeyframesCinematic {
 
     public function _rock(p: HParticle): Void {
         p.dr *= 1.0 + Math.random() * 0.010000000000000009;
-        var var7: Bool = Math.isNaN(p.data7);
-        if (var7 && this.cd.fastCheck.exists(587202560)) {
+        var isNaN: Bool = Math.isNaN(p.data7);
+        if (isNaN && this.cd.fastCheck.exists(587202560)) {
             p.data7 = 1.0;
-            var var28: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var31: Float = var28 / this.fxSbAdd.scaleX;
-            var var37: Int;
-            if (var31 > 0.0) {
-                var var35: Int;
-                var35 = Std.int(var31 + 0.5);
-                var37 = (var35 < var31 ? var35 + 1 : var35);
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value: Float = customStageWidth / this.fxSbAdd.scaleX;
+            var n: Int;
+            if (value > 0.0) {
+                var n2: Int;
+                n2 = Std.int(value + 0.5);
+                n = (n2 < value ? n2 + 1 : n2);
             } else {
-                if (var31 < 0.0) {
-                    var var41: Int;
-                    var41 = Std.int(var31 - 0.5);
-                    var37 = (var41 < var31 ? var41 + 1 : var41);
+                if (value < 0.0) {
+                    var n3: Int;
+                    n3 = Std.int(value - 0.5);
+                    n = (n3 < value ? n3 + 1 : n3);
                 } else {
-                    var37 = 0;
+                    n = 0;
                 }
             }
-            var var50: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var55: Float = var50 / this.fxSbAdd.scaleY;
-            var var62: Int;
-            if (var55 > 0.0) {
-                var var59: Int;
-                var59 = Std.int(var55 + 0.5);
-                var62 = (var59 < var55 ? var59 + 1 : var59);
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var value2: Float = customStageHeight / this.fxSbAdd.scaleY;
+            var n4: Int;
+            if (value2 > 0.0) {
+                var n5: Int;
+                n5 = Std.int(value2 + 0.5);
+                n4 = (n5 < value2 ? n5 + 1 : n5);
             } else {
-                if (var55 < 0.0) {
-                    var var66: Int;
-                    var66 = Std.int(var55 - 0.5);
-                    var62 = (var66 < var55 ? var66 + 1 : var66);
+                if (value2 < 0.0) {
+                    var n6: Int;
+                    n6 = Std.int(value2 - 0.5);
+                    n4 = (n6 < value2 ? n6 + 1 : n6);
                 } else {
-                    var62 = 0;
+                    n4 = 0;
                 }
             }
-            var var74: Float = 8.0 + Math.random() * 8.0;
-            var var84: Float = Math.atan2(var62 * 0.25 - p.y, var37 * 0.5 - p.x);
-            p.dx = -Math.cos(var84) * var74;
-            p.dy = -Math.sin(var84) * var74;
+            var value3: Float = 8.0 + Math.random() * 8.0;
+            var value4: Float = Math.atan2(n4 * 0.25 - p.y, n * 0.5 - p.x);
+            p.dx = -Math.cos(value4) * value3;
+            p.dy = -Math.sin(value4) * value3;
             p.gx = p.gy = 0.0;
-            var var95: Float = Math.random() * 0.10000000000000009;
-            p.frictX = p.frictY = 0.7 + var95;
+            var value5: Float = Math.random() * 0.10000000000000009;
+            p.frictX = p.frictY = 0.7 + value5;
             p.dr *= -0.5;
         }
     }
@@ -131,92 +131,92 @@ class KillKingCinem extends KeyframesCinematic {
         for (i in 0...n) {
             d = Math.random() * 300.0;
             x = Math.cos(-0.6) * d;
-            var var54: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var55: Float = var54 / this.fxSbAdd.scaleY;
-            var var60: Int;
-            if (var55 > 0.0) {
-                var var58: Int = Std.int(var55 + 0.5);
-                var60 = (var58 < var55 ? var58 + 1 : var58);
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var value: Float = customStageHeight / this.fxSbAdd.scaleY;
+            var n2: Int;
+            if (value > 0.0) {
+                var n3: Int = Std.int(value + 0.5);
+                n2 = (n3 < value ? n3 + 1 : n3);
             } else {
-                if (var55 < 0.0) {
-                    var var64: Int = Std.int(var55 - 0.5);
-                    var60 = (var64 < var55 ? var64 + 1 : var64);
+                if (value < 0.0) {
+                    var n4: Int = Std.int(value - 0.5);
+                    n2 = (n4 < value ? n4 + 1 : n4);
                 } else {
-                    var60 = 0;
+                    n2 = 0;
                 }
             }
-            y = var60 * 0.9 + Math.sin(-0.6) * d;
+            y = n2 * 0.9 + Math.sin(-0.6) * d;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var22: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._rockPart;
-            var var23: tool.FxTileCache.FxTile = assetsFxTile._rockPart[Std.random(assetsFxTile._rockPart.length)];
-            var var79: Float = Math.random() * 150.0;
-            p = this.fxPool.alloc(this.fxSbNormal, var23, x, y + var79, (null : { var __alloc: Int; }), null);
+            var rockPart: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._rockPart;
+            var rockPart2: tool.FxTileCache.FxTile = assetsFxTile._rockPart[Std.random(assetsFxTile._rockPart.length)];
+            var value2: Float = Math.random() * 150.0;
+            p = this.fxPool.alloc(this.fxSbNormal, rockPart2, x, y + value2, (null : { var __alloc: Int; }), null);
             var pX: Float = p.x;
-            var var86: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var90: Float = var86 / this.fxSbAdd.scaleX;
-            var var96: Int;
-            if (var90 > 0.0) {
-                var var93: Int = Std.int(var90 + 0.5);
-                var96 = (var93 < var90 ? var93 + 1 : var93);
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value3: Float = customStageWidth / this.fxSbAdd.scaleX;
+            var n5: Int;
+            if (value3 > 0.0) {
+                var n6: Int = Std.int(value3 + 0.5);
+                n5 = (n6 < value3 ? n6 + 1 : n6);
             } else {
-                if (var90 < 0.0) {
-                    var var100: Int = Std.int(var90 - 0.5);
-                    var96 = (var100 < var90 ? var100 + 1 : var100);
+                if (value3 < 0.0) {
+                    var n7: Int = Std.int(value3 - 0.5);
+                    n5 = (n7 < value3 ? n7 + 1 : n7);
                 } else {
-                    var96 = 0;
+                    n5 = 0;
                 }
             }
-            var var107: Float = pX / (var96 * 0.6);
-            var var108: Float = 1.0 - var107;
-            z = (1.0 - var107 < 0.0 ? 0.0 : (var108 > 1.0 ? 1.0 : var108));
+            var value4: Float = pX / (n5 * 0.6);
+            var value5: Float = 1.0 - value4;
+            z = (1.0 - value4 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
             p.colorize(5195126);
             p.setFadeS(0.7 + Math.random() * 0.20000000000000007, 0.7 + Math.random() * 0.8, 1.0 + Math.random());
-            var var188: Float = z * (0.3 + Math.random() * 0.2);
-            p.scaleX = p.scaleY = 0.1 + var188;
+            var value6: Float = z * (0.3 + Math.random() * 0.2);
+            p.scaleX = p.scaleY = 0.1 + value6;
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
-            var var199: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var204: Float = var199 / this.fxSbAdd.scaleX;
-            var var211: Int;
-            if (var204 > 0.0) {
-                var var208: Int = Std.int(var204 + 0.5);
-                var211 = (var208 < var204 ? var208 + 1 : var208);
+            var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value7: Float = customStageWidth2 / this.fxSbAdd.scaleX;
+            var n8: Int;
+            if (value7 > 0.0) {
+                var n9: Int = Std.int(value7 + 0.5);
+                n8 = (n9 < value7 ? n9 + 1 : n9);
             } else {
-                if (var204 < 0.0) {
-                    var var215: Int = Std.int(var204 - 0.5);
-                    var211 = (var215 < var204 ? var215 + 1 : var215);
+                if (value7 < 0.0) {
+                    var n10: Int = Std.int(value7 - 0.5);
+                    n8 = (n10 < value7 ? n10 + 1 : n10);
                 } else {
-                    var211 = 0;
+                    n8 = 0;
                 }
             }
-            var var224: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var229: Float = var224 / this.fxSbAdd.scaleY;
-            var var236: Int;
-            if (var229 > 0.0) {
-                var var233: Int = Std.int(var229 + 0.5);
-                var236 = (var233 < var229 ? var233 + 1 : var233);
+            var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var value8: Float = customStageHeight2 / this.fxSbAdd.scaleY;
+            var n11: Int;
+            if (value8 > 0.0) {
+                var n12: Int = Std.int(value8 + 0.5);
+                n11 = (n12 < value8 ? n12 + 1 : n12);
             } else {
-                if (var229 < 0.0) {
-                    var var240: Int = Std.int(var229 - 0.5);
-                    var236 = (var240 < var229 ? var240 + 1 : var240);
+                if (value8 < 0.0) {
+                    var n13: Int = Std.int(value8 - 0.5);
+                    n11 = (n13 < value8 ? n13 + 1 : n13);
                 } else {
-                    var236 = 0;
+                    n11 = 0;
                 }
             }
-            var var247: Float = Math.random() * 0.2;
-            var var253: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
-            var var255: Float = var236 * var247;
+            var value9: Float = Math.random() * 0.2;
+            var value10: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
+            var value11: Float = n11 * value9;
             var pY: Float = p.y;
-            var var257: Float = var255 - p.y;
-            var var260: Float = var211 * 0.25;
+            var value12: Float = value11 - p.y;
+            var value13: Float = n8 * 0.25;
             var pX2: Float = p.x;
-            var var263: Float = Math.atan2(var257, var260 - p.x);
-            p.moveAng(var263, var253);
+            var value14: Float = Math.atan2(value12, value13 - p.x);
+            p.moveAng(value14, value10);
             p.gy = -(0.015 + Math.random() * 0.005000000000000001) * (0.3 + 0.7 * z);
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             p.set_lifeS(1.0 + Math.random() * 2.0);
-            var var317: Float = Math.random() * 0.3 * (Std.random(2) * 2 - 1) + 2 * i / (n - 1);
-            p.set_delayS(var317);
+            var value15: Float = Math.random() * 0.3 * (Std.random(2) * 2 - 1) + 2 * i / (n - 1);
+            p.set_delayS(value15);
             p.data0 = Math.random() * 6.28;
             p.data1 = 0.2 + Math.random() * 0.2;
             p.data2 = 0.1 + Math.random() * 0.19999999999999998;
@@ -225,90 +225,90 @@ class KillKingCinem extends KeyframesCinematic {
         n = 30;
         for (i in 0...n) {
             d = Math.random() * 300.0;
-            var var345: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var350: Float = var345 / this.fxSbAdd.scaleX;
-            var var358: Int;
-            if (var350 > 0.0) {
-                var var354: Int = Std.int(var350 + 0.5);
-                var358 = (var354 < var350 ? var354 + 1 : var354);
+            var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value16: Float = customStageWidth3 / this.fxSbAdd.scaleX;
+            var n14: Int;
+            if (value16 > 0.0) {
+                var n15: Int = Std.int(value16 + 0.5);
+                n14 = (n15 < value16 ? n15 + 1 : n15);
             } else {
-                if (var350 < 0.0) {
-                    var var362: Int = Std.int(var350 - 0.5);
-                    var358 = (var362 < var350 ? var362 + 1 : var362);
+                if (value16 < 0.0) {
+                    var n16: Int = Std.int(value16 - 0.5);
+                    n14 = (n16 < value16 ? n16 + 1 : n16);
                 } else {
-                    var358 = 0;
+                    n14 = 0;
                 }
             }
-            x = var358 * 0.7 + Math.cos(-1.0) * d;
-            var var377: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var382: Float = var377 / this.fxSbAdd.scaleY;
-            var var390: Int;
-            if (var382 > 0.0) {
-                var var386: Int = Std.int(var382 + 0.5);
-                var390 = (var386 < var382 ? var386 + 1 : var386);
+            x = n14 * 0.7 + Math.cos(-1.0) * d;
+            var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var value17: Float = customStageHeight3 / this.fxSbAdd.scaleY;
+            var n17: Int;
+            if (value17 > 0.0) {
+                var n18: Int = Std.int(value17 + 0.5);
+                n17 = (n18 < value17 ? n18 + 1 : n18);
             } else {
-                if (var382 < 0.0) {
-                    var var394: Int = Std.int(var382 - 0.5);
-                    var390 = (var394 < var382 ? var394 + 1 : var394);
+                if (value17 < 0.0) {
+                    var n19: Int = Std.int(value17 - 0.5);
+                    n17 = (n19 < value17 ? n19 + 1 : n19);
                 } else {
-                    var390 = 0;
+                    n17 = 0;
                 }
             }
-            y = var390 + Math.sin(-1.0) * d;
+            y = n17 + Math.sin(-1.0) * d;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-            var var406: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._rockPart;
-            var var410: tool.FxTileCache.FxTile = assetsFxTile2._rockPart[Std.random(assetsFxTile2._rockPart.length)];
-            var var415: Float = Math.random() * 100.0;
-            p = this.fxPool.alloc(this.fxSbNormal, var410, x, y + var415, (null : { var __alloc: Int; }), null);
+            var rockPart3: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._rockPart;
+            var rockPart4: tool.FxTileCache.FxTile = assetsFxTile2._rockPart[Std.random(assetsFxTile2._rockPart.length)];
+            var value18: Float = Math.random() * 100.0;
+            p = this.fxPool.alloc(this.fxSbNormal, rockPart4, x, y + value18, (null : { var __alloc: Int; }), null);
             z = 0.5 + Math.random() * 0.5;
             p.colorize(6174546);
             p.setFadeS(1.0, 0.7 + Math.random() * 0.8, 1.0 + Math.random());
-            var var508: Float = z * (0.3 + Math.random() * 0.3);
-            p.scaleX = p.scaleY = 0.2 + var508;
+            var value19: Float = z * (0.3 + Math.random() * 0.3);
+            p.scaleX = p.scaleY = 0.2 + value19;
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
-            var var519: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var524: Float = var519 / this.fxSbAdd.scaleX;
-            var var532: Int;
-            if (var524 > 0.0) {
-                var var528: Int = Std.int(var524 + 0.5);
-                var532 = (var528 < var524 ? var528 + 1 : var528);
+            var customStageWidth4: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value20: Float = customStageWidth4 / this.fxSbAdd.scaleX;
+            var n20: Int;
+            if (value20 > 0.0) {
+                var n21: Int = Std.int(value20 + 0.5);
+                n20 = (n21 < value20 ? n21 + 1 : n21);
             } else {
-                if (var524 < 0.0) {
-                    var var536: Int = Std.int(var524 - 0.5);
-                    var532 = (var536 < var524 ? var536 + 1 : var536);
+                if (value20 < 0.0) {
+                    var n22: Int = Std.int(value20 - 0.5);
+                    n20 = (n22 < value20 ? n22 + 1 : n22);
                 } else {
-                    var532 = 0;
+                    n20 = 0;
                 }
             }
-            var var545: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var550: Float = var545 / this.fxSbAdd.scaleY;
-            var var557: Int;
-            if (var550 > 0.0) {
-                var var554: Int = Std.int(var550 + 0.5);
-                var557 = (var554 < var550 ? var554 + 1 : var554);
+            var customStageHeight4: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var value21: Float = customStageHeight4 / this.fxSbAdd.scaleY;
+            var n23: Int;
+            if (value21 > 0.0) {
+                var n24: Int = Std.int(value21 + 0.5);
+                n23 = (n24 < value21 ? n24 + 1 : n24);
             } else {
-                if (var550 < 0.0) {
-                    var var561: Int = Std.int(var550 - 0.5);
-                    var557 = (var561 < var550 ? var561 + 1 : var561);
+                if (value21 < 0.0) {
+                    var n25: Int = Std.int(value21 - 0.5);
+                    n23 = (n25 < value21 ? n25 + 1 : n25);
                 } else {
-                    var557 = 0;
+                    n23 = 0;
                 }
             }
-            var var568: Float = Math.random() * 0.2;
-            var var574: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
-            var var576: Float = var557 * var568;
+            var value22: Float = Math.random() * 0.2;
+            var value23: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
+            var value24: Float = n23 * value22;
             var pY2: Float = p.y;
-            var var578: Float = var576 - p.y;
-            var var581: Float = var532 * 0.25;
+            var value25: Float = value24 - p.y;
+            var value26: Float = n20 * 0.25;
             var pX3: Float = p.x;
-            var var584: Float = Math.atan2(var578, var581 - p.x);
-            p.moveAng(var584, var574);
+            var value27: Float = Math.atan2(value25, value26 - p.x);
+            p.moveAng(value27, value23);
             p.gy = -(0.015 + Math.random() * 0.010000000000000002) * (0.3 + 0.7 * z);
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             p.set_lifeS(1.0 + Math.random() * 2.0);
-            var var638: Float = Math.random() * 0.3 * (Std.random(2) * 2 - 1) + 2 * i / (n - 1);
-            p.set_delayS(var638);
+            var value28: Float = Math.random() * 0.3 * (Std.random(2) * 2 - 1) + 2 * i / (n - 1);
+            p.set_delayS(value28);
             p.data0 = Math.random() * 6.28;
             p.data1 = 0.2 + Math.random() * 0.2;
             p.data2 = 0.02 + Math.random() * 0.030000000000000002;
@@ -322,111 +322,111 @@ class KillKingCinem extends KeyframesCinematic {
             var padding: Int = 100;
             var z: Float = Math.random();
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var13: tool.FxTileCache.FxTile = assetsFxTile._rockPart[Std.random(assetsFxTile._rockPart.length)];
-            var var51: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var52: Float = var51 / this.fxSbAdd.scaleX;
-            var var57: Int;
-            if (var52 > 0.0) {
-                var var55: Int = Std.int(var52 + 0.5);
-                var57 = (var55 < var52 ? var55 + 1 : var55);
+            var rockPart: tool.FxTileCache.FxTile = assetsFxTile._rockPart[Std.random(assetsFxTile._rockPart.length)];
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value: Float = customStageWidth / this.fxSbAdd.scaleX;
+            var n2: Int;
+            if (value > 0.0) {
+                var n3: Int = Std.int(value + 0.5);
+                n2 = (n3 < value ? n3 + 1 : n3);
             } else {
-                if (var52 < 0.0) {
-                    var var61: Int;
-                    var61 = Std.int(var52 - 0.5);
-                    var57 = (var61 < var52 ? var61 + 1 : var61);
+                if (value < 0.0) {
+                    var n4: Int;
+                    n4 = Std.int(value - 0.5);
+                    n2 = (n4 < value ? n4 + 1 : n4);
                 } else {
-                    var57 = 0;
+                    n2 = 0;
                 }
             }
-            var var70: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var75: Float = var70 / this.fxSbAdd.scaleX;
-            var var81: Int;
-            if (var75 > 0.0) {
-                var var78: Int = Std.int(var75 + 0.5);
-                var81 = (var78 < var75 ? var78 + 1 : var78);
+            var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value2: Float = customStageWidth2 / this.fxSbAdd.scaleX;
+            var n5: Int;
+            if (value2 > 0.0) {
+                var n6: Int = Std.int(value2 + 0.5);
+                n5 = (n6 < value2 ? n6 + 1 : n6);
             } else {
-                if (var75 < 0.0) {
-                    var var85: Int;
-                    var85 = Std.int(var75 - 0.5);
-                    var81 = (var85 < var75 ? var85 + 1 : var85);
+                if (value2 < 0.0) {
+                    var n7: Int;
+                    n7 = Std.int(value2 - 0.5);
+                    n5 = (n7 < value2 ? n7 + 1 : n7);
                 } else {
-                    var81 = 0;
+                    n5 = 0;
                 }
             }
-            var var105: Float = var57 * 0.5 + var81 * ((0.1 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            var var110: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var115: Float = var110 / this.fxSbAdd.scaleY;
-            var var122: Int;
-            if (var115 > 0.0) {
-                var var119: Int = Std.int(var115 + 0.5);
-                var122 = (var119 < var115 ? var119 + 1 : var119);
+            var value3: Float = n2 * 0.5 + n5 * ((0.1 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var value4: Float = customStageHeight / this.fxSbAdd.scaleY;
+            var n8: Int;
+            if (value4 > 0.0) {
+                var n9: Int = Std.int(value4 + 0.5);
+                n8 = (n9 < value4 ? n9 + 1 : n9);
             } else {
-                if (var115 < 0.0) {
-                    var var126: Int;
-                    var126 = Std.int(var115 - 0.5);
-                    var122 = (var126 < var115 ? var126 + 1 : var126);
+                if (value4 < 0.0) {
+                    var n10: Int;
+                    n10 = Std.int(value4 - 0.5);
+                    n8 = (n10 < value4 ? n10 + 1 : n10);
                 } else {
-                    var122 = 0;
+                    n8 = 0;
                 }
             }
-            var var135: Float = 0.5 + Math.random() * 0.6000000000000001;
-            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, var13, var105, var122 * var135, (null : { var __alloc: Int; }), null);
-            var rtRgbMix60: Float = 1.0;
-            var var143: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var var148: Float = ((((3159397 : UInt) >>> 16) : UInt) - var143) * rtRgbMix60;
-            var var32: Float = var143 + var148;
-            p.r = Std.int((var32 > 0.0 ? var32 + 0.5 : (var32 < 0.0 ? var32 - 0.5 : 0.0))) / 255.0;
-            var var162: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var var170: Float = var162 + ((((3159397 : UInt) >>> 8 & 255) : UInt) - var162) * rtRgbMix60;
-            p.g = Std.int((var170 > 0.0 ? var170 + 0.5 : (var170 < 0.0 ? var170 - 0.5 : 0.0))) / 255.0;
-            var var182: Float = (((16777215 : UInt) & 255) : UInt);
-            var var187: Float = ((((3159397 : UInt) & 255) : UInt) - var182) * rtRgbMix60;
-            var var188: Float = var182 + var187;
-            p.b = Std.int((var188 > 0.0 ? var188 + 0.5 : (var188 < 0.0 ? var188 - 0.5 : 0.0))) / 255.0;
+            var value5: Float = 0.5 + Math.random() * 0.6000000000000001;
+            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, rockPart, value3, n8 * value5, (null : { var __alloc: Int; }), null);
+            var rtRgbMix: Float = 1.0;
+            var value6: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value7: Float = ((((3159397 : UInt) >>> 16) : UInt) - value6) * rtRgbMix;
+            var value8: Float = value6 + value7;
+            p.r = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
+            var value9: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var value10: Float = value9 + ((((3159397 : UInt) >>> 8 & 255) : UInt) - value9) * rtRgbMix;
+            p.g = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) / 255.0;
+            var value11: Float = (((16777215 : UInt) & 255) : UInt);
+            var value12: Float = ((((3159397 : UInt) & 255) : UInt) - value11) * rtRgbMix;
+            var value13: Float = value11 + value12;
+            p.b = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.6 + Math.random() * 0.4, 0.0, 1.0 + Math.random());
-            var var212: Float = z * (0.15 + Math.random() * 0.35);
-            p.scaleX = p.scaleY = 0.1 + var212;
+            var value14: Float = z * (0.15 + Math.random() * 0.35);
+            p.scaleX = p.scaleY = 0.1 + value14;
             p.scaleMul = 0.992 + Math.random() * 0.0030000000000000027;
-            var var223: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var228: Float = var223 / this.fxSbAdd.scaleX;
-            var var235: Int;
-            if (var228 > 0.0) {
-                var var232: Int = Std.int(var228 + 0.5);
-                var235 = (var232 < var228 ? var232 + 1 : var232);
+            var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value15: Float = customStageWidth3 / this.fxSbAdd.scaleX;
+            var n11: Int;
+            if (value15 > 0.0) {
+                var n12: Int = Std.int(value15 + 0.5);
+                n11 = (n12 < value15 ? n12 + 1 : n12);
             } else {
-                if (var228 < 0.0) {
-                    var var239: Int;
-                    var239 = Std.int(var228 - 0.5);
-                    var235 = (var239 < var228 ? var239 + 1 : var239);
+                if (value15 < 0.0) {
+                    var n13: Int;
+                    n13 = Std.int(value15 - 0.5);
+                    n11 = (n13 < value15 ? n13 + 1 : n13);
                 } else {
-                    var235 = 0;
+                    n11 = 0;
                 }
             }
-            var var248: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var253: Float = var248 / this.fxSbAdd.scaleY;
-            var var260: Int;
-            if (var253 > 0.0) {
-                var var257: Int = Std.int(var253 + 0.5);
-                var260 = (var257 < var253 ? var257 + 1 : var257);
+            var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var value16: Float = customStageHeight2 / this.fxSbAdd.scaleY;
+            var n14: Int;
+            if (value16 > 0.0) {
+                var n15: Int = Std.int(value16 + 0.5);
+                n14 = (n15 < value16 ? n15 + 1 : n15);
             } else {
-                if (var253 < 0.0) {
-                    var var264: Int;
-                    var264 = Std.int(var253 - 0.5);
-                    var260 = (var264 < var253 ? var264 + 1 : var264);
+                if (value16 < 0.0) {
+                    var n16: Int;
+                    n16 = Std.int(value16 - 0.5);
+                    n14 = (n16 < value16 ? n16 + 1 : n16);
                 } else {
-                    var260 = 0;
+                    n14 = 0;
                 }
             }
-            var var271: Float = Math.random() * 0.1;
-            var var277: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
-            var var279: Float = var260 * var271;
-            var var281: Float = var279 - p.y;
-            var var284: Float = var235 * 0.5;
-            var var287: Float = Math.atan2(var281, var284 - p.x);
-            var var288: Float = Math.cos(var287);
-            p.dx = var288 * var277;
-            var var290: Float = Math.sin(var287);
-            p.dy = var290 * var277;
+            var value17: Float = Math.random() * 0.1;
+            var value18: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
+            var value19: Float = n14 * value17;
+            var value20: Float = value19 - p.y;
+            var value21: Float = n11 * 0.5;
+            var value22: Float = Math.atan2(value20, value21 - p.x);
+            var value23: Float = Math.cos(value22);
+            p.dx = value23 * value18;
+            var value24: Float = Math.sin(value22);
+            p.dy = value24 * value18;
             p.gy = -(0.015 + Math.random() * 0.015) * (0.3 + 0.7 * z);
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
@@ -444,42 +444,42 @@ class KillKingCinem extends KeyframesCinematic {
         var padding: Int = 100;
         var z: Float = 0.5 + Math.random() * 0.5;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var var16: tool.FxTileCache.FxTile = assetsFxTile._dustLensFG[Std.random(assetsFxTile._dustLensFG.length)];
-        var var65: Float = -padding;
-        var var69: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var71: Float = var69 / this.fxSbAdd.scaleX;
-        var var76: Int;
-        if (var71 > 0.0) {
-            var var74: Int = Std.int(var71 + 0.5);
-            var76 = (var74 < var71 ? var74 + 1 : var74);
+        var dustLensFG: tool.FxTileCache.FxTile = assetsFxTile._dustLensFG[Std.random(assetsFxTile._dustLensFG.length)];
+        var value: Float = -padding;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var value2: Float = customStageWidth / this.fxSbAdd.scaleX;
+        var n: Int;
+        if (value2 > 0.0) {
+            var n2: Int = Std.int(value2 + 0.5);
+            n = (n2 < value2 ? n2 + 1 : n2);
         } else {
-            if (var71 < 0.0) {
-                var var80: Int = Std.int(var71 - 0.5);
-                var76 = (var80 < var71 ? var80 + 1 : var80);
+            if (value2 < 0.0) {
+                var n3: Int = Std.int(value2 - 0.5);
+                n = (n3 < value2 ? n3 + 1 : n3);
             } else {
-                var76 = 0;
+                n = 0;
             }
         }
-        var var87: Float = (var76 : Float) + padding;
-        var var89: Float = var65 + Math.random() * (var87 - var65);
-        var var91: Float = -padding;
-        var var96: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var100: Float = var96 / this.fxSbAdd.scaleY;
-        var var106: Int;
-        if (var100 > 0.0) {
-            var var103: Int = Std.int(var100 + 0.5);
-            var106 = (var103 < var100 ? var103 + 1 : var103);
+        var value3: Float = (n : Float) + padding;
+        var value4: Float = value + Math.random() * (value3 - value);
+        var value5: Float = -padding;
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var value6: Float = customStageHeight / this.fxSbAdd.scaleY;
+        var n4: Int;
+        if (value6 > 0.0) {
+            var n5: Int = Std.int(value6 + 0.5);
+            n4 = (n5 < value6 ? n5 + 1 : n5);
         } else {
-            if (var100 < 0.0) {
-                var var110: Int = Std.int(var100 - 0.5);
-                var106 = (var110 < var100 ? var110 + 1 : var110);
+            if (value6 < 0.0) {
+                var n6: Int = Std.int(value6 - 0.5);
+                n4 = (n6 < value6 ? n6 + 1 : n6);
             } else {
-                var106 = 0;
+                n4 = 0;
             }
         }
-        var var117: Float = (var106 : Float) + padding;
-        var var119: Float = var91 + Math.random() * (var117 - var91);
-        var p: HParticle = this.fxPool.alloc(this.fxSbAdd, var16, var89, var119, (null : { var __alloc: Int; }), null);
+        var value7: Float = (n4 : Float) + padding;
+        var value8: Float = value5 + Math.random() * (value7 - value5);
+        var p: HParticle = this.fxPool.alloc(this.fxSbAdd, dustLensFG, value4, value8, (null : { var __alloc: Int; }), null);
         var ratio1: Float = 1.0;
         var rBase1: Float = cast(16777215, UInt) >>> 16;
         var rMix1: Float = rBase1 + (((c >>> 16 : UInt) : Float) - rBase1) * ratio1;
@@ -491,51 +491,51 @@ class KillKingCinem extends KeyframesCinematic {
         var bMix1: Float = bBase1 + ((((c & 255) : UInt) : Float) - bBase1) * ratio1;
         p.b = Std.int((bMix1 > 0.0 ? bMix1 + 0.5 : (bMix1 < 0.0 ? bMix1 - 0.5 : 0.0))) / 255.0;
         p.setFadeS((0.5 + Math.random() * 0.25) * (0.2 + 0.8 * (1.0 - z)) * a, 0.0, 1.0);
-        var var198: Float = 0.4 + z * (0.5 + Math.random() * 0.5);
-        var var199: Float = cast(scale, Float);
-        p.scaleX = p.scaleY = var198 * var199;
+        var value9: Float = 0.4 + z * (0.5 + Math.random() * 0.5);
+        var scale2: Float = cast(scale, Float);
+        p.scaleX = p.scaleY = value9 * scale2;
         p.dx = (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * z);
         p.dy = (0.06 + Math.random() * 0.24) * (0.3 + 0.7 * z);
         p.set_lifeS(1.0 + Math.random() * 2.0);
         var rtParticleValue50: Int = 300;
         var rtParticleValue51: Float = Math.random() * 0.9;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-        var var36: tool.FxTileCache.FxTile = assetsFxTile2._fxParallaxDust[Std.random(assetsFxTile2._fxParallaxDust.length)];
-        var var238: Float = -rtParticleValue50;
-        var var243: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var248: Float = var243 / this.fxSbAdd.scaleX;
-        var var254: Int;
-        if (var248 > 0.0) {
-            var var252: Int = Std.int(var248 + 0.5);
-            var254 = (var252 < var248 ? var252 + 1 : var252);
+        var fxParallaxDust: tool.FxTileCache.FxTile = assetsFxTile2._fxParallaxDust[Std.random(assetsFxTile2._fxParallaxDust.length)];
+        var value10: Float = -rtParticleValue50;
+        var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var value11: Float = customStageWidth2 / this.fxSbAdd.scaleX;
+        var n7: Int;
+        if (value11 > 0.0) {
+            var n8: Int = Std.int(value11 + 0.5);
+            n7 = (n8 < value11 ? n8 + 1 : n8);
         } else {
-            if (var248 < 0.0) {
-                var var258: Int = Std.int(var248 - 0.5);
-                var254 = (var258 < var248 ? var258 + 1 : var258);
+            if (value11 < 0.0) {
+                var n9: Int = Std.int(value11 - 0.5);
+                n7 = (n9 < value11 ? n9 + 1 : n9);
             } else {
-                var254 = 0;
+                n7 = 0;
             }
         }
-        var var265: Float = (var254 : Float) + rtParticleValue50;
-        var var269: Float = var238 + Math.random() * (var265 - var238);
-        var var271: Float = -rtParticleValue50;
-        var var276: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var281: Float = var276 / this.fxSbAdd.scaleY;
-        var var288: Int;
-        if (var281 > 0.0) {
-            var var285: Int = Std.int(var281 + 0.5);
-            var288 = (var285 < var281 ? var285 + 1 : var285);
+        var value12: Float = (n7 : Float) + rtParticleValue50;
+        var value13: Float = value10 + Math.random() * (value12 - value10);
+        var value14: Float = -rtParticleValue50;
+        var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var value15: Float = customStageHeight2 / this.fxSbAdd.scaleY;
+        var n10: Int;
+        if (value15 > 0.0) {
+            var n11: Int = Std.int(value15 + 0.5);
+            n10 = (n11 < value15 ? n11 + 1 : n11);
         } else {
-            if (var281 < 0.0) {
-                var var292: Int = Std.int(var281 - 0.5);
-                var288 = (var292 < var281 ? var292 + 1 : var292);
+            if (value15 < 0.0) {
+                var n12: Int = Std.int(value15 - 0.5);
+                n10 = (n12 < value15 ? n12 + 1 : n12);
             } else {
-                var288 = 0;
+                n10 = 0;
             }
         }
-        var var299: Float = (var288 : Float) + rtParticleValue50;
-        var var301: Float = var271 + Math.random() * (var299 - var271);
-        var rtParticleValue88: HParticle = this.fxPool.alloc(this.fxSbAdd, var36, var269, var301, (null : { var __alloc: Int; }), null);
+        var value16: Float = (n10 : Float) + rtParticleValue50;
+        var value17: Float = value14 + Math.random() * (value16 - value14);
+        var rtParticleValue88: HParticle = this.fxPool.alloc(this.fxSbAdd, fxParallaxDust, value13, value17, (null : { var __alloc: Int; }), null);
         var ratio2: Float = 1.0;
         var rBase2: Float = cast(16777215, UInt) >>> 16;
         var rMix2: Float = rBase2 + (((c >>> 16 : UInt) : Float) - rBase2) * ratio2;
@@ -547,9 +547,9 @@ class KillKingCinem extends KeyframesCinematic {
         var bMix2: Float = bBase2 + ((((c & 255) : UInt) : Float) - bBase2) * ratio2;
         rtParticleValue88.b = Std.int((bMix2 > 0.0 ? bMix2 + 0.5 : (bMix2 < 0.0 ? bMix2 - 0.5 : 0.0))) / 255.0;
         rtParticleValue88.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - rtParticleValue51)) * a, 0.0, 1.0);
-        var var385: Float = 0.4 + rtParticleValue51 * (0.2 + Math.random() * 0.2);
-        var var386: Float = cast(scale, Float);
-        rtParticleValue88.scaleX = rtParticleValue88.scaleY = var385 * var386;
+        var value18: Float = 0.4 + rtParticleValue51 * (0.2 + Math.random() * 0.2);
+        var scale3: Float = cast(scale, Float);
+        rtParticleValue88.scaleX = rtParticleValue88.scaleY = value18 * scale3;
         rtParticleValue88.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
         rtParticleValue88.dx = 0.7 + 3.0 * (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * rtParticleValue51);
         rtParticleValue88.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * rtParticleValue51);
@@ -557,42 +557,42 @@ class KillKingCinem extends KeyframesCinematic {
         var rtParticleValue98: Int = 300;
         var rtParticleValue99: Float = Math.random() * 0.9;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
-        var var440: tool.FxTileCache.FxTile = assetsFxTile3._fxParallaxDust[Std.random(assetsFxTile3._fxParallaxDust.length)];
-        var var444: Float = -rtParticleValue98;
-        var var449: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var454: Float = var449 / this.fxSbAdd.scaleX;
-        var var462: Int;
-        if (var454 > 0.0) {
-            var var458: Int = Std.int(var454 + 0.5);
-            var462 = (var458 < var454 ? var458 + 1 : var458);
+        var fxParallaxDust2: tool.FxTileCache.FxTile = assetsFxTile3._fxParallaxDust[Std.random(assetsFxTile3._fxParallaxDust.length)];
+        var value19: Float = -rtParticleValue98;
+        var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var value20: Float = customStageWidth3 / this.fxSbAdd.scaleX;
+        var n13: Int;
+        if (value20 > 0.0) {
+            var n14: Int = Std.int(value20 + 0.5);
+            n13 = (n14 < value20 ? n14 + 1 : n14);
         } else {
-            if (var454 < 0.0) {
-                var var466: Int = Std.int(var454 - 0.5);
-                var462 = (var466 < var454 ? var466 + 1 : var466);
+            if (value20 < 0.0) {
+                var n15: Int = Std.int(value20 - 0.5);
+                n13 = (n15 < value20 ? n15 + 1 : n15);
             } else {
-                var462 = 0;
+                n13 = 0;
             }
         }
-        var var473: Float = (var462 : Float) + rtParticleValue98;
-        var var477: Float = var444 + Math.random() * (var473 - var444);
-        var var479: Float = -rtParticleValue98;
-        var var484: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var489: Float = var484 / this.fxSbAdd.scaleY;
-        var var497: Int;
-        if (var489 > 0.0) {
-            var var493: Int = Std.int(var489 + 0.5);
-            var497 = (var493 < var489 ? var493 + 1 : var493);
+        var value21: Float = (n13 : Float) + rtParticleValue98;
+        var value22: Float = value19 + Math.random() * (value21 - value19);
+        var value23: Float = -rtParticleValue98;
+        var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var value24: Float = customStageHeight3 / this.fxSbAdd.scaleY;
+        var n16: Int;
+        if (value24 > 0.0) {
+            var n17: Int = Std.int(value24 + 0.5);
+            n16 = (n17 < value24 ? n17 + 1 : n17);
         } else {
-            if (var489 < 0.0) {
-                var var501: Int = Std.int(var489 - 0.5);
-                var497 = (var501 < var489 ? var501 + 1 : var501);
+            if (value24 < 0.0) {
+                var n18: Int = Std.int(value24 - 0.5);
+                n16 = (n18 < value24 ? n18 + 1 : n18);
             } else {
-                var497 = 0;
+                n16 = 0;
             }
         }
-        var var508: Float = (var497 : Float) + rtParticleValue98;
-        var var512: Float = var479 + Math.random() * (var508 - var479);
-        var rtParticleValue136: HParticle = this.fxPool.alloc(this.fxSbAdd, var440, var477, var512, (null : { var __alloc: Int; }), null);
+        var value25: Float = (n16 : Float) + rtParticleValue98;
+        var value26: Float = value23 + Math.random() * (value25 - value23);
+        var rtParticleValue136: HParticle = this.fxPool.alloc(this.fxSbAdd, fxParallaxDust2, value22, value26, (null : { var __alloc: Int; }), null);
         var ratio3: Float = 1.0;
         var rBase3: Float = cast(16777215, UInt) >>> 16;
         var rMix3: Float = rBase3 + (((c >>> 16 : UInt) : Float) - rBase3) * ratio3;
@@ -604,9 +604,9 @@ class KillKingCinem extends KeyframesCinematic {
         var bMix3: Float = bBase3 + ((((c & 255) : UInt) : Float) - bBase3) * ratio3;
         rtParticleValue136.b = Std.int((bMix3 > 0.0 ? bMix3 + 0.5 : (bMix3 < 0.0 ? bMix3 - 0.5 : 0.0))) / 255.0;
         rtParticleValue136.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - rtParticleValue99)) * a, 0.0, 1.0);
-        var var604: Float = 0.4 + rtParticleValue99 * (0.2 + Math.random() * 0.2);
-        var var605: Float = cast(scale, Float);
-        rtParticleValue136.scaleX = rtParticleValue136.scaleY = var604 * var605;
+        var value27: Float = 0.4 + rtParticleValue99 * (0.2 + Math.random() * 0.2);
+        var scale4: Float = cast(scale, Float);
+        rtParticleValue136.scaleX = rtParticleValue136.scaleY = value27 * scale4;
         rtParticleValue136.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
         rtParticleValue136.dx = 0.7 + 3.0 * (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * rtParticleValue99);
         rtParticleValue136.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * rtParticleValue99);

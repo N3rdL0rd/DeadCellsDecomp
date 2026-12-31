@@ -59,7 +59,7 @@ class QueenArena extends BiomeDisp {
     }
 
     public function initParallaxFXSpritebatch(inf: Rows.LevelParallaxRow, fxtile: h2d.Tile): { var p: Parallax; var sb: HSpriteBatch; } {
-        var var19: h2d.BlendMode;
+        var none: h2d.BlendMode;
         var bounds: h2d.col.Bounds = super.getParallaxBounds(inf);
         var p: Parallax = super.createBoundedParallax(Const.DP_BACKGROUND, bounds, inf.scrollX, inf.scrollY);
         var positionBounds: h2d.col.Bounds = (bounds != null ? bounds : this.lmap.bounds);
@@ -74,29 +74,29 @@ class QueenArena extends BiomeDisp {
         var infBlendMode: Int = inf.blendMode;
         switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
-                var19 = h2d.BlendMode.None;
+                none = h2d.BlendMode.None;
             case 1:
-                var19 = h2d.BlendMode.Alpha;
+                none = h2d.BlendMode.Alpha;
             case 2:
-                var19 = h2d.BlendMode.Add;
+                none = h2d.BlendMode.Add;
             case 3:
-                var19 = h2d.BlendMode.AlphaAdd;
+                none = h2d.BlendMode.AlphaAdd;
             case 4:
-                var19 = h2d.BlendMode.SoftAdd;
+                none = h2d.BlendMode.SoftAdd;
             case 5:
-                var19 = h2d.BlendMode.Multiply;
+                none = h2d.BlendMode.Multiply;
             case 6:
-                var19 = h2d.BlendMode.Erase;
+                none = h2d.BlendMode.Erase;
             case 7:
-                var19 = h2d.BlendMode.Screen;
+                none = h2d.BlendMode.Screen;
             case 8:
-                var19 = h2d.BlendMode.Sub;
+                none = h2d.BlendMode.Sub;
             case 9:
-                var19 = h2d.BlendMode.Max;
+                none = h2d.BlendMode.Max;
             case 10:
-                var19 = h2d.BlendMode.Min;
+                none = h2d.BlendMode.Min;
         }
-        spriteBatch.blendMode = var19;
+        spriteBatch.blendMode = none;
         return { p: p, sb: spriteBatch };
     }
 
@@ -125,17 +125,17 @@ class QueenArena extends BiomeDisp {
             var parallax_Bounds: h2d.col.Bounds = parallax_.bounds;
             var parallax_Bounds2: h2d.col.Bounds = parallax_.bounds;
             var boundsWidth: Float = (parallax_Bounds.xMax - parallax_Bounds.xMin) * cast(inf.fill.toX, Float) - (parallax_Bounds2.xMax - parallax_Bounds2.xMin) * cast(inf.fill.fromX, Float);
-            var var115: Float = boundsWidth / width;
+            var value: Float = boundsWidth / width;
             var nbFlames: Int;
-            if (var115 > 0.0) {
-                var var118: Int;
-                var118 = Std.int(var115 + 0.5);
-                nbFlames = (var118 < var115 ? var118 + 1 : var118);
+            if (value > 0.0) {
+                var n: Int;
+                n = Std.int(value + 0.5);
+                nbFlames = (n < value ? n + 1 : n);
             } else {
-                if (var115 < 0.0) {
-                    var var123: Int;
-                    var123 = Std.int(var115 - 0.5);
-                    nbFlames = (var123 < var115 ? var123 + 1 : var123);
+                if (value < 0.0) {
+                    var n2: Int;
+                    n2 = Std.int(value - 0.5);
+                    nbFlames = (n2 < value ? n2 + 1 : n2);
                 } else {
                     nbFlames = 0;
                 }
@@ -191,12 +191,12 @@ class QueenArena extends BiomeDisp {
                         fx1.onAnimManAlloc(fx1._animManager);
                     }
                 }
-                var var185: AnimManager;
-                var185 = fx1._animManager;
-                var var190: Float;
-                var190 = 0.4 + Math.random() * 0.19999999999999996;
-                if (!var185.destroyed && var185.stack.length > 0) {
-                    var185.stack[var185.stack.length - 1].speed = var190;
+                var animManager: AnimManager;
+                animManager = fx1._animManager;
+                var speed: Float;
+                speed = 0.4 + Math.random() * 0.19999999999999996;
+                if (!animManager.destroyed && animManager.stack.length > 0) {
+                    animManager.stack[animManager.stack.length - 1].speed = speed;
                 }
                 fxArray.push({ hbe: fx1, baseScale: fx1.scaleY });
                 fx1.scaleY = 0.0;
@@ -223,8 +223,8 @@ class QueenArena extends BiomeDisp {
                         fx2.onAnimManAlloc(fx2._animManager);
                     }
                 }
-                var var228: AnimManager;
-                var228 = fx2._animManager;
+                var animManager2: AnimManager;
+                animManager2 = fx2._animManager;
                 fx2._animManager.play(infTileName2, 99999, null);
                 var fx2Pivot2: SpritePivot;
                 fx2Pivot2 = fx2.pivot;
@@ -246,12 +246,12 @@ class QueenArena extends BiomeDisp {
                         fx2.onAnimManAlloc(fx2._animManager);
                     }
                 }
-                var var263: AnimManager;
-                var263 = fx2._animManager;
-                var var268: Float;
-                var268 = 0.4 + Math.random() * 0.19999999999999996;
-                if (!var263.destroyed && var263.stack.length > 0) {
-                    var263.stack[var263.stack.length - 1].speed = var268;
+                var animManager3: AnimManager;
+                animManager3 = fx2._animManager;
+                var speed2: Float;
+                speed2 = 0.4 + Math.random() * 0.19999999999999996;
+                if (!animManager3.destroyed && animManager3.stack.length > 0) {
+                    animManager3.stack[animManager3.stack.length - 1].speed = speed2;
                 }
                 fxArray.push({ hbe: fx2, baseScale: fx2.scaleY });
                 fx2.scaleY = 0.0;
@@ -352,13 +352,13 @@ class QueenArena extends BiomeDisp {
         var t: tool.FxTileCache.FxTile;
         super.updateBiomeFx();
         var cd2: Cooldown = this.cd;
-        var var113: Float = 0.2 * this.cd.baseFps;
-        var var9: Bool;
+        var value: Float = 0.2 * this.cd.baseFps;
+        var exists: Bool;
         if (cd2.fastCheck.exists(415236096)) {
-            var9 = true;
+            exists = true;
         } else {
-            cd2._setCd(415236096, var113, false, null);
-            var9 = false;
+            cd2._setCd(415236096, value, false, null);
+            exists = false;
         }
         var PIHALF: Float;
         var PI2: Float;
@@ -370,7 +370,7 @@ class QueenArena extends BiomeDisp {
         var i1: Int;
         var x: Float;
         var y: Float;
-        if (!var9 && this.sbFireFront != null) {
+        if (!exists && this.sbFireFront != null) {
             wrap = MLib.fwrap;
             sqrt = Math.sqrt;
             sin = Math.sin;
@@ -430,35 +430,35 @@ class QueenArena extends BiomeDisp {
                 var ry: Float = parallaxFireFront.y + y1;
                 var rpMargin = 100;
                 var rpX = rx - viewport.x;
-                var var84: Bool;
+                var flag: Bool;
                 if ((rpX < 0.0 ? -rpX : rpX) <= (viewport.wid >> 1) + rpMargin) {
                     var rpY = ry - viewport.y;
-                    var84 = (rpY < 0.0 ? -rpY : rpY) <= (viewport.hei >> 1) + rpMargin;
+                    flag = (rpY < 0.0 ? -rpY : rpY) <= (viewport.hei >> 1) + rpMargin;
                 } else {
-                    var84 = false;
+                    flag = false;
                 }
-                if (!var84) {
+                if (!flag) {
                     continue;
                 }
                 var n = 3;
-                var var107: Bool;
+                var flag2: Bool;
                 for (i in 0...n) {
                     var p = fx.allocExternal(sbFireFront, fx.getTile("fxDotLarge"), x1 + rnd(0.0, 15.0, true), y1 - rnd(30.0, 35.0), (null : { var __alloc: Int; }));
                     var frontInfColor: Int = cast(frontInf.color, Int);
                     {
-                        var rtChannelWeight204: Float = 1.0;
-                        var var81: Float = (((16777215 : UInt) >>> 16) : UInt);
-                        var var170: Float = ((frontInfColor >>> 16) : UInt);
-                        var var173: Float = var81 + (var170 - var81) * rtChannelWeight204;
-                        p.r = Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0))) / 255.0;
-                        var var187: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                        var var102: Float = ((frontInfColor >>> 8 & 255) : UInt);
-                        var var194: Float = var187 + (var102 - var187) * rtChannelWeight204;
-                        p.g = Std.int((var194 > 0.0 ? var194 + 0.5 : (var194 < 0.0 ? var194 - 0.5 : 0.0))) / 255.0;
-                        var var206: Float = (((16777215 : UInt) & 255) : UInt);
-                        var var104: Float = ((frontInfColor & 255) : UInt);
-                        var var211: Float = var206 + (var104 - var206) * rtChannelWeight204;
-                        p.b = Std.int((var211 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0))) / 255.0;
+                        var rtChannelWeight: Float = 1.0;
+                        var value2: Float = (((16777215 : UInt) >>> 16) : UInt);
+                        var value3: Float = ((frontInfColor >>> 16) : UInt);
+                        var value4: Float = value2 + (value3 - value2) * rtChannelWeight;
+                        p.r = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
+                        var value5: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                        var value6: Float = ((frontInfColor >>> 8 & 255) : UInt);
+                        var value7: Float = value5 + (value6 - value5) * rtChannelWeight;
+                        p.g = Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) / 255.0;
+                        var value8: Float = (((16777215 : UInt) & 255) : UInt);
+                        var value9: Float = ((frontInfColor & 255) : UInt);
+                        var value10: Float = value8 + (value9 - value8) * rtChannelWeight;
+                        p.b = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) / 255.0;
                     }
                     p.setFadeS(rnd(0.7, 1.0), 0.0, 1.0);
                     p.dx = rnd(0.0, 0.5, true);
@@ -484,8 +484,8 @@ class QueenArena extends BiomeDisp {
                     var p = fx.allocExternal(fxBgDisplaceSb, t, rx + rnd(0.0, 4.0, true), ry - rnd(50.0, 75.0), (null : { var __alloc: Int; }));
                     p.setFadeS(rnd(0.07, 0.09), 0.5, 0.5);
                     p.rotation = rnd(0.0, 6.28);
-                    var var80 = rnd(0.02, 0.03, true);
-                    p.dr = var80;
+                    var rnd2 = rnd(0.02, 0.03, true);
+                    p.dr = rnd2;
                     p.setScale(rnd(0.3, 0.45));
                     p.scaleMul = 0.985;
                     p.dx = rnd(0.1, 0.3);
@@ -494,8 +494,8 @@ class QueenArena extends BiomeDisp {
                 }
             }
         }
-        var9 = this.cd.fastCheck.exists(419430400);
-        if (!var9) {
+        exists = this.cd.fastCheck.exists(419430400);
+        if (!exists) {
             {
                 wrap = MLib.fwrap;
                 sqrt = Math.sqrt;
@@ -554,12 +554,12 @@ class QueenArena extends BiomeDisp {
                     p.scaleX = p.scaleY = rnd(0.5, 1.0);
                     p.a = rnd(0.4, 0.7);
                     p.playAnimAndKill(fxCommon, id, rnd(0.5, 1.5));
-                    var var288: Float = i1 * rnd(0.5, 0.5);
+                    var value11: Float = i1 * rnd(0.5, 0.5);
 
-                    var var291: Float = var288 * p.fps;
-                    var var293: Float = (var291 < 0.0 ? 0.0 : var291);
-                    p.visible = !p.killed && var293 <= 0.0;
-                    p.delayF = var293;
+                    var value12: Float = value11 * p.fps;
+                    var value13: Float = (value12 < 0.0 ? 0.0 : value12);
+                    p.visible = !p.killed && value13 <= 0.0;
+                    p.delayF = value13;
                 }
             }
             var cd4: Cooldown = this.cd;
@@ -572,17 +572,17 @@ class QueenArena extends BiomeDisp {
 
     public override function update(): Void {
         super.update();
-        var var15: Int = this.flameFxBefore.length - 1;
-        for (i in 1...var15) {
-            var var26: Float;
-            var26 = this.flameFxBefore[i].baseScale + (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1);
-            this.flameFxBefore[i].baseScale = (var26 < 0.5 ? 0.5 : (var26 > 1.5 ? 1.5 : var26));
+        var n: Int = this.flameFxBefore.length - 1;
+        for (i in 1...n) {
+            var value: Float;
+            value = this.flameFxBefore[i].baseScale + (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1);
+            this.flameFxBefore[i].baseScale = (value < 0.5 ? 0.5 : (value > 1.5 ? 1.5 : value));
         }
-        var var39: Int = this.flameFxBehind.length - 1;
-        for (i in 1...var39) {
-            var var59: Float;
-            var59 = this.flameFxBehind[i].baseScale + (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1);
-            this.flameFxBehind[i].baseScale = (var59 < 0.5 ? 0.5 : (var59 > 1.5 ? 1.5 : var59));
+        var n2: Int = this.flameFxBehind.length - 1;
+        for (i in 1...n2) {
+            var value2: Float;
+            value2 = this.flameFxBehind[i].baseScale + (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1);
+            this.flameFxBehind[i].baseScale = (value2 < 0.5 ? 0.5 : (value2 > 1.5 ? 1.5 : value2));
         }
     }
 
@@ -592,8 +592,8 @@ class QueenArena extends BiomeDisp {
             var toRotateP: Parallax;
             toRotateP = toRotate.p;
             toRotateP.posChanged = true;
-            var rotation2: Float;
-            rotation2 = toRotateP.rotation;
+            var rotation: Float;
+            rotation = toRotateP.rotation;
             @:bypassAccessor toRotateP.rotation += this.tmod * toRotate.speed;
         }
         var ratioLightUp: Float;

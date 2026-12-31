@@ -28,60 +28,60 @@ class PipeFall extends en.Deco {
             this.heiWater = h * 24;
             this.forCastle = true;
         }
-        var var19: LevelMap = (this._level == null ? null : this._level.map);
-        this.waterSurfaceY = var19.getWaterSurfaceY(this.cx, this.cy);
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        this.waterSurfaceY = levelMap.getWaterSurfaceY(this.cx, this.cy);
     }
 
     public override function initGfx(): Void {
         super.initGfx();
-        var slib2: SpriteLib = this._level.slib;
-        var var6: Null<Float> = 0.5;
-        var var7: Null<Float> = (this.forCastle ? 0.5 : cast 1);
-        super.initSprite(slib2, "pipeFront", var6, var7, Const.DP_ROOM_WALLS, true, 0.85, this._level.norm);
+        var slib: SpriteLib = this._level.slib;
+        var value: Null<Float> = 0.5;
+        var value2: Null<Float> = (this.forCastle ? 0.5 : cast 1);
+        super.initSprite(slib, "pipeFront", value, value2, Const.DP_ROOM_WALLS, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         var tileWater: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("pipeFrontWater.png", hxd.res.Image); }) : hxd.res.Image).toTile().clone();
         this.widWater = tileWater.width;
-        var var26: LevelMap = (this._level == null ? null : this._level.map);
-        var color: Int = var26.biome.water;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var color: Int = levelMap.biome.water;
         this.cont = new h2d.Object(null);
         var cont2: h2d.Object = this.cont;
         cont2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         cont2.y = this.waterSurfaceY - this.heiWater;
         var cont3: h2d.Object = this.cont;
-        var var79: Float = 0.6 + Math.random() * 0.20000000000000007;
-        cont3.scaleX = var79;
+        var scaleX: Float = 0.6 + Math.random() * 0.20000000000000007;
+        cont3.scaleX = scaleX;
         this._level.scroller.addChildAt(this.cont, Const.DP_ROOM_BACK_DECO);
         tileWater.setSize(this.widWater, this.heiWater);
         this.water = new h2d.Bitmap(tileWater, this.cont);
         this.water.set_tileWrap(true);
-        var var89: Float = 0.5 + Math.random() * 0.19999999999999996;
-        this.water.alpha = var89;
-        var water2: h2d.Bitmap = this.water;
-        water2.x = -32.0;
+        var alpha: Float = 0.5 + Math.random() * 0.19999999999999996;
+        this.water.alpha = alpha;
+        var water: h2d.Bitmap = this.water;
+        water.x = -32.0;
         var waterColor: h3d.Vector = this.water.color;
-        var var94: pr.Level = this._level;
-        var var29: Int = Std.int(255.0) << 24 | color;
-        waterColor.x = (var29 >> 16 & 255) / 255.0;
-        waterColor.y = (var29 >> 8 & 255) / 255.0;
-        waterColor.z = (var29 & 255) / 255.0;
-        waterColor.w = (var29 >>> 24) / 255.0;
+        var level2: pr.Level = this._level;
+        var n: Int = Std.int(255.0) << 24 | color;
+        waterColor.x = (n >> 16 & 255) / 255.0;
+        waterColor.y = (n >> 8 & 255) / 255.0;
+        waterColor.z = (n & 255) / 255.0;
+        waterColor.w = (n >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(this.water, "MainBackWalls", true);
-        var var120: Null<Float> = 0.5;
-        var var122: Null<Float> = cast 1;
-        if (var122 == null) {
-            var122 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var120 == null) {
-            var120 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "pipeWaterTop", 0, null);
         if (null != null) {
             null.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var120, Float);
-        pivot2.centerFactorY = cast(var122, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (null != null) {
@@ -95,31 +95,31 @@ class PipeFall extends en.Deco {
         top3.scaleX = this.cont.scaleX;
         this.top.alpha = this.water.alpha;
         var topColor: h3d.Vector = this.top.color;
-        var var153: Null<Float> = 1.0;
-        if (var153 == null) {
-            var153 = 1.0;
+        var value3: Null<Float> = 1.0;
+        if (value3 == null) {
+            value3 = 1.0;
         }
-        var var33: Int = Std.int(cast(var153, Float) * 255.0) << 24 | color;
-        topColor.x = (var33 >> 16 & 255) / 255.0;
-        topColor.y = (var33 >> 8 & 255) / 255.0;
-        topColor.z = (var33 & 255) / 255.0;
-        topColor.w = (var33 >>> 24) / 255.0;
+        var n2: Int = Std.int(cast(value3, Float) * 255.0) << 24 | color;
+        topColor.x = (n2 >> 16 & 255) / 255.0;
+        topColor.y = (n2 >> 8 & 255) / 255.0;
+        topColor.z = (n2 & 255) / 255.0;
+        topColor.w = (n2 >>> 24) / 255.0;
         this._level.scroller.addChildAt(this.top, Const.DP_ROOM_BACK_DECO);
-        var var187: Null<Float> = 0.5;
-        var var189: Null<Float> = 0.5;
-        if (var189 == null) {
-            var189 = 0.0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var187 == null) {
-            var187 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(Assets.fx, "pipeWaterSpec", 0, null);
         if (null != null) {
             null.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var187, Float);
-        pivot3.centerFactorY = cast(var189, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (null != null) {
@@ -134,15 +134,15 @@ class PipeFall extends en.Deco {
         var spec3: HSprite = this.spec;
         spec3.scaleX = this.cont.scaleX;
         var specColor: h3d.Vector = this.spec.color;
-        var var229: Null<Float> = 1.0;
-        if (var229 == null) {
-            var229 = 1.0;
+        var value4: Null<Float> = 1.0;
+        if (value4 == null) {
+            value4 = 1.0;
         }
-        var var237: Int = Std.int(cast(var229, Float) * 255.0) << 24 | color;
-        specColor.x = (var237 >> 16 & 255) / 255.0;
-        specColor.y = (var237 >> 8 & 255) / 255.0;
-        specColor.z = (var237 & 255) / 255.0;
-        specColor.w = (var237 >>> 24) / 255.0;
+        var n3: Int = Std.int(cast(value4, Float) * 255.0) << 24 | color;
+        specColor.x = (n3 >> 16 & 255) / 255.0;
+        specColor.y = (n3 >> 8 & 255) / 255.0;
+        specColor.z = (n3 & 255) / 255.0;
+        specColor.w = (n3 >>> 24) / 255.0;
         this._level.scroller.addChildAt(this.spec, Const.DP_ROOM_BACK_DECO);
         this.speedWater = 3.0 + Math.random() * 2.0;
     }
@@ -165,8 +165,8 @@ class PipeFall extends en.Deco {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.y = this.cont.y + 31.0;
+        var spr: HSprite = this.spr;
+        spr.y = this.cont.y + 31.0;
         this.water.tile.setPosition(0, Std.int(pr.Game.ME.ftime * -this.speedWater));
         if (!this.cd._hasSetF(411041792, 0.15 * this.cd.baseFps, false)) {
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.35 + 0.0 * (this.widWater / 3.0), this.waterSurfaceY);

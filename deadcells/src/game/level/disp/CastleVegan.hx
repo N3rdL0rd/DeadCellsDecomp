@@ -17,17 +17,17 @@ class CastleVegan extends Castle {
         for (m in r.getMarkersOfType("CustomDeco")) {
             if (m.customId == "LandmarkVegan" && this.landmarksActivated) {
                 super.addTile(this.groupBackWallProps, "landmarkVegan", r.x + m.cx, r.y + m.cy, 0.0, 0.0, 0.0, 0.0, 262144, null, null, null, null, null);
-                var var48: Null<Float>;
-                var48 = 0.0;
-                var var50: Null<Float>;
-                var50 = 0;
+                var centerFactorX: Null<Float>;
+                centerFactorX = 0.0;
+                var centerFactorY: Null<Float>;
+                centerFactorY = 0;
                 var smooth: Null<Bool> = null;
                 var parent: h2d.Object = null;
-                if (var50 == null) {
-                    var50 = 0.0;
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var48 == null) {
-                    var48 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
                 var glow: HSprite;
                 glow = new HSprite(this.level.slib, "landmarkVeganGlow", 0);
@@ -36,8 +36,8 @@ class CastleVegan extends Castle {
                 }
                 var glowPivot: SpritePivot;
                 glowPivot = glow.pivot;
-                glowPivot.centerFactorX = cast(var48, Float);
-                glowPivot.centerFactorY = cast(var50, Float);
+                glowPivot.centerFactorX = cast(centerFactorX, Float);
+                glowPivot.centerFactorY = cast(centerFactorY, Float);
                 glowPivot.usingFactor = true;
                 glowPivot.isUndefined = false;
                 if (smooth != null) {

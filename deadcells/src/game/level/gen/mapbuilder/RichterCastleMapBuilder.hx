@@ -20,7 +20,7 @@ class RichterCastleMapBuilder extends MapBuilder {
 
     public override function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Bool>, drooms: Array<Room>): Void {
         var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
+        var byId: haxe.ds.StringMap<Dynamic>;
         if (rn.subTeleportTo != null) {
             rn.addGenData({ subTeleportTo: rn.subTeleportTo.id });
         }
@@ -83,20 +83,20 @@ class RichterCastleMapBuilder extends MapBuilder {
                 t = RoomLinkType.Exit;
                 peerNode = rn.children[idx];
             }
-            var var167: Bool = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
+            var flag: Bool = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
             var lnkVert: Bool;
             lnkVert = lnk.vert;
             var dir: Direction;
             switch (t) {
                 case Enter:
                     if (lnkVert) {
-                        if (var167) {
+                        if (flag) {
                             dir = Direction.Down;
                         } else {
                             dir = Direction.Up;
                         }
                     } else {
-                        if (var167) {
+                        if (flag) {
                             dir = Direction.Right;
                         } else {
                             dir = Direction.Left;
@@ -104,13 +104,13 @@ class RichterCastleMapBuilder extends MapBuilder {
                     }
                 case Exit:
                     if (lnkVert) {
-                        if (var167) {
+                        if (flag) {
                             dir = Direction.Up;
                         } else {
                             dir = Direction.Down;
                         }
                     } else {
-                        if (var167) {
+                        if (flag) {
                             dir = Direction.Left;
                         } else {
                             dir = Direction.Right;
@@ -137,7 +137,7 @@ class RichterCastleMapBuilder extends MapBuilder {
                 dat.setCell(rn.x + p.cx, rn.y + p.cy, cellValue);
                 for (m in rd.markers.copy()) {
                     dataRoomMarker = Data.roomMarker;
-                    byId2 = dataRoomMarker.byId;
+                    byId = dataRoomMarker.byId;
                     if (!(cast dataRoomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
                     }

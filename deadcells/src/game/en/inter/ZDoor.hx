@@ -36,19 +36,19 @@ class ZDoor extends en.Interactive {
         this.activationPriority = 1.0;
         this.onScreenPadding = 200;
         super.setAffectS(31, 99999.0);
-        var var13: LevelMap = (this._level == null ? null : this._level.map);
-        var var34: Int = this.cx + 3;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var n: Int = this.cx + 3;
         var cy2: Int = this.cy;
-        var var24: Bool;
-        if (!(var13.hasColl(var34, cy2))) {
-            var var20: LevelMap = (this._level == null ? null : this._level.map);
-            var var51: Int = this.cx + 4;
+        var hasColl: Bool;
+        if (!(levelMap.hasColl(n, cy2))) {
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var n2: Int = this.cx + 4;
             var cy3: Int = this.cy;
-            var24 = var20.hasColl(var51, cy3);
+            hasColl = levelMap2.hasColl(n2, cy3);
         } else {
-            var24 = true;
+            hasColl = true;
         }
-        if (var24) {
+        if (hasColl) {
             if (this.onDirChange != null && this.dir != -1) {
                 this.onDirChange(-1);
             }
@@ -60,16 +60,16 @@ class ZDoor extends en.Interactive {
     public override function dispose(): Void {
         super.dispose();
         if (this.arrow != null) {
-            var arrow2: HSprite = this.arrow;
-            if (arrow2 != null && arrow2.parent != null) {
-                arrow2.parent.removeChild(arrow2);
+            var arrow: HSprite = this.arrow;
+            if (arrow != null && arrow.parent != null) {
+                arrow.parent.removeChild(arrow);
             }
             this.arrow = null;
         }
         if (this.clueIcon != null) {
-            var clueIcon2: HSprite = this.clueIcon;
-            if (clueIcon2 != null && clueIcon2.parent != null) {
-                clueIcon2.parent.removeChild(clueIcon2);
+            var clueIcon: HSprite = this.clueIcon;
+            if (clueIcon != null && clueIcon.parent != null) {
+                clueIcon.parent.removeChild(clueIcon);
             }
             this.clueIcon = null;
         }
@@ -105,18 +105,18 @@ class ZDoor extends en.Interactive {
     }
 
     public function getClueIconId(forMap: Bool): String {
-        var var4: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var4 = null;
+            roomAt = null;
         } else {
-            var var6: LevelMap = (this._level == null ? null : this._level.map);
-            var4 = var6.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        for (zl in var4.zLinks) {
+        for (zl in roomAt.zLinks) {
             if (zl.id == this.linkId && zl.contentClue != null) {
-                var var21: Int;
-                var21 = Type.enumIndex(zl.contentClue);
-                switch (var21) {
+                var enumIndex: Int;
+                enumIndex = Type.enumIndex(zl.contentClue);
+                switch (enumIndex) {
                     case 0:
                         return (forMap ? "minimapExitVisitedChest" : "minimapGoldChest");
                     case 1:
@@ -140,9 +140,9 @@ class ZDoor extends en.Interactive {
         if (Main.ME.options.backgroundDarkenerShow && Main.ME.options.backgroundDarkenerAlpha > 0.0) {
             this.backLayer = Const.DP_ROOM_BACK;
         }
-        var slib2: SpriteLib = this._level.slib;
+        var slib: SpriteLib = this._level.slib;
         var frame: Int = 0;
-        var tname: String = (frame >= 0 && slib2.groups.exists("ZDoor") && (slib2.groups.get("ZDoor") : LibGroup).frames.length > frame ? "ZDoor" : "exitDoor");
+        var tname: String = (frame >= 0 && slib.groups.exists("ZDoor") && (slib.groups.get("ZDoor") : LibGroup).frames.length > frame ? "ZDoor" : "exitDoor");
         if (this._level.map.forcedBiome == "Castle") {
             var destMapForcedBiome: String = this.destMap.forcedBiome;
             if (destMapForcedBiome != null) {
@@ -159,27 +159,27 @@ class ZDoor extends en.Interactive {
         super.initSprite(this._level.slib, tname, 0.5, cast 1, this.backLayer, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var var117: Null<Int> = 0;
-        var var119: Null<Float> = 0.5;
-        var var121: Null<Float> = 0.5;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var smooth121: Null<Bool> = null;
         var parent121: h2d.Object = null;
-        if (var121 == null) {
-            var121 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var119 == null) {
-            var119 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var117 == null) {
-            var117 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", var117);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", n);
         if (parent121 != null) {
             parent121.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var119, Float);
-        pivot2.centerFactorY = cast(var121, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (smooth121 != null) {
@@ -189,27 +189,27 @@ class ZDoor extends en.Interactive {
         this._level.scroller.addChildAt(this.arrow, Const.DP_ROOM_FRONT);
         var cid: String = this.getClueIconId(false);
         if (cid != null) {
-            var var137: Null<Int> = 0;
-            var var139: Null<Float> = 0.5;
-            var var46: Null<Float> = 0.5;
+            var n2: Null<Int> = 0;
+            var centerFactorX2: Null<Float> = 0.5;
+            var centerFactorY2: Null<Float> = 0.5;
             var smooth46: Null<Bool> = null;
             var parent46: h2d.Object = null;
-            if (var46 == null) {
-                var46 = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var139 == null) {
-                var139 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
-            if (var137 == null) {
-                var137 = 0;
+            if (n2 == null) {
+                n2 = 0;
             }
-            var hSprite2: HSprite = new HSprite(Assets.gameElements, cid, var137);
+            var hSprite2: HSprite = new HSprite(Assets.gameElements, cid, n2);
             if (parent46 != null) {
                 parent46.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(var139, Float);
-            pivot3.centerFactorY = cast(var46, Float);
+            pivot3.centerFactorX = cast(centerFactorX2, Float);
+            pivot3.centerFactorY = cast(centerFactorY2, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
             if (smooth46 != null) {
@@ -230,17 +230,17 @@ class ZDoor extends en.Interactive {
             }
         }
         if (glowColor != null) {
-            var var172: Int = cast(glowColor, Int);
+            var glowColor2: Int = cast(glowColor, Int);
             var shared0_00392156862745098: Float = 0.00392156862745098;
-            var var179: Float = (var172 >> 16 & 255) * shared0_00392156862745098;
-            var var184: Float = (var172 >> 8 & 255) * shared0_00392156862745098;
-            var var187: Float = (var172 & 255) * shared0_00392156862745098;
-            var var190: Float = (var172 >>> 24) * shared0_00392156862745098;
-            var179 *= 0.3;
-            var184 *= 0.3;
-            var187 *= 0.3;
-            var color: Int = (((Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (var190 < lo) x = lo; else if (var190 > hi) x = hi; else x = var190; x; }) * 255.0 + 0.499) << 24) | Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (var179 < lo) x = lo; else if (var179 > hi) x = hi; else x = var179; x; }) * 255.0 + 0.499) << 16) | Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (var184 < lo) x = lo; else if (var184 > hi) x = hi; else x = var184; x; }) * 255.0 + 0.499) << 8);
-            var blue: Float = ({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (var187 < lo) x = lo; else if (var187 > hi) x = hi; else x = var187; x; }) * 255.0 + 0.499;
+            var value: Float = (glowColor2 >> 16 & 255) * shared0_00392156862745098;
+            var value2: Float = (glowColor2 >> 8 & 255) * shared0_00392156862745098;
+            var value3: Float = (glowColor2 & 255) * shared0_00392156862745098;
+            var value4: Float = (glowColor2 >>> 24) * shared0_00392156862745098;
+            value *= 0.3;
+            value2 *= 0.3;
+            value3 *= 0.3;
+            var color: Int = (((Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (value4 < lo) x = lo; else if (value4 > hi) x = hi; else x = value4; x; }) * 255.0 + 0.499) << 24) | Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (value < lo) x = lo; else if (value > hi) x = hi; else x = value; x; }) * 255.0 + 0.499) << 16) | Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (value2 < lo) x = lo; else if (value2 > hi) x = hi; else x = value2; x; }) * 255.0 + 0.499) << 8);
+            var blue: Float = ({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (value3 < lo) x = lo; else if (value3 > hi) x = hi; else x = value3; x; }) * 255.0 + 0.499;
             var glowParams: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: color | Std.int(blue) }];
             var glow: GlowKey = new GlowKey(cast glowParams);
             if ((cast this.spr.getShader(GlowKey) : GlowKey) != null) {
@@ -248,14 +248,14 @@ class ZDoor extends en.Interactive {
             }
             (cast this.spr.addShader(glow) : GlowKey);
         }
-        var var90: tool.EntityLight;
+        var confLight: tool.EntityLight;
         switch (this._level.map.id) {
             case "Castle":
             var destMapForcedBiome3: String = this.destMap.forcedBiome;
             if (destMapForcedBiome3 == null) {
-                var90 = super.createConfLight("CastleZDoor");
+                confLight = super.createConfLight("CastleZDoor");
             } else {
-                var90 = switch (destMapForcedBiome3) {
+                confLight = switch (destMapForcedBiome3) {
                     case "CastleAlchemy": super.createConfLight("CastleZDoorAlchemy");
                     case "CastleTorture": super.createConfLight("CastleZDoorTorture");
                     case "CastleVegan": super.createConfLight("CastleZDoorVegan");
@@ -263,15 +263,15 @@ class ZDoor extends en.Interactive {
                 }
             }
             case "Cemetery":
-            var90 = super.createConfLight("ZDoorCemetery");
+            confLight = super.createConfLight("ZDoorCemetery");
             case "StiltVillage":
-            var90 = super.createConfLight("ZDoorStilt");
+            confLight = super.createConfLight("ZDoorStilt");
             default:
             var destMapForcedBiome2: String = this.destMap.forcedBiome;
             if (destMapForcedBiome2 == null) {
-                var90 = super.createConfLight("ZDoorGeneric");
+                confLight = super.createConfLight("ZDoorGeneric");
             } else {
-                var90 = switch (destMapForcedBiome2) {
+                confLight = switch (destMapForcedBiome2) {
                     case "CastleAlchemy": super.createConfLight("CastleZDoorAlchemy");
                     case "CastleTorture": super.createConfLight("CastleZDoorTorture");
                     case "CastleVegan": super.createConfLight("CastleZDoorVegan");
@@ -279,7 +279,7 @@ class ZDoor extends en.Interactive {
                 }
             }
         }
-        this.defLight = var90;
+        this.defLight = confLight;
     }
 
     public override function onApplyOptions(): Void {
@@ -291,16 +291,16 @@ class ZDoor extends en.Interactive {
     public override function disposeGfx(): Void {
         super.disposeGfx();
         if (this.arrow != null) {
-            var arrow2: HSprite = this.arrow;
-            if (arrow2 != null && arrow2.parent != null) {
-                arrow2.parent.removeChild(arrow2);
+            var arrow: HSprite = this.arrow;
+            if (arrow != null && arrow.parent != null) {
+                arrow.parent.removeChild(arrow);
             }
             this.arrow = null;
         }
         if (this.clueIcon != null) {
-            var clueIcon2: HSprite = this.clueIcon;
-            if (clueIcon2 != null && clueIcon2.parent != null) {
-                clueIcon2.parent.removeChild(clueIcon2);
+            var clueIcon: HSprite = this.clueIcon;
+            if (clueIcon != null && clueIcon.parent != null) {
+                clueIcon.parent.removeChild(clueIcon);
             }
             this.clueIcon = null;
         }
@@ -330,20 +330,20 @@ class ZDoor extends en.Interactive {
             var arrow2: HSprite = this.arrow;
             arrow2.x = (this.cx + this.xr) * 24.0;
             var arrow3: HSprite = this.arrow;
-            var var80: Float = this.cy + this.yr;
-            var var89: Float = Math.sin(pr.Game.ME.ftime * 0.1) * 12.0;
-            arrow3.y = var80 * 24.0 - 82.0 - (var89 < 0.0 ? -var89 : var89);
+            var value: Float = this.cy + this.yr;
+            var value2: Float = Math.sin(pr.Game.ME.ftime * 0.1) * 12.0;
+            arrow3.y = value * 24.0 - 82.0 - (value2 < 0.0 ? -value2 : value2);
             var arrow4: HSprite = this.arrow;
             arrow4.rotation = 1.57;
             var close: Bool = false;
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-                var var99: Float;
+                var value3: Float;
                 if (e == null) {
-                    var99 = 99999.0;
+                    value3 = 99999.0;
                 } else {
-                    var var101: Float;
+                    var value4: Float;
                     if (e == null) {
-                        var101 = 99999.0;
+                        value4 = 99999.0;
                     } else {
                         var cx2: Int;
                         cx2 = this.cx;
@@ -351,47 +351,47 @@ class ZDoor extends en.Interactive {
                         cx3 = this.cx;
                         var xr2: Float;
                         xr2 = this.xr;
-                        var var106: Float;
-                        var106 = cx3 + this.xr;
+                        var value5: Float;
+                        value5 = cx3 + this.xr;
                         var eCx: Int;
                         eCx = e.cx;
                         var eCx2: Float;
                         eCx2 = e.cx;
                         var eXr: Float;
                         eXr = e.xr;
-                        var var110: Float;
-                        var110 = var106 - (eCx2 + e.xr);
+                        var value6: Float;
+                        value6 = value5 - (eCx2 + e.xr);
                         var cy2: Int;
                         cy2 = this.cy;
                         var cy3: Float;
                         cy3 = this.cy;
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var114: Float;
-                        var114 = cy3 + this.yr;
-                        var hei2: Float;
-                        hei2 = this.hei;
-                        var var116: Float;
-                        var116 = var114 - 0.020833333333333332 * this.hei;
+                        var value7: Float;
+                        value7 = cy3 + this.yr;
+                        var hei: Float;
+                        hei = this.hei;
+                        var value8: Float;
+                        value8 = value7 - 0.020833333333333332 * this.hei;
                         var eCy: Int;
                         eCy = e.cy;
                         var eCy2: Float;
                         eCy2 = e.cy;
                         var eYr: Float;
                         eYr = e.yr;
-                        var var120: Float;
-                        var120 = eCy2 + e.yr;
+                        var value9: Float;
+                        value9 = eCy2 + e.yr;
                         var eHei: Float;
                         eHei = e.hei;
-                        var var123: Float;
-                        var123 = var116 - (var120 - 0.020833333333333332 * e.hei);
-                        var101 = var110 * var110 + var123 * var123;
+                        var value10: Float;
+                        value10 = value8 - (value9 - 0.020833333333333332 * e.hei);
+                        value4 = value6 * value6 + value10 * value10;
                     }
-                    var99 = Math.sqrt(var101);
+                    value3 = Math.sqrt(value4);
                 }
-                var var157: Bool;
-                if (var99 <= 5.0) {
-                    var var32: Bool;
+                var tr0Var397_2: Bool;
+                if (value3 <= 5.0) {
+                    var flag: Bool;
                     var tr0Var165: LevelMap;
                     var tr0Var27: LevelMap;
                     var tr0Var251: LevelMap;
@@ -413,7 +413,7 @@ class ZDoor extends en.Interactive {
                         tr0Var24 = false;
                     }
                     if (tr0Var24) {
-                        var157 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                        tr0Var397_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var tr0Var132: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var tr0Var140: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -533,7 +533,7 @@ class ZDoor extends en.Interactive {
                                 tr0Var377 = true;
                             }
                             if (tr0Var377) {
-                                var157 = false;
+                                tr0Var397_2 = false;
                             } else {
                                 var tr0Var380: Int = tr0Var162 - tr0Var140;
                                 var tr0Var381: Int = tr0Var149 - tr0Var132;
@@ -665,7 +665,7 @@ class ZDoor extends en.Interactive {
                                         }
                                     }
                                 }
-                                var157 = tr0Var397;
+                                tr0Var397_2 = tr0Var397;
                             }
                         } else {
                             var tr0Var634: Int = tr0Var132;
@@ -674,7 +674,7 @@ class ZDoor extends en.Interactive {
                             var tr0Var637: Int = tr0Var162;
                             var tr0Var66: ((Int, Int) -> Bool) = (tr0RtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (!(tr0Var66(tr0Var132, tr0Var140) && tr0Var66(tr0Var149, tr0Var162))) {
-                                var157 = false;
+                                tr0Var397_2 = false;
                             } else {
                                 var tr0Var641: Int = tr0Var162 - tr0Var140;
                                 var tr0Var642: Int = tr0Var149 - tr0Var132;
@@ -728,23 +728,23 @@ class ZDoor extends en.Interactive {
                                         }
                                     }
                                 }
-                                var157 = tr0Var662;
+                                tr0Var397_2 = tr0Var662;
                             }
                         }
                     }
                 } else {
-                    var157 = false;
+                    tr0Var397_2 = false;
                 }
-                if (var157) {
+                if (tr0Var397_2) {
                     close = true;
                     break;
                 }
             }
             var arrow5: HSprite = this.arrow;
-            var alpha2: Float = arrow5.alpha;
-            var var728: Int = (close ? 1 : 0);
+            var alpha: Float = arrow5.alpha;
+            var n: Int = (close ? 1 : 0);
             var arrowAlpha: Float = this.arrow.alpha;
-            arrow5.alpha = alpha2 + (var728 - arrowAlpha) * 0.1;
+            arrow5.alpha = alpha + (n - arrowAlpha) * 0.1;
         }
         if (this.clueIcon != null) {
             var clueIcon2: HSprite = this.clueIcon;
@@ -761,45 +761,45 @@ class ZDoor extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var24: Bool;
+        var flag: Bool;
         if (!this.lockZDoor && (!this._level.game.isBossRush() || this._level.map.id == "BossRushHUB" || !this._level.game.bossRush.hasBossRemaining(null)) && super.canBeActivated(by)) {
             if (by._level != null) {
-                var var37: LevelMap = (by._level == null ? null : by._level.map);
-                if (var37 != null) {
-                    var var40: LevelMap = (by._level == null ? null : by._level.map);
+                var levelMap: LevelMap = (by._level == null ? null : by._level.map);
+                if (levelMap != null) {
+                    var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
                     var byCx: Int;
                     byCx = by.cx;
-                    var var42: Int;
-                    var42 = by.cy + 1;
-                    var var66: LevelMap;
-                    var var68: Int;
-                    var var69: Int;
-                    if ((var40.hasColl(byCx, var42)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
-                        var24 = true;
+                    var n: Int;
+                    n = by.cy + 1;
+                    var levelMap3: LevelMap;
+                    var cx: Int;
+                    var cy: Int;
+                    if ((levelMap2.hasColl(byCx, n)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                        flag = true;
                     } else {
                         if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
                             if (by._level == null) {
-                                var66 = null;
+                                levelMap3 = null;
                             } else {
-                                var66 = by._level.map;
+                                levelMap3 = by._level.map;
                             }
-                            var68 = by.cx;
-                            var69 = by.cy;
-                            var24 = var68 >= 0 && var68 < var66.wid && var69 >= 0 && var69 < var66.hei && var66.collisions[var68 + var69 * var66.wid] & 512 != 0;
+                            cx = by.cx;
+                            cy = by.cy;
+                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                         } else {
-                            var24 = false;
+                            flag = false;
                         }
                     }
                 } else {
-                    var24 = false;
+                    flag = false;
                 }
             } else {
-                var24 = false;
+                flag = false;
             }
         } else {
-            var24 = false;
+            flag = false;
         }
-        if (var24) {
+        if (flag) {
             return !by.cd.fastCheck.exists(1128267776);
         }
         return false;

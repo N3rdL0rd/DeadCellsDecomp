@@ -17,8 +17,8 @@ class CrossBow extends tool.weap.BaseBow {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onBowChargeStart(): Void {
@@ -34,13 +34,13 @@ class CrossBow extends tool.weap.BaseBow {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             atk.overrideBaseDamage(1);
             atk.addTag(12);
-            var owner2: Entity = this.owner;
-            var var3: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-            var var53: Null<Float> = super.get_curSkillInf().props.speed;
-            if (var53 == null) {
-                var53 = 1.0;
+            var owner: Entity = this.owner;
+            var value: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
+            var speed: Null<Float> = super.get_curSkillInf().props.speed;
+            if (speed == null) {
+                speed = 1.0;
             }
-            var b: en.Bullet = new en.Bullet(owner2, atk, var3, var53, "smallArrow");
+            var b: en.Bullet = new en.Bullet(owner, atk, value, speed, "smallArrow");
             b.init();
             b.shootFromWeapon(this);
             b.pierceCount += -99;
@@ -52,87 +52,87 @@ class CrossBow extends tool.weap.BaseBow {
                         bSpr.set(null, "kunai");
             b.ignoreTrashMobs = true;
             b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
-        var var8: Float;
-        var var34: Float;
-        var var41: Float;
-        var var54: Float;
-        var var60: Int;
-        var var78: Float;
-        var var80: Float;
-        var var90: Float;
-        var var103: Float;
-        var var153: Int;
-        var var167: Float;
-        var var210: Float;
+        var value2: Float;
+        var value3: Float;
+        var value4: Float;
+        var value5: Float;
+        var dir: Int;
+        var value6: Float;
+        var value7: Float;
+        var value8: Float;
+        var value9: Float;
+        var dir2: Int;
+        var value10: Float;
+        var value11: Float;
         if (a == null || !a.isSuccess() || e.life <= 0 || e.destroyed) {
             return;
         }
         var arg0Owner: en.Hero = this.owner;
         if (e == null) {
-            var8 = 99999.0;
+            value2 = 99999.0;
         } else {
             if (e == null) {
-                var34 = 99999.0;
+                value3 = 99999.0;
             } else {
-                var41 = arg0Owner.cx + arg0Owner.xr - (e.cx + e.xr);
-                var54 = arg0Owner.cy + arg0Owner.yr - 0.020833333333333332 * arg0Owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                var34 = var41 * var41 + var54 * var54;
+                value4 = arg0Owner.cx + arg0Owner.xr - (e.cx + e.xr);
+                value5 = arg0Owner.cy + arg0Owner.yr - 0.020833333333333332 * arg0Owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                value3 = value4 * value4 + value5 * value5;
             }
-            var8 = Math.sqrt(var34);
+            value2 = Math.sqrt(value3);
         }
-        if (var8 >= 3.0) {
+        if (value2 >= 3.0) {
             var arg0Owner2: en.Hero = this.owner;
-            var60 = (arg0Owner2 == null ? e.dir : ((arg0Owner2.cx + arg0Owner2.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
+            dir = (arg0Owner2 == null ? e.dir : ((arg0Owner2.cx + arg0Owner2.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
             var propsBump: Float = cast(this.get_curSkillInf().props.bump, Float);
-            var var75: Float = var60 * propsBump;
+            var value12: Float = dir * propsBump;
             var arg0Owner5: en.Hero = this.owner;
             if (e == null) {
-                var78 = 99999.0;
+                value6 = 99999.0;
             } else {
                 if (e == null) {
-                    var80 = 99999.0;
+                    value7 = 99999.0;
                 } else {
-                    var90 = arg0Owner5.cx + arg0Owner5.xr - (e.cx + e.xr);
-                    var103 = arg0Owner5.cy + arg0Owner5.yr - 0.020833333333333332 * arg0Owner5.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    var80 = var90 * var90 + var103 * var103;
+                    value8 = arg0Owner5.cx + arg0Owner5.xr - (e.cx + e.xr);
+                    value9 = arg0Owner5.cy + arg0Owner5.yr - 0.020833333333333332 * arg0Owner5.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    value7 = value8 * value8 + value9 * value9;
                 }
-                var78 = Math.sqrt(var80);
+                value6 = Math.sqrt(value7);
             }
-            var var113: Float = var75 * var78 / cast(this.get_curSkillInf().props.range, Float);
-            e.bump(var113, 0.0, null);
+            var value13: Float = value12 * value6 / cast(this.get_curSkillInf().props.range, Float);
+            e.bump(value13, 0.0, null);
         }
-        var var127: Float = cast(this.get_curSkillInf().props.duration, Float) * (0.2 + 0.8 * e.getDiminishingFactor(24, 5, 15, null));
-        e.setAffectS(9, var127);
-        var var139: Float = cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(25, 1, 5, null);
-        e.setAffectS(15, var139);
+        var value14: Float = cast(this.get_curSkillInf().props.duration, Float) * (0.2 + 0.8 * e.getDiminishingFactor(24, 5, 15, null));
+        e.setAffectS(9, value14);
+        var value15: Float = cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(25, 1, 5, null);
+        e.setAffectS(15, value15);
         e.disableRepellingForS(this.get_curSkillInf().charge, true);
         this.owner._level.fx.hookGrab(e, 3247327);
         var fx2: Fx = this.owner._level.fx;
         var shootX: Float = this.get_shootX();
         var arg0Owner6: en.Hero = this.owner;
-        var153 = (e == null ? arg0Owner6.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner6.cx + arg0Owner6.xr) * 24.0 ? -1 : 1));
+        dir2 = (e == null ? arg0Owner6.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner6.cx + arg0Owner6.xr) * 24.0 ? -1 : 1));
         var arg0Owner3: en.Hero = this.owner;
         if (e == null) {
-            var167 = 99999.0;
+            value10 = 99999.0;
         } else {
-            var var173: Float = (arg0Owner3.cx + arg0Owner3.xr) * 24.0;
-            var var183: Float = (arg0Owner3.cy + arg0Owner3.yr) * 24.0 - arg0Owner3.hei * 0.5;
-            var var189: Float = (e.cx + e.xr) * 24.0;
-            var var199: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var167 = Math.sqrt((var173 - var189) * (var173 - var189) + (var183 - var199) * (var183 - var199));
+            var value16: Float = (arg0Owner3.cx + arg0Owner3.xr) * 24.0;
+            var value17: Float = (arg0Owner3.cy + arg0Owner3.yr) * 24.0 - arg0Owner3.hei * 0.5;
+            var value18: Float = (e.cx + e.xr) * 24.0;
+            var value19: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            value10 = Math.sqrt((value16 - value18) * (value16 - value18) + (value17 - value19) * (value17 - value19));
         }
         var shootY: Float = this.get_shootY();
         var arg0Owner4: en.Hero = this.owner;
         if (e == null) {
-            var210 = 99999.0;
+            value11 = 99999.0;
         } else {
-            var var216: Float = (arg0Owner4.cx + arg0Owner4.xr) * 24.0;
-            var var226: Float = (arg0Owner4.cy + arg0Owner4.yr) * 24.0 - arg0Owner4.hei * 0.5;
-            var var232: Float = (e.cx + e.xr) * 24.0;
-            var var241: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var210 = Math.sqrt((var216 - var232) * (var216 - var232) + (var226 - var241) * (var226 - var241));
+            var value20: Float = (arg0Owner4.cx + arg0Owner4.xr) * 24.0;
+            var value21: Float = (arg0Owner4.cy + arg0Owner4.yr) * 24.0 - arg0Owner4.hei * 0.5;
+            var value22: Float = (e.cx + e.xr) * 24.0;
+            var value23: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            value11 = Math.sqrt((value20 - value22) * (value20 - value22) + (value21 - value23) * (value21 - value23));
         }
-        fx2.lockChain(shootX + var153 * var167 * 0.5, shootY, var210, (this.owner.dir == 1 ? 0.0 : 3.14), 3247327, null);
+        fx2.lockChain(shootX + dir2 * value10 * 0.5, shootY, value11, (this.owner.dir == 1 ? 0.0 : 3.14), 3247327, null);
     };
         }
     }
@@ -141,56 +141,56 @@ class CrossBow extends tool.weap.BaseBow {
         this.owner._level.viewport.bumpDir(-this.owner.dir, cast 1);
         var n: Int = this.angs.length;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var power2: Dynamic = super.get_curSkillInf().power;
-        var var14: libs.Rand = null;
-        var var15: Bool = false;
+        var power: Dynamic = super.get_curSkillInf().power;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
         var initialDmg: Float;
-        if (power2 == null) {
+        if (power == null) {
             initialDmg = 0.0;
         } else {
-            switch (Type.typeof(power2)) {
+            switch (Type.typeof(power)) {
                 case TInt, TFloat:
-                    initialDmg = cast(power2, Float);
+                    initialDmg = cast(power, Float);
                 case TBool:
-                    initialDmg = (cast(power2, Bool) == true ? 1.0 : 0.0);
+                    initialDmg = (cast(power, Bool) == true ? 1.0 : 0.0);
                 case TClass(var22):
                     if (var22 != hl.types.ArrayBase) {
                         if (var22 != String) {
                             initialDmg = 0.0;
                         } else {
-                            initialDmg = cast(Std.parseInt("0x" + ((power2 == null ? null : Std.string(power2))).substr(1, 999)), Int);
+                            initialDmg = cast(Std.parseInt("0x" + ((power == null ? null : Std.string(power))).substr(1, 999)), Int);
                         }
                     } else {
-                        var var87: Array<Float>;
-                        var87 = power2;
-                        if (var87.length == 1) {
-                            if (var15 || Cdb.NO_RANDOM) {
-                                initialDmg = var87[0];
+                        var power3: Array<Float>;
+                        power3 = power;
+                        if (power3.length == 1) {
+                            if (flag || Cdb.NO_RANDOM) {
+                                initialDmg = power3[0];
                             } else {
-                                var base: Float = var87[0];
-                                var var28: Float;
-                                if (var14 == null) {
-                                    var28 = 0.9 + Math.random() * 0.20000000000000007;
+                                var base: Float = power3[0];
+                                var value: Float;
+                                if (rand == null) {
+                                    value = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var28 = 0.9 + var14.rand() * 0.20000000000000007;
+                                    value = 0.9 + rand.rand() * 0.20000000000000007;
                                 }
-                                var var119: Float;
-                                var119 = base * var28;
-                                initialDmg = ((Type.typeof(var87[0]) == Type.ValueType.TInt ? Std.int((var119 > 0.0 ? var119 + 0.5 : (var119 < 0.0 ? var119 - 0.5 : 0.0))) : var119));
+                                var value2: Float;
+                                value2 = base * value;
+                                initialDmg = ((Type.typeof(power3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2));
                             }
                         } else {
-                            if (var15) {
-                                initialDmg = (var87[0] + var87[1]) * 0.5;
+                            if (flag) {
+                                initialDmg = (power3[0] + power3[1]) * 0.5;
                             } else {
-                                if (var14 == null) {
-                                    var var150: Float;
-                                    var150 = var87[0];
-                                    var var156: Float = var87[1];
-                                    initialDmg = var150 + Math.random() * (var156 - var150);
+                                if (rand == null) {
+                                    var power4: Float;
+                                    power4 = power3[0];
+                                    var power5: Float = power3[1];
+                                    initialDmg = power4 + Math.random() * (power5 - power4);
                                 } else {
-                                    var var166: Float;
-                                    var166 = var87[0];
-                                    initialDmg = var166 + var14.rand() * (var87[1] - var166);
+                                    var power6: Float;
+                                    power6 = power3[0];
+                                    initialDmg = power6 + rand.rand() * (power3[1] - power6);
                                 }
                             }
                         }
@@ -210,11 +210,11 @@ class CrossBow extends tool.weap.BaseBow {
                 break;
             }
             var ang: Float = (this.owner.dir == 1 ? this.angs[i] : 3.14 - this.angs[i]);
-            var var232: Null<Float> = 1.2;
-            if (var232 == null) {
-                var232 = 1.0;
+            var value3: Null<Float> = 1.2;
+            if (value3 == null) {
+                value3 = 1.0;
             }
-            var b: en.Bullet = new en.Bullet(this.owner, atk, ang, var232, "smallArrow");
+            var b: en.Bullet = new en.Bullet(this.owner, atk, ang, value3, "smallArrow");
             b.init();
             b.shootFromWeapon(this);
             b.maxDist = (cast 11) * 0.8 * 24.0;
@@ -222,18 +222,18 @@ class CrossBow extends tool.weap.BaseBow {
             var bSpr: HSprite = b.spr;
             var rtLib:SpriteLib = null;
             var rtRandom = Std.random;
-            var lib2: SpriteLib = bSpr.lib;
+            var lib: SpriteLib = bSpr.lib;
             var rtFrame = 0;
-            if (rtFrame < 0 || !lib2.groups.exists("smallBolt") || (lib2.groups.get("smallBolt") : LibGroup).frames.length <= rtFrame) {
+            if (rtFrame < 0 || !lib.groups.exists("smallBolt") || (lib.groups.get("smallBolt") : LibGroup).frames.length <= rtFrame) {
                 throw "Unknown group " + "smallBolt";
             }
-                        bSpr.set(rtLib, "smallBolt", (((rtRandom == null ? Std.random : rtRandom))(lib2.groups.get("smallBolt").frames.length)));
-            var var332: Null<Float> = cast 2;
-            if (var332 == null) {
-                var332 = 1.0;
+                        bSpr.set(rtLib, "smallBolt", (((rtRandom == null ? Std.random : rtRandom))(lib.groups.get("smallBolt").frames.length)));
+            var value4: Null<Float> = cast 2;
+            if (value4 == null) {
+                value4 = 1.0;
             }
             b.removeAllLights(true);
-            b.createLight(16719904, 1.2 * cast(var332, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.createLight(16719904, 1.2 * cast(value4, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             b.hitLightIntensity = 1.0 / n;
             this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
             b.beforeHit = function(e: Entity, atk: tool.atk.AttackData) {

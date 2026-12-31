@@ -38,21 +38,21 @@ class GiantDeath extends GameCinematic {
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.5;
-        var var3: Null<Float> = 0.2;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value: Null<Float> = 0.5;
+        var value2: Null<Float> = 0.2;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
             this.cm.__add(function(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sadBroken", 0);
     }, 0, null);
@@ -134,10 +134,10 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 100, null);
             this.cm.__add(function(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughStart", 0);
     }, 0, null);
@@ -147,10 +147,10 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 300, null);
             this.cm.__add(function(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughEnd", 0);
     }, 0, null);
@@ -185,10 +185,10 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 300, null);
             this.cm.__add(function(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sadBroken", 0);
     }, 0, null);
@@ -228,10 +228,10 @@ class GiantDeath extends GameCinematic {
         hero.spr.get_anim().play("idleThink", null, null).reverse();
     }, 0, null);
             this.cm.__add(function(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughStart", 0);
     }, 0, null);
@@ -241,10 +241,10 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 100, null);
             this.cm.__add(function(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughEnd", 0);
     }, 0, null);
@@ -262,10 +262,10 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 400, null);
             this.cm.__add(function(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sadBroken", 0);
     }, 0, null);
@@ -285,10 +285,10 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 200, null);
             this.cm.__add(function(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughEnd", 0);
     }, 0, null);
@@ -401,21 +401,21 @@ class GiantDeath extends GameCinematic {
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.5;
-        var var3: Null<Float> = 0.2;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value: Null<Float> = 0.5;
+        var value2: Null<Float> = 0.2;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
             this.cm.__add(function(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sadBroken", 0);
     }, 0, null);
@@ -487,10 +487,10 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 200, null);
             this.cm.__add(function(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sadBroken", 0);
     }, 0, null);
@@ -558,7 +558,7 @@ class GiantDeath extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
 
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         this.destroyed = true;
     };
     }

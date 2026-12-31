@@ -11,8 +11,8 @@ class Polygon {
     public var edgeCache: Array<Segment>;
 
     public function new(vertices: Array<Vertex>) {
-        var var2: Array<Vertex> = (vertices == null ? ([] : Array<Vertex>) : vertices);
-        this.vertices = var2;
+        var vertices2: Array<Vertex> = (vertices == null ? ([] : Array<Vertex>) : vertices);
+        this.vertices = vertices2;
     }
 
     public function isClockwise(): Bool {

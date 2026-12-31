@@ -10,16 +10,16 @@ class GiantWhistle extends Power {
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
-        var var6: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var12: String;
-        var var31: Rows.ItemRow2;
+        var enumParam: String;
+        var itemData2: Rows.ItemRow2;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var cdInst: tool.Cooldown.ToolCdInst;
         if (this.item == null) {
-            var6 = null;
+            itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
@@ -27,45 +27,45 @@ class GiantWhistle extends Power {
                 kind2 = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam114):
-                        var12 = enumParam114;
+                        enumParam = enumParam114;
                     case Active(enumParam115):
-                        var12 = enumParam115;
+                        enumParam = enumParam115;
                     case Talisman(enumParam116):
-                        var12 = enumParam116;
+                        enumParam = enumParam116;
                     case BagItem(enumParam117):
-                        var12 = enumParam117;
+                        enumParam = enumParam117;
                     case __D_Passive:
-                        var12 = null;
+                        enumParam = null;
                     case Consumable(enumParam118):
-                        var12 = enumParam118;
+                        enumParam = enumParam118;
                     case PreciousLoot(enumParam119):
-                        var12 = enumParam119;
+                        enumParam = enumParam119;
                     case Meta(enumParam120):
-                        var12 = enumParam120;
+                        enumParam = enumParam120;
                     case Perk(enumParam121):
-                        var12 = enumParam121;
+                        enumParam = enumParam121;
                     case Skin(enumParam122):
-                        var12 = enumParam122;
+                        enumParam = enumParam122;
                     case Head(enumParam123):
-                        var12 = enumParam123;
+                        enumParam = enumParam123;
                     case Aspect(enumParam124):
-                        var12 = enumParam124;
+                        enumParam = enumParam124;
                     case BossRushStatueUnlock(enumParam125):
-                        var12 = enumParam125;
+                        enumParam = enumParam125;
                 }
-                item3._itemData = dataItem.byId.get(var12);
+                item3._itemData = dataItem.byId.get(enumParam);
             }
-            var6 = (cast item3._itemData);
+            itemData = (cast item3._itemData);
         }
-        super.setDurationS(cast(var6.props.duration, Float) + 0.1);
-        var audioTmp1 = this.owner._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/active/active_giant_whistle_call.wav", hxd.res.Sound) : hxd.res.Sound), this.owner.get_headX(), this.owner.get_headY(), null, null, null);
+        super.setDurationS(cast(itemData.props.duration, Float) + 0.1);
+        var audioTmp = this.owner._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_giant_whistle_call.wav", hxd.res.Sound) : hxd.res.Sound), this.owner.get_headX(), this.owner.get_headY(), null, null, null);
         this.owner._level.fx.wakeUp(this.owner, 16777215);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         if (this.item == null) {
-            var31 = null;
+            itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
@@ -73,67 +73,67 @@ class GiantWhistle extends Power {
                 kind3 = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam126):
-                        var12 = enumParam126;
+                        enumParam = enumParam126;
                     case Active(enumParam127):
-                        var12 = enumParam127;
+                        enumParam = enumParam127;
                     case Talisman(enumParam128):
-                        var12 = enumParam128;
+                        enumParam = enumParam128;
                     case BagItem(enumParam129):
-                        var12 = enumParam129;
+                        enumParam = enumParam129;
                     case __D_Passive:
-                        var12 = null;
+                        enumParam = null;
                     case Consumable(enumParam130):
-                        var12 = enumParam130;
+                        enumParam = enumParam130;
                     case PreciousLoot(enumParam131):
-                        var12 = enumParam131;
+                        enumParam = enumParam131;
                     case Meta(enumParam132):
-                        var12 = enumParam132;
+                        enumParam = enumParam132;
                     case Perk(enumParam133):
-                        var12 = enumParam133;
+                        enumParam = enumParam133;
                     case Skin(enumParam134):
-                        var12 = enumParam134;
+                        enumParam = enumParam134;
                     case Head(enumParam135):
-                        var12 = enumParam135;
+                        enumParam = enumParam135;
                     case Aspect(enumParam136):
-                        var12 = enumParam136;
+                        enumParam = enumParam136;
                     case BossRushStatueUnlock(enumParam137):
-                        var12 = enumParam137;
+                        enumParam = enumParam137;
                 }
-                item4._itemData = dataItem2.byId.get(var12);
+                item4._itemData = dataItem2.byId.get(enumParam);
             }
-            var31 = (cast item4._itemData);
+            itemData2 = (cast item4._itemData);
         }
-        cd2._setF(-1971322880, cast(var31.props.duration, Float) * 0.5 * cd3.baseFps, false);
+        cd2._setF(-1971322880, cast(itemData2.props.duration, Float) * 0.5 * cd3.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
-        var var11: Bool;
-        var var25: String;
+        var flag: Bool;
+        var enumParam: String;
         var e: en.Mob;
         switch (k) {
             case "answer":
                 if (this.target != null) {
                     var target3: Entity;
                     target3 = this.target;
-                    var11 = target3.life > 0 && !target3.destroyed;
+                    flag = target3.life > 0 && !target3.destroyed;
                 } else {
-                    var11 = false;
+                    flag = false;
                 }
-                if (var11) {
+                if (flag) {
                     var fx2: Fx;
                     fx2 = this.owner._level.fx;
                     var target4: Entity;
                     target4 = this.target;
-                    var var79: Float;
-                    var79 = target4.cx + target4.xr;
+                    var value: Float;
+                    value = target4.cx + target4.xr;
                     var target2: Entity;
                     target2 = this.target;
-                    var var84: Float;
-                    var84 = target2.cy + target2.yr;
-                    var var20: Rows.ItemRow2;
+                    var value2: Float;
+                    value2 = target2.cy + target2.yr;
+                    var itemData: Rows.ItemRow2;
                     if (this.item == null) {
-                        var20 = null;
+                        itemData = null;
                     } else {
                         var item3: tool.InventItem;
                         item3 = this.item;
@@ -144,37 +144,37 @@ class GiantWhistle extends Power {
                             kind2 = item3.kind;
                             switch (kind2) {
                                 case Weapon(enumParam319):
-                                    var25 = enumParam319;
+                                    enumParam = enumParam319;
                                 case Active(enumParam320):
-                                    var25 = enumParam320;
+                                    enumParam = enumParam320;
                                 case Talisman(enumParam321):
-                                    var25 = enumParam321;
+                                    enumParam = enumParam321;
                                 case BagItem(enumParam322):
-                                    var25 = enumParam322;
+                                    enumParam = enumParam322;
                                 case __D_Passive:
-                                    var25 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam323):
-                                    var25 = enumParam323;
+                                    enumParam = enumParam323;
                                 case PreciousLoot(enumParam324):
-                                    var25 = enumParam324;
+                                    enumParam = enumParam324;
                                 case Meta(enumParam325):
-                                    var25 = enumParam325;
+                                    enumParam = enumParam325;
                                 case Perk(enumParam326):
-                                    var25 = enumParam326;
+                                    enumParam = enumParam326;
                                 case Skin(enumParam327):
-                                    var25 = enumParam327;
+                                    enumParam = enumParam327;
                                 case Head(enumParam328):
-                                    var25 = enumParam328;
+                                    enumParam = enumParam328;
                                 case Aspect(enumParam329):
-                                    var25 = enumParam329;
+                                    enumParam = enumParam329;
                                 case BossRushStatueUnlock(enumParam330):
-                                    var25 = enumParam330;
+                                    enumParam = enumParam330;
                             }
-                            item3._itemData = dataItem.byId.get(var25);
+                            item3._itemData = dataItem.byId.get(enumParam);
                         }
-                        var20 = (cast item3._itemData);
+                        itemData = (cast item3._itemData);
                     }
-                    fx2.giantShoryuken(var79 * 24.0, var84 * 24.0, cast(var20.props.duration, Float) / 2.0, this.target);
+                    fx2.giantShoryuken(value * 24.0, value2 * 24.0, cast(itemData.props.duration, Float) / 2.0, this.target);
                     this.shoryuken(this.target);
                     (cast this.owner : en.Hero).activeSkillsManager.onSkillSuccess(this.item, this.item.posID);
                     if (this.item.hasAffix("Echo")) {
@@ -195,9 +195,9 @@ class GiantWhistle extends Power {
                             cd2 = this.cd;
                             var cd3: tool.Cooldown;
                             cd3 = this.cd;
-                            var var53: Rows.ItemRow2;
+                            var itemData2: Rows.ItemRow2;
                             if (this.item == null) {
-                                var53 = null;
+                                itemData2 = null;
                             } else {
                                 var item4: tool.InventItem;
                                 item4 = this.item;
@@ -208,38 +208,38 @@ class GiantWhistle extends Power {
                                     kind3 = item4.kind;
                                     switch (kind3) {
                                         case Weapon(enumParam331):
-                                            var25 = enumParam331;
+                                            enumParam = enumParam331;
                                         case Active(enumParam332):
-                                            var25 = enumParam332;
+                                            enumParam = enumParam332;
                                         case Talisman(enumParam333):
-                                            var25 = enumParam333;
+                                            enumParam = enumParam333;
                                         case BagItem(enumParam334):
-                                            var25 = enumParam334;
+                                            enumParam = enumParam334;
                                         case __D_Passive:
-                                            var25 = null;
+                                            enumParam = null;
                                         case Consumable(enumParam335):
-                                            var25 = enumParam335;
+                                            enumParam = enumParam335;
                                         case PreciousLoot(enumParam336):
-                                            var25 = enumParam336;
+                                            enumParam = enumParam336;
                                         case Meta(enumParam337):
-                                            var25 = enumParam337;
+                                            enumParam = enumParam337;
                                         case Perk(enumParam338):
-                                            var25 = enumParam338;
+                                            enumParam = enumParam338;
                                         case Skin(enumParam339):
-                                            var25 = enumParam339;
+                                            enumParam = enumParam339;
                                         case Head(enumParam340):
-                                            var25 = enumParam340;
+                                            enumParam = enumParam340;
                                         case Aspect(enumParam341):
-                                            var25 = enumParam341;
+                                            enumParam = enumParam341;
                                         case BossRushStatueUnlock(enumParam342):
-                                            var25 = enumParam342;
+                                            enumParam = enumParam342;
                                     }
-                                    item4._itemData = dataItem2.byId.get(var25);
+                                    item4._itemData = dataItem2.byId.get(enumParam);
                                 }
-                                var53 = (cast item4._itemData);
+                                itemData2 = (cast item4._itemData);
                             }
-                            var var163: Float;
-                            cd2._setF(-1948254208, cast(var53.props.duration, Float) / 8.0 * cd3.baseFps, false);
+                            var value3: Float;
+                            cd2._setF(-1948254208, cast(itemData2.props.duration, Float) / 8.0 * cd3.baseFps, false);
                             this.target = e;
                         } else {
                             if (!this.destroyed) {
@@ -264,24 +264,24 @@ class GiantWhistle extends Power {
                 if (this.target != null) {
                     var target5: Entity;
                     target5 = this.target;
-                    var11 = target5.life > 0 && !target5.destroyed;
+                    flag = target5.life > 0 && !target5.destroyed;
                 } else {
-                    var11 = false;
+                    flag = false;
                 }
-                if (var11) {
+                if (flag) {
                     var fx3: Fx;
                     fx3 = this.owner._level.fx;
                     var target6: Entity;
                     target6 = this.target;
-                    var var193: Float;
-                    var193 = target6.cx + target6.xr;
+                    var value4: Float;
+                    value4 = target6.cx + target6.xr;
                     var target7: Entity;
                     target7 = this.target;
-                    var var200: Float;
-                    var200 = target7.cy + target7.yr;
-                    var var204: Rows.ItemRow2;
+                    var value5: Float;
+                    value5 = target7.cy + target7.yr;
+                    var itemData3: Rows.ItemRow2;
                     if (this.item == null) {
-                        var204 = null;
+                        itemData3 = null;
                     } else {
                         var item5: tool.InventItem;
                         item5 = this.item;
@@ -292,37 +292,37 @@ class GiantWhistle extends Power {
                             kind4 = item5.kind;
                             switch (kind4) {
                                 case Weapon(enumParam343):
-                                    var25 = enumParam343;
+                                    enumParam = enumParam343;
                                 case Active(enumParam344):
-                                    var25 = enumParam344;
+                                    enumParam = enumParam344;
                                 case Talisman(enumParam345):
-                                    var25 = enumParam345;
+                                    enumParam = enumParam345;
                                 case BagItem(enumParam346):
-                                    var25 = enumParam346;
+                                    enumParam = enumParam346;
                                 case __D_Passive:
-                                    var25 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam347):
-                                    var25 = enumParam347;
+                                    enumParam = enumParam347;
                                 case PreciousLoot(enumParam348):
-                                    var25 = enumParam348;
+                                    enumParam = enumParam348;
                                 case Meta(enumParam349):
-                                    var25 = enumParam349;
+                                    enumParam = enumParam349;
                                 case Perk(enumParam350):
-                                    var25 = enumParam350;
+                                    enumParam = enumParam350;
                                 case Skin(enumParam351):
-                                    var25 = enumParam351;
+                                    enumParam = enumParam351;
                                 case Head(enumParam352):
-                                    var25 = enumParam352;
+                                    enumParam = enumParam352;
                                 case Aspect(enumParam353):
-                                    var25 = enumParam353;
+                                    enumParam = enumParam353;
                                 case BossRushStatueUnlock(enumParam354):
-                                    var25 = enumParam354;
+                                    enumParam = enumParam354;
                             }
-                            item5._itemData = dataItem3.byId.get(var25);
+                            item5._itemData = dataItem3.byId.get(enumParam);
                         }
-                        var204 = (cast item5._itemData);
+                        itemData3 = (cast item5._itemData);
                     }
-                    fx3.giantShoryuken(var193 * 24.0, var200 * 24.0, cast(var204.props.duration, Float) / 2.0, this.target, true);
+                    fx3.giantShoryuken(value4 * 24.0, value5 * 24.0, cast(itemData3.props.duration, Float) / 2.0, this.target, true);
                     this.shoryuken(this.target);
                     if (!this.destroyed) {
                         this.destroyed = true;
@@ -351,9 +351,9 @@ class GiantWhistle extends Power {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var var278: Rows.ItemRow2;
+                    var itemData4: Rows.ItemRow2;
                     if (this.item == null) {
-                        var278 = null;
+                        itemData4 = null;
                     } else {
                         var item6: tool.InventItem;
                         item6 = this.item;
@@ -364,38 +364,38 @@ class GiantWhistle extends Power {
                             kind5 = item6.kind;
                             switch (kind5) {
                                 case Weapon(enumParam355):
-                                    var25 = enumParam355;
+                                    enumParam = enumParam355;
                                 case Active(enumParam356):
-                                    var25 = enumParam356;
+                                    enumParam = enumParam356;
                                 case Talisman(enumParam357):
-                                    var25 = enumParam357;
+                                    enumParam = enumParam357;
                                 case BagItem(enumParam358):
-                                    var25 = enumParam358;
+                                    enumParam = enumParam358;
                                 case __D_Passive:
-                                    var25 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam359):
-                                    var25 = enumParam359;
+                                    enumParam = enumParam359;
                                 case PreciousLoot(enumParam360):
-                                    var25 = enumParam360;
+                                    enumParam = enumParam360;
                                 case Meta(enumParam361):
-                                    var25 = enumParam361;
+                                    enumParam = enumParam361;
                                 case Perk(enumParam362):
-                                    var25 = enumParam362;
+                                    enumParam = enumParam362;
                                 case Skin(enumParam363):
-                                    var25 = enumParam363;
+                                    enumParam = enumParam363;
                                 case Head(enumParam364):
-                                    var25 = enumParam364;
+                                    enumParam = enumParam364;
                                 case Aspect(enumParam365):
-                                    var25 = enumParam365;
+                                    enumParam = enumParam365;
                                 case BossRushStatueUnlock(enumParam366):
-                                    var25 = enumParam366;
+                                    enumParam = enumParam366;
                             }
-                            item6._itemData = dataItem4.byId.get(var25);
+                            item6._itemData = dataItem4.byId.get(enumParam);
                         }
-                        var278 = (cast item6._itemData);
+                        itemData4 = (cast item6._itemData);
                     }
-                    var var312: Float;
-                    cd4._setF(-1950351360, cast(var278.props.duration, Float) / 8.0 * cd5.baseFps, false);
+                    var value6: Float;
+                    cd4._setF(-1950351360, cast(itemData4.props.duration, Float) / 8.0 * cd5.baseFps, false);
                     this.target = e;
                 } else {
                     this.fail();
@@ -416,22 +416,22 @@ class GiantWhistle extends Power {
     public function lockTarget(): en.Mob {
         var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>) : Array<en.Mob>));
         dh.remove(function(element1) {
-            var var96: Bool;
+            var flag: Bool;
             if (element1.life > 0 && !element1.destroyed && element1._targetable && this.owner.isOpponent(element1) && element1.canBeDetected()) {
-                var viewport2: Viewport = this.owner._level.viewport;
-                var var73: Float = (element1.cx + element1.xr) * 24.0 - viewport2.x;
-                var var24: Bool;
-                if ((var73 < 0.0 ? -var73 : var73) <= (viewport2.wid >> 1 : Float)) {
-                    var var89: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5 - viewport2.y;
-                    var24 = (var89 < 0.0 ? -var89 : var89) <= (viewport2.hei >> 1 : Float);
+                var viewport: Viewport = this.owner._level.viewport;
+                var value: Float = (element1.cx + element1.xr) * 24.0 - viewport.x;
+                var flag2: Bool;
+                if ((value < 0.0 ? -value : value) <= (viewport.wid >> 1 : Float)) {
+                    var value2: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5 - viewport.y;
+                    flag2 = (value2 < 0.0 ? -value2 : value2) <= (viewport.hei >> 1 : Float);
                 } else {
-                    var24 = false;
+                    flag2 = false;
                 }
-                var96 = !var24;
+                flag = !flag2;
             } else {
-                var96 = true;
+                flag = true;
             }
-            return var96 || !element1.canBeHitBy(this.owner);
+            return flag || !element1.canBeHitBy(this.owner);
         });
         dh.score(function(element2) {
             var owner2: Entity = this.owner;
@@ -449,75 +449,75 @@ class GiantWhistle extends Power {
             if (element8._infos == null) {
                 element8._infos = Data.mob.byId.get(element8.type);
             }
-            var life2: Dynamic = element8._infos.life;
-            var var33: libs.Rand;
-            var33 = null;
-            var var313: Bool;
-            var313 = false;
-            var var315: Float;
-            if (life2 == null) {
-                var315 = 0.0;
+            var life: Dynamic = element8._infos.life;
+            var rand: libs.Rand;
+            rand = null;
+            var flag3: Bool;
+            flag3 = false;
+            var life3: Float;
+            if (life == null) {
+                life3 = 0.0;
             } else {
-                switch (Type.typeof(life2)) {
+                switch (Type.typeof(life)) {
                     case TInt, TFloat:
-                        var315 = cast(life2, Float);
+                        life3 = cast(life, Float);
                     case TBool:
-                        var315 = (cast(life2, Bool) == true ? 1.0 : 0.0);
+                        life3 = (cast(life, Bool) == true ? 1.0 : 0.0);
                     case TClass(var37):
                         if (var37 != hl.types.ArrayBase) {
                             if (var37 != String) {
-                                var315 = 0.0;
+                                life3 = 0.0;
                             } else {
-                                var315 = cast(Std.parseInt("0x" + ((life2 == null ? null : Std.string(life2))).substr(1, 999)), Int);
+                                life3 = cast(Std.parseInt("0x" + ((life == null ? null : Std.string(life))).substr(1, 999)), Int);
                             }
                         } else {
-                            var var40: Array<Float> = life2;
-                            if (var40.length == 1) {
-                                if (var313 || Cdb.NO_RANDOM) {
-                                    var315 = var40[0];
+                            var life4: Array<Float> = life;
+                            if (life4.length == 1) {
+                                if (flag3 || Cdb.NO_RANDOM) {
+                                    life3 = life4[0];
                                 } else {
-                                    var var356: Float = var40[0] * (var33 == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + var33.rand() * 0.20000000000000007);
-                                    var315 = ((Type.typeof(var40[0]) == Type.ValueType.TInt ? Std.int((var356 > 0.0 ? var356 + 0.5 : (var356 < 0.0 ? var356 - 0.5 : 0.0))) : var356));
+                                    var value3: Float = life4[0] * (rand == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rand.rand() * 0.20000000000000007);
+                                    life3 = ((Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3));
                                 }
                             } else {
-                                if (var313) {
-                                    var315 = (var40[0] + var40[1]) * 0.5;
+                                if (flag3) {
+                                    life3 = (life4[0] + life4[1]) * 0.5;
                                 } else {
-                                    if (var33 == null) {
-                                        var var387: Float = var40[0];
-                                        var var393: Float;
-                                        var393 = var40[1];
-                                        var315 = var387 + Math.random() * (var393 - var387);
+                                    if (rand == null) {
+                                        var life5: Float = life4[0];
+                                        var life6: Float;
+                                        life6 = life4[1];
+                                        life3 = life5 + Math.random() * (life6 - life5);
                                     } else {
-                                        var var403: Float = var40[0];
-                                        var315 = var403 + var33.rand() * (var40[1] - var403);
+                                        var life7: Float = life4[0];
+                                        life3 = life7 + rand.rand() * (life4[1] - life7);
                                     }
                                 }
                             }
                         }
                     default:
-                        var315 = 0.0;
+                        life3 = 0.0;
                 }
             }
-            return var315 / 50.0;
+            return life3 / 50.0;
         });
         dh.score(function(element9) {
             var owner4: Entity = this.owner;
-            var var464: Float;
+            var value4: Float;
             if (owner4 == null) {
-                var464 = 99999.0;
+                value4 = 99999.0;
             } else {
-                var var466: Float;
+                var value5: Float;
                 if (owner4 == null) {
-                    var466 = 99999.0;
+                    value5 = 99999.0;
                 } else {
-                    var var476: Float = element9.cx + element9.xr - (owner4.cx + owner4.xr);
-                    var var490: Float = element9.cy + element9.yr - 0.020833333333333332 * element9.hei - (owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei);
-                    var466 = var476 * var476 + var490 * var490;
+                    var value6: Float = element9.cx + element9.xr - (owner4.cx + owner4.xr);
+                    var value7: Float = element9.cy + element9.yr - 0.020833333333333332 * element9.hei - (owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei);
+                    value5 = value6 * value6 + value7 * value7;
                 }
-                var464 = Math.sqrt(var466);
+                value4 = Math.sqrt(value5);
             }
-            return -var464 / 4.0;
+            return -value4 / 4.0;
         });
         dh.score(function(element10) return (element10.affects[28].length <= 0 ? (element10.affects[5].length > 0 ? -100.0 : 0.0) : -100.0));
         dh.score(function(element11) return (element11.affects[23].length <= 0 ? (element11.affects[8].length > 0 ? -2.0 : 0.0) : -2.0));
@@ -527,9 +527,9 @@ class GiantWhistle extends Power {
     public function shoryuken(e: Entity): Void {
         var owner2: Entity = this.owner;
         var item3: tool.InventItem = this.item;
-        var var6: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         if (this.item == null) {
-            var6 = null;
+            itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
@@ -537,59 +537,59 @@ class GiantWhistle extends Power {
                 dataItem = Data.item;
                 var kind2: tool.InventItemKind;
                 kind2 = item4.kind;
-                var var13: String;
+                var enumParam: String;
                 switch (kind2) {
                     case Weapon(enumParam881):
-                        var13 = enumParam881;
+                        enumParam = enumParam881;
                     case Active(enumParam882):
-                        var13 = enumParam882;
+                        enumParam = enumParam882;
                     case Talisman(enumParam883):
-                        var13 = enumParam883;
+                        enumParam = enumParam883;
                     case BagItem(enumParam884):
-                        var13 = enumParam884;
+                        enumParam = enumParam884;
                     case __D_Passive:
-                        var13 = null;
+                        enumParam = null;
                     case Consumable(enumParam885):
-                        var13 = enumParam885;
+                        enumParam = enumParam885;
                     case PreciousLoot(enumParam886):
-                        var13 = enumParam886;
+                        enumParam = enumParam886;
                     case Meta(enumParam887):
-                        var13 = enumParam887;
+                        enumParam = enumParam887;
                     case Perk(enumParam888):
-                        var13 = enumParam888;
+                        enumParam = enumParam888;
                     case Skin(enumParam889):
-                        var13 = enumParam889;
+                        enumParam = enumParam889;
                     case Head(enumParam890):
-                        var13 = enumParam890;
+                        enumParam = enumParam890;
                     case Aspect(enumParam891):
-                        var13 = enumParam891;
+                        enumParam = enumParam891;
                     case BossRushStatueUnlock(enumParam892):
-                        var13 = enumParam892;
+                        enumParam = enumParam892;
                 }
-                item4._itemData = dataItem.byId.get(var13);
+                item4._itemData = dataItem.byId.get(enumParam);
             }
-            var6 = (cast item4._itemData);
+            itemData = (cast item4._itemData);
         }
-        var propsPower: Dynamic = var6.props.power;
-        var var20: Float;
-        var var34: Float;
+        var propsPower: Dynamic = itemData.props.power;
+        var propsPower3: Float;
+        var value: Float;
         var trR0_var2: libs.Rand = null;
         var trR0_var3: Bool = false;
         if (propsPower == null) {
-            var20 = 0.0;
+            propsPower3 = 0.0;
         } else {
             var trR0_typeof2: Type.ValueType = Type.typeof(propsPower);
             switch (trR0_typeof2) {
                 case TInt, TFloat:
-                    var20 = cast(propsPower, Float);
+                    propsPower3 = cast(propsPower, Float);
                 case TBool:
-                    var20 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
+                    propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
                     var trR0_var15: Array<Float>;
                     trR0_var15 = propsPower;
                     if (trR0_var15.length == 1) {
                         if (trR0_var3 || Cdb.NO_RANDOM) {
-                            var20 = trR0_var15[0];
+                            propsPower3 = trR0_var15[0];
                         } else {
                             var trR0_var41: Float = trR0_var15[0];
                             var trR0_var19: Float;
@@ -601,77 +601,77 @@ class GiantWhistle extends Power {
                                 trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
                             var trR0_var63: Float = trR0_var41 * trR0_var19;
-                            var20 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
+                            propsPower3 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
                         }
                     } else {
                         if (trR0_var3) {
-                            var20 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
+                            propsPower3 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
                         } else {
                             if (trR0_var2 == null) {
                                 var trR0_var94: Float = trR0_var15[0];
                                 var trR0_var100: Float = trR0_var15[1];
-                                var20 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
+                                propsPower3 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
                             } else {
                                 var trR0_var110: Float = trR0_var15[0];
                                 var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
                                 trR0_var2.seed = trR0_var118;
-                                var20 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
+                                propsPower3 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
                             }
                         }
                     }
                 case TClass(String):
-                    var20 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
+                    propsPower3 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                 default:
-                    var20 = 0.0;
+                    propsPower3 = 0.0;
             }
         }
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner2, item3, var20);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner2, item3, propsPower3);
         a.addTag(14);
         a.addTag(7);
         tool.atk.AttackUtils.hit(a, e);
-        var isSuccess2: Bool = a.isSuccess();
-        if (isSuccess2) {
-            var var285: Bool;
-            var285 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            var var345: Bool;
-            if (var285) {
-                var map2: LevelMap;
-                map2 = this.owner._level.map;
-                var eCx2: Int;
-                eCx2 = e.cx;
-                var var291: Int;
-                var291 = e.cy + 1;
-                var var55: Bool;
-                if (eCx2 >= 0 && eCx2 < map2.wid && var291 >= 0 && var291 < map2.hei) {
-                    if (map2.collisions[eCx2 + var291 * map2.wid] & 8 != 0) {
-                        if (map2.hasColl(eCx2, var291 + 1)) {
-                            var rpAbove = var291 - 1;
-                            var55 = eCx2 >= 0 && eCx2 < map2.wid && rpAbove >= 0 && rpAbove < map2.hei && map2.collisions[eCx2 + rpAbove * map2.wid] & 512 != 0;
+        var isSuccess: Bool = a.isSuccess();
+        if (isSuccess) {
+            var flag: Bool;
+            flag = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var flag2: Bool;
+            if (flag) {
+                var map: LevelMap;
+                map = this.owner._level.map;
+                var eCx: Int;
+                eCx = e.cx;
+                var n: Int;
+                n = e.cy + 1;
+                var flag3: Bool;
+                if (eCx >= 0 && eCx < map.wid && n >= 0 && n < map.hei) {
+                    if (map.collisions[eCx + n * map.wid] & 8 != 0) {
+                        if (map.hasColl(eCx, n + 1)) {
+                            var rpAbove = n - 1;
+                            flag3 = eCx >= 0 && eCx < map.wid && rpAbove >= 0 && rpAbove < map.hei && map.collisions[eCx + rpAbove * map.wid] & 512 != 0;
                         } else {
-                            var55 = true;
+                            flag3 = true;
                         }
                     } else {
-                        var55 = false;
+                        flag3 = false;
                     }
                 } else {
-                    var55 = false;
+                    flag3 = false;
                 }
-                var345 = !var55;
+                flag2 = !flag3;
             } else {
-                var345 = false;
+                flag2 = false;
             }
-            if (var345) {
+            if (flag2) {
                 this.owner._level.fx.groundStones((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, null, 1.5);
             }
             var p: HParticle = this.owner._level.fx.playAnimOld("fxGiantFist", (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 1, cast 1, 1.5, true);
-            var audioTmp4 = this.owner._level.lAudio;
-            var loaderTmp4 = hxd.Res.get_loader();
-            audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/active/active_giant_whistle_hit.wav", hxd.res.Sound) : hxd.res.Sound), e.get_headX(), e.get_headY(), null, null, null);
+            var audioTmp = this.owner._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_giant_whistle_hit.wav", hxd.res.Sound) : hxd.res.Sound), e.get_headX(), e.get_headY(), null, null, null);
             this.owner._level.viewport.shakeS(0.0, 4.0, 0.5);
-            var var70: Boot = Boot.ME;
-            var var72: Rows.ItemRow2;
+            var me: Boot = Boot.ME;
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var72 = null;
+                itemData2 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
@@ -680,43 +680,43 @@ class GiantWhistle extends Power {
                     dataItem2 = Data.item;
                     var kind3: tool.InventItemKind;
                     kind3 = item5.kind;
-                    var var13: String;
+                    var enumParam: String;
                     switch (kind3) {
                         case Weapon(enumParam893):
-                            var13 = enumParam893;
+                            enumParam = enumParam893;
                         case Active(enumParam894):
-                            var13 = enumParam894;
+                            enumParam = enumParam894;
                         case Talisman(enumParam895):
-                            var13 = enumParam895;
+                            enumParam = enumParam895;
                         case BagItem(enumParam896):
-                            var13 = enumParam896;
+                            enumParam = enumParam896;
                         case __D_Passive:
-                            var13 = null;
+                            enumParam = null;
                         case Consumable(enumParam897):
-                            var13 = enumParam897;
+                            enumParam = enumParam897;
                         case PreciousLoot(enumParam898):
-                            var13 = enumParam898;
+                            enumParam = enumParam898;
                         case Meta(enumParam899):
-                            var13 = enumParam899;
+                            enumParam = enumParam899;
                         case Perk(enumParam900):
-                            var13 = enumParam900;
+                            enumParam = enumParam900;
                         case Skin(enumParam901):
-                            var13 = enumParam901;
+                            enumParam = enumParam901;
                         case Head(enumParam902):
-                            var13 = enumParam902;
+                            enumParam = enumParam902;
                         case Aspect(enumParam903):
-                            var13 = enumParam903;
+                            enumParam = enumParam903;
                         case BossRushStatueUnlock(enumParam904):
-                            var13 = enumParam904;
+                            enumParam = enumParam904;
                     }
-                    item5._itemData = dataItem2.byId.get(var13);
+                    item5._itemData = dataItem2.byId.get(enumParam);
                 }
-                var72 = (cast item5._itemData);
+                itemData2 = (cast item5._itemData);
             }
-            var70.slowMo(cast(var72.props.duration2, Float), 0.35, true, null);
-            var var74: Rows.ItemRow2;
+            me.slowMo(cast(itemData2.props.duration2, Float), 0.35, true, null);
+            var itemData3: Rows.ItemRow2;
             if (this.item == null) {
-                var74 = null;
+                itemData3 = null;
             } else {
                 var item6: tool.InventItem;
                 item6 = this.item;
@@ -725,55 +725,55 @@ class GiantWhistle extends Power {
                     dataItem3 = Data.item;
                     var kind4: tool.InventItemKind;
                     kind4 = item6.kind;
-                    var var13: String;
+                    var enumParam: String;
                     switch (kind4) {
                         case Weapon(enumParam905):
-                            var13 = enumParam905;
+                            enumParam = enumParam905;
                         case Active(enumParam906):
-                            var13 = enumParam906;
+                            enumParam = enumParam906;
                         case Talisman(enumParam907):
-                            var13 = enumParam907;
+                            enumParam = enumParam907;
                         case BagItem(enumParam908):
-                            var13 = enumParam908;
+                            enumParam = enumParam908;
                         case __D_Passive:
-                            var13 = null;
+                            enumParam = null;
                         case Consumable(enumParam909):
-                            var13 = enumParam909;
+                            enumParam = enumParam909;
                         case PreciousLoot(enumParam910):
-                            var13 = enumParam910;
+                            enumParam = enumParam910;
                         case Meta(enumParam911):
-                            var13 = enumParam911;
+                            enumParam = enumParam911;
                         case Perk(enumParam912):
-                            var13 = enumParam912;
+                            enumParam = enumParam912;
                         case Skin(enumParam913):
-                            var13 = enumParam913;
+                            enumParam = enumParam913;
                         case Head(enumParam914):
-                            var13 = enumParam914;
+                            enumParam = enumParam914;
                         case Aspect(enumParam915):
-                            var13 = enumParam915;
+                            enumParam = enumParam915;
                         case BossRushStatueUnlock(enumParam916):
-                            var13 = enumParam916;
+                            enumParam = enumParam916;
                     }
-                    item6._itemData = dataItem3.byId.get(var13);
+                    item6._itemData = dataItem3.byId.get(enumParam);
                 }
-                var74 = (cast item6._itemData);
+                itemData3 = (cast item6._itemData);
             }
-            e.bump(0.0, -cast(var74.props.bump, Float), null);
+            e.bump(0.0, -cast(itemData3.props.bump, Float), null);
             if ((e.life <= 0 || e.destroyed) && Std.random(100) <= 5) {
-                var var76: (Void -> Event);
-                var76 = () -> this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/rtc_giant_laugh.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
-                var var77: (Void -> Void);
-                var77 = var76;
-                haxe.Timer.delay(var77, 2);
+                var rtcGiantLaugh: (Void -> Event);
+                rtcGiantLaugh = () -> this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/rtc_giant_laugh.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                var rtcGiantLaugh2: (Void -> Void);
+                rtcGiantLaugh2 = rtcGiantLaugh;
+                haxe.Timer.delay(rtcGiantLaugh2, 2);
             }
             var owner3: en.Hero = (cast this.owner : en.Hero);
             var oth: tool.Team.TeamIterator;
             if (owner3._team == null) {
                 oth = null;
             } else {
-                var var468: tool.Team;
-                var468 = owner3._team;
-                oth = var468.opponentsIterator.reset(var468);
+                var team: tool.Team;
+                team = owner3._team;
+                oth = team.opponentsIterator.reset(team);
             }
             while (oth.hasNext()) {
                 var oth1: Entity;
@@ -781,26 +781,26 @@ class GiantWhistle extends Power {
                 if (oth1 == e) {
                     continue;
                 }
-                var var473: Float;
+                var value2: Float;
                 if (e == null) {
-                    var473 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var var475: Float;
+                    var value3: Float;
                     if (e == null) {
-                        var475 = 99999.0;
+                        value3 = 99999.0;
                     } else {
                         var rpHalf = 0.020833333333333332;
-                        var var483: Float;
-                        var483 = oth1.cx + oth1.xr - (e.cx + e.xr);
-                        var var496: Float;
-                        var496 = oth1.cy + oth1.yr - rpHalf * oth1.hei - (e.cy + e.yr - rpHalf * e.hei);
-                        var475 = var483 * var483 + var496 * var496;
+                        var value4: Float;
+                        value4 = oth1.cx + oth1.xr - (e.cx + e.xr);
+                        var value5: Float;
+                        value5 = oth1.cy + oth1.yr - rpHalf * oth1.hei - (e.cy + e.yr - rpHalf * e.hei);
+                        value3 = value4 * value4 + value5 * value5;
                     }
-                    var473 = Math.sqrt(var475);
+                    value2 = Math.sqrt(value3);
                 }
-                var var87: Rows.ItemRow2;
+                var itemData4: Rows.ItemRow2;
                 if (this.item == null) {
-                    var87 = null;
+                    itemData4 = null;
                 } else {
                     var item7: tool.InventItem;
                     item7 = this.item;
@@ -809,43 +809,43 @@ class GiantWhistle extends Power {
                         dataItem4 = Data.item;
                         var kind5: tool.InventItemKind;
                         kind5 = item7.kind;
-                        var var13: String;
+                        var enumParam: String;
                         switch (kind5) {
                             case Weapon(enumParam917):
-                                var13 = enumParam917;
+                                enumParam = enumParam917;
                             case Active(enumParam918):
-                                var13 = enumParam918;
+                                enumParam = enumParam918;
                             case Talisman(enumParam919):
-                                var13 = enumParam919;
+                                enumParam = enumParam919;
                             case BagItem(enumParam920):
-                                var13 = enumParam920;
+                                enumParam = enumParam920;
                             case __D_Passive:
-                                var13 = null;
+                                enumParam = null;
                             case Consumable(enumParam921):
-                                var13 = enumParam921;
+                                enumParam = enumParam921;
                             case PreciousLoot(enumParam922):
-                                var13 = enumParam922;
+                                enumParam = enumParam922;
                             case Meta(enumParam923):
-                                var13 = enumParam923;
+                                enumParam = enumParam923;
                             case Perk(enumParam924):
-                                var13 = enumParam924;
+                                enumParam = enumParam924;
                             case Skin(enumParam925):
-                                var13 = enumParam925;
+                                enumParam = enumParam925;
                             case Head(enumParam926):
-                                var13 = enumParam926;
+                                enumParam = enumParam926;
                             case Aspect(enumParam927):
-                                var13 = enumParam927;
+                                enumParam = enumParam927;
                             case BossRushStatueUnlock(enumParam928):
-                                var13 = enumParam928;
+                                enumParam = enumParam928;
                         }
-                        item7._itemData = dataItem4.byId.get(var13);
+                        item7._itemData = dataItem4.byId.get(enumParam);
                     }
-                    var87 = (cast item7._itemData);
+                    itemData4 = (cast item7._itemData);
                 }
-                if (cast(var87.props.distance, Float) >= var473) {
-                    var var88: Rows.ItemRow2;
+                if (cast(itemData4.props.distance, Float) >= value2) {
+                    var itemData5: Rows.ItemRow2;
                     if (this.item == null) {
-                        var88 = null;
+                        itemData5 = null;
                     } else {
                         var item8: tool.InventItem;
                         item8 = this.item;
@@ -854,47 +854,47 @@ class GiantWhistle extends Power {
                             dataItem5 = Data.item;
                             var kind6: tool.InventItemKind;
                             kind6 = item8.kind;
-                            var var13: String;
+                            var enumParam: String;
                             switch (kind6) {
                                 case Weapon(enumParam929):
-                                    var13 = enumParam929;
+                                    enumParam = enumParam929;
                                 case Active(enumParam930):
-                                    var13 = enumParam930;
+                                    enumParam = enumParam930;
                                 case Talisman(enumParam931):
-                                    var13 = enumParam931;
+                                    enumParam = enumParam931;
                                 case BagItem(enumParam932):
-                                    var13 = enumParam932;
+                                    enumParam = enumParam932;
                                 case __D_Passive:
-                                    var13 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam933):
-                                    var13 = enumParam933;
+                                    enumParam = enumParam933;
                                 case PreciousLoot(enumParam934):
-                                    var13 = enumParam934;
+                                    enumParam = enumParam934;
                                 case Meta(enumParam935):
-                                    var13 = enumParam935;
+                                    enumParam = enumParam935;
                                 case Perk(enumParam936):
-                                    var13 = enumParam936;
+                                    enumParam = enumParam936;
                                 case Skin(enumParam937):
-                                    var13 = enumParam937;
+                                    enumParam = enumParam937;
                                 case Head(enumParam938):
-                                    var13 = enumParam938;
+                                    enumParam = enumParam938;
                                 case Aspect(enumParam939):
-                                    var13 = enumParam939;
+                                    enumParam = enumParam939;
                                 case BossRushStatueUnlock(enumParam940):
-                                    var13 = enumParam940;
+                                    enumParam = enumParam940;
                             }
-                            item8._itemData = dataItem5.byId.get(var13);
+                            item8._itemData = dataItem5.byId.get(enumParam);
                         }
-                        var88 = (cast item8._itemData);
+                        itemData5 = (cast item8._itemData);
                     }
                     var propsBump: Float;
-                    propsBump = cast(var88.props.bump, Float);
-                    var var553: Int = (oth1 == null ? e.dir : ((oth1.cx + oth1.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
-                    var var573: Float;
-                    var573 = propsBump * var553 * (0.8 + Math.random() * 0.3999999999999999);
-                    var var89: Rows.ItemRow2;
+                    propsBump = cast(itemData5.props.bump, Float);
+                    var dir: Int = (oth1 == null ? e.dir : ((oth1.cx + oth1.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
+                    var value6: Float;
+                    value6 = propsBump * dir * (0.8 + Math.random() * 0.3999999999999999);
+                    var itemData6: Rows.ItemRow2;
                     if (this.item == null) {
-                        var89 = null;
+                        itemData6 = null;
                     } else {
                         var item9: tool.InventItem;
                         item9 = this.item;
@@ -903,97 +903,97 @@ class GiantWhistle extends Power {
                             dataItem6 = Data.item;
                             var kind7: tool.InventItemKind;
                             kind7 = item9.kind;
-                            var var13: String;
+                            var enumParam: String;
                             switch (kind7) {
                                 case Weapon(enumParam941):
-                                    var13 = enumParam941;
+                                    enumParam = enumParam941;
                                 case Active(enumParam942):
-                                    var13 = enumParam942;
+                                    enumParam = enumParam942;
                                 case Talisman(enumParam943):
-                                    var13 = enumParam943;
+                                    enumParam = enumParam943;
                                 case BagItem(enumParam944):
-                                    var13 = enumParam944;
+                                    enumParam = enumParam944;
                                 case __D_Passive:
-                                    var13 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam945):
-                                    var13 = enumParam945;
+                                    enumParam = enumParam945;
                                 case PreciousLoot(enumParam946):
-                                    var13 = enumParam946;
+                                    enumParam = enumParam946;
                                 case Meta(enumParam947):
-                                    var13 = enumParam947;
+                                    enumParam = enumParam947;
                                 case Perk(enumParam948):
-                                    var13 = enumParam948;
+                                    enumParam = enumParam948;
                                 case Skin(enumParam949):
-                                    var13 = enumParam949;
+                                    enumParam = enumParam949;
                                 case Head(enumParam950):
-                                    var13 = enumParam950;
+                                    enumParam = enumParam950;
                                 case Aspect(enumParam951):
-                                    var13 = enumParam951;
+                                    enumParam = enumParam951;
                                 case BossRushStatueUnlock(enumParam952):
-                                    var13 = enumParam952;
+                                    enumParam = enumParam952;
                             }
-                            item9._itemData = dataItem6.byId.get(var13);
+                            item9._itemData = dataItem6.byId.get(enumParam);
                         }
-                        var89 = (cast item9._itemData);
+                        itemData6 = (cast item9._itemData);
                     }
-                    oth1.bump(var573, -cast(var89.props.bump, Float) * (0.4 + Math.random() * 0.19999999999999996), null);
+                    oth1.bump(value6, -cast(itemData6.props.bump, Float) * (0.4 + Math.random() * 0.19999999999999996), null);
                     oth1.setAffectS(8, 0.5);
                 }
             }
-            var var625: Bool;
+            var flag4: Bool;
             if (this.owner._level != null) {
                 var rpGen: Null<Int> = null;
                 var rpLoot: Null<Int> = null;
-                var var91: Null<Int> = 5;
+                var n2: Null<Int> = 5;
                 var rpMeta: Null<Int> = null;
                 var rpVisual: Null<Int> = null;
                 var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
                 if (rpGen != null) {
-                    var625 = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
+                    flag4 = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
                 } else {
                     if (rpLoot != null) {
-                        var625 = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
+                        flag4 = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
                     } else {
-                        if (var91 != null) {
-                            var625 = infosFlagsProps.gameplayFlags & 1 << cast(var91, Int) != 0;
+                        if (n2 != null) {
+                            flag4 = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
                         } else {
                             if (rpMeta != null) {
-                                var625 = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
+                                flag4 = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
                             } else {
                                 if (rpVisual != null) {
-                                    var625 = infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                                    flag4 = infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
                                 } else {
-                                    var625 = true;
+                                    flag4 = true;
                                 }
                             }
                         }
                     }
                 }
             } else {
-                var625 = false;
+                flag4 = false;
             }
-            if (var625) {
+            if (flag4) {
                 for (entity in this.owner._level.listCurrentQuadElements) {
-                    var var657: Float;
+                    var value7: Float;
                     if (entity == null) {
-                        var657 = 99999.0;
+                        value7 = 99999.0;
                     } else {
-                        var var659: Float;
+                        var value8: Float;
                         if (entity == null) {
-                            var659 = 99999.0;
+                            value8 = 99999.0;
                         } else {
                             var rpHalf = 0.020833333333333332;
-                            var var669: Float;
-                            var669 = e.cx + e.xr - (entity.cx + entity.xr);
-                            var var684: Float;
-                            var684 = e.cy + e.yr - rpHalf * e.hei - (entity.cy + entity.yr - rpHalf * entity.hei);
-                            var659 = var669 * var669 + var684 * var684;
+                            var value9: Float;
+                            value9 = e.cx + e.xr - (entity.cx + entity.xr);
+                            var value10: Float;
+                            value10 = e.cy + e.yr - rpHalf * e.hei - (entity.cy + entity.yr - rpHalf * entity.hei);
+                            value8 = value9 * value9 + value10 * value10;
                         }
-                        var657 = Math.sqrt(var659);
+                        value7 = Math.sqrt(value8);
                     }
-                    var var690: Rows.ItemRow2;
+                    var itemData7: Rows.ItemRow2;
                     if (this.item == null) {
-                        var690 = null;
+                        itemData7 = null;
                     } else {
                         var item10: tool.InventItem;
                         item10 = this.item;
@@ -1002,47 +1002,47 @@ class GiantWhistle extends Power {
                             dataItem7 = Data.item;
                             var kind8: tool.InventItemKind;
                             kind8 = item10.kind;
-                            var var13: String;
+                            var enumParam: String;
                             switch (kind8) {
                                 case Weapon(enumParam953):
-                                    var13 = enumParam953;
+                                    enumParam = enumParam953;
                                 case Active(enumParam954):
-                                    var13 = enumParam954;
+                                    enumParam = enumParam954;
                                 case Talisman(enumParam955):
-                                    var13 = enumParam955;
+                                    enumParam = enumParam955;
                                 case BagItem(enumParam956):
-                                    var13 = enumParam956;
+                                    enumParam = enumParam956;
                                 case __D_Passive:
-                                    var13 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam957):
-                                    var13 = enumParam957;
+                                    enumParam = enumParam957;
                                 case PreciousLoot(enumParam958):
-                                    var13 = enumParam958;
+                                    enumParam = enumParam958;
                                 case Meta(enumParam959):
-                                    var13 = enumParam959;
+                                    enumParam = enumParam959;
                                 case Perk(enumParam960):
-                                    var13 = enumParam960;
+                                    enumParam = enumParam960;
                                 case Skin(enumParam961):
-                                    var13 = enumParam961;
+                                    enumParam = enumParam961;
                                 case Head(enumParam962):
-                                    var13 = enumParam962;
+                                    enumParam = enumParam962;
                                 case Aspect(enumParam963):
-                                    var13 = enumParam963;
+                                    enumParam = enumParam963;
                                 case BossRushStatueUnlock(enumParam964):
-                                    var13 = enumParam964;
+                                    enumParam = enumParam964;
                             }
-                            item10._itemData = dataItem7.byId.get(var13);
+                            item10._itemData = dataItem7.byId.get(enumParam);
                         }
-                        var690 = (cast item10._itemData);
+                        itemData7 = (cast item10._itemData);
                     }
-                    if (var657 < cast(var690.props.distance, Float)) {
+                    if (value7 < cast(itemData7.props.distance, Float)) {
                         var owner4: Entity;
                         owner4 = this.owner;
                         var item11: tool.InventItem;
                         item11 = this.item;
-                        var var717: Rows.ItemRow2;
+                        var itemData8: Rows.ItemRow2;
                         if (this.item == null) {
-                            var717 = null;
+                            itemData8 = null;
                         } else {
                             var item12: tool.InventItem;
                             item12 = this.item;
@@ -1051,59 +1051,59 @@ class GiantWhistle extends Power {
                                 dataItem8 = Data.item;
                                 var kind9: tool.InventItemKind;
                                 kind9 = item12.kind;
-                                var var13: String;
+                                var enumParam: String;
                                 switch (kind9) {
                                     case Weapon(enumParam965):
-                                        var13 = enumParam965;
+                                        enumParam = enumParam965;
                                     case Active(enumParam966):
-                                        var13 = enumParam966;
+                                        enumParam = enumParam966;
                                     case Talisman(enumParam967):
-                                        var13 = enumParam967;
+                                        enumParam = enumParam967;
                                     case BagItem(enumParam968):
-                                        var13 = enumParam968;
+                                        enumParam = enumParam968;
                                     case __D_Passive:
-                                        var13 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam969):
-                                        var13 = enumParam969;
+                                        enumParam = enumParam969;
                                     case PreciousLoot(enumParam970):
-                                        var13 = enumParam970;
+                                        enumParam = enumParam970;
                                     case Meta(enumParam971):
-                                        var13 = enumParam971;
+                                        enumParam = enumParam971;
                                     case Perk(enumParam972):
-                                        var13 = enumParam972;
+                                        enumParam = enumParam972;
                                     case Skin(enumParam973):
-                                        var13 = enumParam973;
+                                        enumParam = enumParam973;
                                     case Head(enumParam974):
-                                        var13 = enumParam974;
+                                        enumParam = enumParam974;
                                     case Aspect(enumParam975):
-                                        var13 = enumParam975;
+                                        enumParam = enumParam975;
                                     case BossRushStatueUnlock(enumParam976):
-                                        var13 = enumParam976;
+                                        enumParam = enumParam976;
                                 }
-                                item12._itemData = dataItem8.byId.get(var13);
+                                item12._itemData = dataItem8.byId.get(enumParam);
                             }
-                            var717 = (cast item12._itemData);
+                            itemData8 = (cast item12._itemData);
                         }
                         var propsPower2: Dynamic;
-                        propsPower2 = var717.props.power;
-                        var var744: Float;
+                        propsPower2 = itemData8.props.power;
+                        var propsPower4: Float;
                         var trR1_var2: libs.Rand = null;
                         var trR1_var3: Bool = false;
                         if (propsPower2 == null) {
-                            var744 = 0.0;
+                            propsPower4 = 0.0;
                         } else {
                             var trR1_typeof2: Type.ValueType = Type.typeof(propsPower2);
                             switch (trR1_typeof2) {
                                 case TInt, TFloat:
-                                    var744 = cast(propsPower2, Float);
+                                    propsPower4 = cast(propsPower2, Float);
                                 case TBool:
-                                    var744 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
+                                    propsPower4 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
                                 case TClass(Array):
                                     var trR1_var15: Array<Float>;
                                     trR1_var15 = propsPower2;
                                     if (trR1_var15.length == 1) {
                                         if (trR1_var3 || Cdb.NO_RANDOM) {
-                                            var744 = trR1_var15[0];
+                                            propsPower4 = trR1_var15[0];
                                         } else {
                                             var trR1_var41: Float = trR1_var15[0];
                                             var trR1_var19: Float;
@@ -1115,31 +1115,31 @@ class GiantWhistle extends Power {
                                                 trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
                                             var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                            var744 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
+                                            propsPower4 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
                                         }
                                     } else {
                                         if (trR1_var3) {
-                                            var744 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
+                                            propsPower4 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
                                         } else {
                                             if (trR1_var2 == null) {
                                                 var trR1_var94: Float = trR1_var15[0];
                                                 var trR1_var100: Float = trR1_var15[1];
-                                                var744 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
+                                                propsPower4 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
                                             } else {
                                                 var trR1_var110: Float = trR1_var15[0];
                                                 var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
                                                 trR1_var2.seed = trR1_var118;
-                                                var744 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
+                                                propsPower4 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
                                             }
                                         }
                                     }
                                 case TClass(String):
-                                    var744 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
+                                    propsPower4 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
                                 default:
-                                    var744 = 0.0;
+                                    propsPower4 = 0.0;
                             }
                         }
-                        a = tool.atk.AttackUtils.createFromHeroItem(owner4, item11, var744);
+                        a = tool.atk.AttackUtils.createFromHeroItem(owner4, item11, propsPower4);
                         tool.atk.AttackUtils.hit(a, entity);
                     }
                 }

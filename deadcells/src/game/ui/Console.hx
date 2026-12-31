@@ -42,37 +42,37 @@ class Console extends h2d.Console {
         this.log("SDL Devices: " + sdl.Sdl.getDevices().join(" || "), null);
     });
         super.addCommand("pad", "Show controller infos", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
-        var var16: String;
+        var name2: String;
         if (Boot.ME.controller.activeGamepads.length <= 0) {
             this.log("No game controller detected", null);
         } else {
             var controllerGc: GamePad = Boot.ME.controller.gc;
             if (controllerGc.device == null) {
-                var16 = null;
+                name2 = null;
             } else {
-                var16 = controllerGc.device.get_name();
+                name2 = controllerGc.device.get_name();
             }
-            this.log("Controller used: " + var16, null);
+            this.log("Controller used: " + name2, null);
         }
     });
         this.flags.set(ui.Console.HIDE_DEBUG, true);
         super.addCommand("memorydump", "Create memory dump file", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), () -> hl.Gc.dumpMemory(null));
         super.addCommand("toggleUI", "Toggle all UI", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
-        var var8: Null<Int>;
-        var var1: String = ui.Console.HIDE_UI;
-        if (this.flags.exists(var1)) {
-            this.flags.remove(var1);
+        var n: Null<Int>;
+        var hideUi: String = ui.Console.HIDE_UI;
+        if (this.flags.exists(hideUi)) {
+            this.flags.remove(hideUi);
         } else {
-            this.flags.set(var1, true);
+            this.flags.set(hideUi, true);
         }
         this.updateUIVisibility();
-        var var18: String = (this.flags.exists(ui.Console.HIDE_UI) ? "OFF" : "ON");
+        var str: String = (this.flags.exists(ui.Console.HIDE_UI) ? "OFF" : "ON");
         if (this.flags.exists(ui.Console.HIDE_UI)) {
-            var8 = 16711680;
+            n = 16711680;
         } else {
-            var8 = 65280;
+            n = 65280;
         }
-        this.log("UI " + var18, var8);
+        this.log("UI " + str, n);
     });
         super.addCommand("flags", "List flags", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
         this.log("Current flags:", null);
@@ -83,121 +83,121 @@ class Console extends h2d.Console {
         }
     });
         super.addCommand("inv", "Print inventory", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
-        var var22: String;
-        var var58: Int;
-        var tier12: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
-        var var25: Options;
-        var var85: Options;
+        var enumParam: String;
+        var tierColor: Int;
+        var tier: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
+        var options: Options;
+        var options2: Options;
         if (pr.Game.ME == null) {
             return;
         }
         this.log(pr.Game.ME.hero.inventory.items.length + " item(s)", null);
         for (i in pr.Game.ME.hero.inventory.items) {
-            var var40: String = " -> " + Std.string(i);
+            var str2: String = " -> " + Std.string(i);
             if (i._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var iKind: tool.InventItemKind = i.kind;
                 switch (iKind) {
                     case Weapon(enumParam91):
-                        var22 = enumParam91;
+                        enumParam = enumParam91;
                     case Active(enumParam92):
-                        var22 = enumParam92;
+                        enumParam = enumParam92;
                     case Talisman(enumParam93):
-                        var22 = enumParam93;
+                        enumParam = enumParam93;
                     case BagItem(enumParam94):
-                        var22 = enumParam94;
+                        enumParam = enumParam94;
                     case __D_Passive:
-                        var22 = null;
+                        enumParam = null;
                     case Consumable(enumParam95):
-                        var22 = enumParam95;
+                        enumParam = enumParam95;
                     case PreciousLoot(enumParam96):
-                        var22 = enumParam96;
+                        enumParam = enumParam96;
                     case Meta(enumParam97):
-                        var22 = enumParam97;
+                        enumParam = enumParam97;
                     case Perk(enumParam98):
-                        var22 = enumParam98;
+                        enumParam = enumParam98;
                     case Skin(enumParam99):
-                        var22 = enumParam99;
+                        enumParam = enumParam99;
                     case Head(enumParam100):
-                        var22 = enumParam100;
+                        enumParam = enumParam100;
                     case Aspect(enumParam101):
-                        var22 = enumParam101;
+                        enumParam = enumParam101;
                     case BossRushStatueUnlock(enumParam102):
-                        var22 = enumParam102;
+                        enumParam = enumParam102;
                 }
-                i._itemData = dataItem.byId.get(var22);
+                i._itemData = dataItem.byId.get(enumParam);
             }
             if (i._itemData.tier1 == null) {
-                var58 = 11648214;
+                tierColor = 11648214;
             } else {
                 if (i._itemData == null) {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var iKind2: tool.InventItemKind = i.kind;
                     switch (iKind2) {
                         case Weapon(enumParam103):
-                            var22 = enumParam103;
+                            enumParam = enumParam103;
                         case Active(enumParam104):
-                            var22 = enumParam104;
+                            enumParam = enumParam104;
                         case Talisman(enumParam105):
-                            var22 = enumParam105;
+                            enumParam = enumParam105;
                         case BagItem(enumParam106):
-                            var22 = enumParam106;
+                            enumParam = enumParam106;
                         case __D_Passive:
-                            var22 = null;
+                            enumParam = null;
                         case Consumable(enumParam107):
-                            var22 = enumParam107;
+                            enumParam = enumParam107;
                         case PreciousLoot(enumParam108):
-                            var22 = enumParam108;
+                            enumParam = enumParam108;
                         case Meta(enumParam109):
-                            var22 = enumParam109;
+                            enumParam = enumParam109;
                         case Perk(enumParam110):
-                            var22 = enumParam110;
+                            enumParam = enumParam110;
                         case Skin(enumParam111):
-                            var22 = enumParam111;
+                            enumParam = enumParam111;
                         case Head(enumParam112):
-                            var22 = enumParam112;
+                            enumParam = enumParam112;
                         case Aspect(enumParam113):
-                            var22 = enumParam113;
+                            enumParam = enumParam113;
                         case BossRushStatueUnlock(enumParam114):
-                            var22 = enumParam114;
+                            enumParam = enumParam114;
                     }
-                    i._itemData = dataItem2.byId.get(var22);
+                    i._itemData = dataItem2.byId.get(enumParam);
                 }
-                tier12 = (i._itemData : Data.Item).tier1;
+                tier = (i._itemData : Data.Item).tier1;
                 if (Main.ME == null) {
-                    var25 = null;
+                    options = null;
                 } else {
-                    var25 = Main.ME.options;
+                    options = Main.ME.options;
                 }
-                if (var25 != null) {
+                if (options != null) {
                     if (Main.ME == null) {
-                        var85 = null;
+                        options2 = null;
                     } else {
-                        var85 = Main.ME.options;
+                        options2 = Main.ME.options;
                     }
-                    var58 = var85.getTierColor(tier12.id);
+                    tierColor = options2.getTierColor(tier.id);
                 } else {
-                    var58 = tier12.color;
+                    tierColor = tier.color;
                 }
             }
-            this.log(var40, var58);
+            this.log(str2, tierColor);
         }
     });
         super.addCommand("gif", "to set the game for the Gifs", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
-        var var8: Null<Int>;
+        var n: Null<Int>;
         var v: Bool = !this.flags.exists(ui.Console.HIDE_UI);
         this.flags.set(ui.Console.VP, v);
         this.flags.set("nofx", v);
         this.flags.set(ui.Console.HIDE_DEBUG, v);
         this.flags.set(ui.Console.HIDE_UI, v);
         this.updateUIVisibility();
-        var var28: String = (this.flags.exists(ui.Console.HIDE_UI) ? "OFF" : "ON");
+        var str3: String = (this.flags.exists(ui.Console.HIDE_UI) ? "OFF" : "ON");
         if (this.flags.exists(ui.Console.HIDE_UI)) {
-            var8 = 16711680;
+            n = 16711680;
         } else {
-            var8 = 65280;
+            n = 65280;
         }
-        this.log("UI " + var28, var8);
+        this.log("UI " + str3, n);
     });
         super.addCommand("market", "to set the game for market", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
         var v: Bool = !this.flags.exists("NoStatusIcon");
@@ -254,8 +254,8 @@ class Console extends h2d.Console {
     }
 
     public override function onEvent(e: hxd.Event): Void {
-        var var3: Int = Type.enumIndex(e.kind);
-        switch (var3) {
+        var enumIndex: Int = Type.enumIndex(e.kind);
+        switch (enumIndex) {
             case 8:
                 if (!this.bg.visible && e.keyCode == 112 && hxd.Key.isDown(17) && hxd.Key.isDown(16)) {
                     super.show();
@@ -273,8 +273,8 @@ class Console extends h2d.Console {
     }
 
     public function logError(e: Dynamic): Void {
-        var var3: String = (e == null ? null : Std.string(e));
-        this.log(var3, 16711680);
+        var str: String = (e == null ? null : Std.string(e));
+        this.log(str, 16711680);
         h2d.Console.HIDE_LOG_TIMEOUT = 9999.0;
     }
 
@@ -333,9 +333,9 @@ class Console extends h2d.Console {
         });
 #end
         super.addCommand("resetBuild", "Reset tiers/itemLevels/affixes", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
-            var var18: String;
-            var var46: Rows.ItemRow2;
-            var var73: Rows.ItemRow2;
+            var enumParam: String;
+            var itemData: Rows.ItemRow2;
+            var itemData2: Rows.ItemRow2;
             if (pr.Game.ME == null) {
                 return;
             }
@@ -348,115 +348,115 @@ class Console extends h2d.Console {
                     var iKind: tool.InventItemKind = i.kind;
                     switch (iKind) {
                         case Weapon(enumParam107):
-                            var18 = enumParam107;
+                            enumParam = enumParam107;
                         case Active(enumParam108):
-                            var18 = enumParam108;
+                            enumParam = enumParam108;
                         case Talisman(enumParam109):
-                            var18 = enumParam109;
+                            enumParam = enumParam109;
                         case BagItem(enumParam110):
-                            var18 = enumParam110;
+                            enumParam = enumParam110;
                         case __D_Passive:
-                            var18 = null;
+                            enumParam = null;
                         case Consumable(enumParam111):
-                            var18 = enumParam111;
+                            enumParam = enumParam111;
                         case PreciousLoot(enumParam112):
-                            var18 = enumParam112;
+                            enumParam = enumParam112;
                         case Meta(enumParam113):
-                            var18 = enumParam113;
+                            enumParam = enumParam113;
                         case Perk(enumParam114):
-                            var18 = enumParam114;
+                            enumParam = enumParam114;
                         case Skin(enumParam115):
-                            var18 = enumParam115;
+                            enumParam = enumParam115;
                         case Head(enumParam116):
-                            var18 = enumParam116;
+                            enumParam = enumParam116;
                         case Aspect(enumParam117):
-                            var18 = enumParam117;
+                            enumParam = enumParam117;
                         case BossRushStatueUnlock(enumParam118):
-                            var18 = enumParam118;
+                            enumParam = enumParam118;
                     }
-                    i._itemData = dataItem.byId.get(var18);
+                    i._itemData = dataItem.byId.get(enumParam);
                 }
-                var46 = (cast i._itemData);
-                var var22: Bool;
-                if (var46.group != 4 && var46.group != 5 && var46.group != 6) {
+                itemData = (cast i._itemData);
+                var flag: Bool;
+                if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
                     if (i._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var iKind2: tool.InventItemKind = i.kind;
                         switch (iKind2) {
                             case Weapon(enumParam119):
-                                var18 = enumParam119;
+                                enumParam = enumParam119;
                             case Active(enumParam120):
-                                var18 = enumParam120;
+                                enumParam = enumParam120;
                             case Talisman(enumParam121):
-                                var18 = enumParam121;
+                                enumParam = enumParam121;
                             case BagItem(enumParam122):
-                                var18 = enumParam122;
+                                enumParam = enumParam122;
                             case __D_Passive:
-                                var18 = null;
+                                enumParam = null;
                             case Consumable(enumParam123):
-                                var18 = enumParam123;
+                                enumParam = enumParam123;
                             case PreciousLoot(enumParam124):
-                                var18 = enumParam124;
+                                enumParam = enumParam124;
                             case Meta(enumParam125):
-                                var18 = enumParam125;
+                                enumParam = enumParam125;
                             case Perk(enumParam126):
-                                var18 = enumParam126;
+                                enumParam = enumParam126;
                             case Skin(enumParam127):
-                                var18 = enumParam127;
+                                enumParam = enumParam127;
                             case Head(enumParam128):
-                                var18 = enumParam128;
+                                enumParam = enumParam128;
                             case Aspect(enumParam129):
-                                var18 = enumParam129;
+                                enumParam = enumParam129;
                             case BossRushStatueUnlock(enumParam130):
-                                var18 = enumParam130;
+                                enumParam = enumParam130;
                         }
-                        i._itemData = dataItem2.byId.get(var18);
+                        i._itemData = dataItem2.byId.get(enumParam);
                     }
-                    var73 = (cast i._itemData);
-                    var22 = var73.group == 0 || var73.group == 1 || var73.group == 2 || var73.group == 3;
+                    itemData2 = (cast i._itemData);
+                    flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
                 } else {
-                    var22 = true;
+                    flag = true;
                 }
-                var var23: Bool;
-                if (!var22) {
+                var flag2: Bool;
+                if (!flag) {
                     if (i._itemData == null) {
                         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var iKind3: tool.InventItemKind = i.kind;
                         switch (iKind3) {
                             case Weapon(enumParam131):
-                                var18 = enumParam131;
+                                enumParam = enumParam131;
                             case Active(enumParam132):
-                                var18 = enumParam132;
+                                enumParam = enumParam132;
                             case Talisman(enumParam133):
-                                var18 = enumParam133;
+                                enumParam = enumParam133;
                             case BagItem(enumParam134):
-                                var18 = enumParam134;
+                                enumParam = enumParam134;
                             case __D_Passive:
-                                var18 = null;
+                                enumParam = null;
                             case Consumable(enumParam135):
-                                var18 = enumParam135;
+                                enumParam = enumParam135;
                             case PreciousLoot(enumParam136):
-                                var18 = enumParam136;
+                                enumParam = enumParam136;
                             case Meta(enumParam137):
-                                var18 = enumParam137;
+                                enumParam = enumParam137;
                             case Perk(enumParam138):
-                                var18 = enumParam138;
+                                enumParam = enumParam138;
                             case Skin(enumParam139):
-                                var18 = enumParam139;
+                                enumParam = enumParam139;
                             case Head(enumParam140):
-                                var18 = enumParam140;
+                                enumParam = enumParam140;
                             case Aspect(enumParam141):
-                                var18 = enumParam141;
+                                enumParam = enumParam141;
                             case BossRushStatueUnlock(enumParam142):
-                                var18 = enumParam142;
+                                enumParam = enumParam142;
                         }
-                        i._itemData = dataItem3.byId.get(var18);
+                        i._itemData = dataItem3.byId.get(enumParam);
                     }
-                    var23 = i._itemData.group == 7;
+                    flag2 = i._itemData.group == 7;
                 } else {
-                    var23 = true;
+                    flag2 = true;
                 }
-                if (var23) {
+                if (flag2) {
                     i.clearAffixes();
                 }
             }
@@ -470,8 +470,8 @@ class Console extends h2d.Console {
             var h: en.Hero = pr.Game.ME.hero;
             h.inventory.removeAll("BrutalityUp");
             var i: Int = 0;
-            var var10: Int = b - 1;
-            while (i < var10) {
+            var n2: Int = b - 1;
+            while (i < n2) {
                 i++;
                 h.inventory.add(tool.InventItem.fromItem("BrutalityUp", null));
             }
@@ -480,8 +480,8 @@ class Console extends h2d.Console {
             }
             h.inventory.removeAll("SurvivalUp");
             var i = 0;
-            var var29: Int = cast(s, Int) - 1;
-            while (i < var29) {
+            var n3: Int = cast(s, Int) - 1;
+            while (i < n3) {
                 i++;
                 h.inventory.add(tool.InventItem.fromItem("SurvivalUp", null));
             }
@@ -490,8 +490,8 @@ class Console extends h2d.Console {
             }
             h.inventory.removeAll("TacticUp");
             var i = 0;
-            var var40: Int = cast(t, Int) - 1;
-            while (i < var40) {
+            var n4: Int = cast(t, Int) - 1;
+            while (i < n4) {
                 i++;
                 h.inventory.add(tool.InventItem.fromItem("TacticUp", null));
             }
@@ -510,17 +510,17 @@ class Console extends h2d.Console {
             var cache: Array<Float> = Const.SCALE_FACTORS_CACHES.get(tid);
             for (t in 1...n) {
                 if (Const.hasLifeUpgradeAtTier(tid, t)) {
-                    var var34: Float = cache[t];
-                    var var20: Float;
+                    var cache2: Float = cache[t];
+                    var value: Float;
                     var digits = 2; if (digits <= 0) {
-                        var20 = Std.int((var34 > 0.0 ? var34 + 0.5 : (var34 < 0.0 ? var34 - 0.5 : 0.0)));
+                        value = Std.int((cache2 > 0.0 ? cache2 + 0.5 : (cache2 < 0.0 ? cache2 - 0.5 : 0.0)));
                     } else {
-                        var var44: Float = Math.pow(10.0, digits);
-                        var var45 = var34 * var44;
-                        var20 = Std.int((var45 > 0.0 ? var45 + 0.5 : (var45 < 0.0 ? var45 - 0.5 : 0.0))) / var44;
+                        var value2: Float = Math.pow(10.0, digits);
+                        var value3 = cache2 * value2;
+                        value = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / value2;
                     }
-                    var var62: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
-                    var msg = '->   T.$t => x$var20 / +${Std.int((var62 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color; this.log(msg,color);
+                    var value4: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
+                    var msg = '->   T.$t => x$value / +${Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color; this.log(msg,color);
                 }
             }
             var tid = "Tactic";
@@ -528,17 +528,17 @@ class Console extends h2d.Console {
             var cache:Array<Float> = Const.SCALE_FACTORS_CACHES.get(tid);
             for (t in 1...n) {
                 if (Const.hasLifeUpgradeAtTier(tid, t)) {
-                    var var103: Float = cache[t];
-                    var var116: Float;
+                    var cache3: Float = cache[t];
+                    var value5: Float;
                     var digits = 2; if (digits <= 0) {
-                        var116 = Std.int((var103 > 0.0 ? var103 + 0.5 : (var103 < 0.0 ? var103 - 0.5 : 0.0)));
+                        value5 = Std.int((cache3 > 0.0 ? cache3 + 0.5 : (cache3 < 0.0 ? cache3 - 0.5 : 0.0)));
                     } else {
-                        var var119: Float = Math.pow(10.0, digits);
-                        var var120: Float = var103 * var119;
-                        var116 = Std.int((var120 > 0.0 ? var120 + 0.5 : (var120 < 0.0 ? var120 - 0.5 : 0.0))) / var119;
+                        var value6: Float = Math.pow(10.0, digits);
+                        var value7: Float = cache3 * value6;
+                        value5 = Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) / value6;
                     }
-                    var var139: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
-                    var msg = '->   T.$t => x$var116 / +${Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color; this.log(msg,color);
+                    var value8: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
+                    var msg = '->   T.$t => x$value5 / +${Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color; this.log(msg,color);
                 }
             }
             var tid = "Survival";
@@ -546,31 +546,31 @@ class Console extends h2d.Console {
             var cache:Array<Float> = Const.SCALE_FACTORS_CACHES.get(tid);
             for (t in 1...n) {
                 if (Const.hasLifeUpgradeAtTier(tid, t)) {
-                    var var185: Float = cache[t];
-                    var var198: Float;
+                    var cache4: Float = cache[t];
+                    var value9: Float;
                     var digits = 2; if (digits <= 0) {
-                        var198 = Std.int((var185 > 0.0 ? var185 + 0.5 : (var185 < 0.0 ? var185 - 0.5 : 0.0)));
+                        value9 = Std.int((cache4 > 0.0 ? cache4 + 0.5 : (cache4 < 0.0 ? cache4 - 0.5 : 0.0)));
                     } else {
-                        var var201: Float = Math.pow(10.0, digits);
-                        var var202: Float = var185 * var201;
-                        var198 = Std.int((var202 > 0.0 ? var202 + 0.5 : (var202 < 0.0 ? var202 - 0.5 : 0.0))) / var201;
+                        var value10: Float = Math.pow(10.0, digits);
+                        var value11: Float = cache4 * value10;
+                        value9 = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / value10;
                     }
-                    var var221: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
-                    var msg = '->   T.$t => x$var198 / +${Std.int((var221 > 0.0 ? var221 + 0.5 : (var221 < 0.0 ? var221 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color; this.log(msg,color);
+                    var value12: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
+                    var msg = '->   T.$t => x$value9 / +${Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color; this.log(msg,color);
                 }
             }
             var maxLife: Int = 100;
             var testTiers = function(brut: Int, best: Int, mid: Int): Void {
                 this.log('T.$brut.$best.$mid (ups=${(brut + best + mid - 3)})', null);
-                var var70: String = "> B: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, brut, best, mid) + Const.scaleHeroLifeToTier(maxLife, null, brut, mid, best)) * 0.5) + " HP";
+                var str: String = "> B: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, brut, best, mid) + Const.scaleHeroLifeToTier(maxLife, null, brut, mid, best)) * 0.5) + " HP";
                 var color2: Int = (cast Data.tier.byId.get("Brutality") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
-                this.log(var70, color2);
-                var var92: String = "> T: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best, brut, mid) + Const.scaleHeroLifeToTier(maxLife, null, mid, brut, best)) * 0.5) + " HP";
+                this.log(str, color2);
+                var str2: String = "> T: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best, brut, mid) + Const.scaleHeroLifeToTier(maxLife, null, mid, brut, best)) * 0.5) + " HP";
                 var color3: Int = (cast Data.tier.byId.get("Tactic") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
-                this.log(var92, color3);
-                var var119: String = "> S: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best, mid, brut) + Const.scaleHeroLifeToTier(maxLife, null, mid, best, brut)) * 0.5) + " HP";
+                this.log(str2, color3);
+                var value6: String = "> S: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best, mid, brut) + Const.scaleHeroLifeToTier(maxLife, null, mid, best, brut)) * 0.5) + " HP";
                 var color4: Int = (cast Data.tier.byId.get("Survival") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
-                this.log(var119, color4);
+                this.log(value6, color4);
             };
             testTiers(15, 9, 4);
             testTiers(13, 8, 7);
@@ -630,31 +630,31 @@ class Console extends h2d.Console {
                 s = t + i * 0.1;
                 var name: String;
                 name = "testCooldown" + i;
-                var var16: pr.Game;
-                var16 = pr.Game.ME;
+                var me: pr.Game;
+                me = pr.Game.ME;
                 var hero2: en.Hero;
-                hero2 = var16.hero;
+                hero2 = me.hero;
                 var heroCd: tool.Cooldown;
                 heroCd = hero2.cd;
-                var var30: Int;
-                var30 = -1639972864 | (i & 2097151);
-                var var32: pr.Game;
-                var32 = pr.Game.ME;
+                var n5: Int;
+                n5 = -1639972864 | (i & 2097151);
+                var me2: pr.Game;
+                me2 = pr.Game.ME;
                 var hero3: en.Hero;
-                hero3 = var32.hero;
+                hero3 = me2.hero;
                 var heroCd2: tool.Cooldown;
                 heroCd2 = hero3.cd;
-                var baseFps2: Float;
-                baseFps2 = heroCd2.baseFps;
-                var var39: Float;
-                var39 = Math.ffloor(s * baseFps2 * 1000.0) / 1000.0;
-                var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                fastCheck2 = heroCd.fastCheck;
+                var baseFps: Float;
+                baseFps = heroCd2.baseFps;
+                var frames: Float;
+                frames = Math.ffloor(s * baseFps * 1000.0) / 1000.0;
+                var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
+                fastCheck = heroCd.fastCheck;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = fastCheck2.get(var30);
-                if (get2 != null && var39 < get2.frames && false) {
+                get2 = fastCheck.get(n5);
+                if (get2 != null && frames < get2.frames && false) {
                 } else
-                if (var39 <= 0.0 && get2 != null) {
+                if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         heroCd.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -662,11 +662,11 @@ class Console extends h2d.Console {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var39;
+                        get2.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(var30, var39);
-                        heroCd.fastCheck.set(var30, cdInst);
+                        cdInst = new tool.Cooldown.ToolCdInst(n5, frames);
+                        heroCd.fastCheck.set(n5, cdInst);
                         heroCd.cdList.push(cdInst);
                     }
                 }
@@ -678,9 +678,9 @@ class Console extends h2d.Console {
                 return;
             }
             var speed: Null<Float> = (s == null ? 1.0 : s);
-            var play2: AnimManager = pr.Game.ME.hero.spr.get_anim().play(n, dur, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = cast(speed, Float);
+            var play: AnimManager = pr.Game.ME.hero.spr.get_anim().play(n, dur, null);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = cast(speed, Float);
             }
         });
         super.addCommand("toggleAllCursedLevels", "All next levels will be cursed", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {

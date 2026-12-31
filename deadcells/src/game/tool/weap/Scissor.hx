@@ -37,8 +37,8 @@ class Scissor extends tool.Cooldown.Weapon {
         if (owner4._team == null) {
             e = null;
         } else {
-            var var66: tool.Team = owner4._team;
-            e = var66.opponentsIterator.reset(var66);
+            var team: tool.Team = owner4._team;
+            e = team.opponentsIterator.reset(team);
         }
             while (e.hasNext()) {
                 e1 = e.next();
@@ -53,9 +53,9 @@ class Scissor extends tool.Cooldown.Weapon {
             if (owner5._team == null) {
                 e = null;
             } else {
-                var var76: tool.Team;
-                var76 = owner5._team;
-                e = var76.opponentsIterator.reset(var76);
+                var team2: tool.Team;
+                team2 = owner5._team;
+                e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
                 e1 = e.next();
@@ -76,101 +76,101 @@ class Scissor extends tool.Cooldown.Weapon {
                             this.setRandomFrame();
                             var owner2: en.Hero = this.owner;
                             var ownerSpr: HSprite = this.owner.spr;
-                                                        var var38: h2d.col.IPoint;
+                                                        var iPoint: h2d.col.IPoint;
                             if (!ownerSpr.destroyed && ownerSpr.lib != null && ownerSpr.groupName != null && ownerSpr.frameData != null) {
-                                var frameData2: FrameData = ownerSpr.frameData;
-                                ownerSpr.rawTile.setPosition(frameData2.x, frameData2.y);
-                                ownerSpr.rawTile.setSize(frameData2.wid, frameData2.hei);
-                                var var25: Float = frameData2.realX;
-                                var var27: Float = frameData2.realY;
-                                var realWid2: Float = frameData2.realWid;
-                                var realHei2: Float = frameData2.realHei;
-                                var38 = new h2d.col.IPoint();
+                                var frameData: FrameData = ownerSpr.frameData;
+                                ownerSpr.rawTile.setPosition(frameData.x, frameData.y);
+                                ownerSpr.rawTile.setSize(frameData.wid, frameData.hei);
+                                var realX: Float = frameData.realX;
+                                var realY: Float = frameData.realY;
+                                var realWid: Float = frameData.realWid;
+                                var realHei: Float = frameData.realHei;
+                                iPoint = new h2d.col.IPoint();
                                 var pivot2: SpritePivot = ownerSpr.pivot;
                                 if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                                    var38.x = -Std.int(ownerSpr.pivot.coordX + var25);
-                                    var38.y = -Std.int(ownerSpr.pivot.coordY + var27);
+                                    iPoint.x = -Std.int(ownerSpr.pivot.coordX + realX);
+                                    iPoint.y = -Std.int(ownerSpr.pivot.coordY + realY);
                                 } else {
                                     var owner4002 = ownerSpr.pivot;
                                     if (!owner4002.isUndefined && owner4002.usingFactor) {
-                                        var38.x = -Std.int(realWid2 * ownerSpr.pivot.centerFactorX + var25);
-                                        var38.y = -Std.int(realHei2 * ownerSpr.pivot.centerFactorY + var27);
+                                        iPoint.x = -Std.int(realWid * ownerSpr.pivot.centerFactorX + realX);
+                                        iPoint.y = -Std.int(realHei * ownerSpr.pivot.centerFactorY + realY);
                                     }
                                 }
                             } else {
-                                var var25: Float = ownerSpr.rawTile.width;
-                                var var27: Float = ownerSpr.rawTile.height;
-                                var38 = new h2d.col.IPoint();
+                                var realX: Float = ownerSpr.rawTile.width;
+                                var realY: Float = ownerSpr.rawTile.height;
+                                iPoint = new h2d.col.IPoint();
                                 var pivot3: SpritePivot = ownerSpr.pivot;
                                 if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                                    var38.x = -Std.int(ownerSpr.pivot.coordX);
-                                    var38.y = -Std.int(ownerSpr.pivot.coordY);
+                                    iPoint.x = -Std.int(ownerSpr.pivot.coordX);
+                                    iPoint.y = -Std.int(ownerSpr.pivot.coordY);
                                 } else {
                                     var pv1 = ownerSpr.pivot;
                                     if (!pv1.isUndefined && pv1.usingFactor) {
-                                        var38.x = -Std.int(var25 * ownerSpr.pivot.centerFactorX);
-                                        var38.y = -Std.int(var27 * ownerSpr.pivot.centerFactorY);
+                                        iPoint.x = -Std.int(realX * ownerSpr.pivot.centerFactorX);
+                                        iPoint.y = -Std.int(realY * ownerSpr.pivot.centerFactorY);
                                     }
                                 }
                             }
-                            ownerSpr.rawTile.dx = var38.x;
-                            ownerSpr.rawTile.dy = var38.y;
-                            var clone2: h2d.Tile = ownerSpr.rawTile.clone();
-                            var var48: Null<Int> = 16777215;
-                                                        var o: tool.OnionSkin = tool.OnionSkin.fromEntity(owner2, clone2, var48, cast 1, cast(this.itemInf.props.duration, Float) * 1.3, false, true, 0.6);
+                            ownerSpr.rawTile.dx = iPoint.x;
+                            ownerSpr.rawTile.dy = iPoint.y;
+                            var clone: h2d.Tile = ownerSpr.rawTile.clone();
+                            var n: Null<Int> = 16777215;
+                                                        var o: tool.OnionSkin = tool.OnionSkin.fromEntity(owner2, clone, n, cast 1, cast(this.itemInf.props.duration, Float) * 1.3, false, true, 0.6);
                             this.owner.lockControlsS(cast(this.itemInf.props.duration, Float) * 1.2);
                             this.owner._level.fx.scissorKillAnnounce((e1.cx + e1.xr) * 24.0, (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5, 1);
                             this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/scissors_Combo.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                             this.delayer.addS(null, function() {
                             var get3: Rows.MobRow;
-                            var var12: Bool;
-                            var var19: Null<Float>;
-                            var var20: Null<Float>;
+                            var flag: Bool;
+                            var value: Null<Float>;
+                            var value2: Null<Float>;
                             if (eMob._infos == null) {
                                 var get2: Rows.MobRow = Data.mob.byId.get(eMob.type);
                                 eMob._infos = get2;
                             }
-                            var realWid2: Int = eMob._infos.genTags & 1 << 2;
-                            if (realWid2 == 0) {
+                            var realWid: Int = eMob._infos.genTags & 1 << 2;
+                            if (realWid == 0) {
                                 if (eMob._infos == null) {
                                     get3 = Data.mob.byId.get(eMob.type);
                                     eMob._infos = get3;
                                 }
-                                var12 = eMob._infos.group == 4;
+                                flag = eMob._infos.group == 4;
                             } else {
-                                var12 = true;
+                                flag = true;
                             }
-                            if (var12) {
+                            if (flag) {
                                 var atk: tool.atk.AttackData = this.createAttack(true);
                                 (cast (e1) : en.Mob).useBodyParts = false;
                                 tool.atk.AttackUtils.hit(atk, e1);
-                                var life2: Int = e1.life;
-                                if (life2 <= 0) {
+                                var life: Int = e1.life;
+                                if (life <= 0) {
                                     this.createSlice(e1);
-                                    var19 = 0.03;
-                                    var20 = 0.05;
-                                    if (var20 == null) {
-                                        var20 = 0.1;
+                                    value = 0.03;
+                                    value2 = 0.05;
+                                    if (value2 == null) {
+                                        value2 = 0.1;
                                     }
-                                    if (var19 == null) {
-                                        var19 = 0.35;
+                                    if (value == null) {
+                                        value = 0.35;
                                     }
-                                    this.owner._level.fx.customMask(16777215, cast(var19, Float), 0.04, cast(var20, Float), cast(var20, Float) * 1.5, null);
+                                    this.owner._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
                                 }
                                 (cast (e1) : en.Mob).useBodyParts = true;
                             } else {
                                 (cast (e1) : en.Mob).useBodyParts = false;
                                 e1.kill();
                                 this.createSlice(e1);
-                                var var78: Null<Float> = 0.03;
-                                var var80: Null<Float> = 0.05;
-                                if (var80 == null) {
-                                    var80 = 0.1;
+                                var value3: Null<Float> = 0.03;
+                                var value4: Null<Float> = 0.05;
+                                if (value4 == null) {
+                                    value4 = 0.1;
                                 }
-                                if (var78 == null) {
-                                    var78 = 0.35;
+                                if (value3 == null) {
+                                    value3 = 0.35;
                                 }
-                                this.owner._level.fx.customMask(16777215, cast(var78, Float), 0.04, cast(var80, Float), cast(var80, Float) * 1.5, null);
+                                this.owner._level.fx.customMask(16777215, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
                             }
                         }, cast(this.itemInf.props.duration, Float));
                     }, cast(this.itemInf.props.duration, Float) * hitEnm);
@@ -197,14 +197,14 @@ class Scissor extends tool.Cooldown.Weapon {
         if (!ownerSpr.destroyed && ownerSpr.lib != null && ownerSpr.groupName != null) {
             var rtVisualLibrary17:SpriteLib = null;
             var groupName2: String = ownerSpr.groupName;
-            var var25: ((Int) -> Int) = (rtVisualChooser17 == null ? Std.random : rtVisualChooser17);
+            var rtVisualChooser: ((Int) -> Int) = (rtVisualChooser17 == null ? Std.random : rtVisualChooser17);
             var lib2: SpriteLib = ownerSpr.lib;
             var rtVisualFirst17:Int = 0;
             if (groupName2 == null || rtVisualFirst17 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= rtVisualFirst17) {
                 throw "Unknown group " + groupName2;
             }
-            var var75: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
-            var var80: Int = (var25 == null ? Std.random : var25)(var75.frames.length);
+            var currentGroup: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
+            var n: Int = (rtVisualChooser == null ? Std.random : rtVisualChooser)(currentGroup.frames.length);
             if (rtVisualLibrary17 != null) {
                 if (rtVisualLibrary17.pages == null || rtVisualLibrary17.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
@@ -238,17 +238,17 @@ class Scissor extends tool.Cooldown.Weapon {
                 lib4 = ownerSpr.lib;
                 var groupName3: String;
                 groupName3 = ownerSpr.groupName;
-                var var104: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
-                ownerSpr.group = var104;
+                var currentGroup2: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
+                ownerSpr.group = currentGroup2;
                 var lib3: SpriteLib;
                 lib3 = ownerSpr.lib;
                 var groupName4: String;
                 groupName4 = ownerSpr.groupName;
-                var var108: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
-                var var111: FrameData = (var108 == null ? null : var108.frames[var80]);
-                ownerSpr.frameData = var111;
+                var currentGroup3: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
+                var frame: FrameData = (currentGroup3 == null ? null : currentGroup3.frames[n]);
+                ownerSpr.frameData = frame;
                 if (ownerSpr.frameData == null) {
-                    throw 'Unknown frame: ${ownerSpr.groupName}($var80)';
+                    throw 'Unknown frame: ${ownerSpr.groupName}($n)';
                 }
                 if (ownerSpr.rawTile == null) {
                     ownerSpr.rawTile = ownerSpr.lib.pages[ownerSpr.frameData.page].clone();
@@ -259,7 +259,7 @@ class Scissor extends tool.Cooldown.Weapon {
                     ownerSpr.onPageChange();
                 }
                 ownerSpr.lastPage = ownerSpr.frameData.page;
-                ownerSpr.setFrame(var80);
+                ownerSpr.setFrame(n);
             } else {
                 ownerSpr.setEmptyTexture();
             }
@@ -276,16 +276,16 @@ class Scissor extends tool.Cooldown.Weapon {
                     var rtVisualLibrary95: SpriteLib = null;
                     var groupName5: String;
                     groupName5 = ownerSpr2.groupName;
-                                                            var var164: ((Int) -> Int) = (rtVisualChooser95 == null ? Std.random : rtVisualChooser95);
+                                                            var rtVisualChooser2: ((Int) -> Int) = (rtVisualChooser95 == null ? Std.random : rtVisualChooser95);
                     var lib5: SpriteLib;
                     lib5 = ownerSpr2.lib;
                     var rtVisualFirst95: Int = 0;
                     if (groupName5 == null || rtVisualFirst95 < 0 || !lib5.groups.exists(groupName5) || (lib5.groups.get(groupName5) : LibGroup).frames.length <= rtVisualFirst95) {
                         throw "Unknown group " + groupName5;
                     }
-                    var var177: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                    var var183: Int;
-                    var183 = (var164 == null ? Std.random : var164)(var177.frames.length);
+                    var currentGroup4: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                    var n2: Int;
+                    n2 = (rtVisualChooser2 == null ? Std.random : rtVisualChooser2)(currentGroup4.frames.length);
                     if (rtVisualLibrary95 != null) {
                         if (rtVisualLibrary95.pages == null || rtVisualLibrary95.pages.length == 0) {
                             throw "sprite sheet has no backing texture, please generate one";
@@ -319,17 +319,17 @@ class Scissor extends tool.Cooldown.Weapon {
                         lib6 = ownerSpr2.lib;
                         var groupName6: String;
                         groupName6 = ownerSpr2.groupName;
-                        var var214: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
-                        ownerSpr2.group = var214;
+                        var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
+                        ownerSpr2.group = currentGroup5;
                         var lib7: SpriteLib;
                         lib7 = ownerSpr2.lib;
                         var groupName7: String;
                         groupName7 = ownerSpr2.groupName;
-                        var var219: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
-                        var var222: FrameData = (var219 == null ? null : var219.frames[var183]);
-                        ownerSpr2.frameData = var222;
+                        var currentGroup6: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                        var frame2: FrameData = (currentGroup6 == null ? null : currentGroup6.frames[n2]);
+                        ownerSpr2.frameData = frame2;
                         if (ownerSpr2.frameData == null) {
-                            throw 'Unknown frame: ${ownerSpr2.groupName}($var183)';
+                            throw 'Unknown frame: ${ownerSpr2.groupName}($n2)';
                         }
                         if (ownerSpr2.rawTile == null) {
                             ownerSpr2.rawTile = ownerSpr2.lib.pages[ownerSpr2.frameData.page].clone();
@@ -340,7 +340,7 @@ class Scissor extends tool.Cooldown.Weapon {
                             ownerSpr2.onPageChange();
                         }
                         ownerSpr2.lastPage = ownerSpr2.frameData.page;
-                        ownerSpr2.setFrame(var183);
+                        ownerSpr2.setFrame(n2);
                     } else {
                         ownerSpr2.setEmptyTexture();
                     }
@@ -364,17 +364,17 @@ class Scissor extends tool.Cooldown.Weapon {
         }
         var atk: tool.atk.AttackData = this.createAttack();
         tool.atk.AttackUtils.hit(atk, e);
-        var var19: Bool;
+        var flag: Bool;
         if (Std.is(e, en.Mob) && atk.isSuccess() && e.life <= 0 && !(cast e : en.Mob).isTrashMob()) {
-            var var27: en.Mob = (cast e : en.Mob);
-            if (var27._infos == null) {
-                var27._infos = Data.mob.byId.get(var27.type);
+            var mob: en.Mob = (cast e : en.Mob);
+            if (mob._infos == null) {
+                mob._infos = Data.mob.byId.get(mob.type);
             }
-            var19 = var27._infos.genTags & (1 << (2 : UInt)) == 0;
+            flag = mob._infos.genTags & (1 << (2 : UInt)) == 0;
         } else {
-            var19 = false;
+            flag = false;
         }
-        if (var19) {
+        if (flag) {
             this.mobDead = true;
             this.createSlice(e);
         }
@@ -385,18 +385,18 @@ class Scissor extends tool.Cooldown.Weapon {
 
     public function createSlice(e: Entity): Void {
         var slicedPart: Array<en.SlicePart> = tool.SliceSprite.slice(e, (null : Null<Int>), null);
-        var var22: Float = Math.PI * 2.0;
-        this.owner._level.viewport.bumpAng(Math.random() * var22, 0.3);
+        var value: Float = Math.PI * 2.0;
+        this.owner._level.viewport.bumpAng(Math.random() * value, 0.3);
         this.owner._level.viewport.shakeS(0.5, 0.5, 0.2);
         if (slicedPart.length > 0) {
             for (sp in slicedPart) {
-                var owner2: en.Hero;
-                owner2 = this.owner;
-                sp.dx = 4 * ((e == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))) * (0.045 + Math.random() * 0.020000000000000004);
+                var owner: en.Hero;
+                owner = this.owner;
+                sp.dx = 4 * ((e == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))) * (0.045 + Math.random() * 0.020000000000000004);
                 sp.dy = -0.4;
             }
-            var var18: en.SlicePart = slicedPart[0];
-            var18.dy *= 2.7;
+            var slicedPart2: en.SlicePart = slicedPart[0];
+            slicedPart2.dy *= 2.7;
         }
     }
 

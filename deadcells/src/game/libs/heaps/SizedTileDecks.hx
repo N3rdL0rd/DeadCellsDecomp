@@ -30,13 +30,13 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
             }
             deck.push(slib.getTile(k, f, px, py, null));
         }
-        var var44: Array<SizedTileDeck> = ([] : Array<SizedTileDeck>);
+        var sizedTileDecks: Array<SizedTileDeck> = ([] : Array<SizedTileDeck>);
         var deck1: { function hasNext(): Bool; function next(): SizedTileDeck; } = map.iterator();
         while (deck1.hasNext()) {
             deck = deck1.next();
-            var44.push(deck);
+            sizedTileDecks.push(deck);
         }
-        var decks: Array<SizedTileDeck> = var44;
+        var decks: Array<SizedTileDeck> = sizedTileDecks;
         for (d in decks) {
             d.shuffle();
         }

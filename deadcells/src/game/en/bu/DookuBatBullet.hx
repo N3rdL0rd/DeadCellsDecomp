@@ -53,20 +53,20 @@ class DookuBatBullet extends en.Bullet {
         this.atk = atk;
         atk.carrier = this;
         this.maxDist = 600.0;
-        var var46: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var46) {
-            this.onDirChange(var46);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var46;
+        @:bypassAccessor this.dir = dir2;
         this.splatters = splatters;
         this.amplitude = amp;
         this.waveFrequency = frequency;
         this.isAlwaysUpdated = true;
         this.baseAng = ang;
-        var var57: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
-        super.setBrutalityTier(var57);
-        super.setSurvivalTier(var57);
-        super.setTacticTier(var57);
+        var n: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
+        super.setBrutalityTier(n);
+        super.setSurvivalTier(n);
+        super.setTacticTier(n);
         this.parent = from;
         super.set_team(from._team);
         this.cleanDx = this.dx = Math.cos(ang) * 0.9 * spd;
@@ -76,19 +76,19 @@ class DookuBatBullet extends en.Bullet {
         var rand: Null<() -> Float> = null;
         this.alphaTween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sprite.a; }, function(_setV: Dynamic): Void { this.sprite.a = cast(_setV, Float); }, cast 0, 1.0, (0.25 + 0.09999999999999998 * (rand == null ? Math.random() : rand())) * 1000.0);
         this.detectsWater = false;
-        var sprite2: HSpriteBE = this.sprite;
-        if (sprite2._animManager == null) {
-            sprite2._animManager = new AnimManager(sprite2);
-            if (sprite2.batch != null) {
-                sprite2.batch.hasUpdate = true;
+        var sprite: HSpriteBE = this.sprite;
+        if (sprite._animManager == null) {
+            sprite._animManager = new AnimManager(sprite);
+            if (sprite.batch != null) {
+                sprite.batch.hasUpdate = true;
             }
-            if (sprite2.onAnimManAlloc != null) {
-                sprite2.onAnimManAlloc(sprite2._animManager);
+            if (sprite.onAnimManAlloc != null) {
+                sprite.onAnimManAlloc(sprite._animManager);
             }
         }
-        var loop2: AnimManager = sprite2._animManager.play("DLCPurple/batDooku", null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = 0.3;
+        var loop: AnimManager = sprite._animManager.play("DLCPurple/batDooku", null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = 0.3;
         }
     }
 
@@ -104,17 +104,17 @@ class DookuBatBullet extends en.Bullet {
         this.atk = null;
         this.sprite.visible = false;
         this.maxDist = 600.0;
-        var sprite2: HSpriteBE = this.sprite;
-        if (sprite2._animManager == null) {
-            sprite2._animManager = new AnimManager(sprite2);
-            if (sprite2.batch != null) {
-                sprite2.batch.hasUpdate = true;
+        var sprite: HSpriteBE = this.sprite;
+        if (sprite._animManager == null) {
+            sprite._animManager = new AnimManager(sprite);
+            if (sprite.batch != null) {
+                sprite.batch.hasUpdate = true;
             }
-            if (sprite2.onAnimManAlloc != null) {
-                sprite2.onAnimManAlloc(sprite2._animManager);
+            if (sprite.onAnimManAlloc != null) {
+                sprite.onAnimManAlloc(sprite._animManager);
             }
         }
-        sprite2._animManager.stopWithoutStateAnims(null, null);
+        sprite._animManager.stopWithoutStateAnims(null, null);
         if (this.alphaTween != null) {
             this.alphaTween.endWithoutCallbacks();
         }
@@ -122,7 +122,7 @@ class DookuBatBullet extends en.Bullet {
 
     public override function initBulletSprite(): Void {
         var assetsFx: SpriteLib = Assets.fx;
-        var parentBatch2: HSpriteBatch = this.parentBatch;
+        var parentBatch: HSpriteBatch = this.parentBatch;
         var rand: Null<Int->Int> = null;
         if (0 < 0 || !assetsFx.groups.exists("DLCPurple/batDooku") || (assetsFx.groups.get("DLCPurple/batDooku") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "DLCPurple/batDooku";
@@ -131,15 +131,15 @@ class DookuBatBullet extends en.Bullet {
         if (frame == null) {
             frame = 0;
         }
-        if (parentBatch2.tile.isDisposed() && assetsFx.pages.length == 1) {
-            parentBatch2.tile.setTexture(assetsFx.pages[0].innerTex);
+        if (parentBatch.tile.isDisposed() && assetsFx.pages.length == 1) {
+            parentBatch.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(parentBatch2, assetsFx, "DLCPurple/batDooku", frame);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var hSpriteBE: HSpriteBE = new HSpriteBE(parentBatch, assetsFx, "DLCPurple/batDooku", frame);
+        var pivot: SpritePivot = hSpriteBE.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         hSpriteBE.updateTile();
         this.sprite = hSpriteBE;
     }
@@ -162,12 +162,12 @@ class DookuBatBullet extends en.Bullet {
         }
         super.onTouchValidTarget(e);
         if (this.atk.isSuccess()) {
-            var var18: Null<Float> = 1.0;
-            if (var18 == null) {
-                var18 = 1.0;
+            var value: Null<Float> = 1.0;
+            if (value == null) {
+                value = 1.0;
             }
             super.removeAllLights(true);
-            super.createLight(8388608, 1.2 * cast(var18, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            super.createLight(8388608, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         }
     }
 
@@ -175,9 +175,9 @@ class DookuBatBullet extends en.Bullet {
         if (!this.activated) {
             return;
         }
-        var sprite2: HSpriteBE = this.sprite;
-        sprite2.x = (this.cx + this.xr) * 24.0;
-        sprite2.y = (this.cy + this.yr) * 24.0;
+        var sprite: HSpriteBE = this.sprite;
+        sprite.x = (this.cx + this.xr) * 24.0;
+        sprite.y = (this.cy + this.yr) * 24.0;
         var point: h2d.col.Point = new h2d.col.Point(this.cleanDx, this.cleanDy);
         point.normalize();
         var wave: Float = -1.0 * Math.sin(this.theta * this.waveFrequency) * this.amplitude;
@@ -186,11 +186,11 @@ class DookuBatBullet extends en.Bullet {
         this.theta += super.get_tmod();
         var r: Float = this._level.accu * 0.5;
         var lastSprX2: Float = this.lastSprX;
-        var var44: Float = (super.get_targetSprPosX() - lastSprX2) * r + lastSprX2;
-        this.sprite.x = var44;
+        var x: Float = (super.get_targetSprPosX() - lastSprX2) * r + lastSprX2;
+        this.sprite.x = x;
         var lastSprY2: Float = this.lastSprY;
-        var var48: Float = (super.get_targetSprPosY() - lastSprY2) * r + lastSprY2;
-        this.sprite.y = var48;
+        var y: Float = (super.get_targetSprPosY() - lastSprY2) * r + lastSprY2;
+        this.sprite.y = y;
     }
 
     public override function fixedUpdate(): Void {

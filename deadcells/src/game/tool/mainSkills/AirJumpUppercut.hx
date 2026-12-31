@@ -41,23 +41,23 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                     if (heroDy >= 0.0) {
                         this.hero.spr.get_anim().play("richterMode_upercut_end", null, null);
                     } else {
-                        var var67: Bool;
+                        var flag: Bool;
                         if (this.hero.dy < -0.3) {
                             var cd2: tool.Cooldown;
                             cd2 = this.cd;
-                            var var21: Bool;
+                            var flag2: Bool;
                             if (cd2.fastCheck.exists(1228931072)) {
-                                var21 = true;
+                                flag2 = true;
                             } else {
-                                var var49: Float;
+                                var value: Float;
                                 cd2._setF(1228931072, 3.0, false);
-                                var21 = false;
+                                flag2 = false;
                             }
-                            var67 = !var21;
+                            flag = !flag2;
                         } else {
-                            var67 = false;
+                            flag = false;
                         }
-                        if (var67) {
+                        if (flag) {
                             this.createOnionSkin(0.3, 0.3);
                         }
                     }
@@ -69,11 +69,11 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
     public override function isUsingInputs(): Bool {
         if (super.isUsingInputs()) {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-            var var4: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController.getMovementSticks(true);
-            var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
-            var var54: Float = heroController.axisValue(12, 10, movementSticks, leftDeadZone2, var4);
-            return var54 > 0.0;
+            var leftDeadZone: Null<Float> = heroController.leftDeadZone;
+            var axisValue: Float = heroController.axisValue(12, 10, movementSticks, leftDeadZone, n);
+            return axisValue > 0.0;
         }
         return false;
     }
@@ -81,16 +81,16 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
     public override function onStart(): Void {
         super.onStart();
         var hero2: en.Hero = this.hero;
-        var var5: User = (hero2._level == null ? null : hero2._level.game.user);
-        if (var5.tutorial.complete("RichterUppercut") && hero2.tutoTip != null) {
+        var user: User = (hero2._level == null ? null : hero2._level.game.user);
+        if (user.tutorial.complete("RichterUppercut") && hero2.tutoTip != null) {
             hero2.tutoTip.hide();
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-        var var13: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+        var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks: Array<Int> = heroController.getMovementSticks(null);
         var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
-        var var105: Float = heroController.axisValue(11, 13, movementSticks, leftDeadZone2, var13);
-        if (var105 < 0.0) {
+        var axisValue: Float = heroController.axisValue(11, 13, movementSticks, leftDeadZone2, n);
+        if (axisValue < 0.0) {
             var hero4: en.Hero = this.hero;
             if (hero4.onDirChange != null && hero4.dir != -1) {
                 hero4.onDirChange(-1);
@@ -98,11 +98,11 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             @:bypassAccessor hero4.dir = -1;
         } else {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
-            var var276: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = heroController2.getMovementSticks(null);
             var leftDeadZone3: Null<Float> = heroController2.leftDeadZone;
-            var var293: Float = heroController2.axisValue(11, 13, movementSticks2, leftDeadZone3, var276);
-            if (var293 > 0.0) {
+            var axisValue2: Float = heroController2.axisValue(11, 13, movementSticks2, leftDeadZone3, n2);
+            if (axisValue2 > 0.0) {
                 var hero5: en.Hero = this.hero;
                 if (hero5.onDirChange != null && hero5.dir != 1) {
                     hero5.onDirChange(1);
@@ -122,8 +122,8 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         this.hero.spr.get_anim().play("richterMode_upercut_start", null, null).play("richterMode_upercut_loop", 99999, true);
         this.hero.heroSignals.jumpSignal.dispatch(true);
         var hero6: en.Hero = this.hero;
-        var var599: User = (hero6._level == null ? null : hero6._level.game.user);
-        if (var599.tutorial.complete("doubleJump") && hero6.tutoTip != null) {
+        var user2: User = (hero6._level == null ? null : hero6._level.game.user);
+        if (user2.tutorial.complete("doubleJump") && hero6.tutoTip != null) {
             hero6.tutoTip.hide();
         }
         var jumper: tool.mainSkills.AirJump = this;
@@ -158,14 +158,14 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         var plants: Array<en.ltrap.CarnivorousPlant> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 4550);
         for (plant in plants) {
-            var var822: Bool;
+            var flag: Bool;
             if (plant.cd.fastCheck.exists(201326592) && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
                 var hero9: en.Hero = this.hero;
-                var822 = (plant.cy + plant.yr) * 24.0 <= (hero9.cy + hero9.yr) * 24.0 + 48.0;
+                flag = (plant.cy + plant.yr) * 24.0 <= (hero9.cy + hero9.yr) * 24.0 + 48.0;
             } else {
-                var822 = false;
+                flag = false;
             }
-            if (var822) {
+            if (flag) {
                 plant.bumpEntity(this.hero);
                 break;
             }

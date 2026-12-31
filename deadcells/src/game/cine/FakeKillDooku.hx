@@ -69,11 +69,11 @@ class SpawnTheBeast extends Entity {
         var name: String = langT.get(boss4._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, { chars: Lang.getCurrentCharset(), font: "avril" });
         this._level.game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var var76: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var85: Float = Std.int(var76 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-        nameBossTxt.x = var85;
-        var var91: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        nameBossTxt.y = var91 * 0.18;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var x: Float = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+        nameBossTxt.x = x;
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        nameBossTxt.y = customStageHeight * 0.18;
         nameBossTxt.alpha = 0.0;
         if (this.boss.get_hardMode()) {
             nameBossTxt.set_textColor(cast(Text.COLORS.get("BL"), Int));
@@ -92,15 +92,15 @@ class SpawnTheBeast extends Entity {
         this._level.viewport.cancelShake();
     }, 0, null);
         gc.cm.__add(function() {
-        var var7: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var tw2: Tweenie = this._level.tw;
         var _tween:Tween = tw2.create_(function():Dynamic { return this.mask.alpha; }, function(_setV:Dynamic) { this.mask.alpha = cast(_setV, Float); }, (1:Float), 0.0, null, (1000:Float));
     }, 0, null);
         gc.cm.__add(function() {
-        var var42: CdInst;
-        var viewport2: Viewport = this._level.viewport;
-        var cd2: Cooldown = viewport2.cd;
-        cd2._setCd(226492416, 4.0 * viewport2.cd.baseFps, false, null);
+        var cdInst2: CdInst;
+        var viewport: Viewport = this._level.viewport;
+        var cd2: Cooldown = viewport.cd;
+        cd2._setCd(226492416, 4.0 * viewport.cd.baseFps, false, null);
     }, 0, null);
         gc.cm.__add(function(): Void {
         this.boss.head.visible = false;
@@ -162,8 +162,8 @@ class SpawnTheBeast extends Entity {
         this.boss.sprite.anim.blendMode = h2d.BlendMode.Alpha;
     }, 0, null);
         gc.cm.__add(function() {
-        var length3: Int;
-        var var275: Int;
+        var length: Int;
+        var n: Int;
         var bossSprite: en.mob.boss.DookuBeastSpr = this.boss.sprite;
         if (bossSprite.dooku.cd == null || !bossSprite.dooku.cd.fastCheck.exists(1629487104)) {
             bossSprite.anim.state.setAnimationByName(0, "introduction", false);
@@ -183,31 +183,31 @@ class SpawnTheBeast extends Entity {
         this.boss.sprite.anim.blendMode = h2d.BlendMode.None;
     }, 0, null);
         gc.cm.__add(function(): Void {
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_platform_stomp.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_platform_stomp.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
         gc.cm.__add(function() {
-        var var2: Null<Float> = 0.35;
-        var var4: Null<Float> = 0.4;
-        if (var4 == null) {
-            var4 = 0.1;
+        var value: Null<Float> = 0.35;
+        var roomAt: Null<Float> = 0.4;
+        if (roomAt == null) {
+            roomAt = 0.1;
         }
-        if (var2 == null) {
-            var2 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(10092544, cast(var2, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
+        this._level.fx.customMask(10092544, cast(value, Float), 0.04, cast(roomAt, Float), cast(roomAt, Float) * 1.5, null);
     }, 0, null);
         gc.cm.__add(function(): Void {
         this._level.viewport.shakeS(2.0, 2.0, 2.0);
     }, 0, null);
         gc.cm.__add(function() {
-        var var9: ((Float) -> Void);
-        var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        tw2.create_(function():Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 0.76, null, 150.0).update(viewport2.updateSizes);
+        var fn3: ((Float) -> Void);
+        var viewport: Viewport = this._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        tw2.create_(function():Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
+        (viewport).set_zoom(cast(me, Float));
+        }, null, 0.76, null, 150.0).update(viewport.updateSizes);
     }, 0, null);
         gc.cm.__add(function() {
         var rtBatchDir = -1;
@@ -217,10 +217,10 @@ class SpawnTheBeast extends Entity {
         @:bypassAccessor hero.dir = rtBatchDir;
     }, 0, null);
         gc.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("idleHoulala", null, null);
-        play2.play("houlala", 1, true);
-        play2.play("houlalaIdle", 1, true);
-        play2.play("crouch", 99999, true);
+        var play: AnimManager = hero.spr.get_anim().play("idleHoulala", null, null);
+        play.play("houlala", 1, true);
+        play.play("houlalaIdle", 1, true);
+        play.play("crouch", 99999, true);
     }, 0, null);
         gc.cm.__add(function(): Void {
         }, 1550, null);
@@ -231,7 +231,7 @@ class SpawnTheBeast extends Entity {
         this._level.viewport.track(this.boss, false);
     }, 0, null);
         gc.cm.__add(function(): Void {
-        var var8: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var tw2: Tweenie = this._level.tw;
         var _tween:Tween = tw2.create_(function():Dynamic { return nameBossTxt.alpha; }, function(this_:Dynamic) { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 300.0);
         }, 0, null);
@@ -241,7 +241,7 @@ class SpawnTheBeast extends Entity {
         }
         if (boss5._infos.props.combatMusic != null) {
             gc.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me: Audio = Audio.ME;
         var arg0Boss: en.mob.boss.DookuBeast = this.boss;
         if (arg0Boss._infos == null) {
             arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
@@ -251,7 +251,7 @@ class SpawnTheBeast extends Entity {
         if (arg0Boss2._infos == null) {
             arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
         }
         gc.cm.__add(function() {
@@ -280,93 +280,93 @@ class SpawnTheBeast extends Entity {
         gc.cm.__add(function(): Void {
         }, 1000, null);
         var boss3: en.mob.boss.DookuBeast = this.boss;
-        var var309: Room;
+        var roomAt2: Room;
         if (boss3._level == null) {
-            var309 = null;
+            roomAt2 = null;
         } else {
-            var var311: LevelMap = (boss3._level == null ? null : boss3._level.map);
-            var309 = var311.getRoomAt(boss3.cx, boss3.cy);
+            var levelMap: LevelMap = (boss3._level == null ? null : boss3._level.map);
+            roomAt2 = levelMap.getRoomAt(boss3.cx, boss3.cy);
         }
-        for (m in var309.markers) {
+        for (m in roomAt2.markers) {
             if (m.kind == "CustomSpot" && m.customId == "viewportLimitXMax") {
                 gc.cm.__add(() -> {
-        var var4: Room;
-        var var7: LevelMap;
+        var roomAt: Room;
+        var fn: LevelMap;
         var boss2: en.mob.boss.DookuBeast = this.boss;
         if (boss2._level == null) {
-            var4 = null;
+            roomAt = null;
         } else {
             if (boss2._level == null) {
-                var7 = null;
+                fn = null;
             } else {
-                var7 = boss2._level.map;
+                fn = boss2._level.map;
             }
-            var4 = var7.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
         }
-        this.boss._level.map.viewportRect.xMax = var4.x + m.cx;
+        this.boss._level.map.viewportRect.xMax = roomAt.x + m.cx;
         return;
     }, 0, null);
             }
             if (m.kind == "CustomSpot" && m.customId == "viewportLimitXMin") {
                 gc.cm.__add(() -> {
-        var var4: Room;
-        var var7: LevelMap;
+        var roomAt: Room;
+        var fn: LevelMap;
         var boss2: en.mob.boss.DookuBeast = this.boss;
         if (boss2._level == null) {
-            var4 = null;
+            roomAt = null;
         } else {
             if (boss2._level == null) {
-                var7 = null;
+                fn = null;
             } else {
-                var7 = boss2._level.map;
+                fn = boss2._level.map;
             }
-            var4 = var7.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
         }
-        this.boss._level.map.viewportRect.xMin = var4.x + m.cx;
+        this.boss._level.map.viewportRect.xMin = roomAt.x + m.cx;
         return;
     }, 0, null);
             }
             if (m.kind == "CustomSpot" && m.customId == "viewportLimitYMin") {
                 gc.cm.__add(() -> {
-        var var4: Room;
-        var var7: LevelMap;
+        var roomAt: Room;
+        var fn: LevelMap;
         var boss2: en.mob.boss.DookuBeast = this.boss;
         if (boss2._level == null) {
-            var4 = null;
+            roomAt = null;
         } else {
             if (boss2._level == null) {
-                var7 = null;
+                fn = null;
             } else {
-                var7 = boss2._level.map;
+                fn = boss2._level.map;
             }
-            var4 = var7.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
         }
-        this.boss._level.map.viewportRect.yMax = var4.y + m.cy;
+        this.boss._level.map.viewportRect.yMax = roomAt.y + m.cy;
         return;
     }, 0, null);
             }
             if (m.kind == "CustomSpot" && m.customId == "viewportLimitYMax") {
                 gc.cm.__add(() -> {
-        var var4: Room;
-        var var7: LevelMap;
+        var roomAt: Room;
+        var fn: LevelMap;
         var boss2: en.mob.boss.DookuBeast = this.boss;
         if (boss2._level == null) {
-            var4 = null;
+            roomAt = null;
         } else {
             if (boss2._level == null) {
-                var7 = null;
+                fn = null;
             } else {
-                var7 = boss2._level.map;
+                fn = boss2._level.map;
             }
-            var4 = var7.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
         }
-        this.boss._level.map.viewportRect.yMin = var4.y + m.cy;
+        this.boss._level.map.viewportRect.yMin = roomAt.y + m.cy;
         return;
     }, 0, null);
             }
         }
         gc.cm.__add(function(): Void {
-        var var8: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var tw2: Tweenie = this._level.tw;
         var _tween:Tween = tw2.create_(function():Dynamic { return nameBossTxt.alpha; }, function(this_:Dynamic) { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
         _tween.end(nameBossTxt.remove);
@@ -407,9 +407,9 @@ class SpawnTheBeast extends Entity {
 
     public override function destroy(): Void {
         super.destroy();
-        var mask2: h2d.Bitmap = this.mask;
-        if (mask2 != null && mask2.parent != null) {
-            mask2.parent.removeChild(mask2);
+        var mask: h2d.Bitmap = this.mask;
+        if (mask != null && mask.parent != null) {
+            mask.parent.removeChild(mask);
         }
     }
 
@@ -469,25 +469,25 @@ class FakeKillDooku extends GameCinematic {
         var loaderTmp3 = hxd.Res.get_loader();
         audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_dracula_quake.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
-                var var113: Bool;
+                var flag: Bool;
                 if (manager != null && manager.roomMiddle != null) {
                     var cd2: Cooldown;
                     cd2 = this.cd;
-                    var var73: Float;
-                    var73 = 0.1 * this.cd.baseFps;
-                    var var44: Bool;
+                    var value: Float;
+                    value = 0.1 * this.cd.baseFps;
+                    var flag2: Bool;
                     if (cd2.fastCheck.exists(662700032)) {
-                        var44 = true;
+                        flag2 = true;
                     } else {
-                        var var79: Float;
-                        cd2._setCd(662700032, var73, false, null);
-                        var44 = false;
+                        var value2: Float;
+                        cd2._setCd(662700032, value, false, null);
+                        flag2 = false;
                     }
-                    var113 = !var44;
+                    flag = !flag2;
                 } else {
-                    var113 = false;
+                    flag = false;
                 }
-                if (var113) {
+                if (flag) {
                     this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.fallingRocks(manager.roomMiddle.cx * 24, manager.roomMiddle.cy * 24, 2.5);
     }, 0, null);
@@ -518,23 +518,23 @@ class FakeKillDooku extends GameCinematic {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var65: Bool;
+        var flag: Bool;
         if (this.manager != null && this.manager.roomMiddle != null) {
             var cd2: Cooldown = this.cd;
-            var var31: Float = 0.1 * this.cd.baseFps;
-            var var11: Bool;
+            var value: Float = 0.1 * this.cd.baseFps;
+            var flag2: Bool;
             if (cd2.fastCheck.exists(662700032)) {
-                var11 = true;
+                flag2 = true;
             } else {
-                var var34: Float;
-                cd2._setCd(662700032, var31, false, null);
-                var11 = false;
+                var value2: Float;
+                cd2._setCd(662700032, value, false, null);
+                flag2 = false;
             }
-            var65 = !var11;
+            flag = !flag2;
         } else {
-            var65 = false;
+            flag = false;
         }
-        if (var65) {
+        if (flag) {
             pr.Game.ME.curLevel.fx.fallingRocks(this.manager.roomMiddle.cx * 24, this.manager.roomMiddle.cy * 24, 0.1);
         }
     }

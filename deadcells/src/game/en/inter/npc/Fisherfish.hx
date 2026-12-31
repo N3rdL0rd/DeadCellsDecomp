@@ -45,10 +45,10 @@ class Fisherfish extends en.inter.Npc {
         return false;
     });
         this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_idle", 0, 0.2, null);
-        var map2: LevelMap = this._level.map;
-        var var55: Int = this.cx - 3;
+        var map: LevelMap = this._level.map;
+        var n: Int = this.cx - 3;
         var cy2: Int = this.cy;
-        if (map2.hasColl(var55, cy2)) {
+        if (map.hasColl(n, cy2)) {
             var dir2: Int = -1;
             if (this.onDirChange != null && this.dir != dir2) {
                 this.onDirChange(dir2);
@@ -86,16 +86,16 @@ class Fisherfish extends en.inter.Npc {
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
         gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, self, cast 120, (null : Null<Float>), null), 0, null);
         gc.cm.__add(function() {}, 0, "walk");
-        var var15: User = (this._level == null ? null : this._level.game.user);
-        var npcProgress: Int = cast(var15.story.getNpcProgress(self.npcId), Int);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var npcProgress: Int = cast(user.story.getNpcProgress(self.npcId), Int);
         if (npcProgress < 2) {
             gc.cm.__add(() -> {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        var3.story.setNpcProgress(self.npcId, 2);
+        var user2: User = (this._level == null ? null : this._level.game.user);
+        user2.story.setNpcProgress(self.npcId, 2);
         return;
     }, 0, null);
-            var var39: User = (this._level == null ? null : this._level.game.user);
-            if (var39.userStats.getReachedBiomeCount("BoatDock") <= 0) {
+            var user3: User = (this._level == null ? null : this._level.game.user);
+            if (user3.userStats.getReachedBiomeCount("BoatDock") <= 0) {
                 gc.cm.__add(() -> gc.heroWalkUntil(hero, (self.cx - 6 * self.dir) * 24, cast((self == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (self.cx + self.xr) * 24.0 ? -1 : 1)), Int), (null : Null<Float>), null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {}, 100, null);
@@ -165,18 +165,18 @@ class Fisherfish extends en.inter.Npc {
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> {
-        var var1: Int;
+        var dir: Int;
         if (this == null) {
-            var1 = hero.dir;
+            dir = hero.dir;
         } else {
-            var var13: Float = hero.cx + hero.xr;
-            var1 = ((this.cx + this.xr) * 24.0 < var13 * 24.0 ? -1 : 1);
+            var value: Float = hero.cx + hero.xr;
+            dir = ((this.cx + this.xr) * 24.0 < value * 24.0 ? -1 : 1);
         }
-        var var24: Int = (-var1 >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != var24) {
-            hero.onDirChange(var24);
+        var dir2: Int = (-dir >= 0 ? 1 : -1);
+        if (hero.onDirChange != null && hero.dir != dir2) {
+            hero.onDirChange(dir2);
         }
-        @:bypassAccessor hero.dir = var24;
+        @:bypassAccessor hero.dir = dir2;
         return;
     }, 0, null);
             gc.cm.__add(() -> gc.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 1.4 * 24.0, hero.dir, (null : Null<Float>), null), 0, null);
@@ -187,18 +187,18 @@ class Fisherfish extends en.inter.Npc {
             gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
             gc.cm.__add(function() {}, 150, null);
             gc.cm.__add(() -> {
-        var var1: Int;
+        var dir: Int;
         if (this == null) {
-            var1 = hero.dir;
+            dir = hero.dir;
         } else {
-            var var13: Float = hero.cx + hero.xr;
-            var1 = ((this.cx + this.xr) * 24.0 < var13 * 24.0 ? -1 : 1);
+            var value: Float = hero.cx + hero.xr;
+            dir = ((this.cx + this.xr) * 24.0 < value * 24.0 ? -1 : 1);
         }
-        var var23: Int = (var1 >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != var23) {
-            hero.onDirChange(var23);
+        var dir3: Int = (dir >= 0 ? 1 : -1);
+        if (hero.onDirChange != null && hero.dir != dir3) {
+            hero.onDirChange(dir3);
         }
-        @:bypassAccessor hero.dir = var23;
+        @:bypassAccessor hero.dir = dir3;
         return;
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");

@@ -25,11 +25,11 @@ class HeroDeadCorpse extends Entity {
         this.from = from;
         this.xr = from.xr;
         this.yr = from.yr;
-        var var34: Int = (from.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var34) {
-            this.onDirChange(var34);
+        var dir: Int = (from.dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var34;
+        @:bypassAccessor this.dir = dir;
         this.baseWeight = 0.0;
         this.hasGravity = false;
         this.speed = 1.0;
@@ -38,16 +38,16 @@ class HeroDeadCorpse extends Entity {
             var e: en.loot.Blueprint;
             e = new en.loot.Blueprint(this._level, this.cx, this.cy, k);
             e.init();
-            var var8: Float;
-            var8 = -0.35 + 0.7 * i / (from.blueprints.length - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            e.dx = var8;
-            var8 = 0.5 + Math.random() * 0.09999999999999998;
-            var8 = -var8;
-            e.dy = var8;
+            var dx: Float;
+            dx = -0.35 + 0.7 * i / (from.blueprints.length - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+            e.dx = dx;
+            dx = 0.5 + Math.random() * 0.09999999999999998;
+            dx = -dx;
+            e.dy = dx;
             i++;
         }
-        var cells2: Int = this.cells;
-        var n: Int = (cells2 > 5 ? 5 : cells2);
+        var cells: Int = this.cells;
+        var n: Int = (cells > 5 ? 5 : cells);
         this.cells -= n;
         for (i in 0...n) {
             var e1: en.loot.GenericCell;
@@ -129,20 +129,20 @@ class HeroDeadCorpse extends Entity {
             super.destroy();
             return;
         }
-        var var68: Bool;
+        var flag: Bool;
         if (this.cells > 0) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var frames: Float = (0.03 + Math.random() * 0.03) * cd3.baseFps;
-            var var13: Bool;
+            var flag2: Bool;
             if (cd2.fastCheck.exists(1593835520)) {
-                var13 = true;
+                flag2 = true;
             } else {
-                var var11: Float = Math.ffloor(frames * 1000.0);
-                var11 /= 1000.0;
+                var ffloor: Float = Math.ffloor(frames * 1000.0);
+                ffloor /= 1000.0;
                 var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1593835520);
-                if (!(get2 != null && var11 < get2.frames && false)) {
-                    if (var11 <= 0.0 && get2 != null) {
+                if (!(get2 != null && ffloor < get2.frames && false)) {
+                    if (ffloor <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
                             get2.frames = 0.0;
@@ -150,24 +150,24 @@ class HeroDeadCorpse extends Entity {
                         }
                     } else {
                         if (get2 != null) {
-                            get2.frames = var11;
+                            get2.frames = ffloor;
                         } else {
-                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1593835520, var11);
+                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1593835520, ffloor);
                             cd2.fastCheck.set(1593835520, cdInst);
                             cd2.cdList.push(cdInst);
                         }
                     }
                 }
-                var13 = false;
+                flag2 = false;
             }
-            var68 = !var13;
+            flag = !flag2;
         } else {
-            var68 = false;
+            flag = false;
         }
-        if (var68) {
-            var var72: Int = 3 + Std.random(3);
-            var cells2: Int = this.cells;
-            var n: Int = (var72 < cells2 ? var72 : cells2);
+        if (flag) {
+            var n2: Int = 3 + Std.random(3);
+            var cells: Int = this.cells;
+            var n: Int = (n2 < cells ? n2 : cells);
             this.cells -= n;
             for (i in 0...n) {
                 var e: en.loot.GenericCell = new en.loot.GenericCell(this._level, this.cx, this.cy, false, 0.5 + Math.random() * 0.5, null);
@@ -177,16 +177,16 @@ class HeroDeadCorpse extends Entity {
             }
         }
         if (this.spr.groupName == "lethalFall") {
-            var var39: Bool;
+            var flag3: Bool;
             if (this._level != null && (this._level == null ? null : this._level.map) != null) {
-                var var93: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int = this.cx;
-                var var97: Int = this.cy + 1;
-                var39 = var93.hasColl(cx2, var97) && this.yr >= ((this._level == null ? null : this._level.map)).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
+                var n3: Int = this.cy + 1;
+                flag3 = levelMap.hasColl(cx2, n3) && this.yr >= ((this._level == null ? null : this._level.map)).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
             } else {
-                var39 = false;
+                flag3 = false;
             }
-            if (var39) {
+            if (flag3) {
                 this.frict = 0.92;
                 this._level.viewport.shakeS(0.0, 1.0, 1.0);
                 this.spr.get_anim().play("lethalSlam", null, null);
@@ -209,15 +209,15 @@ class HeroDeadCorpse extends Entity {
             }
             this._level.fx.tailLine(this, 12976128, 1.0, 1.0, null);
         }
-        var var254: Bool = !this.cd.fastCheck.exists(264241152) && (this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }))));
-        var var50: Bool;
-        if (var254) {
-            var var257: Float = this.dx + this.bdx;
-            var50 = (var257 < 0.0 ? -var257 : var257) <= 0.03;
+        var flag4: Bool = !this.cd.fastCheck.exists(264241152) && (this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }))));
+        var flag5: Bool;
+        if (flag4) {
+            var value: Float = this.dx + this.bdx;
+            flag5 = (value < 0.0 ? -value : value) <= 0.03;
         } else {
-            var50 = false;
+            flag5 = false;
         }
-        if (var50) {
+        if (flag5) {
             super.cancelVelocities();
             this.cine.cm.signal("corpseStabilized");
         }

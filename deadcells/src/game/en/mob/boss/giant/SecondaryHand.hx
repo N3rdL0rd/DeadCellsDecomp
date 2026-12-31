@@ -42,55 +42,55 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
     }
 
     public override function canChoose(): Bool {
-        var var4: en.mob.boss.giant.Hand;
+        var leftHand: en.mob.boss.giant.Hand;
         if (super.canChoose() && !this.giant.isOneHandGrounded()) {
             if (this.right) {
-                var4 = this.giant.leftHand;
+                leftHand = this.giant.leftHand;
             } else {
-                var4 = this.giant.rightHand;
+                leftHand = this.giant.rightHand;
             }
         } else {
             return false;
         }
-        return var4.curAction != en.mob.boss.giant.GHAction.GH_Idle;
+        return leftHand.curAction != en.mob.boss.giant.GHAction.GH_Idle;
     }
 
     public override function canChooseAction(newAction: en.mob.boss.giant.GHAction): Bool {
         if (super.canChooseAction(newAction)) {
-            var var6: en.mob.boss.giant.Hand;
+            var rightHand: en.mob.boss.giant.Hand;
             if (newAction == en.mob.boss.giant.GHAction.GH_ChargeSuper) {
                 if (this.right) {
-                    var6 = this.giant.rightHand;
+                    rightHand = this.giant.rightHand;
                 } else {
-                    var6 = this.giant.leftHand;
+                    rightHand = this.giant.leftHand;
                 }
             } else {
                 return true;
             }
-            var superCharges: Int = var6.getSuperCharges();
-            var var13: en.mob.boss.giant.Hand;
+            var superCharges: Int = rightHand.getSuperCharges();
+            var rightHand2: en.mob.boss.giant.Hand;
             if (superCharges < 3) {
                 if (this.right) {
-                    var13 = this.giant.rightHand;
+                    rightHand2 = this.giant.rightHand;
                 } else {
-                    var13 = this.giant.leftHand;
+                    rightHand2 = this.giant.leftHand;
                 }
             } else {
                 return false;
             }
-            return var13.curAction != en.mob.boss.giant.GHAction.GH_ChargeSuper;
+            return rightHand2.curAction != en.mob.boss.giant.GHAction.GH_ChargeSuper;
         }
         return false;
     }
 
     public override function doSuperCharge(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
-        var var4: en.mob.boss.giant.Hand;
+        var rightHand: en.mob.boss.giant.Hand;
         if (this.right) {
-            var4 = this.giant.rightHand;
+            rightHand = this.giant.rightHand;
         } else {
-            var4 = this.giant.leftHand;
+            rightHand = this.giant.leftHand;
         }
-        var charges: Int = var4.increaseSuperCharge();
+        var charges: Int = rightHand.increaseSuperCharge();
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(20971520, inf.lockAiAfter * this.cd.baseFps, false);
         this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
@@ -152,9 +152,9 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
     public override function chooseAction(): en.mob.boss.giant.GHAction {
         var newAction: en.mob.boss.giant.GHAction = en.mob.boss.giant.GHAction.GH_Idle;
         var nextActionDeck: RandDeck = new RandDeck(null);
-        var var8: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
-        var var6: Int = Type.enumIndex(var8.curAction);
-        switch (var6) {
+        var leftHand: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
+        var enumIndex: Int = Type.enumIndex(leftHand.curAction);
+        switch (enumIndex) {
             case 2:
                 nextActionDeck.push(en.mob.boss.giant.GHAction.GH_ShootGrid, 2);
                 nextActionDeck.push(en.mob.boss.giant.GHAction.GH_Stomp, 3);

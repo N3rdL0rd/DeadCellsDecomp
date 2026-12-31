@@ -28,21 +28,21 @@ class TrainingMobPresetBook extends en.Interactive {
         super.postUpdate();
         if (!this.hasLinkedSpawners) {
             for (spawner in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33156) : Array<en.inter.TrainingMobSpawnerStatue>)) {
-                var var13: Room;
+                var roomAt: Room;
                 if (spawner._level == null) {
-                    var13 = null;
+                    roomAt = null;
                 } else {
-                    var var14: LevelMap = (spawner._level == null ? null : spawner._level.map);
-                    var13 = var14.getRoomAt(spawner.cx, spawner.cy);
+                    var levelMap: LevelMap = (spawner._level == null ? null : spawner._level.map);
+                    roomAt = levelMap.getRoomAt(spawner.cx, spawner.cy);
                 }
-                var var15: Room;
+                var roomAt2: Room;
                 if (this._level == null) {
-                    var15 = null;
+                    roomAt2 = null;
                 } else {
-                    var var25: LevelMap = (this._level == null ? null : this._level.map);
-                    var15 = var25.getRoomAt(this.cx, this.cy);
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                 }
-                if (var13 == var15) {
+                if (roomAt == roomAt2) {
                     this.linkedSpawners.push(spawner);
                 }
             }
@@ -75,16 +75,16 @@ class TrainingMobPresetBook extends en.Interactive {
     }
 
     public function setPresetMobs(): Void {
-        var random2: Int = Std.random(999);
-        this.rseed = new Rand(this._level.map.seed + random2);
+        var random: Int = Std.random(999);
+        this.rseed = new Rand(this._level.map.seed + random);
         var lvlInf: Rows.LevelRow2 = cast Data.level.byId.get(this.selectedBiome);
         var biomeMobs: Array<Rows.LevelMobsRow> = cast lvlInf.mobs;
         var biomeMobs1: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
-        for (var21 in biomeMobs) {
+        for (biomeMob in biomeMobs) {
             var mob2: Rows.MobRow;
-            mob2 = (var21 : Data.Level_mobs).mob;
+            mob2 = (biomeMob : Data.Level_mobs).mob;
             if (mob2.genTags & 1 << (10 : Int) == 0) {
-                biomeMobs1.push(var21);
+                biomeMobs1.push(biomeMob);
             }
         }
         var possibleMobs: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
@@ -113,9 +113,9 @@ class TrainingMobPresetBook extends en.Interactive {
             var chosenMobId: String;
             chosenMobId = chosenMob.mob;
             if (spawnedMobs.exists(chosenMobId)) {
-                var var124: Int;
-                var124 = spawnedMobs.get(chosenMobId) + 1;
-                spawnedMobs.set(chosenMobId, var124);
+                var n: Int;
+                n = spawnedMobs.get(chosenMobId) + 1;
+                spawnedMobs.set(chosenMobId, n);
             } else {
                 spawnedMobs.set(chosenMobId, 1);
             }

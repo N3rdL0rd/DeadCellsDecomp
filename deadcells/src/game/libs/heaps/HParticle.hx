@@ -91,13 +91,13 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         this.animSpd = spd;
         var animLib2: SpriteLib = this.animLib;
         var animId2: String = this.animId;
-        var var10: LibGroup = (animId2 == null ? animLib2.currentGroup : animLib2.groups.get(animId2));
-        var var46: Int = var10.anim[Std.int(this.animCursor)];
+        var currentGroup: LibGroup = (animId2 == null ? animLib2.currentGroup : animLib2.groups.get(animId2));
+        var anim: Int = currentGroup.anim[Std.int(this.animCursor)];
         var animLib3: SpriteLib = this.animLib;
         var animId3: String = this.animId;
-        var var16: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
-        var var23: FrameData = (var16 == null ? null : var16.frames[var46]);
-        var tile: h2d.Tile = this.animLib.getTile(this.animId, var46);
+        var currentGroup2: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
+        var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[anim]);
+        var tile: h2d.Tile = this.animLib.getTile(this.animId, anim);
         if (this.batchGroup != null && this.t.innerTex != tile.innerTex) {
             var objectFromTile: HSpriteBatch = this.batchGroup.getObjectFromTile(tile);
             if (objectFromTile != null) {
@@ -110,8 +110,8 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         }
         this.t.setPosition(tile.x, tile.y);
         this.t.setSize(tile.width, tile.height);
-        this.t.dx = -Std.int(var23.realWid * this.animXr + var23.realX);
-        this.t.dy = -Std.int(var23.realHei * this.animYr + var23.realY);
+        this.t.dx = -Std.int(frame.realWid * this.animXr + frame.realX);
+        this.t.dy = -Std.int(frame.realHei * this.animYr + frame.realY);
     }
 
     public function playAnimLoop(lib: SpriteLib, k: String, spd: Float = 1.0): Void {
@@ -123,13 +123,13 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         this.animSpd = spd;
         var animLib2: SpriteLib = this.animLib;
         var animId2: String = this.animId;
-        var var10: LibGroup = (animId2 == null ? animLib2.currentGroup : animLib2.groups.get(animId2));
-        var var46: Int = var10.anim[Std.int(this.animCursor)];
+        var currentGroup: LibGroup = (animId2 == null ? animLib2.currentGroup : animLib2.groups.get(animId2));
+        var anim: Int = currentGroup.anim[Std.int(this.animCursor)];
         var animLib3: SpriteLib = this.animLib;
         var animId3: String = this.animId;
-        var var16: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
-        var var23: FrameData = (var16 == null ? null : var16.frames[var46]);
-        var tile: h2d.Tile = this.animLib.getTile(this.animId, var46);
+        var currentGroup2: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
+        var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[anim]);
+        var tile: h2d.Tile = this.animLib.getTile(this.animId, anim);
         if (this.batchGroup != null && this.t.innerTex != tile.innerTex) {
             var objectFromTile: HSpriteBatch = this.batchGroup.getObjectFromTile(tile);
             if (objectFromTile != null) {
@@ -142,8 +142,8 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         }
         this.t.setPosition(tile.x, tile.y);
         this.t.setSize(tile.width, tile.height);
-        this.t.dx = -Std.int(var23.realWid * this.animXr + var23.realX);
-        this.t.dy = -Std.int(var23.realHei * this.animYr + var23.realY);
+        this.t.dx = -Std.int(frame.realWid * this.animXr + frame.realX);
+        this.t.dy = -Std.int(frame.realHei * this.animYr + frame.realY);
     }
 
     public function playAnimAndStop(lib: SpriteLib, k: String, spd: Float = 1.0): Void {
@@ -155,13 +155,13 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         this.animSpd = spd;
         var animLib2: SpriteLib = this.animLib;
         var animId2: String = this.animId;
-        var var10: LibGroup = (animId2 == null ? animLib2.currentGroup : animLib2.groups.get(animId2));
-        var var46: Int = var10.anim[Std.int(this.animCursor)];
+        var currentGroup: LibGroup = (animId2 == null ? animLib2.currentGroup : animLib2.groups.get(animId2));
+        var anim: Int = currentGroup.anim[Std.int(this.animCursor)];
         var animLib3: SpriteLib = this.animLib;
         var animId3: String = this.animId;
-        var var16: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
-        var var23: FrameData = (var16 == null ? null : var16.frames[var46]);
-        var tile: h2d.Tile = this.animLib.getTile(this.animId, var46);
+        var currentGroup2: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
+        var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[anim]);
+        var tile: h2d.Tile = this.animLib.getTile(this.animId, anim);
         if (this.batchGroup != null && this.t.innerTex != tile.innerTex) {
             var objectFromTile: HSpriteBatch = this.batchGroup.getObjectFromTile(tile);
             if (objectFromTile != null) {
@@ -174,8 +174,8 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         }
         this.t.setPosition(tile.x, tile.y);
         this.t.setSize(tile.width, tile.height);
-        this.t.dx = -Std.int(var23.realWid * this.animXr + var23.realX);
-        this.t.dy = -Std.int(var23.realHei * this.animYr + var23.realY);
+        this.t.dx = -Std.int(frame.realWid * this.animXr + frame.realX);
+        this.t.dy = -Std.int(frame.realHei * this.animYr + frame.realY);
     }
 
     public function setAnimSpeed(spd: Float): HParticle {
@@ -186,13 +186,13 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
     public function setAnimDuration(d: Float): HParticle {
         var frame: Int = 0;
         if (this.animLib != null) {
-            var animLib2: SpriteLib = this.animLib;
-            var animId2: String = this.animId;
-            if (animId2 == null || frame < 0 || !animLib2.groups.exists(animId2) || (animLib2.groups.get(animId2) : LibGroup).frames.length <= 0) {
-                throw "Unknown group " + animId2;
+            var animLib: SpriteLib = this.animLib;
+            var animId: String = this.animId;
+            if (animId == null || frame < 0 || !animLib.groups.exists(animId) || (animLib.groups.get(animId) : LibGroup).frames.length <= 0) {
+                throw "Unknown group " + animId;
             }
-            var var19: LibGroup = (animId2 == null ? animLib2.currentGroup : animLib2.groups.get(animId2));
-            this.animSpd = var19.frames.length * (1.0 / d / 30.0);
+            var currentGroup: LibGroup = (animId == null ? animLib.currentGroup : animLib.groups.get(animId));
+            this.animSpd = currentGroup.frames.length * (1.0 / d / 30.0);
         }
         return this;
     }
@@ -260,10 +260,10 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         this.frictX = this.frictY = 1.0;
         this.fadeOutSpeed = 0.1;
         this.bounceMul = 0.85;
-        var var84: Float = 0.0 * this.fps;
-        var var86: Float = (var84 < 0.0 ? 0.0 : var84);
-        this.visible = !this.killed && var86 <= 0.0;
-        this.delayF = var86;
+        var value: Float = 0.0 * this.fps;
+        var value2: Float = (value < 0.0 ? 0.0 : value);
+        this.visible = !this.killed && value2 <= 0.0;
+        this.delayF = value2;
         this.set_lifeS(1.0);
         this.pixel = false;
         this.bounds = HParticle.DEFAULT_BOUNDS;
@@ -329,15 +329,15 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
     }
 
     public inline function colorize(c: Int, ratio: Float = 1.0): Void {
-        var var6: Float = cast(16777215, UInt) >>> 16;
-        var var8: Float = var6 + ((cast(c, UInt) >>> 16) - var6) * ratio;
-        this.r = Std.int((var8 > 0.0 ? var8 + 0.5 : (var8 < 0.0 ? var8 - 0.5 : 0.0))) / 255.0;
-        var var33: Float = cast(16777215, UInt) >>> 8 & 255;
-        var var40: Float = var33 + ((cast(c, UInt) >>> 8 & 255) - var33) * ratio;
-        this.g = Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) / 255.0;
-        var var52: Float = cast(16777215, UInt) & 255;
-        var var57: Float = var52 + ((cast(c, UInt) & 255) - var52) * ratio;
-        this.b = Std.int((var57 > 0.0 ? var57 + 0.5 : (var57 < 0.0 ? var57 - 0.5 : 0.0))) / 255.0;
+        var value: Float = cast(16777215, UInt) >>> 16;
+        var value2: Float = value + ((cast(c, UInt) >>> 16) - value) * ratio;
+        this.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
+        var value3: Float = cast(16777215, UInt) >>> 8 & 255;
+        var value4: Float = value3 + ((cast(c, UInt) >>> 8 & 255) - value3) * ratio;
+        this.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
+        var value5: Float = cast(16777215, UInt) & 255;
+        var value6: Float = value5 + ((cast(c, UInt) & 255) - value5) * ratio;
+        this.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
     }
 
     public function fade(targetAlpha: Float, fadeInSpd: Float = 1.0, fadeOutSpd: Float = 1.0): Void {
@@ -389,10 +389,10 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
     }
 
     public inline function set_delayS(d: Float): Float {
-        var var2: Float = d * this.fps;
-        var var8: Float = (var2 < 0.0 ? 0.0 : var2);
-        this.visible = !this.killed && var8 <= 0.0;
-        this.delayF = var8;
+        var value: Float = d * this.fps;
+        var value2: Float = (value < 0.0 ? 0.0 : value);
+        this.visible = !this.killed && value2 <= 0.0;
+        this.delayF = value2;
         return d;
     }
 
@@ -401,24 +401,24 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
     }
 
     public function set_delayF(d: Float): Float {
-        var var21: Float = (d < 0.0 ? 0.0 : d);
-        this.visible = !this.killed && var21 <= 0.0;
-        this.delayF = var21;
-        return var21;
+        var delayF: Float = (d < 0.0 ? 0.0 : d);
+        this.visible = !this.killed && delayF <= 0.0;
+        this.delayF = delayF;
+        return delayF;
     }
 
     public function set_lifeS(v: Float): Float {
-        var var6: Float = this.fps * v;
-        var var4: Float = (var6 > 0.0 ? var6 : 0.0);
-        this.maxLifeF = var4;
-        this.rLifeF = var4;
+        var value: Float = this.fps * v;
+        var value2: Float = (value > 0.0 ? value : 0.0);
+        this.maxLifeF = value2;
+        this.rLifeF = value2;
         return v;
     }
 
     public function set_lifeF(v: Float): Float {
-        var var2: Float = (v > 0.0 ? v : 0.0);
-        this.maxLifeF = var2;
-        this.rLifeF = var2;
+        var maxLifeF: Float = (v > 0.0 ? v : 0.0);
+        this.maxLifeF = maxLifeF;
+        this.rLifeF = maxLifeF;
         return v;
     }
 
@@ -440,10 +440,10 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         }
         this.a = 0.0;
         this.set_lifeS(0.0);
-        var var10: Float = 0.0 * this.fps;
-        var var12: Float = (var10 < 0.0 ? 0.0 : var10);
-        this.visible = !this.killed && var12 <= 0.0;
-        this.delayF = var12;
+        var value: Float = 0.0 * this.fps;
+        var value2: Float = (value < 0.0 ? 0.0 : value);
+        this.visible = !this.killed && value2 <= 0.0;
+        this.delayF = value2;
         this.killed = true;
         this.visible = false;
     }
@@ -509,12 +509,12 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
     public function applyAnimFrame(): Void {
         var animLib2: SpriteLib = this.animLib;
         var animId2: String = this.animId;
-        var var4: LibGroup = (animId2 == null ? animLib2.currentGroup : animLib2.groups.get(animId2));
-        var f: Int = var4.anim[Std.int(this.animCursor)];
+        var currentGroup: LibGroup = (animId2 == null ? animLib2.currentGroup : animLib2.groups.get(animId2));
+        var f: Int = currentGroup.anim[Std.int(this.animCursor)];
         var animLib3: SpriteLib = this.animLib;
         var animId3: String = this.animId;
-        var var11: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
-        var fd: FrameData = (var11 == null ? null : var11.frames[f]);
+        var currentGroup2: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
+        var fd: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[f]);
         var tile: h2d.Tile = this.animLib.getTile(this.animId, f);
         if (this.batchGroup != null && this.t.innerTex != tile.innerTex) {
             var currentFrameSpriteBatch: HSpriteBatch = this.batchGroup.getObjectFromTile(tile);
@@ -545,10 +545,10 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
 
     public function updatePart(dt: Float): Void {
         var self: HParticle = this;
-        var var67: Float = self.delayF - dt;
-        var var68: Float = (var67 < 0.0 ? 0.0 : var67);
-        self.visible = !self.killed && var68 <= 0.0;
-        self.delayF = var68;
+        var value: Float = self.delayF - dt;
+        var value2: Float = (value < 0.0 ? 0.0 : value);
+        self.visible = !self.killed && value2 <= 0.0;
+        self.delayF = value2;
         if (this.delayF <= 0.0 && !this.killed) {
             if (this.onStart != null) {
                 var onStartCb: (Void -> Void) = this.onStart;
@@ -558,28 +558,28 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
             if (this.animId != null) {
                 var animLib2: SpriteLib = this.animLib;
                 var animId3: String = this.animId;
-                var var11: LibGroup;
+                var currentGroup: LibGroup;
                 if (animId3 == null) {
-                    var11 = animLib2.currentGroup;
+                    currentGroup = animLib2.currentGroup;
                 } else {
-                    var11 = animLib2.groups.get(animId3);
+                    currentGroup = animLib2.groups.get(animId3);
                 }
-                var var75: Int = var11.anim[Std.int(this.animCursor)];
+                var anim: Int = currentGroup.anim[Std.int(this.animCursor)];
                 var animLib3: SpriteLib = this.animLib;
                 var animId2: String = this.animId;
-                var var17: LibGroup;
+                var currentGroup2: LibGroup;
                 if (animId2 == null) {
-                    var17 = animLib3.currentGroup;
+                    currentGroup2 = animLib3.currentGroup;
                 } else {
-                    var17 = animLib3.groups.get(animId2);
+                    currentGroup2 = animLib3.groups.get(animId2);
                 }
-                var var23: FrameData;
-                if (var17 == null) {
-                    var23 = null;
+                var frame: FrameData;
+                if (currentGroup2 == null) {
+                    frame = null;
                 } else {
-                    var23 = var17.frames[var75];
+                    frame = currentGroup2.frames[anim];
                 }
-                var tile: h2d.Tile = this.animLib.getTile(this.animId, var75);
+                var tile: h2d.Tile = this.animLib.getTile(this.animId, anim);
                 if (this.batchGroup != null && this.t.innerTex != tile.innerTex) {
                     var objectFromTile: HSpriteBatch = this.batchGroup.getObjectFromTile(tile);
                     if (objectFromTile != null) {
@@ -592,18 +592,18 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
                 }
                 this.t.setPosition(tile.x, tile.y);
                 this.t.setSize(tile.width, tile.height);
-                this.t.dx = -Std.int(var23.realWid * this.animXr + var23.realX);
-                this.t.dy = -Std.int(var23.realHei * this.animYr + var23.realY);
+                this.t.dx = -Std.int(frame.realWid * this.animXr + frame.realX);
+                this.t.dy = -Std.int(frame.realHei * this.animYr + frame.realY);
                 var animLib4: SpriteLib = this.animLib;
                 var animId4: String = this.animId;
-                var var109: Float = (this.animCursor += this.animSpd * dt);
-                var var110: LibGroup;
+                var value3: Float = (this.animCursor += this.animSpd * dt);
+                var currentGroup3: LibGroup;
                 if (animId4 == null) {
-                    var110 = animLib4.currentGroup;
+                    currentGroup3 = animLib4.currentGroup;
                 } else {
-                    var110 = animLib4.groups.get(animId4);
+                    currentGroup3 = animLib4.groups.get(animId4);
                 }
-                if (var109 >= var110.anim.length) {
+                if (value3 >= currentGroup3.anim.length) {
                     if (this.animLoop) {
                         var animLib5: SpriteLib = this.animLib;
                         var animId5: String = this.animId;
@@ -653,19 +653,19 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
                     this.rotation += this.dr * dt;
                     this.scaleX += (this.ds + this.dsX) * dt;
                     this.scaleY += (this.ds + this.dsY) * dt;
-                    var scaleMul2: Float = this.scaleMul;
+                    var scaleMul: Float = this.scaleMul;
                     var scaleMulDT: Float;
-                    if (dt == 1.0 || scaleMul2 == 0.0 || scaleMul2 == 1.0) {
-                        scaleMulDT = scaleMul2;
+                    if (dt == 1.0 || scaleMul == 0.0 || scaleMul == 1.0) {
+                        scaleMulDT = scaleMul;
                     } else {
-                        scaleMulDT = Math.pow(scaleMul2, dt);
+                        scaleMulDT = Math.pow(scaleMul, dt);
                     }
                     this.scaleX *= scaleMulDT;
-                    var scaleXMul2: Float = this.scaleXMul;
-                    this.scaleX *= (dt == 1.0 || scaleXMul2 == 0.0 || scaleXMul2 == 1.0 ? scaleXMul2 : Math.pow(scaleXMul2, dt));
+                    var scaleXMul: Float = this.scaleXMul;
+                    this.scaleX *= (dt == 1.0 || scaleXMul == 0.0 || scaleXMul == 1.0 ? scaleXMul : Math.pow(scaleXMul, dt));
                     this.scaleY *= scaleMulDT;
-                    var scaleYMul2: Float = this.scaleYMul;
-                    this.scaleY *= (dt == 1.0 || scaleYMul2 == 0.0 || scaleYMul2 == 1.0 ? scaleYMul2 : Math.pow(scaleYMul2, dt));
+                    var scaleYMul: Float = this.scaleYMul;
+                    this.scaleY *= (dt == 1.0 || scaleYMul == 0.0 || scaleYMul == 1.0 ? scaleYMul : Math.pow(scaleYMul, dt));
                     var dsFrict2: Float = this.dsFrict;
                     this.ds *= (dt == 1.0 || dsFrict2 == 0.0 || dsFrict2 == 1.0 ? dsFrict2 : Math.pow(dsFrict2, dt));
                     var dsFrict3: Float = this.dsFrict;
@@ -673,19 +673,19 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
                     var dsFrict4: Float = this.dsFrict;
                     this.dsY *= (dt == 1.0 || dsFrict4 == 0.0 || dsFrict4 == 1.0 ? dsFrict4 : Math.pow(dsFrict4, dt));
                     if (!Math.isNaN(this.rColor)) {
-                        var var250: Float = this.rColor + this.dColor * dt;
-                        this.rColor = (var250 < 0.0 ? 0.0 : (var250 > 1.0 ? 1.0 : var250));
-                        var fromColor2: Int = this.fromColor;
-                        var toColor2: Int = this.toColor;
-                        var rColor2: Float = this.rColor;
-                        var var259: Float = ((fromColor2 >>> 16) : UInt);
-                        var var50: Float = var259 + (((toColor2 >>> 16) : UInt) - var259) * rColor2;
-                        var var268: Float = ((fromColor2 >>> 8 & 255) : UInt);
-                        var var52: Float = var268 + (((toColor2 >>> 8 & 255) : UInt) - var268) * rColor2;
-                        var var277: Float = ((fromColor2 & 255) : UInt);
-                        var var54: Float = var277 + (((toColor2 & 255) : UInt) - var277) * rColor2;
-                        var var303: Int = Std.int((var50 > 0.0 ? var50 + 0.5 : (var50 < 0.0 ? var50 - 0.5 : 0.0))) << 16 | Std.int((var52 > 0.0 ? var52 + 0.5 : (var52 < 0.0 ? var52 - 0.5 : 0.0))) << 8 | Std.int((var54 > 0.0 ? var54 + 0.5 : (var54 < 0.0 ? var54 - 0.5 : 0.0)));
-                        this.colorize(var303);
+                        var value4: Float = this.rColor + this.dColor * dt;
+                        this.rColor = (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4));
+                        var fromColor: Int = this.fromColor;
+                        var toColor: Int = this.toColor;
+                        var rColor: Float = this.rColor;
+                        var value5: Float = ((fromColor >>> 16) : UInt);
+                        var value6: Float = value5 + (((toColor >>> 16) : UInt) - value5) * rColor;
+                        var value7: Float = ((fromColor >>> 8 & 255) : UInt);
+                        var value8: Float = value7 + (((toColor >>> 8 & 255) : UInt) - value7) * rColor;
+                        var value9: Float = ((fromColor & 255) : UInt);
+                        var value10: Float = value9 + (((toColor & 255) : UInt) - value9) * rColor;
+                        var n: Int = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) << 16 | Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) << 8 | Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0)));
+                        this.colorize(n);
                     }
                     if (this.rLifeF > 0.0 && this.da != 0.0) {
                         this.a += this.da * dt;
@@ -699,20 +699,20 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
                         this.a -= this.fadeOutSpeed * dt;
                     } else {
                         if (this.alphaFlicker > 0.0) {
-                            var flickervar393: Float = this.alphaFlicker;
-                            var var393: Float = this.a + Math.random() * flickervar393 * (Std.random(2) * 2 - 1);
-                            var maxAlpha2: Float = this.maxAlpha;
-                            var var396: Float;
-                            if (var393 < 0.0) {
-                                var396 = 0.0;
+                            var flickervar: Float = this.alphaFlicker;
+                            var value11: Float = this.a + Math.random() * flickervar * (Std.random(2) * 2 - 1);
+                            var maxAlpha: Float = this.maxAlpha;
+                            var maxAlpha3: Float;
+                            if (value11 < 0.0) {
+                                maxAlpha3 = 0.0;
                             } else {
-                                if (maxAlpha2 < var393) {
-                                    var396 = maxAlpha2;
+                                if (maxAlpha < value11) {
+                                    maxAlpha3 = maxAlpha;
                                 } else {
-                                    var396 = var393;
+                                    maxAlpha3 = value11;
                                 }
                             }
-                            this.a = var396;
+                            this.a = maxAlpha3;
                         }
                     }
                     if (this.rLifeF <= 0.0 && (this.a <= 0.0 || this.killOnLifeOut) || this.bounds != null && (!(this.x >= this.bounds.xMin) || !(this.x < this.bounds.xMax) || !(this.y >= this.bounds.yMin) || !(this.y < this.bounds.yMax))) {
@@ -808,8 +808,8 @@ class ParticlePool {
         this.busyList_DontKillEarly = new HParticleList();
         this.busyList_Killable = new HParticleList();
         this.freeList = new HParticleList();
-        var size2: Int = this.size;
-        for (i in 0...size2) {
+        var size: Int = this.size;
+        for (i in 0...size) {
             var p: HParticle;
             p = new HParticle(this, tile.clone(), fps);
             var pPoolNode: HParticleNode;
@@ -923,45 +923,45 @@ class ParticlePool {
     public function update(dt: Float, updateCb: ((HParticle) -> Void)): Void {
         var next: HParticleNode;
         var p: HParticle;
-        var var17: LibGroup;
-        var var23: LibGroup;
-        var var29: FrameData;
-        var var113: LibGroup;
-        var var123: LibGroup;
-        var var161: Float;
-        var var171: Float;
-        var var177: Float;
-        var var215: Float;
-        var var222: Float;
-        var var230: Float;
-        var var236: Float;
-        var var242: Float;
-        var var248: Float;
-        var var398: Float;
-        var var435: LibGroup;
-        var var445: LibGroup;
-        var var448: FrameData;
-        var var503: LibGroup;
-        var var513: LibGroup;
-        var var551: Float;
-        var var561: Float;
-        var var568: Float;
-        var var606: Float;
-        var var614: Float;
-        var var623: Float;
-        var var630: Float;
-        var var637: Float;
-        var var644: Float;
-        var var811: Float;
+        var currentGroup: LibGroup;
+        var currentGroup2: LibGroup;
+        var frame: FrameData;
+        var currentGroup3: LibGroup;
+        var currentGroup4: LibGroup;
+        var pFrictX5: Float;
+        var pFrictX2_2: Float;
+        var pFrictY3: Float;
+        var pScaleMul3: Float;
+        var pScaleXMul3: Float;
+        var pScaleYMul3: Float;
+        var pDsFrict7: Float;
+        var pDsFrict8: Float;
+        var pDsFrict9: Float;
+        var pMaxAlpha3: Float;
+        var currentGroup5: LibGroup;
+        var currentGroup6: LibGroup;
+        var frame2: FrameData;
+        var currentGroup7: LibGroup;
+        var currentGroup8: LibGroup;
+        var pFrictX3_2: Float;
+        var pFrictX4_2: Float;
+        var pFrictY2_2: Float;
+        var pScaleMul4: Float;
+        var pScaleXMul4: Float;
+        var pScaleYMul4: Float;
+        var pDsFrict10: Float;
+        var pDsFrict11: Float;
+        var pDsFrict12: Float;
+        var pMaxAlpha4: Float;
         var l: HParticleList = this.busyList_DontKillEarly;
         var node: HParticleNode = l.first();
         while (node != l.tail) {
             next = node.next;
             p = node.p;
-            var var74: Float = p.delayF - dt;
-            var var75: Float = (var74 < 0.0 ? 0.0 : var74);
-            p.visible = !p.killed && var75 <= 0.0;
-            p.delayF = var75;
+            var value3: Float = p.delayF - dt;
+            var value4: Float = (value3 < 0.0 ? 0.0 : value3);
+            p.visible = !p.killed && value4 <= 0.0;
+            p.delayF = value4;
             if (p.delayF <= 0.0 && !p.killed) {
                 if (p.onStart != null) {
                     var pOnStart: (Void -> Void) = p.onStart;
@@ -972,24 +972,24 @@ class ParticlePool {
                     var pAnimLib: SpriteLib = p.animLib;
                     var pAnimId2: String = p.animId;
                     if (pAnimId2 == null) {
-                        var17 = pAnimLib.currentGroup;
+                        currentGroup = pAnimLib.currentGroup;
                     } else {
-                        var17 = pAnimLib.groups.get(pAnimId2);
+                        currentGroup = pAnimLib.groups.get(pAnimId2);
                     }
-                    var var83: Int = var17.anim[Std.int(p.animCursor)];
+                    var anim: Int = currentGroup.anim[Std.int(p.animCursor)];
                     var pAnimLib2: SpriteLib = p.animLib;
                     var pAnimId: String = p.animId;
                     if (pAnimId == null) {
-                        var23 = pAnimLib2.currentGroup;
+                        currentGroup2 = pAnimLib2.currentGroup;
                     } else {
-                        var23 = pAnimLib2.groups.get(pAnimId);
+                        currentGroup2 = pAnimLib2.groups.get(pAnimId);
                     }
-                    if (var23 == null) {
-                        var29 = null;
+                    if (currentGroup2 == null) {
+                        frame = null;
                     } else {
-                        var29 = var23.frames[var83];
+                        frame = currentGroup2.frames[anim];
                     }
-                    var tile: h2d.Tile = p.animLib.getTile(p.animId, var83);
+                    var tile: h2d.Tile = p.animLib.getTile(p.animId, anim);
                     if (p.batchGroup != null && p.t.innerTex != tile.innerTex) {
                         var objectFromTile: HSpriteBatch = p.batchGroup.getObjectFromTile(tile);
                         if (objectFromTile != null) {
@@ -1002,29 +1002,29 @@ class ParticlePool {
                     }
                     p.t.setPosition(tile.x, tile.y);
                     p.t.setSize(tile.width, tile.height);
-                    p.t.dx = -Std.int(var29.realWid * p.animXr + var29.realX);
-                    p.t.dy = -Std.int(var29.realHei * p.animYr + var29.realY);
+                    p.t.dx = -Std.int(frame.realWid * p.animXr + frame.realX);
+                    p.t.dy = -Std.int(frame.realHei * p.animYr + frame.realY);
                     var pAnimLib3: SpriteLib = p.animLib;
                     var pAnimId3: String = p.animId;
-                    var var112: Float = p.animCursor + p.animSpd * dt;
-                    p.animCursor = var112;
+                    var animCursor: Float = p.animCursor + p.animSpd * dt;
+                    p.animCursor = animCursor;
                     if (pAnimId3 == null) {
-                        var113 = pAnimLib3.currentGroup;
+                        currentGroup3 = pAnimLib3.currentGroup;
                     } else {
-                        var113 = pAnimLib3.groups.get(pAnimId3);
+                        currentGroup3 = pAnimLib3.groups.get(pAnimId3);
                     }
-                    var animLength: Float = var113.anim.length;
-                    if (var112 >= animLength) {
+                    var animLength: Float = currentGroup3.anim.length;
+                    if (animCursor >= animLength) {
                         if (p.animLoop) {
                             var pAnimLib4: SpriteLib = p.animLib;
                             var pAnimId4: String = p.animId;
                             var pAnimCursor: Float = p.animCursor;
                             if (pAnimId4 == null) {
-                                var123 = pAnimLib4.currentGroup;
+                                currentGroup4 = pAnimLib4.currentGroup;
                             } else {
-                                var123 = pAnimLib4.groups.get(pAnimId4);
+                                currentGroup4 = pAnimLib4.groups.get(pAnimId4);
                             }
-                            p.animCursor = pAnimCursor - var123.anim.length;
+                            p.animCursor = pAnimCursor - currentGroup4.anim.length;
                         } else {
                             if (p.animStop) {
                                 p.animId = null;
@@ -1046,29 +1046,29 @@ class ParticlePool {
                     if (p.frictX == p.frictY) {
                         var pFrictX: Float = p.frictX;
                         if (dt != 1.0 && pFrictX != 0.0 && pFrictX != 1.0) {
-                            var161 = Math.pow(pFrictX, dt);
+                            pFrictX5 = Math.pow(pFrictX, dt);
                         } else {
-                            var161 = pFrictX;
+                            pFrictX5 = pFrictX;
                         }
-                        p.dx *= var161;
-                        p.dy *= var161;
+                        p.dx *= pFrictX5;
+                        p.dy *= pFrictX5;
                     } else {
                         var pFrictX2: Float = p.frictX;
                         var pDx: Float = p.dx;
                         if (dt != 1.0 && pFrictX2 != 0.0 && pFrictX2 != 1.0) {
-                            var171 = Math.pow(pFrictX2, dt);
+                            pFrictX2_2 = Math.pow(pFrictX2, dt);
                         } else {
-                            var171 = pFrictX2;
+                            pFrictX2_2 = pFrictX2;
                         }
-                        p.dx = pDx * var171;
+                        p.dx = pDx * pFrictX2_2;
                         var pFrictY: Float = p.frictY;
                         var pDy: Float = p.dy;
                         if (dt != 1.0 && pFrictY != 0.0 && pFrictY != 1.0) {
-                            var177 = Math.pow(pFrictY, dt);
+                            pFrictY3 = Math.pow(pFrictY, dt);
                         } else {
-                            var177 = pFrictY;
+                            pFrictY3 = pFrictY;
                         }
-                        p.dy = pDy * var177;
+                        p.dy = pDy * pFrictY3;
                     }
                     if (!Math.isNaN(p.groundY) && p.dy > 0.0 && p.y >= p.groundY) {
                         p.dy = -p.dy * p.bounceMul;
@@ -1083,67 +1083,67 @@ class ParticlePool {
                         p.scaleY += (p.ds + p.dsY) * dt;
                         var pScaleMul: Float = p.scaleMul;
                         if (dt != 1.0 && pScaleMul != 0.0 && pScaleMul != 1.0) {
-                            var215 = Math.pow(pScaleMul, dt);
+                            pScaleMul3 = Math.pow(pScaleMul, dt);
                         } else {
-                            var215 = pScaleMul;
+                            pScaleMul3 = pScaleMul;
                         }
-                        p.scaleX *= var215;
+                        p.scaleX *= pScaleMul3;
                         var pScaleXMul: Float = p.scaleXMul;
                         var pScaleX: Float = p.scaleX;
                         if (dt != 1.0 && pScaleXMul != 0.0 && pScaleXMul != 1.0) {
-                            var222 = Math.pow(pScaleXMul, dt);
+                            pScaleXMul3 = Math.pow(pScaleXMul, dt);
                         } else {
-                            var222 = pScaleXMul;
+                            pScaleXMul3 = pScaleXMul;
                         }
-                        p.scaleX = pScaleX * var222;
-                        p.scaleY *= var215;
+                        p.scaleX = pScaleX * pScaleXMul3;
+                        p.scaleY *= pScaleMul3;
                         var pScaleYMul: Float = p.scaleYMul;
                         var pScaleY: Float = p.scaleY;
                         if (dt != 1.0 && pScaleYMul != 0.0 && pScaleYMul != 1.0) {
-                            var230 = Math.pow(pScaleYMul, dt);
+                            pScaleYMul3 = Math.pow(pScaleYMul, dt);
                         } else {
-                            var230 = pScaleYMul;
+                            pScaleYMul3 = pScaleYMul;
                         }
-                        p.scaleY = pScaleY * var230;
+                        p.scaleY = pScaleY * pScaleYMul3;
                         var pDsFrict: Float = p.dsFrict;
                         var pDs: Float = p.ds;
                         if (dt != 1.0 && pDsFrict != 0.0 && pDsFrict != 1.0) {
-                            var236 = Math.pow(pDsFrict, dt);
+                            pDsFrict7 = Math.pow(pDsFrict, dt);
                         } else {
-                            var236 = pDsFrict;
+                            pDsFrict7 = pDsFrict;
                         }
-                        p.ds = pDs * var236;
+                        p.ds = pDs * pDsFrict7;
                         var pDsFrict2: Float = p.dsFrict;
                         var pDsX: Float = p.dsX;
                         if (dt != 1.0 && pDsFrict2 != 0.0 && pDsFrict2 != 1.0) {
-                            var242 = Math.pow(pDsFrict2, dt);
+                            pDsFrict8 = Math.pow(pDsFrict2, dt);
                         } else {
-                            var242 = pDsFrict2;
+                            pDsFrict8 = pDsFrict2;
                         }
-                        p.dsX = pDsX * var242;
+                        p.dsX = pDsX * pDsFrict8;
                         var pDsFrict3: Float = p.dsFrict;
                         var pDsY: Float = p.dsY;
                         if (dt != 1.0 && pDsFrict3 != 0.0 && pDsFrict3 != 1.0) {
-                            var248 = Math.pow(pDsFrict3, dt);
+                            pDsFrict9 = Math.pow(pDsFrict3, dt);
                         } else {
-                            var248 = pDsFrict3;
+                            pDsFrict9 = pDsFrict3;
                         }
-                        p.dsY = pDsY * var248;
-                        var var251: Bool = Math.isNaN(p.rColor);
-                        if (!var251) {
-                            var var255: Float = p.rColor + p.dColor * dt;
-                            p.rColor = (var255 < 0.0 ? 0.0 : (var255 > 1.0 ? 1.0 : var255));
+                        p.dsY = pDsY * pDsFrict9;
+                        var isNaN: Bool = Math.isNaN(p.rColor);
+                        if (!isNaN) {
+                            var value5: Float = p.rColor + p.dColor * dt;
+                            p.rColor = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
                             var pFromColor: Int = p.fromColor;
                             var pToColor: Int = p.toColor;
                             var pRColor: Float = p.rColor;
-                            var var263: Float = ((pFromColor >>> 16) : UInt);
-                            var var56: Float = var263 + (((pToColor >>> 16) : UInt) - var263) * pRColor;
-                            var var272: Float = ((pFromColor >>> 8 & 255) : UInt);
-                            var var58: Float = var272 + (((pToColor >>> 8 & 255) : UInt) - var272) * pRColor;
-                            var var281: Float = ((pFromColor & 255) : UInt);
-                            var var60: Float = var281 + (((pToColor & 255) : UInt) - var281) * pRColor;
-                            var var307: Int = Std.int((var56 > 0.0 ? var56 + 0.5 : (var56 < 0.0 ? var56 - 0.5 : 0.0))) << 16 | Std.int((var58 > 0.0 ? var58 + 0.5 : (var58 < 0.0 ? var58 - 0.5 : 0.0))) << 8 | Std.int((var60 > 0.0 ? var60 + 0.5 : (var60 < 0.0 ? var60 - 0.5 : 0.0)));
-                            p.colorize(var307);
+                            var value6: Float = ((pFromColor >>> 16) : UInt);
+                            var value: Float = value6 + (((pToColor >>> 16) : UInt) - value6) * pRColor;
+                            var value7: Float = ((pFromColor >>> 8 & 255) : UInt);
+                            var value8: Float = value7 + (((pToColor >>> 8 & 255) : UInt) - value7) * pRColor;
+                            var value9: Float = ((pFromColor & 255) : UInt);
+                            var value2: Float = value9 + (((pToColor & 255) : UInt) - value9) * pRColor;
+                            var n: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0))) << 16 | Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) << 8 | Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
+                            p.colorize(n);
                         }
                         if (p.rLifeF > 0.0 && p.da != 0.0) {
                             p.a += p.da * dt;
@@ -1158,18 +1158,18 @@ class ParticlePool {
                         } else {
                             if (p.alphaFlicker > 0.0) {
                                 var flickervar395: Float = p.alphaFlicker;
-                                var var395: Float = p.a + Math.random() * flickervar395 * (Std.random(2) * 2 - 1);
+                                var value10: Float = p.a + Math.random() * flickervar395 * (Std.random(2) * 2 - 1);
                                 var pMaxAlpha: Float = p.maxAlpha;
-                                if (var395 < 0.0) {
-                                    var398 = 0.0;
+                                if (value10 < 0.0) {
+                                    pMaxAlpha3 = 0.0;
                                 } else {
-                                    if (pMaxAlpha < var395) {
-                                        var398 = pMaxAlpha;
+                                    if (pMaxAlpha < value10) {
+                                        pMaxAlpha3 = pMaxAlpha;
                                     } else {
-                                        var398 = var395;
+                                        pMaxAlpha3 = value10;
                                     }
                                 }
-                                p.a = var398;
+                                p.a = pMaxAlpha3;
                             }
                         }
                         if (p.rLifeF <= 0.0 && (p.a <= 0.0 || p.killOnLifeOut) || p.bounds != null && (!(p.x >= p.bounds.xMin) || !(p.x < p.bounds.xMax) || !(p.y >= p.bounds.yMin) || !(p.y < p.bounds.yMax))) {
@@ -1192,10 +1192,10 @@ class ParticlePool {
         while (node != l.tail) {
             next = node.next;
             p = node.p;
-            var var420: Float = p.delayF - dt;
-            var var422: Float = (var420 < 0.0 ? 0.0 : var420);
-            p.visible = !p.killed && var422 <= 0.0;
-            p.delayF = var422;
+            var value11: Float = p.delayF - dt;
+            var value12: Float = (value11 < 0.0 ? 0.0 : value11);
+            p.visible = !p.killed && value12 <= 0.0;
+            p.delayF = value12;
             if (p.delayF <= 0.0 && !p.killed) {
                 if (p.onStart != null) {
                     var pOnStart2: (Void -> Void) = p.onStart;
@@ -1206,24 +1206,24 @@ class ParticlePool {
                     var pAnimLib5: SpriteLib = p.animLib;
                     var pAnimId5: String = p.animId;
                     if (pAnimId5 == null) {
-                        var435 = pAnimLib5.currentGroup;
+                        currentGroup5 = pAnimLib5.currentGroup;
                     } else {
-                        var435 = pAnimLib5.groups.get(pAnimId5);
+                        currentGroup5 = pAnimLib5.groups.get(pAnimId5);
                     }
-                    var var441: Int = var435.anim[Std.int(p.animCursor)];
+                    var anim2: Int = currentGroup5.anim[Std.int(p.animCursor)];
                     var pAnimLib6: SpriteLib = p.animLib;
                     var pAnimId6: String = p.animId;
                     if (pAnimId6 == null) {
-                        var445 = pAnimLib6.currentGroup;
+                        currentGroup6 = pAnimLib6.currentGroup;
                     } else {
-                        var445 = pAnimLib6.groups.get(pAnimId6);
+                        currentGroup6 = pAnimLib6.groups.get(pAnimId6);
                     }
-                    if (var445 == null) {
-                        var448 = null;
+                    if (currentGroup6 == null) {
+                        frame2 = null;
                     } else {
-                        var448 = var445.frames[var441];
+                        frame2 = currentGroup6.frames[anim2];
                     }
-                    var tile2: h2d.Tile = p.animLib.getTile(p.animId, var441);
+                    var tile2: h2d.Tile = p.animLib.getTile(p.animId, anim2);
                     if (p.batchGroup != null && p.t.innerTex != tile2.innerTex) {
                         var objectFromTile2: HSpriteBatch = p.batchGroup.getObjectFromTile(tile2);
                         if (objectFromTile2 != null) {
@@ -1236,29 +1236,29 @@ class ParticlePool {
                     }
                     p.t.setPosition(tile2.x, tile2.y);
                     p.t.setSize(tile2.width, tile2.height);
-                    p.t.dx = -Std.int(var448.realWid * p.animXr + var448.realX);
-                    p.t.dy = -Std.int(var448.realHei * p.animYr + var448.realY);
+                    p.t.dx = -Std.int(frame2.realWid * p.animXr + frame2.realX);
+                    p.t.dy = -Std.int(frame2.realHei * p.animYr + frame2.realY);
                     var pAnimLib7: SpriteLib = p.animLib;
                     var pAnimId7: String = p.animId;
-                    var var502: Float = p.animCursor + p.animSpd * dt;
-                    p.animCursor = var502;
+                    var animCursor2: Float = p.animCursor + p.animSpd * dt;
+                    p.animCursor = animCursor2;
                     if (pAnimId7 == null) {
-                        var503 = pAnimLib7.currentGroup;
+                        currentGroup7 = pAnimLib7.currentGroup;
                     } else {
-                        var503 = pAnimLib7.groups.get(pAnimId7);
+                        currentGroup7 = pAnimLib7.groups.get(pAnimId7);
                     }
-                    var animLength2: Float = var503.anim.length;
-                    if (var502 >= animLength2) {
+                    var animLength2: Float = currentGroup7.anim.length;
+                    if (animCursor2 >= animLength2) {
                         if (p.animLoop) {
                             var pAnimLib8: SpriteLib = p.animLib;
                             var pAnimId8: String = p.animId;
                             var pAnimCursor2: Float = p.animCursor;
                             if (pAnimId8 == null) {
-                                var513 = pAnimLib8.currentGroup;
+                                currentGroup8 = pAnimLib8.currentGroup;
                             } else {
-                                var513 = pAnimLib8.groups.get(pAnimId8);
+                                currentGroup8 = pAnimLib8.groups.get(pAnimId8);
                             }
-                            p.animCursor = pAnimCursor2 - var513.anim.length;
+                            p.animCursor = pAnimCursor2 - currentGroup8.anim.length;
                         } else {
                             if (p.animStop) {
                                 p.animId = null;
@@ -1280,29 +1280,29 @@ class ParticlePool {
                     if (p.frictX == p.frictY) {
                         var pFrictX3: Float = p.frictX;
                         if (dt != 1.0 && pFrictX3 != 0.0 && pFrictX3 != 1.0) {
-                            var551 = Math.pow(pFrictX3, dt);
+                            pFrictX3_2 = Math.pow(pFrictX3, dt);
                         } else {
-                            var551 = pFrictX3;
+                            pFrictX3_2 = pFrictX3;
                         }
-                        p.dx *= var551;
-                        p.dy *= var551;
+                        p.dx *= pFrictX3_2;
+                        p.dy *= pFrictX3_2;
                     } else {
                         var pFrictX4: Float = p.frictX;
                         var pDx2: Float = p.dx;
                         if (dt != 1.0 && pFrictX4 != 0.0 && pFrictX4 != 1.0) {
-                            var561 = Math.pow(pFrictX4, dt);
+                            pFrictX4_2 = Math.pow(pFrictX4, dt);
                         } else {
-                            var561 = pFrictX4;
+                            pFrictX4_2 = pFrictX4;
                         }
-                        p.dx = pDx2 * var561;
+                        p.dx = pDx2 * pFrictX4_2;
                         var pFrictY2: Float = p.frictY;
                         var pDy2: Float = p.dy;
                         if (dt != 1.0 && pFrictY2 != 0.0 && pFrictY2 != 1.0) {
-                            var568 = Math.pow(pFrictY2, dt);
+                            pFrictY2_2 = Math.pow(pFrictY2, dt);
                         } else {
-                            var568 = pFrictY2;
+                            pFrictY2_2 = pFrictY2;
                         }
-                        p.dy = pDy2 * var568;
+                        p.dy = pDy2 * pFrictY2_2;
                     }
                     if (!Math.isNaN(p.groundY) && p.dy > 0.0 && p.y >= p.groundY) {
                         p.dy = -p.dy * p.bounceMul;
@@ -1317,67 +1317,67 @@ class ParticlePool {
                         p.scaleY += (p.ds + p.dsY) * dt;
                         var pScaleMul2: Float = p.scaleMul;
                         if (dt != 1.0 && pScaleMul2 != 0.0 && pScaleMul2 != 1.0) {
-                            var606 = Math.pow(pScaleMul2, dt);
+                            pScaleMul4 = Math.pow(pScaleMul2, dt);
                         } else {
-                            var606 = pScaleMul2;
+                            pScaleMul4 = pScaleMul2;
                         }
-                        p.scaleX *= var606;
+                        p.scaleX *= pScaleMul4;
                         var pScaleXMul2: Float = p.scaleXMul;
                         var pScaleX2: Float = p.scaleX;
                         if (dt != 1.0 && pScaleXMul2 != 0.0 && pScaleXMul2 != 1.0) {
-                            var614 = Math.pow(pScaleXMul2, dt);
+                            pScaleXMul4 = Math.pow(pScaleXMul2, dt);
                         } else {
-                            var614 = pScaleXMul2;
+                            pScaleXMul4 = pScaleXMul2;
                         }
-                        p.scaleX = pScaleX2 * var614;
-                        p.scaleY *= var606;
+                        p.scaleX = pScaleX2 * pScaleXMul4;
+                        p.scaleY *= pScaleMul4;
                         var pScaleYMul2: Float = p.scaleYMul;
                         var pScaleY2: Float = p.scaleY;
                         if (dt != 1.0 && pScaleYMul2 != 0.0 && pScaleYMul2 != 1.0) {
-                            var623 = Math.pow(pScaleYMul2, dt);
+                            pScaleYMul4 = Math.pow(pScaleYMul2, dt);
                         } else {
-                            var623 = pScaleYMul2;
+                            pScaleYMul4 = pScaleYMul2;
                         }
-                        p.scaleY = pScaleY2 * var623;
+                        p.scaleY = pScaleY2 * pScaleYMul4;
                         var pDsFrict4: Float = p.dsFrict;
                         var pDs2: Float = p.ds;
                         if (dt != 1.0 && pDsFrict4 != 0.0 && pDsFrict4 != 1.0) {
-                            var630 = Math.pow(pDsFrict4, dt);
+                            pDsFrict10 = Math.pow(pDsFrict4, dt);
                         } else {
-                            var630 = pDsFrict4;
+                            pDsFrict10 = pDsFrict4;
                         }
-                        p.ds = pDs2 * var630;
+                        p.ds = pDs2 * pDsFrict10;
                         var pDsFrict5: Float = p.dsFrict;
                         var pDsX2: Float = p.dsX;
                         if (dt != 1.0 && pDsFrict5 != 0.0 && pDsFrict5 != 1.0) {
-                            var637 = Math.pow(pDsFrict5, dt);
+                            pDsFrict11 = Math.pow(pDsFrict5, dt);
                         } else {
-                            var637 = pDsFrict5;
+                            pDsFrict11 = pDsFrict5;
                         }
-                        p.dsX = pDsX2 * var637;
+                        p.dsX = pDsX2 * pDsFrict11;
                         var pDsFrict6: Float = p.dsFrict;
                         var pDsY2: Float = p.dsY;
                         if (dt != 1.0 && pDsFrict6 != 0.0 && pDsFrict6 != 1.0) {
-                            var644 = Math.pow(pDsFrict6, dt);
+                            pDsFrict12 = Math.pow(pDsFrict6, dt);
                         } else {
-                            var644 = pDsFrict6;
+                            pDsFrict12 = pDsFrict6;
                         }
-                        p.dsY = pDsY2 * var644;
-                        var var647: Bool = Math.isNaN(p.rColor);
-                        if (!var647) {
-                            var var651: Float = p.rColor + p.dColor * dt;
-                            p.rColor = (var651 < 0.0 ? 0.0 : (var651 > 1.0 ? 1.0 : var651));
+                        p.dsY = pDsY2 * pDsFrict12;
+                        var isNaN2: Bool = Math.isNaN(p.rColor);
+                        if (!isNaN2) {
+                            var value13: Float = p.rColor + p.dColor * dt;
+                            p.rColor = (value13 < 0.0 ? 0.0 : (value13 > 1.0 ? 1.0 : value13));
                             var pFromColor2: Int = p.fromColor;
                             var pToColor2: Int = p.toColor;
                             var pRColor2: Float = p.rColor;
-                            var var660: Float = ((pFromColor2 >>> 16) : UInt);
-                            var var666: Float = var660 + (((pToColor2 >>> 16) : UInt) - var660) * pRColor2;
-                            var var671: Float = ((pFromColor2 >>> 8 & 255) : UInt);
-                            var var679: Float = var671 + (((pToColor2 >>> 8 & 255) : UInt) - var671) * pRColor2;
-                            var var682: Float = ((pFromColor2 & 255) : UInt);
-                            var var688: Float = var682 + (((pToColor2 & 255) : UInt) - var682) * pRColor2;
-                            var var711: Int = Std.int((var666 > 0.0 ? var666 + 0.5 : (var666 < 0.0 ? var666 - 0.5 : 0.0))) << 16 | Std.int((var679 > 0.0 ? var679 + 0.5 : (var679 < 0.0 ? var679 - 0.5 : 0.0))) << 8 | Std.int((var688 > 0.0 ? var688 + 0.5 : (var688 < 0.0 ? var688 - 0.5 : 0.0)));
-                            p.colorize(var711);
+                            var value14: Float = ((pFromColor2 >>> 16) : UInt);
+                            var value15: Float = value14 + (((pToColor2 >>> 16) : UInt) - value14) * pRColor2;
+                            var value16: Float = ((pFromColor2 >>> 8 & 255) : UInt);
+                            var value17: Float = value16 + (((pToColor2 >>> 8 & 255) : UInt) - value16) * pRColor2;
+                            var value18: Float = ((pFromColor2 & 255) : UInt);
+                            var value19: Float = value18 + (((pToColor2 & 255) : UInt) - value18) * pRColor2;
+                            var n2: Int = Std.int((value15 > 0.0 ? value15 + 0.5 : (value15 < 0.0 ? value15 - 0.5 : 0.0))) << 16 | Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0))) << 8 | Std.int((value19 > 0.0 ? value19 + 0.5 : (value19 < 0.0 ? value19 - 0.5 : 0.0)));
+                            p.colorize(n2);
                         }
                         if (p.rLifeF > 0.0 && p.da != 0.0) {
                             p.a += p.da * dt;
@@ -1392,18 +1392,18 @@ class ParticlePool {
                         } else {
                             if (p.alphaFlicker > 0.0) {
                                 var flickervar808: Float = p.alphaFlicker;
-                                var var808: Float = p.a + Math.random() * flickervar808 * (Std.random(2) * 2 - 1);
+                                var value20: Float = p.a + Math.random() * flickervar808 * (Std.random(2) * 2 - 1);
                                 var pMaxAlpha2: Float = p.maxAlpha;
-                                if (var808 < 0.0) {
-                                    var811 = 0.0;
+                                if (value20 < 0.0) {
+                                    pMaxAlpha4 = 0.0;
                                 } else {
-                                    if (pMaxAlpha2 < var808) {
-                                        var811 = pMaxAlpha2;
+                                    if (pMaxAlpha2 < value20) {
+                                        pMaxAlpha4 = pMaxAlpha2;
                                     } else {
-                                        var811 = var808;
+                                        pMaxAlpha4 = value20;
                                     }
                                 }
-                                p.a = var811;
+                                p.a = pMaxAlpha4;
                             }
                         }
                         if (p.rLifeF <= 0.0 && (p.a <= 0.0 || p.killOnLifeOut) || p.bounds != null && (!(p.x >= p.bounds.xMin) || !(p.x < p.bounds.xMax) || !(p.y >= p.bounds.yMin) || !(p.y < p.bounds.yMax))) {

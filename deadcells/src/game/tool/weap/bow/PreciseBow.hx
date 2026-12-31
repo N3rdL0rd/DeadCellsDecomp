@@ -33,11 +33,11 @@ class PreciseBow extends tool.weap.BaseBow {
         c = (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? super.get_curSkillInf().fxProps.fxOuterColor : super.get_curSkillInf().fxProps.fxInnerColor);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float)));
-        var var103: Null<Float> = 1.1;
-        if (var103 == null) {
-            var103 = 1.0;
+        var value: Null<Float> = 1.1;
+        if (value == null) {
+            value = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, (this.owner.dir == 1 ? 0.0 : 3.14), var103, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this.owner, atk, (this.owner.dir == 1 ? 0.0 : 3.14), value, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
@@ -45,22 +45,22 @@ class PreciseBow extends tool.weap.BaseBow {
         b.tail = ((super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? en.BulletTail.Line(cast(c, Int), 0.8 + Math.random() * 0.09999999999999998, cast 2) : en.BulletTail.Dots(cast(c, Int))));
         var bSpr: HSprite = b.spr;
         var slib: SpriteLib = null;
-        var var162: String;
-        var162 = (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? "markArrow" : "smallBolt");
+        var str: String;
+        str = (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? "markArrow" : "smallBolt");
         var rnd: Int -> Int = Std.random;
-        var lib2: SpriteLib = bSpr.lib;
+        var lib: SpriteLib = bSpr.lib;
         var fr: Int = 0;
-        if (var162 == null || fr < 0 || !lib2.groups.exists(var162) || (lib2.groups.get(var162) : LibGroup).frames.length <= fr) {
-            throw "Unknown group " + var162;
+        if (str == null || fr < 0 || !lib.groups.exists(str) || (lib.groups.get(str) : LibGroup).frames.length <= fr) {
+            throw "Unknown group " + str;
         }
-                bSpr.set(slib, var162, ((rnd == null ? Std.random : rnd)(((var162 == null ? lib2.currentGroup : lib2.groups.get(var162))).frames.length)));
-        var var261: Null<Float>;
-        var261 = (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? cast 2 : cast 1);
-        if (var261 == null) {
-            var261 = 1.0;
+                bSpr.set(slib, str, ((rnd == null ? Std.random : rnd)(((str == null ? lib.currentGroup : lib.groups.get(str))).frames.length)));
+        var value2: Null<Float>;
+        value2 = (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? cast 2 : cast 1);
+        if (value2 == null) {
+            value2 = 1.0;
         }
         b.removeAllLights(true);
-        b.createLight(cast(c, Int), 1.2 * cast(var261, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createLight(cast(c, Int), 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }

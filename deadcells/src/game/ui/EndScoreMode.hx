@@ -218,10 +218,10 @@ class EndScoreMode extends Process {
 
     public function addStep(desc: String, v: String, textBig: Bool = false): { var flow: h2d.Flow; var v: Text; } {
         var flowStep: h2d.Flow = new h2d.Flow(this.fb);
-        var var9: Null<Int> = (textBig ? 16777215 : Text.COLORS.get("ST"));
-        var t1: Text = Assets.makeText(desc, var9, textBig, flowStep);
-        var var24: Null<Int> = (textBig ? 16777215 : Text.COLORS.get("ST"));
-        var t2: Text = Assets.makeText(v, var24, textBig, flowStep);
+        var color: Null<Int> = (textBig ? 16777215 : Text.COLORS.get("ST"));
+        var t1: Text = Assets.makeText(desc, color, textBig, flowStep);
+        var color2: Null<Int> = (textBig ? 16777215 : Text.COLORS.get("ST"));
+        var t2: Text = Assets.makeText(v, color2, textBig, flowStep);
         flowStep.getProperties(t1).horizontalAlign = h2d.Flow.FlowAlign.Left;
         flowStep.getProperties(t2).horizontalAlign = h2d.Flow.FlowAlign.Right;
         flowStep.onBeforeReflow = () -> {
@@ -235,31 +235,31 @@ class EndScoreMode extends Process {
     }
 
     public function addSpacerLine(): Void {
-        var var2: Null<Int> = 0;
-        var var5: Null<Float> = cast 0;
-        var var6: Null<Float> = cast 0;
-        if (var6 == null) {
-            var6 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = cast 0;
+        var centerFactorY: Null<Float> = cast 0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var5 == null) {
-            var5 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var2 == null) {
-            var2 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", var2);
-        var zzParent0: h2d.Object = null;
-        if (zzParent0 != null) {
-            zzParent0.addChild(line);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite", n);
+        var zzParent: h2d.Object = null;
+        if (zzParent != null) {
+            zzParent.addChild(line);
         }
         var linePivot: SpritePivot = line.pivot;
-        linePivot.centerFactorX = cast(var5, Float);
-        linePivot.centerFactorY = cast(var6, Float);
+        linePivot.centerFactorX = cast(centerFactorX, Float);
+        linePivot.centerFactorY = cast(centerFactorY, Float);
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
-        if (zzSmooth0 != null) {
-            line.smooth = zzSmooth0;
+        var zzSmooth: Null<Bool> = null;
+        if (zzSmooth != null) {
+            line.smooth = zzSmooth;
         }
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
@@ -313,13 +313,13 @@ class EndScoreMode extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var var33: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        this.wid = Std.int(var33 * 0.6);
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        this.wid = Std.int(customStageWidth * 0.6);
         this.fb.set_minWidth(this.fb.set_maxWidth(this.wid));
         this.titleText.onResize();
-        var titleText2: Text = this.titleText;
-        titleText2.maxWidthWanted = this.wid;
-        titleText2.onResize();
+        var titleText: Text = this.titleText;
+        titleText.maxWidthWanted = this.wid;
+        titleText.onResize();
         this.subTitleText.onResize();
         var subTitleText3: Text = this.subTitleText;
         subTitleText3.maxWidthWanted = this.wid;
@@ -329,13 +329,13 @@ class EndScoreMode extends Process {
         subTitleText22.maxWidthWanted = this.wid;
         subTitleText22.onResize();
         this.sendText.onResize();
-        var sendText2: Text = this.sendText;
-        sendText2.maxWidthWanted = this.wid;
-        sendText2.onResize();
+        var sendText: Text = this.sendText;
+        sendText.maxWidthWanted = this.wid;
+        sendText.onResize();
         for (sl in this.spaceLine) {
-            var var60: Float;
-            var60 = this.wid - Std.int(this.get_pixelScale() * 6.0);
-            sl.scaleX = var60;
+            var scaleX: Float;
+            scaleX = this.wid - Std.int(this.get_pixelScale() * 6.0);
+            sl.scaleX = scaleX;
             var pixelScale: Float;
             pixelScale = this.get_pixelScale();
             sl.scaleY = pixelScale;
@@ -344,21 +344,21 @@ class EndScoreMode extends Process {
             s.flow.set_minWidth(s.flow.set_maxWidth(Std.int(this.wid * 0.75)));
             s.flow.reflow();
         }
-        var var83: Int = Std.int(this.get_pixelScale() * 5.0);
-        this.fb.getProperties(this.titleText).paddingBottom = var83;
-        var var88: Text = (this.subTitleText2.visible ? this.subTitleText2 : this.subTitleText);
-        var var92: Int = Std.int(this.get_pixelScale() * 20.0);
-        this.fb.getProperties(var88).paddingBottom = var92;
-        var var98: Int = Std.int(this.get_pixelScale() * 20.0);
-        this.fb.getProperties(this.stepTotal.flow).paddingBottom = var98;
+        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        this.fb.getProperties(this.titleText).paddingBottom = paddingBottom;
+        var subTitleText: Text = (this.subTitleText2.visible ? this.subTitleText2 : this.subTitleText);
+        var paddingBottom2: Int = Std.int(this.get_pixelScale() * 20.0);
+        this.fb.getProperties(subTitleText).paddingBottom = paddingBottom2;
+        var paddingBottom3: Int = Std.int(this.get_pixelScale() * 20.0);
+        this.fb.getProperties(this.stepTotal.flow).paddingBottom = paddingBottom3;
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var var113: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var119: Float = var113 - this.fb.get_outerWidth() >> 1;
-        var var126: Int = Std.int(this.fControlLabel.y - this.fb.get_outerHeight()) >> 1;
-        fb2.x = var119;
-        fb2.y = var126;
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var x: Float = customStageWidth2 - this.fb.get_outerWidth() >> 1;
+        var y: Int = Std.int(this.fControlLabel.y - this.fb.get_outerHeight()) >> 1;
+        fb2.x = x;
+        fb2.y = y;
     }
 
     public override function onDispose(): Void {
@@ -379,42 +379,42 @@ class EndScoreMode extends Process {
             if (!this.controller.isInputLocked() && !this.cd.fastCheck.exists(645922816)) {
                 var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
-                var var129: Bool;
+                var isPressed: Bool;
                 var rtInputAction602: Int = 16;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                     var parent2: tool.Controller = controller2.parent;
                     if (!parent2.padIsPressed(parent2.get_bindings().padA[rtInputAction602]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtInputAction602]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtInputAction602])) {
-                        var var95: Int = parent2.get_bindings().primary[rtInputAction602];
-                        var var103: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var95 < 0) {
-                            var103 = false;
+                        var primary: Int = parent2.get_bindings().primary[rtInputAction602];
+                        var isPressed2: Bool;
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
+                            isPressed2 = false;
                         } else {
-                            var103 = hxd.Key.isPressed(var95);
+                            isPressed2 = hxd.Key.isPressed(primary);
                         }
-                        var var25: Bool;
-                        if (!var103) {
-                            var var107: Int = parent2.get_bindings().secondary[rtInputAction602];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var107 < 0) {
-                                var25 = false;
+                        var isPressed3: Bool;
+                        if (!isPressed2) {
+                            var secondary: Int = parent2.get_bindings().secondary[rtInputAction602];
+                            if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
+                                isPressed3 = false;
                             } else {
-                                var25 = hxd.Key.isPressed(var107);
+                                isPressed3 = hxd.Key.isPressed(secondary);
                             }
                         } else {
-                            var25 = true;
+                            isPressed3 = true;
                         }
-                        if (!var25) {
-                            var var119: Int = parent2.get_bindings().third[rtInputAction602];
-                            var129 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var119 < 0 ? false : hxd.Key.isPressed(var119));
+                        if (!isPressed3) {
+                            var third: Int = parent2.get_bindings().third[rtInputAction602];
+                            isPressed = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                         } else {
-                            var129 = true;
+                            isPressed = true;
                         }
                     } else {
-                        var129 = true;
+                        isPressed = true;
                     }
                 } else {
-                    var129 = false;
+                    isPressed = false;
                 }
-                if (var129) {
+                if (isPressed) {
                     if (this.cm.queues.length == 0) {
                         this.controller.manualLock = true;
                         this.destroyed = true;
@@ -431,37 +431,37 @@ class EndScoreMode extends Process {
                 } else {
                     var controller3: tool.Controller.ControllerAccess;
                     controller3 = this.controller;
-                    var var259: Bool;
+                    var isPressed4: Bool;
                     var rtInputAction3452: Int = 14;
                     if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                         var parent3: tool.Controller = controller3.parent;
                         if (!parent3.padIsPressed(parent3.get_bindings().padA[rtInputAction3452]) && !parent3.padIsPressed(parent3.get_bindings().padB[rtInputAction3452]) && !parent3.padIsPressed(parent3.get_bindings().padC[rtInputAction3452])) {
-                            var var222: Int = parent3.get_bindings().primary[rtInputAction3452];
-                            var var232: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var222 < 0 ? false : hxd.Key.isPressed(var222));
-                            var var245: Bool;
-                            if (!var232) {
-                                var var236: Int = parent3.get_bindings().secondary[rtInputAction3452];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var236 < 0) {
-                                    var245 = false;
+                            var primary2: Int = parent3.get_bindings().primary[rtInputAction3452];
+                            var isPressed5: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
+                            var isPressed6: Bool;
+                            if (!isPressed5) {
+                                var secondary2: Int = parent3.get_bindings().secondary[rtInputAction3452];
+                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
+                                    isPressed6 = false;
                                 } else {
-                                    var245 = hxd.Key.isPressed(var236);
+                                    isPressed6 = hxd.Key.isPressed(secondary2);
                                 }
                             } else {
-                                var245 = true;
+                                isPressed6 = true;
                             }
-                            if (!var245) {
-                                var var249: Int = parent3.get_bindings().third[rtInputAction3452];
-                                var259 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var249 < 0 ? false : hxd.Key.isPressed(var249));
+                            if (!isPressed6) {
+                                var third2: Int = parent3.get_bindings().third[rtInputAction3452];
+                                isPressed4 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isPressed(third2));
                             } else {
-                                var259 = true;
+                                isPressed4 = true;
                             }
                         } else {
-                            var259 = true;
+                            isPressed4 = true;
                         }
                     } else {
-                        var259 = false;
+                        isPressed4 = false;
                     }
-                    if (var259) {
+                    if (isPressed4) {
                         if (this.cm.queues.length == 0) {
                             if (cast(this.saveScoreSuccess, Bool)) {
                                 this.controller.manualLock = true;

@@ -31,9 +31,9 @@ class PlagueDoctor extends en.inter.Npc {
             return;
         }
         if (this.cd.fastCheck.exists(882900992)) {
-            var var31: String = GetText.inlineL113(Lang.t, "Je sais que c'est bon, mais il ne faut pas en abuser...", null);
+            var inlineL113: String = GetText.inlineL113(Lang.t, "Je sais que c'est bon, mais il ne faut pas en abuser...", null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(var31, null, null, null);
+                super.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
@@ -41,8 +41,8 @@ class PlagueDoctor extends en.inter.Npc {
                     cd2 = this.cd;
                     var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
-                    var var20: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd3._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd2.baseFps, false);
+                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    cd3._setF(226492416, frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -84,8 +84,8 @@ class PlagueDoctor extends en.inter.Npc {
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             if (this.progress == 0) {
                 gc.cm.__add(function() {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        var3.story.incNpcProgress(this.npcId);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.incNpcProgress(this.npcId);
     }, 0, null);
             }
             gc.cm.__add(() -> this._level.viewport.track(this.h, null), 0, null);
@@ -123,9 +123,9 @@ class PlagueDoctor extends en.inter.Npc {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.fastCheck.exists(884998144)) {
-            var spr2: HSprite = this.spr;
-            var var23: Float = tool.Cooldown.inlineL243(spr2.x, (1.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, 884998144);
-            spr2.x = var23;
+            var spr: HSprite = this.spr;
+            var inlineL243: Float = tool.Cooldown.inlineL243(spr.x, (1.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, 884998144);
+            spr.x = inlineL243;
         }
     }
 

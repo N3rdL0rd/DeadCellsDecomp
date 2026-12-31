@@ -21,11 +21,11 @@ class BiomeMobsSelector extends BiomeSelector {
     public override function initRightFlow(): Void {
         super.initRightFlow();
         this.mobsFlow = new h2d.Flow(null);
-        var mobsFlow2: h2d.Flow = this.mobsFlow;
+        var mobsFlow: h2d.Flow = this.mobsFlow;
         var globalRightFlowCenterX: Float = super.get_globalRightFlowCenterX();
         var globalRightFlowCenterY: Float = super.get_globalRightFlowCenterY();
-        mobsFlow2.x = globalRightFlowCenterX;
-        mobsFlow2.y = globalRightFlowCenterY;
+        mobsFlow.x = globalRightFlowCenterX;
+        mobsFlow.y = globalRightFlowCenterY;
         this.mobsFlow.set_horizontalAlign(this.mobsFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle));
         this.mobsFlow.set_maxWidth(this.rightFlow.maxWidth);
         this.root.addChild(this.mobsFlow);
@@ -53,26 +53,26 @@ class BiomeMobsSelector extends BiomeSelector {
             var known: Array<String> = this.mobs;
             var id2: String;
             id2 = (mob : Data.Level_mobs).mob.id;
-            var var46: Int;
-            var46 = -1;
-            var var47: Int;
-            var47 = -1;
-            for (var26 in known) {
-                var47++;
-                if (var26 == id2) {
-                    var46 = var47;
+            var n: Int;
+            n = -1;
+            var n2: Int;
+            n2 = -1;
+            for (item in known) {
+                n2++;
+                if (item == id2) {
+                    n = n2;
                     break;
                 }
             }
-            if (var46 >= 0) {
+            if (n >= 0) {
                 continue;
             }
             this.mobs.push((mob : Data.Level_mobs).mob.id);
             icon = Icon.createMobIcon((mob : Data.Level_mobs).mob.id, this.rightFlow);
-            var var57: Float;
-            var57 = this.get_pixelScale() / 2.0;
-            icon.scaleX = var57;
-            icon.scaleY = var57;
+            var scaleX: Float;
+            scaleX = this.get_pixelScale() / 2.0;
+            icon.scaleX = scaleX;
+            icon.scaleY = scaleX;
             this.mobsIcons.push(icon);
         }
         this.rightFlow.reflow();

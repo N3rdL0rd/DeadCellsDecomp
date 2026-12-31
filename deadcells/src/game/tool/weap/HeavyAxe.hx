@@ -15,9 +15,9 @@ class HeavyAxe extends tool.Cooldown.Weapon {
 
     public override function set_cycle(v: Int): Int {
         if (this.item.hasAffix("LastCycleSpam")) {
-            var var9: Int = this.skills.length - 1;
-            this._cycle = var9;
-            return var9;
+            var cycle: Int = this.skills.length - 1;
+            this._cycle = cycle;
+            return cycle;
         }
         if (v == 0) {
             this.shouldCrit = false;
@@ -40,13 +40,13 @@ class HeavyAxe extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         var anyHit: Bool = false;
-        var owner2: en.Hero = this.owner;
+        var owner: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
-        if (owner2._team == null) {
+        if (owner._team == null) {
             e = null;
         } else {
-            var var20: tool.Team = owner2._team;
-            e = var20.opponentsIterator.reset(var20);
+            var team: tool.Team = owner._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -83,9 +83,9 @@ class HeavyAxe extends tool.Cooldown.Weapon {
                     var props3: Rows.StrikeRowProps;
                     props3 = super.get_curSkillInf().props;
                     if (props3.bump != null) {
-                        var var59: Float;
-                        var59 = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
-                        e.bump(var59 * 0.5, 0.0, null);
+                        var value: Float;
+                        value = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
+                        e.bump(value * 0.5, 0.0, null);
                     }
                     e.setAffectS(8, cast(this.itemInf.props.duration, Float));
                 }
@@ -122,44 +122,44 @@ class HeavyAxe extends tool.Cooldown.Weapon {
     public function doGroundShake(cinf: Rows.StrikeRow): Void {
         this.owner._level.viewport.bumpAng(-Math.PI * 0.5, cinf.props.offsetY);
         this.owner._level.viewport.shakeS(0.3, cast(cinf.props.offsetY, Float) * 0.7, 0.3);
-        var var63: Float = this.owner.cx + this.owner.dir * cast(cinf.props.offsetX, Float);
-        var targetCX: Int = Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0)));
+        var value: Float = this.owner.cx + this.owner.dir * cast(cinf.props.offsetX, Float);
+        var targetCX: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
         var owner2: en.Hero = this.owner;
         var targetPX: Float = (owner2.cx + owner2.xr) * 24.0 + this.owner.dir * cast(cinf.props.offsetX, Float) * 24.0;
         var owner3: en.Hero = this.owner;
-        var var30: Bool;
+        var flag: Bool;
         if (owner3._level != null) {
-            var var17: LevelMap = (owner3._level == null ? null : owner3._level.map);
-            if (var17 != null) {
-                var var86: LevelMap = (owner3._level == null ? null : owner3._level.map);
+            var levelMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+            if (levelMap != null) {
+                var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var cx2: Int;
                 cx2 = owner3.cx;
-                var var89: Int;
-                var89 = owner3.cy + 1;
-                var var113: LevelMap;
-                var var115: Int;
-                var var116: Int;
-                if (var86.hasColl(cx2, var89) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
-                    var30 = true;
+                var n: Int;
+                n = owner3.cy + 1;
+                var levelMap3: LevelMap;
+                var cx: Int;
+                var cy: Int;
+                if (levelMap2.hasColl(cx2, n) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                    flag = true;
                 } else if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
                     if (owner3._level == null) {
-                        var113 = null;
+                        levelMap3 = null;
                     } else {
-                        var113 = owner3._level.map;
+                        levelMap3 = owner3._level.map;
                     }
-                    var115 = owner3.cx;
-                    var116 = owner3.cy;
-                    var30 = var115 >= 0 && var115 < var113.wid && var116 >= 0 && var116 < var113.hei && var113.collisions[var115 + var116 * var113.wid] & 512 != 0;
+                    cx = owner3.cx;
+                    cy = owner3.cy;
+                    flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                 } else {
-                    var30 = false;
+                    flag = false;
                 }
             } else {
-                var30 = false;
+                flag = false;
             }
         } else {
-            var30 = false;
+            flag = false;
         }
-        if (var30) {
+        if (flag) {
             this.owner._level.lAudio.playEventOn(this.touchGroundSfx, this.owner, 1.0, 1.0, null);
             if (this.owner.sightCheckCase(targetCX, this.owner.cy, false, null)) {
                 var owner4: en.Hero;

@@ -43,16 +43,16 @@ class Count extends h2d.Flow {
     public function setIcon(tile: h2d.Tile): Void {
         tile = tile.clone();
         if (this.icon != null) {
-            var icon2: h2d.Bitmap = this.icon;
-            if (icon2 != null && icon2.parent != null) {
-                icon2.parent.removeChild(icon2);
+            var icon: h2d.Bitmap = this.icon;
+            if (icon != null && icon.parent != null) {
+                icon.parent.removeChild(icon);
             }
         }
         this.icon = new h2d.Bitmap(tile, this);
         if (this.text != null) {
-            var text2: Text = this.text;
-            if (text2 != null && text2.parent != null) {
-                text2.parent.removeChild(text2);
+            var text: Text = this.text;
+            if (text != null && text.parent != null) {
+                text.parent.removeChild(text);
             }
             this.text = Assets.makeText(null, null, true, this);
             this.setValue(this.lastValue, false);
@@ -114,11 +114,11 @@ class Count extends h2d.Flow {
             super.sync(ctx);
             return;
         }
-        var fromValue2: Float = this.fromValue;
-        var value2: Float = this.value;
-        var var35: Float = 1.0 - this.lerpTime / this.lerpFrom;
-        var var37: Float = (var35 <= 0.0001 ? 0.0 : Math.sqrt(var35));
-        var newValue: Int = Math.ceil((value2 - fromValue2) * var37 + fromValue2);
+        var fromValue: Float = this.fromValue;
+        var value: Float = this.value;
+        var value3: Float = 1.0 - this.lerpTime / this.lerpFrom;
+        var value4: Float = (value3 <= 0.0001 ? 0.0 : Math.sqrt(value3));
+        var newValue: Int = Math.ceil((value - fromValue) * value4 + fromValue);
         this.text.set_text("" + newValue);
         if (newValue != this.lastValue && ctx.time - this.lastTick > 0.2) {
             this.tick(newValue > this.lastValue);
@@ -126,22 +126,22 @@ class Count extends h2d.Flow {
         }
         this.lastValue = newValue;
         super.sync(ctx);
-        var text2: Text = this.text;
-        var var57: Float = Math.cos(HUD.ME.ftime * 0.7);
-        text2.y = var57 * 5.0 * (this.lerpTime / this.lerpFrom);
+        var text: Text = this.text;
+        var value5: Float = Math.cos(HUD.ME.ftime * 0.7);
+        text.y = value5 * 5.0 * (this.lerpTime / this.lerpFrom);
     }
 
     public function onResize(): Void {
         this.text.get_pixelScale = this.get_pixelScale;
         this.text.onResize();
-        var icon2: h2d.Bitmap = this.icon;
+        var icon: h2d.Bitmap = this.icon;
         var pixelScale: Float = this.get_pixelScale();
-        icon2.scaleX = pixelScale;
-        icon2.scaleY = pixelScale;
-        var var21: Int = Std.int(this.widTile * this.get_pixelScale());
-        super.getProperties(this.icon).minWidth = var21;
-        var var10: Int = Std.int(2.0 * this.get_pixelScale());
-        super.getProperties(this.text).paddingTop = -var10;
+        icon.scaleX = pixelScale;
+        icon.scaleY = pixelScale;
+        var minWidth: Int = Std.int(this.widTile * this.get_pixelScale());
+        super.getProperties(this.icon).minWidth = minWidth;
+        var n: Int = Std.int(2.0 * this.get_pixelScale());
+        super.getProperties(this.text).paddingTop = -n;
         super.set_horizontalSpacing(Std.int(4.0 * this.get_pixelScale()));
         super.reflow();
     }

@@ -19,16 +19,16 @@ class ThrowingCards extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        var var7: Float = owner2.cy + owner2.yr;
+        var owner: en.Hero = this.owner;
+        var value: Float = owner.cy + owner.yr;
         var cycle: Int = super.get_cycle();
-        var var5: Int = switch (cycle) {
+        var n: Int = switch (cycle) {
             case 0: 9;
             case 1: 11;
             case 2: 9;
             default: 0;
         }
-        return var7 * 24.0 - 36.0 + var5;
+        return value * 24.0 - 36.0 + n;
     }
 
     public override function onExecute(): Bool {
@@ -45,12 +45,12 @@ class ThrowingCards extends tool.Cooldown.Weapon {
                 ang1 = super.getBowTargetAng(cast 11, 0.2, null);
                 b = this.createCardBullet(ang1);
                 var glowColor3: Int = cast(super.get_curSkillInf().glowColor, Int);
-                var var69: Null<Float> = cast 2;
-                if (var69 == null) {
-                    var69 = 1.0;
+                var value: Null<Float> = cast 2;
+                if (value == null) {
+                    value = 1.0;
                 }
                 b.removeAllLights(true);
-                b.createLight(glowColor3, 1.2 * cast(var69, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+                b.createLight(glowColor3, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             case 1:
                 ang1 = super.getBowTargetAng(cast 11, 0.2, null);
                 var frontCard: en.bu.Card = this.createCardBullet(ang1);
@@ -58,77 +58,77 @@ class ThrowingCards extends tool.Cooldown.Weapon {
                 frontCard.shootFromWeapon(this, this.owner.dir * 15);
                 behindCard.shootFromWeapon(this, -this.owner.dir * 15);
             case 2:
-                var var92: Float = -cast(super.get_curSkillInf().props.range, Float) / 2.0;
+                var value2: Float = -cast(super.get_curSkillInf().props.range, Float) / 2.0;
                 if (this.owner.dir < 0) {
-                    var92 += Math.PI;
+                    value2 += Math.PI;
                 }
                 var stepAng: Float = cast(super.get_curSkillInf().props.range, Float) / cast(super.get_curSkillInf().props.count, Int);
                 for (i in 0...super.get_curSkillInf().props.count) {
-                    ang = var92 + i * stepAng;
+                    ang = value2 + i * stepAng;
                     b = this.createCardBullet(ang);
                     var curSkillInf: Rows.StrikeRow;
                     curSkillInf = super.get_curSkillInf();
                     var glowColor4: Int;
                     glowColor4 = cast(curSkillInf.glowColor, Int);
-                    var var116: Null<Float>;
-                    var116 = cast 2;
-                    if (var116 == null) {
-                        var116 = 1.0;
+                    var value3: Null<Float>;
+                    value3 = cast 2;
+                    if (value3 == null) {
+                        value3 = 1.0;
                     }
                     b.removeAllLights(true);
-                    b.createLight(glowColor4, 1.2 * cast(var116, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+                    b.createLight(glowColor4, 1.2 * cast(value3, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
                     b.hitLightIntensity = 1.0 / cast(super.get_curSkillInf().props.count, Int);
                 }
             case 3:
                 var n: Int = this.cardAmmoList.length;
-                var var140: Int = 0;
+                var n2: Int = 0;
                 var cardAmmoList2: Array<en.bu.CardAmmo> = cast this.cardAmmoList;
                 while (true) {
-                    if (var140 >= cardAmmoList2.length) {
+                    if (n2 >= cardAmmoList2.length) {
                         break;
                     }
                     var ammo: en.bu.CardAmmo;
-                    ammo = cardAmmoList2[var140];
-                    var140++;
-                    var item3: tool.InventItem;
-                    item3 = this.item;
-                    if (item3._itemData == null) {
+                    ammo = cardAmmoList2[n2];
+                    n2++;
+                    var item: tool.InventItem;
+                    item = this.item;
+                    if (item._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
-                        var kind2: tool.InventItemKind;
-                        kind2 = item3.kind;
-                        var var48: String;
-                        switch (kind2) {
+                        var kind: tool.InventItemKind;
+                        kind = item.kind;
+                        var enumParam: String;
+                        switch (kind) {
                             case Weapon(enumParam296):
-                                var48 = enumParam296;
+                                enumParam = enumParam296;
                             case Active(enumParam297):
-                                var48 = enumParam297;
+                                enumParam = enumParam297;
                             case Talisman(enumParam298):
-                                var48 = enumParam298;
+                                enumParam = enumParam298;
                             case BagItem(enumParam299):
-                                var48 = enumParam299;
+                                enumParam = enumParam299;
                             case __D_Passive:
-                                var48 = null;
+                                enumParam = null;
                             case Consumable(enumParam300):
-                                var48 = enumParam300;
+                                enumParam = enumParam300;
                             case PreciousLoot(enumParam301):
-                                var48 = enumParam301;
+                                enumParam = enumParam301;
                             case Meta(enumParam302):
-                                var48 = enumParam302;
+                                enumParam = enumParam302;
                             case Perk(enumParam303):
-                                var48 = enumParam303;
+                                enumParam = enumParam303;
                             case Skin(enumParam304):
-                                var48 = enumParam304;
+                                enumParam = enumParam304;
                             case Head(enumParam305):
-                                var48 = enumParam305;
+                                enumParam = enumParam305;
                             case Aspect(enumParam306):
-                                var48 = enumParam306;
+                                enumParam = enumParam306;
                             case BossRushStatueUnlock(enumParam307):
-                                var48 = enumParam307;
+                                enumParam = enumParam307;
                         }
-                        item3._itemData = dataItem.byId.get(var48);
+                        item._itemData = dataItem.byId.get(enumParam);
                     }
-                    var itemData3 = item3._itemData;
+                    var itemData = item._itemData;
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     var owner3: en.Hero;
@@ -137,13 +137,13 @@ class ThrowingCards extends tool.Cooldown.Weapon {
                     owner2 = this.owner;
                     var cy3: Float;
                     cy3 = owner3.cy;
-                    var var166: Float;
-                    var166 = (cy3 + owner3.yr) * 24.0;
-                    var var181: Float;
-                    var181 = var166 - owner3.hei * 0.5 - ((ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5);
+                    var value4: Float;
+                    value4 = (cy3 + owner3.yr) * 24.0;
+                    var value5: Float;
+                    value5 = value4 - owner3.hei * 0.5 - ((ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5);
                     var cx3: Float;
                     cx3 = owner2.cx;
-                    var a2: Float = Math.atan2(var181, (cx3 + owner2.xr) * 24.0 - (ammo.cx + ammo.xr) * 24.0);
+                    var a2: Float = Math.atan2(value5, (cx3 + owner2.xr) * 24.0 - (ammo.cx + ammo.xr) * 24.0);
                     b = new en.bu.Card(this.owner, atk, a2, 1.2 + Math.random() * 0.10000000000000009, true);
                     b.init();
                     b.initOrigin((ammo.cx + ammo.xr) * 24.0 + 12.0 * Math.cos(a2), (ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5 + 12.0 * Math.sin(a2));
@@ -153,22 +153,22 @@ class ThrowingCards extends tool.Cooldown.Weapon {
                     curSkillInf3 = super.get_curSkillInf();
                     var glowColor6: Int;
                     glowColor6 = cast(curSkillInf3.glowColor, Int);
-                    var var237: Null<Float>;
-                    var237 = cast 2;
-                    if (var237 == null) {
-                        var237 = 1.0;
+                    var value6: Null<Float>;
+                    value6 = cast 2;
+                    if (value6 == null) {
+                        value6 = 1.0;
                     }
                     b.removeAllLights(true);
-                    b.createLight(glowColor6, 1.2 * cast(var237, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+                    b.createLight(glowColor6, 1.2 * cast(value6, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
                     b.hitLightIntensity = 1.0 / n;
                     b.ignoreWalls = true;
                     var curSkillInf4: Rows.StrikeRow;
                     curSkillInf4 = super.get_curSkillInf();
                     var glowColor8: Int;
                     glowColor8 = cast(curSkillInf4.glowColor, Int);
-                    var var53: en.BulletTail;
-                    var53 = en.BulletTail.Line(glowColor8, 0.7, null);
-                    b.tail = var53;
+                    var line: en.BulletTail;
+                    line = en.BulletTail.Line(glowColor8, 0.7, null);
+                    b.tail = line;
                     this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), a2, b.getTailColor());
                     ammo.destroy();
                 }
@@ -195,42 +195,42 @@ class ThrowingCards extends tool.Cooldown.Weapon {
     }
 
     public function createCardBullet(ang: Float): en.bu.Card {
-        var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            var var10: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam61):
-                    var10 = enumParam61;
+                    enumParam = enumParam61;
                 case Active(enumParam62):
-                    var10 = enumParam62;
+                    enumParam = enumParam62;
                 case Talisman(enumParam63):
-                    var10 = enumParam63;
+                    enumParam = enumParam63;
                 case BagItem(enumParam64):
-                    var10 = enumParam64;
+                    enumParam = enumParam64;
                 case __D_Passive:
-                    var10 = null;
+                    enumParam = null;
                 case Consumable(enumParam65):
-                    var10 = enumParam65;
+                    enumParam = enumParam65;
                 case PreciousLoot(enumParam66):
-                    var10 = enumParam66;
+                    enumParam = enumParam66;
                 case Meta(enumParam67):
-                    var10 = enumParam67;
+                    enumParam = enumParam67;
                 case Perk(enumParam68):
-                    var10 = enumParam68;
+                    enumParam = enumParam68;
                 case Skin(enumParam69):
-                    var10 = enumParam69;
+                    enumParam = enumParam69;
                 case Head(enumParam70):
-                    var10 = enumParam70;
+                    enumParam = enumParam70;
                 case Aspect(enumParam71):
-                    var10 = enumParam71;
+                    enumParam = enumParam71;
                 case BossRushStatueUnlock(enumParam72):
-                    var10 = enumParam72;
+                    enumParam = enumParam72;
             }
-            item3._itemData = dataItem.byId.get(var10);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var inf: Rows.ItemRow2 = item3._itemData;
+        var inf: Rows.ItemRow2 = item._itemData;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var b: en.bu.Card = new en.bu.Card(this.owner, atk, ang, 1.2 + Math.random() * 0.10000000000000009, false);
         b.init();

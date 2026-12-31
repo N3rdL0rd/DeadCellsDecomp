@@ -10,39 +10,39 @@ class LaserGlaive extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         if (cinf.animId != null) {
-            var play2: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null);
-            var var12: Float;
+            var play: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null);
+            var cinfAnimSpd3: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float;
                 cinfAnimSpd = cast(cinf.animSpd, Float);
-                var12 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
+                cinfAnimSpd3 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
-                var12 = 1.0;
+                cinfAnimSpd3 = 1.0;
             }
-            var var36: Float = var12 * super.get_curSkill().getCastSpeed();
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = var36;
+            var speed: Float = cinfAnimSpd3 * super.get_curSkill().getCastSpeed();
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = speed;
             }
-            play2.play(cinf.animId + "_endNoGlaive", 1, true);
-            var var51: Float;
+            play.play(cinf.animId + "_endNoGlaive", 1, true);
+            var cinfAnimSpd4: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd2: Float;
                 cinfAnimSpd2 = cast(cinf.animSpd, Float);
-                var51 = (cinfAnimSpd2 < 0.0 ? -cinfAnimSpd2 : cinfAnimSpd2);
+                cinfAnimSpd4 = (cinfAnimSpd2 < 0.0 ? -cinfAnimSpd2 : cinfAnimSpd2);
             } else {
-                var51 = 1.0;
+                cinfAnimSpd4 = 1.0;
             }
-            var var55: Float = var51 * super.get_curSkill().getCastSpeed();
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = var55;
+            var speed2: Float = cinfAnimSpd4 * super.get_curSkill().getCastSpeed();
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = speed2;
             }
-            var a: AnimManager = play2.stopOnLastFrame();
+            var a: AnimManager = play.stopOnLastFrame();
             if (cinf.animSpd != null && cast(cinf.animSpd, Float) < 0.0) {
                 a.reverse();
             }
@@ -53,9 +53,9 @@ class LaserGlaive extends tool.Cooldown.Weapon {
         super.onExecute();
         if (this.item.hasAffix("ExtraAmmoFew")) {
             var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
-            var var56: Float = super.get_curSkill().coolDownF / 60.0 * 0.7;
+            var value: Float = super.get_curSkill().coolDownF / 60.0 * 0.7;
             if (curSkill.coolDownF > 0.0) {
-                curSkill.coolDownF -= curSkill.secToFrames(var56);
+                curSkill.coolDownF -= curSkill.secToFrames(value);
                 if (curSkill.coolDownF <= 0.0) {
                     curSkill.dynOnCoolDownComplete();
                 }
@@ -67,107 +67,107 @@ class LaserGlaive extends tool.Cooldown.Weapon {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            var var73: Float = ownerDir * propsBump;
+            var value2: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var77: Int;
-                var77 = (var73 > 0.0 ? 1 : -1);
-                var var85: Float;
-                var85 = 0.5 + (owner2.dx + owner2.bdx + (var73 < 0.0 ? -var73 : var73)) * 5.0;
-                var var87: Float;
+                var n: Int;
+                n = (value2 > 0.0 ? 1 : -1);
+                var value3: Float;
+                value3 = 0.5 + (owner2.dx + owner2.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
+                var value4: Float;
                 if (owner2.get_pf() == null) {
-                    var87 = 0.0;
+                    value4 = 0.0;
                 } else {
-                    var var91: Float;
-                    var91 = owner2.cx + owner2.xr;
-                    var var93: Int;
-                    if (var77 == -1) {
-                        var93 = owner2.get_pf().left;
+                    var value5: Float;
+                    value5 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var93 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var100: Float;
-                    var100 = var91 - var93;
-                    var87 = (var100 < 0.0 ? -var100 : var100);
+                    var value6: Float;
+                    value6 = value5 - left;
+                    value4 = (value6 < 0.0 ? -value6 : value6);
                 }
-                if (var85 < var87) {
-                    (cast owner2 : Entity).bump(var73, 0.0, true);
+                if (value3 < value4) {
+                    (cast owner2 : Entity).bump(value2, 0.0, true);
                 }
             }
         }
         var props3: Rows.StrikeRowProps = super.get_curSkillInf().props;
         var spd: Null<Float> = (props3.speed == null ? 1.0 : super.get_curSkillInf().props.speed);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var power3: Dynamic = super.get_curSkillInf().power;
-        var var114: Float;
+        var power: Dynamic = super.get_curSkillInf().power;
+        var power2: Float;
         var rangeRng: libs.Rand = null;
         var rangeDeterministic: Bool = false;
-        if (power3 == null) {
-            var114 = 0.0;
+        if (power == null) {
+            power2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power3);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(power);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var114 = cast(power3, Float);
+                    power2 = cast(power, Float);
                 case TBool:
-                    var114 = (cast(power3, Bool) == true ? 1.0 : 0.0);
+                    power2 = (cast(power, Bool) == true ? 1.0 : 0.0);
                 case TClass(var36):
                     if (var36 != hl.types.ArrayBase) {
                         if (var36 != String) {
-                            var114 = 0.0;
+                            power2 = 0.0;
                         } else {
-                            var var44: String = (power3 == null ? null : Std.string(power3));
-                            var114 = cast(Std.parseInt("0x" + var44.substr(1, 999)), Int);
+                            var power4: String = (power == null ? null : Std.string(power));
+                            power2 = cast(Std.parseInt("0x" + power4.substr(1, 999)), Int);
                         }
                     } else {
-                        var var39: Array<Float>;
-                        var39 = power3;
-                        if (var39.length == 1) {
+                        var power5: Array<Float>;
+                        power5 = power;
+                        if (power5.length == 1) {
                             if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var var130: Float;
-                                var130 = var39[0];
-                                var var139: Float;
+                                var power6: Float;
+                                power6 = power5[0];
+                                var value7: Float;
                                 if (rangeRng == null) {
-                                    var139 = 0.9 + Math.random() * 0.20000000000000007;
+                                    value7 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var var144: Float;
-                                    var144 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = var144;
-                                    var139 = 0.9 + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var seed: Float;
+                                    seed = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = seed;
+                                    value7 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var var157: Float;
-                                var157 = var130 * var139;
-                                var var170: Float = (Type.typeof(var39[0]) == Type.ValueType.TInt ? Std.int((var157 > 0.0 ? var157 + 0.5 : (var157 < 0.0 ? var157 - 0.5 : 0.0))) : var157);
-                                var114 = var170;
+                                var value8: Float;
+                                value8 = power6 * value7;
+                                var value9: Float = (Type.typeof(power5[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
+                                power2 = value9;
                             } else {
-                                var114 = var39[0];
+                                power2 = power5[0];
                             }
                         } else {
                             if (rangeDeterministic) {
-                                var114 = (var39[0] + var39[1]) * 0.5;
+                                power2 = (power5[0] + power5[1]) * 0.5;
                             } else {
                                 if (rangeRng == null) {
-                                    var var188: Float;
-                                    var188 = var39[0];
-                                    var rangeUpper: Float = var39[1];
-                                    var114 = var188 + Math.random() * (rangeUpper - var188);
+                                    var power7: Float;
+                                    power7 = power5[0];
+                                    var rangeUpper: Float = power5[1];
+                                    power2 = power7 + Math.random() * (rangeUpper - power7);
                                 } else {
-                                    var var204: Float;
-                                    var204 = var39[0];
-                                    var var212: Float;
-                                    var212 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = var212;
-                                    var114 = var204 + ((Std.int(var212) & 1073741823) : Int) % 10007 / 10007.0 * (var39[1] - var204);
+                                    var power8: Float;
+                                    power8 = power5[0];
+                                    var seed2: Float;
+                                    seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = seed2;
+                                    power2 = power8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (power5[1] - power8);
                                 }
                             }
                         }
                     }
                 default:
-                    var114 = 0.0;
+                    power2 = 0.0;
             }
         }
-        atk.overrideBaseDamage(var114);
+        atk.overrideBaseDamage(power2);
         atk.addTag(14);
         atk.breachBonus = (super.isLastCycle() ? 0.5 : -0.8);
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);

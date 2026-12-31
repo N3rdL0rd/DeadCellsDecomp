@@ -33,8 +33,8 @@ class SkillEvent {
             if (this.delay > 0.0) {
                 this.skill.owner.delayer.addS(null, () -> {
         if (this.skill != null) {
-            var skill2: tool.skill.Skill = this.skill;
-            if (skill2.owner != null) {
+            var skill: tool.skill.Skill = this.skill;
+            if (skill.owner != null) {
                 this.trigger(overrideDir);
                 return;
             }

@@ -166,18 +166,18 @@ class Section extends h2d.Flow {
         var f: h2d.Flow = null;
         for (f_it in this.nameFlows) {
             f = f_it;
-            var var11: Main;
-            var11 = Main.ME;
+            var me: Main;
+            me = Main.ME;
             var pixelScale2: Float;
-            pixelScale2 = var11.pixelScale;
-            f.set_verticalSpacing(Std.int(var11.pixelScale));
+            pixelScale2 = me.pixelScale;
+            f.set_verticalSpacing(Std.int(me.pixelScale));
         }
         for (f in this.splitFlows) {
-            var var37: Main;
-            var37 = Main.ME;
+            var me2: Main;
+            me2 = Main.ME;
             var pixelScale3: Float;
-            pixelScale3 = var37.pixelScale;
-            f.set_horizontalSpacing(Std.int(8.0 * var37.pixelScale));
+            pixelScale3 = me2.pixelScale;
+            f.set_horizontalSpacing(Std.int(8.0 * me2.pixelScale));
         }
         Section.BIG_SPACER_TILE.scaleToSize(Std.int(Section.BIG_SPACER_SIZE * Main.ME.pixelScale), Std.int(Section.BIG_SPACER_SIZE * Main.ME.pixelScale));
         Section.SMALL_SPACER_TILE.scaleToSize(Std.int(Section.SMALL_SPACER_SIZE * Main.ME.pixelScale), Std.int(Section.SMALL_SPACER_SIZE * Main.ME.pixelScale));
@@ -208,7 +208,7 @@ class Credits extends GameCinematic {
     public var kind: EndRunKind;
 
     public function new(kind: EndRunKind) {
-        var var327: CdInst;
+        var cdInst: CdInst;
         this.LAST_NAMES = ["Johnson", "Miller", "Ottinger", "Reeves", "Crow", "Fay", "Ray", "Hills", "Johan%", "Wester%", "Hassel%", "Steven%", "Burn%"];
         super();
         this.kind = kind;
@@ -308,66 +308,66 @@ class Credits extends GameCinematic {
                         }
                         if (unlocked) {
                         this.delayer.addS(null, function() {
-        var var6: String;
-        var var8: String;
+        var enumParam: String;
+        var enumParam2: String;
         switch (i.kind) {
             case Weapon(enumParam41):
-                var6 = enumParam41;
+                enumParam = enumParam41;
             case Active(enumParam42):
-                var6 = enumParam42;
+                enumParam = enumParam42;
             case Talisman(enumParam43):
-                var6 = enumParam43;
+                enumParam = enumParam43;
             case BagItem(enumParam44):
-                var6 = enumParam44;
+                enumParam = enumParam44;
             case __D_Passive:
-                var6 = null;
+                enumParam = null;
             case Consumable(enumParam45):
-                var6 = enumParam45;
+                enumParam = enumParam45;
             case PreciousLoot(enumParam46):
-                var6 = enumParam46;
+                enumParam = enumParam46;
             case Meta(enumParam47):
-                var6 = enumParam47;
+                enumParam = enumParam47;
             case Perk(enumParam48):
-                var6 = enumParam48;
+                enumParam = enumParam48;
             case Skin(enumParam49):
-                var6 = enumParam49;
+                enumParam = enumParam49;
             case Head(enumParam50):
-                var6 = enumParam50;
+                enumParam = enumParam50;
             case Aspect(enumParam51):
-                var6 = enumParam51;
+                enumParam = enumParam51;
             case BossRushStatueUnlock(enumParam52):
-                var6 = enumParam52;
+                enumParam = enumParam52;
         }
-        var r: String = Cdb.getBlueprintRarity(var6);
+        var r: String = Cdb.getBlueprintRarity(enumParam);
         switch (i.kind) {
             case Weapon(enumParam53):
-                var8 = enumParam53;
+                enumParam2 = enumParam53;
             case Active(enumParam54):
-                var8 = enumParam54;
+                enumParam2 = enumParam54;
             case Talisman(enumParam55):
-                var8 = enumParam55;
+                enumParam2 = enumParam55;
             case BagItem(enumParam56):
-                var8 = enumParam56;
+                enumParam2 = enumParam56;
             case __D_Passive:
-                var8 = null;
+                enumParam2 = null;
             case Consumable(enumParam57):
-                var8 = enumParam57;
+                enumParam2 = enumParam57;
             case PreciousLoot(enumParam58):
-                var8 = enumParam58;
+                enumParam2 = enumParam58;
             case Meta(enumParam59):
-                var8 = enumParam59;
+                enumParam2 = enumParam59;
             case Perk(enumParam60):
-                var8 = enumParam60;
+                enumParam2 = enumParam60;
             case Skin(enumParam61):
-                var8 = enumParam61;
+                enumParam2 = enumParam61;
             case Head(enumParam62):
-                var8 = enumParam62;
+                enumParam2 = enumParam62;
             case Aspect(enumParam63):
-                var8 = enumParam63;
+                enumParam2 = enumParam63;
             case BossRushStatueUnlock(enumParam64):
-                var8 = enumParam64;
+                enumParam2 = enumParam64;
         }
-        pr.Game.ME.log.blueprint(var8, r, true, false);
+        pr.Game.ME.log.blueprint(enumParam2, r, true, false);
     }, t);
                         t += 2;
                         }
@@ -588,21 +588,21 @@ class Credits extends GameCinematic {
     }
 
     public function createLegalMentions(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var var3: hl.NativeArray<{ var characterName: String; var companyName: String; var gameName: String; }> = new hl.NativeArray<{ var characterName: String; var companyName: String; var gameName: String; }>(13);
-        var3[0] = cast { gameName: "Hyper Light Drifter", characterName: "Drifter", companyName: "Heart Machine Inc." };
-        var3[1] = cast { gameName: "Hollow Knight", characterName: "Knight", companyName: "Team Cherry Inc." };
-        var3[2] = cast { gameName: "Blasphemous", characterName: "Penitent One", companyName: "The Game Kitchen Inc." };
-        var3[3] = cast { gameName: "Guacamelee!", characterName: "Juan Aguacate", companyName: "Drinkbox Studios Inc." };
-        var3[4] = cast { gameName: "Skul: The Hero Slayer", characterName: "Skul", companyName: "SouthPAW Games Inc." };
-        var3[5] = cast { gameName: "Curse of the Dead Gods", characterName: "Explorator", companyName: "Focus Home Interactive Inc." };
-        var3[6] = cast { gameName: "Soul Knight", characterName: "Knight", companyName: "ChillyRoom Inc." };
-        var3[7] = cast { gameName: "Terraria", characterName: "Terraria", companyName: "Re-Logic" };
-        var3[8] = cast { gameName: "Katana ZERO", characterName: "Subject Zero", companyName: "Askiisoft" };
-        var3[9] = cast { gameName: "Shovel Knight", characterName: "Shovel Knight", companyName: "Yacht Club Games" };
-        var3[10] = cast { gameName: "Hotline Miami", characterName: "Jacket", companyName: "Dennaton Games" };
-        var3[11] = cast { gameName: "Risk of Rain", characterName: "Commando", companyName: "Hopoo Games" };
-        var3[12] = cast { gameName: "Slay the Spire", characterName: "Ironclad", companyName: "Mega Crit Games" };
-        this.createPagedSections(fadeSections, ((cast hl.types.ArrayObj.alloc(var3))), this.createLegalMentionSection, 5);
+        var nativeArray: hl.NativeArray<{ var characterName: String; var companyName: String; var gameName: String; }> = new hl.NativeArray<{ var characterName: String; var companyName: String; var gameName: String; }>(13);
+        nativeArray[0] = cast { gameName: "Hyper Light Drifter", characterName: "Drifter", companyName: "Heart Machine Inc." };
+        nativeArray[1] = cast { gameName: "Hollow Knight", characterName: "Knight", companyName: "Team Cherry Inc." };
+        nativeArray[2] = cast { gameName: "Blasphemous", characterName: "Penitent One", companyName: "The Game Kitchen Inc." };
+        nativeArray[3] = cast { gameName: "Guacamelee!", characterName: "Juan Aguacate", companyName: "Drinkbox Studios Inc." };
+        nativeArray[4] = cast { gameName: "Skul: The Hero Slayer", characterName: "Skul", companyName: "SouthPAW Games Inc." };
+        nativeArray[5] = cast { gameName: "Curse of the Dead Gods", characterName: "Explorator", companyName: "Focus Home Interactive Inc." };
+        nativeArray[6] = cast { gameName: "Soul Knight", characterName: "Knight", companyName: "ChillyRoom Inc." };
+        nativeArray[7] = cast { gameName: "Terraria", characterName: "Terraria", companyName: "Re-Logic" };
+        nativeArray[8] = cast { gameName: "Katana ZERO", characterName: "Subject Zero", companyName: "Askiisoft" };
+        nativeArray[9] = cast { gameName: "Shovel Knight", characterName: "Shovel Knight", companyName: "Yacht Club Games" };
+        nativeArray[10] = cast { gameName: "Hotline Miami", characterName: "Jacket", companyName: "Dennaton Games" };
+        nativeArray[11] = cast { gameName: "Risk of Rain", characterName: "Commando", companyName: "Hopoo Games" };
+        nativeArray[12] = cast { gameName: "Slay the Spire", characterName: "Ironclad", companyName: "Mega Crit Games" };
+        this.createPagedSections(fadeSections, ((cast hl.types.ArrayObj.alloc(nativeArray))), this.createLegalMentionSection, 5);
     }
 
     public function createPurpleBullshit(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
@@ -681,9 +681,9 @@ class Credits extends GameCinematic {
 
     public function nextFadeSection(): Bool {
         if (this.lastFadeSection != null) {
-            var lastFadeSection2: Pkg_cine_Credits_Section = this.lastFadeSection;
-            if (lastFadeSection2 != null && lastFadeSection2.parent != null) {
-                lastFadeSection2.parent.removeChild(lastFadeSection2);
+            var lastFadeSection: Pkg_cine_Credits_Section = this.lastFadeSection;
+            if (lastFadeSection != null && lastFadeSection.parent != null) {
+                lastFadeSection.parent.removeChild(lastFadeSection);
             }
             this.activeSections.remove(this.lastFadeSection);
             if (this.lastFadeSection.onDisplayEnd != null) {
@@ -724,8 +724,8 @@ class Credits extends GameCinematic {
     public function startBullshitSections(): Void {
         this.bullshitCredits = true;
         var s: Pkg_cine_Credits_Section = this.createRandomSection(true, false);
-        var var14: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        s.y = var14;
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        s.y = customStageHeight;
         this.activeSections.push(s);
         this.cont.addChild(s);
         this.onResize();
@@ -762,8 +762,8 @@ class Credits extends GameCinematic {
             }
             if (!this.waitAndStop) {
                 while (true) {
-                    var var45: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                    if (!(lastY < var45)) {
+                    var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+                    if (!(lastY < customStageHeight)) {
                         break;
                     }
                     var lastWasBig: Bool;
@@ -799,11 +799,11 @@ class Credits extends GameCinematic {
         if (this.activeSections != null) {
             for (s in this.activeSections) {
                 s.onResize();
-                var var65: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - s.get_outerWidth()) >> 1;
-                s.x = var65;
+                var x: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - s.get_outerWidth()) >> 1;
+                s.x = x;
                 if (!s.scrolling) {
-                    var var77: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) - s.get_outerHeight()) >> 1;
-                    s.y = var77;
+                    var y: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) - s.get_outerHeight()) >> 1;
+                    s.y = y;
                 }
             }
         }

@@ -45,9 +45,9 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         super.init();
         this.flameBobSpeed = 0.8 + Math.random() * 0.3999999999999999;
         this.bobDist = 3.0 + Math.random() * 2.0;
-        var smallSoul2: en.SmallSoul = new en.SmallSoul(this._level, this.cx, this.cy, false);
-        smallSoul2.init();
-        this.smallSoul = smallSoul2;
+        var smallSoul: en.SmallSoul = new en.SmallSoul(this._level, this.cx, this.cy, false);
+        smallSoul.init();
+        this.smallSoul = smallSoul;
     }
 
     public override function initGfx(): Void {
@@ -88,7 +88,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             var headX: Float = super.get_headX();
             var headY: Float = this.get_headY();
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var44: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
+            var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
             var ceil: ((Float) -> Int) = MLib.ceil;
@@ -103,7 +103,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             var x: Float = headX;
             var y: Float = headY;
             var radius: Float = 7.199999999999999;
-            var fxDotWhite: tool.FxTileCache.FxTile = var44;
+            var fxDotWhite: tool.FxTileCache.FxTile = fxDotWhite2;
             var fxLightning: tool.FxTileCache.FxTile = assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)];
             var colorDisc: Int = 6819281;
             var colorParticles1: Int = 12357623;
@@ -129,12 +129,12 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 rtParticleValue71.gy = -rnd(0.0, 0.1);
                 rtParticleValue71.frictX = rtParticleValue71.frictY = rnd(0.9, 0.96);
                 rtParticleValue71.set_lifeS(rnd(1.5, 3.0));
-                var var221: Float = rnd(0.1, 0.3);
-                var pFps2: Float = rtParticleValue71.fps;
-                var var224: Float = var221 * pFps2;
-                var var226: Float = (var224 < 0.0 ? 0.0 : var224);
-                rtParticleValue71.visible = !rtParticleValue71.killed && var226 <= 0.0;
-                rtParticleValue71.delayF = var226;
+                var rnd2: Float = rnd(0.1, 0.3);
+                var pFps: Float = rtParticleValue71.fps;
+                var value: Float = rnd2 * pFps;
+                var value2: Float = (value < 0.0 ? 0.0 : value);
+                rtParticleValue71.visible = !rtParticleValue71.killed && value2 <= 0.0;
+                rtParticleValue71.delayF = value2;
             }
             var rtParticleValue85: Int = 45;
             for (i in 0...rtParticleValue85) {
@@ -235,12 +235,12 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         if (activator2._infos == null) {
             activator2._infos = Data.mob.byId.get(activator2.type);
         }
-        var glowOuterColor2: Null<Int> = activator2._infos.glowOuterColor;
+        var glowOuterColor: Null<Int> = activator2._infos.glowOuterColor;
         var activator3: en.mob.Necromant = this.activator;
         if (activator3._infos == null) {
             activator3._infos = Data.mob.byId.get(activator3.type);
         }
-        var glowInnerColor2: Null<Int> = activator3._infos.glowInnerColor;
+        var glowInnerColor: Null<Int> = activator3._infos.glowInnerColor;
         var necromant: en.mob.Necromant = this.activator;
         var soul: en.SmallSoul = this.smallSoul;
         var ftime: Float = pr.Game.ME.ftime;
@@ -255,8 +255,8 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var GRID: Int = 24;
         var fx: Fx = fx2;
         var _assetsTile: tool.FxTileCache = assetsFxTile;
-        var colorStart: Null<Int> = glowOuterColor2;
-        var colorEnd: Null<Int> = glowInnerColor2;
+        var colorStart: Null<Int> = glowOuterColor;
+        var colorEnd: Null<Int> = glowInnerColor;
         var offset: Int = (necromant.dir > 0 ? 48 : -48);
         var fromX: Float = (necromant.cx + necromant.xr) * 24.0 + offset;
         var fromY: Float = (necromant.cy + necromant.yr) * 24.0 - necromant.hei * 0.5;
@@ -267,8 +267,8 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         fromX += cos(a) * 25.0;
         fromY += sin(a) * 25.0;
         var d: Float = sqrt(dist(targetX - fromX, targetY - fromY));
-        var var278: Float = rnd(1.0, 3.0);
-        var step: Float = ConstGRID * var278;
+        var rnd2: Float = rnd(1.0, 3.0);
+        var step: Float = ConstGRID * rnd2;
         var lx: Float = fromX;
         var ly: Float = fromY;
         var n: Int = ceil(d / step);
@@ -288,13 +288,13 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 pT.dy = -Std.int(0.5 * pT.height);
                 p.animXr = 0.08;
                 p.animYr = 0.5;
-                var var427: Float = sqrt(dist(x - lx, ly - y)) + step * 0.5 + rnd(0.0, 4.0);
-                p.scaleX = var427 / p.t.width;
+                var value: Float = sqrt(dist(x - lx, ly - y)) + step * 0.5 + rnd(0.0, 4.0);
+                p.scaleX = value / p.t.width;
                 p.scaleY = rnd(1.0, 1.5, true);
                 p.rotation = ang + rnd(0.0, 0.02, true);
                 p.set_lifeS(rnd(0.2, 0.3));
-                var var452: Float = j * (0.2 * i / n);
-                p.set_delayS(var452);
+                var value2: Float = j * (0.2 * i / n);
+                p.set_delayS(value2);
             }
             lx = x;
             ly = y;
@@ -380,8 +380,8 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 y = this.get_headY();
                 var _assetsTile: tool.FxTileCache;
                 _assetsTile = Assets.fxTile;
-                var var101: Float;
-                var101 = this.cd._getRatio(683671552);
+                var getRatio: Float;
+                getRatio = this.cd._getRatio(683671552);
                 var color: Int;
                 color = 12993279;
                 var clamp: ((Float, Float, Float) -> Float);
@@ -403,27 +403,27 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 var GRID: Int;
                 GRID = 24;
                 var ratio: Float;
-                ratio = 1.0 - var101;
+                ratio = 1.0 - getRatio;
                 var maxAlpha: Float;
                 maxAlpha = 0.2 + 0.8 * ratio;
                 var p: HParticle;
                 p = fx.allocBg(_assetsTile._fxDirt[Std.random(_assetsTile._fxDirt.length)], x + rnd(0.0, 2.0, true), y + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
                 var colorRatio: Float = 1.0;
-                var var6: Float = (16777215 >>> 16 : UInt);
-                var var8: Float = var6 + (((color >>> 16) : UInt) - var6) * colorRatio;
-                p.r = Std.int((var8 > 0.0 ? var8 + 0.5 : (var8 < 0.0 ? var8 - 0.5 : 0.0))) / 255.0;
-                var var33: Float = (16777215 >>> 8 & 255 : UInt);
-                var var40: Float = var33 + (((color >>> 8 & 255) : UInt) - var33) * colorRatio;
-                p.g = Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) / 255.0;
-                var var52: Float = (16777215 & 255 : UInt);
-                var var57: Float = var52 + (((color & 255) : UInt) - var52) * colorRatio;
-                p.b = Std.int((var57 > 0.0 ? var57 + 0.5 : (var57 < 0.0 ? var57 - 0.5 : 0.0))) / 255.0;
+                var value: Float = (16777215 >>> 16 : UInt);
+                var value2: Float = value + (((color >>> 16) : UInt) - value) * colorRatio;
+                p.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
+                var value3: Float = (16777215 >>> 8 & 255 : UInt);
+                var value4: Float = value3 + (((color >>> 8 & 255) : UInt) - value3) * colorRatio;
+                p.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
+                var value5: Float = (16777215 & 255 : UInt);
+                var value6: Float = value5 + (((color & 255) : UInt) - value5) * colorRatio;
+                p.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
                 p.setFadeS(rnd(0.5, 0.9) * maxAlpha, 0.2, 0.2);
                 p.dx = 0.0;
                 p.dy = 0.0;
-                var var182: Float;
-                var182 = rnd(2.0, 3.0);
-                p.scaleX = p.scaleY = var182 * ratio;
+                var rnd2: Float;
+                rnd2 = rnd(2.0, 3.0);
+                p.scaleX = p.scaleY = rnd2 * ratio;
                 p.rotation = rnd(0.0, 6.28);
                 p.dr = rnd(0.02, 0.05, true);
                 p.ds = 0.1;

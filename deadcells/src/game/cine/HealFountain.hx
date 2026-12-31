@@ -16,14 +16,14 @@ class HealFountain extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "walk");
         this.cm.__add(function(): Void {
-        var audioTmp1 = fountain._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/use_fountain.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        var audioTmp = fountain._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/inter/use_fountain.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
     }, 0, null);
         this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("refillStart", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.75;
+        var play: AnimManager = hero.spr.get_anim().play("refillStart", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.75;
         }
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -42,9 +42,9 @@ class HealFountain extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 70, null);
         this.cm.__add(function() {
-        var play2: AnimManager = fountain.liquidFX.get_anim().play("fxAlambic", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 3.0;
+        var play: AnimManager = fountain.liquidFX.get_anim().play("fxAlambic", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 3.0;
         }
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -62,15 +62,15 @@ class HealFountain extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 400, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.08;
-        var var3: Null<Float> = 0.05;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value: Null<Float> = 0.08;
+        var value2: Null<Float> = 0.05;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16768256, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16768256, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.healFountainEnd(tapX, tapY, 16, 16777215);

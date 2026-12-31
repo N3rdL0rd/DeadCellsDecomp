@@ -65,8 +65,8 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
     public override function preHitResultUpdate(atk: tool.atk.AttackData): Void {
         super.preHitResultUpdate(atk);
         if (atk.hitResult != HitResult.Miss) {
-            var parent2: en.Mob = this.parent;
-            var threshold: Float = Const.scaleMobLifeToTier(5.0, Std.int((parent2.brutalityTier + parent2.survivalTier + parent2.tacticTier) / 3.0));
+            var parent: en.Mob = this.parent;
+            var threshold: Float = Const.scaleMobLifeToTier(5.0, Std.int((parent.brutalityTier + parent.survivalTier + parent.tacticTier) / 3.0));
             if (this.parent.affects[23].length > 0 && !atk.hasTag(13) && atk.dmgType != DamageType.ExtraDamage && (threshold < atk.finalDmg || atk.dmgType == DamageType.Fire) && atk.dmgType != DamageType.Poison && atk.dmgType != DamageType.Bleed && atk.dmgType != DamageType.Frost && (!this.parent.hasReceivedAffix("StrongIce") || Math.random() < cast((cast Data.affix.byId.get("StrongIce") : Rows.AffixRow).props.prct, Float))) {
                 this.parent.removeAllAffects(23);
                 var hero: en.Hero;
@@ -76,60 +76,60 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                     inf = Data.item.byId.get("ASP_Shatter");
                     var propsPower: Dynamic;
                     propsPower = inf.props.power;
-                    var var101: Float;
-                    var var34: libs.Rand;
-                    var34 = null;
-                    var var99: Bool;
-                    var99 = false;
+                    var propsPower2: Float;
+                    var rand: libs.Rand;
+                    rand = null;
+                    var flag: Bool;
+                    flag = false;
                     if (propsPower == null) {
-                        var101 = 0.0;
+                        propsPower2 = 0.0;
                     } else {
-                        var typeof2: Type.ValueType;
-                        typeof2 = Type.typeof(propsPower);
-                        switch (typeof2) {
+                        var typeof: Type.ValueType;
+                        typeof = Type.typeof(propsPower);
+                        switch (typeof) {
                             case TInt, TFloat:
-                                var101 = cast(propsPower, Float);
+                                propsPower2 = cast(propsPower, Float);
                             case TBool:
-                                var101 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
+                                propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var var43: Array<Float>;
-                                var43 = propsPower;
-                                if (var43.length == 1) {
-                                    if (var99 || Cdb.NO_RANDOM) {
-                                        var101 = var43[0];
+                                var propsPower3: Array<Float>;
+                                propsPower3 = propsPower;
+                                if (propsPower3.length == 1) {
+                                    if (flag || Cdb.NO_RANDOM) {
+                                        propsPower2 = propsPower3[0];
                                     } else {
-                                        var var117: Float = var43[0];
-                                        var var46: Float;
-                                        if (var34 == null) {
-                                            var46 = 0.9 + Math.random() * 0.20000000000000007;
+                                        var propsPower4: Float = propsPower3[0];
+                                        var value: Float;
+                                        if (rand == null) {
+                                            value = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var var127: Float = (var34.seed * 16807.0) % 2147483647.0;
-                                            var34.seed = var127;
-                                            var46 = 0.9 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                            var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                            rand.seed = seed;
+                                            value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
-                                        var var139: Float = var117 * var46;
-                                        var101 = (Type.typeof(var43[0]) == Type.ValueType.TInt ? Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0))) : var139);
+                                        var value2: Float = propsPower4 * value;
+                                        propsPower2 = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                                     }
                                 } else {
-                                    if (var99) {
-                                        var101 = (var43[0] + var43[1]) * 0.5;
+                                    if (flag) {
+                                        propsPower2 = (propsPower3[0] + propsPower3[1]) * 0.5;
                                     } else {
-                                        if (var34 == null) {
-                                            var var170: Float = var43[0];
-                                            var var176: Float = var43[1];
-                                            var101 = var170 + Math.random() * (var176 - var170);
+                                        if (rand == null) {
+                                            var propsPower5: Float = propsPower3[0];
+                                            var propsPower6: Float = propsPower3[1];
+                                            propsPower2 = propsPower5 + Math.random() * (propsPower6 - propsPower5);
                                         } else {
-                                            var var186: Float = var43[0];
-                                            var var194: Float = (var34.seed * 16807.0) % 2147483647.0;
-                                            var34.seed = var194;
-                                            var101 = var186 + ((Std.int(var194) & 1073741823) : Int) % 10007 / 10007.0 * (var43[1] - var186);
+                                            var propsPower7: Float = propsPower3[0];
+                                            var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                            rand.seed = seed2;
+                                            propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower3[1] - propsPower7);
                                         }
                                     }
                                 }
                             case TClass(String):
-                                var101 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
+                                propsPower2 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                             default:
-                                var101 = 0.0;
+                                propsPower2 = 0.0;
                         }
                     }
                     var heroBrutalityTier: Int;
@@ -138,12 +138,12 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                     heroSurvivalTier = hero.survivalTier;
                     var heroTacticTier: Int;
                     heroTacticTier = hero.tacticTier;
-                    var var55: Int = (heroTacticTier < heroSurvivalTier ? heroSurvivalTier : heroTacticTier);
-                    var var222: Dynamic;
-                    var222 = var101;
-                    var var56: Int = (var55 < heroBrutalityTier ? heroBrutalityTier : var55);
+                    var heroSurvivalTier2: Int = (heroTacticTier < heroSurvivalTier ? heroSurvivalTier : heroTacticTier);
+                    var propsPower8: Dynamic;
+                    propsPower8 = propsPower2;
+                    var heroBrutalityTier2: Int = (heroSurvivalTier2 < heroBrutalityTier ? heroBrutalityTier : heroSurvivalTier2);
                     var dmg: Float;
-                    dmg = Const.scaleValueToTier(var222, var56, cast(inf.commonProps.customScaling, Float));
+                    dmg = Const.scaleValueToTier(propsPower8, heroBrutalityTier2, cast(inf.commonProps.customScaling, Float));
                     var atk2: tool.atk.AttackData;
                     atk2 = tool.atk.AttackUtils.createFromHero(hero, dmg, null);
                     atk2.addTag(7);
@@ -155,12 +155,12 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
 
     public override function postHitResultUpdate(atk: tool.atk.AttackData): Void {
         var inf: Rows.AffixRow;
-        var var32: Bool;
+        var flag: Bool;
         var f: Float;
         var parent9: en.Mob;
         var parent3: en.Mob;
-        var props2: Rows.MobRowProps;
-        var var191: Null<Float>;
+        var props: Rows.MobRowProps;
+        var directHitStunDuration: Null<Float>;
         var parent4: en.Mob;
         var duration: Float;
         super.postHitResultUpdate(atk);
@@ -191,11 +191,11 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
             if (parent7._infos == null) {
                 parent7._infos = Data.mob.byId.get(parent7.type);
             }
-            var32 = parent7._infos.props.directHitStunChance != null;
+            flag = parent7._infos.props.directHitStunChance != null;
         } else {
-            var32 = false;
+            flag = false;
         }
-        if (var32 && atk.breachBonus > -1.0) {
+        if (flag && atk.breachBonus > -1.0) {
             var parent8: en.Mob = this.parent;
             if (parent8._infos == null) {
                 parent8._infos = Data.mob.byId.get(parent8.type);
@@ -212,17 +212,17 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                 if (parent3._infos == null) {
                     parent3._infos = Data.mob.byId.get(parent3.type);
                 }
-                props2 = parent3._infos.props;
-                if (props2.directHitStunDuration == null) {
-                    var191 = 0.45;
+                props = parent3._infos.props;
+                if (props.directHitStunDuration == null) {
+                    directHitStunDuration = 0.45;
                 } else {
                     parent4 = this.parent;
                     if (parent4._infos == null) {
                         parent4._infos = Data.mob.byId.get(parent4.type);
                     }
-                    var191 = parent4._infos.props.directHitStunDuration;
+                    directHitStunDuration = parent4._infos.props.directHitStunDuration;
                 }
-                parent9.setAffectS(8, cast(var191, Float) * f);
+                parent9.setAffectS(8, cast(directHitStunDuration, Float) * f);
             }
         }
         if (atk.isSuccess()) {
@@ -242,45 +242,45 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
     }
 
     public function extraDamageEffects(atk: tool.atk.AttackData): Void {
-        var var64: Bool;
+        var flag: Bool;
         if (this.parent.affects[107].length > 0) {
             var cd2: tool.Cooldown = this.parent.cd;
             var cd3: tool.Cooldown = this.parent.cd;
-            var var42: Float = cast((cast Data.item.byId.get("RootTrap") : Rows.ItemRow2).props.effectCD, Float) * cd3.baseFps;
-            var var23: Bool;
+            var value: Float = cast((cast Data.item.byId.get("RootTrap") : Rows.ItemRow2).props.effectCD, Float) * cd3.baseFps;
+            var flag2: Bool;
             if (cd2.fastCheck.exists(-1914699776)) {
-                var23 = true;
+                flag2 = true;
             } else {
-                cd2._setF(-1914699776, var42, false);
-                var23 = false;
+                cd2._setF(-1914699776, value, false);
+                flag2 = false;
             }
-            var64 = !var23;
+            flag = !flag2;
         } else {
-            var64 = false;
+            flag = false;
         }
         var a: tool.atk.AttackData;
-        if (var64) {
+        if (flag) {
             a = tool.atk.AttackUtils.createFromHero(null, this.parent.getHighestAffectValue(107), 1);
             a.dmgType = DamageType.ExtraDamage;
             tool.atk.AttackUtils.hit(a, this.parent);
         }
-        var var129: Bool;
+        var flag3: Bool;
         if (this.parent.affects[106].length > 0) {
             var cd4: tool.Cooldown = this.parent.cd;
             var cd5: tool.Cooldown = this.parent.cd;
-            var var100: Float = cast((cast Data.item.byId.get("MarkBow") : Rows.ItemRow2).props.effectCD, Float) * cd5.baseFps;
-            var var104: Bool;
+            var value2: Float = cast((cast Data.item.byId.get("MarkBow") : Rows.ItemRow2).props.effectCD, Float) * cd5.baseFps;
+            var flag4: Bool;
             if (cd4.fastCheck.exists(-1912602624)) {
-                var104 = true;
+                flag4 = true;
             } else {
-                cd4._setF(-1912602624, var100, false);
-                var104 = false;
+                cd4._setF(-1912602624, value2, false);
+                flag4 = false;
             }
-            var129 = !var104;
+            flag3 = !flag4;
         } else {
-            var129 = false;
+            flag3 = false;
         }
-        if (var129) {
+        if (flag3) {
             a = tool.atk.AttackUtils.createFromHero(null, this.parent.getHighestAffectValue(106), 1);
             a.dmgType = DamageType.ExtraDamage;
             tool.atk.AttackUtils.hit(a, this.parent);
@@ -293,35 +293,35 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
         if (hero != null && atk.isSuccess()) {
             if (this.parent.affects[87].length > 0 && !atk.hasTag(20)) {
                 var inf: Rows.ItemRow2 = Data.item.byId.get("P_ShareDamage");
-                var var60: Array<en.Mob> = ([] : Array<en.Mob>);
-                for (var67 in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-                    var var37: Bool;
-                    if (var67 != self.parent && var67.affects[87].length > 0) {
+                var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
+                for (item in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                    var flag: Bool;
+                    if (item != self.parent && item.affects[87].length > 0) {
                         var parent2: Entity = self.parent;
-                        var var29: Float;
+                        var value: Float;
                         if (parent2 == null) {
-                            var29 = 99999.0;
+                            value = 99999.0;
                         } else {
-                            var var80: Float;
+                            var value2: Float;
                             if (parent2 == null) {
-                                var80 = 99999.0;
+                                value2 = 99999.0;
                             } else {
                                 var heiScale: Float = 0.020833333333333332;
-                                var var87: Float = var67.cx + var67.xr - (parent2.cx + parent2.xr);
-                                var var100: Float = var67.cy + var67.yr - heiScale * var67.hei - (parent2.cy + parent2.yr - heiScale * parent2.hei);
-                                var80 = var87 * var87 + var100 * var100;
+                                var value3: Float = item.cx + item.xr - (parent2.cx + parent2.xr);
+                                var value4: Float = item.cy + item.yr - heiScale * item.hei - (parent2.cy + parent2.yr - heiScale * parent2.hei);
+                                value2 = value3 * value3 + value4 * value4;
                             }
-                            var29 = Math.sqrt(var80);
+                            value = Math.sqrt(value2);
                         }
-                        var37 = var29 < cast(inf.props.range, Float);
+                        flag = value < cast(inf.props.range, Float);
                     } else {
-                        var37 = false;
+                        flag = false;
                     }
-                    if (var37) {
-                        var60.push(var67);
+                    if (flag) {
+                        mobs.push(item);
                     }
                 }
-                var connected: Array<en.Mob> = var60;
+                var connected: Array<en.Mob> = mobs;
                 if (connected.length > 0) {
                     var prct: Float = Math.min(cast(inf.commonProps.scaledValueCap, Float), Const.scaleValueToTier(inf.props.prct, hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float)));
                     for (e in connected) {
@@ -330,15 +330,15 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                         atk2.addTag(14);
                         atk2.addTag(7);
                         tool.atk.AttackUtils.hit(atk2, e);
-                        var var165: Bool;
+                        var flag2: Bool;
                         if (e.life > 0 && e.cd != null) {
                             var eCd: tool.Cooldown = e.cd;
-                            var var142: Bool = eCd._hasSetF(-1916796928, cast(inf.props.tick, Float) * e.cd.baseFps, false);
-                            var165 = !var142;
+                            var hasSetF: Bool = eCd._hasSetF(-1916796928, cast(inf.props.tick, Float) * e.cd.baseFps, false);
+                            flag2 = !hasSetF;
                         } else {
-                            var165 = true;
+                            flag2 = true;
                         }
-                        if (var165) {
+                        if (flag2) {
                             var parent3: en.Mob = this.parent;
                             var parent4: en.Mob = this.parent;
                             this.parent._level.fx.lightningBolt((parent3.cx + parent3.xr) * 24.0, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 0.2, 3276031, 56774, null, null, null);

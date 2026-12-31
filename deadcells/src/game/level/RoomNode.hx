@@ -102,8 +102,8 @@ class RoomNode {
     }
 
     public function toString(): String {
-        var var28: String = '${this.uid}(id=${this.id},rType=${this.rType},g=${(cast Data.Room_group.NAMES : Array<String>)[this.group]},forced=';
-        return var28 + (this.forcedTemplate != null ? this.forcedTemplate.id : "") + ",d=" + this.spawnDistance + ")";
+        var str: String = '${this.uid}(id=${this.id},rType=${this.rType},g=${(cast Data.Room_group.NAMES : Array<String>)[this.group]},forced=';
+        return str + (this.forcedTemplate != null ? this.forcedTemplate.id : "") + ",d=" + this.spawnDistance + ")";
     }
 
     public function forceTemplate(templateId: String): RoomNode {
@@ -204,10 +204,10 @@ class RoomNode {
         c.set_isZRoot(true);
         c.set_parent(this);
         var id2: RoomNode = this.struct.getId(c.uid);
-        var struct2: level.LevelStruct = this.struct;
-        var zLinkId2: Int = struct2.zLinkId++;
-        this.zLinks.push({ id: zLinkId2, dest: id2, doorId: null, contentClue: clue });
-        id2.zLinks.push({ id: zLinkId2, dest: this, doorId: null, contentClue: clue });
+        var struct: level.LevelStruct = this.struct;
+        var zLinkId: Int = struct.zLinkId++;
+        this.zLinks.push({ id: zLinkId, dest: id2, doorId: null, contentClue: clue });
+        id2.zLinks.push({ id: zLinkId, dest: this, doorId: null, contentClue: clue });
         return this;
     }
 
@@ -366,23 +366,23 @@ class RoomNode {
     public function addBetween(start: String, ends: Dynamic, minSpawnDist: Null<Int> = 0): RoomNode {
         var a: Array<RoomNode> = this.struct.listBetween(start, ends, minSpawnDist);
         if (a.length == 0) {
-            var var22: String = "No node between " + start + " and ";
-            var var23: String = (ends == null ? null : Std.string(ends));
-            var var24: String = var22 + var23;
-            var var28: String;
+            var str: String = "No node between " + start + " and ";
+            var ends2: String = (ends == null ? null : Std.string(ends));
+            var str2: String = str + ends2;
+            var str3: String;
             if (cast(minSpawnDist, Int) > 0) {
-                var var11: String = (minSpawnDist == null ? null : Std.string(minSpawnDist));
-                var28 = " with minDist=" + var11;
+                var minSpawnDist2: String = (minSpawnDist == null ? null : Std.string(minSpawnDist));
+                str3 = " with minDist=" + minSpawnDist2;
             } else {
-                var28 = "";
+                str3 = "";
             }
-            throw var24 + var28;
+            throw str2 + str3;
         }
         var structRng: Rand = this.struct.rng;
         var aLength: Int = a.length;
-        var var34: Float = (structRng.seed * 16807.0) % 2147483647.0;
-        structRng.seed = var34;
-        var t: RoomNode = a[((Std.int(var34) & 1073741823) : Int) % aLength];
+        var seed: Float = (structRng.seed * 16807.0) % 2147483647.0;
+        structRng.seed = seed;
+        var t: RoomNode = a[((Std.int(seed) & 1073741823) : Int) % aLength];
         var p: RoomNode = t.parent;
         t.set_parent(this);
         this.set_parent(p);
@@ -410,9 +410,9 @@ class RoomNode {
     }
 
     public function branchOrAddBetween(rseed: Rand, start: String, ends: Dynamic, minSpawnDist: Null<Int> = 0): RoomNode {
-        var var13: Float = (rseed.seed * 16807.0) % 2147483647.0;
-        rseed.seed = var13;
-        if (((Std.int(var13) & 1073741823) : Int) % 3 == 0) {
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 3 == 0) {
             return this.branchBetween(start, ends, minSpawnDist, null);
         }
         return this.addBetween(start, ends, minSpawnDist);
@@ -492,9 +492,9 @@ class RoomNode {
         }
         var n: RoomNode = this.parent;
         while (n != null) {
-            var var5: Bool;
-            var5 = check(n);
-            if (var5) {
+            var check2: Bool;
+            check2 = check(n);
+            if (check2) {
                 return n;
             }
             n = n.parent;

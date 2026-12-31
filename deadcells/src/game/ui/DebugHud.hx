@@ -95,16 +95,16 @@ class DebugHud extends Pkg_libs_Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var flow2: h2d.Flow = this.flow;
-        var var15: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        flow2.x = var15 - cast(this.flow.maxWidth, Int) * this.flow.scaleX;
+        var flow: h2d.Flow = this.flow;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        flow.x = customStageWidth - cast(this.flow.maxWidth, Int) * this.flow.scaleX;
         var posX: Int = 0;
         if (this.logsFlow != null && this.logsFlow.visible) {
             this.logsFlow.reflow();
             posX += this.logsFlow.get_outerWidth();
         }
-        var shaderCacheErrorFlow2: h2d.Flow = this.shaderCacheErrorFlow;
-        shaderCacheErrorFlow2.x = posX;
+        var shaderCacheErrorFlow: h2d.Flow = this.shaderCacheErrorFlow;
+        shaderCacheErrorFlow.x = posX;
     }
 
     public override function onDispose(): Void {
@@ -129,8 +129,8 @@ class DebugHud extends Pkg_libs_Process {
         var r: Room = level_.map.getRoomAt(m.cx, m.cy);
         if (m != null && r != null) {
             var roomCoordinate: String = '${(m.cx - r.x)}, ${(m.cy - r.y)}';
-            var mouse2: h2d.Text = this.mouse;
-            mouse2.set_text('pixel=${m.sx}, ${m.sy} / case=${m.cx}, ${m.cy} / room=${(r == null ? "--" : roomCoordinate)}');
+            var mouse: h2d.Text = this.mouse;
+            mouse.set_text('pixel=${m.sx}, ${m.sy} / case=${m.cx}, ${m.cy} / room=${(r == null ? "--" : roomCoordinate)}');
         }
         var g: pr.Game = pr.Game.ME;
         this.statsText.set_text((g != null ? " fx=" + g.curLevel.fx.pool.nalloc : "") + (g != null ? ' critters=${g.curLevel.countActiveCritters()}/${g.curLevel.critters.length}' : "") + (g != null ? " splatters=" + g.curLevel.splatters.length : ""));
@@ -145,22 +145,22 @@ class DebugHud extends Pkg_libs_Process {
         this.mobs.set_text('Mobs count=${level_.get_mobsLeftCount()} / ${level_.get_totalMobCount()} (exclude malaise spawned)');
         if (g != null && g.hero != null && g.hero.controller != null) {
             var hc: tool.Controller.ControllerAccess = g.hero.controller;
-            var joystick2: h2d.Text = this.joystick;
-            var var272: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var joystick: h2d.Text = this.joystick;
+            var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = hc.getMovementSticks(null);
-            var var283 = hc.axisValue(11,13,movementSticks,hc.leftDeadZone,var272);
-            var var435: String = "lx: " + var283 + ", ly: ";
-            var var440: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var axisValue = hc.axisValue(11,13,movementSticks,hc.leftDeadZone,n);
+            var str: String = "lx: " + axisValue + ", ly: ";
+            var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = hc.getMovementSticks(true);
-            var var458 = hc.axisValue(12,10,movementSticks2,hc.leftDeadZone,var440);
-            var var628: String = var435 + var458 + "\nrx: ";
-            var var633: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+            var axisValue2 = hc.axisValue(12,10,movementSticks2,hc.leftDeadZone,n2);
+            var str2: String = str + axisValue2 + "\nrx: ";
+            var n3: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks: Array<Int> = hc.getCameraSticks(null);
-            var var649 = hc.axisValue(30,32,cameraSticks,hc.rightDeadZone,var633);
-            var var822: String = var628 + var649 + ", ry: ";
-            var var827: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+            var axisValue3 = hc.axisValue(30,32,cameraSticks,hc.rightDeadZone,n3);
+            var str3: String = str2 + axisValue3 + ", ry: ";
+            var n4: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks2: Array<Int> = hc.getCameraSticks(true);
-            joystick2.set_text(var822 + ((hc.axisValue(31, 29, cameraSticks2, hc.rightDeadZone, var827)) : Float));
+            joystick.set_text(str3 + ((hc.axisValue(31, 29, cameraSticks2, hc.rightDeadZone, n4)) : Float));
         } else {
             this.joystick.set_text("-");
         }
@@ -257,9 +257,9 @@ class DebugHud extends Pkg_libs_Process {
     public function initShaderCacheErrorUi(): Void {
         this.shaderCacheErrorFlow = new h2d.Flow(this.root);
         this.shaderCacheErrorFlow.set_minHeight(50);
-        var shaderCacheErrorFlow2: h2d.Flow = this.shaderCacheErrorFlow;
-        shaderCacheErrorFlow2.set_paddingLeft(10);
-        shaderCacheErrorFlow2.set_paddingRight(10);
+        var shaderCacheErrorFlow: h2d.Flow = this.shaderCacheErrorFlow;
+        shaderCacheErrorFlow.set_paddingLeft(10);
+        shaderCacheErrorFlow.set_paddingRight(10);
         this.shaderCacheErrorFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.shaderCacheErrorFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.shaderCacheErrorFlow.set_backgroundTile(h2d.Tile.fromColor(16711680, null, null, 0.9, null));
@@ -296,12 +296,12 @@ class DebugHud extends Pkg_libs_Process {
         }
         this.logsFlow = new h2d.Flow(this.root);
         this.logsFlow.set_minHeight(50);
-        var logsFlow2: h2d.Flow = this.logsFlow;
-        logsFlow2.set_paddingLeft(10);
-        logsFlow2.set_paddingRight(10);
-        logsFlow2 = this.logsFlow;
-        logsFlow2.set_paddingTop(5);
-        logsFlow2.set_paddingBottom(5);
+        var logsFlow: h2d.Flow = this.logsFlow;
+        logsFlow.set_paddingLeft(10);
+        logsFlow.set_paddingRight(10);
+        logsFlow = this.logsFlow;
+        logsFlow.set_paddingTop(5);
+        logsFlow.set_paddingBottom(5);
         this.logsFlow.set_horizontalSpacing(25);
         this.logsFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.logsFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
@@ -340,8 +340,8 @@ class FPSAverage {
         var now: Float = Sys.time();
         var period: Float = now - this.periodStartTime;
         if (period >= this.refreshRate) {
-            var var10: Float = this.accuFrames / period;
-            this.displayValue = Std.int((var10 > 0.0 ? var10 + 0.5 : (var10 < 0.0 ? var10 - 0.5 : 0.0)));
+            var value: Float = this.accuFrames / period;
+            this.displayValue = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
             this.periodStartTime = now;
             this.accuFrames = 0;
         }

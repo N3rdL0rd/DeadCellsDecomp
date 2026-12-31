@@ -35,14 +35,14 @@ class Boss extends en.Mob {
         this.offsetCamY = 0;
         this.cameraTrackingDisabled = false;
         this.setAffectS(5, 99999.0);
-        var var18: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var18 = null;
+            roomAt = null;
         } else {
-            var var19: LevelMap = (this._level == null ? null : this._level.map);
-            var18 = var19.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        this.battleZone = var18.getMarker("CustomSpot", "battleZone", false);
+        this.battleZone = roomAt.getMarker("CustomSpot", "battleZone", false);
         this.flawlessHeadIndex = tool.HeadCheckHelper.getBossFlawlessFlagIndex(k);
     }
 
@@ -61,15 +61,15 @@ class Boss extends en.Mob {
         if (this._level == null) {
             room = null;
         } else {
-            var var15: LevelMap = (this._level == null ? null : this._level.map);
-            room = var15.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            room = levelMap.getRoomAt(this.cx, this.cy);
         }
         if (room != null) {
             if (this._level == null) {
                 return null;
             }
-            var var21: LevelMap = (this._level == null ? null : this._level.map);
-            return var21.getRoomAt(this.cx, this.cy);
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            return levelMap2.getRoomAt(this.cx, this.cy);
         }
         for (room_it2 in this._level.map.rooms) {
             room = room_it2;
@@ -196,14 +196,14 @@ class Boss extends en.Mob {
     }
 
     public function checkForLevelUp(): Void {
-        var var17: Bool;
+        var flag: Bool;
         if (this.isReady() && this.canLevelUp() && this.nemesisTarget != null) {
-            var nemesisTarget2: Entity = this.nemesisTarget;
-            var17 = nemesisTarget2.life > 0 && !nemesisTarget2.destroyed;
+            var nemesisTarget: Entity = this.nemesisTarget;
+            flag = nemesisTarget.life > 0 && !nemesisTarget.destroyed;
         } else {
-            var17 = false;
+            flag = false;
         }
-        if (var17 && this.life > 0 && !this.destroyed) {
+        if (flag && this.life > 0 && !this.destroyed) {
             for (slu in this.levelUpSteps) {
                 if (slu.curLB == this.bossLevel && super.getLifeRatio() < slu.lifeStep && (slu.cond == null || slu.cond())) {
                     this.prepareLevelUp();
@@ -241,79 +241,79 @@ class Boss extends en.Mob {
         var newcx: Int = _hero.cx;
         var newcy: Int = _hero.cy;
         var cx2: Int = _hero.cx;
-        var var11: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var11 = null;
+            roomAt = null;
         } else {
-            var var12: LevelMap = (this._level == null ? null : this._level.map);
-            var11 = var12.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        if (cx2 < var11.x + this.battleZone.cx) {
-            var var24: Room;
+        if (cx2 < roomAt.x + this.battleZone.cx) {
+            var roomAt2: Room;
             if (this._level == null) {
-                var24 = null;
+                roomAt2 = null;
             } else {
-                var var26: LevelMap = (this._level == null ? null : this._level.map);
-                var24 = var26.getRoomAt(this.cx, this.cy);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
-            newcx = var24.x + this.battleZone.cx;
+            newcx = roomAt2.x + this.battleZone.cx;
         } else {
             var cx3: Int = _hero.cx;
-            var var36: Room;
+            var roomAt3: Room;
             if (this._level == null) {
-                var36 = null;
+                roomAt3 = null;
             } else {
-                var var38: LevelMap = (this._level == null ? null : this._level.map);
-                var36 = var38.getRoomAt(this.cx, this.cy);
+                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
             }
-            var var45: Int = var36.x + this.battleZone.cx;
-            if (cx3 >= var45 + this.battleZone.width) {
-                var var50: Room;
+            var n: Int = roomAt3.x + this.battleZone.cx;
+            if (cx3 >= n + this.battleZone.width) {
+                var roomAt4: Room;
                 if (this._level == null) {
-                    var50 = null;
+                    roomAt4 = null;
                 } else {
-                    var var52: LevelMap = (this._level == null ? null : this._level.map);
-                    var50 = var52.getRoomAt(this.cx, this.cy);
+                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    roomAt4 = levelMap4.getRoomAt(this.cx, this.cy);
                 }
-                newcx = var50.x + this.battleZone.cx + this.battleZone.width - 1;
+                newcx = roomAt4.x + this.battleZone.cx + this.battleZone.width - 1;
             }
         }
         var cy2: Int = _hero.cy;
-        var var67: Room;
+        var roomAt5: Room;
         if (this._level == null) {
-            var67 = null;
+            roomAt5 = null;
         } else {
-            var var69: LevelMap = (this._level == null ? null : this._level.map);
-            var67 = var69.getRoomAt(this.cx, this.cy);
+            var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt5 = levelMap5.getRoomAt(this.cx, this.cy);
         }
-        if (cy2 < var67.y + this.battleZone.cy) {
-            var var78: Room;
+        if (cy2 < roomAt5.y + this.battleZone.cy) {
+            var roomAt6: Room;
             if (this._level == null) {
-                var78 = null;
+                roomAt6 = null;
             } else {
-                var var80: LevelMap = (this._level == null ? null : this._level.map);
-                var78 = var80.getRoomAt(this.cx, this.cy);
+                var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt6 = levelMap6.getRoomAt(this.cx, this.cy);
             }
-            newcy = var78.y + this.battleZone.cy;
+            newcy = roomAt6.y + this.battleZone.cy;
         } else {
             var cy3: Int = _hero.cy;
-            var var90: Room;
+            var roomAt7: Room;
             if (this._level == null) {
-                var90 = null;
+                roomAt7 = null;
             } else {
-                var var92: LevelMap = (this._level == null ? null : this._level.map);
-                var90 = var92.getRoomAt(this.cx, this.cy);
+                var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt7 = levelMap7.getRoomAt(this.cx, this.cy);
             }
-            var var102: Int = var90.y + this.battleZone.cy + this.battleZone.width;
-            if (cy3 >= var102 - 1) {
-                var var106: Room;
+            var n2: Int = roomAt7.y + this.battleZone.cy + this.battleZone.width;
+            if (cy3 >= n2 - 1) {
+                var roomAt8: Room;
                 if (this._level == null) {
-                    var106 = null;
+                    roomAt8 = null;
                 } else {
-                    var var108: LevelMap = (this._level == null ? null : this._level.map);
-                    var106 = var108.getRoomAt(this.cx, this.cy);
+                    var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                    roomAt8 = levelMap8.getRoomAt(this.cx, this.cy);
                 }
-                newcy = var106.y + this.battleZone.cy + this.battleZone.width;
+                newcy = roomAt8.y + this.battleZone.cy + this.battleZone.width;
             }
         }
         if (newcx != _hero.cx || newcy != _hero.cy) {
@@ -344,8 +344,8 @@ class Boss extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var checkBoss2: Bool = tool.HeadCheckHelper.checkBoss(this._infos.id, null);
-        if (checkBoss2) {
+        var checkBoss: Bool = tool.HeadCheckHelper.checkBoss(this._infos.id, null);
+        if (checkBoss) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -353,8 +353,8 @@ class Boss extends en.Mob {
             this.giveHeadFeedback(bossHead);
         }
         if (this._level.game.hero.shouldGetFlawlessAchievement() && this.flawlessHeadIndex >= 0) {
-            var var16: User = (this._level == null ? null : this._level.game.user);
-            var16.story.setBitFlag(tool.HeadCheckHelper.flawlessHeadFlagName, this.flawlessHeadIndex, true);
+            var user: User = (this._level == null ? null : this._level.game.user);
+            user.story.setBitFlag(tool.HeadCheckHelper.flawlessHeadFlagName, this.flawlessHeadIndex, true);
             if (tool.HeadCheckHelper.checkFlawless(null)) {
                 this.giveHeadFeedback("Flawless");
             }

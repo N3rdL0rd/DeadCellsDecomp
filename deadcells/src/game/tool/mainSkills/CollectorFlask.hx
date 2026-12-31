@@ -34,10 +34,10 @@ class CollectorFlask extends tool.mainSkills.Heal {
         super.onStart();
         this.hero.setGlowColor(cast(this.skillInfos.props.color, Int), null, null, null);
         var aspd: Float = 0.8;
-        var play2: AnimManager = this.hero.spr.get_anim().play("drink", null, null);
-        var var13: Float = aspd * this.getHealingSpeedMul();
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = var13;
+        var play: AnimManager = this.hero.spr.get_anim().play("drink", null, null);
+        var speed: Float = aspd * this.getHealingSpeedMul();
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = speed;
         }
         this.hero.setAffectS(16, this.duration);
     }
@@ -74,11 +74,11 @@ class CollectorFlask extends tool.mainSkills.Heal {
         var hero2: en.Hero = this.hero;
         this.hero._level.fx.chargeCancel((hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5);
         this.hero.lockControlsS(0.5);
-        var playCustomSequence2: AnimManager = this.hero.spr.get_anim().playCustomSequence("drink", f, 14, null);
-        if (!playCustomSequence2.destroyed && playCustomSequence2.stack.length > 0) {
-            playCustomSequence2.stack[playCustomSequence2.stack.length - 1].speed = 2.0;
+        var playCustomSequence: AnimManager = this.hero.spr.get_anim().playCustomSequence("drink", f, 14, null);
+        if (!playCustomSequence.destroyed && playCustomSequence.stack.length > 0) {
+            playCustomSequence.stack[playCustomSequence.stack.length - 1].speed = 2.0;
         }
-        playCustomSequence2.playCustomSequence("drink", 14, 0, true);
+        playCustomSequence.playCustomSequence("drink", 14, 0, true);
         if (!this.cd._hasSetF(1254096896, 3.0 * this.cd.baseFps, false)) {
             this.hero.popText(GetText.inlineL113(Lang.t, "Maintenir pour se soigner", null), 16757504);
         }
@@ -113,14 +113,14 @@ class CollectorFlask extends tool.mainSkills.Heal {
 
     public override function onFountainRefill(): Void {
         super.onFountainRefill();
-        var var5: Bool;
+        var flag: Bool;
         if (super.get_healings() < super.get_maxHealings()) {
             var hero2: en.Hero = this.hero;
-            var5 = hero2.life < hero2.maxLife;
+            flag = hero2.life < hero2.maxLife;
         } else {
-            var5 = false;
+            flag = false;
         }
-        if (var5) {
+        if (flag) {
             this.hero._level.game.log.text(GetText.inlineL113(Lang.t, "Fiole de soin remplie et PV restaurés", null), 16777215, null, null);
         } else {
             var hero3: en.Hero = this.hero;
@@ -138,39 +138,39 @@ class CollectorFlask extends tool.mainSkills.Heal {
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
         super.onPickItem(from, i);
         var iKind: tool.InventItemKind = i.kind;
-        var var7: String;
+        var enumParam: String;
         switch (iKind) {
             case Weapon(enumParam45):
-                var7 = enumParam45;
+                enumParam = enumParam45;
             case Active(enumParam46):
-                var7 = enumParam46;
+                enumParam = enumParam46;
             case Talisman(enumParam47):
-                var7 = enumParam47;
+                enumParam = enumParam47;
             case BagItem(enumParam48):
-                var7 = enumParam48;
+                enumParam = enumParam48;
             case __D_Passive:
-                var7 = null;
+                enumParam = null;
             case Consumable(enumParam49):
-                var7 = enumParam49;
+                enumParam = enumParam49;
             case PreciousLoot(enumParam50):
-                var7 = enumParam50;
+                enumParam = enumParam50;
             case Meta(enumParam51):
-                var7 = enumParam51;
+                enumParam = enumParam51;
             case Perk(enumParam52):
-                var7 = enumParam52;
+                enumParam = enumParam52;
             case Skin(enumParam53):
-                var7 = enumParam53;
+                enumParam = enumParam53;
             case Head(enumParam54):
-                var7 = enumParam54;
+                enumParam = enumParam54;
             case Aspect(enumParam55):
-                var7 = enumParam55;
+                enumParam = enumParam55;
             case BossRushStatueUnlock(enumParam56):
-                var7 = enumParam56;
+                enumParam = enumParam56;
         }
-        if (var7 != null && var7 == "SpecialFlask") {
+        if (enumParam != null && enumParam == "SpecialFlask") {
             var maxHealings: Float = super.get_maxHealings();
-            var var10: Float = (maxHealings > 1.0 ? maxHealings : 1.0);
-            var trueMaxHealing: Int = Std.int((var10 > 0.0 ? var10 + 0.5 : (var10 < 0.0 ? var10 - 0.5 : 0.0)));
+            var maxHealings2: Float = (maxHealings > 1.0 ? maxHealings : 1.0);
+            var trueMaxHealing: Int = Std.int((maxHealings2 > 0.0 ? maxHealings2 + 0.5 : (maxHealings2 < 0.0 ? maxHealings2 - 0.5 : 0.0)));
             super.set_healings(trueMaxHealing);
             HUD.ME.setHealings(super.get_healings(), trueMaxHealing);
             var audio = Audio.ME;

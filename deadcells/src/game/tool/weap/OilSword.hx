@@ -23,30 +23,30 @@ class OilSword extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         var owner2: en.Hero = this.owner;
-        var var36: Float = 0.1 * this.owner.dir;
+        var value: Float = 0.1 * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
-            var var39: Int = (var36 > 0.0 ? 1 : -1);
-            var var47: Float = 0.5 + (owner2.dx + owner2.bdx + (var36 < 0.0 ? -var36 : var36)) * 5.0;
-            var var49: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner2.get_pf() == null) {
-                var49 = 0.0;
+                value3 = 0.0;
             } else {
-                var var53: Float;
-                var53 = owner2.cx + owner2.xr;
-                var var55: Int;
-                if (var39 == -1) {
-                    var55 = owner2.get_pf().left;
+                var value4: Float;
+                value4 = owner2.cx + owner2.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = owner2.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner2.get_pf();
-                    var55 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var62: Float;
-                var62 = var53 - var55;
-                var49 = (var62 < 0.0 ? -var62 : var62);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var47 < var49) {
-                (cast owner2 : Entity).bump(var36, 0.0, true);
+            if (value2 < value3) {
+                (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         this.owner._level.addAreaAffectS(this.owner.cx + this.owner.dir * 3, this.owner.cy, 5.0, 94, cast(super.get_curSkillInf().props.duration, Float), 0.0, null);
@@ -57,8 +57,8 @@ class OilSword extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var90: tool.Team = owner3._team;
-            e = var90.opponentsIterator.reset(var90);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -86,9 +86,9 @@ class OilSword extends tool.Cooldown.Weapon {
             if (e.affects[88].length > 0) {
                 var ownerCd: tool.Cooldown;
                 ownerCd = this.owner.cd;
-                var var88: Int;
-                var88 = 1329594368 | (this.item.permanentId & 2097151);
-                ownerCd._setF(var88, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+                var n: Int;
+                n = 1329594368 | (this.item.permanentId & 2097151);
+                ownerCd._setF(n, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
                 super.setCritFeedback(this.itemInf.props.duration);
             }
         }

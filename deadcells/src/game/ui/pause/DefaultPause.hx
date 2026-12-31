@@ -88,7 +88,7 @@ class DefaultPause extends Pause {
     public var shouldClose: Bool;
 
     public function new() {
-        var var293: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         this.shouldClose = false;
         this.showHUDonClose = true;
         this.perks = ([] : Array<{ var bmp: h2d.Bitmap; var f: h2d.Flow; var l: HSprite; var t: Text; }>);
@@ -98,8 +98,8 @@ class DefaultPause extends Pause {
         tool.DLC.installMaskCacheDirty = true;
         SynergyUIHandler.resetIncludedAndExcluded();
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
-        var controller2: tool.Controller = Boot.ME.controller;
-        this.controller = controller2.createAccess("pause", true);
+        var controller: tool.Controller = Boot.ME.controller;
+        this.controller = controller.createAccess("pause", true);
         var cd2: Cooldown = this.cd;
         cd2._setCd(33554432, 0.1 * this.cd.baseFps, false, null);
         pr.Game.ME.hud.hide(true);
@@ -125,12 +125,12 @@ class DefaultPause extends Pause {
         var makeText5: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Retour", null), null, true, this.botMenu);
         makeText5.set_textAlign(h2d.Text.Align.Center);
         var interactive: h2d.Interactive = new h2d.Interactive(makeText5.get_textWidth(), makeText5.get_textHeight(), makeText5, null);
-        var var54: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
-                var controller2: (Void -> Float);
-                var var16: ((Float) -> Void);
+        var menuBack: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
+                var controller: (Void -> Float);
+                var fn2: ((Float) -> Void);
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 var arg0Tw: Tweenie = this.tw;
-                arg0Tw.create_(function(): Dynamic { return this.root.alpha; }, function(var1: Dynamic): Void { this.root.alpha = cast(var1, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
+                arg0Tw.create_(function(): Dynamic { return this.root.alpha; }, function(alpha: Dynamic): Void { this.root.alpha = cast(alpha, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
                 if (this.controller != null) {
                     this.controller.dispose();
                 }
@@ -140,8 +140,8 @@ class DefaultPause extends Pause {
                     pr.Game.ME.hud.refresh();
                 }
             } };
-        this.options.push(var54);
-        interactive.onClick = function(var1: hxd.Event) {
+        this.options.push(menuBack);
+        interactive.onClick = function(alpha: hxd.Event) {
             if (this.locked) {
                 return;
             }
@@ -150,67 +150,67 @@ class DefaultPause extends Pause {
                 this.options[this.curOptionId].cb();
             }
         };
-        var var127: String;
+        var enumParam: String;
         interactive.onOver = (op) -> {
             if (this.locked) {
                 return;
             }
-            var var6: Int = this.options.indexOf(var54, null);
-            var options2 = this.options;
-            if (var6 == options2.length) {
-                var6 = 0;
+            var index: Int = this.options.indexOf(menuBack, null);
+            var options = this.options;
+            if (index == options.length) {
+                index = 0;
             }
-            if (var6 < 0) {
-                var6 = this.options.length - 1;
+            if (index < 0) {
+                index = this.options.length - 1;
             }
-            if (this.curOptionId != var6) {
+            if (this.curOptionId != index) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             }
-            this.curOptionId = var6;
-            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-            var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-            var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            this.curOptionId = index;
+            var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                 var selectionColor: h3d.Vector = this.selection.color;
-                var var371: Null<Float> = 1.0;
-                if (var371 == null) {
-                    var371 = 1.0;
+                var value: Null<Float> = 1.0;
+                if (value == null) {
+                    value = 1.0;
                 }
-                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var379 >> 16 & 255) / 255.0;
-                selectionColor.y = (var379 >> 8 & 255) / 255.0;
-                selectionColor.z = (var379 & 255) / 255.0;
-                selectionColor.w = (var379 >>> 24) / 255.0;
+                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (n >> 16 & 255) / 255.0;
+                selectionColor.y = (n >> 8 & 255) / 255.0;
+                selectionColor.z = (n & 255) / 255.0;
+                selectionColor.w = (n >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var var423: h3d.Vector = this.selection.color;
-                var var425: Null<Float> = 1.0;
-                if (var425 == null) {
-                    var425 = 1.0;
+                var color: h3d.Vector = this.selection.color;
+                var value2: Null<Float> = 1.0;
+                if (value2 == null) {
+                    value2 = 1.0;
                 }
-                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
-                var423.x = (var435 >> 16 & 255) / 255.0;
-                var423.y = (var435 >> 8 & 255) / 255.0;
-                var423.z = (var435 & 255) / 255.0;
-                var423.w = (var435 >>> 24) / 255.0;
+                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (n2 >> 16 & 255) / 255.0;
+                color.y = (n2 >> 8 & 255) / 255.0;
+                color.z = (n2 & 255) / 255.0;
+                color.w = (n2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.x = var79;
+            selection2.x = x;
             var selection3: HSprite = this.selection;
-            selection3.y = var102;
+            selection3.y = y;
             return;
         };
         this.btnBack = makeText5;
         var makeText2: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Infos", null), null, true, this.botMenu);
         makeText2.set_textAlign(h2d.Text.Align.Center);
         var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.get_textWidth(), makeText2.get_textHeight(), makeText2, null);
-        var var56: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
+        var info: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
                 this.root.set_visible(false);
                 new GameInfos(this);
             } };
-        this.options.push(var56);
-        interactive2.onClick = function(var1: hxd.Event) {
+        this.options.push(info);
+        interactive2.onClick = function(alpha: hxd.Event) {
             if (this.locked) {
                 return;
             }
@@ -223,62 +223,62 @@ class DefaultPause extends Pause {
             if (this.locked) {
                 return;
             }
-            var var6: Int = this.options.indexOf(var56, null);
-            var options2 = this.options;
-            if (var6 == options2.length) {
-                var6 = 0;
+            var index: Int = this.options.indexOf(info, null);
+            var options = this.options;
+            if (index == options.length) {
+                index = 0;
             }
-            if (var6 < 0) {
-                var6 = this.options.length - 1;
+            if (index < 0) {
+                index = this.options.length - 1;
             }
-            if (this.curOptionId != var6) {
+            if (this.curOptionId != index) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             }
-            this.curOptionId = var6;
-            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-            var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-            var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            this.curOptionId = index;
+            var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                 var selectionColor: h3d.Vector = this.selection.color;
-                var var371: Null<Float> = 1.0;
-                if (var371 == null) {
-                    var371 = 1.0;
+                var value: Null<Float> = 1.0;
+                if (value == null) {
+                    value = 1.0;
                 }
-                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var379 >> 16 & 255) / 255.0;
-                selectionColor.y = (var379 >> 8 & 255) / 255.0;
-                selectionColor.z = (var379 & 255) / 255.0;
-                selectionColor.w = (var379 >>> 24) / 255.0;
+                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (n >> 16 & 255) / 255.0;
+                selectionColor.y = (n >> 8 & 255) / 255.0;
+                selectionColor.z = (n & 255) / 255.0;
+                selectionColor.w = (n >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var var423: h3d.Vector = this.selection.color;
-                var var425: Null<Float> = 1.0;
-                if (var425 == null) {
-                    var425 = 1.0;
+                var color: h3d.Vector = this.selection.color;
+                var value2: Null<Float> = 1.0;
+                if (value2 == null) {
+                    value2 = 1.0;
                 }
-                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
-                var423.x = (var435 >> 16 & 255) / 255.0;
-                var423.y = (var435 >> 8 & 255) / 255.0;
-                var423.z = (var435 & 255) / 255.0;
-                var423.w = (var435 >>> 24) / 255.0;
+                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (n2 >> 16 & 255) / 255.0;
+                color.y = (n2 >> 8 & 255) / 255.0;
+                color.z = (n2 & 255) / 255.0;
+                color.w = (n2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.x = var79;
+            selection2.x = x;
             var selection3: HSprite = this.selection;
-            selection3.y = var102;
+            selection3.y = y;
             return;
         };
         this.btnInfos = makeText2;
         var makeText3: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Options", null), null, true, this.botMenu);
         makeText3.set_textAlign(h2d.Text.Align.Center);
         var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.get_textWidth(), makeText3.get_textHeight(), makeText3, null);
-        var var61: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
+        var info2: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
                 this.root.set_visible(false);
                 new Options(this, null, null);
             } };
-        this.options.push(var61);
-        interactive3.onClick = function(var1: hxd.Event) {
+        this.options.push(info2);
+        interactive3.onClick = function(alpha: hxd.Event) {
             if (this.locked) {
                 return;
             }
@@ -291,50 +291,50 @@ class DefaultPause extends Pause {
             if (this.locked) {
                 return;
             }
-            var var6: Int = this.options.indexOf(var61, null);
-            var options2 = this.options;
-            if (var6 == options2.length) {
-                var6 = 0;
+            var index: Int = this.options.indexOf(info2, null);
+            var options = this.options;
+            if (index == options.length) {
+                index = 0;
             }
-            if (var6 < 0) {
-                var6 = this.options.length - 1;
+            if (index < 0) {
+                index = this.options.length - 1;
             }
-            if (this.curOptionId != var6) {
+            if (this.curOptionId != index) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             }
-            this.curOptionId = var6;
-            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-            var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-            var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            this.curOptionId = index;
+            var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                 var selectionColor: h3d.Vector = this.selection.color;
-                var var371: Null<Float> = 1.0;
-                if (var371 == null) {
-                    var371 = 1.0;
+                var value: Null<Float> = 1.0;
+                if (value == null) {
+                    value = 1.0;
                 }
-                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var379 >> 16 & 255) / 255.0;
-                selectionColor.y = (var379 >> 8 & 255) / 255.0;
-                selectionColor.z = (var379 & 255) / 255.0;
-                selectionColor.w = (var379 >>> 24) / 255.0;
+                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (n >> 16 & 255) / 255.0;
+                selectionColor.y = (n >> 8 & 255) / 255.0;
+                selectionColor.z = (n & 255) / 255.0;
+                selectionColor.w = (n >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var var423: h3d.Vector = this.selection.color;
-                var var425: Null<Float> = 1.0;
-                if (var425 == null) {
-                    var425 = 1.0;
+                var color: h3d.Vector = this.selection.color;
+                var value2: Null<Float> = 1.0;
+                if (value2 == null) {
+                    value2 = 1.0;
                 }
-                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
-                var423.x = (var435 >> 16 & 255) / 255.0;
-                var423.y = (var435 >> 8 & 255) / 255.0;
-                var423.z = (var435 & 255) / 255.0;
-                var423.w = (var435 >>> 24) / 255.0;
+                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (n2 >> 16 & 255) / 255.0;
+                color.y = (n2 >> 8 & 255) / 255.0;
+                color.z = (n2 & 255) / 255.0;
+                color.w = (n2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.x = var79;
+            selection2.x = x;
             var selection3: HSprite = this.selection;
-            selection3.y = var102;
+            selection3.y = y;
             return;
         };
         this.btnOptions = makeText3;
@@ -342,12 +342,12 @@ class DefaultPause extends Pause {
             var makeText4: Text = Assets.makeText(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE", null), null, true, this.botMenu);
             makeText4.set_textAlign(h2d.Text.Align.Center);
             var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.get_textWidth(), makeText4.get_textHeight(), makeText4, null);
-            var var64: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
+            var info3: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
                     this.root.set_visible(false);
                     new AssistMode(this);
                 } };
-            this.options.push(var64);
-            interactive4.onClick = function(var1: hxd.Event) {
+            this.options.push(info3);
+            interactive4.onClick = function(alpha: hxd.Event) {
                 if (this.locked) {
                     return;
                 }
@@ -360,50 +360,50 @@ class DefaultPause extends Pause {
                 if (this.locked) {
                     return;
                 }
-                var var6: Int = this.options.indexOf(var64, null);
-                var options2 = this.options;
-                if (var6 == options2.length) {
-                    var6 = 0;
+                var index: Int = this.options.indexOf(info3, null);
+                var options = this.options;
+                if (index == options.length) {
+                    index = 0;
                 }
-                if (var6 < 0) {
-                    var6 = this.options.length - 1;
+                if (index < 0) {
+                    index = this.options.length - 1;
                 }
-                if (this.curOptionId != var6) {
+                if (this.curOptionId != index) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 }
-                this.curOptionId = var6;
-                var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-                var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-                var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                this.curOptionId = index;
+                var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+                var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+                var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
                 if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                     var selectionColor: h3d.Vector = this.selection.color;
-                    var var371: Null<Float> = 1.0;
-                    if (var371 == null) {
-                        var371 = 1.0;
+                    var value: Null<Float> = 1.0;
+                    if (value == null) {
+                        value = 1.0;
                     }
-                    var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
-                    selectionColor.x = (var379 >> 16 & 255) / 255.0;
-                    selectionColor.y = (var379 >> 8 & 255) / 255.0;
-                    selectionColor.z = (var379 & 255) / 255.0;
-                    selectionColor.w = (var379 >>> 24) / 255.0;
+                    var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                    selectionColor.x = (n >> 16 & 255) / 255.0;
+                    selectionColor.y = (n >> 8 & 255) / 255.0;
+                    selectionColor.z = (n & 255) / 255.0;
+                    selectionColor.w = (n >>> 24) / 255.0;
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
-                    var var423: h3d.Vector = this.selection.color;
-                    var var425: Null<Float> = 1.0;
-                    if (var425 == null) {
-                        var425 = 1.0;
+                    var color: h3d.Vector = this.selection.color;
+                    var value2: Null<Float> = 1.0;
+                    if (value2 == null) {
+                        value2 = 1.0;
                     }
-                    var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
-                    var423.x = (var435 >> 16 & 255) / 255.0;
-                    var423.y = (var435 >> 8 & 255) / 255.0;
-                    var423.z = (var435 & 255) / 255.0;
-                    var423.w = (var435 >>> 24) / 255.0;
+                    var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                    color.x = (n2 >> 16 & 255) / 255.0;
+                    color.y = (n2 >> 8 & 255) / 255.0;
+                    color.z = (n2 & 255) / 255.0;
+                    color.w = (n2 >>> 24) / 255.0;
                 }
                 var selection2: HSprite = this.selection;
-                selection2.x = var79;
+                selection2.x = x;
                 var selection3: HSprite = this.selection;
-                selection3.y = var102;
+                selection3.y = y;
                 return;
             };
             this.btnAssist = makeText4;
@@ -414,13 +414,13 @@ class DefaultPause extends Pause {
         var makeText6: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Recommencer", null), null, true, this.botMenu);
         makeText6.set_textAlign(h2d.Text.Align.Center);
         var interactive6: h2d.Interactive = new h2d.Interactive(makeText6.get_textWidth(), makeText6.get_textHeight(), makeText6, null);
-        var var467: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText6, inter: interactive6, cb: function() {
+        var menuStart: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText6, inter: interactive6, cb: function() {
                 var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
                 var confirmText: String = GetText.inlineL113(Lang.t, "Abandonner la partie en cours ?", null);
                 if (!isScoring) {
                     confirmText = (confirmText : LocaleString).add((Lang.t.untranslated("\n\n") : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)));
                 }
-                var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound); }) : hxd.res.Sound);
                 new Confirmation(this, confirmText, () -> {
                     var cd2: LaunchMode;
                     if (isScoring) {
@@ -433,11 +433,11 @@ class DefaultPause extends Pause {
                     Main.ME.writeSave();
                     Main.ME.launchGame(isScoring ? LaunchMode.NewScoringGame : LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode),null,null);
                     return;
-                }, function():Void { this.locked = false; }, null, null, loadCache2);
+                }, function():Void { this.locked = false; }, null, null, loadCache);
                 this.locked = true;
             } };
-        this.options.push(var467);
-        interactive6.onClick = function(var1: hxd.Event) {
+        this.options.push(menuStart);
+        interactive6.onClick = function(alpha: hxd.Event) {
             if (this.locked) {
                 return;
             }
@@ -450,57 +450,57 @@ class DefaultPause extends Pause {
             if (this.locked) {
                 return;
             }
-            var var6: Int = this.options.indexOf(var467, null);
-            var options2 = this.options;
-            if (var6 == options2.length) {
-                var6 = 0;
+            var index: Int = this.options.indexOf(menuStart, null);
+            var options = this.options;
+            if (index == options.length) {
+                index = 0;
             }
-            if (var6 < 0) {
-                var6 = this.options.length - 1;
+            if (index < 0) {
+                index = this.options.length - 1;
             }
-            if (this.curOptionId != var6) {
+            if (this.curOptionId != index) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             }
-            this.curOptionId = var6;
-            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-            var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-            var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            this.curOptionId = index;
+            var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                 var selectionColor: h3d.Vector = this.selection.color;
-                var var371: Null<Float> = 1.0;
-                if (var371 == null) {
-                    var371 = 1.0;
+                var value: Null<Float> = 1.0;
+                if (value == null) {
+                    value = 1.0;
                 }
-                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var379 >> 16 & 255) / 255.0;
-                selectionColor.y = (var379 >> 8 & 255) / 255.0;
-                selectionColor.z = (var379 & 255) / 255.0;
-                selectionColor.w = (var379 >>> 24) / 255.0;
+                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (n >> 16 & 255) / 255.0;
+                selectionColor.y = (n >> 8 & 255) / 255.0;
+                selectionColor.z = (n & 255) / 255.0;
+                selectionColor.w = (n >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var var423: h3d.Vector = this.selection.color;
-                var var425: Null<Float> = 1.0;
-                if (var425 == null) {
-                    var425 = 1.0;
+                var color: h3d.Vector = this.selection.color;
+                var value2: Null<Float> = 1.0;
+                if (value2 == null) {
+                    value2 = 1.0;
                 }
-                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
-                var423.x = (var435 >> 16 & 255) / 255.0;
-                var423.y = (var435 >> 8 & 255) / 255.0;
-                var423.z = (var435 & 255) / 255.0;
-                var423.w = (var435 >>> 24) / 255.0;
+                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (n2 >> 16 & 255) / 255.0;
+                color.y = (n2 >> 8 & 255) / 255.0;
+                color.z = (n2 & 255) / 255.0;
+                color.w = (n2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.x = var79;
+            selection2.x = x;
             var selection3: HSprite = this.selection;
-            selection3.y = var102;
+            selection3.y = y;
             return;
         };
         this.btnRetry = makeText6;
         var makeText7: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Quitter", null), null, true, this.botMenu);
         makeText7.set_textAlign(h2d.Text.Align.Center);
         var interactive5: h2d.Interactive = new h2d.Interactive(makeText7.get_textWidth(), makeText7.get_textHeight(), makeText7, null);
-        var var69: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: function() {
+        var info4: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: function() {
                 new Confirmation(this, GetText.inlineL113(Lang.t, "Voulez vous retourner à l'écran titre ?", null), function() {
                     Main.ME.writeSave();
                     if (pr.Game.ME.isScoring()) {
@@ -513,8 +513,8 @@ class DefaultPause extends Pause {
                 }, function():Void { this.locked = false; }, null, null, null);
                 this.locked = true;
             } };
-        this.options.push(var69);
-        interactive5.onClick = function(var1: hxd.Event) {
+        this.options.push(info4);
+        interactive5.onClick = function(alpha: hxd.Event) {
             if (this.locked) {
                 return;
             }
@@ -527,74 +527,74 @@ class DefaultPause extends Pause {
             if (this.locked) {
                 return;
             }
-            var var6: Int = this.options.indexOf(var69, null);
-            var options2 = this.options;
-            if (var6 == options2.length) {
-                var6 = 0;
+            var index: Int = this.options.indexOf(info4, null);
+            var options = this.options;
+            if (index == options.length) {
+                index = 0;
             }
-            if (var6 < 0) {
-                var6 = this.options.length - 1;
+            if (index < 0) {
+                index = this.options.length - 1;
             }
-            if (this.curOptionId != var6) {
+            if (this.curOptionId != index) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             }
-            this.curOptionId = var6;
-            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-            var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-            var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            this.curOptionId = index;
+            var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                 var selectionColor: h3d.Vector = this.selection.color;
-                var var371: Null<Float> = 1.0;
-                if (var371 == null) {
-                    var371 = 1.0;
+                var value: Null<Float> = 1.0;
+                if (value == null) {
+                    value = 1.0;
                 }
-                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var379 >> 16 & 255) / 255.0;
-                selectionColor.y = (var379 >> 8 & 255) / 255.0;
-                selectionColor.z = (var379 & 255) / 255.0;
-                selectionColor.w = (var379 >>> 24) / 255.0;
+                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (n >> 16 & 255) / 255.0;
+                selectionColor.y = (n >> 8 & 255) / 255.0;
+                selectionColor.z = (n & 255) / 255.0;
+                selectionColor.w = (n >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var var423: h3d.Vector = this.selection.color;
-                var var425: Null<Float> = 1.0;
-                if (var425 == null) {
-                    var425 = 1.0;
+                var color: h3d.Vector = this.selection.color;
+                var value2: Null<Float> = 1.0;
+                if (value2 == null) {
+                    value2 = 1.0;
                 }
-                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
-                var423.x = (var435 >> 16 & 255) / 255.0;
-                var423.y = (var435 >> 8 & 255) / 255.0;
-                var423.z = (var435 & 255) / 255.0;
-                var423.w = (var435 >>> 24) / 255.0;
+                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (n2 >> 16 & 255) / 255.0;
+                color.y = (n2 >> 8 & 255) / 255.0;
+                color.z = (n2 & 255) / 255.0;
+                color.w = (n2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.x = var79;
+            selection2.x = x;
             var selection3: HSprite = this.selection;
-            selection3.y = var102;
+            selection3.y = y;
             return;
         };
         this.btnQuit = makeText7;
-        var var493: Null<Int> = 0;
-        var var74: Null<Float> = 0.5;
-        var var75: Null<Float> = 0.5;
+        var n3: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object = null;
-        if (var75 == null) {
-            var75 = 0.0;
+        var zzParent: h2d.Object = null;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var74 == null) {
-            var74 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var493 == null) {
-            var493 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", var493);
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", n3);
+        if (zzParent != null) {
+            zzParent.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var74, Float);
-        pivot2.centerFactorY = cast(var75, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (zzSmooth0 != null) {
@@ -606,27 +606,27 @@ class DefaultPause extends Pause {
         this.flowMiddleWea.set_isVertical(true);
         this.flowMiddleWea.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.root.addChildAt(this.flowMiddleWea, 2);
-        var var518: Null<Int> = 0;
-        var var520: Null<Float> = cast 0;
-        var var522: Null<Float> = cast 0;
+        var n4: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = cast 0;
+        var centerFactorY2: Null<Float> = cast 0;
         var zzSmooth1: Null<Bool> = null;
         var flowMiddleWea2: h2d.Object = this.flowMiddleWea;
-        if (var522 == null) {
-            var522 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var520 == null) {
-            var520 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var518 == null) {
-            var518 = 0;
+        if (n4 == null) {
+            n4 = 0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "arrow", var518);
+        var hSprite4: HSprite = new HSprite(Assets.ui, "arrow", n4);
         if (flowMiddleWea2 != null) {
             flowMiddleWea2.addChild(hSprite4);
         }
         var pivot3: SpritePivot = hSprite4.pivot;
-        pivot3.centerFactorX = cast(var520, Float);
-        pivot3.centerFactorY = cast(var522, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (zzSmooth1 != null) {
@@ -635,27 +635,27 @@ class DefaultPause extends Pause {
         this.arrowTopWea = hSprite4;
         this.ciSwapWea = ControlIcon.action(20, cast 0, cast 0, this.flowMiddleWea);
         this.ciSwapWea.onSync = this.onResize;
-        var var547: Null<Int> = 0;
-        var var549: Null<Float> = cast 0;
-        var var551: Null<Float> = cast 0;
+        var n5: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = cast 0;
+        var centerFactorY3: Null<Float> = cast 0;
         var zzSmooth2: Null<Bool> = null;
         var flowMiddleWea3: h2d.Object = this.flowMiddleWea;
-        if (var551 == null) {
-            var551 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var549 == null) {
-            var549 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var547 == null) {
-            var547 = 0;
+        if (n5 == null) {
+            n5 = 0;
         }
-        var hSprite5: HSprite = new HSprite(Assets.ui, "arrowReverse", var547);
+        var hSprite5: HSprite = new HSprite(Assets.ui, "arrowReverse", n5);
         if (flowMiddleWea3 != null) {
             flowMiddleWea3.addChild(hSprite5);
         }
         var pivot4: SpritePivot = hSprite5.pivot;
-        pivot4.centerFactorX = cast(var549, Float);
-        pivot4.centerFactorY = cast(var551, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (zzSmooth2 != null) {
@@ -666,27 +666,27 @@ class DefaultPause extends Pause {
         this.flowMiddleSki.set_isVertical(true);
         this.flowMiddleSki.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.root.addChildAt(this.flowMiddleSki, 2);
-        var var576: Null<Int> = 0;
-        var var578: Null<Float> = cast 0;
-        var var94: Null<Float> = cast 0;
+        var n6: Null<Int> = 0;
+        var centerFactorX4: Null<Float> = cast 0;
+        var centerFactorY4: Null<Float> = cast 0;
         var zzSmooth3: Null<Bool> = null;
         var flowMiddleSki2: h2d.Object = this.flowMiddleSki;
-        if (var94 == null) {
-            var94 = 0.0;
+        if (centerFactorY4 == null) {
+            centerFactorY4 = 0.0;
         }
-        if (var578 == null) {
-            var578 = 0.0;
+        if (centerFactorX4 == null) {
+            centerFactorX4 = 0.0;
         }
-        if (var576 == null) {
-            var576 = 0;
+        if (n6 == null) {
+            n6 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrow", var576);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "arrow", n6);
         if (flowMiddleSki2 != null) {
             flowMiddleSki2.addChild(hSprite2);
         }
         var pivot5: SpritePivot = hSprite2.pivot;
-        pivot5.centerFactorX = cast(var578, Float);
-        pivot5.centerFactorY = cast(var94, Float);
+        pivot5.centerFactorX = cast(centerFactorX4, Float);
+        pivot5.centerFactorY = cast(centerFactorY4, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
         if (zzSmooth3 != null) {
@@ -695,27 +695,27 @@ class DefaultPause extends Pause {
         this.arrowTopSki = hSprite2;
         this.ciSwapSki = ControlIcon.action(21, cast 0, cast 0, this.flowMiddleSki);
         this.ciSwapSki.onSync = this.onResize;
-        var var601: Null<Int> = 0;
-        var var603: Null<Float> = cast 0;
-        var var605: Null<Float> = cast 0;
+        var n7: Null<Int> = 0;
+        var centerFactorX5: Null<Float> = cast 0;
+        var centerFactorY5: Null<Float> = cast 0;
         var zzSmooth4: Null<Bool> = null;
         var flowMiddleSki3: h2d.Object = this.flowMiddleSki;
-        if (var605 == null) {
-            var605 = 0.0;
+        if (centerFactorY5 == null) {
+            centerFactorY5 = 0.0;
         }
-        if (var603 == null) {
-            var603 = 0.0;
+        if (centerFactorX5 == null) {
+            centerFactorX5 = 0.0;
         }
-        if (var601 == null) {
-            var601 = 0;
+        if (n7 == null) {
+            n7 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowReverse", var601);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowReverse", n7);
         if (flowMiddleSki3 != null) {
             flowMiddleSki3.addChild(hSprite3);
         }
         var pivot6: SpritePivot = hSprite3.pivot;
-        pivot6.centerFactorX = cast(var603, Float);
-        pivot6.centerFactorY = cast(var605, Float);
+        pivot6.centerFactorX = cast(centerFactorX5, Float);
+        pivot6.centerFactorY = cast(centerFactorY5, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
         if (zzSmooth4 != null) {
@@ -760,101 +760,101 @@ class DefaultPause extends Pause {
             this.backpackTextFlow.set_borderHeight(Std.int(this.get_pixelScale() * 5.0));
             this.backpackName = new Text(this.backpackTextFlow, true, null);
             var mainTier: String = null;
-            var var124: String;
+            var str: String;
             if (item != null) {
-                var hero2: en.Hero = pr.Game.ME.hero;
-                var var123: String;
+                var hero: en.Hero = pr.Game.ME.hero;
+                var str2: String;
                 if (item._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var itemKind: tool.InventItemKind = item.kind;
                     switch (itemKind) {
                         case Weapon(var778):
-                            var124 = var778;
-                            var123 = var778;
+                            str = var778;
+                            str2 = var778;
                         case Active(var779):
-                            var124 = var779;
-                            var123 = var779;
+                            str = var779;
+                            str2 = var779;
                         case Talisman(var780):
-                            var124 = var780;
-                            var123 = var780;
+                            str = var780;
+                            str2 = var780;
                         case BagItem(var781):
-                            var124 = var781;
-                            var123 = var781;
+                            str = var781;
+                            str2 = var781;
                         case __D_Passive:
-                            var123 = null;
+                            str2 = null;
                         case Consumable(var783):
-                            var124 = var783;
-                            var123 = var783;
+                            str = var783;
+                            str2 = var783;
                         case PreciousLoot(var784):
-                            var124 = var784;
-                            var123 = var784;
+                            str = var784;
+                            str2 = var784;
                         case Meta(var785):
-                            var124 = var785;
-                            var123 = var785;
+                            str = var785;
+                            str2 = var785;
                         case Perk(var786):
-                            var124 = var786;
-                            var123 = var786;
+                            str = var786;
+                            str2 = var786;
                         case Skin(var787):
-                            var124 = var787;
-                            var123 = var787;
+                            str = var787;
+                            str2 = var787;
                         case Head(var788):
-                            var124 = var788;
-                            var123 = var788;
+                            str = var788;
+                            str2 = var788;
                         case Aspect(var789):
-                            var124 = var789;
-                            var123 = var789;
+                            str = var789;
+                            str2 = var789;
                         case BossRushStatueUnlock(var790):
-                            var124 = var790;
-                            var123 = var790;
+                            str = var790;
+                            str2 = var790;
                     }
-                    item._itemData = dataItem.byId.get(var123);
+                    item._itemData = dataItem.byId.get(str2);
                 }
-                var isAffectedByTier2: Bool = item.isAffectedByTier(hero2, item._itemData.tier1);
-                if (isAffectedByTier2) {
+                var isAffectedByTier: Bool = item.isAffectedByTier(hero, item._itemData.tier1);
+                if (isAffectedByTier) {
                     if (item._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var itemKind2: tool.InventItemKind = item.kind;
                         switch (itemKind2) {
                             case Weapon(var801):
-                                var124 = var801;
-                                var123 = var801;
+                                str = var801;
+                                str2 = var801;
                             case Active(var802):
-                                var124 = var802;
-                                var123 = var802;
+                                str = var802;
+                                str2 = var802;
                             case Talisman(var803):
-                                var124 = var803;
-                                var123 = var803;
+                                str = var803;
+                                str2 = var803;
                             case BagItem(var804):
-                                var124 = var804;
-                                var123 = var804;
+                                str = var804;
+                                str2 = var804;
                             case __D_Passive:
-                                var123 = null;
+                                str2 = null;
                             case Consumable(var806):
-                                var124 = var806;
-                                var123 = var806;
+                                str = var806;
+                                str2 = var806;
                             case PreciousLoot(var807):
-                                var124 = var807;
-                                var123 = var807;
+                                str = var807;
+                                str2 = var807;
                             case Meta(var808):
-                                var124 = var808;
-                                var123 = var808;
+                                str = var808;
+                                str2 = var808;
                             case Perk(var809):
-                                var124 = var809;
-                                var123 = var809;
+                                str = var809;
+                                str2 = var809;
                             case Skin(var810):
-                                var124 = var810;
-                                var123 = var810;
+                                str = var810;
+                                str2 = var810;
                             case Head(var811):
-                                var124 = var811;
-                                var123 = var811;
+                                str = var811;
+                                str2 = var811;
                             case Aspect(var812):
-                                var124 = var812;
-                                var123 = var812;
+                                str = var812;
+                                str2 = var812;
                             case BossRushStatueUnlock(var813):
-                                var124 = var813;
-                                var123 = var813;
+                                str = var813;
+                                str2 = var813;
                         }
-                        item._itemData = dataItem2.byId.get(var123);
+                        item._itemData = dataItem2.byId.get(str2);
                     }
                     mainTier = item._itemData.tier1;
                 } else {
@@ -863,51 +863,51 @@ class DefaultPause extends Pause {
                         var itemKind3: tool.InventItemKind = item.kind;
                         switch (itemKind3) {
                             case Weapon(var824):
-                                var124 = var824;
-                                var123 = var824;
+                                str = var824;
+                                str2 = var824;
                             case Active(var825):
-                                var124 = var825;
-                                var123 = var825;
+                                str = var825;
+                                str2 = var825;
                             case Talisman(var826):
-                                var124 = var826;
-                                var123 = var826;
+                                str = var826;
+                                str2 = var826;
                             case BagItem(var827):
-                                var124 = var827;
-                                var123 = var827;
+                                str = var827;
+                                str2 = var827;
                             case __D_Passive:
-                                var123 = null;
+                                str2 = null;
                             case Consumable(var829):
-                                var124 = var829;
-                                var123 = var829;
+                                str = var829;
+                                str2 = var829;
                             case PreciousLoot(var830):
-                                var124 = var830;
-                                var123 = var830;
+                                str = var830;
+                                str2 = var830;
                             case Meta(var831):
-                                var124 = var831;
-                                var123 = var831;
+                                str = var831;
+                                str2 = var831;
                             case Perk(var832):
-                                var124 = var832;
-                                var123 = var832;
+                                str = var832;
+                                str2 = var832;
                             case Skin(var833):
-                                var124 = var833;
-                                var123 = var833;
+                                str = var833;
+                                str2 = var833;
                             case Head(var834):
-                                var124 = var834;
-                                var123 = var834;
+                                str = var834;
+                                str2 = var834;
                             case Aspect(var835):
-                                var124 = var835;
-                                var123 = var835;
+                                str = var835;
+                                str2 = var835;
                             case BossRushStatueUnlock(var836):
-                                var124 = var836;
-                                var123 = var836;
+                                str = var836;
+                                str2 = var836;
                         }
-                        item._itemData = dataItem3.byId.get(var123);
+                        item._itemData = dataItem3.byId.get(str2);
                     }
                     mainTier = item._itemData.tier2;
                 }
             }
-            var backpackName2: Text = this.backpackName;
-            var var844: String;
+            var backpackName: Text = this.backpackName;
+            var untranslated: String;
             if (item != null) {
                 var rpShortName:Bool = false;
                 if (item.hasAffix("Legendary")) {
@@ -917,114 +917,114 @@ class DefaultPause extends Pause {
                         case Weapon(_):
                             var onlyName: String = item.getOnlyName(rpShortName);
                             if (item.hasLevels()) {
-                                var124 = (" " : LocaleString).add(item.getNameSuffix());
+                                str = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var124 = "";
+                                str = "";
                             }
-                            var124 = (onlyName : LocaleString).add(var124);
+                            str = (onlyName : LocaleString).add(str);
                         case Active(_):
                             var onlyName2: String = item.getOnlyName(rpShortName);
-                            var var862: String;
+                            var str3: String;
                             if (item.hasLevels()) {
-                                var862 = (" " : LocaleString).add(item.getNameSuffix());
+                                str3 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var862 = "";
+                                str3 = "";
                             }
-                            var124 = (onlyName2 : LocaleString).add(var862);
+                            str = (onlyName2 : LocaleString).add(str3);
                         case Talisman(_):
                             var onlyName3: String = item.getOnlyName(rpShortName);
-                            var var871: String;
+                            var str4: String;
                             if (item.hasLevels()) {
-                                var871 = (" " : LocaleString).add(item.getNameSuffix());
+                                str4 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var871 = "";
+                                str4 = "";
                             }
-                            var124 = (onlyName3 : LocaleString).add(var871);
+                            str = (onlyName3 : LocaleString).add(str4);
                         case BagItem(_):
                             var onlyName4: String = item.getOnlyName(rpShortName);
-                            var var880: String;
+                            var str5: String;
                             if (item.hasLevels()) {
-                                var880 = (" " : LocaleString).add(item.getNameSuffix());
+                                str5 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var880 = "";
+                                str5 = "";
                             }
-                            var124 = (onlyName4 : LocaleString).add(var880);
+                            str = (onlyName4 : LocaleString).add(str5);
                         case __D_Passive:
-                            var124 = "";
+                            str = "";
                         case Consumable(_):
                             var onlyName5: String = item.getOnlyName(rpShortName);
-                            var var890: String;
+                            var str6: String;
                             if (item.hasLevels()) {
-                                var890 = (" " : LocaleString).add(item.getNameSuffix());
+                                str6 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var890 = "";
+                                str6 = "";
                             }
-                            var124 = (onlyName5 : LocaleString).add(var890);
+                            str = (onlyName5 : LocaleString).add(str6);
                         case PreciousLoot(_):
                             var onlyName6: String = item.getOnlyName(rpShortName);
-                            var var899: String;
+                            var str7: String;
                             if (item.hasLevels()) {
-                                var899 = (" " : LocaleString).add(item.getNameSuffix());
+                                str7 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var899 = "";
+                                str7 = "";
                             }
-                            var124 = (onlyName6 : LocaleString).add(var899);
+                            str = (onlyName6 : LocaleString).add(str7);
                         case Meta(_):
                             var onlyName7: String = item.getOnlyName(rpShortName);
-                            var var908: String;
+                            var str8: String;
                             if (item.hasLevels()) {
-                                var908 = (" " : LocaleString).add(item.getNameSuffix());
+                                str8 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var908 = "";
+                                str8 = "";
                             }
-                            var124 = (onlyName7 : LocaleString).add(var908);
+                            str = (onlyName7 : LocaleString).add(str8);
                         case Perk(_):
                             var onlyName8: String = item.getOnlyName(rpShortName);
-                            var var917: String;
+                            var str9: String;
                             if (item.hasLevels()) {
-                                var917 = (" " : LocaleString).add(item.getNameSuffix());
+                                str9 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var917 = "";
+                                str9 = "";
                             }
-                            var124 = (onlyName8 : LocaleString).add(var917);
+                            str = (onlyName8 : LocaleString).add(str9);
                         case Skin(_):
                             var onlyName9: String = item.getOnlyName(rpShortName);
-                            var var926: String;
+                            var str10: String;
                             if (item.hasLevels()) {
-                                var926 = (" " : LocaleString).add(item.getNameSuffix());
+                                str10 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var926 = "";
+                                str10 = "";
                             }
-                            var124 = (onlyName9 : LocaleString).add(var926);
+                            str = (onlyName9 : LocaleString).add(str10);
                         case Head(_):
                             var onlyName10: String = item.getOnlyName(rpShortName);
-                            var var935: String;
+                            var str11: String;
                             if (item.hasLevels()) {
-                                var935 = (" " : LocaleString).add(item.getNameSuffix());
+                                str11 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var935 = "";
+                                str11 = "";
                             }
-                            var124 = (onlyName10 : LocaleString).add(var935);
+                            str = (onlyName10 : LocaleString).add(str11);
                         case Aspect(_):
                             var onlyName11: String = item.getOnlyName(rpShortName);
-                            var var944: String;
+                            var str12: String;
                             if (item.hasLevels()) {
-                                var944 = (" " : LocaleString).add(item.getNameSuffix());
+                                str12 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var944 = "";
+                                str12 = "";
                             }
-                            var124 = (onlyName11 : LocaleString).add(var944);
+                            str = (onlyName11 : LocaleString).add(str12);
                         case BossRushStatueUnlock(_):
                             var onlyName12: String = item.getOnlyName(rpShortName);
-                            var var953: String;
+                            var str13: String;
                             if (item.hasLevels()) {
-                                var953 = (" " : LocaleString).add(item.getNameSuffix());
+                                str13 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var953 = "";
+                                str13 = "";
                             }
-                            var124 = (onlyName12 : LocaleString).add(var953);
+                            str = (onlyName12 : LocaleString).add(str13);
                     }
-                    var844 = langT.untranslated("{" + var124 + "@LE}");
+                    untranslated = langT.untranslated("{" + str + "@LE}");
                 } else {
                     if (item.hasAffix("Colorless")) {
                         var langT2: GetText = Lang.t;
@@ -1033,215 +1033,215 @@ class DefaultPause extends Pause {
                             case Weapon(_):
                                 var onlyName13: String = item.getOnlyName(rpShortName);
                                 if (item.hasLevels()) {
-                                    var127 = (" " : LocaleString).add(item.getNameSuffix());
+                                    enumParam = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var127 = "";
+                                    enumParam = "";
                                 }
-                                var127 = (onlyName13 : LocaleString).add(var127);
+                                enumParam = (onlyName13 : LocaleString).add(enumParam);
                             case Active(_):
                                 var onlyName14: String = item.getOnlyName(rpShortName);
-                                var var980: String;
+                                var str14: String;
                                 if (item.hasLevels()) {
-                                    var980 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str14 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var980 = "";
+                                    str14 = "";
                                 }
-                                var127 = (onlyName14 : LocaleString).add(var980);
+                                enumParam = (onlyName14 : LocaleString).add(str14);
                             case Talisman(_):
                                 var onlyName15: String = item.getOnlyName(rpShortName);
-                                var var989: String;
+                                var str15: String;
                                 if (item.hasLevels()) {
-                                    var989 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str15 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var989 = "";
+                                    str15 = "";
                                 }
-                                var127 = (onlyName15 : LocaleString).add(var989);
+                                enumParam = (onlyName15 : LocaleString).add(str15);
                             case BagItem(_):
                                 var onlyName16: String = item.getOnlyName(rpShortName);
-                                var var998: String;
+                                var str16: String;
                                 if (item.hasLevels()) {
-                                    var998 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str16 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var998 = "";
+                                    str16 = "";
                                 }
-                                var127 = (onlyName16 : LocaleString).add(var998);
+                                enumParam = (onlyName16 : LocaleString).add(str16);
                             case __D_Passive:
-                                var127 = "";
+                                enumParam = "";
                             case Consumable(_):
                                 var onlyName17: String = item.getOnlyName(rpShortName);
-                                var var1008: String;
+                                var str17: String;
                                 if (item.hasLevels()) {
-                                    var1008 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str17 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var1008 = "";
+                                    str17 = "";
                                 }
-                                var127 = (onlyName17 : LocaleString).add(var1008);
+                                enumParam = (onlyName17 : LocaleString).add(str17);
                             case PreciousLoot(_):
                                 var onlyName18: String = item.getOnlyName(rpShortName);
-                                var var1017: String;
+                                var str18: String;
                                 if (item.hasLevels()) {
-                                    var1017 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str18 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var1017 = "";
+                                    str18 = "";
                                 }
-                                var127 = (onlyName18 : LocaleString).add(var1017);
+                                enumParam = (onlyName18 : LocaleString).add(str18);
                             case Meta(_):
                                 var onlyName19: String = item.getOnlyName(rpShortName);
-                                var var1026: String;
+                                var str19: String;
                                 if (item.hasLevels()) {
-                                    var1026 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str19 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var1026 = "";
+                                    str19 = "";
                                 }
-                                var127 = (onlyName19 : LocaleString).add(var1026);
+                                enumParam = (onlyName19 : LocaleString).add(str19);
                             case Perk(_):
                                 var onlyName20: String = item.getOnlyName(rpShortName);
-                                var var1035: String;
+                                var str20: String;
                                 if (item.hasLevels()) {
-                                    var1035 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str20 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var1035 = "";
+                                    str20 = "";
                                 }
-                                var127 = (onlyName20 : LocaleString).add(var1035);
+                                enumParam = (onlyName20 : LocaleString).add(str20);
                             case Skin(_):
                                 var onlyName21: String = item.getOnlyName(rpShortName);
-                                var var1044: String;
+                                var str21: String;
                                 if (item.hasLevels()) {
-                                    var1044 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str21 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var1044 = "";
+                                    str21 = "";
                                 }
-                                var127 = (onlyName21 : LocaleString).add(var1044);
+                                enumParam = (onlyName21 : LocaleString).add(str21);
                             case Head(_):
                                 var onlyName22: String = item.getOnlyName(rpShortName);
-                                var var1053: String;
+                                var str22: String;
                                 if (item.hasLevels()) {
-                                    var1053 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str22 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var1053 = "";
+                                    str22 = "";
                                 }
-                                var127 = (onlyName22 : LocaleString).add(var1053);
+                                enumParam = (onlyName22 : LocaleString).add(str22);
                             case Aspect(_):
                                 var onlyName23: String = item.getOnlyName(rpShortName);
-                                var var1062: String;
+                                var str23: String;
                                 if (item.hasLevels()) {
-                                    var1062 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str23 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var1062 = "";
+                                    str23 = "";
                                 }
-                                var127 = (onlyName23 : LocaleString).add(var1062);
+                                enumParam = (onlyName23 : LocaleString).add(str23);
                             case BossRushStatueUnlock(_):
                                 var onlyName24: String = item.getOnlyName(rpShortName);
-                                var var1071: String;
+                                var str24: String;
                                 if (item.hasLevels()) {
-                                    var1071 = (" " : LocaleString).add(item.getNameSuffix());
+                                    str24 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var1071 = "";
+                                    str24 = "";
                                 }
-                                var127 = (onlyName24 : LocaleString).add(var1071);
+                                enumParam = (onlyName24 : LocaleString).add(str24);
                         }
-                        var844 = langT2.untranslated("{" + var127 + "@CL}");
+                        untranslated = langT2.untranslated("{" + enumParam + "@CL}");
                     } else {
-                        var var155: Bool;
+                        var flag: Bool;
                         if (mainTier == null) {
                             if (item._itemData == null) {
                                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 var itemKind6: tool.InventItemKind = item.kind;
                                 switch (itemKind6) {
                                     case Weapon(var1084):
-                                        var127 = var1084;
-                                        var124 = var1084;
+                                        enumParam = var1084;
+                                        str = var1084;
                                     case Active(var1085):
-                                        var127 = var1085;
-                                        var124 = var1085;
+                                        enumParam = var1085;
+                                        str = var1085;
                                     case Talisman(var1086):
-                                        var127 = var1086;
-                                        var124 = var1086;
+                                        enumParam = var1086;
+                                        str = var1086;
                                     case BagItem(var1087):
-                                        var127 = var1087;
-                                        var124 = var1087;
+                                        enumParam = var1087;
+                                        str = var1087;
                                     case __D_Passive:
-                                        var124 = null;
+                                        str = null;
                                     case Consumable(var1089):
-                                        var127 = var1089;
-                                        var124 = var1089;
+                                        enumParam = var1089;
+                                        str = var1089;
                                     case PreciousLoot(var1090):
-                                        var127 = var1090;
-                                        var124 = var1090;
+                                        enumParam = var1090;
+                                        str = var1090;
                                     case Meta(var1091):
-                                        var127 = var1091;
-                                        var124 = var1091;
+                                        enumParam = var1091;
+                                        str = var1091;
                                     case Perk(var1092):
-                                        var127 = var1092;
-                                        var124 = var1092;
+                                        enumParam = var1092;
+                                        str = var1092;
                                     case Skin(var1093):
-                                        var127 = var1093;
-                                        var124 = var1093;
+                                        enumParam = var1093;
+                                        str = var1093;
                                     case Head(var1094):
-                                        var127 = var1094;
-                                        var124 = var1094;
+                                        enumParam = var1094;
+                                        str = var1094;
                                     case Aspect(var1095):
-                                        var127 = var1095;
-                                        var124 = var1095;
+                                        enumParam = var1095;
+                                        str = var1095;
                                     case BossRushStatueUnlock(var1096):
-                                        var127 = var1096;
-                                        var124 = var1096;
+                                        enumParam = var1096;
+                                        str = var1096;
                                 }
-                                item._itemData = dataItem4.byId.get(var124);
+                                item._itemData = dataItem4.byId.get(str);
                             }
-                            var155 = item._itemData.tier1 != (var124 = null);
+                            flag = item._itemData.tier1 != (str = null);
                         } else {
-                            var155 = false;
+                            flag = false;
                         }
-                        if (var155) {
+                        if (flag) {
                             if (item._itemData == null) {
                                 var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 var itemKind7: tool.InventItemKind = item.kind;
                                 switch (itemKind7) {
                                     case Weapon(var1107):
-                                        var127 = var1107;
-                                        var124 = var1107;
+                                        enumParam = var1107;
+                                        str = var1107;
                                     case Active(var1108):
-                                        var127 = var1108;
-                                        var124 = var1108;
+                                        enumParam = var1108;
+                                        str = var1108;
                                     case Talisman(var1109):
-                                        var127 = var1109;
-                                        var124 = var1109;
+                                        enumParam = var1109;
+                                        str = var1109;
                                     case BagItem(var1110):
-                                        var127 = var1110;
-                                        var124 = var1110;
+                                        enumParam = var1110;
+                                        str = var1110;
                                     case __D_Passive:
-                                        var124 = null;
+                                        str = null;
                                     case Consumable(var1112):
-                                        var127 = var1112;
-                                        var124 = var1112;
+                                        enumParam = var1112;
+                                        str = var1112;
                                     case PreciousLoot(var1113):
-                                        var127 = var1113;
-                                        var124 = var1113;
+                                        enumParam = var1113;
+                                        str = var1113;
                                     case Meta(var1114):
-                                        var127 = var1114;
-                                        var124 = var1114;
+                                        enumParam = var1114;
+                                        str = var1114;
                                     case Perk(var1115):
-                                        var127 = var1115;
-                                        var124 = var1115;
+                                        enumParam = var1115;
+                                        str = var1115;
                                     case Skin(var1116):
-                                        var127 = var1116;
-                                        var124 = var1116;
+                                        enumParam = var1116;
+                                        str = var1116;
                                     case Head(var1117):
-                                        var127 = var1117;
-                                        var124 = var1117;
+                                        enumParam = var1117;
+                                        str = var1117;
                                     case Aspect(var1118):
-                                        var127 = var1118;
-                                        var124 = var1118;
+                                        enumParam = var1118;
+                                        str = var1118;
                                     case BossRushStatueUnlock(var1119):
-                                        var127 = var1119;
-                                        var124 = var1119;
+                                        enumParam = var1119;
+                                        str = var1119;
                                 }
-                                item._itemData = dataItem5.byId.get(var124);
+                                item._itemData = dataItem5.byId.get(str);
                             }
-                            var tier12: String = item._itemData.tier1;
+                            var tier: String = item._itemData.tier1;
                             var nestedShort = false;
-                            var var128: String;
+                            var str25: String;
                             if (item.hasAffix("Legendary")) {
                                 var langT3: GetText = Lang.t;
                                 var itemKind8: tool.InventItemKind = item.kind;
@@ -1249,114 +1249,114 @@ class DefaultPause extends Pause {
                                     case Weapon(_):
                                         var onlyName25: String = item.getOnlyName(nestedShort);
                                         if (item.hasLevels()) {
-                                            var128 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str25 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var128 = "";
+                                            str25 = "";
                                         }
-                                        var128 = (onlyName25 : LocaleString).add(var128);
+                                        str25 = (onlyName25 : LocaleString).add(str25);
                                     case Active(_):
                                         var onlyName26: String = item.getOnlyName(nestedShort);
-                                        var var1144: String;
+                                        var str26: String;
                                         if (item.hasLevels()) {
-                                            var1144 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str26 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1144 = "";
+                                            str26 = "";
                                         }
-                                        var128 = (onlyName26 : LocaleString).add(var1144);
+                                        str25 = (onlyName26 : LocaleString).add(str26);
                                     case Talisman(_):
                                         var onlyName27: String = item.getOnlyName(nestedShort);
-                                        var var1153: String;
+                                        var str27: String;
                                         if (item.hasLevels()) {
-                                            var1153 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str27 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1153 = "";
+                                            str27 = "";
                                         }
-                                        var128 = (onlyName27 : LocaleString).add(var1153);
+                                        str25 = (onlyName27 : LocaleString).add(str27);
                                     case BagItem(_):
                                         var onlyName28: String = item.getOnlyName(nestedShort);
-                                        var var1162: String;
+                                        var str28: String;
                                         if (item.hasLevels()) {
-                                            var1162 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str28 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1162 = "";
+                                            str28 = "";
                                         }
-                                        var128 = (onlyName28 : LocaleString).add(var1162);
+                                        str25 = (onlyName28 : LocaleString).add(str28);
                                     case __D_Passive:
-                                        var128 = "";
+                                        str25 = "";
                                     case Consumable(_):
                                         var onlyName29: String = item.getOnlyName(nestedShort);
-                                        var var1172: String;
+                                        var str29: String;
                                         if (item.hasLevels()) {
-                                            var1172 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str29 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1172 = "";
+                                            str29 = "";
                                         }
-                                        var128 = (onlyName29 : LocaleString).add(var1172);
+                                        str25 = (onlyName29 : LocaleString).add(str29);
                                     case PreciousLoot(_):
                                         var onlyName30: String = item.getOnlyName(nestedShort);
-                                        var var1181: String;
+                                        var str30: String;
                                         if (item.hasLevels()) {
-                                            var1181 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str30 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1181 = "";
+                                            str30 = "";
                                         }
-                                        var128 = (onlyName30 : LocaleString).add(var1181);
+                                        str25 = (onlyName30 : LocaleString).add(str30);
                                     case Meta(_):
                                         var onlyName31: String = item.getOnlyName(nestedShort);
-                                        var var1190: String;
+                                        var str31: String;
                                         if (item.hasLevels()) {
-                                            var1190 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str31 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1190 = "";
+                                            str31 = "";
                                         }
-                                        var128 = (onlyName31 : LocaleString).add(var1190);
+                                        str25 = (onlyName31 : LocaleString).add(str31);
                                     case Perk(_):
                                         var onlyName32: String = item.getOnlyName(nestedShort);
-                                        var var1199: String;
+                                        var str32: String;
                                         if (item.hasLevels()) {
-                                            var1199 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str32 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1199 = "";
+                                            str32 = "";
                                         }
-                                        var128 = (onlyName32 : LocaleString).add(var1199);
+                                        str25 = (onlyName32 : LocaleString).add(str32);
                                     case Skin(_):
                                         var onlyName33: String = item.getOnlyName(nestedShort);
-                                        var var1208: String;
+                                        var str33: String;
                                         if (item.hasLevels()) {
-                                            var1208 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str33 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1208 = "";
+                                            str33 = "";
                                         }
-                                        var128 = (onlyName33 : LocaleString).add(var1208);
+                                        str25 = (onlyName33 : LocaleString).add(str33);
                                     case Head(_):
                                         var onlyName34: String = item.getOnlyName(nestedShort);
-                                        var var1217: String;
+                                        var str34: String;
                                         if (item.hasLevels()) {
-                                            var1217 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str34 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1217 = "";
+                                            str34 = "";
                                         }
-                                        var128 = (onlyName34 : LocaleString).add(var1217);
+                                        str25 = (onlyName34 : LocaleString).add(str34);
                                     case Aspect(_):
                                         var onlyName35: String = item.getOnlyName(nestedShort);
-                                        var var1226: String;
+                                        var str35: String;
                                         if (item.hasLevels()) {
-                                            var1226 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str35 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1226 = "";
+                                            str35 = "";
                                         }
-                                        var128 = (onlyName35 : LocaleString).add(var1226);
+                                        str25 = (onlyName35 : LocaleString).add(str35);
                                     case BossRushStatueUnlock(_):
                                         var onlyName36: String = item.getOnlyName(nestedShort);
-                                        var var1235: String;
+                                        var str36: String;
                                         if (item.hasLevels()) {
-                                            var1235 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str36 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1235 = "";
+                                            str36 = "";
                                         }
-                                        var128 = (onlyName36 : LocaleString).add(var1235);
+                                        str25 = (onlyName36 : LocaleString).add(str36);
                                 }
-                                var844 = langT3.untranslated("{" + var128 + "@LE}");
+                                untranslated = langT3.untranslated("{" + str25 + "@LE}");
                             } else {
                                 if (item.hasAffix("Colorless")) {
                                     var langT4: GetText = Lang.t;
@@ -1365,662 +1365,662 @@ class DefaultPause extends Pause {
                                         case Weapon(_):
                                             var onlyName37: String = item.getOnlyName(nestedShort);
                                             if (item.hasLevels()) {
-                                                var128 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str25 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var128 = "";
+                                                str25 = "";
                                             }
-                                            var128 = (onlyName37 : LocaleString).add(var128);
+                                            str25 = (onlyName37 : LocaleString).add(str25);
                                         case Active(_):
                                             var onlyName38: String = item.getOnlyName(nestedShort);
-                                            var var1263: String;
+                                            var str37: String;
                                             if (item.hasLevels()) {
-                                                var1263 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str37 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1263 = "";
+                                                str37 = "";
                                             }
-                                            var128 = (onlyName38 : LocaleString).add(var1263);
+                                            str25 = (onlyName38 : LocaleString).add(str37);
                                         case Talisman(_):
                                             var onlyName39: String = item.getOnlyName(nestedShort);
-                                            var var1272: String;
+                                            var str38: String;
                                             if (item.hasLevels()) {
-                                                var1272 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str38 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1272 = "";
+                                                str38 = "";
                                             }
-                                            var128 = (onlyName39 : LocaleString).add(var1272);
+                                            str25 = (onlyName39 : LocaleString).add(str38);
                                         case BagItem(_):
                                             var onlyName40: String = item.getOnlyName(nestedShort);
-                                            var var1281: String;
+                                            var str39: String;
                                             if (item.hasLevels()) {
-                                                var1281 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str39 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1281 = "";
+                                                str39 = "";
                                             }
-                                            var128 = (onlyName40 : LocaleString).add(var1281);
+                                            str25 = (onlyName40 : LocaleString).add(str39);
                                         case __D_Passive:
-                                            var128 = "";
+                                            str25 = "";
                                         case Consumable(_):
                                             var onlyName41: String = item.getOnlyName(nestedShort);
-                                            var var1291: String;
+                                            var str40: String;
                                             if (item.hasLevels()) {
-                                                var1291 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str40 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1291 = "";
+                                                str40 = "";
                                             }
-                                            var128 = (onlyName41 : LocaleString).add(var1291);
+                                            str25 = (onlyName41 : LocaleString).add(str40);
                                         case PreciousLoot(_):
                                             var onlyName42: String = item.getOnlyName(nestedShort);
-                                            var var1300: String;
+                                            var str41: String;
                                             if (item.hasLevels()) {
-                                                var1300 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str41 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1300 = "";
+                                                str41 = "";
                                             }
-                                            var128 = (onlyName42 : LocaleString).add(var1300);
+                                            str25 = (onlyName42 : LocaleString).add(str41);
                                         case Meta(_):
                                             var onlyName43: String = item.getOnlyName(nestedShort);
-                                            var var1309: String;
+                                            var str42: String;
                                             if (item.hasLevels()) {
-                                                var1309 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str42 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1309 = "";
+                                                str42 = "";
                                             }
-                                            var128 = (onlyName43 : LocaleString).add(var1309);
+                                            str25 = (onlyName43 : LocaleString).add(str42);
                                         case Perk(_):
                                             var onlyName44: String = item.getOnlyName(nestedShort);
-                                            var var1318: String;
+                                            var str43: String;
                                             if (item.hasLevels()) {
-                                                var1318 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str43 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1318 = "";
+                                                str43 = "";
                                             }
-                                            var128 = (onlyName44 : LocaleString).add(var1318);
+                                            str25 = (onlyName44 : LocaleString).add(str43);
                                         case Skin(_):
                                             var onlyName45: String = item.getOnlyName(nestedShort);
-                                            var var1327: String;
+                                            var str44: String;
                                             if (item.hasLevels()) {
-                                                var1327 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str44 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1327 = "";
+                                                str44 = "";
                                             }
-                                            var128 = (onlyName45 : LocaleString).add(var1327);
+                                            str25 = (onlyName45 : LocaleString).add(str44);
                                         case Head(_):
                                             var onlyName46: String = item.getOnlyName(nestedShort);
-                                            var var1336: String;
+                                            var str45: String;
                                             if (item.hasLevels()) {
-                                                var1336 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str45 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1336 = "";
+                                                str45 = "";
                                             }
-                                            var128 = (onlyName46 : LocaleString).add(var1336);
+                                            str25 = (onlyName46 : LocaleString).add(str45);
                                         case Aspect(_):
                                             var onlyName47: String = item.getOnlyName(nestedShort);
-                                            var var1345: String;
+                                            var str46: String;
                                             if (item.hasLevels()) {
-                                                var1345 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str46 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1345 = "";
+                                                str46 = "";
                                             }
-                                            var128 = (onlyName47 : LocaleString).add(var1345);
+                                            str25 = (onlyName47 : LocaleString).add(str46);
                                         case BossRushStatueUnlock(_):
                                             var onlyName48: String = item.getOnlyName(nestedShort);
-                                            var var1354: String;
+                                            var str47: String;
                                             if (item.hasLevels()) {
-                                                var1354 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str47 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1354 = "";
+                                                str47 = "";
                                             }
-                                            var128 = (onlyName48 : LocaleString).add(var1354);
+                                            str25 = (onlyName48 : LocaleString).add(str47);
                                     }
-                                    var844 = langT4.untranslated("{" + var128 + "@CL}");
+                                    untranslated = langT4.untranslated("{" + str25 + "@CL}");
                                 } else {
-                                    var var182: Bool;
-                                    if (tier12 == null) {
+                                    var flag2: Bool;
+                                    if (tier == null) {
                                         if (item._itemData == null) {
                                             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var itemKind10: tool.InventItemKind = item.kind;
                                             switch (itemKind10) {
                                                 case Weapon(var1367):
-                                                    var128 = var1367;
-                                                    var127 = var1367;
+                                                    str25 = var1367;
+                                                    enumParam = var1367;
                                                 case Active(var1368):
-                                                    var128 = var1368;
-                                                    var127 = var1368;
+                                                    str25 = var1368;
+                                                    enumParam = var1368;
                                                 case Talisman(var1369):
-                                                    var128 = var1369;
-                                                    var127 = var1369;
+                                                    str25 = var1369;
+                                                    enumParam = var1369;
                                                 case BagItem(var1370):
-                                                    var128 = var1370;
-                                                    var127 = var1370;
+                                                    str25 = var1370;
+                                                    enumParam = var1370;
                                                 case __D_Passive:
-                                                    var127 = null;
+                                                    enumParam = null;
                                                 case Consumable(var1372):
-                                                    var128 = var1372;
-                                                    var127 = var1372;
+                                                    str25 = var1372;
+                                                    enumParam = var1372;
                                                 case PreciousLoot(var1373):
-                                                    var128 = var1373;
-                                                    var127 = var1373;
+                                                    str25 = var1373;
+                                                    enumParam = var1373;
                                                 case Meta(var1374):
-                                                    var128 = var1374;
-                                                    var127 = var1374;
+                                                    str25 = var1374;
+                                                    enumParam = var1374;
                                                 case Perk(var1375):
-                                                    var128 = var1375;
-                                                    var127 = var1375;
+                                                    str25 = var1375;
+                                                    enumParam = var1375;
                                                 case Skin(var1376):
-                                                    var128 = var1376;
-                                                    var127 = var1376;
+                                                    str25 = var1376;
+                                                    enumParam = var1376;
                                                 case Head(var1377):
-                                                    var128 = var1377;
-                                                    var127 = var1377;
+                                                    str25 = var1377;
+                                                    enumParam = var1377;
                                                 case Aspect(var1378):
-                                                    var128 = var1378;
-                                                    var127 = var1378;
+                                                    str25 = var1378;
+                                                    enumParam = var1378;
                                                 case BossRushStatueUnlock(var1379):
-                                                    var128 = var1379;
-                                                    var127 = var1379;
+                                                    str25 = var1379;
+                                                    enumParam = var1379;
                                             }
-                                            item._itemData = dataItem6.byId.get(var127);
+                                            item._itemData = dataItem6.byId.get(enumParam);
                                         }
-                                        var182 = item._itemData.tier1 != (var127 = null);
+                                        flag2 = item._itemData.tier1 != (enumParam = null);
                                     } else {
-                                        var182 = false;
+                                        flag2 = false;
                                     }
-                                    if (var182) {
+                                    if (flag2) {
                                         if (item._itemData == null) {
                                             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var itemKind11: tool.InventItemKind = item.kind;
                                             switch (itemKind11) {
                                                 case Weapon(enumParam2423):
-                                                    var127 = enumParam2423;
+                                                    enumParam = enumParam2423;
                                                 case Active(enumParam2424):
-                                                    var127 = enumParam2424;
+                                                    enumParam = enumParam2424;
                                                 case Talisman(enumParam2425):
-                                                    var127 = enumParam2425;
+                                                    enumParam = enumParam2425;
                                                 case BagItem(enumParam2426):
-                                                    var127 = enumParam2426;
+                                                    enumParam = enumParam2426;
                                                 case __D_Passive:
-                                                    var127 = null;
+                                                    enumParam = null;
                                                 case Consumable(enumParam2427):
-                                                    var127 = enumParam2427;
+                                                    enumParam = enumParam2427;
                                                 case PreciousLoot(enumParam2428):
-                                                    var127 = enumParam2428;
+                                                    enumParam = enumParam2428;
                                                 case Meta(enumParam2429):
-                                                    var127 = enumParam2429;
+                                                    enumParam = enumParam2429;
                                                 case Perk(enumParam2430):
-                                                    var127 = enumParam2430;
+                                                    enumParam = enumParam2430;
                                                 case Skin(enumParam2431):
-                                                    var127 = enumParam2431;
+                                                    enumParam = enumParam2431;
                                                 case Head(enumParam2432):
-                                                    var127 = enumParam2432;
+                                                    enumParam = enumParam2432;
                                                 case Aspect(enumParam2433):
-                                                    var127 = enumParam2433;
+                                                    enumParam = enumParam2433;
                                                 case BossRushStatueUnlock(enumParam2434):
-                                                    var127 = enumParam2434;
+                                                    enumParam = enumParam2434;
                                             }
-                                            item._itemData = dataItem7.byId.get(var127);
+                                            item._itemData = dataItem7.byId.get(enumParam);
                                         }
-                                        var844 = item.getHtmlName(item._itemData.tier1);
+                                        untranslated = item.getHtmlName(item._itemData.tier1);
                                     } else {
-                                        if (tier12 == "Brutality") {
+                                        if (tier == "Brutality") {
                                             var langT5: GetText = Lang.t;
                                             var itemKind12: tool.InventItemKind = item.kind;
                                             switch (itemKind12) {
                                                 case Weapon(_):
                                                     var onlyName49: String = item.getOnlyName(nestedShort);
                                                     if (item.hasLevels()) {
-                                                        var128 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str25 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var128 = "";
+                                                        str25 = "";
                                                     }
-                                                    var128 = (onlyName49 : LocaleString).add(var128);
+                                                    str25 = (onlyName49 : LocaleString).add(str25);
                                                 case Active(_):
                                                     var onlyName50: String = item.getOnlyName(nestedShort);
-                                                    var var1430: String;
+                                                    var str48: String;
                                                     if (item.hasLevels()) {
-                                                        var1430 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str48 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1430 = "";
+                                                        str48 = "";
                                                     }
-                                                    var128 = (onlyName50 : LocaleString).add(var1430);
+                                                    str25 = (onlyName50 : LocaleString).add(str48);
                                                 case Talisman(_):
                                                     var onlyName51: String = item.getOnlyName(nestedShort);
-                                                    var var1439: String;
+                                                    var str49: String;
                                                     if (item.hasLevels()) {
-                                                        var1439 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str49 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1439 = "";
+                                                        str49 = "";
                                                     }
-                                                    var128 = (onlyName51 : LocaleString).add(var1439);
+                                                    str25 = (onlyName51 : LocaleString).add(str49);
                                                 case BagItem(_):
                                                     var onlyName52: String = item.getOnlyName(nestedShort);
-                                                    var var1448: String;
+                                                    var str50: String;
                                                     if (item.hasLevels()) {
-                                                        var1448 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str50 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1448 = "";
+                                                        str50 = "";
                                                     }
-                                                    var128 = (onlyName52 : LocaleString).add(var1448);
+                                                    str25 = (onlyName52 : LocaleString).add(str50);
                                                 case __D_Passive:
-                                                    var128 = "";
+                                                    str25 = "";
                                                 case Consumable(_):
                                                     var onlyName53: String = item.getOnlyName(nestedShort);
-                                                    var var1458: String;
+                                                    var str51: String;
                                                     if (item.hasLevels()) {
-                                                        var1458 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str51 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1458 = "";
+                                                        str51 = "";
                                                     }
-                                                    var128 = (onlyName53 : LocaleString).add(var1458);
+                                                    str25 = (onlyName53 : LocaleString).add(str51);
                                                 case PreciousLoot(_):
                                                     var onlyName54: String = item.getOnlyName(nestedShort);
-                                                    var var1467: String;
+                                                    var str52: String;
                                                     if (item.hasLevels()) {
-                                                        var1467 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str52 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1467 = "";
+                                                        str52 = "";
                                                     }
-                                                    var128 = (onlyName54 : LocaleString).add(var1467);
+                                                    str25 = (onlyName54 : LocaleString).add(str52);
                                                 case Meta(_):
                                                     var onlyName55: String = item.getOnlyName(nestedShort);
-                                                    var var1476: String;
+                                                    var str53: String;
                                                     if (item.hasLevels()) {
-                                                        var1476 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str53 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1476 = "";
+                                                        str53 = "";
                                                     }
-                                                    var128 = (onlyName55 : LocaleString).add(var1476);
+                                                    str25 = (onlyName55 : LocaleString).add(str53);
                                                 case Perk(_):
                                                     var onlyName56: String = item.getOnlyName(nestedShort);
-                                                    var var1485: String;
+                                                    var str54: String;
                                                     if (item.hasLevels()) {
-                                                        var1485 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str54 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1485 = "";
+                                                        str54 = "";
                                                     }
-                                                    var128 = (onlyName56 : LocaleString).add(var1485);
+                                                    str25 = (onlyName56 : LocaleString).add(str54);
                                                 case Skin(_):
                                                     var onlyName57: String = item.getOnlyName(nestedShort);
-                                                    var var1494: String;
+                                                    var str55: String;
                                                     if (item.hasLevels()) {
-                                                        var1494 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str55 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1494 = "";
+                                                        str55 = "";
                                                     }
-                                                    var128 = (onlyName57 : LocaleString).add(var1494);
+                                                    str25 = (onlyName57 : LocaleString).add(str55);
                                                 case Head(_):
                                                     var onlyName58: String = item.getOnlyName(nestedShort);
-                                                    var var1503: String;
+                                                    var str56: String;
                                                     if (item.hasLevels()) {
-                                                        var1503 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str56 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1503 = "";
+                                                        str56 = "";
                                                     }
-                                                    var128 = (onlyName58 : LocaleString).add(var1503);
+                                                    str25 = (onlyName58 : LocaleString).add(str56);
                                                 case Aspect(_):
                                                     var onlyName59: String = item.getOnlyName(nestedShort);
-                                                    var var1512: String;
+                                                    var str57: String;
                                                     if (item.hasLevels()) {
-                                                        var1512 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str57 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1512 = "";
+                                                        str57 = "";
                                                     }
-                                                    var128 = (onlyName59 : LocaleString).add(var1512);
+                                                    str25 = (onlyName59 : LocaleString).add(str57);
                                                 case BossRushStatueUnlock(_):
                                                     var onlyName60: String = item.getOnlyName(nestedShort);
-                                                    var var1521: String;
+                                                    var str58: String;
                                                     if (item.hasLevels()) {
-                                                        var1521 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        str58 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1521 = "";
+                                                        str58 = "";
                                                     }
-                                                    var128 = (onlyName60 : LocaleString).add(var1521);
+                                                    str25 = (onlyName60 : LocaleString).add(str58);
                                             }
-                                            var844 = langT5.untranslated("{" + var128 + "@BR}");
+                                            untranslated = langT5.untranslated("{" + str25 + "@BR}");
                                         } else {
-                                            if (tier12 == "Tactic") {
+                                            if (tier == "Tactic") {
                                                 var langT6: GetText = Lang.t;
                                                 var itemKind13: tool.InventItemKind = item.kind;
                                                 switch (itemKind13) {
                                                     case Weapon(_):
                                                         var onlyName61: String = item.getOnlyName(nestedShort);
                                                         if (item.hasLevels()) {
-                                                            var128 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str25 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var128 = "";
+                                                            str25 = "";
                                                         }
-                                                        var128 = (onlyName61 : LocaleString).add(var128);
+                                                        str25 = (onlyName61 : LocaleString).add(str25);
                                                     case Active(_):
                                                         var onlyName62: String = item.getOnlyName(nestedShort);
-                                                        var var1549: String;
+                                                        var str59: String;
                                                         if (item.hasLevels()) {
-                                                            var1549 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str59 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1549 = "";
+                                                            str59 = "";
                                                         }
-                                                        var128 = (onlyName62 : LocaleString).add(var1549);
+                                                        str25 = (onlyName62 : LocaleString).add(str59);
                                                     case Talisman(_):
                                                         var onlyName63: String = item.getOnlyName(nestedShort);
-                                                        var var1558: String;
+                                                        var str60: String;
                                                         if (item.hasLevels()) {
-                                                            var1558 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str60 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1558 = "";
+                                                            str60 = "";
                                                         }
-                                                        var128 = (onlyName63 : LocaleString).add(var1558);
+                                                        str25 = (onlyName63 : LocaleString).add(str60);
                                                     case BagItem(_):
                                                         var onlyName64: String = item.getOnlyName(nestedShort);
-                                                        var var1567: String;
+                                                        var str61: String;
                                                         if (item.hasLevels()) {
-                                                            var1567 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str61 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1567 = "";
+                                                            str61 = "";
                                                         }
-                                                        var128 = (onlyName64 : LocaleString).add(var1567);
+                                                        str25 = (onlyName64 : LocaleString).add(str61);
                                                     case __D_Passive:
-                                                        var128 = "";
+                                                        str25 = "";
                                                     case Consumable(_):
                                                         var onlyName65: String = item.getOnlyName(nestedShort);
-                                                        var var1577: String;
+                                                        var str62: String;
                                                         if (item.hasLevels()) {
-                                                            var1577 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str62 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1577 = "";
+                                                            str62 = "";
                                                         }
-                                                        var128 = (onlyName65 : LocaleString).add(var1577);
+                                                        str25 = (onlyName65 : LocaleString).add(str62);
                                                     case PreciousLoot(_):
                                                         var onlyName66: String = item.getOnlyName(nestedShort);
-                                                        var var1586: String;
+                                                        var str63: String;
                                                         if (item.hasLevels()) {
-                                                            var1586 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str63 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1586 = "";
+                                                            str63 = "";
                                                         }
-                                                        var128 = (onlyName66 : LocaleString).add(var1586);
+                                                        str25 = (onlyName66 : LocaleString).add(str63);
                                                     case Meta(_):
                                                         var onlyName67: String = item.getOnlyName(nestedShort);
-                                                        var var1595: String;
+                                                        var str64: String;
                                                         if (item.hasLevels()) {
-                                                            var1595 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str64 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1595 = "";
+                                                            str64 = "";
                                                         }
-                                                        var128 = (onlyName67 : LocaleString).add(var1595);
+                                                        str25 = (onlyName67 : LocaleString).add(str64);
                                                     case Perk(_):
                                                         var onlyName68: String = item.getOnlyName(nestedShort);
-                                                        var var1604: String;
+                                                        var str65: String;
                                                         if (item.hasLevels()) {
-                                                            var1604 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str65 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1604 = "";
+                                                            str65 = "";
                                                         }
-                                                        var128 = (onlyName68 : LocaleString).add(var1604);
+                                                        str25 = (onlyName68 : LocaleString).add(str65);
                                                     case Skin(_):
                                                         var onlyName69: String = item.getOnlyName(nestedShort);
-                                                        var var1613: String;
+                                                        var str66: String;
                                                         if (item.hasLevels()) {
-                                                            var1613 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str66 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1613 = "";
+                                                            str66 = "";
                                                         }
-                                                        var128 = (onlyName69 : LocaleString).add(var1613);
+                                                        str25 = (onlyName69 : LocaleString).add(str66);
                                                     case Head(_):
                                                         var onlyName70: String = item.getOnlyName(nestedShort);
-                                                        var var1622: String;
+                                                        var str67: String;
                                                         if (item.hasLevels()) {
-                                                            var1622 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str67 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1622 = "";
+                                                            str67 = "";
                                                         }
-                                                        var128 = (onlyName70 : LocaleString).add(var1622);
+                                                        str25 = (onlyName70 : LocaleString).add(str67);
                                                     case Aspect(_):
                                                         var onlyName71: String = item.getOnlyName(nestedShort);
-                                                        var var1631: String;
+                                                        var str68: String;
                                                         if (item.hasLevels()) {
-                                                            var1631 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str68 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1631 = "";
+                                                            str68 = "";
                                                         }
-                                                        var128 = (onlyName71 : LocaleString).add(var1631);
+                                                        str25 = (onlyName71 : LocaleString).add(str68);
                                                     case BossRushStatueUnlock(_):
                                                         var onlyName72: String = item.getOnlyName(nestedShort);
-                                                        var var1640: String;
+                                                        var str69: String;
                                                         if (item.hasLevels()) {
-                                                            var1640 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            str69 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1640 = "";
+                                                            str69 = "";
                                                         }
-                                                        var128 = (onlyName72 : LocaleString).add(var1640);
+                                                        str25 = (onlyName72 : LocaleString).add(str69);
                                                 }
-                                                var844 = langT6.untranslated("{" + var128 + "@TA}");
+                                                untranslated = langT6.untranslated("{" + str25 + "@TA}");
                                             } else {
-                                                if (tier12 == "Survival") {
+                                                if (tier == "Survival") {
                                                     var langT7: GetText = Lang.t;
                                                     var itemKind14: tool.InventItemKind = item.kind;
                                                     switch (itemKind14) {
                                                         case Weapon(_):
                                                             var onlyName73: String = item.getOnlyName(nestedShort);
                                                             if (item.hasLevels()) {
-                                                                var128 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str25 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var128 = "";
+                                                                str25 = "";
                                                             }
-                                                            var128 = (onlyName73 : LocaleString).add(var128);
+                                                            str25 = (onlyName73 : LocaleString).add(str25);
                                                         case Active(_):
                                                             var onlyName74: String = item.getOnlyName(nestedShort);
-                                                            var var1668: String;
+                                                            var str70: String;
                                                             if (item.hasLevels()) {
-                                                                var1668 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str70 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1668 = "";
+                                                                str70 = "";
                                                             }
-                                                            var128 = (onlyName74 : LocaleString).add(var1668);
+                                                            str25 = (onlyName74 : LocaleString).add(str70);
                                                         case Talisman(_):
                                                             var onlyName75: String = item.getOnlyName(nestedShort);
-                                                            var var1677: String;
+                                                            var str71: String;
                                                             if (item.hasLevels()) {
-                                                                var1677 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str71 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1677 = "";
+                                                                str71 = "";
                                                             }
-                                                            var128 = (onlyName75 : LocaleString).add(var1677);
+                                                            str25 = (onlyName75 : LocaleString).add(str71);
                                                         case BagItem(_):
                                                             var onlyName76: String = item.getOnlyName(nestedShort);
-                                                            var var1686: String;
+                                                            var str72: String;
                                                             if (item.hasLevels()) {
-                                                                var1686 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str72 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1686 = "";
+                                                                str72 = "";
                                                             }
-                                                            var128 = (onlyName76 : LocaleString).add(var1686);
+                                                            str25 = (onlyName76 : LocaleString).add(str72);
                                                         case __D_Passive:
-                                                            var128 = "";
+                                                            str25 = "";
                                                         case Consumable(_):
                                                             var onlyName77: String = item.getOnlyName(nestedShort);
-                                                            var var1696: String;
+                                                            var str73: String;
                                                             if (item.hasLevels()) {
-                                                                var1696 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str73 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1696 = "";
+                                                                str73 = "";
                                                             }
-                                                            var128 = (onlyName77 : LocaleString).add(var1696);
+                                                            str25 = (onlyName77 : LocaleString).add(str73);
                                                         case PreciousLoot(_):
                                                             var onlyName78: String = item.getOnlyName(nestedShort);
-                                                            var var1705: String;
+                                                            var str74: String;
                                                             if (item.hasLevels()) {
-                                                                var1705 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str74 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1705 = "";
+                                                                str74 = "";
                                                             }
-                                                            var128 = (onlyName78 : LocaleString).add(var1705);
+                                                            str25 = (onlyName78 : LocaleString).add(str74);
                                                         case Meta(_):
                                                             var onlyName79: String = item.getOnlyName(nestedShort);
-                                                            var var1714: String;
+                                                            var str75: String;
                                                             if (item.hasLevels()) {
-                                                                var1714 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str75 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1714 = "";
+                                                                str75 = "";
                                                             }
-                                                            var128 = (onlyName79 : LocaleString).add(var1714);
+                                                            str25 = (onlyName79 : LocaleString).add(str75);
                                                         case Perk(_):
                                                             var onlyName80: String = item.getOnlyName(nestedShort);
-                                                            var var1723: String;
+                                                            var str76: String;
                                                             if (item.hasLevels()) {
-                                                                var1723 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str76 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1723 = "";
+                                                                str76 = "";
                                                             }
-                                                            var128 = (onlyName80 : LocaleString).add(var1723);
+                                                            str25 = (onlyName80 : LocaleString).add(str76);
                                                         case Skin(_):
                                                             var onlyName81: String = item.getOnlyName(nestedShort);
-                                                            var var1732: String;
+                                                            var str77: String;
                                                             if (item.hasLevels()) {
-                                                                var1732 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str77 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1732 = "";
+                                                                str77 = "";
                                                             }
-                                                            var128 = (onlyName81 : LocaleString).add(var1732);
+                                                            str25 = (onlyName81 : LocaleString).add(str77);
                                                         case Head(_):
                                                             var onlyName82: String = item.getOnlyName(nestedShort);
-                                                            var var1741: String;
+                                                            var str78: String;
                                                             if (item.hasLevels()) {
-                                                                var1741 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str78 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1741 = "";
+                                                                str78 = "";
                                                             }
-                                                            var128 = (onlyName82 : LocaleString).add(var1741);
+                                                            str25 = (onlyName82 : LocaleString).add(str78);
                                                         case Aspect(_):
                                                             var onlyName83: String = item.getOnlyName(nestedShort);
-                                                            var var1750: String;
+                                                            var str79: String;
                                                             if (item.hasLevels()) {
-                                                                var1750 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str79 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1750 = "";
+                                                                str79 = "";
                                                             }
-                                                            var128 = (onlyName83 : LocaleString).add(var1750);
+                                                            str25 = (onlyName83 : LocaleString).add(str79);
                                                         case BossRushStatueUnlock(_):
                                                             var onlyName84: String = item.getOnlyName(nestedShort);
-                                                            var var1759: String;
+                                                            var str80: String;
                                                             if (item.hasLevels()) {
-                                                                var1759 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str80 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1759 = "";
+                                                                str80 = "";
                                                             }
-                                                            var128 = (onlyName84 : LocaleString).add(var1759);
+                                                            str25 = (onlyName84 : LocaleString).add(str80);
                                                     }
-                                                    var844 = langT7.untranslated("{" + var128 + "@SU}");
+                                                    untranslated = langT7.untranslated("{" + str25 + "@SU}");
                                                 } else {
                                                     var itemKind15: tool.InventItemKind = item.kind;
                                                     switch (itemKind15) {
                                                         case Weapon(_):
                                                             var onlyName85: String = item.getOnlyName(nestedShort);
-                                                            var var1775: String;
+                                                            var str81: String;
                                                             if (item.hasLevels()) {
-                                                                var1775 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str81 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1775 = "";
+                                                                str81 = "";
                                                             }
-                                                            var844 = (onlyName85 : LocaleString).add(var1775);
+                                                            untranslated = (onlyName85 : LocaleString).add(str81);
                                                         case Active(_):
                                                             var onlyName86: String = item.getOnlyName(nestedShort);
-                                                            var var1784: String;
+                                                            var str82: String;
                                                             if (item.hasLevels()) {
-                                                                var1784 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str82 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1784 = "";
+                                                                str82 = "";
                                                             }
-                                                            var844 = (onlyName86 : LocaleString).add(var1784);
+                                                            untranslated = (onlyName86 : LocaleString).add(str82);
                                                         case Talisman(_):
                                                             var onlyName87: String = item.getOnlyName(nestedShort);
-                                                            var var1793: String;
+                                                            var str83: String;
                                                             if (item.hasLevels()) {
-                                                                var1793 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str83 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1793 = "";
+                                                                str83 = "";
                                                             }
-                                                            var844 = (onlyName87 : LocaleString).add(var1793);
+                                                            untranslated = (onlyName87 : LocaleString).add(str83);
                                                         case BagItem(_):
                                                             var onlyName88: String = item.getOnlyName(nestedShort);
-                                                            var var1802: String;
+                                                            var str84: String;
                                                             if (item.hasLevels()) {
-                                                                var1802 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str84 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1802 = "";
+                                                                str84 = "";
                                                             }
-                                                            var844 = (onlyName88 : LocaleString).add(var1802);
+                                                            untranslated = (onlyName88 : LocaleString).add(str84);
                                                         case __D_Passive:
-                                                            var844 = "";
+                                                            untranslated = "";
                                                         case Consumable(_):
                                                             var onlyName89: String = item.getOnlyName(nestedShort);
-                                                            var var1812: String;
+                                                            var str85: String;
                                                             if (item.hasLevels()) {
-                                                                var1812 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str85 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1812 = "";
+                                                                str85 = "";
                                                             }
-                                                            var844 = (onlyName89 : LocaleString).add(var1812);
+                                                            untranslated = (onlyName89 : LocaleString).add(str85);
                                                         case PreciousLoot(_):
                                                             var onlyName90: String = item.getOnlyName(nestedShort);
-                                                            var var1821: String;
+                                                            var str86: String;
                                                             if (item.hasLevels()) {
-                                                                var1821 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str86 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1821 = "";
+                                                                str86 = "";
                                                             }
-                                                            var844 = (onlyName90 : LocaleString).add(var1821);
+                                                            untranslated = (onlyName90 : LocaleString).add(str86);
                                                         case Meta(_):
                                                             var onlyName91: String = item.getOnlyName(nestedShort);
-                                                            var var1830: String;
+                                                            var str87: String;
                                                             if (item.hasLevels()) {
-                                                                var1830 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str87 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1830 = "";
+                                                                str87 = "";
                                                             }
-                                                            var844 = (onlyName91 : LocaleString).add(var1830);
+                                                            untranslated = (onlyName91 : LocaleString).add(str87);
                                                         case Perk(_):
                                                             var onlyName92: String = item.getOnlyName(nestedShort);
-                                                            var var1839: String;
+                                                            var str88: String;
                                                             if (item.hasLevels()) {
-                                                                var1839 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str88 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1839 = "";
+                                                                str88 = "";
                                                             }
-                                                            var844 = (onlyName92 : LocaleString).add(var1839);
+                                                            untranslated = (onlyName92 : LocaleString).add(str88);
                                                         case Skin(_):
                                                             var onlyName93: String = item.getOnlyName(nestedShort);
-                                                            var var1848: String;
+                                                            var str89: String;
                                                             if (item.hasLevels()) {
-                                                                var1848 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str89 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1848 = "";
+                                                                str89 = "";
                                                             }
-                                                            var844 = (onlyName93 : LocaleString).add(var1848);
+                                                            untranslated = (onlyName93 : LocaleString).add(str89);
                                                         case Head(_):
                                                             var onlyName94: String = item.getOnlyName(nestedShort);
-                                                            var var1857: String;
+                                                            var str90: String;
                                                             if (item.hasLevels()) {
-                                                                var1857 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str90 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1857 = "";
+                                                                str90 = "";
                                                             }
-                                                            var844 = (onlyName94 : LocaleString).add(var1857);
+                                                            untranslated = (onlyName94 : LocaleString).add(str90);
                                                         case Aspect(_):
                                                             var onlyName95: String = item.getOnlyName(nestedShort);
-                                                            var var1866: String;
+                                                            var str91: String;
                                                             if (item.hasLevels()) {
-                                                                var1866 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str91 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1866 = "";
+                                                                str91 = "";
                                                             }
-                                                            var844 = (onlyName95 : LocaleString).add(var1866);
+                                                            untranslated = (onlyName95 : LocaleString).add(str91);
                                                         case BossRushStatueUnlock(_):
                                                             var onlyName96: String = item.getOnlyName(nestedShort);
-                                                            var var1875: String;
+                                                            var str92: String;
                                                             if (item.hasLevels()) {
-                                                                var1875 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                str92 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1875 = "";
+                                                                str92 = "";
                                                             }
-                                                            var844 = (onlyName96 : LocaleString).add(var1875);
+                                                            untranslated = (onlyName96 : LocaleString).add(str92);
                                                     }
                                                 }
                                             }
@@ -2036,114 +2036,114 @@ class DefaultPause extends Pause {
                                     case Weapon(_):
                                         var onlyName97: String = item.getOnlyName(rpShortName);
                                         if (item.hasLevels()) {
-                                            var127 = (" " : LocaleString).add(item.getNameSuffix());
+                                            enumParam = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var127 = "";
+                                            enumParam = "";
                                         }
-                                        var127 = (onlyName97 : LocaleString).add(var127);
+                                        enumParam = (onlyName97 : LocaleString).add(enumParam);
                                     case Active(_):
                                         var onlyName98: String = item.getOnlyName(rpShortName);
-                                        var var1898: String;
+                                        var str93: String;
                                         if (item.hasLevels()) {
-                                            var1898 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str93 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1898 = "";
+                                            str93 = "";
                                         }
-                                        var127 = (onlyName98 : LocaleString).add(var1898);
+                                        enumParam = (onlyName98 : LocaleString).add(str93);
                                     case Talisman(_):
                                         var onlyName99: String = item.getOnlyName(rpShortName);
-                                        var var1907: String;
+                                        var str94: String;
                                         if (item.hasLevels()) {
-                                            var1907 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str94 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1907 = "";
+                                            str94 = "";
                                         }
-                                        var127 = (onlyName99 : LocaleString).add(var1907);
+                                        enumParam = (onlyName99 : LocaleString).add(str94);
                                     case BagItem(_):
                                         var onlyName100: String = item.getOnlyName(rpShortName);
-                                        var var1916: String;
+                                        var str95: String;
                                         if (item.hasLevels()) {
-                                            var1916 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str95 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1916 = "";
+                                            str95 = "";
                                         }
-                                        var127 = (onlyName100 : LocaleString).add(var1916);
+                                        enumParam = (onlyName100 : LocaleString).add(str95);
                                     case __D_Passive:
-                                        var127 = "";
+                                        enumParam = "";
                                     case Consumable(_):
                                         var onlyName101: String = item.getOnlyName(rpShortName);
-                                        var var1926: String;
+                                        var str96: String;
                                         if (item.hasLevels()) {
-                                            var1926 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str96 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1926 = "";
+                                            str96 = "";
                                         }
-                                        var127 = (onlyName101 : LocaleString).add(var1926);
+                                        enumParam = (onlyName101 : LocaleString).add(str96);
                                     case PreciousLoot(_):
                                         var onlyName102: String = item.getOnlyName(rpShortName);
-                                        var var1935: String;
+                                        var str97: String;
                                         if (item.hasLevels()) {
-                                            var1935 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str97 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1935 = "";
+                                            str97 = "";
                                         }
-                                        var127 = (onlyName102 : LocaleString).add(var1935);
+                                        enumParam = (onlyName102 : LocaleString).add(str97);
                                     case Meta(_):
                                         var onlyName103: String = item.getOnlyName(rpShortName);
-                                        var var1944: String;
+                                        var str98: String;
                                         if (item.hasLevels()) {
-                                            var1944 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str98 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1944 = "";
+                                            str98 = "";
                                         }
-                                        var127 = (onlyName103 : LocaleString).add(var1944);
+                                        enumParam = (onlyName103 : LocaleString).add(str98);
                                     case Perk(_):
                                         var onlyName104: String = item.getOnlyName(rpShortName);
-                                        var var1953: String;
+                                        var str99: String;
                                         if (item.hasLevels()) {
-                                            var1953 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str99 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1953 = "";
+                                            str99 = "";
                                         }
-                                        var127 = (onlyName104 : LocaleString).add(var1953);
+                                        enumParam = (onlyName104 : LocaleString).add(str99);
                                     case Skin(_):
                                         var onlyName105: String = item.getOnlyName(rpShortName);
-                                        var var1962: String;
+                                        var str100: String;
                                         if (item.hasLevels()) {
-                                            var1962 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str100 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1962 = "";
+                                            str100 = "";
                                         }
-                                        var127 = (onlyName105 : LocaleString).add(var1962);
+                                        enumParam = (onlyName105 : LocaleString).add(str100);
                                     case Head(_):
                                         var onlyName106: String = item.getOnlyName(rpShortName);
-                                        var var1971: String;
+                                        var str101: String;
                                         if (item.hasLevels()) {
-                                            var1971 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str101 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1971 = "";
+                                            str101 = "";
                                         }
-                                        var127 = (onlyName106 : LocaleString).add(var1971);
+                                        enumParam = (onlyName106 : LocaleString).add(str101);
                                     case Aspect(_):
                                         var onlyName107: String = item.getOnlyName(rpShortName);
-                                        var var1980: String;
+                                        var str102: String;
                                         if (item.hasLevels()) {
-                                            var1980 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str102 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1980 = "";
+                                            str102 = "";
                                         }
-                                        var127 = (onlyName107 : LocaleString).add(var1980);
+                                        enumParam = (onlyName107 : LocaleString).add(str102);
                                     case BossRushStatueUnlock(_):
                                         var onlyName108: String = item.getOnlyName(rpShortName);
-                                        var var1989: String;
+                                        var str103: String;
                                         if (item.hasLevels()) {
-                                            var1989 = (" " : LocaleString).add(item.getNameSuffix());
+                                            str103 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1989 = "";
+                                            str103 = "";
                                         }
-                                        var127 = (onlyName108 : LocaleString).add(var1989);
+                                        enumParam = (onlyName108 : LocaleString).add(str103);
                                 }
-                                var844 = langT8.untranslated("{" + var127 + "@BR}");
+                                untranslated = langT8.untranslated("{" + enumParam + "@BR}");
                             } else {
                                 if (mainTier == "Tactic") {
                                     var langT9: GetText = Lang.t;
@@ -2152,114 +2152,114 @@ class DefaultPause extends Pause {
                                         case Weapon(_):
                                             var onlyName109: String = item.getOnlyName(rpShortName);
                                             if (item.hasLevels()) {
-                                                var127 = (" " : LocaleString).add(item.getNameSuffix());
+                                                enumParam = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var127 = "";
+                                                enumParam = "";
                                             }
-                                            var127 = (onlyName109 : LocaleString).add(var127);
+                                            enumParam = (onlyName109 : LocaleString).add(enumParam);
                                         case Active(_):
                                             var onlyName110: String = item.getOnlyName(rpShortName);
-                                            var var2017: String;
+                                            var str104: String;
                                             if (item.hasLevels()) {
-                                                var2017 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str104 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2017 = "";
+                                                str104 = "";
                                             }
-                                            var127 = (onlyName110 : LocaleString).add(var2017);
+                                            enumParam = (onlyName110 : LocaleString).add(str104);
                                         case Talisman(_):
                                             var onlyName111: String = item.getOnlyName(rpShortName);
-                                            var var2026: String;
+                                            var str105: String;
                                             if (item.hasLevels()) {
-                                                var2026 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str105 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2026 = "";
+                                                str105 = "";
                                             }
-                                            var127 = (onlyName111 : LocaleString).add(var2026);
+                                            enumParam = (onlyName111 : LocaleString).add(str105);
                                         case BagItem(_):
                                             var onlyName112: String = item.getOnlyName(rpShortName);
-                                            var var2035: String;
+                                            var str106: String;
                                             if (item.hasLevels()) {
-                                                var2035 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str106 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2035 = "";
+                                                str106 = "";
                                             }
-                                            var127 = (onlyName112 : LocaleString).add(var2035);
+                                            enumParam = (onlyName112 : LocaleString).add(str106);
                                         case __D_Passive:
-                                            var127 = "";
+                                            enumParam = "";
                                         case Consumable(_):
                                             var onlyName113: String = item.getOnlyName(rpShortName);
-                                            var var2045: String;
+                                            var str107: String;
                                             if (item.hasLevels()) {
-                                                var2045 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str107 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2045 = "";
+                                                str107 = "";
                                             }
-                                            var127 = (onlyName113 : LocaleString).add(var2045);
+                                            enumParam = (onlyName113 : LocaleString).add(str107);
                                         case PreciousLoot(_):
                                             var onlyName114: String = item.getOnlyName(rpShortName);
-                                            var var2054: String;
+                                            var str108: String;
                                             if (item.hasLevels()) {
-                                                var2054 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str108 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2054 = "";
+                                                str108 = "";
                                             }
-                                            var127 = (onlyName114 : LocaleString).add(var2054);
+                                            enumParam = (onlyName114 : LocaleString).add(str108);
                                         case Meta(_):
                                             var onlyName115: String = item.getOnlyName(rpShortName);
-                                            var var2063: String;
+                                            var str109: String;
                                             if (item.hasLevels()) {
-                                                var2063 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str109 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2063 = "";
+                                                str109 = "";
                                             }
-                                            var127 = (onlyName115 : LocaleString).add(var2063);
+                                            enumParam = (onlyName115 : LocaleString).add(str109);
                                         case Perk(_):
                                             var onlyName116: String = item.getOnlyName(rpShortName);
-                                            var var2072: String;
+                                            var str110: String;
                                             if (item.hasLevels()) {
-                                                var2072 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str110 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2072 = "";
+                                                str110 = "";
                                             }
-                                            var127 = (onlyName116 : LocaleString).add(var2072);
+                                            enumParam = (onlyName116 : LocaleString).add(str110);
                                         case Skin(_):
                                             var onlyName117: String = item.getOnlyName(rpShortName);
-                                            var var2081: String;
+                                            var str111: String;
                                             if (item.hasLevels()) {
-                                                var2081 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str111 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2081 = "";
+                                                str111 = "";
                                             }
-                                            var127 = (onlyName117 : LocaleString).add(var2081);
+                                            enumParam = (onlyName117 : LocaleString).add(str111);
                                         case Head(_):
                                             var onlyName118: String = item.getOnlyName(rpShortName);
-                                            var var2090: String;
+                                            var str112: String;
                                             if (item.hasLevels()) {
-                                                var2090 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str112 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2090 = "";
+                                                str112 = "";
                                             }
-                                            var127 = (onlyName118 : LocaleString).add(var2090);
+                                            enumParam = (onlyName118 : LocaleString).add(str112);
                                         case Aspect(_):
                                             var onlyName119: String = item.getOnlyName(rpShortName);
-                                            var var2099: String;
+                                            var str113: String;
                                             if (item.hasLevels()) {
-                                                var2099 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str113 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2099 = "";
+                                                str113 = "";
                                             }
-                                            var127 = (onlyName119 : LocaleString).add(var2099);
+                                            enumParam = (onlyName119 : LocaleString).add(str113);
                                         case BossRushStatueUnlock(_):
                                             var onlyName120: String = item.getOnlyName(rpShortName);
-                                            var var2108: String;
+                                            var str114: String;
                                             if (item.hasLevels()) {
-                                                var2108 = (" " : LocaleString).add(item.getNameSuffix());
+                                                str114 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2108 = "";
+                                                str114 = "";
                                             }
-                                            var127 = (onlyName120 : LocaleString).add(var2108);
+                                            enumParam = (onlyName120 : LocaleString).add(str114);
                                     }
-                                    var844 = langT9.untranslated("{" + var127 + "@TA}");
+                                    untranslated = langT9.untranslated("{" + enumParam + "@TA}");
                                 } else {
                                     if (mainTier == "Survival") {
                                         var langT10: GetText = Lang.t;
@@ -2268,227 +2268,227 @@ class DefaultPause extends Pause {
                                             case Weapon(_):
                                                 var onlyName121: String = item.getOnlyName(rpShortName);
                                                 if (item.hasLevels()) {
-                                                    var127 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    enumParam = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var127 = "";
+                                                    enumParam = "";
                                                 }
-                                                var127 = (onlyName121 : LocaleString).add(var127);
+                                                enumParam = (onlyName121 : LocaleString).add(enumParam);
                                             case Active(_):
                                                 var onlyName122: String = item.getOnlyName(rpShortName);
-                                                var var2136: String;
+                                                var str115: String;
                                                 if (item.hasLevels()) {
-                                                    var2136 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str115 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2136 = "";
+                                                    str115 = "";
                                                 }
-                                                var127 = (onlyName122 : LocaleString).add(var2136);
+                                                enumParam = (onlyName122 : LocaleString).add(str115);
                                             case Talisman(_):
                                                 var onlyName123: String = item.getOnlyName(rpShortName);
-                                                var var2145: String;
+                                                var str116: String;
                                                 if (item.hasLevels()) {
-                                                    var2145 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str116 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2145 = "";
+                                                    str116 = "";
                                                 }
-                                                var127 = (onlyName123 : LocaleString).add(var2145);
+                                                enumParam = (onlyName123 : LocaleString).add(str116);
                                             case BagItem(_):
                                                 var onlyName124: String = item.getOnlyName(rpShortName);
-                                                var var2154: String;
+                                                var str117: String;
                                                 if (item.hasLevels()) {
-                                                    var2154 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str117 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2154 = "";
+                                                    str117 = "";
                                                 }
-                                                var127 = (onlyName124 : LocaleString).add(var2154);
+                                                enumParam = (onlyName124 : LocaleString).add(str117);
                                             case __D_Passive:
-                                                var127 = "";
+                                                enumParam = "";
                                             case Consumable(_):
                                                 var onlyName125: String = item.getOnlyName(rpShortName);
-                                                var var2164: String;
+                                                var str118: String;
                                                 if (item.hasLevels()) {
-                                                    var2164 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str118 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2164 = "";
+                                                    str118 = "";
                                                 }
-                                                var127 = (onlyName125 : LocaleString).add(var2164);
+                                                enumParam = (onlyName125 : LocaleString).add(str118);
                                             case PreciousLoot(_):
                                                 var onlyName126: String = item.getOnlyName(rpShortName);
-                                                var var2173: String;
+                                                var str119: String;
                                                 if (item.hasLevels()) {
-                                                    var2173 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str119 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2173 = "";
+                                                    str119 = "";
                                                 }
-                                                var127 = (onlyName126 : LocaleString).add(var2173);
+                                                enumParam = (onlyName126 : LocaleString).add(str119);
                                             case Meta(_):
                                                 var onlyName127: String = item.getOnlyName(rpShortName);
-                                                var var2182: String;
+                                                var str120: String;
                                                 if (item.hasLevels()) {
-                                                    var2182 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str120 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2182 = "";
+                                                    str120 = "";
                                                 }
-                                                var127 = (onlyName127 : LocaleString).add(var2182);
+                                                enumParam = (onlyName127 : LocaleString).add(str120);
                                             case Perk(_):
                                                 var onlyName128: String = item.getOnlyName(rpShortName);
-                                                var var2191: String;
+                                                var str121: String;
                                                 if (item.hasLevels()) {
-                                                    var2191 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str121 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2191 = "";
+                                                    str121 = "";
                                                 }
-                                                var127 = (onlyName128 : LocaleString).add(var2191);
+                                                enumParam = (onlyName128 : LocaleString).add(str121);
                                             case Skin(_):
                                                 var onlyName129: String = item.getOnlyName(rpShortName);
-                                                var var2200: String;
+                                                var str122: String;
                                                 if (item.hasLevels()) {
-                                                    var2200 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str122 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2200 = "";
+                                                    str122 = "";
                                                 }
-                                                var127 = (onlyName129 : LocaleString).add(var2200);
+                                                enumParam = (onlyName129 : LocaleString).add(str122);
                                             case Head(_):
                                                 var onlyName130: String = item.getOnlyName(rpShortName);
-                                                var var2209: String;
+                                                var str123: String;
                                                 if (item.hasLevels()) {
-                                                    var2209 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str123 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2209 = "";
+                                                    str123 = "";
                                                 }
-                                                var127 = (onlyName130 : LocaleString).add(var2209);
+                                                enumParam = (onlyName130 : LocaleString).add(str123);
                                             case Aspect(_):
                                                 var onlyName131: String = item.getOnlyName(rpShortName);
-                                                var var2218: String;
+                                                var str124: String;
                                                 if (item.hasLevels()) {
-                                                    var2218 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str124 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2218 = "";
+                                                    str124 = "";
                                                 }
-                                                var127 = (onlyName131 : LocaleString).add(var2218);
+                                                enumParam = (onlyName131 : LocaleString).add(str124);
                                             case BossRushStatueUnlock(_):
                                                 var onlyName132: String = item.getOnlyName(rpShortName);
-                                                var var2227: String;
+                                                var str125: String;
                                                 if (item.hasLevels()) {
-                                                    var2227 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str125 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2227 = "";
+                                                    str125 = "";
                                                 }
-                                                var127 = (onlyName132 : LocaleString).add(var2227);
+                                                enumParam = (onlyName132 : LocaleString).add(str125);
                                         }
-                                        var844 = langT10.untranslated("{" + var127 + "@SU}");
+                                        untranslated = langT10.untranslated("{" + enumParam + "@SU}");
                                     } else {
                                         var itemKind19: tool.InventItemKind = item.kind;
                                         switch (itemKind19) {
                                             case Weapon(_):
                                                 var onlyName133: String = item.getOnlyName(rpShortName);
-                                                var var2243: String;
+                                                var str126: String;
                                                 if (item.hasLevels()) {
-                                                    var2243 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str126 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2243 = "";
+                                                    str126 = "";
                                                 }
-                                                var844 = (onlyName133 : LocaleString).add(var2243);
+                                                untranslated = (onlyName133 : LocaleString).add(str126);
                                             case Active(_):
                                                 var onlyName134: String = item.getOnlyName(rpShortName);
-                                                var var2252: String;
+                                                var str127: String;
                                                 if (item.hasLevels()) {
-                                                    var2252 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str127 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2252 = "";
+                                                    str127 = "";
                                                 }
-                                                var844 = (onlyName134 : LocaleString).add(var2252);
+                                                untranslated = (onlyName134 : LocaleString).add(str127);
                                             case Talisman(_):
                                                 var onlyName135: String = item.getOnlyName(rpShortName);
-                                                var var2261: String;
+                                                var str128: String;
                                                 if (item.hasLevels()) {
-                                                    var2261 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str128 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2261 = "";
+                                                    str128 = "";
                                                 }
-                                                var844 = (onlyName135 : LocaleString).add(var2261);
+                                                untranslated = (onlyName135 : LocaleString).add(str128);
                                             case BagItem(_):
                                                 var onlyName136: String = item.getOnlyName(rpShortName);
-                                                var var2270: String;
+                                                var str129: String;
                                                 if (item.hasLevels()) {
-                                                    var2270 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str129 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2270 = "";
+                                                    str129 = "";
                                                 }
-                                                var844 = (onlyName136 : LocaleString).add(var2270);
+                                                untranslated = (onlyName136 : LocaleString).add(str129);
                                             case __D_Passive:
-                                                var844 = "";
+                                                untranslated = "";
                                             case Consumable(_):
                                                 var onlyName137: String = item.getOnlyName(rpShortName);
-                                                var var2280: String;
+                                                var str130: String;
                                                 if (item.hasLevels()) {
-                                                    var2280 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str130 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2280 = "";
+                                                    str130 = "";
                                                 }
-                                                var844 = (onlyName137 : LocaleString).add(var2280);
+                                                untranslated = (onlyName137 : LocaleString).add(str130);
                                             case PreciousLoot(_):
                                                 var onlyName138: String = item.getOnlyName(rpShortName);
-                                                var var2289: String;
+                                                var str131: String;
                                                 if (item.hasLevels()) {
-                                                    var2289 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str131 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2289 = "";
+                                                    str131 = "";
                                                 }
-                                                var844 = (onlyName138 : LocaleString).add(var2289);
+                                                untranslated = (onlyName138 : LocaleString).add(str131);
                                             case Meta(_):
                                                 var onlyName139: String = item.getOnlyName(rpShortName);
-                                                var var2298: String;
+                                                var str132: String;
                                                 if (item.hasLevels()) {
-                                                    var2298 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str132 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2298 = "";
+                                                    str132 = "";
                                                 }
-                                                var844 = (onlyName139 : LocaleString).add(var2298);
+                                                untranslated = (onlyName139 : LocaleString).add(str132);
                                             case Perk(_):
                                                 var onlyName140: String = item.getOnlyName(rpShortName);
-                                                var var2307: String;
+                                                var str133: String;
                                                 if (item.hasLevels()) {
-                                                    var2307 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str133 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2307 = "";
+                                                    str133 = "";
                                                 }
-                                                var844 = (onlyName140 : LocaleString).add(var2307);
+                                                untranslated = (onlyName140 : LocaleString).add(str133);
                                             case Skin(_):
                                                 var onlyName141: String = item.getOnlyName(rpShortName);
-                                                var var2316: String;
+                                                var str134: String;
                                                 if (item.hasLevels()) {
-                                                    var2316 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str134 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2316 = "";
+                                                    str134 = "";
                                                 }
-                                                var844 = (onlyName141 : LocaleString).add(var2316);
+                                                untranslated = (onlyName141 : LocaleString).add(str134);
                                             case Head(_):
                                                 var onlyName142: String = item.getOnlyName(rpShortName);
-                                                var var2325: String;
+                                                var str135: String;
                                                 if (item.hasLevels()) {
-                                                    var2325 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str135 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2325 = "";
+                                                    str135 = "";
                                                 }
-                                                var844 = (onlyName142 : LocaleString).add(var2325);
+                                                untranslated = (onlyName142 : LocaleString).add(str135);
                                             case Aspect(_):
                                                 var onlyName143: String = item.getOnlyName(rpShortName);
-                                                var var2334: String;
+                                                var str136: String;
                                                 if (item.hasLevels()) {
-                                                    var2334 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str136 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2334 = "";
+                                                    str136 = "";
                                                 }
-                                                var844 = (onlyName143 : LocaleString).add(var2334);
+                                                untranslated = (onlyName143 : LocaleString).add(str136);
                                             case BossRushStatueUnlock(_):
                                                 var onlyName144: String = item.getOnlyName(rpShortName);
-                                                var var2343: String;
+                                                var str137: String;
                                                 if (item.hasLevels()) {
-                                                    var2343 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    str137 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2343 = "";
+                                                    str137 = "";
                                                 }
-                                                var844 = (onlyName144 : LocaleString).add(var2343);
+                                                untranslated = (onlyName144 : LocaleString).add(str137);
                                         }
                                     }
                                 }
@@ -2497,9 +2497,9 @@ class DefaultPause extends Pause {
                     }
                 }
             } else {
-                var844 = GetText.inlineL113(Lang.t, "No item in backpack", null);
+                untranslated = GetText.inlineL113(Lang.t, "No item in backpack", null);
             }
-            backpackName2.set_text(var844);
+            backpackName.set_text(untranslated);
             if (pr.Game.ME.hero.inventory.hasWeaponInBackpack()) {
                 this.labelBackpackSwap = new ControlLabel([34], GetText.inlineL113(Lang.t, "BACKPACK_SWAP_TEXT", null), null, null, null, null);
                 this.backpackTextFlow.addChild(this.labelBackpackSwap);
@@ -2520,56 +2520,56 @@ class DefaultPause extends Pause {
             for (p in this.perks) {
                 if (p.l != null) {
                     var pL2: HSprite = p.l;
-                    var var40: Float = cast(this.flowPerks.maxWidth, Int) - 6.0 * this.get_pixelScale();
+                    var value3: Float = cast(this.flowPerks.maxWidth, Int) - 6.0 * this.get_pixelScale();
                     var pL: HSprite = p.l;
-                    var var24: h2d.col.IPoint;
+                    var iPoint: h2d.col.IPoint;
                     if (!pL.destroyed && pL.lib != null && pL.groupName != null && pL.frameData != null) {
-                        var frameData2: FrameData = pL.frameData;
-                        pL.rawTile.setPosition(frameData2.x, frameData2.y);
-                        pL.rawTile.setSize(frameData2.wid, frameData2.hei);
-                        var realX2: Float = frameData2.realX;
-                        var realY2: Float = frameData2.realY;
-                        var realWid2: Float = frameData2.realWid;
-                        var realHei2: Float = frameData2.realHei;
-                        var24 = new h2d.col.IPoint();
+                        var frameData: FrameData = pL.frameData;
+                        pL.rawTile.setPosition(frameData.x, frameData.y);
+                        pL.rawTile.setSize(frameData.wid, frameData.hei);
+                        var realX2: Float = frameData.realX;
+                        var realY2: Float = frameData.realY;
+                        var realWid: Float = frameData.realWid;
+                        var realHei: Float = frameData.realHei;
+                        iPoint = new h2d.col.IPoint();
                         var rpPivot = pL.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            var24.x = -Std.int(pL.pivot.coordX + realX2);
-                            var24.y = -Std.int(pL.pivot.coordY + realY2);
+                            iPoint.x = -Std.int(pL.pivot.coordX + realX2);
+                            iPoint.y = -Std.int(pL.pivot.coordY + realY2);
                         } else {
                             var rpPivot2 = pL.pivot;
                             if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
-                                var24.x = -Std.int(realWid2 * pL.pivot.centerFactorX + realX2);
-                                var24.y = -Std.int(realHei2 * pL.pivot.centerFactorY + realY2);
+                                iPoint.x = -Std.int(realWid * pL.pivot.centerFactorX + realX2);
+                                iPoint.y = -Std.int(realHei * pL.pivot.centerFactorY + realY2);
                             }
                         }
                     } else {
                         var rawTileWidth: Float = pL.rawTile.width;
                         var rawTileHeight: Float = pL.rawTile.height;
-                        var24 = new h2d.col.IPoint();
+                        iPoint = new h2d.col.IPoint();
                         var rpPivot3 = pL.pivot;
                         if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
-                            var24.x = -Std.int(pL.pivot.coordX);
-                            var24.y = -Std.int(pL.pivot.coordY);
+                            iPoint.x = -Std.int(pL.pivot.coordX);
+                            iPoint.y = -Std.int(pL.pivot.coordY);
                         } else {
                             var rpPivot4 = pL.pivot;
                             if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
-                                var24.x = -Std.int(rawTileWidth * pL.pivot.centerFactorX);
-                                var24.y = -Std.int(rawTileHeight * pL.pivot.centerFactorY);
+                                iPoint.x = -Std.int(rawTileWidth * pL.pivot.centerFactorX);
+                                iPoint.y = -Std.int(rawTileHeight * pL.pivot.centerFactorY);
                             }
                         }
                     }
-                    pL.rawTile.dx = var24.x;
-                    pL.rawTile.dy = var24.y;
-                    pL2.scaleX = var40 / pL.rawTile.width;
+                    pL.rawTile.dx = iPoint.x;
+                    pL.rawTile.dy = iPoint.y;
+                    pL2.scaleX = value3 / pL.rawTile.width;
                     var pL3: HSprite = p.l;
                     var pixelScale: Float = this.get_pixelScale();
                     pL3.scaleY = pixelScale;
                 }
                 var pF: h2d.Flow = p.f;
-                var var125: Int = Std.int(2.0 * this.get_pixelScale());
-                pF.set_paddingLeft(var125);
-                pF.set_paddingRight(var125);
+                var n8: Int = Std.int(2.0 * this.get_pixelScale());
+                pF.set_paddingLeft(n8);
+                pF.set_paddingRight(n8);
                 p.f.set_horizontalSpacing(Std.int(2.0 * this.get_pixelScale()));
                 var pBmp: h2d.Bitmap = p.bmp;
                 var arg0PixelScale: Float = this.get_pixelScale();
@@ -2578,8 +2578,8 @@ class DefaultPause extends Pause {
                 var pT: Text = p.t;
                 var flowPerksMaxWidth: Float = cast(this.flowPerks.maxWidth, Int);
                 var bmpTile: h2d.Tile = p.bmp.tile;
-                var width2: Int = bmpTile.width;
-                var lineWidth = flowPerksMaxWidth - width2 * p.bmp.scaleX - p.f.horizontalSpacing - (p.f.paddingLeft : Int) * 2;
+                var width: Int = bmpTile.width;
+                var lineWidth = flowPerksMaxWidth - width * p.bmp.scaleX - p.f.horizontalSpacing - (p.f.paddingLeft : Int) * 2;
                 pT.maxWidthWanted = lineWidth;
                 pT.onResize();
                 p.t.onResize();
@@ -2599,53 +2599,53 @@ class DefaultPause extends Pause {
     }
 
     public function reflowPerks(): Void {
-        var var48: String;
+        var enumParam: String;
         var mainTier: String;
         var tierIcon: TierIcon;
-        var var111: Float;
+        var scaleX: Float;
         var itemKind3: tool.InventItemKind;
         var bmp: Icon;
         var t: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind2: tool.InventItemKind;
-        var var55: String;
+        var enumParam2: String;
         var t1: String;
         var tt: Text;
-        var var171: Main;
-        var options2: std.Options;
+        var me: Main;
+        var options: std.Options;
         this.flowPerks.removeChildren();
         this.perks = ([] : Array<{ var bmp: h2d.Bitmap; var f: h2d.Flow; var l: HSprite; var t: Text; }>);
         var first: Bool = true;
         var perksList: Array<tool.InventItem> = pr.Game.ME.hero.inventory.getItemGroup(12);
         var aspectsList: Array<tool.InventItem> = pr.Game.ME.hero.inventory.getItemGroup(15);
         var allList: Array<tool.InventItem> = cast perksList.concat(aspectsList);
-        var var76: Int = this.getMaxPerksPerPage() * (this.perkPage + 1);
+        var n: Int = this.getMaxPerksPerPage() * (this.perkPage + 1);
         var allListLength: Int = allList.length;
-        var maxI: Int = (var76 < allListLength ? var76 : allListLength);
-        var var17: Int = this.getMaxPerksPerPage();
-        var17 *= this.perkPage;
-        for (i in var17...maxI) {
+        var maxI: Int = (n < allListLength ? n : allListLength);
+        var maxPerksPerPage: Int = this.getMaxPerksPerPage();
+        maxPerksPerPage *= this.perkPage;
+        for (i in maxPerksPerPage...maxI) {
             var item: tool.InventItem;
             item = allList[i];
             var line: HSprite;
             line = null;
             if (!first) {
-                var zzSmooth5: Null<Bool> = null;
-                var flowPerks2: h2d.Object;
-                flowPerks2 = this.flowPerks;
+                var zzSmooth: Null<Bool> = null;
+                var flowPerks: h2d.Object;
+                flowPerks = this.flowPerks;
                 var hSprite: HSprite;
                 hSprite = new HSprite(Assets.ui, "walterWhite", 0);
-                if (flowPerks2 != null) {
-                    flowPerks2.addChild(hSprite);
+                if (flowPerks != null) {
+                    flowPerks.addChild(hSprite);
                 }
-                var pivot2: SpritePivot;
-                pivot2 = hSprite.pivot;
-                pivot2.centerFactorX = 0.0;
-                pivot2.centerFactorY = 0.0;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-                if (zzSmooth5 != null) {
-                    hSprite.smooth = zzSmooth5;
+                var pivot: SpritePivot;
+                pivot = hSprite.pivot;
+                pivot.centerFactorX = 0.0;
+                pivot.centerFactorY = 0.0;
+                pivot.usingFactor = true;
+                pivot.isUndefined = false;
+                if (zzSmooth != null) {
+                    hSprite.smooth = zzSmooth;
                 }
                 line = hSprite;
                 line.alpha = 0.2;
@@ -2667,72 +2667,72 @@ class DefaultPause extends Pause {
                     itemKind = item.kind;
                     switch (itemKind) {
                         case Weapon(enumParam222):
-                            var48 = enumParam222;
+                            enumParam = enumParam222;
                         case Active(enumParam223):
-                            var48 = enumParam223;
+                            enumParam = enumParam223;
                         case Talisman(enumParam224):
-                            var48 = enumParam224;
+                            enumParam = enumParam224;
                         case BagItem(enumParam225):
-                            var48 = enumParam225;
+                            enumParam = enumParam225;
                         case __D_Passive:
-                            var48 = null;
+                            enumParam = null;
                         case Consumable(enumParam226):
-                            var48 = enumParam226;
+                            enumParam = enumParam226;
                         case PreciousLoot(enumParam227):
-                            var48 = enumParam227;
+                            enumParam = enumParam227;
                         case Meta(enumParam228):
-                            var48 = enumParam228;
+                            enumParam = enumParam228;
                         case Perk(enumParam229):
-                            var48 = enumParam229;
+                            enumParam = enumParam229;
                         case Skin(enumParam230):
-                            var48 = enumParam230;
+                            enumParam = enumParam230;
                         case Head(enumParam231):
-                            var48 = enumParam231;
+                            enumParam = enumParam231;
                         case Aspect(enumParam232):
-                            var48 = enumParam232;
+                            enumParam = enumParam232;
                         case BossRushStatueUnlock(enumParam233):
-                            var48 = enumParam233;
+                            enumParam = enumParam233;
                     }
-                    item._itemData = dataItem.byId.get(var48);
+                    item._itemData = dataItem.byId.get(enumParam);
                 }
                 mainTier = item._itemData.tier1;
-                var48 = mainTier;
+                enumParam = mainTier;
                 tierIcon = new TierIcon(mainTier, flowIcon);
-                var111 = this.get_pixelScale() * 0.6;
-                tierIcon.scaleX = var111;
-                tierIcon.scaleY = var111;
+                scaleX = this.get_pixelScale() * 0.6;
+                tierIcon.scaleX = scaleX;
+                tierIcon.scaleY = scaleX;
                 flowIcon.set_paddingBottom(Std.int(10.0 * this.get_pixelScale()));
             }
             itemKind3 = item.kind;
             switch (itemKind3) {
                 case Weapon(enumParam210):
-                    var48 = enumParam210;
+                    enumParam = enumParam210;
                 case Active(enumParam211):
-                    var48 = enumParam211;
+                    enumParam = enumParam211;
                 case Talisman(enumParam212):
-                    var48 = enumParam212;
+                    enumParam = enumParam212;
                 case BagItem(enumParam213):
-                    var48 = enumParam213;
+                    enumParam = enumParam213;
                 case __D_Passive:
-                    var48 = null;
+                    enumParam = null;
                 case Consumable(enumParam214):
-                    var48 = enumParam214;
+                    enumParam = enumParam214;
                 case PreciousLoot(enumParam215):
-                    var48 = enumParam215;
+                    enumParam = enumParam215;
                 case Meta(enumParam216):
-                    var48 = enumParam216;
+                    enumParam = enumParam216;
                 case Perk(enumParam217):
-                    var48 = enumParam217;
+                    enumParam = enumParam217;
                 case Skin(enumParam218):
-                    var48 = enumParam218;
+                    enumParam = enumParam218;
                 case Head(enumParam219):
-                    var48 = enumParam219;
+                    enumParam = enumParam219;
                 case Aspect(enumParam220):
-                    var48 = enumParam220;
+                    enumParam = enumParam220;
                 case BossRushStatueUnlock(enumParam221):
-                    var48 = enumParam221;
+                    enumParam = enumParam221;
             }
-            bmp = Icon.createItemIcon(var48, flowIcon);
+            bmp = Icon.createItemIcon(enumParam, flowIcon);
             t = "";
             if (Main.ME.options.synergyFeedback) {
                 if (item._itemData == null) {
@@ -2740,44 +2740,44 @@ class DefaultPause extends Pause {
                     itemKind2 = item.kind;
                     switch (itemKind2) {
                         case Weapon(enumParam234):
-                            var55 = enumParam234;
+                            enumParam2 = enumParam234;
                         case Active(enumParam235):
-                            var55 = enumParam235;
+                            enumParam2 = enumParam235;
                         case Talisman(enumParam236):
-                            var55 = enumParam236;
+                            enumParam2 = enumParam236;
                         case BagItem(enumParam237):
-                            var55 = enumParam237;
+                            enumParam2 = enumParam237;
                         case __D_Passive:
-                            var55 = null;
+                            enumParam2 = null;
                         case Consumable(enumParam238):
-                            var55 = enumParam238;
+                            enumParam2 = enumParam238;
                         case PreciousLoot(enumParam239):
-                            var55 = enumParam239;
+                            enumParam2 = enumParam239;
                         case Meta(enumParam240):
-                            var55 = enumParam240;
+                            enumParam2 = enumParam240;
                         case Perk(enumParam241):
-                            var55 = enumParam241;
+                            enumParam2 = enumParam241;
                         case Skin(enumParam242):
-                            var55 = enumParam242;
+                            enumParam2 = enumParam242;
                         case Head(enumParam243):
-                            var55 = enumParam243;
+                            enumParam2 = enumParam243;
                         case Aspect(enumParam244):
-                            var55 = enumParam244;
+                            enumParam2 = enumParam244;
                         case BossRushStatueUnlock(enumParam245):
-                            var55 = enumParam245;
+                            enumParam2 = enumParam245;
                     }
-                    item._itemData = dataItem2.byId.get(var55);
+                    item._itemData = dataItem2.byId.get(enumParam2);
                 }
                 for (synergy in (cast item._itemData.synergy : Array<{ var tag: String; var trigger: Bool; }>)) {
                     t = t + SynergyUIHandler.getSynergyIcon(synergy.tag, null);
                 }
             }
-            var55 = item.getGameplayDesc(null);
-            t1 = t + var55;
+            enumParam2 = item.getGameplayDesc(null);
+            t1 = t + enumParam2;
             tt = Assets.makeText(Lang.t.untranslated(t1), null, false, flow);
-            var171 = Main.ME;
-            options2 = var171.options;
-            tt.customScale = var171.options.itemDescTextScale;
+            me = Main.ME;
+            options = me.options;
+            tt.customScale = me.options.itemDescTextScale;
             this.perks.push({ f: flow, bmp: bmp, t: tt, l: line });
         }
         if (this.getPerkPagesCount() > 1) {
@@ -2788,20 +2788,20 @@ class DefaultPause extends Pause {
     }
 
     public function getPerkPagesCount(): Int {
-        var var22: Float = (pr.Game.ME.hero.inventory.getItemGroup(12).length + pr.Game.ME.hero.inventory.getItemGroup(15).length) / this.getMaxPerksPerPage();
-        var var27: Int;
-        if (var22 > 0.0) {
-            var var25: Int = Std.int(var22 + 0.5);
-            var27 = (var25 < var22 ? var25 + 1 : var25);
+        var value: Float = (pr.Game.ME.hero.inventory.getItemGroup(12).length + pr.Game.ME.hero.inventory.getItemGroup(15).length) / this.getMaxPerksPerPage();
+        var n: Int;
+        if (value > 0.0) {
+            var n2: Int = Std.int(value + 0.5);
+            n = (n2 < value ? n2 + 1 : n2);
         } else {
-            if (var22 < 0.0) {
-                var var31: Int = Std.int(var22 - 0.5);
-                var27 = (var31 < var22 ? var31 + 1 : var31);
+            if (value < 0.0) {
+                var n3: Int = Std.int(value - 0.5);
+                n = (n3 < value ? n3 + 1 : n3);
             } else {
-                var27 = 0;
+                n = 0;
             }
         }
-        return var27 < 1 ? 1 : var27;
+        return n < 1 ? 1 : n;
     }
 
     public function getMaxPerksPerPage(): Int {
@@ -2849,57 +2849,57 @@ class DefaultPause extends Pause {
         this.title.onResize();
         {
         var title3: Text = this.title;
-        var var113: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var title2: Text = this.title;
-        var var120: Float = Std.int(var113 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
+        var x: Float = Std.int(customStageWidth - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
         title3.posChanged = true;
-        @:bypassAccessor title3.x = var120;
+        @:bypassAccessor title3.x = x;
         var title4: Text = this.title;
         var bg4: BG = this.bg;
-        var var16: String = (bg4.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v02: Null<Float> = (cast Data.gui.byId.get(var16) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var str: String = (bg4.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
+        var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + var16;
+            throw "Castle - GUI : there is no float value for " + str;
         }
         var process2: Process = bg4.process;
-        var var130: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var title5: Text = this.title;
-        var var136: Float = title5.get_textHeight() * title5.scaleY;
-        var var144: Float = (cast(v02, Float) * 0.01 * var130 - Std.int(var136)) * 0.5;
+        var value: Float = title5.get_textHeight() * title5.scaleY;
+        var y: Float = (cast(v02, Float) * 0.01 * customStageHeight - Std.int(value)) * 0.5;
         title4.posChanged = true;
-        @:bypassAccessor title4.y = var144;
+        @:bypassAccessor title4.y = y;
         }
         this.weaLeft.onResize();
-        var var152: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg5: BG = this.bg;
-        var var156: String = (bg5.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v07: Null<Float> = (cast Data.gui.byId.get(var156) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var str2: String = (bg5.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
+        var v07: Null<Float> = (cast Data.gui.byId.get(str2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v07 == null) {
-            throw "Castle - GUI : there is no float value for " + var156;
+            throw "Castle - GUI : there is no float value for " + str2;
         }
         var process6: Process = bg5.process;
-        var var170: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var173: String = (bg5.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v03: Null<Float> = (cast Data.gui.byId.get(var173) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var str3: String = (bg5.topBotSame ? "op_paddingTop" : "op_paddingBot");
+        var v03: Null<Float> = (cast Data.gui.byId.get(str3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + var173;
+            throw "Castle - GUI : there is no float value for " + str3;
         }
         var process3: Process = bg5.process;
-        var var180: Float = var152;
-        var var185: Float = cast(v07, Float) * 0.01 * var170;
-        var var187: Float = cast(v03, Float) * 0.01;
-        var var191: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var196: Float = var180 - (var185 + var187 * var191);
-        var padV: Int = Std.int((var196 - this.weaLeft.hei * 2) / 3.0);
+        var customStageHeight4: Float = customStageHeight2;
+        var value2: Float = cast(v07, Float) * 0.01 * customStageHeight3;
+        var value3: Float = cast(v03, Float) * 0.01;
+        var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var value4: Float = customStageHeight4 - (value2 + value3 * customStageHeight5);
+        var padV: Int = Std.int((value4 - this.weaLeft.hei * 2) / 3.0);
         var weaLeft2: NewItemDesc = this.weaLeft;
         var rpGuiKey = "pa_paddingLeftRight";
         var v04: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
-        var var215: Float = cast(v04, Float) * this.get_pixelScale();
+        var x2: Float = cast(v04, Float) * this.get_pixelScale();
         weaLeft2.posChanged = true;
-        @:bypassAccessor weaLeft2.x = var215;
+        @:bypassAccessor weaLeft2.x = x2;
         var weaLeft3: NewItemDesc = this.weaLeft;
         var bg2: BG = this.bg;
         rpGuiKey = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
@@ -2908,36 +2908,36 @@ class DefaultPause extends Pause {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
         var process4: Process = bg2.process;
-        var var231: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight6: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         weaLeft3.posChanged = true;
-        @:bypassAccessor weaLeft3.y = cast(v08, Float) * 0.01 * var231 + padV;
-        var arrowTopWea2: HSprite = this.arrowTopWea;
+        @:bypassAccessor weaLeft3.y = cast(v08, Float) * 0.01 * customStageHeight6 + padV;
+        var arrowTopWea: HSprite = this.arrowTopWea;
         var pixelScale: Float = this.get_pixelScale();
-        arrowTopWea2.posChanged = true;
-        @:bypassAccessor arrowTopWea2.scaleX = pixelScale;
-        arrowTopWea2.posChanged = true;
-        @:bypassAccessor arrowTopWea2.scaleY = pixelScale;
+        arrowTopWea.posChanged = true;
+        @:bypassAccessor arrowTopWea.scaleX = pixelScale;
+        arrowTopWea.posChanged = true;
+        @:bypassAccessor arrowTopWea.scaleY = pixelScale;
         this.ciSwapWea.onResize();
-        var arrowBotWea2: HSprite = this.arrowBotWea;
+        var arrowBotWea: HSprite = this.arrowBotWea;
         var pixelScale2: Float = this.get_pixelScale();
-        arrowBotWea2.posChanged = true;
-        @:bypassAccessor arrowBotWea2.scaleX = pixelScale2;
-        arrowBotWea2.posChanged = true;
-        @:bypassAccessor arrowBotWea2.scaleY = pixelScale2;
+        arrowBotWea.posChanged = true;
+        @:bypassAccessor arrowBotWea.scaleX = pixelScale2;
+        arrowBotWea.posChanged = true;
+        @:bypassAccessor arrowBotWea.scaleY = pixelScale2;
         this.flowMiddleWea.set_verticalSpacing(Std.int(2.0 * this.get_pixelScale()));
         this.flowMiddleWea.reflow();
         var flowMiddleWea2: h2d.Flow = this.flowMiddleWea;
         flowMiddleWea2.posChanged = true;
         @:bypassAccessor flowMiddleWea2.x = this.weaLeft.x + this.weaLeft.wid;
         var flowMiddleWea3: h2d.Flow = this.flowMiddleWea;
-        var var273: Float = this.weaLeft.y + (this.weaLeft.hei - this.flowMiddleWea.get_outerHeight()) * 0.5;
+        var y2: Float = this.weaLeft.y + (this.weaLeft.hei - this.flowMiddleWea.get_outerHeight()) * 0.5;
         flowMiddleWea3.posChanged = true;
-        @:bypassAccessor flowMiddleWea3.y = var273;
+        @:bypassAccessor flowMiddleWea3.y = y2;
         this.weaRight.onResize();
         var weaRight2: NewItemDesc = this.weaRight;
-        var var284: Float = this.flowMiddleWea.x + this.flowMiddleWea.get_outerWidth();
+        var x3: Float = this.flowMiddleWea.x + this.flowMiddleWea.get_outerWidth();
         weaRight2.posChanged = true;
-        @:bypassAccessor weaRight2.x = var284;
+        @:bypassAccessor weaRight2.x = x3;
         var weaRight3: NewItemDesc = this.weaRight;
         weaRight3.posChanged = true;
         @:bypassAccessor weaRight3.y = this.weaLeft.y;
@@ -2948,19 +2948,19 @@ class DefaultPause extends Pause {
         var skillLeft3: NewItemDesc = this.skillLeft;
         skillLeft3.posChanged = true;
         @:bypassAccessor skillLeft3.y = this.weaLeft.y + this.weaLeft.hei + padV;
-        var arrowTopSki2: HSprite = this.arrowTopSki;
+        var arrowTopSki: HSprite = this.arrowTopSki;
         var pixelScale3: Float = this.get_pixelScale();
-        arrowTopSki2.posChanged = true;
-        @:bypassAccessor arrowTopSki2.scaleX = pixelScale3;
-        arrowTopSki2.posChanged = true;
-        @:bypassAccessor arrowTopSki2.scaleY = pixelScale3;
+        arrowTopSki.posChanged = true;
+        @:bypassAccessor arrowTopSki.scaleX = pixelScale3;
+        arrowTopSki.posChanged = true;
+        @:bypassAccessor arrowTopSki.scaleY = pixelScale3;
         this.ciSwapSki.onResize();
-        var arrowBotSki2: HSprite = this.arrowBotSki;
+        var arrowBotSki: HSprite = this.arrowBotSki;
         var pixelScale4: Float = this.get_pixelScale();
-        arrowBotSki2.posChanged = true;
-        @:bypassAccessor arrowBotSki2.scaleX = pixelScale4;
-        arrowBotSki2.posChanged = true;
-        @:bypassAccessor arrowBotSki2.scaleY = pixelScale4;
+        arrowBotSki.posChanged = true;
+        @:bypassAccessor arrowBotSki.scaleX = pixelScale4;
+        arrowBotSki.posChanged = true;
+        @:bypassAccessor arrowBotSki.scaleY = pixelScale4;
         this.flowMiddleSki.set_verticalSpacing(Std.int(2.0 * this.get_pixelScale()));
         this.flowMiddleSki.reflow();
         var flowMiddleSki2: h2d.Flow = this.flowMiddleSki;
@@ -2968,16 +2968,16 @@ class DefaultPause extends Pause {
         @:bypassAccessor flowMiddleSki2.x = this.skillLeft.x + this.skillLeft.wid;
         {
         var flowMiddleSki3: h2d.Flow = this.flowMiddleSki;
-        var var342: Float = this.skillLeft.y + (this.skillLeft.hei - this.flowMiddleSki.get_outerHeight()) * 0.5;
+        var y3: Float = this.skillLeft.y + (this.skillLeft.hei - this.flowMiddleSki.get_outerHeight()) * 0.5;
         flowMiddleSki3.posChanged = true;
-        @:bypassAccessor flowMiddleSki3.y = var342;
+        @:bypassAccessor flowMiddleSki3.y = y3;
         }
         this.skillRight.onResize();
         {
         var skillRight2: NewItemDesc = this.skillRight;
-        var var353: Float = this.flowMiddleSki.x + this.flowMiddleSki.get_outerWidth();
+        var x4: Float = this.flowMiddleSki.x + this.flowMiddleSki.get_outerWidth();
         skillRight2.posChanged = true;
-        @:bypassAccessor skillRight2.x = var353;
+        @:bypassAccessor skillRight2.x = x4;
         }
         var skillRight3: NewItemDesc = this.skillRight;
         skillRight3.posChanged = true;
@@ -2985,21 +2985,21 @@ class DefaultPause extends Pause {
         var backpackFlowHeight: Int = Std.int(this.get_pixelScale() * 42.0);
         {
         var amulet2: NewItemDesc = this.amulet;
-        var var51: Float = this.weaRight.x + this.weaRight.wid + Std.int(8.0 * this.get_pixelScale());
+        var x5: Float = this.weaRight.x + this.weaRight.wid + Std.int(8.0 * this.get_pixelScale());
         amulet2.posChanged = true;
-        @:bypassAccessor amulet2.x = var51;
+        @:bypassAccessor amulet2.x = x5;
         }
         var amulet3: NewItemDesc = this.amulet;
         amulet3.posChanged = true;
         @:bypassAccessor amulet3.y = this.weaLeft.y;
         var amulet4: NewItemDesc = this.amulet;
-        var var383: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - this.amulet.x;
+        var value5: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - this.amulet.x;
         rpGuiKey = "pa_paddingLeftRight";
         var v09: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v09 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
-        amulet4.onResize(var383 - cast(v09, Float) * this.get_pixelScale(), this.hasBackpack ? this.weaRight.hei - backpackFlowHeight - padV : -1.0);
+        amulet4.onResize(value5 - cast(v09, Float) * this.get_pixelScale(), this.hasBackpack ? this.weaRight.hei - backpackFlowHeight - padV : -1.0);
         if (this.hasBackpack) {
             var backpackFlow2: h2d.Flow = this.backpackFlow;
             var backpackBox2: UIBox = this.backpackBox;
@@ -3010,8 +3010,8 @@ class DefaultPause extends Pause {
             var backpackBox3: UIBox = this.backpackBox;
             backpackBox3.posChanged = true;
             backpackFlow3.posChanged = true;
-            var var414: Float = this.skillLeft.y - backpackFlowHeight;
-            @:bypassAccessor backpackFlow3.y = @:bypassAccessor backpackBox3.y = var414 - padV;
+            var value6: Float = this.skillLeft.y - backpackFlowHeight;
+            @:bypassAccessor backpackFlow3.y = @:bypassAccessor backpackBox3.y = value6 - padV;
             this.backpackFlow.set_minWidth(this.backpackFlow.set_maxWidth(this.amulet.wid));
             this.backpackFlow.set_minHeight(this.backpackFlow.set_maxHeight(backpackFlowHeight));
             this.backpackBox.onResize(cast(this.backpackFlow.minWidth, Int), cast(this.backpackFlow.minHeight, Int));
@@ -3047,67 +3047,67 @@ class DefaultPause extends Pause {
         flowPerks4.posChanged = true;
         @:bypassAccessor flowPerks4.y = this.skillLeft.y;
         this.fbPerks.onResize(cast(this.flowPerks.maxWidth, Int), this.skillRight.hei);
-        var fbPerks2: UIBox = this.fbPerks;
-        fbPerks2.posChanged = true;
-        @:bypassAccessor fbPerks2.x = this.flowPerks.x;
-        fbPerks2.posChanged = true;
-        @:bypassAccessor fbPerks2.y = this.flowPerks.y;
+        var fbPerks: UIBox = this.fbPerks;
+        fbPerks.posChanged = true;
+        @:bypassAccessor fbPerks.x = this.flowPerks.x;
+        fbPerks.posChanged = true;
+        @:bypassAccessor fbPerks.y = this.flowPerks.y;
         if (this.tierBar != null) {
             this.tierBar.onResize();
         }
         {
         var botMenu2: h2d.Flow = this.botMenu;
-        var var547: Int = Std.int(this.get_pixelScale() * 10.0);
-        botMenu2.set_paddingLeft(var547);
-        botMenu2.set_paddingRight(var547);
+        var n: Int = Std.int(this.get_pixelScale() * 10.0);
+        botMenu2.set_paddingLeft(n);
+        botMenu2.set_paddingRight(n);
         }
-        for (var76 in this.options) {
-            var76.t.onResize();
-            var var555: Int = 0;
+        for (option in this.options) {
+            option.t.onResize();
+            var n2: Int = 0;
             if (this.tierBar != null) {
-                var tierBar2: TierBar = this.tierBar;
-                var555 += Std.int(Math.round(tierBar2.widAsk * tierBar2.get_pixelScale()) * 3 + Std.int(2.0 * tierBar2.get_pixelScale()) * 2);
+                var tierBar: TierBar = this.tierBar;
+                n2 += Std.int(Math.round(tierBar.widAsk * tierBar.get_pixelScale()) * 3 + Std.int(2.0 * tierBar.get_pixelScale()) * 2);
             }
-            var t2: Text = var76.t;
-            var var580: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var591: Float = (var580 - var555 - this.botMenu.paddingLeft * 2) / this.options.length;
-            var var592: Int = Std.int(var591);
-            var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(var76.t);
-            var rpWanted: Float = cast((properties.minWidth = var592), Int);
+            var t2: Text = option.t;
+            var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value7: Float = (customStageWidth2 - n2 - this.botMenu.paddingLeft * 2) / this.options.length;
+            var value8: Int = Std.int(value7);
+            var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(option.t);
+            var rpWanted: Float = cast((properties.minWidth = value8), Int);
             t2.maxWidthWanted = rpWanted;
             t2.onResize();
-            var inter2: h2d.Interactive = var76.inter;
-            inter2.width = cast(this.botMenu.getProperties(var76.t).minWidth, Int) / var76.t.scaleX;
-            var76.inter.height = var76.t.get_textHeight();
-            var var615: Int = Std.int(this.get_pixelScale() * 2.0);
-            this.botMenu.getProperties(var76.t).paddingTop = -var615;
+            var inter: h2d.Interactive = option.inter;
+            inter.width = cast(this.botMenu.getProperties(option.t).minWidth, Int) / option.t.scaleX;
+            option.inter.height = option.t.get_textHeight();
+            var n3: Int = Std.int(this.get_pixelScale() * 2.0);
+            this.botMenu.getProperties(option.t).paddingTop = -n3;
         }
         var botMenu3: h2d.Flow = this.botMenu;
         var botMenu4: h2d.Flow = this.botMenu;
         var bg6: BG = this.bg;
-        var var624: String = (bg6.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v05: Null<Float> = (cast Data.gui.byId.get(var624) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var str4: String = (bg6.topBotSame ? "op_paddingTop" : "op_paddingBot");
+        var v05: Null<Float> = (cast Data.gui.byId.get(str4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v05 == null) {
-            throw "Castle - GUI : there is no float value for " + var624;
+            throw "Castle - GUI : there is no float value for " + str4;
         }
         var process7: Process = bg6.process;
-        var var635: Float = cast(v05, Float) * 0.01;
-        var rpHeight = var635 * (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var value9: Float = cast(v05, Float) * 0.01;
+        var rpHeight = value9 * (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         botMenu3.set_minHeight(botMenu4.set_maxHeight(Std.int(rpHeight)));
         this.botMenu.reflow();
         {
         var botMenu5: h2d.Flow = this.botMenu;
-        var var654: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight7: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg3: BG = this.bg;
-        var var657: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v06: Null<Float> = (cast Data.gui.byId.get(var657) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var str5: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
+        var v06: Null<Float> = (cast Data.gui.byId.get(str5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v06 == null) {
-            throw "Castle - GUI : there is no float value for " + var657;
+            throw "Castle - GUI : there is no float value for " + str5;
         }
         var process5: Process = bg3.process;
-        var var668: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight8: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         botMenu5.posChanged = true;
-        @:bypassAccessor botMenu5.y = var654 - cast(v06, Float) * 0.01 * var668;
+        @:bypassAccessor botMenu5.y = customStageHeight7 - cast(v06, Float) * 0.01 * customStageHeight8;
         }
         var selection2: HSprite = this.selection;
         var pixelScale5: Float = this.get_pixelScale();
@@ -3115,54 +3115,54 @@ class DefaultPause extends Pause {
         @:bypassAccessor selection2.scaleX = pixelScale5;
         selection2.posChanged = true;
         @:bypassAccessor selection2.scaleY = pixelScale5;
-        var var681: Int = this.curOptionId;
-        if (var681 == this.options.length) {
-            var681 = 0;
+        var curOptionId: Int = this.curOptionId;
+        if (curOptionId == this.options.length) {
+            curOptionId = 0;
         }
-        if (var681 < 0) {
-            var681 = this.options.length - 1;
+        if (curOptionId < 0) {
+            curOptionId = this.options.length - 1;
         }
-        if (this.curOptionId != var681) {
+        if (this.curOptionId != curOptionId) {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
-        this.curOptionId = var681;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var718: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var738: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        var var807: h3d.Vector;
+        this.curOptionId = curOptionId;
+        var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+        var x6: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+        var y4: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+        var color2: h3d.Vector;
         if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
             {
             var selectionColor: h3d.Vector = this.selection.color;
-            var var755: Null<Float> = 1.0;
-            if (var755 == null) {
-                var755 = 1.0;
+            var value10: Null<Float> = 1.0;
+            if (value10 == null) {
+                value10 = 1.0;
             }
-            var var763: Int = Std.int(cast(var755, Float) * 255.0) << 24 | 10060031;
-            @:bypassAccessor selectionColor.x = (var763 >> 16 & 255) / 255.0;
-            @:bypassAccessor selectionColor.y = (var763 >> 8 & 255) / 255.0;
-            selectionColor.z = (var763 & 255) / 255.0;
-            selectionColor.w = (var763 >>> 24) / 255.0;
+            var n4: Int = Std.int(cast(value10, Float) * 255.0) << 24 | 10060031;
+            @:bypassAccessor selectionColor.x = (n4 >> 16 & 255) / 255.0;
+            @:bypassAccessor selectionColor.y = (n4 >> 8 & 255) / 255.0;
+            selectionColor.z = (n4 & 255) / 255.0;
+            selectionColor.w = (n4 >>> 24) / 255.0;
             }
             this.options[this.curOptionId].t.set_textColor(10060031);
         } else {
             this.options[this.curOptionId].t.set_textColor(16777215);
-            var807 = this.selection.color;
-            var var809: Null<Float> = 1.0;
-            if (var809 == null) {
-                var809 = 1.0;
+            color2 = this.selection.color;
+            var value11: Null<Float> = 1.0;
+            if (value11 == null) {
+                value11 = 1.0;
             }
-            var var819: Int = Std.int(cast(var809, Float) * 255.0) << 24 | 16777215;
-            @:bypassAccessor var807.x = (var819 >> 16 & 255) / 255.0;
-            @:bypassAccessor var807.y = (var819 >> 8 & 255) / 255.0;
-            var807.z = (var819 & 255) / 255.0;
-            var807.w = (var819 >>> 24) / 255.0;
+            var n5: Int = Std.int(cast(value11, Float) * 255.0) << 24 | 16777215;
+            @:bypassAccessor color2.x = (n5 >> 16 & 255) / 255.0;
+            @:bypassAccessor color2.y = (n5 >> 8 & 255) / 255.0;
+            color2.z = (n5 & 255) / 255.0;
+            color2.w = (n5 >>> 24) / 255.0;
         }
         var selection3: HSprite = this.selection;
         selection3.posChanged = true;
-        @:bypassAccessor selection3.x = var718;
+        @:bypassAccessor selection3.x = x6;
         var selection4: HSprite = this.selection;
         selection4.posChanged = true;
-        @:bypassAccessor selection4.y = var738;
+        @:bypassAccessor selection4.y = y4;
     }
 
     public override function onDispose(): Void {
@@ -3196,120 +3196,120 @@ class DefaultPause extends Pause {
             return;
         }
         if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
-            var var231: Bool;
+            var isPressedDir: Bool;
             if (this.curOptionId < this.options.length - 1) {
                 var controller12: tool.Controller.ControllerAccess = this.controller;
-                var231 = ((controller12.isDownDir(13)) : Bool) && !this.cd.fastCheck.exists(54525952);
+                isPressedDir = ((controller12.isDownDir(13)) : Bool) && !this.cd.fastCheck.exists(54525952);
             } else {
                 var controller13: tool.Controller.ControllerAccess = this.controller;
-                var231 = controller13.isPressedDir(13);
+                isPressedDir = controller13.isPressedDir(13);
             }
-            if (var231) {
+            if (isPressedDir) {
                 {
-                    var var334: Int = this.curOptionId + 1;
-                    if (var334 == this.options.length) {
-                        var334 = 0;
+                    var curOptionId: Int = this.curOptionId + 1;
+                    if (curOptionId == this.options.length) {
+                        curOptionId = 0;
                     }
-                    if (var334 < 0) {
-                        var334 = this.options.length - 1;
+                    if (curOptionId < 0) {
+                        curOptionId = this.options.length - 1;
                     }
-                    if (this.curOptionId != var334) {
+                    if (this.curOptionId != curOptionId) {
                         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                     }
-                    this.curOptionId = var334;
+                    this.curOptionId = curOptionId;
                 }
                 var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-                var var362: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-                var var381: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                var x: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+                var y: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
                 if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                     var selectionColor: h3d.Vector = this.selection.color;
-                    var var396: Null<Float> = 1.0;
-                    if (var396 == null) {
-                        var396 = 1.0;
+                    var value: Null<Float> = 1.0;
+                    if (value == null) {
+                        value = 1.0;
                     }
-                    var var404: Int = Std.int(cast(var396, Float) * 255.0) << 24 | 10060031;
-                    selectionColor.x = (var404 >> 16 & 255) / 255.0;
-                    selectionColor.y = (var404 >> 8 & 255) / 255.0;
-                    selectionColor.z = (var404 & 255) / 255.0;
-                    selectionColor.w = (var404 >>> 24) / 255.0;
+                    var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                    selectionColor.x = (n >> 16 & 255) / 255.0;
+                    selectionColor.y = (n >> 8 & 255) / 255.0;
+                    selectionColor.z = (n & 255) / 255.0;
+                    selectionColor.w = (n >>> 24) / 255.0;
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
-                    var var448: h3d.Vector = this.selection.color;
-                    var var450: Null<Float> = 1.0;
-                    if (var450 == null) {
-                        var450 = 1.0;
+                    var color: h3d.Vector = this.selection.color;
+                    var value2: Null<Float> = 1.0;
+                    if (value2 == null) {
+                        value2 = 1.0;
                     }
-                    var var460: Int = Std.int(cast(var450, Float) * 255.0) << 24 | 16777215;
-                    var448.x = (var460 >> 16 & 255) / 255.0;
-                    var448.y = (var460 >> 8 & 255) / 255.0;
-                    var448.z = (var460 & 255) / 255.0;
-                    var448.w = (var460 >>> 24) / 255.0;
+                    var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                    color.x = (n2 >> 16 & 255) / 255.0;
+                    color.y = (n2 >> 8 & 255) / 255.0;
+                    color.z = (n2 & 255) / 255.0;
+                    color.w = (n2 >>> 24) / 255.0;
                 }
                 var selection2: HSprite = this.selection;
-                selection2.x = var362;
+                selection2.x = x;
                 var selection3: HSprite = this.selection;
-                selection3.y = var381;
+                selection3.y = y;
                 var cd2: Cooldown = this.cd;
                 var rtTimer4324 = this.cd;
                 cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer4324.baseFps, false, null);
                 var cd3: Cooldown = this.cd;
                 cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
-            var var695: Bool;
+            var isPressedDir2: Bool;
             if (this.curOptionId > 0) {
                 var controller14: tool.Controller.ControllerAccess = this.controller;
-                var695 = ((controller14.isDownDir(11)) : Bool) && !this.cd.fastCheck.exists(54525952);
+                isPressedDir2 = ((controller14.isDownDir(11)) : Bool) && !this.cd.fastCheck.exists(54525952);
             } else {
                 var controller15: tool.Controller.ControllerAccess = this.controller;
-                var695 = controller15.isPressedDir(11);
+                isPressedDir2 = controller15.isPressedDir(11);
             }
-            if (var695) {
+            if (isPressedDir2) {
                 {
-                    var var798: Int = this.curOptionId - 1;
-                    if (var798 == this.options.length) {
-                        var798 = 0;
+                    var curOptionId2: Int = this.curOptionId - 1;
+                    if (curOptionId2 == this.options.length) {
+                        curOptionId2 = 0;
                     }
-                    if (var798 < 0) {
-                        var798 = this.options.length - 1;
+                    if (curOptionId2 < 0) {
+                        curOptionId2 = this.options.length - 1;
                     }
-                    if (this.curOptionId != var798) {
+                    if (this.curOptionId != curOptionId2) {
                         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                     }
-                    this.curOptionId = var798;
+                    this.curOptionId = curOptionId2;
                 }
                 var globalToLocal3: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-                var var844: Float = globalToLocal3.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-                var var866: Float = globalToLocal3.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                var x2: Float = globalToLocal3.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+                var y2: Float = globalToLocal3.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
                 if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                     var selectionColor2: h3d.Vector = this.selection.color;
-                    var var888: Null<Float> = 1.0;
-                    if (var888 == null) {
-                        var888 = 1.0;
+                    var value3: Null<Float> = 1.0;
+                    if (value3 == null) {
+                        value3 = 1.0;
                     }
-                    var var898: Int = Std.int(cast(var888, Float) * 255.0) << 24 | 10060031;
-                    selectionColor2.x = (var898 >> 16 & 255) / 255.0;
-                    selectionColor2.y = (var898 >> 8 & 255) / 255.0;
-                    selectionColor2.z = (var898 & 255) / 255.0;
-                    selectionColor2.w = (var898 >>> 24) / 255.0;
+                    var n3: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 10060031;
+                    selectionColor2.x = (n3 >> 16 & 255) / 255.0;
+                    selectionColor2.y = (n3 >> 8 & 255) / 255.0;
+                    selectionColor2.z = (n3 & 255) / 255.0;
+                    selectionColor2.w = (n3 >>> 24) / 255.0;
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
-                    var var942: h3d.Vector = this.selection.color;
-                    var var944: Null<Float> = 1.0;
-                    if (var944 == null) {
-                        var944 = 1.0;
+                    var color2: h3d.Vector = this.selection.color;
+                    var value4: Null<Float> = 1.0;
+                    if (value4 == null) {
+                        value4 = 1.0;
                     }
-                    var var954: Int = Std.int(cast(var944, Float) * 255.0) << 24 | 16777215;
-                    var942.x = (var954 >> 16 & 255) / 255.0;
-                    var942.y = (var954 >> 8 & 255) / 255.0;
-                    var942.z = (var954 & 255) / 255.0;
-                    var942.w = (var954 >>> 24) / 255.0;
+                    var n4: Int = Std.int(cast(value4, Float) * 255.0) << 24 | 16777215;
+                    color2.x = (n4 >> 16 & 255) / 255.0;
+                    color2.y = (n4 >> 8 & 255) / 255.0;
+                    color2.z = (n4 & 255) / 255.0;
+                    color2.w = (n4 >>> 24) / 255.0;
                 }
                 var selection4: HSprite = this.selection;
-                selection4.x = var844;
+                selection4.x = x2;
                 var selection5: HSprite = this.selection;
-                selection5.y = var866;
+                selection5.y = y2;
                 var cd4: Cooldown = this.cd;
                 var rtTimer8707 = this.cd;
                 cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer8707.baseFps, false, null);
@@ -3317,58 +3317,58 @@ class DefaultPause extends Pause {
                 cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller16: tool.Controller.ControllerAccess = this.controller;
-            var var1187: Bool = controller16.isDownDir(12);
-            var var1289: Bool;
-            if (!var1187) {
+            var isDownDir: Bool = controller16.isDownDir(12);
+            var flag: Bool;
+            if (!isDownDir) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                var1289 = !((controller2.isDownDir(10)) : Bool);
+                flag = !((controller2.isDownDir(10)) : Bool);
             } else {
-                var1289 = false;
+                flag = false;
             }
-            if (var1289) {
+            if (flag) {
                 var cd6: Cooldown = this.cd;
-                for (var1296 in cd6.cdList) {
-                    if (var1296.k == 218103808) {
-                        var cdList2: Array<CdInst> = cast cd6.cdList;
-                        cdList2.remove(var1296);
-                        var1296.frames = 0.0;
-                        var1296.cb = null;
-                        cd6.fastCheck.remove(var1296.k);
+                for (item in cd6.cdList) {
+                    if (item.k == 218103808) {
+                        var cdList: Array<CdInst> = cast cd6.cdList;
+                        cdList.remove(item);
+                        item.frames = 0.0;
+                        item.cb = null;
+                        cd6.fastCheck.remove(item.k);
                         break;
                     }
                 }
             }
             var controller17: tool.Controller.ControllerAccess = this.controller;
-            var var1386: Bool = controller17.isDown(27);
-            var var1467: Bool;
-            if (!var1386) {
+            var isDown: Bool = controller17.isDown(27);
+            var isDown2: Bool;
+            if (!isDown) {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
-                var1467 = controller3.isDown(12);
+                isDown2 = controller3.isDown(12);
             } else {
-                var1467 = true;
+                isDown2 = true;
             }
-            var var1667: Bool;
-            if (!var1467) {
+            var flag2: Bool;
+            if (!isDown2) {
                 var controller18: tool.Controller.ControllerAccess = this.controller;
-                var var1477: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n5: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller18.getCameraSticks(true);
                 var back = 31;
                 var forward = 29;
                 var rightDeadZone2: Null<Float> = controller18.rightDeadZone;
-                var1667 = (((if (controller18.isInputLocked()) 0.0 else if (controller18.parent.isHeld(back)) -1.0 * var1477 else if (controller18.parent.isHeld(forward)) 1.0 * var1477 else if (controller18.parent.gc == null) 0.0 else {
+                flag2 = (((if (controller18.isInputLocked()) 0.0 else if (controller18.parent.isHeld(back)) -1.0 * n5 else if (controller18.parent.isHeld(forward)) 1.0 * n5 else if (controller18.parent.gc == null) 0.0 else {
                     var total: Float = 0.0;
                     for (stick in cameraSticks) total += controller18.parent.gc.stickValue(stick, rightDeadZone2);
-                    total * var1477;
+                    total * n5;
                 })) : Float) < 0.0;
             } else {
-                var1667 = true;
+                flag2 = true;
             }
-            if (var1667) {
+            if (flag2) {
                 var weaLeft2: NewItemDesc = this.weaLeft;
                 if ((((weaLeft2.scrollableMask == null ? false : weaLeft2.scrollableContentHeight > weaLeft2.scrollableMask.height)) : Bool)) {
                     var scrollableContent2: h2d.Layers = weaLeft2.scrollableContent;
-                    var var1679: Float = scrollableContent2.y - Std.int(weaLeft2.get_pixelScale() * 5.0);
-                    scrollableContent2.y = var1679;
+                    var y3: Float = scrollableContent2.y - Std.int(weaLeft2.get_pixelScale() * 5.0);
+                    scrollableContent2.y = y3;
                     var scrollableContentY: Float = weaLeft2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
                         var scrollableContent3: h2d.Layers = weaLeft2.scrollableContent;
@@ -3382,8 +3382,8 @@ class DefaultPause extends Pause {
                 var weaRight2: NewItemDesc = this.weaRight;
                 if ((((weaRight2.scrollableMask == null ? false : weaRight2.scrollableContentHeight > weaRight2.scrollableMask.height)) : Bool)) {
                     var scrollableContent5: h2d.Layers = weaRight2.scrollableContent;
-                    var var1715: Float = scrollableContent5.y - Std.int(weaRight2.get_pixelScale() * 5.0);
-                    scrollableContent5.y = var1715;
+                    var y4: Float = scrollableContent5.y - Std.int(weaRight2.get_pixelScale() * 5.0);
+                    scrollableContent5.y = y4;
                     var scrollableContentY2: Float = weaRight2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
                         var scrollableContent6: h2d.Layers = weaRight2.scrollableContent;
@@ -3397,8 +3397,8 @@ class DefaultPause extends Pause {
                 var skillLeft2: NewItemDesc = this.skillLeft;
                 if ((((skillLeft2.scrollableMask == null ? false : skillLeft2.scrollableContentHeight > skillLeft2.scrollableMask.height)) : Bool)) {
                     var scrollableContent8: h2d.Layers = skillLeft2.scrollableContent;
-                    var var1751: Float = scrollableContent8.y - Std.int(skillLeft2.get_pixelScale() * 5.0);
-                    scrollableContent8.y = var1751;
+                    var y5: Float = scrollableContent8.y - Std.int(skillLeft2.get_pixelScale() * 5.0);
+                    scrollableContent8.y = y5;
                     var scrollableContentY3: Float = skillLeft2.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
                         var scrollableContent9: h2d.Layers = skillLeft2.scrollableContent;
@@ -3412,8 +3412,8 @@ class DefaultPause extends Pause {
                 var skillRight2: NewItemDesc = this.skillRight;
                 if ((((skillRight2.scrollableMask == null ? false : skillRight2.scrollableContentHeight > skillRight2.scrollableMask.height)) : Bool)) {
                     var scrollableContent11: h2d.Layers = skillRight2.scrollableContent;
-                    var var1787: Float = scrollableContent11.y - Std.int(skillRight2.get_pixelScale() * 5.0);
-                    scrollableContent11.y = var1787;
+                    var y6: Float = scrollableContent11.y - Std.int(skillRight2.get_pixelScale() * 5.0);
+                    scrollableContent11.y = y6;
                     var scrollableContentY4: Float = skillRight2.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
                         var scrollableContent12: h2d.Layers = skillRight2.scrollableContent;
@@ -3427,8 +3427,8 @@ class DefaultPause extends Pause {
                 var amulet2: NewItemDesc = this.amulet;
                 if ((((amulet2.scrollableMask == null ? false : amulet2.scrollableContentHeight > amulet2.scrollableMask.height)) : Bool)) {
                     var scrollableContent14: h2d.Layers = amulet2.scrollableContent;
-                    var var1823: Float = scrollableContent14.y - Std.int(amulet2.get_pixelScale() * 5.0);
-                    scrollableContent14.y = var1823;
+                    var y7: Float = scrollableContent14.y - Std.int(amulet2.get_pixelScale() * 5.0);
+                    scrollableContent14.y = y7;
                     var scrollableContentY5: Float = amulet2.scrollableContent.y;
                     if (scrollableContentY5 > 0.0) {
                         var scrollableContent15: h2d.Layers = amulet2.scrollableContent;
@@ -3441,36 +3441,36 @@ class DefaultPause extends Pause {
                 }
             }
             var controller19: tool.Controller.ControllerAccess = this.controller;
-            var var1925: Bool = controller19.isDown(26);
-            var var2008: Bool;
-            if (!var1925) {
+            var isDown3: Bool = controller19.isDown(26);
+            var isDown4: Bool;
+            if (!isDown3) {
                 var controller4: tool.Controller.ControllerAccess = this.controller;
-                var2008 = controller4.isDown(10);
+                isDown4 = controller4.isDown(10);
             } else {
-                var2008 = true;
+                isDown4 = true;
             }
-            var var2219: Bool;
-            if (!var2008) {
+            var flag3: Bool;
+            if (!isDown4) {
                 var controller20: tool.Controller.ControllerAccess = this.controller;
-                var var2018: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n6: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller20.getCameraSticks(true);
                 var back = 31;
                 var forward = 29;
                 var rightDeadZone3: Null<Float> = controller20.rightDeadZone;
-                var2219 = (((if (controller20.isInputLocked()) 0.0 else if (controller20.parent.isHeld(back)) -1.0 * var2018 else if (controller20.parent.isHeld(forward)) 1.0 * var2018 else if (controller20.parent.gc == null) 0.0 else {
+                flag3 = (((if (controller20.isInputLocked()) 0.0 else if (controller20.parent.isHeld(back)) -1.0 * n6 else if (controller20.parent.isHeld(forward)) 1.0 * n6 else if (controller20.parent.gc == null) 0.0 else {
                     var total: Float = 0.0;
                     for (stick in cameraSticks2) total += controller20.parent.gc.stickValue(stick, rightDeadZone3);
-                    total * var2018;
+                    total * n6;
                 })) : Float) > 0.0;
             } else {
-                var2219 = true;
+                flag3 = true;
             }
-            if (var2219) {
+            if (flag3) {
                 var weaLeft3: NewItemDesc = this.weaLeft;
                 if ((((weaLeft3.scrollableMask == null ? false : weaLeft3.scrollableContentHeight > weaLeft3.scrollableMask.height)) : Bool)) {
                     var scrollableContent17: h2d.Layers = weaLeft3.scrollableContent;
-                    var var2234: Float = scrollableContent17.y + Std.int(weaLeft3.get_pixelScale() * 5.0);
-                    scrollableContent17.y = var2234;
+                    var y8: Float = scrollableContent17.y + Std.int(weaLeft3.get_pixelScale() * 5.0);
+                    scrollableContent17.y = y8;
                     var scrollableContentY6: Float = weaLeft3.scrollableContent.y;
                     if (scrollableContentY6 > 0.0) {
                         var scrollableContent18: h2d.Layers = weaLeft3.scrollableContent;
@@ -3484,8 +3484,8 @@ class DefaultPause extends Pause {
                 var weaRight3: NewItemDesc = this.weaRight;
                 if ((((weaRight3.scrollableMask == null ? false : weaRight3.scrollableContentHeight > weaRight3.scrollableMask.height)) : Bool)) {
                     var scrollableContent20: h2d.Layers = weaRight3.scrollableContent;
-                    var var2270: Float = scrollableContent20.y + Std.int(weaRight3.get_pixelScale() * 5.0);
-                    scrollableContent20.y = var2270;
+                    var y9: Float = scrollableContent20.y + Std.int(weaRight3.get_pixelScale() * 5.0);
+                    scrollableContent20.y = y9;
                     var scrollableContentY7: Float = weaRight3.scrollableContent.y;
                     if (scrollableContentY7 > 0.0) {
                         var scrollableContent21: h2d.Layers = weaRight3.scrollableContent;
@@ -3499,8 +3499,8 @@ class DefaultPause extends Pause {
                 var skillLeft3: NewItemDesc = this.skillLeft;
                 if ((((skillLeft3.scrollableMask == null ? false : skillLeft3.scrollableContentHeight > skillLeft3.scrollableMask.height)) : Bool)) {
                     var scrollableContent23: h2d.Layers = skillLeft3.scrollableContent;
-                    var var2306: Float = scrollableContent23.y + Std.int(skillLeft3.get_pixelScale() * 5.0);
-                    scrollableContent23.y = var2306;
+                    var y10: Float = scrollableContent23.y + Std.int(skillLeft3.get_pixelScale() * 5.0);
+                    scrollableContent23.y = y10;
                     var scrollableContentY8: Float = skillLeft3.scrollableContent.y;
                     if (scrollableContentY8 > 0.0) {
                         var scrollableContent24: h2d.Layers = skillLeft3.scrollableContent;
@@ -3514,8 +3514,8 @@ class DefaultPause extends Pause {
                 var skillRight3: NewItemDesc = this.skillRight;
                 if ((((skillRight3.scrollableMask == null ? false : skillRight3.scrollableContentHeight > skillRight3.scrollableMask.height)) : Bool)) {
                     var scrollableContent26: h2d.Layers = skillRight3.scrollableContent;
-                    var var2342: Float = scrollableContent26.y + Std.int(skillRight3.get_pixelScale() * 5.0);
-                    scrollableContent26.y = var2342;
+                    var y11: Float = scrollableContent26.y + Std.int(skillRight3.get_pixelScale() * 5.0);
+                    scrollableContent26.y = y11;
                     var scrollableContentY9: Float = skillRight3.scrollableContent.y;
                     if (scrollableContentY9 > 0.0) {
                         var scrollableContent27: h2d.Layers = skillRight3.scrollableContent;
@@ -3529,8 +3529,8 @@ class DefaultPause extends Pause {
                 var amulet3: NewItemDesc = this.amulet;
                 if ((((amulet3.scrollableMask == null ? false : amulet3.scrollableContentHeight > amulet3.scrollableMask.height)) : Bool)) {
                     var scrollableContent29: h2d.Layers = amulet3.scrollableContent;
-                    var var2378: Float = scrollableContent29.y + Std.int(amulet3.get_pixelScale() * 5.0);
-                    scrollableContent29.y = var2378;
+                    var y12: Float = scrollableContent29.y + Std.int(amulet3.get_pixelScale() * 5.0);
+                    scrollableContent29.y = y12;
                     var scrollableContentY10: Float = amulet3.scrollableContent.y;
                     if (scrollableContentY10 > 0.0) {
                         var scrollableContent30: h2d.Layers = amulet3.scrollableContent;
@@ -3547,30 +3547,30 @@ class DefaultPause extends Pause {
                 this.startSwapBackpack();
             }
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            var var2562: Bool = controller5.isPressed(26);
-            var var102: Bool;
-            var var96: Bool;
-            if (!var2562) {
+            var isPressed: Bool = controller5.isPressed(26);
+            var flag4: Bool;
+            var flag5: Bool;
+            if (!isPressed) {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
-                var var2569: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n7: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks3: Array<Int> = controller6.getCameraSticks(true);
                 var back = 31;
                 var forward = 29;
                 var rightDeadZone4: Null<Float> = controller6.rightDeadZone;
-                if ((((if (controller6.isInputLocked()) 0.0 else if (controller6.parent.isHeld(back)) -1.0 * var2569 else if (controller6.parent.isHeld(forward)) 1.0 * var2569 else if (controller6.parent.gc == null) 0.0 else {
+                if ((((if (controller6.isInputLocked()) 0.0 else if (controller6.parent.isHeld(back)) -1.0 * n7 else if (controller6.parent.isHeld(forward)) 1.0 * n7 else if (controller6.parent.gc == null) 0.0 else {
                     var total: Float = 0.0;
                     for (stick in cameraSticks3) total += controller6.parent.gc.stickValue(stick, rightDeadZone4);
-                    total * var2569;
+                    total * n7;
                 })) : Float) >= 0.5) {
                     var lastDy2: Float = this.lastDy;
-                    var96 = (lastDy2 < 0.0 ? -lastDy2 : lastDy2) <= 0.3;
+                    flag5 = (lastDy2 < 0.0 ? -lastDy2 : lastDy2) <= 0.3;
                 } else {
-                    var96 = false;
+                    flag5 = false;
                 }
             } else {
-                var96 = true;
+                flag5 = true;
             }
-            if (var96) {
+            if (flag5) {
                 if (!this.movedLastFrame) {
                     this.perkPage--;
                     if (this.perkPage < 0) {
@@ -3581,30 +3581,30 @@ class DefaultPause extends Pause {
                 }
             } else {
                 var controller22: tool.Controller.ControllerAccess = this.controller;
-                var var2853 = controller22.isPressed(27);
-                var var3058: Bool;
-                if (!var2853) {
+                var isPressed2 = controller22.isPressed(27);
+                var flag6: Bool;
+                if (!isPressed2) {
                     var controller7: tool.Controller.ControllerAccess = this.controller;
-                    var var2858: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                    var n8: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks4: Array<Int> = controller7.getCameraSticks(true);
                     var back = 31;
                     var forward = 29;
                     var rightDeadZone5: Null<Float> = controller7.rightDeadZone;
-                    var var2874 = (((if (controller7.isInputLocked()) 0.0 else if (controller7.parent.isHeld(back)) -1.0 * var2858 else if (controller7.parent.isHeld(forward)) 1.0 * var2858 else if (controller7.parent.gc == null) 0.0 else {
+                    var value5 = (((if (controller7.isInputLocked()) 0.0 else if (controller7.parent.isHeld(back)) -1.0 * n8 else if (controller7.parent.isHeld(forward)) 1.0 * n8 else if (controller7.parent.gc == null) 0.0 else {
                         var total: Float = 0.0;
                         for (stick in cameraSticks4) total += controller7.parent.gc.stickValue(stick, rightDeadZone5);
-                        total * var2858;
+                        total * n8;
                     })) : Float);
-                    if (var2874 <= -0.5) {
+                    if (value5 <= -0.5) {
                         var lastDy3: Float = this.lastDy;
-                        var3058 = (lastDy3 < 0.0 ? -lastDy3 : lastDy3) <= 0.3;
+                        flag6 = (lastDy3 < 0.0 ? -lastDy3 : lastDy3) <= 0.3;
                     } else {
-                        var3058 = false;
+                        flag6 = false;
                     }
                 } else {
-                    var3058 = true;
+                    flag6 = true;
                 }
-                if (var3058) {
+                if (flag6) {
                     if (!this.movedLastFrame) {
                         this.perkPage++;
                         if (this.perkPage >= this.getPerkPagesCount()) {
@@ -3618,27 +3618,27 @@ class DefaultPause extends Pause {
                 }
             }
             var controller23: tool.Controller.ControllerAccess = this.controller;
-            var var3071: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+            var n9: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks5: Array<Int> = controller23.getCameraSticks(true);
             var back = 31;
             var forward = 29;
             var rightDeadZone6: Null<Float> = controller23.rightDeadZone;
-            this.lastDy = (((if (controller23.isInputLocked()) 0.0 else if (controller23.parent.isHeld(back)) -1.0 * var3071 else if (controller23.parent.isHeld(forward)) 1.0 * var3071 else if (controller23.parent.gc == null) 0.0 else {
+            this.lastDy = (((if (controller23.isInputLocked()) 0.0 else if (controller23.parent.isHeld(back)) -1.0 * n9 else if (controller23.parent.isHeld(forward)) 1.0 * n9 else if (controller23.parent.gc == null) 0.0 else {
                 var total: Float = 0.0;
                 for (stick in cameraSticks5) total += controller23.parent.gc.stickValue(stick, rightDeadZone6);
-                total * var3071;
+                total * n9;
             })) : Float);
             var controller24: tool.Controller.ControllerAccess = this.controller;
-            var var3347 = controller24.isPressed(14);
-            if (var3347) {
+            var isPressed3 = controller24.isPressed(14);
+            if (isPressed3) {
                 if (!this.locked) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     this.options[this.curOptionId].cb();
                 }
             } else {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var var3437 = controller8.isPressed(20);
-                if (var3437) {
+                var isPressed4 = controller8.isPressed(20);
+                if (isPressed4) {
                     if (pr.Game.ME.hero.inventory.nbWeapons >= 2) {
                         var cd7: Cooldown = this.cd;
                         cd7._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
@@ -3648,14 +3648,14 @@ class DefaultPause extends Pause {
                         this.weaLeft = this.weaRight;
                         this.weaRight = weaLeft4;
                         var tw3: Tweenie = this.tw;
-                        this.tw1 = tw3.create_(function(): Dynamic { return this.weaLeft.x; }, function(var1: Dynamic) {
+                        this.tw1 = tw3.create_(function(): Dynamic { return this.weaLeft.x; }, function(x3: Dynamic) {
                             var arg0WeaLeft: NewItemDesc = this.weaLeft;
-                            arg0WeaLeft.x = cast(var1, Float);
+                            arg0WeaLeft.x = cast(x3, Float);
                         }, null, weaLeftX, null, 200.0);
                         var tw4: Tweenie = this.tw;
-                        this.tw2 = tw4.create_(function(): Dynamic { return this.weaRight.x; }, function(var1: Dynamic) {
+                        this.tw2 = tw4.create_(function(): Dynamic { return this.weaRight.x; }, function(x3: Dynamic) {
                             var arg0WeaRight: NewItemDesc = this.weaRight;
-                            arg0WeaRight.x = cast(var1, Float);
+                            arg0WeaRight.x = cast(x3, Float);
                         }, null, weaRightX, null, 200.0);
                         pr.Game.ME.hero.inventory.swapWeapons();
                         pr.Game.ME.hero.onEquipedItemsChange(true);
@@ -3663,8 +3663,8 @@ class DefaultPause extends Pause {
                     }
                 } else {
                     var controller9: tool.Controller.ControllerAccess = this.controller;
-                    var var3594 = controller9.isPressed(21);
-                    if (var3594) {
+                    var isPressed5 = controller9.isPressed(21);
+                    if (isPressed5) {
                         var cd8: Cooldown = this.cd;
                         cd8._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
                         var skillLeftX: Float = this.skillLeft.x;
@@ -3673,29 +3673,29 @@ class DefaultPause extends Pause {
                         this.skillLeft = this.skillRight;
                         this.skillRight = skillLeft4;
                         var tw5: Tweenie = this.tw;
-                        this.tw1 = tw5.create_(function(): Dynamic { return this.skillLeft.x; }, function(var1: Dynamic) {
+                        this.tw1 = tw5.create_(function(): Dynamic { return this.skillLeft.x; }, function(x3: Dynamic) {
                             var arg0SkillLeft: NewItemDesc = this.skillLeft;
-                            arg0SkillLeft.x = cast(var1, Float);
+                            arg0SkillLeft.x = cast(x3, Float);
                         }, null, skillLeftX, null, 200.0);
                         var tw6: Tweenie = this.tw;
-                        this.tw2 = tw6.create_(function(): Dynamic { return this.skillRight.x; }, function(var1: Dynamic) {
+                        this.tw2 = tw6.create_(function(): Dynamic { return this.skillRight.x; }, function(x3: Dynamic) {
                             var arg0SkillRight: NewItemDesc = this.skillRight;
-                            arg0SkillRight.x = cast(var1, Float);
+                            arg0SkillRight.x = cast(x3, Float);
                         }, null, skillRightX, null, 200.0);
                         pr.Game.ME.hero.inventory.swapSkills();
                         pr.Game.ME.hero.onEquipedItemsChange(true);
                         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_switch_active.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     } else {
                         var controller10: tool.Controller.ControllerAccess = this.controller;
-                        var var3766: Bool = controller10.isPressed(16);
-                        var var3847: Bool;
-                        if (!var3766) {
+                        var isPressed6: Bool = controller10.isPressed(16);
+                        var isPressed7: Bool;
+                        if (!isPressed6) {
                             var controller11: tool.Controller.ControllerAccess = this.controller;
-                            var3847 = controller11.isPressed(8);
+                            isPressed7 = controller11.isPressed(8);
                         } else {
-                            var3847 = true;
+                            isPressed7 = true;
                         }
-                        if (var3847) {
+                        if (isPressed7) {
                             this.shouldClose = true;
                         }
                     }
@@ -3704,7 +3704,7 @@ class DefaultPause extends Pause {
             if (this.shouldClose) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 var tw7: Tweenie = this.tw;
-                tw7.create_(function(): Dynamic { return this.root.alpha; }, function(var1: Dynamic): Void { this.root.alpha = cast(var1, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
+                tw7.create_(function(): Dynamic { return this.root.alpha; }, function(x3: Dynamic): Void { this.root.alpha = cast(x3, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
                 if (this.controller != null) {
                     this.controller.dispose();
                 }
@@ -3718,12 +3718,12 @@ class DefaultPause extends Pause {
     }
 
     public override function postUpdate(): Void {
-        var var15: Float = this.ftime * 0.1;
+        var value: Float = this.ftime * 0.1;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }
-        var var19: Float = 0.2 * Math.cos(var15 * cast(v02, Float));
-        this.selection.alpha = 0.8 + var19;
+        var value2: Float = 0.2 * Math.cos(value * cast(v02, Float));
+        this.selection.alpha = 0.8 + value2;
     }
 }

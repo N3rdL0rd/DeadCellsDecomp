@@ -12,7 +12,7 @@ class HolyFire extends Entity {
     public var tickRate: Float;
 
     public function new(parent: Entity, item: tool.InventItem, lvl: pr.Level, px: Float, py: Float) {
-        var var17: String;
+        var enumParam: String;
         super(lvl, Std.int(px * 0.041666666666666664), Std.int(py * 0.041666666666666664));
         this.item = item;
         this.parent = parent;
@@ -21,33 +21,33 @@ class HolyFire extends Entity {
             var itemKind: tool.InventItemKind = item.kind;
             switch (itemKind) {
                 case Weapon(enumParam110):
-                    var17 = enumParam110;
+                    enumParam = enumParam110;
                 case Active(enumParam111):
-                    var17 = enumParam111;
+                    enumParam = enumParam111;
                 case Talisman(enumParam112):
-                    var17 = enumParam112;
+                    enumParam = enumParam112;
                 case BagItem(enumParam113):
-                    var17 = enumParam113;
+                    enumParam = enumParam113;
                 case __D_Passive:
-                    var17 = null;
+                    enumParam = null;
                 case Consumable(enumParam114):
-                    var17 = enumParam114;
+                    enumParam = enumParam114;
                 case PreciousLoot(enumParam115):
-                    var17 = enumParam115;
+                    enumParam = enumParam115;
                 case Meta(enumParam116):
-                    var17 = enumParam116;
+                    enumParam = enumParam116;
                 case Perk(enumParam117):
-                    var17 = enumParam117;
+                    enumParam = enumParam117;
                 case Skin(enumParam118):
-                    var17 = enumParam118;
+                    enumParam = enumParam118;
                 case Head(enumParam119):
-                    var17 = enumParam119;
+                    enumParam = enumParam119;
                 case Aspect(enumParam120):
-                    var17 = enumParam120;
+                    enumParam = enumParam120;
                 case BossRushStatueUnlock(enumParam121):
-                    var17 = enumParam121;
+                    enumParam = enumParam121;
             }
-            item._itemData = dataItem.byId.get(var17);
+            item._itemData = dataItem.byId.get(enumParam);
         }
         var itemInf: Rows.ItemRow2 = (cast item._itemData);
         this.hei = cast(itemInf.props.height, Float) * 24.0;
@@ -63,85 +63,85 @@ class HolyFire extends Entity {
     }
 
     public override function init(): Void {
-        var var9: String;
+        var enumParam: String;
         super.init();
-        var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            switch (kind) {
                 case Weapon(enumParam42):
-                    var9 = enumParam42;
+                    enumParam = enumParam42;
                 case Active(enumParam43):
-                    var9 = enumParam43;
+                    enumParam = enumParam43;
                 case Talisman(enumParam44):
-                    var9 = enumParam44;
+                    enumParam = enumParam44;
                 case BagItem(enumParam45):
-                    var9 = enumParam45;
+                    enumParam = enumParam45;
                 case __D_Passive:
-                    var9 = null;
+                    enumParam = null;
                 case Consumable(enumParam46):
-                    var9 = enumParam46;
+                    enumParam = enumParam46;
                 case PreciousLoot(enumParam47):
-                    var9 = enumParam47;
+                    enumParam = enumParam47;
                 case Meta(enumParam48):
-                    var9 = enumParam48;
+                    enumParam = enumParam48;
                 case Perk(enumParam49):
-                    var9 = enumParam49;
+                    enumParam = enumParam49;
                 case Skin(enumParam50):
-                    var9 = enumParam50;
+                    enumParam = enumParam50;
                 case Head(enumParam51):
-                    var9 = enumParam51;
+                    enumParam = enumParam51;
                 case Aspect(enumParam52):
-                    var9 = enumParam52;
+                    enumParam = enumParam52;
                 case BossRushStatueUnlock(enumParam53):
-                    var9 = enumParam53;
+                    enumParam = enumParam53;
             }
-            item3._itemData = dataItem.byId.get(var9);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var itemInf: Rows.ItemRow2 = (cast item3._itemData);
+        var itemInf: Rows.ItemRow2 = (cast item._itemData);
         this.tickRate = cast(itemInf.props.tick, Float);
         super.createLight(1129841, 2.0, cast(itemInf.props.height, Float) * 1.5, 0.75);
     }
 
     public override function initGfx(): Void {
-        var var9: String;
+        var enumParam: String;
         super.initGfx();
-        var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            switch (kind) {
                 case Weapon(enumParam97):
-                    var9 = enumParam97;
+                    enumParam = enumParam97;
                 case Active(enumParam98):
-                    var9 = enumParam98;
+                    enumParam = enumParam98;
                 case Talisman(enumParam99):
-                    var9 = enumParam99;
+                    enumParam = enumParam99;
                 case BagItem(enumParam100):
-                    var9 = enumParam100;
+                    enumParam = enumParam100;
                 case __D_Passive:
-                    var9 = null;
+                    enumParam = null;
                 case Consumable(enumParam101):
-                    var9 = enumParam101;
+                    enumParam = enumParam101;
                 case PreciousLoot(enumParam102):
-                    var9 = enumParam102;
+                    enumParam = enumParam102;
                 case Meta(enumParam103):
-                    var9 = enumParam103;
+                    enumParam = enumParam103;
                 case Perk(enumParam104):
-                    var9 = enumParam104;
+                    enumParam = enumParam104;
                 case Skin(enumParam105):
-                    var9 = enumParam105;
+                    enumParam = enumParam105;
                 case Head(enumParam106):
-                    var9 = enumParam106;
+                    enumParam = enumParam106;
                 case Aspect(enumParam107):
-                    var9 = enumParam107;
+                    enumParam = enumParam107;
                 case BossRushStatueUnlock(enumParam108):
-                    var9 = enumParam108;
+                    enumParam = enumParam108;
             }
-            item3._itemData = dataItem.byId.get(var9);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var itemInf: Rows.ItemRow2 = (cast item3._itemData);
+        var itemInf: Rows.ItemRow2 = (cast item._itemData);
         super.initSprite(Assets.fx, "fxHolyWaterFireStart", 0.5, 0.75, null, null, null, null);
         this.spr.get_anim().play("fxHolyWaterFireStart", null, null).play("fxHolyWaterFireLoop", 99999, true);
         this.spr.blendMode = h2d.BlendMode.Add;
@@ -164,48 +164,48 @@ class HolyFire extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: String;
+        var enumParam: String;
         var eCd: tool.Cooldown;
-        var var79: Float;
-        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-        var var39: Bool;
+        var value: Float;
+        var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
+        var flag: Bool;
         var dotDmg: Float;
         super.fixedUpdate();
-        var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            switch (kind) {
                 case Weapon(enumParam110):
-                    var10 = enumParam110;
+                    enumParam = enumParam110;
                 case Active(enumParam111):
-                    var10 = enumParam111;
+                    enumParam = enumParam111;
                 case Talisman(enumParam112):
-                    var10 = enumParam112;
+                    enumParam = enumParam112;
                 case BagItem(enumParam113):
-                    var10 = enumParam113;
+                    enumParam = enumParam113;
                 case __D_Passive:
-                    var10 = null;
+                    enumParam = null;
                 case Consumable(enumParam114):
-                    var10 = enumParam114;
+                    enumParam = enumParam114;
                 case PreciousLoot(enumParam115):
-                    var10 = enumParam115;
+                    enumParam = enumParam115;
                 case Meta(enumParam116):
-                    var10 = enumParam116;
+                    enumParam = enumParam116;
                 case Perk(enumParam117):
-                    var10 = enumParam117;
+                    enumParam = enumParam117;
                 case Skin(enumParam118):
-                    var10 = enumParam118;
+                    enumParam = enumParam118;
                 case Head(enumParam119):
-                    var10 = enumParam119;
+                    enumParam = enumParam119;
                 case Aspect(enumParam120):
-                    var10 = enumParam120;
+                    enumParam = enumParam120;
                 case BossRushStatueUnlock(enumParam121):
-                    var10 = enumParam121;
+                    enumParam = enumParam121;
             }
-            item3._itemData = dataItem.byId.get(var10);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var itemInf: Rows.ItemRow2 = (cast item3._itemData);
+        var itemInf: Rows.ItemRow2 = (cast item._itemData);
         var area: tool.Area = new tool.Area(this.radius, this.hei);
         area.setRelativePos(this, 0.0, 0.0);
         if (area != null && ui.Console.ME.flags.exists("area")) {
@@ -214,24 +214,24 @@ class HolyFire extends Entity {
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
         th.filterByArea(area);
-        var var25: Array<Entity> = ([] : Array<Entity>);
-        for (var32 in th.currents) {
-            if (!var32.out) {
-                var25.push(var32.e);
+        var entitys: Array<Entity> = ([] : Array<Entity>);
+        for (current in th.currents) {
+            if (!current.out) {
+                entitys.push(current.e);
             }
         }
-        var targets: Array<Entity> = var25;
+        var targets: Array<Entity> = entitys;
         for (e in targets) {
             eCd = e.cd;
-            var79 = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
-            fastCheck2 = eCd.fastCheck;
+            value = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
+            fastCheck = eCd.fastCheck;
             if (eCd.fastCheck.exists(-1870659584)) {
-                var39 = true;
+                flag = true;
             } else {
-                eCd._setF(-1870659584, var79, false);
-                var39 = false;
+                eCd._setF(-1870659584, value, false);
+                flag = false;
             }
-            if (!var39) {
+            if (!flag) {
                 dotDmg = (cast this.parent : en.Hero).getDoTValue(this.item, itemInf.props.dps2, e, null);
                 e.setAffectS(88, cast(itemInf.props.duration2, Float), dotDmg, null);
             }

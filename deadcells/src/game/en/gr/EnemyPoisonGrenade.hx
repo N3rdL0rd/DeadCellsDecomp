@@ -21,16 +21,16 @@ class EnemyPoisonGrenade extends en.Grenade {
     public override function initGfx(): Void {
         super.initGfx();
         {
-            var spr2: HSprite = this.spr;
+            var spr: HSprite = this.spr;
             var assetsGameElements: SpriteLib = Assets.gameElements;
             var rtRandom = Std.random;
-            var lib2: SpriteLib = spr2.lib;
+            var lib: SpriteLib = spr.lib;
             var rtFrame = 0;
-            if (rtFrame < 0 || !lib2.groups.exists("bodyPart") || (lib2.groups.get("bodyPart") : LibGroup).frames.length <= rtFrame) {
+            if (rtFrame < 0 || !lib.groups.exists("bodyPart") || (lib.groups.get("bodyPart") : LibGroup).frames.length <= rtFrame) {
                 throw "Unknown group " + "bodyPart";
             }
-            var var9: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("bodyPart") : LibGroup).frames.length);
-            spr2.set(assetsGameElements, "bodyPart", var9);
+            var n: Int = (rtRandom == null ? Std.random : rtRandom)((lib.groups.get("bodyPart") : LibGroup).frames.length);
+            spr.set(assetsGameElements, "bodyPart", n);
         }
         var sprPivot: SpritePivot = this.spr.pivot;
         sprPivot.centerFactorX = 0.5;
@@ -42,28 +42,28 @@ class EnemyPoisonGrenade extends en.Grenade {
         super.set_sprAlpha(0.9);
         {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
-            var rtSpriteRandom25: ((Int) -> Int) = Std.random;
-            var rtSpriteParent35: h2d.Object = null;
-            var rtSpriteZero25: Int = 0;
-            if (rtSpriteZero25 < 0 || !assetsGameElements2.groups.exists("bodyPart") || rtSpriteZero25 >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
+            var rtSpriteRandom: ((Int) -> Int) = Std.random;
+            var rtSpriteParent: h2d.Object = null;
+            var rtSpriteZero: Int = 0;
+            if (rtSpriteZero < 0 || !assetsGameElements2.groups.exists("bodyPart") || rtSpriteZero >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
             }
-            var var38: Null<Int> = (rtSpriteRandom25 == null ? Std.random : rtSpriteRandom25)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length);
-            var rtSpriteSmooth35: Null<Bool> = null;
-            if (var38 == null) {
-                var38 = 0;
+            var n2: Null<Int> = (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length);
+            var rtSpriteSmooth: Null<Bool> = null;
+            if (n2 == null) {
+                n2 = 0;
             }
-            var hSprite: HSprite = new HSprite(assetsGameElements2, "bodyPart", var38);
-            if (rtSpriteParent35 != null) {
-                rtSpriteParent35.addChild(hSprite);
+            var hSprite: HSprite = new HSprite(assetsGameElements2, "bodyPart", n2);
+            if (rtSpriteParent != null) {
+                rtSpriteParent.addChild(hSprite);
             }
-            var pivot3: SpritePivot = hSprite.pivot;
-            pivot3.centerFactorX = 0.0;
-            pivot3.centerFactorY = 0.0;
-            pivot3.usingFactor = true;
-            pivot3.isUndefined = false;
-            if (rtSpriteSmooth35 != null) {
-                hSprite.smooth = rtSpriteSmooth35;
+            var pivot: SpritePivot = hSprite.pivot;
+            pivot.centerFactorX = 0.0;
+            pivot.centerFactorY = 0.0;
+            pivot.usingFactor = true;
+            pivot.isUndefined = false;
+            if (rtSpriteSmooth != null) {
+                hSprite.smooth = rtSpriteSmooth;
             }
             this.sec = hSprite;
         }
@@ -74,18 +74,18 @@ class EnemyPoisonGrenade extends en.Grenade {
         secPivot.isUndefined = false;
         this._level.scroller.addChildAt(this.sec, Const.DP_ROOM_BACK);
         var secColor: h3d.Vector = this.sec.color;
-        var var164: Null<Float> = 1.0;
-        if (var164 == null) {
-            var164 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var10: Int = Std.int(cast(var164, Float) * 255.0) << 24 | 10662943;
-        secColor.x = (var10 >> 16 & 255) / 255.0;
-        secColor.y = (var10 >> 8 & 255) / 255.0;
-        secColor.z = (var10 & 255) / 255.0;
-        secColor.w = (var10 >>> 24) / 255.0;
-        var sec2: HSprite = this.sec;
-        sec2.scaleX = 1.8;
-        sec2.scaleY = 1.8;
+        var n3: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10662943;
+        secColor.x = (n3 >> 16 & 255) / 255.0;
+        secColor.y = (n3 >> 8 & 255) / 255.0;
+        secColor.z = (n3 & 255) / 255.0;
+        secColor.w = (n3 >>> 24) / 255.0;
+        var sec: HSprite = this.sec;
+        sec.scaleX = 1.8;
+        sec.scaleY = 1.8;
         this.sec.alpha = 0.66;
     }
 
@@ -98,9 +98,9 @@ class EnemyPoisonGrenade extends en.Grenade {
 
     public override function dispose(): Void {
         super.dispose();
-        var sec2: HSprite = this.sec;
-        if (sec2 != null && sec2.parent != null) {
-            sec2.parent.removeChild(sec2);
+        var sec: HSprite = this.sec;
+        if (sec != null && sec.parent != null) {
+            sec.parent.removeChild(sec);
         }
         this.sec = null;
     }
@@ -108,8 +108,8 @@ class EnemyPoisonGrenade extends en.Grenade {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.r += (this.dx + this.bdx) * 0.8 * super.get_tmod();
-        var spr2: HSprite = this.spr;
-        spr2.rotation = this.r;
+        var spr: HSprite = this.spr;
+        spr.rotation = this.r;
         if (!this.cd._hasSetF(1811939328, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.tailPoison((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 6451747);
         }

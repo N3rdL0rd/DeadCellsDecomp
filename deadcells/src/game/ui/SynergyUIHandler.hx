@@ -18,24 +18,24 @@ class SynergyUIHandler {
         }
         var inventoryItems: Array<tool.InventItem> = cast pr.Game.ME.hero.inventory.items;
         for (i in inventoryItems) {
-            var var22: Bool;
+            var flag: Bool;
             if (i.canHaveSynergy()) {
-                var var52: Int;
-                var52 = -1;
-                var var53: Int;
-                var53 = -1;
-                for (var13 in ui.SynergyUIHandler.excludedItems) {
-                    var53++;
-                    if (var13 == i) {
-                        var52 = var53;
+                var n: Int;
+                n = -1;
+                var n2: Int;
+                n2 = -1;
+                for (excludedItem in ui.SynergyUIHandler.excludedItems) {
+                    n2++;
+                    if (excludedItem == i) {
+                        n = n2;
                         break;
                     }
                 }
-                var22 = var52 >= 0;
+                flag = n >= 0;
             } else {
-                var22 = true;
+                flag = true;
             }
-            if (var22) {
+            if (flag) {
                 continue;
             }
             c += i.countSynergy(synergy, trigger);
@@ -48,22 +48,22 @@ class SynergyUIHandler {
     }
 
     public static function hasSynergyCombo(synergy: String, i: tool.InventItem): Bool {
-        var var12: Bool;
+        var flag: Bool;
         if (i != null) {
-            var var5: Int = -1;
-            var var6: Int = -1;
-            for (var2 in ui.SynergyUIHandler.excludedItems) {
-                var6++;
-                if (var2 == i) {
-                    var5 = var6;
+            var n: Int = -1;
+            var n2: Int = -1;
+            for (excludedItem in ui.SynergyUIHandler.excludedItems) {
+                n2++;
+                if (excludedItem == i) {
+                    n = n2;
                     break;
                 }
             }
-            var12 = var5 >= 0;
+            flag = n >= 0;
         } else {
-            var12 = false;
+            flag = false;
         }
-        if (var12) {
+        if (flag) {
             return false;
         }
         var sTrigger: Bool = ui.SynergyUIHandler.hasSynergy(synergy, true);
@@ -97,30 +97,30 @@ class SynergyUIHandler {
     public static function getSynergyIcon(synergy: String, i: tool.InventItem): String {
         var combo: Bool = ui.SynergyUIHandler.hasSynergyCombo(synergy, i);
         var t: String = "{";
-        var var4: String = synergy;
+        var synergy2: String = synergy;
         switch (synergy) {
             case "Bleed":
-                var4 = "iconSynergyBleed";
+                synergy2 = "iconSynergyBleed";
             case "BlueFire":
-                var4 = "iconSynergyBlueFire";
+                synergy2 = "iconSynergyBlueFire";
             case "Electric":
-                var4 = "iconSynergyElectric";
+                synergy2 = "iconSynergyElectric";
             case "Fire":
-                var4 = "iconSynergyFire";
+                synergy2 = "iconSynergyFire";
             case "Ice":
-                var4 = "iconSynergyIce";
+                synergy2 = "iconSynergyIce";
             case "Oil":
-                var4 = "iconSynergyOil";
+                synergy2 = "iconSynergyOil";
             case "Poison":
-                var4 = "iconSynergyPoison";
+                synergy2 = "iconSynergyPoison";
             case "Root":
-                var4 = "iconSynergyRoot";
+                synergy2 = "iconSynergyRoot";
             case "Slow":
-                var4 = "iconSynergySlow";
+                synergy2 = "iconSynergySlow";
             case "Stun":
-                var4 = "iconSynergyStun";
+                synergy2 = "iconSynergyStun";
         }
-        t = t + var4;
+        t = t + synergy2;
         if (combo) {
             t = t + "On";
         }
@@ -139,16 +139,16 @@ class SynergyUIHandler {
 
     public static function addIncludedItem(item: tool.InventItem): Void {
         ui.SynergyUIHandler.removeExcludedItem(item);
-        var var5: Int = -1;
-        var var6: Int = -1;
-        for (var2 in ui.SynergyUIHandler.includedItems) {
-            var6++;
-            if (var2 == item) {
-                var5 = var6;
+        var n: Int = -1;
+        var n2: Int = -1;
+        for (includedItem in ui.SynergyUIHandler.includedItems) {
+            n2++;
+            if (includedItem == item) {
+                n = n2;
                 break;
             }
         }
-        if (var5 >= 0) {
+        if (n >= 0) {
             return;
         }
         ui.SynergyUIHandler.includedItems.push(item);

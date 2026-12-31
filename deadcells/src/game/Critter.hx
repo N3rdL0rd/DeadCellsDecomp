@@ -48,13 +48,13 @@ class Critter {
         this.reactivateCurF = 99999.0;
         this.reactivateMaxF = 60.0 * (10.0 + Math.random() * 10.0);
         this.spr = new HSpriteBE(this.level.sbCritters, Assets.gameElements, "todoPink");
-        var spr2: HSpriteBE = this.spr;
-        var pivot2: SpritePivot = spr2.pivot;
-        pivot2.centerFactorX = 0.5;
-        pivot2.centerFactorY = 1.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        spr2.updateTile();
+        var spr: HSpriteBE = this.spr;
+        var pivot: SpritePivot = spr.pivot;
+        pivot.centerFactorX = 0.5;
+        pivot.centerFactorY = 1.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        spr.updateTile();
         this.spr.visible = false;
     }
 
@@ -64,15 +64,15 @@ class Critter {
         cd2.fastCheck = new haxe.ds.IntMap<Dynamic>();
         var levelViewport: Viewport = this.level.viewport;
         var pad: Int = 100;
-        var var28: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
-        var var13: Bool;
-        if ((var28 < 0.0 ? -var28 : var28) <= ((levelViewport.wid >> 1) + pad : Float)) {
-            var var41: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
-            var13 = (var41 < 0.0 ? -var41 : var41) <= ((levelViewport.hei >> 1) + pad : Float);
+        var value: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
+        var active: Bool;
+        if ((value < 0.0 ? -value : value) <= ((levelViewport.wid >> 1) + pad : Float)) {
+            var value2: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
+            active = (value2 < 0.0 ? -value2 : value2) <= ((levelViewport.hei >> 1) + pad : Float);
         } else {
-            var13 = false;
+            active = false;
         }
-        this.active = var13;
+        this.active = active;
         this.wasOffScreen = false;
         this.cx = this.origin.cx;
         this.cy = this.origin.cy;
@@ -81,8 +81,8 @@ class Critter {
         this.dx = this.dy = 0.0;
         this.invalidateBounds = true;
         this.radius = 6.0;
-        var var62: Int = Std.random(2) * 2 - 1;
-        @:bypassAccessor this.dir = var62 > 0 ? 1 : (var62 < 0 ? -1 : this.dir);
+        var n: Int = Std.random(2) * 2 - 1;
+        @:bypassAccessor this.dir = n > 0 ? 1 : (n < 0 ? -1 : this.dir);
         this.scale = 1.0;
         this.frict = 0.7;
         this.onScreenPersistenceS = 0.0;
@@ -121,9 +121,9 @@ class Critter {
     }
 
     public function relocate(x: Int, y: Int): Void {
-        var origin2: tool.CPoint = this.origin;
-        origin2.cx = x;
-        origin2.cy = y;
+        var origin: tool.CPoint = this.origin;
+        origin.cx = x;
+        origin.cy = y;
         this.pf = this.lastPf = null;
         this.cx = this.origin.cx;
         this.cy = this.origin.cy;
@@ -131,16 +131,16 @@ class Critter {
 
     public function dispose(): Void {
         if (this.label != null) {
-            var label2: Text = this.label;
-            if (label2 != null && label2.parent != null) {
-                label2.parent.removeChild(label2);
+            var label: Text = this.label;
+            if (label != null && label.parent != null) {
+                label.parent.removeChild(label);
             }
             this.label = null;
         }
         if (this.debugBounds != null) {
-            var debugBounds2: h2d.Graphics = this.debugBounds;
-            if (debugBounds2 != null && debugBounds2.parent != null) {
-                debugBounds2.parent.removeChild(debugBounds2);
+            var debugBounds: h2d.Graphics = this.debugBounds;
+            if (debugBounds != null && debugBounds.parent != null) {
+                debugBounds.parent.removeChild(debugBounds);
             }
             this.debugBounds = null;
         }
@@ -154,9 +154,9 @@ class Critter {
 
     public function setLabel(v: Dynamic, col: Null<Int> = 16777215): Void {
         if (v == null && this.label != null) {
-            var label2: Text = this.label;
-            if (label2 != null && label2.parent != null) {
-                label2.parent.removeChild(label2);
+            var label: Text = this.label;
+            if (label != null && label.parent != null) {
+                label.parent.removeChild(label);
             }
             this.label = null;
         }
@@ -180,10 +180,10 @@ class Critter {
         this.spr.scaleX = this.scale * this.dir;
         this.spr.scaleY = this.scale;
         if (this.label != null) {
-            var label2: Text = this.label;
-            var var40: Float = (this.cx + this.xr) * 24.0 - this.label.get_textWidth() * this.label.scaleX * 0.5;
-            label2.x = var40;
-            label2.y = (this.cy + this.yr) * 24.0 + 8.0;
+            var label: Text = this.label;
+            var x: Float = (this.cx + this.xr) * 24.0 - this.label.get_textWidth() * this.label.scaleX * 0.5;
+            label.x = x;
+            label.y = (this.cy + this.yr) * 24.0 + 8.0;
         }
     }
 
@@ -194,22 +194,22 @@ class Critter {
         this.active = false;
         this.spr.visible = false;
         if (this.spr._animManager != null) {
-            var spr2: HSpriteBE = this.spr;
-            if (spr2._animManager == null) {
-                spr2._animManager = new AnimManager(spr2);
-                if (spr2.batch != null) {
-                    spr2.batch.hasUpdate = true;
+            var spr: HSpriteBE = this.spr;
+            if (spr._animManager == null) {
+                spr._animManager = new AnimManager(spr);
+                if (spr.batch != null) {
+                    spr.batch.hasUpdate = true;
                 }
-                if (spr2.onAnimManAlloc != null) {
-                    spr2.onAnimManAlloc(spr2._animManager);
+                if (spr.onAnimManAlloc != null) {
+                    spr.onAnimManAlloc(spr._animManager);
                 }
             }
-            spr2._animManager.stopWithoutStateAnims(null, null);
+            spr._animManager.stopWithoutStateAnims(null, null);
         }
         if (this.debugBounds != null) {
-            var debugBounds2: h2d.Graphics = this.debugBounds;
-            if (debugBounds2 != null && debugBounds2.parent != null) {
-                debugBounds2.parent.removeChild(debugBounds2);
+            var debugBounds: h2d.Graphics = this.debugBounds;
+            if (debugBounds != null && debugBounds.parent != null) {
+                debugBounds.parent.removeChild(debugBounds);
             }
             this.debugBounds = null;
         }
@@ -224,38 +224,38 @@ class Critter {
     }
 
     public function inactiveFixedUpdate(): Void {
-        var var11: Bool;
-        var var14: Bool;
+        var flag: Bool;
+        var flag2: Bool;
         if (this.reactivateCurF < this.reactivateMaxF) {
             this.reactivateCurF += 1.0;
             return;
         }
         var levelViewport: Viewport = this.level.viewport;
         var marginA: Int = (cast 100);
-        var var24: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
-        if ((var24 < 0.0 ? -var24 : var24) <= ((levelViewport.wid >> 1) + marginA : Float)) {
-            var var38: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
-            var11 = (var38 < 0.0 ? -var38 : var38) <= ((levelViewport.hei >> 1) + marginA : Float);
+        var value: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
+        if ((value < 0.0 ? -value : value) <= ((levelViewport.wid >> 1) + marginA : Float)) {
+            var value2: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
+            flag = (value2 < 0.0 ? -value2 : value2) <= ((levelViewport.hei >> 1) + marginA : Float);
         } else {
-            var11 = false;
+            flag = false;
         }
-        if (!var11) {
+        if (!flag) {
             this.wasOffScreen = true;
         }
         if (this.wasOffScreen) {
             var levelViewport2: Viewport = this.level.viewport;
             var marginB: Int = (cast 100);
-            var var56: Float = (this.cx + this.xr) * 24.0 - levelViewport2.x;
-            if ((var56 < 0.0 ? -var56 : var56) <= ((levelViewport2.wid >> 1) + marginB : Float)) {
-                var var70: Float = (this.cy + this.yr) * 24.0 - levelViewport2.y;
-                var14 = (var70 < 0.0 ? -var70 : var70) <= ((levelViewport2.hei >> 1) + marginB : Float);
+            var value3: Float = (this.cx + this.xr) * 24.0 - levelViewport2.x;
+            if ((value3 < 0.0 ? -value3 : value3) <= ((levelViewport2.wid >> 1) + marginB : Float)) {
+                var value4: Float = (this.cy + this.yr) * 24.0 - levelViewport2.y;
+                flag2 = (value4 < 0.0 ? -value4 : value4) <= ((levelViewport2.hei >> 1) + marginB : Float);
             } else {
-                var14 = false;
+                flag2 = false;
             }
         } else {
-            var14 = false;
+            flag2 = false;
         }
-        if (var14) {
+        if (flag2) {
             this.wasOffScreen = false;
             this.active = true;
             this.init();
@@ -273,30 +273,30 @@ class Critter {
     }
 
     public function fixedUpdate(): Void {
-        var var9: Bool;
+        var hasColl: Bool;
         if (this.yr == 1.0) {
             var levelMap: LevelMap = this.level.map;
             var cx2: Int = this.cx;
-            var var33: Int = this.cy + 1;
-            var9 = levelMap.hasColl(cx2, var33);
+            var n: Int = this.cy + 1;
+            hasColl = levelMap.hasColl(cx2, n);
         } else {
-            var9 = false;
+            hasColl = false;
         }
-        if (var9 && this.dy == 0.0 && this.pf == null) {
+        if (hasColl && this.dy == 0.0 && this.pf == null) {
             var levelMap2: LevelMap = this.level.map;
             this.pf = levelMap2.platformGrid[this.cx + this.cy * levelMap2.wid];
             this.lastPf = this.pf;
         }
-        var var18: Bool;
+        var hasColl2: Bool;
         if (this.yr == 1.0) {
             var levelMap3: LevelMap = this.level.map;
             var cx3: Int = this.cx;
-            var var65: Int = this.cy + 1;
-            var18 = levelMap3.hasColl(cx3, var65);
+            var n2: Int = this.cy + 1;
+            hasColl2 = levelMap3.hasColl(cx3, n2);
         } else {
-            var18 = false;
+            hasColl2 = false;
         }
-        if ((!var18 || this.dy != 0.0) && this.pf != null) {
+        if ((!hasColl2 || this.dy != 0.0) && this.pf != null) {
             this.pf = null;
         }
         if (this.dx != 0.0) {
@@ -311,8 +311,8 @@ class Critter {
                 this.cx--;
             }
             this.dx *= this.frict;
-            var var106: Float = this.dx;
-            if ((var106 < 0.0 ? -var106 : var106) <= 0.02) {
+            var dx: Float = this.dx;
+            if ((dx < 0.0 ? -dx : dx) <= 0.02) {
                 this.dx = 0.0;
             }
         }
@@ -328,23 +328,23 @@ class Critter {
                 this.cy--;
             }
             this.dy *= this.frict;
-            var var132: Float = this.dy;
-            if ((var132 < 0.0 ? -var132 : var132) <= 0.02) {
+            var dy: Float = this.dy;
+            if ((dy < 0.0 ? -dy : dy) <= 0.02) {
                 this.dy = 0.0;
             }
         }
-        var map2: LevelMap = this.level.map;
+        var map: LevelMap = this.level.map;
         var cx4: Int = this.cx;
         var cy4: Int = this.cy;
-        if (cx4 < 0 || cx4 >= map2.wid || cy4 < 0 || cy4 >= map2.hei) {
+        if (cx4 < 0 || cx4 >= map.wid || cy4 < 0 || cy4 >= map.hei) {
             this.reset();
         } else {
             var levelViewport: Viewport = this.level.viewport;
             var pad: Int = 100;
-            var var154: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
-            var var169: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
-            var var21: Bool = ((var154 < 0.0 ? -var154 : var154) <= ((levelViewport.wid >> 1) + pad : Float)) && ((var169 < 0.0 ? -var169 : var169) <= ((levelViewport.hei >> 1) + pad : Float));
-            if (var21) {
+            var value: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
+            var value2: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
+            var flag: Bool = ((value < 0.0 ? -value : value) <= ((levelViewport.wid >> 1) + pad : Float)) && ((value2 < 0.0 ? -value2 : value2) <= ((levelViewport.hei >> 1) + pad : Float));
+            if (flag) {
                 this.cd._setCd(356515840, this.onScreenPersistenceS * this.cd.baseFps, false, null);
             } else {
                 if (!this.cd.fastCheck.exists(356515840)) {

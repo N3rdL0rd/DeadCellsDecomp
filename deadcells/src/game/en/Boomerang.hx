@@ -23,7 +23,7 @@ class Boomerang extends Entity {
     public var backHits: Int = 0;
 
     public function new(from: Entity, i: tool.InventItem, ang: Float) {
-        var var16: String;
+        var enumParam: String;
         super(from._level, 0, 0);
         this.item = i;
         if (i._itemData == null) {
@@ -31,40 +31,40 @@ class Boomerang extends Entity {
             var iKind: tool.InventItemKind = i.kind;
             switch (iKind) {
                 case Weapon(enumParam162):
-                    var16 = enumParam162;
+                    enumParam = enumParam162;
                 case Active(enumParam163):
-                    var16 = enumParam163;
+                    enumParam = enumParam163;
                 case Talisman(enumParam164):
-                    var16 = enumParam164;
+                    enumParam = enumParam164;
                 case BagItem(enumParam165):
-                    var16 = enumParam165;
+                    enumParam = enumParam165;
                 case __D_Passive:
-                    var16 = null;
+                    enumParam = null;
                 case Consumable(enumParam166):
-                    var16 = enumParam166;
+                    enumParam = enumParam166;
                 case PreciousLoot(enumParam167):
-                    var16 = enumParam167;
+                    enumParam = enumParam167;
                 case Meta(enumParam168):
-                    var16 = enumParam168;
+                    enumParam = enumParam168;
                 case Perk(enumParam169):
-                    var16 = enumParam169;
+                    enumParam = enumParam169;
                 case Skin(enumParam170):
-                    var16 = enumParam170;
+                    enumParam = enumParam170;
                 case Head(enumParam171):
-                    var16 = enumParam171;
+                    enumParam = enumParam171;
                 case Aspect(enumParam172):
-                    var16 = enumParam172;
+                    enumParam = enumParam172;
                 case BossRushStatueUnlock(enumParam173):
-                    var16 = enumParam173;
+                    enumParam = enumParam173;
             }
-            i._itemData = dataItem.byId.get(var16);
+            i._itemData = dataItem.byId.get(enumParam);
         }
         this.inf = (cast i._itemData);
         this.parent = from;
-        var var78: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
-        super.setBrutalityTier(var78);
-        super.setSurvivalTier(var78);
-        super.setTacticTier(var78);
+        var n: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
+        super.setBrutalityTier(n);
+        super.setSurvivalTier(n);
+        super.setTacticTier(n);
         super.set_team(this.parent._team);
         this.ang = ang;
         this.comingBack = false;
@@ -74,22 +74,22 @@ class Boomerang extends Entity {
         this.frict = cast(this.inf.props.frict, Float);
         this.hei = 24.0;
         this.radius = this.hei * 0.5;
-        var var88: Int = (this.parent.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var88) {
-            this.onDirChange(var88);
+        var dir: Int = (this.parent.dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var88;
+        @:bypassAccessor this.dir = dir;
         this.isAlwaysUpdated = true;
         super.setPosPixel(from.get_shootX(), from.get_shootY());
         this.origin = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        var var19: Float = Math.cos(ang);
-        var19 *= cast(this.inf.props.speed, Float);
-        var19 *= 3.0;
-        this.dx = var19;
-        var19 = Math.sin(ang);
-        var19 *= cast(this.inf.props.speed, Float);
-        var19 *= 3.0;
-        this.dy = var19;
+        var dx: Float = Math.cos(ang);
+        dx *= cast(this.inf.props.speed, Float);
+        dx *= 3.0;
+        this.dx = dx;
+        dx = Math.sin(ang);
+        dx *= cast(this.inf.props.speed, Float);
+        dx *= 3.0;
+        this.dy = dx;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1400897536, cast(this.inf.props.duration, Float) * this.cd.baseFps, false);
         var audioRecv = this._level.lAudio;
@@ -136,14 +136,14 @@ class Boomerang extends Entity {
 
     public override function onStep(): Void {
         super.onStep();
-        var var2: LevelMap = this._level == null ? null : this._level.map;
+        var levelMap: LevelMap = this._level == null ? null : this._level.map;
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        var b: Bool = cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || (var2.collisions[cx2 + cy2 * var2.wid] & 1) != 0;
+        var b: Bool = cx2 < 0 || cx2 >= levelMap.wid || cy2 < 0 || cy2 >= levelMap.hei || (levelMap.collisions[cx2 + cy2 * levelMap.wid] & 1) != 0;
         if (!b) {
-            var lastStablePt2: tool.CPoint = this.lastStablePt;
-            lastStablePt2.cx = this.cx;
-            lastStablePt2.cy = this.cy;
+            var lastStablePt: tool.CPoint = this.lastStablePt;
+            lastStablePt.cx = this.cx;
+            lastStablePt.cy = this.cy;
         }
     }
 
@@ -153,23 +153,23 @@ class Boomerang extends Entity {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var37: Int = -1681915904 | (e.__uid & 2097151);
-        var var38: Float = cast(this.inf.props.tick, Float) * this.cd.baseFps;
-        var var17: Bool;
-        if (cd2.fastCheck.exists(var37)) {
-            var17 = true;
+        var n: Int = -1681915904 | (e.__uid & 2097151);
+        var value: Float = cast(this.inf.props.tick, Float) * this.cd.baseFps;
+        var flag: Bool;
+        if (cd2.fastCheck.exists(n)) {
+            flag = true;
         } else {
-            cd2._setF(var37, var38, false);
-            var17 = false;
+            cd2._setF(n, value, false);
+            flag = false;
         }
-        if (!var17 && this.onTouchTarget(e)) {
+        if (!flag && this.onTouchTarget(e)) {
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(1000341504, 99999.0 * this.cd.baseFps, false);
             this.updateSkin();
-            var parent2: Entity = this.parent;
-            var var91: Float = this.backHits / cast(this.inf.props.count, Int);
-            var var92: Int = (parent2 == null ? this.dir : ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            this.dx = -var92 * cast(this.inf.props.bump, Float) * (1.0 - (var91 < 0.0 ? 0.0 : (var91 > 1.0 ? 1.0 : var91))) * (0.8 + Math.random() * 0.19999999999999996);
+            var parent: Entity = this.parent;
+            var value2: Float = this.backHits / cast(this.inf.props.count, Int);
+            var dir: Int = (parent == null ? this.dir : ((parent.cx + parent.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            this.dx = -dir * cast(this.inf.props.bump, Float) * (1.0 - (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2))) * (0.8 + Math.random() * 0.19999999999999996);
             this.dy = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             if (this.comingBack) {
                 this.backHits++;
@@ -183,122 +183,122 @@ class Boomerang extends Entity {
     }
 
     public function retrieve(): Void {
-        var var9: Bool;
-        var var66: Bool;
-        var var28: Bool;
+        var flag: Bool;
+        var flag2: Bool;
+        var flag3: Bool;
         var kind2: tool.InventItemKind;
-        var var26: String;
+        var enumParam: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var33: Bool;
+        var flag4: Bool;
         var maxAmmo: Int;
-        var var38: Int;
-        var var37: Int;
+        var maxAmmo2: Int;
+        var maxAmmo3: Int;
         var cd2: tool.Cooldown = this.cd;
-        var var45: Float = 99999.0 * this.cd.baseFps;
+        var value: Float = 99999.0 * this.cd.baseFps;
         if (cd2.fastCheck.exists(1358954496)) {
-            var9 = true;
+            flag = true;
         } else {
-            cd2._setF(1358954496, var45, false);
-            var9 = false;
+            cd2._setF(1358954496, value, false);
+            flag = false;
         }
-        if (!var9 && this.parent != null) {
-            var parent2: Entity = this.parent;
-            var66 = parent2.life > 0 && !parent2.destroyed;
+        if (!flag && this.parent != null) {
+            var parent: Entity = this.parent;
+            flag2 = parent.life > 0 && !parent.destroyed;
         } else {
-            var66 = false;
+            flag2 = false;
         }
-        if (var66) {
-            var item2: tool.InventItem = this.item;
-            var var69: Int = item2.ammo + 1;
+        if (flag2) {
+            var item: tool.InventItem = this.item;
+            var n: Int = item.ammo + 1;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                var28 = false;
+                flag3 = false;
             } else {
-                kind2 = item2.kind;
+                kind2 = item.kind;
                 switch (kind2) {
                     case Weapon(enumParam129):
-                        var26 = enumParam129;
+                        enumParam = enumParam129;
                     case Active(enumParam130):
-                        var26 = enumParam130;
+                        enumParam = enumParam130;
                     case Talisman(enumParam131):
-                        var26 = enumParam131;
+                        enumParam = enumParam131;
                     case BagItem(enumParam132):
-                        var26 = enumParam132;
+                        enumParam = enumParam132;
                     case __D_Passive:
-                        var26 = null;
+                        enumParam = null;
                     case Consumable(enumParam133):
-                        var26 = enumParam133;
+                        enumParam = enumParam133;
                     case PreciousLoot(enumParam134):
-                        var26 = enumParam134;
+                        enumParam = enumParam134;
                     case Meta(enumParam135):
-                        var26 = enumParam135;
+                        enumParam = enumParam135;
                     case Perk(enumParam136):
-                        var26 = enumParam136;
+                        enumParam = enumParam136;
                     case Skin(enumParam137):
-                        var26 = enumParam137;
+                        enumParam = enumParam137;
                     case Head(enumParam138):
-                        var26 = enumParam138;
+                        enumParam = enumParam138;
                     case Aspect(enumParam139):
-                        var26 = enumParam139;
+                        enumParam = enumParam139;
                     case BossRushStatueUnlock(enumParam140):
-                        var26 = enumParam140;
+                        enumParam = enumParam140;
                 }
-                var28 = var26 != null;
+                flag3 = enumParam != null;
             }
-            if (var28) {
-                if (item2._itemData == null) {
+            if (flag3) {
+                if (item._itemData == null) {
                     dataItem = Data.item;
-                    kind3 = item2.kind;
+                    kind3 = item.kind;
                     switch (kind3) {
                         case Weapon(enumParam141):
-                            var26 = enumParam141;
+                            enumParam = enumParam141;
                         case Active(enumParam142):
-                            var26 = enumParam142;
+                            enumParam = enumParam142;
                         case Talisman(enumParam143):
-                            var26 = enumParam143;
+                            enumParam = enumParam143;
                         case BagItem(enumParam144):
-                            var26 = enumParam144;
+                            enumParam = enumParam144;
                         case __D_Passive:
-                            var26 = null;
+                            enumParam = null;
                         case Consumable(enumParam145):
-                            var26 = enumParam145;
+                            enumParam = enumParam145;
                         case PreciousLoot(enumParam146):
-                            var26 = enumParam146;
+                            enumParam = enumParam146;
                         case Meta(enumParam147):
-                            var26 = enumParam147;
+                            enumParam = enumParam147;
                         case Perk(enumParam148):
-                            var26 = enumParam148;
+                            enumParam = enumParam148;
                         case Skin(enumParam149):
-                            var26 = enumParam149;
+                            enumParam = enumParam149;
                         case Head(enumParam150):
-                            var26 = enumParam150;
+                            enumParam = enumParam150;
                         case Aspect(enumParam151):
-                            var26 = enumParam151;
+                            enumParam = enumParam151;
                         case BossRushStatueUnlock(enumParam152):
-                            var26 = enumParam152;
+                            enumParam = enumParam152;
                     }
-                    item2._itemData = dataItem.byId.get(var26);
+                    item._itemData = dataItem.byId.get(enumParam);
                 }
-                var33 = item2._itemData.commonProps.ammo != null;
+                flag4 = item._itemData.commonProps.ammo != null;
             } else {
-                var33 = false;
+                flag4 = false;
             }
-            if (var33) {
-                maxAmmo = item2.getMaxAmmo();
-                if (var69 < 0) {
-                    var38 = 0;
+            if (flag4) {
+                maxAmmo = item.getMaxAmmo();
+                if (n < 0) {
+                    maxAmmo2 = 0;
                 } else {
-                    if (maxAmmo < var69) {
-                        var38 = maxAmmo;
+                    if (maxAmmo < n) {
+                        maxAmmo2 = maxAmmo;
                     } else {
-                        var38 = var69;
+                        maxAmmo2 = n;
                     }
                 }
-                var37 = var38;
+                maxAmmo3 = maxAmmo2;
             } else {
-                var37 = var69;
+                maxAmmo3 = n;
             }
-            @:bypassAccessor item2.ammo = var37;
+            @:bypassAccessor item.ammo = maxAmmo3;
             HUD.ME.updateAmmo(this.item);
         }
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.3, 9742526);
@@ -328,116 +328,116 @@ class Boomerang extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.onPostUpdate();
-        var spr2: HSprite = this.spr;
-        var var24: Float = spr2.rotation + 0.25 * this.dir * super.get_tmod();
-        spr2.rotation = var24;
+        var spr: HSprite = this.spr;
+        var rotation: Float = spr.rotation + 0.25 * this.dir * super.get_tmod();
+        spr.rotation = rotation;
         if (!this.cd._hasSetF(-1679818752, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.tailBoomerang(this, this.isPowerful, (this.isPowerful ? 16755712 : 8166321));
         }
     }
 
     public override function fixedUpdate(): Void {
-        var var53: Bool;
+        var flag: Bool;
         if (this.parent != null) {
             var parent3: Entity = this.parent;
-            var53 = !(parent3.life > 0 && !parent3.destroyed);
+            flag = !(parent3.life > 0 && !parent3.destroyed);
         } else {
-            var53 = true;
+            flag = true;
         }
-        if (var53) {
+        if (flag) {
             super.destroy();
             return;
         }
         if (this.comingBack) {
             var parent4: Entity = this.parent;
-            var var8: Float = (parent4 == null ? 0.0 : Math.atan2((parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent4.cx + parent4.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var value: Float = (parent4 == null ? 0.0 : Math.atan2((parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent4.cx + parent4.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var ang2: Float = this.ang;
-            var var88: Float = var8;
-            while (var88 < -3.141592653589793) {
-                var88 += 6.283185307179586;
+            var value2: Float = value;
+            while (value2 < -3.141592653589793) {
+                value2 += 6.283185307179586;
             }
-            while (var88 > 3.141592653589793) {
-                var88 -= 6.283185307179586;
+            while (value2 > 3.141592653589793) {
+                value2 -= 6.283185307179586;
             }
-            var var95: Float = ang2;
-            while (var95 < -3.141592653589793) {
-                var95 += 6.283185307179586;
+            var ang: Float = ang2;
+            while (ang < -3.141592653589793) {
+                ang += 6.283185307179586;
             }
-            while (var95 > 3.141592653589793) {
-                var95 -= 6.283185307179586;
+            while (ang > 3.141592653589793) {
+                ang -= 6.283185307179586;
             }
-            var var101: Float = var88 - var95;
-            while (var101 < -3.141592653589793) {
-                var101 += 6.283185307179586;
+            var value3: Float = value2 - ang;
+            while (value3 < -3.141592653589793) {
+                value3 += 6.283185307179586;
             }
-            while (var101 > 3.141592653589793) {
-                var101 -= 6.283185307179586;
+            while (value3 > 3.141592653589793) {
+                value3 -= 6.283185307179586;
             }
-            if ((var101 < 0.0 ? -var101 : var101) >= 1.57) {
+            if ((value3 < 0.0 ? -value3 : value3) >= 1.57) {
                 this.dx *= 0.85;
                 this.dy *= 0.85;
             }
 this.ang += ({
             var parent2: Entity = this.parent;
-            var var116: Float = (parent2 == null ? 0.0 : Math.atan2((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent2.cx + parent2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var value4: Float = (parent2 == null ? 0.0 : Math.atan2((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent2.cx + parent2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var ang4: Float = this.ang;
-            var var149: Float = var116;
-            while (var149 < -3.141592653589793) {
-                var149 += 6.283185307179586;
+            var value5: Float = value4;
+            while (value5 < -3.141592653589793) {
+                value5 += 6.283185307179586;
             }
-            while (var149 > 3.141592653589793) {
-                var149 -= 6.283185307179586;
+            while (value5 > 3.141592653589793) {
+                value5 -= 6.283185307179586;
             }
-            var var156: Float = ang4;
-            while (var156 < -3.141592653589793) {
-                var156 += 6.283185307179586;
+            var ang3: Float = ang4;
+            while (ang3 < -3.141592653589793) {
+                ang3 += 6.283185307179586;
             }
-            while (var156 > 3.141592653589793) {
-                var156 -= 6.283185307179586;
+            while (ang3 > 3.141592653589793) {
+                ang3 -= 6.283185307179586;
             }
-            var var162: Float = var149 - var156;
-            while (var162 < -3.141592653589793) {
-                var162 += 6.283185307179586;
+            var value6: Float = value5 - ang3;
+            while (value6 < -3.141592653589793) {
+                value6 += 6.283185307179586;
             }
-            while (var162 > 3.141592653589793) {
-                var162 -= 6.283185307179586;
+            while (value6 > 3.141592653589793) {
+                value6 -= 6.283185307179586;
             }
-            var162;
+            value6;
             }) * cast(this.inf.props.ang, Float);
         } else {
-            var origin2: tool.FPoint = this.origin;
-            var x2: Float = origin2.x;
-            var y2: Float = origin2.y;
-            var var178: Float = (this.cx + this.xr) * 24.0;
-            var var188: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            if (Math.sqrt((var178 - x2) * (var178 - x2) + (var188 - y2) * (var188 - y2)) / 24.0 >= this.maxDistCase) {
+            var origin: tool.FPoint = this.origin;
+            var x2: Float = origin.x;
+            var y2: Float = origin.y;
+            var value7: Float = (this.cx + this.xr) * 24.0;
+            var value8: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            if (Math.sqrt((value7 - x2) * (value7 - x2) + (value8 - y2) * (value8 - y2)) / 24.0 >= this.maxDistCase) {
                 this.comeBack(false);
             }
         }
-        var var29: LevelMap = (this._level == null ? null : this._level.map);
-        var var204: Int = this.cx + this.dir;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var n: Int = this.cx + this.dir;
         var cy2: Int = this.cy;
-        var var37: Bool;
-        if (var29.hasColl(var204, cy2)) {
+        var flag2: Bool;
+        if (levelMap.hasColl(n, cy2)) {
             var dx2: Float = this.dx;
-            var37 = (dx2 > 0.0 ? 1 : (dx2 < 0.0 ? -1 : 0)) == this.dir;
+            flag2 = (dx2 > 0.0 ? 1 : (dx2 < 0.0 ? -1 : 0)) == this.dir;
         } else {
-            var37 = false;
+            flag2 = false;
         }
-        if ((var37 && (this.dir == -1 && this.xr <= 0.6 || this.dir == 1 && this.xr >= 0.4)) && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
+        if ((flag2 && (this.dir == -1 && this.xr <= 0.6 || this.dir == 1 && this.xr >= 0.4)) && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
             this.comeBack(true);
         }
-        var var33: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy3: Int = this.cy;
-        var var283: Bool;
-        if (var33.hasColl(cx2, cy3)) {
+        var flag3: Bool;
+        if (levelMap2.hasColl(cx2, cy3)) {
             var dx3: Float = this.dx;
-            var283 = (dx3 > 0.0 ? 1 : (dx3 < 0.0 ? -1 : 0)) == this.dir;
+            flag3 = (dx3 > 0.0 ? 1 : (dx3 < 0.0 ? -1 : 0)) == this.dir;
         } else {
-            var283 = false;
+            flag3 = false;
         }
-        if (var283 && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
+        if (flag3 && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
             this.comeBack(true);
         }
         this.dx += Math.cos(this.ang) * cast(this.inf.props.speed, Float) * (this.cd.fastCheck.exists(127926272) ? 0.5 : 1.0);
@@ -446,30 +446,30 @@ this.ang += ({
         if (!this.destroyed) {
             this.onFixedUpdate();
         }
-        var var386: Bool;
+        var flag4: Bool;
         if (this.comingBack) {
             var parent5: Entity = this.parent;
-            var var353: Float;
+            var value9: Float;
             if (parent5 == null) {
-                var353 = 99999.0;
+                value9 = 99999.0;
             } else {
-                var var355: Float;
+                var value10: Float;
                 if (parent5 == null) {
-                    var355 = 99999.0;
+                    value10 = 99999.0;
                 } else {
-                    var var365: Float;
-                    var365 = this.cx + this.xr - (parent5.cx + parent5.xr);
-                    var var380: Float;
-                    var380 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei);
-                    var355 = var365 * var365 + var380 * var380;
+                    var value11: Float;
+                    value11 = this.cx + this.xr - (parent5.cx + parent5.xr);
+                    var value12: Float;
+                    value12 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei);
+                    value10 = value11 * value11 + value12 * value12;
                 }
-                var353 = Math.sqrt(var355);
+                value9 = Math.sqrt(value10);
             }
-            var386 = var353 <= 0.6;
+            flag4 = value9 <= 0.6;
         } else {
-            var386 = false;
+            flag4 = false;
         }
-        if (var386) {
+        if (flag4) {
             this.retrieve();
         } else {
             if (!this.cd.fastCheck.exists(1400897536)) {

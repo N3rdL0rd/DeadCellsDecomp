@@ -66,31 +66,31 @@ class DookuInteraction {
         var hasUses: Bool = this.uses < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxUses;
         var isInCd: Bool = this.parent.cd.fastCheck.exists(1130364928 | (this.ID & 2097151));
         var isInCinematic: Bool = this.parent._level.game.hasCinematic();
-        var var21: Bool;
+        var flag: Bool;
         if (this.parent._level.game.hero != null) {
             var gameHero: en.Hero = this.parent._level.game.hero;
-            var var22: Room;
+            var roomAt: Room;
             if (gameHero._level == null) {
-                var22 = null;
+                roomAt = null;
             } else {
-                var var23: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
-                var22 = var23.getRoomAt(gameHero.cx, gameHero.cy);
+                var levelMap: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+                roomAt = levelMap.getRoomAt(gameHero.cx, gameHero.cy);
             }
-            var21 = var22 != null;
+            flag = roomAt != null;
         } else {
-            var21 = false;
+            flag = false;
         }
         var isInSpecialRoom: Bool;
-        if (var21) {
+        if (flag) {
             var gameHero2: en.Hero = this.parent._level.game.hero;
-            var var57: Room;
+            var roomAt2: Room;
             if (gameHero2._level == null) {
-                var57 = null;
+                roomAt2 = null;
             } else {
-                var var59: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
-                var57 = var59.getRoomAt(gameHero2.cx, gameHero2.cy);
+                var levelMap2: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
+                roomAt2 = levelMap2.getRoomAt(gameHero2.cx, gameHero2.cy);
             }
-            isInSpecialRoom = var57.rType == "Special";
+            isInSpecialRoom = roomAt2.rType == "Special";
         } else {
             isInSpecialRoom = false;
         }
@@ -100,9 +100,9 @@ class DookuInteraction {
     public function onTriggerFail(): Void {
         if (!this.parent.cd.fastCheck.exists(1130364928 | (this.ID & 2097151))) {
             var parentCd2: tool.Cooldown = this.parent.cd;
-            var var30: Int = 1130364928 | (this.ID & 2097151);
+            var n: Int = 1130364928 | (this.ID & 2097151);
             var parentCd: tool.Cooldown = this.parent.cd;
-            parentCd2._setF(var30, (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).retryCd * parentCd.baseFps, false);
+            parentCd2._setF(n, (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).retryCd * parentCd.baseFps, false);
         }
     }
 
@@ -111,16 +111,16 @@ class DookuInteraction {
         this.startupTimer = ((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time + ((cast Data.dookuInteraction.byId.get(this.parent.type) : Rows.DookuInteractionRow).startup.time + (cast Data.dookuInteraction.byId.get(this.parent.type) : Rows.DookuInteractionRow).execute.time)) * 60.0;
         if ((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.anim != null) {
             this.parent.delayer.addS(null, function() {
-                var play2: AnimManager = this.parent.spr.get_anim().play((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.anim, null, null);
+                var play: AnimManager = this.parent.spr.get_anim().play((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.anim, null, null);
                 var startupTime: Float = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time;
-                if (!play2.destroyed && play2.stack.length > 0) {
+                if (!play.destroyed && play.stack.length > 0) {
                     var sprLib: SpriteLib;
-                    sprLib = play2.spr.lib;
-                    var group2: String;
-                    group2 = play2.stack[0].group;
-                    var var24: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
-                    var spd: Float = var24.anim.length * (1.0 / startupTime / 30.0);
-                    play2.stack[play2.stack.length - 1].speed = spd;
+                    sprLib = play.spr.lib;
+                    var group: String;
+                    group = play.stack[0].group;
+                    var currentGroup: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
+                    var spd: Float = currentGroup.anim.length * (1.0 / startupTime / 30.0);
+                    play.stack[play.stack.length - 1].speed = spd;
                 }
             }, (cast Data.dookuInteraction.byId.get(this.parent.type) : Rows.DookuInteractionRow).startup.time + (cast Data.dookuInteraction.byId.get(this.parent.type) : Rows.DookuInteractionRow).execute.time);
         }
@@ -141,16 +141,16 @@ class DookuInteraction {
         this.executeTimer = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute.time * 60.0;
         var execute2: { var anim: String; var sfx: String; var time: Float; } = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute;
         if (execute2.anim != null) {
-            var play2: AnimManager = this.parent.spr.get_anim().play((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute.anim, null, null);
+            var play: AnimManager = this.parent.spr.get_anim().play((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute.anim, null, null);
             var executeTime: Float = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute.time;
-            if (!play2.destroyed && play2.stack.length > 0) {
+            if (!play.destroyed && play.stack.length > 0) {
                 var sprLib: SpriteLib;
-                sprLib = play2.spr.lib;
-                var group2: String;
-                group2 = play2.stack[0].group;
-                var var25: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
-                var spd: Float = var25.anim.length * (1.0 / executeTime / 30.0);
-                play2.stack[play2.stack.length - 1].speed = spd;
+                sprLib = play.spr.lib;
+                var group: String;
+                group = play.stack[0].group;
+                var currentGroup: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
+                var spd: Float = currentGroup.anim.length * (1.0 / executeTime / 30.0);
+                play.stack[play.stack.length - 1].speed = spd;
             }
         }
         var execute3: { var anim: String; var sfx: String; var time: Float; } = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute;
@@ -173,8 +173,8 @@ class DookuInteraction {
                     cd3 = parent4.cd;
                     var get2: tool.Cooldown.ToolCdInst;
                     get2 = parent4.cd.fastCheck.get(226492416);
-                    var var145: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd2._setF(226492416, var145 / parent4.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    cd2._setF(226492416, frames / parent4.cd.baseFps * 0.7 * cd3.baseFps, false);
                     parent4.lastSay.hideBg();
                     parent4.lastSay.tf.set_textColor(16777215);
                 }
@@ -192,16 +192,16 @@ class DookuInteraction {
         this.recoveryTimer = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).recovery.time * 60.0;
         var recovery2: { var anim: String; var sfx: String; var time: Float; } = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).recovery;
         if (recovery2.anim != null) {
-            var play2: AnimManager = this.parent.spr.get_anim().play((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).recovery.anim, null, null);
+            var play: AnimManager = this.parent.spr.get_anim().play((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).recovery.anim, null, null);
             var recoveryTime: Float = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).recovery.time;
-            if (!play2.destroyed && play2.stack.length > 0) {
+            if (!play.destroyed && play.stack.length > 0) {
                 var sprLib: SpriteLib;
-                sprLib = play2.spr.lib;
-                var group2: String;
-                group2 = play2.stack[0].group;
-                var var25: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
-                var spd: Float = var25.anim.length * (1.0 / recoveryTime / 30.0);
-                play2.stack[play2.stack.length - 1].speed = spd;
+                sprLib = play.spr.lib;
+                var group: String;
+                group = play.stack[0].group;
+                var currentGroup: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
+                var spd: Float = currentGroup.anim.length * (1.0 / recoveryTime / 30.0);
+                play.stack[play.stack.length - 1].speed = spd;
             }
         }
         var recovery3: { var anim: String; var sfx: String; var time: Float; } = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).recovery;
@@ -229,54 +229,54 @@ class DookuInteraction {
     public function getPlatformPointNextToTarget(target: Entity): h2d.col.IPoint {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(target.cx, target.cy, Std.int((cast Data.dookuInteraction.byId.get(this.parent.type) : Rows.DookuInteractionRow).maxDist)) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var var92: Bool;
+            var flag: Bool;
             if (!(((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y - 1)))) {
-                var92 = !(((target._level == null ? null : target._level.map)).hasColl(element1.x, element1.y));
+                flag = !(((target._level == null ? null : target._level.map)).hasColl(element1.x, element1.y));
             } else {
-                var92 = false;
+                flag = false;
             }
-            var var38: Bool;
-            if (var92) {
-                var38 = ((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y + 1));
+            var hasColl: Bool;
+            if (flag) {
+                hasColl = ((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y + 1));
             } else {
-                var38 = false;
+                hasColl = false;
             }
-            return var38;
+            return hasColl;
         });
         dh.score(function(element2) {
-            var var141: LevelMap = (target._level == null ? null : target._level.map);
-            return var141.platformGrid[element2.x + element2.y * var141.wid] == target.get_pf() ? 10.0 : 0.0;
+            var levelMap: LevelMap = (target._level == null ? null : target._level.map);
+            return levelMap.platformGrid[element2.x + element2.y * levelMap.wid] == target.get_pf() ? 10.0 : 0.0;
         });
         dh.score(function(element3) {
-            var var177: Float = target.cx + target.xr;
-            var var183: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
-            var var187: Float = element3.x + 0.5;
-            var var190: Float = element3.y + 0.5;
-            return -Math.sqrt((var177 - var187) * (var177 - var187) + (var183 - var190) * (var183 - var190));
+            var value: Float = target.cx + target.xr;
+            var value2: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
+            var value3: Float = element3.x + 0.5;
+            var value4: Float = element3.y + 0.5;
+            return -Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4));
         });
         dh.score(function(element4) {
-            var var223: Float = target.cx + target.xr;
-            var var231: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
-            var var235: Float = element4.x + 0.5;
-            var var239: Float = element4.y + 0.5;
-            return Math.sqrt((var223 - var235) * (var223 - var235) + (var231 - var239) * (var231 - var239)) < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).minDist ? -99.0 : 0.0;
+            var value5: Float = target.cx + target.xr;
+            var value6: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
+            var value7: Float = element4.x + 0.5;
+            var value8: Float = element4.y + 0.5;
+            return Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8)) < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).minDist ? -99.0 : 0.0;
         });
         dh.score(function(element5) {
-            var var282: Float = target.cx + target.xr;
-            var var290: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
-            var var294: Float = element5.x + 0.5;
-            var var298: Float = element5.y + 0.5;
-            return Math.sqrt((var282 - var294) * (var282 - var294) + (var290 - var298) * (var290 - var298)) > (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxDist ? -99.0 : 0.0;
+            var value9: Float = target.cx + target.xr;
+            var value10: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
+            var value11: Float = element5.x + 0.5;
+            var value12: Float = element5.y + 0.5;
+            return Math.sqrt((value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12)) > (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxDist ? -99.0 : 0.0;
         });
         return dh.getBest();
     }
 
     public function getDookuDir(): Int {
-        var parent2: en.dookuInteractions.DookuInteractionsManager = this.parent;
+        var parent: en.dookuInteractions.DookuInteractionsManager = this.parent;
         var parentHero: en.Hero = this.parent.hero;
         if (parentHero == null) {
-            return parent2.dir;
+            return parent.dir;
         }
-        return ((parentHero.cx + parentHero.xr) * 24.0 < (parent2.cx + parent2.xr) * 24.0 ? -1 : 1);
+        return ((parentHero.cx + parentHero.xr) * 24.0 < (parent.cx + parent.xr) * 24.0 ? -1 : 1);
     }
 }

@@ -16,9 +16,9 @@ class EncounterRichter extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
     }, 0, null);
         this.cm.__add(() -> {
-        var hero2: en.Hero = this.hero;
-        var var17: cine.dlcp.EncounterRichter = this;
-        var17.heroWalkUntil(this.hero, ((npc.cx + 3 * -npc.dir) * 24), ((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
+        var hero: en.Hero = this.hero;
+        var this2: cine.dlcp.EncounterRichter = this;
+        this2.heroWalkUntil(this.hero, ((npc.cx + 3 * -npc.dir) * 24), ((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
         return;
     }, 0, null);
         this.cm.__add(function(): Void {

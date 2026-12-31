@@ -18,17 +18,17 @@ class SonicCrossbow extends tool.weap.BaseBow {
     }
 
     public override function playShootAnim(): Void {
-        var play2: AnimManager = this.owner.spr.get_anim().play(super.getAnimId(), null, null);
+        var play: AnimManager = this.owner.spr.get_anim().play(super.getAnimId(), null, null);
         var animSpeed: Float = cast(super.getAnimSpeed(), Float);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = animSpeed;
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = animSpeed;
         }
-        play2.setPlayRatio(0.5).stopOnLastFrame();
+        play.setPlayRatio(0.5).stopOnLastFrame();
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5 + (this.owner.affects[0].length > 0 ? -1 : -9);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5 + (this.owner.affects[0].length > 0 ? -1 : -9);
     }
 
     public override function onBowChargeStart(): Void {
@@ -38,10 +38,10 @@ class SonicCrossbow extends tool.weap.BaseBow {
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         super.shoot(bulletsOut);
-        var var4: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-        var var8: Float = Math.random() * 0.01;
-        var8 *= Std.random(2) * 2 - 1;
-        var ang: Float = var4 + var8;
+        var value: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
+        var value2: Float = Math.random() * 0.01;
+        value2 *= Std.random(2) * 2 - 1;
+        var ang: Float = value + value2;
         var b: en.bu.SonicBolt = new en.bu.SonicBolt(this.owner, tool.atk.AttackUtils.createFromHeroWeapon(this, null), ang, 1.5, cast(super.get_curSkillInf().glowColor, Int), true);
         b.init();
         b.radius = 19.200000000000003;
@@ -49,26 +49,26 @@ class SonicCrossbow extends tool.weap.BaseBow {
         b.offsetOrigin(0.0, 3.0 * Math.sin(this.shootIdx * 2.1));
         b.maxDist = cast(super.get_curSkillInf().props.range, Float) * 24.0;
         var bSpr: HSprite = b.spr;
-        var rtVisualLibrary13:SpriteLib = null;
-        var rtVisualFrame13:Int = 0;
-        if (rtVisualLibrary13 != null) {
-            if (rtVisualLibrary13.pages == null || rtVisualLibrary13.pages.length == 0) {
+        var rtVisualLibrary:SpriteLib = null;
+        var rtVisualFrame:Int = 0;
+        if (rtVisualLibrary != null) {
+            if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bSpr.allocated && bSpr.lib != null) {
                 bSpr.lib.removeChild(bSpr);
             }
-            bSpr.lib = rtVisualLibrary13;
+            bSpr.lib = rtVisualLibrary;
             if (bSpr.allocated) {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
+                var pivot: SpritePivot;
+                pivot = bSpr.pivot;
+                pivot.centerFactorX = bSpr.lib.defaultCenterX;
+                pivot.centerFactorY = bSpr.lib.defaultCenterY;
+                pivot.usingFactor = true;
+                pivot.isUndefined = false;
             }
         }
         if ("smallBolt" != bSpr.groupName) {
@@ -77,15 +77,15 @@ class SonicCrossbow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var33: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            bSpr.group = var33;
+            var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+            bSpr.group = currentGroup;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var107: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var38: FrameData = (var107 == null ? null : var107.frames[rtVisualFrame13]);
-            bSpr.frameData = var38;
+            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[rtVisualFrame]);
+            bSpr.frameData = frame;
             if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame13})';
+                throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame})';
             }
             if (bSpr.rawTile == null) {
                 bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
@@ -96,7 +96,7 @@ class SonicCrossbow extends tool.weap.BaseBow {
                 bSpr.onPageChange();
             }
             bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(rtVisualFrame13);
+            bSpr.setFrame(rtVisualFrame);
         } else {
             bSpr.setEmptyTexture();
         }

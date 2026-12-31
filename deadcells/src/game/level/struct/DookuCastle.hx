@@ -136,9 +136,9 @@ class DookuCastle extends level.LevelStruct {
             return true;
         };
         var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var13 in this.all) {
-            if (!var13.isInZBranch() && var13.spawnDistance > 2 && var13.parent != null && var13.rType != "Special" && var13.parent.rType != "BreakableGroundGate" && !isRoomNodeInBigRoomGroup(var13)) {
-                rooms.push(var13);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.spawnDistance > 2 && item.parent != null && item.rType != "Special" && item.parent.rType != "BreakableGroundGate" && !isRoomNodeInBigRoomGroup(item)) {
+                rooms.push(item);
             }
         }
         this.createRunicZDoor(119, super.createNode(this.bcDoor1Type, null, null, null), 1, null, 0, null, rooms);
@@ -167,11 +167,11 @@ class DookuCastle extends level.LevelStruct {
             }
             Lib.shuffleArray((cast ((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both)) : Array<Dynamic>), this.rng.random);
             var chosenSpecialRooms2: haxe.Constraints.IMap<Dynamic, Dynamic> = this.chosenSpecialRooms;
-            var concat2: hl.types.ArrayObj<Dynamic> = (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor1).concat((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both).slice(0, roomCount));
-            (cast chosenSpecialRooms2 : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(floor1, concat2);
+            var concat: hl.types.ArrayObj<Dynamic> = (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor1).concat((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both).slice(0, roomCount));
+            (cast chosenSpecialRooms2 : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(floor1, concat);
             var chosenSpecialRooms3: haxe.Constraints.IMap<Dynamic, Dynamic> = this.chosenSpecialRooms;
-            var slice2: hl.types.ArrayObj<Dynamic> = (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both).slice(roomCount, null);
-            (cast chosenSpecialRooms3 : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(SpecialRoomFloor.Both, slice2);
+            var slice: hl.types.ArrayObj<Dynamic> = (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both).slice(roomCount, null);
+            (cast chosenSpecialRooms3 : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(SpecialRoomFloor.Both, slice);
             Lib.shuffleArray((cast ((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor1)) : Array<Dynamic>), this.rng.random);
         }
     }
@@ -256,10 +256,10 @@ class DookuCastle extends level.LevelStruct {
     public function buildBigRoomAfter(ref: RoomNode, minSize: Int, maxSize: Int, numberOfExits: Int, endRoom: Bool = true, endExit: Bool = true): { var exits: Array<RoomNode>; var rooms: Array<RoomNode>; var size: Int; } {
         var bigRoom: { var exits: Array<RoomNode>; var rooms: Array<RoomNode>; var size: Int; } = { rooms: ([] : Array<RoomNode>), exits: ([] : Array<RoomNode>), size: 0 };
         var roomsToExitFrom: Array<RoomNode> = ([] : Array<RoomNode>);
-        var rng2: Rand = this.rng;
-        var var44: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var44;
-        var segmentCount: Int = minSize + ((Std.int(var44) & 1073741823) : Int) % ((maxSize - minSize + 1) : Int);
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        var segmentCount: Int = minSize + ((Std.int(seed) & 1073741823) : Int) % ((maxSize - minSize + 1) : Int);
         bigRoom.size = segmentCount;
         var lastRoomCreated: RoomNode = super.createNode("Combat", null, 124, "bigRoom" + this.bigRoomCount + "-Entrance").addAfter(ref, null);
         bigRoom.rooms.push(lastRoomCreated);
@@ -304,14 +304,14 @@ class DookuCastle extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var1: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var9 in this.all) {
-            if (!var9.isInZBranch()) {
-                var1.push(var9);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch()) {
+                roomNodes.push(item);
             }
         }
-        var1.sort((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
-        for (n in var1) {
+        roomNodes.sort((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
+        for (n in roomNodes) {
             var group: Int;
             group = (n.flags & 8 != 0 ? 121 : 119);
             var tp: RoomNode;

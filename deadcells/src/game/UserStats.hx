@@ -102,10 +102,10 @@ class UserStats implements hxbit.Serializable {
     }
 
     public function init(): Void {
-        var var19: Null<Int>;
-        var flagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var26: Bool;
-        var var68: Bool;
+        var n: Null<Int>;
+        var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var flag: Bool;
+        var flag2: Bool;
         if (this.bossRushData == null) {
             this.bossRushData = new tool.bossRush.BossRushData();
         }
@@ -115,37 +115,37 @@ class UserStats implements hxbit.Serializable {
         if (this.incentivizedBiomesStats == null) {
             this.incentivizedBiomesStats = new haxe.ds.StringMap();
         }
-        var var7: Array<Rows.LevelRow2> = ([] : Array<Rows.LevelRow2>);
-        for (var17 in (cast (cast (Data.level.all)) : Array<Rows.LevelRow2>)) {
-            if (var17 != null && var17.group == 0) {
-                var19 = 16;
-                flagsProps2 = var17.flagsProps;
-                if (var19 != null) {
-                    var26 = flagsProps2.genFlags & 1 << cast(var19, Int) != 0;
+        var levels: Array<Rows.LevelRow2> = ([] : Array<Rows.LevelRow2>);
+        for (item in (cast (cast (Data.level.all)) : Array<Rows.LevelRow2>)) {
+            if (item != null && item.group == 0) {
+                n = 16;
+                flagsProps = item.flagsProps;
+                if (n != null) {
+                    flag = flagsProps.genFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        var26 = flagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                        flag = flagsProps.lootFlags & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            var26 = flagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                            flag = flagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                var26 = flagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                                flag = flagsProps.metaFlags & 1 << cast(null, Int) != 0;
                             } else {
-                                var26 = null == null || flagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                flag = null == null || flagsProps.visualFlags & 1 << cast(null, Int) != 0;
                             }
                         }
                     }
                 }
-                var68 = !var26;
+                flag2 = !flag;
             } else {
-                var68 = false;
+                flag2 = false;
             }
-            if (var68) {
-                var7.push(var17);
+            if (flag2) {
+                levels.push(item);
             }
         }
-        for (lvl in var7) {
+        for (lvl in levels) {
             if (!this.incentivizedBiomesStats.exists(lvl.id)) {
                 this.incentivizedBiomesStats.set(lvl.id, 0.5);
             }
@@ -174,13 +174,13 @@ class UserStats implements hxbit.Serializable {
                 if ((cast Data.item.byId.get(m.itemId) : Rows.ItemRow2) != null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var byId2: haxe.ds.StringMap<Dynamic>;
-                byId2 = dataItem.byId;
+                var byId: haxe.ds.StringMap<Dynamic>;
+                byId = dataItem.byId;
                 var get2: Dynamic;
-                get2 = byId2.get(m.itemId);
-                var var30: Rows.ItemRow2;
-                var30 = get2;
-                if (var30.group != 4 && var30.group != 5 && var30.group != 6 || !(cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).droppable || (cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).cellCost <= 0) {
+                get2 = byId.get(m.itemId);
+                var get3: Rows.ItemRow2;
+                get3 = get2;
+                if (get3.group != 4 && get3.group != 5 && get3.group != 6 || !(cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).droppable || (cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).cellCost <= 0) {
                     continue;
                 }
                 t++;
@@ -196,9 +196,9 @@ class UserStats implements hxbit.Serializable {
     public function get_weaponsUnlocked(): Int {
         var out: Int = 0;
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {
-            var var17: Rows.ItemRow2;
-            var17 = Data.item.byId.get(m.itemId);
-            if ((var17.group == 4 || var17.group == 5 || var17.group == 6) && m.unlocked) {
+            var item: Rows.ItemRow2;
+            item = Data.item.byId.get(m.itemId);
+            if ((item.group == 4 || item.group == 5 || item.group == 6) && m.unlocked) {
                 out++;
             }
         }
@@ -207,16 +207,16 @@ class UserStats implements hxbit.Serializable {
 
     public function checkActivesUnlockedAchievement(): Void {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
+        var byId: haxe.ds.StringMap<Dynamic>;
         var get2: Dynamic;
-        var var18: Rows.ItemRow2;
+        var get3: Rows.ItemRow2;
         var t: Int = 0;
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {
             dataItem = Data.item;
-            byId2 = dataItem.byId;
+            byId = dataItem.byId;
             get2 = dataItem.byId.get(m.itemId);
-            var18 = get2;
-            if (var18.group != 0 && var18.group != 1 && var18.group != 2 && var18.group != 3 || !(cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).droppable || (cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).cellCost <= 0) {
+            get3 = get2;
+            if (get3.group != 0 && get3.group != 1 && get3.group != 2 && get3.group != 3 || !(cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).droppable || (cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).cellCost <= 0) {
                 continue;
             }
             t++;
@@ -229,9 +229,9 @@ class UserStats implements hxbit.Serializable {
     public function get_activesUnlocked(): Int {
         var out: Int = 0;
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {
-            var var17: Rows.ItemRow2;
-            var17 = Data.item.byId.get(m.itemId);
-            if ((var17.group == 0 || var17.group == 1 || var17.group == 2 || var17.group == 3) && m.unlocked) {
+            var item: Rows.ItemRow2;
+            item = Data.item.byId.get(m.itemId);
+            if ((item.group == 0 || item.group == 1 || item.group == 2 || item.group == 3) && m.unlocked) {
                 out++;
             }
         }
@@ -261,7 +261,7 @@ class UserStats implements hxbit.Serializable {
     }
 
     public function reachBiome(id: String, lastid: String): Void {
-        var var315: Float;
+        var value: Float;
         var get2: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var lDat: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: Rows.ItemRowIcon; var id: String; var index: Int; var loreDescriptions: Array<DynElem>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<DynElem>; var parallax: Array<DynElem>; var props: Rows.LevelRowProps; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<DynElem>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
@@ -414,11 +414,11 @@ class UserStats implements hxbit.Serializable {
             var monsterStat: MonsterStat = new MonsterStat(id, 1, 0, (isElite ? 1 : 0));
             this.monsters.push(monsterStat);
         }
-        var var26: Int = 0;
-        for (var30 in this.monsters) {
-            var26 += var30.elites;
+        var n: Int = 0;
+        for (monster in this.monsters) {
+            n += monster.elites;
         }
-        if (var26 >= 100) {
+        if (n >= 100) {
             Achievements.setAchievement(EAchievement.FIGHT_BEAT_100_ELITES);
         }
     }
@@ -496,11 +496,11 @@ class UserStats implements hxbit.Serializable {
     }
 
     public function checkAchievements(): Void {
-        var var1: Int = 0;
-        for (var7 in this.monsters) {
-            var1 += var7.elites;
+        var n: Int = 0;
+        for (monster in this.monsters) {
+            n += monster.elites;
         }
-        if (var1 >= 100) {
+        if (n >= 100) {
             Achievements.setAchievement(EAchievement.FIGHT_BEAT_100_ELITES, false);
         }
         this.checkWeaponsUnlockedAchievement();

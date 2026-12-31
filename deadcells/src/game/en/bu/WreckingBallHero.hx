@@ -35,8 +35,8 @@ class WreckingBallHero extends en.Bullet {
         this.isGoingBackToHero = _isGoingBackToHero;
         this.ignoreWalls = _isGoingBackToHero;
         this.ignoreOneWays = _isGoingBackToHero;
-        var var2: Float = (_isGoingBackToHero ? 99999.0 : cast 11);
-        this.maxDist = var2 * 24.0;
+        var value: Float = (_isGoingBackToHero ? 99999.0 : cast 11);
+        this.maxDist = value * 24.0;
     }
 
     public function shootAtAngle(shootX: Float, shootY: Float, ang: Float, spd: Float): Void {
@@ -58,16 +58,16 @@ class WreckingBallHero extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
+        var spr: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-                spr2.set(assetsGameElements, "ServanteBall");
+                spr.set(assetsGameElements, "ServanteBall");
         super.setGlowColor(this.glowInnerColor, this.glowOuterColor, null, null);
-        var var101: Null<Float> = 2.0;
-        if (var101 == null) {
-            var101 = 1.0;
+        var value: Null<Float> = 2.0;
+        if (value == null) {
+            value = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(1161471, 1.2 * cast(var101, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(1161471, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public override function hasAmmoToRetrieve(): Bool {
@@ -123,19 +123,19 @@ class WreckingBallHero extends en.Bullet {
                 var sdy: Float = -(3.0 + Math.random() * 2.0);
                 var sdr: Float = (this.dir * (0.5 + Math.random() * 0.19999999999999996) : Float);
         var t: Float = 60.0 * (0.4 + Math.random() * 0.19999999999999996);
-        this._level.game.createChildProcess(function(__lam0: Process): Void {
+        this._level.game.createChildProcess(function(process: Process): Void {
             if (s.destroyed) {
-                __lam0.destroyed = true;
+                process.destroyed = true;
             }
-            var var14: HSprite = s;
-            var var18: Float = var14.rotation + sdr * this.get_tmod();
-            var14.rotation = var18;
-            var var20: HSprite = s;
-            var var32: Float = var20.x + sdx * this.get_tmod();
-            var20.x = var32;
-            var var34: HSprite = s;
-            var var46: Float = var34.y + sdy * this.get_tmod();
-            var34.y = var46;
+            var sprite: HSprite = s;
+            var rotation: Float = sprite.rotation + sdr * this.get_tmod();
+            sprite.rotation = rotation;
+            var sprite2: HSprite = s;
+            var x: Float = sprite2.x + sdx * this.get_tmod();
+            sprite2.x = x;
+            var sprite3: HSprite = s;
+            var y: Float = sprite3.y + sdy * this.get_tmod();
+            sprite3.y = y;
             sdy += 0.4 * this.get_tmod();
             sdx *= Math.pow(0.99, (this.get_tmod() : Float));
             sdy *= Math.pow(0.98, (this.get_tmod() : Float));
@@ -144,7 +144,7 @@ class WreckingBallHero extends en.Bullet {
             if (t <= 0.0) {
                 s.alpha -= 0.03;
                 if (s.alpha <= 0.0) {
-                    __lam0.destroyed = true;
+                    process.destroyed = true;
                 }
             }
         }, function(_arg: Process) {

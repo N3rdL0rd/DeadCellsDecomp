@@ -6,8 +6,8 @@ class ArrayStd {
         var rnd: ((Int) -> Int) = (rand != null ? rand : Std.random);
         var size: Int = ar.length;
         var i: Int = 0;
-        var var6: Int = size << 1;
-        while (i < var6) {
+        var n: Int = size << 1;
+        while (i < n) {
             i++;
             var id0: Int = rnd(size);
             var id1: Int = rnd(size);

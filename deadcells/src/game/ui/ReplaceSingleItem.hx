@@ -77,10 +77,10 @@ class ReplaceSingleItem extends Process {
             backpackTile.dx = -Std.int(1.25 * backpackTile.width);
             backpackTile.dy = -Std.int(0.1 * backpackTile.height);
             this.backPackSprite = new h2d.Bitmap(backpackTile, this.wrapper);
-            var backPackSprite2: h2d.Bitmap = this.backPackSprite;
-            var var130: Float = Main.ME.pixelScale * 1.5;
-            backPackSprite2.scaleX = var130;
-            backPackSprite2.scaleY = var130;
+            var backPackSprite: h2d.Bitmap = this.backPackSprite;
+            var scaleX: Float = Main.ME.pixelScale * 1.5;
+            backPackSprite.scaleX = scaleX;
+            backPackSprite.scaleY = scaleX;
             this.wrapper.addChild(this.backPackSprite);
         }
         this.oldItem = oldItem;
@@ -88,14 +88,14 @@ class ReplaceSingleItem extends Process {
         this.oiDesc = new NewItemDesc(this, oldItem, this.wrapper);
         SynergyUIHandler.setExcludedItems([oldItem]);
         this.oiDesc.alpha = 0.5;
-        var var46: Null<Float> = 0.5;
-        var var58: Null<Float> = 0.5;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var wrapper3: h2d.Object = this.wrapper;
-        if (var58 == null) {
-            var58 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var46 == null) {
-            var46 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var zzSmooth1: Null<Bool> = null;
         var hSprite3: HSprite = new HSprite(Assets.ui, "redCross", 0);
@@ -103,8 +103,8 @@ class ReplaceSingleItem extends Process {
             wrapper3.addChild(hSprite3);
         }
         var pivot3: SpritePivot = hSprite3.pivot;
-        pivot3.centerFactorX = cast(var46, Float);
-        pivot3.centerFactorY = cast(var58, Float);
+        pivot3.centerFactorX = cast(centerFactorX, Float);
+        pivot3.centerFactorY = cast(centerFactorY, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (zzSmooth1 != null) {
@@ -113,14 +113,14 @@ class ReplaceSingleItem extends Process {
         this.redCross = hSprite3;
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.wrapper.addChild(this.selection);
-        var var167: Null<Float> = 0.5;
-        var var67: Null<Float> = 0.5;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
         var wrapper4: h2d.Object = this.wrapper;
-        if (var67 == null) {
-            var67 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var167 == null) {
-            var167 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
         var zzSmooth2: Null<Bool> = null;
         var hSprite2: HSprite = new HSprite(Assets.ui, "arrowDown", 0);
@@ -128,16 +128,16 @@ class ReplaceSingleItem extends Process {
             wrapper4.addChild(hSprite2);
         }
         var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(var167, Float);
-        pivot4.centerFactorY = cast(var67, Float);
+        pivot4.centerFactorX = cast(centerFactorX2, Float);
+        pivot4.centerFactorY = cast(centerFactorY2, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (zzSmooth2 != null) {
             hSprite2.smooth = zzSmooth2;
         }
         this.arrowLeft = hSprite2;
-        var var184: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-        var184[0] = cast { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
+        var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+        nativeArray[0] = cast { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
         var arg0NiDesc: NewItemDesc = this.niDesc;
         if (!((arg0NiDesc.scrollableMask == null ? false : arg0NiDesc.scrollableContentHeight > arg0NiDesc.scrollableMask.height))) {
             var arg0OiDesc: NewItemDesc = this.oiDesc;
@@ -148,9 +148,9 @@ class ReplaceSingleItem extends Process {
         }
         return true;
     } };
-        var184[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
-        var184[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var184));
+        nativeArray[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+        nativeArray[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
+        super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.onResize();
         var fb2: FlowBox = this.fb;
@@ -172,20 +172,20 @@ class ReplaceSingleItem extends Process {
         var cd2: Cooldown = this.cd;
         cd2._setCd(197132288, ReplaceSingleItem.tArrow * this.cd.baseFps, false, null);
         var m: Int = 15;
-        var arrowLeft2: HSprite = this.arrowLeft;
-        arrowLeft2.x = this.oiDesc.x + this.oiDesc.wid * 0.5;
+        var arrowLeft: HSprite = this.arrowLeft;
+        arrowLeft.x = this.oiDesc.x + this.oiDesc.wid * 0.5;
         var tw2: Tweenie = this.tw;
-        var var85: Int = (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m);
-        var var88: Int = this.fb.get_innerHeight() >> 1;
-        var var92: Float = this.get_pixelScale() * m;
+        var n: Int = (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m);
+        var n2: Int = this.fb.get_innerHeight() >> 1;
+        var value: Float = this.get_pixelScale() * m;
 
-        var var34: Null<Float> = (var85 : Float);
-        var var35: Int = Std.int(var92);
-        var var36: TType = TType.TLinear;
+        var value2: Null<Float> = (n : Float);
+        var value3: Int = Std.int(value);
+        var tLinear: TType = TType.TLinear;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.arrowLeft.y; }, function(_setV: Dynamic) {
         var arg0ArrowLeft: HSprite = this.arrowLeft;
         arg0ArrowLeft.y = cast(_setV, Float);
-    }, var34, var88 + var35, var36, ReplaceSingleItem.tArrow * 1000.0);
+    }, value2, n2 + value3, tLinear, ReplaceSingleItem.tArrow * 1000.0);
         var tw3: Tweenie = this.tw;
 
         _tween = tw3.create_(function(): Dynamic { return this.arrowLeft.alpha; }, function(_setV: Dynamic): Void { this.arrowLeft.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TLinear, ReplaceSingleItem.tArrow * 1000.0);
@@ -253,64 +253,64 @@ class ReplaceSingleItem extends Process {
         line4.scaleY = pixelScale2;
         var line5: HSprite = this.line;
         var line3: HSprite = this.line;
-        var var28: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!line3.destroyed && line3.lib != null && line3.groupName != null && line3.frameData != null) {
-            var frameData2: FrameData = line3.frameData;
-            line3.rawTile.setPosition(frameData2.x, frameData2.y);
-            line3.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var28 = new h2d.col.IPoint();
+            var frameData: FrameData = line3.frameData;
+            line3.rawTile.setPosition(frameData.x, frameData.y);
+            line3.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
             if (line3.pivot.isUsingCoord()) {
-                var28.x = -Std.int(line3.pivot.coordX + realX2);
-                var28.y = -Std.int(line3.pivot.coordY + realY2);
+                iPoint.x = -Std.int(line3.pivot.coordX + realX2);
+                iPoint.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
                 if (line3.pivot.isUsingFactor()) {
-                    var28.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
-                    var28.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * line3.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * line3.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = line3.rawTile.width;
             var rawTileHeight: Float = line3.rawTile.height;
-            var28 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (line3.pivot.isUsingCoord()) {
-                var28.x = -Std.int(line3.pivot.coordX);
-                var28.y = -Std.int(line3.pivot.coordY);
+                iPoint.x = -Std.int(line3.pivot.coordX);
+                iPoint.y = -Std.int(line3.pivot.coordY);
             } else {
                 if (line3.pivot.isUsingFactor()) {
-                    var28.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
-                    var28.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
                 }
             }
         }
-        line3.rawTile.dx = var28.x;
-        line3.rawTile.dy = var28.y;
+        line3.rawTile.dx = iPoint.x;
+        line3.rawTile.dy = iPoint.y;
                 setPos(line5, 0.0, Std.int(hei - line3.rawTile.height * this.line.scaleY) >> 1);
         if (this.backPackSprite != null) {
             var backPackSprite2: h2d.Bitmap = this.backPackSprite;
-            var var160: Float = Main.ME.pixelScale * 1.5;
-            backPackSprite2.scaleX = var160;
-            backPackSprite2.scaleY = var160;
+            var scaleX: Float = Main.ME.pixelScale * 1.5;
+            backPackSprite2.scaleX = scaleX;
+            backPackSprite2.scaleY = scaleX;
             var backPackSprite3: h2d.Bitmap = this.backPackSprite;
             backPackSprite3.x = this.line.x;
             backPackSprite3.y = this.line.y;
         }
-        var oiDesc2: NewItemDesc = this.oiDesc;
-        oiDesc2.x = wid - this.oiDesc.wid >> 1;
-        oiDesc2.y = hei - this.oiDesc.hei;
-        var niDesc2: NewItemDesc = this.niDesc;
+        var oiDesc: NewItemDesc = this.oiDesc;
+        oiDesc.x = wid - this.oiDesc.wid >> 1;
+        oiDesc.y = hei - this.oiDesc.hei;
+        var niDesc: NewItemDesc = this.niDesc;
         var oiDescX: Float = this.oiDesc.x;
-        var var188: Int = (hei >> 1) - this.niDesc.hei;
-        var var42: Int = Std.int(this.get_pixelScale() * 3.0);
-        niDesc2.x = oiDescX;
-        niDesc2.y = var188 - var42;
-        var arrowLeft2: HSprite = this.arrowLeft;
+        var n: Int = (hei >> 1) - this.niDesc.hei;
+        var n2: Int = Std.int(this.get_pixelScale() * 3.0);
+        niDesc.x = oiDescX;
+        niDesc.y = n - n2;
+        var arrowLeft: HSprite = this.arrowLeft;
         var pixelScale3: Float = this.get_pixelScale();
-        arrowLeft2.scaleX = pixelScale3;
-        arrowLeft2.scaleY = pixelScale3;
+        arrowLeft.scaleX = pixelScale3;
+        arrowLeft.scaleY = pixelScale3;
         var redCross2: HSprite = this.redCross;
         var pixelScale4: Float = this.get_pixelScale();
         redCross2.scaleX = pixelScale4;
@@ -325,20 +325,20 @@ class ReplaceSingleItem extends Process {
         selection3.scaleX = pixelScale5;
         selection3.scaleY = pixelScale5;
         var selection4: h2d.ScaleGrid = this.selection;
-        var var247: Float = nextSelX - Std.int(this.get_pixelScale() * 4.0);
-        var var254: Float = nextSelY - Std.int(this.get_pixelScale() * 4.0);
-        selection4.x = var247;
-        selection4.y = var254;
+        var x2: Float = nextSelX - Std.int(this.get_pixelScale() * 4.0);
+        var y2: Float = nextSelY - Std.int(this.get_pixelScale() * 4.0);
+        selection4.x = x2;
+        selection4.y = y2;
         var selection5: h2d.ScaleGrid = this.selection;
         selection5.set_width(Std.int((this.oiDesc.wid + (Std.int(this.get_pixelScale() * 7.0))) / (this.get_pixelScale())));
         var selection2: h2d.ScaleGrid = this.selection;
         selection2.set_height(Std.int((this.oiDesc.hei + (Std.int(this.get_pixelScale() * 7.0))) / (this.get_pixelScale())));
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var var51: Float = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - wid) >> 1;
-        var var298: Int = Std.int(this.fControlLabel.y - hei) >> 1;
-        fb2.x = var51;
-        fb2.y = var298;
+        var x3: Float = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - wid) >> 1;
+        var y3: Int = Std.int(this.fControlLabel.y - hei) >> 1;
+        fb2.x = x3;
+        fb2.y = y3;
         this.showArrow();
     }
 
@@ -349,38 +349,38 @@ class ReplaceSingleItem extends Process {
         super.update();
         if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            var var157: Bool = controller5.isDown(27);
-            var var238: Bool;
-            if (!var157) {
+            var isDown: Bool = controller5.isDown(27);
+            var isDown2: Bool;
+            if (!isDown) {
                 var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
-                var238 = controller2.isDown(12);
+                isDown2 = controller2.isDown(12);
             } else {
-                var238 = true;
+                isDown2 = true;
             }
-            var var430: Bool;
-            if (!var238) {
+            var flag: Bool;
+            if (!isDown2) {
                 {
                 var controller6: tool.Controller.ControllerAccess;
                 controller6 = this.controller;
-                var var245: Int;
-                var245 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n: Int;
+                n = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int>;
                 cameraSticks = controller6.getCameraSticks(true);
                 var rightDeadZone2: Null<Float>;
                 rightDeadZone2 = controller6.rightDeadZone;
-                var var262: Float = controller6.axisValue(31, 29, cameraSticks, rightDeadZone2, var245);
-                var430 = var262 < 0.0;
+                var axisValue: Float = controller6.axisValue(31, 29, cameraSticks, rightDeadZone2, n);
+                flag = axisValue < 0.0;
                 }
             } else {
-                var430 = true;
+                flag = true;
             }
-            if (var430) {
+            if (flag) {
                 var niDesc2: NewItemDesc;
                 niDesc2 = this.niDesc;
-                var var431: Bool;
-                var431 = niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height;
-                if (var431) {
+                var flag2: Bool;
+                flag2 = niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height;
+                if (flag2) {
                     var scrollableContent2: h2d.Layers;
                     scrollableContent2 = niDesc2.scrollableContent;
                     setY(scrollableContent2, (scrollableContent2.y - Std.int(niDesc2.get_pixelScale() * 5.0)));
@@ -397,9 +397,9 @@ class ReplaceSingleItem extends Process {
                 }
                 var oiDesc2: NewItemDesc;
                 oiDesc2 = this.oiDesc;
-                var var466: Bool;
-                var466 = oiDesc2.scrollableMask == null ? false : oiDesc2.scrollableContentHeight > oiDesc2.scrollableMask.height;
-                if (var466) {
+                var flag3: Bool;
+                flag3 = oiDesc2.scrollableMask == null ? false : oiDesc2.scrollableContentHeight > oiDesc2.scrollableMask.height;
+                if (flag3) {
                     var scrollableContent5: h2d.Layers;
                     scrollableContent5 = oiDesc2.scrollableContent;
                     setY(scrollableContent5, (scrollableContent5.y - Std.int(oiDesc2.get_pixelScale() * 5.0)));
@@ -416,38 +416,38 @@ class ReplaceSingleItem extends Process {
                 }
             }
             var controller7: tool.Controller.ControllerAccess = this.controller;
-            var var580: Bool = controller7.isDown(26);
-            var var663: Bool;
-            if (!var580) {
+            var isDown3: Bool = controller7.isDown(26);
+            var isDown4: Bool;
+            if (!isDown3) {
                 var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
-                var663 = controller3.isDown(10);
+                isDown4 = controller3.isDown(10);
             } else {
-                var663 = true;
+                isDown4 = true;
             }
-            var var877: Bool;
-            if (!var663) {
+            var flag4: Bool;
+            if (!isDown4) {
                 {
                 var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
-                var var673: Int;
-                var673 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n2: Int;
+                n2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller8.getCameraSticks(true);
                 var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller8.rightDeadZone;
-                var var692: Float = controller8.axisValue(31, 29, cameraSticks2, rightDeadZone3, var673);
-                var877 = var692 > 0.0;
+                var axisValue2: Float = controller8.axisValue(31, 29, cameraSticks2, rightDeadZone3, n2);
+                flag4 = axisValue2 > 0.0;
                 }
             } else {
-                var877 = true;
+                flag4 = true;
             }
-            if (var877) {
+            if (flag4) {
                 var niDesc3: NewItemDesc;
                 niDesc3 = this.niDesc;
-                var var880: Bool;
-                var880 = niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height;
-                if (var880) {
+                var flag5: Bool;
+                flag5 = niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height;
+                if (flag5) {
                     var scrollableContent8: h2d.Layers;
                     scrollableContent8 = niDesc3.scrollableContent;
                     setY(scrollableContent8, (scrollableContent8.y + Std.int(niDesc3.get_pixelScale() * 5.0)));
@@ -464,9 +464,9 @@ class ReplaceSingleItem extends Process {
                 }
                 var oiDesc3: NewItemDesc;
                 oiDesc3 = this.oiDesc;
-                var var916: Bool;
-                var916 = oiDesc3.scrollableMask == null ? false : oiDesc3.scrollableContentHeight > oiDesc3.scrollableMask.height;
-                if (var916) {
+                var flag6: Bool;
+                flag6 = oiDesc3.scrollableMask == null ? false : oiDesc3.scrollableContentHeight > oiDesc3.scrollableMask.height;
+                if (flag6) {
                     var scrollableContent11: h2d.Layers;
                     scrollableContent11 = oiDesc3.scrollableContent;
                     setY(scrollableContent11, (scrollableContent11.y + Std.int(oiDesc3.get_pixelScale() * 5.0)));
@@ -483,23 +483,23 @@ class ReplaceSingleItem extends Process {
                 }
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            var var1030: Bool = controller9.isPressed(14);
-            if (var1030) {
+            var isPressed: Bool = controller9.isPressed(14);
+            if (isPressed) {
                 this.onValidate();
             } else {
                 var controller4: tool.Controller.ControllerAccess;
                 controller4 = this.controller;
-                var var1113: Bool = controller4.isPressed(16);
-                if (var1113) {
+                var isPressed2: Bool = controller4.isPressed(16);
+                if (isPressed2) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
                     SynergyUIHandler.resetIncludedAndExcluded();
 
-                    this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
+                    this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
 
-                    this.tw.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
+                    this.tw.create_(function(): Dynamic { return this.fb.y; }, function(alpha: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(var1, Float);
+        arg0Fb.y = cast(alpha, Float);
     }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                     if (pr.Game.ME != null) {
                         pr.Game.ME.resume();

@@ -55,23 +55,23 @@ class RootTrap extends en.Active {
         super.postUpdate();
         if (this.victim != null) {
             var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576);
-            var var8: Float = (get2 == null ? 0.0 : get2.frames);
-            if (var8 / this.cd.baseFps <= 2.0 && !this.cd._hasSetS(1514143744, 0.2, false)) {
+            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            if (frames / this.cd.baseFps <= 2.0 && !this.cd._hasSetS(1514143744, 0.2, false)) {
                 super.colorBlink(16711680, 0.5, 0.1);
             }
             if (!this.cd._hasSetS(-1889533952, Math.random() * 0.2, false)) {
                 var spr2: HSprite;
                 spr2 = this.spr;
-                var var104: Float;
-                var104 = spr2.x + Math.random() * (Std.random(2) * 2 - 1);
-                spr2.x = var104;
+                var x: Float;
+                x = spr2.x + Math.random() * (Std.random(2) * 2 - 1);
+                spr2.x = x;
             }
             if (!this.cd._hasSetS(-1887436800, Math.random() * 0.2, false)) {
                 var spr3: HSprite;
                 spr3 = this.spr;
-                var var148: Float;
-                var148 = spr3.y + Math.random() * (Std.random(2) * 2 - 1);
-                spr3.y = var148;
+                var y: Float;
+                y = spr3.y + Math.random() * (Std.random(2) * 2 - 1);
+                spr3.y = y;
             }
         }
     }
@@ -79,12 +79,12 @@ class RootTrap extends en.Active {
     public override function fixedUpdate(): Void {
         var lib6: SpriteLib;
         var groupName3: String;
-        var var77: LibGroup;
+        var libGroup: LibGroup;
         var groups2: haxe.ds.StringMap<Dynamic>;
         var lib2: SpriteLib;
-        var var813: LibGroup;
+        var libGroup2: LibGroup;
         var groups3: haxe.ds.StringMap<Dynamic>;
-        var var82: FrameData;
+        var frameData: FrameData;
         var groupName2: String;
         var lib3: SpriteLib;
         var libPages: Array<h2d.Tile>;
@@ -93,10 +93,10 @@ class RootTrap extends en.Active {
         var libPages2: Array<h2d.Tile>;
         var frameData3: FrameData;
         var frameData4: FrameData;
-        var var94: Rows.ItemRow2;
-        var props2: Rows.ItemRowProps;
-        var var964: Rows.ItemRow2;
-        var var117: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
+        var props: Rows.ItemRowProps;
+        var itemData2: Rows.ItemRow2;
+        var itemData3: Rows.ItemRow2;
         super.fixedUpdate();
         if (this.victim != null) {
             var victim4: en.Mob = this.victim;
@@ -108,29 +108,29 @@ class RootTrap extends en.Active {
             }
             var victim5: en.Mob = this.victim;
             var exists2: Bool = this.activeCells.exists(Const.coordId(victim5.cx - this.cx, victim5.cy - this.cy));
-            var var19: Bool;
+            var flag: Bool;
             if (!exists2) {
                 var victim6: en.Mob = this.victim;
-                var var139: Float;
+                var value: Float;
                 if (victim6 == null) {
-                    var139 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var140: Float;
+                    var value2: Float;
                     if (victim6 == null) {
-                        var140 = 99999.0;
+                        value2 = 99999.0;
                     } else {
                         var ctlHalf = 0.020833333333333332;
-                        var var145: Float = this.cx + this.xr - (victim6.cx + victim6.xr);
-                        var var15: Float = this.cy + this.yr - ctlHalf * this.hei - (victim6.cy + victim6.yr - ctlHalf * victim6.hei);
-                        var140 = var145 * var145 + var15 * var15;
+                        var value3: Float = this.cx + this.xr - (victim6.cx + victim6.xr);
+                        var value4: Float = this.cy + this.yr - ctlHalf * this.hei - (victim6.cy + victim6.yr - ctlHalf * victim6.hei);
+                        value2 = value3 * value3 + value4 * value4;
                     }
-                    var139 = Math.sqrt(var140);
+                    value = Math.sqrt(value2);
                 }
-                var19 = var139 >= 3.0;
+                flag = value >= 3.0;
             } else {
-                var19 = false;
+                flag = false;
             }
-            if (var19) {
+            if (flag) {
                 this.remove();
             } else {
                 if (!this.cd.fastCheck.exists(132120576)) {
@@ -141,31 +141,31 @@ class RootTrap extends en.Active {
                 return;
             }
         }
-        var var76: String;
+        var enumParam: String;
         if (this.victim == null) {
-            var var23: tool.Team.TeamMobIterator;
+            var reset: tool.Team.TeamMobIterator;
             if (this._team == null) {
-                var23 = null;
+                reset = null;
             } else {
-                var var165: tool.Team = this._team;
-                var23 = var165.opponentMobsIterator.reset(var165);
+                var team: tool.Team = this._team;
+                reset = team.opponentMobsIterator.reset(team);
             }
             while (true) {
-                if (var23.team.opposingTeams == null) {
+                if (reset.team.opposingTeams == null) {
                     break;
                 }
-                if (var23.teamIdx >= var23.team.opposingTeams.length) {
+                if (reset.teamIdx >= reset.team.opposingTeams.length) {
                     break;
                 }
-                var teamOpposingTeams: Array<tool.Team> = cast var23.team.opposingTeams;
-                if (teamOpposingTeams[var23.teamIdx] != null) {
-                    var teamOpposingTeams2: Array<tool.Team> = cast var23.team.opposingTeams;
-                    if (var23.memberIdx >= teamOpposingTeams2[var23.teamIdx].asMobs.length) {
+                var teamOpposingTeams: Array<tool.Team> = cast reset.team.opposingTeams;
+                if (teamOpposingTeams[reset.teamIdx] != null) {
+                    var teamOpposingTeams2: Array<tool.Team> = cast reset.team.opposingTeams;
+                    if (reset.memberIdx >= teamOpposingTeams2[reset.teamIdx].asMobs.length) {
                         break;
                     }
-                    var e: en.Mob = var23.next();
+                    var e: en.Mob = reset.next();
                     var exists3 = this.activeCells.exists(Const.coordId(e.cx - this.cx, e.cy - this.cy));
-                    var var229: Bool;
+                    var tr0_var361_2: Bool;
                     if (exists3 && e.canBeHitBy(this)) {
                         var is2: Bool;
                         var tr0_var9: level.LevelMap;
@@ -204,7 +204,7 @@ class RootTrap extends en.Active {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            var229 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                            tr0_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -324,7 +324,7 @@ class RootTrap extends en.Active {
                                     tr0_var341 = true;
                                 }
                                 if (tr0_var341) {
-                                    var229 = false;
+                                    tr0_var361_2 = false;
                                 } else {
                                     var tr0_var344: Int = tr0_var126 - tr0_var106;
                                     var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -482,7 +482,7 @@ class RootTrap extends en.Active {
                                             }
                                         }
                                     }
-                                    var229 = tr0_var361;
+                                    tr0_var361_2 = tr0_var361;
                                 }
                             } else {
                                 var tr0_var598: Int = tr0_var95;
@@ -491,7 +491,7 @@ class RootTrap extends en.Active {
                                 var tr0_var601: Int = tr0_var126;
                                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                                    var229 = false;
+                                    tr0_var361_2 = false;
                                 } else {
                                     var tr0_var605: Int = tr0_var126 - tr0_var106;
                                     var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -547,20 +547,20 @@ class RootTrap extends en.Active {
                                             }
                                         }
                                     }
-                                    var229 = tr0_var626;
+                                    tr0_var361_2 = tr0_var626;
                                 }
                             }
                         }
                     } else {
-                        var229 = false;
+                        tr0_var361_2 = false;
                     }
-                    if (var229) {
+                    if (tr0_var361_2) {
                         this.victim = e;
-                        var spr2: HSprite = this.spr;
+                        var spr: HSprite = this.spr;
 
-                        spr2.set(null, "rootTrapClosed");
-                        var var852: pr.Level = this._level;
-                        var fx2: Fx = var852.fx;
+                        spr.set(null, "rootTrapClosed");
+                        var level2: pr.Level = this._level;
+                        var fx2: Fx = level2.fx;
                         fx2.rootTrapClosed((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 8032689);
                         super.colorBlink(16777215, cast 1, 0.2);
                         var victim7: en.Mob = this.victim;
@@ -575,7 +575,7 @@ class RootTrap extends en.Active {
                         var cd3: tool.Cooldown = this.cd;
                         var cd2: tool.Cooldown = this.cd;
                         if (this.item == null) {
-                            var94 = null;
+                            itemData = null;
                         } else {
                             var item3: tool.InventItem = this.item;
                             if (item3._itemData == null) {
@@ -583,67 +583,67 @@ class RootTrap extends en.Active {
                                 var kind2: tool.InventItemKind = item3.kind;
                                 switch (kind2) {
                                     case Weapon(enumParam1141):
-                                        var76 = enumParam1141;
+                                        enumParam = enumParam1141;
                                     case Active(enumParam1142):
-                                        var76 = enumParam1142;
+                                        enumParam = enumParam1142;
                                     case Talisman(enumParam1143):
-                                        var76 = enumParam1143;
+                                        enumParam = enumParam1143;
                                     case BagItem(enumParam1144):
-                                        var76 = enumParam1144;
+                                        enumParam = enumParam1144;
                                     case __D_Passive:
-                                        var76 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam1145):
-                                        var76 = enumParam1145;
+                                        enumParam = enumParam1145;
                                     case PreciousLoot(enumParam1146):
-                                        var76 = enumParam1146;
+                                        enumParam = enumParam1146;
                                     case Meta(enumParam1147):
-                                        var76 = enumParam1147;
+                                        enumParam = enumParam1147;
                                     case Perk(enumParam1148):
-                                        var76 = enumParam1148;
+                                        enumParam = enumParam1148;
                                     case Skin(enumParam1149):
-                                        var76 = enumParam1149;
+                                        enumParam = enumParam1149;
                                     case Head(enumParam1150):
-                                        var76 = enumParam1150;
+                                        enumParam = enumParam1150;
                                     case Aspect(enumParam1151):
-                                        var76 = enumParam1151;
+                                        enumParam = enumParam1151;
                                     case BossRushStatueUnlock(enumParam1152):
-                                        var76 = enumParam1152;
+                                        enumParam = enumParam1152;
                                 }
-                                item3._itemData = dataItem.byId.get(var76);
+                                item3._itemData = dataItem.byId.get(enumParam);
                             }
-                            var94 = (cast item3._itemData);
+                            itemData = (cast item3._itemData);
                         }
-                        props2 = var94.props;
-                        var propsDuration: Float = cast(var94.props.duration, Float);
+                        props = itemData.props;
+                        var propsDuration: Float = cast(itemData.props.duration, Float);
                         var affectResist: Float = this.victim.getAffectResist(15);
-                        var var914: Float = propsDuration * (1.0 - affectResist) * f;
+                        var value5: Float = propsDuration * (1.0 - affectResist) * f;
 
-                        var var919: Float = Math.ffloor(var914 * cd2.baseFps * 1000.0);
-                        var var921: Float = var919 / 1000.0;
+                        var ffloor: Float = Math.ffloor(value5 * cd2.baseFps * 1000.0);
+                        var frames: Float = ffloor / 1000.0;
 
                         var get2: Dynamic = cd3.fastCheck.get(132120576);
-                        var var99: tool.Cooldown.ToolCdInst = get2;
-                        if (var99 == null || !(var921 < var99.frames) || !false) {
-                            if (var921 <= 0.0 && var99 != null) {
-                                if (var99 != null) {
-                                    cd3.cdList.remove(var99);
-                                    var99.frames = 0.0;
-                                    cd3.fastCheck.remove(var99.k);
+                        var get3: tool.Cooldown.ToolCdInst = get2;
+                        if (get3 == null || !(frames < get3.frames) || !false) {
+                            if (frames <= 0.0 && get3 != null) {
+                                if (get3 != null) {
+                                    cd3.cdList.remove(get3);
+                                    get3.frames = 0.0;
+                                    cd3.fastCheck.remove(get3.k);
                                 }
                             } else {
-                                if (var99 != null) {
-                                    var99.frames = var921;
+                                if (get3 != null) {
+                                    get3.frames = frames;
                                 } else {
-                                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(132120576, var921);
+                                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(132120576, frames);
                                     cd3.fastCheck.set(132120576, cdInst);
                                     cd3.cdList.push(cdInst);
                                 }
                             }
                         }
 
-                        var lAudio2: LevelAudio = this._level.lAudio;
+                        var lAudio: LevelAudio = this._level.lAudio;
                         var loader: hxd.res.Loader = hxd.Res.get_loader();
-                        lAudio2.playEventAt((cast loader.loadCache("sfx/active/active_trap_root.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+                        lAudio.playEventAt((cast loader.loadCache("sfx/active/active_trap_root.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
                         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, 1);
                         tool.atk.AttackUtils.hit(a, this.victim);
                         break;
@@ -656,7 +656,7 @@ class RootTrap extends en.Active {
         if (this.victim != null) {
             this.victim.setAffectS(15, 0.4);
             if (this.item == null) {
-                var964 = null;
+                itemData2 = null;
             } else {
                 var item4: tool.InventItem = this.item;
                 if (item4._itemData == null) {
@@ -664,65 +664,65 @@ class RootTrap extends en.Active {
                     var kind3: tool.InventItemKind = item4.kind;
                     switch (kind3) {
                         case Weapon(enumParam1153):
-                            var76 = enumParam1153;
+                            enumParam = enumParam1153;
                         case Active(enumParam1154):
-                            var76 = enumParam1154;
+                            enumParam = enumParam1154;
                         case Talisman(enumParam1155):
-                            var76 = enumParam1155;
+                            enumParam = enumParam1155;
                         case BagItem(enumParam1156):
-                            var76 = enumParam1156;
+                            enumParam = enumParam1156;
                         case __D_Passive:
-                            var76 = null;
+                            enumParam = null;
                         case Consumable(enumParam1157):
-                            var76 = enumParam1157;
+                            enumParam = enumParam1157;
                         case PreciousLoot(enumParam1158):
-                            var76 = enumParam1158;
+                            enumParam = enumParam1158;
                         case Meta(enumParam1159):
-                            var76 = enumParam1159;
+                            enumParam = enumParam1159;
                         case Perk(enumParam1160):
-                            var76 = enumParam1160;
+                            enumParam = enumParam1160;
                         case Skin(enumParam1161):
-                            var76 = enumParam1161;
+                            enumParam = enumParam1161;
                         case Head(enumParam1162):
-                            var76 = enumParam1162;
+                            enumParam = enumParam1162;
                         case Aspect(enumParam1163):
-                            var76 = enumParam1163;
+                            enumParam = enumParam1163;
                         case BossRushStatueUnlock(enumParam1164):
-                            var76 = enumParam1164;
+                            enumParam = enumParam1164;
                     }
-                    item4._itemData = dataItem2.byId.get(var76);
+                    item4._itemData = dataItem2.byId.get(enumParam);
                 }
-                var964 = (cast item4._itemData);
+                itemData2 = (cast item4._itemData);
             }
-            var propsDps: Dynamic = var964.props.dps;
-            var var990: Float;
+            var propsDps: Dynamic = itemData2.props.dps;
+            var propsDps2: Float;
             if (propsDps == null) {
-                var990 = 0.0;
+                propsDps2 = 0.0;
             } else {
-                var typeof2: Type.ValueType = Type.typeof(propsDps);
-                switch (typeof2) {
+                var typeof: Type.ValueType = Type.typeof(propsDps);
+                switch (typeof) {
                     case TInt, TFloat:
-                        var990 = cast(propsDps, Float);
+                        propsDps2 = cast(propsDps, Float);
                     case TBool:
-                        var990 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
+                        propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var var116: Array<Float> = propsDps;
-                        var990 = (var116.length == 1 ? var116[0] : (var116[0] + var116[1]) * 0.5);
+                        var propsDps3: Array<Float> = propsDps;
+                        propsDps2 = (propsDps3.length == 1 ? propsDps3[0] : (propsDps3[0] + propsDps3[1]) * 0.5);
                     case TClass(String):
-                        var var1021: String;
+                        var propsDps4: String;
                         if (propsDps == null) {
-                            var1021 = null;
+                            propsDps4 = null;
                         } else {
-                            var1021 = Std.string(propsDps);
+                            propsDps4 = Std.string(propsDps);
                         }
-                        var76 = var1021.substr(1, 999);
-                        var990 = cast(Std.parseInt("0x" + var76), Int);
+                        enumParam = propsDps4.substr(1, 999);
+                        propsDps2 = cast(Std.parseInt("0x" + enumParam), Int);
                     default:
-                        var990 = 0.0;
+                        propsDps2 = 0.0;
                 }
             }
             if (this.item == null) {
-                var117 = null;
+                itemData3 = null;
             } else {
                 var item5: tool.InventItem = this.item;
                 if (item5._itemData == null) {
@@ -730,37 +730,37 @@ class RootTrap extends en.Active {
                     var kind4: tool.InventItemKind = item5.kind;
                     switch (kind4) {
                         case Weapon(enumParam1165):
-                            var76 = enumParam1165;
+                            enumParam = enumParam1165;
                         case Active(enumParam1166):
-                            var76 = enumParam1166;
+                            enumParam = enumParam1166;
                         case Talisman(enumParam1167):
-                            var76 = enumParam1167;
+                            enumParam = enumParam1167;
                         case BagItem(enumParam1168):
-                            var76 = enumParam1168;
+                            enumParam = enumParam1168;
                         case __D_Passive:
-                            var76 = null;
+                            enumParam = null;
                         case Consumable(enumParam1169):
-                            var76 = enumParam1169;
+                            enumParam = enumParam1169;
                         case PreciousLoot(enumParam1170):
-                            var76 = enumParam1170;
+                            enumParam = enumParam1170;
                         case Meta(enumParam1171):
-                            var76 = enumParam1171;
+                            enumParam = enumParam1171;
                         case Perk(enumParam1172):
-                            var76 = enumParam1172;
+                            enumParam = enumParam1172;
                         case Skin(enumParam1173):
-                            var76 = enumParam1173;
+                            enumParam = enumParam1173;
                         case Head(enumParam1174):
-                            var76 = enumParam1174;
+                            enumParam = enumParam1174;
                         case Aspect(enumParam1175):
-                            var76 = enumParam1175;
+                            enumParam = enumParam1175;
                         case BossRushStatueUnlock(enumParam1176):
-                            var76 = enumParam1176;
+                            enumParam = enumParam1176;
                     }
-                    item5._itemData = dataItem3.byId.get(var76);
+                    item5._itemData = dataItem3.byId.get(enumParam);
                 }
-                var117 = (cast item5._itemData);
+                itemData3 = (cast item5._itemData);
             }
-            var dmg: Float = Const.scaleHeroValueToTier(var990 * cast(var117.props.effectCD, Float), Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) * (1.0 + this.item.getDamageBonus());
+            var dmg: Float = Const.scaleHeroValueToTier(propsDps2 * cast(itemData3.props.effectCD, Float), Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) * (1.0 + this.item.getDamageBonus());
             this.victim.setAffectS(107, 0.4, dmg, null);
             if (Std.is(this.victim.attackTarget, tool.atk.atkTargets.MobAttackTarget)) {
                 (cast this.victim.attackTarget : tool.atk.atkTargets.MobAttackTarget).addTargetAffixes(107, cast this.item.affixes);
@@ -768,13 +768,13 @@ class RootTrap extends en.Active {
             var victim11: en.Mob = this.victim;
             victim11.bdx *= 0.4;
             var victim12: en.Mob = this.victim;
-            var var1098: Float = (this.cx + this.xr) * 24.0 - (victim12.cx + victim12.xr) * 24.0;
-            if ((var1098 < 0.0 ? -var1098 : var1098) >= 2.0) {
+            var value6: Float = (this.cx + this.xr) * 24.0 - (victim12.cx + victim12.xr) * 24.0;
+            if ((value6 < 0.0 ? -value6 : value6) >= 2.0) {
                 var victim13: en.Mob = this.victim;
                 var victim2: en.Mob = this.victim;
-                var var1115: Float = (this.cx + this.xr) * 24.0 - (victim2.cx + victim2.xr) * 24.0;
+                var value7: Float = (this.cx + this.xr) * 24.0 - (victim2.cx + victim2.xr) * 24.0;
                 var victim3: en.Mob = this.victim;
-                victim3.dx += ((this.cx + this.xr) * 24.0 < (victim13.cx + victim13.xr) * 24.0 ? -1 : 1) * (var1115 < 0.0 ? -var1115 : var1115) / 24.0 * 0.4;
+                victim3.dx += ((this.cx + this.xr) * 24.0 < (victim13.cx + victim13.xr) * 24.0 ? -1 : 1) * (value7 < 0.0 ? -value7 : value7) / 24.0 * 0.4;
             }
         }
     }

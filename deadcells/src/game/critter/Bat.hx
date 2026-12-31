@@ -45,25 +45,25 @@ class Bat extends Critter {
             levelMap = this.level.map;
             var cx2: Int;
             cx2 = this.cx;
-            var var75: Int;
-            var75 = this.cy - d - 1;
-            if (levelMap.hasColl(cx2, var75) || d >= 10) {
+            var n: Int;
+            n = this.cy - d - 1;
+            if (levelMap.hasColl(cx2, n) || d >= 10) {
                 break;
             }
             d++;
         }
         var levelMap2: LevelMap = this.level.map;
         var cx3: Int = this.cx;
-        var var96: Int = this.cy - d - 1;
-        if (levelMap2.hasColl(cx3, var96)) {
+        var n2: Int = this.cy - d - 1;
+        if (levelMap2.hasColl(cx3, n2)) {
             this.cy -= d;
         }
         var spr2: HSpriteBE = this.spr;
-        var pivot2: SpritePivot = spr2.pivot;
-        pivot2.centerFactorX = 0.5;
-        pivot2.centerFactorY = 0.5;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = spr2.pivot;
+        pivot.centerFactorX = 0.5;
+        pivot.centerFactorY = 0.5;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         spr2.updateTile();
         var spr6: HSpriteBE = this.spr;
         if (spr6._animManager == null) {
@@ -99,16 +99,16 @@ class Bat extends Critter {
         }
         spr4._animManager.stopWithStateAnims();
         var spr5: HSpriteBE = this.spr;
-        var rtRgbMix74: Float = 1.0;
-        var var163: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var169: Float = var163 + (((0 >>> 16) : UInt) - var163) * rtRgbMix74;
-        spr5.r = Std.int((var169 > 0.0 ? var169 + 0.5 : (var169 < 0.0 ? var169 - 0.5 : 0.0))) / 255.0;
-        var var183: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var191: Float = var183 + (((0 >>> 8 & 255) : UInt) - var183) * rtRgbMix74;
-        spr5.g = Std.int((var191 > 0.0 ? var191 + 0.5 : (var191 < 0.0 ? var191 - 0.5 : 0.0))) / 255.0;
-        var var203: Float = (((16777215 : UInt) & 255) : UInt);
-        var var209: Float = var203 + (((0 & 255) : UInt) - var203) * rtRgbMix74;
-        spr5.b = Std.int((var209 > 0.0 ? var209 + 0.5 : (var209 < 0.0 ? var209 - 0.5 : 0.0))) / 255.0;
+        var rtRgbMix: Float = 1.0;
+        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value2: Float = value + (((0 >>> 16) : UInt) - value) * rtRgbMix;
+        spr5.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
+        var value3: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value4: Float = value3 + (((0 >>> 8 & 255) : UInt) - value3) * rtRgbMix;
+        spr5.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
+        var value5: Float = (((16777215 : UInt) & 255) : UInt);
+        var value6: Float = value5 + (((0 & 255) : UInt) - value5) * rtRgbMix;
+        spr5.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
         if (Bat.flySounds == null) {
             Bat.flySounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bat_fly1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bat_fly2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bat_fly3.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         }
@@ -133,13 +133,13 @@ class Bat extends Critter {
         this.fleeing = true;
         this.foe = e;
         var foe2: Entity = this.foe;
-        var var51: Int = ((foe2.cx + foe2.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1);
-        var var54: Float = Math.random() * 0.4;
-        this.ang = (var51 == -1 ? 2.64 : 0.5) + var54 * (Std.random(2) * 2 - 1);
+        var n: Int = ((foe2.cx + foe2.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1);
+        var value: Float = Math.random() * 0.4;
+        this.ang = (n == -1 ? 2.64 : 0.5) + value * (Std.random(2) * 2 - 1);
         var foe3: Entity = this.foe;
-        var var75: Int = ((foe3.cx + foe3.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1);
-        var var78: Float = Math.random() * 0.7;
-        this.tang = (var75 == -1 ? -2.35 : -0.7) + var78 * (Std.random(2) * 2 - 1);
+        var n2: Int = ((foe3.cx + foe3.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1);
+        var value2: Float = Math.random() * 0.7;
+        this.tang = (n2 == -1 ? -2.35 : -0.7) + value2 * (Std.random(2) * 2 - 1);
         this.delayF = 60.0 * (Math.random() * 0.3);
         var cd2: Cooldown = this.cd;
         var cd3: Cooldown = this.cd;
@@ -162,24 +162,24 @@ class Bat extends Critter {
             if (!this.cd.fastCheck.exists(905969664) && !this.cd.fastCheck.exists(914358272)) {
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                var var52: Float;
+                var value: Float;
                 cd2._setCd(914358272, 99999.0 * this.cd.baseFps, false, null);
                 for (e in this.level.critters) {
-                    var var29: Bool;
+                    var flag: Bool;
                     if (Std.is(e, Bat) && e != this) {
-                        var var90: Float;
-                        var90 = this.cx + this.xr;
-                        var var97: Float;
-                        var97 = this.cy + this.yr - this.radius / 24.0;
-                        var var101: Float;
-                        var101 = e.cx + e.xr;
-                        var var107: Float;
-                        var107 = e.cy + e.yr - e.radius / 24.0;
-                        var29 = (var90 - var101) * (var90 - var101) + (var97 - var107) * (var97 - var107) <= 100.0;
+                        var value2: Float;
+                        value2 = this.cx + this.xr;
+                        var value3: Float;
+                        value3 = this.cy + this.yr - this.radius / 24.0;
+                        var value4: Float;
+                        value4 = e.cx + e.xr;
+                        var value5: Float;
+                        value5 = e.cy + e.yr - e.radius / 24.0;
+                        flag = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5) <= 100.0;
                     } else {
-                        var29 = false;
+                        flag = false;
                     }
-                    if (var29) {
+                    if (flag) {
                         (cast e : Bat).flee(this.foe);
                     }
                 }
@@ -193,37 +193,37 @@ class Bat extends Critter {
                 this.dx = Math.cos(this.ang) * s;
                 this.dy = Math.sin(this.ang) * s;
                 this.ang += {
-                var var150: Float;
-                var150 = this.tang;
-                var ang3: Float;
-                ang3 = this.ang;
-                while (var150 < -3.141592653589793) {
-                    var150 += 6.283185307179586;
+                var tang: Float;
+                tang = this.tang;
+                var ang: Float;
+                ang = this.ang;
+                while (tang < -3.141592653589793) {
+                    tang += 6.283185307179586;
                 }
-                while (var150 > 3.141592653589793) {
-                    var150 -= 6.283185307179586;
+                while (tang > 3.141592653589793) {
+                    tang -= 6.283185307179586;
                 }
-                var var158: Float;
-                var158 = ang3;
-                while (var158 < -3.141592653589793) {
-                    var158 += 6.283185307179586;
+                var ang2: Float;
+                ang2 = ang;
+                while (ang2 < -3.141592653589793) {
+                    ang2 += 6.283185307179586;
                 }
-                while (var158 > 3.141592653589793) {
-                    var158 -= 6.283185307179586;
+                while (ang2 > 3.141592653589793) {
+                    ang2 -= 6.283185307179586;
                 }
-                var var164: Float;
-                var164 = var150 - var158;
-                while (var164 < -3.141592653589793) {
-                    var164 += 6.283185307179586;
+                var value6: Float;
+                value6 = tang - ang2;
+                while (value6 < -3.141592653589793) {
+                    value6 += 6.283185307179586;
                 }
-                while (var164 > 3.141592653589793) {
-                    var164 -= 6.283185307179586;
+                while (value6 > 3.141592653589793) {
+                    value6 -= 6.283185307179586;
                 }
-                var164 * 0.02;
+                value6 * 0.02;
                 };
-                var var174: Float;
-                var174 = this.accel + 0.15;
-                this.accel = (var174 > 1.0 ? 1.0 : var174);
+                var value7: Float;
+                value7 = this.accel + 0.15;
+                this.accel = (value7 > 1.0 ? 1.0 : value7);
             }
         } else {
             if (!this.cd.fastCheck.exists(339738624)) {
@@ -231,19 +231,19 @@ class Bat extends Critter {
                 d2 = 49;
                 var cd3: Cooldown;
                 cd3 = this.cd;
-                var var195: Float;
-                var owner2: Cooldown = this.cd;
-                cd3._setCd(339738624, (0.15 + Math.random() * 0.1) * owner2.baseFps, false, null);
+                var value8: Float;
+                var owner: Cooldown = this.cd;
+                cd3._setCd(339738624, (0.15 + Math.random() * 0.1) * owner.baseFps, false, null);
                 for (e1 in this.level.teamHero.members) {
-                    var var244: Float;
-                    var244 = this.cx + this.xr;
-                    var var252: Float;
-                    var252 = this.cy + this.yr - this.radius / 24.0;
-                    var var256: Float;
-                    var256 = e1.cx + e1.xr;
-                    var var266: Float;
-                    var266 = e1.cy + e1.yr - 0.5 * e1.hei / 24.0;
-                    if (d2 >= (var244 - var256) * (var244 - var256) + (var252 - var266) * (var252 - var266) && e1.sightCheckCase(this.cx, this.cy, (null : Null<Int>))) {
+                    var value9: Float;
+                    value9 = this.cx + this.xr;
+                    var value10: Float;
+                    value10 = this.cy + this.yr - this.radius / 24.0;
+                    var value11: Float;
+                    value11 = e1.cx + e1.xr;
+                    var value12: Float;
+                    value12 = e1.cy + e1.yr - 0.5 * e1.hei / 24.0;
+                    if (d2 >= (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) && e1.sightCheckCase(this.cx, this.cy, (null : Null<Int>))) {
                         this.flee(e1);
                         break;
                     }

@@ -36,25 +36,25 @@ class SecretLever extends en.Interactive {
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var var3: Null<Int> = 0;
-        var var5: Null<Float> = 0.5;
-        var var6: Null<Float> = 0.5;
-        if (var6 == null) {
-            var6 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var5 == null) {
-            var5 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var3 == null) {
-            var3 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "portalRune", var3);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "portalRune", n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var5, Float);
-        pivot2.centerFactorY = cast(var6, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (__dcNs != null) {
@@ -63,25 +63,25 @@ class SecretLever extends en.Interactive {
         this.rune = hSprite;
         this._level.scroller.addChildAt(this.rune, Const.DP_FOREGROUND);
         this.rune.blendMode = h2d.BlendMode.Add;
-        var var45: Null<Int> = 0;
-        var var47: Null<Float> = 0.5;
-        var var26: Null<Float> = 0.5;
-        if (var26 == null) {
-            var26 = 0.0;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var47 == null) {
-            var47 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var45 == null) {
-            var45 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "wallSecret", var45);
+        var hSprite2: HSprite = new HSprite(Assets.common, "wallSecret", n2);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var47, Float);
-        pivot3.centerFactorY = cast(var26, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (__dcNs != null) {
@@ -89,9 +89,9 @@ class SecretLever extends en.Interactive {
         }
         this.outlineDummy = hSprite2;
         this.outlineDummy.alpha = 0.0;
-        var outlineDummy2: HSprite = this.outlineDummy;
-        outlineDummy2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        outlineDummy2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 12.0;
+        var outlineDummy: HSprite = this.outlineDummy;
+        outlineDummy.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        outlineDummy.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 12.0;
         this._level.scroller.addChildAt(this.outlineDummy, Const.DP_FOREGROUND);
         this.outlineColor = Main.ME.options.outlineSecretsColor;
         if (Main.ME.options.outlineSecrets) {
@@ -101,47 +101,47 @@ class SecretLever extends en.Interactive {
 
     public override function enableOutline(): Void {
         this.disableOutline();
-        var outlineDummy2: HSprite = this.outlineDummy;
-        var var15: h2d.col.IPoint;
-        if (!outlineDummy2.destroyed && outlineDummy2.lib != null && outlineDummy2.groupName != null && outlineDummy2.frameData != null) {
-            var frameData2: FrameData = outlineDummy2.frameData;
-            outlineDummy2.rawTile.setPosition(frameData2.x, frameData2.y);
-            outlineDummy2.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var15 = new h2d.col.IPoint();
-            var pivot: SpritePivot = outlineDummy2.pivot;
+        var outlineDummy: HSprite = this.outlineDummy;
+        var iPoint: h2d.col.IPoint;
+        if (!outlineDummy.destroyed && outlineDummy.lib != null && outlineDummy.groupName != null && outlineDummy.frameData != null) {
+            var frameData: FrameData = outlineDummy.frameData;
+            outlineDummy.rawTile.setPosition(frameData.x, frameData.y);
+            outlineDummy.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
+            var pivot: SpritePivot = outlineDummy.pivot;
             if (!pivot.isUndefined && !pivot.usingFactor) {
-                var15.x = -Std.int(outlineDummy2.pivot.coordX + realX2);
-                var15.y = -Std.int(outlineDummy2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(outlineDummy.pivot.coordX + realX2);
+                iPoint.y = -Std.int(outlineDummy.pivot.coordY + realY2);
             } else {
-                var pivot2: SpritePivot = outlineDummy2.pivot;
+                var pivot2: SpritePivot = outlineDummy.pivot;
                 if (!pivot2.isUndefined && pivot2.usingFactor) {
-                    var15.x = -Std.int(realWid2 * outlineDummy2.pivot.centerFactorX + realX2);
-                    var15.y = -Std.int(realHei2 * outlineDummy2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * outlineDummy.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * outlineDummy.pivot.centerFactorY + realY2);
                 }
             }
         } else {
-            var rawTileWidth: Float = outlineDummy2.rawTile.width;
-            var rawTileHeight: Float = outlineDummy2.rawTile.height;
-            var15 = new h2d.col.IPoint();
-            var pivot3: SpritePivot = outlineDummy2.pivot;
+            var rawTileWidth: Float = outlineDummy.rawTile.width;
+            var rawTileHeight: Float = outlineDummy.rawTile.height;
+            iPoint = new h2d.col.IPoint();
+            var pivot3: SpritePivot = outlineDummy.pivot;
             if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                var15.x = -Std.int(outlineDummy2.pivot.coordX);
-                var15.y = -Std.int(outlineDummy2.pivot.coordY);
+                iPoint.x = -Std.int(outlineDummy.pivot.coordX);
+                iPoint.y = -Std.int(outlineDummy.pivot.coordY);
             } else {
-                var pivot4: SpritePivot = outlineDummy2.pivot;
+                var pivot4: SpritePivot = outlineDummy.pivot;
                 if (!pivot4.isUndefined && pivot4.usingFactor) {
-                    var15.x = -Std.int(rawTileWidth * outlineDummy2.pivot.centerFactorX);
-                    var15.y = -Std.int(rawTileHeight * outlineDummy2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * outlineDummy.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * outlineDummy.pivot.centerFactorY);
                 }
             }
         }
-        outlineDummy2.rawTile.dx = var15.x;
-        outlineDummy2.rawTile.dy = var15.y;
-        var curTex: h3d.mat.Texture = outlineDummy2.rawTile.innerTex;
+        outlineDummy.rawTile.dx = iPoint.x;
+        outlineDummy.rawTile.dy = iPoint.y;
+        var curTex: h3d.mat.Texture = outlineDummy.rawTile.innerTex;
         this.outlineShader = new Outline(curTex, this.outlineColor);
         (cast this.outlineDummy.addShader(this.outlineShader) : Outline);
     }
@@ -163,15 +163,15 @@ class SecretLever extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (!this.isUsed) {
-            var var22: Bool;
+            var flag: Bool;
             if (this._level.game.hero != null) {
                 var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
-                var22 = gameHero.life > 0 && !gameHero.destroyed;
+                flag = gameHero.life > 0 && !gameHero.destroyed;
             } else {
-                var22 = false;
+                flag = false;
             }
-            if (var22) {
+            if (flag) {
                 var heroCd: tool.Cooldown;
                 heroCd = this._level.game.hero.cd;
                 heroCd._unsetK(427819008);
@@ -181,13 +181,13 @@ class SecretLever extends en.Interactive {
     }
 
     public override function disposeGfx(): Void {
-        var rune2: HSprite = this.rune;
-        if (rune2 != null && rune2.parent != null) {
-            rune2.parent.removeChild(rune2);
+        var rune: HSprite = this.rune;
+        if (rune != null && rune.parent != null) {
+            rune.parent.removeChild(rune);
         }
-        var outlineDummy2: HSprite = this.outlineDummy;
-        if (outlineDummy2 != null && outlineDummy2.parent != null) {
-            outlineDummy2.parent.removeChild(outlineDummy2);
+        var outlineDummy: HSprite = this.outlineDummy;
+        if (outlineDummy != null && outlineDummy.parent != null) {
+            outlineDummy.parent.removeChild(outlineDummy);
         }
         super.disposeGfx();
     }
@@ -206,84 +206,84 @@ class SecretLever extends en.Interactive {
         super.postUpdate();
         this.rune.set_visible(!this.isUsed);
         var rune2: HSprite = this.rune;
-        var runeScale2: Float = this.runeScale;
-        rune2.scaleX = runeScale2;
-        rune2.scaleY = runeScale2;
+        var runeScale: Float = this.runeScale;
+        rune2.scaleX = runeScale;
+        rune2.scaleY = runeScale;
         var rune3: HSprite = this.rune;
-        var var50: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        var var60: Float = var50 + Math.sin(0.8 + pr.Game.ME.ftime * 1.2) * this.runeShake;
-        var var63: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        var var79: Float = var63 + Math.cos(pr.Game.ME.ftime * 1.5) * 2.0 * this.runeShake;
-        rune3.x = var60;
-        rune3.y = var79 + 12.0;
+        var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var x: Float = value + Math.sin(0.8 + pr.Game.ME.ftime * 1.2) * this.runeShake;
+        var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var value3: Float = value2 + Math.cos(pr.Game.ME.ftime * 1.5) * 2.0 * this.runeShake;
+        rune3.x = x;
+        rune3.y = value3 + 12.0;
         if (!this.isUsed && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var max: Int = 9;
             this.int = 0.0;
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-                var var119: Float;
+                var value4: Float;
                 if (e == null) {
-                    var119 = 99999.0;
+                    value4 = 99999.0;
                 } else {
-                    var var128: Float;
-                    var128 = this.cx + this.xr - (e.cx + e.xr);
-                    var var141: Float;
-                    var141 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    var119 = var128 * var128 + var141 * var141;
+                    var value5: Float;
+                    value5 = this.cx + this.xr - (e.cx + e.xr);
+                    var value6: Float;
+                    value6 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    value4 = value5 * value5 + value6 * value6;
                 }
-                if (max * max >= var119) {
+                if (max * max >= value4) {
                     var int2: Float;
                     int2 = this.int;
-                    var var149: Float;
+                    var value7: Float;
                     if (e == null) {
-                        var149 = 99999.0;
+                        value7 = 99999.0;
                     } else {
-                        var var151: Float;
+                        var value8: Float;
                         if (e == null) {
-                            var151 = 99999.0;
+                            value8 = 99999.0;
                         } else {
-                            var var160: Float;
-                            var160 = this.cx + this.xr - (e.cx + e.xr);
-                            var var173: Float;
-                            var173 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                            var151 = var160 * var160 + var173 * var173;
+                            var value9: Float;
+                            value9 = this.cx + this.xr - (e.cx + e.xr);
+                            var value10: Float;
+                            value10 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            value8 = value9 * value9 + value10 * value10;
                         }
-                        var149 = Math.sqrt(var151);
+                        value7 = Math.sqrt(value8);
                     }
-                    var var181: Float;
-                    var181 = 1.0 - var149 / max;
-                    var var182: Float = (var181 < int2 ? int2 : var181);
-                    this.int = var182;
+                    var value11: Float;
+                    value11 = 1.0 - value7 / max;
+                    var int: Float = (value11 < int2 ? int2 : value11);
+                    this.int = int;
                 }
             }
-            var var202: Float = 0.6 * this.int + this.int * 0.1 * Math.cos(pr.Game.ME.ftime * 0.12 * this.int) + (this.runeScale - 1.0);
-            this.rune.alpha = (var202 < 0.0 ? 0.0 : (var202 > 1.0 ? 1.0 : var202));
+            var value12: Float = 0.6 * this.int + this.int * 0.1 * Math.cos(pr.Game.ME.ftime * 0.12 * this.int) + (this.runeScale - 1.0);
+            this.rune.alpha = (value12 < 0.0 ? 0.0 : (value12 > 1.0 ? 1.0 : value12));
             var int3: Float = this.int;
-            var var212: Float = 16711680 >>> 16;
-            var var219: Float = var212 + ((3458418 >>> 16) - var212) * int3;
-            var var225: Float = 16711680 >>> 8 & 255;
-            var var234: Float = var225 + ((3458418 >>> 8 & 255) - var225) * int3;
-            var var238: Float = 16711680 & 255;
-            var var245: Float = var238 + ((3458418 & 255) - var238) * int3;
-            var var269: Int = Std.int((var219 > 0.0 ? var219 + 0.5 : (var219 < 0.0 ? var219 - 0.5 : 0.0))) << 16 | Std.int((var234 > 0.0 ? var234 + 0.5 : (var234 < 0.0 ? var234 - 0.5 : 0.0))) << 8 | Std.int((var245 > 0.0 ? var245 + 0.5 : (var245 < 0.0 ? var245 - 0.5 : 0.0)));
+            var value13: Float = 16711680 >>> 16;
+            var value14: Float = value13 + ((3458418 >>> 16) - value13) * int3;
+            var value15: Float = 16711680 >>> 8 & 255;
+            var value16: Float = value15 + ((3458418 >>> 8 & 255) - value15) * int3;
+            var value17: Float = 16711680 & 255;
+            var value18: Float = value17 + ((3458418 & 255) - value17) * int3;
+            var n: Int = Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) << 16 | Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0))) << 8 | Std.int((value18 > 0.0 ? value18 + 0.5 : (value18 < 0.0 ? value18 - 0.5 : 0.0)));
             var runeColor: h3d.Vector = this.rune.color;
-            var var34: Null<Float> = 1.0;
-            if (var34 == null) {
-                var34 = 1.0;
+            var value19: Null<Float> = 1.0;
+            if (value19 == null) {
+                value19 = 1.0;
             }
-            var var278: Int = Std.int(cast(var34, Float) * 255.0) << 24 | var269;
-            runeColor.x = (var278 >> 16 & 255) / 255.0;
-            runeColor.y = (var278 >> 8 & 255) / 255.0;
-            runeColor.z = (var278 & 255) / 255.0;
-            runeColor.w = (var278 >>> 24) / 255.0;
-            var var310: Bool;
+            var n2: Int = Std.int(cast(value19, Float) * 255.0) << 24 | n;
+            runeColor.x = (n2 >> 16 & 255) / 255.0;
+            runeColor.y = (n2 >> 8 & 255) / 255.0;
+            runeColor.z = (n2 & 255) / 255.0;
+            runeColor.w = (n2 >>> 24) / 255.0;
+            var flag: Bool;
             if (this._level.game.hero != null) {
                 var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
-                var310 = gameHero.life > 0 && !gameHero.destroyed;
+                flag = gameHero.life > 0 && !gameHero.destroyed;
             } else {
-                var310 = false;
+                flag = false;
             }
-            if (var310 && this.int >= 0.1) {
+            if (flag && this.int >= 0.1) {
                 var heroCd: tool.Cooldown;
                 heroCd = this._level.game.hero.cd;
                 heroCd._setF(427819008, (cast 25) * this._level.game.hero.cd.baseFps, false);
@@ -297,23 +297,23 @@ class SecretLever extends en.Interactive {
         }
         if (!this.isUsed && this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var var412: Float;
+            var value20: Float;
             if (gameHero2 == null) {
-                var412 = 99999.0;
+                value20 = 99999.0;
             } else {
-                var var414: Float;
+                var value21: Float;
                 if (gameHero2 == null) {
-                    var414 = 99999.0;
+                    value21 = 99999.0;
                 } else {
-                    var var424: Float;
-                    var424 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                    var var439: Float;
-                    var439 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
-                    var414 = var424 * var424 + var439 * var439;
+                    var value22: Float;
+                    value22 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var value23: Float;
+                    value23 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                    value21 = value22 * value22 + value23 * value23;
                 }
-                var412 = Math.sqrt(var414);
+                value20 = Math.sqrt(value21);
             }
-            if (var412 <= 4.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
+            if (value20 <= 4.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
                 this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
             }
         }

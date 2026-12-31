@@ -32,8 +32,8 @@ class Selector {
         this.ref = ref;
         this.mask = mask;
         this.test = test;
-        var var6: Int = (outsideValue == null ? 0 : cast(outsideValue, Int));
-        this.outsideVal = var6;
+        var outsideValue2: Int = (outsideValue == null ? 0 : cast(outsideValue, Int));
+        this.outsideVal = outsideValue2;
         this.earlyFilter = earlyFilter;
     }
 }

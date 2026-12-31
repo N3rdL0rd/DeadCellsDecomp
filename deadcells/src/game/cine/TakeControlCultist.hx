@@ -18,21 +18,21 @@ class TakeControlCultist extends GameCinematic {
         var level_: pr.Level = hero._level;
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
-        var var37: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        blackScreen2.scaleX = var37;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        blackScreen2.scaleX = customStageWidth;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
-        var var44: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        blackScreen3.scaleY = var44;
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        blackScreen3.scaleY = customStageHeight;
         this.blackScreen.alpha = 0.0;
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
         var doSwap: (Void -> Void) = () -> {
         var map4: LevelMap;
-        var var74: Int;
+        var n: Int;
         var pCy2: Int;
         var map5: LevelMap;
-        var var99: Int;
+        var n2: Int;
         var pCy3: Int;
-        var var116: { var cx: Int; var cy: Int; };
+        var info: { var cx: Int; var cy: Int; };
         deadCultist.visible = false;
         var p: { var cx: Int; var cy: Int; } = { cx: deadCultist.cx, cy: deadCultist.cy };
         var map2: LevelMap = level_.map;
@@ -41,34 +41,34 @@ class TakeControlCultist extends GameCinematic {
         if (map2.hasColl(pCx, pCy)) {
             var map3: LevelMap = level_.map;
             var pCx2: Int = p.cx;
-            var var51: Int = p.cy - 1;
-            if (!(map3.hasColl(pCx2, var51))) {
+            var n3: Int = p.cy - 1;
+            if (!(map3.hasColl(pCx2, n3))) {
                 p = { cx: p.cx, cy: p.cy - 1 };
             } else {
                 map4 = level_.map;
-                var74 = p.cx - 1;
+                n = p.cx - 1;
                 pCy2 = p.cy;
-                if (!(map4.hasColl(var74, pCy2))) {
+                if (!(map4.hasColl(n, pCy2))) {
                     p = { cx: p.cx - 1, cy: p.cy };
                 } else {
                     map5 = level_.map;
-                    var99 = p.cx + 1;
+                    n2 = p.cx + 1;
                     pCy3 = p.cy;
-                    if (!(map5.hasColl(var99, pCy3))) {
-                        var116 = { cx: p.cx + 1, cy: p.cy };
+                    if (!(map5.hasColl(n2, pCy3))) {
+                        info = { cx: p.cx + 1, cy: p.cy };
                     } else {
-                        var116 = { cx: hero.lastStablePt.cx, cy: hero.lastStablePt.cy };
+                        info = { cx: hero.lastStablePt.cx, cy: hero.lastStablePt.cy };
                     }
-                    p = var116;
+                    p = info;
                 }
             }
         }
         hero.setPosCase(p.cx, p.cy, null, null);
-        var var131: Int = (deadCultist.dir >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != var131) {
-            hero.onDirChange(var131);
+        var dir: Int = (deadCultist.dir >= 0 ? 1 : -1);
+        if (hero.onDirChange != null && hero.dir != dir) {
+            hero.onDirChange(dir);
         }
-        @:bypassAccessor hero.dir = var131;
+        @:bypassAccessor hero.dir = dir;
         hero.applySkin("Cultist");
         hom.destroy();
         hero.visible = true;
@@ -96,9 +96,9 @@ class TakeControlCultist extends GameCinematic {
         _tween.end(() -> this.cm.signal("fadeToBlack"));
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = level_.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/intro_slime_penetration.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        var audioTmp = level_.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/intro_slime_penetration.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "fadeToBlack");
@@ -111,9 +111,9 @@ class TakeControlCultist extends GameCinematic {
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.blackScreen.alpha; }, function(_setV: Dynamic): Void { this.blackScreen.alpha = cast(_setV, Float); }, cast 1, 0.0, TType.TEaseIn, 500.0);
     }, 0, null);
         this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("rebirth", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.2;
+        var play: AnimManager = hero.spr.get_anim().play("rebirth", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.2;
         }
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -143,9 +143,9 @@ class TakeControlCultist extends GameCinematic {
         super.onDispose();
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
         if (this.blackScreen != null) {
-            var blackScreen2: h2d.Bitmap = this.blackScreen;
-            if (blackScreen2 != null && blackScreen2.parent != null) {
-                blackScreen2.parent.removeChild(blackScreen2);
+            var blackScreen: h2d.Bitmap = this.blackScreen;
+            if (blackScreen != null && blackScreen.parent != null) {
+                blackScreen.parent.removeChild(blackScreen);
             }
         }
     }

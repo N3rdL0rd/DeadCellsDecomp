@@ -34,15 +34,15 @@ class UnstableGround extends en.LevelTrap {
         var leftEdge: Bool;
         var rightEdge: Bool;
         var tname: String;
-        var var34: Null<Float>;
-        var var36: Null<Float>;
+        var centerFactorX: Null<Float>;
+        var centerFactorY: Null<Float>;
         var spr2: h2d.Object;
         var spr: HSprite;
         var sprPivot: SpritePivot;
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", null, null, null, null, null, null);
-        var width2: Int = this.width;
-        for (i in 0...width2) {
+        var width: Int = this.width;
+        for (i in 0...width) {
             leftEdge = i == 0;
             rightEdge = i == this.width - 1;
             tname = "unstablePlatformAlt";
@@ -57,22 +57,22 @@ class UnstableGround extends en.LevelTrap {
                     }
                 }
             }
-            var34 = 0.5;
-            var36 = 0.0;
+            centerFactorX = 0.5;
+            centerFactorY = 0.0;
             spr2 = this.spr;
-            if (var36 == null) {
-                var36 = 0.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var34 == null) {
-                var34 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
             spr = new HSprite(Assets.gameElements, tname, 0, null);
             if (spr2 != null) {
                 spr2.addChild(spr);
             }
             sprPivot = spr.pivot;
-            sprPivot.centerFactorX = cast(var34, Float);
-            sprPivot.centerFactorY = cast(var36, Float);
+            sprPivot.centerFactorX = cast(centerFactorX, Float);
+            sprPivot.centerFactorY = cast(centerFactorY, Float);
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
             if (__dcNs != null) {
@@ -113,34 +113,34 @@ class UnstableGround extends en.LevelTrap {
     }
 
     public function setCollisionState(closed: Bool): Void {
-        var width2: Int = this.width;
-        for (i in 0...width2) {
+        var width: Int = this.width;
+        for (i in 0...width) {
             var cx: Int;
             cx = this.cx + i;
-            var var8: LevelMap;
+            var levelMap: LevelMap;
             if (this._level == null) {
-                var8 = null;
+                levelMap = null;
             } else {
-                var8 = this._level.map;
+                levelMap = this._level.map;
             }
             var c: Int;
-            c = var8.collisions[cx + this.cy * var8.wid];
+            c = levelMap.collisions[cx + this.cy * levelMap.wid];
             c = c | 4;
             c = c | 32;
             c = c | 8;
             c = (closed ? c | 2 : c & -3);
             c = (closed ? c | 1 : c & -2);
-            var var11: LevelMap;
+            var levelMap2: LevelMap;
             if (this._level == null) {
-                var11 = null;
+                levelMap2 = null;
             } else {
-                var11 = this._level.map;
+                levelMap2 = this._level.map;
             }
-            var collisions2: Array<Int>;
-            collisions2 = cast var11.collisions;
-            var var38: Int;
-            var38 = cx + this.cy * var11.wid;
-            collisions2[var38] = c;
+            var collisions: Array<Int>;
+            collisions = cast levelMap2.collisions;
+            var n: Int;
+            n = cx + this.cy * levelMap2.wid;
+            collisions[n] = c;
             var leftEdge: Bool;
             leftEdge = i == 0;
             var rightEdge: Bool;
@@ -149,159 +149,159 @@ class UnstableGround extends en.LevelTrap {
                 continue;
             }
             if (leftEdge) {
-                var var48: LevelMap;
+                var levelMap3: LevelMap;
                 if (this._level == null) {
-                    var48 = null;
+                    levelMap3 = null;
                 } else {
-                    var48 = this._level.map;
+                    levelMap3 = this._level.map;
                 }
-                var48.addSpot(15, cx - 1, this.cy);
+                levelMap3.addSpot(15, cx - 1, this.cy);
                 if (closed) {
-                    var var55: LevelMap;
+                    var levelMap4: LevelMap;
                     if (this._level == null) {
-                        var55 = null;
+                        levelMap4 = null;
                     } else {
-                        var55 = this._level.map;
+                        levelMap4 = this._level.map;
                     }
-                    var55.removeSpot(21, cx - 1, this.cy);
+                    levelMap4.removeSpot(21, cx - 1, this.cy);
                 } else {
-                    var var62: LevelMap;
+                    var levelMap5: LevelMap;
                     if (this._level == null) {
-                        var62 = null;
+                        levelMap5 = null;
                     } else {
-                        var62 = this._level.map;
+                        levelMap5 = this._level.map;
                     }
-                    var62.addSpot(21, cx - 1, this.cy);
+                    levelMap5.addSpot(21, cx - 1, this.cy);
                 }
             }
             if (rightEdge) {
-                var var71: LevelMap;
+                var levelMap6: LevelMap;
                 if (this._level == null) {
-                    var71 = null;
+                    levelMap6 = null;
                 } else {
-                    var71 = this._level.map;
+                    levelMap6 = this._level.map;
                 }
-                var71.addSpot(14, cx + 1, this.cy);
+                levelMap6.addSpot(14, cx + 1, this.cy);
                 if (closed) {
-                    var var80: LevelMap;
+                    var levelMap7: LevelMap;
                     if (this._level == null) {
-                        var80 = null;
+                        levelMap7 = null;
                     } else {
-                        var80 = this._level.map;
+                        levelMap7 = this._level.map;
                     }
-                    var80.removeSpot(21, cx + 1, this.cy);
+                    levelMap7.removeSpot(21, cx + 1, this.cy);
                 } else {
-                    var var87: LevelMap;
+                    var levelMap8: LevelMap;
                     if (this._level == null) {
-                        var87 = null;
+                        levelMap8 = null;
                     } else {
-                        var87 = this._level.map;
+                        levelMap8 = this._level.map;
                     }
-                    var87.addSpot(21, cx + 1, this.cy);
+                    levelMap8.addSpot(21, cx + 1, this.cy);
                 }
             }
             if (leftEdge) {
-                var var96: LevelMap;
+                var levelMap9: LevelMap;
                 if (this._level == null) {
-                    var96 = null;
+                    levelMap9 = null;
                 } else {
-                    var96 = this._level.map;
+                    levelMap9 = this._level.map;
                 }
-                var96.addSpot(15, cx - 1, this.cy + 1);
+                levelMap9.addSpot(15, cx - 1, this.cy + 1);
                 if (closed) {
-                    var var107: LevelMap;
+                    var levelMap10: LevelMap;
                     if (this._level == null) {
-                        var107 = null;
+                        levelMap10 = null;
                     } else {
-                        var107 = this._level.map;
+                        levelMap10 = this._level.map;
                     }
-                    var107.removeSpot(21, cx - 1, this.cy + 1);
+                    levelMap10.removeSpot(21, cx - 1, this.cy + 1);
                 } else {
-                    var var115: LevelMap;
+                    var levelMap11: LevelMap;
                     if (this._level == null) {
-                        var115 = null;
+                        levelMap11 = null;
                     } else {
-                        var115 = this._level.map;
+                        levelMap11 = this._level.map;
                     }
-                    var115.addSpot(21, cx - 1, this.cy + 1);
+                    levelMap11.addSpot(21, cx - 1, this.cy + 1);
                 }
             }
             if (rightEdge) {
-                var var126: LevelMap;
+                var levelMap12: LevelMap;
                 if (this._level == null) {
-                    var126 = null;
+                    levelMap12 = null;
                 } else {
-                    var126 = this._level.map;
+                    levelMap12 = this._level.map;
                 }
-                var126.addSpot(14, cx + 1, this.cy + 1);
+                levelMap12.addSpot(14, cx + 1, this.cy + 1);
                 if (closed) {
-                    var var137: LevelMap;
+                    var levelMap13: LevelMap;
                     if (this._level == null) {
-                        var137 = null;
+                        levelMap13 = null;
                     } else {
-                        var137 = this._level.map;
+                        levelMap13 = this._level.map;
                     }
-                    var137.removeSpot(21, cx + 1, this.cy + 1);
+                    levelMap13.removeSpot(21, cx + 1, this.cy + 1);
                 } else {
-                    var var146: LevelMap;
+                    var levelMap14: LevelMap;
                     if (this._level == null) {
-                        var146 = null;
+                        levelMap14 = null;
                     } else {
-                        var146 = this._level.map;
+                        levelMap14 = this._level.map;
                     }
-                    var146.addSpot(21, cx + 1, this.cy + 1);
+                    levelMap14.addSpot(21, cx + 1, this.cy + 1);
                 }
             }
             if (leftEdge) {
-                var var157: LevelMap;
+                var levelMap15: LevelMap;
                 if (this._level == null) {
-                    var157 = null;
+                    levelMap15 = null;
                 } else {
-                    var157 = this._level.map;
+                    levelMap15 = this._level.map;
                 }
-                var157.addSpot(15, cx - 1, this.cy + 2);
+                levelMap15.addSpot(15, cx - 1, this.cy + 2);
                 if (closed) {
-                    var var168: LevelMap;
+                    var levelMap16: LevelMap;
                     if (this._level == null) {
-                        var168 = null;
+                        levelMap16 = null;
                     } else {
-                        var168 = this._level.map;
+                        levelMap16 = this._level.map;
                     }
-                    var168.removeSpot(21, cx - 1, this.cy + 2);
+                    levelMap16.removeSpot(21, cx - 1, this.cy + 2);
                 } else {
-                    var var177: LevelMap;
+                    var levelMap17: LevelMap;
                     if (this._level == null) {
-                        var177 = null;
+                        levelMap17 = null;
                     } else {
-                        var177 = this._level.map;
+                        levelMap17 = this._level.map;
                     }
-                    var177.addSpot(21, cx - 1, this.cy + 2);
+                    levelMap17.addSpot(21, cx - 1, this.cy + 2);
                 }
             }
             if (rightEdge) {
-                var var188: LevelMap;
+                var levelMap18: LevelMap;
                 if (this._level == null) {
-                    var188 = null;
+                    levelMap18 = null;
                 } else {
-                    var188 = this._level.map;
+                    levelMap18 = this._level.map;
                 }
-                var188.addSpot(14, cx + 1, this.cy + 2);
+                levelMap18.addSpot(14, cx + 1, this.cy + 2);
                 if (closed) {
-                    var var199: LevelMap;
+                    var levelMap19: LevelMap;
                     if (this._level == null) {
-                        var199 = null;
+                        levelMap19 = null;
                     } else {
-                        var199 = this._level.map;
+                        levelMap19 = this._level.map;
                     }
-                    var199.removeSpot(21, cx + 1, this.cy + 2);
+                    levelMap19.removeSpot(21, cx + 1, this.cy + 2);
                 } else {
-                    var var208: LevelMap;
+                    var levelMap20: LevelMap;
                     if (this._level == null) {
-                        var208 = null;
+                        levelMap20 = null;
                     } else {
-                        var208 = this._level.map;
+                        levelMap20 = this._level.map;
                     }
-                    var208.addSpot(21, cx + 1, this.cy + 2);
+                    levelMap20.addSpot(21, cx + 1, this.cy + 2);
                 }
             }
         }
@@ -347,11 +347,11 @@ class UnstableGround extends en.LevelTrap {
         if (this.cd.fastCheck.exists(935329792)) {
             var beforeOpenS2: Float = this.beforeOpenS;
             var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(935329792);
-            var var24: Float = (get2 == null ? 0.0 : get2.frames);
-            var q: Float = (beforeOpenS2 - var24 / this.cd.baseFps) / this.beforeOpenS;
+            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var q: Float = (beforeOpenS2 - frames / this.cd.baseFps) / this.beforeOpenS;
             var spr3: HSprite = this.spr;
-            var var41: Float = spr3.y + Std.random(Std.int(q * 3.0) + 1) * (Std.random(2) * 2 - 1);
-            spr3.y = var41;
+            var y: Float = spr3.y + Std.random(Std.int(q * 3.0) + 1) * (Std.random(2) * 2 - 1);
+            spr3.y = y;
         }
     }
 

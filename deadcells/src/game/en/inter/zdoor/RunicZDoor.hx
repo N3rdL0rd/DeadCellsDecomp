@@ -33,8 +33,8 @@ class RunicZDoor extends en.inter.ZDoor {
         this.isArrival = isArrival;
         this.isOpen = isArrival;
         this.neededRunes = neededRunes;
-        var var13: User = (this._level == null ? null : this._level.game.user);
-        this.isSealed = var13.br_numActivated() < neededRunes;
+        var user: User = (this._level == null ? null : this._level.game.user);
+        this.isSealed = user.br_numActivated() < neededRunes;
         this.xr = 0.5;
         this.hei = 72.0;
         this.radius = this.hei * 0.5;
@@ -43,9 +43,9 @@ class RunicZDoor extends en.inter.ZDoor {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var arrow2: HSprite = this.arrow;
-        if (arrow2 != null && arrow2.parent != null) {
-            arrow2.parent.removeChild(arrow2);
+        var arrow: HSprite = this.arrow;
+        if (arrow != null && arrow.parent != null) {
+            arrow.parent.removeChild(arrow);
         }
         this.arrow = null;
         super.removeAllLights(true);
@@ -54,40 +54,40 @@ class RunicZDoor extends en.inter.ZDoor {
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         if (this.neededRunes > 0) {
             var assetsCommon: SpriteLib = Assets.common;
-            var var11: Int = this.neededRunes - 1;
+            var n: Int = this.neededRunes - 1;
             var assetsCommon2: SpriteLib = Assets.common;
             var zero: Int = 0;
             if (zero < 0 || !assetsCommon2.groups.exists("smallDoorMeta") || (assetsCommon2.groups.get("smallDoorMeta") : LibGroup).frames.length <= zero) {
                 throw "Unknown group " + "smallDoorMeta";
             }
-            var var25: Int = (assetsCommon2.groups.get("smallDoorMeta") : LibGroup).frames.length - 1;
-            var var26: Int;
-            if (var11 < 0) {
-                var26 = 0;
+            var n2: Int = (assetsCommon2.groups.get("smallDoorMeta") : LibGroup).frames.length - 1;
+            var n3: Int;
+            if (n < 0) {
+                n3 = 0;
             } else {
-                var26 = (var25 < var11 ? var25 : var11);
+                n3 = (n2 < n ? n2 : n);
             }
-            var var80: Null<Int> = var26;
-            var var82: Null<Float> = cast 1;
-            var var84: Null<Float> = cast 1;
+            var n4: Null<Int> = n3;
+            var centerFactorX: Null<Float> = cast 1;
+            var centerFactorY: Null<Float> = cast 1;
             var rtSpriteSmooth38: Null<Bool> = null;
             var rtSpriteParent38: h2d.Object = null;
-            if (var84 == null) {
-                var84 = 0.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var82 == null) {
-                var82 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var80 == null) {
-                var80 = 0;
+            if (n4 == null) {
+                n4 = 0;
             }
-            var hSprite: HSprite = new HSprite(assetsCommon, "smallDoorMeta", var80);
+            var hSprite: HSprite = new HSprite(assetsCommon, "smallDoorMeta", n4);
             if (rtSpriteParent38 != null) {
                 rtSpriteParent38.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var82, Float);
-            pivot2.centerFactorY = cast(var84, Float);
+            pivot2.centerFactorX = cast(centerFactorX, Float);
+            pivot2.centerFactorY = cast(centerFactorY, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             if (rtSpriteSmooth38 != null) {
@@ -95,27 +95,27 @@ class RunicZDoor extends en.inter.ZDoor {
             }
             this.hsDoor = hSprite;
         } else {
-            var var97: Null<Int> = 0;
-            var var99: Null<Float> = cast 1;
-            var var101: Null<Float> = cast 1;
+            var n5: Null<Int> = 0;
+            var centerFactorX2: Null<Float> = cast 1;
+            var centerFactorY2: Null<Float> = cast 1;
             var rtSpriteSmooth64: Null<Bool> = null;
             var rtSpriteParent64: h2d.Object = null;
-            if (var101 == null) {
-                var101 = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var99 == null) {
-                var99 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
-            if (var97 == null) {
-                var97 = 0;
+            if (n5 == null) {
+                n5 = 0;
             }
-            var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", var97);
+            var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", n5);
             if (rtSpriteParent64 != null) {
                 rtSpriteParent64.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(var99, Float);
-            pivot3.centerFactorY = cast(var101, Float);
+            pivot3.centerFactorX = cast(centerFactorX2, Float);
+            pivot3.centerFactorY = cast(centerFactorY2, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
             if (rtSpriteSmooth64 != null) {
@@ -128,27 +128,27 @@ class RunicZDoor extends en.inter.ZDoor {
         (cast this.hsDoor.addShader(new NormalMap(this.hsDoor.lib.getNormalMapFromSprite(this.hsDoor))) : NormalMap);
         this._level.lDisp.applyLayerConf(this.hsDoor, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsDoor, this.curLayer);
-        var var140: Null<Int> = 0;
-        var var142: Null<Float> = cast 1;
-        var var144: Null<Float> = cast 1;
+        var n6: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = cast 1;
+        var centerFactorY3: Null<Float> = cast 1;
         var rtSpriteSmooth95: Null<Bool> = null;
         var rtSpriteParent95: h2d.Object = null;
-        if (var144 == null) {
-            var144 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var142 == null) {
-            var142 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var140 == null) {
-            var140 = 0;
+        if (n6 == null) {
+            n6 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var140);
+        var hSprite3: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", n6);
         if (rtSpriteParent95 != null) {
             rtSpriteParent95.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var142, Float);
-        pivot4.centerFactorY = cast(var144, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (rtSpriteSmooth95 != null) {
@@ -156,32 +156,32 @@ class RunicZDoor extends en.inter.ZDoor {
         }
         this.hsDarkDoor = hSprite3;
         this.hsDarkDoor.set_visible(false);
-        var hsDarkDoor2: HSprite = this.hsDarkDoor;
-        hsDarkDoor2.x = -1.0;
+        var hsDarkDoor: HSprite = this.hsDarkDoor;
+        hsDarkDoor.x = -1.0;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
         this.hsDoor.addChild(this.hsDarkDoor);
-        var var178: Null<Int> = 0;
-        var var180: Null<Float> = 0.5;
-        var var42: Null<Float> = cast 1;
+        var n7: Null<Int> = 0;
+        var centerFactorX4: Null<Float> = 0.5;
+        var centerFactorY4: Null<Float> = cast 1;
         var rtSpriteSmooth127: Null<Bool> = null;
         var rtSpriteParent127: h2d.Object = null;
-        if (var42 == null) {
-            var42 = 0.0;
+        if (centerFactorY4 == null) {
+            centerFactorY4 = 0.0;
         }
-        if (var180 == null) {
-            var180 = 0.0;
+        if (centerFactorX4 == null) {
+            centerFactorX4 = 0.0;
         }
-        if (var178 == null) {
-            var178 = 0;
+        if (n7 == null) {
+            n7 = 0;
         }
-        var hSprite4: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var178);
+        var hSprite4: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", n7);
         if (rtSpriteParent127 != null) {
             rtSpriteParent127.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(var180, Float);
-        pivot5.centerFactorY = cast(var42, Float);
+        pivot5.centerFactorX = cast(centerFactorX4, Float);
+        pivot5.centerFactorY = cast(centerFactorY4, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
         if (rtSpriteSmooth127 != null) {
@@ -193,27 +193,27 @@ class RunicZDoor extends en.inter.ZDoor {
         (cast this.hsFront.addShader(new NormalMap(this._level.norm)) : NormalMap);
         this._level.lDisp.applyLayerConf(this.hsFront, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsFront, this.curLayer);
-        var var219: Null<Int> = 0;
-        var var221: Null<Float> = 0.5;
-        var var47: Null<Float> = 0.5;
+        var n8: Null<Int> = 0;
+        var centerFactorX5: Null<Float> = 0.5;
+        var centerFactorY5: Null<Float> = 0.5;
         var rtSpriteSmooth157: Null<Bool> = null;
         var rtSpriteParent157: h2d.Object = null;
-        if (var47 == null) {
-            var47 = 0.0;
+        if (centerFactorY5 == null) {
+            centerFactorY5 = 0.0;
         }
-        if (var221 == null) {
-            var221 = 0.0;
+        if (centerFactorX5 == null) {
+            centerFactorX5 = 0.0;
         }
-        if (var219 == null) {
-            var219 = 0;
+        if (n8 == null) {
+            n8 = 0;
         }
-        var hSprite5: HSprite = new HSprite(Assets.common, "smallDoorMetaRuneOn", var219);
+        var hSprite5: HSprite = new HSprite(Assets.common, "smallDoorMetaRuneOn", n8);
         if (rtSpriteParent157 != null) {
             rtSpriteParent157.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(var221, Float);
-        pivot6.centerFactorY = cast(var47, Float);
+        pivot6.centerFactorX = cast(centerFactorX5, Float);
+        pivot6.centerFactorY = cast(centerFactorY5, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
         if (rtSpriteSmooth157 != null) {
@@ -229,38 +229,38 @@ class RunicZDoor extends en.inter.ZDoor {
         }
         if (this.isOpen) {
             this.hsDarkDoor.set_visible(true);
-            var hsDoor2: HSprite = this.hsDoor;
-            hsDoor2.scaleX = 0.25 * (this.isArrival ? -1 : 1);
+            var hsDoor: HSprite = this.hsDoor;
+            hsDoor.scaleX = 0.25 * (this.isArrival ? -1 : 1);
         }
     }
 
     public override function disposeGfx(): Void {
         super.disposeGfx();
         if (this.hsDoor != null) {
-            var hsDoor2: HSprite = this.hsDoor;
-            if (hsDoor2 != null && hsDoor2.parent != null) {
-                hsDoor2.parent.removeChild(hsDoor2);
+            var hsDoor: HSprite = this.hsDoor;
+            if (hsDoor != null && hsDoor.parent != null) {
+                hsDoor.parent.removeChild(hsDoor);
             }
             this.hsDoor = null;
         }
         if (this.hsDarkDoor != null) {
-            var hsDarkDoor2: HSprite = this.hsDarkDoor;
-            if (hsDarkDoor2 != null && hsDarkDoor2.parent != null) {
-                hsDarkDoor2.parent.removeChild(hsDarkDoor2);
+            var hsDarkDoor: HSprite = this.hsDarkDoor;
+            if (hsDarkDoor != null && hsDarkDoor.parent != null) {
+                hsDarkDoor.parent.removeChild(hsDarkDoor);
             }
             this.hsDarkDoor = null;
         }
         if (this.hsFront != null) {
-            var hsFront2: HSprite = this.hsFront;
-            if (hsFront2 != null && hsFront2.parent != null) {
-                hsFront2.parent.removeChild(hsFront2);
+            var hsFront: HSprite = this.hsFront;
+            if (hsFront != null && hsFront.parent != null) {
+                hsFront.parent.removeChild(hsFront);
             }
             this.hsFront = null;
         }
         if (this.hsIndicator != null) {
-            var hsIndicator2: HSprite = this.hsIndicator;
-            if (hsIndicator2 != null && hsIndicator2.parent != null) {
-                hsIndicator2.parent.removeChild(hsIndicator2);
+            var hsIndicator: HSprite = this.hsIndicator;
+            if (hsIndicator != null && hsIndicator.parent != null) {
+                hsIndicator.parent.removeChild(hsIndicator);
             }
             this.hsIndicator = null;
         }
@@ -298,8 +298,8 @@ class RunicZDoor extends en.inter.ZDoor {
     public override function enter(h: en.Hero): Void {
         if (this.isSealed) {
             new ClassicDiscreetDoor(h, this, function() {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        if (var3.br_hasAny()) {
+        var user: User = (this._level == null ? null : this._level.game.user);
+        if (user.br_hasAny()) {
             if (this.neededRunes > 1) {
                 this.popError(GetText.inlineL113(Lang.t, "::n:: cellules de boss requises", { _n: this.neededRunes }), null);
             } else {
@@ -337,8 +337,8 @@ class RunicZDoor extends en.inter.ZDoor {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         if (this.isSealed) {
-            var var5: User = (this._level == null ? null : this._level.game.user);
-            if (!var5.br_hasAny()) {
+            var user: User = (this._level == null ? null : this._level.game.user);
+            if (!user.br_hasAny()) {
                 e.setDelayS(0.5);
             }
         }
@@ -347,19 +347,19 @@ class RunicZDoor extends en.inter.ZDoor {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var hsIndicator2: HSprite = this.hsIndicator;
-        hsIndicator2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - 1.0;
-        hsIndicator2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 85.0;
-        var var33: Float = 0.2 * Math.cos(pr.Game.ME.ftime * 0.1);
-        this.hsIndicator.alpha = 0.8 + var33;
+        var hsIndicator: HSprite = this.hsIndicator;
+        hsIndicator.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - 1.0;
+        hsIndicator.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 85.0;
+        var value: Float = 0.2 * Math.cos(pr.Game.ME.ftime * 0.1);
+        this.hsIndicator.alpha = 0.8 + value;
         var hsFront2: HSprite = this.hsFront;
         hsFront2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var hsFront3: HSprite = this.hsFront;
         hsFront3.scaleX = this.dir;
-        var hsDoor2: HSprite = this.hsDoor;
-        hsDoor2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 27 * (this.isArrival ? -1 : 1);
-        hsDoor2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var hsDoor: HSprite = this.hsDoor;
+        hsDoor.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 27 * (this.isArrival ? -1 : 1);
+        hsDoor.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

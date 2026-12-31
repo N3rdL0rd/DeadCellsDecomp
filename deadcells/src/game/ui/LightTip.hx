@@ -89,12 +89,12 @@ class LightTip extends Process {
         }
         this.visible = false;
         var cd2: Cooldown = this.cd;
-        for (var10 in cd2.cdList) {
-            if (var10.k == 8388608) {
-                cd2.cdList.remove(var10);
-                var10.frames = 0.0;
-                var10.cb = null;
-                cd2.fastCheck.remove(var10.k);
+        for (item in cd2.cdList) {
+            if (item.k == 8388608) {
+                cd2.cdList.remove(item);
+                item.frames = 0.0;
+                item.cb = null;
+                cd2.fastCheck.remove(item.k);
                 break;
             }
         }
@@ -141,10 +141,10 @@ class LightTip extends Process {
     public override function onResize(): Void {
         super.onResize();
         if (this.bmp != null) {
-            var bmp2: h2d.Bitmap = this.bmp;
+            var bmp: h2d.Bitmap = this.bmp;
             var pixelScale: Float = this.get_pixelScale();
-            bmp2.scaleX = pixelScale;
-            bmp2.scaleY = pixelScale;
+            bmp.scaleX = pixelScale;
+            bmp.scaleY = pixelScale;
         }
         if (this.control != null) {
             this.control.onResize();
@@ -155,9 +155,9 @@ class LightTip extends Process {
         for (t in this.texts) {
             t.onResize();
             if (this.uWidText != null) {
-                var uWidText2: Float;
-                uWidText2 = cast(this.uWidText, Int);
-                t.maxWidthWanted = Std.int(this.get_pixelScale() * uWidText2);
+                var uWidText: Float;
+                uWidText = cast(this.uWidText, Int);
+                t.maxWidthWanted = Std.int(this.get_pixelScale() * uWidText);
                 t.onResize();
             }
         }
@@ -177,8 +177,8 @@ class LightTip extends Process {
         var s: Float = Main.ME.pixelScale;
         this.root.set_visible(this.visible && this.e.isOnScreen && (this.isPermanent || !ui.Console.ME.flags.exists(ui.Console.HIDE_UI)));
         var f2: h2d.Flow = this.f;
-        var var29: Int = Std.int(-this.f.get_innerWidth() * 0.5);
-        f2.x = var29;
+        var x: Int = Std.int(-this.f.get_innerWidth() * 0.5);
+        f2.x = x;
         var f3: h2d.Flow = this.f;
         var offY2: Int = Std.int(this.offY);
         f3.y = offY2;
@@ -188,8 +188,8 @@ class LightTip extends Process {
         var root3: h2d.Layers = this.root;
         var globalUiY: Float = this.e.get_globalUiY();
         root3.y = globalUiY;
-        var var45: Int = Type.enumIndex(this.pos);
-        switch (var45) {
+        var enumIndex: Int = Type.enumIndex(this.pos);
+        switch (enumIndex) {
             case 0:
                 var root4: h2d.Layers = this.root;
                 root4.y -= 77.0 * s + this.distance;
@@ -203,18 +203,18 @@ class LightTip extends Process {
                 f4 = this.f;
                 var alpha2: Float;
                 alpha2 = f4.alpha;
-                var var72: Float;
-                var72 = (1.0 - this.f.alpha) * 0.1;
-                f4.alpha = alpha2 + var72;
+                var value: Float;
+                value = (1.0 - this.f.alpha) * 0.1;
+                f4.alpha = alpha2 + value;
                 this.offY *= Math.pow(0.8, this.tmod);
             } else {
                 var f5: h2d.Flow;
                 f5 = this.f;
                 var alpha3: Float;
                 alpha3 = f5.alpha;
-                var var86: Float;
-                var86 = (0.0 - this.f.alpha) * 0.1;
-                f5.alpha = alpha3 + var86;
+                var value2: Float;
+                value2 = (0.0 - this.f.alpha) * 0.1;
+                f5.alpha = alpha3 + value2;
                 if (this.f.alpha <= 0.03) {
                     this.root.set_visible(false);
                 }

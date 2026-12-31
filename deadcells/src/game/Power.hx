@@ -10,8 +10,8 @@ class Power implements hxbit.Serializable {
     public function new(owner: Entity, item: tool.InventItem) {
         owner._level.registerPower(this);
         this.accu = 0.0;
-        var var25: Int = (item == null ? Std.int((owner.brutalityTier + owner.survivalTier + owner.tacticTier) / 3.0) : owner.getRelevantTierFor(item));
-        this.tier = var25;
+        var relevantTierFor: Int = (item == null ? Std.int((owner.brutalityTier + owner.survivalTier + owner.tacticTier) / 3.0) : owner.getRelevantTierFor(item));
+        this.tier = relevantTierFor;
         this.owner = owner;
         this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
         if (item != null) {
@@ -35,8 +35,8 @@ class Power implements hxbit.Serializable {
     }
 
     public function onEnd(): Void {
-        var owner2: Entity = this.owner;
-        if (owner2.life > 0 && !owner2.destroyed && this.item != null) {
+        var owner: Entity = this.owner;
+        if (owner.life > 0 && !owner.destroyed && this.item != null) {
             (cast this.owner : en.Hero).triggerOnStopAffixes(this.item);
             return;
         }
@@ -70,12 +70,12 @@ class Power implements hxbit.Serializable {
     }
 
     public function preUpdate(): Void {
-        var owner2: Entity = this.owner;
-        if (owner2.life > 0 && !owner2.destroyed) {
+        var owner: Entity = this.owner;
+        if (owner.life > 0 && !owner.destroyed) {
             this.cd.update(this.owner._level.tmod);
             var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
-            var var22: Float = (get2 == null ? 0.0 : get2.frames);
-            if (var22 / this.cd.baseFps <= 0.0) {
+            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            if (frames / this.cd.baseFps <= 0.0) {
                 this.onDurationEnd();
                 if (!this.destroyed) {
                     this.destroyed = true;

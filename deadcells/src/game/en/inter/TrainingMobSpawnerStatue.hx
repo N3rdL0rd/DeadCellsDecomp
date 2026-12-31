@@ -77,14 +77,14 @@ class TrainingMobSpawnerStatue extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var8: Bool;
+        var flag: Bool;
         if (this.hasSpawned) {
-            var spawnedMob2: en.Mob = this.spawnedMob;
-            var8 = !(spawnedMob2.life > 0 && !spawnedMob2.destroyed);
+            var spawnedMob: en.Mob = this.spawnedMob;
+            flag = !(spawnedMob.life > 0 && !spawnedMob.destroyed);
         } else {
-            var8 = false;
+            flag = false;
         }
-        if (var8) {
+        if (flag) {
             this.onMobKilled();
         }
     }
@@ -119,24 +119,24 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         if (this.selectedMob == null) {
             return;
         }
-        var selectedMob2: String = this.selectedMob;
-        var var10: Float = switch (selectedMob2) {
+        var selectedMob: String = this.selectedMob;
+        var offsetY: Float = switch (selectedMob) {
             case "BatDasher", "BatDasherPurple", "BatKamikaze", "BoilerRoom", "Fly", "GoldenBatKamikaze", "NoMob", "Shielder", "Spawner": 1.0;
             default: 0.5;
         }
-        this.offsetY = var10;
+        this.offsetY = offsetY;
         if (this.selectedMob == "NoMob") {
             var loreAtlas: libs.heaps.slib.SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
             if (loreAtlas != null) {
-                var var14: Null<Float>;
-                var14 = 0.5;
-                var var15: Null<Float>;
-                var15 = (0 : Float);
-                if (var15 == null) {
-                    var15 = 0.0;
+                var centerFactorX: Null<Float>;
+                centerFactorX = 0.5;
+                var centerFactorY: Null<Float>;
+                centerFactorY = (0 : Float);
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var14 == null) {
-                    var14 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
                 var hSprite: libs.heaps.slib.HSprite;
                 hSprite = new libs.heaps.slib.HSprite(loreAtlas, "dummyTrainingRoom", 0, null);
@@ -145,8 +145,8 @@ class TrainingMobSpawnerStatue extends en.Interactive {
                 }
                 var pivot2: libs.heaps.slib.SpritePivot;
                 pivot2 = hSprite.pivot;
-                pivot2.centerFactorX = cast(var14, Float);
-                pivot2.centerFactorY = cast(var15, Float);
+                pivot2.centerFactorX = cast(centerFactorX, Float);
+                pivot2.centerFactorY = cast(centerFactorY, Float);
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
                 if (null != null) {
@@ -169,7 +169,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         var spr2: libs.heaps.slib.HSprite = this.spr;
-        var var42: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
             var frameData2: libs.heaps.slib.FrameData = spr2.frameData;
             spr2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -178,41 +178,41 @@ class TrainingMobSpawnerStatue extends en.Interactive {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var42 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var pivot3: libs.heaps.slib.SpritePivot = spr2.pivot;
             if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                var42.x = -Std.int(spr2.pivot.coordX + realX2);
-                var42.y = -Std.int(spr2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(spr2.pivot.coordX + realX2);
+                iPoint.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
                 var pivot4: libs.heaps.slib.SpritePivot;
                 pivot4 = spr2.pivot;
                 if (!pivot4.isUndefined && pivot4.usingFactor) {
-                    var42.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
-                    var42.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
-            var42 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var pivot5: libs.heaps.slib.SpritePivot = spr2.pivot;
             if (!pivot5.isUndefined && !pivot5.usingFactor) {
-                var42.x = -Std.int(spr2.pivot.coordX);
-                var42.y = -Std.int(spr2.pivot.coordY);
+                iPoint.x = -Std.int(spr2.pivot.coordX);
+                iPoint.y = -Std.int(spr2.pivot.coordY);
             } else {
                 var pivot6: libs.heaps.slib.SpritePivot;
                 pivot6 = spr2.pivot;
                 if (!pivot6.isUndefined && pivot6.usingFactor) {
-                    var42.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
-                    var42.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                 }
             }
         }
-        spr2.rawTile.dx = var42.x;
-        spr2.rawTile.dy = var42.y;
+        spr2.rawTile.dx = iPoint.x;
+        spr2.rawTile.dy = iPoint.y;
         this.hei = spr2.rawTile.height;
         var spr3: libs.heaps.slib.HSprite = this.spr;
-        var var213: h2d.col.IPoint;
+        var iPoint2: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
             var frameData3: libs.heaps.slib.FrameData = spr3.frameData;
             spr3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -221,38 +221,38 @@ class TrainingMobSpawnerStatue extends en.Interactive {
             var realY3: Float = frameData3.realY;
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
-            var213 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             var pivot7: libs.heaps.slib.SpritePivot = spr3.pivot;
             if (!pivot7.isUndefined && !pivot7.usingFactor) {
-                var213.x = -Std.int(spr3.pivot.coordX + realX3);
-                var213.y = -Std.int(spr3.pivot.coordY + realY3);
+                iPoint2.x = -Std.int(spr3.pivot.coordX + realX3);
+                iPoint2.y = -Std.int(spr3.pivot.coordY + realY3);
             } else {
                 var pivot8: libs.heaps.slib.SpritePivot;
                 pivot8 = spr3.pivot;
                 if (!pivot8.isUndefined && pivot8.usingFactor) {
-                    var213.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
-                    var213.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
+                    iPoint2.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
+                    iPoint2.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawTileWidth2: Float = spr3.rawTile.width;
             var rawTileHeight2: Float = spr3.rawTile.height;
-            var213 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             var pivot9: libs.heaps.slib.SpritePivot = spr3.pivot;
             if (!pivot9.isUndefined && !pivot9.usingFactor) {
-                var213.x = -Std.int(spr3.pivot.coordX);
-                var213.y = -Std.int(spr3.pivot.coordY);
+                iPoint2.x = -Std.int(spr3.pivot.coordX);
+                iPoint2.y = -Std.int(spr3.pivot.coordY);
             } else {
                 var pivot10: libs.heaps.slib.SpritePivot;
                 pivot10 = spr3.pivot;
                 if (!pivot10.isUndefined && pivot10.usingFactor) {
-                    var213.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
-                    var213.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
+                    iPoint2.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
+                    iPoint2.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                 }
             }
         }
-        spr3.rawTile.dx = var213.x;
-        spr3.rawTile.dy = var213.y;
+        spr3.rawTile.dx = iPoint2.x;
+        spr3.rawTile.dy = iPoint2.y;
         this.radius = spr3.rawTile.width >> 1;
     }
 

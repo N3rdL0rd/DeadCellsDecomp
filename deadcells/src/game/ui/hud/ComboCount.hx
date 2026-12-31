@@ -156,50 +156,50 @@ class ComboCount extends h2d.Flow {
         if (this.value % 10 == 0) {
             this.playFx("fxCombo");
         }
-        var var53: Float = this.sizePopLerp + this.sizePop;
-        var var57: Float = this.maxSizeMult + this.sizePopLerpHoldTime - this.baseSize;
-        this.sizePopLerp = var53 < 0.0 ? 0.0 : (var57 < var53 ? var57 : var53);
-        var var62: Float = this.multSizePopLerp + this.sizePop / 2.0;
-        var var67: Float = this.maxSizeMult + this.sizePopLerpHoldTime - this.multTextBaseSize;
-        this.multSizePopLerp = var62 < 0.0 ? 0.0 : (var67 < var62 ? var67 : var62);
-        var var72: Float = this.value / this.colorlerpSpeed;
-        var lerpPos: Float = (var72 < 0.0 ? 0.0 : (var72 > 1.0 ? 1.0 : var72));
+        var value: Float = this.sizePopLerp + this.sizePop;
+        var value2: Float = this.maxSizeMult + this.sizePopLerpHoldTime - this.baseSize;
+        this.sizePopLerp = value < 0.0 ? 0.0 : (value2 < value ? value2 : value);
+        var value3: Float = this.multSizePopLerp + this.sizePop / 2.0;
+        var value4: Float = this.maxSizeMult + this.sizePopLerpHoldTime - this.multTextBaseSize;
+        this.multSizePopLerp = value3 < 0.0 ? 0.0 : (value4 < value3 ? value4 : value3);
+        var value5: Float = this.value / this.colorlerpSpeed;
+        var lerpPos: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
         this.text.set_textColor(this.startColor);
         if (lerpPos > 0.14 && lerpPos <= 0.33) {
-            var startColor2: Int = this.startColor;
+            var startColor: Int = this.startColor;
             var endColorS12: Int = this.endColorS1;
-            var var81: Float = lerpPos * 3.0;
-            var var82: Float = ((startColor2 >>> 16 : UInt));
-            var var22: Float = var82 + ((((endColorS12 >>> 16 : UInt))) - var82) * var81;
-            var var91: Float = ((startColor2 >>> 8 & 255 : UInt));
-            var var24: Float = var91 + ((((endColorS12 >>> 8 & 255 : UInt))) - var91) * var81;
-            var var100: Float = (startColor2 & 255 : UInt);
-            var var26: Float = var100 + (((endColorS12 & 255 : UInt)) - var100) * var81;
-            this.text.set_textColor(Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0))) << 16 | Std.int((var24 > 0.0 ? var24 + 0.5 : (var24 < 0.0 ? var24 - 0.5 : 0.0))) << 8 | Std.int((var26 > 0.0 ? var26 + 0.5 : (var26 < 0.0 ? var26 - 0.5 : 0.0))));
+            var value6: Float = lerpPos * 3.0;
+            var value7: Float = ((startColor >>> 16 : UInt));
+            var value8: Float = value7 + ((((endColorS12 >>> 16 : UInt))) - value7) * value6;
+            var value9: Float = ((startColor >>> 8 & 255 : UInt));
+            var value10: Float = value9 + ((((endColorS12 >>> 8 & 255 : UInt))) - value9) * value6;
+            var value11: Float = (startColor & 255 : UInt);
+            var value12: Float = value11 + (((endColorS12 & 255 : UInt)) - value11) * value6;
+            this.text.set_textColor(Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) << 16 | Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) << 8 | Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))));
         } else {
             if (lerpPos > 0.33 && lerpPos <= 0.66) {
                 var endColorS13: Int = this.endColorS1;
                 var endColorS22: Int = this.endColorS2;
-                var var136: Float = (lerpPos - 0.33) * 3.0;
-                var var139: Float = ((endColorS13 >>> 16 : UInt));
-                var var145: Float = var139 + ((((endColorS22 >>> 16 : UInt))) - var139) * var136;
-                var var150: Float = ((endColorS13 >>> 8 & 255 : UInt));
-                var var158: Float = var150 + ((((endColorS22 >>> 8 & 255 : UInt))) - var150) * var136;
-                var var161: Float = (endColorS13 & 255 : UInt);
-                var var167: Float = var161 + (((endColorS22 & 255 : UInt)) - var161) * var136;
-                this.text.set_textColor(Std.int((var145 > 0.0 ? var145 + 0.5 : (var145 < 0.0 ? var145 - 0.5 : 0.0))) << 16 | Std.int((var158 > 0.0 ? var158 + 0.5 : (var158 < 0.0 ? var158 - 0.5 : 0.0))) << 8 | Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0))));
+                var value13: Float = (lerpPos - 0.33) * 3.0;
+                var value14: Float = ((endColorS13 >>> 16 : UInt));
+                var value15: Float = value14 + ((((endColorS22 >>> 16 : UInt))) - value14) * value13;
+                var value16: Float = ((endColorS13 >>> 8 & 255 : UInt));
+                var value17: Float = value16 + ((((endColorS22 >>> 8 & 255 : UInt))) - value16) * value13;
+                var value18: Float = (endColorS13 & 255 : UInt);
+                var value19: Float = value18 + (((endColorS22 & 255 : UInt)) - value18) * value13;
+                this.text.set_textColor(Std.int((value15 > 0.0 ? value15 + 0.5 : (value15 < 0.0 ? value15 - 0.5 : 0.0))) << 16 | Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0))) << 8 | Std.int((value19 > 0.0 ? value19 + 0.5 : (value19 < 0.0 ? value19 - 0.5 : 0.0))));
             } else {
                 if (lerpPos > 0.66) {
                     var endColorS23: Int = this.endColorS2;
                     var endColorS32: Int = this.endColorS3;
-                    var var200: Float = (lerpPos - 0.66) * 3.0;
-                    var var203: Float = ((endColorS23 >>> 16 : UInt));
-                    var var209: Float = var203 + ((((endColorS32 >>> 16 : UInt))) - var203) * var200;
-                    var var214: Float = ((endColorS23 >>> 8 & 255 : UInt));
-                    var var222: Float = var214 + ((((endColorS32 >>> 8 & 255 : UInt))) - var214) * var200;
-                    var var225: Float = (endColorS23 & 255 : UInt);
-                    var var231: Float = var225 + (((endColorS32 & 255 : UInt)) - var225) * var200;
-                    this.text.set_textColor(Std.int((var209 > 0.0 ? var209 + 0.5 : (var209 < 0.0 ? var209 - 0.5 : 0.0))) << 16 | Std.int((var222 > 0.0 ? var222 + 0.5 : (var222 < 0.0 ? var222 - 0.5 : 0.0))) << 8 | Std.int((var231 > 0.0 ? var231 + 0.5 : (var231 < 0.0 ? var231 - 0.5 : 0.0))));
+                    var value20: Float = (lerpPos - 0.66) * 3.0;
+                    var value21: Float = ((endColorS23 >>> 16 : UInt));
+                    var value22: Float = value21 + ((((endColorS32 >>> 16 : UInt))) - value21) * value20;
+                    var value23: Float = ((endColorS23 >>> 8 & 255 : UInt));
+                    var value24: Float = value23 + ((((endColorS32 >>> 8 & 255 : UInt))) - value23) * value20;
+                    var value25: Float = (endColorS23 & 255 : UInt);
+                    var value26: Float = value25 + (((endColorS32 & 255 : UInt)) - value25) * value20;
+                    this.text.set_textColor(Std.int((value22 > 0.0 ? value22 + 0.5 : (value22 < 0.0 ? value22 - 0.5 : 0.0))) << 16 | Std.int((value24 > 0.0 ? value24 + 0.5 : (value24 < 0.0 ? value24 - 0.5 : 0.0))) << 8 | Std.int((value26 > 0.0 ? value26 + 0.5 : (value26 < 0.0 ? value26 - 0.5 : 0.0))));
                 }
             }
         }

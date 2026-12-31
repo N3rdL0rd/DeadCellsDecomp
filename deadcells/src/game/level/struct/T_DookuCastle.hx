@@ -12,10 +12,10 @@ class T_DookuCastle extends Transition {
 
     public override function buildMainRooms(): RoomNode {
         var createNode2: RoomNode = super.createNode(null, "BasicEntrance_R_Large", null, "start");
-        var createCross2: RoomNode = super.createCross("richterCross");
-        createCross2.set_parent(createNode2);
+        var createCross: RoomNode = super.createCross("richterCross");
+        createCross.set_parent(createNode2);
         var createNode3: RoomNode = super.createNode("Collector", null, null, null);
-        createNode3.set_parent(createCross2);
+        createNode3.set_parent(createCross);
         var createNode4: RoomNode = super.createNode(null, "PerkShop", null, null);
         createNode4.set_parent(createNode3);
         var createNode5: RoomNode = super.createNode("Healing", null, null, null);

@@ -24,8 +24,8 @@ class EncounterAlucard extends GameCinematic {
         this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var hero2: en.Hero = this.hero;
-        this.heroWalkUntil(this.hero, npc.cx * 24, cast((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
+        var hero: en.Hero = this.hero;
+        this.heroWalkUntil(this.hero, npc.cx * 24, cast((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -48,11 +48,11 @@ class EncounterAlucard extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(npc, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var play2: AnimManager = npc.coffin.spr.get_anim().play("ukood_coffin", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.5;
+        var play: AnimManager = npc.coffin.spr.get_anim().play("ukood_coffin", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.5;
         }
-        play2.onEnd(() -> this.cm.signal("next"));
+        play.onEnd(() -> this.cm.signal("next"));
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
@@ -92,26 +92,26 @@ class EncounterAlucard extends GameCinematic {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var play2: AnimManager = npc.spr.get_anim().play("alucardCoffinTPStart", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.25;
+        var play: AnimManager = npc.spr.get_anim().play("alucardCoffinTPStart", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.25;
         }
-        play2.onEnd(() -> this.cm.signal("next1"));
+        play.onEnd(() -> this.cm.signal("next1"));
         }, 0, null);
         this.cm.__add(function(): Void {
-        var var4: Int;
-        var hero2: en.Hero = this.hero;
-        if (hero2 == null) {
-            var4 = npc.dir;
+        var dir: Int;
+        var hero: en.Hero = this.hero;
+        if (hero == null) {
+            dir = npc.dir;
         } else {
-            var var14: Float = npc.cx + npc.xr;
-            var4 = ((hero2.cx + hero2.xr) * 24.0 < var14 * 24.0 ? -1 : 1);
+            var value: Float = npc.cx + npc.xr;
+            dir = ((hero.cx + hero.xr) * 24.0 < value * 24.0 ? -1 : 1);
         }
-        var var22: Int = (var4 >= 0 ? 1 : -1);
-        if (npc.onDirChange != null && npc.dir != var22) {
-            npc.onDirChange(var22);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (npc.onDirChange != null && npc.dir != dir2) {
+            npc.onDirChange(dir2);
         }
-        @:bypassAccessor npc.dir = var22;
+        @:bypassAccessor npc.dir = dir2;
         }, 0, null);
         this.cm.__add(function(): Void {
         npc.cy += 3;
@@ -124,11 +124,11 @@ class EncounterAlucard extends GameCinematic {
         audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_alucard_coffin_close.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var play2: AnimManager = npc.spr.get_anim().play("alucardCoffinTP", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.4;
+        var play: AnimManager = npc.spr.get_anim().play("alucardCoffinTP", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.4;
         }
-        play2.onEnd(() -> this.cm.signal("next2"));
+        play.onEnd(() -> this.cm.signal("next2"));
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.1);

@@ -16,13 +16,13 @@ class LighthouseMapBuilder extends MapBuilder {
 
     public override function removeCollisionOutOfRooms(dat: LevelMap, drooms: Array<Room>, inRoomCells: Array<Bool>, hasError: Bool): Void {
         super.removeCollisionOutOfRooms(dat, drooms, inRoomCells, hasError);
-        var var6: Array<Room> = ([] : Array<Room>);
-        for (var13 in drooms) {
-            if (var13.name == "start") {
-                var6.push(var13);
+        var rooms: Array<Room> = ([] : Array<Room>);
+        for (droom in drooms) {
+            if (droom.name == "start") {
+                rooms.push(droom);
             }
         }
-        var entranceRoom: Room = var6[0];
+        var entranceRoom: Room = rooms[0];
         if (entranceRoom == null) {
             return;
         }
@@ -37,9 +37,9 @@ class LighthouseMapBuilder extends MapBuilder {
                 var baseCx: Int;
                 baseCx = entranceRoom.x + marker.cx;
                 for (genCx in baseCx - width...baseCx) {
-                    var var24: Int;
-                    var24 = baseCy + height;
-                    for (genCy in baseCy...var24) {
+                    var n: Int;
+                    n = baseCy + height;
+                    for (genCy in baseCy...n) {
                         if (genCx >= 0 && genCy >= 0) {
                             dat.setCell(genCx, genCy, ColType.Plain);
                         }

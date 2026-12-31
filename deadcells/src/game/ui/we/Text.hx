@@ -18,8 +18,8 @@ class Text extends WindowElement {
         super.beforeReflow();
         this.tf.onResize();
         var tf2: Pkg_ui_Text = this.tf;
-        var win2: Window = this.win;
-        tf2.maxWidthWanted = Std.int(win2.uMaxWid * win2.get_pixelScale());
+        var win: Window = this.win;
+        tf2.maxWidthWanted = Std.int(win.uMaxWid * win.get_pixelScale());
         tf2.onResize();
     }
 }

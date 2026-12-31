@@ -59,7 +59,7 @@ class GotoClockTower extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 800, null);
         this.cm.__add(function() {
-        var var40: CdInst;
+        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd._setCd(503316480, 0.5 * this.cd.baseFps, false, null);
     }, 0, null);

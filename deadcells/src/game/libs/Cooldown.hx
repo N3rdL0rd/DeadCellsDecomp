@@ -70,11 +70,11 @@ import cine.EDBR_Maria;
 
     public function new(fps: Float) {
         if (Cooldown.INDEXES == null && haxe.rtti.Meta.getType(Cooldown).indexes != null) {
-            var var16: Array<String> = ([] : Array<String>);
+            var indexes: Array<String> = ([] : Array<String>);
             for (str in (cast haxe.rtti.Meta.getType(Cooldown).indexes : Array<Dynamic>)) {
-                var16.push(Std.string(str));
+                indexes.push(Std.string(str));
             }
-            Cooldown.INDEXES = var16;
+            Cooldown.INDEXES = indexes;
         }
         this.cdList = new Array();
         this.fastCheck = new haxe.ds.IntMap<Dynamic>();
@@ -87,14 +87,14 @@ import cine.EDBR_Maria;
     }
 
     public function _getRatio(k: Int): Float {
-        var var2: CdInst = this._getCdObject(k);
-        var max: Float = (var2 == null ? 0.0 : var2.initial);
+        var getCdObject: CdInst = this._getCdObject(k);
+        var max: Float = (getCdObject == null ? 0.0 : getCdObject.initial);
         if (max <= 0.0) {
             return 0.0;
         }
-        var var4: CdInst = this._getCdObject(k);
-        var var7: Float = (var4 == null ? 0.0 : var4.frames);
-        return var7 / max;
+        var getCdObject2: CdInst = this._getCdObject(k);
+        var frames: Float = (getCdObject2 == null ? 0.0 : getCdObject2.frames);
+        return frames / max;
     }
 
     public inline function _setCd(k: Int, frames: Float, onlyIfLonger: Bool, cb: (Void -> Void)): Void {

@@ -71,10 +71,10 @@ class ExplosiveBarrel extends en.Interactive {
     }
 
     public override function init(): Void {
-        var var54: Float;
-        var var32: Float;
-        var var185: Float;
-        var var219: Float;
+        var explosionInfPower2: Float;
+        var value: Float;
+        var propsPower3: Float;
+        var value2: Float;
         super.init();
         var mobInfo: Rows.MobRow = Data.mob.byId.get("ExplosiveBarrel");
         this.explosionInf = null;
@@ -90,125 +90,125 @@ class ExplosiveBarrel extends en.Interactive {
             this.duration = cast(this.explosionInf.props.duration, Float);
         }
         if (this.activatedByHero) {
-            var54 = 0.0;
+            explosionInfPower2 = 0.0;
         } else {
             var explosionInfPower: Dynamic = this.explosionInf.power;
-            var var20: libs.Rand = null;
-            var var57: Bool = false;
+            var rand: libs.Rand = null;
+            var flag: Bool = false;
             if (explosionInfPower == null) {
-                var54 = 0.0;
+                explosionInfPower2 = 0.0;
             } else {
                 var typeof2: Type.ValueType = Type.typeof(explosionInfPower);
                 switch (typeof2) {
                     case TInt, TFloat:
-                        var54 = cast(explosionInfPower, Float);
+                        explosionInfPower2 = cast(explosionInfPower, Float);
                     case TBool:
-                        var54 = (cast(explosionInfPower, Bool) == true ? 1.0 : 0.0);
+                        explosionInfPower2 = (cast(explosionInfPower, Bool) == true ? 1.0 : 0.0);
                     case TClass(var26):
                         if (var26 != hl.types.ArrayBase) {
                             if (var26 != String) {
-                                var54 = 0.0;
+                                explosionInfPower2 = 0.0;
                             } else {
-                                var var170: String = (explosionInfPower == null ? null : Std.string(explosionInfPower));
-                                var54 = cast(Std.parseInt("0x" + var170.substr(1, 999)), Int);
+                                var explosionInfPower3: String = (explosionInfPower == null ? null : Std.string(explosionInfPower));
+                                explosionInfPower2 = cast(Std.parseInt("0x" + explosionInfPower3.substr(1, 999)), Int);
                             }
                         } else {
-                            var var29: Array<Float> = explosionInfPower;
-                            if (var29.length == 1) {
-                                if (var57 || Cdb.NO_RANDOM) {
-                                    var54 = var29[0];
+                            var explosionInfPower4: Array<Float> = explosionInfPower;
+                            if (explosionInfPower4.length == 1) {
+                                if (flag || Cdb.NO_RANDOM) {
+                                    explosionInfPower2 = explosionInfPower4[0];
                                 } else {
-                                    var var74: Float = var29[0];
-                                    if (var20 == null) {
-                                        var32 = 0.9 + Math.random() * 0.20000000000000007;
+                                    var explosionInfPower5: Float = explosionInfPower4[0];
+                                    if (rand == null) {
+                                        value = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var32 = 0.9 + var20.rand() * 0.20000000000000007;
+                                        value = 0.9 + rand.rand() * 0.20000000000000007;
                                     }
-                                    var var96: Float = var74 * var32;
-                                    var var109: Float = (Type.typeof(var29[0]) == Type.ValueType.TInt ? Std.int((var96 > 0.0 ? var96 + 0.5 : (var96 < 0.0 ? var96 - 0.5 : 0.0))) : var96);
-                                    var54 = var109;
+                                    var value3: Float = explosionInfPower5 * value;
+                                    var value4: Float = (Type.typeof(explosionInfPower4[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
+                                    explosionInfPower2 = value4;
                                 }
                             } else {
-                                if (var57) {
-                                    var54 = (var29[0] + var29[1]) * 0.5;
+                                if (flag) {
+                                    explosionInfPower2 = (explosionInfPower4[0] + explosionInfPower4[1]) * 0.5;
                                 } else {
-                                    if (var20 == null) {
-                                        var var127: Float = var29[0];
-                                        var var133: Float = var29[1];
-                                        var54 = var127 + Math.random() * (var133 - var127);
+                                    if (rand == null) {
+                                        var explosionInfPower6: Float = explosionInfPower4[0];
+                                        var explosionInfPower7: Float = explosionInfPower4[1];
+                                        explosionInfPower2 = explosionInfPower6 + Math.random() * (explosionInfPower7 - explosionInfPower6);
                                     } else {
-                                        var var143: Float = var29[0];
-                                        var54 = var143 + var20.rand() * (var29[1] - var143);
+                                        var explosionInfPower8: Float = explosionInfPower4[0];
+                                        explosionInfPower2 = explosionInfPower8 + rand.rand() * (explosionInfPower4[1] - explosionInfPower8);
                                     }
                                 }
                             }
                         }
                     default:
-                        var54 = 0.0;
+                        explosionInfPower2 = 0.0;
                 }
             }
         }
-        this.damage = var54;
+        this.damage = explosionInfPower2;
         if (this.activatedByHero) {
-            var propsPower2: Dynamic = this.explosionInf.props.power2;
-            var var182: libs.Rand = null;
-            var var183: Bool = false;
-            if (propsPower2 == null) {
-                var185 = 0.0;
+            var propsPower: Dynamic = this.explosionInf.props.power2;
+            var rand2: libs.Rand = null;
+            var flag2: Bool = false;
+            if (propsPower == null) {
+                propsPower3 = 0.0;
             } else {
-                var typeof3: Type.ValueType = Type.typeof(propsPower2);
+                var typeof3: Type.ValueType = Type.typeof(propsPower);
                 switch (typeof3) {
                     case TInt, TFloat:
-                        var185 = cast(propsPower2, Float);
+                        propsPower3 = cast(propsPower, Float);
                     case TBool:
-                        var185 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
+                        propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                     case TClass(var193):
                         if (var193 != hl.types.ArrayBase) {
                             if (var193 != String) {
-                                var185 = 0.0;
+                                propsPower3 = 0.0;
                             } else {
-                                var var313: String = (propsPower2 == null ? null : Std.string(propsPower2));
-                                var185 = cast(Std.parseInt("0x" + var313.substr(1, 999)), Int);
+                                var propsPower4: String = (propsPower == null ? null : Std.string(propsPower));
+                                propsPower3 = cast(Std.parseInt("0x" + propsPower4.substr(1, 999)), Int);
                             }
                         } else {
-                            var var197: Array<Float> = propsPower2;
-                            if (var197.length == 1) {
-                                if (var183 || Cdb.NO_RANDOM) {
-                                    var185 = var197[0];
+                            var propsPower5: Array<Float> = propsPower;
+                            if (propsPower5.length == 1) {
+                                if (flag2 || Cdb.NO_RANDOM) {
+                                    propsPower3 = propsPower5[0];
                                 } else {
-                                    var var210: Float = var197[0];
-                                    if (var182 == null) {
-                                        var219 = 0.9 + Math.random() * 0.20000000000000007;
+                                    var propsPower6: Float = propsPower5[0];
+                                    if (rand2 == null) {
+                                        value2 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var219 = 0.9 + var182.rand() * 0.20000000000000007;
+                                        value2 = 0.9 + rand2.rand() * 0.20000000000000007;
                                     }
-                                    var var236: Float = var210 * var219;
-                                    var var252: Float = (Type.typeof(var197[0]) == Type.ValueType.TInt ? Std.int((var236 > 0.0 ? var236 + 0.5 : (var236 < 0.0 ? var236 - 0.5 : 0.0))) : var236);
-                                    var185 = var252;
+                                    var value5: Float = propsPower6 * value2;
+                                    var value6: Float = (Type.typeof(propsPower5[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                    propsPower3 = value6;
                                 }
                             } else {
-                                if (var183) {
-                                    var185 = (var197[0] + var197[1]) * 0.5;
+                                if (flag2) {
+                                    propsPower3 = (propsPower5[0] + propsPower5[1]) * 0.5;
                                 } else {
-                                    if (var182 == null) {
-                                        var var270: Float = var197[0];
-                                        var var276: Float = var197[1];
-                                        var185 = var270 + Math.random() * (var276 - var270);
+                                    if (rand2 == null) {
+                                        var propsPower7: Float = propsPower5[0];
+                                        var propsPower8: Float = propsPower5[1];
+                                        propsPower3 = propsPower7 + Math.random() * (propsPower8 - propsPower7);
                                     } else {
-                                        var var286: Float = var197[0];
-                                        var185 = var286 + var182.rand() * (var197[1] - var286);
+                                        var propsPower9: Float = propsPower5[0];
+                                        propsPower3 = propsPower9 + rand2.rand() * (propsPower5[1] - propsPower9);
                                     }
                                 }
                             }
                         }
                     default:
-                        var185 = 0.0;
+                        propsPower3 = 0.0;
                 }
             }
         } else {
-            var185 = 0.0;
+            propsPower3 = 0.0;
         }
-        this.mobDamage = var185;
+        this.mobDamage = propsPower3;
         this.range = this.explosionInf.radius;
         this.breachBonus = this.explosionInf.breachResistance;
         this.forceX = cast(this.explosionInf.props.x, Float);
@@ -229,8 +229,8 @@ class ExplosiveBarrel extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.bouncing) {
-            var spr2: HSprite = this.spr;
-            spr2.rotation += this.dir * this.rotationSpeed;
+            var spr: HSprite = this.spr;
+            spr.rotation += this.dir * this.rotationSpeed;
         }
         var elapsedTimeOnFrame: Float = 0.03333333333333333;
         if (this.activated) {
@@ -251,9 +251,9 @@ class ExplosiveBarrel extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        var var22: Float = spr2.y - Math.round(14.399999999999999);
-        spr2.y = var22;
+        var spr: HSprite = this.spr;
+        var y: Float = spr.y - Math.round(14.399999999999999);
+        spr.y = y;
         var t: Float = this.elapsedTime / this.duration;
         if (this.activated) {
             var d: Float = 0.5 * (1.0 - t);
@@ -289,13 +289,13 @@ class ExplosiveBarrel extends en.Interactive {
             }
         }
         var aSource: Entity = a.source;
-        var var52: Int = (aSource == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource.cx + aSource.xr) * 24.0 ? -1 : 1));
-        var var59: Int = (-var52 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var59) {
-            this.onDirChange(var59);
+        var dir: Int = (aSource == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource.cx + aSource.xr) * 24.0 ? -1 : 1));
+        var dir2: Int = (-dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var59;
-        var var12: Bool;
+        @:bypassAccessor this.dir = dir2;
+        var flag: Bool;
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             var groundMap: LevelMap = (this._level == null ? null : this._level.map);
             var groundX: Int = this.cx;
@@ -305,18 +305,18 @@ class ExplosiveBarrel extends en.Interactive {
                     var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
-                    var12 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                    flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    var12 = false;
+                    flag = false;
                 }
             } else {
-                var12 = true;
+                flag = true;
             }
         } else {
-            var12 = false;
+            flag = false;
         }
-        var12 = !var12;
-        this.bounce(var12);
+        flag = !flag;
+        this.bounce(flag);
         if (a.source != null && Std.is(a.source, en.inter.ExplosiveBarrel)) {
             this.setActivatedByHero((cast a.source : en.inter.ExplosiveBarrel).activatedByHero);
         } else {
@@ -352,12 +352,12 @@ class ExplosiveBarrel extends en.Interactive {
                 atk.addTag(10);
                 tool.atk.AttackUtils.hit(atk, e);
                 if (atk.isBlocked() || hero.get_isRollParry()) {
-                    var var37: Int;
-                    var37 = (e.dir >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != var37) {
-                        this.onDirChange(var37);
+                    var dir: Int;
+                    dir = (e.dir >= 0 ? 1 : -1);
+                    if (this.onDirChange != null && this.dir != dir) {
+                        this.onDirChange(dir);
                     }
-                    @:bypassAccessor this.dir = var37;
+                    @:bypassAccessor this.dir = dir;
                     this.setActivatedByHero(true);
                     this.bounce(true);
                     return;
@@ -393,11 +393,11 @@ class ExplosiveBarrel extends en.Interactive {
     public override function onTouchWall(wDir: Int): Void {
         super.onTouchWall(wDir);
         if (this.bouncing) {
-            var var9: Int = (-wDir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var9) {
-                this.onDirChange(var9);
+            var dir: Int = (-wDir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var9;
+            @:bypassAccessor this.dir = dir;
             this.bounce(true);
         }
     }
@@ -416,24 +416,24 @@ class ExplosiveBarrel extends en.Interactive {
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
         th.filterByGrenadeDistance(this.range * (this.activatedByHero ? 1.0 : 0.9), null);
-        var var11: Array<Entity> = ([] : Array<Entity>);
-        for (var19 in th.currents) {
-            if (!var19.out) {
-                var11.push(var19.e);
+        var entitys: Array<Entity> = ([] : Array<Entity>);
+        for (current in th.currents) {
+            if (!current.out) {
+                entitys.push(current.e);
             }
         }
-        var targets: Array<Entity> = var11;
-        var var18: Array<Entity> = ([] : Array<Entity>);
-        for (var78 in targets) {
-            if (Std.is(var78, en.inter.ExplosiveBarrel)) {
-                var18.push(var78);
+        var targets: Array<Entity> = entitys;
+        var entitys2: Array<Entity> = ([] : Array<Entity>);
+        for (target in targets) {
+            if (Std.is(target, en.inter.ExplosiveBarrel)) {
+                entitys2.push(target);
             }
         }
-        var var86: Array<en.inter.ExplosiveBarrel> = ([] : Array<en.inter.ExplosiveBarrel>);
-        for (var90 in var18) {
-            var86.push((cast var90 : en.inter.ExplosiveBarrel));
+        var explosiveBarrels: Array<en.inter.ExplosiveBarrel> = ([] : Array<en.inter.ExplosiveBarrel>);
+        for (entity2 in entitys2) {
+            explosiveBarrels.push((cast entity2 : en.inter.ExplosiveBarrel));
         }
-        var others: Array<en.inter.ExplosiveBarrel> = var86;
+        var others: Array<en.inter.ExplosiveBarrel> = explosiveBarrels;
         if (!this.activatedByHero) {
             for (other in others) {
                 if (other.activatedByHero) {
@@ -479,15 +479,15 @@ class ExplosiveBarrel extends en.Interactive {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var var136: Float;
-                    var136 = (this.cx + this.xr) * 24.0;
-                    var var144: Float;
-                    var144 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var150: Float;
-                    var150 = (e.cx + e.xr) * 24.0;
-                    var var158: Float;
-                    var158 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    dist = Math.sqrt((var136 - var150) * (var136 - var150) + (var144 - var158) * (var144 - var158));
+                    var value: Float;
+                    value = (this.cx + this.xr) * 24.0;
+                    var value2: Float;
+                    value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var value3: Float;
+                    value3 = (e.cx + e.xr) * 24.0;
+                    var value4: Float;
+                    value4 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    dist = Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4));
                 }
                 e.bump((ratio * cast(this.explosionInf.props.bump, Float) * ((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) / dist), (ratio * cast(this.explosionInf.props.bump, Float) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / dist), null);
                 if (Std.is(e, en.Hero) && e.collisionMode == CollisionMode.Ladder) {
@@ -499,51 +499,51 @@ class ExplosiveBarrel extends en.Interactive {
             }
         }
         for (entity in this._level.listCurrentQuadElements) {
-            var var220: Float;
+            var value5: Float;
             if (entity == null) {
-                var220 = 99999.0;
+                value5 = 99999.0;
             } else {
-                var var222: Float;
+                var value6: Float;
                 if (entity == null) {
-                    var222 = 99999.0;
+                    value6 = 99999.0;
                 } else {
-                    var var232: Float;
-                    var232 = this.cx + this.xr - (entity.cx + entity.xr);
-                    var var247: Float;
-                    var247 = this.cy + this.yr - 0.020833333333333332 * this.hei - (entity.cy + entity.yr - 0.020833333333333332 * entity.hei);
-                    var222 = var232 * var232 + var247 * var247;
+                    var value7: Float;
+                    value7 = this.cx + this.xr - (entity.cx + entity.xr);
+                    var value8: Float;
+                    value8 = this.cy + this.yr - 0.020833333333333332 * this.hei - (entity.cy + entity.yr - 0.020833333333333332 * entity.hei);
+                    value6 = value7 * value7 + value8 * value8;
                 }
-                var220 = Math.sqrt(var222);
+                value5 = Math.sqrt(value6);
             }
-            if (var220 < this.range) {
+            if (value5 < this.range) {
                 var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
                 tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1, Std.int((gameHero.brutalityTier + gameHero.survivalTier + gameHero.tacticTier) / 3.0), entity);
             }
         }
         this._level.lAudio.playEventAt(this.sfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        var viewport2: Viewport = this._level.viewport;
+        var viewport: Viewport = this._level.viewport;
         var padding: Int = 100;
-        var var296: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
-        var var57: Bool;
-        if ((var296 < 0.0 ? -var296 : var296) <= ((viewport2.wid >> 1) + padding : Float)) {
-            var var315: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
-            var57 = (var315 < 0.0 ? -var315 : var315) <= ((viewport2.hei >> 1) + padding : Float);
+        var value9: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+        var flag: Bool;
+        if ((value9 < 0.0 ? -value9 : value9) <= ((viewport.wid >> 1) + padding : Float)) {
+            var value10: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            flag = (value10 < 0.0 ? -value10 : value10) <= ((viewport.hei >> 1) + padding : Float);
         } else {
-            var57 = false;
+            flag = false;
         }
-        if (var57) {
+        if (flag) {
             var shakeForce: Float = (touchedWall ? 0.8 : 0.4);
             this._level.viewport.shakeS(shakeForce, shakeForce, 1.0);
-            var var326: Null<Float> = (this.lessBright ? 0.05 : 0.3);
-            var var329: Null<Float> = 0.05;
-            if (var329 == null) {
-                var329 = 0.1;
+            var value11: Null<Float> = (this.lessBright ? 0.05 : 0.3);
+            var value12: Null<Float> = 0.05;
+            if (value12 == null) {
+                value12 = 0.1;
             }
-            if (var326 == null) {
-                var326 = 0.35;
+            if (value11 == null) {
+                value11 = 0.35;
             }
-            this._level.fx.customMask(7625956, cast(var326, Float), 0.04, cast(var329, Float), cast(var329, Float) * 1.5, null);
+            this._level.fx.customMask(7625956, cast(value11, Float), 0.04, cast(value12, Float), cast(value12, Float) * 1.5, null);
             Boot.ME.slowMo(0.05, 0.0, true, null);
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), 7625956, 600.0, ((this.lessBright ? 0.5 : 2.5)), 1.5, null);
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.range * 24.0, 300543, 4871097, true, 0.3);
@@ -552,23 +552,23 @@ class ExplosiveBarrel extends en.Interactive {
 
     public function getIntensityFromDist(target: Entity, maxRangeCase: Float): Float {
         var fullDist: Int = 2;
-        var var4: Float;
+        var value: Float;
         if (target == null) {
-            var4 = 99999.0;
+            value = 99999.0;
         } else {
-            var var13: Float;
+            var value2: Float;
             if (target == null) {
-                var13 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var var19: Float;
-                var19 = this.cx + this.xr - (target.cx + target.xr);
-                var var32: Float;
-                var32 = this.cy + this.yr - 0.020833333333333332 * this.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
-                var13 = var19 * var19 + var32 * var32;
+                var value3: Float;
+                value3 = this.cx + this.xr - (target.cx + target.xr);
+                var value4: Float;
+                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var4 = Math.sqrt(var13);
+            value = Math.sqrt(value2);
         }
-        var dc: Float = var4 - target.radius / 24.0;
+        var dc: Float = value - target.radius / 24.0;
         if (fullDist >= dc) {
             return 1.0;
         }
@@ -598,188 +598,188 @@ class ExplosiveBarrel extends en.Interactive {
         }
         this.activatedByHero = byHero;
         this.radius = (this.activatedByHero ? 1.2 : 1.0) * 24.0;
-        var var43: Float;
+        var explosionInfPower2: Float;
         if (this.activatedByHero) {
-            var43 = 0.0;
+            explosionInfPower2 = 0.0;
         } else {
             var explosionInfPower: Dynamic = this.explosionInf.power;
             var rangeRng: libs.Rand = null;
             var rangeDeterministic: Bool = false;
             if (explosionInfPower == null) {
-                var43 = 0.0;
+                explosionInfPower2 = 0.0;
             } else {
                 var typeof2: Type.ValueType;
                 typeof2 = Type.typeof(explosionInfPower);
                 switch (typeof2) {
                     case TInt, TFloat:
-                        var43 = cast(explosionInfPower, Float);
+                        explosionInfPower2 = cast(explosionInfPower, Float);
                     case TBool:
-                        var43 = (cast(explosionInfPower, Bool) == true ? 1.0 : 0.0);
+                        explosionInfPower2 = (cast(explosionInfPower, Bool) == true ? 1.0 : 0.0);
                     case TClass(var15):
                         if (var15 != hl.types.ArrayBase) {
                             if (var15 != String) {
-                                var43 = 0.0;
+                                explosionInfPower2 = 0.0;
                             } else {
-                                var var30: String;
+                                var explosionInfPower3: String;
                                 if (explosionInfPower == null) {
-                                    var30 = null;
+                                    explosionInfPower3 = null;
                                 } else {
-                                    var30 = Std.string(explosionInfPower);
+                                    explosionInfPower3 = Std.string(explosionInfPower);
                                 }
-                                var43 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
+                                explosionInfPower2 = cast(Std.parseInt("0x" + explosionInfPower3.substr(1, 999)), Int);
                             }
                         } else {
-                            var var18: Array<Float>;
-                            var18 = explosionInfPower;
-                            if (var18.length == 1) {
+                            var explosionInfPower4: Array<Float>;
+                            explosionInfPower4 = explosionInfPower;
+                            if (explosionInfPower4.length == 1) {
                                 if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                    var var59: Float;
-                                    var59 = var18[0];
-                                    var var22: Float;
+                                    var explosionInfPower5: Float;
+                                    explosionInfPower5 = explosionInfPower4[0];
+                                    var value: Float;
                                     if (rangeRng == null) {
-                                        var22 = 0.9 + Math.random() * 0.20000000000000007;
+                                        value = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var var69: Float;
-                                        var69 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                        rangeRng.seed = var69;
-                                        var22 = 0.9 + ((Std.int(var69) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var seed: Float;
+                                        seed = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = seed;
+                                        value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var var81: Float;
-                                    var81 = var59 * var22;
-                                    var var94: Float;
-                                    if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                        var94 = Std.int((var81 > 0.0 ? var81 + 0.5 : (var81 < 0.0 ? var81 - 0.5 : 0.0)));
+                                    var value2: Float;
+                                    value2 = explosionInfPower5 * value;
+                                    var value3: Float;
+                                    if (Type.typeof(explosionInfPower4[0]) == Type.ValueType.TInt) {
+                                        value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
                                     } else {
-                                        var94 = var81;
+                                        value3 = value2;
                                     }
-                                    var43 = var94;
+                                    explosionInfPower2 = value3;
                                 } else {
-                                    var43 = var18[0];
+                                    explosionInfPower2 = explosionInfPower4[0];
                                 }
                             } else {
                                 if (rangeDeterministic) {
-                                    var43 = (var18[0] + var18[1]) * 0.5;
+                                    explosionInfPower2 = (explosionInfPower4[0] + explosionInfPower4[1]) * 0.5;
                                 } else {
                                     if (rangeRng == null) {
-                                        var var112: Float;
-                                        var112 = var18[0];
-                                        var rangeUpper: Float = var18[1];
-                                        var43 = var112 + Math.random() * (rangeUpper - var112);
+                                        var explosionInfPower6: Float;
+                                        explosionInfPower6 = explosionInfPower4[0];
+                                        var rangeUpper: Float = explosionInfPower4[1];
+                                        explosionInfPower2 = explosionInfPower6 + Math.random() * (rangeUpper - explosionInfPower6);
                                     } else {
-                                        var var128: Float;
-                                        var128 = var18[0];
-                                        var var136: Float;
-                                        var136 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                        rangeRng.seed = var136;
-                                        var43 = var128 + ((Std.int(var136) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var128);
+                                        var explosionInfPower7: Float;
+                                        explosionInfPower7 = explosionInfPower4[0];
+                                        var seed2: Float;
+                                        seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = seed2;
+                                        explosionInfPower2 = explosionInfPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (explosionInfPower4[1] - explosionInfPower7);
                                     }
                                 }
                             }
                         }
                     default:
-                        var43 = 0.0;
+                        explosionInfPower2 = 0.0;
                 }
             }
         }
-        this.damage = var43;
-        var var167: Float;
+        this.damage = explosionInfPower2;
+        var propsPower3: Float;
         if (this.activatedByHero) {
-            var propsPower2: Dynamic = this.explosionInf.props.power2;
+            var propsPower: Dynamic = this.explosionInf.props.power2;
             var rangeRng2: libs.Rand = null;
             var rangeDeterministic2: Bool = false;
-            if (propsPower2 == null) {
-                var167 = 0.0;
+            if (propsPower == null) {
+                propsPower3 = 0.0;
             } else {
                 var typeof3: Type.ValueType;
-                typeof3 = Type.typeof(propsPower2);
+                typeof3 = Type.typeof(propsPower);
                 switch (typeof3) {
                     case TInt, TFloat:
-                        var167 = cast(propsPower2, Float);
+                        propsPower3 = cast(propsPower, Float);
                     case TBool:
-                        var167 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
+                        propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                     case TClass(var175):
                         if (var175 != hl.types.ArrayBase) {
                             if (var175 != String) {
-                                var167 = 0.0;
+                                propsPower3 = 0.0;
                             } else {
-                                var var295: String;
-                                if (propsPower2 == null) {
-                                    var295 = null;
+                                var propsPower4: String;
+                                if (propsPower == null) {
+                                    propsPower4 = null;
                                 } else {
-                                    var295 = Std.string(propsPower2);
+                                    propsPower4 = Std.string(propsPower);
                                 }
-                                var167 = cast(Std.parseInt("0x" + var295.substr(1, 999)), Int);
+                                propsPower3 = cast(Std.parseInt("0x" + propsPower4.substr(1, 999)), Int);
                             }
                         } else {
-                            var var179: Array<Float>;
-                            var179 = propsPower2;
-                            if (var179.length == 1) {
+                            var propsPower5: Array<Float>;
+                            propsPower5 = propsPower;
+                            if (propsPower5.length == 1) {
                                 if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
-                                    var var192: Float;
-                                    var192 = var179[0];
-                                    var var201: Float;
+                                    var propsPower6: Float;
+                                    propsPower6 = propsPower5[0];
+                                    var value4: Float;
                                     if (rangeRng2 == null) {
-                                        var201 = 0.9 + Math.random() * 0.20000000000000007;
+                                        value4 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var var206: Float;
-                                        var206 = (rangeRng2.seed * 16807.0) % 2147483647.0;
-                                        rangeRng2.seed = var206;
-                                        var201 = 0.9 + ((Std.int(var206) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var seed3: Float;
+                                        seed3 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = seed3;
+                                        value4 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var var218: Float;
-                                    var218 = var192 * var201;
-                                    var var234: Float;
-                                    if (Type.typeof(var179[0]) == Type.ValueType.TInt) {
-                                        var234 = Std.int((var218 > 0.0 ? var218 + 0.5 : (var218 < 0.0 ? var218 - 0.5 : 0.0)));
+                                    var value5: Float;
+                                    value5 = propsPower6 * value4;
+                                    var value6: Float;
+                                    if (Type.typeof(propsPower5[0]) == Type.ValueType.TInt) {
+                                        value6 = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
                                     } else {
-                                        var234 = var218;
+                                        value6 = value5;
                                     }
-                                    var167 = var234;
+                                    propsPower3 = value6;
                                 } else {
-                                    var167 = var179[0];
+                                    propsPower3 = propsPower5[0];
                                 }
                             } else {
                                 if (rangeDeterministic2) {
-                                    var167 = (var179[0] + var179[1]) * 0.5;
+                                    propsPower3 = (propsPower5[0] + propsPower5[1]) * 0.5;
                                 } else {
                                     if (rangeRng2 == null) {
-                                        var var252: Float;
-                                        var252 = var179[0];
-                                        var rangeUpper2: Float = var179[1];
-                                        var167 = var252 + Math.random() * (rangeUpper2 - var252);
+                                        var propsPower7: Float;
+                                        propsPower7 = propsPower5[0];
+                                        var rangeUpper2: Float = propsPower5[1];
+                                        propsPower3 = propsPower7 + Math.random() * (rangeUpper2 - propsPower7);
                                     } else {
-                                        var var268: Float;
-                                        var268 = var179[0];
-                                        var var276: Float;
-                                        var276 = (rangeRng2.seed * 16807.0) % 2147483647.0;
-                                        rangeRng2.seed = var276;
-                                        var167 = var268 + ((Std.int(var276) & 1073741823) : Int) % 10007 / 10007.0 * (var179[1] - var268);
+                                        var propsPower8: Float;
+                                        propsPower8 = propsPower5[0];
+                                        var seed4: Float;
+                                        seed4 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = seed4;
+                                        propsPower3 = propsPower8 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower5[1] - propsPower8);
                                     }
                                 }
                             }
                         }
                     default:
-                        var167 = 0.0;
+                        propsPower3 = 0.0;
                 }
             }
         } else {
-            var167 = 0.0;
+            propsPower3 = 0.0;
         }
-        this.mobDamage = var167;
+        this.mobDamage = propsPower3;
         var mobInfo: Rows.MobRow = Data.mob.byId.get("ExplosiveBarrel");
-        var var309: Int;
+        var flesh: Int;
         if (this.activatedByHero) {
-            var309 = cast(mobInfo.flesh1, Int);
+            flesh = cast(mobInfo.flesh1, Int);
         } else {
-            var309 = cast(mobInfo.glowInnerColor, Int);
+            flesh = cast(mobInfo.glowInnerColor, Int);
         }
-        var var312: Null<Int>;
+        var flesh2: Null<Int>;
         if (this.activatedByHero) {
-            var312 = mobInfo.flesh2;
+            flesh2 = mobInfo.flesh2;
         } else {
-            var312 = mobInfo.glowOuterColor;
+            flesh2 = mobInfo.glowOuterColor;
         }
-        super.setGlowColor(var309, var312, null, null);
+        super.setGlowColor(flesh, flesh2, null, null);
     }
 
     public function addDelayIfNeeded(delay: Float): Void {

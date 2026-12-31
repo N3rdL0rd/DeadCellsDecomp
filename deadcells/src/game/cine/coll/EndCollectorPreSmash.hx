@@ -48,8 +48,8 @@ class EndCollectorPreSmash extends GameCinematic {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var hero2: en.Hero = this.hero;
-        this.walkUntil(this.hero, (collector.cx + collector.xr) * 24.0 + 24 * ((hero2.cx + hero2.xr) * 24.0 > (collector.cx + collector.xr) * 24.0 ? 1 : -1) * 2, null, 0.15, true, 4.0, null);
+        var hero: en.Hero = this.hero;
+        this.walkUntil(this.hero, (collector.cx + collector.xr) * 24.0 + 24 * ((hero.cx + hero.xr) * 24.0 > (collector.cx + collector.xr) * 24.0 ? 1 : -1) * 2, null, 0.15, true, 4.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1500, null);

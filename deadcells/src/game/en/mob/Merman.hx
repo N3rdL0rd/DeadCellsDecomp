@@ -36,8 +36,8 @@ class Merman extends en.mob.Archer {
     }
 
     public override function seeThroughOneWays(e: Entity): Bool {
-        var var4: Float = e.cy - this.cy;
-        return (var4 < 0.0 ? -var4 : var4) < 3.0;
+        var value: Float = e.cy - this.cy;
+        return (value < 0.0 ? -value : value) < 3.0;
     }
 
     public override function initSkills(): Void {
@@ -45,7 +45,7 @@ class Merman extends en.mob.Archer {
         if (super.hasOldSkill("shoot")) {
             var shootSkill: OldSkill = super.getOldSkill("shoot");
             var shootInf = super.getOldSkillInfos("shoot");
-            shootSkill.dynOnExecute = function(__lam0: Float): Void {
+            shootSkill.dynOnExecute = function(value: Float): Void {
                 shootSkill.playReleaseSfx(null, null);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, shootInf.power, null);
                 a.onHit = function(e: Entity, this_: Entity): Void {

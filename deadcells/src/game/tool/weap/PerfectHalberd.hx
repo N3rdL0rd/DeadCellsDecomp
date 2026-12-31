@@ -18,30 +18,30 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var owner2: en.Hero = this.owner;
-        var var42: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
+        var value: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
-            var var45: Int = (var42 > 0.0 ? 1 : -1);
-            var var53: Float = 0.5 + (owner2.dx + owner2.bdx + (var42 < 0.0 ? -var42 : var42)) * 5.0;
-            var var55: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner2.get_pf() == null) {
-                var55 = 0.0;
+                value3 = 0.0;
             } else {
-                var var59: Float;
-                var59 = owner2.cx + owner2.xr;
-                var var61: Int;
-                if (var45 == -1) {
-                    var61 = owner2.get_pf().left;
+                var value4: Float;
+                value4 = owner2.cx + owner2.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = owner2.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner2.get_pf();
-                    var61 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var68: Float;
-                var68 = var59 - var61;
-                var55 = (var68 < 0.0 ? -var68 : var68);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var53 < var55) {
-                (cast owner2 : Entity).bump(var42, 0.0, true);
+            if (value2 < value3) {
+                (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         var anyHit: Bool = false;
@@ -50,8 +50,8 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var73: tool.Team = owner3._team;
-            e = var73.opponentsIterator.reset(var73);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -83,93 +83,93 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
-        var propsPrct2: Null<Float>;
-        var var13: libs.Rand;
-        var13 = null;
-        var var46: Bool;
-        var46 = false;
-        var var15: Float;
-        var typeof2: Type.ValueType;
-        var var36: String;
-        var var25: Array<Float>;
-        var var60: Float;
-        var var29: Float;
-        var var70: Float;
-        var var82: Float;
-        var var95: Float;
-        var var113: Float;
-        var var129: Float;
-        var var137: Float;
+        var propsPrct: Null<Float>;
+        var rand: libs.Rand;
+        rand = null;
+        var flag: Bool;
+        flag = false;
+        var propsPrct3: Float;
+        var typeof: Type.ValueType;
+        var propsPrct4: String;
+        var propsPrct5: Array<Float>;
+        var propsPrct6: Float;
+        var value: Float;
+        var seed: Float;
+        var value2: Float;
+        var value3: Float;
+        var propsPrct7: Float;
+        var propsPrct8: Float;
+        var seed2: Float;
         var almostPerfectDelay: Float;
         var ownerCd: tool.Cooldown;
         if (a.isSuccess()) {
             if (this.item.hasAffix("AlmostPerfect")) {
-                propsPrct2 = (cast Data.affix.byId.get("DevilMayComb") : Rows.AffixRow).props.prct2;
-                if (propsPrct2 == null) {
-                    var15 = 0.0;
+                propsPrct = (cast Data.affix.byId.get("DevilMayComb") : Rows.AffixRow).props.prct2;
+                if (propsPrct == null) {
+                    propsPrct3 = 0.0;
                 } else {
-                    typeof2 = Type.typeof(propsPrct2);
-                    switch (typeof2) {
+                    typeof = Type.typeof(propsPrct);
+                    switch (typeof) {
                         case TInt, TFloat:
-                            var15 = cast(propsPrct2, Float);
+                            propsPrct3 = cast(propsPrct, Float);
                         case TBool:
-                            var15 = (cast(propsPrct2, Bool) == true ? 1.0 : 0.0);
+                            propsPrct3 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
                         case TClass(var22):
                             if (var22 != hl.types.ArrayBase) {
                                 if (var22 != String) {
-                                    var15 = 0.0;
+                                    propsPrct3 = 0.0;
                                 } else {
-                                    if (propsPrct2 == null) {
-                                        var36 = null;
+                                    if (propsPrct == null) {
+                                        propsPrct4 = null;
                                     } else {
-                                        var36 = Std.string(propsPrct2);
+                                        propsPrct4 = Std.string(propsPrct);
                                     }
-                                    var15 = cast(Std.parseInt("0x" + var36.substr(1, 999)), Int);
+                                    propsPrct3 = cast(Std.parseInt("0x" + propsPrct4.substr(1, 999)), Int);
                                 }
                             } else {
-                                var25 = cast cast propsPrct2;
-                                if (var25.length == 1) {
-                                    if (var46 || Cdb.NO_RANDOM) {
-                                        var15 = var25[0];
+                                propsPrct5 = cast cast propsPrct;
+                                if (propsPrct5.length == 1) {
+                                    if (flag || Cdb.NO_RANDOM) {
+                                        propsPrct3 = propsPrct5[0];
                                     } else {
-                                        var60 = var25[0];
-                                        if (var13 == null) {
-                                            var29 = 0.9 + Math.random() * 0.20000000000000007;
+                                        propsPrct6 = propsPrct5[0];
+                                        if (rand == null) {
+                                            value = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var70 = (var13.seed * 16807.0) % 2147483647.0;
-                                            var13.seed = var70;
-                                            var29 = 0.9 + ((Std.int(var70) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                            seed = (rand.seed * 16807.0) % 2147483647.0;
+                                            rand.seed = seed;
+                                            value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
-                                        var82 = var60 * var29;
-                                        if (Type.typeof(var25[0]) == Type.ValueType.TInt) {
-                                            var95 = Std.int((var82 > 0.0 ? var82 + 0.5 : (var82 < 0.0 ? var82 - 0.5 : 0.0)));
+                                        value2 = propsPrct6 * value;
+                                        if (Type.typeof(propsPrct5[0]) == Type.ValueType.TInt) {
+                                            value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
                                         } else {
-                                            var95 = var82;
+                                            value3 = value2;
                                         }
-                                        var15 = var95;
+                                        propsPrct3 = value3;
                                     }
                                 } else {
-                                    if (var46) {
-                                        var15 = (var25[0] + var25[1]) * 0.5;
+                                    if (flag) {
+                                        propsPrct3 = (propsPrct5[0] + propsPrct5[1]) * 0.5;
                                     } else {
-                                        if (var13 == null) {
-                                            var113 = var25[0];
-                                            var var119: Float = var25[1];
-                                            var15 = var113 + Math.random() * (var119 - var113);
+                                        if (rand == null) {
+                                            propsPrct7 = propsPrct5[0];
+                                            var propsPrct9: Float = propsPrct5[1];
+                                            propsPrct3 = propsPrct7 + Math.random() * (propsPrct9 - propsPrct7);
                                         } else {
-                                            var129 = var25[0];
-                                            var137 = (var13.seed * 16807.0) % 2147483647.0;
-                                            var13.seed = var137;
-                                            var15 = var129 + ((Std.int(var137) & 1073741823) : Int) % 10007 / 10007.0 * (var25[1] - var129);
+                                            propsPrct8 = propsPrct5[0];
+                                            seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                                            rand.seed = seed2;
+                                            propsPrct3 = propsPrct8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct5[1] - propsPrct8);
                                         }
                                     }
                                 }
                             }
                         default:
-                            var15 = 0.0;
+                            propsPrct3 = 0.0;
                     }
                 }
-                almostPerfectDelay = var15 + 0.5;
+                almostPerfectDelay = propsPrct3 + 0.5;
                 ownerCd = this.owner.cd;
                 ownerCd._setF(1293942784, almostPerfectDelay * this.owner.cd.baseFps, false);
             } else {
@@ -180,15 +180,15 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var9: Bool;
+        var flag: Bool;
         if (this.owner.cd.fastCheck.exists(1293942784)) {
             var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(1293942784);
-            var var10: Float = (get2 == null ? 0.0 : get2.frames);
-            var9 = var10 / this.owner.cd.baseFps < 0.5;
+            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            flag = frames / this.owner.cd.baseFps < 0.5;
         } else {
-            var9 = false;
+            flag = false;
         }
-        if (var9) {
+        if (flag) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             ownerCd._unsetK(1293942784);
             this.stopCrit();

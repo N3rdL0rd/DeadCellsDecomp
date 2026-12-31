@@ -19,8 +19,8 @@ class BankEntrance extends GameCinematic {
         if (goldenSkin && hasBanker) {
             this.cm.__beginNewQueue();
             this.cm.__add(() -> {
-        var walkTo2: Entity = this.walkTo;
-        this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
+        var walkTo: Entity = this.walkTo;
+        this.heroWalkUntil(hero, (walkTo.cx + walkTo.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
         return;
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -70,8 +70,8 @@ class BankEntrance extends GameCinematic {
             if (hasBanker) {
                 this.cm.__beginNewQueue();
                 this.cm.__add(() -> {
-        var walkTo2: Entity = this.walkTo;
-        this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
+        var walkTo: Entity = this.walkTo;
+        this.heroWalkUntil(hero, (walkTo.cx + walkTo.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
         return;
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -120,8 +120,8 @@ class BankEntrance extends GameCinematic {
             } else {
                 this.cm.__beginNewQueue();
                 this.cm.__add(() -> {
-        var walkTo2: Entity = this.walkTo;
-        this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
+        var walkTo: Entity = this.walkTo;
+        this.heroWalkUntil(hero, (walkTo.cx + walkTo.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
         return;
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -138,24 +138,24 @@ class BankEntrance extends GameCinematic {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var19: Float;
-        var var38: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0WalkTo: Entity = this.walkTo;
-        var var26: String = GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_2", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_2", null);
         if (arg0WalkTo.life > 0 && !arg0WalkTo.destroyed) {
-            arg0WalkTo.say(var26, null, null, null);
+            arg0WalkTo.say(inlineL113, null, null, null);
             if (arg0WalkTo.lastSay != null) {
                 cd2 = arg0WalkTo.cd;
                 cd3 = arg0WalkTo.cd;
                 get2 = arg0WalkTo.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var19 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var19 = get2.frames;
+                    frames = get2.frames;
                 }
-                cd2._setF(226492416, var19 / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2._setF(226492416, frames / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0WalkTo.lastSay.hideBg();
                 arg0WalkTo.lastSay.tf.set_textColor(16777215);
             }
@@ -167,24 +167,24 @@ class BankEntrance extends GameCinematic {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var19: Float;
-        var var38: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0WalkTo: Entity = this.walkTo;
-        var var26: String = GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_3", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_3", null);
         if (arg0WalkTo.life > 0 && !arg0WalkTo.destroyed) {
-            arg0WalkTo.say(var26, null, null, null);
+            arg0WalkTo.say(inlineL113, null, null, null);
             if (arg0WalkTo.lastSay != null) {
                 cd2 = arg0WalkTo.cd;
                 cd3 = arg0WalkTo.cd;
                 get2 = arg0WalkTo.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var19 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var19 = get2.frames;
+                    frames = get2.frames;
                 }
-                cd2._setF(226492416, var19 / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2._setF(226492416, frames / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0WalkTo.lastSay.hideBg();
                 arg0WalkTo.lastSay.tf.set_textColor(16777215);
             }

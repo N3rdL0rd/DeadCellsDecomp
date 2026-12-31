@@ -31,9 +31,9 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
     public override function afterTransitionCine(): Void {
         var hero: en.Hero = pr.Game.ME.hero;
         var totalTime: Float = 2.8;
-        var mask2: h2d.Bitmap = this.mask;
-        if (mask2 != null && mask2.parent != null) {
-            mask2.parent.removeChild(mask2);
+        var mask: h2d.Bitmap = this.mask;
+        if (mask != null && mask.parent != null) {
+            mask.parent.removeChild(mask);
         }
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
@@ -61,9 +61,9 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
         pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.05, 2.5, 0.3);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/env/reverse_room_use_2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/env/reverse_room_use_2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1500, null);

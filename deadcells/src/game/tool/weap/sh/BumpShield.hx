@@ -17,42 +17,42 @@ class BumpShield extends tool.weap.BaseShield {
         } else {
             sourceAtk.source.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float) * (fullParry ? 1.0 : 0.4), -0.23, null);
         }
-        var sourceAtkSource4: Entity = sourceAtk.source;
-        var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
+        var sourceAtkSource: Entity = sourceAtk.source;
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            var var27: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam100):
-                    var27 = enumParam100;
+                    enumParam = enumParam100;
                 case Active(enumParam101):
-                    var27 = enumParam101;
+                    enumParam = enumParam101;
                 case Talisman(enumParam102):
-                    var27 = enumParam102;
+                    enumParam = enumParam102;
                 case BagItem(enumParam103):
-                    var27 = enumParam103;
+                    enumParam = enumParam103;
                 case __D_Passive:
-                    var27 = null;
+                    enumParam = null;
                 case Consumable(enumParam104):
-                    var27 = enumParam104;
+                    enumParam = enumParam104;
                 case PreciousLoot(enumParam105):
-                    var27 = enumParam105;
+                    enumParam = enumParam105;
                 case Meta(enumParam106):
-                    var27 = enumParam106;
+                    enumParam = enumParam106;
                 case Perk(enumParam107):
-                    var27 = enumParam107;
+                    enumParam = enumParam107;
                 case Skin(enumParam108):
-                    var27 = enumParam108;
+                    enumParam = enumParam108;
                 case Head(enumParam109):
-                    var27 = enumParam109;
+                    enumParam = enumParam109;
                 case Aspect(enumParam110):
-                    var27 = enumParam110;
+                    enumParam = enumParam110;
                 case BossRushStatueUnlock(enumParam111):
-                    var27 = enumParam111;
+                    enumParam = enumParam111;
             }
-            item2._itemData = dataItem.byId.get(var27);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        sourceAtkSource4.setAffectS(104, 0.66, Const.scaleHeroValueToTier(item2._itemData.props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()) * (fullParry ? 1.0 : 0.5), null);
+        sourceAtkSource.setAffectS(104, 0.66, Const.scaleHeroValueToTier(item._itemData.props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()) * (fullParry ? 1.0 : 0.5), null);
     }
 }

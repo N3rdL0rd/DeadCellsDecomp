@@ -28,8 +28,8 @@ class Lightning extends tool.Cooldown.Weapon {
             s.dynOnCharging = (this_) -> {
         if (this_ >= 1.0) {
             this.tick();
-            var active2: Bool = this.active;
-            if (!active2) {
+            var active: Bool = this.active;
+            if (!active) {
                 this.active = true;
                 s.playReleaseSfx(1.0, this.isActive, true, 0.2, null);
             }
@@ -58,27 +58,27 @@ class Lightning extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 24;
+        var owner: en.Hero = this.owner;
+        return (owner.cx + owner.xr) * 24.0 + this.owner.dir * 24;
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - 36.0;
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - 36.0;
     }
 
     public function tick(): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var153: Float = cast(super.get_curSkillInf().props.tick, Float) * ownerCd2.baseFps;
-        var var14: Bool;
+        var value: Float = cast(super.get_curSkillInf().props.tick, Float) * ownerCd2.baseFps;
+        var flag: Bool;
         if (ownerCd.fastCheck.exists(1281359872)) {
-            var14 = true;
+            flag = true;
         } else {
-            ownerCd._setF(1281359872, var153, false);
-            var14 = false;
+            ownerCd._setF(1281359872, value, false);
+            flag = false;
         }
-        if (var14) {
+        if (flag) {
             return;
         }
         var ratio: Float = this.ticks / cast(super.get_curSkillInf().props.limit, Float);
@@ -88,50 +88,50 @@ class Lightning extends tool.Cooldown.Weapon {
         this.ticks++;
         var c:Null<Int> = ratio < cast(super.get_curSkillInf().props.threshold, Float) ? super.get_curSkillInf().glowColor : ((cast(super.get_curSkillInf().props.scale,Float) >= ratio ? 16762368 : (!(this.ticks >= cast(super.get_curSkillInf().props.limit, Float)) ? 16728064 : 16711680)):Int);
         var range: Int = Std.int(cast 11);
-        var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            var var30: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam931):
-                    var30 = enumParam931;
+                    enumParam = enumParam931;
                 case Active(enumParam932):
-                    var30 = enumParam932;
+                    enumParam = enumParam932;
                 case Talisman(enumParam933):
-                    var30 = enumParam933;
+                    enumParam = enumParam933;
                 case BagItem(enumParam934):
-                    var30 = enumParam934;
+                    enumParam = enumParam934;
                 case __D_Passive:
-                    var30 = null;
+                    enumParam = null;
                 case Consumable(enumParam935):
-                    var30 = enumParam935;
+                    enumParam = enumParam935;
                 case PreciousLoot(enumParam936):
-                    var30 = enumParam936;
+                    enumParam = enumParam936;
                 case Meta(enumParam937):
-                    var30 = enumParam937;
+                    enumParam = enumParam937;
                 case Perk(enumParam938):
-                    var30 = enumParam938;
+                    enumParam = enumParam938;
                 case Skin(enumParam939):
-                    var30 = enumParam939;
+                    enumParam = enumParam939;
                 case Head(enumParam940):
-                    var30 = enumParam940;
+                    enumParam = enumParam940;
                 case Aspect(enumParam941):
-                    var30 = enumParam941;
+                    enumParam = enumParam941;
                 case BossRushStatueUnlock(enumParam942):
-                    var30 = enumParam942;
+                    enumParam = enumParam942;
             }
-            item3._itemData = dataItem.byId.get(var30);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var inf: Rows.ItemRow2 = item3._itemData;
+        var inf: Rows.ItemRow2 = item._itemData;
         var owner12: en.Hero = this.owner;
         var th: tool.TargetHelper = owner12._team.get_targetHelper().init(owner12);
         th.filterByArea(this.areas != null ? this.areas[super.get_cycle()] : null);
         th.filterBySight(null, 30);
         th.filterUntargetables();
         th.breakables(-10.0);
-        var var229: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-        th.closestTo(th.owner, var229.widPx / 24.0, 1.0);
+        var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
+        th.closestTo(th.owner, area.widPx / 24.0, 1.0);
         var e: Entity = th.getBest();
         if (e != null) {
             this.owner._level.fx.lightningBolt(this.get_shootX(), this.get_shootY(), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, (8.0 + Math.random() * 7.0) * this.curveDir, cast(c, Int), cast(c, Int), null, null, null);
@@ -158,67 +158,67 @@ class Lightning extends tool.Cooldown.Weapon {
         } else {
             var d: Int = 0;
             while (true) {
-                var var70: Bool;
+                var flag2: Bool;
                 if (d < range) {
                     var map2: LevelMap = this.owner._level.map;
-                    var var379: Int = this.owner.cx + this.owner.dir * d;
-                    var var383: Int = Std.int(this.get_shootY() / 24.0);
-                    if (map2.hasColl(var379, var383)) {
+                    var n: Int = this.owner.cx + this.owner.dir * d;
+                    var n2: Int = Std.int(this.get_shootY() / 24.0);
+                    if (map2.hasColl(n, n2)) {
                         var map3: LevelMap = this.owner._level.map;
                     var spotK = 30;
-                        var var408: Int = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * map3.wid;
-                        if (var408 >= map3.fastSpots.length) {
-                            var70 = false;
+                        var n3: Int = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * map3.wid;
+                        if (n3 >= map3.fastSpots.length) {
+                            flag2 = false;
                         } else {
-                            var var71: SpotFlags = map3.fastSpots[var408];
-                            if (var71 != null && (spotK > 31 ? var71.high : var71.low) & 1 << spotK != 0) { var70 = true; } else { var70 = false; }
+                            var fastSpot: SpotFlags = map3.fastSpots[n3];
+                            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
                         }
                     } else {
-                        var70 = true;
+                        flag2 = true;
                     }
                 } else {
-                    var70 = false;
+                    flag2 = false;
                 }
-                if (!var70) {
+                if (!flag2) {
                     break;
                 }
                 d++;
             }
-            var var434: Float = (this.owner.cx + 0.5) * 24.0 + this.owner.dir * d * 24;
-            var var444 = this.get_shootY() + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
-            this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), var434, var444, 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
-            this.owner._level.fx.lightningBolt(this.get_shootX(), this.get_shootY(), var434, var444, (8.0 + Math.random() * 7.0) * this.curveDir, cast(c, Int), cast(c, Int), null, null, null);
-            FlashLight.create(this.owner._level, var434, var444, cast(c, Int), 144.0, 0.8, null, null);
-            this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), var434, var444);
+            var value2: Float = (this.owner.cx + 0.5) * 24.0 + this.owner.dir * d * 24;
+            var value3 = this.get_shootY() + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+            this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), value2, value3, 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
+            this.owner._level.fx.lightningBolt(this.get_shootX(), this.get_shootY(), value2, value3, (8.0 + Math.random() * 7.0) * this.curveDir, cast(c, Int), cast(c, Int), null, null, null);
+            FlashLight.create(this.owner._level, value2, value3, cast(c, Int), 144.0, 0.8, null, null);
+            this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), value2, value3);
         }
-        var var482: Null<Float> = 0.1 + ratio * 0.08;
-        var var484: Null<Float> = 0.1;
-        if (var484 == null) {
-            var484 = 0.1;
+        var value4: Null<Float> = 0.1 + ratio * 0.08;
+        var value5: Null<Float> = 0.1;
+        if (value5 == null) {
+            value5 = 0.1;
         }
-        if (var482 == null) {
-            var482 = 0.35;
+        if (value4 == null) {
+            value4 = 0.35;
         }
-        this.owner._level.fx.customMask(cast(c,Int), cast(var482,Float), 0.04, cast(var484,Float), cast(var484,Float) * 1.5, null);
+        this.owner._level.fx.customMask(cast(c,Int), cast(value4,Float), 0.04, cast(value5,Float), cast(value5,Float) * 1.5, null);
         if (this.ticks >= cast(super.get_curSkillInf().props.limit, Float)) {
-            var propsPower2: Dynamic = inf.props.power2;
+            var propsPower: Dynamic = inf.props.power2;
             var trR0_var2: libs.Rand = null;
             var trR0_var3: Bool = false;
-            var var509: Float;
-            if (propsPower2 == null) {
-                var509 = 0.0;
+            var propsPower3: Float;
+            if (propsPower == null) {
+                propsPower3 = 0.0;
             } else {
-                var trR0_typeof2: Type.ValueType = Type.typeof(propsPower2);
+                var trR0_typeof2: Type.ValueType = Type.typeof(propsPower);
                 switch (trR0_typeof2) {
                     case TInt, TFloat:
-                        var509 = cast(propsPower2, Float);
+                        propsPower3 = cast(propsPower, Float);
                     case TBool:
-                        var509 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
+                        propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var trR0_var15: Array<Float> = propsPower2;
+                        var trR0_var15: Array<Float> = propsPower;
                         if (trR0_var15.length == 1) {
                             if (trR0_var3 || Cdb.NO_RANDOM) {
-                                var509 = trR0_var15[0];
+                                propsPower3 = trR0_var15[0];
                             } else {
                                 var trR0_var41: Float = trR0_var15[0];
                                 var trR0_var19: Float;
@@ -230,39 +230,39 @@ class Lightning extends tool.Cooldown.Weapon {
                                     trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                var509 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
+                                propsPower3 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
                             }
                         } else {
                             if (trR0_var3) {
-                                var509 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
+                                propsPower3 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
                             } else {
                                 if (trR0_var2 == null) {
                                     var trR0_var94: Float = trR0_var15[0];
                                     var trR0_var100: Float = trR0_var15[1];
-                                    var509 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
+                                    propsPower3 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
                                 } else {
                                     var trR0_var110: Float = trR0_var15[0];
                                     var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
                                     trR0_var2.seed = trR0_var118;
-                                    var509 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
+                                    propsPower3 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
                                 }
                             }
                         }
                     case TClass(String):
-                        var509 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
+                        propsPower3 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                     default:
-                        var509 = 0.0;
+                        propsPower3 = 0.0;
                 }
             }
-            var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, var509 * (1.0 + this.item.getDamageBonus()), this.owner._level.map.mobDmgTier + 1);
+            var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, propsPower3 * (1.0 + this.item.getDamageBonus()), this.owner._level.map.mobDmgTier + 1);
             ad.dmgType = DamageType.ElectricityOverflow;
             ad.addTag(8);
             ad.addTag(7);
             tool.atk.AttackUtils.hit(ad, this.owner);
             if (this.owner != null) {
                 var owner13: en.Hero = this.owner;
-                var var710: Bool = owner13._level != null && (owner13._level == null ? null : owner13._level.map) != null && ((owner13._level == null ? null : owner13._level.map).hasColl(owner13.cx, owner13.cy + 1) && owner13.yr >= (owner13._level == null ? null : owner13._level.map).getGroundYr(owner13.cx, owner13.cy, owner13.xr, owner13.yr) && owner13.dy == 0.0 || !owner13.ignoreSlopes && Math.abs(owner13.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner13._level == null ? null : owner13._level.map); var slopeX: Int = owner13.cx; var slopeY: Int = owner13.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (var710) {
+                var flag3: Bool = owner13._level != null && (owner13._level == null ? null : owner13._level.map) != null && ((owner13._level == null ? null : owner13._level.map).hasColl(owner13.cx, owner13.cy + 1) && owner13.yr >= (owner13._level == null ? null : owner13._level.map).getGroundYr(owner13.cx, owner13.cy, owner13.xr, owner13.yr) && owner13.dy == 0.0 || !owner13.ignoreSlopes && Math.abs(owner13.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner13._level == null ? null : owner13._level.map); var slopeX: Int = owner13.cx; var slopeY: Int = owner13.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                if (flag3) {
                     var rpFx = this.owner._level.fx.electricGround;
                     var rpOwnerX = this.owner;
                     var rpX = (rpOwnerX.cx + rpOwnerX.xr) * 24.0;
@@ -354,34 +354,34 @@ class Lightning extends tool.Cooldown.Weapon {
     }
 
     public function checkForQuadTreeElementsOnWay(startX: Float, startY: Float, endX: Float, endY: Float): Void {
-        var var17: Bool;
-        var var66: Bool;
+        var flag: Bool;
+        var flag2: Bool;
         var a: tool.atk.AttackData;
         if (this.owner._level != null) {
-            var var11: Null<Int> = 5;
+            var n: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
             if (null != null) {
-                var17 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    var17 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
-                    if (var11 != null) {
-                        var17 = infosFlagsProps.gameplayFlags & 1 << cast(var11, Int) != 0;
+                    if (n != null) {
+                        flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                     } else {
                         if (null != null) {
-                            var17 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            var17 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
-            var66 = !var17;
+            flag2 = !flag;
         } else {
-            var66 = true;
+            flag2 = true;
         }
-        if (var66) {
+        if (flag2) {
             return;
         }
         var startCaseX: Int = Std.int(startX * 0.041666666666666664);

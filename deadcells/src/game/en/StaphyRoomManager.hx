@@ -36,8 +36,8 @@ class StaphyRoomManager extends Entity {
     }
 
     public function triggerCutscene(): Void {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        var3.itemMeta.unlockItem("SpawnLilStaphy");
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.itemMeta.unlockItem("SpawnLilStaphy");
         this._level.game.user.story.counters.set("seenStaphyCine", 1);
         new cine.StaphyRoomCine(this.hero, this);
     }

@@ -33,31 +33,31 @@ class TrainingTierChooser extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var6: Int = Const.DP_ROOM_BACK;
+        var dpRoomBack: Int = Const.DP_ROOM_BACK;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "scrollerHotel", 0.5, cast 1, var6, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/bossRushZone_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "scrollerHotel", 0.5, cast 1, dpRoomBack, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/bossRushZone_n.png", hxd.res.Image) : hxd.res.Image)));
         var get3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var55: Null<Int> = 0;
-        var var57: Null<Float> = 0.5;
-        var var59: Null<Float> = cast 1;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
         var smooth = null;
         var spr2: h2d.Object = this.spr;
-        if (var59 == null) {
-            var59 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var57 == null) {
-            var57 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var55 == null) {
-            var55 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(get3, "scrollerHotelGlow", var55);
+        var hSprite: HSprite = new HSprite(get3, "scrollerHotelGlow", n);
         if (spr2 != null) {
             spr2.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var57, Float);
-        pivot2.centerFactorY = cast(var59, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (smooth != null) {
@@ -65,27 +65,27 @@ class TrainingTierChooser extends en.Interactive {
         }
         this.brutalitySprite = hSprite;
         var get4: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var73: Null<Int> = 1;
-        var var75: Null<Float> = 0.5;
-        var var33: Null<Float> = cast 1;
+        var n2: Null<Int> = 1;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = cast 1;
         var smooth2 = null;
         var spr3: h2d.Object = this.spr;
-        if (var33 == null) {
-            var33 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var75 == null) {
-            var75 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var73 == null) {
-            var73 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(get4, "scrollerHotelGlow", var73);
+        var hSprite2: HSprite = new HSprite(get4, "scrollerHotelGlow", n2);
         if (spr3 != null) {
             spr3.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var75, Float);
-        pivot3.centerFactorY = cast(var33, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (smooth2 != null) {
@@ -93,27 +93,27 @@ class TrainingTierChooser extends en.Interactive {
         }
         this.tacticSprite = hSprite2;
         var get5: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var92: Null<Int> = 2;
-        var var94: Null<Float> = 0.5;
-        var var41: Null<Float> = cast 1;
+        var n3: Null<Int> = 2;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = cast 1;
         var smooth3 = null;
         var spr4: h2d.Object = this.spr;
-        if (var41 == null) {
-            var41 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var94 == null) {
-            var94 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var92 == null) {
-            var92 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite3: HSprite = new HSprite(get5, "scrollerHotelGlow", var92);
+        var hSprite3: HSprite = new HSprite(get5, "scrollerHotelGlow", n3);
         if (spr4 != null) {
             spr4.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var94, Float);
-        pivot4.centerFactorY = cast(var41, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (smooth3 != null) {

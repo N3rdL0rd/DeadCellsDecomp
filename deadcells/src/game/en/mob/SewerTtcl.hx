@@ -21,54 +21,54 @@ class SewerTtcl extends en.Mob {
             return null;
         }
         var level_Map2: LevelMap = level_.map;
-        var var35: Int = cy + 1;
-        var var20: Bool;
-        if (cx >= 0 && cx < level_Map2.wid && var35 >= 0 && var35 < level_Map2.hei) {
-            if (cx >= 0 && cx < level_Map2.wid && var35 >= 0 && var35 < level_Map2.hei) {
-                if (level_Map2.collisions[cx + var35 * level_Map2.wid] & 8 != 0) {
-                    if (level_Map2.hasColl(cx, var35 + 1)) {
-                        var20 = ({ var probeY: Int = var35 - 1; cx >= 0 && cx < level_Map2.wid && probeY >= 0 && probeY < level_Map2.hei && level_Map2.collisions[cx + probeY * level_Map2.wid] & 512 != 0; });
+        var n: Int = cy + 1;
+        var flag: Bool;
+        if (cx >= 0 && cx < level_Map2.wid && n >= 0 && n < level_Map2.hei) {
+            if (cx >= 0 && cx < level_Map2.wid && n >= 0 && n < level_Map2.hei) {
+                if (level_Map2.collisions[cx + n * level_Map2.wid] & 8 != 0) {
+                    if (level_Map2.hasColl(cx, n + 1)) {
+                        flag = ({ var probeY: Int = n - 1; cx >= 0 && cx < level_Map2.wid && probeY >= 0 && probeY < level_Map2.hei && level_Map2.collisions[cx + probeY * level_Map2.wid] & 512 != 0; });
                     } else {
-                        var20 = true;
+                        flag = true;
                     }
                 } else {
-                    var20 = false;
+                    flag = false;
                 }
             } else {
-                var20 = false;
+                flag = false;
             }
         } else {
-            var20 = false;
+            flag = false;
         }
-        if (var20) {
+        if (flag) {
             var notPassThrough: Array<{ var cx: Int; var wid: Int; }> = ([] : Array<{ var cx: Int; var wid: Int; }>);
             var count: Int = 0;
             for (i in 0...pf.wid) {
                 var level_Map3: LevelMap;
                 level_Map3 = level_.map;
-                var var92: Int;
-                var92 = pf.left + i;
-                var var23: Int;
-                var23 = cy + 1;
-                var var28: Bool;
-                if (var92 >= 0 && var92 < level_Map3.wid && var23 >= 0 && var23 < level_Map3.hei) {
-                    if (var92 >= 0 && var92 < level_Map3.wid && var23 >= 0 && var23 < level_Map3.hei) {
-                        if (level_Map3.collisions[var92 + var23 * level_Map3.wid] & 8 != 0) {
-                            if (level_Map3.hasColl(var92, var23 + 1)) {
-                                var28 = ({ var probeY: Int = var23 - 1; var92 >= 0 && var92 < level_Map3.wid && probeY >= 0 && probeY < level_Map3.hei && level_Map3.collisions[var92 + probeY * level_Map3.wid] & 512 != 0; });
+                var n2: Int;
+                n2 = pf.left + i;
+                var n3: Int;
+                n3 = cy + 1;
+                var flag2: Bool;
+                if (n2 >= 0 && n2 < level_Map3.wid && n3 >= 0 && n3 < level_Map3.hei) {
+                    if (n2 >= 0 && n2 < level_Map3.wid && n3 >= 0 && n3 < level_Map3.hei) {
+                        if (level_Map3.collisions[n2 + n3 * level_Map3.wid] & 8 != 0) {
+                            if (level_Map3.hasColl(n2, n3 + 1)) {
+                                flag2 = ({ var probeY: Int = n3 - 1; n2 >= 0 && n2 < level_Map3.wid && probeY >= 0 && probeY < level_Map3.hei && level_Map3.collisions[n2 + probeY * level_Map3.wid] & 512 != 0; });
                             } else {
-                                var28 = true;
+                                flag2 = true;
                             }
                         } else {
-                            var28 = false;
+                            flag2 = false;
                         }
                     } else {
-                        var28 = false;
+                        flag2 = false;
                     }
                 } else {
-                    var28 = false;
+                    flag2 = false;
                 }
-                if (!var28) {
+                if (!flag2) {
                     count++;
                 } else {
                     if (count > 0) {
@@ -122,17 +122,17 @@ class SewerTtcl extends en.Mob {
         this.radius = 0.0;
         this.bLevel = 1;
         this.multGlobalCD = 0.0;
-        var var16: Bool;
+        var flag: Bool;
         if (this.bLevel < 2) {
-            var random2: Float = Math.random();
+            var random: Float = Math.random();
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var16 = random2 < cast(this._infos.props.prct, Float);
+            flag = random < cast(this._infos.props.prct, Float);
         } else {
-            var16 = false;
+            flag = false;
         }
-        if (var16) {
+        if (flag) {
             this.levelUp();
         }
     }
@@ -203,22 +203,22 @@ class SewerTtcl extends en.Mob {
         this.strokeAtk.areas.push(strokeArea);
         this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
         this.strokeAtk.dynOnExecute = (this_) -> {
-        var var13: Float;
-        var var106: Float;
+        var n: Float;
+        var value: Float;
         this.set_isInGround(false);
         this.isStrokeAttk = true;
         var lockAiAfter2: Float = inf.lockAiAfter;
         switch (this.bLevel) {
             case 1:
-                var13 = 1.0;
+                n = 1.0;
             case 2:
-                var13 = 0.75;
+                n = 0.75;
             case 3:
-                var13 = 0.5;
+                n = 0.5;
             default:
                 throw "this bLevel " + this.bLevel + " is not handled";
         }
-        this.lockAiS(lockAiAfter2 * var13 + 0.5);
+        this.lockAiS(lockAiAfter2 * n + 0.5);
         this._level.fx.tentacleOut((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 20.0);
         var anim: AnimManager = this.spr.get_anim();
         anim.play("groundTentacleAtk" + this.idLevel, null, null).loop(null);
@@ -230,15 +230,15 @@ class SewerTtcl extends en.Mob {
         var lockAiAfter3: Float = inf.lockAiAfter;
         switch (this.bLevel) {
             case 1:
-                var106 = 1.0;
+                value = 1.0;
             case 2:
-                var106 = 0.75;
+                value = 0.75;
             case 3:
-                var106 = 0.5;
+                value = 0.5;
             default:
                 throw "this bLevel " + this.bLevel + " is not handled";
         }
-        cd2._setF(2074083328, lockAiAfter3 * var106 * cd3.baseFps, false);
+        cd2._setF(2074083328, lockAiAfter3 * value * cd3.baseFps, false);
         this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_tentaclepop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
         return;
     };
@@ -246,7 +246,7 @@ class SewerTtcl extends en.Mob {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
         this.strokeAtk.dynOnInterrupt = function(_arg: Float) {
-        var var25: Float;
+        var value2: Float;
         if (this.isStrokeAttk) {
             this.delayer.cancelEverything();
             this.set_isInGround(true);
@@ -254,19 +254,19 @@ class SewerTtcl extends en.Mob {
             this.unlockAi();
             this.strokeAtk.startCooldown(null);
             var arg0StrokeAtk: tool.skill.OldMobSkill = this.strokeAtk;
-            var var20: Float = 1.0 + Math.random();
+            var value3: Float = 1.0 + Math.random();
             var arg0BLevel: Int = this.bLevel;
             switch (arg0BLevel) {
                 case 1:
-                    var25 = 1.0;
+                    value2 = 1.0;
                 case 2:
-                    var25 = 0.5;
+                    value2 = 0.5;
                 case 3:
-                    var25 = 0.0;
+                    value2 = 0.0;
                 default:
                     throw "this bLevel " + this.bLevel + " is not handled";
             }
-            arg0StrokeAtk.coolDownF *= var20 * var25;
+            arg0StrokeAtk.coolDownF *= value3 * value2;
         }
     };
         this.strokeAtk.canUse = () -> !this.isSweepingAttk;
@@ -278,18 +278,18 @@ class SewerTtcl extends en.Mob {
         var inf1: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
         this.sweepAtk = super.createOldMobSkill(inf1);
         this.sweepAtk.dynOnExecute = function(_arg: Float) {
-        var var17: Int;
+        var left2: Int;
         this.isSweepingAttk = true;
         var left: Int = this.getPfEnd(-1);
         var right: Int = this.getPfEnd(1);
-        var var13: Int = this.aTarget.cx - left;
-        var var15: Int = this.aTarget.cx - right;
-        if ((var13 < 0 ? -var13 : var13) > (var15 < 0 ? -var15 : var15)) {
-            var17 = left;
+        var n: Int = this.aTarget.cx - left;
+        var n2: Int = this.aTarget.cx - right;
+        if ((n < 0 ? -n : n) > (n2 < 0 ? -n2 : n2)) {
+            left2 = left;
         } else {
-            var17 = right;
+            left2 = right;
         }
-        this.sweepBeginX = var17;
+        this.sweepBeginX = left2;
         this.move.goto(this.sweepBeginX, this.cy);
     };
         this.sweepAtk.canUse = function(): Bool {
@@ -299,8 +299,8 @@ class SewerTtcl extends en.Mob {
         if (this.isStrokeAttk) {
             return false;
         }
-        var var9: Array<en.mob.SewerTtcl> = pr.Level.inlineL41(this._level.entitiesByClass, 42996);
-        for (ttcl in var9) {
+        var inlineL41: Array<en.mob.SewerTtcl> = pr.Level.inlineL41(this._level.entitiesByClass, 42996);
+        for (ttcl in inlineL41) {
             if (ttcl.isSweepingAttk) {
                 return false;
             }
@@ -312,39 +312,39 @@ class SewerTtcl extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         if (this.iceClones != null) {
-            for (var6 in this.iceClones) {
+            for (iceClone in this.iceClones) {
                 var e2: HSprite;
-                e2 = var6.e;
+                e2 = iceClone.e;
                 if (e2 != null && e2.parent != null) {
                     e2.parent.removeChild(e2);
                 }
             }
         }
         this.iceClones = null;
-        var var13: String = switch (this.bLevel) {
+        var idLevel: String = switch (this.bLevel) {
             case 1: "A";
             case 2: "B";
             case 3: "C";
             default: "A";
         }
-        this.idLevel = var13;
+        this.idLevel = idLevel;
         super.initSprite(Assets.lib.get("atlas/beholder.atlas"), ("groundTentacleIdle" + this.idLevel), 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
-        var spr2: HSprite = this.spr;
-        spr2.scaleX = 0.75;
-        spr2.scaleY = 0.75;
+        var spr: HSprite = this.spr;
+        spr.scaleX = 0.75;
+        spr.scaleY = 0.75;
         this.sprScaleY = (this.isInGround ? 0.0 : 0.75);
         if (this.sweepAtk != null) {
             var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA", 0);
             if (null != null) {
                 null.addChild(hSprite);
             }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
+            var pivot: SpritePivot = hSprite.pivot;
+            pivot.centerFactorX = 0.0;
+            pivot.centerFactorY = 0.0;
+            pivot.usingFactor = true;
+            pivot.isUndefined = false;
             if (null != null) {
                 hSprite.smooth = null;
             }
@@ -372,7 +372,7 @@ class SewerTtcl extends en.Mob {
                     this.isStrokeAttk = false;
                     super.unlockAi();
                     this.strokeAtk.startCooldown(null);
-                    var strokeAtk2: tool.skill.OldMobSkill = this.strokeAtk;
+                    var strokeAtk: tool.skill.OldMobSkill = this.strokeAtk;
                     var coolDownF: Float = 1.0 + Math.random();
                     var mult: Float;
                     switch (this.bLevel) {
@@ -385,7 +385,7 @@ class SewerTtcl extends en.Mob {
                         default:
                             throw "this bLevel " + this.bLevel + " is not handled";
                     }
-                    strokeAtk2.coolDownF *= coolDownF * mult;
+                    strokeAtk.coolDownF *= coolDownF * mult;
                 }
             case "endSweeping":
                 if (this.isSweepingAttk) {
@@ -410,8 +410,8 @@ class SewerTtcl extends en.Mob {
             if (isActive) {
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(2074083328);
-                var var23: Float = (get2 == null ? 0.0 : get2.frames);
-                this.timeLeftOffGround = var23 / this.cd.baseFps;
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                this.timeLeftOffGround = frames / this.cd.baseFps;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(2074083328);
@@ -435,19 +435,19 @@ class SewerTtcl extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var left2: Int;
+        var left: Int;
         var pf: Platform;
-        var var54: Bool;
-        var var24: Bool;
+        var flag: Bool;
+        var flag2: Bool;
         if (this.life <= 0 || this.destroyed || super.aiLocked() || this.isSweepingAttk || this.isStrokeAttk) {
             return;
         }
         if (!super.hasSkillCharging() && !this.isSweepingAttk) {
             if (!this.strokeAtk.isReady()) {
                 if (super.get_pf() != null && (this.destX == null || this.cx == this.destX)) {
-                    left2 = super.get_pf().left;
+                    left = super.get_pf().left;
                     pf = super.get_pf();
-                    this.destX = left2 + Std.random(pf.left + pf.wid - 1 - left2 + 1);
+                    this.destX = left + Std.random(pf.left + pf.wid - 1 - left + 1);
                 } else {
                     this.move.goto(cast(this.destX, Int), this.cy);
                 }
@@ -456,12 +456,12 @@ class SewerTtcl extends en.Mob {
             }
         }
         if (this.aTarget != null) {
-            var aTarget2: Entity = this.aTarget;
-            var54 = aTarget2.life > 0 && !aTarget2.destroyed;
+            var aTarget: Entity = this.aTarget;
+            flag = aTarget.life > 0 && !aTarget.destroyed;
         } else {
-            var54 = false;
+            flag = false;
         }
-        if (var54 && this.aTarget.get_pf() == super.get_pf() && !super.hasSkillCharging() && !this.isStrokeAttk && !this.isSweepingAttk) {
+        if (flag && this.aTarget.get_pf() == super.get_pf() && !super.hasSkillCharging() && !this.isStrokeAttk && !this.isSweepingAttk) {
             if (this.sweepAtk != null && this.sweepAtk.isReady() && this.sweepAtk.canUse()) {
                 this.sweepAtk.prepare(null);
             } else {
@@ -470,27 +470,27 @@ class SewerTtcl extends en.Mob {
                 }
             }
         }
-        var map2: LevelMap = this._level.map;
-        var var78: Int = this.cx + this.dir;
-        var var81: Int = this.cy + 1;
-        if (var78 >= 0 && var78 < map2.wid && var81 >= 0 && var81 < map2.hei) {
-            if (var78 >= 0 && var78 < map2.wid && var81 >= 0 && var81 < map2.hei) {
-                if (map2.collisions[var78 + var81 * map2.wid] & 8 != 0) {
-                    if (map2.hasColl(var78, var81 + 1)) {
-                        var24 = var78 >= 0 && var78 < map2.wid && var81 - 1 >= 0 && var81 - 1 < map2.hei && map2.collisions[var78 + (var81 - 1) * map2.wid] & 512 != 0;
+        var map: LevelMap = this._level.map;
+        var n: Int = this.cx + this.dir;
+        var n2: Int = this.cy + 1;
+        if (n >= 0 && n < map.wid && n2 >= 0 && n2 < map.hei) {
+            if (n >= 0 && n < map.wid && n2 >= 0 && n2 < map.hei) {
+                if (map.collisions[n + n2 * map.wid] & 8 != 0) {
+                    if (map.hasColl(n, n2 + 1)) {
+                        flag2 = n >= 0 && n < map.wid && n2 - 1 >= 0 && n2 - 1 < map.hei && map.collisions[n + (n2 - 1) * map.wid] & 512 != 0;
                     } else {
-                        var24 = true;
+                        flag2 = true;
                     }
                 } else {
-                    var24 = false;
+                    flag2 = false;
                 }
             } else {
-                var24 = false;
+                flag2 = false;
             }
         } else {
-            var24 = false;
+            flag2 = false;
         }
-        if (var24) {
+        if (flag2) {
             if (this.isSweepingAttk) {
                 if (this.cx == this.sweepBeginX && this.isInGround) {
                     return;
@@ -502,11 +502,11 @@ class SewerTtcl extends en.Mob {
                 }
             }
             this.move.stop();
-            var var148: Int = (-this.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var148) {
-                this.onDirChange(var148);
+            var dir: Int = (-this.dir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var148;
+            @:bypassAccessor this.dir = dir;
         }
     }
 
@@ -514,22 +514,22 @@ class SewerTtcl extends en.Mob {
         super.fixedUpdate();
         if (this.isSweepingAttk && super.get_pf() != null) {
             if (this.cx == this.sweepBeginX && this.isInGround) {
-                var var29: Int;
-                var29 = ((this.sweepBeginX == super.get_pf().left + 1 ? 1 : -1) >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != var29) {
-                    this.onDirChange(var29);
+                var dir: Int;
+                dir = ((this.sweepBeginX == super.get_pf().left + 1 ? 1 : -1) >= 0 ? 1 : -1);
+                if (this.onDirChange != null && this.dir != dir) {
+                    this.onDirChange(dir);
                 }
-                @:bypassAccessor this.dir = var29;
-                var var9: Bool;
+                @:bypassAccessor this.dir = dir;
+                var flag: Bool;
                 if (this.aTarget != null) {
-                    var aTarget2: Entity;
-                    aTarget2 = this.aTarget;
-                    var var33: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    var9 = var33 != this.dir;
+                    var aTarget: Entity;
+                    aTarget = this.aTarget;
+                    var dir2: Int = (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    flag = dir2 != this.dir;
                 } else {
-                    var9 = true;
+                    flag = true;
                 }
-                if (var9) {
+                if (flag) {
                     if (this.isSweepingAttk) {
                         this.set_isInGround(true);
                         this.isSweepingAttk = false;
@@ -564,11 +564,11 @@ class SewerTtcl extends en.Mob {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.lifeBar != null) {
-            var lifeBar2: LifeBar = this.lifeBar;
-            lifeBar2.visible = !this.isInGround && this.life > 0 && !this.destroyed;
-            lifeBar2.outline.visible = lifeBar2.lastMax.visible = lifeBar2.bar.visible = lifeBar2.bg.visible = lifeBar2.visible;
-            for (var45 in lifeBar2.lines) {
-                var45.visible = lifeBar2.visible;
+            var lifeBar: LifeBar = this.lifeBar;
+            lifeBar.visible = !this.isInGround && this.life > 0 && !this.destroyed;
+            lifeBar.outline.visible = lifeBar.lastMax.visible = lifeBar.bar.visible = lifeBar.bg.visible = lifeBar.visible;
+            for (line in lifeBar.lines) {
+                line.visible = lifeBar.visible;
             }
         }
         if (this.isInGround && !this.cd._hasSetF(2076180480, 0.05 * this.cd.baseFps, false)) {
@@ -587,7 +587,7 @@ class SewerTtcl extends en.Mob {
                     var tw2: Tweenie;
                     tw2 = this.tw;
 
-                    tw2.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(var1: Dynamic): Void { this.fxSweep.alpha = cast(var1, Float); }, null, 0.5, null, 200.0);
+                    tw2.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(alpha: Dynamic): Void { this.fxSweep.alpha = cast(alpha, Float); }, null, 0.5, null, 200.0);
                 }
             } else {
                 if (this.fxSweepVisible) {
@@ -595,7 +595,7 @@ class SewerTtcl extends en.Mob {
                     var tw3: Tweenie;
                     tw3 = this.tw;
 
-                    tw3.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(var1: Dynamic): Void { this.fxSweep.alpha = cast(var1, Float); }, null, 0.0, null, 200.0);
+                    tw3.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(alpha: Dynamic): Void { this.fxSweep.alpha = cast(alpha, Float); }, null, 0.0, null, 200.0);
                 }
             }
         }
@@ -604,27 +604,27 @@ class SewerTtcl extends en.Mob {
     public override function dispose(): Void {
         super.dispose();
         if (this.fxSweep != null) {
-            var fxSweep2: HSprite = this.fxSweep;
-            if (fxSweep2 != null && fxSweep2.parent != null) {
-                fxSweep2.parent.removeChild(fxSweep2);
+            var fxSweep: HSprite = this.fxSweep;
+            if (fxSweep != null && fxSweep.parent != null) {
+                fxSweep.parent.removeChild(fxSweep);
             }
         }
     }
 
     public override function contactAttack(e: Entity): Void {
-        var var3: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        if (var3 != this.dir) {
+        var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        if (dir != this.dir) {
             return;
         }
         super.contactAttack(e);
-        var var10: Bool;
+        var flag: Bool;
         if (this.isSweepingAttk) {
             var dx2: Float = this.dx;
-            var10 = (dx2 < 0.0 ? -dx2 : dx2) >= 0.05;
+            flag = (dx2 < 0.0 ? -dx2 : dx2) >= 0.05;
         } else {
-            var10 = false;
+            flag = false;
         }
-        if (var10) {
+        if (flag) {
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this._level.game.hero);
             Boot.ME.slowMo(0.4, 0.3, true, null);
@@ -655,98 +655,98 @@ class SewerTtcl extends en.Mob {
     }
 
     public function levelUp(): Int {
-        var var68: Float;
-        var var27: Float;
-        var var62: Int = ++this.bLevel;
-        this.bLevel = (var62 < 3 ? var62 : 3);
+        var life3: Float;
+        var value: Float;
+        var bLevel3: Int = ++this.bLevel;
+        this.bLevel = (bLevel3 < 3 ? bLevel3 : 3);
         this.resistStun = this.bLevel * 0.2;
         var oldRatio: Float = super.getLifeRatio();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var life2: Dynamic = this._infos.life;
-        var var13: libs.Rand = null;
-        var var14: Bool = false;
-        if (life2 == null) {
-            var68 = 0.0;
+        var life: Dynamic = this._infos.life;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
+        if (life == null) {
+            life3 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(life2);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(life);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var68 = cast(life2, Float);
+                    life3 = cast(life, Float);
                 case TBool:
-                    var68 = (cast(life2, Bool) == true ? 1.0 : 0.0);
+                    life3 = (cast(life, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var24: Array<Float> = life2;
-                    if (var24.length == 1) {
-                        if (var14 || Cdb.NO_RANDOM) {
-                            var68 = var24[0];
+                    var life4: Array<Float> = life;
+                    if (life4.length == 1) {
+                        if (flag || Cdb.NO_RANDOM) {
+                            life3 = life4[0];
                         } else {
-                            var var84: Float = var24[0];
-                            if (var13 == null) {
-                                var27 = 0.9 + Math.random() * 0.20000000000000007;
+                            var life5: Float = life4[0];
+                            if (rand == null) {
+                                value = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var27 = 0.9 + var13.rand() * 0.20000000000000007;
+                                value = 0.9 + rand.rand() * 0.20000000000000007;
                             }
-                            var var106: Float = var84 * var27;
-                            var var119: Float = (Type.typeof(var24[0]) == Type.ValueType.TInt ? Std.int((var106 > 0.0 ? var106 + 0.5 : (var106 < 0.0 ? var106 - 0.5 : 0.0))) : var106);
-                            var68 = var119;
+                            var value2: Float = life5 * value;
+                            var value3: Float = (Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                            life3 = value3;
                         }
                     } else {
-                        if (var14) {
-                            var68 = (var24[0] + var24[1]) * 0.5;
+                        if (flag) {
+                            life3 = (life4[0] + life4[1]) * 0.5;
                         } else {
-                            if (var13 == null) {
-                                var var137: Float = var24[0];
-                                var var143: Float = var24[1];
-                                var68 = var137 + Math.random() * (var143 - var137);
+                            if (rand == null) {
+                                var life6: Float = life4[0];
+                                var life7: Float = life4[1];
+                                life3 = life6 + Math.random() * (life7 - life6);
                             } else {
-                                var var153: Float = var24[0];
-                                var68 = var153 + var13.rand() * (var24[1] - var153);
+                                var life8: Float = life4[0];
+                                life3 = life8 + rand.rand() * (life4[1] - life8);
                             }
                         }
                     }
                 case TClass(String):
-                    var68 = cast(Std.parseInt("0x" + (life2 == null ? null : Std.string(life2)).substr(1, 999)), Int);
+                    life3 = cast(Std.parseInt("0x" + (life == null ? null : Std.string(life)).substr(1, 999)), Int);
                 default:
-                    var68 = 0.0;
+                    life3 = 0.0;
             }
         }
-        super.initLife(Const.scaleMobLifeToTier(var68, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) + (this.bLevel - 1)), null);
+        super.initLife(Const.scaleMobLifeToTier(life3, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) + (this.bLevel - 1)), null);
         this.life = Const.getIdealMobTier(Std.int(this.maxLife * oldRatio));
         if (this.iceClones != null) {
-            for (var38 in this.iceClones) {
-                var e2: HSprite = var38.e;
+            for (iceClone in this.iceClones) {
+                var e2: HSprite = iceClone.e;
                 if (e2 != null && e2.parent != null) {
                     e2.parent.removeChild(e2);
                 }
             }
         }
         this.iceClones = null;
-        var bLevel2: Int = this.bLevel;
-        var var215: String = switch (bLevel2) {
+        var bLevel: Int = this.bLevel;
+        var idLevel: String = switch (bLevel) {
             case 1: "A";
             case 2: "B";
             case 3: "C";
             default: "A";
         }
-        this.idLevel = var215;
+        this.idLevel = idLevel;
         var get2: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-        var var218: String = "groundTentacleIdle" + this.idLevel;
+        var str: String = "groundTentacleIdle" + this.idLevel;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, var218, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, str, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
-        var spr2: HSprite = this.spr;
-        spr2.scaleX = 0.75;
-        spr2.scaleY = 0.75;
+        var spr: HSprite = this.spr;
+        spr.scaleX = 0.75;
+        spr.scaleY = 0.75;
         this.sprScaleY = (this.isInGround ? 0.0 : 0.75);
         return this.bLevel;
     }
 
     public function getSpeedAnim(): Float {
-        var bLevel2: Int = this.bLevel;
-        switch (bLevel2) {
+        var bLevel: Int = this.bLevel;
+        switch (bLevel) {
             case 1:
                 return 1.0;
             case 2:
@@ -759,8 +759,8 @@ class SewerTtcl extends en.Mob {
     }
 
     public function getPfEnd(dir: Int): Int {
-        var var16: Bool;
-        var var68: Bool;
+        var flag: Bool;
+        var flag2: Bool;
         var end: Int = this.cx;
         var tooFar: ((Int) -> Bool) = (this_) -> {
             if (dir == -1 && this.get_pf().left + 1 >= this_) {
@@ -773,29 +773,29 @@ class SewerTtcl extends en.Mob {
             return false;
         };
         while (true) {
-            var var19: Bool = tooFar(end);
-            if (!var19) {
-                var map2: LevelMap = this._level.map;
-                var var6: Int = end + dir;
-                var var20: Int = this.cy + 1;
-                if (var6 >= 0 && var6 < map2.wid && var20 >= 0 && var20 < map2.hei) {
-                    if (map2.collisions[var6 + var20 * map2.wid] & 8 != 0) {
-                        if (map2.hasColl(var6, var20 + 1)) {
-                            var16 = var6 >= 0 && var6 < map2.wid && var20 - 1 >= 0 && var20 - 1 < map2.hei && map2.collisions[var6 + (var20 - 1) * map2.wid] & 512 != 0;
+            var tooFar2: Bool = tooFar(end);
+            if (!tooFar2) {
+                var map: LevelMap = this._level.map;
+                var n: Int = end + dir;
+                var n2: Int = this.cy + 1;
+                if (n >= 0 && n < map.wid && n2 >= 0 && n2 < map.hei) {
+                    if (map.collisions[n + n2 * map.wid] & 8 != 0) {
+                        if (map.hasColl(n, n2 + 1)) {
+                            flag = n >= 0 && n < map.wid && n2 - 1 >= 0 && n2 - 1 < map.hei && map.collisions[n + (n2 - 1) * map.wid] & 512 != 0;
                         } else {
-                            var16 = true;
+                            flag = true;
                         }
                     } else {
-                        var16 = false;
+                        flag = false;
                     }
                 } else {
-                    var16 = false;
+                    flag = false;
                 }
-                var68 = !var16;
+                flag2 = !flag;
             } else {
-                var68 = false;
+                flag2 = false;
             }
-            if (!var68) {
+            if (!flag2) {
                 break;
             }
             end += dir;
@@ -810,86 +810,86 @@ class SewerTtcl extends en.Mob {
         }
         var rightCount: Int = 0;
         while (true) {
-            var var25: Int = this.cx + rightCount + 1;
+            var n: Int = this.cx + rightCount + 1;
             var cy2: Int = this.cy;
-            var var7: LevelMap = (self._level == null ? null : self._level.map);
-            var var59: Bool;
-            if (var7.hasColl(var25, cy2 + 1)) {
-                var var12: LevelMap = (self._level == null ? null : self._level.map);
-                var59 = !(var12.hasColl(var25, cy2));
+            var levelMap: LevelMap = (self._level == null ? null : self._level.map);
+            var flag: Bool;
+            if (levelMap.hasColl(n, cy2 + 1)) {
+                var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
+                flag = !(levelMap2.hasColl(n, cy2));
             } else {
-                var59 = false;
+                flag = false;
             }
-            var var119: Bool;
-            if (var59) {
-                var var61: LevelMap = (self._level == null ? null : self._level.map);
-                var var64: Int = cy2 + 1;
-                var var19: Bool;
-                if (var25 >= 0 && var25 < var61.wid && cy2 + 1 >= 0 && cy2 + 1 < var61.hei) {
-                    if (var25 >= 0 && var25 < var61.wid && var64 >= 0 && var64 < var61.hei) {
-                        if (var61.collisions[var25 + var64 * var61.wid] & 8 != 0) {
-                            if (var61.hasColl(var25, var64 + 1)) {
-                                var19 = var25 >= 0 && var25 < var61.wid && var64 - 1 >= 0 && var64 - 1 < var61.hei && var61.collisions[var25 + (var64 - 1) * var61.wid] & 512 != 0;
+            var flag2: Bool;
+            if (flag) {
+                var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
+                var n2: Int = cy2 + 1;
+                var flag3: Bool;
+                if (n >= 0 && n < levelMap3.wid && cy2 + 1 >= 0 && cy2 + 1 < levelMap3.hei) {
+                    if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
+                        if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
+                            if (levelMap3.hasColl(n, n2 + 1)) {
+                                flag3 = n >= 0 && n < levelMap3.wid && n2 - 1 >= 0 && n2 - 1 < levelMap3.hei && levelMap3.collisions[n + (n2 - 1) * levelMap3.wid] & 512 != 0;
                             } else {
-                                var19 = true;
+                                flag3 = true;
                             }
                         } else {
-                            var19 = false;
+                            flag3 = false;
                         }
                     } else {
-                        var19 = false;
+                        flag3 = false;
                     }
                 } else {
-                    var19 = false;
+                    flag3 = false;
                 }
-                var119 = !var19;
+                flag2 = !flag3;
             } else {
-                var119 = false;
+                flag2 = false;
             }
-            if (!var119) {
+            if (!flag2) {
                 break;
             }
             rightCount++;
         }
         var leftCount: Int = 0;
         while (true) {
-            var var125: Int = this.cx - leftCount - 1;
+            var n3: Int = this.cx - leftCount - 1;
             var cy3: Int = this.cy;
-            var var128: LevelMap = (self._level == null ? null : self._level.map);
-            var var169: Bool;
-            if (var128.hasColl(var125, cy3 + 1)) {
-                var var150: LevelMap = (self._level == null ? null : self._level.map);
-                var169 = !(var150.hasColl(var125, cy3));
+            var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
+            var flag4: Bool;
+            if (levelMap4.hasColl(n3, cy3 + 1)) {
+                var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
+                flag4 = !(levelMap5.hasColl(n3, cy3));
             } else {
-                var169 = false;
+                flag4 = false;
             }
-            var var233: Bool;
-            if (var169) {
-                var var171: LevelMap = (self._level == null ? null : self._level.map);
-                var var174: Int = cy3 + 1;
-                var var231: Bool;
-                if (var125 >= 0 && var125 < var171.wid && cy3 + 1 >= 0 && cy3 + 1 < var171.hei) {
-                    if (var125 >= 0 && var125 < var171.wid && var174 >= 0 && var174 < var171.hei) {
-                        if (var171.collisions[var125 + var174 * var171.wid] & 8 != 0) {
-                            if (var171.hasColl(var125, var174 + 1)) {
-                                var231 = var125 >= 0 && var125 < var171.wid && var174 - 1 >= 0 && var174 - 1 < var171.hei && var171.collisions[var125 + (var174 - 1) * var171.wid] & 512 != 0;
+            var flag5: Bool;
+            if (flag4) {
+                var levelMap6: LevelMap = (self._level == null ? null : self._level.map);
+                var n4: Int = cy3 + 1;
+                var flag6: Bool;
+                if (n3 >= 0 && n3 < levelMap6.wid && cy3 + 1 >= 0 && cy3 + 1 < levelMap6.hei) {
+                    if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
+                        if (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0) {
+                            if (levelMap6.hasColl(n3, n4 + 1)) {
+                                flag6 = n3 >= 0 && n3 < levelMap6.wid && n4 - 1 >= 0 && n4 - 1 < levelMap6.hei && levelMap6.collisions[n3 + (n4 - 1) * levelMap6.wid] & 512 != 0;
                             } else {
-                                var231 = true;
+                                flag6 = true;
                             }
                         } else {
-                            var231 = false;
+                            flag6 = false;
                         }
                     } else {
-                        var231 = false;
+                        flag6 = false;
                     }
                 } else {
-                    var231 = false;
+                    flag6 = false;
                 }
-                var233 = !var231;
+                flag5 = !flag6;
             } else {
-                var233 = false;
+                flag5 = false;
             }
-            if (!var233) {
+            if (!flag5) {
                 break;
             }
             leftCount++;

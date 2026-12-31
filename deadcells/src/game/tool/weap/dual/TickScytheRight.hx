@@ -24,45 +24,45 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
                 max = 5;
             }
         }
-        var var72: Int = max + 1;
-        for (x in min...var72) {
+        var n: Int = max + 1;
+        for (x in min...n) {
             var owner2: en.Hero;
             owner2 = this.owner;
-            var var28: Bool;
+            var flag: Bool;
             if (owner2._level != null) {
-                var var17: LevelMap = (owner2._level == null ? null : owner2._level.map);
-                if (var17 != null) {
-                    var var78: LevelMap = (owner2._level == null ? null : owner2._level.map);
+                var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map);
+                if (levelMap != null) {
+                    var levelMap2: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     var cx2: Int;
                     cx2 = owner2.cx;
-                    var var80: Int;
-                    var80 = owner2.cy + 1;
-                    var var106: LevelMap;
-                    var var108: Int;
-                    var var109: Int;
-                    if ((var78.hasColl(cx2, var80)) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
-                        var28 = true;
+                    var n2: Int;
+                    n2 = owner2.cy + 1;
+                    var levelMap3: LevelMap;
+                    var cx: Int;
+                    var cy: Int;
+                    if ((levelMap2.hasColl(cx2, n2)) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
+                        flag = true;
                     } else {
                         if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
                             if (owner2._level == null) {
-                                var106 = null;
+                                levelMap3 = null;
                             } else {
-                                var106 = owner2._level.map;
+                                levelMap3 = owner2._level.map;
                             }
-                            var108 = owner2.cx;
-                            var109 = owner2.cy;
-                            var28 = var108 >= 0 && var108 < var106.wid && var109 >= 0 && var109 < var106.hei && var106.collisions[var108 + var109 * var106.wid] & 512 != 0;
+                            cx = owner2.cx;
+                            cy = owner2.cy;
+                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                         } else {
-                            var28 = false;
+                            flag = false;
                         }
                     }
                 } else {
-                    var28 = false;
+                    flag = false;
                 }
             } else {
-                var28 = false;
+                flag = false;
             }
-            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, (null : Null<Int>))) {
+            if (flag && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, (null : Null<Int>))) {
                 var owner3: en.Hero;
                 owner3 = this.owner;
                 var owner4: en.Hero;
@@ -76,8 +76,8 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
         if (owner5._team == null) {
             e = null;
         } else {
-            var var157: tool.Team = owner5._team;
-            e = var157.opponentsIterator.reset(var157);
+            var team: tool.Team = owner5._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
@@ -94,32 +94,32 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
             atk.setTag(2, this.owner.cd.fastCheck.exists(1300234240));
             tool.atk.AttackUtils.hit(atk, e1);
             if (atk.isSuccess()) {
-                var var201: Float = 0.3 * this.owner.dir;
+                var value: Float = 0.3 * this.owner.dir;
                 if (e1.life > 0 && !e1.destroyed) {
-                    var var206: Int;
-                    var206 = (var201 > 0.0 ? 1 : -1);
-                    var var214: Float;
-                    var214 = 0.5 + (e1.dx + e1.bdx + (var201 < 0.0 ? -var201 : var201)) * 5.0;
-                    var var216: Float;
+                    var n3: Int;
+                    n3 = (value > 0.0 ? 1 : -1);
+                    var value2: Float;
+                    value2 = 0.5 + (e1.dx + e1.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                    var value3: Float;
                     if (e1.get_pf() == null) {
-                        var216 = 0.0;
+                        value3 = 0.0;
                     } else {
-                        var var220: Float;
-                        var220 = e1.cx + e1.xr;
-                        var var223: Int;
-                        if (var206 == -1) {
-                            var223 = e1.get_pf().left;
+                        var value4: Float;
+                        value4 = e1.cx + e1.xr;
+                        var left: Int;
+                        if (n3 == -1) {
+                            left = e1.get_pf().left;
                         } else {
                             var pf: Platform;
                             pf = e1.get_pf();
-                            var223 = pf.left + pf.wid - 1 + 1;
+                            left = pf.left + pf.wid - 1 + 1;
                         }
-                        var var231: Float;
-                        var231 = var220 - var223;
-                        var216 = (var231 < 0.0 ? -var231 : var231);
+                        var value5: Float;
+                        value5 = value4 - left;
+                        value3 = (value5 < 0.0 ? -value5 : value5);
                     }
-                    if (var214 < var216) {
-                        e1.bump(var201, 0.0, true);
+                    if (value2 < value3) {
+                        e1.bump(value, 0.0, true);
                     }
                 }
                 if (Std.is(e1, en.Mob) && e1.life <= 0) {

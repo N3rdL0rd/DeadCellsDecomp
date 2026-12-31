@@ -25,11 +25,11 @@ class BreakableOneWay extends en.Interactive {
         super.setPosCase(x, y, 0.5, cast 1);
         super.disableAllPhysics();
         this.onScreenPadding = Std.int(Math.max(w, h) * 24.0);
-        var var10: Int = y + h;
-        for (cy in y...var10) {
-            var var19: Int;
-            var19 = x + w;
-            for (cx in x...var19) {
+        var n: Int = y + h;
+        for (cy in y...n) {
+            var n2: Int;
+            n2 = x + w;
+            for (cx in x...n2) {
                 var lvlMap: LevelMap;
                 lvlMap = lvl.map;
                 var wid2: Int;
@@ -43,11 +43,11 @@ class BreakableOneWay extends en.Interactive {
                 cdat = cdat & -5;
                 var lvlMap2: LevelMap;
                 lvlMap2 = lvl.map;
-                var collisions2: Array<Int>;
-                collisions2 = cast lvlMap2.collisions;
+                var collisions: Array<Int>;
+                collisions = cast lvlMap2.collisions;
                 var wid3: Int;
                 wid3 = lvlMap2.wid;
-                collisions2[cx + cy * lvlMap2.wid] = cdat;
+                collisions[cx + cy * lvlMap2.wid] = cdat;
             }
         }
     }
@@ -96,53 +96,53 @@ class BreakableOneWay extends en.Interactive {
     }
 
     public function chooseSprite(cx: Int, cy: Int): Void {
-        var var17: Bool;
-        var var19: Bool;
-        var var22: Bool;
-        var var216: LibGroup;
+        var flag: Bool;
+        var flag2: Bool;
+        var flag3: Bool;
+        var currentGroup: LibGroup;
         var map2: LevelMap = this._level.map;
         var lx: Int = cx - 1;
         var leftFree: Bool = lx >= 0 && lx < map2.wid && cy >= 0 && cy < map2.hei ? map2.collisions[lx + cy * map2.wid] & 225 == 1 : true;
         if (leftFree) {
             var map3: LevelMap = this._level.map;
-            var var62: Int = cx - 1;
-            if (var62 >= 0 && var62 < map3.wid && cy >= 0 && cy < map3.hei) {
-                if (map3.collisions[var62 + cy * map3.wid] & 8 != 0) {
-                    if (map3.hasColl(var62, cy + 1)) {
-                        var17 = ({ var probeY: Int = cy - 1; var62 >= 0 && var62 < map3.wid && probeY >= 0 && probeY < map3.hei && map3.collisions[var62 + probeY * map3.wid] & 512 != 0; });
+            var n: Int = cx - 1;
+            if (n >= 0 && n < map3.wid && cy >= 0 && cy < map3.hei) {
+                if (map3.collisions[n + cy * map3.wid] & 8 != 0) {
+                    if (map3.hasColl(n, cy + 1)) {
+                        flag = ({ var probeY: Int = cy - 1; n >= 0 && n < map3.wid && probeY >= 0 && probeY < map3.hei && map3.collisions[n + probeY * map3.wid] & 512 != 0; });
                     } else {
-                        var17 = true;
+                        flag = true;
                     }
                 } else {
-                    var17 = false;
+                    flag = false;
                 }
             } else {
-                var17 = false;
+                flag = false;
             }
-            var leftCorner: Bool = !var17;
+            var leftCorner: Bool = !flag;
         } else {
             var leftCorner1: Bool = false;
         }
         var map6: LevelMap = this._level.map;
-        var var101: Int = cx + 1;
-        var rightFree: Bool = var101 >= 0 && var101 < map6.wid && cy >= 0 && cy < map6.hei ? map6.collisions[var101 + cy * map6.wid] & 225 == 1 : true;
+        var n2: Int = cx + 1;
+        var rightFree: Bool = n2 >= 0 && n2 < map6.wid && cy >= 0 && cy < map6.hei ? map6.collisions[n2 + cy * map6.wid] & 225 == 1 : true;
         if (rightFree) {
             var map4: LevelMap = this._level.map;
-            var var110: Int = cx + 1;
-            if (var110 >= 0 && var110 < map4.wid && cy >= 0 && cy < map4.hei) {
-                if (map4.collisions[var110 + cy * map4.wid] & 8 != 0) {
-                    if (map4.hasColl(var110, cy + 1)) {
-                        var19 = ({ var probeY: Int = cy - 1; var110 >= 0 && var110 < map4.wid && probeY >= 0 && probeY < map4.hei && map4.collisions[var110 + probeY * map4.wid] & 512 != 0; });
+            var n3: Int = cx + 1;
+            if (n3 >= 0 && n3 < map4.wid && cy >= 0 && cy < map4.hei) {
+                if (map4.collisions[n3 + cy * map4.wid] & 8 != 0) {
+                    if (map4.hasColl(n3, cy + 1)) {
+                        flag2 = ({ var probeY: Int = cy - 1; n3 >= 0 && n3 < map4.wid && probeY >= 0 && probeY < map4.hei && map4.collisions[n3 + probeY * map4.wid] & 512 != 0; });
                     } else {
-                        var19 = true;
+                        flag2 = true;
                     }
                 } else {
-                    var19 = false;
+                    flag2 = false;
                 }
             } else {
-                var19 = false;
+                flag2 = false;
             }
-            var rightCorner: Bool = !var19;
+            var rightCorner: Bool = !flag2;
         } else {
             var rightCorner1: Bool = false;
         }
@@ -154,11 +154,11 @@ class BreakableOneWay extends en.Interactive {
             var map7: LevelMap = this._level.map;
             var nx: Int = cx - 1;
             if (nx >= 0 && nx < map7.wid && cy >= 0 && cy < map7.hei) {
-                var22 = map7.collisions[nx + cy * map7.wid] & 1 != 0;
+                flag3 = map7.collisions[nx + cy * map7.wid] & 1 != 0;
             } else {
-                var22 = true;
+                flag3 = true;
             }
-            if (!var22) {
+            if (!flag3) {
                 t = t + "_left";
             } else {
                 var map5: LevelMap = this._level.map;
@@ -175,63 +175,63 @@ class BreakableOneWay extends en.Interactive {
             throw "Unknown group " + t;
         }
         if (t == null) {
-            var216 = slib3.currentGroup;
+            currentGroup = slib3.currentGroup;
         } else {
-            var216 = slib3.groups.get(t);
+            currentGroup = slib3.groups.get(t);
         }
-                var var34: Null<Int> = (rnd == null ? Std.random : rnd)(var216.frames.length);
+                var n4: Null<Int> = (rnd == null ? Std.random : rnd)(currentGroup.frames.length);
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
-        var var36: Null<Float> = 0.5;
-        var var37: Null<Float> = 1.0;
-        if (var37 == null) {
-            var37 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 1.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var36 == null) {
-            var36 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var34 == null) {
-            var34 = 0;
+        if (n4 == null) {
+            n4 = 0;
         }
-        var hSprite: HSprite = new HSprite(slib2, t, var34);
+        var hSprite: HSprite = new HSprite(slib2, t, n4);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var36, Float);
-        pivot2.centerFactorY = cast(var37, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
         this.spr = hSprite;
-        var spr2: HSprite = this.spr;
-        spr2.x = (cx + 0.5) * 24.0;
-        spr2.y = (cy + 1.0) * 24.0;
+        var spr: HSprite = this.spr;
+        spr.x = (cx + 0.5) * 24.0;
+        spr.y = (cy + 1.0) * 24.0;
     }
 
     public override function minimapTracking(): Void {
         super.minimapTracking();
         HUD.ME.minimap.stopTracking(this);
-        var var7: User = (this._level == null ? null : this._level.game.user);
-        if (var7.itemMeta.hasPermanentItem("BreakableGroundKey")) {
-            var var11: Room;
+        var user: User = (this._level == null ? null : this._level.game.user);
+        if (user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
+            var roomAt: Room;
             if (this._level == null) {
-                var11 = null;
+                roomAt = null;
             } else {
-                var var12: LevelMap = (this._level == null ? null : this._level.map);
-                var11 = var12.getRoomAt(this.cx, this.cy);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
-            if (var11 != null) {
-                var var26: Room;
+            if (roomAt != null) {
+                var roomAt2: Room;
                 if (this._level == null) {
-                    var26 = null;
+                    roomAt2 = null;
                 } else {
-                    var var28: LevelMap = (this._level == null ? null : this._level.map);
-                    var26 = var28.getRoomAt(this.cx, this.cy);
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                 }
-                if (var26.rType == "BreakableGroundGate") {
+                if (roomAt2.rType == "BreakableGroundGate") {
                     HUD.ME.minimap.track(this, 13421772, "minimapBreakableGround", null, null, null, null, null);
                 }
             }
@@ -243,11 +243,11 @@ class BreakableOneWay extends en.Interactive {
         this.visible = false;
         var nx: Int = 2;
         var ny: Int = 1;
-        var var25: Int = this.cy + this.chei;
-        for (cy in this.cy...var25) {
-            var var26: Int;
-            var26 = this.cx + this.cwid;
-            for (cx in this.cx...var26) {
+        var n: Int = this.cy + this.chei;
+        for (cy in this.cy...n) {
+            var n2: Int;
+            n2 = this.cx + this.cwid;
+            for (cx in this.cx...n2) {
                 var map2: LevelMap;
                 map2 = this._level.map;
                 var wid2: Int;
@@ -257,18 +257,18 @@ class BreakableOneWay extends en.Interactive {
                 cdat = cdat & -2 & -129 & -3 & -9 | 4;
                 var map3: LevelMap;
                 map3 = this._level.map;
-                var collisions2: Array<Int>;
-                collisions2 = cast map3.collisions;
+                var collisions: Array<Int>;
+                collisions = cast map3.collisions;
                 var wid3: Int;
                 wid3 = map3.wid;
-                collisions2[cx + cy * map3.wid] = cdat;
+                collisions[cx + cy * map3.wid] = cdat;
             }
         }
-        var var46: Int = this.cx + this.cwid;
-        for (cx1 in this.cx...var46) {
-            var var54: Int;
-            var54 = this.cy + this.chei + 3;
-            for (cy in this.cy + this.chei...var54) {
+        var n3: Int = this.cx + this.cwid;
+        for (cx1 in this.cx...n3) {
+            var n4: Int;
+            n4 = this.cy + this.chei + 3;
+            for (cy in this.cy + this.chei...n4) {
                 this._level.map.removeSpot(21, cx1, cy);
             }
         }
@@ -279,9 +279,9 @@ class BreakableOneWay extends en.Interactive {
 
     public override function disposeGfx(): Void {
         if (this.cornerSprite != null) {
-            var cornerSprite2: HSprite = this.cornerSprite;
-            if (cornerSprite2 != null && cornerSprite2.parent != null) {
-                cornerSprite2.parent.removeChild(cornerSprite2);
+            var cornerSprite: HSprite = this.cornerSprite;
+            if (cornerSprite != null && cornerSprite.parent != null) {
+                cornerSprite.parent.removeChild(cornerSprite);
             }
         }
         super.disposeGfx();

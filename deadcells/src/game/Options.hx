@@ -531,12 +531,12 @@ class Options {
 
     public static function dumpControllerConfig(_gamepad: Dynamic, _keyboard: Dynamic, isNormalBindings: Bool): Void {
         var ctrl: tool.Controller = Boot.ME.controller;
-        var var7: Int = 0;
-        while (var7 < 38) {
-            var idx: Int = var7;
+        var n: Int = 0;
+        while (n < 38) {
+            var idx: Int = n;
             var act: Int = idx;
-            var7++;
-            var var11: String = switch (idx) {
+            n++;
+            var toLowerCase: String = switch (idx) {
                 case 0: "JUMP";
                 case 1: "DODGE";
                 case 2: "MAIN_WEAPON";
@@ -578,39 +578,39 @@ class Options {
                 case 38: "LENGTH";
                 default: null;
             }
-            var name: String = var11.toLowerCase();
-            var var12: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
-            var var10: Int = var12.padA[idx];
-            var var19: Null<Int>;
-            if (var10 < 0) {
-                var19 = null;
+            var name: String = toLowerCase.toLowerCase();
+            var normalBindings: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
+            var padA: Int = normalBindings.padA[idx];
+            var padA2: Null<Int>;
+            if (padA < 0) {
+                padA2 = null;
             } else {
-                var19 = var10;
+                padA2 = padA;
             }
-            var var15: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
-            var var43: Int = var15.padB[idx];
-            var var47: Null<Int>;
-            if (var43 < 0) {
-                var47 = null;
+            var normalBindings2: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
+            var padB: Int = normalBindings2.padB[idx];
+            var padB2: Null<Int>;
+            if (padB < 0) {
+                padB2 = null;
             } else {
-                var47 = var43;
+                padB2 = padB;
             }
-            var var21: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
-            var var51: Int = var21.padC[idx];
-            var var55: Null<Int>;
-            if (var51 < 0) {
-                var55 = null;
+            var normalBindings3: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
+            var padC: Int = normalBindings3.padC[idx];
+            var padC2: Null<Int>;
+            if (padC < 0) {
+                padC2 = null;
             } else {
-                var55 = var51;
+                padC2 = padC;
             }
-            Reflect.setField(_gamepad, name, ([var19, var47, var55] : Array<Dynamic>));
-            var var24: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
-            var var63: Int = var24.primary[idx];
-            var var32: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
-            var var68: Int = var32.secondary[idx];
-            var var33: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
-            var var73: Int = var33.third[idx];
-            Reflect.setField(_keyboard, name, ([(var63 < 0 ? null : var63 : Null<Int>), (var68 < 0 ? null : var68 : Null<Int>), (var73 < 0 ? null : var73 : Null<Int>), null] : Array<Dynamic>));
+            Reflect.setField(_gamepad, name, ([padA2, padB2, padC2] : Array<Dynamic>));
+            var normalBindings4: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
+            var primary: Int = normalBindings4.primary[idx];
+            var normalBindings5: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
+            var secondary: Int = normalBindings5.secondary[idx];
+            var normalBindings6: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
+            var third: Int = normalBindings6.third[idx];
+            Reflect.setField(_keyboard, name, ([(primary < 0 ? null : primary : Null<Int>), (secondary < 0 ? null : secondary : Null<Int>), (third < 0 ? null : third : Null<Int>), null] : Array<Dynamic>));
         }
     }
 
@@ -642,19 +642,19 @@ class Options {
         }
         }
         var o: Options = new Options();
-        var readFile: ((String) -> Void) = function(rtLiftedArg0: String): Void {
+        var readFile: ((String) -> Void) = function(rtLiftedArg: String): Void {
             var d: Dynamic;
             try {
-                d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(rtLiftedArg0).toString())).doParse());
+                d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(rtLiftedArg).toString())).doParse());
             } catch (var3:Dynamic) {
                 d = null;
             }
             if (d != null) {
                 for (f in Reflect.fields(d)) {
-                    var var11: Int;
+                    var displayMode: Int;
                     if (f == "fullscreen") {
-                        var11 = (Reflect.field(d, f) == false ? 0 : 2);
-                        o.displayMode = var11;
+                        displayMode = (Reflect.field(d, f) == false ? 0 : 2);
+                        o.displayMode = displayMode;
                     } else {
                         if (Reflect.hasField(o, f)) {
                             try {
@@ -869,8 +869,8 @@ class Options {
             o.gamepadRumble = true;
         }
         if (o.foodKind == null) {
-            var var17: FoodKind = FoodKind.Carnivorous;
-            o.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var17)) : Dynamic).opt[0];
+            var carnivorous: FoodKind = FoodKind.Carnivorous;
+            o.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(carnivorous)) : Dynamic).opt[0];
         }
         if (o.musicFolder == null) {
             o.set_musicKind("Default");
@@ -1093,32 +1093,32 @@ class Options {
         }
         if (o.titleScreen == 2) {
             if (tool.DLC.installMaskCacheDirty) {
-                var var353: Int = 0;
-                var var354: Int = 1;
-                for (var33 in Type.allEnums(tool.DLCId)) {
-                    if (Api.isDlcInstalled(tool.DLC.getSteamId(var33))) {
-                        var353 = var353 | var354;
+                var installMask: Int = 0;
+                var n: Int = 1;
+                for (allEnum in Type.allEnums(tool.DLCId)) {
+                    if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                        installMask = installMask | n;
                     }
-                    var354 = var354 << 1;
+                    n = n << 1;
                 }
-                tool.DLC.installMask = var353;
+                tool.DLC.installMask = installMask;
                 tool.DLC.installMaskCacheDirty = false;
             }
-            var var366: tool.DLCId = tool.DLCId.Purple;
-            var var352: Bool;
-            switch (var366) {
+            var purple: tool.DLCId = tool.DLCId.Purple;
+            var flag: Bool;
+            switch (purple) {
                 case RiseOfTheGiant:
-                    var352 = tool.DLC.installMask & 1 != 0;
+                    flag = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
-                    var352 = tool.DLC.installMask & 2 != 0;
+                    flag = tool.DLC.installMask & 2 != 0;
                 case FatalFalls:
-                    var352 = tool.DLC.installMask & 4 != 0;
+                    flag = tool.DLC.installMask & 4 != 0;
                 case TheQueenAndTheSea:
-                    var352 = tool.DLC.installMask & 8 != 0;
+                    flag = tool.DLC.installMask & 8 != 0;
                 case Purple:
-                    var352 = tool.DLC.installMask & 16 != 0;
+                    flag = tool.DLC.installMask & 16 != 0;
             }
-            o.titleScreen = (var352 ? 1 : 0);
+            o.titleScreen = (flag ? 1 : 0);
         }
         o.debug = null;
         if ((o.version == null || o.version < "2017-07-25") && o.get_keyboard() != null) {
@@ -1172,11 +1172,11 @@ class Options {
     public function get_foodKindEnum(): FoodKind {
         var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
         for (k in Reflect.fields(meta)) {
-            var field2: Dynamic;
-            field2 = Reflect.field(meta, k);
-            var opt2: Dynamic;
-            opt2 = (field2 : Dynamic).opt;
-            if ((field2 : Dynamic).opt[0] == this.foodKind) {
+            var field: Dynamic;
+            field = Reflect.field(meta, k);
+            var opt: Dynamic;
+            opt = (field : Dynamic).opt;
+            if ((field : Dynamic).opt[0] == this.foodKind) {
                 return Type.createEnum(FoodKind, k, null);
             }
         }
@@ -1189,48 +1189,48 @@ class Options {
         while (true) {
             if (varI2_1210 >= varArr2_1210.length) break;
             var pack = varArr2_1210[varI2_1210++];
-            var var15: Bool;
+            var installMaskCacheDirty: Bool;
             if (pack.folderName == this.musicFolder) {
                 var packDlc: String;
                 packDlc = pack.dlc;
                 if (packDlc != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
-                    var15 = tool.DLC.installMaskCacheDirty;
-                    if (var15) {
-                        var var25: Int;
-                        var25 = 0;
-                        var var26: Int;
-                        var26 = 1;
-                        for (var21 in Type.allEnums(tool.DLCId)) {
-                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var21))) {
-                                var25 = var25 | var26;
+                    installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+                    if (installMaskCacheDirty) {
+                        var installMask: Int;
+                        installMask = 0;
+                        var n: Int;
+                        n = 1;
+                        for (allEnum in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                                installMask = installMask | n;
                             }
-                            var26 = var26 << 1;
+                            n = n << 1;
                         }
-                        tool.DLC.installMask = var25;
-                        var15 = false;
+                        tool.DLC.installMask = installMask;
+                        installMaskCacheDirty = false;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId) {
                         case RiseOfTheGiant:
-                            var15 = tool.DLC.installMask & 1 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                         case BadSeed:
-                            var15 = tool.DLC.installMask & 2 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                         case FatalFalls:
-                            var15 = tool.DLC.installMask & 4 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                         case TheQueenAndTheSea:
-                            var15 = tool.DLC.installMask & 8 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                         case Purple:
-                            var15 = tool.DLC.installMask & 16 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
                     }
                 } else {
-                    var15 = true;
+                    installMaskCacheDirty = true;
                 }
             } else {
-                var15 = false;
+                installMaskCacheDirty = false;
             }
-            if (var15) {
+            if (installMaskCacheDirty) {
                 return pack.id;
             }
         }
@@ -1291,9 +1291,9 @@ class Options {
             pr.Game.ME.onApplyOptions();
         }
         hxd.Window.getInstance().set_vsync(this.vsync == true);
-        var var10: Int = this.displayMode;
-        var mode: sdl.Window.DisplayMode = cast var10;
-        switch (var10) {
+        var displayMode: Int = this.displayMode;
+        var mode: sdl.Window.DisplayMode = cast displayMode;
+        switch (displayMode) {
             case 0, 2:
 #if deadcells_windows
                 mode = sdl.Window.DisplayMode.Borderless;
@@ -1342,7 +1342,7 @@ class Options {
         if (this.get_gamepad() == null) {
             this.set_gamepad({});
         }
-        var var7: String = switch (act) {
+        var toLowerCase: String = switch (act) {
             case 0: "JUMP";
             case 1: "DODGE";
             case 2: "MAIN_WEAPON";
@@ -1384,24 +1384,24 @@ class Options {
             case 38: "LENGTH";
             default: null;
         }
-        var field: String = var7.toLowerCase();
+        var field: String = toLowerCase.toLowerCase();
         var previousKey: Dynamic = Reflect.getProperty(this.get_gamepad(), field);
-        var var17: Bool;
+        var flag: Bool;
         if (!this.isEditingCustomBindings) {
-            var var6: Int = -1;
-            var var12: Int = -1;
-            for (var14 in Options.inGameAction) {
-                var12++;
-                if (var14 == act) {
-                    var6 = var12;
+            var n: Int = -1;
+            var n2: Int = -1;
+            for (item in Options.inGameAction) {
+                n2++;
+                if (item == act) {
+                    n = n2;
                     break;
                 }
             }
-            var17 = var6 >= 0;
+            flag = n >= 0;
         } else {
-            var17 = false;
+            flag = false;
         }
-        if (var17) {
+        if (flag) {
             var previousAct: String = this.getPadMapping(key);
             if (previousAct != null) {
                 Reflect.setField(this.get_gamepad(), previousAct, previousKey);
@@ -1475,7 +1475,7 @@ class Options {
         if (this.get_gamepad() == null) {
             this.set_gamepad({});
         }
-        var var4: String = switch (act) {
+        var toLowerCase: String = switch (act) {
             case 0: "JUMP";
             case 1: "DODGE";
             case 2: "MAIN_WEAPON";
@@ -1517,7 +1517,7 @@ class Options {
             case 38: "LENGTH";
             default: null;
         }
-        var field: String = var4.toLowerCase();
+        var field: String = toLowerCase.toLowerCase();
         return Reflect.getProperty(this.get_gamepad(), field);
     }
 
@@ -1525,7 +1525,7 @@ class Options {
         if (this.get_keyboard() == null) {
             this.set_keyboard({});
         }
-        var var4: String = switch (act) {
+        var toLowerCase: String = switch (act) {
             case 0: "JUMP";
             case 1: "DODGE";
             case 2: "MAIN_WEAPON";
@@ -1567,7 +1567,7 @@ class Options {
             case 38: "LENGTH";
             default: null;
         }
-        var field: String = var4.toLowerCase();
+        var field: String = toLowerCase.toLowerCase();
         return Reflect.getProperty(this.get_keyboard(), field);
     }
 
@@ -1575,7 +1575,7 @@ class Options {
         if (this.get_keyboard() == null) {
             this.set_keyboard({});
         }
-        var var8: String = switch (act) {
+        var toLowerCase: String = switch (act) {
             case 0: "JUMP";
             case 1: "DODGE";
             case 2: "MAIN_WEAPON";
@@ -1617,7 +1617,7 @@ class Options {
             case 38: "LENGTH";
             default: null;
         }
-        var field: String = var8.toLowerCase();
+        var field: String = toLowerCase.toLowerCase();
         var input: Array<Null<Int>> = Reflect.field(this.get_keyboard(), field);
         var previousKey: Null<Int>;
         if (input == null) {
@@ -1625,22 +1625,22 @@ class Options {
             previousKey = null;
         }
         previousKey = input[idx];
-        var var25: Bool;
+        var flag: Bool;
         if (!this.isEditingCustomBindings) {
-            var var33: Int = -1;
-            var var34: Int = -1;
-            for (var21 in Options.keyboardRestrainedMultibindActions) {
-                var34++;
-                if (var21 == act) {
-                    var33 = var34;
+            var n: Int = -1;
+            var n2: Int = -1;
+            for (item in Options.keyboardRestrainedMultibindActions) {
+                n2++;
+                if (item == act) {
+                    n = n2;
                     break;
                 }
             }
-            var25 = var33 >= 0;
+            flag = n >= 0;
         } else {
-            var25 = false;
+            flag = false;
         }
-        if (var25) {
+        if (flag) {
             var previousAction: String = this.getKeyMapping(key);
             if (previousAction != null) {
                 var otherInput: Array<Null<Int>>;
@@ -1708,8 +1708,8 @@ class Options {
             this.set_keyboard({});
         }
         for (action in Options.keyboardRestrainedMultibindActions) {
-            var var11: String;
-            var11 = switch (action) {
+            var str: String;
+            str = switch (action) {
                 case 0: "JUMP";
                 case 1: "DODGE";
                 case 2: "MAIN_WEAPON";
@@ -1752,7 +1752,7 @@ class Options {
                 default: null;
             }
             var field: String;
-            field = var11.toLowerCase();
+            field = str.toLowerCase();
             var keyArray: Array<Null<Int>>;
             keyArray = Reflect.getProperty(this.get_keyboard(), field);
             for (value in keyArray) {
@@ -1849,7 +1849,7 @@ class Options {
 
     public function ctrlBind(act: Int, padKeyA: Null<Int>, padKeyB: Null<Int>, padKeyC: Null<Int>, keyA: Null<Int>, keyB: Null<Int>, keyC: Null<Int>): Void {
         var getConfKeys: ((Dynamic, Dynamic, { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> Void) = (__lam0: Dynamic, __lam1: Dynamic, __lam2: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> {
-            var var6: String = switch (act) {
+            var str: String = switch (act) {
                 case 0: "JUMP";
                 case 1: "DODGE";
                 case 2: "MAIN_WEAPON";
@@ -1891,7 +1891,7 @@ class Options {
                 case 38: "LENGTH";
                 default: null;
             };
-            var confPad: Array<Null<Int>> = cast Reflect.field(__lam0, var6.toLowerCase());
+            var confPad: Array<Null<Int>> = cast Reflect.field(__lam0, str.toLowerCase());
             if (confPad != null) {
                 if (confPad[0] != null && confPad[0] != 29 && padKeyA != 29) {
                     var val0: Int = cast(confPad[0], Int);
@@ -1906,7 +1906,7 @@ class Options {
                     __lam2.padKeyC = val2;
                 }
             }
-            var var14: String = switch (act) {
+            var str2: String = switch (act) {
                 case 0: "JUMP";
                 case 1: "DODGE";
                 case 2: "MAIN_WEAPON";
@@ -1948,7 +1948,7 @@ class Options {
                 case 38: "LENGTH";
                 default: null;
             };
-            var confKey: Array<Null<Int>> = cast Reflect.field(__lam1, var14.toLowerCase());
+            var confKey: Array<Null<Int>> = cast Reflect.field(__lam1, str2.toLowerCase());
             if (confKey != null) {
                 __lam2.first = confKey[0];
                 __lam2.second = confKey[1];

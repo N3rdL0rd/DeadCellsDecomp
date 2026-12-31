@@ -34,57 +34,57 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         this.spr.get_anim().registerStateAnim("bootlegRaise", 12, 0.0, () -> this.hidden);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
-            return !var71;
+        var flag: Bool;
+        var levelMap3: LevelMap;
+        var n2: Int;
+        var n3: Int;
+        var flag2: Bool;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+            return !flag2;
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (var18) {
+        var flag: Bool;
+        var levelMap3: LevelMap;
+        var n2: Int;
+        var n3: Int;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("rollEnd", 4, 0.6, function(): Bool {
         var get2: LevelMap;
-        var var34: LevelMap;
+        var levelMap4: LevelMap;
         var arg0Cx: Int;
-        var var36: Int;
+        var n4: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var59: LevelMap;
-        var var61: Int;
-        var var62: Int;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (var18) {
+        var flag: Bool;
+        var levelMap5: LevelMap;
+        var n5: Int;
+        var n6: Int;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (flag) {
             if (this.affects[3].length > 0) {
                 return this.getHighestAffectDurationS(3) <= (this.spr.lib.groups.get("rollEnd") : LibGroup).anim.length / 60.0 * 0.5;
             }
@@ -93,8 +93,8 @@ class BootlegSwordsman extends en.mob.BootlegBase {
     });
         this.spr.get_anim().registerStateAnim("rolling", 3, null, function(): Bool {
         if (this.isWalking()) {
-            var var7 = this.affects[3];
-            return var7.length > 0;
+            var affect = this.affects[3];
+            return affect.length > 0;
         }
         return false;
     });
@@ -121,17 +121,17 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         atk.fxStartFrame = Std.int(cast(inf.props.delay, Float));
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
-        var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
         atk.playChargeSfx(null, null);
         return;
         };
         atk.dynOnAttackAnim = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         this.spr.get_anim().stopOnLastFrame();
         atk.playReleaseSfx(null, null);
@@ -139,8 +139,8 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         };
         atk.dynOnFxFrame = () -> {
         var fx2: Fx = this._level.fx;
-        var var16: Float = cast(inf.chargeAnimSpd, Float) * atk.getCastSpeed();
-        fx2.playWeaponFx(this, fxName, var16, null, null, null);
+        var value: Float = cast(inf.chargeAnimSpd, Float) * atk.getCastSpeed();
+        fx2.playWeaponFx(this, fxName, value, null, null, null);
         return;
         };
         atk.dynOnChargeComplete = () -> {
@@ -149,12 +149,12 @@ class BootlegSwordsman extends en.mob.BootlegBase {
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + queueAttackName;
             }
-            var var8: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-            this.queueAttack(var8, false, 1);
+            var downcast: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+            this.queueAttack(downcast, false, 1);
         }
         return;
         };
-        atk.dynOnTouchEntity = function(__lam0: Entity): Void { tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, __lam0); };
+        atk.dynOnTouchEntity = function(entity: Entity): Void { tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, entity); };
         return atk;
     };
         var swordAttackA: tool.skill.OldMobSkill = initMeleeAttack("swordAttackA", "fxSaberA", "swordAttackB");
@@ -164,10 +164,10 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 2.0, null, null, null);
         atk.dynOnChargeComplete = () -> {
-        var hero2: Entity = pr.Game.ME.hero;
+        var hero: Entity = pr.Game.ME.hero;
         var heroDir: Int = pr.Game.ME.hero.dir;
-        var var7: Int = hero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (hero2.cx + hero2.xr) * 24.0 ? -1 : 1);
-        if (heroDir == var7) {
+        var dir: Int = hero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1);
+        if (heroDir == dir) {
             atk.interrupt();
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(595591168, 0.01 * this.cd.baseFps, false);
@@ -178,9 +178,9 @@ class BootlegSwordsman extends en.mob.BootlegBase {
             return;
         }
         atk.playReleaseSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         var cd5: tool.Cooldown = this.cd;
         cd5._setF(595591168, cast(inf.props.duration, Float) * this.cd.baseFps, false);
@@ -198,32 +198,32 @@ class BootlegSwordsman extends en.mob.BootlegBase {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var var6: Null<Float>;
+        var speed: Null<Float>;
         if (this.cd.fastCheck.exists(595591168)) {
-            var6 = super.getOldSkillInfos("roll").props.speed;
+            speed = super.getOldSkillInfos("roll").props.speed;
         } else {
             if (this.get_isRunning()) {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var6 = this._infos.props.speed;
+                speed = this._infos.props.speed;
             } else {
-                var6 = cast 1;
+                speed = cast 1;
             }
         }
-        return moveSpeedMul * cast(var6, Float);
+        return moveSpeedMul * cast(speed, Float);
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var26: Bool;
+        var flag: Bool;
         if (!super.aiLocked()) {
             var anim: AnimManager = this.spr.get_anim();
-            var26 = (anim.destroyed || anim.stack.length <= 0) && anim.spr.frame == anim.spr.totalFrames() - 1;
+            flag = (anim.destroyed || anim.stack.length <= 0) && anim.spr.frame == anim.spr.totalFrames() - 1;
         } else {
-            var26 = false;
+            flag = false;
         }
-        if (var26) {
+        if (flag) {
             this.spr.get_anim().stopWithStateAnims();
         }
         if (this.aTarget != null && this.queuedOldSkill == null) {

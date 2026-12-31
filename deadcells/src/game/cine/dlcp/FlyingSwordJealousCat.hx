@@ -31,8 +31,8 @@ class FlyingSwordJealousCat extends GameCinematic {
         this.catTp();
     }, 0, null);
         this.cm.__add(() -> {
-        var move2: tool.mv.MvFly = sword.move;
-        move2.gotoPixel(((cat.cx + cat.xr) * 24.0) - 36.0 * (cat == null ? sword.dir : ((sword.cx + sword.xr) * 24.0 > (cat.cx + cat.xr) * 24.0 ? -1 : 1)), (cat.cy + cat.yr) * 24.0 - 24.0);
+        var move: tool.mv.MvFly = sword.move;
+        move.gotoPixel(((cat.cx + cat.xr) * 24.0) - 36.0 * (cat == null ? sword.dir : ((sword.cx + sword.xr) * 24.0 > (cat.cx + cat.xr) * 24.0 ? -1 : 1)), (cat.cy + cat.yr) * 24.0 - 24.0);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -72,30 +72,30 @@ class FlyingSwordJealousCat extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
     }, 0, null);
         this.cm.__add(function() {
-        var var31: Float;
-        var var35: Float;
-        var var37: Int;
+        var value: Float;
+        var value2: Float;
+        var left: Int;
         var pf: Platform;
         var arg0Hero: en.Hero = this.hero;
-        var var19: Float = -this.hero.dir * 0.15;
+        var value3: Float = -this.hero.dir * 0.15;
         if (arg0Hero.life > 0 && !arg0Hero.destroyed) {
-            var var21: Int = (var19 > 0.0 ? 1 : -1);
-            var var29: Float = 0.5 + (arg0Hero.dx + arg0Hero.bdx + (var19 < 0.0 ? -var19 : var19)) * 5.0;
+            var n: Int = (value3 > 0.0 ? 1 : -1);
+            var value4: Float = 0.5 + (arg0Hero.dx + arg0Hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
             if (arg0Hero.get_pf() == null) {
-                var31 = 0.0;
+                value = 0.0;
             } else {
-                var35 = arg0Hero.cx + arg0Hero.xr;
-                if (var21 == -1) {
-                    var37 = arg0Hero.get_pf().left;
+                value2 = arg0Hero.cx + arg0Hero.xr;
+                if (n == -1) {
+                    left = arg0Hero.get_pf().left;
                 } else {
                     pf = arg0Hero.get_pf();
-                    var37 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var44: Float = var35 - var37;
-                var31 = (var44 < 0.0 ? -var44 : var44);
+                var value5: Float = value2 - left;
+                value = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var29 < var31) {
-                (arg0Hero : Entity).bump(var19, -0.1, true);
+            if (value4 < value) {
+                (arg0Hero : Entity).bump(value3, -0.1, true);
             }
         }
     }, 0, null);
@@ -118,9 +118,9 @@ class FlyingSwordJealousCat extends GameCinematic {
         cat.spr.get_anim().play("Petting", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent(loaderTmp1.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound), null, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent(loaderTmp.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 3000, null);

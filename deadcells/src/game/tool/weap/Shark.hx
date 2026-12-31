@@ -9,13 +9,13 @@ class Shark extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 10;
+        var owner: en.Hero = this.owner;
+        return (owner.cx + owner.xr) * 24.0 + this.owner.dir * 10;
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5;
     }
 
     public override function onExecute(): Bool {
@@ -44,8 +44,8 @@ class Shark extends tool.Cooldown.Weapon {
         if (owner4._team == null) {
             e = null;
         } else {
-            var var78: tool.Team = owner4._team;
-            e = var78.opponentsIterator.reset(var78);
+            var team: tool.Team = owner4._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -90,95 +90,95 @@ class Shark extends tool.Cooldown.Weapon {
             th.flyingMob(1.4);
         }
         th.is(en.Mob, cast 10);
-        var var52: Null<Float> = cast 2;
-        if (var52 == null) {
-            var52 = 1.0;
+        var value: Null<Float> = cast 2;
+        if (value == null) {
+            value = 1.0;
         }
-        th.closestTo(th.owner, rcase, var52);
+        th.closestTo(th.owner, rcase, value);
         th.importantMob(2.0);
         var e: Entity = th.getBest();
         if (e == null) {
             return (this.owner.dir == 1 ? 0.0 : -3.14) - 0.4 * this.owner.dir;
         }
         var owner4: en.Hero = this.owner;
-        var var67: Int = (e == null ? owner4.dir : ((e.cx + e.xr) * 24.0 < (owner4.cx + owner4.xr) * 24.0 ? -1 : 1));
-        var base: Float = (var67 == 1 ? 0.0 : 3.14);
+        var dir: Int = (e == null ? owner4.dir : ((e.cx + e.xr) * 24.0 < (owner4.cx + owner4.xr) * 24.0 ? -1 : 1));
+        var base: Float = (dir == 1 ? 0.0 : 3.14);
         var owner3: en.Hero = this.owner;
-        var var81: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0));
-        var var115: Float = var81;
-        while (var115 < -3.141592653589793) {
-            var115 += 6.283185307179586;
+        var value2: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0));
+        var value3: Float = value2;
+        while (value3 < -3.141592653589793) {
+            value3 += 6.283185307179586;
         }
-        while (var115 > 3.141592653589793) {
-            var115 -= 6.283185307179586;
+        while (value3 > 3.141592653589793) {
+            value3 -= 6.283185307179586;
         }
-        var var122: Float = base;
-        while (var122 < -3.141592653589793) {
-            var122 += 6.283185307179586;
+        var base2: Float = base;
+        while (base2 < -3.141592653589793) {
+            base2 += 6.283185307179586;
         }
-        while (var122 > 3.141592653589793) {
-            var122 -= 6.283185307179586;
+        while (base2 > 3.141592653589793) {
+            base2 -= 6.283185307179586;
         }
-        var d: Float = var115 - var122;
+        var d: Float = value3 - base2;
         while (d < -3.141592653589793) {
             d += 6.283185307179586;
         }
         while (d > 3.141592653589793) {
             d -= 6.283185307179586;
         }
-        var var134: Float = -cast(maxAngDist, Float);
-        var var31: Float = cast(maxAngDist, Float);
-        var var33: Float;
-        if (d < var134) {
-            var33 = var134;
+        var value4: Float = -cast(maxAngDist, Float);
+        var maxAngDist2: Float = cast(maxAngDist, Float);
+        var value5: Float;
+        if (d < value4) {
+            value5 = value4;
         } else {
-            if (var31 < d) {
-                var33 = var31;
+            if (maxAngDist2 < d) {
+                value5 = maxAngDist2;
             } else {
-                var33 = d;
+                value5 = d;
             }
         }
-        return base + var33 - this.owner.dir * 0.2;
+        return base + value5 - this.owner.dir * 0.2;
     }
 
     public function throwShark(): Void {
         var ang: Float = this.getTargetAng((cast 11) * 0.4, 0.2, null);
-        var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            var var14: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam81):
-                    var14 = enumParam81;
+                    enumParam = enumParam81;
                 case Active(enumParam82):
-                    var14 = enumParam82;
+                    enumParam = enumParam82;
                 case Talisman(enumParam83):
-                    var14 = enumParam83;
+                    enumParam = enumParam83;
                 case BagItem(enumParam84):
-                    var14 = enumParam84;
+                    enumParam = enumParam84;
                 case __D_Passive:
-                    var14 = null;
+                    enumParam = null;
                 case Consumable(enumParam85):
-                    var14 = enumParam85;
+                    enumParam = enumParam85;
                 case PreciousLoot(enumParam86):
-                    var14 = enumParam86;
+                    enumParam = enumParam86;
                 case Meta(enumParam87):
-                    var14 = enumParam87;
+                    enumParam = enumParam87;
                 case Perk(enumParam88):
-                    var14 = enumParam88;
+                    enumParam = enumParam88;
                 case Skin(enumParam89):
-                    var14 = enumParam89;
+                    enumParam = enumParam89;
                 case Head(enumParam90):
-                    var14 = enumParam90;
+                    enumParam = enumParam90;
                 case Aspect(enumParam91):
-                    var14 = enumParam91;
+                    enumParam = enumParam91;
                 case BossRushStatueUnlock(enumParam92):
-                    var14 = enumParam92;
+                    enumParam = enumParam92;
             }
-            item3._itemData = dataItem.byId.get(var14);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var inf: Rows.ItemRow2 = item3._itemData;
+        var inf: Rows.ItemRow2 = item._itemData;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var n: Int = 1;
         if (this.item.hasAffix("TripleBullets")) {
@@ -190,21 +190,21 @@ class Shark extends tool.Cooldown.Weapon {
             if (!super.consumeAmmo()) {
                 break;
             }
-            var owner2: en.Hero = this.owner;
-            var var25: Float = ang + i * offset;
-            var b: en.bu.Shark = new en.bu.Shark(owner2, atk, var25, 1.1 + Math.random() * 0.09999999999999987);
+            var owner: en.Hero = this.owner;
+            var value: Float = ang + i * offset;
+            var b: en.bu.Shark = new en.bu.Shark(owner, atk, value, 1.1 + Math.random() * 0.09999999999999987);
             b.init();
             var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
             var glowColor2: Null<Int> = curSkillInf.glowColor;
             var glowColor3: Int = cast(curSkillInf.glowColor, Int);
-            var var29: en.BulletTail = en.BulletTail.Line(glowColor3, 0.7, null);
-            b.tail = var29;
+            var line: en.BulletTail = en.BulletTail.Line(glowColor3, 0.7, null);
+            b.tail = line;
             b.shootFromWeapon(this);
             var curSkillInf2: Rows.StrikeRow = super.get_curSkillInf();
             var glowColor4: Null<Int> = curSkillInf2.glowColor;
             var glowColor5: Int = cast(curSkillInf2.glowColor, Int);
-            var var69: en.BulletTail = en.BulletTail.Line(glowColor5, 0.7, null);
-            b.tail = var69;
+            var line2: en.BulletTail = en.BulletTail.Line(glowColor5, 0.7, null);
+            b.tail = line2;
             var c: Int = super.get_cycle();
             this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, 15297046);
             i++;

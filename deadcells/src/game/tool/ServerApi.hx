@@ -27,8 +27,8 @@ class ServerApi {
             return;
         }
         var ticket: { var toHex(default, never): (Void -> String); } = null;
-        ticket = Api.getAuthTicket(function(__lam0: Bool): Void {
-            if (__lam0) {
+        ticket = Api.getAuthTicket(function(flag: Bool): Void {
+            if (flag) {
                 var toHex2: String = ticket.toHex();
                 tool.ServerApi.pfId = toHex2;
                 var name: String = Api.getUser().get_name();
@@ -90,20 +90,20 @@ class ServerApi {
             h.setParameter("pfId", "");
             h.request(true);
         } else {
-            tool.ServerApi.getPfUser(function(__lam0: String, __lam1: String): Void {
-                if (__lam0 == null && cast(userRequired, Bool)) {
+            tool.ServerApi.getPfUser(function(str: String, __lam1: String): Void {
+                if (str == null && cast(userRequired, Bool)) {
                     haxe.Timer.delay(() -> onData(tool.Result.Error("Unable to retrieve userId")), 1);
                     return;
                 }
-                if (__lam0 == null) {
+                if (str == null) {
                     h.setParameter("uname", "");
                     h.setParameter("pfId", "");
                 } else {
                     h.setParameter("uname", __lam1);
-                    h.setParameter("pfId", __lam0);
+                    h.setParameter("pfId", str);
                     if (params != null && params.exists("key_payload")) {
                         var payload: String;
-                        payload = params.get("key_payload") + ":" + __lam0;
+                        payload = params.get("key_payload") + ":" + str;
                         var hash: String;
                         hash = sys.ssl.Digest.make(haxe.io.Bytes.ofString(payload, null), cast "SHA256").toHex();
                         h.setParameter("key", hash);

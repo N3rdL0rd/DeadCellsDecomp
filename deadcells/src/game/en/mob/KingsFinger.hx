@@ -44,46 +44,46 @@ class KingsFinger extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
-        var var2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap3: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
+        var flag: Bool;
+        var levelMap4: LevelMap;
         if (this._level != null) {
-            var2 = (this._level == null ? null : this._level.map);
-            if (var2 != null) {
-                var26 = (this._level == null ? null : this._level.map);
-                if (var26.hasColl(this.cx, this.cy + 1)) {
+            levelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                levelMap2 = (this._level == null ? null : this._level.map);
+                if (levelMap2.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    var8 = (this._level == null ? null : this._level.map);
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
+                    levelMap3 = (this._level == null ? null : this._level.map);
+                    groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var51 = (this._level == null ? null : this._level.map);
-                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                            levelMap4 = (this._level == null ? null : this._level.map);
+                            flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
-                            var18 = false;
+                            flag = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var51 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                        levelMap4 = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -93,41 +93,41 @@ class KingsFinger extends en.Mob {
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         {
             var anim: AnimManager = this.spr.get_anim();
-            var var92_src: Array<String> = ["stomp"];
-            var var28: Array<String> = ["idle", "walk"];
-            for (var92 in var92_src) {
-                for (var95 in var28) {
-                    anim.registerTransition(var92, var95, "stompIdle", 1.0, false, null);
+            var list: Array<String> = ["stomp"];
+            var list2: Array<String> = ["idle", "walk"];
+            for (item in list) {
+                for (item2 in list2) {
+                    anim.registerTransition(item, item2, "stompIdle", 1.0, false, null);
                 }
             }
         }
         {
             var anim: AnimManager = this.spr.get_anim();
-            var var122_src: Array<String> = ["runShield"];
-            var var118: Array<String> = ["idle", "walk"];
-            for (var122 in var122_src) {
-                for (var128 in var118) {
-                    anim.registerTransition(var122, var128, "runShieldIdle", 1.0, false, null);
+            var list3: Array<String> = ["runShield"];
+            var list4: Array<String> = ["idle", "walk"];
+            for (item3 in list3) {
+                for (item4 in list4) {
+                    anim.registerTransition(item3, item4, "runShieldIdle", 1.0, false, null);
                 }
             }
         }
         {
             var anim: AnimManager = this.spr.get_anim();
-            var var156_src: Array<String> = ["jump"];
-            var var152: Array<String> = ["idle", "walk"];
-            for (var156 in var156_src) {
-                for (var162 in var152) {
-                    anim.registerTransition(var156, var162, "jumpIdle", 1.0, false, null);
+            var list5: Array<String> = ["jump"];
+            var list6: Array<String> = ["idle", "walk"];
+            for (item5 in list5) {
+                for (item6 in list6) {
+                    anim.registerTransition(item5, item6, "jumpIdle", 1.0, false, null);
                 }
             }
         }
         {
             var anim: AnimManager = this.spr.get_anim();
-            var var190_src: Array<String> = ["stun"];
-            var var186: Array<String> = ["idle", "walk"];
-            for (var190 in var190_src) {
-                for (var196 in var186) {
-                    anim.registerTransition(var190, var196, "stunIdle", 1.0, false, null);
+            var list7: Array<String> = ["stun"];
+            var list8: Array<String> = ["idle", "walk"];
+            for (item7 in list7) {
+                for (item8 in list8) {
+                    anim.registerTransition(item7, item8, "stunIdle", 1.0, false, null);
                 }
             }
         }
@@ -152,28 +152,28 @@ class KingsFinger extends en.Mob {
             this.delayedVolte = null;
         }
         this.lookAt(this.aTarget);
-        var play2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         atk.playChargeSfx(null, null);
         this.setAffectS(96, 0.2, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
         return;
     };
         atk.dynOnCharging = function(r: Float) {
-        var var17: Bool;
+        var flag: Bool;
         this.lookAtDelayed(this.aTarget);
         this.setAffectS(96, 0.1, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
         var arg0Cd: tool.Cooldown = this.cd;
-        var var35: Float = 0.03 * this.cd.baseFps;
+        var value: Float = 0.03 * this.cd.baseFps;
         if (arg0Cd.fastCheck.exists(1851785216)) {
-            var17 = true;
+            flag = true;
         } else {
-            var var40: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
+            var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1851785216);
-            if (get2 == null || !(var40 < get2.frames) || !false) {
-                if (var40 <= 0.0 && get2 != null) {
+            if (get2 == null || !(frames < get2.frames) || !false) {
+                if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -181,17 +181,17 @@ class KingsFinger extends en.Mob {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var40;
+                        get2.frames = frames;
                     } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1851785216, var40);
+                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1851785216, frames);
                         arg0Cd.fastCheck.set(1851785216, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }
             }
-            var17 = false;
+            flag = false;
         }
-        if (!var17) {
+        if (!flag) {
             this._level.fx.electricCharge((this.cx + this.xr) * 24.0 + this.dir * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 10.0, 15373589, r);
         }
     };
@@ -202,10 +202,10 @@ class KingsFinger extends en.Mob {
     };
         atk.dynOnChargeComplete = () -> {
         var cd2: tool.Cooldown = this.cd;
-        var var24: Float = Math.ffloor(cast(inf.props.x, Float) * this.cd.baseFps * 1000.0) / 1000.0;
+        var frames2: Float = Math.ffloor(cast(inf.props.x, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(134217728);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
+        if (get2 == null || !(frames2 < get2.frames) || !false) {
+            if (frames2 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
                     get2.frames = 0.0;
@@ -213,19 +213,19 @@ class KingsFinger extends en.Mob {
                 }
             } else {
                 if (get2 != null) {
-                    get2.frames = var24;
+                    get2.frames = frames2;
                 } else {
-                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(134217728, var24);
+                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(134217728, frames2);
                     cd2.fastCheck.set(134217728, cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
         }
         var cd3: tool.Cooldown = this.cd;
-        var var48: Float = Math.ffloor(0.9 * this.cd.baseFps * 1000.0) / 1000.0;
+        var frames3: Float = Math.ffloor(0.9 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(1853882368);
-        if (get3 == null || !(var48 < get3.frames) || !false) {
-            if (var48 <= 0.0 && get3 != null) {
+        if (get3 == null || !(frames3 < get3.frames) || !false) {
+            if (frames3 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
                     get3.frames = 0.0;
@@ -233,9 +233,9 @@ class KingsFinger extends en.Mob {
                 }
             } else {
                 if (get3 != null) {
-                    get3.frames = var48;
+                    get3.frames = frames3;
                 } else {
-                    var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1853882368, var48);
+                    var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1853882368, frames3);
                     cd3.fastCheck.set(1853882368, cdInst2);
                     cd3.cdList.push(cdInst2);
                 }
@@ -259,54 +259,54 @@ class KingsFinger extends en.Mob {
         return false;
     };
         atk1.dynOnChargeStart = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         atk1.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
     };
         atk1.dynOnAttackAnim = () -> {
-        var var76: Float;
-        var var85: Int;
+        var value2: Float;
+        var left: Int;
         this.setDepth(Const.DP_FOREGROUND);
         var aTarget2: Entity = this.aTarget;
-        var var58: Float = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf1.props.move, Float);
+        var value3: Float = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf1.props.move, Float);
         if (this.life > 0 && !this.destroyed) {
-            var var63: Int = (var58 > 0.0 ? 1 : -1);
-            var var73: Float = 0.5 + (this.dx + this.bdx + (var58 < 0.0 ? -var58 : var58)) * 5.0;
+            var n: Int = (value3 > 0.0 ? 1 : -1);
+            var value4: Float = 0.5 + (this.dx + this.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
             if (this.get_pf() == null) {
-                var76 = 0.0;
+                value2 = 0.0;
             } else {
-                var var82: Float = this.cx + this.xr;
-                if (var63 == -1) {
-                    var85 = this.get_pf().left;
+                var value5: Float = this.cx + this.xr;
+                if (n == -1) {
+                    left = this.get_pf().left;
                 } else {
                     var pf: Platform = this.get_pf();
-                    var85 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var93: Float = var82 - var85;
-                var76 = (var93 < 0.0 ? -var93 : var93);
+                var value6: Float = value5 - left;
+                value2 = (value6 < 0.0 ? -value6 : value6);
             }
-            if (var73 < var76) {
-                this.bump(var58, 0.0, true);
+            if (value4 < value2) {
+                this.bump(value3, 0.0, true);
             }
         }
         this.setAffectS(5, inf1.charge * 0.9);
         en.loot.Ammo.dropFromEntity(this, null, null);
         this.disableRepellingForS(inf1.charge * 0.9, true);
-        var play2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         var cd2: tool.Cooldown = this.cd;
-        var var143: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
+        var frames4: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(2069889024);
-        if (get2 == null || !(var143 < get2.frames) || !false) {
-            if (var143 <= 0.0 && get2 != null) {
+        if (get2 == null || !(frames4 < get2.frames) || !false) {
+            if (frames4 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
                     get2.frames = 0.0;
@@ -314,9 +314,9 @@ class KingsFinger extends en.Mob {
                 }
             } else {
                 if (get2 != null) {
-                    get2.frames = var143;
+                    get2.frames = frames4;
                 } else {
-                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2069889024, var143);
+                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2069889024, frames4);
                     cd2.fastCheck.set(2069889024, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -327,11 +327,11 @@ class KingsFinger extends en.Mob {
     };
         atk1.dynOnChargeComplete = () -> {
         var fx2: Fx = this._level.fx;
-        var var30: Float = this.cx + this.xr;
-        var var37: Float = this.cy + this.yr;
-        var dir2: Int = this.dir;
+        var value7: Float = this.cx + this.xr;
+        var value8: Float = this.cy + this.yr;
+        var dir: Int = this.dir;
         var castSpeed: Float = atk1.getCastSpeed();
-        this.atkFx = fx2.playEnmAnim("fxFotkStomp", var30 * 24.0, var37 * 24.0, dir2, cast 1, castSpeed, null);
+        this.atkFx = fx2.playEnmAnim("fxFotkStomp", value7 * 24.0, value8 * 24.0, dir, cast 1, castSpeed, null);
         this.setDepth(Const.DP_ROOM_MAIN);
         this.stompLeft = this.stompRight = this.stompStart = (this.cx : Float) + (this.dir * cast(inf1.props.x, Float));
         this.stompY = (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy);
@@ -348,34 +348,34 @@ class KingsFinger extends en.Mob {
         atk2.addFrontRect(cast(inf2.props.range, Int), 3.0, null, null, null);
         atk2.canUse = () -> this.aTarget.get_pf() == this.get_pf();
         atk2.dynOnChargeStart = () -> {
-        var var4: Int;
-        var var12: Bool;
+        var dir3: Int;
+        var flag2: Bool;
         var cdInst: tool.Cooldown.ToolCdInst;
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
-            var4 = this.dir;
+            dir3 = this.dir;
         } else {
-            var4 = ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+            dir3 = ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
         }
-        var var48: Int = (var4 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var48) {
-            this.onDirChange(var48);
+        var frames3: Int = (dir3 >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != frames3) {
+            this.onDirChange(frames3);
         }
-        @:bypassAccessor this.dir = var48;
+        @:bypassAccessor this.dir = frames3;
         if (this.get_pf() != null) {
             var pf: Platform = this.get_pf();
             var cx2: Int = this.cx;
             var aTarget3: Entity = this.aTarget;
-            var12 = (-(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2) >= 5;
+            flag2 = (-(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2) >= 5;
         } else {
-            var12 = false;
+            flag2 = false;
         }
-        if (var12) {
+        if (flag2) {
             this.cd._setF(2067791872, cast(inf2.props.duration, Float) * this.cd.baseFps, false);
             this.lookAt(this.aTarget);
-            var play2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
+            var play: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
             }
         } else {
             atk2.interrupt();
@@ -388,80 +388,80 @@ class KingsFinger extends en.Mob {
         return;
     };
         atk2.dynOnChargeComplete = () -> {
-        var var4: Int;
-        var var95: Float;
-        var var104: Int;
+        var dir3: Int;
+        var value9: Float;
+        var left2: Int;
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
-            var4 = this.dir;
+            dir3 = this.dir;
         } else {
-            var4 = ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+            dir3 = ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
         }
-        var var44: Int = (var4 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var44) {
-            this.onDirChange(var44);
+        var dir4: Int = (dir3 >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir4) {
+            this.onDirChange(dir4);
         }
-        @:bypassAccessor this.dir = var44;
+        @:bypassAccessor this.dir = dir4;
         var aTarget3: Entity = this.aTarget;
-        var var72: Float = -(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.move, Float);
-        var var77: Float = -cast(inf2.props.height, Float);
+        var value10: Float = -(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.move, Float);
+        var value11: Float = -cast(inf2.props.height, Float);
         if (this.life > 0 && !this.destroyed) {
-            var var82: Int = (var72 > 0.0 ? 1 : -1);
-            var var92: Float = 0.5 + (this.dx + this.bdx + (var72 < 0.0 ? -var72 : var72)) * 5.0;
+            var value5: Int = (value10 > 0.0 ? 1 : -1);
+            var value12: Float = 0.5 + (this.dx + this.bdx + (value10 < 0.0 ? -value10 : value10)) * 5.0;
             if (this.get_pf() == null) {
-                var95 = 0.0;
+                value9 = 0.0;
             } else {
-                var var101: Float = this.cx + this.xr;
-                if (var82 == -1) {
-                    var104 = this.get_pf().left;
+                var value13: Float = this.cx + this.xr;
+                if (value5 == -1) {
+                    left2 = this.get_pf().left;
                 } else {
                     var pf: Platform = this.get_pf();
-                    var104 = pf.left + pf.wid - 1 + 1;
+                    left2 = pf.left + pf.wid - 1 + 1;
                 }
-                var var112: Float = var101 - var104;
-                var95 = (var112 < 0.0 ? -var112 : var112);
+                var value14: Float = value13 - left2;
+                value9 = (value14 < 0.0 ? -value14 : value14);
             }
-            if (var92 < var95) {
-                this.bump(var72, var77, true);
+            if (value12 < value9) {
+                this.bump(value10, value11, true);
             }
         }
-        var play2: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
         return;
     };
     }
 
     public function stompHit(inf: Rows.MobSkillRow, scx: Float, scy: Int): Void {
-        var var7: Float = scx - this.stompStart;
-        var var8: Float = (inf.props.distance == null ? 1.0 : 1.0 - (var7 < 0.0 ? -var7 : var7) / cast(inf.props.distance, Float));
+        var value: Float = scx - this.stompStart;
+        var value2: Float = (inf.props.distance == null ? 1.0 : 1.0 - (value < 0.0 ? -value : value) / cast(inf.props.distance, Float));
         this._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, 5840463, 16204843, null, null);
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/stomp_char3.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/stomp_char3.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
         this._level.viewport.shakeS(0.0, 0.3, 1.0);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
-            var var74: tool.Team = this._team;
-            e = var74.opponentsIterator.reset(var74);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !(e1.cy + e1.yr < scy - (cast(inf.props.height, Float) - 1.0)) && scy >= e1.cy) {
-                var var101: Float = (e1.cx + e1.xr) * 24.0 - scx * 24.0;
-                if ((var101 < 0.0 ? -var101 : var101) <= 48.0 && !e1.cd._hasSetF(1386217472, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
+                var value3: Float = (e1.cx + e1.xr) * 24.0 - scx * 24.0;
+                if ((value3 < 0.0 ? -value3 : value3) <= 48.0 && !e1.cd._hasSetF(1386217472, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     a.addTag(7);
                     a.addTag(9);
                     tool.atk.AttackUtils.hit(a, e1);
                     if (a.isSuccess()) {
-                        var var138: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                        e1.bump(var138 * cast(inf.props.bump, Float), 0.3, null);
+                        var dir: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        e1.bump(dir * cast(inf.props.bump, Float), 0.3, null);
                     }
                     if (Std.is(e1, en.Hero)) {
                         (cast e1 : en.Hero).cancelMainSkills(null);
@@ -477,82 +477,82 @@ class KingsFinger extends en.Mob {
             var inf = super.getOldSkillInfos("shieldCharge");
             super.removeAllAffects(15);
             if (this.delayedVolte == null) {
-                var var9: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var spotK: Int = 17;
-                var var64: Int;
-                var64 = this.cx + this.dir + this.cy * var9.wid;
-                var var16: Bool;
-                if (var64 >= var9.fastSpots.length) {
-                    var16 = false;
+                var n: Int;
+                n = this.cx + this.dir + this.cy * levelMap.wid;
+                var flag: Bool;
+                if (n >= levelMap.fastSpots.length) {
+                    flag = false;
                 } else {
-                    var var17: SpotFlags;
-                    var17 = var9.fastSpots[var64];
-                    if (var17 != null && (spotK > 31 ? var17.high : var17.low) & 1 << spotK != 0) { var16 = true; } else { var16 = false; }
+                    var fastSpot: SpotFlags;
+                    fastSpot = levelMap.fastSpots[n];
+                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
                 }
-                var var22: Bool;
-                if (!var16) {
-                    var var14: LevelMap = (this._level == null ? null : this._level.map);
+                var flag2: Bool;
+                if (!flag) {
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var spotK2: Int = 17;
-                    var var83: Int;
-                    var83 = this.cx + this.dir * 2 + this.cy * var14.wid;
-                    if (var83 >= var14.fastSpots.length) {
-                        var22 = false;
+                    var n2: Int;
+                    n2 = this.cx + this.dir * 2 + this.cy * levelMap2.wid;
+                    if (n2 >= levelMap2.fastSpots.length) {
+                        flag2 = false;
                     } else {
-                        var var88: SpotFlags;
-                        var88 = var14.fastSpots[var83];
-                        if (var88 != null && (spotK2 > 31 ? var88.high : var88.low) & 1 << spotK2 != 0) { var22 = true; } else { var22 = false; }
+                        var fastSpot2: SpotFlags;
+                        fastSpot2 = levelMap2.fastSpots[n2];
+                        if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag2 = true; } else { flag2 = false; }
                     }
                 } else {
-                    var22 = true;
+                    flag2 = true;
                 }
-                var var23: Bool;
-                if (!var22) {
-                    var var98: LevelMap = (this._level == null ? null : this._level.map);
+                var flag3: Bool;
+                if (!flag2) {
+                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                     var spotK3: Int = 17;
-                    var var109: Int;
-                    var109 = this.cx + this.dir + (this.cy - 1) * var98.wid;
-                    if (var109 >= var98.fastSpots.length) {
-                        var23 = false;
+                    var n3: Int;
+                    n3 = this.cx + this.dir + (this.cy - 1) * levelMap3.wid;
+                    if (n3 >= levelMap3.fastSpots.length) {
+                        flag3 = false;
                     } else {
-                        var var114: SpotFlags;
-                        var114 = var98.fastSpots[var109];
-                        if (var114 != null && (spotK3 > 31 ? var114.high : var114.low) & 1 << spotK3 != 0) { var23 = true; } else { var23 = false; }
+                        var fastSpot3: SpotFlags;
+                        fastSpot3 = levelMap3.fastSpots[n3];
+                        if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag3 = true; } else { flag3 = false; }
                     }
                 } else {
-                    var23 = true;
+                    flag3 = true;
                 }
-                var var24: Bool;
-                if (!var23) {
-                    var var124: LevelMap = (this._level == null ? null : this._level.map);
+                var flag4: Bool;
+                if (!flag3) {
+                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                     var spotK4: Int = 17;
-                    var var137: Int;
-                    var137 = this.cx + this.dir * 2 + (this.cy - 1) * var124.wid;
-                    if (var137 >= var124.fastSpots.length) {
-                        var24 = false;
+                    var n4: Int;
+                    n4 = this.cx + this.dir * 2 + (this.cy - 1) * levelMap4.wid;
+                    if (n4 >= levelMap4.fastSpots.length) {
+                        flag4 = false;
                     } else {
-                        var var142: SpotFlags;
-                        var142 = var124.fastSpots[var137];
-                        if (var142 != null && (spotK4 > 31 ? var142.high : var142.low) & 1 << spotK4 != 0) { var24 = true; } else { var24 = false; }
+                        var fastSpot4: SpotFlags;
+                        fastSpot4 = levelMap4.fastSpots[n4];
+                        if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag4 = true; } else { flag4 = false; }
                     }
                 } else {
-                    var24 = true;
+                    flag4 = true;
                 }
-                var var26: Bool;
-                if (!var24) {
+                var flag5: Bool;
+                if (!flag4) {
                     if (super.get_pf() != null) {
                         var pf: Platform;
                         pf = super.get_pf();
                         var cx2: Int;
                         cx2 = this.cx;
-                        var var156: Int = (this.dir == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
-                        var26 = var156 <= 1;
+                        var n5: Int = (this.dir == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
+                        flag5 = n5 <= 1;
                     } else {
-                        var26 = false;
+                        flag5 = false;
                     }
                 } else {
-                    var26 = true;
+                    flag5 = true;
                 }
-                if (var26) {
+                if (flag5) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._unsetK(134217728);
@@ -566,29 +566,29 @@ class KingsFinger extends en.Mob {
             if (this._team == null) {
                 e = null;
             } else {
-                var var191: tool.Team;
-                var191 = this._team;
-                e = var191.opponentsIterator.reset(var191);
+                var team: tool.Team;
+                team = this._team;
+                e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
                 var e1: Entity;
                 e1 = e.next();
-                var var227: Bool;
+                var flag6: Bool;
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
-                    var dir2: Int;
-                    dir2 = this.dir;
-                    var var200: Int = (e1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1));
-                    if (dir2 == var200) {
-                        var var223: Float;
-                        var223 = (this.cx + this.xr) * 24.0 - (e1.cx + e1.xr) * 24.0;
-                        var227 = (var223 < 0.0 ? -var223 : var223) <= 86.4;
+                    var dir: Int;
+                    dir = this.dir;
+                    var dir3: Int = (e1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1));
+                    if (dir == dir3) {
+                        var value: Float;
+                        value = (this.cx + this.xr) * 24.0 - (e1.cx + e1.xr) * 24.0;
+                        flag6 = (value < 0.0 ? -value : value) <= 86.4;
                     } else {
-                        var227 = false;
+                        flag6 = false;
                     }
                 } else {
-                    var227 = false;
+                    flag6 = false;
                 }
-                if (var227 && e1.cy >= this.cy - 2 && e1.cy <= this.cy + 1) {
+                if (flag6 && e1.cy >= this.cy - 2 && e1.cy <= this.cy + 1) {
                     var eCd: tool.Cooldown = e1.cd;
                     if (!eCd._hasSetF(1887436800, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
                         var a: tool.atk.AttackData;
@@ -614,15 +614,15 @@ class KingsFinger extends en.Mob {
                     }
                 }
             }
-            var aTarget2: Entity = this.aTarget;
-            var var337: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
-            if (var337 != this.dir) {
+            var aTarget: Entity = this.aTarget;
+            var dir4: Int = (aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
+            if (dir4 != this.dir) {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
-                var var357: Float;
-                var357 = cast(inf.props.stayDuration, Float) * this.cd.baseFps;
+                var value2: Float;
+                value2 = cast(inf.props.stayDuration, Float) * this.cd.baseFps;
                 if (!cd4.fastCheck.exists(2071986176)) {
-                    cd4._setF(2071986176, var357, false);
+                    cd4._setF(2071986176, value2, false);
                 }
             }
         } else {
@@ -634,77 +634,77 @@ class KingsFinger extends en.Mob {
             this.spr.get_anim().stopWithStateAnims();
         }
         var inf = super.getOldSkillInfos("stomp");
-        var var435: Bool;
+        var flag7: Bool;
         if (this.stompLeft == -1.0 && this.stompRight == -1.0) {
-            var435 = false;
+            flag7 = false;
         } else {
             var cd5: tool.Cooldown = this.cd;
-            var var405: Float = cast(inf.props.tick, Float) * this.cd.baseFps;
-            var var409: Bool;
+            var value3: Float = cast(inf.props.tick, Float) * this.cd.baseFps;
+            var flag8: Bool;
             if (cd5.fastCheck.exists(1384120320)) {
-                var409 = true;
+                flag8 = true;
             } else {
-                cd5._setF(1384120320, var405, false);
-                var409 = false;
+                cd5._setF(1384120320, value3, false);
+                flag8 = false;
             }
-            var435 = !var409;
+            flag7 = !flag8;
         }
-        if (var435) {
+        if (flag7) {
             this.stompHit(inf, this.stompLeft, this.stompY);
             this.stompHit(inf, this.stompRight, this.stompY);
             if (this.stompLeft != -1.0) {
                 this.stompLeft -= cast(inf.props.speed, Float);
-                var var474: Bool;
+                var hasColl: Bool;
                 if (!(this.stompStart - cast(inf.props.distance, Float) >= this.stompLeft)) {
-                    var var455: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
                     var stompLeft2: Int;
                     stompLeft2 = Std.int(this.stompLeft);
                     var stompY2: Int;
                     stompY2 = this.stompY;
-                    var474 = var455.hasColl(stompLeft2, stompY2);
+                    hasColl = levelMap5.hasColl(stompLeft2, stompY2);
                 } else {
-                    var474 = true;
+                    hasColl = true;
                 }
-                var var500: Bool;
-                if (!var474) {
-                    var var476: LevelMap = (this._level == null ? null : this._level.map);
+                var flag9: Bool;
+                if (!hasColl) {
+                    var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
                     var stompLeft3: Int;
                     stompLeft3 = Std.int(this.stompLeft);
-                    var var482: Int;
-                    var482 = this.stompY + 1;
-                    var500 = !(var476.hasColl(stompLeft3, var482));
+                    var n6: Int;
+                    n6 = this.stompY + 1;
+                    flag9 = !(levelMap6.hasColl(stompLeft3, n6));
                 } else {
-                    var500 = true;
+                    flag9 = true;
                 }
-                if (var500) {
+                if (flag9) {
                     this.stompLeft = -1.0;
                 }
             }
             if (this.stompRight != -1.0) {
                 this.stompRight += cast(inf.props.speed, Float);
-                var var537: Bool;
+                var hasColl2: Bool;
                 if (!(this.stompRight >= this.stompStart + cast(inf.props.distance, Float))) {
-                    var var516: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
                     var stompRight2: Int;
                     stompRight2 = Std.int(this.stompRight);
                     var stompY3: Int;
                     stompY3 = this.stompY;
-                    var537 = var516.hasColl(stompRight2, stompY3);
+                    hasColl2 = levelMap7.hasColl(stompRight2, stompY3);
                 } else {
-                    var537 = true;
+                    hasColl2 = true;
                 }
-                var var563: Bool;
-                if (!var537) {
-                    var var539: LevelMap = (this._level == null ? null : this._level.map);
+                var flag10: Bool;
+                if (!hasColl2) {
+                    var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
                     var stompRight3: Int;
                     stompRight3 = Std.int(this.stompRight);
-                    var var545: Int;
-                    var545 = this.stompY + 1;
-                    var563 = !(var539.hasColl(stompRight3, var545));
+                    var n7: Int;
+                    n7 = this.stompY + 1;
+                    flag10 = !(levelMap8.hasColl(stompRight3, n7));
                 } else {
-                    var563 = true;
+                    flag10 = true;
                 }
-                if (var563) {
+                if (flag10) {
                     this.stompRight = -1.0;
                 }
             }

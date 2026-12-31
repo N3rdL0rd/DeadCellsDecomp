@@ -36,8 +36,8 @@ class RockDoor extends en.inter.Exit {
         this.isExit = cast(_isExit, Bool);
         this.shouldServeAsTp = cast(shouldServeAsTp, Bool);
         if (cast(shouldServeAsTp, Bool)) {
-            var var12: pr.Level = this._level;
-            var12.nbTeleportOpened++;
+            var level2: pr.Level = this._level;
+            level2.nbTeleportOpened++;
         }
     }
 
@@ -67,7 +67,7 @@ class RockDoor extends en.inter.Exit {
         }
         super.initSprite(this._level.slib, tname, 0.5, cast 1, layer, true, 0.85, this._level.norm);
         var spr2: HSprite = this.spr;
-        var var28: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
             var frameData2: FrameData = spr2.frameData;
             spr2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -76,32 +76,32 @@ class RockDoor extends en.inter.Exit {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var28 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (spr2.pivot.isUsingCoord()) {
-                var28.x = -Std.int(spr2.pivot.coordX + realX2);
-                var28.y = -Std.int(spr2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(spr2.pivot.coordX + realX2);
+                iPoint.y = -Std.int(spr2.pivot.coordY + realY2);
             } else if (spr2.pivot.isUsingFactor()) {
-                var28.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
-                var28.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
+                iPoint.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
+                iPoint.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
             }
         } else {
             var rawTileWidth2: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
-            var28 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (spr2.pivot.isUsingCoord()) {
-                var28.x = -Std.int(spr2.pivot.coordX);
-                var28.y = -Std.int(spr2.pivot.coordY);
+                iPoint.x = -Std.int(spr2.pivot.coordX);
+                iPoint.y = -Std.int(spr2.pivot.coordY);
             } else if (spr2.pivot.isUsingFactor()) {
-                var28.x = -Std.int(rawTileWidth2 * spr2.pivot.centerFactorX);
-                var28.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
+                iPoint.x = -Std.int(rawTileWidth2 * spr2.pivot.centerFactorX);
+                iPoint.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
             }
         }
-        spr2.rawTile.dx = var28.x;
-        spr2.rawTile.dy = var28.y;
+        spr2.rawTile.dx = iPoint.x;
+        spr2.rawTile.dy = iPoint.y;
         var rawTileWidth: Int = spr2.rawTile.width;
         if (this.onScreenPadding < rawTileWidth) {
             var spr3: HSprite = this.spr;
-            var var144: h2d.col.IPoint;
+            var iPoint2: h2d.col.IPoint;
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
                 var frameData3: FrameData;
                 frameData3 = spr3.frameData;
@@ -115,53 +115,53 @@ class RockDoor extends en.inter.Exit {
                 realWid3 = frameData3.realWid;
                 var realHei3: Float;
                 realHei3 = frameData3.realHei;
-                var144 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 if (spr3.pivot.isUsingCoord()) {
-                    var144.x = -Std.int(spr3.pivot.coordX + realX3);
-                    var144.y = -Std.int(spr3.pivot.coordY + realY3);
+                    iPoint2.x = -Std.int(spr3.pivot.coordX + realX3);
+                    iPoint2.y = -Std.int(spr3.pivot.coordY + realY3);
                 } else if (spr3.pivot.isUsingFactor()) {
-                    var144.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
-                    var144.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
+                    iPoint2.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
+                    iPoint2.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                 }
             } else {
                 var rawTileWidth3: Float;
                 rawTileWidth3 = spr3.rawTile.width;
                 var rawTileHeight2: Float;
                 rawTileHeight2 = spr3.rawTile.height;
-                var144 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 if (spr3.pivot.isUsingCoord()) {
-                    var144.x = -Std.int(spr3.pivot.coordX);
-                    var144.y = -Std.int(spr3.pivot.coordY);
+                    iPoint2.x = -Std.int(spr3.pivot.coordX);
+                    iPoint2.y = -Std.int(spr3.pivot.coordY);
                 } else if (spr3.pivot.isUsingFactor()) {
-                    var144.x = -Std.int(rawTileWidth3 * spr3.pivot.centerFactorX);
-                    var144.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
+                    iPoint2.x = -Std.int(rawTileWidth3 * spr3.pivot.centerFactorX);
+                    iPoint2.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                 }
             }
-            spr3.rawTile.dx = var144.x;
-            spr3.rawTile.dy = var144.y;
+            spr3.rawTile.dx = iPoint2.x;
+            spr3.rawTile.dy = iPoint2.y;
             this.onScreenPadding = spr3.rawTile.width;
         }
         this.spr.blendMode = h2d.BlendMode.None;
         this.applyGlowLight();
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         if (this._level.map.infos.id != "Lighthouse" && this._level.map.infos.id != "T_Queen") {
-            var var204: Null<Float> = 0.5;
-            var var206: Null<Float> = cast 1;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = cast 1;
             var rtSpriteSmooth106: Null<Bool> = null;
             var rtSpriteParent106: h2d.Object = null;
-            if (var206 == null) {
-                var206 = 0.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var204 == null) {
-                var204 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
             var hSprite: HSprite = new HSprite(this._level.slib, "tumulusDoorFx", 0);
             if (rtSpriteParent106 != null) {
                 rtSpriteParent106.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var204, Float);
-            pivot2.centerFactorY = cast(var206, Float);
+            pivot2.centerFactorX = cast(centerFactorX, Float);
+            pivot2.centerFactorY = cast(centerFactorY, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             if (rtSpriteSmooth106 != null) {
@@ -173,27 +173,27 @@ class RockDoor extends en.inter.Exit {
             this._level.lDisp.applyLayerConf(this.grid, "MainBackWalls");
             (cast this.grid.addShader(new NormalMap(this._level.norm)) : NormalMap);
         }
-        var slib2: SpriteLib = this._level.slib;
-        var var238: String = tname + "Background";
+        var slib: SpriteLib = this._level.slib;
+        var str: String = tname + "Background";
         var zero: Int = 0;
-        if (var238 != null && zero >= 0 && slib2.groups.exists(var238) && (slib2.groups.get(var238) : LibGroup).frames.length > zero) {
-            var var243: Null<Float> = 0.5;
-            var var245: Null<Float> = cast 1;
+        if (str != null && zero >= 0 && slib.groups.exists(str) && (slib.groups.get(str) : LibGroup).frames.length > zero) {
+            var centerFactorX2: Null<Float> = 0.5;
+            var centerFactorY2: Null<Float> = cast 1;
             var rtSpriteSmooth135: Null<Bool> = null;
             var rtSpriteParent135: h2d.Object = null;
-            if (var245 == null) {
-                var245 = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var243 == null) {
-                var243 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
             var hSprite2: HSprite = new HSprite(this._level.slib, tname + "Background", 0);
             if (rtSpriteParent135 != null) {
                 rtSpriteParent135.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(var243, Float);
-            pivot3.centerFactorY = cast(var245, Float);
+            pivot3.centerFactorX = cast(centerFactorX2, Float);
+            pivot3.centerFactorY = cast(centerFactorY2, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
             if (rtSpriteSmooth135 != null) {
@@ -204,9 +204,9 @@ class RockDoor extends en.inter.Exit {
             this.sprBg.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(this.sprBg, "MainBackWalls");
             (cast this.sprBg.addShader(new NormalMap(this._level.norm)) : NormalMap);
-            var sprBg2: HSprite = this.sprBg;
-            sprBg2.x = this.spr.x;
-            sprBg2.y = this.spr.y;
+            var sprBg: HSprite = this.sprBg;
+            sprBg.x = this.spr.x;
+            sprBg.y = this.spr.y;
         }
         if (this.shouldServeAsTp) {
             this.runes = ([] : Array<HSpriteBE>);
@@ -219,30 +219,30 @@ class RockDoor extends en.inter.Exit {
                 assetsFx = Assets.fx;
                 var lDispSbAddProps: HSpriteBatch;
                 lDispSbAddProps = this._level.lDisp.sbAddProps;
-                var var304: Null<Int>;
-                var304 = 0;
-                var var306: Null<Float>;
-                var306 = 0.5;
-                var var308: Null<Float>;
-                var308 = 0.5;
-                if (var308 == null) {
-                    var308 = 0.0;
+                var n2: Null<Int>;
+                n2 = 0;
+                var centerFactorX3: Null<Float>;
+                centerFactorX3 = 0.5;
+                var centerFactorY3: Null<Float>;
+                centerFactorY3 = 0.5;
+                if (centerFactorY3 == null) {
+                    centerFactorY3 = 0.0;
                 }
-                if (var306 == null) {
-                    var306 = 0.0;
+                if (centerFactorX3 == null) {
+                    centerFactorX3 = 0.0;
                 }
-                if (var304 == null) {
-                    var304 = 0;
+                if (n2 == null) {
+                    n2 = 0;
                 }
                 if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
                     lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
                 }
                 var r: HSpriteBE;
-                r = new HSpriteBE(lDispSbAddProps, assetsFx, t, var304);
+                r = new HSpriteBE(lDispSbAddProps, assetsFx, t, n2);
                 var rPivot: SpritePivot;
                 rPivot = r.pivot;
-                rPivot.centerFactorX = cast(var306, Float);
-                rPivot.centerFactorY = cast(var308, Float);
+                rPivot.centerFactorX = cast(centerFactorX3, Float);
+                rPivot.centerFactorY = cast(centerFactorY3, Float);
                 rPivot.usingFactor = true;
                 rPivot.isUndefined = false;
                 r.updateTile();
@@ -263,16 +263,16 @@ class RockDoor extends en.inter.Exit {
         super.disposeGfx();
         this.disableGlowLight();
         if (this.grid != null) {
-            var grid2: HSprite = this.grid;
-            if (grid2 != null && grid2.parent != null) {
-                grid2.parent.removeChild(grid2);
+            var grid: HSprite = this.grid;
+            if (grid != null && grid.parent != null) {
+                grid.parent.removeChild(grid);
             }
             this.grid = null;
         }
         if (this.sprBg != null) {
-            var sprBg2: HSprite = this.sprBg;
-            if (sprBg2 != null && sprBg2.parent != null) {
-                sprBg2.parent.removeChild(sprBg2);
+            var sprBg: HSprite = this.sprBg;
+            if (sprBg != null && sprBg.parent != null) {
+                sprBg.parent.removeChild(sprBg);
             }
             this.sprBg = null;
         }
@@ -288,13 +288,13 @@ class RockDoor extends en.inter.Exit {
             } else {
                 var get2: Rows.LevelRow2;
                 get2 = Data.level.byId.get(this.destLevel);
-                var var24: Rows.LevelRow2 = ((cast get2 : Data.Level).transitionTo != null ? (cast ((cast get2 : Data.Level).transitionTo)) : get2);
-                dest = var24;
+                var transitionTo: Rows.LevelRow2 = ((cast get2 : Data.Level).transitionTo != null ? (cast ((cast get2 : Data.Level).transitionTo)) : get2);
+                dest = transitionTo;
             }
             tname = tname + dest.id;
-            var slib2: SpriteLib = this._level.slib;
+            var slib: SpriteLib = this._level.slib;
             var zero: Int = 0;
-            if (!(tname != null && zero >= 0 && slib2.groups.exists(tname) && (slib2.groups.get(tname) : LibGroup).frames.length > zero)) {
+            if (!(tname != null && zero >= 0 && slib.groups.exists(tname) && (slib.groups.get(tname) : LibGroup).frames.length > zero)) {
                 tname = "exitDoor";
             }
         } else {
@@ -323,60 +323,60 @@ class RockDoor extends en.inter.Exit {
         var light_: tool.EntityLight = super.createConfLight("Exit");
         if (this.destColor != null) {
             var destColor2: Int = cast(this.destColor, Int);
-            var rtChannelScale214: Float = 0.00392156862745098;
-            var var75: Float = (destColor2 >> 16 & 255) * rtChannelScale214;
-            var var80: Float = (destColor2 >> 8 & 255) * rtChannelScale214;
-            var var83: Float = (destColor2 & 255) * rtChannelScale214;
-            var var86: Float = (destColor2 >>> 24) * rtChannelScale214;
-            var var87: Float = var75 * 0.3;
-            var var90: Float = var80 * 0.3;
-            var var93: Float = var83 * 0.3;
-            var var16: Float;
-            if (!(var86 < 0.0)) {
-                if (var86 > 1.0) {
-                    var16 = 1.0;
+            var rtChannelScale: Float = 0.00392156862745098;
+            var value: Float = (destColor2 >> 16 & 255) * rtChannelScale;
+            var value2: Float = (destColor2 >> 8 & 255) * rtChannelScale;
+            var value3: Float = (destColor2 & 255) * rtChannelScale;
+            var value4: Float = (destColor2 >>> 24) * rtChannelScale;
+            var value5: Float = value * 0.3;
+            var value6: Float = value2 * 0.3;
+            var value7: Float = value3 * 0.3;
+            var value8: Float;
+            if (!(value4 < 0.0)) {
+                if (value4 > 1.0) {
+                    value8 = 1.0;
                 } else {
-                    var16 = var86;
+                    value8 = value4;
                 }
             } else {
-                var16 = 0.0;
+                value8 = 0.0;
             }
-            var var100: Int = Std.int(var16 * 255.0 + 0.499) << 24;
-            var var20: Float;
-            if (!(var87 < 0.0)) {
-                if (var87 > 1.0) {
-                    var20 = 1.0;
+            var n: Int = Std.int(value8 * 255.0 + 0.499) << 24;
+            var value9: Float;
+            if (!(value5 < 0.0)) {
+                if (value5 > 1.0) {
+                    value9 = 1.0;
                 } else {
-                    var20 = var87;
+                    value9 = value5;
                 }
             } else {
-                var20 = 0.0;
+                value9 = 0.0;
             }
-            var var105: Int = var100 | Std.int(var20 * 255.0 + 0.499) << 16;
-            var var26: Float;
-            if (var90 < 0.0) {
-                var26 = 0.0;
+            var n2: Int = n | Std.int(value9 * 255.0 + 0.499) << 16;
+            var value10: Float;
+            if (value6 < 0.0) {
+                value10 = 0.0;
             } else {
-                if (var90 > 1.0) {
-                    var26 = 1.0;
+                if (value6 > 1.0) {
+                    value10 = 1.0;
                 } else {
-                    var26 = var90;
+                    value10 = value6;
                 }
             }
-            var var111: Int = var105 | Std.int(var26 * 255.0 + 0.499) << 8;
-            var var31: Float;
-            if (var93 < 0.0) {
-                var31 = 0.0;
+            var n3: Int = n2 | Std.int(value10 * 255.0 + 0.499) << 8;
+            var value11: Float;
+            if (value7 < 0.0) {
+                value11 = 0.0;
             } else {
-                if (var93 > 1.0) {
-                    var31 = 1.0;
+                if (value7 > 1.0) {
+                    value11 = 1.0;
                 } else {
-                    var31 = var93;
+                    value11 = value7;
                 }
             }
-            var var34: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var34[0] = cast { inner: var111 | Std.int(var31 * 255.0 + 0.499) };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var34);
+            var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            nativeArray[0] = cast { inner: n3 | Std.int(value11 * 255.0 + 0.499) };
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
             var glow: GlowKey = new GlowKey(colorsData);
             (cast this.spr.addShader(glow) : GlowKey);
             var destColor3: Int = cast(this.destColor, Int);
@@ -384,27 +384,27 @@ class RockDoor extends en.inter.Exit {
             light_.l.setColor(destColor3);
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-            var var122: Null<Int> = 0;
-            var var51: Null<Float> = 0.5;
-            var var52: Null<Float> = 1.0;
-            if (var52 == null) {
-                var52 = 0.0;
+            var n4: Null<Int> = 0;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = 1.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var51 == null) {
-                var51 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var122 == null) {
-                var122 = 0;
+            if (n4 == null) {
+                n4 = 0;
             }
             if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
                 lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
             }
-            var hSpriteBE: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitDoorLight", var122);
-            var pivot2: SpritePivot = hSpriteBE.pivot;
-            pivot2.centerFactorX = cast(var51, Float);
-            pivot2.centerFactorY = cast(var52, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
+            var hSpriteBE: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitDoorLight", n4);
+            var pivot: SpritePivot = hSpriteBE.pivot;
+            pivot.centerFactorX = cast(centerFactorX, Float);
+            pivot.centerFactorY = cast(centerFactorY, Float);
+            pivot.usingFactor = true;
+            pivot.isUndefined = false;
             hSpriteBE.updateTile();
             this.gadd = hSpriteBE;
             var gadd2: HSpriteBE = this.gadd;
@@ -412,13 +412,13 @@ class RockDoor extends en.inter.Exit {
             gadd2.y = (this.cy + this.yr) * 24.0;
             var gadd3: HSpriteBE = this.gadd;
             var destColor4: Int = cast(this.destColor, Int);
-            var rtChannelWeight92: Float = 1.0;
-            var var159: Float = (((16777215 : UInt) >>> 16) : UInt);
-            gadd3.r = libs.MLib.round(var159 + (((destColor4 >>> 16) : UInt) - var159) * rtChannelWeight92) / 255.0;
-            var var177: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            gadd3.g = libs.MLib.round(var177 + (((destColor4 >>> 8 & 255) : UInt) - var177) * rtChannelWeight92) / 255.0;
-            var var196: Float = (((16777215 : UInt) & 255) : UInt);
-            gadd3.b = libs.MLib.round(var196 + (((destColor4 & 255) : UInt) - var196) * rtChannelWeight92) / 255.0;
+            var rtChannelWeight: Float = 1.0;
+            var value12: Float = (((16777215 : UInt) >>> 16) : UInt);
+            gadd3.r = libs.MLib.round(value12 + (((destColor4 >>> 16) : UInt) - value12) * rtChannelWeight) / 255.0;
+            var value13: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            gadd3.g = libs.MLib.round(value13 + (((destColor4 >>> 8 & 255) : UInt) - value13) * rtChannelWeight) / 255.0;
+            var value14: Float = (((16777215 : UInt) & 255) : UInt);
+            gadd3.b = libs.MLib.round(value14 + (((destColor4 & 255) : UInt) - value14) * rtChannelWeight) / 255.0;
             this.gadd.a = 1.0;
         }
     }
@@ -435,20 +435,20 @@ class RockDoor extends en.inter.Exit {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.grid != null) {
-            var grid2: HSprite = this.grid;
-            grid2.x = this.spr.x + this.gridXOffset;
-            grid2.y = this.spr.y;
+            var grid: HSprite = this.grid;
+            grid.x = this.spr.x + this.gridXOffset;
+            grid.y = this.spr.y;
             var l: Int = this.grid.group.anim.length;
-            var var10: Int = Math.round(l * (1.0 - this.fxLockFactor));
-            var var12: Int = l - 1;
+            var n: Int = Math.round(l * (1.0 - this.fxLockFactor));
+            var n2: Int = l - 1;
             var f: Int;
-            if (var10 < 0) {
+            if (n < 0) {
                 f = 0;
             } else {
-                if (var12 < var10) {
-                    f = var12;
+                if (n2 < n) {
+                    f = n2;
                 } else {
-                    f = var10;
+                    f = n;
                 }
             }
             if (f != this.grid.frame) {
@@ -456,9 +456,9 @@ class RockDoor extends en.inter.Exit {
             }
         }
         if (this.sprBg != null) {
-            var sprBg2: HSprite = this.sprBg;
-            sprBg2.x = this.spr.x;
-            sprBg2.y = this.spr.y;
+            var sprBg: HSprite = this.sprBg;
+            sprBg.x = this.spr.x;
+            sprBg.y = this.spr.y;
         }
         if (this.runes != null && this.runes.length > 0) {
             var diff: Float = this.runes[0].x - this.spr.x;
@@ -467,10 +467,10 @@ class RockDoor extends en.inter.Exit {
             }
         }
         if (this.locked && this.gadd != null) {
-            var gadd2: HSpriteBE = this.gadd;
-            var a2: Float = gadd2.a;
-            var var69: Float = (0.2 - this.gadd.a) * 0.06;
-            gadd2.a = a2 + var69;
+            var gadd: HSpriteBE = this.gadd;
+            var a2: Float = gadd.a;
+            var value: Float = (0.2 - this.gadd.a) * 0.06;
+            gadd.a = a2 + value;
         }
         if (this.destColor != null && !this.disableDust && !this.locked) {
             this._level.fx.exitDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(this.destColor, Int));
@@ -480,9 +480,9 @@ class RockDoor extends en.inter.Exit {
     public override function dispose(): Void {
         super.dispose();
         if (this.grid != null) {
-            var grid2: HSprite = this.grid;
-            if (grid2 != null && grid2.parent != null) {
-                grid2.parent.removeChild(grid2);
+            var grid: HSprite = this.grid;
+            if (grid != null && grid.parent != null) {
+                grid.parent.removeChild(grid);
             }
         }
     }

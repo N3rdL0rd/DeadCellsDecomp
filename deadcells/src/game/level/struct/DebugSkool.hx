@@ -10,8 +10,8 @@ class DebugSkool extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var createNode2: RoomNode = super.createNode(null, "LabPascal", null, "start");
-        super.createExit("DebugSkool", null, null, null).set_parent(createNode2);
+        var createNode: RoomNode = super.createNode(null, "LabPascal", null, "start");
+        super.createExit("DebugSkool", null, null, null).set_parent(createNode);
         return this.nodes.get("start");
     }
 }

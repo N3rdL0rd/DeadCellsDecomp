@@ -15,9 +15,9 @@ class SpikedBoots extends tool.Cooldown.Weapon {
         var lastFx3: HSprite = this.lastFx;
         lastFx3.posChanged = true;
         lastFx2.posChanged = true;
-        var var17: Float = (cinf.props.scale != null && cinf.props.scale != (cast 0) ? cast(cinf.props.scale, Float) : 1.0);
-        @:bypassAccessor lastFx3.scaleX = var17;
-        @:bypassAccessor lastFx2.scaleY = var17;
+        var scale: Float = (cinf.props.scale != null && cinf.props.scale != (cast 0) ? cast(cinf.props.scale, Float) : 1.0);
+        @:bypassAccessor lastFx3.scaleX = scale;
+        @:bypassAccessor lastFx2.scaleY = scale;
     }
 
     public override function prepare(attackSpeed: Float): Void {
@@ -31,30 +31,30 @@ class SpikedBoots extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
         var owner2: en.Hero = this.owner;
-        var var40: Float = cast(super.get_curSkillInf().props.bump, Float) * 1.5 * this.owner.dir;
+        var value: Float = cast(super.get_curSkillInf().props.bump, Float) * 1.5 * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
-            var var44: Int = (var40 > 0.0 ? 1 : -1);
-            var var52: Float = 0.5 + (owner2.dx + owner2.bdx + (var40 < 0.0 ? -var40 : var40)) * 5.0;
-            var var54: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner2.get_pf() == null) {
-                var54 = 0.0;
+                value3 = 0.0;
             } else {
-                var var58: Float;
-                var58 = owner2.cx + owner2.xr;
-                var var60: Int;
-                if (var44 == -1) {
-                    var60 = owner2.get_pf().left;
+                var value4: Float;
+                value4 = owner2.cx + owner2.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = owner2.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner2.get_pf();
-                    var60 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var67: Float;
-                var67 = var58 - var60;
-                var54 = (var67 < 0.0 ? -var67 : var67);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var52 < var54) {
-                (cast owner2 : Entity).bump(var40, 0.0, true);
+            if (value2 < value3) {
+                (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         if (super.get_cycle() == 1) {
@@ -67,8 +67,8 @@ class SpikedBoots extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var84: tool.Team = owner3._team;
-            e = var84.opponentsIterator.reset(var84);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;

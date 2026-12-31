@@ -34,72 +34,72 @@ class GreenhouseFountain extends en.Deco {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var slib2: SpriteLib = this._level.slib;
-        var var4: Int = Const.DP_ROOM_WALLS;
+        var slib: SpriteLib = this._level.slib;
+        var dpRoomWalls: Int = Const.DP_ROOM_WALLS;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(slib2, "fountainWall", 0.5, 0.0, var4, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/greenhouse_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(slib, "fountainWall", 0.5, 0.0, dpRoomWalls, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/greenhouse_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         var smallTileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         this.widWater = tileWater.width;
-        var var30: LevelMap = (this._level == null ? null : this._level.map);
-        var color: Int = var30.biome.water;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var color: Int = levelMap.biome.water;
         this.cont = new h2d.Object(null);
         var cont2: h2d.Object = this.cont;
         cont2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         cont2.y = this.waterSurfaceY - this.heiWater;
         var cont3: h2d.Object = this.cont;
-        var var83: Float = 0.4 + Math.random() * 0.19999999999999996;
-        cont3.scaleX = var83;
+        var scaleX: Float = 0.4 + Math.random() * 0.19999999999999996;
+        cont3.scaleX = scaleX;
         this._level.scroller.addChildAt(this.cont, Const.DP_ROOM_BACK_DECO);
         tileWater.setSize(this.widWater, this.heiWater);
         this.water = new h2d.Bitmap(tileWater, this.cont);
         this.water.set_tileWrap(true);
-        var var93: Float = 0.5 + Math.random() * 0.19999999999999996;
-        this.water.alpha = var93;
-        var water2: h2d.Bitmap = this.water;
-        water2.x = -25.0;
+        var alpha: Float = 0.5 + Math.random() * 0.19999999999999996;
+        this.water.alpha = alpha;
+        var water: h2d.Bitmap = this.water;
+        water.x = -25.0;
         var waterColor: h3d.Vector = this.water.color;
-        var var98: pr.Level = this._level;
-        var var34: Int = Std.int(255.0) << 24 | color;
-        waterColor.x = (var34 >> 16 & 255) / 255.0;
-        waterColor.y = (var34 >> 8 & 255) / 255.0;
-        waterColor.z = (var34 & 255) / 255.0;
-        waterColor.w = (var34 >>> 24) / 255.0;
+        var level2: pr.Level = this._level;
+        var n: Int = Std.int(255.0) << 24 | color;
+        waterColor.x = (n >> 16 & 255) / 255.0;
+        waterColor.y = (n >> 8 & 255) / 255.0;
+        waterColor.z = (n & 255) / 255.0;
+        waterColor.w = (n >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(this.water, "MainBackWalls", true);
         smallTileWater.setSize(6, 12);
         this.smallWater = new h2d.Bitmap(smallTileWater, this.cont);
         this.smallWater.set_tileWrap(true);
-        var var137: Float = 0.5 + Math.random() * 0.19999999999999996;
-        this.smallWater.alpha = var137;
-        var smallWater2: h2d.Bitmap = this.smallWater;
-        smallWater2.y = -12.0;
+        var alpha2: Float = 0.5 + Math.random() * 0.19999999999999996;
+        this.smallWater.alpha = alpha2;
+        var smallWater: h2d.Bitmap = this.smallWater;
+        smallWater.y = -12.0;
         var smallWaterColor: h3d.Vector = this.smallWater.color;
-        var var143: pr.Level = this._level;
-        var34 = Std.int(255.0) << 24 | color;
-        smallWaterColor.x = (var34 >> 16 & 255) / 255.0;
-        smallWaterColor.y = (var34 >> 8 & 255) / 255.0;
-        smallWaterColor.z = (var34 & 255) / 255.0;
-        smallWaterColor.w = (var34 >>> 24) / 255.0;
+        var level3: pr.Level = this._level;
+        n = Std.int(255.0) << 24 | color;
+        smallWaterColor.x = (n >> 16 & 255) / 255.0;
+        smallWaterColor.y = (n >> 8 & 255) / 255.0;
+        smallWaterColor.z = (n & 255) / 255.0;
+        smallWaterColor.w = (n >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(this.smallWater, "MainBackWalls", true);
-        var var177: Null<Float> = 0.5;
-        var var179: Null<Float> = 0.5;
-        if (var179 == null) {
-            var179 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var177 == null) {
-            var177 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "pipeWaterSpec", 0, null);
         if (null != null) {
             null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var177, Float);
-        pivot2.centerFactorY = cast(var179, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (null != null) {
             hSprite.smooth = null;
         }
@@ -112,15 +112,15 @@ class GreenhouseFountain extends en.Deco {
         var spec3: HSprite = this.spec;
         spec3.scaleX = this.cont.scaleX + 0.1;
         var specColor: h3d.Vector = this.spec.color;
-        var var220: Null<Float> = 1.0;
-        if (var220 == null) {
-            var220 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var228: Int = Std.int(cast(var220, Float) * 255.0) << 24 | color;
-        specColor.x = (var228 >> 16 & 255) / 255.0;
-        specColor.y = (var228 >> 8 & 255) / 255.0;
-        specColor.z = (var228 & 255) / 255.0;
-        specColor.w = (var228 >>> 24) / 255.0;
+        var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | color;
+        specColor.x = (n2 >> 16 & 255) / 255.0;
+        specColor.y = (n2 >> 8 & 255) / 255.0;
+        specColor.z = (n2 & 255) / 255.0;
+        specColor.w = (n2 >>> 24) / 255.0;
         this._level.scroller.addChildAt(this.spec, Const.DP_ROOM_BACK_DECO);
         this.speedWater = 3.0 + Math.random() * 2.0;
     }

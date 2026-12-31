@@ -30,28 +30,28 @@ class DookuExplosiveFireBall extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "nucleus");
+        var spr: HSprite = this.spr;
+                spr.set(null, "nucleus");
         this.sprScaleX = this.sprScaleY = 0.7;
         this.spr.blendMode = h2d.BlendMode.Add;
         var color2: Int = this.color;
         var sprColor: h3d.Vector = this.spr.color;
-        var var32: Null<Float> = 1.0;
-        if (var32 == null) {
-            var32 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var109: Int = Std.int(cast(var32, Float) * 255.0) << 24 | color2;
-        sprColor.x = (var109 >> 16 & 255) / 255.0;
-        sprColor.y = (var109 >> 8 & 255) / 255.0;
-        sprColor.z = (var109 & 255) / 255.0;
-        sprColor.w = (var109 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | color2;
+        sprColor.x = (n >> 16 & 255) / 255.0;
+        sprColor.y = (n >> 8 & 255) / 255.0;
+        sprColor.z = (n & 255) / 255.0;
+        sprColor.w = (n >>> 24) / 255.0;
         var color3: Int = this.color;
-        var var136: Null<Float> = cast 2;
-        if (var136 == null) {
-            var136 = 1.0;
+        var value2: Null<Float> = cast 2;
+        if (value2 == null) {
+            value2 = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(color3, 1.2 * cast(var136, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(color3, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -73,38 +73,38 @@ class DookuExplosiveFireBall extends en.Bullet {
         if (this._team == null) {
             e = null;
         } else {
-            var var80: tool.Team = this._team;
-            e = var80.opponentsIterator.reset(var80);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
-            var var30: Bool;
+            var flag: Bool;
             if (e1.canBeHitBy(this)) {
-                var var86: Float;
+                var value: Float;
                 if (e1 == null) {
-                    var86 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var92: Float;
-                    var92 = (this.cx + this.xr) * 24.0;
-                    var var101: Float;
-                    var101 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var107: Float;
-                    var107 = (e1.cx + e1.xr) * 24.0;
-                    var var115: Float;
-                    var115 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                    var86 = (var92 - var107) * (var92 - var107) + (var101 - var115) * (var101 - var115);
+                    var value2: Float;
+                    value2 = (this.cx + this.xr) * 24.0;
+                    var value3: Float;
+                    value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var value4: Float;
+                    value4 = (e1.cx + e1.xr) * 24.0;
+                    var value5: Float;
+                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                 }
-                var30 = var86 <= r * r;
+                flag = value <= r * r;
             } else {
-                var30 = false;
+                flag = false;
             }
-            if (var30) {
+            if (flag) {
                 this.atk.addTag(9);
                 tool.atk.AttackUtils.hit(this.atk, e1);
                 if (this.atk.isSuccess()) {
-                    var var127: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    e1.bump(var127 * 0.3, -0.2, null);
+                    var dir: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    e1.bump(dir * 0.3, -0.2, null);
                 }
             }
         }

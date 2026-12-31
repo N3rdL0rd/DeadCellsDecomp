@@ -108,8 +108,8 @@ class TwitchIrc {
     }
 
     public function __ircConnect(): Void {
-        var var1: sys.net.Socket = (this.tls ? new sys.ssl.Socket() : new sys.net.Socket());
-        this.sock = var1;
+        var socket: sys.net.Socket = (this.tls ? new sys.ssl.Socket() : new sys.net.Socket());
+        this.sock = socket;
         this.sock.setBlocking(false);
         this.sock.setFastSend(true);
         if (this.tls) {
@@ -238,8 +238,8 @@ class TwitchIrc {
             msg = null;
             var found: Bool;
             found = false;
-            var var44: Int = this.bufpos - 1;
-            for (i in 0...var44) {
+            var n: Int = this.bufpos - 1;
+            for (i in 0...n) {
                 if (this.buf.get(i) == 13 && this.buf.get(i + 1) == 10) {
                     if (i > 0) {
                         msg = this.buf.sub(0, i).toString();
@@ -287,9 +287,9 @@ class TwitchIrc {
                 }
                 var charCodeAt3: Null<Int> = cmd.charCodeAt(0);
                 if (charCodeAt3 == 58) {
-                    var substr2: String;
-                    substr2 = cmd.substr(1, null);
-                    prefix = substr2;
+                    var substr: String;
+                    substr = cmd.substr(1, null);
+                    prefix = substr;
                     cmd = parts.shift();
                 }
                 var params: Array<String> = ([] : Array<String>);
@@ -413,8 +413,8 @@ class TwitchIrc {
     }
 
     public function _error(e: Dynamic): Void {
-        var var10: Int = this.failure + 1;
-        this.failure = (var10 < 1 ? 1 : (var10 > 15 ? 15 : var10));
+        var n: Int = this.failure + 1;
+        this.failure = (n < 1 ? 1 : (n > 15 ? 15 : n));
         this.close();
         this.reconnect = Sys.time() + 2.0 * Math.pow(1.5, this.failure);
     }

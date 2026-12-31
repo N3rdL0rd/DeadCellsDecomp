@@ -30,20 +30,20 @@ class Dash extends Power {
         this.isBack = isBack;
         (cast this.owner : en.Hero).disableRepellingForS(0.2, null);
         var id: Int = this.item.permanentId;
-        var var12: Int;
-        var var16: Float;
+        var dir: Int;
+        var value: Float;
         if (!isBack) {
-            var12 = o.dir;
-            if (var12 == 1) {
+            dir = o.dir;
+            if (dir == 1) {
                 var oCd: tool.Cooldown;
                 oCd = o.cd;
-                var12 = -1975517184 | (id & 2097151);
-                oCd._setF(var12, 5.0 * o.cd.baseFps, false);
+                dir = -1975517184 | (id & 2097151);
+                oCd._setF(dir, 5.0 * o.cd.baseFps, false);
             } else {
                 var oCd2: tool.Cooldown;
                 oCd2 = o.cd;
-                var12 = -1973420032 | (id & 2097151);
-                oCd2._setF(var12, 5.0 * o.cd.baseFps, false);
+                dir = -1973420032 | (id & 2097151);
+                oCd2._setF(dir, 5.0 * o.cd.baseFps, false);
             }
             @:bypassAccessor this.dir = o.dir;
         } else {
@@ -80,10 +80,10 @@ class Dash extends Power {
             }
             @:bypassAccessor o.dir = newDir;
         }
-        var var25: Rows.ItemRow2;
-        var var30: String;
+        var itemData: Rows.ItemRow2;
+        var enumParam: String;
         if (this.item == null) {
-            var25 = null;
+            itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
@@ -91,48 +91,48 @@ class Dash extends Power {
                 dataItem = Data.item;
                 switch (item3.kind) {
                     case Weapon(enumParam645):
-                        var30 = enumParam645;
+                        enumParam = enumParam645;
                     case Active(enumParam646):
-                        var30 = enumParam646;
+                        enumParam = enumParam646;
                     case Talisman(enumParam647):
-                        var30 = enumParam647;
+                        enumParam = enumParam647;
                     case BagItem(enumParam648):
-                        var30 = enumParam648;
+                        enumParam = enumParam648;
                     case __D_Passive:
-                        var30 = null;
+                        enumParam = null;
                     case Consumable(enumParam649):
-                        var30 = enumParam649;
+                        enumParam = enumParam649;
                     case PreciousLoot(enumParam650):
-                        var30 = enumParam650;
+                        enumParam = enumParam650;
                     case Meta(enumParam651):
-                        var30 = enumParam651;
+                        enumParam = enumParam651;
                     case Perk(enumParam652):
-                        var30 = enumParam652;
+                        enumParam = enumParam652;
                     case Skin(enumParam653):
-                        var30 = enumParam653;
+                        enumParam = enumParam653;
                     case Head(enumParam654):
-                        var30 = enumParam654;
+                        enumParam = enumParam654;
                     case Aspect(enumParam655):
-                        var30 = enumParam655;
+                        enumParam = enumParam655;
                     case BossRushStatueUnlock(enumParam656):
-                        var30 = enumParam656;
+                        enumParam = enumParam656;
                 }
-                item3._itemData = dataItem.byId.get(var30);
+                item3._itemData = dataItem.byId.get(enumParam);
             }
-            var25 = (cast item3._itemData);
+            itemData = (cast item3._itemData);
         }
-        this.range = cast(var25.props.range, Float);
-        var var45: Bool = (o.get_pf() != null) && ((o._level != null) && (((o._level == null ? null : o._level.map)) != null)) && (((o._level == null ? null : o._level.map)).hasColl(o.cx, o.cy + 1) && o.yr >= ((o._level == null ? null : o._level.map)).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0
+        this.range = cast(itemData.props.range, Float);
+        var flag: Bool = (o.get_pf() != null) && ((o._level != null) && (((o._level == null ? null : o._level.map)) != null)) && (((o._level == null ? null : o._level.map)).hasColl(o.cx, o.cy + 1) && o.yr >= ((o._level == null ? null : o._level.map)).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0
             || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({ var slopeMap: LevelMap = ((o._level == null ? null : o._level.map)); var sx: Int = o.cx; var sy: Int = o.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
-        if (var45) {
+        if (flag) {
             var pf: Platform = o.get_pf();
             var cxPlat: Int = o.cx;
             var rang_plat: Int = (this.dir == -1 ? cxPlat - pf.left : pf.left + pf.wid - 1 - cxPlat);
-            var var50: Bool;
+            var flag2: Bool;
             if (rang_plat < this.range) {
-                var var49: Rows.ItemRow2;
+                var itemData2: Rows.ItemRow2;
                 if (this.item == null) {
-                    var49 = null;
+                    itemData2 = null;
                 } else {
                     var item4: tool.InventItem;
                     item4 = this.item;
@@ -141,48 +141,48 @@ class Dash extends Power {
                         dataItem2 = Data.item;
                         switch (item4.kind) {
                             case Weapon(enumParam657):
-                                var30 = enumParam657;
+                                enumParam = enumParam657;
                             case Active(enumParam658):
-                                var30 = enumParam658;
+                                enumParam = enumParam658;
                             case Talisman(enumParam659):
-                                var30 = enumParam659;
+                                enumParam = enumParam659;
                             case BagItem(enumParam660):
-                                var30 = enumParam660;
+                                enumParam = enumParam660;
                             case __D_Passive:
-                                var30 = null;
+                                enumParam = null;
                             case Consumable(enumParam661):
-                                var30 = enumParam661;
+                                enumParam = enumParam661;
                             case PreciousLoot(enumParam662):
-                                var30 = enumParam662;
+                                enumParam = enumParam662;
                             case Meta(enumParam663):
-                                var30 = enumParam663;
+                                enumParam = enumParam663;
                             case Perk(enumParam664):
-                                var30 = enumParam664;
+                                enumParam = enumParam664;
                             case Skin(enumParam665):
-                                var30 = enumParam665;
+                                enumParam = enumParam665;
                             case Head(enumParam666):
-                                var30 = enumParam666;
+                                enumParam = enumParam666;
                             case Aspect(enumParam667):
-                                var30 = enumParam667;
+                                enumParam = enumParam667;
                             case BossRushStatueUnlock(enumParam668):
-                                var30 = enumParam668;
+                                enumParam = enumParam668;
                         }
-                        item4._itemData = dataItem2.byId.get(var30);
+                        item4._itemData = dataItem2.byId.get(enumParam);
                     }
-                    var49 = (cast item4._itemData);
+                    itemData2 = (cast item4._itemData);
                 }
-                var50 = rang_plat >= cast(var49.props.limit, Float) * this.range;
+                flag2 = rang_plat >= cast(itemData2.props.limit, Float) * this.range;
             } else {
-                var50 = false;
+                flag2 = false;
             }
-            if (var50) {
+            if (flag2) {
                 this.range = rang_plat;
             }
         }
-        var oYr2: Float = o.yr;
-        var var283: Rows.ItemRow2;
+        var oYr: Float = o.yr;
+        var itemData3: Rows.ItemRow2;
         if (this.item == null) {
-            var283 = null;
+            itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
             if (item5._itemData == null) {
@@ -190,37 +190,37 @@ class Dash extends Power {
                 dataItem3 = Data.item;
                 switch (item5.kind) {
                     case Weapon(enumParam669):
-                        var30 = enumParam669;
+                        enumParam = enumParam669;
                     case Active(enumParam670):
-                        var30 = enumParam670;
+                        enumParam = enumParam670;
                     case Talisman(enumParam671):
-                        var30 = enumParam671;
+                        enumParam = enumParam671;
                     case BagItem(enumParam672):
-                        var30 = enumParam672;
+                        enumParam = enumParam672;
                     case __D_Passive:
-                        var30 = null;
+                        enumParam = null;
                     case Consumable(enumParam673):
-                        var30 = enumParam673;
+                        enumParam = enumParam673;
                     case PreciousLoot(enumParam674):
-                        var30 = enumParam674;
+                        enumParam = enumParam674;
                     case Meta(enumParam675):
-                        var30 = enumParam675;
+                        enumParam = enumParam675;
                     case Perk(enumParam676):
-                        var30 = enumParam676;
+                        enumParam = enumParam676;
                     case Skin(enumParam677):
-                        var30 = enumParam677;
+                        enumParam = enumParam677;
                     case Head(enumParam678):
-                        var30 = enumParam678;
+                        enumParam = enumParam678;
                     case Aspect(enumParam679):
-                        var30 = enumParam679;
+                        enumParam = enumParam679;
                     case BossRushStatueUnlock(enumParam680):
-                        var30 = enumParam680;
+                        enumParam = enumParam680;
                 }
-                item5._itemData = dataItem3.byId.get(var30);
+                item5._itemData = dataItem3.byId.get(enumParam);
             }
-            var283 = (cast item5._itemData);
+            itemData3 = (cast item5._itemData);
         }
-        if (oYr2 < cast(var283.props.height, Float)) {
+        if (oYr < cast(itemData3.props.height, Float)) {
             o.cy -= 1;
             o.yr = 1.0;
         }
@@ -228,57 +228,57 @@ class Dash extends Power {
         for (i1 in 1...Std.int(this.range + 1.0)) {
             var owner5: Entity;
             owner5 = this.owner;
-            var var311: LevelMap = (owner5._level == null ? null : owner5._level.map);
+            var levelMap: LevelMap = (owner5._level == null ? null : owner5._level.map);
             var spotK: Int = 3;
-            var var321: Int;
-            var321 = o.cx + this.dir * i1 + o.cy * var311.wid;
-            var var324: Bool;
-            if (var321 >= var311.fastSpots.length) {
-                var324 = false;
+            var n: Int;
+            n = o.cx + this.dir * i1 + o.cy * levelMap.wid;
+            var flag3: Bool;
+            if (n >= levelMap.fastSpots.length) {
+                flag3 = false;
             } else {
-                var var53: SpotFlags;
-                var53 = var311.fastSpots[var321];
-                                if (var53 != null && (spotK > 31 ? var53.high : var53.low) & 1 << spotK != 0) { var324 = true; } else { var324 = false; }
+                var fastSpot: SpotFlags;
+                fastSpot = levelMap.fastSpots[n];
+                                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag3 = true; } else { flag3 = false; }
             }
-            var var59: Bool;
-            if (!var324) {
+            var hasColl: Bool;
+            if (!flag3) {
                 var owner2: Entity;
                 owner2 = this.owner;
                 if (!(((owner2._level == null ? null : owner2._level.map)).hasColl((o.cx + this.dir * i1), o.cy))) {
                     var owner3: Entity;
                     owner3 = this.owner;
-                    var59 = ((owner3._level == null ? null : owner3._level.map)).hasColl((o.cx + this.dir * i1), (o.cy - 1));
+                    hasColl = ((owner3._level == null ? null : owner3._level.map)).hasColl((o.cx + this.dir * i1), (o.cy - 1));
                 } else {
-                    var59 = true;
+                    hasColl = true;
                 }
             } else {
-                var59 = false;
+                hasColl = false;
             }
-            if (var59) {
+            if (hasColl) {
                 var canGoThrough: Bool;
                 canGoThrough = false;
                 if (this.owner._level != null) {
                     for (entity in this.owner._level.listCurrentQuadElements) {
                         if (entity.cx == o.cx + this.dir * i1 && entity.cy == o.cy) {
-                            var var406: Bool;
+                            var flag4: Bool;
                             if (Std.is(entity, en.inter.BreakableTile)) {
-                                var var66: Null<Int>;
-                                var66 = 5;
+                                var n2: Null<Int>;
+                                n2 = 5;
                                 var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                                 infosFlagsProps = this.owner._level.map.infos.flagsProps;
                                 var omitted24590: Null<Int> = null;
                                 if (omitted24590 != null) {
-                                    var406 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                                    flag4 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
                                 } else {
                                     var omitted24858: Null<Int> = null;
-                                    var406 = (omitted24858 != null ? infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0 : (var66 != null ? infosFlagsProps.gameplayFlags & 1 << cast(var66, Int) != 0 : (omitted != null ? infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0 : omitted == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0)));
+                                    flag4 = (omitted24858 != null ? infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0 : (n2 != null ? infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0 : (omitted != null ? infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0 : omitted == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0)));
                                 }
-                                canGoThrough = var406;
+                                canGoThrough = flag4;
                             } else {
-                                var406 = false;
+                                flag4 = false;
                                 canGoThrough = false;
                             }
-                            if (var406) {
+                            if (flag4) {
                                 break;
                             }
                         }
@@ -287,10 +287,10 @@ class Dash extends Power {
                 if (canGoThrough) {
                     continue;
                 }
-                var var51: Float;
-                var51 = i1;
-                var51 -= 0.5;
-                this.range = var51;
+                var i1_2: Float;
+                i1_2 = i1;
+                i1_2 -= 0.5;
+                this.range = i1_2;
                 break;
             }
         }
@@ -312,9 +312,9 @@ class Dash extends Power {
         (cast this.owner : en.Hero).cancelMainSkills(null);
         (cast this.owner : en.Hero).cancelVelocities();
         var owner6: en.Hero = (cast this.owner : en.Hero);
-        var var91: Rows.ItemRow2;
+        var itemData4: Rows.ItemRow2;
         if (this.item == null) {
-            var91 = null;
+            itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
             if (item6._itemData == null) {
@@ -322,41 +322,41 @@ class Dash extends Power {
                 dataItem4 = Data.item;
                 switch (item6.kind) {
                     case Weapon(enumParam681):
-                        var30 = enumParam681;
+                        enumParam = enumParam681;
                     case Active(enumParam682):
-                        var30 = enumParam682;
+                        enumParam = enumParam682;
                     case Talisman(enumParam683):
-                        var30 = enumParam683;
+                        enumParam = enumParam683;
                     case BagItem(enumParam684):
-                        var30 = enumParam684;
+                        enumParam = enumParam684;
                     case __D_Passive:
-                        var30 = null;
+                        enumParam = null;
                     case Consumable(enumParam685):
-                        var30 = enumParam685;
+                        enumParam = enumParam685;
                     case PreciousLoot(enumParam686):
-                        var30 = enumParam686;
+                        enumParam = enumParam686;
                     case Meta(enumParam687):
-                        var30 = enumParam687;
+                        enumParam = enumParam687;
                     case Perk(enumParam688):
-                        var30 = enumParam688;
+                        enumParam = enumParam688;
                     case Skin(enumParam689):
-                        var30 = enumParam689;
+                        enumParam = enumParam689;
                     case Head(enumParam690):
-                        var30 = enumParam690;
+                        enumParam = enumParam690;
                     case Aspect(enumParam691):
-                        var30 = enumParam691;
+                        enumParam = enumParam691;
                     case BossRushStatueUnlock(enumParam692):
-                        var30 = enumParam692;
+                        enumParam = enumParam692;
                 }
-                item6._itemData = dataItem4.byId.get(var30);
+                item6._itemData = dataItem4.byId.get(enumParam);
             }
-            var91 = (cast item6._itemData);
+            itemData4 = (cast item6._itemData);
         }
-        owner6.setAffectS(13, cast(var91.props.cooldown, Float));
+        owner6.setAffectS(13, cast(itemData4.props.cooldown, Float));
         var owner4: en.Hero = (cast this.owner : en.Hero);
-        var var93: Rows.ItemRow2;
+        var itemData5: Rows.ItemRow2;
         if (this.item == null) {
-            var93 = null;
+            itemData5 = null;
         } else {
             var item7: tool.InventItem = this.item;
             if (item7._itemData == null) {
@@ -364,41 +364,41 @@ class Dash extends Power {
                 dataItem5 = Data.item;
                 switch (item7.kind) {
                     case Weapon(enumParam693):
-                        var30 = enumParam693;
+                        enumParam = enumParam693;
                     case Active(enumParam694):
-                        var30 = enumParam694;
+                        enumParam = enumParam694;
                     case Talisman(enumParam695):
-                        var30 = enumParam695;
+                        enumParam = enumParam695;
                     case BagItem(enumParam696):
-                        var30 = enumParam696;
+                        enumParam = enumParam696;
                     case __D_Passive:
-                        var30 = null;
+                        enumParam = null;
                     case Consumable(enumParam697):
-                        var30 = enumParam697;
+                        enumParam = enumParam697;
                     case PreciousLoot(enumParam698):
-                        var30 = enumParam698;
+                        enumParam = enumParam698;
                     case Meta(enumParam699):
-                        var30 = enumParam699;
+                        enumParam = enumParam699;
                     case Perk(enumParam700):
-                        var30 = enumParam700;
+                        enumParam = enumParam700;
                     case Skin(enumParam701):
-                        var30 = enumParam701;
+                        enumParam = enumParam701;
                     case Head(enumParam702):
-                        var30 = enumParam702;
+                        enumParam = enumParam702;
                     case Aspect(enumParam703):
-                        var30 = enumParam703;
+                        enumParam = enumParam703;
                     case BossRushStatueUnlock(enumParam704):
-                        var30 = enumParam704;
+                        enumParam = enumParam704;
                 }
-                item7._itemData = dataItem5.byId.get(var30);
+                item7._itemData = dataItem5.byId.get(enumParam);
             }
-            var93 = (cast item7._itemData);
+            itemData5 = (cast item7._itemData);
         }
-        owner4.setAffectS(4, cast(var93.props.cooldown, Float));
+        owner4.setAffectS(4, cast(itemData5.props.cooldown, Float));
         (cast this.owner : en.Hero).hasGravity = false;
-        var var95: Rows.ItemRow2;
+        var itemData6: Rows.ItemRow2;
         if (this.item == null) {
-            var95 = null;
+            itemData6 = null;
         } else {
             var item8: tool.InventItem = this.item;
             if (item8._itemData == null) {
@@ -406,40 +406,40 @@ class Dash extends Power {
                 dataItem6 = Data.item;
                 switch (item8.kind) {
                     case Weapon(enumParam705):
-                        var30 = enumParam705;
+                        enumParam = enumParam705;
                     case Active(enumParam706):
-                        var30 = enumParam706;
+                        enumParam = enumParam706;
                     case Talisman(enumParam707):
-                        var30 = enumParam707;
+                        enumParam = enumParam707;
                     case BagItem(enumParam708):
-                        var30 = enumParam708;
+                        enumParam = enumParam708;
                     case __D_Passive:
-                        var30 = null;
+                        enumParam = null;
                     case Consumable(enumParam709):
-                        var30 = enumParam709;
+                        enumParam = enumParam709;
                     case PreciousLoot(enumParam710):
-                        var30 = enumParam710;
+                        enumParam = enumParam710;
                     case Meta(enumParam711):
-                        var30 = enumParam711;
+                        enumParam = enumParam711;
                     case Perk(enumParam712):
-                        var30 = enumParam712;
+                        enumParam = enumParam712;
                     case Skin(enumParam713):
-                        var30 = enumParam713;
+                        enumParam = enumParam713;
                     case Head(enumParam714):
-                        var30 = enumParam714;
+                        enumParam = enumParam714;
                     case Aspect(enumParam715):
-                        var30 = enumParam715;
+                        enumParam = enumParam715;
                     case BossRushStatueUnlock(enumParam716):
-                        var30 = enumParam716;
+                        enumParam = enumParam716;
                 }
-                item8._itemData = dataItem6.byId.get(var30);
+                item8._itemData = dataItem6.byId.get(enumParam);
             }
-            var95 = (cast item8._itemData);
+            itemData6 = (cast item8._itemData);
         }
-        var propsRange2: Null<Float> = var95.props.range;
-        var var96: Rows.ItemRow2;
+        var propsRange: Null<Float> = itemData6.props.range;
+        var itemData7: Rows.ItemRow2;
         if (this.item == null) {
-            var96 = null;
+            itemData7 = null;
         } else {
             var item9: tool.InventItem = this.item;
             if (item9._itemData == null) {
@@ -447,42 +447,42 @@ class Dash extends Power {
                 dataItem7 = Data.item;
                 switch (item9.kind) {
                     case Weapon(enumParam717):
-                        var30 = enumParam717;
+                        enumParam = enumParam717;
                     case Active(enumParam718):
-                        var30 = enumParam718;
+                        enumParam = enumParam718;
                     case Talisman(enumParam719):
-                        var30 = enumParam719;
+                        enumParam = enumParam719;
                     case BagItem(enumParam720):
-                        var30 = enumParam720;
+                        enumParam = enumParam720;
                     case __D_Passive:
-                        var30 = null;
+                        enumParam = null;
                     case Consumable(enumParam721):
-                        var30 = enumParam721;
+                        enumParam = enumParam721;
                     case PreciousLoot(enumParam722):
-                        var30 = enumParam722;
+                        enumParam = enumParam722;
                     case Meta(enumParam723):
-                        var30 = enumParam723;
+                        enumParam = enumParam723;
                     case Perk(enumParam724):
-                        var30 = enumParam724;
+                        enumParam = enumParam724;
                     case Skin(enumParam725):
-                        var30 = enumParam725;
+                        enumParam = enumParam725;
                     case Head(enumParam726):
-                        var30 = enumParam726;
+                        enumParam = enumParam726;
                     case Aspect(enumParam727):
-                        var30 = enumParam727;
+                        enumParam = enumParam727;
                     case BossRushStatueUnlock(enumParam728):
-                        var30 = enumParam728;
+                        enumParam = enumParam728;
                 }
-                item9._itemData = dataItem7.byId.get(var30);
+                item9._itemData = dataItem7.byId.get(enumParam);
             }
-            var96 = (cast item9._itemData);
+            itemData7 = (cast item9._itemData);
         }
-        var ratioF: Float = cast(propsRange2, Float) / cast(var96.props.speed, Float);
+        var ratioF: Float = cast(propsRange, Float) / cast(itemData7.props.speed, Float);
         var owner7: en.Hero = (cast this.owner : en.Hero);
-        var var607: Float = ratioF / 60.0;
-        var var97: Rows.ItemRow2;
+        var value2: Float = ratioF / 60.0;
+        var itemData8: Rows.ItemRow2;
         if (this.item == null) {
-            var97 = null;
+            itemData8 = null;
         } else {
             var item10: tool.InventItem = this.item;
             if (item10._itemData == null) {
@@ -490,37 +490,37 @@ class Dash extends Power {
                 dataItem8 = Data.item;
                 switch (item10.kind) {
                     case Weapon(enumParam729):
-                        var30 = enumParam729;
+                        enumParam = enumParam729;
                     case Active(enumParam730):
-                        var30 = enumParam730;
+                        enumParam = enumParam730;
                     case Talisman(enumParam731):
-                        var30 = enumParam731;
+                        enumParam = enumParam731;
                     case BagItem(enumParam732):
-                        var30 = enumParam732;
+                        enumParam = enumParam732;
                     case __D_Passive:
-                        var30 = null;
+                        enumParam = null;
                     case Consumable(enumParam733):
-                        var30 = enumParam733;
+                        enumParam = enumParam733;
                     case PreciousLoot(enumParam734):
-                        var30 = enumParam734;
+                        enumParam = enumParam734;
                     case Meta(enumParam735):
-                        var30 = enumParam735;
+                        enumParam = enumParam735;
                     case Perk(enumParam736):
-                        var30 = enumParam736;
+                        enumParam = enumParam736;
                     case Skin(enumParam737):
-                        var30 = enumParam737;
+                        enumParam = enumParam737;
                     case Head(enumParam738):
-                        var30 = enumParam738;
+                        enumParam = enumParam738;
                     case Aspect(enumParam739):
-                        var30 = enumParam739;
+                        enumParam = enumParam739;
                     case BossRushStatueUnlock(enumParam740):
-                        var30 = enumParam740;
+                        enumParam = enumParam740;
                 }
-                item10._itemData = dataItem8.byId.get(var30);
+                item10._itemData = dataItem8.byId.get(enumParam);
             }
-            var97 = (cast item10._itemData);
+            itemData8 = (cast item10._itemData);
         }
-        owner7.setAffectS(22, var607 + cast(var97.props.buff, Float));
+        owner7.setAffectS(22, value2 + cast(itemData8.props.buff, Float));
         this.isDashing = true;
         if (isBack) {
             Boot.ME.cancelSlowMo();
@@ -537,11 +537,11 @@ class Dash extends Power {
         (cast this.owner : en.Hero).spr.get_anim().play("dash", null, null);
         if (!this.isBack) {
             (cast this.owner : en.Hero).transformInventoryItem(this.item, null);
-            var var12: Boot = Boot.ME;
-            var var14: Rows.ItemRow2;
-            var var19: String;
+            var me: Boot = Boot.ME;
+            var itemData: Rows.ItemRow2;
+            var enumParam: String;
             if (this.item == null) {
-                var14 = null;
+                itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
@@ -552,40 +552,40 @@ class Dash extends Power {
                     kind2 = item3.kind;
                     switch (kind2) {
                         case Weapon(enumParam140):
-                            var19 = enumParam140;
+                            enumParam = enumParam140;
                         case Active(enumParam141):
-                            var19 = enumParam141;
+                            enumParam = enumParam141;
                         case Talisman(enumParam142):
-                            var19 = enumParam142;
+                            enumParam = enumParam142;
                         case BagItem(enumParam143):
-                            var19 = enumParam143;
+                            enumParam = enumParam143;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam144):
-                            var19 = enumParam144;
+                            enumParam = enumParam144;
                         case PreciousLoot(enumParam145):
-                            var19 = enumParam145;
+                            enumParam = enumParam145;
                         case Meta(enumParam146):
-                            var19 = enumParam146;
+                            enumParam = enumParam146;
                         case Perk(enumParam147):
-                            var19 = enumParam147;
+                            enumParam = enumParam147;
                         case Skin(enumParam148):
-                            var19 = enumParam148;
+                            enumParam = enumParam148;
                         case Head(enumParam149):
-                            var19 = enumParam149;
+                            enumParam = enumParam149;
                         case Aspect(enumParam150):
-                            var19 = enumParam150;
+                            enumParam = enumParam150;
                         case BossRushStatueUnlock(enumParam151):
-                            var19 = enumParam151;
+                            enumParam = enumParam151;
                     }
-                    item3._itemData = dataItem.byId.get(var19);
+                    item3._itemData = dataItem.byId.get(enumParam);
                 }
-                var14 = (cast item3._itemData);
+                itemData = (cast item3._itemData);
             }
-            var commonPropsAutoTransformAfter: Null<Float> = var14.commonProps.autoTransformAfter;
-            var var24: Rows.ItemRow2;
+            var commonPropsAutoTransformAfter: Null<Float> = itemData.commonProps.autoTransformAfter;
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var24 = null;
+                itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
@@ -596,42 +596,42 @@ class Dash extends Power {
                     kind3 = item4.kind;
                     switch (kind3) {
                         case Weapon(enumParam152):
-                            var19 = enumParam152;
+                            enumParam = enumParam152;
                         case Active(enumParam153):
-                            var19 = enumParam153;
+                            enumParam = enumParam153;
                         case Talisman(enumParam154):
-                            var19 = enumParam154;
+                            enumParam = enumParam154;
                         case BagItem(enumParam155):
-                            var19 = enumParam155;
+                            enumParam = enumParam155;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam156):
-                            var19 = enumParam156;
+                            enumParam = enumParam156;
                         case PreciousLoot(enumParam157):
-                            var19 = enumParam157;
+                            enumParam = enumParam157;
                         case Meta(enumParam158):
-                            var19 = enumParam158;
+                            enumParam = enumParam158;
                         case Perk(enumParam159):
-                            var19 = enumParam159;
+                            enumParam = enumParam159;
                         case Skin(enumParam160):
-                            var19 = enumParam160;
+                            enumParam = enumParam160;
                         case Head(enumParam161):
-                            var19 = enumParam161;
+                            enumParam = enumParam161;
                         case Aspect(enumParam162):
-                            var19 = enumParam162;
+                            enumParam = enumParam162;
                         case BossRushStatueUnlock(enumParam163):
-                            var19 = enumParam163;
+                            enumParam = enumParam163;
                     }
-                    item4._itemData = dataItem2.byId.get(var19);
+                    item4._itemData = dataItem2.byId.get(enumParam);
                 }
-                var24 = (cast item4._itemData);
+                itemData2 = (cast item4._itemData);
             }
-            var12.slowMo(cast(commonPropsAutoTransformAfter, Float), cast(var24.props.speed2, Float), true, null);
+            me.slowMo(cast(commonPropsAutoTransformAfter, Float), cast(itemData2.props.speed2, Float), true, null);
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
-            var var32: Rows.ItemRow2;
+            var itemData3: Rows.ItemRow2;
             if (this.item == null) {
-                var32 = null;
+                itemData3 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
@@ -642,37 +642,37 @@ class Dash extends Power {
                     kind4 = item5.kind;
                     switch (kind4) {
                         case Weapon(enumParam164):
-                            var19 = enumParam164;
+                            enumParam = enumParam164;
                         case Active(enumParam165):
-                            var19 = enumParam165;
+                            enumParam = enumParam165;
                         case Talisman(enumParam166):
-                            var19 = enumParam166;
+                            enumParam = enumParam166;
                         case BagItem(enumParam167):
-                            var19 = enumParam167;
+                            enumParam = enumParam167;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam168):
-                            var19 = enumParam168;
+                            enumParam = enumParam168;
                         case PreciousLoot(enumParam169):
-                            var19 = enumParam169;
+                            enumParam = enumParam169;
                         case Meta(enumParam170):
-                            var19 = enumParam170;
+                            enumParam = enumParam170;
                         case Perk(enumParam171):
-                            var19 = enumParam171;
+                            enumParam = enumParam171;
                         case Skin(enumParam172):
-                            var19 = enumParam172;
+                            enumParam = enumParam172;
                         case Head(enumParam173):
-                            var19 = enumParam173;
+                            enumParam = enumParam173;
                         case Aspect(enumParam174):
-                            var19 = enumParam174;
+                            enumParam = enumParam174;
                         case BossRushStatueUnlock(enumParam175):
-                            var19 = enumParam175;
+                            enumParam = enumParam175;
                     }
-                    item5._itemData = dataItem3.byId.get(var19);
+                    item5._itemData = dataItem3.byId.get(enumParam);
                 }
-                var32 = (cast item5._itemData);
+                itemData3 = (cast item5._itemData);
             }
-            cd2._setF(-1946157056, cast(var32.commonProps.autoTransformAfter, Float) * cd3.baseFps, false);
+            cd2._setF(-1946157056, cast(itemData3.commonProps.autoTransformAfter, Float) * cd3.baseFps, false);
         }
     }
 
@@ -701,10 +701,10 @@ class Dash extends Power {
             return;
         }
         var owner2: Entity = this.owner;
-        var var64: Float = this.startX - (owner2.cx + owner2.xr) * 24.0;
+        var value: Float = this.startX - (owner2.cx + owner2.xr) * 24.0;
         var owner3: Entity = this.owner;
-        var var71: Float = this.prevX - (owner3.cx + owner3.xr) * 24.0;
-        var w: Float = Math.min((var64 < 0.0 ? -var64 : var64), (var71 < 0.0 ? -var71 : var71)) + 24.0;
+        var value2: Float = this.prevX - (owner3.cx + owner3.xr) * 24.0;
+        var w: Float = Math.min((value < 0.0 ? -value : value), (value2 < 0.0 ? -value2 : value2)) + 24.0;
         var dashHitArea: tool.Area = new tool.Area(w, (cast this.owner : en.Hero).bodyHei * 24.0);
         dashHitArea.setRelativePos(this.owner, -(w / 2.0) + 12.0, 0.0);
         var owner5: Entity = this.owner;
@@ -712,20 +712,20 @@ class Dash extends Power {
         if (owner5._team == null) {
             e = null;
         } else {
-            var var87: tool.Team = owner5._team;
-            e = var87.opponentsIterator.reset(var87);
+            var team: tool.Team = owner5._team;
+            e = team.opponentsIterator.reset(team);
         }
-        var var47: String;
+        var enumParam: String;
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
-            var var93: Bool;
+            var flag: Bool;
             if (e1.life > 0 && !e1.destroyed) {
                 if (e1.useRectHitbox) {
                     if (dashHitArea.isCircle) {
-                        var var96: Float;
+                        var value3: Float;
                         if (dashHitArea.relativeTo == null) {
-                            var96 = dashHitArea.x;
+                            value3 = dashHitArea.x;
                         } else {
                             var dashHitAreaRelativeTo2: Entity;
                             dashHitAreaRelativeTo2 = dashHitArea.relativeTo;
@@ -735,11 +735,11 @@ class Dash extends Power {
                             cx3 = dashHitAreaRelativeTo2.cx;
                             var xr2: Float;
                             xr2 = dashHitAreaRelativeTo2.xr;
-                            var var103: Float;
-                            var103 = (cx3 + dashHitAreaRelativeTo2.xr) * 24.0;
+                            var value4: Float;
+                            value4 = (cx3 + dashHitAreaRelativeTo2.xr) * 24.0;
                             var dashHitAreaRelativeTo: Entity;
                             dashHitAreaRelativeTo = dashHitArea.relativeTo;
-                            var96 = var103 + dashHitArea.x * dashHitArea.relativeTo.dir;
+                            value3 = value4 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
                         var e1Cx: Int;
                         e1Cx = e1.cx;
@@ -747,19 +747,19 @@ class Dash extends Power {
                         e1Cx2 = e1.cx;
                         var e1Xr: Float;
                         e1Xr = e1.xr;
-                        var var112: Float;
-                        var112 = (e1Cx2 + e1.xr) * 24.0;
+                        var value5: Float;
+                        value5 = (e1Cx2 + e1.xr) * 24.0;
                         var e1Radius: Float;
                         e1Radius = e1.radius;
-                        var var114: Float;
-                        var114 = var112 - e1.radius;
+                        var value6: Float;
+                        value6 = value5 - e1.radius;
                         var dashHitAreaWidPx: Float;
                         dashHitAreaWidPx = dashHitArea.widPx;
-                        var var27: Bool;
-                        if (var96 >= var114 - dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                            var var125: Float;
+                        var flag2: Bool;
+                        if (value3 >= value6 - dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var value7: Float;
                             if (dashHitArea.relativeTo == null) {
-                                var125 = dashHitArea.x;
+                                value7 = dashHitArea.x;
                             } else {
                                 var dashHitAreaRelativeTo3: Entity;
                                 dashHitAreaRelativeTo3 = dashHitArea.relativeTo;
@@ -769,11 +769,11 @@ class Dash extends Power {
                                 cx5 = dashHitAreaRelativeTo3.cx;
                                 var xr3: Float;
                                 xr3 = dashHitAreaRelativeTo3.xr;
-                                var var132: Float;
-                                var132 = (cx5 + dashHitAreaRelativeTo3.xr) * 24.0;
+                                var value8: Float;
+                                value8 = (cx5 + dashHitAreaRelativeTo3.xr) * 24.0;
                                 var dashHitAreaRelativeTo4: Entity;
                                 dashHitAreaRelativeTo4 = dashHitArea.relativeTo;
-                                var125 = var132 + dashHitArea.x * dashHitArea.relativeTo.dir;
+                                value7 = value8 + dashHitArea.x * dashHitArea.relativeTo.dir;
                             }
                             var e1Cx3: Int;
                             e1Cx3 = e1.cx;
@@ -781,23 +781,23 @@ class Dash extends Power {
                             e1Cx4 = e1.cx;
                             var e1Xr2: Float;
                             e1Xr2 = e1.xr;
-                            var var143: Float;
-                            var143 = (e1Cx4 + e1.xr) * 24.0;
+                            var value9: Float;
+                            value9 = (e1Cx4 + e1.xr) * 24.0;
                             var e1Radius2: Float;
                             e1Radius2 = e1.radius;
-                            var var145: Float;
-                            var145 = var143 + e1.radius;
+                            var value10: Float;
+                            value10 = value9 + e1.radius;
                             var dashHitAreaWidPx2: Float;
                             dashHitAreaWidPx2 = dashHitArea.widPx;
-                            var27 = var125 < var145 + dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value7 < value10 + dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var27 = false;
+                            flag2 = false;
                         }
-                        var var31: Bool;
-                        if (var27) {
-                            var var156: Float;
+                        var flag3: Bool;
+                        if (flag2) {
+                            var value11: Float;
                             if (dashHitArea.relativeTo == null) {
-                                var156 = dashHitArea.y;
+                                value11 = dashHitArea.y;
                             } else {
                                 var dashHitAreaRelativeTo5: Entity;
                                 dashHitAreaRelativeTo5 = dashHitArea.relativeTo;
@@ -810,11 +810,11 @@ class Dash extends Power {
                                     cy3 = dashHitAreaRelativeTo6.cy;
                                     var yr2: Float;
                                     yr2 = dashHitAreaRelativeTo6.yr;
-                                    var var169: Float;
-                                    var169 = (cy3 + dashHitAreaRelativeTo6.yr) * 24.0;
+                                    var value12: Float;
+                                    value12 = (cy3 + dashHitAreaRelativeTo6.yr) * 24.0;
                                     var dashHitAreaRelativeTo7: Entity;
                                     dashHitAreaRelativeTo7 = dashHitArea.relativeTo;
-                                    var156 = var169 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
+                                    value11 = value12 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
                                     var dashHitAreaRelativeTo8: Entity;
                                     dashHitAreaRelativeTo8 = dashHitArea.relativeTo;
@@ -824,11 +824,11 @@ class Dash extends Power {
                                     cy5 = dashHitAreaRelativeTo8.cy;
                                     var yr3: Float;
                                     yr3 = dashHitAreaRelativeTo8.yr;
-                                    var var182: Float;
-                                    var182 = (cy5 + dashHitAreaRelativeTo8.yr) * 24.0;
+                                    var value13: Float;
+                                    value13 = (cy5 + dashHitAreaRelativeTo8.yr) * 24.0;
                                     var hei2: Float;
                                     hei2 = dashHitAreaRelativeTo8.hei;
-                                    var156 = var182 - dashHitAreaRelativeTo8.hei * 0.5 + dashHitArea.y;
+                                    value11 = value13 - dashHitAreaRelativeTo8.hei * 0.5 + dashHitArea.y;
                                 }
                             }
                             var e1Cy: Int;
@@ -837,26 +837,26 @@ class Dash extends Power {
                             e1Cy2 = e1.cy;
                             var e1Yr: Float;
                             e1Yr = e1.yr;
-                            var var193: Float;
-                            var193 = (e1Cy2 + e1.yr) * 24.0;
+                            var value14: Float;
+                            value14 = (e1Cy2 + e1.yr) * 24.0;
                             var e1Hei: Float;
                             e1Hei = e1.hei;
-                            var var197: Float;
-                            var197 = var193 - e1.hei * 0.5;
+                            var value15: Float;
+                            value15 = value14 - e1.hei * 0.5;
                             var e1Hei2: Float;
                             e1Hei2 = e1.hei;
-                            var var201: Float;
-                            var201 = var197 - e1.hei * 0.5;
+                            var value16: Float;
+                            value16 = value15 - e1.hei * 0.5;
                             var dashHitAreaWidPx3: Float;
                             dashHitAreaWidPx3 = dashHitArea.widPx;
-                            var31 = var156 >= var201 - dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value11 >= value16 - dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var31 = false;
+                            flag3 = false;
                         }
-                        if (var31) {
-                            var var213: Float;
+                        if (flag3) {
+                            var value17: Float;
                             if (dashHitArea.relativeTo == null) {
-                                var213 = dashHitArea.y;
+                                value17 = dashHitArea.y;
                             } else {
                                 var dashHitAreaRelativeTo9: Entity;
                                 dashHitAreaRelativeTo9 = dashHitArea.relativeTo;
@@ -869,11 +869,11 @@ class Dash extends Power {
                                     cy7 = dashHitAreaRelativeTo10.cy;
                                     var yr4: Float;
                                     yr4 = dashHitAreaRelativeTo10.yr;
-                                    var var229: Float;
-                                    var229 = (cy7 + dashHitAreaRelativeTo10.yr) * 24.0;
+                                    var value18: Float;
+                                    value18 = (cy7 + dashHitAreaRelativeTo10.yr) * 24.0;
                                     var dashHitAreaRelativeTo11: Entity;
                                     dashHitAreaRelativeTo11 = dashHitArea.relativeTo;
-                                    var213 = var229 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
+                                    value17 = value18 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
                                     var dashHitAreaRelativeTo12: Entity;
                                     dashHitAreaRelativeTo12 = dashHitArea.relativeTo;
@@ -883,11 +883,11 @@ class Dash extends Power {
                                     cy9 = dashHitAreaRelativeTo12.cy;
                                     var yr5: Float;
                                     yr5 = dashHitAreaRelativeTo12.yr;
-                                    var var242: Float;
-                                    var242 = (cy9 + dashHitAreaRelativeTo12.yr) * 24.0;
+                                    var value19: Float;
+                                    value19 = (cy9 + dashHitAreaRelativeTo12.yr) * 24.0;
                                     var hei3: Float;
                                     hei3 = dashHitAreaRelativeTo12.hei;
-                                    var213 = var242 - dashHitAreaRelativeTo12.hei * 0.5 + dashHitArea.y;
+                                    value17 = value19 - dashHitAreaRelativeTo12.hei * 0.5 + dashHitArea.y;
                                 }
                             }
                             var e1Cy3: Int;
@@ -896,26 +896,26 @@ class Dash extends Power {
                             e1Cy4 = e1.cy;
                             var e1Yr2: Float;
                             e1Yr2 = e1.yr;
-                            var var253: Float;
-                            var253 = (e1Cy4 + e1.yr) * 24.0;
+                            var value20: Float;
+                            value20 = (e1Cy4 + e1.yr) * 24.0;
                             var e1Hei3: Float;
                             e1Hei3 = e1.hei;
-                            var var257: Float;
-                            var257 = var253 - e1.hei * 0.5;
+                            var value21: Float;
+                            value21 = value20 - e1.hei * 0.5;
                             var e1Hei4: Float;
                             e1Hei4 = e1.hei;
-                            var var261: Float;
-                            var261 = var257 + e1.hei * 0.5;
+                            var value22: Float;
+                            value22 = value21 + e1.hei * 0.5;
                             var dashHitAreaWidPx4: Float;
                             dashHitAreaWidPx4 = dashHitArea.widPx;
-                            var93 = var213 < var261 + dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value17 < value22 + dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var93 = false;
+                            flag = false;
                         }
                     } else {
-                        var var275: Float;
+                        var value23: Float;
                         if (dashHitArea.relativeTo == null) {
-                            var275 = dashHitArea.x;
+                            value23 = dashHitArea.x;
                         } else {
                             var dashHitAreaRelativeTo13: Entity;
                             dashHitAreaRelativeTo13 = dashHitArea.relativeTo;
@@ -925,11 +925,11 @@ class Dash extends Power {
                             cx7 = dashHitAreaRelativeTo13.cx;
                             var xr4: Float;
                             xr4 = dashHitAreaRelativeTo13.xr;
-                            var var282: Float;
-                            var282 = (cx7 + dashHitAreaRelativeTo13.xr) * 24.0;
+                            var value24: Float;
+                            value24 = (cx7 + dashHitAreaRelativeTo13.xr) * 24.0;
                             var dashHitAreaRelativeTo14: Entity;
                             dashHitAreaRelativeTo14 = dashHitArea.relativeTo;
-                            var275 = var282 + dashHitArea.x * dashHitArea.relativeTo.dir;
+                            value23 = value24 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
                         var e1Cx5: Int;
                         e1Cx5 = e1.cx;
@@ -937,19 +937,19 @@ class Dash extends Power {
                         e1Cx6 = e1.cx;
                         var e1Xr3: Float;
                         e1Xr3 = e1.xr;
-                        var var293: Float;
-                        var293 = (e1Cx6 + e1.xr) * 24.0;
+                        var value25: Float;
+                        value25 = (e1Cx6 + e1.xr) * 24.0;
                         var e1Radius3: Float;
                         e1Radius3 = e1.radius;
-                        var var295: Float;
-                        var295 = var293 - e1.radius;
+                        var value26: Float;
+                        value26 = value25 - e1.radius;
                         var dashHitAreaWidPx5: Float;
                         dashHitAreaWidPx5 = dashHitArea.widPx;
-                        var var326: Bool;
-                        if (var275 >= var295 - dashHitArea.widPx * 0.5) {
-                            var var301: Float;
+                        var flag4: Bool;
+                        if (value23 >= value26 - dashHitArea.widPx * 0.5) {
+                            var value27: Float;
                             if (dashHitArea.relativeTo == null) {
-                                var301 = dashHitArea.x;
+                                value27 = dashHitArea.x;
                             } else {
                                 var dashHitAreaRelativeTo15: Entity;
                                 dashHitAreaRelativeTo15 = dashHitArea.relativeTo;
@@ -959,11 +959,11 @@ class Dash extends Power {
                                 cx9 = dashHitAreaRelativeTo15.cx;
                                 var xr5: Float;
                                 xr5 = dashHitAreaRelativeTo15.xr;
-                                var var308: Float;
-                                var308 = (cx9 + dashHitAreaRelativeTo15.xr) * 24.0;
+                                var value28: Float;
+                                value28 = (cx9 + dashHitAreaRelativeTo15.xr) * 24.0;
                                 var dashHitAreaRelativeTo16: Entity;
                                 dashHitAreaRelativeTo16 = dashHitArea.relativeTo;
-                                var301 = var308 + dashHitArea.x * dashHitArea.relativeTo.dir;
+                                value27 = value28 + dashHitArea.x * dashHitArea.relativeTo.dir;
                             }
                             var e1Cx7: Int;
                             e1Cx7 = e1.cx;
@@ -971,23 +971,23 @@ class Dash extends Power {
                             e1Cx8 = e1.cx;
                             var e1Xr4: Float;
                             e1Xr4 = e1.xr;
-                            var var319: Float;
-                            var319 = (e1Cx8 + e1.xr) * 24.0;
+                            var value29: Float;
+                            value29 = (e1Cx8 + e1.xr) * 24.0;
                             var e1Radius4: Float;
                             e1Radius4 = e1.radius;
-                            var var321: Float;
-                            var321 = var319 + e1.radius;
+                            var value30: Float;
+                            value30 = value29 + e1.radius;
                             var dashHitAreaWidPx6: Float;
                             dashHitAreaWidPx6 = dashHitArea.widPx;
-                            var326 = var301 < var321 + dashHitArea.widPx * 0.5;
+                            flag4 = value27 < value30 + dashHitArea.widPx * 0.5;
                         } else {
-                            var326 = false;
+                            flag4 = false;
                         }
-                        var var381: Bool;
-                        if (var326) {
-                            var var328: Float;
+                        var flag5: Bool;
+                        if (flag4) {
+                            var value31: Float;
                             if (dashHitArea.relativeTo == null) {
-                                var328 = dashHitArea.y;
+                                value31 = dashHitArea.y;
                             } else {
                                 var dashHitAreaRelativeTo17: Entity;
                                 dashHitAreaRelativeTo17 = dashHitArea.relativeTo;
@@ -1000,11 +1000,11 @@ class Dash extends Power {
                                     cy11 = dashHitAreaRelativeTo18.cy;
                                     var yr6: Float;
                                     yr6 = dashHitAreaRelativeTo18.yr;
-                                    var var344: Float;
-                                    var344 = (cy11 + dashHitAreaRelativeTo18.yr) * 24.0;
+                                    var value32: Float;
+                                    value32 = (cy11 + dashHitAreaRelativeTo18.yr) * 24.0;
                                     var dashHitAreaRelativeTo19: Entity;
                                     dashHitAreaRelativeTo19 = dashHitArea.relativeTo;
-                                    var328 = var344 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
+                                    value31 = value32 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
                                     var dashHitAreaRelativeTo20: Entity;
                                     dashHitAreaRelativeTo20 = dashHitArea.relativeTo;
@@ -1014,11 +1014,11 @@ class Dash extends Power {
                                     cy13 = dashHitAreaRelativeTo20.cy;
                                     var yr7: Float;
                                     yr7 = dashHitAreaRelativeTo20.yr;
-                                    var var357: Float;
-                                    var357 = (cy13 + dashHitAreaRelativeTo20.yr) * 24.0;
+                                    var value33: Float;
+                                    value33 = (cy13 + dashHitAreaRelativeTo20.yr) * 24.0;
                                     var hei4: Float;
                                     hei4 = dashHitAreaRelativeTo20.hei;
-                                    var328 = var357 - dashHitAreaRelativeTo20.hei * 0.5 + dashHitArea.y;
+                                    value31 = value33 - dashHitAreaRelativeTo20.hei * 0.5 + dashHitArea.y;
                                 }
                             }
                             var e1Cy5: Int;
@@ -1027,26 +1027,26 @@ class Dash extends Power {
                             e1Cy6 = e1.cy;
                             var e1Yr3: Float;
                             e1Yr3 = e1.yr;
-                            var var368: Float;
-                            var368 = (e1Cy6 + e1.yr) * 24.0;
+                            var value34: Float;
+                            value34 = (e1Cy6 + e1.yr) * 24.0;
                             var e1Hei5: Float;
                             e1Hei5 = e1.hei;
-                            var var372: Float;
-                            var372 = var368 - e1.hei * 0.5;
+                            var value35: Float;
+                            value35 = value34 - e1.hei * 0.5;
                             var e1Hei6: Float;
                             e1Hei6 = e1.hei;
-                            var var376: Float;
-                            var376 = var372 - e1.hei * 0.5;
+                            var value36: Float;
+                            value36 = value35 - e1.hei * 0.5;
                             var dashHitAreaHeiPx: Float;
                             dashHitAreaHeiPx = dashHitArea.heiPx;
-                            var381 = var328 >= var376 - dashHitArea.heiPx * 0.5;
+                            flag5 = value31 >= value36 - dashHitArea.heiPx * 0.5;
                         } else {
-                            var381 = false;
+                            flag5 = false;
                         }
-                        if (var381) {
-                            var var383: Float;
+                        if (flag5) {
+                            var value37: Float;
                             if (dashHitArea.relativeTo == null) {
-                                var383 = dashHitArea.y;
+                                value37 = dashHitArea.y;
                             } else {
                                 var dashHitAreaRelativeTo21: Entity;
                                 dashHitAreaRelativeTo21 = dashHitArea.relativeTo;
@@ -1059,11 +1059,11 @@ class Dash extends Power {
                                     cy15 = dashHitAreaRelativeTo22.cy;
                                     var yr8: Float;
                                     yr8 = dashHitAreaRelativeTo22.yr;
-                                    var var399: Float;
-                                    var399 = (cy15 + dashHitAreaRelativeTo22.yr) * 24.0;
+                                    var value38: Float;
+                                    value38 = (cy15 + dashHitAreaRelativeTo22.yr) * 24.0;
                                     var dashHitAreaRelativeTo23: Entity;
                                     dashHitAreaRelativeTo23 = dashHitArea.relativeTo;
-                                    var383 = var399 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
+                                    value37 = value38 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
                                     var dashHitAreaRelativeTo24: Entity;
                                     dashHitAreaRelativeTo24 = dashHitArea.relativeTo;
@@ -1073,11 +1073,11 @@ class Dash extends Power {
                                     cy17 = dashHitAreaRelativeTo24.cy;
                                     var yr9: Float;
                                     yr9 = dashHitAreaRelativeTo24.yr;
-                                    var var412: Float;
-                                    var412 = (cy17 + dashHitAreaRelativeTo24.yr) * 24.0;
+                                    var value39: Float;
+                                    value39 = (cy17 + dashHitAreaRelativeTo24.yr) * 24.0;
                                     var hei5: Float;
                                     hei5 = dashHitAreaRelativeTo24.hei;
-                                    var383 = var412 - dashHitAreaRelativeTo24.hei * 0.5 + dashHitArea.y;
+                                    value37 = value39 - dashHitAreaRelativeTo24.hei * 0.5 + dashHitArea.y;
                                 }
                             }
                             var e1Cy7: Int;
@@ -1086,28 +1086,28 @@ class Dash extends Power {
                             e1Cy8 = e1.cy;
                             var e1Yr4: Float;
                             e1Yr4 = e1.yr;
-                            var var423: Float;
-                            var423 = (e1Cy8 + e1.yr) * 24.0;
+                            var value40: Float;
+                            value40 = (e1Cy8 + e1.yr) * 24.0;
                             var e1Hei7: Float;
                             e1Hei7 = e1.hei;
-                            var var427: Float;
-                            var427 = var423 - e1.hei * 0.5;
+                            var value41: Float;
+                            value41 = value40 - e1.hei * 0.5;
                             var e1Hei8: Float;
                             e1Hei8 = e1.hei;
-                            var var431: Float;
-                            var431 = var427 + e1.hei * 0.5;
+                            var value42: Float;
+                            value42 = value41 + e1.hei * 0.5;
                             var dashHitAreaHeiPx2: Float;
                             dashHitAreaHeiPx2 = dashHitArea.heiPx;
-                            var93 = var383 < var431 + dashHitArea.heiPx * 0.5;
+                            flag = value37 < value42 + dashHitArea.heiPx * 0.5;
                         } else {
-                            var93 = false;
+                            flag = false;
                         }
                     }
                 } else {
                     if (dashHitArea.isCircle) {
-                        var var441: Float;
+                        var value43: Float;
                         if (dashHitArea.relativeTo == null) {
-                            var441 = dashHitArea.x;
+                            value43 = dashHitArea.x;
                         } else {
                             var dashHitAreaRelativeTo25: Entity;
                             dashHitAreaRelativeTo25 = dashHitArea.relativeTo;
@@ -1117,15 +1117,15 @@ class Dash extends Power {
                             cx11 = dashHitAreaRelativeTo25.cx;
                             var xr6: Float;
                             xr6 = dashHitAreaRelativeTo25.xr;
-                            var var446: Float;
-                            var446 = cx11 + dashHitAreaRelativeTo25.xr;
+                            var value44: Float;
+                            value44 = cx11 + dashHitAreaRelativeTo25.xr;
                             var dashHitAreaRelativeTo26: Entity;
                             dashHitAreaRelativeTo26 = dashHitArea.relativeTo;
-                            var441 = var446 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
+                            value43 = value44 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
-                        var var457: Float;
+                        var value45: Float;
                         if (dashHitArea.relativeTo == null) {
-                            var457 = dashHitArea.y;
+                            value45 = dashHitArea.y;
                         } else {
                             var dashHitAreaRelativeTo27: Entity;
                             dashHitAreaRelativeTo27 = dashHitArea.relativeTo;
@@ -1138,11 +1138,11 @@ class Dash extends Power {
                                 cy19 = dashHitAreaRelativeTo28.cy;
                                 var yr10: Float;
                                 yr10 = dashHitAreaRelativeTo28.yr;
-                                var var471: Float;
-                                var471 = cy19 + dashHitAreaRelativeTo28.yr;
+                                var value46: Float;
+                                value46 = cy19 + dashHitAreaRelativeTo28.yr;
                                 var dashHitAreaRelativeTo29: Entity;
                                 dashHitAreaRelativeTo29 = dashHitArea.relativeTo;
-                                var457 = var471 * 24.0 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
+                                value45 = value46 * 24.0 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                             } else {
                                 var dashHitAreaRelativeTo30: Entity;
                                 dashHitAreaRelativeTo30 = dashHitArea.relativeTo;
@@ -1152,11 +1152,11 @@ class Dash extends Power {
                                 cy21 = dashHitAreaRelativeTo30.cy;
                                 var yr11: Float;
                                 yr11 = dashHitAreaRelativeTo30.yr;
-                                var var485: Float;
-                                var485 = cy21 + dashHitAreaRelativeTo30.yr;
+                                var value47: Float;
+                                value47 = cy21 + dashHitAreaRelativeTo30.yr;
                                 var hei6: Float;
                                 hei6 = dashHitAreaRelativeTo30.hei;
-                                var457 = var485 * 24.0 - dashHitAreaRelativeTo30.hei * 0.5 + dashHitArea.y;
+                                value45 = value47 * 24.0 - dashHitAreaRelativeTo30.hei * 0.5 + dashHitArea.y;
                             }
                         }
                         var e1Cx9: Int;
@@ -1165,39 +1165,39 @@ class Dash extends Power {
                         e1Cx10 = e1.cx;
                         var e1Xr5: Float;
                         e1Xr5 = e1.xr;
-                        var var499: Float;
-                        var499 = (e1Cx10 + e1.xr) * 24.0;
+                        var value48: Float;
+                        value48 = (e1Cx10 + e1.xr) * 24.0;
                         var e1Cy9: Int;
                         e1Cy9 = e1.cy;
                         var e1Cy10: Float;
                         e1Cy10 = e1.cy;
                         var e1Yr5: Float;
                         e1Yr5 = e1.yr;
-                        var var505: Float;
-                        var505 = (e1Cy10 + e1.yr) * 24.0;
+                        var value49: Float;
+                        value49 = (e1Cy10 + e1.yr) * 24.0;
                         var e1Hei9: Float;
                         e1Hei9 = e1.hei;
-                        var var509: Float;
-                        var509 = var505 - e1.hei * 0.5;
+                        var value50: Float;
+                        value50 = value49 - e1.hei * 0.5;
                         var dashHitAreaWidPx7: Float;
                         dashHitAreaWidPx7 = dashHitArea.widPx;
-                        var var522: Float;
-                        var522 = dashHitArea.widPx / 24.0 * 24.0 * 0.5;
+                        var value51: Float;
+                        value51 = dashHitArea.widPx / 24.0 * 24.0 * 0.5;
                         var e1Radius5: Float;
                         e1Radius5 = e1.radius;
-                        var var524: Float;
-                        var524 = var522 + e1.radius;
+                        var value52: Float;
+                        value52 = value51 + e1.radius;
                         var dashHitAreaWidPx8: Float;
                         dashHitAreaWidPx8 = dashHitArea.widPx;
-                        var var526: Float;
-                        var526 = dashHitArea.widPx / 24.0;
+                        var value53: Float;
+                        value53 = dashHitArea.widPx / 24.0;
                         var e1Radius6: Float;
                         e1Radius6 = e1.radius;
-                        var93 = (var441 - var499) * (var441 - var499) + (var457 - var509) * (var457 - var509) <= var524 * (var526 * 24.0 * 0.5 + e1.radius);
+                        flag = (value43 - value48) * (value43 - value48) + (value45 - value50) * (value45 - value50) <= value52 * (value53 * 24.0 * 0.5 + e1.radius);
                     } else {
-                        var var537: Float;
+                        var value54: Float;
                         if (dashHitArea.relativeTo == null) {
-                            var537 = dashHitArea.x;
+                            value54 = dashHitArea.x;
                         } else {
                             var dashHitAreaRelativeTo31: Entity;
                             dashHitAreaRelativeTo31 = dashHitArea.relativeTo;
@@ -1207,11 +1207,11 @@ class Dash extends Power {
                             cx13 = dashHitAreaRelativeTo31.cx;
                             var xr7: Float;
                             xr7 = dashHitAreaRelativeTo31.xr;
-                            var var542: Float;
-                            var542 = cx13 + dashHitAreaRelativeTo31.xr;
+                            var value55: Float;
+                            value55 = cx13 + dashHitAreaRelativeTo31.xr;
                             var dashHitAreaRelativeTo32: Entity;
                             dashHitAreaRelativeTo32 = dashHitArea.relativeTo;
-                            var537 = var542 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
+                            value54 = value55 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
                         var e1Cx11: Int;
                         e1Cx11 = e1.cx;
@@ -1219,19 +1219,19 @@ class Dash extends Power {
                         e1Cx12 = e1.cx;
                         var e1Xr6: Float;
                         e1Xr6 = e1.xr;
-                        var var556: Float;
-                        var556 = (e1Cx12 + e1.xr) * 24.0;
+                        var value56: Float;
+                        value56 = (e1Cx12 + e1.xr) * 24.0;
                         var dashHitAreaWidPx9: Float;
                         dashHitAreaWidPx9 = dashHitArea.widPx;
-                        var var560: Float;
-                        var560 = var537 - dashHitArea.widPx * 0.5;
+                        var value57: Float;
+                        value57 = value54 - dashHitArea.widPx * 0.5;
                         var e1Radius7: Float;
                         e1Radius7 = e1.radius;
-                        var var595: Bool;
-                        if (var556 >= var560 - e1.radius * 0.75) {
-                            var var567: Float;
+                        var flag6: Bool;
+                        if (value56 >= value57 - e1.radius * 0.75) {
+                            var value58: Float;
                             if (dashHitArea.relativeTo == null) {
-                                var567 = dashHitArea.x;
+                                value58 = dashHitArea.x;
                             } else {
                                 var dashHitAreaRelativeTo33: Entity;
                                 dashHitAreaRelativeTo33 = dashHitArea.relativeTo;
@@ -1241,11 +1241,11 @@ class Dash extends Power {
                                 cx15 = dashHitAreaRelativeTo33.cx;
                                 var xr8: Float;
                                 xr8 = dashHitAreaRelativeTo33.xr;
-                                var var572: Float;
-                                var572 = cx15 + dashHitAreaRelativeTo33.xr;
+                                var value59: Float;
+                                value59 = cx15 + dashHitAreaRelativeTo33.xr;
                                 var dashHitAreaRelativeTo34: Entity;
                                 dashHitAreaRelativeTo34 = dashHitArea.relativeTo;
-                                var567 = var572 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
+                                value58 = value59 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
                             }
                             var e1Cx13: Int;
                             e1Cx13 = e1.cx;
@@ -1253,23 +1253,23 @@ class Dash extends Power {
                             e1Cx14 = e1.cx;
                             var e1Xr7: Float;
                             e1Xr7 = e1.xr;
-                            var var584: Float;
-                            var584 = e1Cx14 + e1.xr;
+                            var value60: Float;
+                            value60 = e1Cx14 + e1.xr;
                             var dashHitAreaWidPx10: Float;
                             dashHitAreaWidPx10 = dashHitArea.widPx;
-                            var var590: Float;
-                            var590 = var567 + dashHitArea.widPx * 0.5;
+                            var value61: Float;
+                            value61 = value58 + dashHitArea.widPx * 0.5;
                             var e1Radius8: Float;
                             e1Radius8 = e1.radius;
-                            var595 = var584 * 24.0 < var590 + e1.radius * 0.75;
+                            flag6 = value60 * 24.0 < value61 + e1.radius * 0.75;
                         } else {
-                            var595 = false;
+                            flag6 = false;
                         }
-                        var var653: Bool;
-                        if (var595) {
-                            var var598: Float;
+                        var flag7: Bool;
+                        if (flag6) {
+                            var value62: Float;
                             if (dashHitArea.relativeTo == null) {
-                                var598 = dashHitArea.y;
+                                value62 = dashHitArea.y;
                             } else {
                                 var dashHitAreaRelativeTo35: Entity;
                                 dashHitAreaRelativeTo35 = dashHitArea.relativeTo;
@@ -1282,11 +1282,11 @@ class Dash extends Power {
                                     cy23 = dashHitAreaRelativeTo36.cy;
                                     var yr12: Float;
                                     yr12 = dashHitAreaRelativeTo36.yr;
-                                    var var612: Float;
-                                    var612 = cy23 + dashHitAreaRelativeTo36.yr;
+                                    var value63: Float;
+                                    value63 = cy23 + dashHitAreaRelativeTo36.yr;
                                     var dashHitAreaRelativeTo37: Entity;
                                     dashHitAreaRelativeTo37 = dashHitArea.relativeTo;
-                                    var598 = var612 * 24.0 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
+                                    value62 = value63 * 24.0 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
                                     var dashHitAreaRelativeTo38: Entity;
                                     dashHitAreaRelativeTo38 = dashHitArea.relativeTo;
@@ -1296,11 +1296,11 @@ class Dash extends Power {
                                     cy25 = dashHitAreaRelativeTo38.cy;
                                     var yr13: Float;
                                     yr13 = dashHitAreaRelativeTo38.yr;
-                                    var var626: Float;
-                                    var626 = cy25 + dashHitAreaRelativeTo38.yr;
+                                    var value64: Float;
+                                    value64 = cy25 + dashHitAreaRelativeTo38.yr;
                                     var hei7: Float;
                                     hei7 = dashHitAreaRelativeTo38.hei;
-                                    var598 = var626 * 24.0 - dashHitAreaRelativeTo38.hei * 0.5 + dashHitArea.y;
+                                    value62 = value64 * 24.0 - dashHitAreaRelativeTo38.hei * 0.5 + dashHitArea.y;
                                 }
                             }
                             var e1Cy11: Int;
@@ -1309,26 +1309,26 @@ class Dash extends Power {
                             e1Cy12 = e1.cy;
                             var e1Yr6: Float;
                             e1Yr6 = e1.yr;
-                            var var640: Float;
-                            var640 = (e1Cy12 + e1.yr) * 24.0;
+                            var value65: Float;
+                            value65 = (e1Cy12 + e1.yr) * 24.0;
                             var e1Hei10: Float;
                             e1Hei10 = e1.hei;
-                            var var644: Float;
-                            var644 = var640 - e1.hei * 0.5;
+                            var value66: Float;
+                            value66 = value65 - e1.hei * 0.5;
                             var dashHitAreaHeiPx3: Float;
                             dashHitAreaHeiPx3 = dashHitArea.heiPx;
-                            var var648: Float;
-                            var648 = var598 - dashHitArea.heiPx * 0.5;
+                            var value67: Float;
+                            value67 = value62 - dashHitArea.heiPx * 0.5;
                             var e1Radius9: Float;
                             e1Radius9 = e1.radius;
-                            var653 = var644 >= var648 - e1.radius * 0.75;
+                            flag7 = value66 >= value67 - e1.radius * 0.75;
                         } else {
-                            var653 = false;
+                            flag7 = false;
                         }
-                        if (var653) {
-                            var var656: Float;
+                        if (flag7) {
+                            var value68: Float;
                             if (dashHitArea.relativeTo == null) {
-                                var656 = dashHitArea.y;
+                                value68 = dashHitArea.y;
                             } else {
                                 var dashHitAreaRelativeTo39: Entity;
                                 dashHitAreaRelativeTo39 = dashHitArea.relativeTo;
@@ -1341,11 +1341,11 @@ class Dash extends Power {
                                     cy27 = dashHitAreaRelativeTo40.cy;
                                     var yr14: Float;
                                     yr14 = dashHitAreaRelativeTo40.yr;
-                                    var var670: Float;
-                                    var670 = cy27 + dashHitAreaRelativeTo40.yr;
+                                    var value69: Float;
+                                    value69 = cy27 + dashHitAreaRelativeTo40.yr;
                                     var dashHitAreaRelativeTo41: Entity;
                                     dashHitAreaRelativeTo41 = dashHitArea.relativeTo;
-                                    var656 = var670 * 24.0 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
+                                    value68 = value69 * 24.0 - dashHitArea.relativeTo.hei * 0.5 + dashHitArea.y;
                                 } else {
                                     var dashHitAreaRelativeTo42: Entity;
                                     dashHitAreaRelativeTo42 = dashHitArea.relativeTo;
@@ -1355,11 +1355,11 @@ class Dash extends Power {
                                     cy29 = dashHitAreaRelativeTo42.cy;
                                     var yr15: Float;
                                     yr15 = dashHitAreaRelativeTo42.yr;
-                                    var var684: Float;
-                                    var684 = cy29 + dashHitAreaRelativeTo42.yr;
+                                    var value70: Float;
+                                    value70 = cy29 + dashHitAreaRelativeTo42.yr;
                                     var hei8: Float;
                                     hei8 = dashHitAreaRelativeTo42.hei;
-                                    var656 = var684 * 24.0 - dashHitAreaRelativeTo42.hei * 0.5 + dashHitArea.y;
+                                    value68 = value70 * 24.0 - dashHitAreaRelativeTo42.hei * 0.5 + dashHitArea.y;
                                 }
                             }
                             var e1Cy13: Int;
@@ -1368,46 +1368,46 @@ class Dash extends Power {
                             e1Cy14 = e1.cy;
                             var e1Yr7: Float;
                             e1Yr7 = e1.yr;
-                            var var698: Float;
-                            var698 = (e1Cy14 + e1.yr) * 24.0;
+                            var value71: Float;
+                            value71 = (e1Cy14 + e1.yr) * 24.0;
                             var e1Hei11: Float;
                             e1Hei11 = e1.hei;
-                            var var702: Float;
-                            var702 = var698 - e1.hei * 0.5;
+                            var value72: Float;
+                            value72 = value71 - e1.hei * 0.5;
                             var dashHitAreaHeiPx4: Float;
                             dashHitAreaHeiPx4 = dashHitArea.heiPx;
-                            var var706: Float;
-                            var706 = var656 + dashHitArea.heiPx * 0.5;
+                            var value73: Float;
+                            value73 = value68 + dashHitArea.heiPx * 0.5;
                             var e1Radius10: Float;
                             e1Radius10 = e1.radius;
-                            var93 = var702 < var706 + e1.radius * 0.75;
+                            flag = value72 < value73 + e1.radius * 0.75;
                         } else {
-                            var93 = false;
+                            flag = false;
                         }
                     }
                 }
             } else {
-                var93 = false;
+                flag = false;
             }
-            if (var93 && (!this.isBack && !e1.cd.fastCheck.exists(-1944059904 | (this.item.permanentId & 2097151)) || this.isBack && !e1.cd.fastCheck.exists(-1941962752 | (this.item.permanentId & 2097151)))) {
+            if (flag && (!this.isBack && !e1.cd.fastCheck.exists(-1944059904 | (this.item.permanentId & 2097151)) || this.isBack && !e1.cd.fastCheck.exists(-1941962752 | (this.item.permanentId & 2097151)))) {
                 if (this.isBack) {
                     var e1Cd2: tool.Cooldown;
                     e1Cd2 = e1.cd;
                     var item3: tool.InventItem;
                     item3 = this.item;
-                    var var736: Int;
-                    var736 = -1941962752 | (this.item.permanentId & 2097151);
+                    var n2: Int;
+                    n2 = -1941962752 | (this.item.permanentId & 2097151);
                     var e1Cd: tool.Cooldown;
                     e1Cd = e1.cd;
-                    var var742: Float;
-                    var742 = Math.ffloor(e1.cd.baseFps * 1000.0) / 1000.0;
+                    var frames: Float;
+                    frames = Math.ffloor(e1.cd.baseFps * 1000.0) / 1000.0;
                     var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     fastCheck2 = e1Cd2.fastCheck;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = e1Cd2.fastCheck.get(var736);
-                    if (get2 != null && var742 < get2.frames && false) {
+                    get2 = e1Cd2.fastCheck.get(n2);
+                    if (get2 != null && frames < get2.frames && false) {
                     } else {
-                        if (var742 <= 0.0 && get2 != null) {
+                        if (frames <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 var cdList2: Array<tool.Cooldown.ToolCdInst>;
                                 cdList2 = cast e1Cd2.cdList;
@@ -1417,13 +1417,13 @@ class Dash extends Power {
                             }
                         } else {
                             if (get2 != null) {
-                                get2.frames = var742;
+                                get2.frames = frames;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst;
-                                cdInst = new tool.Cooldown.ToolCdInst(var736, var742);
+                                cdInst = new tool.Cooldown.ToolCdInst(n2, frames);
                                 var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                                 fastCheck3 = e1Cd2.fastCheck;
-                                e1Cd2.fastCheck.set(var736, cdInst);
+                                e1Cd2.fastCheck.set(n2, cdInst);
                                 e1Cd2.cdList.push(cdInst);
                             }
                         }
@@ -1433,19 +1433,19 @@ class Dash extends Power {
                     e1Cd3 = e1.cd;
                     var item4: tool.InventItem;
                     item4 = this.item;
-                    var var763: Int;
-                    var763 = -1944059904 | (this.item.permanentId & 2097151);
+                    var n3: Int;
+                    n3 = -1944059904 | (this.item.permanentId & 2097151);
                     var e1Cd4: tool.Cooldown;
                     e1Cd4 = e1.cd;
-                    var var770: Float;
-                    var770 = Math.ffloor(e1.cd.baseFps * 1000.0) / 1000.0;
+                    var frames2: Float;
+                    frames2 = Math.ffloor(e1.cd.baseFps * 1000.0) / 1000.0;
                     var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     fastCheck4 = e1Cd3.fastCheck;
                     var get3: tool.Cooldown.ToolCdInst;
-                    get3 = e1Cd3.fastCheck.get(var763);
-                    if (get3 != null && var770 < get3.frames && false) {
+                    get3 = e1Cd3.fastCheck.get(n3);
+                    if (get3 != null && frames2 < get3.frames && false) {
                     } else {
-                        if (var770 <= 0.0 && get3 != null) {
+                        if (frames2 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 var cdList3: Array<tool.Cooldown.ToolCdInst>;
                                 cdList3 = cast e1Cd3.cdList;
@@ -1455,13 +1455,13 @@ class Dash extends Power {
                             }
                         } else {
                             if (get3 != null) {
-                                get3.frames = var770;
+                                get3.frames = frames2;
                             } else {
                                 var cdInst2: tool.Cooldown.ToolCdInst;
-                                cdInst2 = new tool.Cooldown.ToolCdInst(var763, var770);
+                                cdInst2 = new tool.Cooldown.ToolCdInst(n3, frames2);
                                 var fastCheck5: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                                 fastCheck5 = e1Cd3.fastCheck;
-                                e1Cd3.fastCheck.set(var763, cdInst2);
+                                e1Cd3.fastCheck.set(n3, cdInst2);
                                 e1Cd3.cdList.push(cdInst2);
                             }
                         }
@@ -1470,9 +1470,9 @@ class Dash extends Power {
                 e1.cancelVelocities();
                 var owner6: Entity = this.owner;
                 var item5: tool.InventItem = this.item;
-                var var42: Rows.ItemRow2;
+                var itemData: Rows.ItemRow2;
                 if (this.item == null) {
-                    var42 = null;
+                    itemData = null;
                 } else {
                     var item6: tool.InventItem;
                     item6 = this.item;
@@ -1483,70 +1483,70 @@ class Dash extends Power {
                         kind2 = item6.kind;
                         switch (kind2) {
                             case Weapon(enumParam991):
-                                var47 = enumParam991;
+                                enumParam = enumParam991;
                             case Active(enumParam992):
-                                var47 = enumParam992;
+                                enumParam = enumParam992;
                             case Talisman(enumParam993):
-                                var47 = enumParam993;
+                                enumParam = enumParam993;
                             case BagItem(enumParam994):
-                                var47 = enumParam994;
+                                enumParam = enumParam994;
                             case __D_Passive:
-                                var47 = null;
+                                enumParam = null;
                             case Consumable(enumParam995):
-                                var47 = enumParam995;
+                                enumParam = enumParam995;
                             case PreciousLoot(enumParam996):
-                                var47 = enumParam996;
+                                enumParam = enumParam996;
                             case Meta(enumParam997):
-                                var47 = enumParam997;
+                                enumParam = enumParam997;
                             case Perk(enumParam998):
-                                var47 = enumParam998;
+                                enumParam = enumParam998;
                             case Skin(enumParam999):
-                                var47 = enumParam999;
+                                enumParam = enumParam999;
                             case Head(enumParam1000):
-                                var47 = enumParam1000;
+                                enumParam = enumParam1000;
                             case Aspect(enumParam1001):
-                                var47 = enumParam1001;
+                                enumParam = enumParam1001;
                             case BossRushStatueUnlock(enumParam1002):
-                                var47 = enumParam1002;
+                                enumParam = enumParam1002;
                         }
                         var byId2: haxe.ds.StringMap<Dynamic>;
                         byId2 = dataItem.byId;
-                        item6._itemData = dataItem.byId.get(var47);
+                        item6._itemData = dataItem.byId.get(enumParam);
                     }
-                    var42 = (cast item6._itemData);
+                    itemData = (cast item6._itemData);
                 }
-                var props2: Rows.ItemRowProps = var42.props;
-                var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner6, item5, var42.props.power);
+                var props2: Rows.ItemRowProps = itemData.props;
+                var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner6, item5, itemData.props.power);
                 atk.addTag(14);
                 atk.addTag(7);
                 tool.atk.AttackUtils.hit(atk, e1);
             }
         }
-        var var819: Bool;
+        var flag8: Bool;
         if (this.owner._level != null) {
-            var var54: Null<Int> = 5;
+            var n: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
             if (null != null) {
-                var819 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                flag8 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    var819 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag8 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
-                    if (var54 != null) {
-                        var819 = infosFlagsProps.gameplayFlags & 1 << cast(var54, Int) != 0;
+                    if (n != null) {
+                        flag8 = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                     } else {
                         if (null != null) {
-                            var819 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            flag8 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            var819 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag8 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
         } else {
-            var819 = false;
+            flag8 = false;
         }
-        if (var819) {
+        if (flag8) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 var owner4: Entity;
                 owner4 = this.owner;
@@ -1555,9 +1555,9 @@ class Dash extends Power {
                     owner7 = this.owner;
                     var owner8: en.Hero;
                     owner8 = (cast this.owner : en.Hero);
-                    var var861: Rows.ItemRow2;
+                    var itemData2: Rows.ItemRow2;
                     if (this.item == null) {
-                        var861 = null;
+                        itemData2 = null;
                     } else {
                         var item7: tool.InventItem;
                         item7 = this.item;
@@ -1568,51 +1568,51 @@ class Dash extends Power {
                             kind3 = item7.kind;
                             switch (kind3) {
                                 case Weapon(enumParam1003):
-                                    var47 = enumParam1003;
+                                    enumParam = enumParam1003;
                                 case Active(enumParam1004):
-                                    var47 = enumParam1004;
+                                    enumParam = enumParam1004;
                                 case Talisman(enumParam1005):
-                                    var47 = enumParam1005;
+                                    enumParam = enumParam1005;
                                 case BagItem(enumParam1006):
-                                    var47 = enumParam1006;
+                                    enumParam = enumParam1006;
                                 case __D_Passive:
-                                    var47 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam1007):
-                                    var47 = enumParam1007;
+                                    enumParam = enumParam1007;
                                 case PreciousLoot(enumParam1008):
-                                    var47 = enumParam1008;
+                                    enumParam = enumParam1008;
                                 case Meta(enumParam1009):
-                                    var47 = enumParam1009;
+                                    enumParam = enumParam1009;
                                 case Perk(enumParam1010):
-                                    var47 = enumParam1010;
+                                    enumParam = enumParam1010;
                                 case Skin(enumParam1011):
-                                    var47 = enumParam1011;
+                                    enumParam = enumParam1011;
                                 case Head(enumParam1012):
-                                    var47 = enumParam1012;
+                                    enumParam = enumParam1012;
                                 case Aspect(enumParam1013):
-                                    var47 = enumParam1013;
+                                    enumParam = enumParam1013;
                                 case BossRushStatueUnlock(enumParam1014):
-                                    var47 = enumParam1014;
+                                    enumParam = enumParam1014;
                             }
                             var byId3: haxe.ds.StringMap<Dynamic>;
                             byId3 = dataItem2.byId;
-                            item7._itemData = dataItem2.byId.get(var47);
+                            item7._itemData = dataItem2.byId.get(enumParam);
                         }
-                        var861 = (cast item7._itemData);
+                        itemData2 = (cast item7._itemData);
                     }
                     var props3: Rows.ItemRowProps;
-                    props3 = var861.props;
-                    tool.atk.AttackUtils.createFromHeroAndHit(owner8, var861.props.power, null, entity);
+                    props3 = itemData2.props;
+                    tool.atk.AttackUtils.createFromHeroAndHit(owner8, itemData2.props.power, null, entity);
                 }
             }
         }
         var owner9: Entity = this.owner;
-        var var895: Float = this.startX - (owner9.cx + owner9.xr) * 24.0;
-        var left_to_dash: Float = this.range * 24.0 - (var895 < 0.0 ? -var895 : var895);
-        var dir2: Int = this.dir;
-        var var903: Rows.ItemRow2;
+        var value74: Float = this.startX - (owner9.cx + owner9.xr) * 24.0;
+        var left_to_dash: Float = this.range * 24.0 - (value74 < 0.0 ? -value74 : value74);
+        var dir: Int = this.dir;
+        var itemData3: Rows.ItemRow2;
         if (this.item == null) {
-            var903 = null;
+            itemData3 = null;
         } else {
             var item8: tool.InventItem = this.item;
             if (item8._itemData == null) {
@@ -1622,38 +1622,38 @@ class Dash extends Power {
                 kind4 = item8.kind;
                 switch (kind4) {
                     case Weapon(enumParam1015):
-                        var47 = enumParam1015;
+                        enumParam = enumParam1015;
                     case Active(enumParam1016):
-                        var47 = enumParam1016;
+                        enumParam = enumParam1016;
                     case Talisman(enumParam1017):
-                        var47 = enumParam1017;
+                        enumParam = enumParam1017;
                     case BagItem(enumParam1018):
-                        var47 = enumParam1018;
+                        enumParam = enumParam1018;
                     case __D_Passive:
-                        var47 = null;
+                        enumParam = null;
                     case Consumable(enumParam1019):
-                        var47 = enumParam1019;
+                        enumParam = enumParam1019;
                     case PreciousLoot(enumParam1020):
-                        var47 = enumParam1020;
+                        enumParam = enumParam1020;
                     case Meta(enumParam1021):
-                        var47 = enumParam1021;
+                        enumParam = enumParam1021;
                     case Perk(enumParam1022):
-                        var47 = enumParam1022;
+                        enumParam = enumParam1022;
                     case Skin(enumParam1023):
-                        var47 = enumParam1023;
+                        enumParam = enumParam1023;
                     case Head(enumParam1024):
-                        var47 = enumParam1024;
+                        enumParam = enumParam1024;
                     case Aspect(enumParam1025):
-                        var47 = enumParam1025;
+                        enumParam = enumParam1025;
                     case BossRushStatueUnlock(enumParam1026):
-                        var47 = enumParam1026;
+                        enumParam = enumParam1026;
                 }
-                item8._itemData = dataItem3.byId.get(var47);
+                item8._itemData = dataItem3.byId.get(enumParam);
             }
-            var903 = (cast item8._itemData);
+            itemData3 = (cast item8._itemData);
         }
-        var min2: Float = Math.min(cast(var903.props.speed, Float), left_to_dash / 24.0);
-        this.owner.dx = dir2 * min2;
+        var min: Float = Math.min(cast(itemData3.props.speed, Float), left_to_dash / 24.0);
+        this.owner.dx = dir * min;
         this.owner.dy = 0.0;
         var ownerCy: Int = this.owner.cy;
         if (this.startCY < ownerCy) {
@@ -1666,8 +1666,8 @@ class Dash extends Power {
         }
         super.fixedUpdate();
         var owner10: Entity = this.owner;
-        var var957: Float = this.prevX - (owner10.cx + owner10.xr) * 24.0;
-        var movedThisFrame: Bool = (var957 < 0.0 ? -var957 : var957) > 0.1;
+        var value75: Float = this.prevX - (owner10.cx + owner10.xr) * 24.0;
+        var movedThisFrame: Bool = (value75 < 0.0 ? -value75 : value75) > 0.1;
         if (!movedThisFrame && this.didntMoveLastFrame || this.owner.dx == 0.0 || this.owner.isUnconscious() || this.owner.bdx != 0.0 || this.owner.bdy != 0.0) {
             this.endDash();
         }
@@ -1688,17 +1688,17 @@ class Dash extends Power {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var37: Float = 0.01 * this.cd.baseFps;
-        var var10: Bool;
+        var value: Float = 0.01 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(-1939865600)) {
-            var10 = true;
+            flag = true;
         } else {
-            var var11: Float = Math.ffloor(var37 * 1000.0);
-            var11 /= 1000.0;
+            var ffloor: Float = Math.ffloor(value * 1000.0);
+            ffloor /= 1000.0;
             var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-1939865600);
-            if (get2 != null && var11 < get2.frames && false) {
+            if (get2 != null && ffloor < get2.frames && false) {
             } else {
-                if (var11 <= 0.0 && get2 != null) {
+                if (ffloor <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -1706,39 +1706,39 @@ class Dash extends Power {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var11;
+                        get2.frames = ffloor;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(-1939865600, var11);
+                        cdInst = new tool.Cooldown.ToolCdInst(-1939865600, ffloor);
                         cd2.fastCheck.set(-1939865600, cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
             }
-            var10 = false;
+            flag = false;
         }
-        if (!var10) {
+        if (!flag) {
             tool.OnionSkin.fromEntity((cast this.owner : en.Hero), null, 16777011, 1.0, 0.3, false);
         }
         if (this.owner.dx != 0.0) {
             this.owner._level.fx.tailLine(this.owner, 15637265, 1.0, 4.0, 0.5);
             this.owner._level.fx.timeKeeperDash(this.startX, this.startY, this.range * 24.0, this.dir, 1.0, 15637265);
             var cd3: tool.Cooldown = this.cd;
-            var var73: Float = 0.01 * this.cd.baseFps;
-            var var35: Bool;
+            var value2: Float = 0.01 * this.cd.baseFps;
+            var flag2: Bool;
             if (cd3.fastCheck.exists(1795162112)) {
-                var35 = true;
+                flag2 = true;
             } else {
-                var var80: Float;
-                cd3._setF(1795162112, var73, false);
-                var35 = false;
+                var value3: Float;
+                cd3._setF(1795162112, value2, false);
+                flag2 = false;
             }
-            if (!var35) {
+            if (!flag2) {
                 this.owner._level.fx.timeKeeperDashSparkDirect(this.owner, this.prevSprX);
-                var owner2: Entity;
-                owner2 = this.owner;
-                var var107: Float = (owner2.spr != null ? owner2.spr.x : (owner2.cx + owner2.xr) * 24.0);
-                this.prevSprX = var107;
+                var owner: Entity;
+                owner = this.owner;
+                var prevSprX: Float = (owner.spr != null ? owner.spr.x : (owner.cx + owner.xr) * 24.0);
+                this.prevSprX = prevSprX;
             }
         }
     }

@@ -33,11 +33,11 @@ class HoleGenerator {
             diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
             diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
             var candidates: Array<h2d.col.Voronoi.Cell> = ([] : Array<h2d.col.Voronoi.Cell>);
-            var var55: Int = 0;
+            var n: Int = 0;
             var diagCells: Array<h2d.col.Voronoi.Cell> = cast diag.cells;
-            while (var55 < diagCells.length) {
-                c = diagCells[var55];
-                var55++;
+            while (n < diagCells.length) {
+                c = diagCells[n];
+                n++;
                 cb = c.getBbox();
                 if (cb.x <= 0.0 || cb.x + cb.width >= wid || cb.y <= 0.0 || cb.y + cb.height >= hei) {
                     continue;
@@ -45,12 +45,12 @@ class HoleGenerator {
                 candidates.push(c);
             }
             Lib.shuffleArray((cast candidates : Array<Dynamic>), rnd.random);
-            var var70: Int = wid * hei;
-            var var74: Array<Bool> = [];
-            if (var70 > 0) {
-                var74[var70 - 1] = cast(null, Bool);
+            var n2: Int = wid * hei;
+            var list: Array<Bool> = [];
+            if (n2 > 0) {
+                list[n2 - 1] = cast(null, Bool);
             }
-            var tmpGrid: Array<Bool> = var74;
+            var tmpGrid: Array<Bool> = list;
             for (c in candidates) {
                 for (i in 0...tmpGrid.length) {
                     tmpGrid[i] = false;
@@ -89,15 +89,15 @@ class HoleGenerator {
     public function initGrid(wid: Int, hei: Int): Void {
         this.size = wid * hei;
         if (this.capacity < this.size) {
-            var var14: Int = wid * hei;
-            var var6: Array<Bool> = [];
-            if (var14 > 0) {
-                var6[var14 - 1] = cast(null, Bool);
+            var n: Int = wid * hei;
+            var grid: Array<Bool> = [];
+            if (n > 0) {
+                grid[n - 1] = cast(null, Bool);
             }
-            this.grid = var6;
+            this.grid = grid;
         }
-        var size2: Int = this.size;
-        for (i in 0...size2) {
+        var size: Int = this.size;
+        for (i in 0...size) {
             this.grid[i] = false;
         }
         this.stride = wid;

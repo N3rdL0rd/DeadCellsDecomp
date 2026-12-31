@@ -7,42 +7,42 @@ class Cross extends tool.Cooldown.Weapon {
 
     public function new(owner: en.Hero, i: tool.InventItem) {
         super(owner, i);
-        var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            var var11: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam58):
-                    var11 = enumParam58;
+                    enumParam = enumParam58;
                 case Active(enumParam59):
-                    var11 = enumParam59;
+                    enumParam = enumParam59;
                 case Talisman(enumParam60):
-                    var11 = enumParam60;
+                    enumParam = enumParam60;
                 case BagItem(enumParam61):
-                    var11 = enumParam61;
+                    enumParam = enumParam61;
                 case __D_Passive:
-                    var11 = null;
+                    enumParam = null;
                 case Consumable(enumParam62):
-                    var11 = enumParam62;
+                    enumParam = enumParam62;
                 case PreciousLoot(enumParam63):
-                    var11 = enumParam63;
+                    enumParam = enumParam63;
                 case Meta(enumParam64):
-                    var11 = enumParam64;
+                    enumParam = enumParam64;
                 case Perk(enumParam65):
-                    var11 = enumParam65;
+                    enumParam = enumParam65;
                 case Skin(enumParam66):
-                    var11 = enumParam66;
+                    enumParam = enumParam66;
                 case Head(enumParam67):
-                    var11 = enumParam67;
+                    enumParam = enumParam67;
                 case Aspect(enumParam68):
-                    var11 = enumParam68;
+                    enumParam = enumParam68;
                 case BossRushStatueUnlock(enumParam69):
-                    var11 = enumParam69;
+                    enumParam = enumParam69;
             }
-            item2._itemData = dataItem.byId.get(var11);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        this.itemInf = item2._itemData;
+        this.itemInf = item._itemData;
         this.throwHeight = cast(this.itemInf.props.height, Float);
         this.putain = ([] : Array<hxd.res.Sound>);
         this.putain.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_bighorn1.wav", hxd.res.Sound); }) : hxd.res.Sound));
@@ -51,8 +51,8 @@ class Cross extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - this.throwHeight;
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - this.throwHeight;
     }
 
     public override function onExecute(): Bool {

@@ -94,16 +94,16 @@ class BossRushMode {
     }
 
     public function isItemDisabled(i: String): Bool {
-        var var3: Int = -1;
-        var var4: Int = -1;
-        for (var8 in this.disabledItems) {
-            var4++;
-            if (var8 == i) {
-                var3 = var4;
+        var n: Int = -1;
+        var n2: Int = -1;
+        for (disabledItem in this.disabledItems) {
+            n2++;
+            if (disabledItem == i) {
+                n = n2;
                 break;
             }
         }
-        return var3 >= 0;
+        return n >= 0;
     }
 
     public function incrementStage(): Void {
@@ -156,9 +156,9 @@ class BossRushMode {
             if (this.isLastBossOfStage()) {
                 tool.log.LogUtils.logInformation("Stage completed, increment stage", cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 172, className: "tool.bossRush.BossRushMode", methodName: "onBossDeath" });
                 this.incrementStage();
-                var currentBossArray2: Array<en.interfaces.BossRushEntity>;
-                currentBossArray2 = cast this.currentBossArray;
-                currentBossArray2.splice(0, currentBossArray2.length);
+                var currentBossArray: Array<en.interfaces.BossRushEntity>;
+                currentBossArray = cast this.currentBossArray;
+                currentBossArray.splice(0, currentBossArray.length);
             }
         }
         var mob: en.Mob = (cast boss : en.Mob);
@@ -176,18 +176,18 @@ class BossRushMode {
             var doDrop: Bool;
             doDrop = false;
             var keep: Bool = false;
-            var var13: Bool;
+            var flag: Bool;
             switch (loot) {
                 case MoneyGold(_):
-                    var13 = true;
+                    flag = true;
                 case MoneyGem(_):
-                    var13 = true;
+                    flag = true;
                 case InvItem(_):
-                    var13 = true;
+                    flag = true;
                 default:
-                    var13 = false;
+                    flag = false;
             }
-            if (var13) {
+            if (flag) {
                 doDrop = !isLastBoss;
             } else {
                 switch (loot) {
@@ -226,8 +226,8 @@ class BossRushMode {
         if (this.currentBossArray == null || this.currentBossArray.length == 0) {
             return false;
         }
-        var currentBossArray2: Array<en.interfaces.BossRushEntity> = cast this.currentBossArray;
-        for (m in currentBossArray2) {
+        var currentBossArray: Array<en.interfaces.BossRushEntity> = cast this.currentBossArray;
+        for (m in currentBossArray) {
             if (m != null && m != ignoreBoss && m.isAlive()) {
                 return true;
             }
@@ -255,8 +255,8 @@ class BossRushMode {
     }
 
     public function getAvailableBosses(): Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }> {
-        var length2: Int;
-        var var59: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>;
+        var length: Int;
+        var list: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>;
         var result: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>;
         if (this.isOver()) {
             return ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
@@ -268,13 +268,13 @@ class BossRushMode {
             if (this.customRoute.length > 0) {
                 var currentTierBosses: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>);
                 for (i in this.skippedStage + this.currentStage...(cast Data.bossRush.all : Array<{ var id: String; }>).length) {
-                    var59 = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>);
-                    for (var22 in this.customRoute) {
-                        if (var22.tier == i) {
-                            var59.push(var22);
+                    list = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>);
+                    for (item in this.customRoute) {
+                        if (item.tier == i) {
+                            list.push(item);
                         }
                     }
-                    currentTierBosses = var59;
+                    currentTierBosses = list;
                     if (currentTierBosses.length > 0) {
                         break;
                     }
@@ -303,98 +303,98 @@ class BossRushMode {
         if (array == null || array.length == 0) {
             return ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
         }
-        var var105: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }> = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
-        var var107: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }> = array;
+        var list2: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }> = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
+        var array2: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }> = array;
         var ctlIdx = 0;
         var ctlFilter = array;
         while (ctlIdx < ctlFilter.length) {
-            var var110 = ctlFilter[ctlIdx];
+            var ctlFilter2 = ctlFilter[ctlIdx];
             ctlIdx++;
-            var dlc2: String = (var110.bossData : Data.BossRush_bosses).boss.dlc;
-            var var114: Bool;
+            var dlc2: String = (ctlFilter2.bossData : Data.BossRush_bosses).boss.dlc;
+            var installMaskCacheDirty: Bool;
             if (dlc2 != null) {
                 var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
-                var114 = tool.DLC.installMaskCacheDirty;
-                if (var114) {
-                    var var115: Int = 0;
-                    var var116: Int = 1;
-                    for (var31 in Type.allEnums(tool.DLCId)) {
-                        if (Api.isDlcInstalled(tool.DLC.getSteamId(var31))) {
-                            var115 = var115 | var116;
+                installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+                if (installMaskCacheDirty) {
+                    var installMask: Int = 0;
+                    var n: Int = 1;
+                    for (allEnum in Type.allEnums(tool.DLCId)) {
+                        if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                            installMask = installMask | n;
                         }
-                        var116 = var116 << 1;
+                        n = n << 1;
                     }
-                    tool.DLC.installMask = var115;
-                    var114 = false;
+                    tool.DLC.installMask = installMask;
+                    installMaskCacheDirty = false;
                     tool.DLC.installMaskCacheDirty = false;
                 }
                 switch (enumFromCdbId) {
                     case RiseOfTheGiant:
-                        var114 = tool.DLC.installMask & 1 != 0;
+                        installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                     case BadSeed:
-                        var114 = tool.DLC.installMask & 2 != 0;
+                        installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                     case FatalFalls:
-                        var114 = tool.DLC.installMask & 4 != 0;
+                        installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                     case TheQueenAndTheSea:
-                        var114 = tool.DLC.installMask & 8 != 0;
+                        installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                     case Purple:
-                        var114 = tool.DLC.installMask & 16 != 0;
+                        installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
                 }
             } else {
-                var114 = true;
+                installMaskCacheDirty = true;
             }
-            var var165: Bool;
-            if (var114) {
-                var dlc3: String = (var110.bossData : Data.BossRush_bosses).level.dlc;
+            var installMaskCacheDirty2: Bool;
+            if (installMaskCacheDirty) {
+                var dlc3: String = (ctlFilter2.bossData : Data.BossRush_bosses).level.dlc;
                 if (dlc3 != null) {
                     var enumFromCdbId2: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc3);
-                    var165 = tool.DLC.installMaskCacheDirty;
-                    if (var165) {
-                        var var166: Int = 0;
-                        var var167: Int = 1;
-                        for (var174 in Type.allEnums(tool.DLCId)) {
-                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var174))) {
-                                var166 = var166 | var167;
+                    installMaskCacheDirty2 = tool.DLC.installMaskCacheDirty;
+                    if (installMaskCacheDirty2) {
+                        var installMask2: Int = 0;
+                        var n2: Int = 1;
+                        for (allEnum2 in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum2))) {
+                                installMask2 = installMask2 | n2;
                             }
-                            var167 = var167 << 1;
+                            n2 = n2 << 1;
                         }
-                        tool.DLC.installMask = var166;
-                        var165 = false;
+                        tool.DLC.installMask = installMask2;
+                        installMaskCacheDirty2 = false;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId2) {
                         case RiseOfTheGiant:
-                            var165 = tool.DLC.installMask & 1 != 0;
+                            installMaskCacheDirty2 = tool.DLC.installMask & 1 != 0;
                         case BadSeed:
-                            var165 = tool.DLC.installMask & 2 != 0;
+                            installMaskCacheDirty2 = tool.DLC.installMask & 2 != 0;
                         case FatalFalls:
-                            var165 = tool.DLC.installMask & 4 != 0;
+                            installMaskCacheDirty2 = tool.DLC.installMask & 4 != 0;
                         case TheQueenAndTheSea:
-                            var165 = tool.DLC.installMask & 8 != 0;
+                            installMaskCacheDirty2 = tool.DLC.installMask & 8 != 0;
                         case Purple:
-                            var165 = tool.DLC.installMask & 16 != 0;
+                            installMaskCacheDirty2 = tool.DLC.installMask & 16 != 0;
                     }
                 } else {
-                    var165 = true;
+                    installMaskCacheDirty2 = true;
                 }
             } else {
-                var165 = false;
+                installMaskCacheDirty2 = false;
             }
-            if (var165 && (this : tool.bossRush.BossRushMode).game.user.userStats.getReachedBiomeCount(var110.bossData.level) > 0) {
-                var105.push(var110);
+            if (installMaskCacheDirty2 && (this : tool.bossRush.BossRushMode).game.user.userStats.getReachedBiomeCount(ctlFilter2.bossData.level) > 0) {
+                list2.push(ctlFilter2);
             }
         }
-        array = var105;
+        array = list2;
         if (array.length == 0 || (this.length != tool.bossRush.BossRushModeLength.Short && array.length < data.longModeLength)) {
             tool.log.LogUtils.logError("No available bosses at stage " + this.currentStage, cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 306, className: "tool.bossRush.BossRushMode", methodName: "getAvailableBosses" });
             return ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
         }
         result = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
         if (this.get_isCustomRoute()) {
-            result = var105;
+            result = list2;
         } else {
             if (this.length == tool.bossRush.BossRushModeLength.Short) {
-                result.push(this.rseed.arrayPick((cast var105 : Array<Dynamic>)));
+                result.push(this.rseed.arrayPick((cast list2 : Array<Dynamic>)));
             } else {
                 if (this.length == tool.bossRush.BossRushModeLength.Long) {
                     for (i in 0...data.longModeLength) {
@@ -444,16 +444,16 @@ class BossRushMode {
 
     public function getScrollRepartition(): haxe.Constraints.IMap<Dynamic, Dynamic> {
         var currentRepartition: haxe.Constraints.IMap<String, Int> = new haxe.ds.StringMap<Int>();
-        var countBrutalityUp2: Int = this.game.hero.inventory.countBrutalityUp(false);
-        currentRepartition.set("Brutality", countBrutalityUp2);
+        var countBrutalityUp: Int = this.game.hero.inventory.countBrutalityUp(false);
+        currentRepartition.set("Brutality", countBrutalityUp);
         var countTactic: Int = this.game.hero.inventory.countTacticUp(false);
         currentRepartition.set("Tactic", countTactic);
         var countSurvival: Int = this.game.hero.inventory.countSurvivalUp(false);
         currentRepartition.set("Survival", countSurvival);
-        var currentStage2: Int = this.currentStage;
-        var var12: Int;
-        var12 = (this.get_isCustomRoute() ? this.skippedStage : 0);
-        var targetTotalScrolls: Int = this.getEstimatedScrollUpsAtStage(currentStage2 + var12);
+        var currentStage: Int = this.currentStage;
+        var skippedStage: Int;
+        skippedStage = (this.get_isCustomRoute() ? this.skippedStage : 0);
+        var targetTotalScrolls: Int = this.getEstimatedScrollUpsAtStage(currentStage + skippedStage);
         var mainTierRatio: Float = 0.75;
         if (this.mainTier == null) {
             this.mainTier = this.game.hero.inventory.getMainTier(false);
@@ -463,27 +463,27 @@ class BossRushMode {
         sideTiers.remove(this.mainTier);
         var targetRepartition: haxe.Constraints.IMap<String, Int> = new haxe.ds.StringMap<Int>();
         var mainTier2: String = this.mainTier;
-        var var63: Float = targetTotalScrolls * mainTierRatio;
-        var var25: Int;
-        if (var63 > 0.0) {
-            var var65: Int = Std.int(var63 + 0.5);
-            var25 = (var65 < var63 ? var65 + 1 : var65);
+        var value: Float = targetTotalScrolls * mainTierRatio;
+        var n: Int;
+        if (value > 0.0) {
+            var n2: Int = Std.int(value + 0.5);
+            n = (n2 < value ? n2 + 1 : n2);
         } else {
-            if (var63 < 0.0) {
-                var var70: Int;
-                var70 = Std.int(var63 - 0.5);
-                var25 = (var70 < var63 ? var70 + 1 : var70);
+            if (value < 0.0) {
+                var n3: Int;
+                n3 = Std.int(value - 0.5);
+                n = (n3 < value ? n3 + 1 : n3);
             } else {
-                var25 = 0;
+                n = 0;
             }
         }
-        targetRepartition.set(mainTier2, var25);
+        targetRepartition.set(mainTier2, n);
         var sideTierValue: Int = targetTotalScrolls - targetRepartition.get(this.mainTier);
         if (sideTierValue % 2 != 0) {
             sideTierValue--;
             var mainTier3: String = this.mainTier;
-            var var87: Int = targetRepartition.get(mainTier3) + 1;
-            targetRepartition.set(mainTier3, var87);
+            var n4: Int = targetRepartition.get(mainTier3) + 1;
+            targetRepartition.set(mainTier3, n4);
         }
         for (tier in sideTiers) {
             var half: Int = sideTierValue >> 1;
@@ -491,9 +491,9 @@ class BossRushMode {
         }
         var diffRepartition: haxe.Constraints.IMap<String, Int> = new haxe.ds.StringMap<Int>();
         for (tier in allTiers) {
-            var var109: Int;
-            var109 = targetRepartition.get(tier) - currentRepartition.get(tier);
-            var diff: Int = (var109 < 0 ? 0 : var109);
+            var n5: Int;
+            n5 = targetRepartition.get(tier) - currentRepartition.get(tier);
+            var diff: Int = (n5 < 0 ? 0 : n5);
             diffRepartition.set(tier, diff);
         }
         return cast diffRepartition;
@@ -537,49 +537,49 @@ class BossRushMode {
         if (this.game.hero != null) {
             this.game.hero.interruptHeroSkills();
             this.game.hero.reduceAllActiveCooldowns(99999.0);
-            var var5: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
-            for (var13 in this.game.hero.inventory.items) {
-                if (var13._itemData == null) {
+            var inventItems: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
+            for (item2 in this.game.hero.inventory.items) {
+                if (item2._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
-                    var kind2: tool.InventItemKind;
-                    kind2 = var13.kind;
-                    var var20: String;
-                    switch (kind2) {
+                    var kind: tool.InventItemKind;
+                    kind = item2.kind;
+                    var enumParam: String;
+                    switch (kind) {
                         case Weapon(enumParam78):
-                            var20 = enumParam78;
+                            enumParam = enumParam78;
                         case Active(enumParam79):
-                            var20 = enumParam79;
+                            enumParam = enumParam79;
                         case Talisman(enumParam80):
-                            var20 = enumParam80;
+                            enumParam = enumParam80;
                         case BagItem(enumParam81):
-                            var20 = enumParam81;
+                            enumParam = enumParam81;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam82):
-                            var20 = enumParam82;
+                            enumParam = enumParam82;
                         case PreciousLoot(enumParam83):
-                            var20 = enumParam83;
+                            enumParam = enumParam83;
                         case Meta(enumParam84):
-                            var20 = enumParam84;
+                            enumParam = enumParam84;
                         case Perk(enumParam85):
-                            var20 = enumParam85;
+                            enumParam = enumParam85;
                         case Skin(enumParam86):
-                            var20 = enumParam86;
+                            enumParam = enumParam86;
                         case Head(enumParam87):
-                            var20 = enumParam87;
+                            enumParam = enumParam87;
                         case Aspect(enumParam88):
-                            var20 = enumParam88;
+                            enumParam = enumParam88;
                         case BossRushStatueUnlock(enumParam89):
-                            var20 = enumParam89;
+                            enumParam = enumParam89;
                     }
-                    var13._itemData = dataItem.byId.get(var20);
+                    item2._itemData = dataItem.byId.get(enumParam);
                 }
-                if (var13._itemData.group == 12) {
-                    var5.push(var13);
+                if (item2._itemData.group == 12) {
+                    inventItems.push(item2);
                 }
             }
-            var perks: Array<tool.InventItem> = var5;
+            var perks: Array<tool.InventItem> = inventItems;
             for (item in perks) {
                 if (this.game.hero.hasPerkCooldownFor(item, null)) {
                     this.game.hero.setPerkCooldownS(item, null, 0.0);

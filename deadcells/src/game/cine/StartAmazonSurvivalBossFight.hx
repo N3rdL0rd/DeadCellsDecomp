@@ -33,37 +33,37 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
         this.manager.onBossFightCinematicStarted();
         this.manager.initCurrentFireStopDuringnBossSpot();
-        var var117: Bool;
+        var flag: Bool;
         if (this.servante != null) {
             var servante7: en.mob.AmazonSurvival = this.servante;
-            var117 = !(servante7.life > 0 && !servante7.destroyed);
+            flag = !(servante7.life > 0 && !servante7.destroyed);
         } else {
-            var117 = true;
+            flag = true;
         }
-        if (var117) {
+        if (flag) {
             return;
         }
         var spot: Marker = (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossSpot");
         var tpSpot: Marker = (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossTPSpot");
-        var servanteCd2: tool.Cooldown = this.servante.cd;
-        var var141: Float = Math.ffloor(99999.0 * this.servante.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.ToolCdInst = servanteCd2.fastCheck.get(1042284544);
+        var servanteCd: tool.Cooldown = this.servante.cd;
+        var frames: Float = Math.ffloor(99999.0 * this.servante.cd.baseFps * 1000.0) / 1000.0;
+        var get3: tool.Cooldown.ToolCdInst = servanteCd.fastCheck.get(1042284544);
         var cdInst2: tool.Cooldown.ToolCdInst;
-        if (get3 != null && var141 < get3.frames && false) {
+        if (get3 != null && frames < get3.frames && false) {
         } else {
-            if (var141 <= 0.0 && get3 != null) {
+            if (frames <= 0.0 && get3 != null) {
                 if (get3 != null) {
-                    servanteCd2.cdList.remove(get3);
+                    servanteCd.cdList.remove(get3);
                     get3.frames = 0.0;
-                    servanteCd2.fastCheck.remove(get3.k);
+                    servanteCd.fastCheck.remove(get3.k);
                 }
             } else {
                 if (get3 != null) {
-                    get3.frames = var141;
+                    get3.frames = frames;
                 } else {
-                    cdInst2 = new tool.Cooldown.ToolCdInst(1042284544, var141);
-                    servanteCd2.fastCheck.set(1042284544, cdInst2);
-                    servanteCd2.cdList.push(cdInst2);
+                    cdInst2 = new tool.Cooldown.ToolCdInst(1042284544, frames);
+                    servanteCd.fastCheck.set(1042284544, cdInst2);
+                    servanteCd.cdList.push(cdInst2);
                 }
             }
         }
@@ -78,25 +78,25 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.didIntroduce = true;
         var servante10: en.mob.AmazonSurvival = this.servante;
         var servante5: en.mob.AmazonSurvival = this.servante;
-        var var253: Int = (((hero == null ? servante5.dir : ((servante5.cx + servante5.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1))) >= 0 ? 1 : -1);
-        if (servante10.onDirChange != null && servante10.dir != var253) {
-            servante10.onDirChange(var253);
+        var dir: Int = (((hero == null ? servante5.dir : ((servante5.cx + servante5.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1))) >= 0 ? 1 : -1);
+        if (servante10.onDirChange != null && servante10.dir != dir) {
+            servante10.onDirChange(dir);
         }
-        @:bypassAccessor servante10.dir = var253;
+        @:bypassAccessor servante10.dir = dir;
         this.servante.cleanDOT();
         this.servante.setAffectS(27, 99999.0);
         this.servante.setAffectS(25, 99999.0);
         this.servante.setAffectS(5, 99999.0);
         this.servante.spr.get_anim().play("idle", null, null).loop(null);
         this.servante.spr.get_anim().stopWithStateAnims();
-        var var284: Bool;
+        var flag2: Bool;
         if (this.servante != null) {
             var servante11: en.mob.AmazonSurvival = this.servante;
-            var284 = servante11.life > 0 && !servante11.destroyed;
+            flag2 = servante11.life > 0 && !servante11.destroyed;
         } else {
-            var284 = false;
+            flag2 = false;
         }
-        if (var284) {
+        if (flag2) {
             for (e in (cast pr.Level.inlineL41(this.servante._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
                 e.destroy();
             }
@@ -129,28 +129,28 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 600, null);
         this.cm.__add(function() {
-        var viewport2: Viewport = this.servante._level.viewport;
-        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
+        var viewport: Viewport = this.servante._level.viewport;
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
+        (viewport).set_zoom(cast(obj, Float));
+        }, null, 1.3, null, 300.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
         }, 0, null);
-        var var366: Bool;
+        var flag3: Bool;
         if (bossDoors.length > 0) {
             var servante6: en.mob.AmazonSurvival = this.servante;
-            var366 = servante6.life > 0 && !servante6.destroyed;
+            flag3 = servante6.life > 0 && !servante6.destroyed;
         } else {
-            var366 = false;
+            flag3 = false;
         }
-        if (var366) {
+        if (flag3) {
             for (e1 in bossDoors) {
-                var var373: Room;
-                var373 = (e1._level == null ? null : ((e1._level == null ? null : e1._level.map)).getRoomAt(e1.cx, e1.cy));
+                var roomAt: Room;
+                roomAt = (e1._level == null ? null : ((e1._level == null ? null : e1._level.map)).getRoomAt(e1.cx, e1.cy));
                 var servante14: en.mob.AmazonSurvival;
                 servante14 = this.servante;
-                if (var373 == (servante14._level == null ? null : ((servante14._level == null ? null : servante14._level.map)).getRoomAt(servante14.cx, servante14.cy))) {
+                if (roomAt == (servante14._level == null ? null : ((servante14._level == null ? null : servante14._level.map)).getRoomAt(servante14.cx, servante14.cy))) {
                     this.cm.__add(function(): Void {
         e1.closeAndLock(function() {
         if (e1.isMain) {
@@ -201,10 +201,10 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
     }, 0, null);
             }
             this.cm.__add(function() {
-        var viewport2: Viewport = hero._level.viewport;
-        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        var viewport: Viewport = hero._level.viewport;
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
+        (viewport).set_zoom(cast(obj, Float));
+        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -300,10 +300,10 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.cd._unsetK(1042284544);
     }, 0, null);
         this.cm.__add(function() {
-        var viewport2: Viewport = hero._level.viewport;
-        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        var viewport: Viewport = hero._level.viewport;
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
+        (viewport).set_zoom(cast(obj, Float));
+        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.manager.resetBossFightData();

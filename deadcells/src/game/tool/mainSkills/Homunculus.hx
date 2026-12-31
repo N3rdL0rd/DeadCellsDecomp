@@ -27,14 +27,14 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function prepare(): Bool {
-        var var35: Bool;
+        var flag: Bool;
         if (this.hero._level != null) {
-            var hero2: en.Hero = this.hero;
-            var35 = hero2.life > 0 && !hero2.destroyed;
+            var hero: en.Hero = this.hero;
+            flag = hero.life > 0 && !hero.destroyed;
         } else {
-            var35 = false;
+            flag = false;
         }
-        if (!(var35 && (cast this.hero._level.entitiesByClass.get(17969) : Array<Entity>).length > 0)) {
+        if (!(flag && (cast this.hero._level.entitiesByClass.get(17969) : Array<Entity>).length > 0)) {
             if (this.hero.controlsLocked() && !this.hero.weaponsManager.tryToCancelCharge(false)) {
                 return false;
             }
@@ -67,9 +67,9 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
 
     public override function onStart(): Void {
         super.onStart();
-        var play2: AnimManager = this.hero.spr.get_anim().play("headPopStart", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 3.0;
+        var play: AnimManager = this.hero.spr.get_anim().play("headPopStart", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 3.0;
         }
     }
 
@@ -84,15 +84,15 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         this.hero.heroSignals.throwHomunculusSignal.dispatch();
         this.hero.clearFocus();
         this.hero.onInvisibilityBreakingAction();
-        var hero2: en.Hero = this.hero;
-        var var16: User;
-        if (hero2._level == null) {
-            var16 = null;
+        var hero: en.Hero = this.hero;
+        var user: User;
+        if (hero._level == null) {
+            user = null;
         } else {
-            var16 = hero2._level.game.user;
+            user = hero._level.game.user;
         }
-        if (var16.tutorial.complete("homunculus") && hero2.tutoTip != null) {
-            hero2.tutoTip.hide();
+        if (user.tutorial.complete("homunculus") && hero.tutoTip != null) {
+            hero.tutoTip.hide();
         }
         e = new en.Homunculus(this.hero._level, this.hero.cx, this.hero.cy - 2, false, true, this);
         e.init();
@@ -106,14 +106,14 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
 
     public override function onReady(): Void {
         super.onReady();
-        var var22: Bool;
+        var flag: Bool;
         if (this.hero._level != null) {
-            var hero2: en.Hero = this.hero;
-            var22 = hero2.life > 0 && !hero2.destroyed;
+            var hero: en.Hero = this.hero;
+            flag = hero.life > 0 && !hero.destroyed;
         } else {
-            var22 = false;
+            flag = false;
         }
-        if (!var22 || (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length <= 0) {
+        if (!flag || (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length <= 0) {
             if (this.hero.heroHead.eye != null) {
                 this.hero.heroHead.eyeShine(772192);
             }
@@ -128,14 +128,14 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         if (!super.isEnabled()) {
             return false;
         }
-        var var28: Bool;
+        var flag: Bool;
         if (this.hero._level != null) {
-            var hero2: en.Hero = this.hero;
-            var28 = hero2.life > 0 && !hero2.destroyed;
+            var hero: en.Hero = this.hero;
+            flag = hero.life > 0 && !hero.destroyed;
         } else {
-            var28 = false;
+            flag = false;
         }
-        if (var28 && (pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length > 0) {
+        if (flag && (pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length > 0) {
             var homunc: en.Homunculus = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>)[0];
             var homuncController: tool.Controller.ControllerAccess = homunc.controller;
             var act: Int = 28;
@@ -147,24 +147,24 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
             }
             if (!parent2.padIsPressed(parent2.get_bindings().padA[act]) && !parent2.padIsPressed(parent2.get_bindings().padB[act]) && !parent2.padIsPressed(parent2.get_bindings().padC[act])) {
                 var key: Int = parent2.get_bindings().primary[act];
-                var var82: Bool;
+                var isPressed: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && key >= 0) {
-                    var82 = hxd.Key.isPressed(key);
+                    isPressed = hxd.Key.isPressed(key);
                 } else {
-                    var82 = false;
+                    isPressed = false;
                 }
-                var var24: Bool;
-                if (!var82) {
+                var isPressed2: Bool;
+                if (!isPressed) {
                     key = parent2.get_bindings().secondary[act];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && key >= 0) {
-                        var24 = hxd.Key.isPressed(key);
+                        isPressed2 = hxd.Key.isPressed(key);
                     } else {
-                        var24 = false;
+                        isPressed2 = false;
                     }
                 } else {
-                    var24 = true;
+                    isPressed2 = true;
                 }
-                if (!var24) {
+                if (!isPressed2) {
                     key = parent2.get_bindings().third[act];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && key >= 0) {
                         return hxd.Key.isPressed(key);
@@ -185,24 +185,24 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         }
         if (!parent3.padIsPressed(parent3.get_bindings().padA[act2]) && !parent3.padIsPressed(parent3.get_bindings().padB[act2]) && !parent3.padIsPressed(parent3.get_bindings().padC[act2])) {
             var key2: Int = parent3.get_bindings().primary[act2];
-            var var165: Bool;
+            var isPressed3: Bool;
             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && key2 >= 0) {
-                var165 = hxd.Key.isPressed(key2);
+                isPressed3 = hxd.Key.isPressed(key2);
             } else {
-                var165 = false;
+                isPressed3 = false;
             }
-            var var179: Bool;
-            if (!var165) {
+            var isPressed4: Bool;
+            if (!isPressed3) {
                 key2 = parent3.get_bindings().secondary[act2];
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && key2 >= 0) {
-                    var179 = hxd.Key.isPressed(key2);
+                    isPressed4 = hxd.Key.isPressed(key2);
                 } else {
-                    var179 = false;
+                    isPressed4 = false;
                 }
             } else {
-                var179 = true;
+                isPressed4 = true;
             }
-            if (!var179) {
+            if (!isPressed4) {
                 key2 = parent3.get_bindings().third[act2];
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && key2 >= 0) {
                     return hxd.Key.isPressed(key2);
@@ -215,14 +215,14 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
     }
 
     public function onOwnerDamaged(attack: tool.atk.AttackData): Void {
-        var var19: Bool;
+        var flag: Bool;
         if (this.hero._level != null) {
-            var hero2: en.Hero = this.hero;
-            var19 = hero2.life > 0 && !hero2.destroyed;
+            var hero: en.Hero = this.hero;
+            flag = hero.life > 0 && !hero.destroyed;
         } else {
-            var19 = false;
+            flag = false;
         }
-        if (var19 && (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length > 0 && !this.hero.cd.fastCheck.exists(767557632) && (attack.source != null && Std.is(attack.source, en.Mob) || attack.dmgType == DamageType.Physical)) {
+        if (flag && (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length > 0 && !this.hero.cd.fastCheck.exists(767557632) && (attack.source != null && Std.is(attack.source, en.Mob) || attack.dmgType == DamageType.Physical)) {
             (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>)[0].comeBack();
         }
     }

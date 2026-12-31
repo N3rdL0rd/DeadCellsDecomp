@@ -51,9 +51,9 @@ class PurpleLevelIntro extends GameCinematic {
         var stage6: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         triangle3.y = 0.0 - stage6 * 0.36;
         var triangle4: h2d.Bitmap = this.triangle;
-        var var143: Float = Main.ME.pixelScale * 2.65;
-        triangle4.scaleX = var143;
-        triangle4.scaleY = var143;
+        var scaleX: Float = Main.ME.pixelScale * 2.65;
+        triangle4.scaleX = scaleX;
+        triangle4.scaleY = scaleX;
         this.triangle.alpha = 0.0;
         this.onResize();
         this.cm.__beginNewQueue();
@@ -114,16 +114,16 @@ class PurpleLevelIntro extends GameCinematic {
     public override function onResize(): Void {
         super.onResize();
         if (this.lvlNameTxt != null) {
-            var textScale2: Float = this.textScale;
-            var var14: Float = 412.0 / this.lvlNameTxt.get_textWidth();
-            this.lvlNameTxt.customScale = textScale2 * (var14 < 0.4 ? 0.4 : (var14 > 1.0 ? 1.0 : var14));
+            var textScale: Float = this.textScale;
+            var value: Float = 412.0 / this.lvlNameTxt.get_textWidth();
+            this.lvlNameTxt.customScale = textScale * (value < 0.4 ? 0.4 : (value > 1.0 ? 1.0 : value));
             this.lvlNameTxt.onResize();
         }
         if (this.triangle != null) {
-            var triangle2: h2d.Bitmap = this.triangle;
-            var var22: Float = Main.ME.pixelScale * 2.65;
-            triangle2.scaleX = var22;
-            triangle2.scaleY = var22;
+            var triangle: h2d.Bitmap = this.triangle;
+            var scaleX: Float = Main.ME.pixelScale * 2.65;
+            triangle.scaleX = scaleX;
+            triangle.scaleY = scaleX;
         }
     }
 

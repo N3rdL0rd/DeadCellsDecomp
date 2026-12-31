@@ -5,348 +5,348 @@ class Color {
     public static var WHITE: { var b: Int; var g: Int; var r: Int; } = {r: 255, g: 255, b: 255};
 
     public static function capInt(c: Int, sat: Float, lum: Float): Int {
-        var var82: Int;
-        var var83: Int;
-        var var84: Int;
-        var var99: Float;
-        var var100: Float;
-        var var101: Float;
-        var var39i: Int = c >> 16 & 255;
-        var var41i: Int = c >> 8 & 255;
-        var var43i: Int = c & 255;
-        var var39: Float = var39i / 255.0;
-        var var41: Float = var41i / 255.0;
-        var var43: Float = var43i / 255.0;
-        var var44: Float;
-        if (var41 >= var39 && var43 >= var39) {
-            var44 = var39;
+        var n: Int;
+        var n2: Int;
+        var n3: Int;
+        var value: Float;
+        var value2: Float;
+        var value3: Float;
+        var n4: Int = c >> 16 & 255;
+        var n5: Int = c >> 8 & 255;
+        var n6: Int = c & 255;
+        var value4: Float = n4 / 255.0;
+        var value5: Float = n5 / 255.0;
+        var value6: Float = n6 / 255.0;
+        var value7: Float;
+        if (value5 >= value4 && value6 >= value4) {
+            value7 = value4;
         } else {
-            if (var43 >= var41) {
-                var44 = var41;
+            if (value6 >= value5) {
+                value7 = value5;
             } else {
-                var44 = var43;
+                value7 = value6;
             }
         }
-        var var11: Float;
-        if (var39 >= var41 && var39 >= var43) {
-            var11 = var39;
+        var value8: Float;
+        if (value4 >= value5 && value4 >= value6) {
+            value8 = value4;
         } else {
-            if (var41 >= var43) {
-                var11 = var41;
+            if (value5 >= value6) {
+                value8 = value5;
             } else {
-                var11 = var43;
+                value8 = value6;
             }
         }
-        var var12: Float = var11 - var44;
-        var var13: Float = 0.0;
-        var var14: Float = 0.0;
-        var var45: Float = var11;
-        if (var12 != 0.0) {
-            var14 = var12 / var11;
-            var var51: Float = ((var11 - var39) / 6.0 + var12 / 2.0) / var12;
-            var var57: Float = ((var11 - var41) / 6.0 + var12 / 2.0) / var12;
-            var var63: Float = ((var11 - var43) / 6.0 + var12 / 2.0) / var12;
-            if (var39 == var11) {
-                var13 = var63 - var57;
+        var value9: Float = value8 - value7;
+        var value10: Float = 0.0;
+        var sat2: Float = 0.0;
+        var value11: Float = value8;
+        if (value9 != 0.0) {
+            sat2 = value9 / value8;
+            var value12: Float = ((value8 - value4) / 6.0 + value9 / 2.0) / value9;
+            var value13: Float = ((value8 - value5) / 6.0 + value9 / 2.0) / value9;
+            var value14: Float = ((value8 - value6) / 6.0 + value9 / 2.0) / value9;
+            if (value4 == value8) {
+                value10 = value14 - value13;
             } else {
-                if (var41 == var11) {
-                    var13 = 0.3333333333333333 + var51 - var63;
+                if (value5 == value8) {
+                    value10 = 0.3333333333333333 + value12 - value14;
                 } else {
-                    if (var43 == var11) {
-                        var13 = 0.6666666666666666 + var57 - var51;
+                    if (value6 == value8) {
+                        value10 = 0.6666666666666666 + value13 - value12;
                     }
                 }
             }
-            if (var13 < 0.0) {
-                var13 += 1.0;
+            if (value10 < 0.0) {
+                value10 += 1.0;
             }
-            if (var13 > 1.0) {
-                var13 -= 1.0;
+            if (value10 > 1.0) {
+                value10 -= 1.0;
             }
         }
-        if (sat < var14) {
-            var14 = sat;
+        if (sat < sat2) {
+            sat2 = sat;
         }
-        if (lum < var11) {
-            var45 = lum;
+        if (lum < value8) {
+            value11 = lum;
         }
-        if (var14 == 0.0) {
-            var var23: Int = Math.round(var45 * 255.0);
-            var82 = var23;
-            var83 = var23;
-            var84 = var23;
+        if (sat2 == 0.0) {
+            var n7: Int = Math.round(value11 * 255.0);
+            n = n7;
+            n2 = n7;
+            n3 = n7;
         } else {
-            var var86: Float = var13 * 6.0;
-            var var87: Int = Math.floor(var86);
-            var var89: Float = var45 * (1.0 - var14);
-            var var91: Float = var45 * (1.0 - var14 * (var86 - var87));
-            var var97: Float = var45 * (1.0 - var14 * (1.0 - (var86 - var87)));
-            if (var87 != 0 && var87 != 6) {
-                if (var87 == 1) {
-                    var99 = var91;
-                    var100 = var45;
-                    var101 = var89;
-                } else if (var87 == 2) {
-                    var99 = var89;
-                    var100 = var45;
-                    var101 = var97;
-                } else if (var87 == 3) {
-                    var99 = var89;
-                    var100 = var91;
-                    var101 = var45;
-                } else if (var87 == 4) {
-                    var99 = var97;
-                    var100 = var89;
-                    var101 = var45;
+            var value15: Float = value10 * 6.0;
+            var value16: Int = Math.floor(value15);
+            var value17: Float = value11 * (1.0 - sat2);
+            var value18: Float = value11 * (1.0 - sat2 * (value15 - value16));
+            var value19: Float = value11 * (1.0 - sat2 * (1.0 - (value15 - value16)));
+            if (value16 != 0 && value16 != 6) {
+                if (value16 == 1) {
+                    value = value18;
+                    value2 = value11;
+                    value3 = value17;
+                } else if (value16 == 2) {
+                    value = value17;
+                    value2 = value11;
+                    value3 = value19;
+                } else if (value16 == 3) {
+                    value = value17;
+                    value2 = value18;
+                    value3 = value11;
+                } else if (value16 == 4) {
+                    value = value19;
+                    value2 = value17;
+                    value3 = value11;
                 } else {
-                    var99 = var45;
-                    var100 = var89;
-                    var101 = var91;
+                    value = value11;
+                    value2 = value17;
+                    value3 = value18;
                 }
             } else {
-                var99 = var45;
-                var100 = var97;
-                var101 = var89;
+                value = value11;
+                value2 = value19;
+                value3 = value17;
             }
-            var84 = Math.round(var99 * 255.0);
-            var83 = Math.round(var100 * 255.0);
-            var82 = Math.round(var101 * 255.0);
+            n3 = Math.round(value * 255.0);
+            n2 = Math.round(value2 * 255.0);
+            n = Math.round(value3 * 255.0);
         }
-        return var84 << 16 | var83 << 8 | var82;
+        return n3 << 16 | n2 << 8 | n;
     }
 
     public static function hue(c: { var b: Int; var g: Int; var r: Int; }, f: Float): { var b: Int; var g: Int; var r: Int; } {
-        var var27: Float = c.r / 255.0;
-        var var30: Float = c.g / 255.0;
-        var var33: Float = c.b / 255.0;
-        var var34: Float;
-        if (var30 >= var27 && var33 >= var27) {
-            var34 = var27;
+        var value: Float = c.r / 255.0;
+        var value2: Float = c.g / 255.0;
+        var value3: Float = c.b / 255.0;
+        var value4: Float;
+        if (value2 >= value && value3 >= value) {
+            value4 = value;
         } else {
-            if (var33 >= var30) {
-                var34 = var30;
+            if (value3 >= value2) {
+                value4 = value2;
             } else {
-                var34 = var33;
+                value4 = value3;
             }
         }
-        var var8: Float;
-        if (var27 >= var30 && var27 >= var33) {
-            var8 = var27;
+        var value5: Float;
+        if (value >= value2 && value >= value3) {
+            value5 = value;
         } else {
-            if (var30 >= var33) {
-                var8 = var30;
+            if (value2 >= value3) {
+                value5 = value2;
             } else {
-                var8 = var33;
+                value5 = value3;
             }
         }
-        var var9: Float = var8 - var34;
-        var var10: Float = 0.0;
-        var var11: Float = 0.0;
-        var var14: Float = 0.0;
-        if (var9 != 0.0) {
-            var11 = var9 / var8;
-            var var40: Float = ((var8 - var27) / 6.0 + var9 / 2.0) / var9;
-            var var46: Float = ((var8 - var30) / 6.0 + var9 / 2.0) / var9;
-            var var52: Float = ((var8 - var33) / 6.0 + var9 / 2.0) / var9;
-            if (var27 == var8) {
-                var10 = var52 - var46;
+        var value6: Float = value5 - value4;
+        var value7: Float = 0.0;
+        var value8: Float = 0.0;
+        var value9: Float = 0.0;
+        if (value6 != 0.0) {
+            value8 = value6 / value5;
+            var value10: Float = ((value5 - value) / 6.0 + value6 / 2.0) / value6;
+            var value11: Float = ((value5 - value2) / 6.0 + value6 / 2.0) / value6;
+            var value12: Float = ((value5 - value3) / 6.0 + value6 / 2.0) / value6;
+            if (value == value5) {
+                value7 = value12 - value11;
             } else {
-                if (var30 == var8) {
-                    var10 = 0.3333333333333333 + var40 - var52;
+                if (value2 == value5) {
+                    value7 = 0.3333333333333333 + value10 - value12;
                 } else {
-                    if (var33 == var8) {
-                        var10 = 0.6666666666666666 + var46 - var40;
+                    if (value3 == value5) {
+                        value7 = 0.6666666666666666 + value11 - value10;
                     }
                 }
             }
-            if (var10 < 0.0) {
-                var10 += 1.0;
+            if (value7 < 0.0) {
+                value7 += 1.0;
             }
-            if (var10 > 1.0) {
-                var10 -= 1.0;
+            if (value7 > 1.0) {
+                value7 -= 1.0;
             }
         }
-        var10 += f;
-        if (var10 > 1.0) {
-            var10 = 1.0;
+        value7 += f;
+        if (value7 > 1.0) {
+            value7 = 1.0;
         }
-        if (var10 < 0.0) {
-            var10 = 0.0;
+        if (value7 < 0.0) {
+            value7 = 0.0;
         }
-        var var4: { var b: Int; var g: Int; var r: Int; } = { r: 0, g: 0, b: 0 };
-        var var93: Float = 0.0;
-        var var94: Float = 0.0;
-        var var95: Float = 0.0;
-        if (var11 == 0.0) {
-            var4.r = var4.g = var4.b = Math.round(var8 * 255.0);
+        var result: { var b: Int; var g: Int; var r: Int; } = { r: 0, g: 0, b: 0 };
+        var value13: Float = 0.0;
+        var value14: Float = 0.0;
+        var value15: Float = 0.0;
+        if (value8 == 0.0) {
+            result.r = result.g = result.b = Math.round(value5 * 255.0);
         } else {
-            var var80: Float = var10 * 6.0;
-            var var81: Int = Math.floor(var80);
-            var var83: Float = var8 * (1.0 - var11);
-            var var85: Float = var8 * (1.0 - var11 * (var80 - var81));
-            var var91: Float = var8 * (1.0 - var11 * (1.0 - (var80 - var81)));
-            if (var81 != 0 && var81 != 6) {
-                if (var81 == 1) {
-                    var93 = var85;
-                    var94 = var8;
-                    var95 = var83;
-                } else if (var81 == 2) {
-                    var93 = var83;
-                    var94 = var8;
-                    var95 = var91;
-                } else if (var81 == 3) {
-                    var93 = var83;
-                    var94 = var85;
-                    var95 = var8;
-                } else if (var81 == 4) {
-                    var93 = var91;
-                    var94 = var83;
-                    var95 = var8;
+            var value16: Float = value7 * 6.0;
+            var value17: Int = Math.floor(value16);
+            var value18: Float = value5 * (1.0 - value8);
+            var value19: Float = value5 * (1.0 - value8 * (value16 - value17));
+            var value20: Float = value5 * (1.0 - value8 * (1.0 - (value16 - value17)));
+            if (value17 != 0 && value17 != 6) {
+                if (value17 == 1) {
+                    value13 = value19;
+                    value14 = value5;
+                    value15 = value18;
+                } else if (value17 == 2) {
+                    value13 = value18;
+                    value14 = value5;
+                    value15 = value20;
+                } else if (value17 == 3) {
+                    value13 = value18;
+                    value14 = value19;
+                    value15 = value5;
+                } else if (value17 == 4) {
+                    value13 = value20;
+                    value14 = value18;
+                    value15 = value5;
                 } else {
-                    var93 = var8;
-                    var94 = var83;
-                    var95 = var85;
+                    value13 = value5;
+                    value14 = value18;
+                    value15 = value19;
                 }
             } else {
-                var93 = var8;
-                var94 = var91;
-                var95 = var83;
+                value13 = value5;
+                value14 = value20;
+                value15 = value18;
             }
-            var4.r = Math.round(var93 * 255.0);
-            var4.g = Math.round(var94 * 255.0);
-            var4.b = Math.round(var95 * 255.0);
+            result.r = Math.round(value13 * 255.0);
+            result.g = Math.round(value14 * 255.0);
+            result.b = Math.round(value15 * 255.0);
         }
-        return var4;
+        return result;
     }
 
     public static function brightnessInt(cint: Int, delta: Float): Int {
-        var brightness2: { var b: Int; var g: Int; var r: Int; } = libs.misc.Color.brightness({ r: cint >> 16 & 255, g: cint >> 8 & 255, b: cint & 255 }, delta);
-        return brightness2.r << 16 | brightness2.g << 8 | brightness2.b;
+        var brightness: { var b: Int; var g: Int; var r: Int; } = libs.misc.Color.brightness({ r: cint >> 16 & 255, g: cint >> 8 & 255, b: cint & 255 }, delta);
+        return brightness.r << 16 | brightness.g << 8 | brightness.b;
     }
 
     public static function brightness(c: { var b: Int; var g: Int; var r: Int; }, delta: Float): { var b: Int; var g: Int; var r: Int; } {
-        var var100: Float;
-        var var101: Float;
-        var var102: Float;
-        var var27: Float = c.r / 255.0;
-        var var30: Float = c.g / 255.0;
-        var var33: Float = c.b / 255.0;
-        var var34: Float;
-        if (var30 >= var27 && var33 >= var27) {
-            var34 = var27;
+        var value: Float;
+        var value3: Float;
+        var value4: Float;
+        var value5: Float = c.r / 255.0;
+        var value6: Float = c.g / 255.0;
+        var value7: Float = c.b / 255.0;
+        var value8: Float;
+        if (value6 >= value5 && value7 >= value5) {
+            value8 = value5;
         } else {
-            if (var33 >= var30) {
-                var34 = var30;
+            if (value7 >= value6) {
+                value8 = value6;
             } else {
-                var34 = var33;
+                value8 = value7;
             }
         }
-        var var8: Float;
-        if (var27 >= var30 && var27 >= var33) {
-            var8 = var27;
+        var value9: Float;
+        if (value5 >= value6 && value5 >= value7) {
+            value9 = value5;
         } else {
-            if (var30 >= var33) {
-                var8 = var30;
+            if (value6 >= value7) {
+                value9 = value6;
             } else {
-                var8 = var33;
+                value9 = value7;
             }
         }
-        var var9: Float = var8 - var34;
-        var var10: Float = 0.0;
-        var var11: Float = 0.0;
-        if (var9 != 0.0) {
-            var11 = var9 / var8;
-            var var40: Float = ((var8 - var27) / 6.0 + var9 / 2.0) / var9;
-            var var46: Float = ((var8 - var30) / 6.0 + var9 / 2.0) / var9;
-            var var52: Float = ((var8 - var33) / 6.0 + var9 / 2.0) / var9;
-            if (var27 == var8) {
-                var10 = var52 - var46;
+        var value10: Float = value9 - value8;
+        var value2: Float = 0.0;
+        var value11: Float = 0.0;
+        if (value10 != 0.0) {
+            value11 = value10 / value9;
+            var value12: Float = ((value9 - value5) / 6.0 + value10 / 2.0) / value10;
+            var value13: Float = ((value9 - value6) / 6.0 + value10 / 2.0) / value10;
+            var value14: Float = ((value9 - value7) / 6.0 + value10 / 2.0) / value10;
+            if (value5 == value9) {
+                value2 = value14 - value13;
             } else {
-                if (var30 == var8) {
-                    var10 = 0.3333333333333333 + var40 - var52;
+                if (value6 == value9) {
+                    value2 = 0.3333333333333333 + value12 - value14;
                 } else {
-                    if (var33 == var8) {
-                        var10 = 0.6666666666666666 + var46 - var40;
+                    if (value7 == value9) {
+                        value2 = 0.6666666666666666 + value13 - value12;
                     }
                 }
             }
-            if (var10 < 0.0) {
-                var10 += 1.0;
+            if (value2 < 0.0) {
+                value2 += 1.0;
             }
-            if (var10 > 1.0) {
-                var10 -= 1.0;
+            if (value2 > 1.0) {
+                value2 -= 1.0;
             }
         }
-        var var66: Float;
+        var value15: Float;
         if (delta < 0.0) {
-            var66 = var8 + delta;
-            if (var8 + delta < 0.0) {
-                var66 = 0.0;
+            value15 = value9 + delta;
+            if (value9 + delta < 0.0) {
+                value15 = 0.0;
             }
         } else {
-            var d: Float = 1.0 - var8;
+            var d: Float = 1.0 - value9;
             if (delta < d) {
-                var66 = var8 + delta;
+                value15 = value9 + delta;
             } else {
-                var66 = 1.0;
-                var var73: Float;
-                var73 = var11 - (delta - d);
-                var11 = var73;
-                if (var73 < 0.0) {
-                    var11 = 0.0;
+                value15 = 1.0;
+                var value16: Float;
+                value16 = value11 - (delta - d);
+                value11 = value16;
+                if (value16 < 0.0) {
+                    value11 = 0.0;
                 }
             }
         }
-        var var4: { var b: Int; var g: Int; var r: Int; } = { r: 0, g: 0, b: 0 };
-        if (var11 == 0.0) {
-            var4.r = var4.g = var4.b = Math.round(var66 * 255.0);
+        var result: { var b: Int; var g: Int; var r: Int; } = { r: 0, g: 0, b: 0 };
+        if (value11 == 0.0) {
+            result.r = result.g = result.b = Math.round(value15 * 255.0);
         } else {
-            var var87: Float = var10 * 6.0;
-            var var88: Int = Math.floor(var87);
-            var var90: Float = var66 * (1.0 - var11);
-            var var92: Float = var66 * (1.0 - var11 * (var87 - var88));
-            var var98: Float = var66 * (1.0 - var11 * (1.0 - (var87 - var88)));
-            if (var88 != 0 && var88 != 6) {
-                if (var88 == 1) {
-                    var100 = var92;
-                    var101 = var66;
-                    var102 = var90;
-                } else if (var88 == 2) {
-                    var100 = var90;
-                    var101 = var66;
-                    var102 = var98;
-                } else if (var88 == 3) {
-                    var100 = var90;
-                    var101 = var92;
-                    var102 = var66;
-                } else if (var88 == 4) {
-                    var100 = var98;
-                    var101 = var90;
-                    var102 = var66;
+            var value17: Float = value2 * 6.0;
+            var value18: Int = Math.floor(value17);
+            var value19: Float = value15 * (1.0 - value11);
+            var value20: Float = value15 * (1.0 - value11 * (value17 - value18));
+            var value21: Float = value15 * (1.0 - value11 * (1.0 - (value17 - value18)));
+            if (value18 != 0 && value18 != 6) {
+                if (value18 == 1) {
+                    value = value20;
+                    value3 = value15;
+                    value4 = value19;
+                } else if (value18 == 2) {
+                    value = value19;
+                    value3 = value15;
+                    value4 = value21;
+                } else if (value18 == 3) {
+                    value = value19;
+                    value3 = value20;
+                    value4 = value15;
+                } else if (value18 == 4) {
+                    value = value21;
+                    value3 = value19;
+                    value4 = value15;
                 } else {
-                    var100 = var66;
-                    var101 = var90;
-                    var102 = var92;
+                    value = value15;
+                    value3 = value19;
+                    value4 = value20;
                 }
             } else {
-                var100 = var66;
-                var101 = var98;
-                var102 = var90;
+                value = value15;
+                value3 = value21;
+                value4 = value19;
             }
-            var4.r = Math.round(var100 * 255.0);
-            var4.g = Math.round(var101 * 255.0);
-            var4.b = Math.round(var102 * 255.0);
+            result.r = Math.round(value * 255.0);
+            result.g = Math.round(value3 * 255.0);
+            result.b = Math.round(value4 * 255.0);
         }
-        return var4;
+        return result;
     }
 
     public static function interpolateInt(from: Int, to: Int, ratio: Float): Int {
-        var var5: Float = (from >>> 16 : UInt);
-        var var6: Float = var5 + (((to >>> 16 : UInt) : Float) - var5) * ratio;
-        var var22: Float = ((from >>> 8 & 255) : UInt);
-        var var8: Float = var22 + ((((to >>> 8 & 255) : UInt) : Float) - var22) * ratio;
-        var var31: Float = ((from & 255) : UInt);
-        var var10: Float = var31 + ((((to & 255) : UInt) : Float) - var31) * ratio;
-        return Std.int((var6 > 0.0 ? var6 + 0.5 : (var6 < 0.0 ? var6 - 0.5 : 0.0))) << 16 | Std.int((var8 > 0.0 ? var8 + 0.5 : (var8 < 0.0 ? var8 - 0.5 : 0.0))) << 8 | Std.int((var10 > 0.0 ? var10 + 0.5 : (var10 < 0.0 ? var10 - 0.5 : 0.0)));
+        var value: Float = (from >>> 16 : UInt);
+        var value2: Float = value + (((to >>> 16 : UInt) : Float) - value) * ratio;
+        var value3: Float = ((from >>> 8 & 255) : UInt);
+        var value4: Float = value3 + ((((to >>> 8 & 255) : UInt) : Float) - value3) * ratio;
+        var value5: Float = ((from & 255) : UInt);
+        var value6: Float = value5 + ((((to & 255) : UInt) : Float) - value5) * ratio;
+        return Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) << 16 | Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
     }
 }

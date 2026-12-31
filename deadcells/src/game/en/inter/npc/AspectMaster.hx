@@ -62,33 +62,33 @@ class AspectMaster extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var6: User;
+        var user: User;
         var cd3: tool.Cooldown;
         var cd4: tool.Cooldown;
         var get3: tool.Cooldown.ToolCdInst;
-        var var27: Float;
+        var frames: Float;
         super.onActivate(by, lp);
         if (this._level == null) {
-            var6 = null;
+            user = null;
         } else {
-            var6 = this._level.game.user;
+            user = this._level.game.user;
         }
-        var6.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 3, true);
+        user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 3, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this.locked) {
-            var var43: String = GetText.inlineL113(Lang.t, "U35_ASPECTMASTER_NOTAVAILABLE", null);
+            var inlineL113: String = GetText.inlineL113(Lang.t, "U35_ASPECTMASTER_NOTAVAILABLE", null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(var43, null, null, null);
+                super.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
                     cd3 = this.cd;
                     cd4 = this.cd;
                     get3 = this.cd.fastCheck.get(226492416);
                     if (get3 == null) {
-                        var27 = 0.0;
+                        frames = 0.0;
                     } else {
-                        var27 = get3.frames;
+                        frames = get3.frames;
                     }
-                    cd3._setF(226492416, var27 / this.cd.baseFps * 0.7 * cd4.baseFps, false);
+                    cd3._setF(226492416, frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -100,17 +100,17 @@ class AspectMaster extends en.inter.Npc {
         }
         if (this.progress == 0 && !this.cd.fastCheck.exists(1017118720)) {
             var onComplete: (Void -> Void) = () -> {
-        var var10: User;
+        var user2: User;
         this.h.spr.get_anim().stopWithStateAnims();
         this.closeAllSays();
         this.stopTalking();
         this._level.viewport.track(this.h, null);
         if (this._level == null) {
-            var10 = null;
+            user2 = null;
         } else {
-            var10 = this._level.game.user;
+            user2 = this._level.game.user;
         }
-        var10.story.incNpcProgress(this.npcId);
+        user2.story.incNpcProgress(this.npcId);
         this.cd._setF(1017118720, 99999.0 * this.cd.baseFps, false);
         if (hasJustUnlockedGuillainHead) {
             this._level.game.log.head("Guillain");
@@ -157,12 +157,12 @@ class AspectMaster extends en.inter.Npc {
         if (this.progress == 0) {
             return;
         }
-        var random2: Int = Std.random(3);
-        switch (random2) {
+        var random: Int = Std.random(3);
+        switch (random) {
             case 0:
-                var var28: String = GetText.inlineL113(Lang.t, "Howdy, science friend! How are we going to enhance you today? || Doc Guillain emotes", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "Howdy, science friend! How are we going to enhance you today? || Doc Guillain emotes", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var28, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -170,16 +170,16 @@ class AspectMaster extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var19: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var67: String = GetText.inlineL113(Lang.t, "Over here! Come give your body to science!", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "Over here! Come give your body to science!", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var67, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -187,16 +187,16 @@ class AspectMaster extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var82: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var82 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var123: String = GetText.inlineL113(Lang.t, "My other collaborators? Let's just say that they... HAD to quit.", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "My other collaborators? Let's just say that they... HAD to quit.", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var123, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -204,8 +204,8 @@ class AspectMaster extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var138: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var138 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames3: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -217,8 +217,8 @@ class AspectMaster extends en.inter.Npc {
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var16: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            this.headFlip = var16 != this.dir;
+            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            this.headFlip = dir != this.dir;
         } else {
             this.headFlip = false;
         }

@@ -46,17 +46,17 @@ class Mage360 extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -65,53 +65,53 @@ class Mage360 extends en.Mob {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var26 = null;
+                    levelMap = null;
                 } else {
-                    var26 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n = this.cy + 1;
+                if ((levelMap.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            value = null;
                         } else {
-                            var51 = this._level.map;
+                            value = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             return false;
         }
-        return !var71;
+        return !flag2;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -120,52 +120,52 @@ class Mage360 extends en.Mob {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var26 = null;
+                    levelMap = null;
                 } else {
-                    var26 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n = this.cy + 1;
+                if ((levelMap.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            value = null;
                         } else {
-                            var51 = this._level.map;
+                            value = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
         var get2: LevelMap;
-        var var25: LevelMap;
+        var levelMap3: LevelMap;
         var arg0Cx: Int;
-        var var27: Int;
+        var n2: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
+        var flag: Bool;
         var leftHandOrb2: LevelMap;
-        var var52: Int;
-        var var53: Int;
-        var var71: Float;
+        var cx2: Int;
+        var cx: Int;
+        var flag2: Float;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -174,14 +174,14 @@ class Mage360 extends en.Mob {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var25 = null;
+                    levelMap3 = null;
                 } else {
-                    var25 = this._level.map;
+                    levelMap3 = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var27 = this.cy + 1;
-                if ((var25.hasColl(arg0Cx, var27)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n2 = this.cy + 1;
+                if ((levelMap3.hasColl(arg0Cx, n2)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -189,35 +189,35 @@ class Mage360 extends en.Mob {
                         } else {
                             leftHandOrb2 = this._level.map;
                         }
-                        var52 = this.cx;
-                        var53 = this.cy;
-                        var18 = var52 >= 0 && var52 < leftHandOrb2.wid && var53 >= 0 && var53 < leftHandOrb2.hei && leftHandOrb2.collisions[var52 + var53 * leftHandOrb2.wid] & 512 != 0;
+                        cx2 = this.cx;
+                        cx = this.cy;
+                        flag = cx2 >= 0 && cx2 < leftHandOrb2.wid && cx >= 0 && cx < leftHandOrb2.hei && leftHandOrb2.collisions[cx2 + cx * leftHandOrb2.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
-            var var70: Float = this.dx + this.bdx;
-            var71 = (var70 < 0.0 ? -var70 : var70);
+        if (flag) {
+            var value2: Float = this.dx + this.bdx;
+            flag2 = (value2 < 0.0 ? -value2 : value2);
         } else {
             return false;
         }
-        return var71 >= 0.01;
+        return flag2 >= 0.01;
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var116_src = ["land"];
-        var var30: Array<String> = ["idle", "walk"];
-        for (var116 in var116_src) {
-            for (var119 in var30) {
-                anim.registerTransition(var116, var119, "rise", 1.0, false, null);
+        var value3 = ["land"];
+        var list: Array<String> = ["idle", "walk"];
+        for (item in value3) {
+            for (item2 in list) {
+                anim.registerTransition(item, item2, "rise", 1.0, false, null);
             }
         }
         var assetsFx: SpriteLib = Assets.fx;
@@ -268,26 +268,26 @@ class Mage360 extends en.Mob {
         this.rightHandOrb = hSpriteBE2;
         var leftHandOrb2: HSpriteBE = this.leftHandOrb;
         var rtRgbMix229: Float = 1.0;
-        var var51: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var52: Float = var51 + ((((7819992 : UInt) >>> 16) : UInt) - var51) * rtRgbMix229;
-        leftHandOrb2.r = Std.int((var52 > 0.0 ? var52 + 0.5 : (var52 < 0.0 ? var52 - 0.5 : 0.0))) / 255.0;
-        var var218: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var226: Float = var218 + ((((7819992 : UInt) >>> 8 & 255) : UInt) - var218) * rtRgbMix229;
-        leftHandOrb2.g = Std.int((var226 > 0.0 ? var226 + 0.5 : (var226 < 0.0 ? var226 - 0.5 : 0.0))) / 255.0;
-        var var238: Float = (((16777215 : UInt) & 255) : UInt);
-        var var244: Float = var238 + ((((7819992 : UInt) & 255) : UInt) - var238) * rtRgbMix229;
-        leftHandOrb2.b = Std.int((var244 > 0.0 ? var244 + 0.5 : (var244 < 0.0 ? var244 - 0.5 : 0.0))) / 255.0;
+        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var cx2: Float = value + ((((7819992 : UInt) >>> 16) : UInt) - value) * rtRgbMix229;
+        leftHandOrb2.r = Std.int((cx2 > 0.0 ? cx2 + 0.5 : (cx2 < 0.0 ? cx2 - 0.5 : 0.0))) / 255.0;
+        var value4: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value5: Float = value4 + ((((7819992 : UInt) >>> 8 & 255) : UInt) - value4) * rtRgbMix229;
+        leftHandOrb2.g = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
+        var value6: Float = (((16777215 : UInt) & 255) : UInt);
+        var value7: Float = value6 + ((((7819992 : UInt) & 255) : UInt) - value6) * rtRgbMix229;
+        leftHandOrb2.b = Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) / 255.0;
         var rightHandOrb2: HSpriteBE = this.rightHandOrb;
         var rtRgbMix239: Float = 1.0;
-        var var258: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var265: Float = var258 + ((((7819992 : UInt) >>> 16) : UInt) - var258) * rtRgbMix239;
-        rightHandOrb2.r = Std.int((var265 > 0.0 ? var265 + 0.5 : (var265 < 0.0 ? var265 - 0.5 : 0.0))) / 255.0;
-        var var280: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var289: Float = var280 + ((((7819992 : UInt) >>> 8 & 255) : UInt) - var280) * rtRgbMix239;
-        rightHandOrb2.g = Std.int((var289 > 0.0 ? var289 + 0.5 : (var289 < 0.0 ? var289 - 0.5 : 0.0))) / 255.0;
-        var var302: Float = (((16777215 : UInt) & 255) : UInt);
-        var var309: Float = var302 + ((((7819992 : UInt) & 255) : UInt) - var302) * rtRgbMix239;
-        rightHandOrb2.b = Std.int((var309 > 0.0 ? var309 + 0.5 : (var309 < 0.0 ? var309 - 0.5 : 0.0))) / 255.0;
+        var value8: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value9: Float = value8 + ((((7819992 : UInt) >>> 16) : UInt) - value8) * rtRgbMix239;
+        rightHandOrb2.r = Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) / 255.0;
+        var value10: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value11: Float = value10 + ((((7819992 : UInt) >>> 8 & 255) : UInt) - value10) * rtRgbMix239;
+        rightHandOrb2.g = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
+        var value12: Float = (((16777215 : UInt) & 255) : UInt);
+        var value13: Float = value12 + ((((7819992 : UInt) & 255) : UInt) - value12) * rtRgbMix239;
+        rightHandOrb2.b = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / 255.0;
         var leftHandOrb3: HSpriteBE = this.leftHandOrb;
         var pivot4: SpritePivot = leftHandOrb3.pivot;
         pivot4.centerFactorX = 0.5;
@@ -335,32 +335,32 @@ class Mage360 extends en.Mob {
         this.lookAt(this.aTarget);
     };
         atk.dynOnChargeStart = () -> {
-        var leftHandOrb2: HSpriteBE = this.leftHandOrb;
-        if (leftHandOrb2._animManager == null) {
-            leftHandOrb2._animManager = new AnimManager(leftHandOrb2);
-            if (leftHandOrb2.batch != null) {
-                leftHandOrb2.batch.hasUpdate = true;
+        var leftHandOrb: HSpriteBE = this.leftHandOrb;
+        if (leftHandOrb._animManager == null) {
+            leftHandOrb._animManager = new AnimManager(leftHandOrb);
+            if (leftHandOrb.batch != null) {
+                leftHandOrb.batch.hasUpdate = true;
             }
-            if (leftHandOrb2.onAnimManAlloc != null) {
-                leftHandOrb2.onAnimManAlloc(leftHandOrb2._animManager);
+            if (leftHandOrb.onAnimManAlloc != null) {
+                leftHandOrb.onAnimManAlloc(leftHandOrb._animManager);
             }
         }
-        var loop2: AnimManager = leftHandOrb2._animManager.play("fxMagicOrbCast", null, null).loop(null);
+        var loop2: AnimManager = leftHandOrb._animManager.play("fxMagicOrbCast", null, null).loop(null);
         var castSpeed: Float = atk.getCastSpeed();
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = castSpeed;
         }
-        var rightHandOrb2: HSpriteBE = this.rightHandOrb;
-        if (rightHandOrb2._animManager == null) {
-            rightHandOrb2._animManager = new AnimManager(rightHandOrb2);
-            if (rightHandOrb2.batch != null) {
-                rightHandOrb2.batch.hasUpdate = true;
+        var rightHandOrb: HSpriteBE = this.rightHandOrb;
+        if (rightHandOrb._animManager == null) {
+            rightHandOrb._animManager = new AnimManager(rightHandOrb);
+            if (rightHandOrb.batch != null) {
+                rightHandOrb.batch.hasUpdate = true;
             }
-            if (rightHandOrb2.onAnimManAlloc != null) {
-                rightHandOrb2.onAnimManAlloc(rightHandOrb2._animManager);
+            if (rightHandOrb.onAnimManAlloc != null) {
+                rightHandOrb.onAnimManAlloc(rightHandOrb._animManager);
             }
         }
-        var loop3: AnimManager = rightHandOrb2._animManager.play("fxMagicOrbCast", null, null).loop(null);
+        var loop3: AnimManager = rightHandOrb._animManager.play("fxMagicOrbCast", null, null).loop(null);
         var castSpeed2: Float = atk.getCastSpeed();
         if (!loop3.destroyed && loop3.stack.length > 0) {
             loop3.stack[loop3.stack.length - 1].speed = castSpeed2;
@@ -378,117 +378,117 @@ class Mage360 extends en.Mob {
         return;
     };
         atk.dynOnAnnounce = () -> {
-        var var26: Float;
-        var var109: Float;
+        var value: Float;
+        var value2: Float;
         var aTarget2: Entity = this.aTarget;
-        var var4: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
+        var value3: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
         var aTarget3: Entity = this.aTarget;
-        var var70: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == 1 ? 0.0 : 3.14);
-        var var71: Float = var4;
-        while (var71 < -3.141592653589793) {
-            var71 += 6.283185307179586;
+        var value4: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == 1 ? 0.0 : 3.14);
+        var value5: Float = value3;
+        while (value5 < -3.141592653589793) {
+            value5 += 6.283185307179586;
         }
-        while (var71 > 3.141592653589793) {
-            var71 -= 6.283185307179586;
+        while (value5 > 3.141592653589793) {
+            value5 -= 6.283185307179586;
         }
-        var var78: Float = var70;
-        while (var78 < -3.141592653589793) {
-            var78 += 6.283185307179586;
+        var value6: Float = value4;
+        while (value6 < -3.141592653589793) {
+            value6 += 6.283185307179586;
         }
-        while (var78 > 3.141592653589793) {
-            var78 -= 6.283185307179586;
+        while (value6 > 3.141592653589793) {
+            value6 -= 6.283185307179586;
         }
-        var var84: Float = var71 - var78;
-        while (var84 < -3.141592653589793) {
-            var84 += 6.283185307179586;
+        var value7: Float = value5 - value6;
+        while (value7 < -3.141592653589793) {
+            value7 += 6.283185307179586;
         }
-        while (var84 > 3.141592653589793) {
-            var84 -= 6.283185307179586;
+        while (value7 > 3.141592653589793) {
+            value7 -= 6.283185307179586;
         }
-        var ang: Null<Float> = ((var84 < 0.0 ? -var84 : var84) < this.distAngMax ? var4 : null);
+        var ang: Null<Float> = ((value7 < 0.0 ? -value7 : value7) < this.distAngMax ? value3 : null);
         shootAng = ((ang != null ? ang : shootAng) : Null<Float>);
         var fx2: Fx = this._level.fx;
         var shootX: Float = this.get_shootX();
         var shootY: Float = this.get_shootY();
-        var var105: Null<Float> = shootAng;
+        var shootAng2: Null<Float> = shootAng;
         var aTarget4: Entity = this.aTarget;
         if (aTarget4 == null) {
-            var26 = 99999.0;
+            value = 99999.0;
         } else {
             if (aTarget4 == null) {
-                var109 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var var118: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                var var134: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
-                var109 = var118 * var118 + var134 * var134;
+                var value8: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                var value9: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
+                value2 = value8 * value8 + value9 * value9;
             }
-            var26 = Math.sqrt(var109);
+            value = Math.sqrt(value2);
         }
-        fx2.linePreview(shootX, shootY, cast(var105, Float), 24.0 * (var26 < 10.0 ? var26 : 10.0), 0.6, 7819992, null);
+        fx2.linePreview(shootX, shootY, cast(shootAng2, Float), 24.0 * (value < 10.0 ? value : 10.0), 0.6, 7819992, null);
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void {
+        atk.dynOnExecute = function(value10: Float): Void {
             atk.playReleaseSfx(null, null);
             var magicBall: en.bu.MagicBall = new en.bu.MagicBall(this, tool.atk.AttackUtils.createFromMob(this, inf.power, null), cast(shootAng, Float), cast(inf.props.speed, Float), 7819992);
             magicBall.init();
             this._level.fx.playAnimOld("shot", (magicBall.cx + magicBall.xr) * 24.0, (magicBall.cy + magicBall.yr) * 24.0 - magicBall.hei * 0.5, this.dir, null, null, null);
             magicBall.maxDist = (cast 11) * 1.5 * 24.0;
             magicBall.tail = en.BulletTail.Line(7819992, 1.0, null);
-            var spr2: HSprite = magicBall.spr;
-            spr2.scaleX = 1.0;
-            spr2.scaleY = 1.0;
+            var spr: HSprite = magicBall.spr;
+            spr.scaleX = 1.0;
+            spr.scaleY = 1.0;
             magicBall.ignoreWalls = true;
             this._level.fx.shoot(this.get_shootX(), this.get_shootY(), cast(shootAng, Float), 7819992);
-            var leftHandOrb2: HSpriteBE = this.leftHandOrb;
-            if (leftHandOrb2._animManager == null) {
-                leftHandOrb2._animManager = new AnimManager(leftHandOrb2);
-                if (leftHandOrb2.batch != null) {
-                    leftHandOrb2.batch.hasUpdate = true;
+            var leftHandOrb: HSpriteBE = this.leftHandOrb;
+            if (leftHandOrb._animManager == null) {
+                leftHandOrb._animManager = new AnimManager(leftHandOrb);
+                if (leftHandOrb.batch != null) {
+                    leftHandOrb.batch.hasUpdate = true;
                 }
-                if (leftHandOrb2.onAnimManAlloc != null) {
-                    leftHandOrb2.onAnimManAlloc(leftHandOrb2._animManager);
-                }
-            }
-            leftHandOrb2._animManager.play("fxMagicOrb", null, null).loop(null);
-            var rightHandOrb2: HSpriteBE = this.rightHandOrb;
-            if (rightHandOrb2._animManager == null) {
-                rightHandOrb2._animManager = new AnimManager(rightHandOrb2);
-                if (rightHandOrb2.batch != null) {
-                    rightHandOrb2.batch.hasUpdate = true;
-                }
-                if (rightHandOrb2.onAnimManAlloc != null) {
-                    rightHandOrb2.onAnimManAlloc(rightHandOrb2._animManager);
+                if (leftHandOrb.onAnimManAlloc != null) {
+                    leftHandOrb.onAnimManAlloc(leftHandOrb._animManager);
                 }
             }
-            rightHandOrb2._animManager.play("fxMagicOrb", null, null).loop(null);
+            leftHandOrb._animManager.play("fxMagicOrb", null, null).loop(null);
+            var rightHandOrb: HSpriteBE = this.rightHandOrb;
+            if (rightHandOrb._animManager == null) {
+                rightHandOrb._animManager = new AnimManager(rightHandOrb);
+                if (rightHandOrb.batch != null) {
+                    rightHandOrb.batch.hasUpdate = true;
+                }
+                if (rightHandOrb.onAnimManAlloc != null) {
+                    rightHandOrb.onAnimManAlloc(rightHandOrb._animManager);
+                }
+            }
+            rightHandOrb._animManager.play("fxMagicOrb", null, null).loop(null);
         };
         atk.canUseOn = (this_) -> {
         var aTarget2: Entity = this.aTarget;
-        var var5: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
+        var value11: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
         var aTarget3: Entity = this.aTarget;
-        var var57: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == 1 ? 0.0 : 3.14);
-        var var58: Float = var5;
-        while (var58 < -3.141592653589793) {
-            var58 += 6.283185307179586;
+        var value12: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == 1 ? 0.0 : 3.14);
+        var value13: Float = value11;
+        while (value13 < -3.141592653589793) {
+            value13 += 6.283185307179586;
         }
-        while (var58 > 3.141592653589793) {
-            var58 -= 6.283185307179586;
+        while (value13 > 3.141592653589793) {
+            value13 -= 6.283185307179586;
         }
-        var var65: Float = var57;
-        while (var65 < -3.141592653589793) {
-            var65 += 6.283185307179586;
+        var value14: Float = value12;
+        while (value14 < -3.141592653589793) {
+            value14 += 6.283185307179586;
         }
-        while (var65 > 3.141592653589793) {
-            var65 -= 6.283185307179586;
+        while (value14 > 3.141592653589793) {
+            value14 -= 6.283185307179586;
         }
-        var var71: Float = var58 - var65;
-        while (var71 < -3.141592653589793) {
-            var71 += 6.283185307179586;
+        var value5: Float = value13 - value14;
+        while (value5 < -3.141592653589793) {
+            value5 += 6.283185307179586;
         }
-        while (var71 > 3.141592653589793) {
-            var71 -= 6.283185307179586;
+        while (value5 > 3.141592653589793) {
+            value5 -= 6.283185307179586;
         }
-        shootAng = (((var71 < 0.0 ? -var71 : var71) < this.distAngMax ? var5 : null) : Null<Float>);
+        shootAng = (((value5 < 0.0 ? -value5 : value5) < this.distAngMax ? value11 : null) : Null<Float>);
         return shootAng != null;
     };
         var inf1: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
@@ -501,81 +501,81 @@ class Mage360 extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var var2: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var2 = null;
+            roomAt = null;
         } else {
-            var var4: LevelMap = (this._level == null ? null : this._level.map);
-            var2 = var4.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        var var84: Bool;
-        if (var2 != null) {
-            var var30: Room;
+        var flag: Bool;
+        if (roomAt != null) {
+            var roomAt2: Room;
             if (e._level == null) {
-                var30 = null;
+                roomAt2 = null;
             } else {
-                var var32: LevelMap = (e._level == null ? null : e._level.map);
-                var30 = var32.getRoomAt(e.cx, e.cy);
+                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
             }
-            if (var30 != null) {
-                var var38: Int;
+            if (roomAt2 != null) {
+                var n: Int;
                 if (this._level == null) {
-                    var38 = -1;
+                    n = -1;
                 } else {
-                    var var40: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var48: Int = (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei ? var40.cellToRoom[cx2 + cy2 * var40.wid] : -1);
-                    var38 = var48;
+                    var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
+                    n = cellToRoom;
                 }
-                var var53: Int;
+                var n2: Int;
                 if (e._level == null) {
-                    var53 = -1;
+                    n2 = -1;
                 } else {
-                    var var55: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    var var67: Int = (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei ? var55.cellToRoom[eCx + eCy * var55.wid] : -1);
-                    var53 = var67;
+                    var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
+                    n2 = cellToRoom2;
                 }
-                var84 = var38 == var53 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                flag = n == n2 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
             } else {
-                var84 = false;
+                flag = false;
             }
         } else {
-            var84 = false;
+            flag = false;
         }
-        var var16: Float;
-        if (var84) {
+        var value: Float;
+        if (flag) {
             if (e == null) {
-                var16 = 99999.0;
+                value = 99999.0;
             } else {
-                var var85: Float;
+                var value2: Float;
                 if (e == null) {
-                    var85 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var92: Float;
-                    var92 = this.cx + this.xr - (e.cx + e.xr);
-                    var var105: Float;
-                    var105 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    var85 = var92 * var92 + var105 * var105;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (e.cx + e.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var16 = Math.sqrt(var85);
+                value = Math.sqrt(value2);
             }
 
-        var var123: Float;
+        var value5: Float;
         if (this.affects[33].length > 0) {
-            var var118: Float = this.cy - e.cy;
-            var123 = ((var118 < 0.0 ? -var118 : var118) <= 3.0 ? 0.75 : 0.4);
+            var value6: Float = this.cy - e.cy;
+            value5 = ((value6 < 0.0 ? -value6 : value6) <= 3.0 ? 0.75 : 0.4);
         } else {
-            var123 = 1.0;
+            value5 = 1.0;
         }
-        return var16 <= (cast 15) * var123;
+        return value <= (cast 15) * value5;
         } else {
             return false;
         }
@@ -596,20 +596,20 @@ class Mage360 extends en.Mob {
         var rp: Array<Int> = (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("miniOrbB");
         var px: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
         var py: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
-        var leftHandOrb2: HSpriteBE = this.leftHandOrb;
-        var var104: Float = px + (lp : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
-        var var108: Float = py + (lp : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
-        leftHandOrb2.x = var104;
-        leftHandOrb2.y = var108;
-        var rightHandOrb2: HSpriteBE = this.rightHandOrb;
-        var var116: Float = px + (rp : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
-        var var121: Float = py + (rp : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
-        rightHandOrb2.x = var116;
-        rightHandOrb2.y = var121;
+        var leftHandOrb: HSpriteBE = this.leftHandOrb;
+        var x: Float = px + (lp : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        var y: Float = py + (lp : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+        leftHandOrb.x = x;
+        leftHandOrb.y = y;
+        var rightHandOrb: HSpriteBE = this.rightHandOrb;
+        var x2: Float = px + (rp : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        var y2: Float = py + (rp : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+        rightHandOrb.x = x2;
+        rightHandOrb.y = y2;
     }
 
     public override function behaviourAi(): Void {
-        var var19: Bool;
+        var flag: Bool;
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             var groundMap: LevelMap = (this._level == null ? null : this._level.map);
             var groundX: Int = this.cx;
@@ -619,41 +619,41 @@ class Mage360 extends en.Mob {
                     var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
-                    var19 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                    flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    var19 = false;
+                    flag = false;
                 }
             } else {
-                var19 = true;
+                flag = true;
             }
         } else {
-            var19 = false;
+            flag = false;
         }
-        if (!var19) {
+        if (!flag) {
             return;
         }
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
             var aTarget3: Entity = this.aTarget;
-            var var97: Float;
+            var value: Float;
             if (aTarget3 == null) {
-                var97 = 99999.0;
+                value = 99999.0;
             } else {
-                var var98: Float;
+                var value2: Float;
                 if (aTarget3 == null) {
-                    var98 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var105: Float;
-                    var105 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                    var var118: Float;
-                    var118 = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
-                    var98 = var105 * var105 + var118 * var118;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var97 = Math.sqrt(var98);
+                value = Math.sqrt(value2);
             }
-            if ((cast 11) >= var97) {
+            if ((cast 11) >= value) {
                 var oldSkill: OldSkill;
                 oldSkill = super.getOldSkill("shoot");
                 var a: tool.skill.OldMobSkill;
@@ -661,7 +661,7 @@ class Mage360 extends en.Mob {
                     throw "Not a OldMobSkill: " + "shoot";
                 }
                 a = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-                var var39: Bool;
+                var flag2: Bool;
                 if (a.getTouchingAreaFor(this.aTarget) != null && !a.canUseOn(this.aTarget) && super.get_pf() != null) {
                     var pf2: Platform;
                     pf2 = super.get_pf();
@@ -669,13 +669,13 @@ class Mage360 extends en.Mob {
                     cx3 = this.cx;
                     var aTarget4: Entity;
                     aTarget4 = this.aTarget;
-                    var var135: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
-                    var var151: Int = (-var135 == -1 ? cx3 - pf2.left : pf2.left + pf2.wid - 1 - cx3);
-                    var39 = var151 > 2;
+                    var dir: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
+                    var n: Int = (-dir == -1 ? cx3 - pf2.left : pf2.left + pf2.wid - 1 - cx3);
+                    flag2 = n > 2;
                 } else {
-                    var39 = false;
+                    flag2 = false;
                 }
-                if (var39) {
+                if (flag2) {
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
                     var dodge2: OldSkill;
@@ -687,51 +687,51 @@ class Mage360 extends en.Mob {
                 inf = super.getOldSkillInfos("dodge");
                 var aTarget6: Entity;
                 aTarget6 = this.aTarget;
-                var var177: Float;
+                var value5: Float;
                 if (aTarget6 == null) {
-                    var177 = 99999.0;
+                    value5 = 99999.0;
                 } else {
-                    var var179: Float;
+                    var value6: Float;
                     if (aTarget6 == null) {
-                        var179 = 99999.0;
+                        value6 = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var var189: Float;
-                        var189 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                        var var203: Float;
-                        var203 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
-                        var179 = var189 * var189 + var203 * var203;
+                        var value7: Float;
+                        value7 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                        var value8: Float;
+                        value8 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                        value6 = value7 * value7 + value8 * value8;
                     }
-                    var177 = Math.sqrt(var179);
+                    value5 = Math.sqrt(value6);
                 }
-                var var48: Bool;
-                if ((cast 11) - cast(inf.props.distance, Float) >= var177) {
+                var flag3: Bool;
+                if ((cast 11) - cast(inf.props.distance, Float) >= value5) {
                     var aTarget2: Entity;
                     aTarget2 = this.aTarget;
-                    var var212: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
-                    var var227: Float;
+                    var dir2: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
+                    var value9: Float;
                     if (super.get_pf() == null) {
-                        var227 = 0.0;
+                        value9 = 0.0;
                     } else {
-                        var var231: Float;
-                        var231 = this.cx + this.xr;
-                        var var234: Int;
-                        if (var212 == -1) {
-                            var234 = super.get_pf().left;
+                        var value10: Float;
+                        value10 = this.cx + this.xr;
+                        var left: Int;
+                        if (dir2 == -1) {
+                            left = super.get_pf().left;
                         } else {
                             var pf3: Platform;
                             pf3 = super.get_pf();
-                            var234 = pf3.left + pf3.wid - 1 + 1;
+                            left = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var var243: Float;
-                        var243 = var231 - var234;
-                        var227 = (var243 < 0.0 ? -var243 : var243);
+                        var value11: Float;
+                        value11 = value10 - left;
+                        value9 = (value11 < 0.0 ? -value11 : value11);
                     }
-                    var48 = var227 < cast(inf.props.distance, Float);
+                    flag3 = value9 < cast(inf.props.distance, Float);
                 } else {
-                    var48 = false;
+                    flag3 = false;
                 }
-                if (var48) {
+                if (flag3) {
                     var aTarget7: Entity;
                     aTarget7 = this.aTarget;
                     var dodge3: OldSkill;
@@ -743,36 +743,36 @@ class Mage360 extends en.Mob {
             } else {
                 var aTarget8: Entity;
                 aTarget8 = this.aTarget;
-                var var270: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
-                var var285: Float;
+                var dir3: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
+                var value12: Float;
                 if (super.get_pf() == null) {
-                    var285 = 0.0;
+                    value12 = 0.0;
                 } else {
-                    var var289: Float;
-                    var289 = this.cx + this.xr;
-                    var var292: Int;
-                    if (var270 == -1) {
-                        var292 = super.get_pf().left;
+                    var value13: Float;
+                    value13 = this.cx + this.xr;
+                    var left2: Int;
+                    if (dir3 == -1) {
+                        left2 = super.get_pf().left;
                     } else {
                         var pf4: Platform;
                         pf4 = super.get_pf();
-                        var292 = pf4.left + pf4.wid - 1 + 1;
+                        left2 = pf4.left + pf4.wid - 1 + 1;
                     }
-                    var var301: Float;
-                    var301 = var289 - var292;
-                    var285 = (var301 < 0.0 ? -var301 : var301);
+                    var value14: Float;
+                    value14 = value13 - left2;
+                    value12 = (value14 < 0.0 ? -value14 : value14);
                 }
-                if (var285 <= 1.0) {
+                if (value12 <= 1.0) {
                     super.lookAtDelayed(this.aTarget);
                     super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                 } else {
-                    var move2: tool.AutoMove;
-                    move2 = this.move;
+                    var move: tool.AutoMove;
+                    move = this.move;
                     var pf5: Platform;
                     pf5 = super.get_pf();
                     var aTarget9: Entity;
                     aTarget9 = this.aTarget;
-                    move2.goto(((aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
+                    move.goto(((aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
                 }
             }
         }

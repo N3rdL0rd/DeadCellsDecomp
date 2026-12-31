@@ -19,28 +19,28 @@ class TickPriest extends en.inter.Npc {
         this.greetDistance = 10;
         this.sacrificed = false;
         this.hei = 72.0;
-        var var7: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var7 = null;
+            roomAt = null;
         } else {
-            var var13: LevelMap = (this._level == null ? null : this._level.map);
-            var7 = var13.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        var marker: Marker = var7.getMarker("Examinable", "altar");
+        var marker: Marker = roomAt.getMarker("Examinable", "altar");
         var cx2: Int = this.cx;
-        var var27: Room;
+        var roomAt2: Room;
         if (this._level == null) {
-            var27 = null;
+            roomAt2 = null;
         } else {
-            var var29: LevelMap = (this._level == null ? null : this._level.map);
-            var27 = var29.getRoomAt(this.cx, this.cy);
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
         }
-        var var36: Float = cx2 - (var27.x + marker.cx);
-        var var40: Int = ((var36 > 0.0 ? 1 : (var36 < 0.0 ? -1 : 0)) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var40) {
-            this.onDirChange(var40);
+        var value: Float = cx2 - (roomAt2.x + marker.cx);
+        var dir: Int = ((value > 0.0 ? 1 : (value < 0.0 ? -1 : 0)) >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var40;
+        @:bypassAccessor this.dir = dir;
     }
 
     public override function init(): Void {
@@ -73,8 +73,8 @@ class TickPriest extends en.inter.Npc {
         super.onActivate(by, lp);
         var t: String;
         if (this.sacrificed) {
-            var sid2: Int = this.sid;
-            switch (sid2) {
+            var sid: Int = this.sid;
+            switch (sid) {
                 case 0:
                     t = GetText.inlineL113(Lang.t, "Le sacrifice a été accepté ...", null);
                 case 1:
@@ -94,9 +94,9 @@ class TickPriest extends en.inter.Npc {
             if (this.sid == 0) {
                 t = GetText.inlineL113(Lang.t, "Bienvenue dans notre humble chapelle, fidèle ! Êtes-vous prêt à faire un sacrifice ?", null);
             } else {
-                var random2: Int;
-                random2 = Std.random(6);
-                t = switch (random2) {
+                var random: Int;
+                random = Std.random(6);
+                t = switch (random) {
                     case 0: GetText.inlineL113(Lang.t, "Priez pour votre salut ... avec un sacrifice.", null);
                     case 1: GetText.inlineL113(Lang.t, "Les mots sont vaincs, seuls les sacrifices comptent ...", null);
                     case 2: GetText.inlineL113(Lang.t, "Êtes-vous véritablement un fidèle ?", null);
@@ -116,8 +116,8 @@ class TickPriest extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var20: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -127,9 +127,9 @@ class TickPriest extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         if (this.progress == 0) {
-            var var27: String = GetText.inlineL113(Lang.t, "Un nouveau disciple !", null);
+            var inlineL113: String = GetText.inlineL113(Lang.t, "Un nouveau disciple !", null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(var27, null, null, null);
+                super.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
@@ -143,7 +143,7 @@ class TickPriest extends en.inter.Npc {
                 }
             }
         } else {
-            var var67: String = switch (Std.random(4)) {
+            var str: String = switch (Std.random(4)) {
                 case 0: GetText.inlineL113(Lang.t, "Repentez-vous...", null);
                 case 1: GetText.inlineL113(Lang.t, "Elle vous voit, et elle sourit !", null);
                 case 2: GetText.inlineL113(Lang.t, "Approchez, mon enfant.", null);
@@ -151,7 +151,7 @@ class TickPriest extends en.inter.Npc {
                 default: GetText.inlineL113(Lang.t, "Qu'est-ce qu'il est lourd, ce chapeau.", null);
             }
             if (this.life > 0 && !this.destroyed) {
-                super.say(var67, null, null, null);
+                super.say(str, null, null, null);
                 if (this.lastSay != null) {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
@@ -168,9 +168,9 @@ class TickPriest extends en.inter.Npc {
     }
 
     public function reactToSacrifice(): Void {
-        var var30: String = GetText.inlineL113(Lang.t, "LE SACRIFICE !", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "LE SACRIFICE !", null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(var30, null, null, null);
+            super.say(inlineL113, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -178,8 +178,8 @@ class TickPriest extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var18: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

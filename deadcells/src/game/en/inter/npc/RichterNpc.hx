@@ -23,8 +23,8 @@ class RichterNpc extends en.inter.Npc {
         super.autoPlace(r, "richternpc", 1);
         this.radius = 12.0;
         this.hei = 72.0;
-        var var12: User = (this._level == null ? null : this._level.game.user);
-        this.progress = cast(var12.story.getNpcProgress(NpcId.RichterNpc), Int);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        this.progress = cast(user.story.getNpcProgress(NpcId.RichterNpc), Int);
     }
 
     public override function initSpeechDeck(): Void {
@@ -62,35 +62,35 @@ class RichterNpc extends en.inter.Npc {
         if (this.progress == 1 && (this._level.map.id == "DookuCastle" || this._level.map.id == "DookuCastleHard")) {
             super.setDepth(Const.DP_ROOM_BACK);
             var atlas: SpriteLib = this._level.lDisp.level.slib;
-            var var45: Null<Int> = 0;
-            var var47: Null<Float> = 0.5;
-            var var49: Null<Float> = cast 1;
-            if (var49 == null) {
-                var49 = 0.0;
+            var n: Null<Int> = 0;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = cast 1;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var47 == null) {
-                var47 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var45 == null) {
-                var45 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var hSprite: HSprite = new HSprite(atlas, "upsideDownCage", var45);
+            var hSprite: HSprite = new HSprite(atlas, "upsideDownCage", n);
             if (null != null) {
                 null.addChild(hSprite);
             }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var47, Float);
-            pivot2.centerFactorY = cast(var49, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
+            var pivot: SpritePivot = hSprite.pivot;
+            pivot.centerFactorX = cast(centerFactorX, Float);
+            pivot.centerFactorY = cast(centerFactorY, Float);
+            pivot.usingFactor = true;
+            pivot.isUndefined = false;
             if (null != null) {
                 hSprite.smooth = null;
             }
             this.cage = hSprite;
             this._level.lDisp.applyLayerConf(this.cage, "MainBackProps");
-            var cage2: HSprite = this.cage;
-            cage2.x = (this.cx + this.xr) * 24.0;
-            cage2.y = (this.cy + this.yr) * 24.0;
+            var cage: HSprite = this.cage;
+            cage.x = (this.cx + this.xr) * 24.0;
+            cage.y = (this.cy + this.yr) * 24.0;
             this._level.scroller.addChildAt(this.cage, Const.DP_ROOM_MAIN_BACK);
         }
         this.spr.get_anim().registerStateAnim("npcRichterFlipTalk", 3, 1.0, function(): Bool {
@@ -120,15 +120,15 @@ class RichterNpc extends en.inter.Npc {
     }
 
     public function talkAfterEncounterCine(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 4;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_1 || After First encounter in prison start corridor", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_1 || After First encounter in prison start corridor", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -136,16 +136,16 @@ class RichterNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_2 || After First encounter in prison start corridor", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_2 || After First encounter in prison start corridor", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -153,16 +153,16 @@ class RichterNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_3 || After First encounter in prison start corridor", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_3 || After First encounter in prison start corridor", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -170,16 +170,16 @@ class RichterNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_5 || After First encounter in prison start corridor", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_5 || After First encounter in prison start corridor", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -187,8 +187,8 @@ class RichterNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -197,15 +197,15 @@ class RichterNpc extends en.inter.Npc {
     }
 
     public function talkAfterFree(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 4;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_1", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_1", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -213,16 +213,16 @@ class RichterNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_2", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_2", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -230,16 +230,16 @@ class RichterNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_3", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_3", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -247,16 +247,16 @@ class RichterNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_4", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_4", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -264,8 +264,8 @@ class RichterNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -274,14 +274,14 @@ class RichterNpc extends en.inter.Npc {
     }
 
     public function talkBeforeDooku(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 2;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 2;
         if (randVal == 0) {
-            var var33: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_DOOKU_NPC_TALK_1", null);
+            var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_DOOKU_NPC_TALK_1", null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(var33, null, null, null);
+                super.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
@@ -289,16 +289,16 @@ class RichterNpc extends en.inter.Npc {
                     cd3 = this.cd;
                     var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
-                    var var38: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd2._setF(226492416, var38 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
             }
         } else {
-            var var73: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_DOOKU_NPC_TALK_2", null);
+            var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_DOOKU_NPC_TALK_2", null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(var73, null, null, null);
+                super.say(inlineL113_2, null, null, null);
                 if (this.lastSay != null) {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
@@ -306,8 +306,8 @@ class RichterNpc extends en.inter.Npc {
                     cd5 = this.cd;
                     var get4: tool.Cooldown.ToolCdInst;
                     get4 = this.cd.fastCheck.get(226492416);
-                    var var88: Float = (get4 == null ? 0.0 : get4.frames);
-                    cd4._setF(226492416, var88 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                    cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -317,14 +317,14 @@ class RichterNpc extends en.inter.Npc {
 
     public function onEndCine(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = 99999.0 * this.cd.baseFps;
+        var value: Float = 99999.0 * this.cd.baseFps;
         if (!cd2.fastCheck.exists(520093696)) {
-            cd2._setF(520093696, var21, false);
+            cd2._setF(520093696, value, false);
         }
-        var var16: User = (this._level == null ? null : this._level.game.user);
-        var16.story.incNpcProgress(NpcId.RichterNpc);
-        var var42: User = (this._level == null ? null : this._level.game.user);
-        this.progress = cast(var42.story.getNpcProgress(NpcId.RichterNpc), Int);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.incNpcProgress(NpcId.RichterNpc);
+        var user2: User = (this._level == null ? null : this._level.game.user);
+        this.progress = cast(user2.story.getNpcProgress(NpcId.RichterNpc), Int);
     }
 
     public override function onGreet(h: en.Hero): Void {
@@ -340,8 +340,8 @@ class RichterNpc extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
-        var var6: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        this.headFlip = var6 != this.dir;
+        var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        this.headFlip = dir != this.dir;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

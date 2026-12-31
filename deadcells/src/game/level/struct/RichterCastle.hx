@@ -10,8 +10,8 @@ class RichterCastle extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var createNode2: RoomNode = super.createNode(null, "RichterEntrance", null, "start");
-        super.createNode(null, "Richter_00_Castle", null, "main").set_parent(createNode2);
+        var createNode: RoomNode = super.createNode(null, "RichterEntrance", null, "start");
+        super.createNode(null, "Richter_00_Castle", null, "main").set_parent(createNode);
         var exit: RoomNode = super.getId("main");
         exit.addZChild(super.createExit("DookuCastleHard", "RichterMedusaRoom", null, "exit"), null);
         return super.getId("start");

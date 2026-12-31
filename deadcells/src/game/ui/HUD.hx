@@ -101,8 +101,8 @@ class HUD extends Process {
         this.tmpPoint = new h2d.col.Point();
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_HUD);
         this.alpha = this.get_maxAlpha();
-        var var103: Float = (ui.Console.ME.flags.exists(ui.Console.HIDE_UI) ? 0.0 : this.alpha);
-        this.root.alpha = var103;
+        var alpha: Float = (ui.Console.ME.flags.exists(ui.Console.HIDE_UI) ? 0.0 : this.alpha);
+        this.root.alpha = alpha;
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -112,11 +112,11 @@ class HUD extends Process {
         this.pbatchBack.blendMode = h2d.BlendMode.Add;
         this.bossLifebar = new LifeBar(LifeBarColorMode.Boss, this.root);
         this.bossLifebar.set_visible(false);
-        var bossLifebar2: LifeBar = this.bossLifebar;
-        var curStateRecover: Float = bossLifebar2.curState.recover;
+        var bossLifebar: LifeBar = this.bossLifebar;
+        var curStateRecover: Float = bossLifebar.curState.recover;
         if (curStateRecover != 0.0) {
-            bossLifebar2.curState.recover = 0.0;
-            bossLifebar2.updateContent();
+            bossLifebar.curState.recover = 0.0;
+            bossLifebar.updateContent();
         }
         this.leftFlow = new h2d.Flow(this.root);
         this.leftFlow.set_isVertical(true);
@@ -155,14 +155,14 @@ class HUD extends Process {
         this.comboCount = new ComboCount(this.topRightFlowT);
         this.comboCount.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.comboCount.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        var comboCount2: ComboCount = this.comboCount;
+        var comboCount: ComboCount = this.comboCount;
         var key2: String;
         key2 = "hud_ccTextsOverlap";
         var v04: Null<Float> = (cast Data.gui.byId.get(key2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + key2;
         }
-        comboCount2.set_verticalSpacing(-Std.int(this.get_pixelScale() * cast(v04, Float)));
+        comboCount.set_verticalSpacing(-Std.int(this.get_pixelScale() * cast(v04, Float)));
         }
         this.comboCount.set_visible(false);
         this.rightFlow = new h2d.Flow(this.root);
@@ -179,15 +179,15 @@ class HUD extends Process {
         this.bossCellCount = new Count(Assets.fx.getTile("bossCellHud"), null);
         this.bossCellCount.text.set_textColor(16412813);
         var bossCellCount3: Count = this.bossCellCount;
-        var var260: Float = bossCellCount3.widTile * bossCellCount3.icon.scaleX;
+        var value: Float = bossCellCount3.widTile * bossCellCount3.icon.scaleX;
         var text3: Text = bossCellCount3.text;
-        var var274: Int = Std.int(var260 + Std.int(text3.get_textWidth() * text3.scaleX) + Std.int(3.0 * bossCellCount3.get_pixelScale()));
+        var n: Int = Std.int(value + Std.int(text3.get_textWidth() * text3.scaleX) + Std.int(3.0 * bossCellCount3.get_pixelScale()));
         var bossCellCount2: Count = this.bossCellCount;
-        var var280: Float = bossCellCount2.icon.tile.height * bossCellCount2.icon.scaleY;
+        var value2: Float = bossCellCount2.icon.tile.height * bossCellCount2.icon.scaleY;
         var text2: Text = bossCellCount2.text;
-        var var285: Float = Std.int(text2.get_textHeight() * text2.scaleY);
-        var var76: Float = (var285 < var280 ? var280 : var285);
-        this.bossCellBG = UIBox.drawBoxHud(var274, Std.int(var76), 2, 2, null);
+        var value3: Float = Std.int(text2.get_textHeight() * text2.scaleY);
+        var value4: Float = (value3 < value2 ? value2 : value3);
+        this.bossCellBG = UIBox.drawBoxHud(n, Std.int(value4), 2, 2, null);
         {
         var key3: String;
         key3 = "hud_minimapOpacity";
@@ -221,9 +221,9 @@ class HUD extends Process {
         this.moneyFlowL.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.moneyFlowL.set_horizontalSpacing(20);
         this.moneyCount = new Count(Assets.fx.getTile("iconGold"), this.moneyFlowL);
-        var moneyCount2: Count = this.moneyCount;
+        var moneyCount: Count = this.moneyCount;
         var get5: Int = cast(Text.COLORS.get("GO"), Int);
-        moneyCount2.text.set_textColor(get5);
+        moneyCount.text.set_textColor(get5);
         this.goldCombo = new Count(Assets.fx.getTile("goldSpeedTime"), this.moneyFlowL);
         var goldCombo2: Count = this.goldCombo;
         goldCombo2.scaleX *= 0.75;
@@ -232,13 +232,13 @@ class HUD extends Process {
         var get6: Int = cast(Text.COLORS.get("LE"), Int);
         goldCombo3.text.set_textColor(get6);
         this.debtCount = new Count(Assets.fx.getTile("deficit"), this.rightFlowL);
-        var debtCount2: Count = this.debtCount;
+        var debtCount: Count = this.debtCount;
         var get7: Int = cast(Text.COLORS.get("LO"), Int);
-        debtCount2.text.set_textColor(get7);
+        debtCount.text.set_textColor(get7);
         this.cellsCount = new Count(Assets.fx.getTile("iconCell"), this.rightFlowL);
-        var cellsCount2: Count = this.cellsCount;
+        var cellsCount: Count = this.cellsCount;
         var get8: Int = cast(Text.COLORS.get("CE"), Int);
-        cellsCount2.text.set_textColor(get8);
+        cellsCount.text.set_textColor(get8);
         this.killCount = new Count(Assets.fx.getTile("iconPerfect0"), this.rightFlowL);
         this.keyStock = new h2d.Flow(this.rightFlowL);
         this.keyStock.set_horizontalSpacing(1);
@@ -351,9 +351,9 @@ class HUD extends Process {
         if (this.speedrunTimer != null) {
             this.speedrunTimer.removeChildren();
             this.speedrunTimer.set_backgroundTile(null);
-            var speedrunTimer2: FlowBox = this.speedrunTimer;
-            if (speedrunTimer2 != null && speedrunTimer2.parent != null) {
-                speedrunTimer2.parent.removeChild(speedrunTimer2);
+            var speedrunTimer: FlowBox = this.speedrunTimer;
+            if (speedrunTimer != null && speedrunTimer.parent != null) {
+                speedrunTimer.parent.removeChild(speedrunTimer);
             }
             this.speedrunTimer = null;
         }
@@ -391,7 +391,7 @@ class HUD extends Process {
                     parentFlow.set_isVertical(false);
                     parentFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
                     parentFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-                    var var109: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                    var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var ctlKey4736 = "shp_levelParentFlowWidth";
                     var dataGui: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui = Data.gui;
@@ -405,7 +405,7 @@ class HUD extends Process {
                         throw "Castle - GUI : there is no float value for " + ctlKey4736;
                     }
                     var maxWidth: Null<Int>;
-                    maxWidth = parentFlow.set_maxWidth(Std.int(var109 * cast(v02, Float)));
+                    maxWidth = parentFlow.set_maxWidth(Std.int(customStageWidth * cast(v02, Float)));
                     parentFlow.set_minWidth(maxWidth);
                     {
                         var ctlKey5606 = "shp_levelParentFlowVPad";
@@ -421,9 +421,9 @@ class HUD extends Process {
                             throw "Castle - GUI : there is no float value for " + ctlKey5606;
                         }
                         {
-                            var var131 = Std.int(this.get_pixelScale() * cast(v03, Float));
-                            parentFlow.set_paddingTop(var131);
-                            parentFlow.set_paddingBottom(var131);
+                            var value = Std.int(this.get_pixelScale() * cast(v03, Float));
+                            parentFlow.set_paddingTop(value);
+                            parentFlow.set_paddingBottom(value);
                         }
                     }
                     var textF1: h2d.Flow;
@@ -431,7 +431,7 @@ class HUD extends Process {
                     textF1.set_isVertical(false);
                     textF1.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
                     textF1.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-                    var var141: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                    var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     {
                         var ctlKey7074 = "shp_levelNameWidth";
                         var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -446,7 +446,7 @@ class HUD extends Process {
                             throw "Castle - GUI : there is no float value for " + ctlKey7074;
                         }
                         var maxWidth2: Null<Int>;
-                        maxWidth2 = textF1.set_maxWidth(Std.int(var141 * cast(v05, Float)));
+                        maxWidth2 = textF1.set_maxWidth(Std.int(customStageWidth2 * cast(v05, Float)));
                         textF1.set_minWidth(maxWidth2);
                         var ctlKey7962 = "shp_levelNameTextSize";
                         var dataGui4: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -463,8 +463,8 @@ class HUD extends Process {
                         var t: Text;
                         t = new Text(textF1, null, null, cast(v04, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
                         t.set_text(Lang.t.get(lvl.name, null) + "\t\t");
-                        var var175: Int = (i % 2 == 0 ? Cdb.getGUIColor("shp_levelColorEven") : Cdb.getGUIColor("shp_levelColorOdd"));
-                        t.set_textColor(var175);
+                        var guiColor: Int = (i % 2 == 0 ? Cdb.getGUIColor("shp_levelColorEven") : Cdb.getGUIColor("shp_levelColorOdd"));
+                        t.set_textColor(guiColor);
                     }
                     {
                         var textDelta: h2d.Flow;
@@ -472,7 +472,7 @@ class HUD extends Process {
                         textDelta.set_isVertical(false);
                         textDelta.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
                         textDelta.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-                        var var186: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                         var ctlKey9506 = "shp_levelDeltaTWidth";
                         var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataGui5 = Data.gui;
@@ -485,9 +485,9 @@ class HUD extends Process {
                         if (v06 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey9506;
                         }
-                        var var60: Float;
+                        var value2: Float;
                         var maxWidth3: Null<Int>;
-                        maxWidth3 = textDelta.set_maxWidth(Std.int(var186 * cast(v06, Float)));
+                        maxWidth3 = textDelta.set_maxWidth(Std.int(customStageWidth3 * cast(v06, Float)));
                         textDelta.set_minWidth(maxWidth3);
                         var ctlKey10438 = "shp_levelDeltaTTextSize";
                         var dataGui6: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -505,12 +505,12 @@ class HUD extends Process {
                         tTimeDelta = new Text(textDelta, null, null, cast(v07, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
 
                         if (anchoredDeltaT != null && anchoredDeltaT != (cast 0)) {
-                            var var220: String;
-                            var220 = (cast(anchoredDeltaT, Float) >= 0.0 ? "+ " : "- ");
+                            var str: String;
+                            str = (cast(anchoredDeltaT, Float) >= 0.0 ? "+ " : "- ");
 
-                            var sprTime2: String;
-                            sprTime2 = Lang.sprTime(Math.abs(cast(anchoredDeltaT, Float)), true, false);
-                            tTimeDelta.set_text(var220 + sprTime2);
+                            var sprTime: String;
+                            sprTime = Lang.sprTime(Math.abs(cast(anchoredDeltaT, Float)), true, false);
+                            tTimeDelta.set_text(str + sprTime);
 
                             if (cast(anchoredDeltaT, Float) < 0.0) {
                                 tTimeDelta.set_textColor(Cdb.getGUIColor("shp_goodTimeTextColor"));
@@ -526,7 +526,7 @@ class HUD extends Process {
                     textF2.set_isVertical(false);
                     textF2.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
                     textF2.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-                    var var241: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                    var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var ctlKey12681 = "shp_levelTimeWidth";
                     var dataGui7: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui7 = Data.gui;
@@ -540,7 +540,7 @@ class HUD extends Process {
                         throw "Castle - GUI : there is no float value for " + ctlKey12681;
                     }
                     var maxWidth4: Null<Int>;
-                    maxWidth4 = textF2.set_maxWidth(Std.int(var241 * cast(v08, Float)));
+                    maxWidth4 = textF2.set_maxWidth(Std.int(customStageWidth4 * cast(v08, Float)));
                     textF2.set_minWidth(maxWidth4);
                     var ctlKey13569 = "shp_levelTimeTextSize";
                     var dataGui8: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -578,12 +578,12 @@ class HUD extends Process {
             timeFlowP.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             timeFlowP.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
             if (i > 0) {
-                var var303: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                timeFlowP.set_minWidth(timeFlowP.set_maxWidth(Std.int(var303 * 0.17)));
+                var customStageWidth5: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                timeFlowP.set_minWidth(timeFlowP.set_maxWidth(Std.int(customStageWidth5 * 0.17)));
                 timeFlowP.set_paddingTop(Std.int(this.get_pixelScale() * 2.0));
             } else {
-                var var322: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                timeFlowP.set_minWidth(Std.int(var322 * 0.09));
+                var customStageWidth6: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                timeFlowP.set_minWidth(Std.int(customStageWidth6 * 0.09));
             }
             this.speedrunLastTime = new Text(timeFlowP, true, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
             this.speedrunLastTime.set_textAlign(h2d.Text.Align.Right);
@@ -623,15 +623,15 @@ class HUD extends Process {
 
     public function hideRight(instant: Null<Bool> = false): Void {
         this.tw.completeAll();
-        var getter2: (Void -> Dynamic) = () -> cast this.rightFlow.alpha;
+        var getter: (Void -> Dynamic) = () -> cast this.rightFlow.alpha;
 
-        var _tween: Tween = this.tw.create_(getter2, function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
+        var _tween: Tween = this.tw.create_(getter, function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
 
         _tween = this.tw.create_(function(): Dynamic { return cast this.topRightFlow.alpha; }, function(_setV: Dynamic) { this.topRightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
     }
 
     public function showCanBeEquippedHighlightFor(item: tool.InventItem): Void {
-        var var9: String;
+        var enumParam: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind2: tool.InventItemKind;
         if (item._itemData == null) {
@@ -639,71 +639,71 @@ class HUD extends Process {
             var itemKind: tool.InventItemKind = item.kind;
             switch (itemKind) {
                 case Weapon(enumParam91):
-                    var9 = enumParam91;
+                    enumParam = enumParam91;
                 case Active(enumParam92):
-                    var9 = enumParam92;
+                    enumParam = enumParam92;
                 case Talisman(enumParam93):
-                    var9 = enumParam93;
+                    enumParam = enumParam93;
                 case BagItem(enumParam94):
-                    var9 = enumParam94;
+                    enumParam = enumParam94;
                 case __D_Passive:
-                    var9 = null;
+                    enumParam = null;
                 case Consumable(enumParam95):
-                    var9 = enumParam95;
+                    enumParam = enumParam95;
                 case PreciousLoot(enumParam96):
-                    var9 = enumParam96;
+                    enumParam = enumParam96;
                 case Meta(enumParam97):
-                    var9 = enumParam97;
+                    enumParam = enumParam97;
                 case Perk(enumParam98):
-                    var9 = enumParam98;
+                    enumParam = enumParam98;
                 case Skin(enumParam99):
-                    var9 = enumParam99;
+                    enumParam = enumParam99;
                 case Head(enumParam100):
-                    var9 = enumParam100;
+                    enumParam = enumParam100;
                 case Aspect(enumParam101):
-                    var9 = enumParam101;
+                    enumParam = enumParam101;
                 case BossRushStatueUnlock(enumParam102):
-                    var9 = enumParam102;
+                    enumParam = enumParam102;
             }
-            item._itemData = dataItem.byId.get(var9);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var var35: Rows.ItemRow2 = (cast item._itemData);
-        if (var35.group != 4 && var35.group != 5 && var35.group != 6) {
+        var itemData: Rows.ItemRow2 = (cast item._itemData);
+        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
             if (item._itemData == null) {
                 dataItem2 = Data.item;
                 itemKind2 = item.kind;
                 switch (itemKind2) {
                     case Weapon(enumParam103):
-                        var9 = enumParam103;
+                        enumParam = enumParam103;
                     case Active(enumParam104):
-                        var9 = enumParam104;
+                        enumParam = enumParam104;
                     case Talisman(enumParam105):
-                        var9 = enumParam105;
+                        enumParam = enumParam105;
                     case BagItem(enumParam106):
-                        var9 = enumParam106;
+                        enumParam = enumParam106;
                     case __D_Passive:
-                        var9 = null;
+                        enumParam = null;
                     case Consumable(enumParam107):
-                        var9 = enumParam107;
+                        enumParam = enumParam107;
                     case PreciousLoot(enumParam108):
-                        var9 = enumParam108;
+                        enumParam = enumParam108;
                     case Meta(enumParam109):
-                        var9 = enumParam109;
+                        enumParam = enumParam109;
                     case Perk(enumParam110):
-                        var9 = enumParam110;
+                        enumParam = enumParam110;
                     case Skin(enumParam111):
-                        var9 = enumParam111;
+                        enumParam = enumParam111;
                     case Head(enumParam112):
-                        var9 = enumParam112;
+                        enumParam = enumParam112;
                     case Aspect(enumParam113):
-                        var9 = enumParam113;
+                        enumParam = enumParam113;
                     case BossRushStatueUnlock(enumParam114):
-                        var9 = enumParam114;
+                        enumParam = enumParam114;
                 }
-                item._itemData = dataItem2.byId.get(var9);
+                item._itemData = dataItem2.byId.get(enumParam);
             }
-            var var64: Rows.ItemRow2 = (cast item._itemData);
-            if (var64.group == 0 || var64.group == 1 || var64.group == 2 || var64.group == 3) {
+            var itemData2: Rows.ItemRow2 = (cast item._itemData);
+            if (itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3) {
                 for (skill in this.skillPowers) {
                     skill.showCanBeEquippedHighlight();
                 }
@@ -774,9 +774,9 @@ class HUD extends Process {
         if (cast(instant, Bool)) {
             this.scoringInfo.root.alpha = 0.0;
         } else {
-            var getter8: (Void -> Dynamic) = () -> cast this.scoringInfo.root.alpha;
-            var setter8: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.scoringInfo.root.alpha = cast(_setV, Float); };
-            var _tween: Tween = this.tw.create_(getter8, setter8,  null, 0.0, TType.TEaseOut, 250.0);
+            var getter: (Void -> Dynamic) = () -> cast this.scoringInfo.root.alpha;
+            var setter: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.scoringInfo.root.alpha = cast(_setV, Float); };
+            var _tween: Tween = this.tw.create_(getter, setter,  null, 0.0, TType.TEaseOut, 250.0);
         }
     }
 
@@ -786,17 +786,17 @@ class HUD extends Process {
         if (cast(instant, Bool)) {
             this.alpha = this.get_maxAlpha();
         } else {
-            var getter9: (Void -> Dynamic) = () -> cast this.alpha;
-            var setter9: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.alpha = cast(_setV, Float); };
-            var _tween: Tween = this.tw.create_(getter9, setter9,  null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            var getter: (Void -> Dynamic) = () -> cast this.alpha;
+            var setter: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.alpha = cast(_setV, Float); };
+            var _tween: Tween = this.tw.create_(getter, setter,  null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
         }
     }
 
     public function showRight(instant: Null<Bool> = false): Void {
         this.tw.completeAll();
         var getter10: (Void -> Dynamic) = () -> cast this.rightFlow.alpha;
-        var setter10: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); };
-        var _tween: Tween = this.tw.create_(getter10, setter10,  null, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
+        var setter: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); };
+        var _tween: Tween = this.tw.create_(getter10, setter,  null, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
         var getter11: (Void -> Dynamic) = () -> cast this.topRightFlow.alpha;
 
         _tween = this.tw.create_(getter11, function(_setV: Dynamic) { this.topRightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
@@ -809,9 +809,9 @@ class HUD extends Process {
             this.topRightFlow.alpha = this.get_maxAlpha();
             this.perkStock.alpha = this.get_maxAlpha();
         } else {
-            var getter12: (Void -> Dynamic) = () -> cast this.perkStock.alpha;
-            var setter12: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.perkStock.alpha = cast(_setV, Float); };
-            var _tween: Tween = this.tw.create_(getter12, setter12,  null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            var getter: (Void -> Dynamic) = () -> cast this.perkStock.alpha;
+            var setter: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.perkStock.alpha = cast(_setV, Float); };
+            var _tween: Tween = this.tw.create_(getter, setter,  null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
 
             _tween = this.tw.create_(function(): Dynamic { return cast this.rightFlow.alpha; }, function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
 
@@ -851,15 +851,15 @@ class HUD extends Process {
 
     public function hideBossBar(force: Bool = false): Void {
         if (!force) {
-            var var19: Bool;
+            var flag: Bool;
             if (this.currentBoss != null) {
-                var currentBoss2: en.Mob;
-                currentBoss2 = this.currentBoss;
-                var19 = currentBoss2.life > 0 && !currentBoss2.destroyed;
+                var currentBoss: en.Mob;
+                currentBoss = this.currentBoss;
+                flag = currentBoss.life > 0 && !currentBoss.destroyed;
             } else {
-                var19 = false;
+                flag = false;
             }
-            if (var19) {
+            if (flag) {
                 return;
             }
             if (this.additionnalBoss != null) {
@@ -957,9 +957,9 @@ class HUD extends Process {
 
     public function setCustomWeaponsFg(tile: h2d.Tile): Void {
         if (this.customWeaponsFg != null) {
-            var customWeaponsFg2: h2d.Bitmap = this.customWeaponsFg;
-            if (customWeaponsFg2 != null && customWeaponsFg2.parent != null) {
-                customWeaponsFg2.parent.removeChild(customWeaponsFg2);
+            var customWeaponsFg: h2d.Bitmap = this.customWeaponsFg;
+            if (customWeaponsFg != null && customWeaponsFg.parent != null) {
+                customWeaponsFg.parent.removeChild(customWeaponsFg);
             }
         }
         if (tile == null) {
@@ -980,8 +980,8 @@ class HUD extends Process {
 
     public function updateLifeSize(overrideMaxLife: Null<Float>): Void {
         var b: Int = this.leftFlowT.get_outerWidth();
-        var tierBar2: TierBar = this.tierBar;
-        var startX: Int = Std.int(Math.round(tierBar2.widAsk * tierBar2.get_pixelScale()) * 3 + Std.int(2.0 * tierBar2.get_pixelScale()) * 2) + this.leftFlowB.getProperties(this.heroLifeBar).offsetX;
+        var tierBar: TierBar = this.tierBar;
+        var startX: Int = Std.int(Math.round(tierBar.widAsk * tierBar.get_pixelScale()) * 3 + Std.int(2.0 * tierBar.get_pixelScale()) * 2) + this.leftFlowB.getProperties(this.heroLifeBar).offsetX;
         var widDiv: Float = 1.0;
         if (Main.ME.options.hudSize > 1.0) {
             widDiv = 1.0 + (Main.ME.options.hudSize - 1.0) * 2.0;
@@ -1038,10 +1038,10 @@ class HUD extends Process {
         if (this.game.hero.inventory.hasItem("SpecialFlask")) {
             this.skillPotion.setIcon(Assets.getItem("SpecialFlask"));
         } else {
-            var skillPotion2: Skill = this.skillPotion;
-            var var13: h2d.Tile;
+            var skillPotion: Skill = this.skillPotion;
+            var tile: h2d.Tile;
             if (k == null) {
-                var13 = null;
+                tile = null;
             } else {
                 var assetsUi: SpriteLib = Assets.ui;
                 var assetsUi2: SpriteLib = Assets.ui;
@@ -1049,11 +1049,11 @@ class HUD extends Process {
                 if (k == null || zero < 0 || !assetsUi2.groups.exists(k) || (assetsUi2.groups.get(k) : LibGroup).frames.length <= 0) {
                     throw "Unknown group " + k;
                 }
-                var var39: LibGroup = (k == null ? assetsUi2.currentGroup : assetsUi2.groups.get(k));
-                var var44: Int = var39.frames.length - 1;
-                var13 = assetsUi.getTile(k, cur < var44 ? cur : var44);
+                var currentGroup: LibGroup = (k == null ? assetsUi2.currentGroup : assetsUi2.groups.get(k));
+                var n: Int = currentGroup.frames.length - 1;
+                tile = assetsUi.getTile(k, cur < n ? cur : n);
             }
-            skillPotion2.setIcon(var13);
+            skillPotion.setIcon(tile);
         }
     }
 
@@ -1085,15 +1085,15 @@ class HUD extends Process {
     }
 
     public function initItems(hero: en.Hero): Void {
-        var var53: String;
+        var enumParam: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var kind6: tool.InventItemKind;
-        var createItemIcon2: Icon;
+        var createItemIcon: Icon;
         var kind2: tool.InventItemKind;
-        var var288: Bool;
-        var var289: Float;
-        var var60: Null<Int>;
+        var hasPerkCooldownFor: Bool;
+        var value: Float;
+        var n: Null<Int>;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
         var kind8: tool.InventItemKind;
@@ -1151,12 +1151,12 @@ class HUD extends Process {
         this.goldCombo.setValue(heroGoldCombo, false);
         this.debtCount.setValue(this.game.data.debt, false);
         var mapId: String = this.game.curLevel.map.id;
-        var var33: String;
+        var enumParam2: String;
         if (mapId == "Bank" && this.game.data.debt > 0) {
             this.setDebtCountVisibility();
         }
         this.cellsCount.setValue(hero.cells, false);
-        var var139: Int = this.game.data.killCount;
+        var killCount: Int = this.game.data.killCount;
         if (this.game.data.maxKillCount >= Std.int(Std.int(cast 60))) {
             this.killCount.setIcon(Assets.fx.getTile("iconPerfect60"));
             this.killCount.onResize();
@@ -1166,293 +1166,293 @@ class HUD extends Process {
                 this.killCount.onResize();
             }
         }
-        if (var139 < 0) {
-            var139 = 0;
+        if (killCount < 0) {
+            killCount = 0;
         }
-        this.killCount.setValue(var139, false);
+        this.killCount.setValue(killCount, false);
         this.setSurvivalTier(hero.survivalTier, false);
         this.setTacticTier(hero.tacticTier, false);
         this.setBrutalityTier(hero.brutalityTier, false);
         this.keyStock.removeChildren();
-        for (var183 in this.game.hero.inventory.items) {
-            var var54: Bool;
-            if (!var183.hasTag("Key")) {
+        for (item in this.game.hero.inventory.items) {
+            var flag: Bool;
+            if (!item.hasTag("Key")) {
                 var kind3: tool.InventItemKind;
-                kind3 = var183.kind;
+                kind3 = item.kind;
                 switch (kind3) {
                     case Weapon(enumParam360):
-                        var33 = enumParam360;
+                        enumParam2 = enumParam360;
                     case Active(enumParam361):
-                        var33 = enumParam361;
+                        enumParam2 = enumParam361;
                     case Talisman(enumParam362):
-                        var33 = enumParam362;
+                        enumParam2 = enumParam362;
                     case BagItem(enumParam363):
-                        var33 = enumParam363;
+                        enumParam2 = enumParam363;
                     case __D_Passive:
-                        var33 = null;
+                        enumParam2 = null;
                     case Consumable(enumParam364):
-                        var33 = enumParam364;
+                        enumParam2 = enumParam364;
                     case PreciousLoot(enumParam365):
-                        var33 = enumParam365;
+                        enumParam2 = enumParam365;
                     case Meta(enumParam366):
-                        var33 = enumParam366;
+                        enumParam2 = enumParam366;
                     case Perk(enumParam367):
-                        var33 = enumParam367;
+                        enumParam2 = enumParam367;
                     case Skin(enumParam368):
-                        var33 = enumParam368;
+                        enumParam2 = enumParam368;
                     case Head(enumParam369):
-                        var33 = enumParam369;
+                        enumParam2 = enumParam369;
                     case Aspect(enumParam370):
-                        var33 = enumParam370;
+                        enumParam2 = enumParam370;
                     case BossRushStatueUnlock(enumParam371):
-                        var33 = enumParam371;
+                        enumParam2 = enumParam371;
                 }
-                var54 = var33 == "QuarterUp";
+                flag = enumParam2 == "QuarterUp";
             } else {
-                var54 = true;
+                flag = true;
             }
-            if (var54) {
+            if (flag) {
                 var kind4: tool.InventItemKind;
-                kind4 = var183.kind;
+                kind4 = item.kind;
                 switch (kind4) {
                     case Weapon(var204):
-                        var53 = var204;
-                        var33 = var204;
+                        enumParam = var204;
+                        enumParam2 = var204;
                     case Active(var205):
-                        var53 = var205;
-                        var33 = var205;
+                        enumParam = var205;
+                        enumParam2 = var205;
                     case Talisman(var206):
-                        var53 = var206;
-                        var33 = var206;
+                        enumParam = var206;
+                        enumParam2 = var206;
                     case BagItem(var207):
-                        var53 = var207;
-                        var33 = var207;
+                        enumParam = var207;
+                        enumParam2 = var207;
                     case __D_Passive:
-                        var33 = null;
+                        enumParam2 = null;
                     case Consumable(var209):
-                        var53 = var209;
-                        var33 = var209;
+                        enumParam = var209;
+                        enumParam2 = var209;
                     case PreciousLoot(var210):
-                        var53 = var210;
-                        var33 = var210;
+                        enumParam = var210;
+                        enumParam2 = var210;
                     case Meta(var211):
-                        var53 = var211;
-                        var33 = var211;
+                        enumParam = var211;
+                        enumParam2 = var211;
                     case Perk(var212):
-                        var53 = var212;
-                        var33 = var212;
+                        enumParam = var212;
+                        enumParam2 = var212;
                     case Skin(var213):
-                        var53 = var213;
-                        var33 = var213;
+                        enumParam = var213;
+                        enumParam2 = var213;
                     case Head(var214):
-                        var53 = var214;
-                        var33 = var214;
+                        enumParam = var214;
+                        enumParam2 = var214;
                     case Aspect(var215):
-                        var53 = var215;
-                        var33 = var215;
+                        enumParam = var215;
+                        enumParam2 = var215;
                     case BossRushStatueUnlock(var216):
-                        var53 = var216;
-                        var33 = var216;
+                        enumParam = var216;
+                        enumParam2 = var216;
                 }
-                Icon.createItemIcon(var33, this.keyStock);
+                Icon.createItemIcon(enumParam2, this.keyStock);
             }
         }
         this.perkStock.removeChildren();
-        for (var226 in this.game.hero.inventory.items) {
-            if (var226._itemData == null) {
+        for (item2 in this.game.hero.inventory.items) {
+            if (item2._itemData == null) {
                 dataItem = Data.item;
-                kind5 = var226.kind;
+                kind5 = item2.kind;
                 switch (kind5) {
                     case Weapon(var231):
-                        var53 = var231;
-                        var33 = var231;
+                        enumParam = var231;
+                        enumParam2 = var231;
                     case Active(var232):
-                        var53 = var232;
-                        var33 = var232;
+                        enumParam = var232;
+                        enumParam2 = var232;
                     case Talisman(var233):
-                        var53 = var233;
-                        var33 = var233;
+                        enumParam = var233;
+                        enumParam2 = var233;
                     case BagItem(var234):
-                        var53 = var234;
-                        var33 = var234;
+                        enumParam = var234;
+                        enumParam2 = var234;
                     case __D_Passive:
-                        var33 = null;
+                        enumParam2 = null;
                     case Consumable(var236):
-                        var53 = var236;
-                        var33 = var236;
+                        enumParam = var236;
+                        enumParam2 = var236;
                     case PreciousLoot(var237):
-                        var53 = var237;
-                        var33 = var237;
+                        enumParam = var237;
+                        enumParam2 = var237;
                     case Meta(var238):
-                        var53 = var238;
-                        var33 = var238;
+                        enumParam = var238;
+                        enumParam2 = var238;
                     case Perk(var239):
-                        var53 = var239;
-                        var33 = var239;
+                        enumParam = var239;
+                        enumParam2 = var239;
                     case Skin(var240):
-                        var53 = var240;
-                        var33 = var240;
+                        enumParam = var240;
+                        enumParam2 = var240;
                     case Head(var241):
-                        var53 = var241;
-                        var33 = var241;
+                        enumParam = var241;
+                        enumParam2 = var241;
                     case Aspect(var242):
-                        var53 = var242;
-                        var33 = var242;
+                        enumParam = var242;
+                        enumParam2 = var242;
                     case BossRushStatueUnlock(var243):
-                        var53 = var243;
-                        var33 = var243;
+                        enumParam = var243;
+                        enumParam2 = var243;
                 }
-                var226._itemData = dataItem.byId.get(var33);
+                item2._itemData = dataItem.byId.get(enumParam2);
             }
-            if (var226._itemData.group == 12) {
-                kind6 = var226.kind;
+            if (item2._itemData.group == 12) {
+                kind6 = item2.kind;
                 switch (kind6) {
                     case Weapon(var251):
-                        var53 = var251;
-                        var33 = var251;
+                        enumParam = var251;
+                        enumParam2 = var251;
                     case Active(var252):
-                        var53 = var252;
-                        var33 = var252;
+                        enumParam = var252;
+                        enumParam2 = var252;
                     case Talisman(var253):
-                        var53 = var253;
-                        var33 = var253;
+                        enumParam = var253;
+                        enumParam2 = var253;
                     case BagItem(var254):
-                        var53 = var254;
-                        var33 = var254;
+                        enumParam = var254;
+                        enumParam2 = var254;
                     case __D_Passive:
-                        var33 = null;
+                        enumParam2 = null;
                     case Consumable(var256):
-                        var53 = var256;
-                        var33 = var256;
+                        enumParam = var256;
+                        enumParam2 = var256;
                     case PreciousLoot(var257):
-                        var53 = var257;
-                        var33 = var257;
+                        enumParam = var257;
+                        enumParam2 = var257;
                     case Meta(var258):
-                        var53 = var258;
-                        var33 = var258;
+                        enumParam = var258;
+                        enumParam2 = var258;
                     case Perk(var259):
-                        var53 = var259;
-                        var33 = var259;
+                        enumParam = var259;
+                        enumParam2 = var259;
                     case Skin(var260):
-                        var53 = var260;
-                        var33 = var260;
+                        enumParam = var260;
+                        enumParam2 = var260;
                     case Head(var261):
-                        var53 = var261;
-                        var33 = var261;
+                        enumParam = var261;
+                        enumParam2 = var261;
                     case Aspect(var262):
-                        var53 = var262;
-                        var33 = var262;
+                        enumParam = var262;
+                        enumParam2 = var262;
                     case BossRushStatueUnlock(var263):
-                        var53 = var263;
-                        var33 = var263;
+                        enumParam = var263;
+                        enumParam2 = var263;
                 }
-                createItemIcon2 = Icon.createItemIcon(var33, this.perkStock);
+                createItemIcon = Icon.createItemIcon(enumParam2, this.perkStock);
                 if (this.game != null && this.game.hero != null && !this.game.hero.destroyed) {
-                    kind2 = var226.kind;
+                    kind2 = item2.kind;
                     switch (kind2) {
                         case Weapon(enumParam372):
-                            var53 = enumParam372;
+                            enumParam = enumParam372;
                         case Active(enumParam373):
-                            var53 = enumParam373;
+                            enumParam = enumParam373;
                         case Talisman(enumParam374):
-                            var53 = enumParam374;
+                            enumParam = enumParam374;
                         case BagItem(enumParam375):
-                            var53 = enumParam375;
+                            enumParam = enumParam375;
                         case __D_Passive:
-                            var53 = null;
+                            enumParam = null;
                         case Consumable(enumParam376):
-                            var53 = enumParam376;
+                            enumParam = enumParam376;
                         case PreciousLoot(enumParam377):
-                            var53 = enumParam377;
+                            enumParam = enumParam377;
                         case Meta(enumParam378):
-                            var53 = enumParam378;
+                            enumParam = enumParam378;
                         case Perk(enumParam379):
-                            var53 = enumParam379;
+                            enumParam = enumParam379;
                         case Skin(enumParam380):
-                            var53 = enumParam380;
+                            enumParam = enumParam380;
                         case Head(enumParam381):
-                            var53 = enumParam381;
+                            enumParam = enumParam381;
                         case Aspect(enumParam382):
-                            var53 = enumParam382;
+                            enumParam = enumParam382;
                         case BossRushStatueUnlock(enumParam383):
-                            var53 = enumParam383;
+                            enumParam = enumParam383;
                     }
-                    var288 = this.game.hero.hasPerkCooldownFor(null, var53);
+                    hasPerkCooldownFor = this.game.hero.hasPerkCooldownFor(null, enumParam);
                 } else {
-                    var288 = false;
+                    hasPerkCooldownFor = false;
                 }
-                createItemIcon2.alpha = var288 ? 0.25 : this.get_maxAlpha();
+                createItemIcon.alpha = hasPerkCooldownFor ? 0.25 : this.get_maxAlpha();
             }
         }
         this.perkStock.set_minWidth(this.perkStock.set_minHeight(this.game.hero.inventory.hasPerk() ? 24 : 0));
         this.updateLifeSize(null);
         this.onResize();
         this.aspectStock.removeChildren();
-        for (var307 in this.game.hero.inventory.items) {
-            if (var307._itemData == null) {
+        for (item3 in this.game.hero.inventory.items) {
+            if (item3._itemData == null) {
                 dataItem2 = Data.item;
-                kind7 = var307.kind;
+                kind7 = item3.kind;
                 switch (kind7) {
                     case Weapon(enumParam384):
-                        var33 = enumParam384;
+                        enumParam2 = enumParam384;
                     case Active(enumParam385):
-                        var33 = enumParam385;
+                        enumParam2 = enumParam385;
                     case Talisman(enumParam386):
-                        var33 = enumParam386;
+                        enumParam2 = enumParam386;
                     case BagItem(enumParam387):
-                        var33 = enumParam387;
+                        enumParam2 = enumParam387;
                     case __D_Passive:
-                        var33 = null;
+                        enumParam2 = null;
                     case Consumable(enumParam388):
-                        var33 = enumParam388;
+                        enumParam2 = enumParam388;
                     case PreciousLoot(enumParam389):
-                        var33 = enumParam389;
+                        enumParam2 = enumParam389;
                     case Meta(enumParam390):
-                        var33 = enumParam390;
+                        enumParam2 = enumParam390;
                     case Perk(enumParam391):
-                        var33 = enumParam391;
+                        enumParam2 = enumParam391;
                     case Skin(enumParam392):
-                        var33 = enumParam392;
+                        enumParam2 = enumParam392;
                     case Head(enumParam393):
-                        var33 = enumParam393;
+                        enumParam2 = enumParam393;
                     case Aspect(enumParam394):
-                        var33 = enumParam394;
+                        enumParam2 = enumParam394;
                     case BossRushStatueUnlock(enumParam395):
-                        var33 = enumParam395;
+                        enumParam2 = enumParam395;
                 }
-                var307._itemData = dataItem2.byId.get(var33);
+                item3._itemData = dataItem2.byId.get(enumParam2);
             }
-            if (var307._itemData.group == 15) {
-                kind8 = var307.kind;
+            if (item3._itemData.group == 15) {
+                kind8 = item3.kind;
                 switch (kind8) {
                     case Weapon(enumParam396):
-                        var33 = enumParam396;
+                        enumParam2 = enumParam396;
                     case Active(enumParam397):
-                        var33 = enumParam397;
+                        enumParam2 = enumParam397;
                     case Talisman(enumParam398):
-                        var33 = enumParam398;
+                        enumParam2 = enumParam398;
                     case BagItem(enumParam399):
-                        var33 = enumParam399;
+                        enumParam2 = enumParam399;
                     case __D_Passive:
-                        var33 = null;
+                        enumParam2 = null;
                     case Consumable(enumParam400):
-                        var33 = enumParam400;
+                        enumParam2 = enumParam400;
                     case PreciousLoot(enumParam401):
-                        var33 = enumParam401;
+                        enumParam2 = enumParam401;
                     case Meta(enumParam402):
-                        var33 = enumParam402;
+                        enumParam2 = enumParam402;
                     case Perk(enumParam403):
-                        var33 = enumParam403;
+                        enumParam2 = enumParam403;
                     case Skin(enumParam404):
-                        var33 = enumParam404;
+                        enumParam2 = enumParam404;
                     case Head(enumParam405):
-                        var33 = enumParam405;
+                        enumParam2 = enumParam405;
                     case Aspect(enumParam406):
-                        var33 = enumParam406;
+                        enumParam2 = enumParam406;
                     case BossRushStatueUnlock(enumParam407):
-                        var33 = enumParam407;
+                        enumParam2 = enumParam407;
                 }
-                Icon.createItemIcon(var33, this.aspectStock);
+                Icon.createItemIcon(enumParam2, this.aspectStock);
             }
         }
         this.updateLifeSize(null);
@@ -1511,36 +1511,36 @@ class HUD extends Process {
     public function onItemPick(item: tool.InventItem, fromX: Float, fromY: Float): Void {
         var k: String;
         var itemKind: tool.InventItemKind = item.kind;
-        var var9: String;
+        var enumParam: String;
         switch (itemKind) {
             case Weapon(enumParam321):
-                var9 = enumParam321;
+                enumParam = enumParam321;
             case Active(enumParam322):
-                var9 = enumParam322;
+                enumParam = enumParam322;
             case Talisman(enumParam323):
-                var9 = enumParam323;
+                enumParam = enumParam323;
             case BagItem(enumParam324):
-                var9 = enumParam324;
+                enumParam = enumParam324;
             case __D_Passive:
-                var9 = null;
+                enumParam = null;
             case Consumable(enumParam325):
-                var9 = enumParam325;
+                enumParam = enumParam325;
             case PreciousLoot(enumParam326):
-                var9 = enumParam326;
+                enumParam = enumParam326;
             case Meta(enumParam327):
-                var9 = enumParam327;
+                enumParam = enumParam327;
             case Perk(enumParam328):
-                var9 = enumParam328;
+                enumParam = enumParam328;
             case Skin(enumParam329):
-                var9 = enumParam329;
+                enumParam = enumParam329;
             case Head(enumParam330):
-                var9 = enumParam330;
+                enumParam = enumParam330;
             case Aspect(enumParam331):
-                var9 = enumParam331;
+                enumParam = enumParam331;
             case BossRushStatueUnlock(enumParam332):
-                var9 = enumParam332;
+                enumParam = enumParam332;
         }
-        var icon: Icon = Icon.createItemIcon(var9, null);
+        var icon: Icon = Icon.createItemIcon(enumParam, null);
         var tile: h2d.Tile = icon.tile;
         var target: h2d.Object = null;
         var itemKind2: tool.InventItemKind = item.kind;
@@ -1626,10 +1626,10 @@ class HUD extends Process {
         var ptTo: h2d.col.Point;
         if (targetSkill != null) {
             targetBounds = target.getBounds(null, null);
-            var var201: Int = Skill.ICON_SIZE;
-            var var41: Float = targetSkill.get_pixelScale();
-            var41 *= var201;
-            size = Std.int(var41);
+            var iconSize: Int = Skill.ICON_SIZE;
+            var pixelScale: Float = targetSkill.get_pixelScale();
+            pixelScale *= iconSize;
+            size = Std.int(pixelScale);
             ptTo = Main.ME.localToGlobal(target, (targetBounds.xMax - targetBounds.xMin) * 0.5, (targetBounds.yMax - targetBounds.yMin) * 0.5);
         } else {
             if (target == this.keyStock) {
@@ -1676,88 +1676,88 @@ class HUD extends Process {
         _tween1.delayMs(50.0);
         this.heroLifeBar.freeze();
         _tween.onUpdate = function():Void {
-            var var9: String;
+            var enumParam: String;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
             var get3: Rows.ItemRow2;
-            var var14: Bool;
-            var var84: tool.InventItem;
+            var flag: Bool;
+            var inventItem: tool.InventItem;
             if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind2: tool.InventItemKind = item.kind;
                 switch (kind2) {
                     case Weapon(enumParam90):
-                        var9 = enumParam90;
+                        enumParam = enumParam90;
                     case Active(enumParam91):
-                        var9 = enumParam91;
+                        enumParam = enumParam91;
                     case Talisman(enumParam92):
-                        var9 = enumParam92;
+                        enumParam = enumParam92;
                     case BagItem(enumParam93):
-                        var9 = enumParam93;
+                        enumParam = enumParam93;
                     case __D_Passive:
-                        var9 = null;
+                        enumParam = null;
                     case Consumable(enumParam94):
-                        var9 = enumParam94;
+                        enumParam = enumParam94;
                     case PreciousLoot(enumParam95):
-                        var9 = enumParam95;
+                        enumParam = enumParam95;
                     case Meta(enumParam96):
-                        var9 = enumParam96;
+                        enumParam = enumParam96;
                     case Perk(enumParam97):
-                        var9 = enumParam97;
+                        enumParam = enumParam97;
                     case Skin(enumParam98):
-                        var9 = enumParam98;
+                        enumParam = enumParam98;
                     case Head(enumParam99):
-                        var9 = enumParam99;
+                        enumParam = enumParam99;
                     case Aspect(enumParam100):
-                        var9 = enumParam100;
+                        enumParam = enumParam100;
                     case BossRushStatueUnlock(enumParam101):
-                        var9 = enumParam101;
+                        enumParam = enumParam101;
                 }
-                var get2: Rows.ItemRow2 = dataItem.byId.get(var9);
+                var get2: Rows.ItemRow2 = dataItem.byId.get(enumParam);
                 item._itemData = (cast get2);
             }
-            var var39: Rows.ItemRow2 = (cast item._itemData);
-            if (var39.group != 4 && var39.group != 5 && var39.group != 6) {
+            var itemData: Rows.ItemRow2 = (cast item._itemData);
+            if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
                 if (item._itemData == null) {
                     dataItem2 = Data.item;
                     kind3 = item.kind;
                     switch (kind3) {
                         case Weapon(enumParam102):
-                            var9 = enumParam102;
+                            enumParam = enumParam102;
                         case Active(enumParam103):
-                            var9 = enumParam103;
+                            enumParam = enumParam103;
                         case Talisman(enumParam104):
-                            var9 = enumParam104;
+                            enumParam = enumParam104;
                         case BagItem(enumParam105):
-                            var9 = enumParam105;
+                            enumParam = enumParam105;
                         case __D_Passive:
-                            var9 = null;
+                            enumParam = null;
                         case Consumable(enumParam106):
-                            var9 = enumParam106;
+                            enumParam = enumParam106;
                         case PreciousLoot(enumParam107):
-                            var9 = enumParam107;
+                            enumParam = enumParam107;
                         case Meta(enumParam108):
-                            var9 = enumParam108;
+                            enumParam = enumParam108;
                         case Perk(enumParam109):
-                            var9 = enumParam109;
+                            enumParam = enumParam109;
                         case Skin(enumParam110):
-                            var9 = enumParam110;
+                            enumParam = enumParam110;
                         case Head(enumParam111):
-                            var9 = enumParam111;
+                            enumParam = enumParam111;
                         case Aspect(enumParam112):
-                            var9 = enumParam112;
+                            enumParam = enumParam112;
                         case BossRushStatueUnlock(enumParam113):
-                            var9 = enumParam113;
+                            enumParam = enumParam113;
                     }
-                    get3 = dataItem2.byId.get(var9);
+                    get3 = dataItem2.byId.get(enumParam);
                     item._itemData = (cast get3);
                 }
-                var var69: Rows.ItemRow2 = (cast item._itemData);
-                var14 = var69.group == 0 || var69.group == 1 || var69.group == 2 || var69.group == 3;
+                var itemData2: Rows.ItemRow2 = (cast item._itemData);
+                flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
             } else {
-                var14 = true;
+                flag = true;
             }
-            if ((var14 && item.posID == -1) || (targetSkill != null && targetSkill.ii != null && targetSkill.ii != item)) {
+            if ((flag && item.posID == -1) || (targetSkill != null && targetSkill.ii != null && targetSkill.ii != item)) {
                 if (icon != null && icon.parent != null) {
                     icon.parent.removeChild(icon);
                 }
@@ -1766,28 +1766,28 @@ class HUD extends Process {
             }
         };
         _tween.onEnd = function():Void {
-            var var12: String;
-            var var31: Bool;
+            var enumParam2: String;
+            var flag2: Bool;
             var kind5: tool.InventItemKind;
-            var var170: tool.InventItem;
+            var inventoryItem: tool.InventItem;
             var kind6: tool.InventItemKind;
-            var var191: Bool;
+            var flag3: Bool;
             var kind7: tool.InventItemKind;
-            var var233: tool.InventItem;
+            var inventoryItem2: tool.InventItem;
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind8: tool.InventItemKind;
-            var var35: String;
-            var var13: String;
+            var enumParam3: String;
+            var enumParam4: String;
             var kind9: tool.InventItemKind;
-            var game2: pr.Game;
+            var game: pr.Game;
             var gameHero: en.Hero;
             var kind4: tool.InventItemKind;
-            var var300: Bool;
-            var var37: Float;
+            var hasPerkCooldownFor: Bool;
+            var value2: Float;
             var perkStock3: h2d.Flow;
             var perkStock2: h2d.Flow;
-            var var38: Null<Int>;
-            var var327: tool.InventItem;
+            var n: Null<Int>;
+            var inventoryItem3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind10: tool.InventItemKind;
             var kind11: tool.InventItemKind;
@@ -1816,79 +1816,79 @@ class HUD extends Process {
                                 this.setBrutalityTier(this.game.hero.brutalityTier);
                             case "QuarterUp":
                                 this.keyStock.removeChildren();
-                                var var162: Int = 0;
+                                var n2: Int = 0;
                                 var inventoryItems2: Array<tool.InventItem> = this.game.hero.inventory.items;
                                 while (true) {
-                                    if (var162 >= inventoryItems2.length) {
+                                    if (n2 >= inventoryItems2.length) {
                                         break;
                                     }
-                                    var170 = inventoryItems2[var162];
-                                    var162++;
-                                    if (!var170.hasTag("Key")) {
-                                        kind6 = var170.kind;
+                                    inventoryItem = inventoryItems2[n2];
+                                    n2++;
+                                    if (!inventoryItem.hasTag("Key")) {
+                                        kind6 = inventoryItem.kind;
                                         switch (kind6) {
                                             case Weapon(enumParam386):
-                                                var12 = enumParam386;
+                                                enumParam2 = enumParam386;
                                             case Active(enumParam387):
-                                                var12 = enumParam387;
+                                                enumParam2 = enumParam387;
                                             case Talisman(enumParam388):
-                                                var12 = enumParam388;
+                                                enumParam2 = enumParam388;
                                             case BagItem(enumParam389):
-                                                var12 = enumParam389;
+                                                enumParam2 = enumParam389;
                                             case __D_Passive:
-                                                var12 = null;
+                                                enumParam2 = null;
                                             case Consumable(enumParam390):
-                                                var12 = enumParam390;
+                                                enumParam2 = enumParam390;
                                             case PreciousLoot(enumParam391):
-                                                var12 = enumParam391;
+                                                enumParam2 = enumParam391;
                                             case Meta(enumParam392):
-                                                var12 = enumParam392;
+                                                enumParam2 = enumParam392;
                                             case Perk(enumParam393):
-                                                var12 = enumParam393;
+                                                enumParam2 = enumParam393;
                                             case Skin(enumParam394):
-                                                var12 = enumParam394;
+                                                enumParam2 = enumParam394;
                                             case Head(enumParam395):
-                                                var12 = enumParam395;
+                                                enumParam2 = enumParam395;
                                             case Aspect(enumParam396):
-                                                var12 = enumParam396;
+                                                enumParam2 = enumParam396;
                                             case BossRushStatueUnlock(enumParam397):
-                                                var12 = enumParam397;
+                                                enumParam2 = enumParam397;
                                         }
-                                        var191 = var12 == "QuarterUp";
+                                        flag3 = enumParam2 == "QuarterUp";
                                     } else {
-                                        var191 = true;
+                                        flag3 = true;
                                     }
-                                    if (var191) {
-                                        kind7 = var170.kind;
+                                    if (flag3) {
+                                        kind7 = inventoryItem.kind;
                                         switch (kind7) {
                                             case Weapon(enumParam398):
-                                                var12 = enumParam398;
+                                                enumParam2 = enumParam398;
                                             case Active(enumParam399):
-                                                var12 = enumParam399;
+                                                enumParam2 = enumParam399;
                                             case Talisman(enumParam400):
-                                                var12 = enumParam400;
+                                                enumParam2 = enumParam400;
                                             case BagItem(enumParam401):
-                                                var12 = enumParam401;
+                                                enumParam2 = enumParam401;
                                             case __D_Passive:
-                                                var12 = null;
+                                                enumParam2 = null;
                                             case Consumable(enumParam402):
-                                                var12 = enumParam402;
+                                                enumParam2 = enumParam402;
                                             case PreciousLoot(enumParam403):
-                                                var12 = enumParam403;
+                                                enumParam2 = enumParam403;
                                             case Meta(enumParam404):
-                                                var12 = enumParam404;
+                                                enumParam2 = enumParam404;
                                             case Perk(enumParam405):
-                                                var12 = enumParam405;
+                                                enumParam2 = enumParam405;
                                             case Skin(enumParam406):
-                                                var12 = enumParam406;
+                                                enumParam2 = enumParam406;
                                             case Head(enumParam407):
-                                                var12 = enumParam407;
+                                                enumParam2 = enumParam407;
                                             case Aspect(enumParam408):
-                                                var12 = enumParam408;
+                                                enumParam2 = enumParam408;
                                             case BossRushStatueUnlock(enumParam409):
-                                                var12 = enumParam409;
+                                                enumParam2 = enumParam409;
                                         }
-                                        Icon.createItemIcon(var12, this.keyStock);
+                                        Icon.createItemIcon(enumParam2, this.keyStock);
                                     }
                                 }
                             case "SurvivalUp":
@@ -1898,220 +1898,220 @@ class HUD extends Process {
                             default:
                                 if (item.hasTag("Key")) {
                                     this.keyStock.removeChildren();
-                                    var var112: Int;
-                                    var112 = 0;
+                                    var n3: Int;
+                                    n3 = 0;
                                     var inventoryItems: Array<tool.InventItem>;
                                     inventoryItems = this.game.hero.inventory.items;
                                     while (true) {
-                                        if (var112 >= inventoryItems.length) {
+                                        if (n3 >= inventoryItems.length) {
                                             break;
                                         }
-                                        var var118: tool.InventItem;
-                                        var118 = inventoryItems[var112];
-                                        var112++;
-                                        if (!var118.hasTag("Key")) {
+                                        var inventoryItem4: tool.InventItem;
+                                        inventoryItem4 = inventoryItems[n3];
+                                        n3++;
+                                        if (!inventoryItem4.hasTag("Key")) {
                                             var kind3: tool.InventItemKind;
-                                            kind3 = var118.kind;
+                                            kind3 = inventoryItem4.kind;
                                             switch (kind3) {
                                                 case Weapon(enumParam362):
-                                                    var12 = enumParam362;
+                                                    enumParam2 = enumParam362;
                                                 case Active(enumParam363):
-                                                    var12 = enumParam363;
+                                                    enumParam2 = enumParam363;
                                                 case Talisman(enumParam364):
-                                                    var12 = enumParam364;
+                                                    enumParam2 = enumParam364;
                                                 case BagItem(enumParam365):
-                                                    var12 = enumParam365;
+                                                    enumParam2 = enumParam365;
                                                 case __D_Passive:
-                                                    var12 = null;
+                                                    enumParam2 = null;
                                                 case Consumable(enumParam366):
-                                                    var12 = enumParam366;
+                                                    enumParam2 = enumParam366;
                                                 case PreciousLoot(enumParam367):
-                                                    var12 = enumParam367;
+                                                    enumParam2 = enumParam367;
                                                 case Meta(enumParam368):
-                                                    var12 = enumParam368;
+                                                    enumParam2 = enumParam368;
                                                 case Perk(enumParam369):
-                                                    var12 = enumParam369;
+                                                    enumParam2 = enumParam369;
                                                 case Skin(enumParam370):
-                                                    var12 = enumParam370;
+                                                    enumParam2 = enumParam370;
                                                 case Head(enumParam371):
-                                                    var12 = enumParam371;
+                                                    enumParam2 = enumParam371;
                                                 case Aspect(enumParam372):
-                                                    var12 = enumParam372;
+                                                    enumParam2 = enumParam372;
                                                 case BossRushStatueUnlock(enumParam373):
-                                                    var12 = enumParam373;
+                                                    enumParam2 = enumParam373;
                                             }
-                                            var31 = var12 == "QuarterUp";
+                                            flag2 = enumParam2 == "QuarterUp";
                                         } else {
-                                            var31 = true;
+                                            flag2 = true;
                                         }
-                                        if (var31) {
-                                            kind5 = var118.kind;
+                                        if (flag2) {
+                                            kind5 = inventoryItem4.kind;
                                             switch (kind5) {
                                                 case Weapon(enumParam374):
-                                                    var12 = enumParam374;
+                                                    enumParam2 = enumParam374;
                                                 case Active(enumParam375):
-                                                    var12 = enumParam375;
+                                                    enumParam2 = enumParam375;
                                                 case Talisman(enumParam376):
-                                                    var12 = enumParam376;
+                                                    enumParam2 = enumParam376;
                                                 case BagItem(enumParam377):
-                                                    var12 = enumParam377;
+                                                    enumParam2 = enumParam377;
                                                 case __D_Passive:
-                                                    var12 = null;
+                                                    enumParam2 = null;
                                                 case Consumable(enumParam378):
-                                                    var12 = enumParam378;
+                                                    enumParam2 = enumParam378;
                                                 case PreciousLoot(enumParam379):
-                                                    var12 = enumParam379;
+                                                    enumParam2 = enumParam379;
                                                 case Meta(enumParam380):
-                                                    var12 = enumParam380;
+                                                    enumParam2 = enumParam380;
                                                 case Perk(enumParam381):
-                                                    var12 = enumParam381;
+                                                    enumParam2 = enumParam381;
                                                 case Skin(enumParam382):
-                                                    var12 = enumParam382;
+                                                    enumParam2 = enumParam382;
                                                 case Head(enumParam383):
-                                                    var12 = enumParam383;
+                                                    enumParam2 = enumParam383;
                                                 case Aspect(enumParam384):
-                                                    var12 = enumParam384;
+                                                    enumParam2 = enumParam384;
                                                 case BossRushStatueUnlock(enumParam385):
-                                                    var12 = enumParam385;
+                                                    enumParam2 = enumParam385;
                                             }
-                                            Icon.createItemIcon(var12, this.keyStock);
+                                            Icon.createItemIcon(enumParam2, this.keyStock);
                                         }
                                     }
                                 }
                         }
                     case Perk(_):
                         this.perkStock.removeChildren();
-                        var var225: Int = 0;
+                        var n4: Int = 0;
                         var inventoryItems3: Array<tool.InventItem> = this.game.hero.inventory.items;
                         while (true) {
-                            if (var225 >= inventoryItems3.length) {
+                            if (n4 >= inventoryItems3.length) {
                                 break;
                             }
-                            var233 = inventoryItems3[var225];
-                            var225++;
-                            if (var233._itemData == null) {
+                            inventoryItem2 = inventoryItems3[n4];
+                            n4++;
+                            if (inventoryItem2._itemData == null) {
                                 dataItem = Data.item;
-                                kind8 = var233.kind;
+                                kind8 = inventoryItem2.kind;
                                 switch (kind8) {
                                     case Weapon(var238):
-                                        var35 = var238;
-                                        var13 = var238;
+                                        enumParam3 = var238;
+                                        enumParam4 = var238;
                                     case Active(var239):
-                                        var35 = var239;
-                                        var13 = var239;
+                                        enumParam3 = var239;
+                                        enumParam4 = var239;
                                     case Talisman(var240):
-                                        var35 = var240;
-                                        var13 = var240;
+                                        enumParam3 = var240;
+                                        enumParam4 = var240;
                                     case BagItem(var241):
-                                        var35 = var241;
-                                        var13 = var241;
+                                        enumParam3 = var241;
+                                        enumParam4 = var241;
                                     case __D_Passive:
-                                        var13 = null;
+                                        enumParam4 = null;
                                     case Consumable(var243):
-                                        var35 = var243;
-                                        var13 = var243;
+                                        enumParam3 = var243;
+                                        enumParam4 = var243;
                                     case PreciousLoot(var244):
-                                        var35 = var244;
-                                        var13 = var244;
+                                        enumParam3 = var244;
+                                        enumParam4 = var244;
                                     case Meta(var245):
-                                        var35 = var245;
-                                        var13 = var245;
+                                        enumParam3 = var245;
+                                        enumParam4 = var245;
                                     case Perk(var246):
-                                        var35 = var246;
-                                        var13 = var246;
+                                        enumParam3 = var246;
+                                        enumParam4 = var246;
                                     case Skin(var247):
-                                        var35 = var247;
-                                        var13 = var247;
+                                        enumParam3 = var247;
+                                        enumParam4 = var247;
                                     case Head(var248):
-                                        var35 = var248;
-                                        var13 = var248;
+                                        enumParam3 = var248;
+                                        enumParam4 = var248;
                                     case Aspect(var249):
-                                        var35 = var249;
-                                        var13 = var249;
+                                        enumParam3 = var249;
+                                        enumParam4 = var249;
                                     case BossRushStatueUnlock(var250):
-                                        var35 = var250;
-                                        var13 = var250;
+                                        enumParam3 = var250;
+                                        enumParam4 = var250;
                                 }
-                                var233._itemData = dataItem.byId.get(var13);
+                                inventoryItem2._itemData = dataItem.byId.get(enumParam4);
                             }
-                            if (var233._itemData.group == 12) {
-                                kind9 = var233.kind;
+                            if (inventoryItem2._itemData.group == 12) {
+                                kind9 = inventoryItem2.kind;
                                 switch (kind9) {
                                     case Weapon(var258):
-                                        var35 = var258;
-                                        var13 = var258;
+                                        enumParam3 = var258;
+                                        enumParam4 = var258;
                                     case Active(var259):
-                                        var35 = var259;
-                                        var13 = var259;
+                                        enumParam3 = var259;
+                                        enumParam4 = var259;
                                     case Talisman(var260):
-                                        var35 = var260;
-                                        var13 = var260;
+                                        enumParam3 = var260;
+                                        enumParam4 = var260;
                                     case BagItem(var261):
-                                        var35 = var261;
-                                        var13 = var261;
+                                        enumParam3 = var261;
+                                        enumParam4 = var261;
                                     case __D_Passive:
-                                        var13 = null;
+                                        enumParam4 = null;
                                     case Consumable(var263):
-                                        var35 = var263;
-                                        var13 = var263;
+                                        enumParam3 = var263;
+                                        enumParam4 = var263;
                                     case PreciousLoot(var264):
-                                        var35 = var264;
-                                        var13 = var264;
+                                        enumParam3 = var264;
+                                        enumParam4 = var264;
                                     case Meta(var265):
-                                        var35 = var265;
-                                        var13 = var265;
+                                        enumParam3 = var265;
+                                        enumParam4 = var265;
                                     case Perk(var266):
-                                        var35 = var266;
-                                        var13 = var266;
+                                        enumParam3 = var266;
+                                        enumParam4 = var266;
                                     case Skin(var267):
-                                        var35 = var267;
-                                        var13 = var267;
+                                        enumParam3 = var267;
+                                        enumParam4 = var267;
                                     case Head(var268):
-                                        var35 = var268;
-                                        var13 = var268;
+                                        enumParam3 = var268;
+                                        enumParam4 = var268;
                                     case Aspect(var269):
-                                        var35 = var269;
-                                        var13 = var269;
+                                        enumParam3 = var269;
+                                        enumParam4 = var269;
                                     case BossRushStatueUnlock(var270):
-                                        var35 = var270;
-                                        var13 = var270;
+                                        enumParam3 = var270;
+                                        enumParam4 = var270;
                                 }
-                                var createItemIcon2 = Icon.createItemIcon(var13, this.perkStock);
+                                var createItemIcon = Icon.createItemIcon(enumParam4, this.perkStock);
                                 if (this.game != null && this.game.hero != null && !this.game.hero.destroyed) {
-                                    kind4 = var233.kind;
+                                    kind4 = inventoryItem2.kind;
                                     switch (kind4) {
                                         case Weapon(enumParam410):
-                                            var35 = enumParam410;
+                                            enumParam3 = enumParam410;
                                         case Active(enumParam411):
-                                            var35 = enumParam411;
+                                            enumParam3 = enumParam411;
                                         case Talisman(enumParam412):
-                                            var35 = enumParam412;
+                                            enumParam3 = enumParam412;
                                         case BagItem(enumParam413):
-                                            var35 = enumParam413;
+                                            enumParam3 = enumParam413;
                                         case __D_Passive:
-                                            var35 = null;
+                                            enumParam3 = null;
                                         case Consumable(enumParam414):
-                                            var35 = enumParam414;
+                                            enumParam3 = enumParam414;
                                         case PreciousLoot(enumParam415):
-                                            var35 = enumParam415;
+                                            enumParam3 = enumParam415;
                                         case Meta(enumParam416):
-                                            var35 = enumParam416;
+                                            enumParam3 = enumParam416;
                                         case Perk(enumParam417):
-                                            var35 = enumParam417;
+                                            enumParam3 = enumParam417;
                                         case Skin(enumParam418):
-                                            var35 = enumParam418;
+                                            enumParam3 = enumParam418;
                                         case Head(enumParam419):
-                                            var35 = enumParam419;
+                                            enumParam3 = enumParam419;
                                         case Aspect(enumParam420):
-                                            var35 = enumParam420;
+                                            enumParam3 = enumParam420;
                                         case BossRushStatueUnlock(enumParam421):
-                                            var35 = enumParam421;
+                                            enumParam3 = enumParam421;
                                     }
-                                    var300 = this.game.hero.hasPerkCooldownFor(null, var35);
+                                    hasPerkCooldownFor = this.game.hero.hasPerkCooldownFor(null, enumParam3);
                                 } else {
-                                    var300 = false;
+                                    hasPerkCooldownFor = false;
                                 }
-                                createItemIcon2.alpha = var300 ? 0.25 : this.get_maxAlpha();
+                                createItemIcon.alpha = hasPerkCooldownFor ? 0.25 : this.get_maxAlpha();
                             }
                         }
                         this.perkStock.set_minWidth(this.perkStock.set_minHeight(this.game.hero.inventory.hasPerk() ? 24 : 0));
@@ -2119,78 +2119,78 @@ class HUD extends Process {
                         this.onResize();
                     case Aspect(_):
                         this.aspectStock.removeChildren();
-                        var var319: Int = 0;
+                        var n5: Int = 0;
                         var inventoryItems4: Array<tool.InventItem> = this.game.hero.inventory.items;
                         while (true) {
-                            if (var319 >= inventoryItems4.length) {
+                            if (n5 >= inventoryItems4.length) {
                                 break;
                             }
-                            var327 = inventoryItems4[var319];
-                            var319++;
-                            if (var327._itemData == null) {
+                            inventoryItem3 = inventoryItems4[n5];
+                            n5++;
+                            if (inventoryItem3._itemData == null) {
                                 dataItem2 = Data.item;
-                                kind10 = var327.kind;
+                                kind10 = inventoryItem3.kind;
                                 switch (kind10) {
                                     case Weapon(enumParam422):
-                                        var13 = enumParam422;
+                                        enumParam4 = enumParam422;
                                     case Active(enumParam423):
-                                        var13 = enumParam423;
+                                        enumParam4 = enumParam423;
                                     case Talisman(enumParam424):
-                                        var13 = enumParam424;
+                                        enumParam4 = enumParam424;
                                     case BagItem(enumParam425):
-                                        var13 = enumParam425;
+                                        enumParam4 = enumParam425;
                                     case __D_Passive:
-                                        var13 = null;
+                                        enumParam4 = null;
                                     case Consumable(enumParam426):
-                                        var13 = enumParam426;
+                                        enumParam4 = enumParam426;
                                     case PreciousLoot(enumParam427):
-                                        var13 = enumParam427;
+                                        enumParam4 = enumParam427;
                                     case Meta(enumParam428):
-                                        var13 = enumParam428;
+                                        enumParam4 = enumParam428;
                                     case Perk(enumParam429):
-                                        var13 = enumParam429;
+                                        enumParam4 = enumParam429;
                                     case Skin(enumParam430):
-                                        var13 = enumParam430;
+                                        enumParam4 = enumParam430;
                                     case Head(enumParam431):
-                                        var13 = enumParam431;
+                                        enumParam4 = enumParam431;
                                     case Aspect(enumParam432):
-                                        var13 = enumParam432;
+                                        enumParam4 = enumParam432;
                                     case BossRushStatueUnlock(enumParam433):
-                                        var13 = enumParam433;
+                                        enumParam4 = enumParam433;
                                 }
-                                var327._itemData = dataItem2.byId.get(var13);
+                                inventoryItem3._itemData = dataItem2.byId.get(enumParam4);
                             }
-                            if (var327._itemData.group == 15) {
-                                kind11 = var327.kind;
+                            if (inventoryItem3._itemData.group == 15) {
+                                kind11 = inventoryItem3.kind;
                                 switch (kind11) {
                                     case Weapon(enumParam434):
-                                        var13 = enumParam434;
+                                        enumParam4 = enumParam434;
                                     case Active(enumParam435):
-                                        var13 = enumParam435;
+                                        enumParam4 = enumParam435;
                                     case Talisman(enumParam436):
-                                        var13 = enumParam436;
+                                        enumParam4 = enumParam436;
                                     case BagItem(enumParam437):
-                                        var13 = enumParam437;
+                                        enumParam4 = enumParam437;
                                     case __D_Passive:
-                                        var13 = null;
+                                        enumParam4 = null;
                                     case Consumable(enumParam438):
-                                        var13 = enumParam438;
+                                        enumParam4 = enumParam438;
                                     case PreciousLoot(enumParam439):
-                                        var13 = enumParam439;
+                                        enumParam4 = enumParam439;
                                     case Meta(enumParam440):
-                                        var13 = enumParam440;
+                                        enumParam4 = enumParam440;
                                     case Perk(enumParam441):
-                                        var13 = enumParam441;
+                                        enumParam4 = enumParam441;
                                     case Skin(enumParam442):
-                                        var13 = enumParam442;
+                                        enumParam4 = enumParam442;
                                     case Head(enumParam443):
-                                        var13 = enumParam443;
+                                        enumParam4 = enumParam443;
                                     case Aspect(enumParam444):
-                                        var13 = enumParam444;
+                                        enumParam4 = enumParam444;
                                     case BossRushStatueUnlock(enumParam445):
-                                        var13 = enumParam445;
+                                        enumParam4 = enumParam445;
                                 }
-                                Icon.createItemIcon(var13, this.aspectStock);
+                                Icon.createItemIcon(enumParam4, this.aspectStock);
                             }
                         }
                         this.updateLifeSize(null);
@@ -2265,13 +2265,13 @@ class HUD extends Process {
             setPaddingLeft(this.leftFlowT, this.skillWeapons[0], Std.int(this.get_pixelScale() * 5.0));
         }
         if (this.skillPowers.length > 0) {
-            var skillPowers2: Array<Skill> = cast this.skillPowers;
-            var var125: Skill = skillPowers2[skillPowers2.length - 1];
-            var var132: Int = Std.int(this.get_pixelScale() * 5.0);
-            this.leftFlowT.getProperties(var125).paddingLeft = var132;
+            var skillPowers: Array<Skill> = cast this.skillPowers;
+            var skillPower: Skill = skillPowers[skillPowers.length - 1];
+            var paddingLeft: Int = Std.int(this.get_pixelScale() * 5.0);
+            this.leftFlowT.getProperties(skillPower).paddingLeft = paddingLeft;
         }
-        var var139: Int = Std.int(this.get_pixelScale() * 5.0);
-        this.leftFlowT.getProperties(this.skillBackpack).paddingLeft = var139;
+        var paddingLeft2: Int = Std.int(this.get_pixelScale() * 5.0);
+        this.leftFlowT.getProperties(this.skillBackpack).paddingLeft = paddingLeft2;
         this.skillPotion.onResize();
         for (s in this.skills) {
             s.onResize();
@@ -2298,36 +2298,36 @@ class HUD extends Process {
         this.bossCellBG.get_pixelScale = this.get_pixelScale;
         var bossCellBG4: UIBox = this.bossCellBG;
         var bossCellCount3: Count = this.bossCellCount;
-        var var198: Float = bossCellCount3.widTile * bossCellCount3.icon.scaleX;
+        var value: Float = bossCellCount3.widTile * bossCellCount3.icon.scaleX;
         var text2: Text = bossCellCount3.text;
-        var var211: Int = Std.int(var198 + Std.int(text2.get_textWidth() * text2.scaleX) + Std.int(3.0 * bossCellCount3.get_pixelScale()));
+        var n: Int = Std.int(value + Std.int(text2.get_textWidth() * text2.scaleX) + Std.int(3.0 * bossCellCount3.get_pixelScale()));
         var bossCellCount2: Count = this.bossCellCount;
-        var var216: Float = bossCellCount2.icon.tile.height * bossCellCount2.icon.scaleY;
+        var value2: Float = bossCellCount2.icon.tile.height * bossCellCount2.icon.scaleY;
         var text3: Text = bossCellCount2.text;
-        var var221: Float = Std.int(text3.get_textHeight() * text3.scaleY);
-        var var52: Float = (var221 < var216 ? var216 : var221);
-        bossCellBG4.onResize(var211, Std.int(var52));
+        var value3: Float = Std.int(text3.get_textHeight() * text3.scaleY);
+        var value4: Float = (value3 < value2 ? value2 : value3);
+        bossCellBG4.onResize(n, Std.int(value4));
         var bossCellBG2: UIBox = this.bossCellBG;
-        var var228: Int = Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale());
-        this.aboveMapFlow.getProperties(this.bossCellCount).paddingRight = var228;
+        var paddingRight: Int = Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale());
+        this.aboveMapFlow.getProperties(this.bossCellCount).paddingRight = paddingRight;
         this.aboveMapFlow.set_minHeight({ var bossCellBG3: UIBox = this.bossCellBG; bossCellBG3.hei + Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale()) * 2; });
         this.gameTime.get_pixelScale = this.get_pixelScale;
         this.gameTime.set_textAlign(this.bossCellCount.visible ? h2d.Text.Align.Center : h2d.Text.Align.Right);
-        var gameTime3: Text = this.gameTime;
+        var gameTime: Text = this.gameTime;
         var aboveMapFlowMinWidth: Null<Int> = this.aboveMapFlow.minWidth;
-        var var267: Int;
+        var n2: Int;
         if (this.bossCellCount.visible) {
             var bossCellCount4: Count = this.bossCellCount;
-            var var255: Float = bossCellCount4.widTile * bossCellCount4.icon.scaleX;
+            var value5: Float = bossCellCount4.widTile * bossCellCount4.icon.scaleX;
             var text4: Text = bossCellCount4.text;
-            var267 = Std.int(var255 + Std.int(text4.get_textWidth() * text4.scaleX) + Std.int(3.0 * bossCellCount4.get_pixelScale()));
+            n2 = Std.int(value5 + Std.int(text4.get_textWidth() * text4.scaleX) + Std.int(3.0 * bossCellCount4.get_pixelScale()));
         } else {
-            var267 = 0;
+            n2 = 0;
         }
         var timeWidth: Float;
-        timeWidth = cast(aboveMapFlowMinWidth, Int) - var267;
-        gameTime3.maxWidthWanted = timeWidth;
-        gameTime3.onResize();
+        timeWidth = cast(aboveMapFlowMinWidth, Int) - n2;
+        gameTime.maxWidthWanted = timeWidth;
+        gameTime.onResize();
         this.gameTime.set_visible(this.minimap != null);
         this.aboveMapFlow.getProperties(this.bossCellCount).horizontalAlign = null;
         this.aboveMapFlow.getProperties(this.gameTime).horizontalAlign = null;
@@ -2336,11 +2336,11 @@ class HUD extends Process {
         this.curSeed.get_pixelScale = this.get_pixelScale;
         this.curSeed.set_visible(this.shouldDisplaySeed());
         if (this.minimap != null) {
-            var curSeed2: Text = this.curSeed;
+            var curSeed: Text = this.curSeed;
             var seedWidth: Float;
             seedWidth = this.minimap.get_outerWid();
-            curSeed2.maxWidthWanted = seedWidth;
-            curSeed2.onResize();
+            curSeed.maxWidthWanted = seedWidth;
+            curSeed.onResize();
         }
         if (this.bossCellCount.visible) {
             var pixelScale: Int = Std.int(this.get_pixelScale());
@@ -2356,22 +2356,22 @@ class HUD extends Process {
         this.killCount.get_pixelScale = this.get_pixelScale;
         this.killCount.onResize();
         this.killCount.set_visible(!this.game.isScoring() && Main.ME.options.showKillCount);
-        var keyStock2: h2d.Flow = this.keyStock;
+        var keyStock: h2d.Flow = this.keyStock;
         var pixelScale2: Float = this.get_pixelScale();
-        keyStock2.scaleX = pixelScale2;
-        keyStock2.scaleY = pixelScale2;
-        var perkStock2: h2d.Flow = this.perkStock;
+        keyStock.scaleX = pixelScale2;
+        keyStock.scaleY = pixelScale2;
+        var perkStock: h2d.Flow = this.perkStock;
         var pixelScale3: Float = this.get_pixelScale();
-        perkStock2.scaleX = pixelScale3;
-        perkStock2.scaleY = pixelScale3;
-        var aspectStock2: h2d.Flow = this.aspectStock;
+        perkStock.scaleX = pixelScale3;
+        perkStock.scaleY = pixelScale3;
+        var aspectStock: h2d.Flow = this.aspectStock;
         var pixelScale4: Float = this.get_pixelScale();
-        aspectStock2.scaleX = pixelScale4;
-        aspectStock2.scaleY = pixelScale4;
-        var bmpMod2: h2d.Bitmap = this.bmpMod;
+        aspectStock.scaleX = pixelScale4;
+        aspectStock.scaleY = pixelScale4;
+        var bmpMod: h2d.Bitmap = this.bmpMod;
         var pixelScale5: Float = this.get_pixelScale();
-        bmpMod2.scaleX = pixelScale5;
-        bmpMod2.scaleY = pixelScale5;
+        bmpMod.scaleX = pixelScale5;
+        bmpMod.scaleY = pixelScale5;
         var bmpCG2: h2d.Bitmap = this.bmpCG;
         var pixelScale6: Float = this.get_pixelScale();
         bmpCG2.scaleX = pixelScale6;
@@ -2394,41 +2394,41 @@ class HUD extends Process {
         setPos(this.leftFlow, hmargin, hei - vmargin - this.leftFlow.get_outerHeight());
         if (this.speedrunTimer != null) {
             this.initSpeedrunPanel();
-            var speedrunTimer2: FlowBox = this.speedrunTimer;
-            speedrunTimer2.x = hmargin;
-            speedrunTimer2.y = vmargin;
+            var speedrunTimer: FlowBox = this.speedrunTimer;
+            speedrunTimer.x = hmargin;
+            speedrunTimer.y = vmargin;
         }
         this.rightFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
         this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(wid - hmargin * 2));
         this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(hei - vmargin * 2));
         this.rightFlow.reflow();
-        var rightFlow2: h2d.Flow = this.rightFlow;
-        rightFlow2.x = hmargin;
-        rightFlow2.y = vmargin;
+        var rightFlow: h2d.Flow = this.rightFlow;
+        rightFlow.x = hmargin;
+        rightFlow.y = vmargin;
         this.topRightFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
         this.topRightFlow.set_minWidth(this.topRightFlow.set_maxWidth(wid - hmargin * 2));
         this.topRightFlow.set_minHeight(this.topRightFlow.set_maxHeight(hei - vmargin * 2));
         this.topRightFlow.reflow();
-        var topRightFlow2: h2d.Flow = this.topRightFlow;
-        topRightFlow2.x = hmargin;
-        topRightFlow2.y = vmargin;
+        var topRightFlow: h2d.Flow = this.topRightFlow;
+        topRightFlow.x = hmargin;
+        topRightFlow.y = vmargin;
         var bossLifebar2: LifeBar = this.bossLifebar;
-        var var472: Int = Math.round(wid * 0.75);
-        var heroLifeBar2: LifeBar = this.heroLifeBar;
-        var oldStateOuterHei: Float = heroLifeBar2.oldState.outerHei;
-        bossLifebar2.setSize(var472, Std.int((heroLifeBar2.curState.outerHei - oldStateOuterHei) * heroLifeBar2.stateFade + oldStateOuterHei));
+        var n3: Int = Math.round(wid * 0.75);
+        var heroLifeBar: LifeBar = this.heroLifeBar;
+        var oldStateOuterHei: Float = heroLifeBar.oldState.outerHei;
+        bossLifebar2.setSize(n3, Std.int((heroLifeBar.curState.outerHei - oldStateOuterHei) * heroLifeBar.stateFade + oldStateOuterHei));
         var bossLifebar3: LifeBar = this.bossLifebar;
-        var var502: Float;
+        var x2: Float;
         if (this.scoringInfo != null) {
             var bossLifebar4: LifeBar = this.bossLifebar;
             var oldStateOuterWid: Float = bossLifebar4.oldState.outerWid;
-            var502 = wid - Std.int((bossLifebar4.curState.outerWid - oldStateOuterWid) * bossLifebar4.stateFade + oldStateOuterWid) - Std.int(this.get_pixelScale() * 25.0);
+            x2 = wid - Std.int((bossLifebar4.curState.outerWid - oldStateOuterWid) * bossLifebar4.stateFade + oldStateOuterWid) - Std.int(this.get_pixelScale() * 25.0);
         } else {
             var bossLifebar5: LifeBar = this.bossLifebar;
             var oldStateOuterWid2: Float = bossLifebar5.oldState.outerWid;
-            var502 = wid - Std.int((bossLifebar5.curState.outerWid - oldStateOuterWid2) * bossLifebar5.stateFade + oldStateOuterWid2) >> 1;
+            x2 = wid - Std.int((bossLifebar5.curState.outerWid - oldStateOuterWid2) * bossLifebar5.stateFade + oldStateOuterWid2) >> 1;
         }
-        bossLifebar3.x = var502;
+        bossLifebar3.x = x2;
         bossLifebar3.y = hmargin;
         this.updateSkillBgs();
         if (this.skillWeapons.length > 1 && this.customWeaponsFg != null) {
@@ -2482,24 +2482,24 @@ class HUD extends Process {
             if (bossLifebar3.curState.life != life) {
                 var oldStateLife: Float;
                 oldStateLife = bossLifebar3.oldState.life;
-                var var104: Float;
-                var104 = (bossLifebar3.curState.life - oldStateLife) * bossLifebar3.stateFade + oldStateLife;
+                var value: Float;
+                value = (bossLifebar3.curState.life - oldStateLife) * bossLifebar3.stateFade + oldStateLife;
                 bossLifebar3.curState.life = life;
                 bossLifebar3.updateContent();
                 if (!bossLifebar3.isInit) {
                     var oldStateLife2: Float;
                     oldStateLife2 = bossLifebar3.oldState.life;
-                    if (var104 < (bossLifebar3.curState.life - oldStateLife2) * bossLifebar3.stateFade + oldStateLife2) {
+                    if (value < (bossLifebar3.curState.life - oldStateLife2) * bossLifebar3.stateFade + oldStateLife2) {
                         var oldStateLife3: Float;
                         oldStateLife3 = bossLifebar3.oldState.life;
-                        bossLifebar3.onHeal(var104, (bossLifebar3.curState.life - oldStateLife3) * bossLifebar3.stateFade + oldStateLife3);
+                        bossLifebar3.onHeal(value, (bossLifebar3.curState.life - oldStateLife3) * bossLifebar3.stateFade + oldStateLife3);
                     }
                     var oldStateLife4: Float;
                     oldStateLife4 = bossLifebar3.oldState.life;
-                    if ((bossLifebar3.curState.life - oldStateLife4) * bossLifebar3.stateFade + oldStateLife4 < var104) {
+                    if ((bossLifebar3.curState.life - oldStateLife4) * bossLifebar3.stateFade + oldStateLife4 < value) {
                         var oldStateLife5: Float;
                         oldStateLife5 = bossLifebar3.oldState.life;
-                        bossLifebar3.onDamage(var104, (bossLifebar3.curState.life - oldStateLife5) * bossLifebar3.stateFade + oldStateLife5);
+                        bossLifebar3.onDamage(value, (bossLifebar3.curState.life - oldStateLife5) * bossLifebar3.stateFade + oldStateLife5);
                     }
                 }
             }
@@ -2509,19 +2509,19 @@ class HUD extends Process {
         this.curSeed.set_visible(this.shouldDisplaySeed());
         if (this.gameTime.visible) {
             var cd2: Cooldown = this.cd;
-            var var146: Float = 0.33 * this.cd.baseFps;
-            var var36: Bool;
+            var value2: Float = 0.33 * this.cd.baseFps;
+            var flag: Bool;
             if (cd2.fastCheck.exists(725614592)) {
-                var36 = true;
+                flag = true;
             } else {
-                cd2._setCd(725614592, var146, false, null);
-                var36 = false;
+                cd2._setCd(725614592, value2, false, null);
+                flag = false;
             }
-            if (!var36) {
+            if (!flag) {
                 this.gameTime.set_textColor((this.game.isGameTimeRunning() ? 5460819 : 8228778));
-                var gameTime2: Text;
-                gameTime2 = this.gameTime;
-                gameTime2.set_text(((!this.game.isGameTimeRunning() ? "[" + GetText.inlineL113(Lang.t, "Pause", null) + "]\n" : "")) + Lang.ftime(this.game.data.gameTimeS, false, false));
+                var gameTime: Text;
+                gameTime = this.gameTime;
+                gameTime.set_text(((!this.game.isGameTimeRunning() ? "[" + GetText.inlineL113(Lang.t, "Pause", null) + "]\n" : "")) + Lang.ftime(this.game.data.gameTimeS, false, false));
                 if (this.bossCellBG != null) {
                     var bossCellBG4: UIBox;
                     bossCellBG4 = this.bossCellBG;
@@ -2529,16 +2529,16 @@ class HUD extends Process {
                     outerWidth = this.aboveMapFlow.get_outerWidth();
                     var bossCellBG2: UIBox;
                     bossCellBG2 = this.bossCellBG;
-                    var var217: Float;
-                    var217 = outerWidth - (bossCellBG2.wid + Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale()) * 2);
+                    var x: Float;
+                    x = outerWidth - (bossCellBG2.wid + Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale()) * 2);
                     var bossCellCountY: Float;
                     bossCellCountY = this.bossCellCount.y;
                     var bossCellBG3: UIBox;
                     bossCellBG3 = this.bossCellBG;
-                    var var226: Float;
-                    var226 = bossCellCountY - Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale());
-                    bossCellBG4.x = var217;
-                    bossCellBG4.y = var226;
+                    var y: Float;
+                    y = bossCellCountY - Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale());
+                    bossCellBG4.x = x;
+                    bossCellBG4.y = y;
                 }
             }
         }
@@ -2546,59 +2546,59 @@ class HUD extends Process {
         this.bmpMod.set_visible(Main.ME.user != null && Main.ME.user.activeMods != null && Main.ME.user.activeMods.length > 0);
         this.bmpCG.set_visible(this.game != null && this.game.data.cgData != null);
         this.bmpSM.set_visible(this.game != null && Main.ME.options.speedrunMode);
-        var var31: Bool;
+        var flag2: Bool;
         if (this.curSeed.visible) {
             var cd3: Cooldown = this.cd;
             var cdBaseFps: Float = this.cd.baseFps;
-            var var261: Bool;
+            var flag3: Bool;
             if (cd3.fastCheck.exists(729808896)) {
-                var261 = true;
+                flag3 = true;
             } else {
                 cd3._setCd(729808896, cdBaseFps, false, null);
-                var261 = false;
+                flag3 = false;
             }
-            if (!var261 && this.game.curLevel != null) {
+            if (!flag3 && this.game.curLevel != null) {
                 this.curSeed.set_textColor(4540523);
                 this.curSeed.set_text(GetText.inlineL113(Lang.t, "Seed : ::seed::", { _seed: StringTools.lpad(Std.string(this.game.data.gameSeed), "0", 6) }));
-                var curSeed2: Text;
-                curSeed2 = this.curSeed;
-                var text2: String;
-                text2 = curSeed2.text;
-                var game2: pr.Game;
-                game2 = this.game;
-                var var334: String;
-                var334 = "#" + StringTools.lpad(Std.string(game2.curLevel.map.seed), "0", 6);
-                var var341: Bool;
-                if (game2.hero != null && game2.hero.awake) {
+                var curSeed: Text;
+                curSeed = this.curSeed;
+                var text: String;
+                text = curSeed.text;
+                var game: pr.Game;
+                game = this.game;
+                var str: String;
+                str = "#" + StringTools.lpad(Std.string(game.curLevel.map.seed), "0", 6);
+                var flag4: Bool;
+                if (game.hero != null && game.hero.awake) {
                     var hero2: en.Hero;
-                    hero2 = game2.hero;
-                    var341 = hero2.life > 0 && !hero2.destroyed;
+                    hero2 = game.hero;
+                    flag4 = hero2.life > 0 && !hero2.destroyed;
                 } else {
-                    var341 = false;
+                    flag4 = false;
                 }
-                var var70: Bool;
-                if (var341) {
+                var flag5: Bool;
+                if (flag4) {
                     var hero3: en.Hero;
-                    hero3 = game2.hero;
-                    var var71: Room;
+                    hero3 = game.hero;
+                    var roomAt: Room;
                     if (hero3._level == null) {
-                        var71 = null;
+                        roomAt = null;
                     } else {
-                        var var345: LevelMap = (hero3._level == null ? null : hero3._level.map);
-                        var71 = var345.getRoomAt(hero3.cx, hero3.cy);
+                        var levelMap: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                        roomAt = levelMap.getRoomAt(hero3.cx, hero3.cy);
                     }
-                    var70 = var71 != null;
+                    flag5 = roomAt != null;
                 } else {
-                    var70 = false;
+                    flag5 = false;
                 }
-                var var359: String;
-                if (var70) {
-                    var hero4: en.Hero = game2.hero;
-                    var359 = "." + (hero4._level == null ? null : (hero4._level == null ? null : hero4._level.map).getRoomAt(hero4.cx, hero4.cy)).getShortTplName();
+                var str2: String;
+                if (flag5) {
+                    var hero4: en.Hero = game.hero;
+                    str2 = "." + (hero4._level == null ? null : (hero4._level == null ? null : hero4._level.map).getRoomAt(hero4.cx, hero4.cy)).getShortTplName();
                 } else {
-                    var359 = "";
+                    str2 = "";
                 }
-                curSeed2.set_text(text2 + ("\n" + GitVersion.SHORT_HASH + " - " + (var334 + var359)));
+                curSeed.set_text(text + ("\n" + GitVersion.SHORT_HASH + " - " + (str + str2)));
             }
         }
         if (this.game != null && this.game.hero != null && this.game.hero._level != null) {
@@ -2621,13 +2621,13 @@ class HUD extends Process {
                 this.speedrunLastTime.set_text(timeT);
             }
         }
-        var var413: Array<Pkg_libs_Process> = ([] : Array<Pkg_libs_Process>);
-        for (var82 in Main.ME.children) {
-            if (Std.is(var82, TierSelect)) {
-                var413.push(var82);
+        var processes: Array<Pkg_libs_Process> = ([] : Array<Pkg_libs_Process>);
+        for (item in Main.ME.children) {
+            if (Std.is(item, TierSelect)) {
+                processes.push(item);
             }
         }
-        if (var413.length == 0) {
+        if (processes.length == 0) {
             this.hideBuffs();
         }
     }

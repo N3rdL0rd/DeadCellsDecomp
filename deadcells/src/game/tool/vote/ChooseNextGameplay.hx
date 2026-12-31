@@ -30,8 +30,8 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
         }
         Lib.shuffleArray((cast all : Array<Dynamic>), Std.random);
         var i: Int = 0;
-        var var47: Int = Std.int(cast 3);
-        while (i < var47) {
+        var n: Int = Std.int(cast 3);
+        while (i < n) {
             i++;
             var k: String = all.shift();
             var name: String = k;

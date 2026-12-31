@@ -19,8 +19,8 @@ class CliffMapBuilder extends MapBuilder {
 
     public function getExtColl(dat: LevelMap, room: Room, cy: Int): Int {
         var ret: Int = room.x;
-        var var14: Int = room.x + room.wid;
-        for (cx in room.x...var14) {
+        var n: Int = room.x + room.wid;
+        for (cx in room.x...n) {
             var out: Bool = dat.hasColl(cx, cy);
             if (out) {
                 ret = cx;
@@ -38,16 +38,16 @@ class CliffMapBuilder extends MapBuilder {
         if (drooms[0].isInZBranch()) {
             return;
         }
-        var var8: Array<Room> = ([] : Array<Room>);
-        for (var75 in drooms) {
-            if (self.isBorder(var75)) {
-                var8.push(var75);
+        var rooms: Array<Room> = ([] : Array<Room>);
+        for (droom in drooms) {
+            if (self.isBorder(droom)) {
+                rooms.push(droom);
             }
         }
-        var borders: Array<Room> = var8;
+        var borders: Array<Room> = rooms;
         borders.sort(((((r1, r2) -> r1.y - r2.y) == null ? null : (r1, r2) -> r1.y - r2.y)));
         var y: Int = 0;
-        var x: Int = this.getExtColl(dat, var8[0], var8[0].y);
+        var x: Int = this.getExtColl(dat, rooms[0], rooms[0].y);
         var wid: Int = dat.wid;
         var index: Int = 0;
         var cy1: Int;
@@ -73,11 +73,11 @@ class CliffMapBuilder extends MapBuilder {
                     x = ((oldX < extColl ? oldX : extColl));
                 } else {
                     if (y >= borders[index].y) {
-                        var var132: Room = borders[index];
-                        oldX = var132.x + var132.wid;
+                        var border: Room = borders[index];
+                        oldX = border.x + border.wid;
                         x = oldX;
-                        var var139: Room = borders[index];
-                        nextY = var139.y + var139.hei - 1;
+                        var border2: Room = borders[index];
+                        nextY = border2.y + border2.hei - 1;
                         index++;
                     }
                 }
@@ -87,13 +87,13 @@ class CliffMapBuilder extends MapBuilder {
             }
             for (cy1 in y...nextY + 1) {
                 ratio = (cy1 - y) / (nextY + 1 - y);
-                var var155: Float = oldX + ((x : Float) - oldX) * ratio;
+                var value: Float = oldX + ((x : Float) - oldX) * ratio;
                 var xMin: Int;
-                if (var155 >= 0.0) {
-                    xMin = Std.int(var155);
+                if (value >= 0.0) {
+                    xMin = Std.int(value);
                 } else {
-                    var var158: Int = Std.int(var155);
-                    xMin = (var155 == var158 ? var158 : var158 - 1);
+                    var value2: Int = Std.int(value);
+                    xMin = (value == value2 ? value2 : value2 - 1);
                 }
                 for (cx in xMin...wid) {
                     if (!inRoomCells[cx + cy1 * dat.wid]) {
@@ -103,25 +103,25 @@ class CliffMapBuilder extends MapBuilder {
             }
             y = nextY + 1;
         }
-        var var17: Array<Room> = ([] : Array<Room>);
-        for (var173 in drooms) {
-            var var48: Bool;
-            if (var173.rGroup == 98) {
-                var var40: Array<RoomLink> = ([] : Array<RoomLink>);
-                for (var43 in (cast var173.links : Array<RoomLink>)) {
-                    if (var43.type == RoomLinkType.Enter && var43.dir == Direction.Right) {
-                        var40.push(var43);
+        var rooms2: Array<Room> = ([] : Array<Room>);
+        for (droom2 in drooms) {
+            var flag: Bool;
+            if (droom2.rGroup == 98) {
+                var roomLinks: Array<RoomLink> = ([] : Array<RoomLink>);
+                for (link in (cast droom2.links : Array<RoomLink>)) {
+                    if (link.type == RoomLinkType.Enter && link.dir == Direction.Right) {
+                        roomLinks.push(link);
                     }
                 }
-                var48 = var40.length > 0;
+                flag = roomLinks.length > 0;
             } else {
-                var48 = false;
+                flag = false;
             }
-            if (var48) {
-                var17.push(var173);
+            if (flag) {
+                rooms2.push(droom2);
             }
         }
-        var outsideRooms: Array<Room> = var17;
+        var outsideRooms: Array<Room> = rooms2;
         for (room in outsideRooms) {
             for (cx1 in room.x...room.x + room.wid) {
                 for (cy1 in room.y + room.hei...dat.hei) {
@@ -144,25 +144,25 @@ class CliffMapBuilder extends MapBuilder {
                 }
             }
         }
-        var var234: Array<Room> = ([] : Array<Room>);
-        for (var239 in drooms) {
-            var var262: Bool;
-            if (var239.rGroup == 98) {
-                var var42: Array<RoomLink> = ([] : Array<RoomLink>);
-                for (var250 in (cast var239.links : Array<RoomLink>)) {
-                    if (var250.type == RoomLinkType.Enter && (var250.dir == Direction.Left || var250.dir == Direction.Down)) {
-                        var42.push(var250);
+        var rooms3: Array<Room> = ([] : Array<Room>);
+        for (droom3 in drooms) {
+            var flag2: Bool;
+            if (droom3.rGroup == 98) {
+                var roomLinks2: Array<RoomLink> = ([] : Array<RoomLink>);
+                for (link2 in (cast droom3.links : Array<RoomLink>)) {
+                    if (link2.type == RoomLinkType.Enter && (link2.dir == Direction.Left || link2.dir == Direction.Down)) {
+                        roomLinks2.push(link2);
                     }
                 }
-                var262 = var42.length > 0;
+                flag2 = roomLinks2.length > 0;
             } else {
-                var262 = false;
+                flag2 = false;
             }
-            if (var262) {
-                var234.push(var239);
+            if (flag2) {
+                rooms3.push(droom3);
             }
         }
-        outsideRooms = var234;
+        outsideRooms = rooms3;
         for (room in outsideRooms) {
             for (cx in room.x...room.x + room.wid) {
                 for (cy1 in room.y + room.hei...dat.hei) {
@@ -173,25 +173,25 @@ class CliffMapBuilder extends MapBuilder {
                 }
             }
         }
-        var var288: Array<Room> = ([] : Array<Room>);
-        for (var293 in drooms) {
-            var var313: Bool;
-            if (self.isBorder(var293)) {
-                var var50: Array<RoomLink> = ([] : Array<RoomLink>);
-                for (var303 in (cast var293.links : Array<RoomLink>)) {
-                    if (var303.type == RoomLinkType.Enter && var303.dir == Direction.Left) {
-                        var50.push(var303);
+        var rooms4: Array<Room> = ([] : Array<Room>);
+        for (droom4 in drooms) {
+            var flag3: Bool;
+            if (self.isBorder(droom4)) {
+                var roomLinks3: Array<RoomLink> = ([] : Array<RoomLink>);
+                for (link3 in (cast droom4.links : Array<RoomLink>)) {
+                    if (link3.type == RoomLinkType.Enter && link3.dir == Direction.Left) {
+                        roomLinks3.push(link3);
                     }
                 }
-                var313 = var50.length > 0;
+                flag3 = roomLinks3.length > 0;
             } else {
-                var313 = false;
+                flag3 = false;
             }
-            if (var313) {
-                var288.push(var293);
+            if (flag3) {
+                rooms4.push(droom4);
             }
         }
-        outsideRooms = var288;
+        outsideRooms = rooms4;
         for (room in outsideRooms) {
             for (cx in room.x...room.x + room.wid) {
                 cy1 = room.y - 1;
@@ -204,13 +204,13 @@ class CliffMapBuilder extends MapBuilder {
                 }
             }
         }
-        var var338: Array<Room> = ([] : Array<Room>);
-        for (var343 in drooms) {
-            if (var343.rGroup != 98) {
-                var338.push(var343);
+        var rooms5: Array<Room> = ([] : Array<Room>);
+        for (droom5 in drooms) {
+            if (droom5.rGroup != 98) {
+                rooms5.push(droom5);
             }
         }
-        outsideRooms = var338;
+        outsideRooms = rooms5;
         for (room in outsideRooms) {
             for (cy1 in room.y...room.y + room.hei - 1) {
                 for (cx in 0...room.x) {
@@ -220,14 +220,14 @@ class CliffMapBuilder extends MapBuilder {
                 }
             }
         }
-        var var52: Array<Room> = ([] : Array<Room>);
-        for (var375 in drooms) {
-            if (var375.rGroup != 98 && var375.rTemplate != "CliffGardenerBench" && var375.rGroup != 97) {
+        var rooms6: Array<Room> = ([] : Array<Room>);
+        for (droom6 in drooms) {
+            if (droom6.rGroup != 98 && droom6.rTemplate != "CliffGardenerBench" && droom6.rGroup != 97) {
                 continue;
             }
-            var52.push(var375);
+            rooms6.push(droom6);
         }
-        outsideRooms = var52;
+        outsideRooms = rooms6;
         for (room in outsideRooms) {
             for (cy1 in room.y...room.y + room.hei - 1) {
                 for (cx in room.x...dat.wid) {
@@ -237,33 +237,33 @@ class CliffMapBuilder extends MapBuilder {
                 }
             }
         }
-        var var55: Array<Room> = ([] : Array<Room>);
-        for (var409 in drooms) {
-            if (var409.rGroup != 97 && var409.rTemplate != "CL_TransitionOutHigh") {
+        var rooms7: Array<Room> = ([] : Array<Room>);
+        for (droom7 in drooms) {
+            if (droom7.rGroup != 97 && droom7.rTemplate != "CL_TransitionOutHigh") {
                 continue;
             }
-            var55.push(var409);
+            rooms7.push(droom7);
         }
-        outsideRooms = var55;
+        outsideRooms = rooms7;
         outsideRooms.sort(((((r1, r2) -> r1.y - r2.y) == null ? null : (r1, r2) -> r1.y - r2.y)));
         for (i in 0...outsideRooms.length) {
             var roomAbove: Room = outsideRooms[i];
             if (i % 2 != 0 && i + 1 < outsideRooms.length) {
                 var roomBelow: Room = outsideRooms[i + 1];
-                var var439: Int = roomAbove.y + roomAbove.hei - 1;
+                var n: Int = roomAbove.y + roomAbove.hei - 1;
                 var maxY: Int = roomBelow.y;
-                var aboveX: Int = this.getExtColl(dat, roomAbove, var439);
+                var aboveX: Int = this.getExtColl(dat, roomAbove, n);
                 var belowX: Int = this.getExtColl(dat, roomBelow, maxY);
-                var hei: Int = maxY - var439;
-                for (cy in var439...maxY) {
-                    ratio = (cy - var439) / hei;
-                    var var448: Float = aboveX + ((belowX : Float) - aboveX) * ratio;
+                var hei: Int = maxY - n;
+                for (cy in n...maxY) {
+                    ratio = (cy - n) / hei;
+                    var value3: Float = aboveX + ((belowX : Float) - aboveX) * ratio;
                     var xBorder: Int;
-                    if (var448 >= 0.0) {
-                        xBorder = Std.int(var448);
+                    if (value3 >= 0.0) {
+                        xBorder = Std.int(value3);
                     } else {
-                        var var450: Int = Std.int(var448);
-                        xBorder = (var448 == var450 ? var450 : var450 - 1);
+                        var value4: Int = Std.int(value3);
+                        xBorder = (value3 == value4 ? value4 : value4 - 1);
                     }
                     for (cx in 0...dat.wid) {
                         if (!inRoomCells[cx + cy * dat.wid]) {
@@ -273,15 +273,15 @@ class CliffMapBuilder extends MapBuilder {
                 }
             }
         }
-        var var60: Array<Room> = ([] : Array<Room>);
-        for (var465 in drooms) {
-            if (var465.rTemplate == "CL_ExitGardener") {
-                var60.push(var465);
+        var rooms8: Array<Room> = ([] : Array<Room>);
+        for (droom8 in drooms) {
+            if (droom8.rTemplate == "CL_ExitGardener") {
+                rooms8.push(droom8);
             }
         }
-        outsideRooms = var60;
+        outsideRooms = rooms8;
         if (outsideRooms.length == 1) {
-            var curRoom: Room = var60[0].parent;
+            var curRoom: Room = rooms8[0].parent;
             while (curRoom != null) {
                 if (curRoom.rGroup == 97) {
                     break;
@@ -304,25 +304,25 @@ class CliffMapBuilder extends MapBuilder {
 
     public override function afterLevelMapInitProcess(levelMap: LevelMap): LevelMap {
         var self: CliffMapBuilder = this;
-        var var4: Array<Room> = ([] : Array<Room>);
-        for (var12 in levelMap.rooms) {
-            var var18: Bool;
-            if (var12.rGroup == 97) {
-                var var11: Array<Room> = ([] : Array<Room>);
-                for (var14 in (cast var12.children : Array<Room>)) {
-                    if (self.isBorder(var14)) {
-                        var11.push(var14);
+        var rooms: Array<Room> = ([] : Array<Room>);
+        for (room2 in levelMap.rooms) {
+            var flag: Bool;
+            if (room2.rGroup == 97) {
+                var rooms2: Array<Room> = ([] : Array<Room>);
+                for (item in (cast room2.children : Array<Room>)) {
+                    if (self.isBorder(item)) {
+                        rooms2.push(item);
                     }
                 }
-                var18 = var11.length == 0;
+                flag = rooms2.length == 0;
             } else {
-                var18 = false;
+                flag = false;
             }
-            if (var18) {
-                var4.push(var12);
+            if (flag) {
+                rooms.push(room2);
             }
         }
-        var lastBorderRoom: Array<Room> = var4;
+        var lastBorderRoom: Array<Room> = rooms;
         for (room in lastBorderRoom) {
             for (cx in room.x...levelMap.wid) {
                 for (cy in room.y + room.hei - 3...room.y + room.hei) {

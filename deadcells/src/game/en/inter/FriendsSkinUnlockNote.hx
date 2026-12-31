@@ -66,9 +66,9 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U26_BLASPHEMOUS_SKINUNLOCK", null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
-        var play2: AnimManager = by.spr.get_anim().play("what", null, null);
-        play2.play("idleThink", 1, true);
-        play2.play("think", 99999, true);
+        var play: AnimManager = by.spr.get_anim().play("what", null, null);
+        play.play("idleThink", 1, true);
+        play.play("think", 99999, true);
     }, 0, null);
             gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U26_BLASPHEMOUS_SKINUNLOCK_REACT", null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
@@ -77,9 +77,9 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U26_HLD_SKINUNLOCK", null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
-        var play2: AnimManager = by.spr.get_anim().play("yes", null, null);
-        play2.play("idleThink", 1, true);
-        play2.play("think", 99999, true);
+        var play: AnimManager = by.spr.get_anim().play("yes", null, null);
+        play.play("idleThink", 1, true);
+        play.play("think", 99999, true);
     }, 0, null);
             gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U26_HLD_SKINUNLOCK_REACT", null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
@@ -88,10 +88,10 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U26_HK_SKINUNLOCK", null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
-        var play2: AnimManager = by.spr.get_anim().play("travolta", null, null);
-        play2.play("travoltaIdle", 1, true);
-        play2.play("idleThink", 1, true);
-        play2.play("think", 99999, true);
+        var play: AnimManager = by.spr.get_anim().play("travolta", null, null);
+        play.play("travoltaIdle", 1, true);
+        play.play("idleThink", 1, true);
+        play.play("think", 99999, true);
     }, 0, null);
             gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U26_HK_SKINUNLOCK_REACT", null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
@@ -103,18 +103,18 @@ class FriendsSkinUnlockNote extends en.Interactive {
             gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U26_GUACAMELEE_SKINUNLOCK_REACT", null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
-        var play2: AnimManager = by.spr.get_anim().play("fightIdle", null, null);
-        play2.play("idleThink", 1, true);
-        play2.play("think", 99999, true);
+        var play: AnimManager = by.spr.get_anim().play("fightIdle", null, null);
+        play.play("idleThink", 1, true);
+        play.play("think", 99999, true);
     }, 0, null);
         }
         if (!this._level.game.user.itemMeta.hasRevealedItem("CurseofTheDeadGods") && !this._level.game.hero.hasBlueprint("CurseofTheDeadGods")) {
             gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U26_COTDG_SKINUNLOCK", null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
-        var play2: AnimManager = by.spr.get_anim().play("AtkBlasphemousFlask", null, null);
-        play2.play("idleThink", 1, true);
-        play2.play("think", 99999, true);
+        var play: AnimManager = by.spr.get_anim().play("AtkBlasphemousFlask", null, null);
+        play.play("idleThink", 1, true);
+        play.play("think", 99999, true);
     }, 0, null);
             gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U26_COTDG_SKINUNLOCK_REACT", null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");

@@ -19,21 +19,21 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
         var a: Rows.AffixRow2;
         switch (type) {
             case Affix:
-                var var36: Array<Rows.AffixRow2> = ([] : Array<Rows.AffixRow2>);
-                var var37: Int = 0;
+                var affixes: Array<Rows.AffixRow2> = ([] : Array<Rows.AffixRow2>);
+                var n: Int = 0;
                 var affixAll: Array<Rows.AffixRow2> = (cast (Data.affix.all));
                 while (true) {
-                    if (var37 >= affixAll.length) {
+                    if (n >= affixAll.length) {
                         break;
                     }
-                    var var24: Rows.AffixRow2;
-                    var24 = affixAll[var37];
-                    var37++;
-                    if (var24.pickForTwitch && talisman.canReceiveAffix(var24.id)) {
-                        var36.push(var24);
+                    var affixAll2: Rows.AffixRow2;
+                    affixAll2 = affixAll[n];
+                    n++;
+                    if (affixAll2.pickForTwitch && talisman.canReceiveAffix(affixAll2.id)) {
+                        affixes.push(affixAll2);
                     }
                 }
-                var pool: Array<Rows.AffixRow2> = var36;
+                var pool: Array<Rows.AffixRow2> = affixes;
                 i = 0;
                 while (i < Std.int(cast 0)) {
                     if (pool.length <= 0) {
@@ -41,9 +41,9 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                     }
                     a = pool.splice(Std.random(pool.length), 1)[0];
                     this.affixes.push(a);
-                    var string2: String;
-                    string2 = Std.string(i + 1);
-                    super.addVoteOption(string2, talisman.getAffixDesc(a.id), null);
+                    var string: String;
+                    string = Std.string(i + 1);
+                    super.addVoteOption(string, talisman.getAffixDesc(a.id), null);
                     i++;
                 }
             case Tier:

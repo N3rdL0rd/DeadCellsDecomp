@@ -36,22 +36,22 @@ class Answering extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var pixelScale2: Float = Main.ME.pixelScale;
-        this.flow.set_horizontalSpacing(8 * Std.int((pixelScale2 > 0.0 ? pixelScale2 + 0.5 : (pixelScale2 < 0.0 ? pixelScale2 - 0.5 : 0.0))));
+        var pixelScale: Float = Main.ME.pixelScale;
+        this.flow.set_horizontalSpacing(8 * Std.int((pixelScale > 0.0 ? pixelScale + 0.5 : (pixelScale < 0.0 ? pixelScale - 0.5 : 0.0))));
         this.flow.reflow();
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var root2: h2d.Layers = this.root;
+        var root: h2d.Layers = this.root;
         var rootX: Float = this.question.root.x;
         var bounds: h2d.col.Bounds = this.question.root.getBounds(null, null);
-        var var29: Float = rootX + Std.int(bounds.xMax - bounds.xMin) - Std.int(this.flow.get_outerWidth() * 0.66);
+        var x: Float = rootX + Std.int(bounds.xMax - bounds.xMin) - Std.int(this.flow.get_outerWidth() * 0.66);
         var rootY: Float = this.question.root.y;
         var bounds2: h2d.col.Bounds = this.question.root.getBounds(null, null);
-        var var39: Float = rootY + Std.int(bounds2.yMax - bounds2.yMin);
-        root2.x = var29;
-        root2.y = var39;
+        var y: Float = rootY + Std.int(bounds2.yMax - bounds2.yMin);
+        root.x = x;
+        root.y = y;
     }
 
     public function selectYes(): Void {
@@ -113,29 +113,29 @@ class AnswerBox extends Process {
         this.tf = new Text(null, null, null);
         this.tf.set_text(str);
         this.root.addChildAt(this.tf, 1);
-        var var18: Null<Int> = 0;
-        var var19: Null<Float> = 0.5;
-        var var20: Null<Float> = 0.5;
-        if (var20 == null) {
-            var20 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var19 == null) {
-            var19 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var18 == null) {
-            var18 = 0;
+        if (n == null) {
+            n = 0;
         }
         var parent: h2d.Object = null;
         var smooth: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiArrow", var18);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiArrow", n);
         if (parent != null) {
             parent.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var19, Float);
-        pivot2.centerFactorY = cast(var20, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (smooth != null) {
             hSprite.smooth = smooth;
         }
@@ -147,9 +147,9 @@ class AnswerBox extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var arrow2: HSprite = this.arrow;
-        var var7: Float = Math.cos(this.ftime * 0.2);
-        arrow2.x = var7 * 3.0;
+        var arrow: HSprite = this.arrow;
+        var value: Float = Math.cos(this.ftime * 0.2);
+        arrow.x = value * 3.0;
     }
 
     public override function onResize(): Void {
@@ -158,15 +158,15 @@ class AnswerBox extends Process {
         this.refreshBg();
         var tf4: Text = this.tf;
         var bounds: h2d.col.Bounds = this.box.getBounds(null, null);
-        var var24: Float = bounds.xMax - bounds.xMin;
+        var value: Float = bounds.xMax - bounds.xMin;
         var tf2: Text = this.tf;
-        var var31: Float = Std.int(var24 - Std.int(tf2.get_textWidth() * tf2.scaleX)) * 0.5;
+        var x: Float = Std.int(value - Std.int(tf2.get_textWidth() * tf2.scaleX)) * 0.5;
         var bounds2: h2d.col.Bounds = this.box.getBounds(null, null);
-        var var36: Float = bounds2.yMax - bounds2.yMin;
+        var value2: Float = bounds2.yMax - bounds2.yMin;
         var tf3: Text = this.tf;
-        var var44: Float = Std.int(var36 - Std.int(tf3.get_textHeight() * tf3.scaleY)) * 0.5;
-        tf4.x = var31;
-        tf4.y = var44;
+        var y: Float = Std.int(value2 - Std.int(tf3.get_textHeight() * tf3.scaleY)) * 0.5;
+        tf4.x = x;
+        tf4.y = y;
         var arrow2: HSprite = this.arrow;
         var pixelScale: Float = this.get_pixelScale();
         arrow2.scaleX = pixelScale;
@@ -174,22 +174,22 @@ class AnswerBox extends Process {
         var arrow3: HSprite = this.arrow;
         var tfY: Float = this.tf.y;
         var tf5: Text = this.tf;
-        var var61: Float = tfY + Std.int(tf5.get_textHeight() * tf5.scaleY) * 0.5;
-        arrow3.y = var61;
+        var y2: Float = tfY + Std.int(tf5.get_textHeight() * tf5.scaleY) * 0.5;
+        arrow3.y = y2;
     }
 
     public function refreshBg(): Void {
         if (this.box != null) {
-            var box2: h2d.Object = this.box;
-            if (box2 != null && box2.parent != null) {
-                box2.parent.removeChild(box2);
+            var box: h2d.Object = this.box;
+            if (box != null && box.parent != null) {
+                box.parent.removeChild(box);
             }
         }
         var tf2: Text = this.tf;
-        var var21: Int = Std.int(tf2.get_textWidth() * tf2.scaleX);
+        var n: Int = Std.int(tf2.get_textWidth() * tf2.scaleX);
         var tf3: Text = this.tf;
-        var var9: Int = Std.int(tf3.get_textHeight() * tf3.scaleY);
-        this.box = UIBox.drawBoxDialog(var21, var9, this.padH, this.padV, this.bgColor);
+        var n2: Int = Std.int(tf3.get_textHeight() * tf3.scaleY);
+        this.box = UIBox.drawBoxDialog(n, n2, this.padH, this.padV, this.bgColor);
         this.root.addChildAt(this.box, 0);
     }
 

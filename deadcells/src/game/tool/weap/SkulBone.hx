@@ -20,38 +20,38 @@ class SkulBone extends tool.Cooldown.Weapon {
         super.initSkill(idx, chainInf, s);
         if (idx == this.wInfos.strikeChain.length - 1) {
             s.dynOnChargeStart = () -> {
-        var play2: AnimManager = this.owner.spr.get_anim().play(chainInf.props.altAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.5;
+        var play: AnimManager = this.owner.spr.get_anim().play(chainInf.props.altAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.5;
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         this.launchWhirlwindAttack();
         return;
     };
             s.dynOnCharging = this.updateWhirlwindAttack;
-            var var13: (Void -> Int) = function(): Int {
+            var fn: (Void -> Int) = function(): Int {
         var curSkill: tool.Weapon.WeaponSkill = this.get_curSkill();
         curSkill.chargeMaxF = curSkill.secToFrames(this.get_curSkillInf().charge);
         this.stopCritFeedback();
         this.owner.spr.get_anim().stopWithStateAnims();
         return this.set_cycle(0);
     };
-            var var21: (Void -> Void);
-            var21 = var13;
-            s.dynOnChargeComplete = var21;
+            var fn2: (Void -> Void);
+            fn2 = fn;
+            s.dynOnChargeComplete = fn2;
             s.dynOnAttackAnim = function(): Void {
             };
             s.dynOnExecute = function(r: Float): Void {
             };
-            var var14: ((Float) -> Int) = function(r: Float): Int {
+            var fn3: ((Float) -> Int) = function(r: Float): Int {
         var curSkill: tool.Weapon.WeaponSkill = this.get_curSkill();
         curSkill.chargeMaxF = curSkill.secToFrames(this.get_curSkillInf().charge);
         this.stopCritFeedback();
         return this.set_cycle(0);
     };
-            var var24: ((Float) -> Void);
-            var24 = var14;
-            s.dynOnInterrupt = var24;
+            var fn4: ((Float) -> Void);
+            fn4 = fn3;
+            s.dynOnInterrupt = fn4;
             this.whirlwindDelayBetweenAttacks = (chainInf.charge - cast(chainInf.props.duration, Float)) / ((cast(chainInf.props.count, Int) : Int) - 1);
         }
     }
@@ -80,28 +80,28 @@ class SkulBone extends tool.Cooldown.Weapon {
             return;
         }
         var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
-        var var28: Float = curSkill.chargeMaxF - curSkill.chargeF;
+        var value: Float = curSkill.chargeMaxF - curSkill.chargeF;
         var chargeMaxF2: Float = curSkill.chargeMaxF;
-        var var8: Float;
-        if (var28 < 0.0) {
-            var8 = 0.0;
+        var chargeMaxF2_2: Float;
+        if (value < 0.0) {
+            chargeMaxF2_2 = 0.0;
         } else {
-            if (chargeMaxF2 < var28) {
-                var8 = chargeMaxF2;
+            if (chargeMaxF2 < value) {
+                chargeMaxF2_2 = chargeMaxF2;
             } else {
-                var8 = var28;
+                chargeMaxF2_2 = value;
             }
         }
-        var elapsedCharge: Float = curSkill.framesToSec(var8);
+        var elapsedCharge: Float = curSkill.framesToSec(chargeMaxF2_2);
         if (this.curWhirlwindAttackCounter == 0) {
             var propsDuration: Float = cast(super.get_curSkillInf().props.duration, Float);
             if (propsDuration < elapsedCharge) {
-                var loop2: AnimManager;
-                loop2 = this.owner.spr.get_anim().play(super.get_curSkillInf().animId, null, null).loop(null);
-                var animSpd2: Float;
-                animSpd2 = cast(super.get_curSkillInf().animSpd, Float);
-                if (!loop2.destroyed && loop2.stack.length > 0) {
-                    loop2.stack[loop2.stack.length - 1].speed = animSpd2;
+                var loop: AnimManager;
+                loop = this.owner.spr.get_anim().play(super.get_curSkillInf().animId, null, null).loop(null);
+                var animSpd: Float;
+                animSpd = cast(super.get_curSkillInf().animSpd, Float);
+                if (!loop.destroyed && loop.stack.length > 0) {
+                    loop.stack[loop.stack.length - 1].speed = animSpd;
                 }
                 this.playWhirlwindIntermediateAttack();
             }
@@ -120,30 +120,30 @@ class SkulBone extends tool.Cooldown.Weapon {
     public function playAttack(): Bool {
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var owner2: en.Hero = this.owner;
-        var var35: Float = cast(super.get_curSkillInf().props.range, Float) * this.owner.dir;
+        var value: Float = cast(super.get_curSkillInf().props.range, Float) * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
-            var var37: Int = (var35 > 0.0 ? 1 : -1);
-            var var45: Float = 0.5 + (owner2.dx + owner2.bdx + (var35 < 0.0 ? -var35 : var35)) * 5.0;
-            var var47: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner2.get_pf() == null) {
-                var47 = 0.0;
+                value3 = 0.0;
             } else {
-                var var51: Float;
-                var51 = owner2.cx + owner2.xr;
-                var var53: Int;
-                if (var37 == -1) {
-                    var53 = owner2.get_pf().left;
+                var value4: Float;
+                value4 = owner2.cx + owner2.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = owner2.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner2.get_pf();
-                    var53 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var60: Float;
-                var60 = var51 - var53;
-                var47 = (var60 < 0.0 ? -var60 : var60);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var45 < var47) {
-                (cast owner2 : Entity).bump(var35, 0.0, true);
+            if (value2 < value3) {
+                (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         var anyHit: Bool = false;
@@ -152,8 +152,8 @@ class SkulBone extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var65: tool.Team = owner3._team;
-            e = var65.opponentsIterator.reset(var65);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -180,27 +180,27 @@ class SkulBone extends tool.Cooldown.Weapon {
             (v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v));
         };
         if (!this.destroyed && !this.owner.destroyed) {
-            var var12: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-            super.doAreaEffect(var12);
-            var onExecute2: Bool = this.onExecute();
+            var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
+            super.doAreaEffect(area);
+            var onExecute: Bool = this.onExecute();
             if (!this.destroyed && !this.owner.destroyed) {
                 this.owner.onInvisibilityBreakingAction();
-                if (onExecute2 && !this.disableSounds && !this.customSoundManagement) {
+                if (onExecute && !this.disableSounds && !this.customSoundManagement) {
                     super.playHitSfx(null, null);
                 }
                 if (super.canComboNextSkillEarly()) {
                     var ownerCd: tool.Cooldown;
                     ownerCd = this.owner.cd;
-                    var var55: Int;
-                    var55 = 387973120 | (this.item.permanentId & 2097151);
+                    var n: Int;
+                    n = 387973120 | (this.item.permanentId & 2097151);
                     var ownerCd2: tool.Cooldown;
                     ownerCd2 = this.owner.cd;
-                    ownerCd._setF(var55, cast(super.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
+                    ownerCd._setF(n, cast(super.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
                     var ownerCd3: tool.Cooldown;
                     ownerCd3 = this.owner.cd;
-                    var var86: Int;
-                    var86 = 390070272 | (this.item.permanentId & 2097151);
-                    ownerCd3._setF(var86, this.owner.cd.baseFps, false);
+                    var n2: Int;
+                    n2 = 390070272 | (this.item.permanentId & 2097151);
+                    ownerCd3._setF(n2, this.owner.cd.baseFps, false);
                 }
                 super.setCycleLossCD();
                 super.incrementCycle();
@@ -212,12 +212,12 @@ class SkulBone extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var27: libs.Rand = null;
-        var var57: Bool = false;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
         var dur: Float;
-        var var46: String;
-        var var39: Float;
-        var var109: Float;
+        var propsDuration2: String;
+        var value: Float;
+        var value2: Float;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.isLastCycle());
@@ -230,8 +230,8 @@ class SkulBone extends tool.Cooldown.Weapon {
             if (propsDuration == null) {
                 dur = 0.0;
             } else {
-                var typeof2: Type.ValueType = Type.typeof(propsDuration);
-                switch (typeof2) {
+                var typeof: Type.ValueType = Type.typeof(propsDuration);
+                switch (typeof) {
                     case TInt, TFloat:
                         dur = cast(propsDuration, Float);
                     case TBool:
@@ -241,36 +241,36 @@ class SkulBone extends tool.Cooldown.Weapon {
                             if (var33 != String) {
                                 dur = 0.0;
                             } else {
-                                var46 = (propsDuration == null ? null : Std.string(propsDuration));
-                                dur = cast(Std.parseInt("0x" + var46.substr(1, 999)), Int);
+                                propsDuration2 = (propsDuration == null ? null : Std.string(propsDuration));
+                                dur = cast(Std.parseInt("0x" + propsDuration2.substr(1, 999)), Int);
                             }
                         } else {
-                            var var36: Array<Float> = cast cast propsDuration;
-                            if (var36.length == 1) {
-                                if (var57 || Cdb.NO_RANDOM) {
-                                    dur = var36[0];
+                            var propsDuration3: Array<Float> = cast cast propsDuration;
+                            if (propsDuration3.length == 1) {
+                                if (flag || Cdb.NO_RANDOM) {
+                                    dur = propsDuration3[0];
                                 } else {
-                                    var var74: Float = var36[0];
-                                    if (var27 == null) {
-                                        var39 = 0.9 + Math.random() * 0.20000000000000007;
+                                    var propsDuration4: Float = propsDuration3[0];
+                                    if (rand == null) {
+                                        value = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var39 = 0.9 + var27.rand() * 0.20000000000000007;
+                                        value = 0.9 + rand.rand() * 0.20000000000000007;
                                     }
-                                    var var96: Float = var74 * var39;
-                                    var109 = (Type.typeof(var36[0]) == Type.ValueType.TInt ? Std.int((var96 > 0.0 ? var96 + 0.5 : (var96 < 0.0 ? var96 - 0.5 : 0.0))) : var96);
-                                    dur = var109;
+                                    var value3: Float = propsDuration4 * value;
+                                    value2 = (Type.typeof(propsDuration3[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
+                                    dur = value2;
                                 }
                             } else {
-                                if (var57) {
-                                    dur = (var36[0] + var36[1]) * 0.5;
+                                if (flag) {
+                                    dur = (propsDuration3[0] + propsDuration3[1]) * 0.5;
                                 } else {
-                                    if (var27 == null) {
-                                        var var127: Float = var36[0];
-                                        var var133: Float = var36[1];
-                                        dur = var127 + Math.random() * (var133 - var127);
+                                    if (rand == null) {
+                                        var propsDuration5: Float = propsDuration3[0];
+                                        var propsDuration6: Float = propsDuration3[1];
+                                        dur = propsDuration5 + Math.random() * (propsDuration6 - propsDuration5);
                                     } else {
-                                        var var143: Float = var36[0];
-                                        dur = var143 + var27.rand() * (var36[1] - var143);
+                                        var propsDuration7: Float = propsDuration3[0];
+                                        dur = propsDuration7 + rand.rand() * (propsDuration3[1] - propsDuration7);
                                     }
                                 }
                             }
@@ -285,8 +285,8 @@ class SkulBone extends tool.Cooldown.Weapon {
 
     public function addWhirlwindDur(sec: Float): Void {
         var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
-        var secToFrames2: Float = curSkill.secToFrames(sec);
-        curSkill.chargeMaxF += secToFrames2;
-        curSkill.chargeF += secToFrames2;
+        var secToFrames: Float = curSkill.secToFrames(sec);
+        curSkill.chargeMaxF += secToFrames;
+        curSkill.chargeF += secToFrames;
     }
 }

@@ -24,29 +24,29 @@ class MagicSalve extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "ballArrow");
+        var spr: HSprite = this.spr;
+                spr.set(null, "ballArrow");
         this.sprScaleX = 1.0;
         this.sprScaleY = 0.25;
         this.spr.blendMode = h2d.BlendMode.Add;
-        var colorIn2: Int = this.colorIn;
-        var var107: Float = ((colorIn2 >>> 16 : UInt));
-        var var31: Float = var107 + ((16777215 >>> 16) - var107) * 0.7;
-        var var117: Float = ((colorIn2 >>> 8 & 255 : UInt));
-        var var125: Float = var117 + ((16777215 >>> 8 & 255) - var117) * 0.7;
-        var var128: Float = (colorIn2 & 255 : UInt);
-        var var134: Float = var128 + ((16777215 & 255) - var128) * 0.7;
-        var var157: Int = Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) << 16 | Std.int((var125 > 0.0 ? var125 + 0.5 : (var125 < 0.0 ? var125 - 0.5 : 0.0))) << 8 | Std.int((var134 > 0.0 ? var134 + 0.5 : (var134 < 0.0 ? var134 - 0.5 : 0.0)));
+        var colorIn: Int = this.colorIn;
+        var value: Float = ((colorIn >>> 16 : UInt));
+        var value2: Float = value + ((16777215 >>> 16) - value) * 0.7;
+        var value3: Float = ((colorIn >>> 8 & 255 : UInt));
+        var value4: Float = value3 + ((16777215 >>> 8 & 255) - value3) * 0.7;
+        var value5: Float = (colorIn & 255 : UInt);
+        var value6: Float = value5 + ((16777215 & 255) - value5) * 0.7;
+        var n: Int = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) << 16 | Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
         var sprColor: h3d.Vector = this.spr.color;
-        var var40: Null<Float> = 1.0;
-        if (var40 == null) {
-            var40 = 1.0;
+        var value7: Null<Float> = 1.0;
+        if (value7 == null) {
+            value7 = 1.0;
         }
-        var var166: Int = Std.int(cast(var40, Float) * 255.0) << 24 | var157;
-        sprColor.x = (var166 >> 16 & 255) / 255.0;
-        sprColor.y = (var166 >> 8 & 255) / 255.0;
-        sprColor.z = (var166 & 255) / 255.0;
-        sprColor.w = (var166 >>> 24) / 255.0;
+        var n2: Int = Std.int(cast(value7, Float) * 255.0) << 24 | n;
+        sprColor.x = (n2 >> 16 & 255) / 255.0;
+        sprColor.y = (n2 >> 8 & 255) / 255.0;
+        sprColor.z = (n2 & 255) / 255.0;
+        sprColor.w = (n2 >>> 24) / 255.0;
     }
 
     public override function doTail(): Void {
@@ -62,9 +62,9 @@ class MagicSalve extends en.Bullet {
 
     public override function playBlockSound(): Void {
         if (this.hasSound) {
-            var lAudio2: LevelAudio = this._level.lAudio;
+            var lAudio: LevelAudio = this._level.lAudio;
             var loader = hxd.Res.get_loader();
-            lAudio2.playEventAt(loader.loadCache("sfx/env/magic_arrow_hit.wav", hxd.res.Sound), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
+            lAudio.playEventAt(loader.loadCache("sfx/env/magic_arrow_hit.wav", hxd.res.Sound), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
         }
     }
 

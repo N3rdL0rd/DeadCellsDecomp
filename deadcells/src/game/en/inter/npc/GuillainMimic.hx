@@ -45,11 +45,11 @@ class GuillainMimic extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var69: String;
+        var inlineL113: String;
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var23: Float;
+        var frames: Float;
         super.onActivate(by, lp);
         if (!(this._level.map.id == "Bank")) {
             var speechId3: Int = this.speechId;
@@ -69,19 +69,19 @@ class GuillainMimic extends en.inter.Npc {
                 case 6:
                     super.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
                 default:
-                    var69 = GetText.inlineL113(Lang.t, "...", null);
+                    inlineL113 = GetText.inlineL113(Lang.t, "...", null);
                     if (this.life > 0 && !this.destroyed) {
-                        super.say(var69, null, null, null);
+                        super.say(inlineL113, null, null, null);
                         if (this.lastSay != null) {
                             cd2 = this.cd;
                             cd3 = this.cd;
                             get2 = this.cd.fastCheck.get(226492416);
                             if (get2 == null) {
-                                var23 = 0.0;
+                                frames = 0.0;
                             } else {
-                                var23 = get2.frames;
+                                frames = get2.frames;
                             }
-                            cd2._setF(226492416, var23 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                            cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -107,9 +107,9 @@ class GuillainMimic extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        var var38: String = GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_GREET_1", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_GREET_1", null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(var38, null, null, null);
+            super.say(inlineL113, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -117,8 +117,8 @@ class GuillainMimic extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var20: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

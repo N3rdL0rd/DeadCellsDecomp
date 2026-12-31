@@ -45,13 +45,13 @@ class MapGenerator {
         this.root = root;
         this.rnd = rnd;
         this.res = res;
-        var var29: Array<RoomTemplate> = ([] : Array<RoomTemplate>);
-        for (var19 in RoomTemplate.parseAll(this.ltick)) {
-            if (var19.dat.id != "") {
-                var29.push(var19);
+        var allTemplates: Array<RoomTemplate> = ([] : Array<RoomTemplate>);
+        for (item in RoomTemplate.parseAll(this.ltick)) {
+            if (item.dat.id != "") {
+                allTemplates.push(item);
             }
         }
-        this.allTemplates = var29;
+        this.allTemplates = allTemplates;
         this.templates = RoomTemplate.getMap(cast this.allTemplates);
         this.tplUseCounts = new haxe.ds.StringMap<Dynamic>();
         for (t in this.allTemplates) {
@@ -60,39 +60,39 @@ class MapGenerator {
     }
 
     public function get_levelLeftToRight(): Bool {
-        var var2: Null<Int> = 0;
+        var n: Null<Int> = 0;
         var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.ldat.flagsProps;
-        var var9: Bool;
-        if (var2 != null) {
-            var9 = ldatFlagsProps.genFlags & 1 << cast(var2, Int) != 0;
+        var flag: Bool;
+        if (n != null) {
+            flag = ldatFlagsProps.genFlags & 1 << cast(n, Int) != 0;
         } else {
             if (null != null) {
-                var9 = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                flag = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    var9 = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    flag = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        var9 = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        flag = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        var9 = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        flag = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        var var15: RoomTemplateLink;
-        if (var9 && this.root.template.links.length <= 1) {
-            var15 = this.root.template.links[0];
+        var link: RoomTemplateLink;
+        if (flag && this.root.template.links.length <= 1) {
+            link = this.root.template.links[0];
         } else {
             return true;
         }
-        return var15.doorX != 0;
+        return link.doorX != 0;
     }
 
     public function generate(): Void {
         var resStack: Array<RoomNode> = cast this.res.stack;
-        var sortChildrenAndGetZRoots2: Array<RoomNode> = this.sortChildrenAndGetZRoots();
-        this.res.stack = resStack.concat(sortChildrenAndGetZRoots2);
+        var sortChildrenAndGetZRoots: Array<RoomNode> = this.sortChildrenAndGetZRoots();
+        this.res.stack = resStack.concat(sortChildrenAndGetZRoots);
         var xMin: Int = 0;
         var xMax: Int = 0;
         var yMin: Int = 0;
@@ -132,36 +132,36 @@ class MapGenerator {
             }
         }
         var score: Int = 0;
-        var var95: Int = score - repeat * 25000;
-        score = var95;
+        var n: Int = score - repeat * 25000;
+        score = n;
         if (this.ldat.id == "ClockTower") {
-            score = var95 - w * w;
+            score = n - w * w;
         } else {
-            var var31: Null<Int> = 0;
+            var n2: Null<Int> = 0;
             var lootFlag: Null<Int> = null;
             var gameplayFlag: Null<Int> = null;
             var metaFlag: Null<Int> = null;
             var visualFlag: Null<Int> = null;
             var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.ldat.flagsProps;
-            var var107: Bool;
-            if (var31 != null) {
-                var107 = ldatFlagsProps.genFlags & 1 << cast(var31, Int) != 0;
+            var flag: Bool;
+            if (n2 != null) {
+                flag = ldatFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
             } else {
                 if (lootFlag != null) {
-                    var107 = ldatFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                    flag = ldatFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
                 } else {
                     if (gameplayFlag != null) {
-                        var107 = ldatFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                        flag = ldatFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                     } else {
                         if (metaFlag != null) {
-                            var107 = ldatFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                            flag = ldatFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                         } else {
-                            var107 = visualFlag == null || ldatFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
+                            flag = visualFlag == null || ldatFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
                         }
                     }
                 }
             }
-            if (!var107 && this.ldat.group != 3) {
+            if (!flag && this.ldat.group != 3) {
                 score -= size;
             }
         }
@@ -198,8 +198,8 @@ class MapGenerator {
             this.tplUseCounts.set(k, 0);
         }
         var rootTemplates: Array<RoomTemplate> = cast this.getTemplates(this.root, "Corridor");
-        var rnd2: Rand = this.rnd;
-        this.root.template = rootTemplates[rnd2.random(rootTemplates.length)];
+        var rnd: Rand = this.rnd;
+        this.root.template = rootTemplates[rnd.random(rootTemplates.length)];
         this.placedRooms = [this.root];
         this.rects = new haxe.ds.List<RoomRect>();
         this.addRects(this.root, this.rects);
@@ -268,13 +268,13 @@ class MapGenerator {
     public function getAllLinkSwaps(links: Array<Array<RoomTemplateLink>>, filter: Array<RoomTemplateLink>): Array<Array<RoomTemplateLink>> {
         var toIterate: Array<RoomTemplateLink> = links[0];
         if (filter != null) {
-            var var8: Array<RoomTemplateLink> = ([] : Array<RoomTemplateLink>);
-            for (var13 in toIterate) {
-                if (filter.indexOf(var13, null) == -1) {
-                    var8.push(var13);
+            var roomTemplateLinks: Array<RoomTemplateLink> = ([] : Array<RoomTemplateLink>);
+            for (item in toIterate) {
+                if (filter.indexOf(item, null) == -1) {
+                    roomTemplateLinks.push(item);
                 }
             }
-            toIterate = var8;
+            toIterate = roomTemplateLinks;
         }
         var ret: Array<Array<RoomTemplateLink>> = [];
         if (links.length == 1) {
@@ -285,11 +285,11 @@ class MapGenerator {
             for (link in toIterate) {
                 var beginning: Array<RoomTemplateLink>;
                 beginning = [link];
-                var slice2: Array<Array<RoomTemplateLink>>;
-                slice2 = links.slice(1, null);
-                var var16: Array<RoomTemplateLink> = (filter == null ? beginning : cast filter.concat(beginning));
+                var slice: Array<Array<RoomTemplateLink>>;
+                slice = links.slice(1, null);
+                var beginning2: Array<RoomTemplateLink> = (filter == null ? beginning : cast filter.concat(beginning));
                 var ends: Array<Array<RoomTemplateLink>>;
-                ends = this.getAllLinkSwaps(slice2, var16);
+                ends = this.getAllLinkSwaps(slice, beginning2);
                 for (end in ends) {
                     ret.push(beginning.concat(end));
                 }
@@ -316,9 +316,9 @@ class MapGenerator {
             c.template = null;
         }
         for (i in 0...parentRoom.children.length) {
-            var var23: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; };
-            var23 = { parentRoom: parentRoom, indexChild: i, childRoom: parentRoom.children[i], parentLink: ec[i] };
-            if (!this.tryPlaceChildren(var23)) {
+            var info: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; };
+            info = { parentRoom: parentRoom, indexChild: i, childRoom: parentRoom.children[i], parentLink: ec[i] };
+            if (!this.tryPlaceChildren(info)) {
                 return false;
             }
         }
@@ -362,76 +362,76 @@ class MapGenerator {
 
     public function chooseTemplate(validTemplates: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; } {
         this.setTemplatesScore(validTemplates, context);
-        var var6: ((Dynamic, Dynamic) -> Int) = (((a: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }, b: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }) -> b.score - a.score) == null ? null : (a: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }, b: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }) -> b.score - a.score);
-        validTemplates.sort(var6);
-        var var4: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>);
+        var fn: ((Dynamic, Dynamic) -> Int) = (((a: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }, b: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }) -> b.score - a.score) == null ? null : (a: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }, b: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }) -> b.score - a.score);
+        validTemplates.sort(fn);
+        var list: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>);
         var i: Int = 0;
         var arr: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }> = validTemplates;
         while (i < arr.length) {
-            var var13: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; } = arr[i];
+            var arr2: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; } = arr[i];
             i++;
-            if (var13.useCount == 0) {
-                var4.push(var13);
+            if (arr2.useCount == 0) {
+                list.push(arr2);
             }
         }
-        var withoutRepeat: Int = var4.length;
+        var withoutRepeat: Int = list.length;
         var b: Int = 3 + Std.int(this.tries / 50.0);
         if (this.tries < MapGenerator.MAX_TRIES * 0.25 && withoutRepeat < b && withoutRepeat > 0) {
             b = withoutRepeat;
         }
-        var rnd2: Rand = this.rnd;
+        var rnd: Rand = this.rnd;
         var validTemplatesLength: Int = validTemplates.length;
-        var var41: Float = (rnd2.seed * 16807.0) % 2147483647.0;
-        rnd2.seed = var41;
-        return cast validTemplates[((Std.int(var41) & 1073741823) : Int) % (b < validTemplatesLength ? b : validTemplatesLength)];
+        var seed: Float = (rnd.seed * 16807.0) % 2147483647.0;
+        rnd.seed = seed;
+        return cast validTemplates[((Std.int(seed) & 1073741823) : Int) % (b < validTemplatesLength ? b : validTemplatesLength)];
     }
 
     public function setTemplatesScore(validTemplates: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Void {
         Lib.shuffleArray((cast validTemplates : Array<Dynamic>), this.rnd.random);
         for (vtpl in validTemplates) {
-            var var14: Null<Int>;
-            var14 = 0;
+            var n: Null<Int>;
+            n = 0;
             var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
             ldatFlagsProps = this.ldat.flagsProps;
-            var var21: Bool;
-            if (var14 != null) {
-                var21 = ldatFlagsProps.genFlags & 1 << cast(var14, Int) != 0;
+            var flag: Bool;
+            if (n != null) {
+                flag = ldatFlagsProps.genFlags & 1 << cast(n, Int) != 0;
             } else {
                 if (null != null) {
-                    var21 = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        var21 = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        flag = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            var21 = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            flag = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            var21 = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
-            if (!var21 && this.ldat.group != 3 && this.placedRooms.length > 5) {
-                var xMin2: Int;
-                xMin2 = this.xMin;
+            if (!flag && this.ldat.group != 3 && this.placedRooms.length > 5) {
+                var xMin: Int;
+                xMin = this.xMin;
                 var vtplCx: Int;
                 vtplCx = vtpl.cx;
-                var vxMin: Int = (xMin2 < vtplCx ? xMin2 : vtplCx);
-                var xMax2: Int;
-                xMax2 = this.xMax;
-                var var79: Int;
-                var79 = vtpl.cx + vtpl.tpl.wid;
-                var vxMax: Int = (var79 < xMax2 ? xMax2 : var79);
-                var yMin2: Int;
-                yMin2 = this.yMin;
+                var vxMin: Int = (xMin < vtplCx ? xMin : vtplCx);
+                var xMax: Int;
+                xMax = this.xMax;
+                var n2: Int;
+                n2 = vtpl.cx + vtpl.tpl.wid;
+                var vxMax: Int = (n2 < xMax ? xMax : n2);
+                var yMin: Int;
+                yMin = this.yMin;
                 var vtplCy: Int;
                 vtplCy = vtpl.cy;
-                var vyMin: Int = (yMin2 < vtplCy ? yMin2 : vtplCy);
-                var yMax2: Int;
-                yMax2 = this.yMax;
-                var var81: Int;
-                var81 = vtpl.cy + vtpl.tpl.hei;
-                var vyMax: Int = (var81 < yMax2 ? yMax2 : var81);
+                var vyMin: Int = (yMin < vtplCy ? yMin : vtplCy);
+                var yMax: Int;
+                yMax = this.yMax;
+                var n3: Int;
+                n3 = vtpl.cy + vtpl.tpl.hei;
+                var vyMax: Int = (n3 < yMax ? yMax : n3);
                 var w: Int;
                 w = (vxMax - vxMin > 90 ? vxMax - vxMin : 90);
                 var h: Int;
@@ -487,13 +487,13 @@ class MapGenerator {
         var ret: Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }> = ([] : Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }>);
         var validTemplates: Array<RoomTemplate> = cast this.getTemplates(room, null);
         var validTemplatesLength: Int = validTemplates.length;
-        var var46: Int = 0;
-        var var47: Int = 0;
+        var n: Int = 0;
+        var n2: Int = 0;
         for (tpl in validTemplates) {
             if (tpl.links.length < room.children.length + 1) {
                 continue;
             }
-            var46++;
+            n++;
             var gotOne: Bool;
             gotOne = false;
             for (lnk in tpl.links) {
@@ -545,7 +545,7 @@ class MapGenerator {
                 gotOne = true;
             }
             if (gotOne) {
-                var47++;
+                n2++;
             }
         }
         return ret;
@@ -566,15 +566,15 @@ class MapGenerator {
         } else {
             var m: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = this.templates.get(node.group);
             if (m != null) {
-                var var41: Array<RoomTemplate>;
-                var41 = m.get(node.rType);
-                validTemplates = var41;
-                if (altKind != null && (var41 == null || var41.length == 0)) {
-                    var41 = m.get(altKind);
-                    validTemplates = var41;
+                var roomTemplates: Array<RoomTemplate>;
+                roomTemplates = m.get(node.rType);
+                validTemplates = roomTemplates;
+                if (altKind != null && (roomTemplates == null || roomTemplates.length == 0)) {
+                    roomTemplates = m.get(altKind);
+                    validTemplates = roomTemplates;
                 }
-                if (var41 != null) {
-                    validTemplates = cast var41.copy();
+                if (roomTemplates != null) {
+                    validTemplates = cast roomTemplates.copy();
                 }
             }
         }
@@ -587,32 +587,32 @@ class MapGenerator {
         if (validTemplates == null || validTemplates.length == 0) {
             var s: String = "No valid template for " + Std.string(node);
             if (node != null) {
-                var var51: String;
-                var51 = s + " ## Constraints: ";
-                s = var51;
+                var str: String;
+                str = s + " ## Constraints: ";
+                s = str;
                 if (node.forcedTemplate != null) {
-                    var51 = var51 + "forceTpl=" + node.forcedTemplate.id + "; ";
-                    s = var51;
+                    str = str + "forceTpl=" + node.forcedTemplate.id + "; ";
+                    s = str;
                 }
                 if (node.parent != null && !node.isZRoot) {
-                    var51 = var51 + "parent=1; ";
-                    s = var51;
+                    str = str + "parent=1; ";
+                    s = str;
                 }
                 if (node.children.length > 0) {
-                    s = var51 + "children=" + node.children.length + "; ";
+                    s = str + "children=" + node.children.length + "; ";
                 }
-                var var74: String;
+                var join: String;
                 if (node.zLinks.length == 0) {
-                    var74 = "-none-";
+                    join = "-none-";
                 } else {
-                    var var78: Array<String>;
-                    var78 = ([] : Array<String>);
-                    for (var26 in node.zLinks) {
-                        var78.push(var26.doorId);
+                    var list: Array<String>;
+                    list = ([] : Array<String>);
+                    for (zLink in node.zLinks) {
+                        list.push(zLink.doorId);
                     }
-                    var74 = var78.join(",");
+                    join = list.join(",");
                 }
-                s = s + "zDoors=" + var74 + "; ";
+                s = s + "zDoors=" + join + "; ";
             }
             throw s;
         }

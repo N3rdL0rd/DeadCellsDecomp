@@ -73,8 +73,8 @@ class HarpoonBullet extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "saw");
+        var spr: HSprite = this.spr;
+                spr.set(null, "saw");
     }
 
     public override function getEntityCLIDS(): Array<Int> {

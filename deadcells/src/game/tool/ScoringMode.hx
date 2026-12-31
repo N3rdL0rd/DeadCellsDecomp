@@ -109,15 +109,15 @@ class ScoringMode {
             }
         } else {
             var gameCd: Cooldown = this.game.cd;
-            var var30: Float = 3.0 * this.game.cd.baseFps;
-            var var11: Bool;
+            var value: Float = 3.0 * this.game.cd.baseFps;
+            var flag: Bool;
             if (gameCd.fastCheck.exists(125829120)) {
-                var11 = true;
+                flag = true;
             } else {
-                gameCd._setCd(125829120, var30, false, null);
-                var11 = false;
+                gameCd._setCd(125829120, value, false, null);
+                flag = false;
             }
-            if (!var11 && (pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 60887) : Array<en.loot.Blueprint>).length == 0) {
+            if (!flag && (pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 60887) : Array<en.loot.Blueprint>).length == 0) {
                 new EndScoreMode();
             }
         }

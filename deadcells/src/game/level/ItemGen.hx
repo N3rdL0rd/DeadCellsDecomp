@@ -41,8 +41,8 @@ class ItemGen {
     }
 
     public function generateStats(i: tool.InventItem, u: User, realUpLevel: Int = 0, legendary: Bool = false, colorless: Bool = false, forceAdvanced: Bool = false, retry: Int = 0, keptAffixes: Array<String>): Bool {
-        var var31: String;
-        var var40: Bool;
+        var enumParam: String;
+        var flag: Bool;
         var ok: Bool = true;
         i.affixes = ([] : Array<String>);
         if (i.hasTag("NoAffix")) {
@@ -68,33 +68,33 @@ class ItemGen {
                 var iKind: tool.InventItemKind = i.kind;
                 switch (iKind) {
                     case Weapon(enumParam115):
-                        var31 = enumParam115;
+                        enumParam = enumParam115;
                     case Active(enumParam116):
-                        var31 = enumParam116;
+                        enumParam = enumParam116;
                     case Talisman(enumParam117):
-                        var31 = enumParam117;
+                        enumParam = enumParam117;
                     case BagItem(enumParam118):
-                        var31 = enumParam118;
+                        enumParam = enumParam118;
                     case __D_Passive:
-                        var31 = null;
+                        enumParam = null;
                     case Consumable(enumParam119):
-                        var31 = enumParam119;
+                        enumParam = enumParam119;
                     case PreciousLoot(enumParam120):
-                        var31 = enumParam120;
+                        enumParam = enumParam120;
                     case Meta(enumParam121):
-                        var31 = enumParam121;
+                        enumParam = enumParam121;
                     case Perk(enumParam122):
-                        var31 = enumParam122;
+                        enumParam = enumParam122;
                     case Skin(enumParam123):
-                        var31 = enumParam123;
+                        enumParam = enumParam123;
                     case Head(enumParam124):
-                        var31 = enumParam124;
+                        enumParam = enumParam124;
                     case Aspect(enumParam125):
-                        var31 = enumParam125;
+                        enumParam = enumParam125;
                     case BossRushStatueUnlock(enumParam126):
-                        var31 = enumParam126;
+                        enumParam = enumParam126;
                 }
-                i._itemData = dataItem.byId.get(var31);
+                i._itemData = dataItem.byId.get(enumParam);
             }
             var legendAffixes: Array<{ var affix: String; }> = cast i._itemData.legendAffixes;
             if (legendAffixes != null) {
@@ -124,14 +124,14 @@ class ItemGen {
         var miscAffixes: Int = i.getMiscAffixCount();
         var reqAff: Int = miscAffixes;
         if (i.canReceiveAffix("DefensiveItem")) {
-            var rseed2: Rand = this.rseed;
-            var var85: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-            rseed2.seed = var85;
-            var40 = ((Std.int(var85) & 1073741823) : Int) % 10007 / 10007.0 < (cast 0);
+            var rseed: Rand = this.rseed;
+            var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+            rseed.seed = seed;
+            flag = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (cast 0);
         } else {
-            var40 = false;
+            flag = false;
         }
-        if (var40) {
+        if (flag) {
             i.addAffix("DefensiveItem");
         }
         if (i.canReceiveAffix("CannotInterrupt") && i.hasTag("HeavyWeapon")) {
@@ -152,23 +152,23 @@ class ItemGen {
 
     public function tryAddAffixes(i: tool.InventItem, miscAffixes: Int, legendary: Bool, forceAdvanced: Null<Bool> = false, ignoreAdvanced: Null<Bool> = false): Bool {
         if (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.affixesDisabled) {
-            var var34: Bool;
+            var flag: Bool;
             if (miscAffixes > 0) {
-                var rseed2: Rand;
-                rseed2 = this.rseed;
-                var var28: Float;
-                var28 = (rseed2.seed * 16807.0) % 2147483647.0;
-                rseed2.seed = var28;
-                var34 = ((Std.int(var28) & 1073741823) : Int) % 100 < 17 || cast(forceAdvanced, Bool);
+                var rseed: Rand;
+                rseed = this.rseed;
+                var seed: Float;
+                seed = (rseed.seed * 16807.0) % 2147483647.0;
+                rseed.seed = seed;
+                flag = ((Std.int(seed) & 1073741823) : Int) % 100 < 17 || cast(forceAdvanced, Bool);
             } else {
-                var34 = false;
+                flag = false;
             }
-            if (var34 && !cast(ignoreAdvanced, Bool) && this.addRandomAffix(i, 3)) {
+            if (flag && !cast(ignoreAdvanced, Bool) && this.addRandomAffix(i, 3)) {
                 miscAffixes--;
             }
             var j: Int = 0;
-            var var38: Int = miscAffixes;
-            while (j < var38) {
+            var miscAffixes2: Int = miscAffixes;
+            while (j < miscAffixes2) {
                 j++;
                 if (this.addRandomAffix(i, 2)) {
                     miscAffixes--;
@@ -234,10 +234,10 @@ class ItemGen {
     }
 
     public function addRandomAffix(i: tool.InventItem, g: Int): Bool {
-        var a: Rows.AffixRow = this.affixes.filteredDraw(((function(__a0: Rows.AffixRow): Bool {
-            if (__a0.group == g && i.canReceiveAffix(__a0.id)) {
+        var a: Rows.AffixRow = this.affixes.filteredDraw(((function(affix: Rows.AffixRow): Bool {
+            if (affix.group == g && i.canReceiveAffix(affix.id)) {
                 if (this.isScoringMode) {
-                    return !cast(__a0.commonProps.notInScoring, Bool);
+                    return !cast(affix.commonProps.notInScoring, Bool);
                 }
                 return true;
             }

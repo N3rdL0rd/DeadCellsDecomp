@@ -37,23 +37,23 @@ class Flower extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var4: Int = Const.DP_ROOM_BACK;
+        var dpRoomBack: Int = Const.DP_ROOM_BACK;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "rose", 0.5, cast 1, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
-        var spr2: HSprite = this.spr;
+        super.initSprite(assetsGameElements, "rose", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        var spr: HSprite = this.spr;
         var chooseFrame:Int->Int = null;
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            if (!spr.destroyed && spr.lib != null && spr.groupName != null) {
             var overrideLib:SpriteLib = null;
-                var groupName2: String = spr2.groupName;
-            var var24: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
-            var lib2: SpriteLib = spr2.lib;
+                var groupName: String = spr.groupName;
+            var chooseFrame2: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
+            var lib: SpriteLib = spr.lib;
             var firstFrame:Int = 0;
-                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
-                throw "Unknown group " + groupName2;
+                if (groupName == null || firstFrame < 0 || !lib.groups.exists(groupName) || (lib.groups.get(groupName) : LibGroup).frames.length <= firstFrame) {
+                throw "Unknown group " + groupName;
             }
-            var var65: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
-            var var70: Int = (var24 == null ? Std.random : var24)(var65.frames.length);
-                        spr2.set(overrideLib, groupName2, var70);
+            var currentGroup: LibGroup = (groupName == null ? lib.currentGroup : lib.groups.get(groupName));
+            var n: Int = (chooseFrame2 == null ? Std.random : chooseFrame2)(currentGroup.frames.length);
+                        spr.set(overrideLib, groupName, n);
         }
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
@@ -79,14 +79,14 @@ class Flower extends en.Interactive {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         super.colorBlink(16708028, cast 1, 0.25);
-        var life2: Int = this.life;
-        var var30: String = switch (life2) {
+        var life: Int = this.life;
+        var str: String = switch (life) {
             case 1: GetText.inlineL113(Lang.t, "Mais !?", null);
             case 2: GetText.inlineL113(Lang.t, "Aie !", null);
             default: GetText.inlineL113(Lang.t, "Aie !!", null);
         }
         if (this.life > 0 && !this.destroyed) {
-            super.say(var30, null, null, null);
+            super.say(str, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -94,8 +94,8 @@ class Flower extends en.Interactive {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var43: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var43 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -109,15 +109,15 @@ class Flower extends en.Interactive {
         e.dy = -0.6;
         var fx2: Fx = this._level.fx;
         fx2.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var random2: Int = Std.random(4);
-        var var24: hxd.res.Sound = switch (random2) {
+        var lAudio: LevelAudio = this._level.lAudio;
+        var random: Int = Std.random(4);
+        var itemBreak: hxd.res.Sound = switch (random) {
             case 0: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break1.wav", hxd.res.Sound) : hxd.res.Sound);
             case 1: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break2.wav", hxd.res.Sound) : hxd.res.Sound);
             case 2: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break3.wav", hxd.res.Sound) : hxd.res.Sound);
             default: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break4.wav", hxd.res.Sound) : hxd.res.Sound);
         }
-        lAudio2.playEventAt(var24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
         super.onDie();
     }
 

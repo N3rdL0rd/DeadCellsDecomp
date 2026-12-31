@@ -27,7 +27,7 @@ class FireDeco extends en.LoreDeco {
     public override function colorizeSprite(): Void {
         var darkColor: String = this.m.color;
         var lightColor: String = (this.m.color2 == null ? this.m.color : this.m.color2);
-        var sprite2: HSprite = this.sprite;
+        var sprite: HSprite = this.sprite;
         if (darkColor.charAt(0) != "#") {
             throw "Missing # at the beginning";
         }
@@ -39,7 +39,7 @@ class FireDeco extends en.LoreDeco {
         if (Math.isNaN(cast(parseInt2, Int))) {
             throw "Invalid color code " + substr2;
         }
-        var var35: Int = cast(parseInt2, Int);
+        var parseInt: Int = cast(parseInt2, Int);
         if (lightColor.charAt(0) != "#") {
             throw "Missing # at the beginning";
         }
@@ -51,7 +51,7 @@ class FireDeco extends en.LoreDeco {
         if (Math.isNaN(cast(parseInt3, Int))) {
             throw "Invalid color code " + substr3;
         }
-        (cast sprite2.addShader(new GradientHiLo(var35, cast(parseInt3, Int), null)) : GradientHiLo);
+        (cast sprite.addShader(new GradientHiLo(parseInt, cast(parseInt3, Int), null)) : GradientHiLo);
     }
 
     public function addLight(): Void {
@@ -95,7 +95,7 @@ class FireDeco extends en.LoreDeco {
         }
         sprite.rawTile.dx = offset.x;
         sprite.rawTile.dy = offset.y;
-        var var108: Float = spriteX + sprite.rawTile.width / 2.0;
+        var value: Float = spriteX + sprite.rawTile.width / 2.0;
         var sprite2: HSprite = this.sprite;
         if (!sprite2.destroyed && sprite2.lib != null && sprite2.groupName != null && sprite2.frameData != null) {
             var frameData2: FrameData = sprite2.frameData;
@@ -131,7 +131,7 @@ class FireDeco extends en.LoreDeco {
         }
         sprite2.rawTile.dx = offset.x;
         sprite2.rawTile.dy = offset.y;
-        var lightX: Float = var108 + sprite2.rawTile.dx;
+        var lightX: Float = value + sprite2.rawTile.dx;
         var spriteY: Float = this.sprite.y;
         var sprite3: HSprite = this.sprite;
         if (!sprite3.destroyed && sprite3.lib != null && sprite3.groupName != null && sprite3.frameData != null) {
@@ -168,7 +168,7 @@ class FireDeco extends en.LoreDeco {
         }
         sprite3.rawTile.dx = offset.x;
         sprite3.rawTile.dy = offset.y;
-        var var288: Float = spriteY + sprite3.rawTile.height / 2.0;
+        var value2: Float = spriteY + sprite3.rawTile.height / 2.0;
         var sprite4: HSprite = this.sprite;
         if (!sprite4.destroyed && sprite4.lib != null && sprite4.groupName != null && sprite4.frameData != null) {
             var frameData4: FrameData = sprite4.frameData;
@@ -204,7 +204,7 @@ class FireDeco extends en.LoreDeco {
         }
         sprite4.rawTile.dx = offset.x;
         sprite4.rawTile.dy = offset.y;
-        var lightY: Float = var288 + sprite4.rawTile.dy;
+        var lightY: Float = value2 + sprite4.rawTile.dy;
         this.light = this.lDisp.addDecoLight(lightX, lightY, this.m.lightId);
     }
 

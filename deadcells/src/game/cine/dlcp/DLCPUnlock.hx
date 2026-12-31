@@ -35,33 +35,33 @@ class DLCPUnlock extends GameCinematic {
         heroCd._setF(1033895936, 4.0 * this.hero.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var0: pr.Game = pr.Game.ME;
-        var var4: Null<Int> = 0;
-        if (var4 == null) {
-            var4 = 16711680;
+        var me: pr.Game = pr.Game.ME;
+        var n: Null<Int> = 0;
+        if (n == null) {
+            n = 16711680;
         }
         if (ui.Console.ME.flags.exists("noVignette")) {
-            var outlineColor2: h3d.Vector = var0.outlineColor;
-            var var13: Null<Float> = cast 0;
-            if (var13 == null) {
-                var13 = 1.0;
+            var outlineColor2: h3d.Vector = me.outlineColor;
+            var value: Null<Float> = cast 0;
+            if (value == null) {
+                value = 1.0;
             }
-            var var26: Int = Std.int(cast(var13, Float) * 255.0) << 24 | 0;
-            outlineColor2.x = (var26 >> 16 & 255) / 255.0;
-            outlineColor2.y = (var26 >> 8 & 255) / 255.0;
-            outlineColor2.z = (var26 & 255) / 255.0;
-            outlineColor2.w = (var26 >>> 24) / 255.0;
+            var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+            outlineColor2.x = (n2 >> 16 & 255) / 255.0;
+            outlineColor2.y = (n2 >> 8 & 255) / 255.0;
+            outlineColor2.z = (n2 & 255) / 255.0;
+            outlineColor2.w = (n2 >>> 24) / 255.0;
         } else {
-            var outlineColor3: h3d.Vector = var0.outlineColor;
-            var var52: Null<Float> = 0.45;
-            if (var52 == null) {
-                var52 = 1.0;
+            var outlineColor3: h3d.Vector = me.outlineColor;
+            var value3: Null<Float> = 0.45;
+            if (value3 == null) {
+                value3 = 1.0;
             }
-            var var62: Int = Std.int(cast(var52, Float) * 255.0) << 24 | cast(var4, Int);
-            outlineColor3.x = (var62 >> 16 & 255) / 255.0;
-            outlineColor3.y = (var62 >> 8 & 255) / 255.0;
-            outlineColor3.z = (var62 & 255) / 255.0;
-            outlineColor3.w = (var62 >>> 24) / 255.0;
+            var n3: Int = Std.int(cast(value3, Float) * 255.0) << 24 | cast(n, Int);
+            outlineColor3.x = (n3 >> 16 & 255) / 255.0;
+            outlineColor3.y = (n3 >> 8 & 255) / 255.0;
+            outlineColor3.z = (n3 & 255) / 255.0;
+            outlineColor3.w = (n3 >>> 24) / 255.0;
         }
         }, 0, null);
         this.cm.__add(function() {
@@ -75,23 +75,23 @@ class DLCPUnlock extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.15;
-        var var3: Null<Float> = 0.5;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value2: Null<Float> = 0.15;
+        var value4: Null<Float> = 0.5;
+        if (value4 == null) {
+            value4 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value2 == null) {
+            value2 = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value2, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.purpleSmokeExplosion((h.cx + h.xr) * 24.0 + pr.Game.ME.curLevel.viewport.wid * 0.5 + 100.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5 + 30.0, 14706278, -1);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/env/purpleDLC_batsIntro.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/env/purpleDLC_batsIntro.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.tw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.lightFactor; }, function(v: Dynamic): Void { pr.Game.ME.curLevel.scroller.lightFactor = cast(v, Float); }, cast 1, 0.3, TType.TBurnIn, 300.0);
@@ -112,33 +112,33 @@ class DLCPUnlock extends GameCinematic {
         pr.Game.ME.curLevel.tw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.lightFactor; }, function(v: Dynamic): Void { pr.Game.ME.curLevel.scroller.lightFactor = cast(v, Float); }, 0.3, 1.0, TType.TBurnIn, 300.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var var0: pr.Game = pr.Game.ME;
-        var var4: Null<Int> = 0;
-        if (var4 == null) {
-            var4 = 16711680;
+        var me: pr.Game = pr.Game.ME;
+        var n: Null<Int> = 0;
+        if (n == null) {
+            n = 16711680;
         }
         if (ui.Console.ME.flags.exists("noVignette")) {
-            var outlineColor2: h3d.Vector = var0.outlineColor;
-            var var13: Null<Float> = cast 0;
-            if (var13 == null) {
-                var13 = 1.0;
+            var outlineColor2: h3d.Vector = me.outlineColor;
+            var value: Null<Float> = cast 0;
+            if (value == null) {
+                value = 1.0;
             }
-            var var26: Int = Std.int(cast(var13, Float) * 255.0) << 24 | 0;
-            outlineColor2.x = (var26 >> 16 & 255) / 255.0;
-            outlineColor2.y = (var26 >> 8 & 255) / 255.0;
-            outlineColor2.z = (var26 & 255) / 255.0;
-            outlineColor2.w = (var26 >>> 24) / 255.0;
+            var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+            outlineColor2.x = (n2 >> 16 & 255) / 255.0;
+            outlineColor2.y = (n2 >> 8 & 255) / 255.0;
+            outlineColor2.z = (n2 & 255) / 255.0;
+            outlineColor2.w = (n2 >>> 24) / 255.0;
         } else {
-            var outlineColor3: h3d.Vector = var0.outlineColor;
-            var var53: Null<Float> = cast 0;
-            if (var53 == null) {
-                var53 = 1.0;
+            var outlineColor3: h3d.Vector = me.outlineColor;
+            var value5: Null<Float> = cast 0;
+            if (value5 == null) {
+                value5 = 1.0;
             }
-            var var63: Int = Std.int(cast(var53, Float) * 255.0) << 24 | cast(var4, Int);
-            outlineColor3.x = (var63 >> 16 & 255) / 255.0;
-            outlineColor3.y = (var63 >> 8 & 255) / 255.0;
-            outlineColor3.z = (var63 & 255) / 255.0;
-            outlineColor3.w = (var63 >>> 24) / 255.0;
+            var n4: Int = Std.int(cast(value5, Float) * 255.0) << 24 | cast(n, Int);
+            outlineColor3.x = (n4 >> 16 & 255) / 255.0;
+            outlineColor3.y = (n4 >> 8 & 255) / 255.0;
+            outlineColor3.z = (n4 & 255) / 255.0;
+            outlineColor3.w = (n4 >>> 24) / 255.0;
         }
         }, 0, null);
         this.cm.__add(function() {

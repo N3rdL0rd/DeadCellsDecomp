@@ -78,8 +78,8 @@ class RoomNode {
         if (room == null) {
             throw "isSpecificRoom : The room called \"" + _roomName + "\" does not exist.";
         }
-        var p_RoomNode2: Pkg_level_RoomNode = this.p_RoomNode;
-        return p_RoomNode2.forcedTemplate != null && p_RoomNode2.forcedTemplate.id == room.id;
+        var p_RoomNode: Pkg_level_RoomNode = this.p_RoomNode;
+        return p_RoomNode.forcedTemplate != null && p_RoomNode.forcedTemplate.id == room.id;
     }
 
     public function setName(_roomName: String): tool.mod.script.RoomNode {
@@ -152,12 +152,12 @@ class RoomNode {
     }
 
     public function addZLink(_roomName: String): tool.mod.script.RoomNode {
-        var p_RoomNode2: Pkg_level_RoomNode = this.p_RoomNode;
-        var id2: Pkg_level_RoomNode = p_RoomNode2.struct.getId(_roomName);
-        var struct2: level.LevelStruct = p_RoomNode2.struct;
-        var zLinkId2: Int = struct2.zLinkId++;
-        p_RoomNode2.zLinks.push({ id: zLinkId2, dest: id2, doorId: null, contentClue: null });
-        id2.zLinks.push({ id: zLinkId2, dest: p_RoomNode2, doorId: null, contentClue: null });
+        var p_RoomNode: Pkg_level_RoomNode = this.p_RoomNode;
+        var id2: Pkg_level_RoomNode = p_RoomNode.struct.getId(_roomName);
+        var struct: level.LevelStruct = p_RoomNode.struct;
+        var zLinkId: Int = struct.zLinkId++;
+        p_RoomNode.zLinks.push({ id: zLinkId, dest: id2, doorId: null, contentClue: null });
+        id2.zLinks.push({ id: zLinkId, dest: p_RoomNode, doorId: null, contentClue: null });
         return this;
     }
 
@@ -166,8 +166,8 @@ class RoomNode {
     }
 
     public function isMetaGate(): Bool {
-        var p_RoomNode2: Pkg_level_RoomNode = this.p_RoomNode;
-        return p_RoomNode2.rType == "LadderGate" || p_RoomNode2.rType == "TeleportGate" || p_RoomNode2.rType == "BreakableGroundGate" || p_RoomNode2.rType == "WallJumpGate" || p_RoomNode2.rType == "TimedDoor";
+        var p_RoomNode: Pkg_level_RoomNode = this.p_RoomNode;
+        return p_RoomNode.rType == "LadderGate" || p_RoomNode.rType == "TeleportGate" || p_RoomNode.rType == "BreakableGroundGate" || p_RoomNode.rType == "WallJumpGate" || p_RoomNode.rType == "TimedDoor";
     }
 
     public inline function isParentOf(_node: tool.mod.script.RoomNode): Bool {
@@ -191,9 +191,9 @@ class RoomNode {
 
     public function calcTypeDistance(_typeName: String, _checkThis: Bool): Int {
         var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
-        for (var13 in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
-            if (var13.id == _typeName) {
-                rooms.push(var13);
+        for (item in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
+            if (item.id == _typeName) {
+                rooms.push(item);
             }
         }
         if (rooms == null || rooms.length == 0) {
@@ -204,9 +204,9 @@ class RoomNode {
 
     public function setType(_typeName: String): Void {
         var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
-        for (var13 in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
-            if (var13.id == _typeName) {
-                rooms.push(var13);
+        for (item in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
+            if (item.id == _typeName) {
+                rooms.push(item);
             }
         }
         if (rooms == null || rooms.length == 0) {

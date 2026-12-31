@@ -40,13 +40,13 @@ class WorldMap {
         this.levels = new Array();
         for (level_ in {
         var filter = WorldMap.canLevelBeDisplayed;
-        var var41: Array<Rows.LevelRow2> = ([] : Array<Rows.LevelRow2>);
-        for (var19 in (cast (cast (Data.level.all)) : Array<Rows.LevelRow2>)) {
-            if (filter(var19)) {
-                var41.push(var19);
+        var levels: Array<Rows.LevelRow2> = ([] : Array<Rows.LevelRow2>);
+        for (item in (cast (cast (Data.level.all)) : Array<Rows.LevelRow2>)) {
+            if (filter(item)) {
+                levels.push(item);
             }
         }
-        var41;
+        levels;
         }) {
             depth = 0;
             try {
@@ -69,19 +69,19 @@ class WorldMap {
         this.specialFrameContainer = new h2d.Object(null);
         this.currentPathContainer = new h2d.Object(null);
         this.dlcLock = new h2d.Object(null);
-        var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object = null;
+        var zzSmooth: Null<Bool> = null;
+        var zzParent: h2d.Object = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "locked", 0);
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
+        if (zzParent != null) {
+            zzParent.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.dlcLockIcon = hSprite;
         var dlcLockIconPivot: SpritePivot = this.dlcLockIcon.pivot;
@@ -93,28 +93,28 @@ class WorldMap {
     }
 
     public static function canLevelBeDisplayed(level_: Rows.LevelRow2): Bool {
-        var var15: Bool;
+        var flag: Bool;
         if (level_.group == 0) {
             var get2: Rows.LevelRow2 = Data.level.byId.get(level_.id);
-            var var12: Null<Int> = 2;
-            var flagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = get2.flagsProps;
-            var zzShiftGen0: Null<Int> = null;
-            var zzShiftLoot0: Null<Int> = null;
-            var zzShiftGameplay0: Null<Int> = null;
-            var zzShiftVisual0: Null<Int> = null;
-            if (zzShiftGen0 != null) {
-                var15 = flagsProps2.genFlags & 1 << cast(zzShiftGen0, Int) != 0;
+            var n: Null<Int> = 2;
+            var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = get2.flagsProps;
+            var zzShiftGen: Null<Int> = null;
+            var zzShiftLoot: Null<Int> = null;
+            var zzShiftGameplay: Null<Int> = null;
+            var zzShiftVisual: Null<Int> = null;
+            if (zzShiftGen != null) {
+                flag = flagsProps.genFlags & 1 << cast(zzShiftGen, Int) != 0;
             } else {
-                if (zzShiftLoot0 != null) {
-                    var15 = flagsProps2.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0;
+                if (zzShiftLoot != null) {
+                    flag = flagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0;
                 } else {
-                    if (zzShiftGameplay0 != null) {
-                        var15 = flagsProps2.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0;
+                    if (zzShiftGameplay != null) {
+                        flag = flagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0;
                     } else {
-                        if (var12 != null) {
-                            var15 = flagsProps2.metaFlags & 1 << cast(var12, Int) != 0;
+                        if (n != null) {
+                            flag = flagsProps.metaFlags & 1 << cast(n, Int) != 0;
                         } else {
-                            var15 = zzShiftVisual0 == null || flagsProps2.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
+                            flag = zzShiftVisual == null || flagsProps.visualFlags & 1 << cast(zzShiftVisual, Int) != 0;
                         }
                     }
                 }
@@ -122,7 +122,7 @@ class WorldMap {
         } else {
             return false;
         }
-        return !var15;
+        return !flag;
     }
 
     public function get_levelLinks(): Array<{ var from: String; var to: String; }> {
@@ -131,18 +131,18 @@ class WorldMap {
 
     public function getCurrentPath(): Array<String> {
         var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var var1: Array<{ var id: String; var t: Float; }> = ([] : Array<{ var id: String; var t: Float; }>);
-        for (var12 in this.curLevel.game.data.gameTimePerLevel) {
+        var byId: haxe.ds.StringMap<Dynamic>;
+        var list: Array<{ var id: String; var t: Float; }> = ([] : Array<{ var id: String; var t: Float; }>);
+        for (item in this.curLevel.game.data.gameTimePerLevel) {
             dataLevel = Data.level;
-            byId2 = dataLevel.byId;
-            if ((cast dataLevel.byId.get(var12.id) : Rows.LevelRow2).group == 0) {
-                var1.push(var12);
+            byId = dataLevel.byId;
+            if ((cast dataLevel.byId.get(item.id) : Rows.LevelRow2).group == 0) {
+                list.push(item);
             }
         }
         var completePath: Array<String> = ([] : Array<String>);
-        for (var32 in var1) {
-            completePath.push(var32.id);
+        for (item2 in list) {
+            completePath.push(item2.id);
         }
         if (this.curLevel.map.infos.group == 0) {
             completePath.push(this.curLevel.map.id);
@@ -189,44 +189,44 @@ class WorldMap {
                 if (level_.id == selName) {
                     var dlcId: String;
                     dlcId = level_.level.dlc;
-                    var var71: Bool;
+                    var flag: Bool;
                     if (dlcId != null) {
                         var enumFromCdbId: tool.DLCId;
                         enumFromCdbId = tool.DLC.getEnumFromCdbId(dlcId);
-                        var var16: Bool;
-                        var16 = tool.DLC.installMaskCacheDirty;
-                        if (var16) {
-                            var var30: Int;
-                            var30 = 0;
-                            var var31: Int;
-                            var31 = 1;
-                            for (var23 in Type.allEnums(tool.DLCId)) {
-                                if (Api.isDlcInstalled(tool.DLC.getSteamId(var23))) {
-                                    var30 = var30 | var31;
+                        var installMaskCacheDirty: Bool;
+                        installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+                        if (installMaskCacheDirty) {
+                            var installMask: Int;
+                            installMask = 0;
+                            var n: Int;
+                            n = 1;
+                            for (allEnum in Type.allEnums(tool.DLCId)) {
+                                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                                    installMask = installMask | n;
                                 }
-                                var31 = var31 << 1;
+                                n = n << 1;
                             }
-                            tool.DLC.installMask = var30;
-                            var16 = false;
+                            tool.DLC.installMask = installMask;
+                            installMaskCacheDirty = false;
                             tool.DLC.installMaskCacheDirty = false;
                         }
                         switch (enumFromCdbId) {
                             case RiseOfTheGiant:
-                                var16 = tool.DLC.installMask & 1 != 0;
+                                installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                             case BadSeed:
-                                var16 = tool.DLC.installMask & 2 != 0;
+                                installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                             case FatalFalls:
-                                var16 = tool.DLC.installMask & 4 != 0;
+                                installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                             case TheQueenAndTheSea:
-                                var16 = tool.DLC.installMask & 8 != 0;
+                                installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                             case Purple:
-                                var16 = tool.DLC.installMask & 16 != 0;
+                                installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
                         }
-                        var71 = !var16;
+                        flag = !installMaskCacheDirty;
                     } else {
-                        var71 = false;
+                        flag = false;
                     }
-                    if (var71) {
+                    if (flag) {
                         return tool.DLC.getEnumFromCdbId(dlcId);
                     }
                     return null;
@@ -285,11 +285,11 @@ class WorldMap {
         if (dlcId != null) {
             var dlcObject: h2d.Object = this.getSelectedLevelObject();
             var dlcLock2: h2d.Object = this.dlcLock;
-            var var135: Float = dlcObject.x + this.get_bannerWidth() * 0.5;
-            dlcLock2.x = var135;
+            var x: Float = dlcObject.x + this.get_bannerWidth() * 0.5;
+            dlcLock2.x = x;
             var dlcLock3: h2d.Object = this.dlcLock;
-            var var143: Float = dlcObject.y + this.get_bannerHeight() * 0.5;
-            dlcLock3.y = var143;
+            var y: Float = dlcObject.y + this.get_bannerHeight() * 0.5;
+            dlcLock3.y = y;
             this.dlcLock.set_visible(true);
         } else {
             this.dlcLock.set_visible(false);
@@ -319,8 +319,8 @@ class WorldMap {
         if (object.y - this.get_rowGap() / 2.0 < curVpY - containerHeight / 2.0) {
             return Std.int(object.y + containerHeight / 2.0 - this.get_rowGap() / 2.0);
         }
-        var var34: Float = object.y + this.get_bannerHeight() + this.get_rowGap() / 2.0;
-        if (curVpY + containerHeight / 2.0 < var34) {
+        var value: Float = object.y + this.get_bannerHeight() + this.get_rowGap() / 2.0;
+        if (curVpY + containerHeight / 2.0 < value) {
             return Std.int(object.y + this.get_bannerHeight() - containerHeight / 2.0 + this.get_rowGap() / 2.0);
         }
         return Std.int(curVpY);
@@ -331,31 +331,31 @@ class WorldMap {
             return false;
         }
         var get2: Rows.LevelRow2 = Data.level.byId.get(id);
-        var var19: Null<Int> = 2;
-        var flagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = get2.flagsProps;
-        var zzShiftGen1: Null<Int> = null;
-        var zzShiftLoot1: Null<Int> = null;
-        var zzShiftGameplay1: Null<Int> = null;
-        var zzShiftVisual1: Null<Int> = null;
-        var var22: Bool;
-        if (zzShiftGen1 != null) {
-            var22 = flagsProps2.genFlags & 1 << cast(zzShiftGen1, Int) != 0;
+        var n: Null<Int> = 2;
+        var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = get2.flagsProps;
+        var zzShiftGen: Null<Int> = null;
+        var zzShiftLoot: Null<Int> = null;
+        var zzShiftGameplay: Null<Int> = null;
+        var zzShiftVisual: Null<Int> = null;
+        var flag: Bool;
+        if (zzShiftGen != null) {
+            flag = flagsProps.genFlags & 1 << cast(zzShiftGen, Int) != 0;
         } else {
-            if (zzShiftLoot1 != null) {
-                var22 = flagsProps2.lootFlags & 1 << cast(zzShiftLoot1, Int) != 0;
+            if (zzShiftLoot != null) {
+                flag = flagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0;
             } else {
-                if (zzShiftGameplay1 != null) {
-                    var22 = flagsProps2.gameplayFlags & 1 << cast(zzShiftGameplay1, Int) != 0;
+                if (zzShiftGameplay != null) {
+                    flag = flagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0;
                 } else {
-                    if (var19 != null) {
-                        var22 = flagsProps2.metaFlags & 1 << cast(var19, Int) != 0;
+                    if (n != null) {
+                        flag = flagsProps.metaFlags & 1 << cast(n, Int) != 0;
                     } else {
-                        var22 = zzShiftVisual1 == null || flagsProps2.visualFlags & 1 << cast(zzShiftVisual1, Int) != 0;
+                        flag = zzShiftVisual == null || flagsProps.visualFlags & 1 << cast(zzShiftVisual, Int) != 0;
                     }
                 }
             }
         }
-        return !var22;
+        return !flag;
     }
 
     public function drawLevel(level_: LevelCard, x: Int, y: Int, visible: Bool): h2d.Object {
@@ -364,98 +364,98 @@ class WorldMap {
             return new h2d.Object(null);
         }
         levelCard.x = x;
-        var var62: Float = y - this.get_bannerHeight() * 0.5;
-        levelCard.y = var62;
+        var y2: Float = y - this.get_bannerHeight() * 0.5;
+        levelCard.y = y2;
         levelCard.name = level_.id;
         this.container.addChildAt(levelCard, 2);
         var showFlame: Bool = level_.id == this.curLevel.map.id;
         var showBossIcon: Bool;
         if (visible) {
-            var zzShiftGen0: Null<Int> = null;
-            var zzShiftLoot0: Null<Int> = null;
-            var zzShiftGameplay0: Null<Int> = null;
-            var zzShiftMeta0: Null<Int> = 0;
-            var zzShiftVisual0: Null<Int> = null;
+            var zzShiftGen: Null<Int> = null;
+            var zzShiftLoot: Null<Int> = null;
+            var zzShiftGameplay: Null<Int> = null;
+            var zzShiftMeta: Null<Int> = 0;
+            var zzShiftVisual: Null<Int> = null;
             var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = level_.level.flagsProps;
-            showBossIcon = zzShiftGen0 != null ? levelFlagsProps.genFlags & 1 << cast(zzShiftGen0, Int) != 0 : zzShiftLoot0 != null ? levelFlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0 : zzShiftGameplay0 != null ? levelFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0 : zzShiftMeta0 != null ? levelFlagsProps.metaFlags & 1 << cast(zzShiftMeta0, Int) != 0 : zzShiftVisual0 == null || levelFlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
+            showBossIcon = zzShiftGen != null ? levelFlagsProps.genFlags & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? levelFlagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? levelFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? levelFlagsProps.metaFlags & 1 << cast(zzShiftMeta, Int) != 0 : zzShiftVisual == null || levelFlagsProps.visualFlags & 1 << cast(zzShiftVisual, Int) != 0;
         } else {
             showBossIcon = false;
         }
         if (showFlame) {
-            var var70: Null<Int> = 0;
-            var var31: Null<Float> = 0.5;
-            var var32: Null<Float> = 0.5;
+            var n: Null<Int> = 0;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = 0.5;
             var zzSmooth1: Null<Bool> = null;
-            if (var32 == null) {
-                var32 = 0.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var31 == null) {
-                var31 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var70 == null) {
-                var70 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var beheadedFlame: HSprite = new HSprite(Assets.ui, "worldMapBeheaded", var70);
+            var beheadedFlame: HSprite = new HSprite(Assets.ui, "worldMapBeheaded", n);
             var zzParent1: h2d.Object = null;
             if (zzParent1 != null) {
                 zzParent1.addChild(beheadedFlame);
             }
             var beheadedFlamePivot: SpritePivot = beheadedFlame.pivot;
-            beheadedFlamePivot.centerFactorX = cast(var31, Float);
-            beheadedFlamePivot.centerFactorY = cast(var32, Float);
+            beheadedFlamePivot.centerFactorX = cast(centerFactorX, Float);
+            beheadedFlamePivot.centerFactorY = cast(centerFactorY, Float);
             beheadedFlamePivot.usingFactor = true;
             beheadedFlamePivot.isUndefined = false;
             if (zzSmooth1 != null) {
                 beheadedFlame.smooth = zzSmooth1;
             }
-            var loop2: AnimManager = beheadedFlame.get_anim().play("worldMapBeheaded", null, null).loop(null);
-            if (!loop2.destroyed && loop2.stack.length > 0) {
-                loop2.stack[loop2.stack.length - 1].speed = 0.16;
+            var loop: AnimManager = beheadedFlame.get_anim().play("worldMapBeheaded", null, null).loop(null);
+            if (!loop.destroyed && loop.stack.length > 0) {
+                loop.stack[loop.stack.length - 1].speed = 0.16;
             }
-            var var97: Float = 4.0 * this.scale;
-            beheadedFlame.scaleX = var97;
-            beheadedFlame.scaleY = var97;
+            var scaleX: Float = 4.0 * this.scale;
+            beheadedFlame.scaleX = scaleX;
+            beheadedFlame.scaleY = scaleX;
             beheadedFlame.name = "BeheadedFlame";
             var bannerWidth: Int = this.get_bannerWidth();
             beheadedFlame.x = bannerWidth * (showBossIcon ? 0.35 : 0.5);
-            var var107: Float = this.get_bannerHeight() * 0.33;
-            beheadedFlame.y = var107;
+            var y3: Float = this.get_bannerHeight() * 0.33;
+            beheadedFlame.y = y3;
             levelCard.addChild(beheadedFlame);
         }
         if (showBossIcon) {
-            var var109: Null<Int> = 0;
-            var var111: Null<Float> = 0.5;
-            var var113: Null<Float> = 0.5;
+            var n2: Null<Int> = 0;
+            var centerFactorX2: Null<Float> = 0.5;
+            var centerFactorY2: Null<Float> = 0.5;
             var zzSmooth2: Null<Bool> = null;
-            if (var113 == null) {
-                var113 = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var111 == null) {
-                var111 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
-            if (var109 == null) {
-                var109 = 0;
+            if (n2 == null) {
+                n2 = 0;
             }
-            var bossIcon: HSprite = new HSprite(Assets.ui, "worldMapBoss", var109);
+            var bossIcon: HSprite = new HSprite(Assets.ui, "worldMapBoss", n2);
             var zzParent2: h2d.Object = null;
             if (zzParent2 != null) {
                 zzParent2.addChild(bossIcon);
             }
             var bossIconPivot: SpritePivot = bossIcon.pivot;
-            bossIconPivot.centerFactorX = cast(var111, Float);
-            bossIconPivot.centerFactorY = cast(var113, Float);
+            bossIconPivot.centerFactorX = cast(centerFactorX2, Float);
+            bossIconPivot.centerFactorY = cast(centerFactorY2, Float);
             bossIconPivot.usingFactor = true;
             bossIconPivot.isUndefined = false;
             if (zzSmooth2 != null) {
                 bossIcon.smooth = zzSmooth2;
             }
-            var var133: Float = 3.0 * this.scale;
-            bossIcon.scaleX = var133;
-            bossIcon.scaleY = var133;
+            var scaleX2: Float = 3.0 * this.scale;
+            bossIcon.scaleX = scaleX2;
+            bossIcon.scaleY = scaleX2;
             var bannerWidth2: Int = this.get_bannerWidth();
             bossIcon.x = bannerWidth2 * (showFlame ? 0.6 : 0.5);
-            var var144: Float = this.get_bannerHeight() * 0.33;
-            bossIcon.y = var144;
+            var y4: Float = this.get_bannerHeight() * 0.33;
+            bossIcon.y = y4;
             levelCard.addChild(bossIcon);
         }
         var tile: h2d.Tile;
@@ -477,48 +477,48 @@ class WorldMap {
         tile.dy = -Std.int(0.5 * tile.height);
         var spr: h2d.Object = new h2d.Object(null);
         var bmp: h2d.Bitmap = new h2d.Bitmap(tile, spr);
-        var var22: Float = 4.0 * this.scale;
-        bmp.scaleX = var22;
-        bmp.scaleY = var22;
-        var var27: Float = this.get_bannerWidth() * 0.5;
-        bmp.x = var27;
-        var var32: Float = this.get_bannerHeight() * 0.3;
-        bmp.y = var32;
+        var scaleX: Float = 4.0 * this.scale;
+        bmp.scaleX = scaleX;
+        bmp.scaleY = scaleX;
+        var x: Float = this.get_bannerWidth() * 0.5;
+        bmp.x = x;
+        var y: Float = this.get_bannerHeight() * 0.3;
+        bmp.y = y;
         levelCard.addChild(bmp);
     }
 
     public function drawLine(x1: Float, y1: Float, x2: Float, y2: Float, container: h2d.Object, color: Int, alpha: Float): Void {
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        var zzParent3: h2d.Object = null;
-        if (zzParent3 != null) {
-            zzParent3.addChild(line);
+        var zzParent: h2d.Object = null;
+        if (zzParent != null) {
+            zzParent.addChild(line);
         }
         var linePivot: SpritePivot = line.pivot;
         linePivot.centerFactorX = 0.0;
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
-        if (zzSmooth3 != null) {
-            line.smooth = zzSmooth3;
+        var zzSmooth: Null<Bool> = null;
+        if (zzSmooth != null) {
+            line.smooth = zzSmooth;
         }
         line.x = x1;
         line.y = y1;
-        var var38: Float = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
-        line.scaleX = var38;
+        var scaleX: Float = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+        line.scaleX = scaleX;
         line.scaleY = 5.0;
-        var var44: Float = Math.atan2(y2 - y1, x2 - x1);
-        line.rotation = var44;
+        var rotation: Float = Math.atan2(y2 - y1, x2 - x1);
+        line.rotation = rotation;
         var lineColor: h3d.Vector = line.color;
-        var var24: Null<Float> = 1.0;
-        if (var24 == null) {
-            var24 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var52: Int = Std.int(cast(var24, Float) * 255.0) << 24 | color;
-        lineColor.x = (var52 >> 16 & 255) / 255.0;
-        lineColor.y = (var52 >> 8 & 255) / 255.0;
-        lineColor.z = (var52 & 255) / 255.0;
-        lineColor.w = (var52 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | color;
+        lineColor.x = (n >> 16 & 255) / 255.0;
+        lineColor.y = (n >> 8 & 255) / 255.0;
+        lineColor.z = (n & 255) / 255.0;
+        lineColor.w = (n >>> 24) / 255.0;
         line.alpha = alpha;
         container.addChild(line);
     }
@@ -584,13 +584,13 @@ class WorldMap {
                     lastBankColumnY = levelObject.y;
                 }
             }
-            var var47: Int = this.get_baseX() + this.get_columnGap() * bankDepth;
-            bankCard.x = var47;
-            var var51: Float = lastBankColumnY + this.get_rowGap();
-            bankCard.y = var51;
+            var x: Int = this.get_baseX() + this.get_columnGap() * bankDepth;
+            bankCard.x = x;
+            var y: Float = lastBankColumnY + this.get_rowGap();
+            bankCard.y = y;
             var bankCardY: Float = bankCard.y;
-            var var58: Float = (size.height - this.get_rowGap()) / 2.0;
-            if (var58 < bankCardY) {
+            var value: Float = (size.height - this.get_rowGap()) / 2.0;
+            if (value < bankCardY) {
                 size.height += this.get_rowGap();
             }
             return size;
@@ -613,51 +613,51 @@ class WorldMap {
                 var to: h2d.Object;
                 to = this.container.getObjectByName(levelId);
                 this.drawConnection(bank, to, this.lineContainer, 5419220, 1.0);
-                var var21: Null<Int>;
-                var21 = 0;
-                var var22: Null<Float>;
-                var22 = 0.5;
-                var var23: Null<Float>;
-                var23 = 0.5;
-                if (var23 == null) {
-                    var23 = 0.0;
+                var n: Null<Int>;
+                n = 0;
+                var centerFactorX: Null<Float>;
+                centerFactorX = 0.5;
+                var centerFactorY: Null<Float>;
+                centerFactorY = 0.5;
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var22 == null) {
-                    var22 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
-                if (var21 == null) {
-                    var21 = 0;
+                if (n == null) {
+                    n = 0;
                 }
                 var frame: HSprite;
-                frame = new HSprite(Assets.ui, "worldMapFrameHighlight", var21);
-                var zzParent4: h2d.Object = null;
-                if (zzParent4 != null) {
-                    zzParent4.addChild(frame);
+                frame = new HSprite(Assets.ui, "worldMapFrameHighlight", n);
+                var zzParent: h2d.Object = null;
+                if (zzParent != null) {
+                    zzParent.addChild(frame);
                 }
                 var framePivot: SpritePivot;
                 framePivot = frame.pivot;
-                framePivot.centerFactorX = cast(var22, Float);
-                framePivot.centerFactorY = cast(var23, Float);
+                framePivot.centerFactorX = cast(centerFactorX, Float);
+                framePivot.centerFactorY = cast(centerFactorY, Float);
                 framePivot.usingFactor = true;
                 framePivot.isUndefined = false;
-                var zzSmooth4: Null<Bool> = null;
-                if (zzSmooth4 != null) {
-                    frame.smooth = zzSmooth4;
+                var zzSmooth: Null<Bool> = null;
+                if (zzSmooth != null) {
+                    frame.smooth = zzSmooth;
                 }
                 if (bankIsCurrent) {
-                    var var49: Float;
-                    var49 = to.x + this.get_bannerWidth() * 0.5;
-                    frame.x = var49;
-                    var var56: Float;
-                    var56 = to.y + this.get_bannerHeight() * 0.5;
-                    frame.y = var56;
+                    var x: Float;
+                    x = to.x + this.get_bannerWidth() * 0.5;
+                    frame.x = x;
+                    var y: Float;
+                    y = to.y + this.get_bannerHeight() * 0.5;
+                    frame.y = y;
                 } else {
-                    var var63: Float;
-                    var63 = bank.x + this.get_bannerWidth() * 0.5;
-                    frame.x = var63;
-                    var var70: Float;
-                    var70 = bank.y + this.get_bannerHeight() * 0.5;
-                    frame.y = var70;
+                    var x2: Float;
+                    x2 = bank.x + this.get_bannerWidth() * 0.5;
+                    frame.x = x2;
+                    var y2: Float;
+                    y2 = bank.y + this.get_bannerHeight() * 0.5;
+                    frame.y = y2;
                 }
                 LevelCard.scaleFrame(frame, this.get_bannerWidth(), this.get_bannerHeight());
                 this.specialFrameContainer.addChild(frame);
@@ -707,31 +707,31 @@ class WorldMap {
             from = this.container.getObjectByName(link.from);
             to = this.container.getObjectByName(link.to);
             this.drawConnection(from, to, this.lineContainer, 5419220, 1.0);
-            var var21: Null<Int>;
-            var21 = 0;
-            var var22: Null<Float>;
-            var22 = 0.5;
-            var var23: Null<Float>;
-            var23 = 0.5;
-            if (var23 == null) {
-                var23 = 0.0;
+            var n: Null<Int>;
+            n = 0;
+            var centerFactorX: Null<Float>;
+            centerFactorX = 0.5;
+            var centerFactorY: Null<Float>;
+            centerFactorY = 0.5;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var22 == null) {
-                var22 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var21 == null) {
-                var21 = 0;
+            if (n == null) {
+                n = 0;
             }
             var frame: HSprite;
-            frame = new HSprite(Assets.ui, "worldMapFrameHighlight", var21);
+            frame = new HSprite(Assets.ui, "worldMapFrameHighlight", n);
             var zzParent5: h2d.Object = null;
             if (zzParent5 != null) {
                 zzParent5.addChild(frame);
             }
             var framePivot: SpritePivot;
             framePivot = frame.pivot;
-            framePivot.centerFactorX = cast(var22, Float);
-            framePivot.centerFactorY = cast(var23, Float);
+            framePivot.centerFactorX = cast(centerFactorX, Float);
+            framePivot.centerFactorY = cast(centerFactorY, Float);
             framePivot.usingFactor = true;
             framePivot.isUndefined = false;
             var zzSmooth5: Null<Bool> = null;
@@ -739,60 +739,60 @@ class WorldMap {
                 frame.smooth = zzSmooth5;
             }
             if (link.from == curLevelName) {
-                var var62: Float;
-                var62 = to.x + this.get_bannerWidth() * 0.5;
-                frame.x = var62;
-                var var69: Float;
-                var69 = to.y + this.get_bannerHeight() * 0.5;
-                frame.y = var69;
+                var x: Float;
+                x = to.x + this.get_bannerWidth() * 0.5;
+                frame.x = x;
+                var y: Float;
+                y = to.y + this.get_bannerHeight() * 0.5;
+                frame.y = y;
             } else {
-                var var76: Float;
-                var76 = from.x + this.get_bannerWidth() * 0.5;
-                frame.x = var76;
-                var var83: Float;
-                var83 = from.y + this.get_bannerHeight() * 0.5;
-                frame.y = var83;
+                var x2: Float;
+                x2 = from.x + this.get_bannerWidth() * 0.5;
+                frame.x = x2;
+                var y2: Float;
+                y2 = from.y + this.get_bannerHeight() * 0.5;
+                frame.y = y2;
             }
             LevelCard.scaleFrame(frame, this.get_bannerWidth(), this.get_bannerHeight());
             this.specialFrameContainer.addChild(frame);
         }
         this.drawSpecialConnections(curLevelName);
-        var var87: Null<Int> = 0;
-        var var89: Null<Float> = 0.5;
-        var var91: Null<Float> = 0.5;
-        if (var91 == null) {
-            var91 = 0.0;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var89 == null) {
-            var89 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var87 == null) {
-            var87 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var frame1: HSprite = new HSprite(Assets.ui, "worldMapFrameSelect", var87);
+        var frame1: HSprite = new HSprite(Assets.ui, "worldMapFrameSelect", n2);
         var zzParent6: h2d.Object = null;
         if (zzParent6 != null) {
             zzParent6.addChild(frame1);
         }
         var frame1Pivot: SpritePivot = frame1.pivot;
-        frame1Pivot.centerFactorX = cast(var89, Float);
-        frame1Pivot.centerFactorY = cast(var91, Float);
+        frame1Pivot.centerFactorX = cast(centerFactorX2, Float);
+        frame1Pivot.centerFactorY = cast(centerFactorY2, Float);
         frame1Pivot.usingFactor = true;
         frame1Pivot.isUndefined = false;
         var zzSmooth6: Null<Bool> = null;
         if (zzSmooth6 != null) {
             frame1.smooth = zzSmooth6;
         }
-        var loop2: AnimManager = frame1.get_anim().play("worldMapFrameSelect", null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = 0.05;
+        var loop: AnimManager = frame1.get_anim().play("worldMapFrameSelect", null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = 0.05;
         }
         frame1.name = "SelectionFrame";
         var level_: h2d.Object = this.container.getObjectByName(curLevelName);
-        var var131: Float = level_.x + this.get_bannerWidth() * 0.5;
-        frame1.x = var131;
-        var var138: Float = level_.y + this.get_bannerHeight() * 0.5;
-        frame1.y = var138;
+        var x3: Float = level_.x + this.get_bannerWidth() * 0.5;
+        frame1.x = x3;
+        var y3: Float = level_.y + this.get_bannerHeight() * 0.5;
+        frame1.y = y3;
         LevelCard.scaleFrame(frame1, this.get_bannerWidth(), this.get_bannerHeight());
         this.specialFrameContainer.addChild(frame1);
     }
@@ -826,8 +826,8 @@ class WorldMap {
     public function drawLevelCards(): { var height: Int; var width: Int; } {
         var colX: Int = this.get_baseX();
         var maxY: Int = 0;
-        var specialLevelObjects2: Array<h2d.Object> = cast this.specialLevelObjects;
-        specialLevelObjects2.splice(0, specialLevelObjects2.length);
+        var specialLevelObjects: Array<h2d.Object> = cast this.specialLevelObjects;
+        specialLevelObjects.splice(0, specialLevelObjects.length);
         for (levelCol in this.levels) {
             var objects: Array<h2d.Object>;
             objects = new Array();
@@ -840,47 +840,47 @@ class WorldMap {
                 visible = this.isLevelVisible(level_.id);
                 var linkedToVisible: Bool;
                 linkedToVisible = false;
-                var var95: Bool;
+                var flag: Bool;
                 if (!visible) {
-                    var var24: Null<Int>;
-                    var24 = 1;
+                    var n: Null<Int>;
+                    n = 1;
                     var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                     levelFlagsProps = level_.level.flagsProps;
                     var zzShiftGen1: Null<Int> = null;
                     var zzShiftLoot1: Null<Int> = null;
                     var zzShiftGameplay1: Null<Int> = null;
                     var zzShiftVisual1: Null<Int> = null;
-                    var var28: Bool;
+                    var flag2: Bool;
                     if (zzShiftGen1 != null) {
-                        var28 = levelFlagsProps.genFlags & 1 << cast(zzShiftGen1, Int) != 0;
+                        flag2 = levelFlagsProps.genFlags & 1 << cast(zzShiftGen1, Int) != 0;
                     } else {
                         if (zzShiftLoot1 != null) {
-                            var28 = levelFlagsProps.lootFlags & 1 << cast(zzShiftLoot1, Int) != 0;
+                            flag2 = levelFlagsProps.lootFlags & 1 << cast(zzShiftLoot1, Int) != 0;
                         } else {
                             if (zzShiftGameplay1 != null) {
-                                var28 = levelFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay1, Int) != 0;
+                                flag2 = levelFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay1, Int) != 0;
                             } else {
-                                if (var24 != null) {
-                                    var28 = levelFlagsProps.metaFlags & 1 << cast(var24, Int) != 0;
+                                if (n != null) {
+                                    flag2 = levelFlagsProps.metaFlags & 1 << cast(n, Int) != 0;
                                 } else {
-                                    var28 = zzShiftVisual1 == null || levelFlagsProps.visualFlags & 1 << cast(zzShiftVisual1, Int) != 0;
+                                    flag2 = zzShiftVisual1 == null || levelFlagsProps.visualFlags & 1 << cast(zzShiftVisual1, Int) != 0;
                                 }
                             }
                         }
                     }
-                    var95 = !var28;
+                    flag = !flag2;
                 } else {
-                    var95 = false;
+                    flag = false;
                 }
-                if (var95) {
-                    var var16: Array<Rows.LevelRow2>;
-                    var16 = ([] : Array<Rows.LevelRow2>);
-                    for (var101 in (cast (cast (Data.level.all)) : Array<Rows.LevelRow2>)) {
-                        if (var101.group == 0) {
-                            var16.push(var101);
+                if (flag) {
+                    var levels: Array<Rows.LevelRow2>;
+                    levels = ([] : Array<Rows.LevelRow2>);
+                    for (item in (cast (cast (Data.level.all)) : Array<Rows.LevelRow2>)) {
+                        if (item.group == 0) {
+                            levels.push(item);
                         }
                     }
-                    for (other in var16) {
+                    for (other in levels) {
                         if (other.nextLevels == null) {
                             continue;
                         }
@@ -925,33 +925,33 @@ class WorldMap {
                 }
                 var levelCard: h2d.Object;
                 levelCard = this.drawLevel(level_, colX, rowY, visible);
-                var var164: Null<Int>;
-                var164 = 3;
+                var n2: Null<Int>;
+                n2 = 3;
                 var levelFlagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                 levelFlagsProps3 = level_.level.flagsProps;
                 var zzShiftGen2: Null<Int> = null;
                 var zzShiftLoot2: Null<Int> = null;
                 var zzShiftGameplay2: Null<Int> = null;
                 var zzShiftVisual2: Null<Int> = null;
-                var var174: Bool;
+                var flag3: Bool;
                 if (zzShiftGen2 != null) {
-                    var174 = levelFlagsProps3.genFlags & 1 << cast(zzShiftGen2, Int) != 0;
+                    flag3 = levelFlagsProps3.genFlags & 1 << cast(zzShiftGen2, Int) != 0;
                 } else {
                     if (zzShiftLoot2 != null) {
-                        var174 = levelFlagsProps3.lootFlags & 1 << cast(zzShiftLoot2, Int) != 0;
+                        flag3 = levelFlagsProps3.lootFlags & 1 << cast(zzShiftLoot2, Int) != 0;
                     } else {
                         if (zzShiftGameplay2 != null) {
-                            var174 = levelFlagsProps3.gameplayFlags & 1 << cast(zzShiftGameplay2, Int) != 0;
+                            flag3 = levelFlagsProps3.gameplayFlags & 1 << cast(zzShiftGameplay2, Int) != 0;
                         } else {
-                            if (var164 != null) {
-                                var174 = levelFlagsProps3.metaFlags & 1 << cast(var164, Int) != 0;
+                            if (n2 != null) {
+                                flag3 = levelFlagsProps3.metaFlags & 1 << cast(n2, Int) != 0;
                             } else {
-                                var174 = zzShiftVisual2 == null || levelFlagsProps3.visualFlags & 1 << cast(zzShiftVisual2, Int) != 0;
+                                flag3 = zzShiftVisual2 == null || levelFlagsProps3.visualFlags & 1 << cast(zzShiftVisual2, Int) != 0;
                             }
                         }
                     }
                 }
-                if (var174) {
+                if (flag3) {
                     this.specialLevelObjects.push(levelCard);
                 } else {
                     rowY += this.get_rowGap();
@@ -961,33 +961,33 @@ class WorldMap {
                 if (level_.id == this.curLevel.map.id) {
                     this.curSelect.column = this.levelObjects.length;
                     this.curSelect.row = objects.length - 1;
-                    var var51: Null<Int>;
-                    var51 = 3;
+                    var n3: Null<Int>;
+                    n3 = 3;
                     var levelFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                     levelFlagsProps2 = level_.level.flagsProps;
                     var zzShiftGen3: Null<Int> = null;
                     var zzShiftLoot3: Null<Int> = null;
                     var zzShiftGameplay3: Null<Int> = null;
                     var zzShiftVisual3: Null<Int> = null;
-                    var var220: Bool;
+                    var flag4: Bool;
                     if (zzShiftGen3 != null) {
-                        var220 = levelFlagsProps2.genFlags & 1 << cast(zzShiftGen3, Int) != 0;
+                        flag4 = levelFlagsProps2.genFlags & 1 << cast(zzShiftGen3, Int) != 0;
                     } else {
                         if (zzShiftLoot3 != null) {
-                            var220 = levelFlagsProps2.lootFlags & 1 << cast(zzShiftLoot3, Int) != 0;
+                            flag4 = levelFlagsProps2.lootFlags & 1 << cast(zzShiftLoot3, Int) != 0;
                         } else {
                             if (zzShiftGameplay3 != null) {
-                                var220 = levelFlagsProps2.gameplayFlags & 1 << cast(zzShiftGameplay3, Int) != 0;
+                                flag4 = levelFlagsProps2.gameplayFlags & 1 << cast(zzShiftGameplay3, Int) != 0;
                             } else {
-                                if (var51 != null) {
-                                    var220 = levelFlagsProps2.metaFlags & 1 << cast(var51, Int) != 0;
+                                if (n3 != null) {
+                                    flag4 = levelFlagsProps2.metaFlags & 1 << cast(n3, Int) != 0;
                                 } else {
-                                    var220 = zzShiftVisual3 == null || levelFlagsProps2.visualFlags & 1 << cast(zzShiftVisual3, Int) != 0;
+                                    flag4 = zzShiftVisual3 == null || levelFlagsProps2.visualFlags & 1 << cast(zzShiftVisual3, Int) != 0;
                                 }
                             }
                         }
                     }
-                    if (var220) {
+                    if (flag4) {
                         this.curSelect.special = this.specialLevelObjects.length - 1;
                     }
                     this.baseSelect.column = this.curSelect.column;
@@ -1003,21 +1003,21 @@ class WorldMap {
                     var offsetY: Int;
                     offsetY = Std.int(this.get_rowGap() * (nonSpecialLevelCount - 1) * 0.5);
                     if (object.name == "PrisonDepths") {
-                        var var275: Float;
-                        var275 = -this.get_bannerHeight() * 0.5;
-                        object.y = var275;
+                        var y: Float;
+                        y = -this.get_bannerHeight() * 0.5;
+                        object.y = y;
                         offsetY = this.get_colOffsetY() * 2;
                     } else {
                         if (object.name == "PrisonCorrupt") {
-                            var var288: Float;
-                            var288 = 2 * this.get_rowGap() - this.get_bannerHeight() * 0.5;
-                            object.y = var288;
+                            var y2: Float;
+                            y2 = 2 * this.get_rowGap() - this.get_bannerHeight() * 0.5;
+                            object.y = y2;
                             offsetY = this.get_colOffsetY() * 2;
                         } else {
                             if (object.name == "Astrolab") {
-                                var var299: Float;
-                                var299 = -this.get_bannerHeight() * 0.5;
-                                object.y = var299;
+                                var y3: Float;
+                                y3 = -this.get_bannerHeight() * 0.5;
+                                object.y = y3;
                                 offsetY = this.get_colOffsetY();
                             }
                         }
@@ -1045,8 +1045,8 @@ class WorldMap {
             for (col in this.levelObjects) {
                 col.splice(0, col.length);
             }
-            var levelObjects2 = this.levelObjects;
-            levelObjects2.splice(0, levelObjects2.length);
+            var levelObjects = this.levelObjects;
+            levelObjects.splice(0, levelObjects.length);
             this.container = container;
             this.scale = newscale;
             this.totalSize = this.drawLevelCards();
@@ -1055,10 +1055,10 @@ class WorldMap {
             container.addChildAt(this.lineContainer, 2);
             container.addChildAt(this.specialFrameContainer, 3);
             this.drawConnections();
-            var dlcLockIcon2: HSprite = this.dlcLockIcon;
-            var var36: Float = this.scale * 4.0;
-            dlcLockIcon2.scaleX = var36;
-            dlcLockIcon2.scaleY = var36;
+            var dlcLockIcon: HSprite = this.dlcLockIcon;
+            var scaleX: Float = this.scale * 4.0;
+            dlcLockIcon.scaleX = scaleX;
+            dlcLockIcon.scaleY = scaleX;
             container.addChildAt(this.dlcLock, 2);
             this.dlcLock.set_visible(false);
         }

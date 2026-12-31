@@ -40,31 +40,31 @@ class SubTeleporter extends en.Interactive {
     }
 
     public function getTarget(searchInLevel: Bool = false): { var isTeleporter: Bool; var pt: tool.CPoint; } {
-        var var15: Room;
-        var var74: LevelMap;
-        var var90: Room;
-        var var92: LevelMap;
-        var var100: Room;
-        var var102: LevelMap;
-        var var112: Room;
-        var var114: LevelMap;
-        var var128: Room;
-        var var130: LevelMap;
-        var var138: Room;
-        var var140: LevelMap;
-        var var159: Int;
-        var var161: LevelMap;
-        var var171: Int;
+        var room: Room;
+        var levelMap: LevelMap;
+        var room2: Room;
+        var levelMap2: LevelMap;
+        var room3: Room;
+        var levelMap3: LevelMap;
+        var room4: Room;
+        var levelMap4: LevelMap;
+        var room5: Room;
+        var levelMap5: LevelMap;
+        var room6: Room;
+        var levelMap6: LevelMap;
+        var n: Int;
+        var levelMap7: LevelMap;
+        var cellToRoom: Int;
         var x1: Int;
-        var var221: Int;
-        var var307: Float;
-        var var336: Int;
-        var var338: LevelMap;
-        var var351: Int;
-        var var387: Float;
-        var var421: Int;
-        var var423: LevelMap;
-        var var436: Int;
+        var n2: Int;
+        var value: Float;
+        var n3: Int;
+        var levelMap8: LevelMap;
+        var cellToRoom2: Int;
+        var result: Float;
+        var n4: Int;
+        var levelMap9: LevelMap;
+        var cellToRoom3: Int;
         if (searchInLevel) {
             for (r in pr.Game.ME.curLevel.map.rooms) {
                 for (m in (cast r.markers : Array<Marker>)) {
@@ -86,23 +86,23 @@ class SubTeleporter extends en.Interactive {
         }
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 46206) : Array<en.inter.SubTeleporter>)) {
             if (e._level == null) {
-                var159 = -1;
+                n = -1;
             } else {
                 if (e._level == null) {
-                    var161 = null;
+                    levelMap7 = null;
                 } else {
-                    var161 = e._level.map;
+                    levelMap7 = e._level.map;
                 }
                 var eCx: Int = e.cx;
                 var eCy: Int = e.cy;
-                if (eCx >= 0 && eCx < var161.wid && eCy >= 0 && eCy < var161.hei) {
-                    var171 = var161.cellToRoom[eCx + eCy * var161.wid];
+                if (eCx >= 0 && eCx < levelMap7.wid && eCy >= 0 && eCy < levelMap7.hei) {
+                    cellToRoom = levelMap7.cellToRoom[eCx + eCy * levelMap7.wid];
                 } else {
-                    var171 = -1;
+                    cellToRoom = -1;
                 }
-                var159 = var171;
+                n = cellToRoom;
             }
-            if (var159 == this.targetRoomId) {
+            if (n == this.targetRoomId) {
                 return { pt: new tool.CPoint(e.cx, e.cy), isTeleporter: true };
             }
         }
@@ -119,14 +119,14 @@ class SubTeleporter extends en.Interactive {
             var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 x1 = x.next();
-                var var214: Int = x1 - pf.left;
-                var var220: Int = pf.left + pf.wid - 1 - x1;
-                if (var214 < var220) {
-                    var221 = var214;
+                var n5: Int = x1 - pf.left;
+                var n6: Int = pf.left + pf.wid - 1 - x1;
+                if (n5 < n6) {
+                    n2 = n5;
                 } else {
-                    var221 = var220;
+                    n2 = n6;
                 }
-                if (var221 > 2) {
+                if (n2 > 2) {
                     pts.push(new tool.CPoint(x1, pf.walkY));
                 }
             }
@@ -142,85 +142,85 @@ class SubTeleporter extends en.Interactive {
         var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast pts : Array<tool.CPoint>));
         dh.score(function(element1) {
             element1;
-            var var261: Float = (rseed.seed * 16807.0) % 2147483647.0;
-            rseed.seed = var261;
-            return ((Std.int(var261) & 1073741823) : Int) % 10007 / 10007.0;
+            var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+            rseed.seed = seed;
+            return ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
         });
         dh.score(function(element2) {
             var cx2: Null<Float> = (this.cx : Float);
             var cy2: Null<Float> = (this.cy : Float);
-            var omitted6559: Null<Int> = null;
-            if (omitted6559 != null) {
+            var omitted: Null<Int> = null;
+            if (omitted != null) {
                 var cx3: Float = element2.cx;
                 var cy4: Float = element2.cy;
                 var cx4: Float = null.cx;
                 var cy3: Float = null.cy;
-                var307 = Math.sqrt((cx3 - cx4) * (cx3 - cx4) + (cy4 - cy3) * (cy4 - cy3));
+                value = Math.sqrt((cx3 - cx4) * (cx3 - cx4) + (cy4 - cy3) * (cy4 - cy3));
             } else {
                 var cx5: Float = element2.cx;
                 var cy5: Float = element2.cy;
-                var var312: Float = cast(cx2, Float);
-                var var313: Float = cast(cy2, Float);
-                var307 = Math.sqrt((cx5 - var312) * (cx5 - var312) + (cy5 - var313) * (cy5 - var313));
+                var cx2_2: Float = cast(cx2, Float);
+                var cy2_2: Float = cast(cy2, Float);
+                value = Math.sqrt((cx5 - cx2_2) * (cx5 - cx2_2) + (cy5 - cy2_2) * (cy5 - cy2_2));
             }
-            return var307 >= 10.0 ? 3.0 : -5.0;
+            return value >= 10.0 ? 3.0 : -5.0;
         });
         for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
             if (e1._level == null) {
-                var336 = -1;
+                n3 = -1;
             } else {
                 if (e1._level == null) {
-                    var338 = null;
+                    levelMap8 = null;
                 } else {
-                    var338 = e1._level.map;
+                    levelMap8 = e1._level.map;
                 }
                 var e1Cx: Int = e1.cx;
                 var e1Cy: Int = e1.cy;
-                if (e1Cx >= 0 && e1Cx < var338.wid && e1Cy >= 0 && e1Cy < var338.hei) {
-                    var351 = var338.cellToRoom[e1Cx + e1Cy * var338.wid];
+                if (e1Cx >= 0 && e1Cx < levelMap8.wid && e1Cy >= 0 && e1Cy < levelMap8.hei) {
+                    cellToRoom2 = levelMap8.cellToRoom[e1Cx + e1Cy * levelMap8.wid];
                 } else {
-                    var351 = -1;
+                    cellToRoom2 = -1;
                 }
-                var336 = var351;
+                n3 = cellToRoom2;
             }
-            if (var336 == this.targetRoomId) {
+            if (n3 == this.targetRoomId) {
                 dh.score(function(element3) {
                     var cx6: Float = element3.cx;
                     var cy6: Float = element3.cy;
                     var e1Cx2: Float = e1.cx;
                     var e1Cy2: Float = e1.cy;
                     if ((cx6 - e1Cx2) * (cx6 - e1Cx2) + (cy6 - e1Cy2) * (cy6 - e1Cy2) <= 9.0) {
-                        var387 = -3.0;
+                        result = -3.0;
                     } else {
                         var cx7: Float = element3.cx;
                         var cy7: Float = element3.cy;
                         var e1Cx3: Float = e1.cx;
                         var e1Cy3: Float = e1.cy;
-                        var387 = ((cx7 - e1Cx3) * (cx7 - e1Cx3) + (cy7 - e1Cy3) * (cy7 - e1Cy3) <= 9.0 ? -1.0 : 0.0);
+                        result = ((cx7 - e1Cx3) * (cx7 - e1Cx3) + (cy7 - e1Cy3) * (cy7 - e1Cy3) <= 9.0 ? -1.0 : 0.0);
                     }
-                    return var387;
+                    return result;
                 });
             }
         }
         for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 41441) : Array<en.LevelTrap>)) {
             if (e2._level == null) {
-                var421 = -1;
+                n4 = -1;
             } else {
                 if (e2._level == null) {
-                    var423 = null;
+                    levelMap9 = null;
                 } else {
-                    var423 = e2._level.map;
+                    levelMap9 = e2._level.map;
                 }
                 var e2Cx: Int = e2.cx;
                 var e2Cy: Int = e2.cy;
-                if (e2Cx >= 0 && e2Cx < var423.wid && e2Cy >= 0 && e2Cy < var423.hei) {
-                    var436 = var423.cellToRoom[e2Cx + e2Cy * var423.wid];
+                if (e2Cx >= 0 && e2Cx < levelMap9.wid && e2Cy >= 0 && e2Cy < levelMap9.hei) {
+                    cellToRoom3 = levelMap9.cellToRoom[e2Cx + e2Cy * levelMap9.wid];
                 } else {
-                    var436 = -1;
+                    cellToRoom3 = -1;
                 }
-                var421 = var436;
+                n4 = cellToRoom3;
             }
-            if (var421 == this.targetRoomId) {
+            if (n4 == this.targetRoomId) {
                 dh.score(function(element4) {
                     var cx8: Float = element4.cx;
                     var cy8: Float = element4.cy;
@@ -252,22 +252,22 @@ class SubTeleporter extends en.Interactive {
         new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {
             if (!cTo.isTeleporter) {
                 for (e in (cast pr.Level.inlineL41(cThis._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-                    var var14: Float;
+                    var value: Float;
                     if (e == null) {
-                        var14 = 99999.0;
+                        value = 99999.0;
                     } else {
-                        var var27: Float;
+                        var value2: Float;
                         if (e == null) {
-                            var27 = 99999.0;
+                            value2 = 99999.0;
                         } else {
-                            var var35: Float = cBy.cx + cBy.xr - (e.cx + e.xr);
-                            var var16: Float = 0.020833333333333332;
-                            var var51: Float = cBy.cy + cBy.yr - var16 * cBy.hei - (e.cy + e.yr - var16 * e.hei);
-                            var27 = var35 * var35 + var51 * var51;
+                            var value3: Float = cBy.cx + cBy.xr - (e.cx + e.xr);
+                            var value4: Float = 0.020833333333333332;
+                            var value5: Float = cBy.cy + cBy.yr - value4 * cBy.hei - (e.cy + e.yr - value4 * e.hei);
+                            value2 = value3 * value3 + value5 * value5;
                         }
-                        var14 = Math.sqrt(var27);
+                        value = Math.sqrt(value2);
                     }
-                    if (var14 <= 8.0) {
+                    if (value <= 8.0) {
                         e.setAffectS(9, 2.0);
                     }
                 }
@@ -284,9 +284,9 @@ class SubTeleporter extends en.Interactive {
     }
 
     public function failed(h: en.Hero): Void {
-        var var26: String = GetText.inlineL113(Lang.t, "Ça ne semble pas fonctionner.", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "Ça ne semble pas fonctionner.", null);
         if (h.life > 0 && !h.destroyed) {
-            h.say(var26, null, null, null);
+            h.say(inlineL113, null, null, null);
             if (h.lastSay != null) {
                 var hCd: tool.Cooldown;
                 hCd = h.cd;
@@ -294,8 +294,8 @@ class SubTeleporter extends en.Interactive {
                 hCd2 = h.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = h.cd.fastCheck.get(226492416);
-                var var19: Float = (get2 == null ? 0.0 : get2.frames);
-                hCd._setF(226492416, var19 / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                hCd._setF(226492416, frames / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
                 h.lastSay.hideBg();
                 h.lastSay.tf.set_textColor(16777215);
             }

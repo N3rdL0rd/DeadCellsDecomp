@@ -48,16 +48,16 @@ class MIChallengeRoom extends Entity {
     }
 
     public function populateChest(): Void {
-        var var1: Array<en.inter.TreasureChest> = ([] : Array<en.inter.TreasureChest>);
-        for (var12 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 5789) : Array<en.inter.TreasureChest>)) {
-            if (var12.hasMultipleInvItem()) {
-                var1.push(var12);
+        var treasureChests: Array<en.inter.TreasureChest> = ([] : Array<en.inter.TreasureChest>);
+        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 5789) : Array<en.inter.TreasureChest>)) {
+            if (item.hasMultipleInvItem()) {
+                treasureChests.push(item);
             }
         }
-        var tc: en.inter.TreasureChest = var1[0];
+        var tc: en.inter.TreasureChest = treasureChests[0];
         if (tc != null) {
-            var var15: User = (this._level == null ? null : this._level.game.user);
-            if (!var15.itemMeta.hasRevealedItem("Banker")) {
+            var user: User = (this._level == null ? null : this._level.game.user);
+            if (!user.itemMeta.hasRevealedItem("Banker")) {
                 tc.addBlueprint("Banker");
             }
         }
@@ -102,23 +102,23 @@ class MIChallengeRoom extends Entity {
             return;
         }
         for (door in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
-            var var12: Room;
+            var roomAt: Room;
             if (door._level == null) {
-                var12 = null;
+                roomAt = null;
             } else {
-                var var13: LevelMap = (door._level == null ? null : door._level.map);
-                var12 = var13.getRoomAt(door.cx, door.cy);
+                var levelMap: LevelMap = (door._level == null ? null : door._level.map);
+                roomAt = levelMap.getRoomAt(door.cx, door.cy);
             }
-            var hero2: en.Hero;
-            hero2 = this.hero;
-            var var15: Room;
-            if (hero2._level == null) {
-                var15 = null;
+            var hero: en.Hero;
+            hero = this.hero;
+            var roomAt2: Room;
+            if (hero._level == null) {
+                roomAt2 = null;
             } else {
-                var var26: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                var15 = var26.getRoomAt(hero2.cx, hero2.cy);
+                var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                roomAt2 = levelMap2.getRoomAt(hero.cx, hero.cy);
             }
-            if (var12 == var15) {
+            if (roomAt == roomAt2) {
                 this.mainDoor = door;
                 door.closeAndLock(null);
             }
@@ -131,23 +131,23 @@ class MIChallengeRoom extends Entity {
             return;
         }
         for (door in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
-            var var12: Room;
+            var roomAt: Room;
             if (door._level == null) {
-                var12 = null;
+                roomAt = null;
             } else {
-                var var13: LevelMap = (door._level == null ? null : door._level.map);
-                var12 = var13.getRoomAt(door.cx, door.cy);
+                var levelMap: LevelMap = (door._level == null ? null : door._level.map);
+                roomAt = levelMap.getRoomAt(door.cx, door.cy);
             }
-            var hero2: en.Hero;
-            hero2 = this.hero;
-            var var15: Room;
-            if (hero2._level == null) {
-                var15 = null;
+            var hero: en.Hero;
+            hero = this.hero;
+            var roomAt2: Room;
+            if (hero._level == null) {
+                roomAt2 = null;
             } else {
-                var var26: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                var15 = var26.getRoomAt(hero2.cx, hero2.cy);
+                var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                roomAt2 = levelMap2.getRoomAt(hero.cx, hero.cy);
             }
-            if (var12 == var15) {
+            if (roomAt == roomAt2) {
                 door.openAndUnlock();
             }
         }
@@ -167,15 +167,15 @@ class MIChallengeRoom extends Entity {
 
     public function endChallenge(win: Bool = false): Void {
         if (!win) {
-            var var39: Bool;
+            var flag: Bool;
             if (this.hero.life > 0) {
                 var hero2: en.Hero;
                 hero2 = this.hero;
-                var39 = (hero2.affects[32].length > 0 || hero2.hasWeaponEquipped("EvilSword") || hero2.hasWeaponEquippedInBackpack("EvilSword")) && !this.hero.inventory.hasItem("ASP_Damned");
+                flag = (hero2.affects[32].length > 0 || hero2.hasWeaponEquipped("EvilSword") || hero2.hasWeaponEquippedInBackpack("EvilSword")) && !this.hero.inventory.hasItem("ASP_Damned");
             } else {
-                var39 = true;
+                flag = true;
             }
-            if (var39) {
+            if (flag) {
                 return;
             }
             if (this.respawnSpot == null) {

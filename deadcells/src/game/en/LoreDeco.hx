@@ -56,29 +56,29 @@ class LoreDeco {
             if (spriteName2 == null || firstFrame < 0 || !atlas3.groups.exists(spriteName2) || (atlas3.groups.get(spriteName2) : LibGroup) .frames.length <= firstFrame) {
                 throw "Unknown group " + spriteName2;
             }
-            var var126: LibGroup = (spriteName2 == null ? atlas3.currentGroup : atlas3.groups.get(spriteName2));
-            var randFrame = (randomFrame == null ? Std.random : randomFrame)(var126.frames.length);
-            var var44:Bool;
+            var currentGroup: LibGroup = (spriteName2 == null ? atlas3.currentGroup : atlas3.groups.get(spriteName2));
+            var randFrame = (randomFrame == null ? Std.random : randomFrame)(currentGroup.frames.length);
+            var flag:Bool;
             if (shouldUseNoBlood) {
                 var atlas2: SpriteLib = this.atlas;
                 if (noBloodSpriteName == null || randFrame < 0 || !atlas2.groups.exists(noBloodSpriteName)) {
-                    var44 = false;
+                    flag = false;
                 } else {
                     var get2: LibGroup = atlas2.groups.get(noBloodSpriteName);
                     var numFrames = get2.frames.length;
-                    var44 = randFrame < numFrames && get2.frames[randFrame] != null;
+                    flag = randFrame < numFrames && get2.frames[randFrame] != null;
                 }
             } else {
-                var44 = false;
+                flag = false;
             }
-            if (var44) {
-                var var46: Null<Int> = randFrame;
+            if (flag) {
+                var randFrame2: Null<Int> = randFrame;
                 var __dcNs: Null<Bool> = null;
                 var __dcNp: Null<h2d.Object> = null;
-                if (var46 == null) {
-                    var46 = 0;
+                if (randFrame2 == null) {
+                    randFrame2 = 0;
                 }
-                var hSprite: HSprite = new HSprite(this.atlas, noBloodSpriteName, var46);
+                var hSprite: HSprite = new HSprite(this.atlas, noBloodSpriteName, randFrame2);
                 if (__dcNp != null) {
                     __dcNp.addChild(hSprite);
                 }
@@ -92,13 +92,13 @@ class LoreDeco {
                 }
                 this.sprite = hSprite;
             } else {
-                var var139: Null<Int> = randFrame;
+                var randFrame3: Null<Int> = randFrame;
                 var __dcNs: Null<Bool> = null;
                 var __dcNp: Null<h2d.Object> = null;
-                if (var139 == null) {
-                    var139 = 0;
+                if (randFrame3 == null) {
+                    randFrame3 = 0;
                 }
-                var hSprite2: HSprite = new HSprite(this.atlas, this.spriteName, var139);
+                var hSprite2: HSprite = new HSprite(this.atlas, this.spriteName, randFrame3);
                 if (__dcNp != null) {
                     __dcNp.addChild(hSprite2);
                 }
@@ -118,21 +118,21 @@ class LoreDeco {
                     var doParse2: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(m.playSpeed)).doParse());
                     var trR0_var2: libs.Rand = null;
                     var trR0_var3: Bool = false;
-                    var var54:Float;
+                    var doParse:Float;
                     if (doParse2 == null) {
-                        var54 = 0.0;
+                        doParse = 0.0;
                     } else {
                         var trR0_typeof2: Type.ValueType = Type.typeof(doParse2);
                         switch (trR0_typeof2) {
                             case TInt, TFloat:
-                                var54 = cast(doParse2, Float);
+                                doParse = cast(doParse2, Float);
                             case TBool:
-                                var54 = (cast(doParse2, Bool) == true ? 1.0 : 0.0);
+                                doParse = (cast(doParse2, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
                                 var trR0_var15: Array<Float> = doParse2;
                                 if (trR0_var15.length == 1) {
                                     if (trR0_var3 || Cdb.NO_RANDOM) {
-                                        var54 = trR0_var15[0];
+                                        doParse = trR0_var15[0];
                                     } else {
                                         var trR0_var41: Float = trR0_var15[0];
                                         var trR0_var19: Float;
@@ -144,52 +144,52 @@ class LoreDeco {
                                             trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var trR0_var63: Float = trR0_var41 * trR0_var19;
-                                        var54 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
+                                        doParse = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
                                     }
                                 } else {
                                     if (trR0_var3) {
-                                        var54 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
+                                        doParse = (trR0_var15[0] + trR0_var15[1]) * 0.5;
                                     } else {
                                         if (trR0_var2 == null) {
                                             var trR0_var94: Float = trR0_var15[0];
                                             var trR0_var100: Float = trR0_var15[1];
-                                            var54 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
+                                            doParse = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
                                         } else {
                                             var trR0_var110: Float = trR0_var15[0];
                                             var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
                                             trR0_var2.seed = trR0_var118;
-                                            var54 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
+                                            doParse = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
                                         }
                                     }
                                 }
                             case TClass(String):
-                                var54 = cast(Std.parseInt("0x" + (doParse2 == null ? null : Std.string(doParse2)).substr(1, 999)), Int);
+                                doParse = cast(Std.parseInt("0x" + (doParse2 == null ? null : Std.string(doParse2)).substr(1, 999)), Int);
                             default:
-                                var54 = 0.0;
+                                doParse = 0.0;
                         }
                     }
-                    var frame = Std.int(var54);
-                    var var271: Bool;
+                    var frame = Std.int(doParse);
+                    var flag2: Bool;
                     if (shouldUseNoBlood) {
                         var atlas6: SpriteLib = this.atlas;
                         if (noBloodSpriteName == null || frame < 0 || !atlas6.groups.exists(noBloodSpriteName)) {
-                            var271 = false;
+                            flag2 = false;
                         } else {
                             var get4: LibGroup = atlas6.groups.get(noBloodSpriteName);
                             var numFrames = get4.frames.length;
-                            var271 = frame < numFrames && get4.frames[frame] != null;
+                            flag2 = frame < numFrames && get4.frames[frame] != null;
                         }
                     } else {
-                        var271 = false;
+                        flag2 = false;
                     }
-                    if (var271) {
-                        var var280: Null<Int> = frame;
+                    if (flag2) {
+                        var frame2: Null<Int> = frame;
                         var __dcNs: Null<Bool> = null;
                         var __dcNp: Null<h2d.Object> = null;
-                        if (var280 == null) {
-                            var280 = 0;
+                        if (frame2 == null) {
+                            frame2 = 0;
                         }
-                        var hSprite5: HSprite = new HSprite(this.atlas, noBloodSpriteName, var280);
+                        var hSprite5: HSprite = new HSprite(this.atlas, noBloodSpriteName, frame2);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite5);
                         }
@@ -203,13 +203,13 @@ class LoreDeco {
                         }
                         this.sprite = hSprite5;
                     } else {
-                        var var293: Null<Int> = frame;
+                        var frame3: Null<Int> = frame;
                         var __dcNs: Null<Bool> = null;
                         var __dcNp: Null<h2d.Object> = null;
-                        if (var293 == null) {
-                            var293 = 0;
+                        if (frame3 == null) {
+                            frame3 = 0;
                         }
-                        var hSprite6: HSprite = new HSprite(this.atlas, this.spriteName, var293);
+                        var hSprite6: HSprite = new HSprite(this.atlas, this.spriteName, frame3);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite6);
                         }
@@ -224,19 +224,19 @@ class LoreDeco {
                         this.sprite = hSprite6;
                     }
                 case "loop":
-                    var var44:Bool;
+                    var flag:Bool;
                     if (shouldUseNoBlood) {
                         var atlas7: SpriteLib = this.atlas;
                         if (noBloodSpriteName == null || !atlas7.groups.exists(noBloodSpriteName)) {
-                            var44 = false;
+                            flag = false;
                         } else {
                             var get5: LibGroup = atlas7.groups.get(noBloodSpriteName);
-                            var44 = get5.frames.length > 0 && get5.frames[0] != null;
+                            flag = get5.frames.length > 0 && get5.frames[0] != null;
                         }
                     } else {
-                        var44 = false;
+                        flag = false;
                     }
-                    if (var44) {
+                    if (flag) {
                         var __dcNp: Null<h2d.Object> = null;
                         var __dcNs: Null<Bool> = null;
                         var hSprite7: HSprite = new HSprite(this.atlas, noBloodSpriteName, 0);
@@ -277,21 +277,21 @@ class LoreDeco {
                         var doParse3: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(m.playSpeed)).doParse());
                         var trR1_var2: libs.Rand = null;
                         var trR1_var3: Bool = false;
-                        var var54:Float;
+                        var doParse:Float;
                         if (doParse3 == null) {
-                            var54 = 0.0;
+                            doParse = 0.0;
                         } else {
                             var trR1_typeof2: Type.ValueType = Type.typeof(doParse3);
                             switch (trR1_typeof2) {
                                 case TInt, TFloat:
-                                    var54 = cast(doParse3, Float);
+                                    doParse = cast(doParse3, Float);
                                 case TBool:
-                                    var54 = (cast(doParse3, Bool) == true ? 1.0 : 0.0);
+                                    doParse = (cast(doParse3, Bool) == true ? 1.0 : 0.0);
                                 case TClass(Array):
                                     var trR1_var15: Array<Float> = doParse3;
                                     if (trR1_var15.length == 1) {
                                         if (trR1_var3 || Cdb.NO_RANDOM) {
-                                            var54 = trR1_var15[0];
+                                            doParse = trR1_var15[0];
                                         } else {
                                             var trR1_var41: Float = trR1_var15[0];
                                             var trR1_var19: Float;
@@ -303,32 +303,32 @@ class LoreDeco {
                                                 trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
                                             var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                            var54 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
+                                            doParse = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
                                         }
                                     } else {
                                         if (trR1_var3) {
-                                            var54 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
+                                            doParse = (trR1_var15[0] + trR1_var15[1]) * 0.5;
                                         } else {
                                             if (trR1_var2 == null) {
                                                 var trR1_var94: Float = trR1_var15[0];
                                                 var trR1_var100: Float = trR1_var15[1];
-                                                var54 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
+                                                doParse = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
                                             } else {
                                                 var trR1_var110: Float = trR1_var15[0];
                                                 var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
                                                 trR1_var2.seed = trR1_var118;
-                                                var54 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
+                                                doParse = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
                                             }
                                         }
                                     }
                                 case TClass(String):
-                                    var54 = cast(Std.parseInt("0x" + (doParse3 == null ? null : Std.string(doParse3)).substr(1, 999)), Int);
+                                    doParse = cast(Std.parseInt("0x" + (doParse3 == null ? null : Std.string(doParse3)).substr(1, 999)), Int);
                                 default:
-                                    var54 = 0.0;
+                                    doParse = 0.0;
                             }
                         }
                         if (!anim.destroyed && anim.stack.length > 0) {
-                            anim.stack[anim.stack.length - 1].speed = var54;
+                            anim.stack[anim.stack.length - 1].speed = doParse;
                         }
                     }
                 case "reflected":
@@ -339,34 +339,34 @@ class LoreDeco {
                     if (spriteName5 == null || firstFrame < 0 || !atlas8.groups.exists(spriteName5) || (atlas8.groups.get(spriteName5) : LibGroup) .frames.length <= firstFrame) {
                         throw "Unknown group " + spriteName5;
                     }
-                    var var509: LibGroup;
+                    var currentGroup2: LibGroup;
                     if (spriteName5 == null) {
-                        var509 = atlas8.currentGroup;
+                        currentGroup2 = atlas8.currentGroup;
                     } else {
-                        var509 = atlas8.groups.get(spriteName5);
+                        currentGroup2 = atlas8.groups.get(spriteName5);
                     }
-                    var randFrame = (randomFrame == null ? Std.random : randomFrame)(var509.frames.length);
-                    var var44:Bool;
+                    var randFrame = (randomFrame == null ? Std.random : randomFrame)(currentGroup2.frames.length);
+                    var flag:Bool;
                     if (shouldUseNoBlood) {
                         var atlas9: SpriteLib = this.atlas;
                         if (noBloodSpriteName == null || randFrame < 0 || !atlas9.groups.exists(noBloodSpriteName)) {
-                            var44 = false;
+                            flag = false;
                         } else {
                             var get6: LibGroup = atlas9.groups.get(noBloodSpriteName);
                             var numFrames = get6.frames.length;
-                            var44 = randFrame < numFrames && get6.frames[randFrame] != null;
+                            flag = randFrame < numFrames && get6.frames[randFrame] != null;
                         }
                     } else {
-                        var44 = false;
+                        flag = false;
                     }
-                    if (var44) {
-                        var var526: Null<Int> = randFrame;
+                    if (flag) {
+                        var randFrame4: Null<Int> = randFrame;
                         var __dcNs: Null<Bool> = null;
                         var __dcNp: Null<h2d.Object> = null;
-                        if (var526 == null) {
-                            var526 = 0;
+                        if (randFrame4 == null) {
+                            randFrame4 = 0;
                         }
-                        var hSprite9: HSprite = new HSprite(this.atlas, noBloodSpriteName, var526);
+                        var hSprite9: HSprite = new HSprite(this.atlas, noBloodSpriteName, randFrame4);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite9);
                         }
@@ -380,13 +380,13 @@ class LoreDeco {
                         }
                         this.sprite = hSprite9;
                     } else {
-                        var var535: Null<Int> = randFrame;
+                        var randFrame5: Null<Int> = randFrame;
                         var __dcNs: Null<Bool> = null;
                         var __dcNp: Null<h2d.Object> = null;
-                        if (var535 == null) {
-                            var535 = 0;
+                        if (randFrame5 == null) {
+                            randFrame5 = 0;
                         }
-                        var hSprite10: HSprite = new HSprite(this.atlas, this.spriteName, var535);
+                        var hSprite10: HSprite = new HSprite(this.atlas, this.spriteName, randFrame5);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite10);
                         }
@@ -409,34 +409,34 @@ class LoreDeco {
                     if (spriteName3 == null || firstFrame < 0 || !atlas4.groups.exists(spriteName3) || (atlas4.groups.get(spriteName3) : LibGroup) .frames.length <= firstFrame) {
                         throw "Unknown group " + spriteName3;
                     }
-                    var var164: LibGroup;
+                    var currentGroup3: LibGroup;
                     if (spriteName3 == null) {
-                        var164 = atlas4.currentGroup;
+                        currentGroup3 = atlas4.currentGroup;
                     } else {
-                        var164 = atlas4.groups.get(spriteName3);
+                        currentGroup3 = atlas4.groups.get(spriteName3);
                     }
-                    var randFrame = (randomFrame == null ? Std.random : randomFrame)(var164.frames.length);
-                    var var44:Bool;
+                    var randFrame = (randomFrame == null ? Std.random : randomFrame)(currentGroup3.frames.length);
+                    var flag:Bool;
                     if (shouldUseNoBlood) {
                         var atlas5: SpriteLib = this.atlas;
                         if (noBloodSpriteName == null || randFrame < 0 || !atlas5.groups.exists(noBloodSpriteName)) {
-                            var44 = false;
+                            flag = false;
                         } else {
                             var get3: LibGroup = atlas5.groups.get(noBloodSpriteName);
                             var numFrames = get3.frames.length;
-                            var44 = randFrame < numFrames && get3.frames[randFrame] != null;
+                            flag = randFrame < numFrames && get3.frames[randFrame] != null;
                         }
                     } else {
-                        var44 = false;
+                        flag = false;
                     }
-                    if (var44) {
-                        var var180: Null<Int> = randFrame;
+                    if (flag) {
+                        var randFrame6: Null<Int> = randFrame;
                         var __dcNs: Null<Bool> = null;
                         var __dcNp: Null<h2d.Object> = null;
-                        if (var180 == null) {
-                            var180 = 0;
+                        if (randFrame6 == null) {
+                            randFrame6 = 0;
                         }
-                        var hSprite3: HSprite = new HSprite(this.atlas, noBloodSpriteName, var180);
+                        var hSprite3: HSprite = new HSprite(this.atlas, noBloodSpriteName, randFrame6);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite3);
                         }
@@ -450,13 +450,13 @@ class LoreDeco {
                         }
                         this.sprite = hSprite3;
                     } else {
-                        var var189: Null<Int> = randFrame;
+                        var randFrame7: Null<Int> = randFrame;
                         var __dcNs: Null<Bool> = null;
                         var __dcNp: Null<h2d.Object> = null;
-                        if (var189 == null) {
-                            var189 = 0;
+                        if (randFrame7 == null) {
+                            randFrame7 = 0;
                         }
-                        var hSprite4: HSprite = new HSprite(this.atlas, this.spriteName, var189);
+                        var hSprite4: HSprite = new HSprite(this.atlas, this.spriteName, randFrame7);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite4);
                         }
@@ -473,11 +473,11 @@ class LoreDeco {
             }
         }
         var mLayerId: String = m.layerId;
-        var var550: Int;
+        var dpRoomMainBack: Int;
         if (mLayerId == null) {
-            var550 = Const.DP_ROOM_MAIN_BACK;
+            dpRoomMainBack = Const.DP_ROOM_MAIN_BACK;
         } else {
-            var550 = switch (mLayerId) {
+            dpRoomMainBack = switch (mLayerId) {
                 case "BackgroundFar": Const.DP_BACKGROUND;
                 case "BackgroundNear": Const.DP_BACKGROUND;
                 case "MainAction": Const.DP_ROOM_MAIN_BACK;
@@ -490,28 +490,28 @@ class LoreDeco {
                 default: Const.DP_ROOM_MAIN_BACK;
             }
         }
-        this.layer = var550;
+        this.layer = dpRoomMainBack;
         lDisp.level.scroller.addChildAt(this.sprite, this.layer);
         var sprite2: HSprite = this.sprite;
         sprite2.scaleX = cast(dir, Int);
         if (this.room.flags.toInt() & 4 != 0) {
-            var offset2: String = this.offset;
-            var var651: String = switch (offset2) {
+            var offset: String = this.offset;
+            var offset3: String = switch (offset) {
                 case "BottomLeft": "BottomRight";
                 case "BottomRight": "BottomLeft";
                 case "TopLeft": "TopRight";
                 case "TopRight": "TopLeft";
                 default: this.offset;
             }
-            this.offset = var651;
+            this.offset = offset3;
         }
         this.cx = casePosX;
         this.cy = casePosY;
         this.updatePosition(casePosX + m.xr, casePosY + m.yr);
         var allowAlpha: Bool = false;
         if (m.blendMode != null) {
-            var createEnum2: h2d.BlendMode = Type.createEnum(h2d.BlendMode, m.blendMode, null);
-            this.sprite.blendMode = createEnum2;
+            var createEnum: h2d.BlendMode = Type.createEnum(h2d.BlendMode, m.blendMode, null);
+            this.sprite.blendMode = createEnum;
             if (this.sprite.blendMode != h2d.BlendMode.None) {
                 allowAlpha = true;
             }
@@ -601,29 +601,29 @@ class LoreDeco {
             return atlas;
         }
         atlas = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
-        var var34: Bool;
+        var flag: Bool;
         if (atlas != null) {
             var spriteName3: String = this.spriteName;
-            var34 = spriteName3 != null && zero >= 0 && atlas.groups.exists(spriteName3) && (atlas.groups.get(spriteName3) : LibGroup).frames.length > zero;
+            flag = spriteName3 != null && zero >= 0 && atlas.groups.exists(spriteName3) && (atlas.groups.get(spriteName3) : LibGroup).frames.length > zero;
         } else {
-            var34 = false;
+            flag = false;
         }
-        return (var34 ? atlas : null);
+        return (flag ? atlas : null);
     }
 
     public function colorizeSprite(): Void {
-        var sprite2: HSprite = this.sprite;
-        var parseInt2: Int = cast(Std.parseInt("0x" + this.m.color.substr(1, 999)), Int);
-        var color2: h3d.Vector = sprite2.color;
-        var var11: Null<Float> = 1.0;
-        if (var11 == null) {
-            var11 = 1.0;
+        var sprite: HSprite = this.sprite;
+        var parseInt: Int = cast(Std.parseInt("0x" + this.m.color.substr(1, 999)), Int);
+        var color: h3d.Vector = sprite.color;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var25: Int = Std.int(cast(var11, Float) * 255.0) << 24 | parseInt2;
-        color2.x = (var25 >> 16 & 255) / 255.0;
-        color2.y = (var25 >> 8 & 255) / 255.0;
-        color2.z = (var25 & 255) / 255.0;
-        color2.w = (var25 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | parseInt;
+        color.x = (n >> 16 & 255) / 255.0;
+        color.y = (n >> 8 & 255) / 255.0;
+        color.z = (n & 255) / 255.0;
+        color.w = (n >>> 24) / 255.0;
     }
 
     public function addNormalMap(): Void {
@@ -639,9 +639,9 @@ class LoreDeco {
 
     public function dispose(): Void {
         if (this.sprite != null) {
-            var sprite2: HSprite = this.sprite;
-            if (sprite2 != null && sprite2.parent != null) {
-                sprite2.parent.removeChild(sprite2);
+            var sprite: HSprite = this.sprite;
+            if (sprite != null && sprite.parent != null) {
+                sprite.parent.removeChild(sprite);
             }
         }
     }
@@ -658,8 +658,8 @@ class LoreDeco {
         spritePivot.centerFactorY = 0.5;
         spritePivot.usingFactor = true;
         spritePivot.isUndefined = false;
-        var offset2: String = this.offset;
-        switch (offset2) {
+        var offset: String = this.offset;
+        switch (offset) {
             case "Bottom":
                 pixelPosX += Std.int(mPixelWid / 2);
                 pixelPosY += mPixelHei - Std.int(sprPixelHei / 2);

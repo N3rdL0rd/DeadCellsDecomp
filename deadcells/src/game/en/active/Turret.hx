@@ -24,51 +24,51 @@ class Turret extends en.Active {
     }
 
     public override function initStats(): Void {
-        var var3: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var9: String;
+        var kind: tool.InventItemKind;
+        var enumParam: String;
         super.initStats();
         if (this.item == null) {
-            var3 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 dataItem = Data.item;
-                kind2 = item3.kind;
-                switch (kind2) {
+                kind = item.kind;
+                switch (kind) {
                     case Weapon(enumParam35):
-                        var9 = enumParam35;
+                        enumParam = enumParam35;
                     case Active(enumParam36):
-                        var9 = enumParam36;
+                        enumParam = enumParam36;
                     case Talisman(enumParam37):
-                        var9 = enumParam37;
+                        enumParam = enumParam37;
                     case BagItem(enumParam38):
-                        var9 = enumParam38;
+                        enumParam = enumParam38;
                     case __D_Passive:
-                        var9 = null;
+                        enumParam = null;
                     case Consumable(enumParam39):
-                        var9 = enumParam39;
+                        enumParam = enumParam39;
                     case PreciousLoot(enumParam40):
-                        var9 = enumParam40;
+                        enumParam = enumParam40;
                     case Meta(enumParam41):
-                        var9 = enumParam41;
+                        enumParam = enumParam41;
                     case Perk(enumParam42):
-                        var9 = enumParam42;
+                        enumParam = enumParam42;
                     case Skin(enumParam43):
-                        var9 = enumParam43;
+                        enumParam = enumParam43;
                     case Head(enumParam44):
-                        var9 = enumParam44;
+                        enumParam = enumParam44;
                     case Aspect(enumParam45):
-                        var9 = enumParam45;
+                        enumParam = enumParam45;
                     case BossRushStatueUnlock(enumParam46):
-                        var9 = enumParam46;
+                        enumParam = enumParam46;
                 }
-                item3._itemData = dataItem.byId.get(var9);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var3 = (cast item3._itemData);
+            itemData = (cast item._itemData);
         }
-        this.shootCdS = cast(var3.props.effectCD, Float) + Math.random() * 0.03;
+        this.shootCdS = cast(itemData.props.effectCD, Float) + Math.random() * 0.03;
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {

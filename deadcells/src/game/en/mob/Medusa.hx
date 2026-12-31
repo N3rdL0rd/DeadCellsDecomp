@@ -151,31 +151,31 @@ class Medusa extends en.mob.Boss {
                 break;
             }
         }
-        var var30: Bool;
+        var flag: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
                     if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        var30 = true;
+                        flag = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var var71: LevelMap = (this._level == null ? null : this._level.map);
-                        var30 = this.cx >= 0 && this.cx < var71.wid && this.cy >= 0 && this.cy < var71.hei && var71.collisions[this.cx + this.cy * var71.wid] & 512 != 0;
+                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                     } else {
-                        var30 = false;
+                        flag = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var var71b: LevelMap = (this._level == null ? null : this._level.map);
-                    var30 = this.cx >= 0 && this.cx < var71b.wid && this.cy >= 0 && this.cy < var71b.hei && var71b.collisions[this.cx + this.cy * var71b.wid] & 512 != 0;
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    flag = this.cx >= 0 && this.cx < levelMap2.wid && this.cy >= 0 && this.cy < levelMap2.hei && levelMap2.collisions[this.cx + this.cy * levelMap2.wid] & 512 != 0;
                 } else {
-                    var30 = false;
+                    flag = false;
                 }
             } else {
-                var30 = false;
+                flag = false;
             }
         } else {
-            var30 = false;
+            flag = false;
         }
-        if (var30 && canPlayLeftToRight) {
+        if (flag && canPlayLeftToRight) {
             this.spr.get_anim().play("IdleLeftToRight", null, null);
         }
     }
@@ -196,11 +196,11 @@ class Medusa extends en.mob.Boss {
         if (null != null) {
             null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (null != null) {
             hSprite.smooth = null;
         }
@@ -218,111 +218,111 @@ class Medusa extends en.mob.Boss {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Medusa0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("Fall", 11, 1.0, function(): Bool {
-        var var2: LevelMap;
-        var pivot2: LevelMap;
+        var levelMap: LevelMap;
+        var pivot: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
+        var flag: Bool;
+        var list: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                var2 = null;
+                levelMap = null;
             } else {
-                var2 = this._level.map;
+                levelMap = this._level.map;
             }
-            if (var2 != null) {
+            if (levelMap != null) {
                 if (this._level == null) {
-                    pivot2 = null;
+                    pivot = null;
                 } else {
-                    pivot2 = this._level.map;
+                    pivot = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((pivot2.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n = this.cy + 1;
+                if ((pivot.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            list = null;
                         } else {
-                            var51 = this._level.map;
+                            list = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < list.wid && cy >= 0 && cy < list.hei && list.collisions[cx + cy * list.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             return false;
         }
-        return !var71;
+        return !flag2;
     });
         this.spr.get_anim().registerStateAnim("Stun", 10, 1.0, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("Land", 9, 1.0, function(): Bool {
-        var var2: LevelMap;
-        var pivot2: LevelMap;
+        var levelMap: LevelMap;
+        var pivot: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
+        var flag: Bool;
+        var list: LevelMap;
+        var cx: Int;
+        var cy: Int;
         if (this._level != null) {
             if (this._level == null) {
-                var2 = null;
+                levelMap = null;
             } else {
-                var2 = this._level.map;
+                levelMap = this._level.map;
             }
-            if (var2 != null) {
+            if (levelMap != null) {
                 if (this._level == null) {
-                    pivot2 = null;
+                    pivot = null;
                 } else {
-                    pivot2 = this._level.map;
+                    pivot = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((pivot2.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n = this.cy + 1;
+                if ((pivot.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            list = null;
                         } else {
-                            var51 = this._level.map;
+                            list = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < list.wid && cy >= 0 && cy < list.hei && list.collisions[cx + cy * list.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -331,15 +331,15 @@ class Medusa extends en.mob.Boss {
         this.spr.get_anim().registerStateAnim("Idle", 0, 1.0, null);
         this.spr.get_anim().registerTransition("Land", "Idle", "Rise", 1.0, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var168_src = ["Idle", "IdleLeftToRight"];
-        var var51: Array<String> = ["Walk"];
-        var var163: Null<Float> = 1.5;
-        if (var163 == null) {
-            var163 = 1.0;
+        var value = ["Idle", "IdleLeftToRight"];
+        var list: Array<String> = ["Walk"];
+        var value2: Null<Float> = 1.5;
+        if (value2 == null) {
+            value2 = 1.0;
         }
-        for (var168 in var168_src) {
-            for (var172 in var51) {
-                anim.registerTransition(var168, var172, "IdleToWalk", var163, false, null);
+        for (item in value) {
+            for (item2 in list) {
+                anim.registerTransition(item, item2, "IdleToWalk", value2, false, null);
             }
         }
         this.spr.get_anim().registerTransition("Walk", "Idle", "WalkToIdle", 1.5, null, null);
@@ -355,21 +355,21 @@ class Medusa extends en.mob.Boss {
         atk.addFrontRect(cast(inf.props.width, Float), cast(inf.props.height, Float), inf.props.x, inf.props.y, null);
         atk.canUse = () -> this.aTarget.affects[46].length <= 0;
         atk.dynOnChargeStart = () -> {
-        var var28: LibGroup;
+        var currentGroup: LibGroup;
         atk.playChargeSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
-        var var15: Float = inf.charge;
-        var15 -= inf.hitFrame / 60.0;
-        if (!play2.destroyed && play2.stack.length > 0) {
-            var sprLib: SpriteLib = play2.spr.lib;
-            var group2: String = play2.stack[0].group;
-            if (group2 == null) {
-                var28 = sprLib.currentGroup;
+        var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
+        var charge: Float = inf.charge;
+        charge -= inf.hitFrame / 60.0;
+        if (!play.destroyed && play.stack.length > 0) {
+            var sprLib: SpriteLib = play.spr.lib;
+            var group: String = play.stack[0].group;
+            if (group == null) {
+                currentGroup = sprLib.currentGroup;
             } else {
-                var28 = sprLib.groups.get(group2);
+                currentGroup = sprLib.groups.get(group);
             }
-            var rpSpeed = var28.anim.length * (1.0 / var15 / 30.0);
-            play2.stack[play2.stack.length - 1].speed = rpSpeed;
+            var rpSpeed = currentGroup.anim.length * (1.0 / charge / 30.0);
+            play.stack[play.stack.length - 1].speed = rpSpeed;
         }
         this.sightCone = new h2d.Graphics(null);
         this.sightCone.blendMode = h2d.BlendMode.Add;
@@ -387,16 +387,16 @@ class Medusa extends en.mob.Boss {
         return;
     };
         atk.dynOnCharging = (this_) -> {
-        var var2: Float = this_ * 0.4;
-        this.lookDarkness.alpha = (var2 < 0.05 ? 0.05 : (var2 > 0.3 ? 0.3 : var2));
-        var var21: Float = this_ * 0.9;
-        this.sightCone.alpha = (var21 < 0.0 ? 0.0 : (var21 > 0.6 ? 0.6 : var21));
-        var var28: Float = 1.0 - this_ * 0.4;
-        this._level.lDisp.tgSmoke.alpha = (var28 < 0.7 ? 0.7 : (var28 > 1.0 ? 1.0 : var28));
-        var var36: Float = cast(inf.props.height, Float) * this_ * 1.2;
+        var value: Float = this_ * 0.4;
+        this.lookDarkness.alpha = (value < 0.05 ? 0.05 : (value > 0.3 ? 0.3 : value));
+        var value2: Float = this_ * 0.9;
+        this.sightCone.alpha = (value2 < 0.0 ? 0.0 : (value2 > 0.6 ? 0.6 : value2));
+        var currentGroup: Float = 1.0 - this_ * 0.4;
+        this._level.lDisp.tgSmoke.alpha = (currentGroup < 0.7 ? 0.7 : (currentGroup > 1.0 ? 1.0 : currentGroup));
+        var value3: Float = cast(inf.props.height, Float) * this_ * 1.2;
         var propsHeight: Float = cast(inf.props.height, Float);
-        var var41: en.mob.Medusa = this;
-        var41.sightConeHeight = var36 < 0.0 ? 0.0 : (propsHeight < var36 ? propsHeight : var36);
+        var this2: en.mob.Medusa = this;
+        this2.sightConeHeight = value3 < 0.0 ? 0.0 : (propsHeight < value3 ? propsHeight : value3);
         this.updateSightCone();
         return;
     };
@@ -448,65 +448,65 @@ class Medusa extends en.mob.Boss {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(cast(inf1.props.width, Float), cast(inf1.props.height, Float), inf1.props.x, inf1.props.y, null);
         atk1.dynOnChargeStart = () -> {
-        var var41: Int;
+        var this2: Int;
         this.frenzyFollowUpAnimId = 0;
         this.frenzyMissed = 0;
         var gameHero: en.Hero = this._level.game.hero;
-        var var40: en.mob.Medusa = this;
-        var40.frenzyDirToHero = gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
+        var this3: en.mob.Medusa = this;
+        this3.frenzyDirToHero = gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
         atk1.playChargeSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
-        var var62: Float = inf1.charge - inf1.hitFrame / 60.0;
-        if (!play2.destroyed && play2.stack.length > 0) {
-            var sprLib: SpriteLib = play2.spr.lib;
-            var group2: String = play2.stack[0].group;
-            var var32: LibGroup;
-            if (group2 == null) {
-                var32 = sprLib.currentGroup;
+        var play: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
+        var value4: Float = inf1.charge - inf1.hitFrame / 60.0;
+        if (!play.destroyed && play.stack.length > 0) {
+            var sprLib: SpriteLib = play.spr.lib;
+            var group: String = play.stack[0].group;
+            var currentGroup2: LibGroup;
+            if (group == null) {
+                currentGroup2 = sprLib.currentGroup;
             } else {
-                var32 = sprLib.groups.get(group2);
+                currentGroup2 = sprLib.groups.get(group);
             }
-            var rpSpeed = var32.anim.length * (1.0 / var62 / 30.0);
-            play2.stack[play2.stack.length - 1].speed = rpSpeed;
+            var rpSpeed = currentGroup2.anim.length * (1.0 / value4 / 30.0);
+            play.stack[play.stack.length - 1].speed = rpSpeed;
         }
         return;
     };
         atk1.dynOnAttackAnim = () -> {
         atk1.playReleaseSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf1.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk1.getCastSpeed());
         return;
     };
         atk1.dynOnExecute = (inf) -> {
-        var var41: Float;
-        var var47: Float;
-        var var50: Int;
+        var this2: Float;
+        var value5: Float;
+        var left: Int;
         var pf: Platform;
-        var var58: Float;
-        var var24: Float = this.dir * cast(inf1.props.bump, Float);
-        var life2: Int = this.life;
-        if (life2 > 0 && !this.destroyed) {
-            var var28: Int = (var24 > 0.0 ? 1 : -1);
-            var var38: Float = 0.5 + (this.dx + this.bdx + (var24 < 0.0 ? -var24 : var24)) * 5.0;
+        var value6: Float;
+        var value7: Float = this.dir * cast(inf1.props.bump, Float);
+        var life: Int = this.life;
+        if (life > 0 && !this.destroyed) {
+            var currentGroup: Int = (value7 > 0.0 ? 1 : -1);
+            var value8: Float = 0.5 + (this.dx + this.bdx + (value7 < 0.0 ? -value7 : value7)) * 5.0;
             if (this.get_pf() == null) {
-                var41 = 0.0;
+                this2 = 0.0;
             } else {
-                var47 = this.cx + this.xr;
-                if (var28 == -1) {
-                    var50 = this.get_pf().left;
+                value5 = this.cx + this.xr;
+                if (currentGroup == -1) {
+                    left = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
-                    var50 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var58 = var47 - var50;
-                var41 = {var rpTmp: Float = var58; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                value6 = value5 - left;
+                this2 = {var rpTmp: Float = value6; rpTmp < 0.0 ? -rpTmp : rpTmp;};
             }
-            if (var38 < var41) {
-                this.bump(var24, 0.0, true);
+            if (value8 < this2) {
+                this.bump(value7, 0.0, true);
             }
         }
         this.delayer.addS("stopFrenzyAtkAnim", this.tryStopFrenzyAttack, inf1.lockAiAfter);
@@ -532,70 +532,70 @@ class Medusa extends en.mob.Boss {
         atk2.dynOnChargeStart = () -> {
         this.lookAt(this._level.game.hero);
         var gameHero: en.Hero = this._level.game.hero;
-        var var42: en.mob.Medusa = this;
-        var42.frenzyDirToHero = gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
+        var this4: en.mob.Medusa = this;
+        this4.frenzyDirToHero = gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
 
         this.frenzyFollowUpCurSuffix = this.frenzyFollowUpAnimSuffixes[this.frenzyFollowUpAnimId];
-        var var59: en.mob.Medusa = this;
-        var59.frenzyFollowUpAnimId++;
-        var frenzyFollowUpAnimId2: Int = this.frenzyFollowUpAnimId;
-        var frenzyFollowUpAnimSuffixes2 = this.frenzyFollowUpAnimSuffixes;
-        if (frenzyFollowUpAnimId2 >= frenzyFollowUpAnimSuffixes2.length) {
+        var this5: en.mob.Medusa = this;
+        this5.frenzyFollowUpAnimId++;
+        var frenzyFollowUpAnimId: Int = this.frenzyFollowUpAnimId;
+        var frenzyFollowUpAnimSuffixes = this.frenzyFollowUpAnimSuffixes;
+        if (frenzyFollowUpAnimId >= frenzyFollowUpAnimSuffixes.length) {
             this.frenzyFollowUpAnimId = 0;
         }
         atk2.playChargeSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim + this.frenzyFollowUpCurSuffix, null, null);
-        var var81: Float = inf2.charge - inf2.hitFrame / 60.0;
-        if (!play2.destroyed && play2.stack.length > 0) {
-            var sprLib: SpriteLib = play2.spr.lib;
-            var group2: String = play2.stack[0].group;
-            var var33: LibGroup;
-            if (group2 == null) {
-                var33 = sprLib.currentGroup;
+        var play: AnimManager = this.spr.get_anim().play(inf2.chargeAnim + this.frenzyFollowUpCurSuffix, null, null);
+        var value9: Float = inf2.charge - inf2.hitFrame / 60.0;
+        if (!play.destroyed && play.stack.length > 0) {
+            var sprLib: SpriteLib = play.spr.lib;
+            var group: String = play.stack[0].group;
+            var currentGroup3: LibGroup;
+            if (group == null) {
+                currentGroup3 = sprLib.currentGroup;
             } else {
-                var33 = sprLib.groups.get(group2);
+                currentGroup3 = sprLib.groups.get(group);
             }
-            var rpSpeed = var33.anim.length * (1.0 / var81 / 30.0);
-            play2.stack[play2.stack.length - 1].speed = rpSpeed;
+            var rpSpeed = currentGroup3.anim.length * (1.0 / value9 / 30.0);
+            play.stack[play.stack.length - 1].speed = rpSpeed;
         }
         return;
     };
         atk2.dynOnAttackAnim = () -> {
         atk2.playReleaseSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play(inf2.execAnim + this.frenzyFollowUpCurSuffix, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim + this.frenzyFollowUpCurSuffix, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf2.fxId + this.frenzyFollowUpCurSuffix, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk2.getCastSpeed());
         return;
     };
         atk2.dynOnExecute = (inf) -> {
-        var var41: Float;
-        var var47: Float;
-        var var50: Int;
+        var this2: Float;
+        var value5: Float;
+        var left: Int;
         var pf: Platform;
-        var var58: Float;
-        var var24: Float = this.dir * cast(inf2.props.bump, Float);
-        var life2: Int = this.life;
-        if (life2 > 0 && !this.destroyed) {
-            var var28: Int = (var24 > 0.0 ? 1 : -1);
-            var var38: Float = 0.5 + (this.dx + this.bdx + (var24 < 0.0 ? -var24 : var24)) * 5.0;
+        var value6: Float;
+        var value7: Float = this.dir * cast(inf2.props.bump, Float);
+        var life: Int = this.life;
+        if (life > 0 && !this.destroyed) {
+            var currentGroup: Int = (value7 > 0.0 ? 1 : -1);
+            var value8: Float = 0.5 + (this.dx + this.bdx + (value7 < 0.0 ? -value7 : value7)) * 5.0;
             if (this.get_pf() == null) {
-                var41 = 0.0;
+                this2 = 0.0;
             } else {
-                var47 = this.cx + this.xr;
-                if (var28 == -1) {
-                    var50 = this.get_pf().left;
+                value5 = this.cx + this.xr;
+                if (currentGroup == -1) {
+                    left = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
-                    var50 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var58 = var47 - var50;
-                var41 = {var rpTmp: Float = var58; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                value6 = value5 - left;
+                this2 = {var rpTmp: Float = value6; rpTmp < 0.0 ? -rpTmp : rpTmp;};
             }
-            if (var38 < var41) {
-                this.bump(var24, 0.0, true);
+            if (value8 < this2) {
+                this.bump(value7, 0.0, true);
             }
         }
         this.delayer.addS("stopFrenzyAtkAnim", this.tryStopFrenzyAttack, inf2.lockAiAfter);
@@ -620,28 +620,28 @@ class Medusa extends en.mob.Boss {
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontRect(cast(inf3.props.width, Float), cast(inf3.props.height, Float), inf3.props.x, inf3.props.y, null);
         atk3.dynOnChargeStart = () -> {
-        var var28: LibGroup;
+        var currentGroup: LibGroup;
         atk3.playChargeSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null);
-        var var37: Float = inf3.charge - inf3.hitFrame / 60.0;
-        if (!play2.destroyed && play2.stack.length > 0) {
-            var sprLib: SpriteLib = play2.spr.lib;
-            var group2: String = play2.stack[0].group;
-            if (group2 == null) {
-                var28 = sprLib.currentGroup;
+        var play: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null);
+        var value10: Float = inf3.charge - inf3.hitFrame / 60.0;
+        if (!play.destroyed && play.stack.length > 0) {
+            var sprLib: SpriteLib = play.spr.lib;
+            var group: String = play.stack[0].group;
+            if (group == null) {
+                currentGroup = sprLib.currentGroup;
             } else {
-                var28 = sprLib.groups.get(group2);
+                currentGroup = sprLib.groups.get(group);
             }
-            var rpSpeed = var28.anim.length * (1.0 / var37 / 30.0);
-            play2.stack[play2.stack.length - 1].speed = rpSpeed;
+            var rpSpeed = currentGroup.anim.length * (1.0 / value10 / 30.0);
+            play.stack[play.stack.length - 1].speed = rpSpeed;
         }
         return;
     };
         atk3.dynOnAttackAnim = () -> {
         atk3.playReleaseSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
         }
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf3.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk3.getCastSpeed());
         return;
@@ -685,20 +685,20 @@ class Medusa extends en.mob.Boss {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var9: Bool;
+        var flag: Bool;
         if (this.cd.fastCheck.exists(1694498816)) {
             var cd2: tool.Cooldown = this.cd;
-            var var22: Float = 0.5 * this.cd.baseFps;
+            var value: Float = 0.5 * this.cd.baseFps;
             if (cd2.fastCheck.exists(1696595968)) {
-                var9 = true;
+                flag = true;
             } else {
-                cd2._setF(1696595968, var22, false);
-                var9 = false;
+                cd2._setF(1696595968, value, false);
+                flag = false;
             }
         } else {
-            var9 = false;
+            flag = false;
         }
-        if (var9) {
+        if (flag) {
             this._level.fx.dispShockWaveDir(this.get_headX(), this.get_headY(), 4.800000000000001, this.dir, 0.5, 0.25, 15.0);
         }
     }
@@ -706,27 +706,27 @@ class Medusa extends en.mob.Boss {
     public override function spriteUpdate(): Void {
         super.spriteUpdate();
         if (this.headSnakes.visible) {
-            var headSnakes2: HSprite = this.headSnakes;
+            var headSnakes: HSprite = this.headSnakes;
             var headX: Float = this.get_headX();
             var headY: Float = this.get_headY();
-            headSnakes2.x = headX;
-            headSnakes2.y = headY;
+            headSnakes.x = headX;
+            headSnakes.y = headY;
         }
     }
 
     public override function dispose(): Void {
         super.dispose();
         if (this.lookDarkness != null) {
-            var lookDarkness2: h2d.Graphics = this.lookDarkness;
-            if (lookDarkness2 != null && lookDarkness2.parent != null) {
-                lookDarkness2.parent.removeChild(lookDarkness2);
+            var lookDarkness: h2d.Graphics = this.lookDarkness;
+            if (lookDarkness != null && lookDarkness.parent != null) {
+                lookDarkness.parent.removeChild(lookDarkness);
             }
             this.lookDarkness = null;
         }
         if (this.sightCone != null) {
-            var sightCone2: h2d.Graphics = this.sightCone;
-            if (sightCone2 != null && sightCone2.parent != null) {
-                sightCone2.parent.removeChild(sightCone2);
+            var sightCone: h2d.Graphics = this.sightCone;
+            if (sightCone != null && sightCone.parent != null) {
+                sightCone.parent.removeChild(sightCone);
             }
             this.sightCone = null;
         }
@@ -740,22 +740,22 @@ class Medusa extends en.mob.Boss {
     }
 
     public function medusaLookUpdate(): Void {
-        var var15: Bool;
+        var flag: Bool;
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var6: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            if (var6 != this.dir) {
+            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            if (dir != this.dir) {
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(1694498816);
-                var var44: Float = (get2 == null ? 0.0 : get2.frames);
-                var15 = var44 / this.cd.baseFps > 0.3;
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                flag = frames / this.cd.baseFps > 0.3;
             } else {
-                var15 = false;
+                flag = false;
             }
         } else {
-            var15 = true;
+            flag = true;
         }
-        if (var15) {
+        if (flag) {
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(1694498816);
             this.cd._setS(1694498816, 0.3, false);
@@ -767,35 +767,35 @@ class Medusa extends en.mob.Boss {
         if (this._team == null) {
             e = null;
         } else {
-            var var86: tool.Team = this._team;
-            e = var86.opponentsIterator.reset(var86);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
-            var var90: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            if (var90 == this.dir) {
+            var dir2: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            if (dir2 == this.dir) {
                 if (e1.dir == ((this.cx + this.xr) * 24.0 < (e1.cx + e1.xr) * 24.0 ? -1 : 1)) {
                     e1.setAffectS(46, cast(inf.props.duration, Float));
                     if (Std.is(e1, en.Hero)) {
                         this._level.viewport.shakeS(0.0, 0.3, 0.2);
                         var get5: tool.Cooldown.ToolCdInst;
                         get5 = this.cd.fastCheck.get(1694498816);
-                        var var130: Float = (get5 == null ? 0.0 : get5.frames);
-                        if (var130 / this.cd.baseFps > 0.3) {
+                        var frames2: Float = (get5 == null ? 0.0 : get5.frames);
+                        if (frames2 / this.cd.baseFps > 0.3) {
                             var cd4: tool.Cooldown;
                             cd4 = this.cd;
                             cd4._unsetK(1694498816);
                             var cd5: tool.Cooldown;
                             cd5 = this.cd;
-                            var var155: Float;
-                            var155 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+                            var frames3: Float;
+                            frames3 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                             var get7: tool.Cooldown.ToolCdInst;
                             get7 = cd5.fastCheck.get(1694498816);
-                            if (get7 != null && var155 < get7.frames && false) {
+                            if (get7 != null && frames3 < get7.frames && false) {
                                 continue;
                             }
-                            if (var155 <= 0.0 && get7 != null) {
+                            if (frames3 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd5.cdList.remove(get7);
                                     get7.frames = 0.0;
@@ -803,12 +803,12 @@ class Medusa extends en.mob.Boss {
                                 }
                             } else {
                                 if (get7 != null) {
-                                    get7.frames = var155;
+                                    get7.frames = frames3;
                                 } else {
-                                    var cdInst2: tool.Cooldown.ToolCdInst;
-                                    cdInst2 = new tool.Cooldown.ToolCdInst(1694498816, var155);
-                                    cd5.fastCheck.set(1694498816, cdInst2);
-                                    cd5.cdList.push(cdInst2);
+                                    var cdInst: tool.Cooldown.ToolCdInst;
+                                    cdInst = new tool.Cooldown.ToolCdInst(1694498816, frames3);
+                                    cd5.fastCheck.set(1694498816, cdInst);
+                                    cd5.cdList.push(cdInst);
                                 }
                             }
                         }
@@ -933,14 +933,14 @@ class Medusa extends en.mob.Boss {
     }
 
     public function executeheadSnakes(): Void {
-        var play2: AnimManager = this.headSnakes.get_anim().play("MultiSnakeAtk", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.0;
+        var play: AnimManager = this.headSnakes.get_anim().play("MultiSnakeAtk", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.0;
         }
-        var var17: (Void -> Bool) = () -> this.headSnakes.set_visible(false);
-        var var18: (Void -> Void);
-        var18 = var17;
-        play2.onEnd(var18);
+        var visible: (Void -> Bool) = () -> this.headSnakes.set_visible(false);
+        var visible2: (Void -> Void);
+        visible2 = visible;
+        play.onEnd(visible2);
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
@@ -963,22 +963,22 @@ class Medusa extends en.mob.Boss {
         }
         Boot.ME.slowMo(1.5, 0.3, true, false);
         var gameHero: en.Hero = this._level.game.hero;
-        var var82: Float;
+        var value: Float;
         if (gameHero == null) {
-            var82 = 99999.0;
+            value = 99999.0;
         } else {
-            var var84: Float;
+            var value2: Float;
             if (gameHero == null) {
-                var84 = 99999.0;
+                value2 = 99999.0;
             } else {
                 var rpHalf = 0.020833333333333332;
-                var var91: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var var104: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero.cy + gameHero.yr - rpHalf * gameHero.hei);
-                var84 = var91 * var91 + var104 * var104;
+                var value3: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var value4: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero.cy + gameHero.yr - rpHalf * gameHero.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var82 = Math.sqrt(var84);
+            value = Math.sqrt(value2);
         }
-        if (var82 <= 5.0) {
+        if (value <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
             gameHero3.bump((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);
@@ -1037,9 +1037,9 @@ class Medusa extends en.mob.Boss {
     public override function disposeGfx(): Void {
         super.disposeGfx();
         if (this.sbFx != null) {
-            var sbFx2: HSpriteBatch = this.sbFx;
-            if (sbFx2 != null && sbFx2.parent != null) {
-                sbFx2.parent.removeChild(sbFx2);
+            var sbFx: HSpriteBatch = this.sbFx;
+            if (sbFx != null && sbFx.parent != null) {
+                sbFx.parent.removeChild(sbFx);
             }
             this.sbFx = null;
         }

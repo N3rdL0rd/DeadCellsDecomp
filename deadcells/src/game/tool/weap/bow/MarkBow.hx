@@ -17,12 +17,12 @@ class MarkBow extends tool.weap.BaseBow {
         super.shoot(bulletsOut);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast 11, null, null);
-        var owner2: en.Hero = this.owner;
-        var var56: Null<Float> = super.get_curSkillInf().props.speed;
-        if (var56 == null) {
-            var56 = 1.0;
+        var owner: en.Hero = this.owner;
+        var speed: Null<Float> = super.get_curSkillInf().props.speed;
+        if (speed == null) {
+            speed = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(owner2, atk, ang, var56, "smallArrow");
+        var b: en.Bullet = new en.Bullet(owner, atk, ang, speed, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
@@ -33,89 +33,89 @@ class MarkBow extends tool.weap.BaseBow {
         var bSpr2: HSprite = b.spr;
         bSpr2.scaleX *= 0.5;
         bSpr2.scaleY *= 0.5;
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
+        var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
-        b.createLight(glowColor2, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var13: String;
-        var var19: Float;
-        var typeof2: Type.ValueType;
-        var var70: String;
-        var var25: Array<Float>;
+        var kind: tool.InventItemKind;
+        var enumParam: String;
+        var propsPower2: Float;
+        var typeof: Type.ValueType;
+        var propsPower3: String;
+        var propsPower4: Array<Float>;
         if (a.isSuccess()) {
             var arg0Item: tool.InventItem = this.item;
             if (arg0Item._itemData == null) {
                 dataItem = Data.item;
-                kind2 = arg0Item.kind;
-                switch (kind2) {
+                kind = arg0Item.kind;
+                switch (kind) {
                     case Weapon(enumParam88):
-                        var13 = enumParam88;
+                        enumParam = enumParam88;
                     case Active(enumParam89):
-                        var13 = enumParam89;
+                        enumParam = enumParam89;
                     case Talisman(enumParam90):
-                        var13 = enumParam90;
+                        enumParam = enumParam90;
                     case BagItem(enumParam91):
-                        var13 = enumParam91;
+                        enumParam = enumParam91;
                     case __D_Passive:
-                        var13 = null;
+                        enumParam = null;
                     case Consumable(enumParam92):
-                        var13 = enumParam92;
+                        enumParam = enumParam92;
                     case PreciousLoot(enumParam93):
-                        var13 = enumParam93;
+                        enumParam = enumParam93;
                     case Meta(enumParam94):
-                        var13 = enumParam94;
+                        enumParam = enumParam94;
                     case Perk(enumParam95):
-                        var13 = enumParam95;
+                        enumParam = enumParam95;
                     case Skin(enumParam96):
-                        var13 = enumParam96;
+                        enumParam = enumParam96;
                     case Head(enumParam97):
-                        var13 = enumParam97;
+                        enumParam = enumParam97;
                     case Aspect(enumParam98):
-                        var13 = enumParam98;
+                        enumParam = enumParam98;
                     case BossRushStatueUnlock(enumParam99):
-                        var13 = enumParam99;
+                        enumParam = enumParam99;
                 }
-                arg0Item._itemData = dataItem.byId.get(var13);
+                arg0Item._itemData = dataItem.byId.get(enumParam);
             }
             var inf: Rows.ItemRow2 = arg0Item._itemData;
             var propsPower: Dynamic = inf.props.power;
             if (propsPower == null) {
-                var19 = 0.0;
+                propsPower2 = 0.0;
             } else {
-                typeof2 = Type.typeof(propsPower);
-                switch (typeof2) {
+                typeof = Type.typeof(propsPower);
+                switch (typeof) {
                     case TInt, TFloat:
-                        var19 = cast(propsPower, Float);
+                        propsPower2 = cast(propsPower, Float);
                     case TBool:
-                        var19 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
+                        propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                     case TClass(bSpr):
                         if (bSpr != hl.types.ArrayBase) {
                             if (bSpr != String) {
-                                var19 = 0.0;
+                                propsPower2 = 0.0;
                             } else {
                                 if (propsPower == null) {
-                                    var70 = null;
+                                    propsPower3 = null;
                                 } else {
-                                    var70 = Std.string(propsPower);
+                                    propsPower3 = Std.string(propsPower);
                                 }
-                                var19 = cast(Std.parseInt("0x" + var70.substr(1, 999)), Int);
+                                propsPower2 = cast(Std.parseInt("0x" + propsPower3.substr(1, 999)), Int);
                             }
                         } else {
-                            var25 = propsPower;
-                            if (var25.length == 1) {
-                                var19 = var25[0];
+                            propsPower4 = propsPower;
+                            if (propsPower4.length == 1) {
+                                propsPower2 = propsPower4[0];
                             } else {
-                                var19 = (var25[0] + var25[1]) * 0.5;
+                                propsPower2 = (propsPower4[0] + propsPower4[1]) * 0.5;
                             }
                         }
                     default:
-                        var19 = 0.0;
+                        propsPower2 = 0.0;
                 }
             }
-            var var18: Dynamic = var19;
-            var dmg: Float = Const.scaleHeroValueToTier(var18, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
+            var propsPower5: Dynamic = propsPower2;
+            var dmg: Float = Const.scaleHeroValueToTier(propsPower5, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
             e.setAffectS(106, cast(inf.props.duration, Float), dmg, null);
         }
     };

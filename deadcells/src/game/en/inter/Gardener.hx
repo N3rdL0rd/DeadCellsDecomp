@@ -13,10 +13,10 @@ class Gardener extends en.Interactive {
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
-        var var9: User = (this._level == null ? null : this._level.game.user);
-        var story2: tool.StoryManager = var9.story;
-        var var11: Null<Int> = (story2.counters.exists("greenhouseReached") ? story2.counters.get("greenhouseReached") : 0);
-        this.isGone = var11 == 1 && (this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem("RoyalGardener");
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var story: tool.StoryManager = user.story;
+        var counter: Null<Int> = (story.counters.exists("greenhouseReached") ? story.counters.get("greenhouseReached") : 0);
+        this.isGone = counter == 1 && (this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem("RoyalGardener");
     }
 
     public override function initGfx(): Void {
@@ -47,10 +47,10 @@ class Gardener extends en.Interactive {
         HUD.ME.minimap.stopTracking(this);
         var itemMeta: tool.ItemMetaManager = pr.Game.ME.user.itemMeta;
         var hasBP: Bool = itemMeta.hasUnlockedItem("RoyalGardener") || itemMeta.hasRevealedItem("RoyalGardener");
-        var var28: User = (this._level == null ? null : this._level.game.user);
-        var story2: tool.StoryManager = var28.story;
-        var var16: Null<Int> = (story2.counters.exists("greenhouseReached") ? story2.counters.get("greenhouseReached") : 0);
-        var reachedGH: Bool = var16 == 1;
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var story: tool.StoryManager = user.story;
+        var counter: Null<Int> = (story.counters.exists("greenhouseReached") ? story.counters.get("greenhouseReached") : 0);
+        var reachedGH: Bool = counter == 1;
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
@@ -61,23 +61,23 @@ class Gardener extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var18: Float;
-        var var37: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var25: String = GetText.inlineL113(Lang.t, "Tiens, un nouveau venu.", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "Tiens, un nouveau venu.", null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(var25, null, null, null);
+            by.say(inlineL113, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
                 get2 = by.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var18 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var18 = get2.frames;
+                    frames = get2.frames;
                 }
-                byCd._setF(226492416, var18 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -92,23 +92,23 @@ class Gardener extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var18: Float;
-        var var37: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var25: String = GetText.inlineL113(Lang.t, "Les rats n'y ont pas encore touché...", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "Les rats n'y ont pas encore touché...", null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(var25, null, null, null);
+            by.say(inlineL113, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
                 get2 = by.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var18 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var18 = get2.frames;
+                    frames = get2.frames;
                 }
-                byCd._setF(226492416, var18 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -120,23 +120,23 @@ class Gardener extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var18: Float;
-        var var37: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var25: String = GetText.inlineL113(Lang.t, "...Peut-être reste-t-il quelque chose à récupérer!", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "...Peut-être reste-t-il quelque chose à récupérer!", null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(var25, null, null, null);
+            by.say(inlineL113, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
                 get2 = by.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var18 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var18 = get2.frames;
+                    frames = get2.frames;
                 }
-                byCd._setF(226492416, var18 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -151,23 +151,23 @@ class Gardener extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var18: Float;
-        var var37: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var25: String = GetText.inlineL113(Lang.t, "Juste une vieille clef...", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "Juste une vieille clef...", null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(var25, null, null, null);
+            by.say(inlineL113, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
                 get2 = by.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var18 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var18 = get2.frames;
+                    frames = get2.frames;
                 }
-                byCd._setF(226492416, var18 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -181,23 +181,23 @@ class Gardener extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var18: Float;
-        var var37: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var25: String = GetText.inlineL113(Lang.t, "...et une lettre déchirée.", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "...et une lettre déchirée.", null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(var25, null, null, null);
+            by.say(inlineL113, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
                 get2 = by.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var18 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var18 = get2.frames;
+                    frames = get2.frames;
                 }
-                byCd._setF(226492416, var18 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -211,29 +211,29 @@ class Gardener extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var19: Float;
-        var var41: Float;
+        var frames2: Float;
+        var value2: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var26: String = GetText.inlineL113(Lang.t, "\"Monsieur le Jardinier Royal, avec tout le respect que je vous dois... OBÉISSEZ AUX ORDRES ou vous finirez dans le ventre des tiques.\"", null);
-        var var7: Null<Int> = 16773299;
-        if (var7 == null) {
-            var7 = 16777215;
+        var inlineL113_2: String = GetText.inlineL113(Lang.t, "\"Monsieur le Jardinier Royal, avec tout le respect que je vous dois... OBÉISSEZ AUX ORDRES ou vous finirez dans le ventre des tiques.\"", null);
+        var n: Null<Int> = 16773299;
+        if (n == null) {
+            n = 16777215;
         }
         if (by.life > 0 && !by.destroyed) {
-            by.say(var26, null, null, null);
+            by.say(inlineL113_2, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
                 get2 = by.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var19 = 0.0;
+                    frames2 = 0.0;
                 } else {
-                    var19 = get2.frames;
+                    frames2 = get2.frames;
                 }
-                byCd._setF(226492416, var19 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd._setF(226492416, frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(cast(var7, Int));
+                by.lastSay.tf.set_textColor(cast(n, Int));
             }
         }
     }, 0, null);
@@ -244,29 +244,29 @@ class Gardener extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var19: Float;
-        var var41: Float;
+        var frames2: Float;
+        var value2: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var26: String = GetText.inlineL113(Lang.t, "\"Pour notre salut à tous, ceci est votre dernier avertissement.\"", null);
-        var var7: Null<Int> = 16773299;
-        if (var7 == null) {
-            var7 = 16777215;
+        var inlineL113_2: String = GetText.inlineL113(Lang.t, "\"Pour notre salut à tous, ceci est votre dernier avertissement.\"", null);
+        var n: Null<Int> = 16773299;
+        if (n == null) {
+            n = 16777215;
         }
         if (by.life > 0 && !by.destroyed) {
-            by.say(var26, null, null, null);
+            by.say(inlineL113_2, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
                 get2 = by.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var19 = 0.0;
+                    frames2 = 0.0;
                 } else {
-                    var19 = get2.frames;
+                    frames2 = get2.frames;
                 }
-                byCd._setF(226492416, var19 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd._setF(226492416, frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(cast(var7, Int));
+                by.lastSay.tf.set_textColor(cast(n, Int));
             }
         }
     }, 0, null);
@@ -277,29 +277,29 @@ class Gardener extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var19: Float;
-        var var41: Float;
+        var frames2: Float;
+        var value2: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var26: String = GetText.inlineL113(Lang.t, "\"Signé: Commandant Castaing.\"", null);
-        var var7: Null<Int> = 16773299;
-        if (var7 == null) {
-            var7 = 16777215;
+        var inlineL113_2: String = GetText.inlineL113(Lang.t, "\"Signé: Commandant Castaing.\"", null);
+        var n: Null<Int> = 16773299;
+        if (n == null) {
+            n = 16777215;
         }
         if (by.life > 0 && !by.destroyed) {
-            by.say(var26, null, null, null);
+            by.say(inlineL113_2, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
                 get2 = by.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var19 = 0.0;
+                    frames2 = 0.0;
                 } else {
-                    var19 = get2.frames;
+                    frames2 = get2.frames;
                 }
-                byCd._setF(226492416, var19 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd._setF(226492416, frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(cast(var7, Int));
+                by.lastSay.tf.set_textColor(cast(n, Int));
             }
         }
     }, 0, null);
@@ -313,23 +313,23 @@ class Gardener extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var18: Float;
-        var var37: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var25: String = GetText.inlineL113(Lang.t, "Non rien, définitivement rien d'intéressant...", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "Non rien, définitivement rien d'intéressant...", null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(var25, null, null, null);
+            by.say(inlineL113, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
                 get2 = by.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var18 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var18 = get2.frames;
+                    frames = get2.frames;
                 }
-                byCd._setF(226492416, var18 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -345,23 +345,23 @@ class Gardener extends en.Interactive {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var18: Float;
-        var var37: Float;
+        var frames: Float;
+        var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var25: String = GetText.inlineL113(Lang.t, "A part le manteau.", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "A part le manteau.", null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(var25, null, null, null);
+            by.say(inlineL113, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
                 get2 = by.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var18 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var18 = get2.frames;
+                    frames = get2.frames;
                 }
-                byCd._setF(226492416, var18 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }

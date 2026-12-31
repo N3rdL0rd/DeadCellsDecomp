@@ -23,39 +23,39 @@ class SeismicStomp extends Power {
     public function new(o: Entity, i: tool.InventItem, isDown: Bool, noJump: Bool = false, offsetCx: Int = 0, fxRc: Null<Int> = 5840463, fxC: Null<Int> = 16204843, fxBigRockTile: tool.FxTileCache.FxTile, fxSmallRockTile: tool.FxTileCache.FxTile) {
         super(o, i);
         super.setDurationS(4.0);
-        var var34: Bool;
+        var flag: Bool;
         if (!o.cd.fastCheck.exists(39845888)) {
             if (o._level != null && (o._level == null ? null : o._level.map) != null) {
-                var var98: LevelMap = (o._level == null ? null : o._level.map);
+                var levelMap: LevelMap = (o._level == null ? null : o._level.map);
                 var oCx: Int = o.cx;
-                var var101: Int = o.cy + 1;
-                if (!(var98.hasColl(oCx, var101) && o.yr >= (o._level == null ? null : o._level.map).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0)) {
+                var n: Int = o.cy + 1;
+                if (!(levelMap.hasColl(oCx, n) && o.yr >= (o._level == null ? null : o._level.map).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0)) {
                     if (!o.ignoreSlopes && Math.abs(o.dy) < 0.1) {
-                        var var126: LevelMap = (o._level == null ? null : o._level.map);
-                        var var128: Int = o.cx;
-                        var var129: Int = o.cy;
-                        var34 = var128 >= 0 && var128 < var126.wid && var129 >= 0 && var129 < var126.hei && var126.collisions[var128 + var129 * var126.wid] & 512 != 0;
+                        var levelMap2: LevelMap = (o._level == null ? null : o._level.map);
+                        var cx: Int = o.cx;
+                        var cy: Int = o.cy;
+                        flag = cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx + cy * levelMap2.wid] & 512 != 0;
                     } else {
-                        var34 = false;
+                        flag = false;
                     }
                 } else {
-                    var34 = true;
+                    flag = true;
                 }
             } else {
-                var34 = false;
+                flag = false;
             }
         } else {
-            var34 = true;
+            flag = true;
         }
-        var inAir: Bool = !var34;
+        var inAir: Bool = !flag;
         var oDx: Float = o.dx;
-        var var43: String;
+        var enumParam: String;
         var bX: Float;
         if ((oDx < 0.0 ? -oDx : oDx) > 0.0) {
             var oDir: Int = o.dir;
-            var var38: Rows.ItemRow2;
+            var itemData: Rows.ItemRow2;
             if (this.item == null) {
-                var38 = null;
+                itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
@@ -66,43 +66,43 @@ class SeismicStomp extends Power {
                     kind2 = item3.kind;
                     switch (kind2) {
                         case Weapon(enumParam417):
-                            var43 = enumParam417;
+                            enumParam = enumParam417;
                         case Active(enumParam418):
-                            var43 = enumParam418;
+                            enumParam = enumParam418;
                         case Talisman(enumParam419):
-                            var43 = enumParam419;
+                            enumParam = enumParam419;
                         case BagItem(enumParam420):
-                            var43 = enumParam420;
+                            enumParam = enumParam420;
                         case __D_Passive:
-                            var43 = null;
+                            enumParam = null;
                         case Consumable(enumParam421):
-                            var43 = enumParam421;
+                            enumParam = enumParam421;
                         case PreciousLoot(enumParam422):
-                            var43 = enumParam422;
+                            enumParam = enumParam422;
                         case Meta(enumParam423):
-                            var43 = enumParam423;
+                            enumParam = enumParam423;
                         case Perk(enumParam424):
-                            var43 = enumParam424;
+                            enumParam = enumParam424;
                         case Skin(enumParam425):
-                            var43 = enumParam425;
+                            enumParam = enumParam425;
                         case Head(enumParam426):
-                            var43 = enumParam426;
+                            enumParam = enumParam426;
                         case Aspect(enumParam427):
-                            var43 = enumParam427;
+                            enumParam = enumParam427;
                         case BossRushStatueUnlock(enumParam428):
-                            var43 = enumParam428;
+                            enumParam = enumParam428;
                     }
-                    item3._itemData = dataItem.byId.get(var43);
+                    item3._itemData = dataItem.byId.get(enumParam);
                 }
-                var38 = (cast item3._itemData);
+                itemData = (cast item3._itemData);
             }
-            bX = oDir * cast(var38.props.speed2, Float);
+            bX = oDir * cast(itemData.props.speed2, Float);
         } else {
             bX = 0.0;
         }
-        var var168: Rows.ItemRow2;
+        var itemData2: Rows.ItemRow2;
         if (this.item == null) {
-            var168 = null;
+            itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
@@ -112,37 +112,37 @@ class SeismicStomp extends Power {
                 kind3 = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam429):
-                        var43 = enumParam429;
+                        enumParam = enumParam429;
                     case Active(enumParam430):
-                        var43 = enumParam430;
+                        enumParam = enumParam430;
                     case Talisman(enumParam431):
-                        var43 = enumParam431;
+                        enumParam = enumParam431;
                     case BagItem(enumParam432):
-                        var43 = enumParam432;
+                        enumParam = enumParam432;
                     case __D_Passive:
-                        var43 = null;
+                        enumParam = null;
                     case Consumable(enumParam433):
-                        var43 = enumParam433;
+                        enumParam = enumParam433;
                     case PreciousLoot(enumParam434):
-                        var43 = enumParam434;
+                        enumParam = enumParam434;
                     case Meta(enumParam435):
-                        var43 = enumParam435;
+                        enumParam = enumParam435;
                     case Perk(enumParam436):
-                        var43 = enumParam436;
+                        enumParam = enumParam436;
                     case Skin(enumParam437):
-                        var43 = enumParam437;
+                        enumParam = enumParam437;
                     case Head(enumParam438):
-                        var43 = enumParam438;
+                        enumParam = enumParam438;
                     case Aspect(enumParam439):
-                        var43 = enumParam439;
+                        enumParam = enumParam439;
                     case BossRushStatueUnlock(enumParam440):
-                        var43 = enumParam440;
+                        enumParam = enumParam440;
                 }
-                item4._itemData = dataItem2.byId.get(var43);
+                item4._itemData = dataItem2.byId.get(enumParam);
             }
-            var168 = (cast item4._itemData);
+            itemData2 = (cast item4._itemData);
         }
-        var bY: Float = -cast(var168.props.speed2, Float) / (isDown && inAir ? 2.0 : 1.0);
+        var bY: Float = -cast(itemData2.props.speed2, Float) / (isDown && inAir ? 2.0 : 1.0);
         var owner2: Entity = this.owner;
         this.startY = (owner2.cy + owner2.yr) * 24.0;
         this.offsetCx = offsetCx;
@@ -154,9 +154,9 @@ class SeismicStomp extends Power {
             this.onOwnerDiveAttackLand();
         } else {
             o.bump(bX, bY, true);
-            var audioTmp1 = this.owner._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/hero/jump2.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+            var audioTmp = this.owner._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/hero/jump2.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
             if (inAir) {
                 var owner4: Entity;
                 owner4 = this.owner;
@@ -165,15 +165,15 @@ class SeismicStomp extends Power {
                 var p: HParticle;
                 p = this.owner._level.fx.playAnimOld("fxAirDash", (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, 1, 0.5, cast 1, true);
                 var colorWeight: Float = 1.0;
-                var var234: Float = ({ var rgb1: UInt = 16777215; rgb1 >>> 16; } : UInt);
-                var var240: Float = var234 + (({ var rgb2: UInt = 16776960; rgb2 >>> 16; } : UInt) - var234) * colorWeight;
-                p.r = Std.int((var240 > 0.0 ? var240 + 0.5 : (var240 < 0.0 ? var240 - 0.5 : 0.0))) / 255.0;
-                var var254: Float = ({ var rgb1: UInt = 16777215; rgb1 >>> 8 & 255; } : UInt);
-                var var262: Float = var254 + (({ var rgb2: UInt = 16776960; rgb2 >>> 8 & 255; } : UInt) - var254) * colorWeight;
-                p.g = Std.int((var262 > 0.0 ? var262 + 0.5 : (var262 < 0.0 ? var262 - 0.5 : 0.0))) / 255.0;
-                var var274: Float = ({ var rgb1: UInt = 16777215; rgb1 & 255; } : UInt);
-                var var280: Float = var274 + (({ var rgb2: UInt = 16776960; rgb2 & 255; } : UInt) - var274) * colorWeight;
-                p.b = Std.int((var280 > 0.0 ? var280 + 0.5 : (var280 < 0.0 ? var280 - 0.5 : 0.0))) / 255.0;
+                var value: Float = ({ var rgb1: UInt = 16777215; rgb1 >>> 16; } : UInt);
+                var value2: Float = value + (({ var rgb2: UInt = 16776960; rgb2 >>> 16; } : UInt) - value) * colorWeight;
+                p.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
+                var value3: Float = ({ var rgb1: UInt = 16777215; rgb1 >>> 8 & 255; } : UInt);
+                var value4: Float = value3 + (({ var rgb2: UInt = 16776960; rgb2 >>> 8 & 255; } : UInt) - value3) * colorWeight;
+                p.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
+                var value5: Float = ({ var rgb1: UInt = 16777215; rgb1 & 255; } : UInt);
+                var value6: Float = value5 + (({ var rgb2: UInt = 16776960; rgb2 & 255; } : UInt) - value5) * colorWeight;
+                p.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
                 p.a = 0.4;
                 var pT: h2d.Tile;
                 pT = p.t;
@@ -184,9 +184,9 @@ class SeismicStomp extends Power {
             }
             var cd3: tool.Cooldown = this.cd;
             var cd2: tool.Cooldown = this.cd;
-            var var74: Rows.ItemRow2;
+            var itemData3: Rows.ItemRow2;
             if (this.item == null) {
-                var74 = null;
+                itemData3 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
@@ -197,40 +197,40 @@ class SeismicStomp extends Power {
                     kind4 = item5.kind;
                     switch (kind4) {
                         case Weapon(enumParam441):
-                            var43 = enumParam441;
+                            enumParam = enumParam441;
                         case Active(enumParam442):
-                            var43 = enumParam442;
+                            enumParam = enumParam442;
                         case Talisman(enumParam443):
-                            var43 = enumParam443;
+                            enumParam = enumParam443;
                         case BagItem(enumParam444):
-                            var43 = enumParam444;
+                            enumParam = enumParam444;
                         case __D_Passive:
-                            var43 = null;
+                            enumParam = null;
                         case Consumable(enumParam445):
-                            var43 = enumParam445;
+                            enumParam = enumParam445;
                         case PreciousLoot(enumParam446):
-                            var43 = enumParam446;
+                            enumParam = enumParam446;
                         case Meta(enumParam447):
-                            var43 = enumParam447;
+                            enumParam = enumParam447;
                         case Perk(enumParam448):
-                            var43 = enumParam448;
+                            enumParam = enumParam448;
                         case Skin(enumParam449):
-                            var43 = enumParam449;
+                            enumParam = enumParam449;
                         case Head(enumParam450):
-                            var43 = enumParam450;
+                            enumParam = enumParam450;
                         case Aspect(enumParam451):
-                            var43 = enumParam451;
+                            enumParam = enumParam451;
                         case BossRushStatueUnlock(enumParam452):
-                            var43 = enumParam452;
+                            enumParam = enumParam452;
                     }
-                    item5._itemData = dataItem3.byId.get(var43);
+                    item5._itemData = dataItem3.byId.get(enumParam);
                 }
-                var74 = (cast item5._itemData);
+                itemData3 = (cast item5._itemData);
             }
-            cd3._setF(1382023168, cast(var74.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) * cd2.baseFps, false);
-            var var357: Rows.ItemRow2;
+            cd3._setF(1382023168, cast(itemData3.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) * cd2.baseFps, false);
+            var itemData4: Rows.ItemRow2;
             if (this.item == null) {
-                var357 = null;
+                itemData4 = null;
             } else {
                 var item6: tool.InventItem;
                 item6 = this.item;
@@ -241,37 +241,37 @@ class SeismicStomp extends Power {
                     kind5 = item6.kind;
                     switch (kind5) {
                         case Weapon(enumParam453):
-                            var43 = enumParam453;
+                            enumParam = enumParam453;
                         case Active(enumParam454):
-                            var43 = enumParam454;
+                            enumParam = enumParam454;
                         case Talisman(enumParam455):
-                            var43 = enumParam455;
+                            enumParam = enumParam455;
                         case BagItem(enumParam456):
-                            var43 = enumParam456;
+                            enumParam = enumParam456;
                         case __D_Passive:
-                            var43 = null;
+                            enumParam = null;
                         case Consumable(enumParam457):
-                            var43 = enumParam457;
+                            enumParam = enumParam457;
                         case PreciousLoot(enumParam458):
-                            var43 = enumParam458;
+                            enumParam = enumParam458;
                         case Meta(enumParam459):
-                            var43 = enumParam459;
+                            enumParam = enumParam459;
                         case Perk(enumParam460):
-                            var43 = enumParam460;
+                            enumParam = enumParam460;
                         case Skin(enumParam461):
-                            var43 = enumParam461;
+                            enumParam = enumParam461;
                         case Head(enumParam462):
-                            var43 = enumParam462;
+                            enumParam = enumParam462;
                         case Aspect(enumParam463):
-                            var43 = enumParam463;
+                            enumParam = enumParam463;
                         case BossRushStatueUnlock(enumParam464):
-                            var43 = enumParam464;
+                            enumParam = enumParam464;
                     }
-                    item6._itemData = dataItem4.byId.get(var43);
+                    item6._itemData = dataItem4.byId.get(enumParam);
                 }
-                var357 = (cast item6._itemData);
+                itemData4 = (cast item6._itemData);
             }
-            o.setAffectS(13, cast(var357.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) + 0.5);
+            o.setAffectS(13, cast(itemData4.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) + 0.5);
             (cast this.owner : en.Hero).setAffectS(22, 4.0);
         }
         var diveAttackData: Rows.HeroSkillsRow = this.getDiveAttackData();
@@ -294,33 +294,33 @@ class SeismicStomp extends Power {
         var ownerCx: Int = this.owner.cx;
         this.stompLeft = this.stompRight = ownerCx + 0.5;
         var map2: LevelMap = this.owner._level.map;
-        var var60: Int = this.owner.cx - 1;
+        var n: Int = this.owner.cx - 1;
         var stompY2: Int = this.stompY;
-        var var96: Bool;
-        if (!(map2.hasColl(var60, stompY2))) {
+        var flag: Bool;
+        if (!(map2.hasColl(n, stompY2))) {
             var map3: LevelMap = this.owner._level.map;
-            var var78: Int = this.owner.cx - 1;
-            var var81: Int = this.stompY + 1;
-            var96 = !(map3.hasColl(var78, var81));
+            var n2: Int = this.owner.cx - 1;
+            var n3: Int = this.stompY + 1;
+            flag = !(map3.hasColl(n2, n3));
         } else {
-            var96 = true;
+            flag = true;
         }
-        if (var96) {
+        if (flag) {
             this.stompLeft = -1.0;
         }
         var map5: LevelMap = this.owner._level.map;
-        var var104: Int = this.owner.cx + 1;
+        var n4: Int = this.owner.cx + 1;
         var stompY3: Int = this.stompY;
-        var var146: Bool;
-        if (!(map5.hasColl(var104, stompY3))) {
+        var flag2: Bool;
+        if (!(map5.hasColl(n4, stompY3))) {
             var map4: LevelMap = this.owner._level.map;
-            var var128: Int = this.owner.cx + 1;
-            var var131: Int = this.stompY + 1;
-            var146 = !(map4.hasColl(var128, var131));
+            var n5: Int = this.owner.cx + 1;
+            var n6: Int = this.stompY + 1;
+            flag2 = !(map4.hasColl(n5, n6));
         } else {
-            var146 = true;
+            flag2 = true;
         }
-        if (var146) {
+        if (flag2) {
             this.stompRight = -1.0;
         }
         var cd2: tool.Cooldown = this.cd;
@@ -328,51 +328,51 @@ class SeismicStomp extends Power {
         var cd3: tool.Cooldown = this.cd;
         cd3._setF(1379926016, 2.0 * this.cd.baseFps, false);
         (cast this.owner : en.Hero).removeAllAffects(22);
-        var owner2: en.Hero = (cast this.owner : en.Hero);
-        var var34: Rows.ItemRow2;
+        var owner: en.Hero = (cast this.owner : en.Hero);
+        var itemData: Rows.ItemRow2;
         if (this.item == null) {
-            var34 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                var var39: String;
-                switch (kind2) {
+                var kind: tool.InventItemKind;
+                kind = item.kind;
+                var enumParam: String;
+                switch (kind) {
                     case Weapon(enumParam205):
-                        var39 = enumParam205;
+                        enumParam = enumParam205;
                     case Active(enumParam206):
-                        var39 = enumParam206;
+                        enumParam = enumParam206;
                     case Talisman(enumParam207):
-                        var39 = enumParam207;
+                        enumParam = enumParam207;
                     case BagItem(enumParam208):
-                        var39 = enumParam208;
+                        enumParam = enumParam208;
                     case __D_Passive:
-                        var39 = null;
+                        enumParam = null;
                     case Consumable(enumParam209):
-                        var39 = enumParam209;
+                        enumParam = enumParam209;
                     case PreciousLoot(enumParam210):
-                        var39 = enumParam210;
+                        enumParam = enumParam210;
                     case Meta(enumParam211):
-                        var39 = enumParam211;
+                        enumParam = enumParam211;
                     case Perk(enumParam212):
-                        var39 = enumParam212;
+                        enumParam = enumParam212;
                     case Skin(enumParam213):
-                        var39 = enumParam213;
+                        enumParam = enumParam213;
                     case Head(enumParam214):
-                        var39 = enumParam214;
+                        enumParam = enumParam214;
                     case Aspect(enumParam215):
-                        var39 = enumParam215;
+                        enumParam = enumParam215;
                     case BossRushStatueUnlock(enumParam216):
-                        var39 = enumParam216;
+                        enumParam = enumParam216;
                 }
-                item3._itemData = dataItem.byId.get(var39);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var34 = (cast item3._itemData);
+            itemData = (cast item._itemData);
         }
-        owner2.setAffectS(22, cast(var34.props.buff, Float));
+        owner.setAffectS(22, cast(itemData.props.buff, Float));
     }
 
     public override function fixedUpdate(): Void {
@@ -380,16 +380,16 @@ class SeismicStomp extends Power {
         if (this.cd.fastCheck.exists(1382023168) && this.owner.dy >= 0.0) {
             this.owner.dy = 0.0;
         }
-        var var19: String;
+        var enumParam: String;
         if (!this.cd.fastCheck.exists(1382023168) && !this.cd.fastCheck.exists(1377828864) && !this.cd.fastCheck.exists(1379926016)) {
             var prevDx: Float = this.owner.dx;
             var prevBdx: Float = this.owner.bdx;
             var owner5: Entity = this.owner;
-            var var73: Float = this.startY - (owner5.cy + owner5.yr) * 24.0;
-            var dist: Float = (var73 < 0.0 ? -var73 : var73);
-            var var14: Rows.ItemRow2;
+            var value: Float = this.startY - (owner5.cy + owner5.yr) * 24.0;
+            var dist: Float = (value < 0.0 ? -value : value);
+            var itemData: Rows.ItemRow2;
             if (this.item == null) {
-                var14 = null;
+                itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
@@ -400,43 +400,43 @@ class SeismicStomp extends Power {
                     kind2 = item3.kind;
                     switch (kind2) {
                         case Weapon(enumParam611):
-                            var19 = enumParam611;
+                            enumParam = enumParam611;
                         case Active(enumParam612):
-                            var19 = enumParam612;
+                            enumParam = enumParam612;
                         case Talisman(enumParam613):
-                            var19 = enumParam613;
+                            enumParam = enumParam613;
                         case BagItem(enumParam614):
-                            var19 = enumParam614;
+                            enumParam = enumParam614;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam615):
-                            var19 = enumParam615;
+                            enumParam = enumParam615;
                         case PreciousLoot(enumParam616):
-                            var19 = enumParam616;
+                            enumParam = enumParam616;
                         case Meta(enumParam617):
-                            var19 = enumParam617;
+                            enumParam = enumParam617;
                         case Perk(enumParam618):
-                            var19 = enumParam618;
+                            enumParam = enumParam618;
                         case Skin(enumParam619):
-                            var19 = enumParam619;
+                            enumParam = enumParam619;
                         case Head(enumParam620):
-                            var19 = enumParam620;
+                            enumParam = enumParam620;
                         case Aspect(enumParam621):
-                            var19 = enumParam621;
+                            enumParam = enumParam621;
                         case BossRushStatueUnlock(enumParam622):
-                            var19 = enumParam622;
+                            enumParam = enumParam622;
                     }
-                    item3._itemData = dataItem.byId.get(var19);
+                    item3._itemData = dataItem.byId.get(enumParam);
                 }
-                var14 = (cast item3._itemData);
+                itemData = (cast item3._itemData);
             }
-            var tie: Float = cast(var14.props.height, Float) * 24.0;
+            var tie: Float = cast(itemData.props.height, Float) * 24.0;
             this.diveSkill.overrideHeightIgnored((dist < tie ? 0 : 1));
             this.diveSkill.prepare();
             var owner2: en.Hero = (cast this.owner : en.Hero);
-            var var28: Rows.ItemRow2;
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var28 = null;
+                itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
@@ -447,41 +447,41 @@ class SeismicStomp extends Power {
                     kind3 = item4.kind;
                     switch (kind3) {
                         case Weapon(enumParam623):
-                            var19 = enumParam623;
+                            enumParam = enumParam623;
                         case Active(enumParam624):
-                            var19 = enumParam624;
+                            enumParam = enumParam624;
                         case Talisman(enumParam625):
-                            var19 = enumParam625;
+                            enumParam = enumParam625;
                         case BagItem(enumParam626):
-                            var19 = enumParam626;
+                            enumParam = enumParam626;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam627):
-                            var19 = enumParam627;
+                            enumParam = enumParam627;
                         case PreciousLoot(enumParam628):
-                            var19 = enumParam628;
+                            enumParam = enumParam628;
                         case Meta(enumParam629):
-                            var19 = enumParam629;
+                            enumParam = enumParam629;
                         case Perk(enumParam630):
-                            var19 = enumParam630;
+                            enumParam = enumParam630;
                         case Skin(enumParam631):
-                            var19 = enumParam631;
+                            enumParam = enumParam631;
                         case Head(enumParam632):
-                            var19 = enumParam632;
+                            enumParam = enumParam632;
                         case Aspect(enumParam633):
-                            var19 = enumParam633;
+                            enumParam = enumParam633;
                         case BossRushStatueUnlock(enumParam634):
-                            var19 = enumParam634;
+                            enumParam = enumParam634;
                     }
-                    item4._itemData = dataItem2.byId.get(var19);
+                    item4._itemData = dataItem2.byId.get(enumParam);
                 }
-                var28 = (cast item4._itemData);
+                itemData2 = (cast item4._itemData);
             }
-            owner2.disableRepellingForS(cast(var28.props.duration2, Float), null);
+            owner2.disableRepellingForS(cast(itemData2.props.duration2, Float), null);
             var owner3: en.Hero = (cast this.owner : en.Hero);
-            var var31: Rows.ItemRow2;
+            var itemData3: Rows.ItemRow2;
             if (this.item == null) {
-                var31 = null;
+                itemData3 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
@@ -492,41 +492,41 @@ class SeismicStomp extends Power {
                     kind4 = item5.kind;
                     switch (kind4) {
                         case Weapon(enumParam635):
-                            var19 = enumParam635;
+                            enumParam = enumParam635;
                         case Active(enumParam636):
-                            var19 = enumParam636;
+                            enumParam = enumParam636;
                         case Talisman(enumParam637):
-                            var19 = enumParam637;
+                            enumParam = enumParam637;
                         case BagItem(enumParam638):
-                            var19 = enumParam638;
+                            enumParam = enumParam638;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam639):
-                            var19 = enumParam639;
+                            enumParam = enumParam639;
                         case PreciousLoot(enumParam640):
-                            var19 = enumParam640;
+                            enumParam = enumParam640;
                         case Meta(enumParam641):
-                            var19 = enumParam641;
+                            enumParam = enumParam641;
                         case Perk(enumParam642):
-                            var19 = enumParam642;
+                            enumParam = enumParam642;
                         case Skin(enumParam643):
-                            var19 = enumParam643;
+                            enumParam = enumParam643;
                         case Head(enumParam644):
-                            var19 = enumParam644;
+                            enumParam = enumParam644;
                         case Aspect(enumParam645):
-                            var19 = enumParam645;
+                            enumParam = enumParam645;
                         case BossRushStatueUnlock(enumParam646):
-                            var19 = enumParam646;
+                            enumParam = enumParam646;
                     }
-                    item5._itemData = dataItem3.byId.get(var19);
+                    item5._itemData = dataItem3.byId.get(enumParam);
                 }
-                var31 = (cast item5._itemData);
+                itemData3 = (cast item5._itemData);
             }
-            owner3.setAffectS(11, cast(var31.props.duration2, Float));
+            owner3.setAffectS(11, cast(itemData3.props.duration2, Float));
             var owner4: en.Hero = (cast this.owner : en.Hero);
-            var var34: Rows.ItemRow2;
+            var itemData4: Rows.ItemRow2;
             if (this.item == null) {
-                var34 = null;
+                itemData4 = null;
             } else {
                 var item6: tool.InventItem;
                 item6 = this.item;
@@ -537,42 +537,42 @@ class SeismicStomp extends Power {
                     kind5 = item6.kind;
                     switch (kind5) {
                         case Weapon(enumParam647):
-                            var19 = enumParam647;
+                            enumParam = enumParam647;
                         case Active(enumParam648):
-                            var19 = enumParam648;
+                            enumParam = enumParam648;
                         case Talisman(enumParam649):
-                            var19 = enumParam649;
+                            enumParam = enumParam649;
                         case BagItem(enumParam650):
-                            var19 = enumParam650;
+                            enumParam = enumParam650;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam651):
-                            var19 = enumParam651;
+                            enumParam = enumParam651;
                         case PreciousLoot(enumParam652):
-                            var19 = enumParam652;
+                            enumParam = enumParam652;
                         case Meta(enumParam653):
-                            var19 = enumParam653;
+                            enumParam = enumParam653;
                         case Perk(enumParam654):
-                            var19 = enumParam654;
+                            enumParam = enumParam654;
                         case Skin(enumParam655):
-                            var19 = enumParam655;
+                            enumParam = enumParam655;
                         case Head(enumParam656):
-                            var19 = enumParam656;
+                            enumParam = enumParam656;
                         case Aspect(enumParam657):
-                            var19 = enumParam657;
+                            enumParam = enumParam657;
                         case BossRushStatueUnlock(enumParam658):
-                            var19 = enumParam658;
+                            enumParam = enumParam658;
                     }
-                    item6._itemData = dataItem4.byId.get(var19);
+                    item6._itemData = dataItem4.byId.get(enumParam);
                 }
-                var34 = (cast item6._itemData);
+                itemData4 = (cast item6._itemData);
             }
-            owner4.setAffectS(12, cast(var34.props.duration2, Float));
+            owner4.setAffectS(12, cast(itemData4.props.duration2, Float));
             this.owner.dx = prevDx;
             var owner6: Entity = this.owner;
-            var var35: Rows.ItemRow2;
+            var itemData5: Rows.ItemRow2;
             if (this.item == null) {
-                var35 = null;
+                itemData5 = null;
             } else {
                 var item7: tool.InventItem;
                 item7 = this.item;
@@ -583,49 +583,49 @@ class SeismicStomp extends Power {
                     kind6 = item7.kind;
                     switch (kind6) {
                         case Weapon(enumParam659):
-                            var19 = enumParam659;
+                            enumParam = enumParam659;
                         case Active(enumParam660):
-                            var19 = enumParam660;
+                            enumParam = enumParam660;
                         case Talisman(enumParam661):
-                            var19 = enumParam661;
+                            enumParam = enumParam661;
                         case BagItem(enumParam662):
-                            var19 = enumParam662;
+                            enumParam = enumParam662;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam663):
-                            var19 = enumParam663;
+                            enumParam = enumParam663;
                         case PreciousLoot(enumParam664):
-                            var19 = enumParam664;
+                            enumParam = enumParam664;
                         case Meta(enumParam665):
-                            var19 = enumParam665;
+                            enumParam = enumParam665;
                         case Perk(enumParam666):
-                            var19 = enumParam666;
+                            enumParam = enumParam666;
                         case Skin(enumParam667):
-                            var19 = enumParam667;
+                            enumParam = enumParam667;
                         case Head(enumParam668):
-                            var19 = enumParam668;
+                            enumParam = enumParam668;
                         case Aspect(enumParam669):
-                            var19 = enumParam669;
+                            enumParam = enumParam669;
                         case BossRushStatueUnlock(enumParam670):
-                            var19 = enumParam670;
+                            enumParam = enumParam670;
                     }
-                    item7._itemData = dataItem5.byId.get(var19);
+                    item7._itemData = dataItem5.byId.get(enumParam);
                 }
-                var35 = (cast item7._itemData);
+                itemData5 = (cast item7._itemData);
             }
-            owner6.bump(prevBdx, cast(var35.props.power2, Float), null);
+            owner6.bump(prevBdx, cast(itemData5.props.power2, Float), null);
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(1382023168);
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(1377828864, 99999.0 * this.cd.baseFps, false);
         }
-        var var309: Bool;
+        var flag: Bool;
         if (this.cd.fastCheck.exists(1379926016) && (this.stompLeft != -1.0 || this.stompRight != -1.0)) {
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var var254: Rows.ItemRow2;
+            var itemData6: Rows.ItemRow2;
             if (this.item == null) {
-                var254 = null;
+                itemData6 = null;
             } else {
                 var item8: tool.InventItem;
                 item8 = this.item;
@@ -636,53 +636,53 @@ class SeismicStomp extends Power {
                     kind7 = item8.kind;
                     switch (kind7) {
                         case Weapon(enumParam671):
-                            var19 = enumParam671;
+                            enumParam = enumParam671;
                         case Active(enumParam672):
-                            var19 = enumParam672;
+                            enumParam = enumParam672;
                         case Talisman(enumParam673):
-                            var19 = enumParam673;
+                            enumParam = enumParam673;
                         case BagItem(enumParam674):
-                            var19 = enumParam674;
+                            enumParam = enumParam674;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam675):
-                            var19 = enumParam675;
+                            enumParam = enumParam675;
                         case PreciousLoot(enumParam676):
-                            var19 = enumParam676;
+                            enumParam = enumParam676;
                         case Meta(enumParam677):
-                            var19 = enumParam677;
+                            enumParam = enumParam677;
                         case Perk(enumParam678):
-                            var19 = enumParam678;
+                            enumParam = enumParam678;
                         case Skin(enumParam679):
-                            var19 = enumParam679;
+                            enumParam = enumParam679;
                         case Head(enumParam680):
-                            var19 = enumParam680;
+                            enumParam = enumParam680;
                         case Aspect(enumParam681):
-                            var19 = enumParam681;
+                            enumParam = enumParam681;
                         case BossRushStatueUnlock(enumParam682):
-                            var19 = enumParam682;
+                            enumParam = enumParam682;
                     }
-                    item8._itemData = dataItem6.byId.get(var19);
+                    item8._itemData = dataItem6.byId.get(enumParam);
                 }
-                var254 = (cast item8._itemData);
+                itemData6 = (cast item8._itemData);
             }
-            var var281: Float = cast(var254.props.tick, Float) * cd5.baseFps;
-            var var41: Bool;
+            var value2: Float = cast(itemData6.props.tick, Float) * cd5.baseFps;
+            var flag2: Bool;
             if (cd4.fastCheck.exists(1384120320)) {
-                var41 = true;
+                flag2 = true;
             } else {
-                var var289: Float;
-                cd4._setF(1384120320, var281, false);
-                var41 = false;
+                var value3: Float;
+                cd4._setF(1384120320, value2, false);
+                flag2 = false;
             }
-            var309 = !var41;
+            flag = !flag2;
         } else {
-            var309 = false;
+            flag = false;
         }
-        if (var309) {
-            var var312: Rows.ItemRow2;
+        if (flag) {
+            var itemData7: Rows.ItemRow2;
             if (this.item == null) {
-                var312 = null;
+                itemData7 = null;
             } else {
                 var item9: tool.InventItem;
                 item9 = this.item;
@@ -693,40 +693,40 @@ class SeismicStomp extends Power {
                     kind8 = item9.kind;
                     switch (kind8) {
                         case Weapon(enumParam683):
-                            var19 = enumParam683;
+                            enumParam = enumParam683;
                         case Active(enumParam684):
-                            var19 = enumParam684;
+                            enumParam = enumParam684;
                         case Talisman(enumParam685):
-                            var19 = enumParam685;
+                            enumParam = enumParam685;
                         case BagItem(enumParam686):
-                            var19 = enumParam686;
+                            enumParam = enumParam686;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam687):
-                            var19 = enumParam687;
+                            enumParam = enumParam687;
                         case PreciousLoot(enumParam688):
-                            var19 = enumParam688;
+                            enumParam = enumParam688;
                         case Meta(enumParam689):
-                            var19 = enumParam689;
+                            enumParam = enumParam689;
                         case Perk(enumParam690):
-                            var19 = enumParam690;
+                            enumParam = enumParam690;
                         case Skin(enumParam691):
-                            var19 = enumParam691;
+                            enumParam = enumParam691;
                         case Head(enumParam692):
-                            var19 = enumParam692;
+                            enumParam = enumParam692;
                         case Aspect(enumParam693):
-                            var19 = enumParam693;
+                            enumParam = enumParam693;
                         case BossRushStatueUnlock(enumParam694):
-                            var19 = enumParam694;
+                            enumParam = enumParam694;
                     }
-                    item9._itemData = dataItem7.byId.get(var19);
+                    item9._itemData = dataItem7.byId.get(enumParam);
                 }
-                var312 = (cast item9._itemData);
+                itemData7 = (cast item9._itemData);
             }
-            this.stompHit(var312, this.stompLeft, this.stompY, -1);
-            var var338: Rows.ItemRow2;
+            this.stompHit(itemData7, this.stompLeft, this.stompY, -1);
+            var itemData8: Rows.ItemRow2;
             if (this.item == null) {
-                var338 = null;
+                itemData8 = null;
             } else {
                 var item10: tool.InventItem;
                 item10 = this.item;
@@ -737,44 +737,44 @@ class SeismicStomp extends Power {
                     kind9 = item10.kind;
                     switch (kind9) {
                         case Weapon(enumParam695):
-                            var19 = enumParam695;
+                            enumParam = enumParam695;
                         case Active(enumParam696):
-                            var19 = enumParam696;
+                            enumParam = enumParam696;
                         case Talisman(enumParam697):
-                            var19 = enumParam697;
+                            enumParam = enumParam697;
                         case BagItem(enumParam698):
-                            var19 = enumParam698;
+                            enumParam = enumParam698;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam699):
-                            var19 = enumParam699;
+                            enumParam = enumParam699;
                         case PreciousLoot(enumParam700):
-                            var19 = enumParam700;
+                            enumParam = enumParam700;
                         case Meta(enumParam701):
-                            var19 = enumParam701;
+                            enumParam = enumParam701;
                         case Perk(enumParam702):
-                            var19 = enumParam702;
+                            enumParam = enumParam702;
                         case Skin(enumParam703):
-                            var19 = enumParam703;
+                            enumParam = enumParam703;
                         case Head(enumParam704):
-                            var19 = enumParam704;
+                            enumParam = enumParam704;
                         case Aspect(enumParam705):
-                            var19 = enumParam705;
+                            enumParam = enumParam705;
                         case BossRushStatueUnlock(enumParam706):
-                            var19 = enumParam706;
+                            enumParam = enumParam706;
                     }
-                    item10._itemData = dataItem8.byId.get(var19);
+                    item10._itemData = dataItem8.byId.get(enumParam);
                 }
-                var338 = (cast item10._itemData);
+                itemData8 = (cast item10._itemData);
             }
-            this.stompHit(var338, this.stompRight, this.stompY, 1);
+            this.stompHit(itemData8, this.stompRight, this.stompY, 1);
             if (this.stompLeft != -1.0) {
                 var stompLeft2: Float;
                 var rtBatchstompLeft = this;
                 stompLeft2 = rtBatchstompLeft.stompLeft;
-                var var368: Rows.ItemRow2;
+                var itemData9: Rows.ItemRow2;
                 if (this.item == null) {
-                    var368 = null;
+                    itemData9 = null;
                 } else {
                     var item11: tool.InventItem;
                     item11 = this.item;
@@ -785,44 +785,44 @@ class SeismicStomp extends Power {
                         kind10 = item11.kind;
                         switch (kind10) {
                             case Weapon(enumParam707):
-                                var19 = enumParam707;
+                                enumParam = enumParam707;
                             case Active(enumParam708):
-                                var19 = enumParam708;
+                                enumParam = enumParam708;
                             case Talisman(enumParam709):
-                                var19 = enumParam709;
+                                enumParam = enumParam709;
                             case BagItem(enumParam710):
-                                var19 = enumParam710;
+                                enumParam = enumParam710;
                             case __D_Passive:
-                                var19 = null;
+                                enumParam = null;
                             case Consumable(enumParam711):
-                                var19 = enumParam711;
+                                enumParam = enumParam711;
                             case PreciousLoot(enumParam712):
-                                var19 = enumParam712;
+                                enumParam = enumParam712;
                             case Meta(enumParam713):
-                                var19 = enumParam713;
+                                enumParam = enumParam713;
                             case Perk(enumParam714):
-                                var19 = enumParam714;
+                                enumParam = enumParam714;
                             case Skin(enumParam715):
-                                var19 = enumParam715;
+                                enumParam = enumParam715;
                             case Head(enumParam716):
-                                var19 = enumParam716;
+                                enumParam = enumParam716;
                             case Aspect(enumParam717):
-                                var19 = enumParam717;
+                                enumParam = enumParam717;
                             case BossRushStatueUnlock(enumParam718):
-                                var19 = enumParam718;
+                                enumParam = enumParam718;
                         }
-                        item11._itemData = dataItem9.byId.get(var19);
+                        item11._itemData = dataItem9.byId.get(enumParam);
                     }
-                    var368 = (cast item11._itemData);
+                    itemData9 = (cast item11._itemData);
                 }
-                rtBatchstompLeft.stompLeft = stompLeft2 - cast(var368.props.speed, Float);
+                rtBatchstompLeft.stompLeft = stompLeft2 - cast(itemData9.props.speed, Float);
                 var stompLeft3: Float;
                 stompLeft3 = this.stompLeft;
                 var stompStart2: Float;
                 stompStart2 = this.stompStart;
-                var var398: Rows.ItemRow2;
+                var itemData10: Rows.ItemRow2;
                 if (this.item == null) {
-                    var398 = null;
+                    itemData10 = null;
                 } else {
                     var item12: tool.InventItem;
                     item12 = this.item;
@@ -833,61 +833,61 @@ class SeismicStomp extends Power {
                         kind11 = item12.kind;
                         switch (kind11) {
                             case Weapon(enumParam719):
-                                var19 = enumParam719;
+                                enumParam = enumParam719;
                             case Active(enumParam720):
-                                var19 = enumParam720;
+                                enumParam = enumParam720;
                             case Talisman(enumParam721):
-                                var19 = enumParam721;
+                                enumParam = enumParam721;
                             case BagItem(enumParam722):
-                                var19 = enumParam722;
+                                enumParam = enumParam722;
                             case __D_Passive:
-                                var19 = null;
+                                enumParam = null;
                             case Consumable(enumParam723):
-                                var19 = enumParam723;
+                                enumParam = enumParam723;
                             case PreciousLoot(enumParam724):
-                                var19 = enumParam724;
+                                enumParam = enumParam724;
                             case Meta(enumParam725):
-                                var19 = enumParam725;
+                                enumParam = enumParam725;
                             case Perk(enumParam726):
-                                var19 = enumParam726;
+                                enumParam = enumParam726;
                             case Skin(enumParam727):
-                                var19 = enumParam727;
+                                enumParam = enumParam727;
                             case Head(enumParam728):
-                                var19 = enumParam728;
+                                enumParam = enumParam728;
                             case Aspect(enumParam729):
-                                var19 = enumParam729;
+                                enumParam = enumParam729;
                             case BossRushStatueUnlock(enumParam730):
-                                var19 = enumParam730;
+                                enumParam = enumParam730;
                         }
-                        item12._itemData = dataItem10.byId.get(var19);
+                        item12._itemData = dataItem10.byId.get(enumParam);
                     }
-                    var398 = (cast item12._itemData);
+                    itemData10 = (cast item12._itemData);
                 }
-                var var445: Bool;
-                if (!(stompStart2 - cast(var398.props.distance, Float) >= stompLeft3)) {
+                var flag3: Bool;
+                if (!(stompStart2 - cast(itemData10.props.distance, Float) >= stompLeft3)) {
                     var map2: LevelMap;
                     map2 = this.owner._level.map;
                     var stompLeft4: Int;
                     stompLeft4 = Std.int(this.stompLeft);
                     var stompY2: Int;
                     stompY2 = this.stompY;
-                    var445 = map2.hasColl(stompLeft4, stompY2) && !this.checkIfCanDestroyCollision(Std.int(this.stompLeft), this.stompY);
+                    flag3 = map2.hasColl(stompLeft4, stompY2) && !this.checkIfCanDestroyCollision(Std.int(this.stompLeft), this.stompY);
                 } else {
-                    var445 = true;
+                    flag3 = true;
                 }
-                var var470: Bool;
-                if (!var445) {
+                var flag4: Bool;
+                if (!flag3) {
                     var map3: LevelMap;
                     map3 = this.owner._level.map;
                     var stompLeft5: Int;
                     stompLeft5 = Std.int(this.stompLeft);
-                    var var453: Int;
-                    var453 = this.stompY + 1;
-                    var470 = !(map3.hasColl(stompLeft5, var453));
+                    var n: Int;
+                    n = this.stompY + 1;
+                    flag4 = !(map3.hasColl(stompLeft5, n));
                 } else {
-                    var470 = true;
+                    flag4 = true;
                 }
-                if (var470) {
+                if (flag4) {
                     this.stompLeft = -1.0;
                 }
             }
@@ -895,9 +895,9 @@ class SeismicStomp extends Power {
                 var stompRight2: Float;
                 var rtBatchstompRight = this;
                 stompRight2 = rtBatchstompRight.stompRight;
-                var var476: Rows.ItemRow2;
+                var itemData11: Rows.ItemRow2;
                 if (this.item == null) {
-                    var476 = null;
+                    itemData11 = null;
                 } else {
                     var item13: tool.InventItem;
                     item13 = this.item;
@@ -908,44 +908,44 @@ class SeismicStomp extends Power {
                         kind12 = item13.kind;
                         switch (kind12) {
                             case Weapon(enumParam731):
-                                var19 = enumParam731;
+                                enumParam = enumParam731;
                             case Active(enumParam732):
-                                var19 = enumParam732;
+                                enumParam = enumParam732;
                             case Talisman(enumParam733):
-                                var19 = enumParam733;
+                                enumParam = enumParam733;
                             case BagItem(enumParam734):
-                                var19 = enumParam734;
+                                enumParam = enumParam734;
                             case __D_Passive:
-                                var19 = null;
+                                enumParam = null;
                             case Consumable(enumParam735):
-                                var19 = enumParam735;
+                                enumParam = enumParam735;
                             case PreciousLoot(enumParam736):
-                                var19 = enumParam736;
+                                enumParam = enumParam736;
                             case Meta(enumParam737):
-                                var19 = enumParam737;
+                                enumParam = enumParam737;
                             case Perk(enumParam738):
-                                var19 = enumParam738;
+                                enumParam = enumParam738;
                             case Skin(enumParam739):
-                                var19 = enumParam739;
+                                enumParam = enumParam739;
                             case Head(enumParam740):
-                                var19 = enumParam740;
+                                enumParam = enumParam740;
                             case Aspect(enumParam741):
-                                var19 = enumParam741;
+                                enumParam = enumParam741;
                             case BossRushStatueUnlock(enumParam742):
-                                var19 = enumParam742;
+                                enumParam = enumParam742;
                         }
-                        item13._itemData = dataItem11.byId.get(var19);
+                        item13._itemData = dataItem11.byId.get(enumParam);
                     }
-                    var476 = (cast item13._itemData);
+                    itemData11 = (cast item13._itemData);
                 }
-                rtBatchstompRight.stompRight = stompRight2 + cast(var476.props.speed, Float);
+                rtBatchstompRight.stompRight = stompRight2 + cast(itemData11.props.speed, Float);
                 var stompRight3: Float;
                 stompRight3 = this.stompRight;
                 var stompStart3: Float;
                 stompStart3 = this.stompStart;
-                var var506: Rows.ItemRow2;
+                var itemData12: Rows.ItemRow2;
                 if (this.item == null) {
-                    var506 = null;
+                    itemData12 = null;
                 } else {
                     var item14: tool.InventItem;
                     item14 = this.item;
@@ -956,61 +956,61 @@ class SeismicStomp extends Power {
                         kind13 = item14.kind;
                         switch (kind13) {
                             case Weapon(enumParam743):
-                                var19 = enumParam743;
+                                enumParam = enumParam743;
                             case Active(enumParam744):
-                                var19 = enumParam744;
+                                enumParam = enumParam744;
                             case Talisman(enumParam745):
-                                var19 = enumParam745;
+                                enumParam = enumParam745;
                             case BagItem(enumParam746):
-                                var19 = enumParam746;
+                                enumParam = enumParam746;
                             case __D_Passive:
-                                var19 = null;
+                                enumParam = null;
                             case Consumable(enumParam747):
-                                var19 = enumParam747;
+                                enumParam = enumParam747;
                             case PreciousLoot(enumParam748):
-                                var19 = enumParam748;
+                                enumParam = enumParam748;
                             case Meta(enumParam749):
-                                var19 = enumParam749;
+                                enumParam = enumParam749;
                             case Perk(enumParam750):
-                                var19 = enumParam750;
+                                enumParam = enumParam750;
                             case Skin(enumParam751):
-                                var19 = enumParam751;
+                                enumParam = enumParam751;
                             case Head(enumParam752):
-                                var19 = enumParam752;
+                                enumParam = enumParam752;
                             case Aspect(enumParam753):
-                                var19 = enumParam753;
+                                enumParam = enumParam753;
                             case BossRushStatueUnlock(enumParam754):
-                                var19 = enumParam754;
+                                enumParam = enumParam754;
                         }
-                        item14._itemData = dataItem12.byId.get(var19);
+                        item14._itemData = dataItem12.byId.get(enumParam);
                     }
-                    var506 = (cast item14._itemData);
+                    itemData12 = (cast item14._itemData);
                 }
-                var var560: Bool;
-                if (!(stompRight3 >= stompStart3 + cast(var506.props.distance, Float))) {
+                var flag5: Bool;
+                if (!(stompRight3 >= stompStart3 + cast(itemData12.props.distance, Float))) {
                     var map4: LevelMap;
                     map4 = this.owner._level.map;
                     var stompRight4: Int;
                     stompRight4 = Std.int(this.stompRight);
                     var stompY3: Int;
                     stompY3 = this.stompY;
-                    var560 = map4.hasColl(stompRight4, stompY3) && !this.checkIfCanDestroyCollision(Std.int(this.stompRight), this.stompY);
+                    flag5 = map4.hasColl(stompRight4, stompY3) && !this.checkIfCanDestroyCollision(Std.int(this.stompRight), this.stompY);
                 } else {
-                    var560 = true;
+                    flag5 = true;
                 }
-                var var586: Bool;
-                if (!var560) {
+                var flag6: Bool;
+                if (!flag5) {
                     var map5: LevelMap;
                     map5 = this.owner._level.map;
                     var stompRight5: Int;
                     stompRight5 = Std.int(this.stompRight);
-                    var var568: Int;
-                    var568 = this.stompY + 1;
-                    var586 = !(map5.hasColl(stompRight5, var568));
+                    var n2: Int;
+                    n2 = this.stompY + 1;
+                    flag6 = !(map5.hasColl(stompRight5, n2));
                 } else {
-                    var586 = true;
+                    flag6 = true;
                 }
-                if (var586) {
+                if (flag6) {
                     this.stompRight = -1.0;
                 }
             }
@@ -1025,39 +1025,39 @@ class SeismicStomp extends Power {
 
     public function checkIfCanDestroyCollision(caseX: Int, caseY: Int): Bool {
         var destroyedCollision: Bool = false;
-        var var15: Bool;
+        var flag: Bool;
         if (this.owner._level != null) {
-            var var9: Null<Int> = 5;
+            var n: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
             if (null != null) {
-                var15 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    var15 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
-                    if (var9 != null) {
-                        var15 = infosFlagsProps.gameplayFlags & 1 << cast(var9, Int) != 0;
+                    if (n != null) {
+                        flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                     } else {
                         if (null != null) {
-                            var15 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            var15 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
         } else {
-            var15 = false;
+            flag = false;
         }
-        if (var15) {
+        if (flag) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 if (entity.cx == caseX && entity.cy == caseY) {
                     var owner2: en.Hero;
                     owner2 = (cast this.owner : en.Hero);
-                    var var25: Rows.ItemRow2;
-                    var var30: String;
+                    var itemData: Rows.ItemRow2;
+                    var enumParam: String;
                     if (this.item == null) {
-                        var25 = null;
+                        itemData = null;
                     } else {
                         var item3: tool.InventItem;
                         item3 = this.item;
@@ -1068,37 +1068,37 @@ class SeismicStomp extends Power {
                             kind2 = item3.kind;
                             switch (kind2) {
                                 case Weapon(enumParam140):
-                                    var30 = enumParam140;
+                                    enumParam = enumParam140;
                                 case Active(enumParam141):
-                                    var30 = enumParam141;
+                                    enumParam = enumParam141;
                                 case Talisman(enumParam142):
-                                    var30 = enumParam142;
+                                    enumParam = enumParam142;
                                 case BagItem(enumParam143):
-                                    var30 = enumParam143;
+                                    enumParam = enumParam143;
                                 case __D_Passive:
-                                    var30 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam144):
-                                    var30 = enumParam144;
+                                    enumParam = enumParam144;
                                 case PreciousLoot(enumParam145):
-                                    var30 = enumParam145;
+                                    enumParam = enumParam145;
                                 case Meta(enumParam146):
-                                    var30 = enumParam146;
+                                    enumParam = enumParam146;
                                 case Perk(enumParam147):
-                                    var30 = enumParam147;
+                                    enumParam = enumParam147;
                                 case Skin(enumParam148):
-                                    var30 = enumParam148;
+                                    enumParam = enumParam148;
                                 case Head(enumParam149):
-                                    var30 = enumParam149;
+                                    enumParam = enumParam149;
                                 case Aspect(enumParam150):
-                                    var30 = enumParam150;
+                                    enumParam = enumParam150;
                                 case BossRushStatueUnlock(enumParam151):
-                                    var30 = enumParam151;
+                                    enumParam = enumParam151;
                             }
-                            item3._itemData = dataItem.byId.get(var30);
+                            item3._itemData = dataItem.byId.get(enumParam);
                         }
-                        var25 = (cast item3._itemData);
+                        itemData = (cast item3._itemData);
                     }
-                    tool.atk.AttackUtils.createFromHeroAndHit(owner2, var25.props.power, null, entity);
+                    tool.atk.AttackUtils.createFromHeroAndHit(owner2, itemData.props.power, null, entity);
                     if (Std.is(entity, en.inter.BreakableTile)) {
                         destroyedCollision = true;
                     }
@@ -1106,9 +1106,9 @@ class SeismicStomp extends Power {
                         if (nearEntity.cx == caseX && nearEntity.cy == caseY - 1 || nearEntity.cx == caseX && nearEntity.cy == caseY - 2) {
                             var owner3: en.Hero;
                             owner3 = (cast this.owner : en.Hero);
-                            var var39: Rows.ItemRow2;
+                            var itemData2: Rows.ItemRow2;
                             if (this.item == null) {
-                                var39 = null;
+                                itemData2 = null;
                             } else {
                                 var item4: tool.InventItem;
                                 item4 = this.item;
@@ -1119,37 +1119,37 @@ class SeismicStomp extends Power {
                                     kind3 = item4.kind;
                                     switch (kind3) {
                                         case Weapon(enumParam152):
-                                            var30 = enumParam152;
+                                            enumParam = enumParam152;
                                         case Active(enumParam153):
-                                            var30 = enumParam153;
+                                            enumParam = enumParam153;
                                         case Talisman(enumParam154):
-                                            var30 = enumParam154;
+                                            enumParam = enumParam154;
                                         case BagItem(enumParam155):
-                                            var30 = enumParam155;
+                                            enumParam = enumParam155;
                                         case __D_Passive:
-                                            var30 = null;
+                                            enumParam = null;
                                         case Consumable(enumParam156):
-                                            var30 = enumParam156;
+                                            enumParam = enumParam156;
                                         case PreciousLoot(enumParam157):
-                                            var30 = enumParam157;
+                                            enumParam = enumParam157;
                                         case Meta(enumParam158):
-                                            var30 = enumParam158;
+                                            enumParam = enumParam158;
                                         case Perk(enumParam159):
-                                            var30 = enumParam159;
+                                            enumParam = enumParam159;
                                         case Skin(enumParam160):
-                                            var30 = enumParam160;
+                                            enumParam = enumParam160;
                                         case Head(enumParam161):
-                                            var30 = enumParam161;
+                                            enumParam = enumParam161;
                                         case Aspect(enumParam162):
-                                            var30 = enumParam162;
+                                            enumParam = enumParam162;
                                         case BossRushStatueUnlock(enumParam163):
-                                            var30 = enumParam163;
+                                            enumParam = enumParam163;
                                     }
-                                    item4._itemData = dataItem2.byId.get(var30);
+                                    item4._itemData = dataItem2.byId.get(enumParam);
                                 }
-                                var39 = (cast item4._itemData);
+                                itemData2 = (cast item4._itemData);
                             }
-                            tool.atk.AttackUtils.createFromHeroAndHit(owner3, var39.props.power, null, nearEntity);
+                            tool.atk.AttackUtils.createFromHeroAndHit(owner3, itemData2.props.power, null, nearEntity);
                         }
                     }
                 }
@@ -1160,50 +1160,50 @@ class SeismicStomp extends Power {
 
     public function stompHit(inf: Rows.ItemRow2, scx: Float, scy: Int, dir: Int): Void {
         if (inf.props.distance != null) {
-            var var8: Float = scx - this.stompStart;
+            var value: Float = scx - this.stompStart;
             var varPow: Float;
-            var pow: Float = 1.0 - (var8 < 0.0 ? -var8 : var8) / cast(inf.props.distance, Float);
+            var pow: Float = 1.0 - (value < 0.0 ? -value : value) / cast(inf.props.distance, Float);
             varPow = pow;
         }
         this.owner._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, this.fxRc, this.fxC, this.fxBigRockTile, this.fxSmallRockTile);
-        var audioTmp2 = this.owner._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/active/stomp_char3.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
+        var audioTmp = this.owner._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/stomp_char3.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
         this.owner._level.viewport.shakeS(0.0, 0.3, 1.0);
         var owner2: Entity = this.owner;
         var e: tool.Team.TeamIterator;
         if (owner2._team == null) {
             e = null;
         } else {
-            var var91: tool.Team = owner2._team;
-            e = var91.opponentsIterator.reset(var91);
+            var team: tool.Team = owner2._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.owner) && e1.cy >= scy - 1 && scy >= e1.cy) {
-                var var109: Float = (e1.cx + e1.xr) * 24.0 - scx * 24.0;
-                var var140: Bool;
-                if ((var109 < 0.0 ? -var109 : var109) <= 48.0) {
+                var value2: Float = (e1.cx + e1.xr) * 24.0 - scx * 24.0;
+                var flag: Bool;
+                if ((value2 < 0.0 ? -value2 : value2) <= 48.0) {
                     var e1Cd: tool.Cooldown;
                     e1Cd = e1.cd;
-                    var var117: Int;
-                    var117 = 1386217472 | (this.item.permanentId & 2097151);
-                    var var122: Float;
-                    var122 = cast(inf.props.effectCD, Float) * e1.cd.baseFps;
-                    var var42: Bool;
-                    if (e1Cd.fastCheck.exists(var117)) {
-                        var42 = true;
+                    var n: Int;
+                    n = 1386217472 | (this.item.permanentId & 2097151);
+                    var value3: Float;
+                    value3 = cast(inf.props.effectCD, Float) * e1.cd.baseFps;
+                    var flag2: Bool;
+                    if (e1Cd.fastCheck.exists(n)) {
+                        flag2 = true;
                     } else {
-                        var var127: Float;
-                        e1Cd._setF(var117, var122, false);
-                        var42 = false;
+                        var value4: Float;
+                        e1Cd._setF(n, value3, false);
+                        flag2 = false;
                     }
-                    var140 = !var42;
+                    flag = !flag2;
                 } else {
-                    var140 = false;
+                    flag = false;
                 }
-                if (var140) {
+                if (flag) {
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromHeroItem((cast this.owner : en.Hero), this.item, inf.props.power);
                     a.addTag(7);
@@ -1213,37 +1213,37 @@ class SeismicStomp extends Power {
                     if (a.isSuccess()) {
                         var owner3: Entity;
                         owner3 = this.owner;
-                        var var150: Int = (e1 == null ? owner3.dir : ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
-                        e1.bump(var150 * cast(inf.props.bump, Float), 0.3, null);
+                        var dir2: Int = (e1 == null ? owner3.dir : ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
+                        e1.bump(dir2 * cast(inf.props.bump, Float), 0.3, null);
                     }
                 }
             }
         }
-        var var182: Bool;
+        var flag3: Bool;
         if (this.owner._level != null) {
-            var var52: Null<Int> = 5;
+            var n2: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
-            if (var52 != null) {
-                var182 = infosFlagsProps.gameplayFlags & 1 << cast(var52, Int) != 0;
+            if (n2 != null) {
+                flag3 = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
             } else {
                 if (null != null) {
-                    var182 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag3 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        var182 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                        flag3 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            var182 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            flag3 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            var182 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag3 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
         } else {
-            var182 = false;
+            flag3 = false;
         }
-        if (var182) {
+        if (flag3) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 if (entity.cx == Std.int(scx + dir) && entity.cy == scy) {
                     tool.atk.AttackUtils.createFromHeroAndHit((cast this.owner : en.Hero), inf.props.power, null, entity);
@@ -1272,26 +1272,26 @@ class SeismicStomp extends Power {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var32: Float;
+        var flag: Bool;
+        var value: Float;
         var get2: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var48: Bool;
+        var flag2: Bool;
         super.postUpdate();
         if (this.cd.fastCheck.exists(1377828864)) {
             var cd2: tool.Cooldown = this.cd;
-            var var6: Float = 0.001 * this.cd.baseFps;
+            var value2: Float = 0.001 * this.cd.baseFps;
             if (cd2.fastCheck.exists(1388314624)) {
-                var9 = true;
+                flag = true;
             } else {
-                cd2._setF(1388314624, var6, false);
-                var9 = false;
+                cd2._setF(1388314624, value2, false);
+                flag = false;
             }
-            var48 = !var9;
+            flag2 = !flag;
         } else {
-            var48 = false;
+            flag2 = false;
         }
-        if (var48) {
+        if (flag2) {
             tool.OnionSkin.fromEntity(this.owner, null, 16737860, cast 1, 0.5);
         }
     }

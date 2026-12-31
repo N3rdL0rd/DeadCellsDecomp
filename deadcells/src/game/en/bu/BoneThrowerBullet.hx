@@ -22,9 +22,9 @@ class BoneThrowerBullet extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
+        var spr: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-                spr2.set(assetsGameElements, "femur");
+                spr.set(assetsGameElements, "femur");
     }
 
     public override function fixedUpdate(): Void {
@@ -36,9 +36,9 @@ class BoneThrowerBullet extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        var var15: Float = spr2.rotation + (0.2 + Math.random() * -0.08000000000000002) * super.get_tmod() * this.dir;
-        spr2.rotation = var15;
+        var spr: HSprite = this.spr;
+        var rotation: Float = spr.rotation + (0.2 + Math.random() * -0.08000000000000002) * super.get_tmod() * this.dir;
+        spr.rotation = rotation;
     }
 
     public override function setSpriteTransform(): Void {

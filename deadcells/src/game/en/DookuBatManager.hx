@@ -29,9 +29,9 @@ class DookuBatManager extends Entity {
 
     public override function init(): Void {
         if (this.batBatch != null) {
-            var batBatch2: HSpriteBatch = this.batBatch;
-            if (batBatch2 != null && batBatch2.parent != null) {
-                batBatch2.parent.removeChild(batBatch2);
+            var batBatch: HSpriteBatch = this.batBatch;
+            if (batBatch != null && batBatch.parent != null) {
+                batBatch.parent.removeChild(batBatch);
             }
         }
         super.init();
@@ -50,28 +50,28 @@ class DookuBatManager extends Entity {
     }
 
     public function initBatPool(): Void {
-        var var1: Int = this.SIZE;
-        var var3: Array<en.bu.DookuBatBullet> = ([] : Array<en.bu.DookuBatBullet>);
-        if (var1 > 0) {
-            var3[var1 - 1] = cast null;
+        var size: Int = this.SIZE;
+        var pool: Array<en.bu.DookuBatBullet> = ([] : Array<en.bu.DookuBatBullet>);
+        if (size > 0) {
+            pool[size - 1] = cast null;
         }
-        this.POOL = var3;
-        var var19: Int = this.SIZE;
-        for (i in 0...var19) {
-            var var8: Array<en.bu.DookuBatBullet>;
-            var8 = cast this.POOL;
+        this.POOL = pool;
+        var size2: Int = this.SIZE;
+        for (i in 0...size2) {
+            var pool2: Array<en.bu.DookuBatBullet>;
+            pool2 = cast this.POOL;
             var dookuBatBullet: en.bu.DookuBatBullet;
             dookuBatBullet = new en.bu.DookuBatBullet(this.batBatch, this);
             dookuBatBullet.init();
-            var8[i] = dookuBatBullet;
+            pool2[i] = dookuBatBullet;
         }
     }
 
     public function createBat(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float, dir: Int, amp: Float = 0.15, frequency: Float = 0.09, splatters: Bool = true): en.bu.DookuBatBullet {
         var bat: en.bu.DookuBatBullet = this.POOL[this.CURIDX];
         this.CURIDX++;
-        var var24: Int = this.CURIDX;
-        if (var24 >= this.POOL.length) {
+        var curidx: Int = this.CURIDX;
+        if (curidx >= this.POOL.length) {
             this.CURIDX = 0;
         }
         bat.initOnPool(from, atk, ang, spd, dir, amp, frequency, splatters);
@@ -94,14 +94,14 @@ class DookuBatManager extends Entity {
     public override function destroy(): Void {
         super.destroy();
         if (this.batBatch != null) {
-            var batBatch2: HSpriteBatch = this.batBatch;
-            if (batBatch2 != null && batBatch2.parent != null) {
-                batBatch2.parent.removeChild(batBatch2);
+            var batBatch: HSpriteBatch = this.batBatch;
+            if (batBatch != null && batBatch.parent != null) {
+                batBatch.parent.removeChild(batBatch);
             }
         }
         if (this.POOL != null) {
-            var var6: Int = this.SIZE;
-            for (i in 0...var6) {
+            var size: Int = this.SIZE;
+            for (i in 0...size) {
                 if (this.POOL[i] != null) {
                     this.POOL[i].destroy();
                 }

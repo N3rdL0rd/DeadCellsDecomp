@@ -61,13 +61,13 @@ class LogoSplashscreen extends Process {
         var processHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var processWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var logoMT2: h2d.Bitmap = this.logoMT;
-        var var24: Float = 1.0 / ((this.logoMT.tile.height + this.heightOffset) / processHeight);
-        logoMT2.scaleX = var24;
-        logoMT2.scaleY = var24;
+        var scaleX: Float = 1.0 / ((this.logoMT.tile.height + this.heightOffset) / processHeight);
+        logoMT2.scaleX = scaleX;
+        logoMT2.scaleY = scaleX;
         var logoEvilEmpire2: h2d.Bitmap = this.logoEvilEmpire;
-        var var36: Float = 1.0 / ((this.logoEvilEmpire.tile.height + this.heightOffset) / processHeight);
-        logoEvilEmpire2.scaleX = var36;
-        logoEvilEmpire2.scaleY = var36;
+        var scaleX2: Float = 1.0 / ((this.logoEvilEmpire.tile.height + this.heightOffset) / processHeight);
+        logoEvilEmpire2.scaleX = scaleX2;
+        logoEvilEmpire2.scaleY = scaleX2;
         var bg2: h2d.Bitmap = this.bg;
         bg2.scaleX = processWidth;
         var bg3: h2d.Bitmap = this.bg;
@@ -155,47 +155,47 @@ class LogoSplashscreen extends Process {
 
     public override function update(): Void {
         super.update();
-        var controller2: tool.Controller.ControllerAccess = this.controller;
+        var controller: tool.Controller.ControllerAccess = this.controller;
         var rtAction:Int = 14;
-            var var83: Bool;
-        if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-            var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[rtAction]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtAction]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtAction])) {
-                var var49: Int;
-                var49 = parent2.get_bindings().primary[rtAction];
-                var var57: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var49 < 0) {
-                    var57 = false;
+            var flag: Bool;
+        if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer)) {
+            var parent: tool.Controller = controller.parent;
+            if (!parent.padIsPressed(parent.get_bindings().padA[rtAction]) && !parent.padIsPressed(parent.get_bindings().padB[rtAction]) && !parent.padIsPressed(parent.get_bindings().padC[rtAction])) {
+                var primary: Int;
+                primary = parent.get_bindings().primary[rtAction];
+                var isPressed: Bool;
+                if (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
+                    isPressed = false;
                 } else {
-                    var57 = hxd.Key.isPressed(var49);
+                    isPressed = hxd.Key.isPressed(primary);
                 }
-                var var17: Bool;
-                if (!var57) {
-                    var var61: Int;
-                    var61 = parent2.get_bindings().secondary[rtAction];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var61 < 0) {
-                        var17 = false;
+                var isPressed2: Bool;
+                if (!isPressed) {
+                    var secondary: Int;
+                    secondary = parent.get_bindings().secondary[rtAction];
+                    if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
+                        isPressed2 = false;
                     } else {
-                        var17 = hxd.Key.isPressed(var61);
+                        isPressed2 = hxd.Key.isPressed(secondary);
                     }
                 } else {
-                    var17 = true;
+                    isPressed2 = true;
                 }
-                if (!var17) {
-                    var var73: Int;
-                    var73 = parent2.get_bindings().third[rtAction];
-                    var var19: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0 || var73 < 0 ? false : hxd.Key.isPressed(var73);
-                    var83 = var19;
+                if (!isPressed2) {
+                    var third: Int;
+                    third = parent.get_bindings().third[rtAction];
+                    var isPressed3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third);
+                    flag = isPressed3;
                 } else {
-                    var83 = true;
+                    flag = true;
                 }
             } else {
-                var83 = true;
+                flag = true;
             }
         } else {
-            var83 = false;
+            flag = false;
         }
-        if (var83) {
+        if (flag) {
             this.next(true);
         }
         if (!this.ready) {

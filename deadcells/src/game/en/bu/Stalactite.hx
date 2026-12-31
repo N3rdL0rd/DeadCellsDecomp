@@ -24,28 +24,28 @@ class Stalactite extends en.Bullet {
         this.ignoreWalls = true;
         super.set_easeSpritePos(true);
         this.isAlwaysUpdated = true;
-        var var12: LevelMap = (this._level == null ? null : this._level.map);
-        this.groundY = (var12.getGroundY(this.cx, this.cy) + 1) * 24;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        this.groundY = (levelMap.getGroundY(this.cx, this.cy) + 1) * 24;
     }
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
+        var spr: HSprite = this.spr;
         var rtLib:SpriteLib = null;
         var rtRandom = Std.random;
-        var lib2: SpriteLib = spr2.lib;
+        var lib: SpriteLib = spr.lib;
         var rtFrame = 0;
-        if (rtFrame < 0 || !lib2.groups.exists("stalactite") || (lib2.groups.get("stalactite") : LibGroup).frames.length <= rtFrame) {
+        if (rtFrame < 0 || !lib.groups.exists("stalactite") || (lib.groups.get("stalactite") : LibGroup).frames.length <= rtFrame) {
             throw "Unknown group " + "stalactite";
         }
-        var var60: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("stalactite") : LibGroup).frames.length);
-                spr2.set(rtLib, "stalactite", var60);
-        var var34: Null<Float> = 0.5;
-        if (var34 == null) {
-            var34 = 1.0;
+        var n: Int = (rtRandom == null ? Std.random : rtRandom)((lib.groups.get("stalactite") : LibGroup).frames.length);
+                spr.set(rtLib, "stalactite", n);
+        var value: Null<Float> = 0.5;
+        if (value == null) {
+            value = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(9237234, 1.2 * cast(var34, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(9237234, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
@@ -65,8 +65,8 @@ class Stalactite extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.rotation = 0.0;
+        var spr: HSprite = this.spr;
+        spr.rotation = 0.0;
         if (!this.cd._hasSetF(1648361472, 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.3, 0.3);
         }

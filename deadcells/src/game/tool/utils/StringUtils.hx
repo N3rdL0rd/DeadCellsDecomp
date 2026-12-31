@@ -7,10 +7,10 @@ class StringUtils {
         var i: Int = s.length;
         var result: String = "";
         while (i > 0) {
-            var substring2: String = s.substring(i - 3, i);
-            var var12: String = substring2 + (i == s.length ? "" : ".");
-            var var13: String = var12 + result;
-            result = var13;
+            var substring: String = s.substring(i - 3, i);
+            var str: String = substring + (i == s.length ? "" : ".");
+            var str2: String = str + result;
+            result = str2;
             i -= 3;
         }
         return result;

@@ -37,54 +37,54 @@ class Ninja extends en.Mob {
         super.initSprite(atlas, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/ninja_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("roll", 12, cast 3, () -> this.crawlX >= 0);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
+        var flag: Bool;
+        var levelMap: LevelMap;
+        var n: Int;
+        var n2: Int;
+        var flag2: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
-                var18 = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                flag = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
                     var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 });
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             return false;
         }
-        return !var71;
+        return !flag2;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280));
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
+        var flag: Bool;
+        var levelMap: LevelMap;
+        var n: Int;
+        var n2: Int;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
-                var18 = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                flag = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
                     var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
                     var slopeX: Int = this.cx;
                     var slopeY: Int = this.cy;
                     slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 });
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -92,11 +92,11 @@ class Ninja extends en.Mob {
         this.spr.get_anim().registerStateAnim("run", 4, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim5: AnimManager = this.spr.get_anim();
-        var var104_src = ["land"];
-        var var30: Array<String> = ["idle"];
-        for (var104 in var104_src) {
-            for (var108 in var30) {
-                anim5.registerTransition(var104, var108, "rise", 1.0, false, null);
+        var value = ["land"];
+        var list: Array<String> = ["idle"];
+        for (item in value) {
+            for (item2 in list) {
+                anim5.registerTransition(item, item2, "rise", 1.0, false, null);
             }
         }
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
@@ -161,9 +161,9 @@ class Ninja extends en.Mob {
         return;
     };
         a.dynOnTouchEntity = (this_) -> {
-        var power2: Dynamic = inf.power;
-        var var18: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power2, var18);
+        var power: Dynamic = inf.power;
+        var n: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, n);
         tool.atk.AttackUtils.hit(a, this_);
         return;
     };
@@ -200,9 +200,9 @@ class Ninja extends en.Mob {
         }
     };
         a1.dynOnTouchEntity = (inf) -> {
-        var power2: Dynamic = inf1.power;
-        var var18: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power2, var18);
+        var power: Dynamic = inf1.power;
+        var n: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, n);
         tool.atk.AttackUtils.hit(a, inf);
         return;
     };
@@ -211,13 +211,13 @@ class Ninja extends en.Mob {
         s.dynOnChargeStart = function() {
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
             var eCd: tool.Cooldown = e.cd;
-            var var26: Float = Math.ffloor(1.2 * e.cd.baseFps * 1000.0) / 1000.0;
-            var fastCheck2: haxe.ds.IntMap<Dynamic> = eCd.fastCheck;
+            var frames: Float = Math.ffloor(1.2 * e.cd.baseFps * 1000.0) / 1000.0;
+            var fastCheck: haxe.ds.IntMap<Dynamic> = eCd.fastCheck;
             var get2: tool.Cooldown.ToolCdInst = eCd.fastCheck.get(-2101346304);
-            if (get2 != null && var26 < get2.frames && false) {
+            if (get2 != null && frames < get2.frames && false) {
                 continue;
             }
-            if (var26 <= 0.0 && get2 != null) {
+            if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     eCd.cdList.remove(get2);
                     get2.frames = 0.0;
@@ -225,9 +225,9 @@ class Ninja extends en.Mob {
                 }
             } else {
                 if (get2 != null) {
-                    get2.frames = var26;
+                    get2.frames = frames;
                 } else {
-                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2101346304, var26);
+                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2101346304, frames);
                     eCd.fastCheck.set(-2101346304, cdInst);
                     eCd.cdList.push(cdInst);
                 }
@@ -241,11 +241,11 @@ class Ninja extends en.Mob {
         }
         var arg0ATarget: Entity = this.aTarget;
         var aTargetCx: Int = this.aTarget.cx;
-        var var7: Int = (arg0ATarget == null ? this.dir : ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var tcx: Int = aTargetCx + var7 * 3;
-        var var12: LevelMap = (this._level == null ? null : this._level.map);
+        var dir: Int = (arg0ATarget == null ? this.dir : ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var tcx: Int = aTargetCx + dir * 3;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var arg0Cy: Int = this.cy;
-        if (!(var12.hasColl(tcx, arg0Cy))) {
+        if (!(levelMap.hasColl(tcx, arg0Cy))) {
             this.spr.get_anim().stopWithStateAnims();
             this.disableRepellingForS(99999.0, true);
             this.cancelVelocities();
@@ -255,14 +255,14 @@ class Ninja extends en.Mob {
             }
             this.unlockAi();
             var arg0ATarget2: Entity = this.aTarget;
-            var var58: Int = (arg0ATarget2 == null ? this.dir : ((arg0ATarget2.cx + arg0ATarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            this.dx = var58 * 1.2;
+            var dir2: Int = (arg0ATarget2 == null ? this.dir : ((arg0ATarget2.cx + arg0ATarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            this.dx = dir2 * 1.2;
             this.crawlX = tcx;
             var arg0Cd: tool.Cooldown = this.cd;
-            var var81: Float = Math.ffloor(1.33 * this.cd.baseFps * 1000.0) / 1000.0;
+            var frames2: Float = Math.ffloor(1.33 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(-2103443456);
-            if (get2 == null || !(var81 < get2.frames) || !false) {
-                if (var81 <= 0.0 && get2 != null) {
+            if (get2 == null || !(frames2 < get2.frames) || !false) {
+                if (frames2 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -270,9 +270,9 @@ class Ninja extends en.Mob {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var81;
+                        get2.frames = frames2;
                     } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2103443456, var81);
+                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2103443456, frames2);
                         arg0Cd.fastCheck.set(-2103443456, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -288,10 +288,10 @@ class Ninja extends en.Mob {
         s.playChargeSfx(null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var var39: Float = Math.ffloor((0.8 + Math.random() * 0.5999999999999999) * cd3.baseFps * 1000.0) / 1000.0;
+        var frames3: Float = Math.ffloor((0.8 + Math.random() * 0.5999999999999999) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-2099249152);
-        if (get2 == null || !(var39 < get2.frames) || !false) {
-            if (var39 <= 0.0 && get2 != null) {
+        if (get2 == null || !(frames3 < get2.frames) || !false) {
+            if (frames3 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
                     get2.frames = 0.0;
@@ -299,9 +299,9 @@ class Ninja extends en.Mob {
                 }
             } else {
                 if (get2 != null) {
-                    get2.frames = var39;
+                    get2.frames = frames3;
                 } else {
-                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2099249152, var39);
+                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2099249152, frames3);
                     cd2.fastCheck.set(-2099249152, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -317,25 +317,25 @@ class Ninja extends en.Mob {
     };
         s.setTimers(inf3.charge, inf3.coolDown, null);
         var inf4: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
-        var s1: OldSkill = super.createOldSkill(inf4.id, function(__lam0: Float): Void {
+        var s1: OldSkill = super.createOldSkill(inf4.id, function(value: Float): Void {
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 9711313);
             var teleportToCx: Int = this.teleportTo.cx;
-            var var66: Int;
+            var dir3: Int;
             if (this.cx < teleportToCx) {
-                var66 = 1;
+                dir3 = 1;
             } else {
                 var teleportToCx2: Int = this.teleportTo.cx;
                 if (teleportToCx2 < this.cx) {
-                    var66 = -1;
+                    dir3 = -1;
                 } else {
-                    var66 = this.dir;
+                    dir3 = this.dir;
                 }
             }
-            var var74: Int = (var66 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var74) {
-                this.onDirChange(var74);
+            var dir4: Int = (dir3 >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir4) {
+                this.onDirChange(dir4);
             }
-            @:bypassAccessor this.dir = var74;
+            @:bypassAccessor this.dir = dir4;
             this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
             this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             s.playReleaseSfx(null, null);
@@ -345,32 +345,32 @@ class Ninja extends en.Mob {
         s1.setTimers(inf4.charge, inf4.coolDown, null);
         s1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
         s1.dynOnChargeStart = () -> {
-        var var61: Float;
-        var var63: Float;
-        var var31: Bool;
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var value2: Float;
+        var value3: Float;
+        var flag: Bool;
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
             if (e != this) {
                 if (e == null) {
-                    var61 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     if (e == null) {
-                        var63 = 99999.0;
+                        value3 = 99999.0;
                     } else {
                         var roundtripScale: Float = 0.020833333333333332;
-                        var var72: Float = this.cx + this.xr - (e.cx + e.xr);
-                        var var88: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                        var63 = var72 * var72 + var88 * var88;
+                        var value4: Float = this.cx + this.xr - (e.cx + e.xr);
+                        var value5: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                        value3 = value4 * value4 + value5 * value5;
                     }
-                    var61 = Math.sqrt(var63);
+                    value2 = Math.sqrt(value3);
                 }
-                var31 = var61 <= 5.0;
+                flag = value2 <= 5.0;
             } else {
-                var31 = false;
+                flag = false;
             }
-            if (var31) {
+            if (flag) {
                 var eCd: tool.Cooldown = e.cd;
                 var eCd2: tool.Cooldown = e.cd;
                 eCd._setF(-2097152000, cast(inf4.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * eCd2.baseFps, false);
@@ -391,104 +391,104 @@ class Ninja extends en.Mob {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
-        var var17: Bool;
+        var flag: Bool;
         if (this.life > 0 && !this.destroyed && a.source != null && Std.is(a.source, en.Hero)) {
             var aSource2: Entity = a.source;
-            var var9: Float;
+            var value: Float;
             if (aSource2 == null) {
-                var9 = 99999.0;
+                value = 99999.0;
             } else {
-                var var33: Float;
+                var value2: Float;
                 if (aSource2 == null) {
-                    var33 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var var40: Float;
-                    var40 = this.cx + this.xr - (aSource2.cx + aSource2.xr);
-                    var var53: Float;
-                    var53 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aSource2.cy + aSource2.yr - 0.020833333333333332 * aSource2.hei);
-                    var33 = var40 * var40 + var53 * var53;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (aSource2.cx + aSource2.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aSource2.cy + aSource2.yr - 0.020833333333333332 * aSource2.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var9 = Math.sqrt(var33);
+                value = Math.sqrt(value2);
             }
-            var17 = var9 <= 9.0;
+            flag = value <= 9.0;
         } else {
-            var17 = false;
+            flag = false;
         }
-        var var18: Bool;
-        if (var17) {
+        var flag2: Bool;
+        if (flag) {
             var aSource3: Entity = a.source;
-            var18 = aSource3.dir == ((this.cx + this.xr) * 24.0 < (aSource3.cx + aSource3.xr) * 24.0 ? -1 : 1);
+            flag2 = aSource3.dir == ((this.cx + this.xr) * 24.0 < (aSource3.cx + aSource3.xr) * 24.0 ? -1 : 1);
         } else {
-            var18 = false;
+            flag2 = false;
         }
-        var var22: Bool;
-        if (var18) {
+        var flag3: Bool;
+        if (flag2) {
             var aSource4: Entity = a.source;
             var aSource: Entity = a.source;
-            var var75: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var var89: Float;
+            var dir: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var value5: Float;
             if (aSource4.get_pf() == null) {
-                var89 = 0.0;
+                value5 = 0.0;
             } else {
-                var var93: Float;
-                var93 = aSource4.cx + aSource4.xr;
-                var var95: Int;
-                if (var75 == -1) {
-                    var95 = aSource4.get_pf().left;
+                var value6: Float;
+                value6 = aSource4.cx + aSource4.xr;
+                var left: Int;
+                if (dir == -1) {
+                    left = aSource4.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = aSource4.get_pf();
-                    var95 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var103: Float;
-                var103 = var93 - var95;
-                var89 = (var103 < 0.0 ? -var103 : var103);
+                var value7: Float;
+                value7 = value6 - left;
+                value5 = (value7 < 0.0 ? -value7 : value7);
             }
-            var22 = var89 >= 3.0;
+            flag3 = value5 >= 3.0;
         } else {
-            var22 = false;
+            flag3 = false;
         }
-        if (var22) {
+        if (flag3) {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(-2095054848, 2.0 * this.cd.baseFps, false);
         }
     }
 
     public override function behaviourAi(): Void {
-        var var20: Bool;
-        var20 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (!var20 || super.get_pf() == null) {
+        var flag: Bool;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (!flag || super.get_pf() == null) {
             return;
         }
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            var var34: Bool;
+            var flag2: Bool;
             if (super.canTeleportNow() && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf()) {
                 var aTarget5: Entity;
                 aTarget5 = this.aTarget;
-                var var120: Float;
+                var value: Float;
                 if (aTarget5 == null) {
-                    var120 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var121: Float;
+                    var value2: Float;
                     if (aTarget5 == null) {
-                        var121 = 99999.0;
+                        value2 = 99999.0;
                     } else {
                         var roundtripScale: Float = 0.020833333333333332;
-                        var var128: Float;
-                        var128 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                        var var141: Float;
-                        var141 = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
-                        var121 = var128 * var128 + var141 * var141;
+                        var value3: Float;
+                        value3 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                        var value4: Float;
+                        value4 = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
+                        value2 = value3 * value3 + value4 * value4;
                     }
-                    var120 = Math.sqrt(var121);
+                    value = Math.sqrt(value2);
                 }
-                var34 = var120 <= 40.0;
+                flag2 = value <= 40.0;
             } else {
-                var34 = false;
+                flag2 = false;
             }
-            if (var34 && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000) && !this.cd._hasSetS(-2092957696, 0.3, false) && !super.moveBlocked()) {
+            if (flag2 && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000) && !this.cd._hasSetS(-2092957696, 0.3, false) && !super.moveBlocked()) {
                 var pfCells: Array<Int>;
                 pfCells = ([] : Array<Int>);
                 var pf: Platform;
@@ -517,12 +517,12 @@ class Ninja extends en.Mob {
                     if (this.teleportTo == null) {
                         this.teleportTo = new tool.CPoint(0, 0);
                     }
-                    var teleportTo2: tool.CPoint;
-                    teleportTo2 = this.teleportTo;
+                    var teleportTo: tool.CPoint;
+                    teleportTo = this.teleportTo;
                     var walkY2: Int;
                     walkY2 = this.aTarget.get_pf().walkY;
-                    teleportTo2.cx = cast(x1, Int);
-                    teleportTo2.cy = walkY2;
+                    teleportTo.cx = cast(x1, Int);
+                    teleportTo.cy = walkY2;
                     super.getOldSkill("teleport").prepare(null);
                 }
             }
@@ -530,101 +530,101 @@ class Ninja extends en.Mob {
                 if (!this.cd.fastCheck.exists(-2101346304) && !super.hasSkillCharging() && super.getOldSkill("crawl").isReady()) {
                     var aTarget6: Entity;
                     aTarget6 = this.aTarget;
-                    var var338: Float;
+                    var value5: Float;
                     if (aTarget6 == null) {
-                        var338 = 99999.0;
+                        value5 = 99999.0;
                     } else {
-                        var var340: Float;
+                        var value6: Float;
                         if (aTarget6 == null) {
-                            var340 = 99999.0;
+                            value6 = 99999.0;
                         } else {
                             var roundtripScale: Float = 0.020833333333333332;
-                            var var350: Float;
-                            var350 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                            var var365: Float;
-                            var365 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
-                            var340 = var350 * var350 + var365 * var365;
+                            var value7: Float;
+                            value7 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                            var value8: Float;
+                            value8 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                            value6 = value7 * value7 + value8 * value8;
                         }
-                        var338 = Math.sqrt(var340);
+                        value5 = Math.sqrt(value6);
                     }
-                    var var385: Bool;
-                    if (var338 <= 9.0) {
+                    var flag3: Bool;
+                    if (value5 <= 9.0) {
                         var aTarget2: Entity;
                         aTarget2 = this.aTarget;
-                        var385 = aTarget2.dir == ((aTarget2.cx + aTarget2.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
+                        flag3 = aTarget2.dir == ((aTarget2.cx + aTarget2.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
                     } else {
-                        var385 = false;
+                        flag3 = false;
                     }
-                    var var57: Bool;
-                    if (var385) {
+                    var flag4: Bool;
+                    if (flag3) {
                         var aTarget7: Entity;
                         aTarget7 = this.aTarget;
                         var aTarget3: Entity;
                         aTarget3 = this.aTarget;
-                        var var387: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
-                        var var402: Float;
+                        var dir3: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+                        var value9: Float;
                         if (aTarget7.get_pf() == null) {
-                            var402 = 0.0;
+                            value9 = 0.0;
                         } else {
-                            var var406: Float;
-                            var406 = aTarget7.cx + aTarget7.xr;
-                            var var409: Int;
-                            if (var387 == -1) {
-                                var409 = aTarget7.get_pf().left;
+                            var value10: Float;
+                            value10 = aTarget7.cx + aTarget7.xr;
+                            var left: Int;
+                            if (dir3 == -1) {
+                                left = aTarget7.get_pf().left;
                             } else {
                                 var pf2: Platform;
                                 pf2 = aTarget7.get_pf();
-                                var409 = pf2.left + pf2.wid - 1 + 1;
+                                left = pf2.left + pf2.wid - 1 + 1;
                             }
-                            var var418: Float;
-                            var418 = var406 - var409;
-                            var402 = (var418 < 0.0 ? -var418 : var418);
+                            var value11: Float;
+                            value11 = value10 - left;
+                            value9 = (value11 < 0.0 ? -value11 : value11);
                         }
-                        var57 = var402 >= 3.0;
+                        flag4 = value9 >= 3.0;
                     } else {
-                        var57 = false;
+                        flag4 = false;
                     }
-                    if (var57) {
+                    if (flag4) {
                         if (this.cd.fastCheck.exists(-2095054848)) {
                             super.getOldSkill("crawl").prepare(null);
                         } else {
                             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
-                                var var60: Bool;
+                                var flag5: Bool;
                                 if (e != this) {
-                                    var var440: Float;
+                                    var value12: Float;
                                     if (e == null) {
-                                        var440 = 99999.0;
+                                        value12 = 99999.0;
                                     } else {
-                                        var var442: Float;
+                                        var value13: Float;
                                         if (e == null) {
-                                            var442 = 99999.0;
+                                            value13 = 99999.0;
                                         } else {
                                             var roundtripScale: Float = 0.020833333333333332;
-                                            var var452: Float;
-                                            var452 = this.cx + this.xr - (e.cx + e.xr);
-                                            var var466: Float;
-                                            var466 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                                            var442 = var452 * var452 + var466 * var466;
+                                            var value14: Float;
+                                            value14 = this.cx + this.xr - (e.cx + e.xr);
+                                            var value15: Float;
+                                            value15 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                                            value13 = value14 * value14 + value15 * value15;
                                         }
-                                        var440 = Math.sqrt(var442);
+                                        value12 = Math.sqrt(value13);
                                     }
-                                    var60 = var440 <= 6.0;
+                                    flag5 = value12 <= 6.0;
                                 } else {
-                                    var60 = false;
+                                    flag5 = false;
                                 }
-                                var var61: Bool;
-                                if (var60) {
+                                var flag6: Bool;
+                                if (flag5) {
                                     var aTarget8: Entity;
                                     aTarget8 = this.aTarget;
                                     var aTarget9: Entity;
                                     aTarget9 = this.aTarget;
-                                    var var474: Int = (aTarget8 == null ? e.dir : ((e.cx + e.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
-                                    var var487: Int = (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1));
-                                    var61 = var474 == var487;
+                                    var dir4: Int = (aTarget8 == null ? e.dir : ((e.cx + e.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
+                                    var dir5: Int = (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1));
+                                    flag6 = dir4 == dir5;
                                 } else {
-                                    var61 = false;
+                                    flag6 = false;
                                 }
-                                if (var61) {
+                                if (flag6) {
                                     super.getOldSkill("crawl").prepare(null);
                                     return;
                                 }
@@ -632,115 +632,115 @@ class Ninja extends en.Mob {
                         }
                     }
                 }
-                var var544: Bool;
+                var flag7: Bool;
                 if (!this.cd.fastCheck.exists(538968064) && !super.hasSkillCharging()) {
                     var aTarget10: Entity;
                     aTarget10 = this.aTarget;
-                    var var511: Float;
+                    var value16: Float;
                     if (aTarget10 == null) {
-                        var511 = 99999.0;
+                        value16 = 99999.0;
                     } else {
-                        var var513: Float;
+                        var value17: Float;
                         if (aTarget10 == null) {
-                            var513 = 99999.0;
+                            value17 = 99999.0;
                         } else {
                             var roundtripScale: Float = 0.020833333333333332;
-                            var var523: Float;
-                            var523 = this.cx + this.xr - (aTarget10.cx + aTarget10.xr);
-                            var var538: Float;
-                            var538 = this.cy + this.yr - roundtripScale * this.hei - (aTarget10.cy + aTarget10.yr - roundtripScale * aTarget10.hei);
-                            var513 = var523 * var523 + var538 * var538;
+                            var value18: Float;
+                            value18 = this.cx + this.xr - (aTarget10.cx + aTarget10.xr);
+                            var value19: Float;
+                            value19 = this.cy + this.yr - roundtripScale * this.hei - (aTarget10.cy + aTarget10.yr - roundtripScale * aTarget10.hei);
+                            value17 = value18 * value18 + value19 * value19;
                         }
-                        var511 = Math.sqrt(var513);
+                        value16 = Math.sqrt(value17);
                     }
-                    var544 = var511 <= 5.0;
+                    flag7 = value16 <= 5.0;
                 } else {
-                    var544 = false;
+                    flag7 = false;
                 }
-                var var560: Bool;
-                if (var544) {
+                var flag8: Bool;
+                if (flag7) {
                     var aTarget11: Entity;
                     aTarget11 = this.aTarget;
-                    var dir2: Int;
-                    dir2 = this.dir;
-                    var var547: Int = (aTarget11 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0 ? -1 : 1));
-                    var560 = dir2 == var547;
+                    var dir: Int;
+                    dir = this.dir;
+                    var dir6: Int = (aTarget11 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0 ? -1 : 1));
+                    flag8 = dir == dir6;
                 } else {
-                    var560 = false;
+                    flag8 = false;
                 }
-                if (var560) {
+                if (flag8) {
                     var aTarget12: Entity;
                     aTarget12 = this.aTarget;
-                    var var562: Int = (aTarget12 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget12.cx + aTarget12.xr) * 24.0 ? -1 : 1));
-                    var var577: Float;
+                    var dir7: Int = (aTarget12 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget12.cx + aTarget12.xr) * 24.0 ? -1 : 1));
+                    var value20: Float;
                     if (super.get_pf() == null) {
-                        var577 = 0.0;
+                        value20 = 0.0;
                     } else {
-                        var var581: Float;
-                        var581 = this.cx + this.xr;
-                        var var585: Int;
-                        if (-var562 == -1) {
-                            var585 = super.get_pf().left;
+                        var value21: Float;
+                        value21 = this.cx + this.xr;
+                        var left2: Int;
+                        if (-dir7 == -1) {
+                            left2 = super.get_pf().left;
                         } else {
                             var pf3: Platform;
                             pf3 = super.get_pf();
-                            var585 = pf3.left + pf3.wid - 1 + 1;
+                            left2 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var var594: Float;
-                        var594 = var581 - var585;
-                        var577 = (var594 < 0.0 ? -var594 : var594);
+                        var value22: Float;
+                        value22 = value21 - left2;
+                        value20 = (value22 < 0.0 ? -value22 : value22);
                     }
-                    var var629: Bool;
-                    if (var577 > 4.0 && super.getOldSkill("jumpBack").isReady()) {
+                    var flag9: Bool;
+                    if (value20 > 4.0 && super.getOldSkill("jumpBack").isReady()) {
                         if (Std.is(this.aTarget, en.Hero)) {
                             var aTarget4: en.Hero;
                             aTarget4 = (cast this.aTarget : en.Hero);
                             if (en.Hero.MAX_NEARBY_DIST < 5) {
                                 throw 'Cannot count nearby mobs at dist ${5} (max=${en.Hero.MAX_NEARBY_DIST})';
                             }
-                            var629 = aTarget4.nearbyMobCounts[5] >= 3;
+                            flag9 = aTarget4.nearbyMobCounts[5] >= 3;
                         } else {
-                            var629 = true;
+                            flag9 = true;
                         }
                     } else {
-                        var629 = false;
+                        flag9 = false;
                     }
-                    if (var629) {
+                    if (flag9) {
                         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
-                            var var674: Bool;
+                            var flag10: Bool;
                             if (e != this) {
-                                var var641: Float;
+                                var value23: Float;
                                 if (e == null) {
-                                    var641 = 99999.0;
+                                    value23 = 99999.0;
                                 } else {
-                                    var var643: Float;
+                                    var value24: Float;
                                     if (e == null) {
-                                        var643 = 99999.0;
+                                        value24 = 99999.0;
                                     } else {
                                         var roundtripScale: Float = 0.020833333333333332;
-                                        var var653: Float;
-                                        var653 = this.cx + this.xr - (e.cx + e.xr);
-                                        var var668: Float;
-                                        var668 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                                        var643 = var653 * var653 + var668 * var668;
+                                        var value25: Float;
+                                        value25 = this.cx + this.xr - (e.cx + e.xr);
+                                        var value26: Float;
+                                        value26 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                                        value24 = value25 * value25 + value26 * value26;
                                     }
-                                    var641 = Math.sqrt(var643);
+                                    value23 = Math.sqrt(value24);
                                 }
-                                var674 = var641 <= 3.0;
+                                flag10 = value23 <= 3.0;
                             } else {
-                                var674 = false;
+                                flag10 = false;
                             }
-                            if (var674) {
+                            if (flag10) {
                                 var eCd: tool.Cooldown;
                                 eCd = e.cd;
-                                var var682: Float;
-                                var682 = Math.ffloor(e.cd.baseFps * 1000.0) / 1000.0;
+                                var frames: Float;
+                                frames = Math.ffloor(e.cd.baseFps * 1000.0) / 1000.0;
                                 var get3: tool.Cooldown.ToolCdInst;
                                 get3 = eCd.fastCheck.get(538968064);
-                                if (get3 != null && var682 < get3.frames && false) {
+                                if (get3 != null && frames < get3.frames && false) {
                                     continue;
                                 }
-                                if (var682 <= 0.0 && get3 != null) {
+                                if (frames <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         eCd.cdList.remove(get3);
                                         get3.frames = 0.0;
@@ -748,12 +748,12 @@ class Ninja extends en.Mob {
                                     }
                                 } else {
                                     if (get3 != null) {
-                                        get3.frames = var682;
+                                        get3.frames = frames;
                                     } else {
-                                        var cdInst2: tool.Cooldown.ToolCdInst;
-                                        cdInst2 = new tool.Cooldown.ToolCdInst(538968064, var682);
-                                        eCd.fastCheck.set(538968064, cdInst2);
-                                        eCd.cdList.push(cdInst2);
+                                        var cdInst: tool.Cooldown.ToolCdInst;
+                                        cdInst = new tool.Cooldown.ToolCdInst(538968064, frames);
+                                        eCd.fastCheck.set(538968064, cdInst);
+                                        eCd.cdList.push(cdInst);
                                     }
                                 }
                             }
@@ -761,75 +761,75 @@ class Ninja extends en.Mob {
                         super.getOldSkill("jumpBack").prepare(null);
                     }
                 }
-                var var744: Bool;
+                var flag11: Bool;
                 if (!this.cd.fastCheck.exists(-2099249152)) {
                     var aTarget13: Entity;
                     aTarget13 = this.aTarget;
-                    var var711: Float;
+                    var value27: Float;
                     if (aTarget13 == null) {
-                        var711 = 99999.0;
+                        value27 = 99999.0;
                     } else {
-                        var var713: Float;
+                        var value28: Float;
                         if (aTarget13 == null) {
-                            var713 = 99999.0;
+                            value28 = 99999.0;
                         } else {
                             var roundtripScale: Float = 0.020833333333333332;
-                            var var723: Float;
-                            var723 = this.cx + this.xr - (aTarget13.cx + aTarget13.xr);
-                            var var738: Float;
-                            var738 = this.cy + this.yr - roundtripScale * this.hei - (aTarget13.cy + aTarget13.yr - roundtripScale * aTarget13.hei);
-                            var713 = var723 * var723 + var738 * var738;
+                            var value29: Float;
+                            value29 = this.cx + this.xr - (aTarget13.cx + aTarget13.xr);
+                            var value30: Float;
+                            value30 = this.cy + this.yr - roundtripScale * this.hei - (aTarget13.cy + aTarget13.yr - roundtripScale * aTarget13.hei);
+                            value28 = value29 * value29 + value30 * value30;
                         }
-                        var711 = Math.sqrt(var713);
+                        value27 = Math.sqrt(value28);
                     }
-                    var744 = var711 <= 3.0;
+                    flag11 = value27 <= 3.0;
                 } else {
-                    var744 = true;
+                    flag11 = true;
                 }
-                if (var744) {
+                if (flag11) {
                     super.lookAtDelayed(this.aTarget);
                     this.move.stop();
                 } else {
                     this.move.goto(this.aTarget.cx, this.aTarget.cy);
                 }
             } else {
-                var var757: Float;
-                var757 = this.cx - this.aTarget.cx;
-                if ((var757 < 0.0 ? -var757 : var757) <= 4.0) {
+                var value31: Float;
+                value31 = this.cx - this.aTarget.cx;
+                if ((value31 < 0.0 ? -value31 : value31) <= 4.0) {
                     this.move.stop();
                 } else {
                     var aTarget14: Entity;
                     aTarget14 = this.aTarget;
-                    var var763: Int = (aTarget14 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget14.cx + aTarget14.xr) * 24.0 ? -1 : 1));
-                    var var778: Float;
+                    var dir8: Int = (aTarget14 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget14.cx + aTarget14.xr) * 24.0 ? -1 : 1));
+                    var value32: Float;
                     if (super.get_pf() == null) {
-                        var778 = 0.0;
+                        value32 = 0.0;
                     } else {
-                        var var782: Float;
-                        var782 = this.cx + this.xr;
-                        var var785: Int;
-                        if (var763 == -1) {
-                            var785 = super.get_pf().left;
+                        var value33: Float;
+                        value33 = this.cx + this.xr;
+                        var left3: Int;
+                        if (dir8 == -1) {
+                            left3 = super.get_pf().left;
                         } else {
                             var pf4: Platform;
                             pf4 = super.get_pf();
-                            var785 = pf4.left + pf4.wid - 1 + 1;
+                            left3 = pf4.left + pf4.wid - 1 + 1;
                         }
-                        var var794: Float;
-                        var794 = var782 - var785;
-                        var778 = (var794 < 0.0 ? -var794 : var794);
+                        var value34: Float;
+                        value34 = value33 - left3;
+                        value32 = (value34 < 0.0 ? -value34 : value34);
                     }
-                    if (var778 <= 1.0) {
+                    if (value32 <= 1.0) {
                         super.lookAtDelayed(this.aTarget);
                         super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                     } else {
-                        var move2: tool.AutoMove;
-                        move2 = this.move;
+                        var move: tool.AutoMove;
+                        move = this.move;
                         var pf5: Platform;
                         pf5 = super.get_pf();
                         var aTarget15: Entity;
                         aTarget15 = this.aTarget;
-                        move2.goto(((aTarget15 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget15.cx + aTarget15.xr) * 24.0 ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
+                        move.goto(((aTarget15 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget15.cx + aTarget15.xr) * 24.0 ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
                     }
                 }
             }

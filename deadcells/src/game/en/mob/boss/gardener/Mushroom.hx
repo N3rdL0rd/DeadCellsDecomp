@@ -50,9 +50,9 @@ class Mushroom extends en.Interactive {
     }
 
     public function createMushroom(): Void {
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_gardener_mushroom_popUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_mushroom_popUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.spr.get_anim().resumeCurrentAnim();
         this.spr.get_anim().unsuspend();
         var cd2: tool.Cooldown = this.cd;
@@ -66,13 +66,13 @@ class Mushroom extends en.Interactive {
         }
         this.updateColorTeam();
         if (this.sideOfTheRoom != 0) {
-            var var125: Int = (this.sideOfTheRoom >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var125) {
-                this.onDirChange(var125);
+            var dir: Int = (this.sideOfTheRoom >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var125;
-            var spr2: HSprite = this.spr;
-            spr2.scaleX = this.sideOfTheRoom;
+            @:bypassAccessor this.dir = dir;
+            var spr: HSprite = this.spr;
+            spr.scaleX = this.sideOfTheRoom;
         }
     }
 
@@ -84,150 +84,150 @@ class Mushroom extends en.Interactive {
             super.set_team(this.coll._team);
             this.killCounter = Std.int(cast(this.inf.props.duration, Float) * 30.0);
             this.radius = this.inf.radius * 24.0;
-            var var69: Float = cast(this.inf.props.life, Float) * 9999.0;
-            this.life = Std.int(var69);
+            var value: Float = cast(this.inf.props.life, Float) * 9999.0;
+            this.life = Std.int(value);
             this.maxLife = Std.int(cast(this.inf.props.life, Float) * 9999.0);
             this.duration = cast(this.inf.props.duration, Float);
             var infPower: Dynamic = this.inf.power;
-            var var83: Float;
+            var infPower3: Float;
             var rangeRng: libs.Rand = null;
             var rangeDeterministic: Bool = false;
             if (infPower == null) {
-                var83 = 0.0;
+                infPower3 = 0.0;
             } else {
                 var typeof2: Type.ValueType;
                 typeof2 = Type.typeof(infPower);
                 switch (typeof2) {
                     case TInt, TFloat:
-                        var83 = cast(infPower, Float);
+                        infPower3 = cast(infPower, Float);
                     case TBool:
-                        var83 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
+                        infPower3 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
                     case TClass(var27):
                         if (var27 != hl.types.ArrayBase) {
                             if (var27 != String) {
-                                var83 = 0.0;
+                                infPower3 = 0.0;
                             } else {
-                                var var41: String = (infPower == null ? null : Std.string(infPower));
-                                var83 = cast(Std.parseInt("0x" + var41.substr(1, 999)), Int);
+                                var infPower4: String = (infPower == null ? null : Std.string(infPower));
+                                infPower3 = cast(Std.parseInt("0x" + infPower4.substr(1, 999)), Int);
                             }
                         } else {
-                            var var30: Array<Float>;
-                            var30 = infPower;
-                            if (var30.length == 1) {
+                            var infPower5: Array<Float>;
+                            infPower5 = infPower;
+                            if (infPower5.length == 1) {
                                 if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                    var var99: Float;
-                                    var99 = var30[0];
-                                    var var34: Float;
+                                    var infPower6: Float;
+                                    infPower6 = infPower5[0];
+                                    var value2: Float;
                                     if (rangeRng == null) {
-                                        var34 = 0.9 + Math.random() * 0.20000000000000007;
+                                        value2 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var var109: Float;
-                                        var109 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                        rangeRng.seed = var109;
-                                        var34 = 0.9 + ((Std.int(var109) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var seed: Float;
+                                        seed = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = seed;
+                                        value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var var121: Float;
-                                    var121 = var99 * var34;
-                                    var var134: Float = (Type.typeof(var30[0]) == Type.ValueType.TInt ? Std.int((var121 > 0.0 ? var121 + 0.5 : (var121 < 0.0 ? var121 - 0.5 : 0.0))) : var121);
-                                    var83 = var134;
+                                    var value3: Float;
+                                    value3 = infPower6 * value2;
+                                    var value4: Float = (Type.typeof(infPower5[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
+                                    infPower3 = value4;
                                 } else {
-                                    var83 = var30[0];
+                                    infPower3 = infPower5[0];
                                 }
                             } else {
                                 if (rangeDeterministic) {
-                                    var83 = (var30[0] + var30[1]) * 0.5;
+                                    infPower3 = (infPower5[0] + infPower5[1]) * 0.5;
                                 } else {
                                     if (rangeRng == null) {
-                                        var var152: Float;
-                                        var152 = var30[0];
-                                        var rangeUpper: Float = var30[1];
-                                        var83 = var152 + Math.random() * (rangeUpper - var152);
+                                        var infPower7: Float;
+                                        infPower7 = infPower5[0];
+                                        var rangeUpper: Float = infPower5[1];
+                                        infPower3 = infPower7 + Math.random() * (rangeUpper - infPower7);
                                     } else {
-                                        var var168: Float;
-                                        var168 = var30[0];
-                                        var var176: Float;
-                                        var176 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                        rangeRng.seed = var176;
-                                        var83 = var168 + ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0 * (var30[1] - var168);
+                                        var infPower8: Float;
+                                        infPower8 = infPower5[0];
+                                        var seed2: Float;
+                                        seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = seed2;
+                                        infPower3 = infPower8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (infPower5[1] - infPower8);
                                     }
                                 }
                             }
                         }
                     default:
-                        var83 = 0.0;
+                        infPower3 = 0.0;
                 }
             }
-            this.damage = var83;
+            this.damage = infPower3;
             var infPower2: Dynamic = this.inf.power;
-            var var206: Float;
+            var infPower9: Float;
             var rangeRng2: libs.Rand = null;
             var rangeDeterministic2: Bool = false;
             if (infPower2 == null) {
-                var206 = 0.0;
+                infPower9 = 0.0;
             } else {
                 var typeof3: Type.ValueType;
                 typeof3 = Type.typeof(infPower2);
                 switch (typeof3) {
                     case TInt, TFloat:
-                        var206 = cast(infPower2, Float);
+                        infPower9 = cast(infPower2, Float);
                     case TBool:
-                        var206 = (cast(infPower2, Bool) == true ? 1.0 : 0.0);
+                        infPower9 = (cast(infPower2, Bool) == true ? 1.0 : 0.0);
                     case TClass(var213):
                         if (var213 != hl.types.ArrayBase) {
                             if (var213 != String) {
-                                var206 = 0.0;
+                                infPower9 = 0.0;
                             } else {
-                                var var332: String = (infPower2 == null ? null : Std.string(infPower2));
-                                var206 = cast(Std.parseInt("0x" + var332.substr(1, 999)), Int);
+                                var infPower10: String = (infPower2 == null ? null : Std.string(infPower2));
+                                infPower9 = cast(Std.parseInt("0x" + infPower10.substr(1, 999)), Int);
                             }
                         } else {
-                            var var217: Array<Float>;
-                            var217 = infPower2;
-                            if (var217.length == 1) {
+                            var infPower11: Array<Float>;
+                            infPower11 = infPower2;
+                            if (infPower11.length == 1) {
                                 if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
-                                    var var230: Float;
-                                    var230 = var217[0];
-                                    var var239: Float;
+                                    var infPower12: Float;
+                                    infPower12 = infPower11[0];
+                                    var value5: Float;
                                     if (rangeRng2 == null) {
-                                        var239 = 0.9 + Math.random() * 0.20000000000000007;
+                                        value5 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var var244: Float;
-                                        var244 = (rangeRng2.seed * 16807.0) % 2147483647.0;
-                                        rangeRng2.seed = var244;
-                                        var239 = 0.9 + ((Std.int(var244) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var seed3: Float;
+                                        seed3 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = seed3;
+                                        value5 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var var256: Float;
-                                    var256 = var230 * var239;
-                                    var var271: Float = (Type.typeof(var217[0]) == Type.ValueType.TInt ? Std.int((var256 > 0.0 ? var256 + 0.5 : (var256 < 0.0 ? var256 - 0.5 : 0.0))) : var256);
-                                    var206 = var271;
+                                    var value6: Float;
+                                    value6 = infPower12 * value5;
+                                    var value7: Float = (Type.typeof(infPower11[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
+                                    infPower9 = value7;
                                 } else {
-                                    var206 = var217[0];
+                                    infPower9 = infPower11[0];
                                 }
                             } else {
                                 if (rangeDeterministic2) {
-                                    var206 = (var217[0] + var217[1]) * 0.5;
+                                    infPower9 = (infPower11[0] + infPower11[1]) * 0.5;
                                 } else {
                                     if (rangeRng2 == null) {
-                                        var var289: Float;
-                                        var289 = var217[0];
-                                        var rangeUpper2: Float = var217[1];
-                                        var206 = var289 + Math.random() * (rangeUpper2 - var289);
+                                        var infPower13: Float;
+                                        infPower13 = infPower11[0];
+                                        var rangeUpper2: Float = infPower11[1];
+                                        infPower9 = infPower13 + Math.random() * (rangeUpper2 - infPower13);
                                     } else {
-                                        var var305: Float;
-                                        var305 = var217[0];
-                                        var var313: Float;
-                                        var313 = (rangeRng2.seed * 16807.0) % 2147483647.0;
-                                        rangeRng2.seed = var313;
-                                        var206 = var305 + ((Std.int(var313) & 1073741823) : Int) % 10007 / 10007.0 * (var217[1] - var305);
+                                        var infPower14: Float;
+                                        infPower14 = infPower11[0];
+                                        var seed4: Float;
+                                        seed4 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = seed4;
+                                        infPower9 = infPower14 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (infPower11[1] - infPower14);
                                     }
                                 }
                             }
                         }
                     default:
-                        var206 = 0.0;
+                        infPower9 = 0.0;
                 }
             }
-            this.mobDamage = var206;
+            this.mobDamage = infPower9;
             this.range = this.inf.radius / 2.0;
             this.breachBonus = this.inf.breachResistance;
             this.forceX = cast(this.inf.props.x, Float);
@@ -238,8 +238,8 @@ class Mushroom extends en.Interactive {
         } else {
             this.killCounter = 99999;
             this.unKillable = true;
-            var var46: LevelMap = (this._level == null ? null : this._level.map);
-            this.cy = var46.getGroundY(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            this.cy = levelMap.getGroundY(this.cx, this.cy);
         }
         this._teamMush = "mob";
         this.hasGravity = false;
@@ -247,10 +247,10 @@ class Mushroom extends en.Interactive {
         super.set_targetable(true);
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
-        var var386: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        this.inWall = var386.hasColl(cx2, cy2);
+        this.inWall = levelMap2.hasColl(cx2, cy2);
         this.collisionMode = CollisionMode.None;
     }
 
@@ -267,9 +267,9 @@ class Mushroom extends en.Interactive {
             this.spr.get_anim().play("appear", null, null);
         } else {
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            var var91: Int = Const.DP_ROOM_FRONT_HERO;
+            var dpRoomFrontHero: Int = Const.DP_ROOM_FRONT_HERO;
             var loader2: hxd.res.Loader = hxd.Res.get_loader();
-            super.initSprite(assetsGameElements, "mushroomSide_bounce", 0.5, cast 1, var91, true, null, ImageExtender.toNormalMap((cast loader2.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+            super.initSprite(assetsGameElements, "mushroomSide_bounce", 0.5, cast 1, dpRoomFrontHero, true, null, ImageExtender.toNormalMap((cast loader2.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
             this.spr.get_anim().play("mushroomSide_bounce", null, null);
         }
         if (this.coll != null && this.sideOfTheRoom == 0) {
@@ -281,8 +281,8 @@ class Mushroom extends en.Interactive {
         super.setGlowColor(6692408, 6692408, null, null);
         super.set_easeSpritePos(true);
         if (this.coll == null) {
-            var var34: LevelMap = (this._level == null ? null : this._level.map);
-            this.cy = var34.getGroundY(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            this.cy = levelMap.getGroundY(this.cx, this.cy);
             this.yr = 0.5;
         }
         if (this.sideOfTheRoom != 0) {
@@ -295,13 +295,13 @@ class Mushroom extends en.Interactive {
                     this.xr = 0.25;
                 }
             }
-            var var177: Int = (this.sideOfTheRoom >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var177) {
-                this.onDirChange(var177);
+            var dir: Int = (this.sideOfTheRoom >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var177;
-            var spr2: HSprite = this.spr;
-            spr2.scaleX = this.sideOfTheRoom;
+            @:bypassAccessor this.dir = dir;
+            var spr: HSprite = this.spr;
+            spr.scaleX = this.sideOfTheRoom;
             this.sprScaleX = this.sideOfTheRoom;
         }
     }
@@ -314,21 +314,21 @@ class Mushroom extends en.Interactive {
 
     public function updateColorTeam(): Void {
         var anim: AnimManager = this.spr.get_anim();
-        var var5: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
-        var indexOf2: Int = var5.indexOf("bounce", null);
+        var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
+        var indexOf2: Int = group.indexOf("bounce", null);
         if (indexOf2 != -1) {
             this.spr.get_anim().play("bounce", null, null);
         } else {
             var anim2: AnimManager = this.spr.get_anim();
-            var var39: String = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null);
-            var indexOf3: Int = var39.indexOf("throw", null);
+            var group2: String = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null);
+            var indexOf3: Int = group2.indexOf("throw", null);
             if (indexOf3 != -1) {
                 this.spr.get_anim().play("throw", null, null).loop(null);
             } else {
                 var anim3: AnimManager;
                 anim3 = this.spr.get_anim();
-                var var63: String = (!anim3.destroyed && anim3.stack.length > 0 ? anim3.stack[0].group : null);
-                if (var63.indexOf("appear", null) != -1) {
+                var group3: String = (!anim3.destroyed && anim3.stack.length > 0 ? anim3.stack[0].group : null);
+                if (group3.indexOf("appear", null) != -1) {
                     this.spr.get_anim().play("appear", null, null);
                 }
             }
@@ -356,10 +356,10 @@ class Mushroom extends en.Interactive {
                 this.spr.get_anim().play("bounce", null, null);
                 this._level.game.hero.bump(0.0, this.bumpForce * factorBump, null);
             } else {
-                var play2: AnimManager;
-                play2 = this.spr.get_anim().play("mushroomSide_bounce", null, null);
-                if (!play2.destroyed && play2.stack.length > 0) {
-                    play2.stack[play2.stack.length - 1].speed = 1.0;
+                var play: AnimManager;
+                play = this.spr.get_anim().play("mushroomSide_bounce", null, null);
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = 1.0;
                 }
                 this._level.game.hero.bump(0.75 * this.sideOfTheRoom, this.bumpForce * factorBump, null);
                 this.sprScaleX = 1.3 * this.sideOfTheRoom;
@@ -379,9 +379,9 @@ class Mushroom extends en.Interactive {
             heroCd._setF(1092616192, this._level.game.hero.cd.baseFps, false);
             if (this.unKillable != false && this.sideOfTheRoom == 0 || this.gardenerBoss == null) {
             }
-            var audioTmp2 = this._level.lAudio;
-            var loaderTmp2 = hxd.Res.get_loader();
-            audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/enm/enm_gardener_mushroom_bounce.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioTmp = this._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_mushroom_bounce.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(1755316224, 0.5 * this.cd.baseFps, false);
             this.willExplode();
@@ -399,9 +399,9 @@ class Mushroom extends en.Interactive {
         if (this.thrown) {
             return;
         }
-        var audioTmp3 = this._level.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEventAt((cast loaderTmp3.loadCache("sfx/enm/enm_gardener_mushroom_popUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_mushroom_popUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         if (this.spr != null && this.spr.get_anim() != null) {
             this.spr.get_anim().play("throw", null, null).loop(null);
         }
@@ -490,9 +490,9 @@ class Mushroom extends en.Interactive {
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
         var targets: Array<Entity> = ([] : Array<Entity>);
-        for (var19 in (cast th.currents : Array<{ var e: Entity; var out: Bool; var score: Float; }>)) {
-            if (!var19.out) {
-                targets.push(var19.e);
+        for (current in (cast th.currents : Array<{ var e: Entity; var out: Bool; var score: Float; }>)) {
+            if (!current.out) {
+                targets.push(current.e);
             }
         }
         var touchedWall: Bool = false;
@@ -507,35 +507,35 @@ class Mushroom extends en.Interactive {
             if (e == null) {
                 distC = 99999.0;
             } else {
-                var var124: Float;
+                var value: Float;
                 if (e == null) {
-                    var124 = 99999.0;
+                    value = 99999.0;
                 } else {
                     var roundtripScale: Float = 0.020833333333333332;
-                    var var132: Float;
-                    var132 = this.cx + this.xr - (e.cx + e.xr);
-                    var var145: Float;
-                    var145 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    var124 = var132 * var132 + var145 * var145;
+                    var value2: Float;
+                    value2 = this.cx + this.xr - (e.cx + e.xr);
+                    var value3: Float;
+                    value3 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    value = value2 * value2 + value3 * value3;
                 }
-                distC = Math.sqrt(var124);
+                distC = Math.sqrt(value);
             }
             var dmg: Float;
             dmg = 1.0;
-            var var153: Float;
+            var value4: Float;
             if (e._team == this._level.teamHero) {
-                var153 = dmg * this.damage;
-                dmg = var153;
+                value4 = dmg * this.damage;
+                dmg = value4;
             } else {
                 if (e._team == this._level.teamMob) {
-                    var153 = dmg * this.mobDamage;
-                    dmg = var153;
+                    value4 = dmg * this.mobDamage;
+                    dmg = value4;
                 } else {
-                    var153 = dmg * Math.max(this.damage, this.mobDamage);
-                    dmg = var153;
+                    value4 = dmg * Math.max(this.damage, this.mobDamage);
+                    dmg = value4;
                 }
             }
-            if (var153 == 0.0) {
+            if (value4 == 0.0) {
                 continue;
             }
             if (Std.is(e, en.Mob)) {
@@ -553,15 +553,15 @@ class Mushroom extends en.Interactive {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var var184: Float;
-                    var184 = (this.cx + this.xr) * 24.0;
-                    var var194: Float;
-                    var194 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var200: Float;
-                    var200 = (e.cx + e.xr) * 24.0;
-                    var var208: Float;
-                    var208 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    dist = Math.sqrt((var184 - var200) * (var184 - var200) + (var194 - var208) * (var194 - var208));
+                    var value5: Float;
+                    value5 = (this.cx + this.xr) * 24.0;
+                    var value6: Float;
+                    value6 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var value7: Float;
+                    value7 = (e.cx + e.xr) * 24.0;
+                    var value8: Float;
+                    value8 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    dist = Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
                 }
                 var forceX: Float;
                 forceX = cast(this.inf.props.bump, Float) * ((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) / dist;
@@ -573,43 +573,43 @@ class Mushroom extends en.Interactive {
                 }
             }
         }
-        var viewport2: Viewport = this._level.viewport;
+        var viewport: Viewport = this._level.viewport;
         var margin: Int = 100;
-        var var274: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
-        var var52: Bool;
-        if ((var274 < 0.0 ? -var274 : var274) <= ((viewport2.wid >> 1) + margin : Float)) {
-            var var293: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
-            var52 = (var293 < 0.0 ? -var293 : var293) <= ((viewport2.hei >> 1) + margin : Float);
+        var value9: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+        var flag: Bool;
+        if ((value9 < 0.0 ? -value9 : value9) <= ((viewport.wid >> 1) + margin : Float)) {
+            var value10: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            flag = (value10 < 0.0 ? -value10 : value10) <= ((viewport.hei >> 1) + margin : Float);
         } else {
-            var52 = false;
+            flag = false;
         }
-        if (var52) {
+        if (flag) {
             var shakeForce: Float = (touchedWall ? 1.0 : 0.5);
             this._level.viewport.shakeS(shakeForce, shakeForce, 1.0);
-            var var304: Null<Float> = 0.3;
-            var var53: Null<Float> = 0.05;
-            if (var53 == null) {
-                var53 = 0.1;
+            var value11: Null<Float> = 0.3;
+            var value12: Null<Float> = 0.05;
+            if (value12 == null) {
+                value12 = 0.1;
             }
-            if (var304 == null) {
-                var304 = 0.35;
+            if (value11 == null) {
+                value11 = 0.35;
             }
-            this._level.fx.customMask(7625956, cast(var304, Float), 0.04, cast(var53, Float), cast(var53, Float) * 1.5, null);
+            this._level.fx.customMask(7625956, cast(value11, Float), 0.04, cast(value12, Float), cast(value12, Float) * 1.5, null);
             Boot.ME.slowMo(0.05, 0.0, true, null);
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, 600.0, 2.5, 1.5, null);
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.range * 24.0, 300543, 4871097);
         }
-        var audioTmp4 = this._level.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/enm/enm_gardener_mushroom_explode.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        var var398: Bool;
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_mushroom_explode.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var flag2: Bool;
         if (this.coll != null) {
             var coll3: en.mob.boss.GardenerBoss = this.coll;
-            var398 = !(coll3.life > 0 && !coll3.destroyed);
+            flag2 = !(coll3.life > 0 && !coll3.destroyed);
         } else {
-            var398 = false;
+            flag2 = false;
         }
-        if (var398) {
+        if (flag2) {
             this.destroy();
         }
     }
@@ -625,108 +625,108 @@ class Mushroom extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var47: Int = (this.sideOfTheRoom >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var47) {
-            this.onDirChange(var47);
+        var dir: Int = (this.sideOfTheRoom >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var47;
-        var var64: Bool;
+        @:bypassAccessor this.dir = dir;
+        var flag: Bool;
         if (this.inWall) {
-            var var7: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var64 = !(var7.hasColl(cx2, cy2));
+            flag = !(levelMap.hasColl(cx2, cy2));
         } else {
-            var64 = false;
+            flag = false;
         }
-        if (var64) {
+        if (flag) {
             this.inWall = false;
         }
         super.fixedUpdate();
         if (this.sideOfTheRoom == 0) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var24: Bool;
+            var flag2: Bool;
             if (gameHero._level != null) {
-                var var71: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
-                if (var71 != null) {
-                    var var74: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+                var levelMap2: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+                if (levelMap2 != null) {
+                    var levelMap3: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                     var cx3: Int;
                     cx3 = gameHero.cx;
-                    var var79: Int;
-                    var79 = gameHero.cy + 1;
-                    var var107: LevelMap;
-                    var var109: Int;
-                    var var110: Int;
-                    if ((var74.hasColl(cx3, var79)) && gameHero.yr >= (gameHero._level == null ? null : gameHero._level.map).getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0) {
-                        var24 = true;
+                    var n: Int;
+                    n = gameHero.cy + 1;
+                    var levelMap4: LevelMap;
+                    var cx: Int;
+                    var cy: Int;
+                    if ((levelMap3.hasColl(cx3, n)) && gameHero.yr >= (gameHero._level == null ? null : gameHero._level.map).getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0) {
+                        flag2 = true;
                     } else {
                         if (!gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1) {
                             if (gameHero._level == null) {
-                                var107 = null;
+                                levelMap4 = null;
                             } else {
-                                var107 = gameHero._level.map;
+                                levelMap4 = gameHero._level.map;
                             }
-                            var109 = gameHero.cx;
-                            var110 = gameHero.cy;
-                            var24 = var109 >= 0 && var109 < var107.wid && var110 >= 0 && var110 < var107.hei && var107.collisions[var109 + var110 * var107.wid] & 512 != 0;
+                            cx = gameHero.cx;
+                            cy = gameHero.cy;
+                            flag2 = cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei && levelMap4.collisions[cx + cy * levelMap4.wid] & 512 != 0;
                         } else {
-                            var24 = false;
+                            flag2 = false;
                         }
                     }
                 } else {
-                    var24 = false;
+                    flag2 = false;
                 }
             } else {
-                var24 = false;
+                flag2 = false;
             }
-            if (!var24 && this._level.game.hero.dy > 0.0 && (this._level.game.hero.cx == this.cx || this._level.game.hero.cx - 1 == this.cx || this._level.game.hero.cx + 1 == this.cx) && (this._level.game.hero.cy == this.cy - 1 && this._level.game.hero.yr > 0.5 || this._level.game.hero.cy == this.cy)) {
+            if (!flag2 && this._level.game.hero.dy > 0.0 && (this._level.game.hero.cx == this.cx || this._level.game.hero.cx - 1 == this.cx || this._level.game.hero.cx + 1 == this.cx) && (this._level.game.hero.cy == this.cy - 1 && this._level.game.hero.yr > 0.5 || this._level.game.hero.cy == this.cy)) {
                 this.bounce();
             }
         } else {
             var gameHero2: en.Hero = this._level.game.hero;
-            var var169: Float;
+            var value: Float;
             if (gameHero2 == null) {
-                var169 = 99999.0;
+                value = 99999.0;
             } else {
-                var var170: Float;
+                var value2: Float;
                 if (gameHero2 == null) {
-                    var170 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var177: Float;
-                    var177 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                    var var190: Float;
-                    var190 = this.cy + this.yr - roundtripScale * this.hei - (gameHero2.cy + gameHero2.yr - roundtripScale * gameHero2.hei);
-                    var170 = var177 * var177 + var190 * var190;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - roundtripScale * this.hei - (gameHero2.cy + gameHero2.yr - roundtripScale * gameHero2.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var169 = Math.sqrt(var170);
+                value = Math.sqrt(value2);
             }
-            var var246: Bool;
-            if (!(var169 < 1.5)) {
+            var flag3: Bool;
+            if (!(value < 1.5)) {
                 var gameHero3: en.Hero;
                 gameHero3 = this._level.game.hero;
-                var var200: Float;
+                var value5: Float;
                 if (gameHero3 == null) {
-                    var200 = 99999.0;
+                    value5 = 99999.0;
                 } else {
-                    var var202: Float;
+                    var value6: Float;
                     if (gameHero3 == null) {
-                        var202 = 99999.0;
+                        value6 = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var var212: Float;
-                        var212 = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-                        var var226: Float;
-                        var226 = this.cy + this.yr - roundtripScale * this.hei - (gameHero3.cy + gameHero3.yr - roundtripScale * gameHero3.hei);
-                        var202 = var212 * var212 + var226 * var226;
+                        var value7: Float;
+                        value7 = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+                        var value8: Float;
+                        value8 = this.cy + this.yr - roundtripScale * this.hei - (gameHero3.cy + gameHero3.yr - roundtripScale * gameHero3.hei);
+                        value6 = value7 * value7 + value8 * value8;
                     }
-                    var200 = Math.sqrt(var202);
+                    value5 = Math.sqrt(value6);
                 }
-                var246 = var200 < 2.5 && (this._level.game.hero.cx < this.cx && this.sideOfTheRoom == 1 || this.cx < this._level.game.hero.cx && this.sideOfTheRoom == -1);
+                flag3 = value5 < 2.5 && (this._level.game.hero.cx < this.cx && this.sideOfTheRoom == 1 || this.cx < this._level.game.hero.cx && this.sideOfTheRoom == -1);
             } else {
-                var246 = true;
+                flag3 = true;
             }
-            if (var246) {
+            if (flag3) {
                 this._level.game.hero.dx = 0.0;
                 this._level.game.hero.dy = 0.0;
                 this._level.game.hero.bdx = 0.0;
@@ -736,45 +736,45 @@ class Mushroom extends en.Interactive {
                 this.bounce();
             }
         }
-        var var313: Bool;
+        var flag4: Bool;
         if (this.thrown) {
             var gameHero4: en.Hero = this._level.game.hero;
-            var var280: Float;
+            var value9: Float;
             if (gameHero4 == null) {
-                var280 = 99999.0;
+                value9 = 99999.0;
             } else {
-                var var282: Float;
+                var value10: Float;
                 if (gameHero4 == null) {
-                    var282 = 99999.0;
+                    value10 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var292: Float;
-                    var292 = this.cx + this.xr - (gameHero4.cx + gameHero4.xr);
-                    var var307: Float;
-                    var307 = this.cy + this.yr - roundtripScale * this.hei - (gameHero4.cy + gameHero4.yr - roundtripScale * gameHero4.hei);
-                    var282 = var292 * var292 + var307 * var307;
+                    var value11: Float;
+                    value11 = this.cx + this.xr - (gameHero4.cx + gameHero4.xr);
+                    var value12: Float;
+                    value12 = this.cy + this.yr - roundtripScale * this.hei - (gameHero4.cy + gameHero4.yr - roundtripScale * gameHero4.hei);
+                    value10 = value11 * value11 + value12 * value12;
                 }
-                var280 = Math.sqrt(var282);
+                value9 = Math.sqrt(value10);
             }
-            var313 = var280 < 2.0;
+            flag4 = value9 < 2.0;
         } else {
-            var313 = false;
+            flag4 = false;
         }
-        if (var313) {
+        if (flag4) {
             this.killCounter = 1;
         }
         if (this.dy < 0.0 && !this.thrown) {
             this.kill();
         }
-        var var330: Bool;
+        var flag5: Bool;
         if (this.spr != null && this.spr.get_anim() != null && (this.dx != 0.0 || this.dy != 0.0)) {
             var anim: AnimManager = this.spr.get_anim();
-            var var37: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
-            var330 = var37 != "throw";
+            var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
+            flag5 = group != "throw";
         } else {
-            var330 = false;
+            flag5 = false;
         }
-        if (var330) {
+        if (flag5) {
             this.spr.get_anim().play("throw", null, null);
         }
         if (this.coll != null) {
@@ -804,62 +804,62 @@ class Mushroom extends en.Interactive {
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
-        var var4: Float;
+        var value: Float;
         if (this.spr != null) {
-            var4 = this.spr.y;
+            value = this.spr.y;
         } else {
-            var4 = (this.cy + this.yr) * 24.0;
+            value = (this.cy + this.yr) * 24.0;
         }
-        @:bypassAccessor spr2.y = var4 - this.radius;
+        @:bypassAccessor spr2.y = value - this.radius;
         var spr3: HSprite = this.spr;
         spr3.posChanged = true;
         @:bypassAccessor spr3.scaleX = this.sprScaleX;
         var spr4: HSprite = this.spr;
         spr4.posChanged = true;
         @:bypassAccessor spr4.scaleY = this.sprScaleY;
-        var var21: Bool;
+        var flag: Bool;
         if (this._level != null) {
-            var var9: LevelMap;
+            var levelMap: LevelMap;
             if (this._level == null) {
-                var9 = null;
+                levelMap = null;
             } else {
-                var9 = this._level.map;
+                levelMap = this._level.map;
             }
-            if (var9 != null) {
-                var var55: LevelMap;
+            if (levelMap != null) {
+                var levelMap2: LevelMap;
                 if (this._level == null) {
-                    var55 = null;
+                    levelMap2 = null;
                 } else {
-                    var55 = this._level.map;
+                    levelMap2 = this._level.map;
                 }
                 var cx2: Int;
                 cx2 = this.cx;
-                var var58: Int;
-                var58 = this.cy + 1;
-                if (var55.hasColl(cx2, var58) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var21 = true;
+                var n: Int;
+                n = this.cy + 1;
+                if (levelMap2.hasColl(cx2, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var var82: LevelMap;
+                    var levelMap3: LevelMap;
                     if (this._level == null) {
-                        var82 = null;
+                        levelMap3 = null;
                     } else {
-                        var82 = this._level.map;
+                        levelMap3 = this._level.map;
                     }
-                    var var84: Int;
-                    var84 = this.cx;
-                    var var85: Int;
-                    var85 = this.cy;
-                    var21 = var84 >= 0 && var84 < var82.wid && var85 >= 0 && var85 < var82.hei && var82.collisions[var84 + var85 * var82.wid] & 512 != 0;
+                    var cx: Int;
+                    cx = this.cx;
+                    var cy: Int;
+                    cy = this.cy;
+                    flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                 } else {
-                    var21 = false;
+                    flag = false;
                 }
             } else {
-                var21 = false;
+                flag = false;
             }
         } else {
-            var21 = false;
+            flag = false;
         }
-        if (!var21) {
+        if (!flag) {
             this._level.fx.tailLine(this, 16773012, 0.8, 1.0, cast 1);
             if (!this.cd._hasSetF(597688320, 0.1 * this.cd.baseFps, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);

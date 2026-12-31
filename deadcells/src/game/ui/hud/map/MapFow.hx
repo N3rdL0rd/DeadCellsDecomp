@@ -24,9 +24,9 @@ class MapFow extends h2d.Drawable {
         this.height = height;
         this.png = png;
         this.wrapper = new h2d.Object(this);
-        var wrapper2: h2d.Object = this.wrapper;
-        wrapper2.scaleX *= scale;
-        wrapper2.scaleY *= scale;
+        var wrapper: h2d.Object = this.wrapper;
+        wrapper.scaleX *= scale;
+        wrapper.scaleY *= scale;
         this.shader = new FowAdd();
         this.circle = this.createGraphics();
     }

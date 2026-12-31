@@ -82,9 +82,9 @@ class EntranceTeleportation extends GameCinematic {
         pr.Game.ME.curLevel.viewport.stopTracking();
     }, 0, null);
             this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("secretPortal", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.4;
+        var play: AnimManager = hero.spr.get_anim().play("secretPortal", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.4;
         }
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -115,9 +115,9 @@ class EntranceTeleportation extends GameCinematic {
         pr.Game.ME.curLevel.viewport.stopTracking();
     }, 0, null);
             this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("secretPortal", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.4;
+        var play: AnimManager = hero.spr.get_anim().play("secretPortal", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.4;
         }
     }, 0, null);
             this.cm.__add(function(): Void {

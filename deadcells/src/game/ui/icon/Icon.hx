@@ -56,17 +56,17 @@ class Icon extends h2d.Bitmap {
         if (this.foreground == null) {
             return;
         }
-        var foreground2: h2d.Bitmap = this.foreground;
-        if (foreground2 != null && foreground2.parent != null) {
-            foreground2.parent.removeChild(foreground2);
+        var foreground: h2d.Bitmap = this.foreground;
+        if (foreground != null && foreground.parent != null) {
+            foreground.parent.removeChild(foreground);
         }
         this.foreground = null;
     }
 
     public function setCenterRatio(px: Float = 0.5, py: Float = 0.5): Void {
-        var tile2: h2d.Tile = this.tile;
-        tile2.dx = -Std.int(px * tile2.width);
-        tile2.dy = -Std.int(py * tile2.height);
+        var tile: h2d.Tile = this.tile;
+        tile.dx = -Std.int(px * tile.width);
+        tile.dy = -Std.int(py * tile.height);
         if (this.foreground == null) {
             return;
         }

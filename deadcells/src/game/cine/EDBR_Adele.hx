@@ -32,25 +32,25 @@ class EDBR_Adele extends EnterDookuBRCineBase {
         Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
     }, 0, null);
             this.cm.__add(() -> {
-        var var1: Room;
-        var var4: LevelMap;
+        var me: Room;
+        var levelMap: LevelMap;
         if (boss._level == null) {
-            var1 = null;
+            me = null;
         } else {
             if (boss._level == null) {
-                var4 = null;
+                levelMap = null;
             } else {
-                var4 = boss._level.map;
+                levelMap = boss._level.map;
             }
-            var1 = var4.getRoomAt(boss.cx, boss.cy);
+            me = levelMap.getRoomAt(boss.cx, boss.cy);
         }
-        this.heroWalkUntil(h, (var1.x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
+        this.heroWalkUntil(h, (me.x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
         return;
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 1000, null);
             this.cm.__add(function(): Void {
-        var var43: CdInst;
+        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(226492416, 3.0 * curLevelViewport.cd.baseFps, false, null);
@@ -82,11 +82,11 @@ class EDBR_Adele extends EnterDookuBRCineBase {
         fakeDooku.closeSay();
     }, 0, null);
             this.cm.__add(function(): Void {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroDrinking", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
+        var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroDrinking", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = fakeDooku.animSpd;
         }
-        play2.onEnd(() -> this.cm.signal("next"));
+        play.onEnd(() -> this.cm.signal("next"));
         }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -103,17 +103,17 @@ class EDBR_Adele extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 0, "next");
             this.cm.__add(function() {
-        var loop2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroMadLoop", null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = fakeDooku.animSpd;
+        var loop: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroMadLoop", null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = fakeDooku.animSpd;
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroGetup", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
+        var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroGetup", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = fakeDooku.animSpd;
         }
-        play2.onEnd(() -> this.cm.signal("next1"));
+        play.onEnd(() -> this.cm.signal("next1"));
         }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp3 = pr.Game.ME.curLevel.lAudio;
@@ -123,9 +123,9 @@ class EDBR_Adele extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 0, "next1");
             this.cm.__add(function() {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroStandingLoop", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
+        var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroStandingLoop", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = fakeDooku.animSpd;
         }
     }, 0, null);
             this.cm.__add(function() {
@@ -135,11 +135,11 @@ class EDBR_Adele extends EnterDookuBRCineBase {
         @:bypassAccessor boss.dir = 1;
     }, 0, null);
             this.cm.__add(function() {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd + 0.1;
+        var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = fakeDooku.animSpd + 0.1;
         }
-        play2.onEnd(() -> fakeDooku.destroy());
+        play.onEnd(() -> fakeDooku.destroy());
     }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp4 = pr.Game.ME.curLevel.lAudio;
@@ -153,7 +153,7 @@ class EDBR_Adele extends EnterDookuBRCineBase {
             }
             if (boss._infos.props.combatMusic != null) {
                 this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me: Audio = Audio.ME;
         if (boss._infos == null) {
             boss._infos = Data.mob.byId.get(boss.type);
         }
@@ -161,7 +161,7 @@ class EDBR_Adele extends EnterDookuBRCineBase {
         if (boss._infos == null) {
             boss._infos = Data.mob.byId.get(boss.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(get2, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {
@@ -190,8 +190,8 @@ class EDBR_Adele extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var var10: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ADELE_INTRO_4 || After tp text ", null);
-        boss.say(var10, 0, null, null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ADELE_INTRO_4 || After tp text ", null);
+        boss.say(inlineL113, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -207,7 +207,7 @@ class EDBR_Adele extends EnterDookuBRCineBase {
 
     public override function canSkip(): Bool {
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
-        var var6: Null<Int> = (userStory.counters.exists("hasSeenDookuAdeleCine") ? userStory.counters.get("hasSeenDookuAdeleCine") : 0);
-        return var6 == 1;
+        var counter: Null<Int> = (userStory.counters.exists("hasSeenDookuAdeleCine") ? userStory.counters.get("hasSeenDookuAdeleCine") : 0);
+        return counter == 1;
     }
 }

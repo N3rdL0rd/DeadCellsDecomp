@@ -16,37 +16,37 @@ class KingsSpear extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
-        var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
-        if (props2.bump != null) {
+        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        if (props.bump != null) {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            var var38: Float = ownerDir * propsBump;
+            var value: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var41: Int;
-                var41 = (var38 > 0.0 ? 1 : -1);
-                var var49: Float;
-                var49 = 0.5 + (owner2.dx + owner2.bdx + (var38 < 0.0 ? -var38 : var38)) * 5.0;
-                var var51: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var51 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var55: Float;
-                    var55 = owner2.cx + owner2.xr;
-                    var var57: Int;
-                    if (var41 == -1) {
-                        var57 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var57 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var64: Float;
-                    var64 = var55 - var57;
-                    var51 = (var64 < 0.0 ? -var64 : var64);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var49 < var51) {
-                    (cast owner2 : Entity).bump(var38, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -56,8 +56,8 @@ class KingsSpear extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var69: tool.Team = owner3._team;
-            e = var69.opponentsIterator.reset(var69);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -72,42 +72,42 @@ class KingsSpear extends tool.Cooldown.Weapon {
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
-        var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            var var13: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam122):
-                    var13 = enumParam122;
+                    enumParam = enumParam122;
                 case Active(enumParam123):
-                    var13 = enumParam123;
+                    enumParam = enumParam123;
                 case Talisman(enumParam124):
-                    var13 = enumParam124;
+                    enumParam = enumParam124;
                 case BagItem(enumParam125):
-                    var13 = enumParam125;
+                    enumParam = enumParam125;
                 case __D_Passive:
-                    var13 = null;
+                    enumParam = null;
                 case Consumable(enumParam126):
-                    var13 = enumParam126;
+                    enumParam = enumParam126;
                 case PreciousLoot(enumParam127):
-                    var13 = enumParam127;
+                    enumParam = enumParam127;
                 case Meta(enumParam128):
-                    var13 = enumParam128;
+                    enumParam = enumParam128;
                 case Perk(enumParam129):
-                    var13 = enumParam129;
+                    enumParam = enumParam129;
                 case Skin(enumParam130):
-                    var13 = enumParam130;
+                    enumParam = enumParam130;
                 case Head(enumParam131):
-                    var13 = enumParam131;
+                    enumParam = enumParam131;
                 case Aspect(enumParam132):
-                    var13 = enumParam132;
+                    enumParam = enumParam132;
                 case BossRushStatueUnlock(enumParam133):
-                    var13 = enumParam133;
+                    enumParam = enumParam133;
             }
-            item3._itemData = dataItem.byId.get(var13);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var inf: Rows.ItemRow2 = item3._itemData;
+        var inf: Rows.ItemRow2 = item._itemData;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, this.owner.cd.fastCheck.exists(1543503872));
         tool.atk.AttackUtils.hit(atk, e);
@@ -117,8 +117,8 @@ class KingsSpear extends tool.Cooldown.Weapon {
             if (Std.is(e, en.Mob)) {
                 this.recentDeaths++;
             }
-            var recentDeaths2: Null<Int> = this.recentDeaths;
-            if (recentDeaths2 == inf.props.count) {
+            var recentDeaths: Null<Int> = this.recentDeaths;
+            if (recentDeaths == inf.props.count) {
                 this.owner._level.fx.kingsSpearPowerUp(this.owner);
                 var ownerCd2: tool.Cooldown;
                 ownerCd2 = this.owner.cd;

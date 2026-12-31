@@ -15,35 +15,35 @@ class PrisonFountain extends en.Deco {
         super(lvl, cx, cy);
         this.xr = xr;
         this.yr = cast(yr, Float);
-        var var10: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var10) {
-            this.onDirChange(var10);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var10;
-        var var14: Room;
+        @:bypassAccessor this.dir = dir2;
+        var roomAt: Room;
         if (this._level == null) {
-            var14 = null;
+            roomAt = null;
         } else {
-            var var15: LevelMap = (this._level == null ? null : this._level.map);
-            var14 = var15.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        var var35: Int = var14.y + var14.hei;
-        for (y in cy...var35) {
-            var var37: LevelMap = (this._level == null ? null : this._level.map);
-            var var17: Int;
-            var17 = cx + y * var37.wid;
-            var var22: Bool;
-            if (var17 >= var37.fastSpots.length) {
-                var22 = false;
+        var n: Int = roomAt.y + roomAt.hei;
+        for (y in cy...n) {
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            var n2: Int;
+            n2 = cx + y * levelMap2.wid;
+            var flag: Bool;
+            if (n2 >= levelMap2.fastSpots.length) {
+                flag = false;
             } else {
-                var var23: SpotFlags;
-                var23 = var37.fastSpots[var17];
+                var fastSpot: SpotFlags;
+                fastSpot = levelMap2.fastSpots[n2];
                 var spotK: Int = 5;
-                if (var23 != null && (spotK > 31 ? var23.high : var23.low) & 1 << spotK != 0) { var22 = true; } else { var22 = false; }
+                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
             }
-            if (var22) {
-                var var20: LevelMap = (this._level == null ? null : this._level.map);
-                this.waterSurfaceY = var20.getWaterSurfaceY(cx, y);
+            if (flag) {
+                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                this.waterSurfaceY = levelMap3.getWaterSurfaceY(cx, y);
                 break;
             }
         }
@@ -52,9 +52,9 @@ class PrisonFountain extends en.Deco {
     public override function initGfx(): Void {
         super.initGfx();
         var bmp: h2d.Bitmap;
-        var var2: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }> = ([] : Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>);
-        var2[2] = cast null;
-        this.waters = var2;
+        var waters: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }> = ([] : Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>);
+        waters[2] = cast null;
+        this.waters = waters;
         for (i in 0...this.waters.length) {
             var t: h2d.Tile;
             t = (cast hxd.Res.get_loader().loadCache("prisonFountainWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
@@ -74,31 +74,31 @@ class PrisonFountain extends en.Deco {
 
     public override function postUpdate(): Void {
         var eBmp: h2d.Bitmap;
-        var var15: pr.Game;
+        var me: pr.Game;
         var ftime3: Float;
         var eBmp2: h2d.Bitmap;
-        var var64: pr.Game;
+        var me2: pr.Game;
         var ftime2: Float;
-        var var67: Float;
+        var value: Float;
         var eBmp3: h2d.Bitmap;
-        var var90: Float;
+        var value2: Float;
         super.postUpdate();
         var i: Int = 0;
         for (e in this.waters) {
             eBmp = e.bmp;
             eBmp.x = (this.cx + this.xr) * 24.0 - this.dir;
             eBmp.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0;
-            var15 = pr.Game.ME;
-            ftime3 = var15.ftime;
-            e.bmp.tile.setPosition(0, Std.int(e.off + var15.ftime * -e.spd));
+            me = pr.Game.ME;
+            ftime3 = me.ftime;
+            e.bmp.tile.setPosition(0, Std.int(e.off + me.ftime * -e.spd));
             eBmp2 = e.bmp;
-            var64 = pr.Game.ME;
-            ftime2 = var64.ftime;
-            var67 = Math.cos(e.off + var64.ftime * 0.1);
-            eBmp2.scaleX = 1.0 + 0.18 * var67;
+            me2 = pr.Game.ME;
+            ftime2 = me2.ftime;
+            value = Math.cos(e.off + me2.ftime * 0.1);
+            eBmp2.scaleX = 1.0 + 0.18 * value;
             eBmp3 = e.bmp;
-            var90 = Math.atan2(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), -this.dir * 2);
-            eBmp3.rotation = -1.57 + var90;
+            value2 = Math.atan2(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), -this.dir * 2);
+            eBmp3.rotation = -1.57 + value2;
             i++;
         }
         if (!this.cd._hasSetF(411041792, 0.15 * this.cd.baseFps, false)) {
@@ -135,21 +135,21 @@ class PrisonFountain extends en.Deco {
         super.fixedUpdate();
         if (this.cd._hasSetF(1126170624, 0.1 * this.cd.baseFps, false)) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-                var var22: Bool;
+                var flag: Bool;
                 if ((e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 20.0) {
-                    var var73: Float;
-                    var73 = e.get_headY() + 5.0;
-                    if (this.waterSurfaceY >= var73) {
-                        var var92: Float;
-                        var92 = (this.cx + this.xr) * 24.0 - ((e.cx + e.xr) * 24.0 - e.dir * 3);
-                        var22 = (var92 < 0.0 ? -var92 : var92) <= 12.0;
+                    var value: Float;
+                    value = e.get_headY() + 5.0;
+                    if (this.waterSurfaceY >= value) {
+                        var value2: Float;
+                        value2 = (this.cx + this.xr) * 24.0 - ((e.cx + e.xr) * 24.0 - e.dir * 3);
+                        flag = (value2 < 0.0 ? -value2 : value2) <= 12.0;
                     } else {
-                        var22 = false;
+                        flag = false;
                     }
                 } else {
-                    var22 = false;
+                    flag = false;
                 }
-                if (var22) {
+                if (flag) {
                     this._level.fx.waterShowered((this.cx + this.xr) * 24.0, e.get_headY() + (1.0 + Math.random() * 3.0));
                 }
             }

@@ -11,8 +11,8 @@ class FireflyElite extends en.Interactive {
         if (e.life <= 0 || e.destroyed) {
             return null;
         }
-        var var9: Array<en.inter.FireflyElite> = pr.Level.inlineL41(e._level.entitiesByClass, 776);
-        for (se in var9) {
+        var inlineL41: Array<en.inter.FireflyElite> = pr.Level.inlineL41(e._level.entitiesByClass, 776);
+        for (se in inlineL41) {
             if (se.life > 0 && !se.destroyed && se.parent == e) {
                 return se;
             }
@@ -60,9 +60,9 @@ class FireflyElite extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var4: Int = Const.DP_FOREGROUND;
+        var dpForeground: Int = Const.DP_FOREGROUND;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "shard", 0.5, 0.5, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "shard", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         super.set_easeSpritePos(true);
     }
 
@@ -71,15 +71,15 @@ class FireflyElite extends en.Interactive {
         this.shoot = new OldSkill("shoot", this, null);
         this.shoot.setTimers(this.skillInf.charge, this.skillInf.coolDown, null);
         this.shoot.dynOnChargeStart = function() {
-        var var4: Float;
+        var shootAng: Float;
         this.cancelVelocities();
         var parentMobATarget: Entity = this.parentMob.aTarget;
         if (parentMobATarget == null) {
-            var4 = 0.0;
+            shootAng = 0.0;
         } else {
-            var4 = Math.atan2((parentMobATarget.cy + parentMobATarget.yr) * 24.0 - parentMobATarget.hei * 0.5 - this.get_shootY(), (parentMobATarget.cx + parentMobATarget.xr) * 24.0 - this.get_shootX());
+            shootAng = Math.atan2((parentMobATarget.cy + parentMobATarget.yr) * 24.0 - parentMobATarget.hei * 0.5 - this.get_shootY(), (parentMobATarget.cx + parentMobATarget.xr) * 24.0 - this.get_shootX());
         }
-        this.shootAng = var4;
+        this.shootAng = shootAng;
         var t: Float = this.skillInf.charge;
         this._level.fx.chargeStarFree(this.get_shootX(), this.get_shootY(), t, 15176728);
         this._level.fx.linePreviewFaded(this.get_shootX(), this.get_shootY(), this.shootAng, (cast 11) * 24.0, t, 15418388, null);
@@ -95,11 +95,11 @@ class FireflyElite extends en.Interactive {
         var spr2: HSprite = this.spr;
         spr2.y -= this.hei * 0.5;
         var spr3: HSprite = this.spr;
-        var var31: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 0.031) * 2.0;
-        spr3.x = var31;
+        var x: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 0.031) * 2.0;
+        spr3.x = x;
         var spr4: HSprite = this.spr;
-        var var43: Float = spr4.y + Math.sin(pr.Game.ME.ftime * 0.041) * 2.0;
-        spr4.y = var43;
+        var y: Float = spr4.y + Math.sin(pr.Game.ME.ftime * 0.041) * 2.0;
+        spr4.y = y;
         if (!this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             fx2.subTeleporter(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), this.color);
@@ -107,37 +107,37 @@ class FireflyElite extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var55: Float;
-        var var57: Float;
+        var value: Float;
+        var value2: Float;
         var a: Float;
-        var var335: Bool;
-        var var371: Float;
-        var var373: Float;
-        var var405: Bool;
+        var flag: Bool;
+        var value3: Float;
+        var value4: Float;
+        var flag2: Bool;
         super.fixedUpdate();
         this._level.fx.markerFreeDot(this.get_shootX(), this.get_shootY(), 2415519, 0.06);
-        var parent2: Entity = this.parent;
-        if (!(parent2.life > 0 && !parent2.destroyed && this.parentMob.aTarget != null)) {
+        var parent: Entity = this.parent;
+        if (!(parent.life > 0 && !parent.destroyed && this.parentMob.aTarget != null)) {
             super.destroy();
             return;
         } else {
             var parentMob2: en.Mob = this.parentMob;
             var parentMobATarget3: Entity = this.parentMob.aTarget;
             if (parentMobATarget3 == null) {
-                var55 = 99999.0;
+                value = 99999.0;
             } else {
                 if (parentMobATarget3 == null) {
-                    var57 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var var64: Float = parentMob2.cx + parentMob2.xr - (parentMobATarget3.cx + parentMobATarget3.xr);
+                    var value5: Float = parentMob2.cx + parentMob2.xr - (parentMobATarget3.cx + parentMobATarget3.xr);
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var77: Float = parentMob2.cy + parentMob2.yr - roundtripScale * parentMob2.hei - (parentMobATarget3.cy + parentMobATarget3.yr - roundtripScale * parentMobATarget3.hei);
-                    var57 = var64 * var64 + var77 * var77;
+                    var value6: Float = parentMob2.cy + parentMob2.yr - roundtripScale * parentMob2.hei - (parentMobATarget3.cy + parentMobATarget3.yr - roundtripScale * parentMobATarget3.hei);
+                    value2 = value5 * value5 + value6 * value6;
                 }
-                var55 = Math.sqrt(var57);
+                value = Math.sqrt(value2);
             }
         }
-        var ownerAtRange: Bool = var55 <= cast(this.skillInf.props.range, Int);
+        var ownerAtRange: Bool = value <= cast(this.skillInf.props.range, Int);
         if (!ownerAtRange) {
             this.shootCount = 0;
         }
@@ -154,30 +154,30 @@ class FireflyElite extends en.Interactive {
             if (this.parentMob != null && this.parentMob.aTarget != null) {
                 this.shootAng += {
                                 var parentMobATarget4: Entity = this.parentMob.aTarget;
-                var var145: Float = (parentMobATarget4 == null ? 0.0 : Math.atan2((parentMobATarget4.cy + parentMobATarget4.yr) * 24.0 - parentMobATarget4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parentMobATarget4.cx + parentMobATarget4.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-                var shootAng3: Float = this.shootAng;
-                var var181: Float = var145;
-                while (var181 < -3.141592653589793) {
-                    var181 += 6.283185307179586;
+                var value7: Float = (parentMobATarget4 == null ? 0.0 : Math.atan2((parentMobATarget4.cy + parentMobATarget4.yr) * 24.0 - parentMobATarget4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parentMobATarget4.cx + parentMobATarget4.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+                var shootAng: Float = this.shootAng;
+                var value8: Float = value7;
+                while (value8 < -3.141592653589793) {
+                    value8 += 6.283185307179586;
                 }
-                while (var181 > 3.141592653589793) {
-                    var181 -= 6.283185307179586;
+                while (value8 > 3.141592653589793) {
+                    value8 -= 6.283185307179586;
                 }
-                var var189: Float = shootAng3;
-                while (var189 < -3.141592653589793) {
-                    var189 += 6.283185307179586;
+                var shootAng2: Float = shootAng;
+                while (shootAng2 < -3.141592653589793) {
+                    shootAng2 += 6.283185307179586;
                 }
-                while (var189 > 3.141592653589793) {
-                    var189 -= 6.283185307179586;
+                while (shootAng2 > 3.141592653589793) {
+                    shootAng2 -= 6.283185307179586;
                 }
-                var var196: Float = var181 - var189;
-                while (var196 < -3.141592653589793) {
-                    var196 += 6.283185307179586;
+                var value9: Float = value8 - shootAng2;
+                while (value9 < -3.141592653589793) {
+                    value9 += 6.283185307179586;
                 }
-                while (var196 > 3.141592653589793) {
-                    var196 -= 6.283185307179586;
+                while (value9 > 3.141592653589793) {
+                    value9 -= 6.283185307179586;
                 }
-                var196 < -0.1 ? -0.1 : (var196 > 0.1 ? 0.1 : var196);
+                value9 < -0.1 ? -0.1 : (value9 > 0.1 ? 0.1 : value9);
                 };
             }
         }
@@ -185,8 +185,8 @@ class FireflyElite extends en.Interactive {
             if (ownerAtRange) {
                 var parentMob3: en.Mob = this.parentMob;
                 var parentMobATarget5: Entity = this.parentMob.aTarget;
-                var var209: Int = (parentMobATarget5 == null ? parentMob3.dir : ((parentMob3.cx + parentMob3.xr) * 24.0 > (parentMobATarget5.cx + parentMobATarget5.xr) * 24.0 ? -1 : 1));
-                a = -1.57 - var209 * 0.7;
+                var dir: Int = (parentMobATarget5 == null ? parentMob3.dir : ((parentMob3.cx + parentMob3.xr) * 24.0 > (parentMobATarget5.cx + parentMobATarget5.xr) * 24.0 ? -1 : 1));
+                a = -1.57 - dir * 0.7;
                 var d: Float = cast(this.skillInf.props.distance, Float) * 24.0;
                 var parentMobATarget: Entity = this.parentMob.aTarget;
                 this.tx = (parentMobATarget.cx + parentMobATarget.xr) * 24.0 + Math.cos(a) * d;
@@ -200,49 +200,49 @@ class FireflyElite extends en.Interactive {
         if (this.shootCount <= 0 && !(0.0 < this.shoot.chargeF)) {
             var tx2: Float = this.tx;
             var ty2: Float = this.ty;
-            var var271: Float = (this.cx + this.xr) * 24.0;
-            var var281: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            if (Math.sqrt((var271 - tx2) * (var271 - tx2) + (var281 - ty2) * (var281 - ty2)) >= 20.0) {
+            var value10: Float = (this.cx + this.xr) * 24.0;
+            var value11: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            if (Math.sqrt((value10 - tx2) * (value10 - tx2) + (value11 - ty2) * (value11 - ty2)) >= 20.0) {
                 a = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
                 this.dx += Math.cos(a) * cast(this.skillInf.props.speed, Float);
                 this.dy += Math.sin(a) * cast(this.skillInf.props.speed, Float);
             } else {
-                var var325: Float = this.dx + this.bdx;
-                if (!((var325 < 0.0 ? -var325 : var325) >= 0.02)) {
-                    var var331: Float = this.dy + this.bdy;
-                    var335 = (var331 < 0.0 ? -var331 : var331) >= 0.02;
+                var value12: Float = this.dx + this.bdx;
+                if (!((value12 < 0.0 ? -value12 : value12) >= 0.02)) {
+                    var value13: Float = this.dy + this.bdy;
+                    flag = (value13 < 0.0 ? -value13 : value13) >= 0.02;
                 } else {
-                    var335 = true;
+                    flag = true;
                 }
-                if (var335) {
+                if (flag) {
                     this.dx *= 0.6;
                     this.dy *= 0.6;
                 }
             }
             var tx3: Float = this.tx;
             var ty3: Float = this.ty;
-            var var349: Float = (this.cx + this.xr) * 24.0;
-            var var359: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            if (Math.sqrt((var349 - tx3) * (var349 - tx3) + (var359 - ty3) * (var359 - ty3)) <= 40.0 && ownerAtRange) {
+            var value14: Float = (this.cx + this.xr) * 24.0;
+            var value15: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            if (Math.sqrt((value14 - tx3) * (value14 - tx3) + (value15 - ty3) * (value15 - ty3)) <= 40.0 && ownerAtRange) {
                 var parentMobATarget6: Entity = this.parentMob.aTarget;
                 if (parentMobATarget6 == null) {
-                    var371 = 99999.0;
+                    value3 = 99999.0;
                 } else {
                     if (parentMobATarget6 == null) {
-                        var373 = 99999.0;
+                        value4 = 99999.0;
                     } else {
-                        var var380: Float = this.cx + this.xr - (parentMobATarget6.cx + parentMobATarget6.xr);
+                        var value16: Float = this.cx + this.xr - (parentMobATarget6.cx + parentMobATarget6.xr);
                         var roundtripScale:Float = 0.020833333333333332;
-                        var var393: Float = this.cy + this.yr - roundtripScale * this.hei - (parentMobATarget6.cy + parentMobATarget6.yr - roundtripScale * parentMobATarget6.hei);
-                        var373 = var380 * var380 + var393 * var393;
+                        var value17: Float = this.cy + this.yr - roundtripScale * this.hei - (parentMobATarget6.cy + parentMobATarget6.yr - roundtripScale * parentMobATarget6.hei);
+                        value4 = value16 * value16 + value17 * value17;
                     }
-                    var371 = Math.sqrt(var373);
+                    value3 = Math.sqrt(value4);
                 }
-                var405 = var371 <= cast(this.skillInf.props.range, Int) * 1.5;
+                flag2 = value3 <= cast(this.skillInf.props.range, Int) * 1.5;
             } else {
-                var405 = false;
+                flag2 = false;
             }
-            if (var405 && this.shoot.isReady()) {
+            if (flag2 && this.shoot.isReady()) {
                 this.dx *= 0.6;
                 this.dy *= 0.6;
                 this.shoot.prepare(null);

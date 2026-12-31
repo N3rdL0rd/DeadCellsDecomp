@@ -18,12 +18,12 @@ class ForceField extends en.Interactive {
         this.radius = 12.0;
         this.cHei = 1;
         while (true) {
-            var var11: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int;
             cx2 = this.cx;
-            var var23: Int;
-            var23 = this.cy - this.cHei;
-            if (var11.hasCollEq(cx2, var23, 225, 1) || this.cy - this.cHei <= 0) {
+            var n: Int;
+            n = this.cy - this.cHei;
+            if (levelMap.hasCollEq(cx2, n, 225, 1) || this.cy - this.cHei <= 0) {
                 break;
             }
             this.cHei++;
@@ -41,14 +41,14 @@ class ForceField extends en.Interactive {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         if (this._level.game.isScoring()) {
-            var var6: Room;
+            var roomAt: Room;
             if (this._level == null) {
-                var6 = null;
+                roomAt = null;
             } else {
-                var var7: LevelMap = (this._level == null ? null : this._level.map);
-                var6 = var7.getRoomAt(this.cx, this.cy);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
-            if (var6.rType == "ScoreDoor" && this.closed) {
+            if (roomAt.rType == "ScoreDoor" && this.closed) {
                 HUD.ME.minimap.track(this, 14300965, "minimapMagicGate", null, null, null, null, null);
             }
         }
@@ -64,17 +64,17 @@ class ForceField extends en.Interactive {
     }
 
     public function applyCollisions(): Void {
-        var cHei2: Int = this.cHei;
-        for (d in 0...cHei2) {
-            var var6: LevelMap = (this._level == null ? null : this._level.map);
+        var cHei: Int = this.cHei;
+        for (d in 0...cHei) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var c: Int;
-            c = var6.collisions[this.cx + (this.cy - d) * var6.wid];
+            c = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
             c = c & -3;
             c = (this.closed ? c | 1 : c & -2);
             c = c & -5;
             c = c | 32;
-            var var9: LevelMap = (this._level == null ? null : this._level.map);
-            var9.collisions[this.cx + (this.cy - d) * var9.wid] = c;
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c;
         }
     }
 
@@ -85,19 +85,19 @@ class ForceField extends en.Interactive {
         this.closed = false;
         this.applyCollisions();
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
-        var cHei2: Int = this.cHei;
-        for (d in 0...cHei2) {
+        var cHei: Int = this.cHei;
+        for (d in 0...cHei) {
             this._level.fx.columnWallOpening((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (0.5 + d) * 24.0, 5988300);
         }
         if (this._level.game.isScoring()) {
-            var var16: Room;
+            var roomAt: Room;
             if (this._level == null) {
-                var16 = null;
+                roomAt = null;
             } else {
-                var var17: LevelMap = (this._level == null ? null : this._level.map);
-                var16 = var17.getRoomAt(this.cx, this.cy);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
-            if (var16.rType == "ScoreDoor") {
+            if (roomAt.rType == "ScoreDoor") {
                 HUD.ME.minimap.stopTracking(this);
             }
         }
@@ -123,34 +123,34 @@ class ForceField extends en.Interactive {
         if (this.closed && !this.cd._hasSetS(1006632960, 0.06, false)) {
             this._level.fx.columnWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cHei * 24, 5098971, 4542635);
         }
-        var var118: Bool;
+        var flag: Bool;
         if (this._level.game.isScoring() && !this._level.game.scoring.endOpened && !this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var89: Float;
+            var value: Float;
             if (gameHero == null) {
-                var89 = 99999.0;
+                value = 99999.0;
             } else {
-                var var91: Float;
+                var value2: Float;
                 if (gameHero == null) {
-                    var91 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var var99: Float;
-                    var99 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var var112: Float;
-                    var112 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    var91 = var99 * var99 + var112 * var112;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var89 = Math.sqrt(var91);
+                value = Math.sqrt(value2);
             }
-            var118 = var89 <= 2.0;
+            flag = value <= 2.0;
         } else {
-            var118 = false;
+            flag = false;
         }
-        if (var118 && !this.cd._hasSetS(520093696, 99999.0, false)) {
+        if (flag && !this.cd._hasSetS(520093696, 99999.0, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var var157: String = GetText.inlineL113(Lang.t, "Il y a sûrement quelque part un moyen d'ouvrir cette barrière...", null);
+            var inlineL113: String = GetText.inlineL113(Lang.t, "Il y a sûrement quelque part un moyen d'ouvrir cette barrière...", null);
             if (gameHero2.life > 0 && !gameHero2.destroyed) {
-                gameHero2.say(var157, null, null, null);
+                gameHero2.say(inlineL113, null, null, null);
                 if (gameHero2.lastSay != null) {
                     var cd4: tool.Cooldown;
                     cd4 = gameHero2.cd;
@@ -158,31 +158,31 @@ class ForceField extends en.Interactive {
                     cd5 = gameHero2.cd;
                     var get4: tool.Cooldown.ToolCdInst;
                     get4 = gameHero2.cd.fastCheck.get(226492416);
-                    var var167: Float = (get4 == null ? 0.0 : get4.frames);
-                    cd4._setF(226492416, var167 / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                    cd4._setF(226492416, frames / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
                     gameHero2.lastSay.hideBg();
                     gameHero2.lastSay.tf.set_textColor(16777215);
                 }
             }
         } else {
             var gameHero3: en.Hero = this._level.game.hero;
-            var var206: Float;
+            var value5: Float;
             if (gameHero3 == null) {
-                var206 = 99999.0;
+                value5 = 99999.0;
             } else {
-                var var208: Float;
+                var value6: Float;
                 if (gameHero3 == null) {
-                    var208 = 99999.0;
+                    value6 = 99999.0;
                 } else {
-                    var var218: Float;
-                    var218 = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-                    var var233: Float;
-                    var233 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
-                    var208 = var218 * var218 + var233 * var233;
+                    var value7: Float;
+                    value7 = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+                    var value8: Float;
+                    value8 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
+                    value6 = value7 * value7 + value8 * value8;
                 }
-                var206 = Math.sqrt(var208);
+                value5 = Math.sqrt(value6);
             }
-            if (var206 > 4.0) {
+            if (value5 > 4.0) {
                 var cd6: tool.Cooldown;
                 cd6 = this.cd;
                 cd6._unsetK(520093696);

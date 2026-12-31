@@ -71,9 +71,9 @@ class PerkSelect extends Process {
         this.fbMain.set_isVertical(true);
         this.fbMain.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "Title", null), null, this.fbMain, null);
-        var var23: Int = this.getMaxPerksHere();
-        var23 -= this.hero.inventory.countItemGroup(12);
-        if (var23 == 0) {
+        var maxPerksHere: Int = this.getMaxPerksHere();
+        maxPerksHere -= this.hero.inventory.countItemGroup(12);
+        if (maxPerksHere == 0) {
             this.title.set_text(Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null));
         } else {
             this.title.set_text(this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1
@@ -107,29 +107,29 @@ class PerkSelect extends Process {
         this.root.addChildAt(this.fCount, 1);
         this.count = new Count(Assets.ui.getTile("iconGold"), this.fCount);
         this.count.setValue(pr.Game.ME.data.money, false);
-        var count2: Count = this.count;
+        var count: Count = this.count;
         var get2: Int = cast(Text.COLORS.get("GO"), Int);
-        count2.text.set_textColor(get2);
+        count.text.set_textColor(get2);
         this.perkMask = new h2d.Mask(0, 0, this.fbMain);
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.perkMask.addChild(this.boxScroller);
-        var var77: Null<Float> = 0.5;
-        var var78: Null<Float> = 0.5;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var zzSmooth1: Null<Bool> = null;
-        var perkMask3: h2d.Object = this.perkMask;
-        if (var78 == null) {
-            var78 = 0.0;
+        var perkMask: h2d.Object = this.perkMask;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var77 == null) {
-            var77 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite3: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (perkMask3 != null) {
-            perkMask3.addChild(hSprite3);
+        if (perkMask != null) {
+            perkMask.addChild(hSprite3);
         }
         var pivot3: SpritePivot = hSprite3.pivot;
-        pivot3.centerFactorX = cast(var77, Float);
-        pivot3.centerFactorY = cast(var78, Float);
+        pivot3.centerFactorX = cast(centerFactorX, Float);
+        pivot3.centerFactorY = cast(centerFactorY, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (zzSmooth1 != null) {
@@ -138,41 +138,41 @@ class PerkSelect extends Process {
         this.sliderScroller = hSprite3;
         this.perkInter = new h2d.Interactive(0.0, 0.0, this.perkMask, null);
         this.perkInter.onWheel = function(e: hxd.Event) {
-            var var39: Bool;
-            var var14: HSprite;
+            var flag: Bool;
+            var sprite: HSprite;
             var pivot2: Float;
-            var var53: UIBox;
-            var var18: Float;
-            var var66: Float;
-            var var73: h2d.Flow;
-            var var77: Float;
+            var box2: UIBox;
+            var value: Float;
+            var value2: Float;
+            var flow: h2d.Flow;
+            var centerFactorX: Float;
             var hSprite2: Float;
-            var var85: h2d.Flow;
-            var var89: Float;
-            var var93: Float;
-            var var96: Float;
-            var var98: h2d.Flow;
-            var var102: Float;
-            var var110: h2d.Flow;
-            var var111: Int;
-            var var114: Int;
-            var var24: Tweenie;
-            var var119: Float;
-            var var120: UIBox;
-            var var121: Int;
-            var var126: Float;
-            var var26: (Void -> Dynamic);
-            var var127: (Void -> Float);
-            var var27: ((Dynamic) -> Void);
-            var var28: ((Float) -> Void);
+            var flow2: h2d.Flow;
+            var value3: Float;
+            var n: Float;
+            var value4: Float;
+            var flow3: h2d.Flow;
+            var value5: Float;
+            var flow4: h2d.Flow;
+            var n2: Int;
+            var n3: Int;
+            var tweenie: Tweenie;
+            var value6: Float;
+            var box3: UIBox;
+            var n4: Int;
+            var value7: Float;
+            var fn: (Void -> Dynamic);
+            var fn2: (Void -> Float);
+            var fn3: ((Dynamic) -> Void);
+            var n5: ((Float) -> Void);
             var _tween: Tween;
             if (view.controller != null) {
                 var arg0Controller: tool.Controller.ControllerAccess = view.controller;
-                var39 = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
+                flag = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
             } else {
-                var39 = true;
+                flag = true;
             }
-            if (var39) {
+            if (flag) {
                 return;
             }
             if (e.wheelDelta > 0.0 && view.perkFlow.y > -view.perkFlow.get_outerHeight() + view.perkMask.height || e.wheelDelta < 1.0 && view.perkFlow.y < 0.0) {
@@ -217,13 +217,13 @@ class PerkSelect extends Process {
         this.perkFlow.set_isVertical(true);
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, this.perkFlow);
         this.perkFlow.getProperties(this.selection).set_isAbsolute(true);
-        var var271: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
-        for (var95 in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
-            if (var95.group == 12 && view.isVisible(var95.id) && var95.droppable) {
-                var271.push(var95);
+        var items: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
+        for (item in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
+            if (item.group == 12 && view.isVisible(item.id) && item.droppable) {
+                items.push(item);
             }
         }
-        var perkItems: Array<Rows.ItemRow2> = var271;
+        var perkItems: Array<Rows.ItemRow2> = items;
         perkItems.sort(function(a: Rows.ItemRow2, b: Rows.ItemRow2): Int {
             if (a.tier1 == "Brutality" && b.tier1 != "Brutality") {
                 return -1;
@@ -267,10 +267,10 @@ class PerkSelect extends Process {
                     }
                 }
                 var zzSmooth2: Null<Bool> = null;
-                var perkFlow6: h2d.Object = this.perkFlow;
+                var perkFlow: h2d.Object = this.perkFlow;
                 l = new HSprite(Assets.ui, "walterWhite", 0);
-                if (perkFlow6 != null) {
-                    perkFlow6.addChild(l);
+                if (perkFlow != null) {
+                    perkFlow.addChild(l);
                 }
                 var lPivot: SpritePivot;
                 lPivot = l.pivot;
@@ -311,67 +311,67 @@ class PerkSelect extends Process {
         }
         this.perkFlow.onBeforeReflow = () -> {
             view.perkFlow.set_verticalSpacing(Std.int(view.get_pixelScale() * 2.0));
-            var var28: Int = 0;
-            while (var28 < texts.length) {
-                var t: Text = texts[var28];
-                var28++;
+            var n5: Int = 0;
+            while (n5 < texts.length) {
+                var t: Text = texts[n5];
+                n5++;
                 t.onResize();
-                var var31: PerkSelect = view;
-                var pixelScale2: Float = var31.get_pixelScale();
-                var var9: Int = Std.int(pixelScale2 * 5.0);
-                var var35: PerkSelect = view;
-                var35.perkFlow.getProperties(t).paddingLeft = var9;
+                var view2: PerkSelect = view;
+                var pixelScale2: Float = view2.get_pixelScale();
+                var paddingLeft: Int = Std.int(pixelScale2 * 5.0);
+                var view3: PerkSelect = view;
+                view3.perkFlow.getProperties(t).paddingLeft = paddingLeft;
             }
-            var var36: Int = 0;
-            while (var36 < lines.length) {
-                var l: HSprite = lines[var36];
-                var36++;
-                var var43: PerkSelect = view;
-                var perkMaskWidth: Int = var43.perkMask.width;
-                var var45: PerkSelect = view;
-                var pixelScale4: Float = var45.get_pixelScale();
-                var var51: Float = perkMaskWidth - Std.int(pixelScale4 * 6.0);
-                l.scaleX = var51;
+            var n6: Int = 0;
+            while (n6 < lines.length) {
+                var l: HSprite = lines[n6];
+                n6++;
+                var view4: PerkSelect = view;
+                var perkMaskWidth: Int = view4.perkMask.width;
+                var view5: PerkSelect = view;
+                var pixelScale4: Float = view5.get_pixelScale();
+                var scaleX: Float = perkMaskWidth - Std.int(pixelScale4 * 6.0);
+                l.scaleX = scaleX;
                 var pivot2: PerkSelect = view;
                 var pixelScale6: Float = pivot2.get_pixelScale();
                 l.scaleY = pixelScale6;
-                var var56: PerkSelect = view;
-                var pixelScale8: Float = var56.get_pixelScale();
-                var var61: Int = Std.int(pixelScale8 * 3.0);
-                var var62: PerkSelect = view;
-                var properties2: h2d.Flow.FlowProperties = var62.perkFlow.getProperties(l);
-                properties2.paddingLeft = var61;
-                var var65: PerkSelect = view;
-                var pixelScale10: Float = var65.get_pixelScale();
-                var var69: Int = Std.int(pixelScale10 * 3.0);
-                view.perkFlow.getProperties(l).paddingBottom = view.perkFlow.getProperties(l).paddingTop = var69;
+                var view6: PerkSelect = view;
+                var pixelScale8: Float = view6.get_pixelScale();
+                var paddingLeft2: Int = Std.int(pixelScale8 * 3.0);
+                var view7: PerkSelect = view;
+                var properties: h2d.Flow.FlowProperties = view7.perkFlow.getProperties(l);
+                properties.paddingLeft = paddingLeft2;
+                var view8: PerkSelect = view;
+                var pixelScale10: Float = view8.get_pixelScale();
+                var paddingTop: Int = Std.int(pixelScale10 * 3.0);
+                view.perkFlow.getProperties(l).paddingBottom = view.perkFlow.getProperties(l).paddingTop = paddingTop;
             }
             for (p in view.perks) {
                 p.fb.reflow();
             }
             return;
         };
-        var var370: Null<Int> = 0;
-        var var372: Null<Float> = cast 0;
-        var var108: Null<Float> = cast 0;
+        var n7: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = cast 0;
+        var centerFactorY2: Null<Float> = cast 0;
         var zzSmooth3: Null<Bool> = null;
         var zzParent0: h2d.Object = null;
-        if (var108 == null) {
-            var108 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var372 == null) {
-            var372 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var370 == null) {
-            var370 = 0;
+        if (n7 == null) {
+            n7 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", var370);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", n7);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite2);
         }
         var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(var372, Float);
-        pivot4.centerFactorY = cast(var108, Float);
+        pivot4.centerFactorX = cast(centerFactorX2, Float);
+        pivot4.centerFactorY = cast(centerFactorY2, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (zzSmooth3 != null) {
@@ -381,36 +381,36 @@ class PerkSelect extends Process {
         var gt2: HSprite = this.gt;
         gt2.rotation = Math.PI / 2.0;
         var gtColor: h3d.Vector = this.gt.color;
-        var var397: Null<Float> = 1.0;
-        if (var397 == null) {
-            var397 = 1.0;
+        var value8: Null<Float> = 1.0;
+        if (value8 == null) {
+            value8 = 1.0;
         }
-        var var93: Int = Std.int(cast(var397, Float) * 255.0) << 24 | 1383997;
-        gtColor.x = (var93 >> 16 & 255) / 255.0;
-        gtColor.y = (var93 >> 8 & 255) / 255.0;
-        gtColor.z = (var93 & 255) / 255.0;
-        gtColor.w = (var93 >>> 24) / 255.0;
-        var var426: Null<Int> = 0;
-        var var428: Null<Float> = cast 0;
-        var var430: Null<Float> = cast 0;
+        var n: Int = Std.int(cast(value8, Float) * 255.0) << 24 | 1383997;
+        gtColor.x = (n >> 16 & 255) / 255.0;
+        gtColor.y = (n >> 8 & 255) / 255.0;
+        gtColor.z = (n & 255) / 255.0;
+        gtColor.w = (n >>> 24) / 255.0;
+        var n8: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = cast 0;
+        var centerFactorY3: Null<Float> = cast 0;
         var zzSmooth4: Null<Bool> = null;
         var zzParent1: h2d.Object = null;
-        if (var430 == null) {
-            var430 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var428 == null) {
-            var428 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var426 == null) {
-            var426 = 0;
+        if (n8 == null) {
+            n8 = 0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "gradientTop", var426);
+        var hSprite4: HSprite = new HSprite(Assets.ui, "gradientTop", n8);
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(var428, Float);
-        pivot5.centerFactorY = cast(var430, Float);
+        pivot5.centerFactorX = cast(centerFactorX3, Float);
+        pivot5.centerFactorY = cast(centerFactorY3, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
         if (zzSmooth4 != null) {
@@ -420,21 +420,21 @@ class PerkSelect extends Process {
         var gb2: HSprite = this.gb;
         gb2.rotation = -Math.PI / 2.0;
         var gbColor: h3d.Vector = this.gb.color;
-        var var455: Null<Float> = 1.0;
-        if (var455 == null) {
-            var455 = 1.0;
+        var value9: Null<Float> = 1.0;
+        if (value9 == null) {
+            value9 = 1.0;
         }
-        var var464: Int = Std.int(cast(var455, Float) * 255.0) << 24 | 1383997;
-        gbColor.x = (var464 >> 16 & 255) / 255.0;
-        gbColor.y = (var464 >> 8 & 255) / 255.0;
-        gbColor.z = (var464 & 255) / 255.0;
-        gbColor.w = (var464 >>> 24) / 255.0;
+        var n9: Int = Std.int(cast(value9, Float) * 255.0) << 24 | 1383997;
+        gbColor.x = (n9 >> 16 & 255) / 255.0;
+        gbColor.y = (n9 >> 8 & 255) / 255.0;
+        gbColor.z = (n9 & 255) / 255.0;
+        gbColor.w = (n9 >>> 24) / 255.0;
         this.curPerkId = 0;
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
-        var var495: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fbMain3.y -= var495;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        fbMain3.y -= customStageHeight;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return view.fbMain.y; }, function(_setV: Dynamic) {
@@ -442,8 +442,8 @@ class PerkSelect extends Process {
             arg0FbMain.y = cast(_setV, Float);
         }, null, this.fbMain.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-            var var17: (Void -> Float);
-            var var19: ((Float) -> Void);
+            var fn4: (Void -> Float);
+            var fn5: ((Float) -> Void);
             var arg0Tw: Tweenie = view.tw;
             var _tween: Tween = arg0Tw.create_(function(): Dynamic { return view.fCount.alpha; }, function(_setV: Dynamic): Void { view.fCount.alpha = cast(_setV, Float); }, null, 1.0, null, 100.0);
             var arg0Tw2: Tweenie = view.tw;
@@ -452,331 +452,331 @@ class PerkSelect extends Process {
     }
 
     public function addPerk(ii: tool.InventItem): { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; } {
-        var var23: String;
+        var enumParam: String;
         var langT: GetText;
         var iiKind2: tool.InventItemKind;
         var onlyName: String;
-        var var233: String;
-        var var38: String;
+        var rtSuffix2: String;
+        var str: String;
         var onlyName2: String;
-        var var241: String;
+        var rtSuffix3: String;
         var onlyName3: String;
-        var var250: String;
+        var rtSuffix4: String;
         var onlyName4: String;
-        var var259: String;
+        var rtSuffix5: String;
         var onlyName5: String;
-        var var269: String;
+        var rtSuffix6: String;
         var onlyName6: String;
-        var var278: String;
+        var rtSuffix7: String;
         var onlyName7: String;
-        var var287: String;
+        var rtSuffix8: String;
         var onlyName8: String;
-        var var296: String;
+        var rtSuffix9: String;
         var onlyName9: String;
-        var var305: String;
+        var rtSuffix10: String;
         var onlyName10: String;
-        var var314: String;
+        var rtSuffix11: String;
         var onlyName11: String;
-        var var323: String;
+        var rtSuffix12: String;
         var onlyName12: String;
-        var var332: String;
+        var rtSuffix13: String;
         var langT2: GetText;
         var iiKind3: tool.InventItemKind;
         var onlyName13: String;
-        var var350: String;
-        var var39: String;
+        var rtSuffix14: String;
+        var enumParam3: String;
         var onlyName14: String;
-        var var358: String;
+        var rtSuffix15: String;
         var onlyName15: String;
-        var var367: String;
+        var rtSuffix16: String;
         var onlyName16: String;
-        var var376: String;
+        var rtSuffix17: String;
         var onlyName17: String;
-        var var386: String;
+        var rtSuffix18: String;
         var onlyName18: String;
-        var var395: String;
+        var rtSuffix19: String;
         var onlyName19: String;
-        var var404: String;
+        var rtSuffix20: String;
         var onlyName20: String;
-        var var413: String;
+        var rtSuffix21: String;
         var onlyName21: String;
-        var var422: String;
+        var rtSuffix22: String;
         var onlyName22: String;
-        var var431: String;
+        var rtSuffix23: String;
         var onlyName23: String;
-        var var440: String;
+        var rtSuffix24: String;
         var onlyName24: String;
-        var var449: String;
+        var rtSuffix25: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind4: tool.InventItemKind;
-        var var72: Bool;
+        var flag: Bool;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind5: tool.InventItemKind;
-        var tier12: String;
+        var tier: String;
         var langT3: GetText;
         var iiKind6: tool.InventItemKind;
         var onlyName25: String;
-        var var506: String;
-        var var40: String;
+        var rtSuffix26: String;
+        var str3: String;
         var onlyName26: String;
-        var var514: String;
+        var rtSuffix27: String;
         var onlyName27: String;
-        var var523: String;
+        var rtSuffix28: String;
         var onlyName28: String;
-        var var532: String;
+        var rtSuffix29: String;
         var onlyName29: String;
-        var var542: String;
+        var rtSuffix30: String;
         var onlyName30: String;
-        var var551: String;
+        var rtSuffix31: String;
         var onlyName31: String;
-        var var560: String;
+        var rtSuffix32: String;
         var onlyName32: String;
-        var var569: String;
+        var rtSuffix33: String;
         var onlyName33: String;
-        var var578: String;
+        var rtSuffix34: String;
         var onlyName34: String;
-        var var587: String;
+        var rtSuffix35: String;
         var onlyName35: String;
-        var var596: String;
+        var rtSuffix36: String;
         var onlyName36: String;
-        var var605: String;
+        var rtSuffix37: String;
         var langT4: GetText;
         var iiKind7: tool.InventItemKind;
         var onlyName37: String;
-        var var623: String;
+        var rtSuffix38: String;
         var onlyName38: String;
-        var var632: String;
+        var rtSuffix39: String;
         var onlyName39: String;
-        var var641: String;
+        var rtSuffix40: String;
         var onlyName40: String;
-        var var650: String;
+        var rtSuffix41: String;
         var onlyName41: String;
-        var var660: String;
+        var rtSuffix42: String;
         var onlyName42: String;
-        var var669: String;
+        var rtSuffix43: String;
         var onlyName43: String;
-        var var678: String;
+        var rtSuffix44: String;
         var onlyName44: String;
-        var var687: String;
+        var rtSuffix45: String;
         var onlyName45: String;
-        var var696: String;
+        var rtSuffix46: String;
         var onlyName46: String;
-        var var705: String;
+        var rtSuffix47: String;
         var onlyName47: String;
-        var var714: String;
+        var rtSuffix48: String;
         var onlyName48: String;
-        var var723: String;
+        var rtSuffix49: String;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind8: tool.InventItemKind;
-        var var99: Bool;
+        var flag2: Bool;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind9: tool.InventItemKind;
         var langT5: GetText;
         var iiKind10: tool.InventItemKind;
         var onlyName49: String;
-        var var787: String;
+        var rtSuffix50: String;
         var onlyName50: String;
-        var var796: String;
+        var rtSuffix51: String;
         var onlyName51: String;
-        var var805: String;
+        var rtSuffix52: String;
         var onlyName52: String;
-        var var814: String;
+        var rtSuffix53: String;
         var onlyName53: String;
-        var var824: String;
+        var rtSuffix54: String;
         var onlyName54: String;
-        var var833: String;
+        var rtSuffix55: String;
         var onlyName55: String;
-        var var842: String;
+        var rtSuffix56: String;
         var onlyName56: String;
-        var var851: String;
+        var rtSuffix57: String;
         var onlyName57: String;
-        var var860: String;
+        var rtSuffix58: String;
         var onlyName58: String;
-        var var869: String;
+        var rtSuffix59: String;
         var onlyName59: String;
-        var var878: String;
+        var rtSuffix60: String;
         var onlyName60: String;
-        var var887: String;
+        var rtSuffix61: String;
         var langT6: GetText;
         var iiKind11: tool.InventItemKind;
         var onlyName61: String;
-        var var905: String;
+        var rtSuffix62: String;
         var onlyName62: String;
-        var var914: String;
+        var rtSuffix63: String;
         var onlyName63: String;
-        var var923: String;
+        var rtSuffix64: String;
         var onlyName64: String;
-        var var932: String;
+        var rtSuffix65: String;
         var onlyName65: String;
-        var var942: String;
+        var rtSuffix66: String;
         var onlyName66: String;
-        var var951: String;
+        var rtSuffix67: String;
         var onlyName67: String;
-        var var960: String;
+        var rtSuffix68: String;
         var onlyName68: String;
-        var var969: String;
+        var rtSuffix69: String;
         var onlyName69: String;
-        var var978: String;
+        var rtSuffix70: String;
         var onlyName70: String;
-        var var987: String;
+        var rtSuffix71: String;
         var onlyName71: String;
-        var var996: String;
+        var rtSuffix72: String;
         var onlyName72: String;
-        var var1005: String;
+        var rtSuffix73: String;
         var langT7: GetText;
         var iiKind12: tool.InventItemKind;
         var onlyName73: String;
-        var var1023: String;
+        var rtSuffix74: String;
         var onlyName74: String;
-        var var1032: String;
+        var rtSuffix75: String;
         var onlyName75: String;
-        var var1041: String;
+        var rtSuffix76: String;
         var onlyName76: String;
-        var var1050: String;
+        var rtSuffix77: String;
         var onlyName77: String;
-        var var1060: String;
+        var rtSuffix78: String;
         var onlyName78: String;
-        var var1069: String;
+        var rtSuffix79: String;
         var onlyName79: String;
-        var var1078: String;
+        var rtSuffix80: String;
         var onlyName80: String;
-        var var1087: String;
+        var rtSuffix81: String;
         var onlyName81: String;
-        var var1096: String;
+        var rtSuffix82: String;
         var onlyName82: String;
-        var var1105: String;
+        var rtSuffix83: String;
         var onlyName83: String;
-        var var1114: String;
+        var rtSuffix84: String;
         var onlyName84: String;
-        var var1123: String;
+        var rtSuffix85: String;
         var iiKind13: tool.InventItemKind;
         var onlyName85: String;
-        var var1138: String;
+        var rtSuffix86: String;
         var onlyName86: String;
-        var var1147: String;
+        var rtSuffix87: String;
         var onlyName87: String;
-        var var1156: String;
+        var rtSuffix88: String;
         var onlyName88: String;
-        var var1165: String;
+        var rtSuffix89: String;
         var onlyName89: String;
-        var var1175: String;
+        var rtSuffix90: String;
         var onlyName90: String;
-        var var1184: String;
+        var rtSuffix91: String;
         var onlyName91: String;
-        var var1193: String;
+        var rtSuffix92: String;
         var onlyName92: String;
-        var var1202: String;
+        var rtSuffix93: String;
         var onlyName93: String;
-        var var1211: String;
+        var rtSuffix94: String;
         var onlyName94: String;
-        var var1220: String;
+        var rtSuffix95: String;
         var onlyName95: String;
-        var var1229: String;
+        var rtSuffix96: String;
         var onlyName96: String;
-        var var1238: String;
+        var rtSuffix97: String;
         var langT8: GetText;
         var iiKind14: tool.InventItemKind;
         var onlyName97: String;
-        var var1251: String;
+        var rtSuffix98: String;
         var onlyName98: String;
-        var var1260: String;
+        var rtSuffix99: String;
         var onlyName99: String;
-        var var1269: String;
+        var rtSuffix100: String;
         var onlyName100: String;
-        var var1278: String;
+        var rtSuffix101: String;
         var onlyName101: String;
-        var var1288: String;
+        var rtSuffix102: String;
         var onlyName102: String;
-        var var1297: String;
+        var rtSuffix103: String;
         var onlyName103: String;
-        var var1306: String;
+        var rtSuffix104: String;
         var onlyName104: String;
-        var var1315: String;
+        var rtSuffix105: String;
         var onlyName105: String;
-        var var1324: String;
+        var rtSuffix106: String;
         var onlyName106: String;
-        var var1333: String;
+        var rtSuffix107: String;
         var onlyName107: String;
-        var var1342: String;
+        var rtSuffix108: String;
         var onlyName108: String;
-        var var1351: String;
+        var rtSuffix109: String;
         var langT9: GetText;
         var iiKind15: tool.InventItemKind;
         var onlyName109: String;
-        var var1369: String;
+        var rtSuffix110: String;
         var onlyName110: String;
-        var var1378: String;
+        var rtSuffix111: String;
         var onlyName111: String;
-        var var1387: String;
+        var rtSuffix112: String;
         var onlyName112: String;
-        var var1396: String;
+        var rtSuffix113: String;
         var onlyName113: String;
-        var var1406: String;
+        var rtSuffix114: String;
         var onlyName114: String;
-        var var1415: String;
+        var rtSuffix115: String;
         var onlyName115: String;
-        var var1424: String;
+        var rtSuffix116: String;
         var onlyName116: String;
-        var var1433: String;
+        var rtSuffix117: String;
         var onlyName117: String;
-        var var1442: String;
+        var rtSuffix118: String;
         var onlyName118: String;
-        var var1451: String;
+        var rtSuffix119: String;
         var onlyName119: String;
-        var var1460: String;
+        var rtSuffix120: String;
         var onlyName120: String;
-        var var1469: String;
+        var rtSuffix121: String;
         var langT10: GetText;
         var iiKind16: tool.InventItemKind;
         var onlyName121: String;
-        var var1487: String;
+        var rtSuffix122: String;
         var onlyName122: String;
-        var var1496: String;
+        var rtSuffix123: String;
         var onlyName123: String;
-        var var1505: String;
+        var rtSuffix124: String;
         var onlyName124: String;
-        var var1514: String;
+        var rtSuffix125: String;
         var onlyName125: String;
-        var var1524: String;
+        var rtSuffix126: String;
         var onlyName126: String;
-        var var1533: String;
+        var rtSuffix127: String;
         var onlyName127: String;
-        var var1542: String;
+        var rtSuffix128: String;
         var onlyName128: String;
-        var var1551: String;
+        var rtSuffix129: String;
         var onlyName129: String;
-        var var1560: String;
+        var rtSuffix130: String;
         var onlyName130: String;
-        var var1569: String;
+        var rtSuffix131: String;
         var onlyName131: String;
-        var var1578: String;
+        var rtSuffix132: String;
         var onlyName132: String;
-        var var1587: String;
+        var rtSuffix133: String;
         var iiKind17: tool.InventItemKind;
         var onlyName133: String;
-        var var1602: String;
+        var rtSuffix134: String;
         var onlyName134: String;
-        var var1611: String;
+        var rtSuffix135: String;
         var onlyName135: String;
-        var var1620: String;
+        var rtSuffix136: String;
         var onlyName136: String;
-        var var1629: String;
+        var rtSuffix137: String;
         var onlyName137: String;
-        var var1639: String;
+        var rtSuffix138: String;
         var onlyName138: String;
-        var var1648: String;
+        var rtSuffix139: String;
         var onlyName139: String;
-        var var1657: String;
+        var rtSuffix140: String;
         var onlyName140: String;
-        var var1666: String;
+        var rtSuffix141: String;
         var onlyName141: String;
-        var var1675: String;
+        var rtSuffix142: String;
         var onlyName142: String;
-        var var1684: String;
+        var rtSuffix143: String;
         var onlyName143: String;
-        var var1693: String;
+        var rtSuffix144: String;
         var onlyName144: String;
-        var var1702: String;
+        var rtSuffix145: String;
         var fbPerk: FlowBox = FlowBox.createBoxMain(this.perkFlow, (ii != null ? 5 : 10), 5, 0);
         fbPerk.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         fbPerk.box.alpha = 0.2;
@@ -786,13 +786,13 @@ class PerkSelect extends Process {
         var perk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; } = { fb: fbPerk, ii: ii, canBeSelected: null };
         this.perks.push(perk);
         fbPerk.interactive.onMove = (this_) -> {
-        var indexOf2: Int = this.perks.indexOf(perk, null);
-        this.select(indexOf2, false, false);
+        var indexOf: Int = this.perks.indexOf(perk, null);
+        this.select(indexOf, false, false);
         return;
     };
         fbPerk.interactive.onClick = (this_) -> {
-        var indexOf2: Int = this.perks.indexOf(perk, null);
-        this.select(indexOf2, false, false);
+        var indexOf: Int = this.perks.indexOf(perk, null);
+        this.select(indexOf, false, false);
         this.onValidate();
         return;
     };
@@ -800,1321 +800,1321 @@ class PerkSelect extends Process {
             var iiKind: tool.InventItemKind = ii.kind;
             switch (iiKind) {
                 case Weapon(enumParam1728):
-                    var23 = enumParam1728;
+                    enumParam = enumParam1728;
                 case Active(enumParam1729):
-                    var23 = enumParam1729;
+                    enumParam = enumParam1729;
                 case Talisman(enumParam1730):
-                    var23 = enumParam1730;
+                    enumParam = enumParam1730;
                 case BagItem(enumParam1731):
-                    var23 = enumParam1731;
+                    enumParam = enumParam1731;
                 case __D_Passive:
-                    var23 = null;
+                    enumParam = null;
                 case Consumable(enumParam1732):
-                    var23 = enumParam1732;
+                    enumParam = enumParam1732;
                 case PreciousLoot(enumParam1733):
-                    var23 = enumParam1733;
+                    enumParam = enumParam1733;
                 case Meta(enumParam1734):
-                    var23 = enumParam1734;
+                    enumParam = enumParam1734;
                 case Perk(enumParam1735):
-                    var23 = enumParam1735;
+                    enumParam = enumParam1735;
                 case Skin(enumParam1736):
-                    var23 = enumParam1736;
+                    enumParam = enumParam1736;
                 case Head(enumParam1737):
-                    var23 = enumParam1737;
+                    enumParam = enumParam1737;
                 case Aspect(enumParam1738):
-                    var23 = enumParam1738;
+                    enumParam = enumParam1738;
                 case BossRushStatueUnlock(enumParam1739):
-                    var23 = enumParam1739;
+                    enumParam = enumParam1739;
             }
-            var icon: Icon = Icon.createItemIcon(var23, fbPerk);
+            var icon: Icon = Icon.createItemIcon(enumParam, fbPerk);
             var tName: Text = new Text(fbPerk, true, null);
-            var var24: String;
+            var untranslated: String;
             var rtTier:String = null;
             var rtBatchNames = false;
             if (ii.hasAffix("Legendary")) {
                 var langT = Lang.t;
                 var iiKind2 = ii.kind;
-                var var38:String;
+                var str:String;
                 switch (iiKind2) {
                     case Weapon(rtValue):
                         var onlyName = ii.getOnlyName(rtBatchNames);
-                        var var233: String;
+                        var rtSuffix2: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var233 = rtSuffix;
+                            rtSuffix2 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var233 = rtSuffix;
+                            rtSuffix2 = rtSuffix;
                         }
-                        var38 = (onlyName : LocaleString).add(var233);
+                        str = (onlyName : LocaleString).add(rtSuffix2);
                     case Active(rtValue):
                         var onlyName2 = ii.getOnlyName(rtBatchNames);
-                        var var241: String;
+                        var rtSuffix3: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var241 = rtSuffix;
+                            rtSuffix3 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var241 = rtSuffix;
+                            rtSuffix3 = rtSuffix;
                         }
-                        var38 = (onlyName2 : LocaleString).add(var241);
+                        str = (onlyName2 : LocaleString).add(rtSuffix3);
                     case Talisman(rtValue):
                         var onlyName3 = ii.getOnlyName(rtBatchNames);
-                        var var250: String;
+                        var rtSuffix4: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var250 = rtSuffix;
+                            rtSuffix4 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var250 = rtSuffix;
+                            rtSuffix4 = rtSuffix;
                         }
-                        var38 = (onlyName3 : LocaleString).add(var250);
+                        str = (onlyName3 : LocaleString).add(rtSuffix4);
                     case BagItem(rtValue):
                         var onlyName4 = ii.getOnlyName(rtBatchNames);
-                        var var259: String;
+                        var rtSuffix5: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var259 = rtSuffix;
+                            rtSuffix5 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var259 = rtSuffix;
+                            rtSuffix5 = rtSuffix;
                         }
-                        var38 = (onlyName4 : LocaleString).add(var259);
+                        str = (onlyName4 : LocaleString).add(rtSuffix5);
                     case __D_Passive:
-                        var38 = "";
+                        str = "";
                     case Consumable(rtValue):
                         var onlyName5 = ii.getOnlyName(rtBatchNames);
-                        var var269: String;
+                        var rtSuffix6: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var269 = rtSuffix;
+                            rtSuffix6 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var269 = rtSuffix;
+                            rtSuffix6 = rtSuffix;
                         }
-                        var38 = (onlyName5 : LocaleString).add(var269);
+                        str = (onlyName5 : LocaleString).add(rtSuffix6);
                     case PreciousLoot(rtValue):
                         var onlyName6 = ii.getOnlyName(rtBatchNames);
-                        var var278: String;
+                        var rtSuffix7: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var278 = rtSuffix;
+                            rtSuffix7 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var278 = rtSuffix;
+                            rtSuffix7 = rtSuffix;
                         }
-                        var38 = (onlyName6 : LocaleString).add(var278);
+                        str = (onlyName6 : LocaleString).add(rtSuffix7);
                     case Meta(rtValue):
                         var onlyName7 = ii.getOnlyName(rtBatchNames);
-                        var var287: String;
+                        var rtSuffix8: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var287 = rtSuffix;
+                            rtSuffix8 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var287 = rtSuffix;
+                            rtSuffix8 = rtSuffix;
                         }
-                        var38 = (onlyName7 : LocaleString).add(var287);
+                        str = (onlyName7 : LocaleString).add(rtSuffix8);
                     case Perk(rtValue):
                         var onlyName8 = ii.getOnlyName(rtBatchNames);
-                        var var296: String;
+                        var rtSuffix9: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var296 = rtSuffix;
+                            rtSuffix9 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var296 = rtSuffix;
+                            rtSuffix9 = rtSuffix;
                         }
-                        var38 = (onlyName8 : LocaleString).add(var296);
+                        str = (onlyName8 : LocaleString).add(rtSuffix9);
                     case Skin(rtValue):
                         var onlyName9 = ii.getOnlyName(rtBatchNames);
-                        var var305: String;
+                        var rtSuffix10: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var305 = rtSuffix;
+                            rtSuffix10 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var305 = rtSuffix;
+                            rtSuffix10 = rtSuffix;
                         }
-                        var38 = (onlyName9 : LocaleString).add(var305);
+                        str = (onlyName9 : LocaleString).add(rtSuffix10);
                     case Head(rtValue):
                         var onlyName10 = ii.getOnlyName(rtBatchNames);
-                        var var314: String;
+                        var rtSuffix11: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var314 = rtSuffix;
+                            rtSuffix11 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var314 = rtSuffix;
+                            rtSuffix11 = rtSuffix;
                         }
-                        var38 = (onlyName10 : LocaleString).add(var314);
+                        str = (onlyName10 : LocaleString).add(rtSuffix11);
                     case Aspect(rtValue):
                         var onlyName11 = ii.getOnlyName(rtBatchNames);
-                        var var323: String;
+                        var rtSuffix12: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var323 = rtSuffix;
+                            rtSuffix12 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var323 = rtSuffix;
+                            rtSuffix12 = rtSuffix;
                         }
-                        var38 = (onlyName11 : LocaleString).add(var323);
+                        str = (onlyName11 : LocaleString).add(rtSuffix12);
                     case BossRushStatueUnlock(rtValue):
                         var onlyName12 = ii.getOnlyName(rtBatchNames);
-                        var var332: String;
+                        var rtSuffix13: String;
                         if (ii.hasLevels()) {
                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            var332 = rtSuffix;
+                            rtSuffix13 = rtSuffix;
                         } else {
                             var rtSuffix = "";
-                            var332 = rtSuffix;
+                            rtSuffix13 = rtSuffix;
                         }
-                        var38 = (onlyName12 : LocaleString).add(var332);
+                        str = (onlyName12 : LocaleString).add(rtSuffix13);
                 }
-                var24 = langT.untranslated("{" + var38 + "@LE}");
+                untranslated = langT.untranslated("{" + str + "@LE}");
             } else {
                 if (ii.hasAffix("Colorless")) {
                     var langT2 = Lang.t;
                     var iiKind3 = ii.kind;
-                    var var39:String;
+                    var enumParam3:String;
                     switch (iiKind3) {
                         case Weapon(rtValue):
                             var onlyName13 = ii.getOnlyName(rtBatchNames);
-                            var var350: String;
+                            var rtSuffix14: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var350 = rtSuffix;
+                                rtSuffix14 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var350 = rtSuffix;
+                                rtSuffix14 = rtSuffix;
                             }
-                            var39 = (onlyName13 : LocaleString).add(var350);
+                            enumParam3 = (onlyName13 : LocaleString).add(rtSuffix14);
                         case Active(rtValue):
                             var onlyName14 = ii.getOnlyName(rtBatchNames);
-                            var var358: String;
+                            var rtSuffix15: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var358 = rtSuffix;
+                                rtSuffix15 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var358 = rtSuffix;
+                                rtSuffix15 = rtSuffix;
                             }
-                            var39 = (onlyName14 : LocaleString).add(var358);
+                            enumParam3 = (onlyName14 : LocaleString).add(rtSuffix15);
                         case Talisman(rtValue):
                             var onlyName15 = ii.getOnlyName(rtBatchNames);
-                            var var367: String;
+                            var rtSuffix16: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var367 = rtSuffix;
+                                rtSuffix16 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var367 = rtSuffix;
+                                rtSuffix16 = rtSuffix;
                             }
-                            var39 = (onlyName15 : LocaleString).add(var367);
+                            enumParam3 = (onlyName15 : LocaleString).add(rtSuffix16);
                         case BagItem(rtValue):
                             var onlyName16 = ii.getOnlyName(rtBatchNames);
-                            var var376: String;
+                            var rtSuffix17: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var376 = rtSuffix;
+                                rtSuffix17 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var376 = rtSuffix;
+                                rtSuffix17 = rtSuffix;
                             }
-                            var39 = (onlyName16 : LocaleString).add(var376);
+                            enumParam3 = (onlyName16 : LocaleString).add(rtSuffix17);
                         case __D_Passive:
-                            var39 = "";
+                            enumParam3 = "";
                         case Consumable(rtValue):
                             var onlyName17 = ii.getOnlyName(rtBatchNames);
-                            var var386: String;
+                            var rtSuffix18: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var386 = rtSuffix;
+                                rtSuffix18 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var386 = rtSuffix;
+                                rtSuffix18 = rtSuffix;
                             }
-                            var39 = (onlyName17 : LocaleString).add(var386);
+                            enumParam3 = (onlyName17 : LocaleString).add(rtSuffix18);
                         case PreciousLoot(rtValue):
                             var onlyName18 = ii.getOnlyName(rtBatchNames);
-                            var var395: String;
+                            var rtSuffix19: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var395 = rtSuffix;
+                                rtSuffix19 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var395 = rtSuffix;
+                                rtSuffix19 = rtSuffix;
                             }
-                            var39 = (onlyName18 : LocaleString).add(var395);
+                            enumParam3 = (onlyName18 : LocaleString).add(rtSuffix19);
                         case Meta(rtValue):
                             var onlyName19 = ii.getOnlyName(rtBatchNames);
-                            var var404: String;
+                            var rtSuffix20: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var404 = rtSuffix;
+                                rtSuffix20 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var404 = rtSuffix;
+                                rtSuffix20 = rtSuffix;
                             }
-                            var39 = (onlyName19 : LocaleString).add(var404);
+                            enumParam3 = (onlyName19 : LocaleString).add(rtSuffix20);
                         case Perk(rtValue):
                             var onlyName20 = ii.getOnlyName(rtBatchNames);
-                            var var413: String;
+                            var rtSuffix21: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var413 = rtSuffix;
+                                rtSuffix21 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var413 = rtSuffix;
+                                rtSuffix21 = rtSuffix;
                             }
-                            var39 = (onlyName20 : LocaleString).add(var413);
+                            enumParam3 = (onlyName20 : LocaleString).add(rtSuffix21);
                         case Skin(rtValue):
                             var onlyName21 = ii.getOnlyName(rtBatchNames);
-                            var var422: String;
+                            var rtSuffix22: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var422 = rtSuffix;
+                                rtSuffix22 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var422 = rtSuffix;
+                                rtSuffix22 = rtSuffix;
                             }
-                            var39 = (onlyName21 : LocaleString).add(var422);
+                            enumParam3 = (onlyName21 : LocaleString).add(rtSuffix22);
                         case Head(rtValue):
                             var onlyName22 = ii.getOnlyName(rtBatchNames);
-                            var var431: String;
+                            var rtSuffix23: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var431 = rtSuffix;
+                                rtSuffix23 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var431 = rtSuffix;
+                                rtSuffix23 = rtSuffix;
                             }
-                            var39 = (onlyName22 : LocaleString).add(var431);
+                            enumParam3 = (onlyName22 : LocaleString).add(rtSuffix23);
                         case Aspect(rtValue):
                             var onlyName23 = ii.getOnlyName(rtBatchNames);
-                            var var440: String;
+                            var rtSuffix24: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var440 = rtSuffix;
+                                rtSuffix24 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var440 = rtSuffix;
+                                rtSuffix24 = rtSuffix;
                             }
-                            var39 = (onlyName23 : LocaleString).add(var440);
+                            enumParam3 = (onlyName23 : LocaleString).add(rtSuffix24);
                         case BossRushStatueUnlock(rtValue):
                             var onlyName24 = ii.getOnlyName(rtBatchNames);
-                            var var449: String;
+                            var rtSuffix25: String;
                             if (ii.hasLevels()) {
                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                var449 = rtSuffix;
+                                rtSuffix25 = rtSuffix;
                             } else {
                                 var rtSuffix = "";
-                                var449 = rtSuffix;
+                                rtSuffix25 = rtSuffix;
                             }
-                            var39 = (onlyName24 : LocaleString).add(var449);
+                            enumParam3 = (onlyName24 : LocaleString).add(rtSuffix25);
                     }
-                    var24 = langT2.untranslated("{" + var39 + "@CL}");
+                    untranslated = langT2.untranslated("{" + enumParam3 + "@CL}");
                 } else {
-                    var var72:Bool;
+                    var flag:Bool;
                     if (rtTier == null) {
                         if (ii._itemData == null) {
                             var dataItem = Data.item;
                             var iiKind4 = ii.kind;
-                            var var38:String;
+                            var str:String;
                             switch (iiKind4) {
                                 case Weapon(var458):
-                                    var38 = var458;
+                                    str = var458;
                                 case Active(var459):
-                                    var38 = var459;
+                                    str = var459;
                                 case Talisman(var460):
-                                    var38 = var460;
+                                    str = var460;
                                 case BagItem(var461):
-                                    var38 = var461;
+                                    str = var461;
                                 case __D_Passive:
-                                    var38 = null;
+                                    str = null;
                                 case Consumable(var463):
-                                    var38 = var463;
+                                    str = var463;
                                 case PreciousLoot(var464):
-                                    var38 = var464;
+                                    str = var464;
                                 case Meta(var465):
-                                    var38 = var465;
+                                    str = var465;
                                 case Perk(var466):
-                                    var38 = var466;
+                                    str = var466;
                                 case Skin(var467):
-                                    var38 = var467;
+                                    str = var467;
                                 case Head(var468):
-                                    var38 = var468;
+                                    str = var468;
                                 case Aspect(var469):
-                                    var38 = var469;
+                                    str = var469;
                                 case BossRushStatueUnlock(var470):
-                                    var38 = var470;
+                                    str = var470;
                             }
-                            ii._itemData = dataItem.byId.get(var38);
+                            ii._itemData = dataItem.byId.get(str);
                         }
-                        var72 = ii._itemData.tier1 != null;
+                        flag = ii._itemData.tier1 != null;
                     } else {
-                        var72 = false;
+                        flag = false;
                     }
-                    if (var72) {
+                    if (flag) {
                         if (ii._itemData == null) {
                             var dataItem2 = Data.item;
                             var iiKind5 = ii.kind;
-                            var var38:String;
+                            var str:String;
                             switch (iiKind5) {
                                 case Weapon(var478):
-                                    var38 = var478;
+                                    str = var478;
                                 case Active(var479):
-                                    var38 = var479;
+                                    str = var479;
                                 case Talisman(var480):
-                                    var38 = var480;
+                                    str = var480;
                                 case BagItem(var481):
-                                    var38 = var481;
+                                    str = var481;
                                 case __D_Passive:
-                                    var38 = null;
+                                    str = null;
                                 case Consumable(var483):
-                                    var38 = var483;
+                                    str = var483;
                                 case PreciousLoot(var484):
-                                    var38 = var484;
+                                    str = var484;
                                 case Meta(var485):
-                                    var38 = var485;
+                                    str = var485;
                                 case Perk(var486):
-                                    var38 = var486;
+                                    str = var486;
                                 case Skin(var487):
-                                    var38 = var487;
+                                    str = var487;
                                 case Head(var488):
-                                    var38 = var488;
+                                    str = var488;
                                 case Aspect(var489):
-                                    var38 = var489;
+                                    str = var489;
                                 case BossRushStatueUnlock(var490):
-                                    var38 = var490;
+                                    str = var490;
                             }
-                            ii._itemData = dataItem2.byId.get(var38);
+                            ii._itemData = dataItem2.byId.get(str);
                         }
-                        var tier12 = ii._itemData.tier1;
+                        var tier = ii._itemData.tier1;
                         var rtInner = false;
                         if (ii.hasAffix("Legendary")) {
                             var langT3 = Lang.t;
                             var iiKind6 = ii.kind;
-                            var var40:String;
+                            var str3:String;
                             switch (iiKind6) {
                                 case Weapon(rtValue):
                                     var onlyName25 = ii.getOnlyName(rtInner);
-                                    var var506: String;
+                                    var rtSuffix26: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var506 = rtSuffix;
+                                        rtSuffix26 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var506 = rtSuffix;
+                                        rtSuffix26 = rtSuffix;
                                     }
-                                    var40 = (onlyName25 : LocaleString).add(var506);
+                                    str3 = (onlyName25 : LocaleString).add(rtSuffix26);
                                 case Active(rtValue):
                                     var onlyName26 = ii.getOnlyName(rtInner);
-                                    var var514: String;
+                                    var rtSuffix27: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var514 = rtSuffix;
+                                        rtSuffix27 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var514 = rtSuffix;
+                                        rtSuffix27 = rtSuffix;
                                     }
-                                    var40 = (onlyName26 : LocaleString).add(var514);
+                                    str3 = (onlyName26 : LocaleString).add(rtSuffix27);
                                 case Talisman(rtValue):
                                     var onlyName27 = ii.getOnlyName(rtInner);
-                                    var var523: String;
+                                    var rtSuffix28: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var523 = rtSuffix;
+                                        rtSuffix28 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var523 = rtSuffix;
+                                        rtSuffix28 = rtSuffix;
                                     }
-                                    var40 = (onlyName27 : LocaleString).add(var523);
+                                    str3 = (onlyName27 : LocaleString).add(rtSuffix28);
                                 case BagItem(rtValue):
                                     var onlyName28 = ii.getOnlyName(rtInner);
-                                    var var532: String;
+                                    var rtSuffix29: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var532 = rtSuffix;
+                                        rtSuffix29 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var532 = rtSuffix;
+                                        rtSuffix29 = rtSuffix;
                                     }
-                                    var40 = (onlyName28 : LocaleString).add(var532);
+                                    str3 = (onlyName28 : LocaleString).add(rtSuffix29);
                                 case __D_Passive:
-                                    var40 = "";
+                                    str3 = "";
                                 case Consumable(rtValue):
                                     var onlyName29 = ii.getOnlyName(rtInner);
-                                    var var542: String;
+                                    var rtSuffix30: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var542 = rtSuffix;
+                                        rtSuffix30 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var542 = rtSuffix;
+                                        rtSuffix30 = rtSuffix;
                                     }
-                                    var40 = (onlyName29 : LocaleString).add(var542);
+                                    str3 = (onlyName29 : LocaleString).add(rtSuffix30);
                                 case PreciousLoot(rtValue):
                                     var onlyName30 = ii.getOnlyName(rtInner);
-                                    var var551: String;
+                                    var rtSuffix31: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var551 = rtSuffix;
+                                        rtSuffix31 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var551 = rtSuffix;
+                                        rtSuffix31 = rtSuffix;
                                     }
-                                    var40 = (onlyName30 : LocaleString).add(var551);
+                                    str3 = (onlyName30 : LocaleString).add(rtSuffix31);
                                 case Meta(rtValue):
                                     var onlyName31 = ii.getOnlyName(rtInner);
-                                    var var560: String;
+                                    var rtSuffix32: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var560 = rtSuffix;
+                                        rtSuffix32 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var560 = rtSuffix;
+                                        rtSuffix32 = rtSuffix;
                                     }
-                                    var40 = (onlyName31 : LocaleString).add(var560);
+                                    str3 = (onlyName31 : LocaleString).add(rtSuffix32);
                                 case Perk(rtValue):
                                     var onlyName32 = ii.getOnlyName(rtInner);
-                                    var var569: String;
+                                    var rtSuffix33: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var569 = rtSuffix;
+                                        rtSuffix33 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var569 = rtSuffix;
+                                        rtSuffix33 = rtSuffix;
                                     }
-                                    var40 = (onlyName32 : LocaleString).add(var569);
+                                    str3 = (onlyName32 : LocaleString).add(rtSuffix33);
                                 case Skin(rtValue):
                                     var onlyName33 = ii.getOnlyName(rtInner);
-                                    var var578: String;
+                                    var rtSuffix34: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var578 = rtSuffix;
+                                        rtSuffix34 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var578 = rtSuffix;
+                                        rtSuffix34 = rtSuffix;
                                     }
-                                    var40 = (onlyName33 : LocaleString).add(var578);
+                                    str3 = (onlyName33 : LocaleString).add(rtSuffix34);
                                 case Head(rtValue):
                                     var onlyName34 = ii.getOnlyName(rtInner);
-                                    var var587: String;
+                                    var rtSuffix35: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var587 = rtSuffix;
+                                        rtSuffix35 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var587 = rtSuffix;
+                                        rtSuffix35 = rtSuffix;
                                     }
-                                    var40 = (onlyName34 : LocaleString).add(var587);
+                                    str3 = (onlyName34 : LocaleString).add(rtSuffix35);
                                 case Aspect(rtValue):
                                     var onlyName35 = ii.getOnlyName(rtInner);
-                                    var var596: String;
+                                    var rtSuffix36: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var596 = rtSuffix;
+                                        rtSuffix36 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var596 = rtSuffix;
+                                        rtSuffix36 = rtSuffix;
                                     }
-                                    var40 = (onlyName35 : LocaleString).add(var596);
+                                    str3 = (onlyName35 : LocaleString).add(rtSuffix36);
                                 case BossRushStatueUnlock(rtValue):
                                     var onlyName36 = ii.getOnlyName(rtInner);
-                                    var var605: String;
+                                    var rtSuffix37: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var605 = rtSuffix;
+                                        rtSuffix37 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var605 = rtSuffix;
+                                        rtSuffix37 = rtSuffix;
                                     }
-                                    var40 = (onlyName36 : LocaleString).add(var605);
+                                    str3 = (onlyName36 : LocaleString).add(rtSuffix37);
                             }
-                            var24 = langT3.untranslated("{" + var40 + "@LE}");
+                            untranslated = langT3.untranslated("{" + str3 + "@LE}");
                         } else {
                             if (ii.hasAffix("Colorless")) {
                                 var langT4 = Lang.t;
                                 var iiKind7 = ii.kind;
-                                var var40:String;
+                                var str3:String;
                                 switch (iiKind7) {
                                     case Weapon(rtValue):
                                         var onlyName37 = ii.getOnlyName(rtInner);
-                                        var var623: String;
+                                        var rtSuffix38: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var623 = rtSuffix;
+                                            rtSuffix38 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var623 = rtSuffix;
+                                            rtSuffix38 = rtSuffix;
                                         }
-                                        var40 = (onlyName37 : LocaleString).add(var623);
+                                        str3 = (onlyName37 : LocaleString).add(rtSuffix38);
                                     case Active(rtValue):
                                         var onlyName38 = ii.getOnlyName(rtInner);
-                                        var var632: String;
+                                        var rtSuffix39: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var632 = rtSuffix;
+                                            rtSuffix39 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var632 = rtSuffix;
+                                            rtSuffix39 = rtSuffix;
                                         }
-                                        var40 = (onlyName38 : LocaleString).add(var632);
+                                        str3 = (onlyName38 : LocaleString).add(rtSuffix39);
                                     case Talisman(rtValue):
                                         var onlyName39 = ii.getOnlyName(rtInner);
-                                        var var641: String;
+                                        var rtSuffix40: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var641 = rtSuffix;
+                                            rtSuffix40 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var641 = rtSuffix;
+                                            rtSuffix40 = rtSuffix;
                                         }
-                                        var40 = (onlyName39 : LocaleString).add(var641);
+                                        str3 = (onlyName39 : LocaleString).add(rtSuffix40);
                                     case BagItem(rtValue):
                                         var onlyName40 = ii.getOnlyName(rtInner);
-                                        var var650: String;
+                                        var rtSuffix41: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var650 = rtSuffix;
+                                            rtSuffix41 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var650 = rtSuffix;
+                                            rtSuffix41 = rtSuffix;
                                         }
-                                        var40 = (onlyName40 : LocaleString).add(var650);
+                                        str3 = (onlyName40 : LocaleString).add(rtSuffix41);
                                     case __D_Passive:
-                                        var40 = "";
+                                        str3 = "";
                                     case Consumable(rtValue):
                                         var onlyName41 = ii.getOnlyName(rtInner);
-                                        var var660: String;
+                                        var rtSuffix42: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var660 = rtSuffix;
+                                            rtSuffix42 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var660 = rtSuffix;
+                                            rtSuffix42 = rtSuffix;
                                         }
-                                        var40 = (onlyName41 : LocaleString).add(var660);
+                                        str3 = (onlyName41 : LocaleString).add(rtSuffix42);
                                     case PreciousLoot(rtValue):
                                         var onlyName42 = ii.getOnlyName(rtInner);
-                                        var var669: String;
+                                        var rtSuffix43: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var669 = rtSuffix;
+                                            rtSuffix43 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var669 = rtSuffix;
+                                            rtSuffix43 = rtSuffix;
                                         }
-                                        var40 = (onlyName42 : LocaleString).add(var669);
+                                        str3 = (onlyName42 : LocaleString).add(rtSuffix43);
                                     case Meta(rtValue):
                                         var onlyName43 = ii.getOnlyName(rtInner);
-                                        var var678: String;
+                                        var rtSuffix44: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var678 = rtSuffix;
+                                            rtSuffix44 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var678 = rtSuffix;
+                                            rtSuffix44 = rtSuffix;
                                         }
-                                        var40 = (onlyName43 : LocaleString).add(var678);
+                                        str3 = (onlyName43 : LocaleString).add(rtSuffix44);
                                     case Perk(rtValue):
                                         var onlyName44 = ii.getOnlyName(rtInner);
-                                        var var687: String;
+                                        var rtSuffix45: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var687 = rtSuffix;
+                                            rtSuffix45 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var687 = rtSuffix;
+                                            rtSuffix45 = rtSuffix;
                                         }
-                                        var40 = (onlyName44 : LocaleString).add(var687);
+                                        str3 = (onlyName44 : LocaleString).add(rtSuffix45);
                                     case Skin(rtValue):
                                         var onlyName45 = ii.getOnlyName(rtInner);
-                                        var var696: String;
+                                        var rtSuffix46: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var696 = rtSuffix;
+                                            rtSuffix46 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var696 = rtSuffix;
+                                            rtSuffix46 = rtSuffix;
                                         }
-                                        var40 = (onlyName45 : LocaleString).add(var696);
+                                        str3 = (onlyName45 : LocaleString).add(rtSuffix46);
                                     case Head(rtValue):
                                         var onlyName46 = ii.getOnlyName(rtInner);
-                                        var var705: String;
+                                        var rtSuffix47: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var705 = rtSuffix;
+                                            rtSuffix47 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var705 = rtSuffix;
+                                            rtSuffix47 = rtSuffix;
                                         }
-                                        var40 = (onlyName46 : LocaleString).add(var705);
+                                        str3 = (onlyName46 : LocaleString).add(rtSuffix47);
                                     case Aspect(rtValue):
                                         var onlyName47 = ii.getOnlyName(rtInner);
-                                        var var714: String;
+                                        var rtSuffix48: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var714 = rtSuffix;
+                                            rtSuffix48 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var714 = rtSuffix;
+                                            rtSuffix48 = rtSuffix;
                                         }
-                                        var40 = (onlyName47 : LocaleString).add(var714);
+                                        str3 = (onlyName47 : LocaleString).add(rtSuffix48);
                                     case BossRushStatueUnlock(rtValue):
                                         var onlyName48 = ii.getOnlyName(rtInner);
-                                        var var723: String;
+                                        var rtSuffix49: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var723 = rtSuffix;
+                                            rtSuffix49 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var723 = rtSuffix;
+                                            rtSuffix49 = rtSuffix;
                                         }
-                                        var40 = (onlyName48 : LocaleString).add(var723);
+                                        str3 = (onlyName48 : LocaleString).add(rtSuffix49);
                                 }
-                                var24 = langT4.untranslated("{" + var40 + "@CL}");
+                                untranslated = langT4.untranslated("{" + str3 + "@CL}");
                             } else {
-                                var var99:Bool;
-                                if (tier12 == null) {
+                                var flag2:Bool;
+                                if (tier == null) {
                                     if (ii._itemData == null) {
                                         var dataItem3 = Data.item;
                                         var iiKind8 = ii.kind;
-                                        var var39:String;
+                                        var enumParam3:String;
                                         switch (iiKind8) {
                                             case Weapon(var735):
-                                                var39 = var735;
+                                                enumParam3 = var735;
                                             case Active(var736):
-                                                var39 = var736;
+                                                enumParam3 = var736;
                                             case Talisman(var737):
-                                                var39 = var737;
+                                                enumParam3 = var737;
                                             case BagItem(var738):
-                                                var39 = var738;
+                                                enumParam3 = var738;
                                             case __D_Passive:
-                                                var39 = null;
+                                                enumParam3 = null;
                                             case Consumable(var740):
-                                                var39 = var740;
+                                                enumParam3 = var740;
                                             case PreciousLoot(var741):
-                                                var39 = var741;
+                                                enumParam3 = var741;
                                             case Meta(var742):
-                                                var39 = var742;
+                                                enumParam3 = var742;
                                             case Perk(var743):
-                                                var39 = var743;
+                                                enumParam3 = var743;
                                             case Skin(var744):
-                                                var39 = var744;
+                                                enumParam3 = var744;
                                             case Head(var745):
-                                                var39 = var745;
+                                                enumParam3 = var745;
                                             case Aspect(var746):
-                                                var39 = var746;
+                                                enumParam3 = var746;
                                             case BossRushStatueUnlock(var747):
-                                                var39 = var747;
+                                                enumParam3 = var747;
                                         }
-                                        ii._itemData = dataItem3.byId.get(var39);
+                                        ii._itemData = dataItem3.byId.get(enumParam3);
                                     }
-                                    var99 = ii._itemData.tier1 != null;
+                                    flag2 = ii._itemData.tier1 != null;
                                 } else {
-                                    var99 = false;
+                                    flag2 = false;
                                 }
-                                if (var99) {
+                                if (flag2) {
                                     if (ii._itemData == null) {
                                         var dataItem4 = Data.item;
                                         var iiKind9 = ii.kind;
-                                        var var39:String;
+                                        var enumParam3:String;
                                         switch (iiKind9) {
                                             case Weapon(enumParam1740):
-                                                var39 = enumParam1740;
+                                                enumParam3 = enumParam1740;
                                             case Active(enumParam1741):
-                                                var39 = enumParam1741;
+                                                enumParam3 = enumParam1741;
                                             case Talisman(enumParam1742):
-                                                var39 = enumParam1742;
+                                                enumParam3 = enumParam1742;
                                             case BagItem(enumParam1743):
-                                                var39 = enumParam1743;
+                                                enumParam3 = enumParam1743;
                                             case __D_Passive:
-                                                var39 = null;
+                                                enumParam3 = null;
                                             case Consumable(enumParam1744):
-                                                var39 = enumParam1744;
+                                                enumParam3 = enumParam1744;
                                             case PreciousLoot(enumParam1745):
-                                                var39 = enumParam1745;
+                                                enumParam3 = enumParam1745;
                                             case Meta(enumParam1746):
-                                                var39 = enumParam1746;
+                                                enumParam3 = enumParam1746;
                                             case Perk(enumParam1747):
-                                                var39 = enumParam1747;
+                                                enumParam3 = enumParam1747;
                                             case Skin(enumParam1748):
-                                                var39 = enumParam1748;
+                                                enumParam3 = enumParam1748;
                                             case Head(enumParam1749):
-                                                var39 = enumParam1749;
+                                                enumParam3 = enumParam1749;
                                             case Aspect(enumParam1750):
-                                                var39 = enumParam1750;
+                                                enumParam3 = enumParam1750;
                                             case BossRushStatueUnlock(enumParam1751):
-                                                var39 = enumParam1751;
+                                                enumParam3 = enumParam1751;
                                         }
-                                        ii._itemData = dataItem4.byId.get(var39);
+                                        ii._itemData = dataItem4.byId.get(enumParam3);
                                     }
-                                    var24 = ii.getHtmlName(ii._itemData.tier1);
+                                    untranslated = ii.getHtmlName(ii._itemData.tier1);
                                 } else {
-                                    if (tier12 == "Brutality") {
+                                    if (tier == "Brutality") {
                                         var langT5 = Lang.t;
                                         var iiKind10 = ii.kind;
-                                        var var40:String;
+                                        var str3:String;
                                         switch (iiKind10) {
                                             case Weapon(rtValue):
                                                 var onlyName49 = ii.getOnlyName(rtInner);
-                                                var var787: String;
+                                                var rtSuffix50: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var787 = rtSuffix;
+                                                    rtSuffix50 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var787 = rtSuffix;
+                                                    rtSuffix50 = rtSuffix;
                                                 }
-                                                var40 = (onlyName49 : LocaleString).add(var787);
+                                                str3 = (onlyName49 : LocaleString).add(rtSuffix50);
                                             case Active(rtValue):
                                                 var onlyName50 = ii.getOnlyName(rtInner);
-                                                var var796: String;
+                                                var rtSuffix51: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var796 = rtSuffix;
+                                                    rtSuffix51 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var796 = rtSuffix;
+                                                    rtSuffix51 = rtSuffix;
                                                 }
-                                                var40 = (onlyName50 : LocaleString).add(var796);
+                                                str3 = (onlyName50 : LocaleString).add(rtSuffix51);
                                             case Talisman(rtValue):
                                                 var onlyName51 = ii.getOnlyName(rtInner);
-                                                var var805: String;
+                                                var rtSuffix52: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var805 = rtSuffix;
+                                                    rtSuffix52 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var805 = rtSuffix;
+                                                    rtSuffix52 = rtSuffix;
                                                 }
-                                                var40 = (onlyName51 : LocaleString).add(var805);
+                                                str3 = (onlyName51 : LocaleString).add(rtSuffix52);
                                             case BagItem(rtValue):
                                                 var onlyName52 = ii.getOnlyName(rtInner);
-                                                var var814: String;
+                                                var rtSuffix53: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var814 = rtSuffix;
+                                                    rtSuffix53 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var814 = rtSuffix;
+                                                    rtSuffix53 = rtSuffix;
                                                 }
-                                                var40 = (onlyName52 : LocaleString).add(var814);
+                                                str3 = (onlyName52 : LocaleString).add(rtSuffix53);
                                             case __D_Passive:
-                                                var40 = "";
+                                                str3 = "";
                                             case Consumable(rtValue):
                                                 var onlyName53 = ii.getOnlyName(rtInner);
-                                                var var824: String;
+                                                var rtSuffix54: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var824 = rtSuffix;
+                                                    rtSuffix54 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var824 = rtSuffix;
+                                                    rtSuffix54 = rtSuffix;
                                                 }
-                                                var40 = (onlyName53 : LocaleString).add(var824);
+                                                str3 = (onlyName53 : LocaleString).add(rtSuffix54);
                                             case PreciousLoot(rtValue):
                                                 var onlyName54 = ii.getOnlyName(rtInner);
-                                                var var833: String;
+                                                var rtSuffix55: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var833 = rtSuffix;
+                                                    rtSuffix55 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var833 = rtSuffix;
+                                                    rtSuffix55 = rtSuffix;
                                                 }
-                                                var40 = (onlyName54 : LocaleString).add(var833);
+                                                str3 = (onlyName54 : LocaleString).add(rtSuffix55);
                                             case Meta(rtValue):
                                                 var onlyName55 = ii.getOnlyName(rtInner);
-                                                var var842: String;
+                                                var rtSuffix56: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var842 = rtSuffix;
+                                                    rtSuffix56 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var842 = rtSuffix;
+                                                    rtSuffix56 = rtSuffix;
                                                 }
-                                                var40 = (onlyName55 : LocaleString).add(var842);
+                                                str3 = (onlyName55 : LocaleString).add(rtSuffix56);
                                             case Perk(rtValue):
                                                 var onlyName56 = ii.getOnlyName(rtInner);
-                                                var var851: String;
+                                                var rtSuffix57: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var851 = rtSuffix;
+                                                    rtSuffix57 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var851 = rtSuffix;
+                                                    rtSuffix57 = rtSuffix;
                                                 }
-                                                var40 = (onlyName56 : LocaleString).add(var851);
+                                                str3 = (onlyName56 : LocaleString).add(rtSuffix57);
                                             case Skin(rtValue):
                                                 var onlyName57 = ii.getOnlyName(rtInner);
-                                                var var860: String;
+                                                var rtSuffix58: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var860 = rtSuffix;
+                                                    rtSuffix58 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var860 = rtSuffix;
+                                                    rtSuffix58 = rtSuffix;
                                                 }
-                                                var40 = (onlyName57 : LocaleString).add(var860);
+                                                str3 = (onlyName57 : LocaleString).add(rtSuffix58);
                                             case Head(rtValue):
                                                 var onlyName58 = ii.getOnlyName(rtInner);
-                                                var var869: String;
+                                                var rtSuffix59: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var869 = rtSuffix;
+                                                    rtSuffix59 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var869 = rtSuffix;
+                                                    rtSuffix59 = rtSuffix;
                                                 }
-                                                var40 = (onlyName58 : LocaleString).add(var869);
+                                                str3 = (onlyName58 : LocaleString).add(rtSuffix59);
                                             case Aspect(rtValue):
                                                 var onlyName59 = ii.getOnlyName(rtInner);
-                                                var var878: String;
+                                                var rtSuffix60: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var878 = rtSuffix;
+                                                    rtSuffix60 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var878 = rtSuffix;
+                                                    rtSuffix60 = rtSuffix;
                                                 }
-                                                var40 = (onlyName59 : LocaleString).add(var878);
+                                                str3 = (onlyName59 : LocaleString).add(rtSuffix60);
                                             case BossRushStatueUnlock(rtValue):
                                                 var onlyName60 = ii.getOnlyName(rtInner);
-                                                var var887: String;
+                                                var rtSuffix61: String;
                                                 if (ii.hasLevels()) {
                                                     var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    var887 = rtSuffix;
+                                                    rtSuffix61 = rtSuffix;
                                                 } else {
                                                     var rtSuffix = "";
-                                                    var887 = rtSuffix;
+                                                    rtSuffix61 = rtSuffix;
                                                 }
-                                                var40 = (onlyName60 : LocaleString).add(var887);
+                                                str3 = (onlyName60 : LocaleString).add(rtSuffix61);
                                         }
-                                        var24 = langT5.untranslated("{" + var40 + "@BR}");
+                                        untranslated = langT5.untranslated("{" + str3 + "@BR}");
                                     } else {
-                                        if (tier12 == "Tactic") {
+                                        if (tier == "Tactic") {
                                             var langT6 = Lang.t;
                                             var iiKind11 = ii.kind;
-                                            var var40:String;
+                                            var str3:String;
                                             switch (iiKind11) {
                                                 case Weapon(rtValue):
                                                     var onlyName61 = ii.getOnlyName(rtInner);
-                                                    var var905: String;
+                                                    var rtSuffix62: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var905 = rtSuffix;
+                                                        rtSuffix62 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var905 = rtSuffix;
+                                                        rtSuffix62 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName61 : LocaleString).add(var905);
+                                                    str3 = (onlyName61 : LocaleString).add(rtSuffix62);
                                                 case Active(rtValue):
                                                     var onlyName62 = ii.getOnlyName(rtInner);
-                                                    var var914: String;
+                                                    var rtSuffix63: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var914 = rtSuffix;
+                                                        rtSuffix63 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var914 = rtSuffix;
+                                                        rtSuffix63 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName62 : LocaleString).add(var914);
+                                                    str3 = (onlyName62 : LocaleString).add(rtSuffix63);
                                                 case Talisman(rtValue):
                                                     var onlyName63 = ii.getOnlyName(rtInner);
-                                                    var var923: String;
+                                                    var rtSuffix64: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var923 = rtSuffix;
+                                                        rtSuffix64 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var923 = rtSuffix;
+                                                        rtSuffix64 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName63 : LocaleString).add(var923);
+                                                    str3 = (onlyName63 : LocaleString).add(rtSuffix64);
                                                 case BagItem(rtValue):
                                                     var onlyName64 = ii.getOnlyName(rtInner);
-                                                    var var932: String;
+                                                    var rtSuffix65: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var932 = rtSuffix;
+                                                        rtSuffix65 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var932 = rtSuffix;
+                                                        rtSuffix65 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName64 : LocaleString).add(var932);
+                                                    str3 = (onlyName64 : LocaleString).add(rtSuffix65);
                                                 case __D_Passive:
-                                                    var40 = "";
+                                                    str3 = "";
                                                 case Consumable(rtValue):
                                                     var onlyName65 = ii.getOnlyName(rtInner);
-                                                    var var942: String;
+                                                    var rtSuffix66: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var942 = rtSuffix;
+                                                        rtSuffix66 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var942 = rtSuffix;
+                                                        rtSuffix66 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName65 : LocaleString).add(var942);
+                                                    str3 = (onlyName65 : LocaleString).add(rtSuffix66);
                                                 case PreciousLoot(rtValue):
                                                     var onlyName66 = ii.getOnlyName(rtInner);
-                                                    var var951: String;
+                                                    var rtSuffix67: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var951 = rtSuffix;
+                                                        rtSuffix67 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var951 = rtSuffix;
+                                                        rtSuffix67 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName66 : LocaleString).add(var951);
+                                                    str3 = (onlyName66 : LocaleString).add(rtSuffix67);
                                                 case Meta(rtValue):
                                                     var onlyName67 = ii.getOnlyName(rtInner);
-                                                    var var960: String;
+                                                    var rtSuffix68: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var960 = rtSuffix;
+                                                        rtSuffix68 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var960 = rtSuffix;
+                                                        rtSuffix68 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName67 : LocaleString).add(var960);
+                                                    str3 = (onlyName67 : LocaleString).add(rtSuffix68);
                                                 case Perk(rtValue):
                                                     var onlyName68 = ii.getOnlyName(rtInner);
-                                                    var var969: String;
+                                                    var rtSuffix69: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var969 = rtSuffix;
+                                                        rtSuffix69 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var969 = rtSuffix;
+                                                        rtSuffix69 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName68 : LocaleString).add(var969);
+                                                    str3 = (onlyName68 : LocaleString).add(rtSuffix69);
                                                 case Skin(rtValue):
                                                     var onlyName69 = ii.getOnlyName(rtInner);
-                                                    var var978: String;
+                                                    var rtSuffix70: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var978 = rtSuffix;
+                                                        rtSuffix70 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var978 = rtSuffix;
+                                                        rtSuffix70 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName69 : LocaleString).add(var978);
+                                                    str3 = (onlyName69 : LocaleString).add(rtSuffix70);
                                                 case Head(rtValue):
                                                     var onlyName70 = ii.getOnlyName(rtInner);
-                                                    var var987: String;
+                                                    var rtSuffix71: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var987 = rtSuffix;
+                                                        rtSuffix71 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var987 = rtSuffix;
+                                                        rtSuffix71 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName70 : LocaleString).add(var987);
+                                                    str3 = (onlyName70 : LocaleString).add(rtSuffix71);
                                                 case Aspect(rtValue):
                                                     var onlyName71 = ii.getOnlyName(rtInner);
-                                                    var var996: String;
+                                                    var rtSuffix72: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var996 = rtSuffix;
+                                                        rtSuffix72 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var996 = rtSuffix;
+                                                        rtSuffix72 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName71 : LocaleString).add(var996);
+                                                    str3 = (onlyName71 : LocaleString).add(rtSuffix72);
                                                 case BossRushStatueUnlock(rtValue):
                                                     var onlyName72 = ii.getOnlyName(rtInner);
-                                                    var var1005: String;
+                                                    var rtSuffix73: String;
                                                     if (ii.hasLevels()) {
                                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        var1005 = rtSuffix;
+                                                        rtSuffix73 = rtSuffix;
                                                     } else {
                                                         var rtSuffix = "";
-                                                        var1005 = rtSuffix;
+                                                        rtSuffix73 = rtSuffix;
                                                     }
-                                                    var40 = (onlyName72 : LocaleString).add(var1005);
+                                                    str3 = (onlyName72 : LocaleString).add(rtSuffix73);
                                             }
-                                            var24 = langT6.untranslated("{" + var40 + "@TA}");
+                                            untranslated = langT6.untranslated("{" + str3 + "@TA}");
                                         } else {
-                                            if (tier12 == "Survival") {
+                                            if (tier == "Survival") {
                                                 var langT7 = Lang.t;
                                                 var iiKind12 = ii.kind;
-                                                var var40:String;
+                                                var str3:String;
                                                 switch (iiKind12) {
                                                     case Weapon(rtValue):
                                                         var onlyName73 = ii.getOnlyName(rtInner);
-                                                        var var1023: String;
+                                                        var rtSuffix74: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1023 = rtSuffix;
+                                                            rtSuffix74 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1023 = rtSuffix;
+                                                            rtSuffix74 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName73 : LocaleString).add(var1023);
+                                                        str3 = (onlyName73 : LocaleString).add(rtSuffix74);
                                                     case Active(rtValue):
                                                         var onlyName74 = ii.getOnlyName(rtInner);
-                                                        var var1032: String;
+                                                        var rtSuffix75: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1032 = rtSuffix;
+                                                            rtSuffix75 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1032 = rtSuffix;
+                                                            rtSuffix75 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName74 : LocaleString).add(var1032);
+                                                        str3 = (onlyName74 : LocaleString).add(rtSuffix75);
                                                     case Talisman(rtValue):
                                                         var onlyName75 = ii.getOnlyName(rtInner);
-                                                        var var1041: String;
+                                                        var rtSuffix76: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1041 = rtSuffix;
+                                                            rtSuffix76 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1041 = rtSuffix;
+                                                            rtSuffix76 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName75 : LocaleString).add(var1041);
+                                                        str3 = (onlyName75 : LocaleString).add(rtSuffix76);
                                                     case BagItem(rtValue):
                                                         var onlyName76 = ii.getOnlyName(rtInner);
-                                                        var var1050: String;
+                                                        var rtSuffix77: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1050 = rtSuffix;
+                                                            rtSuffix77 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1050 = rtSuffix;
+                                                            rtSuffix77 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName76 : LocaleString).add(var1050);
+                                                        str3 = (onlyName76 : LocaleString).add(rtSuffix77);
                                                     case __D_Passive:
-                                                        var40 = "";
+                                                        str3 = "";
                                                     case Consumable(rtValue):
                                                         var onlyName77 = ii.getOnlyName(rtInner);
-                                                        var var1060: String;
+                                                        var rtSuffix78: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1060 = rtSuffix;
+                                                            rtSuffix78 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1060 = rtSuffix;
+                                                            rtSuffix78 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName77 : LocaleString).add(var1060);
+                                                        str3 = (onlyName77 : LocaleString).add(rtSuffix78);
                                                     case PreciousLoot(rtValue):
                                                         var onlyName78 = ii.getOnlyName(rtInner);
-                                                        var var1069: String;
+                                                        var rtSuffix79: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1069 = rtSuffix;
+                                                            rtSuffix79 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1069 = rtSuffix;
+                                                            rtSuffix79 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName78 : LocaleString).add(var1069);
+                                                        str3 = (onlyName78 : LocaleString).add(rtSuffix79);
                                                     case Meta(rtValue):
                                                         var onlyName79 = ii.getOnlyName(rtInner);
-                                                        var var1078: String;
+                                                        var rtSuffix80: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1078 = rtSuffix;
+                                                            rtSuffix80 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1078 = rtSuffix;
+                                                            rtSuffix80 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName79 : LocaleString).add(var1078);
+                                                        str3 = (onlyName79 : LocaleString).add(rtSuffix80);
                                                     case Perk(rtValue):
                                                         var onlyName80 = ii.getOnlyName(rtInner);
-                                                        var var1087: String;
+                                                        var rtSuffix81: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1087 = rtSuffix;
+                                                            rtSuffix81 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1087 = rtSuffix;
+                                                            rtSuffix81 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName80 : LocaleString).add(var1087);
+                                                        str3 = (onlyName80 : LocaleString).add(rtSuffix81);
                                                     case Skin(rtValue):
                                                         var onlyName81 = ii.getOnlyName(rtInner);
-                                                        var var1096: String;
+                                                        var rtSuffix82: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1096 = rtSuffix;
+                                                            rtSuffix82 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1096 = rtSuffix;
+                                                            rtSuffix82 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName81 : LocaleString).add(var1096);
+                                                        str3 = (onlyName81 : LocaleString).add(rtSuffix82);
                                                     case Head(rtValue):
                                                         var onlyName82 = ii.getOnlyName(rtInner);
-                                                        var var1105: String;
+                                                        var rtSuffix83: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1105 = rtSuffix;
+                                                            rtSuffix83 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1105 = rtSuffix;
+                                                            rtSuffix83 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName82 : LocaleString).add(var1105);
+                                                        str3 = (onlyName82 : LocaleString).add(rtSuffix83);
                                                     case Aspect(rtValue):
                                                         var onlyName83 = ii.getOnlyName(rtInner);
-                                                        var var1114: String;
+                                                        var rtSuffix84: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1114 = rtSuffix;
+                                                            rtSuffix84 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1114 = rtSuffix;
+                                                            rtSuffix84 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName83 : LocaleString).add(var1114);
+                                                        str3 = (onlyName83 : LocaleString).add(rtSuffix84);
                                                     case BossRushStatueUnlock(rtValue):
                                                         var onlyName84 = ii.getOnlyName(rtInner);
-                                                        var var1123: String;
+                                                        var rtSuffix85: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1123 = rtSuffix;
+                                                            rtSuffix85 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1123 = rtSuffix;
+                                                            rtSuffix85 = rtSuffix;
                                                         }
-                                                        var40 = (onlyName84 : LocaleString).add(var1123);
+                                                        str3 = (onlyName84 : LocaleString).add(rtSuffix85);
                                                 }
-                                                var24 = langT7.untranslated("{" + var40 + "@SU}");
+                                                untranslated = langT7.untranslated("{" + str3 + "@SU}");
                                             } else {
                                                 var iiKind13 = ii.kind;
                                                 switch (iiKind13) {
                                                     case Weapon(rtValue):
                                                         var onlyName85 = ii.getOnlyName(rtInner);
-                                                        var var1138: String;
+                                                        var rtSuffix86: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1138 = rtSuffix;
+                                                            rtSuffix86 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1138 = rtSuffix;
+                                                            rtSuffix86 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName85 : LocaleString).add(var1138);
+                                                        untranslated = (onlyName85 : LocaleString).add(rtSuffix86);
                                                     case Active(rtValue):
                                                         var onlyName86 = ii.getOnlyName(rtInner);
-                                                        var var1147: String;
+                                                        var rtSuffix87: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1147 = rtSuffix;
+                                                            rtSuffix87 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1147 = rtSuffix;
+                                                            rtSuffix87 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName86 : LocaleString).add(var1147);
+                                                        untranslated = (onlyName86 : LocaleString).add(rtSuffix87);
                                                     case Talisman(rtValue):
                                                         var onlyName87 = ii.getOnlyName(rtInner);
-                                                        var var1156: String;
+                                                        var rtSuffix88: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1156 = rtSuffix;
+                                                            rtSuffix88 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1156 = rtSuffix;
+                                                            rtSuffix88 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName87 : LocaleString).add(var1156);
+                                                        untranslated = (onlyName87 : LocaleString).add(rtSuffix88);
                                                     case BagItem(rtValue):
                                                         var onlyName88 = ii.getOnlyName(rtInner);
-                                                        var var1165: String;
+                                                        var rtSuffix89: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1165 = rtSuffix;
+                                                            rtSuffix89 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1165 = rtSuffix;
+                                                            rtSuffix89 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName88 : LocaleString).add(var1165);
+                                                        untranslated = (onlyName88 : LocaleString).add(rtSuffix89);
                                                     case __D_Passive:
-                                                        var24 = "";
+                                                        untranslated = "";
                                                     case Consumable(rtValue):
                                                         var onlyName89 = ii.getOnlyName(rtInner);
-                                                        var var1175: String;
+                                                        var rtSuffix90: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1175 = rtSuffix;
+                                                            rtSuffix90 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1175 = rtSuffix;
+                                                            rtSuffix90 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName89 : LocaleString).add(var1175);
+                                                        untranslated = (onlyName89 : LocaleString).add(rtSuffix90);
                                                     case PreciousLoot(rtValue):
                                                         var onlyName90 = ii.getOnlyName(rtInner);
-                                                        var var1184: String;
+                                                        var rtSuffix91: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1184 = rtSuffix;
+                                                            rtSuffix91 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1184 = rtSuffix;
+                                                            rtSuffix91 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName90 : LocaleString).add(var1184);
+                                                        untranslated = (onlyName90 : LocaleString).add(rtSuffix91);
                                                     case Meta(rtValue):
                                                         var onlyName91 = ii.getOnlyName(rtInner);
-                                                        var var1193: String;
+                                                        var rtSuffix92: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1193 = rtSuffix;
+                                                            rtSuffix92 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1193 = rtSuffix;
+                                                            rtSuffix92 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName91 : LocaleString).add(var1193);
+                                                        untranslated = (onlyName91 : LocaleString).add(rtSuffix92);
                                                     case Perk(rtValue):
                                                         var onlyName92 = ii.getOnlyName(rtInner);
-                                                        var var1202: String;
+                                                        var rtSuffix93: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1202 = rtSuffix;
+                                                            rtSuffix93 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1202 = rtSuffix;
+                                                            rtSuffix93 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName92 : LocaleString).add(var1202);
+                                                        untranslated = (onlyName92 : LocaleString).add(rtSuffix93);
                                                     case Skin(rtValue):
                                                         var onlyName93 = ii.getOnlyName(rtInner);
-                                                        var var1211: String;
+                                                        var rtSuffix94: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1211 = rtSuffix;
+                                                            rtSuffix94 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1211 = rtSuffix;
+                                                            rtSuffix94 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName93 : LocaleString).add(var1211);
+                                                        untranslated = (onlyName93 : LocaleString).add(rtSuffix94);
                                                     case Head(rtValue):
                                                         var onlyName94 = ii.getOnlyName(rtInner);
-                                                        var var1220: String;
+                                                        var rtSuffix95: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1220 = rtSuffix;
+                                                            rtSuffix95 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1220 = rtSuffix;
+                                                            rtSuffix95 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName94 : LocaleString).add(var1220);
+                                                        untranslated = (onlyName94 : LocaleString).add(rtSuffix95);
                                                     case Aspect(rtValue):
                                                         var onlyName95 = ii.getOnlyName(rtInner);
-                                                        var var1229: String;
+                                                        var rtSuffix96: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1229 = rtSuffix;
+                                                            rtSuffix96 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1229 = rtSuffix;
+                                                            rtSuffix96 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName95 : LocaleString).add(var1229);
+                                                        untranslated = (onlyName95 : LocaleString).add(rtSuffix96);
                                                     case BossRushStatueUnlock(rtValue):
                                                         var onlyName96 = ii.getOnlyName(rtInner);
-                                                        var var1238: String;
+                                                        var rtSuffix97: String;
                                                         if (ii.hasLevels()) {
                                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            var1238 = rtSuffix;
+                                                            rtSuffix97 = rtSuffix;
                                                         } else {
                                                             var rtSuffix = "";
-                                                            var1238 = rtSuffix;
+                                                            rtSuffix97 = rtSuffix;
                                                         }
-                                                        var24 = (onlyName96 : LocaleString).add(var1238);
+                                                        untranslated = (onlyName96 : LocaleString).add(rtSuffix97);
                                                 }
                                             }
                                         }
@@ -2126,565 +2126,565 @@ class PerkSelect extends Process {
                         if (rtTier == "Brutality") {
                             var langT8 = Lang.t;
                             var iiKind14 = ii.kind;
-                            var var39:String;
+                            var enumParam3:String;
                             switch (iiKind14) {
                                 case Weapon(rtValue):
                                     var onlyName97 = ii.getOnlyName(rtBatchNames);
-                                    var var1251: String;
+                                    var rtSuffix98: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1251 = rtSuffix;
+                                        rtSuffix98 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1251 = rtSuffix;
+                                        rtSuffix98 = rtSuffix;
                                     }
-                                    var39 = (onlyName97 : LocaleString).add(var1251);
+                                    enumParam3 = (onlyName97 : LocaleString).add(rtSuffix98);
                                 case Active(rtValue):
                                     var onlyName98 = ii.getOnlyName(rtBatchNames);
-                                    var var1260: String;
+                                    var rtSuffix99: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1260 = rtSuffix;
+                                        rtSuffix99 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1260 = rtSuffix;
+                                        rtSuffix99 = rtSuffix;
                                     }
-                                    var39 = (onlyName98 : LocaleString).add(var1260);
+                                    enumParam3 = (onlyName98 : LocaleString).add(rtSuffix99);
                                 case Talisman(rtValue):
                                     var onlyName99 = ii.getOnlyName(rtBatchNames);
-                                    var var1269: String;
+                                    var rtSuffix100: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1269 = rtSuffix;
+                                        rtSuffix100 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1269 = rtSuffix;
+                                        rtSuffix100 = rtSuffix;
                                     }
-                                    var39 = (onlyName99 : LocaleString).add(var1269);
+                                    enumParam3 = (onlyName99 : LocaleString).add(rtSuffix100);
                                 case BagItem(rtValue):
                                     var onlyName100 = ii.getOnlyName(rtBatchNames);
-                                    var var1278: String;
+                                    var rtSuffix101: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1278 = rtSuffix;
+                                        rtSuffix101 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1278 = rtSuffix;
+                                        rtSuffix101 = rtSuffix;
                                     }
-                                    var39 = (onlyName100 : LocaleString).add(var1278);
+                                    enumParam3 = (onlyName100 : LocaleString).add(rtSuffix101);
                                 case __D_Passive:
-                                    var39 = "";
+                                    enumParam3 = "";
                                 case Consumable(rtValue):
                                     var onlyName101 = ii.getOnlyName(rtBatchNames);
-                                    var var1288: String;
+                                    var rtSuffix102: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1288 = rtSuffix;
+                                        rtSuffix102 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1288 = rtSuffix;
+                                        rtSuffix102 = rtSuffix;
                                     }
-                                    var39 = (onlyName101 : LocaleString).add(var1288);
+                                    enumParam3 = (onlyName101 : LocaleString).add(rtSuffix102);
                                 case PreciousLoot(rtValue):
                                     var onlyName102 = ii.getOnlyName(rtBatchNames);
-                                    var var1297: String;
+                                    var rtSuffix103: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1297 = rtSuffix;
+                                        rtSuffix103 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1297 = rtSuffix;
+                                        rtSuffix103 = rtSuffix;
                                     }
-                                    var39 = (onlyName102 : LocaleString).add(var1297);
+                                    enumParam3 = (onlyName102 : LocaleString).add(rtSuffix103);
                                 case Meta(rtValue):
                                     var onlyName103 = ii.getOnlyName(rtBatchNames);
-                                    var var1306: String;
+                                    var rtSuffix104: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1306 = rtSuffix;
+                                        rtSuffix104 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1306 = rtSuffix;
+                                        rtSuffix104 = rtSuffix;
                                     }
-                                    var39 = (onlyName103 : LocaleString).add(var1306);
+                                    enumParam3 = (onlyName103 : LocaleString).add(rtSuffix104);
                                 case Perk(rtValue):
                                     var onlyName104 = ii.getOnlyName(rtBatchNames);
-                                    var var1315: String;
+                                    var rtSuffix105: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1315 = rtSuffix;
+                                        rtSuffix105 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1315 = rtSuffix;
+                                        rtSuffix105 = rtSuffix;
                                     }
-                                    var39 = (onlyName104 : LocaleString).add(var1315);
+                                    enumParam3 = (onlyName104 : LocaleString).add(rtSuffix105);
                                 case Skin(rtValue):
                                     var onlyName105 = ii.getOnlyName(rtBatchNames);
-                                    var var1324: String;
+                                    var rtSuffix106: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1324 = rtSuffix;
+                                        rtSuffix106 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1324 = rtSuffix;
+                                        rtSuffix106 = rtSuffix;
                                     }
-                                    var39 = (onlyName105 : LocaleString).add(var1324);
+                                    enumParam3 = (onlyName105 : LocaleString).add(rtSuffix106);
                                 case Head(rtValue):
                                     var onlyName106 = ii.getOnlyName(rtBatchNames);
-                                    var var1333: String;
+                                    var rtSuffix107: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1333 = rtSuffix;
+                                        rtSuffix107 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1333 = rtSuffix;
+                                        rtSuffix107 = rtSuffix;
                                     }
-                                    var39 = (onlyName106 : LocaleString).add(var1333);
+                                    enumParam3 = (onlyName106 : LocaleString).add(rtSuffix107);
                                 case Aspect(rtValue):
                                     var onlyName107 = ii.getOnlyName(rtBatchNames);
-                                    var var1342: String;
+                                    var rtSuffix108: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1342 = rtSuffix;
+                                        rtSuffix108 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1342 = rtSuffix;
+                                        rtSuffix108 = rtSuffix;
                                     }
-                                    var39 = (onlyName107 : LocaleString).add(var1342);
+                                    enumParam3 = (onlyName107 : LocaleString).add(rtSuffix108);
                                 case BossRushStatueUnlock(rtValue):
                                     var onlyName108 = ii.getOnlyName(rtBatchNames);
-                                    var var1351: String;
+                                    var rtSuffix109: String;
                                     if (ii.hasLevels()) {
                                         var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        var1351 = rtSuffix;
+                                        rtSuffix109 = rtSuffix;
                                     } else {
                                         var rtSuffix = "";
-                                        var1351 = rtSuffix;
+                                        rtSuffix109 = rtSuffix;
                                     }
-                                    var39 = (onlyName108 : LocaleString).add(var1351);
+                                    enumParam3 = (onlyName108 : LocaleString).add(rtSuffix109);
                             }
-                            var24 = langT8.untranslated("{" + var39 + "@BR}");
+                            untranslated = langT8.untranslated("{" + enumParam3 + "@BR}");
                         } else {
                             if (rtTier == "Tactic") {
                                 var langT9 = Lang.t;
                                 var iiKind15 = ii.kind;
-                                var var39:String;
+                                var enumParam3:String;
                                 switch (iiKind15) {
                                     case Weapon(rtValue):
                                         var onlyName109 = ii.getOnlyName(rtBatchNames);
-                                        var var1369: String;
+                                        var rtSuffix110: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1369 = rtSuffix;
+                                            rtSuffix110 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1369 = rtSuffix;
+                                            rtSuffix110 = rtSuffix;
                                         }
-                                        var39 = (onlyName109 : LocaleString).add(var1369);
+                                        enumParam3 = (onlyName109 : LocaleString).add(rtSuffix110);
                                     case Active(rtValue):
                                         var onlyName110 = ii.getOnlyName(rtBatchNames);
-                                        var var1378: String;
+                                        var rtSuffix111: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1378 = rtSuffix;
+                                            rtSuffix111 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1378 = rtSuffix;
+                                            rtSuffix111 = rtSuffix;
                                         }
-                                        var39 = (onlyName110 : LocaleString).add(var1378);
+                                        enumParam3 = (onlyName110 : LocaleString).add(rtSuffix111);
                                     case Talisman(rtValue):
                                         var onlyName111 = ii.getOnlyName(rtBatchNames);
-                                        var var1387: String;
+                                        var rtSuffix112: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1387 = rtSuffix;
+                                            rtSuffix112 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1387 = rtSuffix;
+                                            rtSuffix112 = rtSuffix;
                                         }
-                                        var39 = (onlyName111 : LocaleString).add(var1387);
+                                        enumParam3 = (onlyName111 : LocaleString).add(rtSuffix112);
                                     case BagItem(rtValue):
                                         var onlyName112 = ii.getOnlyName(rtBatchNames);
-                                        var var1396: String;
+                                        var rtSuffix113: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1396 = rtSuffix;
+                                            rtSuffix113 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1396 = rtSuffix;
+                                            rtSuffix113 = rtSuffix;
                                         }
-                                        var39 = (onlyName112 : LocaleString).add(var1396);
+                                        enumParam3 = (onlyName112 : LocaleString).add(rtSuffix113);
                                     case __D_Passive:
-                                        var39 = "";
+                                        enumParam3 = "";
                                     case Consumable(rtValue):
                                         var onlyName113 = ii.getOnlyName(rtBatchNames);
-                                        var var1406: String;
+                                        var rtSuffix114: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1406 = rtSuffix;
+                                            rtSuffix114 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1406 = rtSuffix;
+                                            rtSuffix114 = rtSuffix;
                                         }
-                                        var39 = (onlyName113 : LocaleString).add(var1406);
+                                        enumParam3 = (onlyName113 : LocaleString).add(rtSuffix114);
                                     case PreciousLoot(rtValue):
                                         var onlyName114 = ii.getOnlyName(rtBatchNames);
-                                        var var1415: String;
+                                        var rtSuffix115: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1415 = rtSuffix;
+                                            rtSuffix115 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1415 = rtSuffix;
+                                            rtSuffix115 = rtSuffix;
                                         }
-                                        var39 = (onlyName114 : LocaleString).add(var1415);
+                                        enumParam3 = (onlyName114 : LocaleString).add(rtSuffix115);
                                     case Meta(rtValue):
                                         var onlyName115 = ii.getOnlyName(rtBatchNames);
-                                        var var1424: String;
+                                        var rtSuffix116: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1424 = rtSuffix;
+                                            rtSuffix116 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1424 = rtSuffix;
+                                            rtSuffix116 = rtSuffix;
                                         }
-                                        var39 = (onlyName115 : LocaleString).add(var1424);
+                                        enumParam3 = (onlyName115 : LocaleString).add(rtSuffix116);
                                     case Perk(rtValue):
                                         var onlyName116 = ii.getOnlyName(rtBatchNames);
-                                        var var1433: String;
+                                        var rtSuffix117: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1433 = rtSuffix;
+                                            rtSuffix117 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1433 = rtSuffix;
+                                            rtSuffix117 = rtSuffix;
                                         }
-                                        var39 = (onlyName116 : LocaleString).add(var1433);
+                                        enumParam3 = (onlyName116 : LocaleString).add(rtSuffix117);
                                     case Skin(rtValue):
                                         var onlyName117 = ii.getOnlyName(rtBatchNames);
-                                        var var1442: String;
+                                        var rtSuffix118: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1442 = rtSuffix;
+                                            rtSuffix118 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1442 = rtSuffix;
+                                            rtSuffix118 = rtSuffix;
                                         }
-                                        var39 = (onlyName117 : LocaleString).add(var1442);
+                                        enumParam3 = (onlyName117 : LocaleString).add(rtSuffix118);
                                     case Head(rtValue):
                                         var onlyName118 = ii.getOnlyName(rtBatchNames);
-                                        var var1451: String;
+                                        var rtSuffix119: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1451 = rtSuffix;
+                                            rtSuffix119 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1451 = rtSuffix;
+                                            rtSuffix119 = rtSuffix;
                                         }
-                                        var39 = (onlyName118 : LocaleString).add(var1451);
+                                        enumParam3 = (onlyName118 : LocaleString).add(rtSuffix119);
                                     case Aspect(rtValue):
                                         var onlyName119 = ii.getOnlyName(rtBatchNames);
-                                        var var1460: String;
+                                        var rtSuffix120: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1460 = rtSuffix;
+                                            rtSuffix120 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1460 = rtSuffix;
+                                            rtSuffix120 = rtSuffix;
                                         }
-                                        var39 = (onlyName119 : LocaleString).add(var1460);
+                                        enumParam3 = (onlyName119 : LocaleString).add(rtSuffix120);
                                     case BossRushStatueUnlock(rtValue):
                                         var onlyName120 = ii.getOnlyName(rtBatchNames);
-                                        var var1469: String;
+                                        var rtSuffix121: String;
                                         if (ii.hasLevels()) {
                                             var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            var1469 = rtSuffix;
+                                            rtSuffix121 = rtSuffix;
                                         } else {
                                             var rtSuffix = "";
-                                            var1469 = rtSuffix;
+                                            rtSuffix121 = rtSuffix;
                                         }
-                                        var39 = (onlyName120 : LocaleString).add(var1469);
+                                        enumParam3 = (onlyName120 : LocaleString).add(rtSuffix121);
                                 }
-                                var24 = langT9.untranslated("{" + var39 + "@TA}");
+                                untranslated = langT9.untranslated("{" + enumParam3 + "@TA}");
                             } else {
                                 if (rtTier == "Survival") {
                                     var langT10 = Lang.t;
                                     var iiKind16 = ii.kind;
-                                    var var39:String;
+                                    var enumParam3:String;
                                     switch (iiKind16) {
                                         case Weapon(rtValue):
                                             var onlyName121 = ii.getOnlyName(rtBatchNames);
-                                            var var1487: String;
+                                            var rtSuffix122: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1487 = rtSuffix;
+                                                rtSuffix122 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1487 = rtSuffix;
+                                                rtSuffix122 = rtSuffix;
                                             }
-                                            var39 = (onlyName121 : LocaleString).add(var1487);
+                                            enumParam3 = (onlyName121 : LocaleString).add(rtSuffix122);
                                         case Active(rtValue):
                                             var onlyName122 = ii.getOnlyName(rtBatchNames);
-                                            var var1496: String;
+                                            var rtSuffix123: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1496 = rtSuffix;
+                                                rtSuffix123 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1496 = rtSuffix;
+                                                rtSuffix123 = rtSuffix;
                                             }
-                                            var39 = (onlyName122 : LocaleString).add(var1496);
+                                            enumParam3 = (onlyName122 : LocaleString).add(rtSuffix123);
                                         case Talisman(rtValue):
                                             var onlyName123 = ii.getOnlyName(rtBatchNames);
-                                            var var1505: String;
+                                            var rtSuffix124: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1505 = rtSuffix;
+                                                rtSuffix124 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1505 = rtSuffix;
+                                                rtSuffix124 = rtSuffix;
                                             }
-                                            var39 = (onlyName123 : LocaleString).add(var1505);
+                                            enumParam3 = (onlyName123 : LocaleString).add(rtSuffix124);
                                         case BagItem(rtValue):
                                             var onlyName124 = ii.getOnlyName(rtBatchNames);
-                                            var var1514: String;
+                                            var rtSuffix125: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1514 = rtSuffix;
+                                                rtSuffix125 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1514 = rtSuffix;
+                                                rtSuffix125 = rtSuffix;
                                             }
-                                            var39 = (onlyName124 : LocaleString).add(var1514);
+                                            enumParam3 = (onlyName124 : LocaleString).add(rtSuffix125);
                                         case __D_Passive:
-                                            var39 = "";
+                                            enumParam3 = "";
                                         case Consumable(rtValue):
                                             var onlyName125 = ii.getOnlyName(rtBatchNames);
-                                            var var1524: String;
+                                            var rtSuffix126: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1524 = rtSuffix;
+                                                rtSuffix126 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1524 = rtSuffix;
+                                                rtSuffix126 = rtSuffix;
                                             }
-                                            var39 = (onlyName125 : LocaleString).add(var1524);
+                                            enumParam3 = (onlyName125 : LocaleString).add(rtSuffix126);
                                         case PreciousLoot(rtValue):
                                             var onlyName126 = ii.getOnlyName(rtBatchNames);
-                                            var var1533: String;
+                                            var rtSuffix127: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1533 = rtSuffix;
+                                                rtSuffix127 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1533 = rtSuffix;
+                                                rtSuffix127 = rtSuffix;
                                             }
-                                            var39 = (onlyName126 : LocaleString).add(var1533);
+                                            enumParam3 = (onlyName126 : LocaleString).add(rtSuffix127);
                                         case Meta(rtValue):
                                             var onlyName127 = ii.getOnlyName(rtBatchNames);
-                                            var var1542: String;
+                                            var rtSuffix128: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1542 = rtSuffix;
+                                                rtSuffix128 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1542 = rtSuffix;
+                                                rtSuffix128 = rtSuffix;
                                             }
-                                            var39 = (onlyName127 : LocaleString).add(var1542);
+                                            enumParam3 = (onlyName127 : LocaleString).add(rtSuffix128);
                                         case Perk(rtValue):
                                             var onlyName128 = ii.getOnlyName(rtBatchNames);
-                                            var var1551: String;
+                                            var rtSuffix129: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1551 = rtSuffix;
+                                                rtSuffix129 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1551 = rtSuffix;
+                                                rtSuffix129 = rtSuffix;
                                             }
-                                            var39 = (onlyName128 : LocaleString).add(var1551);
+                                            enumParam3 = (onlyName128 : LocaleString).add(rtSuffix129);
                                         case Skin(rtValue):
                                             var onlyName129 = ii.getOnlyName(rtBatchNames);
-                                            var var1560: String;
+                                            var rtSuffix130: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1560 = rtSuffix;
+                                                rtSuffix130 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1560 = rtSuffix;
+                                                rtSuffix130 = rtSuffix;
                                             }
-                                            var39 = (onlyName129 : LocaleString).add(var1560);
+                                            enumParam3 = (onlyName129 : LocaleString).add(rtSuffix130);
                                         case Head(rtValue):
                                             var onlyName130 = ii.getOnlyName(rtBatchNames);
-                                            var var1569: String;
+                                            var rtSuffix131: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1569 = rtSuffix;
+                                                rtSuffix131 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1569 = rtSuffix;
+                                                rtSuffix131 = rtSuffix;
                                             }
-                                            var39 = (onlyName130 : LocaleString).add(var1569);
+                                            enumParam3 = (onlyName130 : LocaleString).add(rtSuffix131);
                                         case Aspect(rtValue):
                                             var onlyName131 = ii.getOnlyName(rtBatchNames);
-                                            var var1578: String;
+                                            var rtSuffix132: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1578 = rtSuffix;
+                                                rtSuffix132 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1578 = rtSuffix;
+                                                rtSuffix132 = rtSuffix;
                                             }
-                                            var39 = (onlyName131 : LocaleString).add(var1578);
+                                            enumParam3 = (onlyName131 : LocaleString).add(rtSuffix132);
                                         case BossRushStatueUnlock(rtValue):
                                             var onlyName132 = ii.getOnlyName(rtBatchNames);
-                                            var var1587: String;
+                                            var rtSuffix133: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1587 = rtSuffix;
+                                                rtSuffix133 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1587 = rtSuffix;
+                                                rtSuffix133 = rtSuffix;
                                             }
-                                            var39 = (onlyName132 : LocaleString).add(var1587);
+                                            enumParam3 = (onlyName132 : LocaleString).add(rtSuffix133);
                                     }
-                                    var24 = langT10.untranslated("{" + var39 + "@SU}");
+                                    untranslated = langT10.untranslated("{" + enumParam3 + "@SU}");
                                 } else {
                                     var iiKind17 = ii.kind;
                                     switch (iiKind17) {
                                         case Weapon(rtValue):
                                             var onlyName133 = ii.getOnlyName(rtBatchNames);
-                                            var var1602: String;
+                                            var rtSuffix134: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1602 = rtSuffix;
+                                                rtSuffix134 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1602 = rtSuffix;
+                                                rtSuffix134 = rtSuffix;
                                             }
-                                            var24 = (onlyName133 : LocaleString).add(var1602);
+                                            untranslated = (onlyName133 : LocaleString).add(rtSuffix134);
                                         case Active(rtValue):
                                             var onlyName134 = ii.getOnlyName(rtBatchNames);
-                                            var var1611: String;
+                                            var rtSuffix135: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1611 = rtSuffix;
+                                                rtSuffix135 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1611 = rtSuffix;
+                                                rtSuffix135 = rtSuffix;
                                             }
-                                            var24 = (onlyName134 : LocaleString).add(var1611);
+                                            untranslated = (onlyName134 : LocaleString).add(rtSuffix135);
                                         case Talisman(rtValue):
                                             var onlyName135 = ii.getOnlyName(rtBatchNames);
-                                            var var1620: String;
+                                            var rtSuffix136: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1620 = rtSuffix;
+                                                rtSuffix136 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1620 = rtSuffix;
+                                                rtSuffix136 = rtSuffix;
                                             }
-                                            var24 = (onlyName135 : LocaleString).add(var1620);
+                                            untranslated = (onlyName135 : LocaleString).add(rtSuffix136);
                                         case BagItem(rtValue):
                                             var onlyName136 = ii.getOnlyName(rtBatchNames);
-                                            var var1629: String;
+                                            var rtSuffix137: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1629 = rtSuffix;
+                                                rtSuffix137 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1629 = rtSuffix;
+                                                rtSuffix137 = rtSuffix;
                                             }
-                                            var24 = (onlyName136 : LocaleString).add(var1629);
+                                            untranslated = (onlyName136 : LocaleString).add(rtSuffix137);
                                         case __D_Passive:
-                                            var24 = "";
+                                            untranslated = "";
                                         case Consumable(rtValue):
                                             var onlyName137 = ii.getOnlyName(rtBatchNames);
-                                            var var1639: String;
+                                            var rtSuffix138: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1639 = rtSuffix;
+                                                rtSuffix138 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1639 = rtSuffix;
+                                                rtSuffix138 = rtSuffix;
                                             }
-                                            var24 = (onlyName137 : LocaleString).add(var1639);
+                                            untranslated = (onlyName137 : LocaleString).add(rtSuffix138);
                                         case PreciousLoot(rtValue):
                                             var onlyName138 = ii.getOnlyName(rtBatchNames);
-                                            var var1648: String;
+                                            var rtSuffix139: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1648 = rtSuffix;
+                                                rtSuffix139 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1648 = rtSuffix;
+                                                rtSuffix139 = rtSuffix;
                                             }
-                                            var24 = (onlyName138 : LocaleString).add(var1648);
+                                            untranslated = (onlyName138 : LocaleString).add(rtSuffix139);
                                         case Meta(rtValue):
                                             var onlyName139 = ii.getOnlyName(rtBatchNames);
-                                            var var1657: String;
+                                            var rtSuffix140: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1657 = rtSuffix;
+                                                rtSuffix140 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1657 = rtSuffix;
+                                                rtSuffix140 = rtSuffix;
                                             }
-                                            var24 = (onlyName139 : LocaleString).add(var1657);
+                                            untranslated = (onlyName139 : LocaleString).add(rtSuffix140);
                                         case Perk(rtValue):
                                             var onlyName140 = ii.getOnlyName(rtBatchNames);
-                                            var var1666: String;
+                                            var rtSuffix141: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1666 = rtSuffix;
+                                                rtSuffix141 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1666 = rtSuffix;
+                                                rtSuffix141 = rtSuffix;
                                             }
-                                            var24 = (onlyName140 : LocaleString).add(var1666);
+                                            untranslated = (onlyName140 : LocaleString).add(rtSuffix141);
                                         case Skin(rtValue):
                                             var onlyName141 = ii.getOnlyName(rtBatchNames);
-                                            var var1675: String;
+                                            var rtSuffix142: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1675 = rtSuffix;
+                                                rtSuffix142 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1675 = rtSuffix;
+                                                rtSuffix142 = rtSuffix;
                                             }
-                                            var24 = (onlyName141 : LocaleString).add(var1675);
+                                            untranslated = (onlyName141 : LocaleString).add(rtSuffix142);
                                         case Head(rtValue):
                                             var onlyName142 = ii.getOnlyName(rtBatchNames);
-                                            var var1684: String;
+                                            var rtSuffix143: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1684 = rtSuffix;
+                                                rtSuffix143 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1684 = rtSuffix;
+                                                rtSuffix143 = rtSuffix;
                                             }
-                                            var24 = (onlyName142 : LocaleString).add(var1684);
+                                            untranslated = (onlyName142 : LocaleString).add(rtSuffix143);
                                         case Aspect(rtValue):
                                             var onlyName143 = ii.getOnlyName(rtBatchNames);
-                                            var var1693: String;
+                                            var rtSuffix144: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1693 = rtSuffix;
+                                                rtSuffix144 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1693 = rtSuffix;
+                                                rtSuffix144 = rtSuffix;
                                             }
-                                            var24 = (onlyName143 : LocaleString).add(var1693);
+                                            untranslated = (onlyName143 : LocaleString).add(rtSuffix144);
                                         case BossRushStatueUnlock(rtValue):
                                             var onlyName144 = ii.getOnlyName(rtBatchNames);
-                                            var var1702: String;
+                                            var rtSuffix145: String;
                                             if (ii.hasLevels()) {
                                                 var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                var1702 = rtSuffix;
+                                                rtSuffix145 = rtSuffix;
                                             } else {
                                                 var rtSuffix = "";
-                                                var1702 = rtSuffix;
+                                                rtSuffix145 = rtSuffix;
                                             }
-                                            var24 = (onlyName144 : LocaleString).add(var1702);
+                                            untranslated = (onlyName144 : LocaleString).add(rtSuffix145);
                                     }
                                 }
                             }
@@ -2692,37 +2692,37 @@ class PerkSelect extends Process {
                     }
                 }
             }
-            tName.set_text(var24);
+            tName.set_text(untranslated);
             var tDesc: Text = Assets.makeText(ii.getGameplayDesc(null), null, true, fbPerk);
-            var zzSmooth5: Null<Bool> = null;
-            var zzParent2: h2d.Object = null;
+            var zzSmooth: Null<Bool> = null;
+            var zzParent: h2d.Object = null;
             var subIcon: HSprite = new HSprite(Assets.ui, "unlocked", 0, null);
-            if (zzParent2 != null) {
-                zzParent2.addChild(subIcon);
+            if (zzParent != null) {
+                zzParent.addChild(subIcon);
             }
             var subIconPivot: SpritePivot = subIcon.pivot;
             subIconPivot.centerFactorX = 0.0;
             subIconPivot.centerFactorY = 0.0;
             subIconPivot.usingFactor = true;
             subIconPivot.isUndefined = false;
-            if (zzSmooth5 != null) {
-                subIcon.smooth = zzSmooth5;
+            if (zzSmooth != null) {
+                subIcon.smooth = zzSmooth;
             }
             fbPerk.addChild(subIcon);
             fbPerk.getProperties(subIcon).set_isAbsolute(true);
             fbPerk.onBeforeReflow = () -> {
-        var var27: String;
+        var str2: String;
         var pivot2: SpritePivot;
         var libDefaultCenterY: Float;
         var pivot3: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
-        var var37: LibGroup;
+        var libGroup: LibGroup;
         var lib2: SpriteLib;
         var groupName3: String;
-        var var40: LibGroup;
-        var var161: HSprite;
-        var var43: FrameData;
+        var str3: LibGroup;
+        var sprite: HSprite;
+        var frameData: FrameData;
         var lastPage2: Int;
         var frameData2: FrameData;
         var pivot4: SpritePivot;
@@ -2730,21 +2730,21 @@ class PerkSelect extends Process {
         var pivot5: SpritePivot;
         var lib4: SpriteLib;
         var groupName4: String;
-        var var285: LibGroup;
+        var libGroup2: LibGroup;
         var lib5: SpriteLib;
         var groupName5: String;
-        var var293: LibGroup;
-        var var296: HSprite;
-        var var297: FrameData;
+        var libGroup3: LibGroup;
+        var rtSuffix9: HSprite;
+        var frameData4: FrameData;
         var lastPage3: Int;
         var frameData3: FrameData;
-        var var362: Float;
+        var scaleX: Float;
         var onlyName16: Icon;
-        var var373: Text;
-        var var374: Text;
-        var var376: Icon;
-        var var377: Text;
-        var var378: Text;
+        var text: Text;
+        var text2: Text;
+        var rtSuffix17: Icon;
+        var text3: Text;
+        var text4: Text;
         var pixelScale: Float = this.get_pixelScale();
         subIcon.scaleX = pixelScale;
         subIcon.scaleY = pixelScale;
@@ -2752,59 +2752,59 @@ class PerkSelect extends Process {
         icon.scaleX = pixelScale2;
         icon.scaleY = pixelScale2;
         tName.onResize();
-        var var10: Int = Std.int(this.get_pixelScale() * 3.0);
-        fbPerk.set_horizontalSpacing(var10);
-        var var76: Int = Std.int(this.perkMask.width - this.perkFlow.x);
-        var maxWidth: Null<Int> = fbPerk.set_maxWidth(var76);
+        var n: Int = Std.int(this.get_pixelScale() * 3.0);
+        fbPerk.set_horizontalSpacing(n);
+        var n2: Int = Std.int(this.perkMask.width - this.perkFlow.x);
+        var maxWidth: Null<Int> = fbPerk.set_maxWidth(n2);
         fbPerk.set_minWidth(maxWidth);
-        var var84: Int = Std.int(0.3 * cast(fbPerk.minWidth, Int));
-        fbPerk.getProperties(tName).minWidth = var84;
-        var var92: Int = Std.int(0.62 * cast(fbPerk.minWidth, Int));
-        tDesc.maxWidthWanted = var92;
+        var minWidth: Int = Std.int(0.3 * cast(fbPerk.minWidth, Int));
+        fbPerk.getProperties(tName).minWidth = minWidth;
+        var maxWidthWanted: Int = Std.int(0.62 * cast(fbPerk.minWidth, Int));
+        tDesc.maxWidthWanted = maxWidthWanted;
         tDesc.onResize();
         tDesc.onResize();
         var kind2: tool.InventItemKind = ii.kind;
         switch (kind2) {
             case Weapon(var26):
                 var rtDup = var26;
-                var27 = var26;
+                str2 = var26;
             case Active(var98):
                 var rtDup = var98;
-                var27 = var98;
-            case Talisman(var99):
-                var rtDup = var99;
-                var27 = var99;
+                str2 = var98;
+            case Talisman(flag2):
+                var rtDup = flag2;
+                str2 = flag2;
             case BagItem(var100):
                 var rtDup = var100;
-                var27 = var100;
+                str2 = var100;
             case __D_Passive:
-                var27 = null;
+                str2 = null;
             case Consumable(var102):
                 var rtDup = var102;
-                var27 = var102;
+                str2 = var102;
             case PreciousLoot(var103):
                 var rtDup = var103;
-                var27 = var103;
+                str2 = var103;
             case Meta(var104):
                 var rtDup = var104;
-                var27 = var104;
+                str2 = var104;
             case Perk(var105):
                 var rtDup = var105;
-                var27 = var105;
+                str2 = var105;
             case Skin(var106):
                 var rtDup = var106;
-                var27 = var106;
+                str2 = var106;
             case Head(var107):
                 var rtDup = var107;
-                var27 = var107;
+                str2 = var107;
             case Aspect(var108):
                 var rtDup = var108;
-                var27 = var108;
+                str2 = var108;
             case BossRushStatueUnlock(var109):
                 var rtDup = var109;
-                var27 = var109;
+                str2 = var109;
         }
-        if (this.alreadyKnown(var27)) {
+        if (this.alreadyKnown(str2)) {
                         {
                                 var rtSheet:SpriteLib = null;
                                 var rtFrame = 0;
@@ -2835,12 +2835,12 @@ class PerkSelect extends Process {
                                 if (!subIcon.destroyed && subIcon.lib != null && subIcon.groupName != null) {
                                     var lib3: SpriteLib = subIcon.lib;
                                     var groupName2: String = subIcon.groupName;
-                                    var var54: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                                    subIcon.group = var54;
+                                    var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                                    subIcon.group = currentGroup;
                                     var lib2: SpriteLib = subIcon.lib;
                                     var groupName3: String = subIcon.groupName;
-                                    var var56: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                                    subIcon.frameData = (var56 == null ? null : var56.frames[rtFrame]);
+                                    var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                                    subIcon.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rtFrame]);
                                     if (subIcon.frameData == null) {
                                         throw 'Unknown frame: ${subIcon.groupName}($rtFrame)';
                                     }
@@ -2861,37 +2861,37 @@ class PerkSelect extends Process {
             subIcon.set_visible(true);
             icon.alpha = tName.alpha = tDesc.alpha = 0.5;
         } else {
-            var var28: String;
+            var enumParam2: String;
             var kind3: tool.InventItemKind = ii.kind;
             switch (kind3) {
                 case Weapon(enumParam384):
-                    var28 = enumParam384;
+                    enumParam2 = enumParam384;
                 case Active(enumParam385):
-                    var28 = enumParam385;
+                    enumParam2 = enumParam385;
                 case Talisman(enumParam386):
-                    var28 = enumParam386;
+                    enumParam2 = enumParam386;
                 case BagItem(enumParam387):
-                    var28 = enumParam387;
+                    enumParam2 = enumParam387;
                 case __D_Passive:
-                    var28 = null;
+                    enumParam2 = null;
                 case Consumable(enumParam388):
-                    var28 = enumParam388;
+                    enumParam2 = enumParam388;
                 case PreciousLoot(enumParam389):
-                    var28 = enumParam389;
+                    enumParam2 = enumParam389;
                 case Meta(enumParam390):
-                    var28 = enumParam390;
+                    enumParam2 = enumParam390;
                 case Perk(enumParam391):
-                    var28 = enumParam391;
+                    enumParam2 = enumParam391;
                 case Skin(enumParam392):
-                    var28 = enumParam392;
+                    enumParam2 = enumParam392;
                 case Head(enumParam393):
-                    var28 = enumParam393;
+                    enumParam2 = enumParam393;
                 case Aspect(enumParam394):
-                    var28 = enumParam394;
+                    enumParam2 = enumParam394;
                 case BossRushStatueUnlock(enumParam395):
-                    var28 = enumParam395;
+                    enumParam2 = enumParam395;
             }
-            if (!this.requirementsOk(var28)) {
+            if (!this.requirementsOk(enumParam2)) {
                                 {
                                         var rtSheet:SpriteLib = null;
                                         var rtFrame = 0;
@@ -2922,12 +2922,12 @@ class PerkSelect extends Process {
                                         if (!subIcon.destroyed && subIcon.lib != null && subIcon.groupName != null) {
                                             var lib3: SpriteLib = subIcon.lib;
                                             var groupName2: String = subIcon.groupName;
-                                            var var54: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                                            subIcon.group = var54;
+                                            var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                                            subIcon.group = currentGroup;
                                             var lib2: SpriteLib = subIcon.lib;
                                             var groupName3: String = subIcon.groupName;
-                                            var var56: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                                            subIcon.frameData = (var56 == null ? null : var56.frames[rtFrame]);
+                                            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                                            subIcon.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rtFrame]);
                                             if (subIcon.frameData == null) {
                                                 throw 'Unknown frame: ${subIcon.groupName}($rtFrame)';
                                             }
@@ -2945,9 +2945,9 @@ class PerkSelect extends Process {
                                             subIcon.setEmptyTexture();
                                         }
                                     }
-                var362 = this.get_pixelScale() * 0.75;
-                subIcon.scaleX = var362;
-                subIcon.scaleY = var362;
+                scaleX = this.get_pixelScale() * 0.75;
+                subIcon.scaleX = scaleX;
+                subIcon.scaleY = scaleX;
                 subIcon.set_visible(true);
                 icon.alpha = tName.alpha = tDesc.alpha = 0.5;
             } else {
@@ -2958,81 +2958,81 @@ class PerkSelect extends Process {
         return;
     };
             perk.canBeSelected = () -> {
-        var var7: String;
-        var var6: String;
+        var iiKind18: String;
+        var iiKind19: String;
         var kind2: tool.InventItemKind = ii.kind;
         switch (kind2) {
             case Weapon(var5):
-                var7 = var5;
-                var6 = var5;
-            case Active(var10):
-                var7 = var10;
-                var6 = var10;
+                iiKind18 = var5;
+                iiKind19 = var5;
+            case Active(n):
+                iiKind18 = n;
+                iiKind19 = n;
             case Talisman(var11):
-                var7 = var11;
-                var6 = var11;
+                iiKind18 = var11;
+                iiKind19 = var11;
             case BagItem(var12):
-                var7 = var12;
-                var6 = var12;
+                iiKind18 = var12;
+                iiKind19 = var12;
             case __D_Passive:
-                var6 = null;
+                iiKind19 = null;
             case Consumable(var14):
-                var7 = var14;
-                var6 = var14;
+                iiKind18 = var14;
+                iiKind19 = var14;
             case PreciousLoot(var15):
-                var7 = var15;
-                var6 = var15;
+                iiKind18 = var15;
+                iiKind19 = var15;
             case Meta(var16):
-                var7 = var16;
-                var6 = var16;
+                iiKind18 = var16;
+                iiKind19 = var16;
             case Perk(var17):
-                var7 = var17;
-                var6 = var17;
+                iiKind18 = var17;
+                iiKind19 = var17;
             case Skin(var18):
-                var7 = var18;
-                var6 = var18;
+                iiKind18 = var18;
+                iiKind19 = var18;
             case Head(var19):
-                var7 = var19;
-                var6 = var19;
+                iiKind18 = var19;
+                iiKind19 = var19;
             case Aspect(iiKind):
-                var7 = iiKind;
-                var6 = iiKind;
+                iiKind18 = iiKind;
+                iiKind19 = iiKind;
             case BossRushStatueUnlock(iiKind2):
-                var7 = iiKind2;
-                var6 = iiKind2;
+                iiKind18 = iiKind2;
+                iiKind19 = iiKind2;
         }
-        if (!this.alreadyKnown(var6)) {
-            var var28: String;
+        if (!this.alreadyKnown(iiKind19)) {
+            var enumParam2: String;
             var kind3: tool.InventItemKind = ii.kind;
             switch (kind3) {
                 case Weapon(enumParam40):
-                    var7 = enumParam40;
+                    iiKind18 = enumParam40;
                 case Active(enumParam41):
-                    var7 = enumParam41;
+                    iiKind18 = enumParam41;
                 case Talisman(enumParam42):
-                    var7 = enumParam42;
+                    iiKind18 = enumParam42;
                 case BagItem(enumParam43):
-                    var7 = enumParam43;
+                    iiKind18 = enumParam43;
                 case __D_Passive:
-                    var7 = null;
+                    iiKind18 = null;
                 case Consumable(enumParam44):
-                    var7 = enumParam44;
+                    iiKind18 = enumParam44;
                 case PreciousLoot(enumParam45):
-                    var7 = enumParam45;
+                    iiKind18 = enumParam45;
                 case Meta(enumParam46):
-                    var7 = enumParam46;
+                    iiKind18 = enumParam46;
                 case Perk(enumParam47):
-                    var7 = enumParam47;
+                    iiKind18 = enumParam47;
                 case Skin(enumParam48):
-                    var7 = enumParam48;
+                    iiKind18 = enumParam48;
                 case Head(enumParam49):
-                    var7 = enumParam49;
+                    iiKind18 = enumParam49;
                 case Aspect(enumParam50):
-                    var7 = enumParam50;
+                    iiKind18 = enumParam50;
                 case BossRushStatueUnlock(enumParam51):
-                    var7 = enumParam51;
+                    iiKind18 = enumParam51;
             }
-            return this.requirementsOk(var7);
+            return this.requirementsOk(iiKind18);
         }
         return false;
     };
@@ -3086,43 +3086,43 @@ class PerkSelect extends Process {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.tw.completeAll();
-        var var22: h2d.Tile = (this.perks[this.curPerkId].canBeSelected() ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
-        this.selection.tile = var22;
+        var tile: h2d.Tile = (this.perks[this.curPerkId].canBeSelected() ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
+        this.selection.tile = tile;
         var selection3: h2d.ScaleGrid = this.selection;
-        var var102: Float = this.perks[this.curPerkId].fb.x - Std.int(this.get_pixelScale() * 2.0);
-        var var114: Float = this.perks[this.curPerkId].fb.y - Std.int(this.get_pixelScale() * 2.0);
-        selection3.x = var102;
-        selection3.y = var114;
+        var x: Float = this.perks[this.curPerkId].fb.x - Std.int(this.get_pixelScale() * 2.0);
+        var y: Float = this.perks[this.curPerkId].fb.y - Std.int(this.get_pixelScale() * 2.0);
+        selection3.x = x;
+        selection3.y = y;
         var selection4: h2d.ScaleGrid = this.selection;
         var fbBox: UIBox = this.perks[this.curPerkId].fb.box;
-        var var132: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2;
-        var var137: Int = Std.int(this.get_pixelScale() * 4.0);
-        var rtSpanpixelScale:Float = (var132 + var137);
+        var n: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2;
+        var n2: Int = Std.int(this.get_pixelScale() * 4.0);
+        var rtSpanpixelScale:Float = (n + n2);
         var pixelScale:Float = this.get_pixelScale();
         selection4.set_width(Std.int(rtSpanpixelScale / pixelScale));
         var selection2: h2d.ScaleGrid = this.selection;
         var fbBox2: UIBox = this.perks[this.curPerkId].fb.box;
-        var var159: Int = fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2;
-        var var164: Int = Std.int(this.get_pixelScale() * 5.0);
-        var rtSpanpixelScale2:Float = (var159 + var164);
+        var n3: Int = fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2;
+        var n4: Int = Std.int(this.get_pixelScale() * 5.0);
+        var rtSpanpixelScale2:Float = (n3 + n4);
         var pixelScale2:Float = this.get_pixelScale();
         selection2.set_height(Std.int(rtSpanpixelScale2 / pixelScale2));
         var newY: Float = this.perkFlow.y;
         var _tween: Tween;
         if (scroll) {
-            var var52: Float = newY + this.perks[this.curPerkId].fb.y;
+            var value: Float = newY + this.perks[this.curPerkId].fb.y;
             var fbBox3: UIBox = this.perks[this.curPerkId].fb.box;
-            var var193: Float = var52 + (fbBox3.hei + Std.int(fbBox3.padV * fbBox3.get_pixelScale()) * 2);
-            if (this.perkMask.height * 0.75 < var193 && -(this.perkFlow.get_outerHeight() - this.perkMask.height) < newY) {
+            var value2: Float = value + (fbBox3.hei + Std.int(fbBox3.padV * fbBox3.get_pixelScale()) * 2);
+            if (this.perkMask.height * 0.75 < value2 && -(this.perkFlow.get_outerHeight() - this.perkMask.height) < newY) {
                 var fbY: Float;
                 fbY = this.perks[this.curPerkId].fb.y;
                 var fbBox4: UIBox;
                 fbBox4 = this.perks[this.curPerkId].fb.box;
                 newY = -(fbY + (fbBox4.hei + Std.int(fbBox4.padV * fbBox4.get_pixelScale()) * 2) - this.perkMask.height * 0.75);
             } else {
-                var var243: Float;
-                var243 = newY + this.perks[this.curPerkId].fb.y;
-                if (var243 < this.perkMask.height * 0.15 && newY < 0.0) {
+                var value3: Float;
+                value3 = newY + this.perks[this.curPerkId].fb.y;
+                if (value3 < this.perkMask.height * 0.15 && newY < 0.0) {
                     newY = -(this.perks[this.curPerkId].fb.y - this.perkMask.height * 0.15);
                 }
             }
@@ -3133,9 +3133,9 @@ class PerkSelect extends Process {
                 newY = 0.0;
             }
             if (instant) {
-                var perkFlow2: h2d.Flow;
-                perkFlow2 = this.perkFlow;
-                perkFlow2.y = newY;
+                var perkFlow: h2d.Flow;
+                perkFlow = this.perkFlow;
+                perkFlow.y = newY;
             } else {
                 var tw2: Tweenie;
                 tw2 = this.tw;
@@ -3152,7 +3152,7 @@ class PerkSelect extends Process {
     }, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
             }
             var tw3: Tweenie = this.tw;
-            var var302: Null<Float>;
+            var v03_2: Null<Float>;
             if (instant) {
                 var v03: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
@@ -3160,16 +3160,16 @@ class PerkSelect extends Process {
                 if (v03 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
-                var302 = v03;
+                v03_2 = v03;
             } else {
-                var302 = cast 0;
+                v03_2 = cast 0;
             }
 
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.gt.alpha; }, function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); }, null, (newY < 0.0 ? 1.0 : 0.0), cast(var302, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.gt.alpha; }, function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); }, null, (newY < 0.0 ? 1.0 : 0.0), cast(v03_2, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
-            var var322: Float = newY + this.perkFlow.get_outerHeight();
-            var var326: Float = (this.perkMask.height < var322 ? 1.0 : 0.0);
-            var var336: Null<Float>;
+            var value4: Float = newY + this.perkFlow.get_outerHeight();
+            var value5: Float = (this.perkMask.height < value4 ? 1.0 : 0.0);
+            var v04_2: Null<Float>;
             if (instant) {
                 var v04: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
@@ -3177,17 +3177,17 @@ class PerkSelect extends Process {
                 if (v04 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
-                var336 = v04;
+                v04_2 = v04;
             } else {
-                var336 = cast 0;
+                v04_2 = cast 0;
             }
 
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.gb.alpha; }, function(_setV: Dynamic): Void { this.gb.alpha = cast(_setV, Float); }, null, var326, cast(var336, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.gb.alpha; }, function(_setV: Dynamic): Void { this.gb.alpha = cast(_setV, Float); }, null, value5, cast(v04_2, Float) * 1000.0);
         } else {
-            var var358: Float = newY + this.perks[this.curPerkId].fb.y;
+            var value6: Float = newY + this.perks[this.curPerkId].fb.y;
             var fbBox5: UIBox = this.perks[this.curPerkId].fb.box;
-            var var378: Float = var358 + (fbBox5.hei + Std.int(fbBox5.padV * fbBox5.get_pixelScale()) * 2);
-            if (this.perkMask.height < var378 && -(this.perkFlow.get_outerHeight() - this.perkMask.height) < newY) {
+            var value7: Float = value6 + (fbBox5.hei + Std.int(fbBox5.padV * fbBox5.get_pixelScale()) * 2);
+            if (this.perkMask.height < value7 && -(this.perkFlow.get_outerHeight() - this.perkMask.height) < newY) {
                 var fbY2: Float;
                 fbY2 = this.perks[this.curPerkId].fb.y;
                 var fbBox6: UIBox;
@@ -3207,9 +3207,9 @@ class PerkSelect extends Process {
         arg0PerkFlow.y = cast(_setV, Float);
     }, null, newY, TType.TEaseOut, cast(v05, Float) * 1000.0);
             } else {
-                var var450: Float;
-                var450 = newY + this.perks[this.curPerkId].fb.y;
-                if (var450 < 0.0 && newY < 0.0) {
+                var value8: Float;
+                value8 = newY + this.perks[this.curPerkId].fb.y;
+                if (value8 < 0.0 && newY < 0.0) {
                     newY = -this.perks[this.curPerkId].fb.y;
                     var tw6: Tweenie;
                     tw6 = this.tw;
@@ -3229,14 +3229,14 @@ class PerkSelect extends Process {
         }
         var tw7: Tweenie = this.tw;
         var boxScrollerY: Float = this.boxScroller.y;
-        var boxScroller2: UIBox = this.boxScroller;
-        var hei2: Int = boxScroller2.hei;
-        var var491: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
+        var boxScroller: UIBox = this.boxScroller;
+        var hei: Int = boxScroller.hei;
+        var value9: Float = boxScroller.padV * boxScroller.get_pixelScale();
 
         _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY + (hei2 + Std.int(var491) * 2) * -(newY / (this.perkFlow.get_outerHeight() - this.perkMask.height)), 200.0);
+    }, null, boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.perkFlow.get_outerHeight() - this.perkMask.height)), 200.0);
     }
 
     public function onValidate(): Void {
@@ -3274,9 +3274,9 @@ class PerkSelect extends Process {
         var loaderSfx: hxd.res.Loader = hxd.Res.get_loader();
         audio.playUIEvent((cast loaderSfx.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         if (!pr.Game.ME.isTraining() && (!pr.Game.ME.isBossRush() || !pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
-            var var45: String = GetText.inlineL113(Lang.t, "Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?", { _gold: this.getResetCost() });
+            var inlineL113: String = GetText.inlineL113(Lang.t, "Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?", { _gold: this.getResetCost() });
             var loader: hxd.res.Loader = hxd.Res.get_loader();
-            new Confirmation(this, var45, () -> this.resetPerks(), function(): Void {
+            new Confirmation(this, inlineL113, () -> this.resetPerks(), function(): Void {
             }, null, null, (cast loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound));
         } else {
             this.resetPerks();
@@ -3285,64 +3285,64 @@ class PerkSelect extends Process {
     }
 
     public function resetPerks(): Void {
-        var perkAllowBypass2: haxe.Constraints.IMap<Dynamic, Dynamic>;
+        var perkAllowBypass: haxe.Constraints.IMap<Dynamic, Dynamic>;
         var iKind: tool.InventItemKind;
-        var var18: String;
-        var var17: String;
+        var enumParam: String;
+        var str: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var kind4: tool.InventItemKind;
-        var createItemIcon2: Icon;
+        var createItemIcon: Icon;
         var kind2: tool.InventItemKind;
-        var var36: Bool;
-        var var37: Float;
-        var var38: Null<Int>;
-        var var180: String;
+        var hasPerkCooldownFor: Bool;
+        var value: Float;
+        var n: Null<Int>;
+        var str2: String;
         for (i in this.hero.inventory.items.copy()) {
             if (i.isGroup(12) && !i.hasTag("UnrerollablePerk")) {
-                perkAllowBypass2 = this.perkAllowBypass;
+                perkAllowBypass = this.perkAllowBypass;
                 iKind = i.kind;
                 switch (iKind) {
                     case Weapon(var48):
-                        var18 = var48;
-                        var17 = var48;
+                        enumParam = var48;
+                        str = var48;
                     case Active(var49):
-                        var18 = var49;
-                        var17 = var49;
+                        enumParam = var49;
+                        str = var49;
                     case Talisman(var50):
-                        var18 = var50;
-                        var17 = var50;
+                        enumParam = var50;
+                        str = var50;
                     case BagItem(var51):
-                        var18 = var51;
-                        var17 = var51;
+                        enumParam = var51;
+                        str = var51;
                     case __D_Passive:
-                        var17 = null;
+                        str = null;
                     case Consumable(var53):
-                        var18 = var53;
-                        var17 = var53;
+                        enumParam = var53;
+                        str = var53;
                     case PreciousLoot(var54):
-                        var18 = var54;
-                        var17 = var54;
+                        enumParam = var54;
+                        str = var54;
                     case Meta(var55):
-                        var18 = var55;
-                        var17 = var55;
+                        enumParam = var55;
+                        str = var55;
                     case Perk(var56):
-                        var18 = var56;
-                        var17 = var56;
+                        enumParam = var56;
+                        str = var56;
                     case Skin(var57):
-                        var18 = var57;
-                        var17 = var57;
+                        enumParam = var57;
+                        str = var57;
                     case Head(var58):
-                        var18 = var58;
-                        var17 = var58;
+                        enumParam = var58;
+                        str = var58;
                     case Aspect(var59):
-                        var18 = var59;
-                        var17 = var59;
+                        enumParam = var59;
+                        str = var59;
                     case BossRushStatueUnlock(var60):
-                        var18 = var60;
-                        var17 = var60;
+                        enumParam = var60;
+                        str = var60;
                 }
-                perkAllowBypass2.set(var17, true);
+                perkAllowBypass.set(str, true);
                 this.hero.inventory.remove(i);
             }
         }
@@ -3350,139 +3350,139 @@ class PerkSelect extends Process {
         this.hero.substractMoney(this.getResetCost());
         this.count.setValue(pr.Game.ME.data.money, true);
         this.perkFlow.reflow();
-        var var28: HUD = HUD.ME;
-        var28.perkStock.removeChildren();
-        for (var8 in var28.game.hero.inventory.items) {
-            if (var8._itemData == null) {
+        var me: HUD = HUD.ME;
+        me.perkStock.removeChildren();
+        for (item in me.game.hero.inventory.items) {
+            if (item._itemData == null) {
                 dataItem = Data.item;
-                kind3 = var8.kind;
+                kind3 = item.kind;
                 switch (kind3) {
                     case Weapon(var83):
-                        var18 = var83;
-                        var17 = var83;
+                        enumParam = var83;
+                        str = var83;
                     case Active(var84):
-                        var18 = var84;
-                        var17 = var84;
+                        enumParam = var84;
+                        str = var84;
                     case Talisman(var85):
-                        var18 = var85;
-                        var17 = var85;
+                        enumParam = var85;
+                        str = var85;
                     case BagItem(var86):
-                        var18 = var86;
-                        var17 = var86;
+                        enumParam = var86;
+                        str = var86;
                     case __D_Passive:
-                        var17 = null;
+                        str = null;
                     case Consumable(var88):
-                        var18 = var88;
-                        var17 = var88;
+                        enumParam = var88;
+                        str = var88;
                     case PreciousLoot(var89):
-                        var18 = var89;
-                        var17 = var89;
+                        enumParam = var89;
+                        str = var89;
                     case Meta(var90):
-                        var18 = var90;
-                        var17 = var90;
+                        enumParam = var90;
+                        str = var90;
                     case Perk(var91):
-                        var18 = var91;
-                        var17 = var91;
+                        enumParam = var91;
+                        str = var91;
                     case Skin(var92):
-                        var18 = var92;
-                        var17 = var92;
+                        enumParam = var92;
+                        str = var92;
                     case Head(var93):
-                        var18 = var93;
-                        var17 = var93;
+                        enumParam = var93;
+                        str = var93;
                     case Aspect(var94):
-                        var18 = var94;
-                        var17 = var94;
+                        enumParam = var94;
+                        str = var94;
                     case BossRushStatueUnlock(var95):
-                        var18 = var95;
-                        var17 = var95;
+                        enumParam = var95;
+                        str = var95;
                 }
-                var8._itemData = dataItem.byId.get(var17);
+                item._itemData = dataItem.byId.get(str);
             }
-            if (var8._itemData.group == 12) {
-                kind4 = var8.kind;
+            if (item._itemData.group == 12) {
+                kind4 = item.kind;
                 switch (kind4) {
                     case Weapon(var103):
-                        var18 = var103;
-                        var17 = var103;
+                        enumParam = var103;
+                        str = var103;
                     case Active(var104):
-                        var18 = var104;
-                        var17 = var104;
+                        enumParam = var104;
+                        str = var104;
                     case Talisman(var105):
-                        var18 = var105;
-                        var17 = var105;
+                        enumParam = var105;
+                        str = var105;
                     case BagItem(var106):
-                        var18 = var106;
-                        var17 = var106;
+                        enumParam = var106;
+                        str = var106;
                     case __D_Passive:
-                        var17 = null;
+                        str = null;
                     case Consumable(var108):
-                        var18 = var108;
-                        var17 = var108;
+                        enumParam = var108;
+                        str = var108;
                     case PreciousLoot(var109):
-                        var18 = var109;
-                        var17 = var109;
+                        enumParam = var109;
+                        str = var109;
                     case Meta(var110):
-                        var18 = var110;
-                        var17 = var110;
+                        enumParam = var110;
+                        str = var110;
                     case Perk(var111):
-                        var18 = var111;
-                        var17 = var111;
+                        enumParam = var111;
+                        str = var111;
                     case Skin(var112):
-                        var18 = var112;
-                        var17 = var112;
+                        enumParam = var112;
+                        str = var112;
                     case Head(var113):
-                        var18 = var113;
-                        var17 = var113;
+                        enumParam = var113;
+                        str = var113;
                     case Aspect(var114):
-                        var18 = var114;
-                        var17 = var114;
+                        enumParam = var114;
+                        str = var114;
                     case BossRushStatueUnlock(var115):
-                        var18 = var115;
-                        var17 = var115;
+                        enumParam = var115;
+                        str = var115;
                 }
-                createItemIcon2 = Icon.createItemIcon(var17, var28.perkStock);
-                if (var28.game != null && var28.game.hero != null && !var28.game.hero.destroyed) {
-                    kind2 = var8.kind;
+                createItemIcon = Icon.createItemIcon(str, me.perkStock);
+                if (me.game != null && me.game.hero != null && !me.game.hero.destroyed) {
+                    kind2 = item.kind;
                     switch (kind2) {
                         case Weapon(enumParam188):
-                            var18 = enumParam188;
+                            enumParam = enumParam188;
                         case Active(enumParam189):
-                            var18 = enumParam189;
+                            enumParam = enumParam189;
                         case Talisman(enumParam190):
-                            var18 = enumParam190;
+                            enumParam = enumParam190;
                         case BagItem(enumParam191):
-                            var18 = enumParam191;
+                            enumParam = enumParam191;
                         case __D_Passive:
-                            var18 = null;
+                            enumParam = null;
                         case Consumable(enumParam192):
-                            var18 = enumParam192;
+                            enumParam = enumParam192;
                         case PreciousLoot(enumParam193):
-                            var18 = enumParam193;
+                            enumParam = enumParam193;
                         case Meta(enumParam194):
-                            var18 = enumParam194;
+                            enumParam = enumParam194;
                         case Perk(enumParam195):
-                            var18 = enumParam195;
+                            enumParam = enumParam195;
                         case Skin(enumParam196):
-                            var18 = enumParam196;
+                            enumParam = enumParam196;
                         case Head(enumParam197):
-                            var18 = enumParam197;
+                            enumParam = enumParam197;
                         case Aspect(enumParam198):
-                            var18 = enumParam198;
+                            enumParam = enumParam198;
                         case BossRushStatueUnlock(enumParam199):
-                            var18 = enumParam199;
+                            enumParam = enumParam199;
                     }
-                    var36 = var28.game.hero.hasPerkCooldownFor(null, var18);
+                    hasPerkCooldownFor = me.game.hero.hasPerkCooldownFor(null, enumParam);
                 } else {
-                    var36 = false;
+                    hasPerkCooldownFor = false;
                 }
-                createItemIcon2.alpha = (var36 ? 0.25 : var28.get_maxAlpha());
+                createItemIcon.alpha = (hasPerkCooldownFor ? 0.25 : me.get_maxAlpha());
             }
         }
-        var28.perkStock.set_minWidth(var28.perkStock.set_minHeight(var28.game.hero.inventory.hasPerk() ? 24 : 0));
-        var28.updateLifeSize(null);
-        var28.onResize();
-        var data2: tool.GameData = pr.Game.ME.data;
-        data2.perkResetCount++;
+        me.perkStock.set_minWidth(me.perkStock.set_minHeight(me.game.hero.inventory.hasPerk() ? 24 : 0));
+        me.updateLifeSize(null);
+        me.onResize();
+        var data: tool.GameData = pr.Game.ME.data;
+        data.perkResetCount++;
         this.refreshResetLabel();
         if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) == 0) {
             this.title.set_text(Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null));
@@ -3492,10 +3492,10 @@ class PerkSelect extends Process {
     }
 
     public function onChoose(): Void {
-        var var23: String;
-        var var22: String;
+        var enumParam: String;
+        var str: String;
         var iiKind2: tool.InventItemKind;
-        var var87: Bool;
+        var flag: Bool;
         var pt: h2d.col.Point;
         if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) <= 0) {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
@@ -3503,79 +3503,79 @@ class PerkSelect extends Process {
             var iiKind: tool.InventItemKind = this.perks[this.curPerkId].ii.kind;
             switch (iiKind) {
                 case Weapon(var53):
-                    var23 = var53;
-                    var22 = var53;
+                    enumParam = var53;
+                    str = var53;
                 case Active(var54):
-                    var23 = var54;
-                    var22 = var54;
+                    enumParam = var54;
+                    str = var54;
                 case Talisman(var55):
-                    var23 = var55;
-                    var22 = var55;
+                    enumParam = var55;
+                    str = var55;
                 case BagItem(var56):
-                    var23 = var56;
-                    var22 = var56;
+                    enumParam = var56;
+                    str = var56;
                 case __D_Passive:
-                    var22 = null;
+                    str = null;
                 case Consumable(var58):
-                    var23 = var58;
-                    var22 = var58;
+                    enumParam = var58;
+                    str = var58;
                 case PreciousLoot(var59):
-                    var23 = var59;
-                    var22 = var59;
+                    enumParam = var59;
+                    str = var59;
                 case Meta(var60):
-                    var23 = var60;
-                    var22 = var60;
+                    enumParam = var60;
+                    str = var60;
                 case Perk(var61):
-                    var23 = var61;
-                    var22 = var61;
+                    enumParam = var61;
+                    str = var61;
                 case Skin(var62):
-                    var23 = var62;
-                    var22 = var62;
+                    enumParam = var62;
+                    str = var62;
                 case Head(var63):
-                    var23 = var63;
-                    var22 = var63;
+                    enumParam = var63;
+                    str = var63;
                 case Aspect(var64):
-                    var23 = var64;
-                    var22 = var64;
+                    enumParam = var64;
+                    str = var64;
                 case BossRushStatueUnlock(var65):
-                    var23 = var65;
-                    var22 = var65;
+                    enumParam = var65;
+                    str = var65;
             }
-            if (!this.alreadyKnown(var22)) {
+            if (!this.alreadyKnown(str)) {
                 iiKind2 = this.perks[this.curPerkId].ii.kind;
                 switch (iiKind2) {
                     case Weapon(enumParam163):
-                        var23 = enumParam163;
+                        enumParam = enumParam163;
                     case Active(enumParam164):
-                        var23 = enumParam164;
+                        enumParam = enumParam164;
                     case Talisman(enumParam165):
-                        var23 = enumParam165;
+                        enumParam = enumParam165;
                     case BagItem(enumParam166):
-                        var23 = enumParam166;
+                        enumParam = enumParam166;
                     case __D_Passive:
-                        var23 = null;
+                        enumParam = null;
                     case Consumable(enumParam167):
-                        var23 = enumParam167;
+                        enumParam = enumParam167;
                     case PreciousLoot(enumParam168):
-                        var23 = enumParam168;
+                        enumParam = enumParam168;
                     case Meta(enumParam169):
-                        var23 = enumParam169;
+                        enumParam = enumParam169;
                     case Perk(enumParam170):
-                        var23 = enumParam170;
+                        enumParam = enumParam170;
                     case Skin(enumParam171):
-                        var23 = enumParam171;
+                        enumParam = enumParam171;
                     case Head(enumParam172):
-                        var23 = enumParam172;
+                        enumParam = enumParam172;
                     case Aspect(enumParam173):
-                        var23 = enumParam173;
+                        enumParam = enumParam173;
                     case BossRushStatueUnlock(enumParam174):
-                        var23 = enumParam174;
+                        enumParam = enumParam174;
                 }
-                var87 = !this.requirementsOk(var23);
+                flag = !this.requirementsOk(enumParam);
             } else {
-                var87 = true;
+                flag = true;
             }
-            if (var87) {
+            if (flag) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             } else {
                 this.hero.applyItemPickEffect(this.source, this.perks[this.curPerkId].ii);
@@ -3610,11 +3610,11 @@ class PerkSelect extends Process {
     }
 
     public function goToPrevCategory(): Void {
-        var var15: String;
+        var enumParam: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var tier22: String;
-        var var17: Bool;
+        var flag: Bool;
         var ii3: tool.InventItem;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
@@ -3622,15 +3622,15 @@ class PerkSelect extends Process {
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var tier23: String;
-        var var21: Bool;
+        var flag2: Bool;
         var ii4: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
         var tier14: String;
-        var var180: String;
+        var enumParam2: String;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
-        var var22: Bool;
+        var flag3: Bool;
         if (this.perks[this.curPerkId].ii != null) {
             var ii2: tool.InventItem = this.perks[this.curPerkId].ii;
             if (ii2._itemData == null) {
@@ -3640,80 +3640,80 @@ class PerkSelect extends Process {
                 kind2 = ii2.kind;
                 switch (kind2) {
                     case Weapon(enumParam219):
-                        var15 = enumParam219;
+                        enumParam = enumParam219;
                     case Active(enumParam220):
-                        var15 = enumParam220;
+                        enumParam = enumParam220;
                     case Talisman(enumParam221):
-                        var15 = enumParam221;
+                        enumParam = enumParam221;
                     case BagItem(enumParam222):
-                        var15 = enumParam222;
+                        enumParam = enumParam222;
                     case __D_Passive:
-                        var15 = null;
+                        enumParam = null;
                     case Consumable(enumParam223):
-                        var15 = enumParam223;
+                        enumParam = enumParam223;
                     case PreciousLoot(enumParam224):
-                        var15 = enumParam224;
+                        enumParam = enumParam224;
                     case Meta(enumParam225):
-                        var15 = enumParam225;
+                        enumParam = enumParam225;
                     case Perk(enumParam226):
-                        var15 = enumParam226;
+                        enumParam = enumParam226;
                     case Skin(enumParam227):
-                        var15 = enumParam227;
+                        enumParam = enumParam227;
                     case Head(enumParam228):
-                        var15 = enumParam228;
+                        enumParam = enumParam228;
                     case Aspect(enumParam229):
-                        var15 = enumParam229;
+                        enumParam = enumParam229;
                     case BossRushStatueUnlock(enumParam230):
-                        var15 = enumParam230;
+                        enumParam = enumParam230;
                 }
-                ii2._itemData = dataItem.byId.get(var15);
+                ii2._itemData = dataItem.byId.get(enumParam);
             }
             var tier12: String = ii2._itemData.tier1;
-            var15 = "Brutality";
+            enumParam = "Brutality";
             if (tier12 != "Brutality") {
                 if (ii2._itemData == null) {
                     dataItem2 = Data.item;
                     kind3 = ii2.kind;
                     switch (kind3) {
                         case Weapon(enumParam231):
-                            var15 = enumParam231;
+                            enumParam = enumParam231;
                         case Active(enumParam232):
-                            var15 = enumParam232;
+                            enumParam = enumParam232;
                         case Talisman(enumParam233):
-                            var15 = enumParam233;
+                            enumParam = enumParam233;
                         case BagItem(enumParam234):
-                            var15 = enumParam234;
+                            enumParam = enumParam234;
                         case __D_Passive:
-                            var15 = null;
+                            enumParam = null;
                         case Consumable(enumParam235):
-                            var15 = enumParam235;
+                            enumParam = enumParam235;
                         case PreciousLoot(enumParam236):
-                            var15 = enumParam236;
+                            enumParam = enumParam236;
                         case Meta(enumParam237):
-                            var15 = enumParam237;
+                            enumParam = enumParam237;
                         case Perk(enumParam238):
-                            var15 = enumParam238;
+                            enumParam = enumParam238;
                         case Skin(enumParam239):
-                            var15 = enumParam239;
+                            enumParam = enumParam239;
                         case Head(enumParam240):
-                            var15 = enumParam240;
+                            enumParam = enumParam240;
                         case Aspect(enumParam241):
-                            var15 = enumParam241;
+                            enumParam = enumParam241;
                         case BossRushStatueUnlock(enumParam242):
-                            var15 = enumParam242;
+                            enumParam = enumParam242;
                     }
-                    ii2._itemData = dataItem2.byId.get(var15);
+                    ii2._itemData = dataItem2.byId.get(enumParam);
                 }
                 tier22 = ii2._itemData.tier2;
-                var15 = "Brutality";
-                var17 = tier22 == "Brutality";
+                enumParam = "Brutality";
+                flag = tier22 == "Brutality";
             } else {
-                var17 = true;
+                flag = true;
             }
         } else {
-            var17 = true;
+            flag = true;
         }
-        if (var17 && this.neutFirstPerk != null) {
+        if (flag && this.neutFirstPerk != null) {
             this.select(this.perks.indexOf(this.neutFirstPerk, null));
         } else {
             if (this.perks[this.curPerkId].ii != null) {
@@ -3723,80 +3723,80 @@ class PerkSelect extends Process {
                     kind4 = ii3.kind;
                     switch (kind4) {
                         case Weapon(enumParam243):
-                            var15 = enumParam243;
+                            enumParam = enumParam243;
                         case Active(enumParam244):
-                            var15 = enumParam244;
+                            enumParam = enumParam244;
                         case Talisman(enumParam245):
-                            var15 = enumParam245;
+                            enumParam = enumParam245;
                         case BagItem(enumParam246):
-                            var15 = enumParam246;
+                            enumParam = enumParam246;
                         case __D_Passive:
-                            var15 = null;
+                            enumParam = null;
                         case Consumable(enumParam247):
-                            var15 = enumParam247;
+                            enumParam = enumParam247;
                         case PreciousLoot(enumParam248):
-                            var15 = enumParam248;
+                            enumParam = enumParam248;
                         case Meta(enumParam249):
-                            var15 = enumParam249;
+                            enumParam = enumParam249;
                         case Perk(enumParam250):
-                            var15 = enumParam250;
+                            enumParam = enumParam250;
                         case Skin(enumParam251):
-                            var15 = enumParam251;
+                            enumParam = enumParam251;
                         case Head(enumParam252):
-                            var15 = enumParam252;
+                            enumParam = enumParam252;
                         case Aspect(enumParam253):
-                            var15 = enumParam253;
+                            enumParam = enumParam253;
                         case BossRushStatueUnlock(enumParam254):
-                            var15 = enumParam254;
+                            enumParam = enumParam254;
                     }
-                    ii3._itemData = dataItem3.byId.get(var15);
+                    ii3._itemData = dataItem3.byId.get(enumParam);
                 }
                 tier13 = ii3._itemData.tier1;
-                var15 = "Tactic";
+                enumParam = "Tactic";
                 if (tier13 != "Tactic") {
                     if (ii3._itemData == null) {
                         dataItem4 = Data.item;
                         kind5 = ii3.kind;
                         switch (kind5) {
                             case Weapon(enumParam255):
-                                var15 = enumParam255;
+                                enumParam = enumParam255;
                             case Active(enumParam256):
-                                var15 = enumParam256;
+                                enumParam = enumParam256;
                             case Talisman(enumParam257):
-                                var15 = enumParam257;
+                                enumParam = enumParam257;
                             case BagItem(enumParam258):
-                                var15 = enumParam258;
+                                enumParam = enumParam258;
                             case __D_Passive:
-                                var15 = null;
+                                enumParam = null;
                             case Consumable(enumParam259):
-                                var15 = enumParam259;
+                                enumParam = enumParam259;
                             case PreciousLoot(enumParam260):
-                                var15 = enumParam260;
+                                enumParam = enumParam260;
                             case Meta(enumParam261):
-                                var15 = enumParam261;
+                                enumParam = enumParam261;
                             case Perk(enumParam262):
-                                var15 = enumParam262;
+                                enumParam = enumParam262;
                             case Skin(enumParam263):
-                                var15 = enumParam263;
+                                enumParam = enumParam263;
                             case Head(enumParam264):
-                                var15 = enumParam264;
+                                enumParam = enumParam264;
                             case Aspect(enumParam265):
-                                var15 = enumParam265;
+                                enumParam = enumParam265;
                             case BossRushStatueUnlock(enumParam266):
-                                var15 = enumParam266;
+                                enumParam = enumParam266;
                         }
-                        ii3._itemData = dataItem4.byId.get(var15);
+                        ii3._itemData = dataItem4.byId.get(enumParam);
                     }
                     tier23 = ii3._itemData.tier2;
-                    var15 = "Tactic";
-                    var21 = tier23 == "Tactic";
+                    enumParam = "Tactic";
+                    flag2 = tier23 == "Tactic";
                 } else {
-                    var21 = true;
+                    flag2 = true;
                 }
             } else {
-                var21 = true;
+                flag2 = true;
             }
-            if (var21 && this.brutFirstPerk != null) {
+            if (flag2 && this.brutFirstPerk != null) {
                 this.select(this.perks.indexOf(this.brutFirstPerk, null));
             } else {
                 if (this.perks[this.curPerkId].ii != null) {
@@ -3806,78 +3806,78 @@ class PerkSelect extends Process {
                         kind6 = ii4.kind;
                         switch (kind6) {
                             case Weapon(enumParam267):
-                                var15 = enumParam267;
+                                enumParam = enumParam267;
                             case Active(enumParam268):
-                                var15 = enumParam268;
+                                enumParam = enumParam268;
                             case Talisman(enumParam269):
-                                var15 = enumParam269;
+                                enumParam = enumParam269;
                             case BagItem(enumParam270):
-                                var15 = enumParam270;
+                                enumParam = enumParam270;
                             case __D_Passive:
-                                var15 = null;
+                                enumParam = null;
                             case Consumable(enumParam271):
-                                var15 = enumParam271;
+                                enumParam = enumParam271;
                             case PreciousLoot(enumParam272):
-                                var15 = enumParam272;
+                                enumParam = enumParam272;
                             case Meta(enumParam273):
-                                var15 = enumParam273;
+                                enumParam = enumParam273;
                             case Perk(enumParam274):
-                                var15 = enumParam274;
+                                enumParam = enumParam274;
                             case Skin(enumParam275):
-                                var15 = enumParam275;
+                                enumParam = enumParam275;
                             case Head(enumParam276):
-                                var15 = enumParam276;
+                                enumParam = enumParam276;
                             case Aspect(enumParam277):
-                                var15 = enumParam277;
+                                enumParam = enumParam277;
                             case BossRushStatueUnlock(enumParam278):
-                                var15 = enumParam278;
+                                enumParam = enumParam278;
                         }
-                        ii4._itemData = dataItem5.byId.get(var15);
+                        ii4._itemData = dataItem5.byId.get(enumParam);
                     }
                     tier14 = ii4._itemData.tier1;
-                    var180 = "Survival";
+                    enumParam2 = "Survival";
                     if (tier14 != "Survival") {
                         if (ii4._itemData == null) {
                             dataItem6 = Data.item;
                             kind7 = ii4.kind;
                             switch (kind7) {
                                 case Weapon(enumParam279):
-                                    var180 = enumParam279;
+                                    enumParam2 = enumParam279;
                                 case Active(enumParam280):
-                                    var180 = enumParam280;
+                                    enumParam2 = enumParam280;
                                 case Talisman(enumParam281):
-                                    var180 = enumParam281;
+                                    enumParam2 = enumParam281;
                                 case BagItem(enumParam282):
-                                    var180 = enumParam282;
+                                    enumParam2 = enumParam282;
                                 case __D_Passive:
-                                    var180 = null;
+                                    enumParam2 = null;
                                 case Consumable(enumParam283):
-                                    var180 = enumParam283;
+                                    enumParam2 = enumParam283;
                                 case PreciousLoot(enumParam284):
-                                    var180 = enumParam284;
+                                    enumParam2 = enumParam284;
                                 case Meta(enumParam285):
-                                    var180 = enumParam285;
+                                    enumParam2 = enumParam285;
                                 case Perk(enumParam286):
-                                    var180 = enumParam286;
+                                    enumParam2 = enumParam286;
                                 case Skin(enumParam287):
-                                    var180 = enumParam287;
+                                    enumParam2 = enumParam287;
                                 case Head(enumParam288):
-                                    var180 = enumParam288;
+                                    enumParam2 = enumParam288;
                                 case Aspect(enumParam289):
-                                    var180 = enumParam289;
+                                    enumParam2 = enumParam289;
                                 case BossRushStatueUnlock(enumParam290):
-                                    var180 = enumParam290;
+                                    enumParam2 = enumParam290;
                             }
-                            ii4._itemData = dataItem6.byId.get(var180);
+                            ii4._itemData = dataItem6.byId.get(enumParam2);
                         }
-                        var22 = ii4._itemData.tier2 == "Survival";
+                        flag3 = ii4._itemData.tier2 == "Survival";
                     } else {
-                        var22 = true;
+                        flag3 = true;
                     }
                 } else {
-                    var22 = true;
+                    flag3 = true;
                 }
-                if (var22 && this.tactFirstPerk != null) {
+                if (flag3 && this.tactFirstPerk != null) {
                     this.select(this.perks.indexOf(this.tactFirstPerk, null));
                 } else {
                     if (this.survFirstPerk != null) {
@@ -3892,12 +3892,12 @@ class PerkSelect extends Process {
         var ii2: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var18: String;
+        var enumParam: String;
         var tier12: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var tier22: String;
-        var var20: Bool;
+        var flag: Bool;
         var ii3: tool.InventItem;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
@@ -3905,15 +3905,15 @@ class PerkSelect extends Process {
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var tier23: String;
-        var var21: Bool;
+        var flag2: Bool;
         var ii4: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
         var tier14: String;
-        var var194: String;
+        var enumParam2: String;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
-        var var22: Bool;
+        var flag3: Bool;
         if (this.perks[this.curPerkId].ii == null && this.brutFirstPerk != null) {
             this.select(this.perks.indexOf(this.brutFirstPerk, null));
         } else {
@@ -3924,80 +3924,80 @@ class PerkSelect extends Process {
                     kind2 = ii2.kind;
                     switch (kind2) {
                         case Weapon(enumParam233):
-                            var18 = enumParam233;
+                            enumParam = enumParam233;
                         case Active(enumParam234):
-                            var18 = enumParam234;
+                            enumParam = enumParam234;
                         case Talisman(enumParam235):
-                            var18 = enumParam235;
+                            enumParam = enumParam235;
                         case BagItem(enumParam236):
-                            var18 = enumParam236;
+                            enumParam = enumParam236;
                         case __D_Passive:
-                            var18 = null;
+                            enumParam = null;
                         case Consumable(enumParam237):
-                            var18 = enumParam237;
+                            enumParam = enumParam237;
                         case PreciousLoot(enumParam238):
-                            var18 = enumParam238;
+                            enumParam = enumParam238;
                         case Meta(enumParam239):
-                            var18 = enumParam239;
+                            enumParam = enumParam239;
                         case Perk(enumParam240):
-                            var18 = enumParam240;
+                            enumParam = enumParam240;
                         case Skin(enumParam241):
-                            var18 = enumParam241;
+                            enumParam = enumParam241;
                         case Head(enumParam242):
-                            var18 = enumParam242;
+                            enumParam = enumParam242;
                         case Aspect(enumParam243):
-                            var18 = enumParam243;
+                            enumParam = enumParam243;
                         case BossRushStatueUnlock(enumParam244):
-                            var18 = enumParam244;
+                            enumParam = enumParam244;
                     }
-                    ii2._itemData = dataItem.byId.get(var18);
+                    ii2._itemData = dataItem.byId.get(enumParam);
                 }
                 tier12 = ii2._itemData.tier1;
-                var18 = "Brutality";
+                enumParam = "Brutality";
                 if (tier12 != "Brutality") {
                     if (ii2._itemData == null) {
                         dataItem2 = Data.item;
                         kind3 = ii2.kind;
                         switch (kind3) {
                             case Weapon(enumParam245):
-                                var18 = enumParam245;
+                                enumParam = enumParam245;
                             case Active(enumParam246):
-                                var18 = enumParam246;
+                                enumParam = enumParam246;
                             case Talisman(enumParam247):
-                                var18 = enumParam247;
+                                enumParam = enumParam247;
                             case BagItem(enumParam248):
-                                var18 = enumParam248;
+                                enumParam = enumParam248;
                             case __D_Passive:
-                                var18 = null;
+                                enumParam = null;
                             case Consumable(enumParam249):
-                                var18 = enumParam249;
+                                enumParam = enumParam249;
                             case PreciousLoot(enumParam250):
-                                var18 = enumParam250;
+                                enumParam = enumParam250;
                             case Meta(enumParam251):
-                                var18 = enumParam251;
+                                enumParam = enumParam251;
                             case Perk(enumParam252):
-                                var18 = enumParam252;
+                                enumParam = enumParam252;
                             case Skin(enumParam253):
-                                var18 = enumParam253;
+                                enumParam = enumParam253;
                             case Head(enumParam254):
-                                var18 = enumParam254;
+                                enumParam = enumParam254;
                             case Aspect(enumParam255):
-                                var18 = enumParam255;
+                                enumParam = enumParam255;
                             case BossRushStatueUnlock(enumParam256):
-                                var18 = enumParam256;
+                                enumParam = enumParam256;
                         }
-                        ii2._itemData = dataItem2.byId.get(var18);
+                        ii2._itemData = dataItem2.byId.get(enumParam);
                     }
                     tier22 = ii2._itemData.tier2;
-                    var18 = "Brutality";
-                    var20 = tier22 == "Brutality";
+                    enumParam = "Brutality";
+                    flag = tier22 == "Brutality";
                 } else {
-                    var20 = true;
+                    flag = true;
                 }
             } else {
-                var20 = true;
+                flag = true;
             }
-            if (var20 && this.tactFirstPerk != null) {
+            if (flag && this.tactFirstPerk != null) {
                 this.select(this.perks.indexOf(this.tactFirstPerk, null));
             } else {
                 if (this.perks[this.curPerkId].ii != null) {
@@ -4007,80 +4007,80 @@ class PerkSelect extends Process {
                         kind4 = ii3.kind;
                         switch (kind4) {
                             case Weapon(enumParam257):
-                                var18 = enumParam257;
+                                enumParam = enumParam257;
                             case Active(enumParam258):
-                                var18 = enumParam258;
+                                enumParam = enumParam258;
                             case Talisman(enumParam259):
-                                var18 = enumParam259;
+                                enumParam = enumParam259;
                             case BagItem(enumParam260):
-                                var18 = enumParam260;
+                                enumParam = enumParam260;
                             case __D_Passive:
-                                var18 = null;
+                                enumParam = null;
                             case Consumable(enumParam261):
-                                var18 = enumParam261;
+                                enumParam = enumParam261;
                             case PreciousLoot(enumParam262):
-                                var18 = enumParam262;
+                                enumParam = enumParam262;
                             case Meta(enumParam263):
-                                var18 = enumParam263;
+                                enumParam = enumParam263;
                             case Perk(enumParam264):
-                                var18 = enumParam264;
+                                enumParam = enumParam264;
                             case Skin(enumParam265):
-                                var18 = enumParam265;
+                                enumParam = enumParam265;
                             case Head(enumParam266):
-                                var18 = enumParam266;
+                                enumParam = enumParam266;
                             case Aspect(enumParam267):
-                                var18 = enumParam267;
+                                enumParam = enumParam267;
                             case BossRushStatueUnlock(enumParam268):
-                                var18 = enumParam268;
+                                enumParam = enumParam268;
                         }
-                        ii3._itemData = dataItem3.byId.get(var18);
+                        ii3._itemData = dataItem3.byId.get(enumParam);
                     }
                     tier13 = ii3._itemData.tier1;
-                    var18 = "Tactic";
+                    enumParam = "Tactic";
                     if (tier13 != "Tactic") {
                         if (ii3._itemData == null) {
                             dataItem4 = Data.item;
                             kind5 = ii3.kind;
                             switch (kind5) {
                                 case Weapon(enumParam269):
-                                    var18 = enumParam269;
+                                    enumParam = enumParam269;
                                 case Active(enumParam270):
-                                    var18 = enumParam270;
+                                    enumParam = enumParam270;
                                 case Talisman(enumParam271):
-                                    var18 = enumParam271;
+                                    enumParam = enumParam271;
                                 case BagItem(enumParam272):
-                                    var18 = enumParam272;
+                                    enumParam = enumParam272;
                                 case __D_Passive:
-                                    var18 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam273):
-                                    var18 = enumParam273;
+                                    enumParam = enumParam273;
                                 case PreciousLoot(enumParam274):
-                                    var18 = enumParam274;
+                                    enumParam = enumParam274;
                                 case Meta(enumParam275):
-                                    var18 = enumParam275;
+                                    enumParam = enumParam275;
                                 case Perk(enumParam276):
-                                    var18 = enumParam276;
+                                    enumParam = enumParam276;
                                 case Skin(enumParam277):
-                                    var18 = enumParam277;
+                                    enumParam = enumParam277;
                                 case Head(enumParam278):
-                                    var18 = enumParam278;
+                                    enumParam = enumParam278;
                                 case Aspect(enumParam279):
-                                    var18 = enumParam279;
+                                    enumParam = enumParam279;
                                 case BossRushStatueUnlock(enumParam280):
-                                    var18 = enumParam280;
+                                    enumParam = enumParam280;
                             }
-                            ii3._itemData = dataItem4.byId.get(var18);
+                            ii3._itemData = dataItem4.byId.get(enumParam);
                         }
                         tier23 = ii3._itemData.tier2;
-                        var18 = "Tactic";
-                        var21 = tier23 == "Tactic";
+                        enumParam = "Tactic";
+                        flag2 = tier23 == "Tactic";
                     } else {
-                        var21 = true;
+                        flag2 = true;
                     }
                 } else {
-                    var21 = true;
+                    flag2 = true;
                 }
-                if (var21 && this.survFirstPerk != null) {
+                if (flag2 && this.survFirstPerk != null) {
                     this.select(this.perks.indexOf(this.survFirstPerk, null));
                 } else {
                     if (this.perks[this.curPerkId].ii != null) {
@@ -4090,78 +4090,78 @@ class PerkSelect extends Process {
                             kind6 = ii4.kind;
                             switch (kind6) {
                                 case Weapon(enumParam281):
-                                    var18 = enumParam281;
+                                    enumParam = enumParam281;
                                 case Active(enumParam282):
-                                    var18 = enumParam282;
+                                    enumParam = enumParam282;
                                 case Talisman(enumParam283):
-                                    var18 = enumParam283;
+                                    enumParam = enumParam283;
                                 case BagItem(enumParam284):
-                                    var18 = enumParam284;
+                                    enumParam = enumParam284;
                                 case __D_Passive:
-                                    var18 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam285):
-                                    var18 = enumParam285;
+                                    enumParam = enumParam285;
                                 case PreciousLoot(enumParam286):
-                                    var18 = enumParam286;
+                                    enumParam = enumParam286;
                                 case Meta(enumParam287):
-                                    var18 = enumParam287;
+                                    enumParam = enumParam287;
                                 case Perk(enumParam288):
-                                    var18 = enumParam288;
+                                    enumParam = enumParam288;
                                 case Skin(enumParam289):
-                                    var18 = enumParam289;
+                                    enumParam = enumParam289;
                                 case Head(enumParam290):
-                                    var18 = enumParam290;
+                                    enumParam = enumParam290;
                                 case Aspect(enumParam291):
-                                    var18 = enumParam291;
+                                    enumParam = enumParam291;
                                 case BossRushStatueUnlock(enumParam292):
-                                    var18 = enumParam292;
+                                    enumParam = enumParam292;
                             }
-                            ii4._itemData = dataItem5.byId.get(var18);
+                            ii4._itemData = dataItem5.byId.get(enumParam);
                         }
                         tier14 = ii4._itemData.tier1;
-                        var194 = "Survival";
+                        enumParam2 = "Survival";
                         if (tier14 != "Survival") {
                             if (ii4._itemData == null) {
                                 dataItem6 = Data.item;
                                 kind7 = ii4.kind;
                                 switch (kind7) {
                                     case Weapon(enumParam293):
-                                        var194 = enumParam293;
+                                        enumParam2 = enumParam293;
                                     case Active(enumParam294):
-                                        var194 = enumParam294;
+                                        enumParam2 = enumParam294;
                                     case Talisman(enumParam295):
-                                        var194 = enumParam295;
+                                        enumParam2 = enumParam295;
                                     case BagItem(enumParam296):
-                                        var194 = enumParam296;
+                                        enumParam2 = enumParam296;
                                     case __D_Passive:
-                                        var194 = null;
+                                        enumParam2 = null;
                                     case Consumable(enumParam297):
-                                        var194 = enumParam297;
+                                        enumParam2 = enumParam297;
                                     case PreciousLoot(enumParam298):
-                                        var194 = enumParam298;
+                                        enumParam2 = enumParam298;
                                     case Meta(enumParam299):
-                                        var194 = enumParam299;
+                                        enumParam2 = enumParam299;
                                     case Perk(enumParam300):
-                                        var194 = enumParam300;
+                                        enumParam2 = enumParam300;
                                     case Skin(enumParam301):
-                                        var194 = enumParam301;
+                                        enumParam2 = enumParam301;
                                     case Head(enumParam302):
-                                        var194 = enumParam302;
+                                        enumParam2 = enumParam302;
                                     case Aspect(enumParam303):
-                                        var194 = enumParam303;
+                                        enumParam2 = enumParam303;
                                     case BossRushStatueUnlock(enumParam304):
-                                        var194 = enumParam304;
+                                        enumParam2 = enumParam304;
                                 }
-                                ii4._itemData = dataItem6.byId.get(var194);
+                                ii4._itemData = dataItem6.byId.get(enumParam2);
                             }
-                            var22 = ii4._itemData.tier2 == "Survival";
+                            flag3 = ii4._itemData.tier2 == "Survival";
                         } else {
-                            var22 = true;
+                            flag3 = true;
                         }
                     } else {
-                        var22 = true;
+                        flag3 = true;
                     }
-                    if (var22 && this.neutFirstPerk != null) {
+                    if (flag3 && this.neutFirstPerk != null) {
                         this.select(this.perks.indexOf(this.neutFirstPerk, null));
                     } else {
                         if (this.brutFirstPerk != null) {
@@ -4229,10 +4229,10 @@ class PerkSelect extends Process {
         if (pr.Game.ME.isTraining() || pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.shouldPerkResetBeFree()) {
             return 0;
         }
-        var var7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("PerkResetCosts"));
-        var a: Array<Float> = (var7 == null ? null : var7.value0);
-        var var13: Float = (pr.Game.ME.data.perkResetCount >= a.length ? a[a.length - 1] : a[pr.Game.ME.data.perkResetCount]);
-        return Std.int(var13);
+        var info: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("PerkResetCosts"));
+        var a: Array<Float> = (info == null ? null : info.value0);
+        var value: Float = (pr.Game.ME.data.perkResetCount >= a.length ? a[a.length - 1] : a[pr.Game.ME.data.perkResetCount]);
+        return Std.int(value);
     }
 
     public override function onDispose(): Void {
@@ -4250,25 +4250,25 @@ class PerkSelect extends Process {
         super.onResize();
         this.count.onResize();
         this.fCount.reflow();
-        var fCount2: h2d.Flow = this.fCount;
-        var var74: Float = this.fControlLabel.x + this.fControlLabel.get_outerWidth() - this.fCount.get_outerWidth();
-        var var83: Float = this.fControlLabel.y - this.fCount.get_outerHeight() - Std.int(this.get_pixelScale() * 10.0);
-        fCount2.x = var74;
-        fCount2.y = var83;
-        var var86: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var fCount: h2d.Flow = this.fCount;
+        var x: Float = this.fControlLabel.x + this.fControlLabel.get_outerWidth() - this.fCount.get_outerWidth();
+        var y: Float = this.fControlLabel.y - this.fCount.get_outerHeight() - Std.int(this.get_pixelScale() * 10.0);
+        fCount.x = x;
+        fCount.y = y;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var coWindowWid: String = "co_windowWid";
         var v02: Null<Float> = (cast Data.gui.byId.get(coWindowWid) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + coWindowWid;
         }
-        this.perkMask.width = Std.int(var86 * (cast(v02, Float) * 0.01));
-        var var25: Int = Std.int(this.get_pixelScale() * 200.0);
-        this.perkMask.height = var25;
+        this.perkMask.width = Std.int(customStageWidth * (cast(v02, Float) * 0.01));
+        var height: Int = Std.int(this.get_pixelScale() * 200.0);
+        this.perkMask.height = height;
         this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), this.perkMask.height * 0.9);
         var boxScroller2: UIBox = this.boxScroller;
         var boxScroller3: UIBox = this.boxScroller;
-        var var117: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 0.5;
-        boxScroller2.x = var117;
+        var x2: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 0.5;
+        boxScroller2.x = x2;
         boxScroller2.y = this.perkMask.height * 0.05;
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale: Float = this.get_pixelScale();
@@ -4277,8 +4277,8 @@ class PerkSelect extends Process {
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
-        var var141: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
-        sliderScroller3.x = var141;
+        var x3: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+        sliderScroller3.x = x3;
         sliderScroller3.y = this.boxScroller.y;
         var perkInter2: h2d.Interactive = this.perkInter;
         var perkMaskWidth: Int = this.perkMask.width;
@@ -4286,17 +4286,17 @@ class PerkSelect extends Process {
         var perkInter3: h2d.Interactive = this.perkInter;
         var perkMaskHeight: Int = this.perkMask.height;
         perkInter3.height = perkMaskHeight;
-        var perkFlow2: h2d.Flow = this.perkFlow;
+        var perkFlow: h2d.Flow = this.perkFlow;
         var boxScroller5: UIBox = this.boxScroller;
-        var var172: Float = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(this.get_pixelScale() * 10.0);
-        perkFlow2.x = var172;
+        var x4: Float = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(this.get_pixelScale() * 10.0);
+        perkFlow.x = x4;
         this.perkFlow.reflow();
         this.fbMain.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        var var184: Int = Std.int(this.get_pixelScale() * 5.0);
-        this.fbMain.getProperties(this.title).paddingBottom = var184;
+        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        this.fbMain.getProperties(this.title).paddingBottom = paddingBottom;
         this.title.onResize();
         var line3: HSprite = this.line;
-        var var194: Int = this.perkMask.width - Std.int(this.get_pixelScale() * 12.0);
+        var n: Int = this.perkMask.width - Std.int(this.get_pixelScale() * 12.0);
         var line2: HSprite = this.line;
         var offset: h2d.col.IPoint;
         if (!line2.destroyed && line2.lib != null && line2.groupName != null && line2.frameData != null) {
@@ -4337,18 +4337,18 @@ class PerkSelect extends Process {
         }
         line2.rawTile.dx = offset.x;
         line2.rawTile.dy = offset.y;
-        line3.scaleX = var194 / line2.rawTile.width;
+        line3.scaleX = n / line2.rawTile.width;
         var line4: HSprite = this.line;
         var pixelScale2: Float = this.get_pixelScale();
         line4.scaleY = pixelScale2;
         this.fbMain.reflow();
-        var fbMain2: FlowBox = this.fbMain;
-        var var271: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var fbMain: FlowBox = this.fbMain;
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var fbMainBox: UIBox = this.fbMain.box;
-        var var287: Float = Std.int(var271 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.get_pixelScale()) * 2)) >> 1;
-        var var298: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.get_outerHeight()) * 0.5;
-        fbMain2.x = var287;
-        fbMain2.y = var298;
+        var x5: Float = Std.int(customStageWidth2 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.get_pixelScale()) * 2)) >> 1;
+        var y2: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.get_outerHeight()) * 0.5;
+        fbMain.x = x5;
+        fbMain.y = y2;
         var gb2: HSprite = this.gb;
         var pixelScale3: Int = Std.int(this.get_pixelScale());
         gb2.x = pixelScale3;
@@ -4398,11 +4398,11 @@ class PerkSelect extends Process {
         gb5.rawTile.dy = offset2.y;
         gb4.scaleY = perkMaskWidth2 / gb5.rawTile.height;
         var gb6: HSprite = this.gb;
-        var var398: Float = this.get_pixelScale() * 0.15;
-        gb6.scaleX = var398;
+        var scaleX: Float = this.get_pixelScale() * 0.15;
+        gb6.scaleX = scaleX;
         var gt2: HSprite = this.gt;
-        var var403: Float = this.get_pixelScale() * 0.15;
-        gt2.scaleX = var403;
+        var scaleX2: Float = this.get_pixelScale() * 0.15;
+        gt2.scaleX = scaleX2;
         var gt3: HSprite = this.gt;
         var perkMaskWidth3: Int = this.perkMask.width;
         var gt4: HSprite = this.gt;
@@ -4451,36 +4451,36 @@ class PerkSelect extends Process {
         var gt6: HSprite = this.gt;
         var pixelScale4: Int = Std.int(this.get_pixelScale());
         gt6.y = -pixelScale4;
-        var selection2: h2d.ScaleGrid = this.selection;
+        var selection: h2d.ScaleGrid = this.selection;
         var pixelScale5: Float = this.get_pixelScale();
-        selection2.scaleX = pixelScale5;
-        selection2.scaleY = pixelScale5;
+        selection.scaleX = pixelScale5;
+        selection.scaleY = pixelScale5;
         this.select(this.curPerkId, true);
     }
 
     public override function update(): Void {
         if (this.controller != null) {
-            var var169: Bool;
+            var isPressedDir: Bool;
             if (this.curPerkId < this.perks.length - 1) {
                 var controller6: tool.Controller.ControllerAccess;
                 controller6 = this.controller;
-                var var164: Bool = controller6.isDownDir(12);
-                var169 = var164 && !this.cd.fastCheck.exists(54525952);
+                var isDownDir: Bool = controller6.isDownDir(12);
+                isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
             } else {
                 var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;
-                var169 = controller7.isPressedDir(12);
+                isPressedDir = controller7.isPressedDir(12);
             }
-            if (var169) {
+            if (isPressedDir) {
                 if (!Math.isNaN(this.cpBaseX)) {
                     var cd2: Cooldown;
                     cd2 = this.cd;
-                    for (var27 in cd2.cdList) {
-                        if (var27.k == 75497472) {
-                            cd2.cdList.remove(var27);
-                            var27.frames = 0.0;
-                            var27.cb = null;
-                            cd2.fastCheck.remove(var27.k);
+                    for (item in cd2.cdList) {
+                        if (item.k == 75497472) {
+                            cd2.cdList.remove(item);
+                            item.frames = 0.0;
+                            item.cb = null;
+                            cd2.fastCheck.remove(item.k);
                             break;
                         }
                     }
@@ -4495,27 +4495,27 @@ class PerkSelect extends Process {
                 cdRecv1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
                 this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
-            var var502: Bool;
+            var isPressedDir2: Bool;
             if (this.curPerkId > 0) {
                 var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
-                var var495: Bool = controller8.isDownDir(10);
-                var502 = var495 && !this.cd.fastCheck.exists(54525952);
+                var isDownDir2: Bool = controller8.isDownDir(10);
+                isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
             } else {
                 var controller9: tool.Controller.ControllerAccess;
                 controller9 = this.controller;
-                var502 = controller9.isPressedDir(10);
+                isPressedDir2 = controller9.isPressedDir(10);
             }
-            if (var502) {
+            if (isPressedDir2) {
                 if (!Math.isNaN(this.cpBaseX)) {
                     var cd5: Cooldown;
                     cd5 = this.cd;
-                    for (var610 in cd5.cdList) {
-                        if (var610.k == 75497472) {
-                            cd5.cdList.remove(var610);
-                            var610.frames = 0.0;
-                            var610.cb = null;
-                            cd5.fastCheck.remove(var610.k);
+                    for (item2 in cd5.cdList) {
+                        if (item2.k == 75497472) {
+                            cd5.cdList.remove(item2);
+                            item2.frames = 0.0;
+                            item2.cb = null;
+                            cd5.fastCheck.remove(item2.k);
                             break;
                         }
                     }
@@ -4531,59 +4531,59 @@ class PerkSelect extends Process {
                 this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
-            var var842: Bool = controller10.isDownDir(12);
-            var var944: Bool;
-            if (!var842) {
+            var isDownDir3: Bool = controller10.isDownDir(12);
+            var flag: Bool;
+            if (!isDownDir3) {
                 var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
-                var var941: Bool = controller2.isDownDir(10);
-                var944 = !var941;
+                var isDownDir4: Bool = controller2.isDownDir(10);
+                flag = !isDownDir4;
             } else {
-                var944 = false;
+                flag = false;
             }
-            if (var944) {
+            if (flag) {
                 var cd8: Cooldown;
                 cd8 = this.cd;
-                for (var951 in cd8.cdList) {
-                    if (var951.k == 218103808) {
-                        cd8.cdList.remove(var951);
-                        var951.frames = 0.0;
-                        var951.cb = null;
-                        cd8.fastCheck.remove(var951.k);
+                for (item3 in cd8.cdList) {
+                    if (item3.k == 218103808) {
+                        cd8.cdList.remove(item3);
+                        item3.frames = 0.0;
+                        item3.cb = null;
+                        cd8.fastCheck.remove(item3.k);
                         break;
                     }
                 }
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var var1042: Bool = controller11.isPressed(22);
-            if (var1042) {
+            var isPressed: Bool = controller11.isPressed(22);
+            if (isPressed) {
                 this.goToPrevCategory();
             } else {
                 var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
-                var var1123: Bool = controller3.isPressed(23);
-                if (var1123) {
+                var isPressed2: Bool = controller3.isPressed(23);
+                if (isPressed2) {
                     this.goToNextCategory();
                 } else {
                     var controller4: tool.Controller.ControllerAccess;
                     controller4 = this.controller;
-                    var var1204: Bool = controller4.isPressed(14);
-                    if (var1204) {
+                    var isPressed3: Bool = controller4.isPressed(14);
+                    if (isPressed3) {
                         this.onValidate();
                     } else {
                         var controller5: tool.Controller.ControllerAccess;
                         controller5 = this.controller;
-                        var var1285: Bool = controller5.isPressed(16);
-                        if (var1285) {
+                        var isPressed4: Bool = controller5.isPressed(16);
+                        if (isPressed4) {
                             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
 
-                            this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(var1: Dynamic): Void { this.fCount.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
+                            this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(alpha: Dynamic): Void { this.fCount.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
 
-                            this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
+                            this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
 
-                            this.tw.create_(function(): Dynamic { return this.fbMain.y; }, function(var1: Dynamic) {
+                            this.tw.create_(function(): Dynamic { return this.fbMain.y; }, function(alpha: Dynamic) {
         var arg0FbMain: FlowBox = this.fbMain;
-        arg0FbMain.y = cast(var1, Float);
+        arg0FbMain.y = cast(alpha, Float);
     }, null, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                             if (pr.Game.ME != null) {
                                 pr.Game.ME.resume();
@@ -4606,15 +4606,15 @@ class PerkSelect extends Process {
         super.postUpdate();
         if (this.cd.fastCheck.exists(75497472)) {
             var fb2: FlowBox = this.perks[this.curPerkId].fb;
-            var var29: Float = this.cpBaseX + Math.cos(this.ftime / 1.25) * 10.0;
-            fb2.x = var29;
+            var x: Float = this.cpBaseX + Math.cos(this.ftime / 1.25) * 10.0;
+            fb2.x = x;
         }
-        var var33: Float = this.ftime * 0.1;
+        var value: Float = this.ftime * 0.1;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }
-        var var39: Float = 0.2 * Math.cos(var33 * cast(v02, Float));
-        this.selection.alpha = 0.8 + var39;
+        var value2: Float = 0.2 * Math.cos(value * cast(v02, Float));
+        this.selection.alpha = 0.8 + value2;
     }
 }

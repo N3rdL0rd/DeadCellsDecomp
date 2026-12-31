@@ -19,16 +19,16 @@ class CliffMapGenerator extends MapGenerator {
         } else {
             Lib.shuffleArray((cast validTemplates : Array<Dynamic>), this.rnd.random);
             for (vtpl in validTemplates) {
-                var xMin2: Int;
-                xMin2 = this.xMin;
+                var xMin: Int;
+                xMin = this.xMin;
                 var vtplCx: Int;
                 vtplCx = vtpl.cx;
-                var vxMin: Int = (xMin2 < vtplCx ? xMin2 : vtplCx);
-                var xMax2: Int;
-                xMax2 = this.xMax;
-                var var31: Int;
-                var31 = vtpl.cx + vtpl.tpl.wid;
-                var vxMax: Int = (var31 < xMax2 ? xMax2 : var31);
+                var vxMin: Int = (xMin < vtplCx ? xMin : vtplCx);
+                var xMax: Int;
+                xMax = this.xMax;
+                var n: Int;
+                n = vtpl.cx + vtpl.tpl.wid;
+                var vxMax: Int = (n < xMax ? xMax : n);
                 var width: Int;
                 width = (vxMax - vxMin > 90 ? vxMax - vxMin : 90);
                 if (context.childRoom.parentLinkConstraint == LinkConstraint.LeftOnly) {

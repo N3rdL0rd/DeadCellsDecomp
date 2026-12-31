@@ -30,33 +30,33 @@ class GodRay extends en.Deco {
         super.initGfx();
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
-        var var8: Null<Int> = 0;
-        var var10: Null<Float> = 0.5;
-        var var11: Null<Float> = cast 0;
-        if (var11 == null) {
-            var11 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var10 == null) {
-            var10 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var8 == null) {
-            var8 = 0;
+        if (n == null) {
+            n = 0;
         }
         if (fxMidAddSb.tile.isDisposed() && assetsFx.pages.length == 1) {
             fxMidAddSb.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "treasureGodRay", var8);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = cast(var10, Float);
-        pivot2.centerFactorY = cast(var11, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "treasureGodRay", n);
+        var pivot: SpritePivot = hSpriteBE.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         hSpriteBE.updateTile();
         this.godRays = hSpriteBE;
         this.godRays.x = (this.cx + this.xr) * 24.0;
-        var var28: LevelMap = (this._level == null ? null : this._level.map);
-        var var60: Float = var28.getCeilY(this.cx, this.cy, null, null) - 1.5;
-        this.godRays.y = var60 * 24.0;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var value: Float = levelMap.getCeilY(this.cx, this.cy, null, null) - 1.5;
+        this.godRays.y = value * 24.0;
     }
 
     public override function onOutOfGameChange(): Void {
@@ -70,8 +70,8 @@ class GodRay extends en.Deco {
         super.postUpdate();
         var gr: libs.heaps.slib.HSpriteBE = this.godRays;
         gr.a = this.baseAlpha + this.offsetAlpha * Math.cos(pr.Game.ME.ftime * this.speedAlpha);
-        var var9: Int = Type.enumIndex(this.dust);
-        switch (var9) {
+        var enumIndex: Int = Type.enumIndex(this.dust);
+        switch (enumIndex) {
             case 0:
                 this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, this.dustColor);
             case 1:

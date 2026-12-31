@@ -12,7 +12,7 @@ class CrossBowOffHand extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var21: Bool;
+        var hasSetF: Bool;
         super.onExecute();
         var crossBowWeapon: tool.Cooldown.Weapon = null;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
@@ -23,8 +23,8 @@ class CrossBowOffHand extends tool.Cooldown.Weapon {
         }
         if (crossBowWeapon != null) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var21 = ownerCd._hasSetF(1530920960, 99999.0 * this.owner.cd.baseFps, false);
-            if (!var21) {
+            hasSetF = ownerCd._hasSetF(1530920960, 99999.0 * this.owner.cd.baseFps, false);
+            if (!hasSetF) {
                 crossBowWeapon.setCritFeedback(null);
             }
             for (ammo in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {

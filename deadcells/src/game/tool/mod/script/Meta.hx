@@ -62,17 +62,17 @@ class Meta {
         if (dlcKind != null) {
             enumFromCdbId = tool.DLC.getEnumFromCdbId(dlcKind);
             if (tool.DLC.installMaskCacheDirty) {
-                var var5: Int;
-                var5 = 0;
-                var var6: Int;
-                var6 = 1;
-                for (var13 in Type.allEnums(tool.DLCId)) {
-                    if (Api.isDlcInstalled(tool.DLC.getSteamId(var13))) {
-                        var5 = var5 | var6;
+                var installMask: Int;
+                installMask = 0;
+                var n: Int;
+                n = 1;
+                for (allEnum in Type.allEnums(tool.DLCId)) {
+                    if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                        installMask = installMask | n;
                     }
-                    var6 = var6 << 1;
+                    n = n << 1;
                 }
-                tool.DLC.installMask = var5;
+                tool.DLC.installMask = installMask;
                 tool.DLC.installMaskCacheDirty = false;
             }
         } else {

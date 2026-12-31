@@ -35,13 +35,13 @@ class DookuMagmaBall extends en.Bullet {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, cast 0, 1.0, 250.0);
         this.alphaTween = _tween;
-        var color2: Int = this.color;
-        var var44: Null<Float> = cast 5;
-        if (var44 == null) {
-            var44 = 1.0;
+        var color: Int = this.color;
+        var value: Null<Float> = cast 5;
+        if (value == null) {
+            value = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(color2, 1.2 * cast(var44, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(color, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         super.disableOutline();
     }
 
@@ -56,12 +56,12 @@ class DookuMagmaBall extends en.Bullet {
         }
         super.onTouchValidTarget(e);
         if (this.atk.isSuccess()) {
-            var var9: Null<Float> = cast 8;
-            if (var9 == null) {
-                var9 = 1.0;
+            var value: Null<Float> = cast 8;
+            if (value == null) {
+                value = 1.0;
             }
             super.removeAllLights(true);
-            super.createLight(8388608, 1.2 * cast(var9, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            super.createLight(8388608, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             var la: level.LevelAudio = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             la.playEventAt((cast loader.loadCache("sfx/enm/purpleDLC_dookuBeast_phaseAttack_hit.wav", hxd.res.Sound) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
@@ -89,15 +89,15 @@ class DookuMagmaBall extends en.Bullet {
     public override dynamic function onCountered(): Void {
         var gameHero: en.Hero = this._level.game.hero;
         var gameHero2: en.Hero = this._level.game.hero;
-        var var6: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var var26: Float = Math.abs(this.dx / 5.0);
-        gameHero.bump(var6 * (var26 < 0.0 ? 0.0 : (var26 > 2.0 ? 2.0 : var26)), 0.0, null);
+        var dir: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var value: Float = Math.abs(this.dx / 5.0);
+        gameHero.bump(dir * (value < 0.0 ? 0.0 : (value > 2.0 ? 2.0 : value)), 0.0, null);
     }
 
     public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
-        var var3: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var var28: Float = Math.abs(this.dx / 5.0);
-        e.bump(var3 * (var28 < 0.0 ? 0.0 : (var28 > 1.0 ? 1.0 : var28)), 0.0, null);
+        var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var value: Float = Math.abs(this.dx / 5.0);
+        e.bump(dir * (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)), 0.0, null);
         this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4.800000000000001 * this.baseSpd, null, null);
         this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * this.baseSpd, this.color);
         this._level.fx.magicBallVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);

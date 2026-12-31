@@ -14,11 +14,11 @@ class LockedDoor extends en.inter.Door {
         super(lvl, cx, cy);
         this.hei = 96.0;
         this.radius = 24.0;
-        var var25: Int = (this.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var25) {
-            this.onDirChange(var25);
+        var dir: Int = (this.dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var25;
+        @:bypassAccessor this.dir = dir;
         this.keyKind = "GenericKey";
         this.autoClose = false;
         (new en.inter.door.LockedDoorButton(this._level, cx - 1, cy - 1, this)).init();
@@ -35,10 +35,10 @@ class LockedDoor extends en.inter.Door {
                 this.unlockId = customId.substring("unlockId-".length, null);
                 var userStory: tool.StoryManager;
                 userStory = this._level.game.user.story;
-                var var52: String;
-                var52 = "unlockKeyDoors-" + this.unlockId;
-                var var55: Null<Int> = (userStory.counters.exists(var52) ? userStory.counters.get(var52) : 0);
-                if (var55 == 1) {
+                var str: String;
+                str = "unlockKeyDoors-" + this.unlockId;
+                var counter: Null<Int> = (userStory.counters.exists(str) ? userStory.counters.get(str) : 0);
+                if (counter == 1) {
                     super.set_closed(false);
                 }
             }
@@ -62,8 +62,8 @@ class LockedDoor extends en.inter.Door {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         if (this.locked) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
-            if (!var3.hasMarker("NoMinimap", this.cx, this.cy)) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (!levelMap.hasMarker("NoMinimap", this.cx, this.cy)) {
                 HUD.ME.minimap.track(this, 16711680, "minimapLockDoor", null, null, null, null, null);
             }
         }

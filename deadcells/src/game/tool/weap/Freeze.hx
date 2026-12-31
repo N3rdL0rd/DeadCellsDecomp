@@ -11,13 +11,13 @@ class Freeze extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 30;
+        var owner: en.Hero = this.owner;
+        return (owner.cx + owner.xr) * 24.0 + this.owner.dir * 30;
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - 32.400000000000006;
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - 32.400000000000006;
     }
 
     public override function prepare(attackSpeed: Float): Void {
@@ -32,39 +32,39 @@ class Freeze extends tool.Cooldown.Weapon {
         var d: Int = 0;
         var lMap: LevelMap = this.owner._level.map;
         while (true) {
-            var var13: Float = d;
+            var value: Float = d;
             var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
-            var area2: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; } = curSkillInf.area;
-            var var103: Bool;
-            if (var13 < curSkillInf.area.width - 1.0) {
-                var var60: Int = this.owner.cx + this.owner.dir * (d + 1);
+            var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; } = curSkillInf.area;
+            var flag: Bool;
+            if (value < curSkillInf.area.width - 1.0) {
+                var n: Int = this.owner.cx + this.owner.dir * (d + 1);
                 var ownerCy: Int = this.owner.cy;
-                if (var60 >= 0 && var60 < lMap.wid && ownerCy >= 0 && ownerCy < lMap.hei ? lMap.collisions[var60 + ownerCy * lMap.wid] & 1 != 0 : true) {
-                    var var83: Int;
-                    var83 = this.owner.cx + this.owner.dir * (d + 1);
-                    var var87: Int;
-                    var87 = this.owner.cy - 1;
-                    var103 = !(var83 < 0 || var83 >= lMap.wid || var87 < 0 || var87 >= lMap.hei || lMap.collisions[var83 + var87 * lMap.wid] & 1 != 0);
+                if (n >= 0 && n < lMap.wid && ownerCy >= 0 && ownerCy < lMap.hei ? lMap.collisions[n + ownerCy * lMap.wid] & 1 != 0 : true) {
+                    var n2: Int;
+                    n2 = this.owner.cx + this.owner.dir * (d + 1);
+                    var n3: Int;
+                    n3 = this.owner.cy - 1;
+                    flag = !(n2 < 0 || n2 >= lMap.wid || n3 < 0 || n3 >= lMap.hei || lMap.collisions[n2 + n3 * lMap.wid] & 1 != 0);
                 } else {
-                    var103 = true;
+                    flag = true;
                 }
             } else {
-                var103 = false;
+                flag = false;
             }
-            if (!var103) {
+            if (!flag) {
                 break;
             }
             d++;
         }
         this.owner._level.fx.frostExplosion(this.get_shootX(), this.get_shootY(), this.owner.dir, d * 24, cast(super.get_curSkillInf().glowColor, Int));
         var anyHit: Bool = false;
-        var owner2: en.Hero = this.owner;
+        var owner: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
-        if (owner2._team == null) {
+        if (owner._team == null) {
             e = null;
         } else {
-            var var116: tool.Team = owner2._team;
-            e = var116.opponentsIterator.reset(var116);
+            var team: tool.Team = owner._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -83,8 +83,8 @@ class Freeze extends tool.Cooldown.Weapon {
                 }
                 e1.addAllAffixesFrom(this.item);
                 var f: Float = e1.getDiminishingFactor(3, 1, 8, null);
-                var var153: Float = cast(super.get_curSkillInf().props.duration, Float) * f;
-                e1.setAffectS(23, var153);
+                var value2: Float = cast(super.get_curSkillInf().props.duration, Float) * f;
+                e1.setAffectS(23, value2);
                 if (f > 0.0) {
                     var e1Cd: tool.Cooldown;
                     e1Cd = e1.cd;

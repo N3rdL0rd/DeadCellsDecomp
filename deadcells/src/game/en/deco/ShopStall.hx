@@ -16,52 +16,52 @@ class ShopStall extends en.Deco {
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int, type: MerchantType) {
         super(lvl, x, y);
         this.type = type;
-        var var7: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var7) {
-            this.onDirChange(var7);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var7;
+        @:bypassAccessor this.dir = dir2;
         if (type == MerchantType.Heals) {
             var e: Entity = this;
-            var var17: Int = (e.dir * -1 >= 0 ? 1 : -1);
-            if (e.onDirChange != null && e.dir != var17) {
-                e.onDirChange(var17);
+            var dir3: Int = (e.dir * -1 >= 0 ? 1 : -1);
+            if (e.onDirChange != null && e.dir != dir3) {
+                e.onDirChange(dir3);
             }
-            @:bypassAccessor e.dir = var17;
+            @:bypassAccessor e.dir = dir3;
         }
         this.onScreenPadding = 300;
     }
 
     public override function initGfx(): Void {
-        var var410: String;
+        var str: String;
         var lightDat: Array<{ var c: Int; var x: Int; var y: Int; }>;
         var el: tool.EntityLight;
-        var var186: Int;
+        var n: Int;
         var elL: PointLight;
         super.initGfx();
         switch (this.type) {
             case Mini:
                 throw "Should not happen";
             case Actives:
-                var410 = "secretShop";
+                str = "secretShop";
             case Heals:
-                var410 = "secretShopHealBack";
+                str = "secretShopHealBack";
             case Weapons:
-                var410 = "secretShopWeapon";
+                str = "secretShopWeapon";
             case Talismans:
-                var410 = "secretShopWeapon";
+                str = "secretShopWeapon";
         }
         var slib: SpriteLib = Assets.common;
-        var norm: h3d.mat.Texture = Assets.common.getNormalMapFromGroup(var410);
-        super.initSprite(slib, var410, 0.5, 1.0, Const.DP_ROOM_BACK_DECO, true, 0.75, norm);
+        var norm: h3d.mat.Texture = Assets.common.getNormalMapFromGroup(str);
+        super.initSprite(slib, str, 0.5, 1.0, Const.DP_ROOM_BACK_DECO, true, 0.75, norm);
         if (this.type == MerchantType.Heals) {
             this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         } else {
             this._level.lDisp.applyLayerConf(this.spr, "MainBackProps");
         }
         this.spr.blendMode = h2d.BlendMode.None;
-        var var70: Int = Type.enumIndex(this.type);
-        switch (var70) {
+        var enumIndex: Int = Type.enumIndex(this.type);
+        switch (enumIndex) {
             case 1:
                 lightDat = ([{ x: 24, y: 174, c: 12555857 }, { x: 115, y: 162, c: 13619151 }, { x: 180, y: 147, c: 11908498 }, { x: 328, y: 142, c: 16777215 }, { x: 484, y: 175, c: 16762988 }] : Array<{ var c: Int; var x: Int; var y: Int; }>);
             case 2:
@@ -99,11 +99,11 @@ class ShopStall extends en.Deco {
         var l: tool.EntityLight;
         var offset: Int;
         var intensity: Float;
-        var var97: Float;
-        var var230: Float;
+        var value: Float;
+        var value2: Float;
         super.postUpdate();
-        var var2: Int = Type.enumIndex(this.type);
-        switch (var2) {
+        var enumIndex: Int = Type.enumIndex(this.type);
+        switch (enumIndex) {
             case 1:
                 updateFlicker = false;
                 if (!this.cd.fastCheck.exists(866123776)) {
@@ -118,10 +118,10 @@ class ShopStall extends en.Deco {
                     if (updateFlicker) {
                         (cast this.lightFlickers : Array<Bool>)[i] = Math.random() > 0.5;
                     }
-                    var97 = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
-                    intensity = var97;
+                    value = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
+                    intensity = value;
                     l.invalidateDebug = true;
-                    l.l.shader.intensity = var97 * l.globalAlpha;
+                    l.l.shader.intensity = value * l.globalAlpha;
                     l.intensity = intensity;
                 }
             case 2:
@@ -148,10 +148,10 @@ class ShopStall extends en.Deco {
                     if (updateFlicker) {
                         (cast this.lightFlickers : Array<Bool>)[i] = Math.random() > 0.5;
                     }
-                    var230 = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
-                    intensity = var230;
+                    value2 = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
+                    intensity = value2;
                     l.invalidateDebug = true;
-                    l.l.shader.intensity = var230 * l.globalAlpha;
+                    l.l.shader.intensity = value2 * l.globalAlpha;
                     l.intensity = intensity;
                 }
         }

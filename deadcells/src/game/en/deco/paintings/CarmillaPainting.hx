@@ -79,27 +79,27 @@ class CarmillaEye {
     public function new(level_: pr.Level) {
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
-        var var3: Null<Int> = 0;
-        var var6: Null<Float> = 0.5;
-        var var7: Null<Float> = 0.5;
-        if (var7 == null) {
-            var7 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var6 == null) {
-            var6 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var3 == null) {
-            var3 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "chestHeadEye", var3);
+        var hSprite: HSprite = new HSprite(Assets.common, "chestHeadEye", n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var6, Float);
-        pivot2.centerFactorY = cast(var7, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
@@ -112,26 +112,26 @@ class CarmillaEye {
     }
 
     public function dispose(): Void {
-        var spr2: HSprite = this.spr;
-        if (spr2 != null && spr2.parent != null) {
-            spr2.parent.removeChild(spr2);
+        var spr: HSprite = this.spr;
+        if (spr != null && spr.parent != null) {
+            spr.parent.removeChild(spr);
         }
     }
 
     public function track(h: en.Hero, r: Float): Void {
         this.targetSprPosX = this.posX;
         this.targetSprPosY = this.posY;
-        var var12: Bool;
+        var flag: Bool;
         if (h.canBeDetected()) {
             var refX2: Float = this.refX;
             var posY2: Float = this.posY;
-            var var20: Float = (h.cx + h.xr) * 24.0;
-            var var28: Float = (h.cy + h.yr) * 24.0 - h.hei * 0.5;
-            var12 = Math.sqrt((var20 - refX2) * (var20 - refX2) + (var28 - posY2) * (var28 - posY2)) <= 240.0;
+            var value: Float = (h.cx + h.xr) * 24.0;
+            var value2: Float = (h.cy + h.yr) * 24.0 - h.hei * 0.5;
+            flag = Math.sqrt((value - refX2) * (value - refX2) + (value2 - posY2) * (value2 - posY2)) <= 240.0;
         } else {
-            var12 = false;
+            flag = false;
         }
-        if (var12) {
+        if (flag) {
             var ang: Float = Math.atan2(this.posY - ((h.cy + h.yr) * 24.0 - h.hei * 0.5), this.refX - (h.cx + h.xr) * 24.0) + Math.PI;
             this.targetSprPosX += Math.cos(ang) * 3.0;
             this.targetSprPosY += Math.sin(ang) * 3.0;

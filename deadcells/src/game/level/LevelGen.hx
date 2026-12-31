@@ -81,9 +81,9 @@ class LevelGen {
             this.countTryWithDifferentSeed++;
             tool.log.LogUtils.logError('LevelGen seed error: id=${ldat.id} seed=$seed', cast { fileName: "src/level/LevelGen.hx", lineNumber: 193, className: "level.LevelGen", methodName: "generate" });
             var oldSeed: Int = pr.Game.ME.data.gameSeed;
-            var random2: Int = Std.random(999999);
-            seed = random2;
-            tool.log.LogUtils.logInformation("New seed : " + random2, cast { fileName: "src/level/LevelGen.hx", lineNumber: 197, className: "level.LevelGen", methodName: "generate" });
+            var random: Int = Std.random(999999);
+            seed = random;
+            tool.log.LogUtils.logInformation("New seed : " + random, cast { fileName: "src/level/LevelGen.hx", lineNumber: 197, className: "level.LevelGen", methodName: "generate" });
             pr.Game.ME.data.gameSeed = seed;
             return this.generate(user, seed, ldat, false);
         }
@@ -98,17 +98,17 @@ class LevelGen {
     public function generateGraph(user: User, ldat: Rows.LevelRow2, rng: Rand): RoomNode {
         var r: RoomNode;
         var rChildren: Array<RoomNode>;
-        var var38: ((Dynamic, Dynamic) -> Int);
+        var fn: ((Dynamic, Dynamic) -> Int);
         var struct: level.LevelStruct = level.LevelStruct.get(user, ldat, rng);
         var structBuildMainRooms: RoomNode = struct.buildMainRooms();
         struct.buildSecondaryRooms();
-        var var9: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var17 in struct.all) {
-            if (var17.rType == "Combat" && var17.forcedTemplate == null) {
-                var9.push(var17);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in struct.all) {
+            if (item.rType == "Combat" && item.forcedTemplate == null) {
+                roomNodes.push(item);
             }
         }
-        struct.buildTriggeredDoors(var9);
+        struct.buildTriggeredDoors(roomNodes);
         struct.buildEliteRooms();
         struct.buildTimedDoors();
         struct.buildZChallengeDoors();
@@ -136,9 +136,9 @@ class LevelGen {
         var i: Int = 0;
         while (stack.length > 0) {
             r = stack.shift();
-            var var77: Int = i;
+            var id: Int = i;
             i++;
-            r.id = var77;
+            r.id = id;
             for (c in r.children) {
                 stack.push(c);
             }
@@ -205,11 +205,11 @@ class LevelGen {
     }
 
     public function buildData(user: User, infos: Rows.LevelRow2, seed: Int, genDat: { var maps: Array<{ var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }, rnd: Rand): Array<LevelMap> {
-        var var6: Array<LevelMap> = ([] : Array<LevelMap>);
+        var levelMaps: Array<LevelMap> = ([] : Array<LevelMap>);
         for (m in genDat.maps) {
-            var6.push(this.buildLevelMap(user, infos, seed, m, rnd));
+            levelMaps.push(this.buildLevelMap(user, infos, seed, m, rnd));
         }
-        var maps: Array<LevelMap> = var6;
+        var maps: Array<LevelMap> = levelMaps;
         if (genDat.valid) {
             var findMap: ((RoomNode) -> LevelMap) = function(rn: RoomNode): LevelMap {
                 for (i in 0...genDat.maps.length) {
@@ -227,11 +227,11 @@ class LevelGen {
                 var mapd: LevelMap = maps[i];
                 for (rn in (cast mapn.placed : Array<RoomNode>)) {
                     var rd: Room = mapd.rooms[rn.id];
-                    var var56: Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }> = ([] : Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }>);
+                    var zLinks: Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }> = ([] : Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }>);
                     for (zl in rn.zLinks) {
-                        var56.push({ id: zl.id, map: findMap(zl.dest), doorId: zl.doorId, contentClue: zl.contentClue });
+                        zLinks.push({ id: zl.id, map: findMap(zl.dest), doorId: zl.doorId, contentClue: zl.contentClue });
                     }
-                    rd.zLinks = var56;
+                    rd.zLinks = zLinks;
                 }
             }
         }

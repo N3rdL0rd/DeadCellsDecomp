@@ -51,8 +51,8 @@ class BigBell extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        var bellId2: Int = this.bellId;
-        switch (bellId2) {
+        var bellId: Int = this.bellId;
+        switch (bellId) {
             case 0:
                 this.fxRadius = 70.0;
                 this.fxSpeed = 0.16;
@@ -72,8 +72,8 @@ class BigBell extends en.Interactive {
     }
 
     public function ring(fromHit: Bool, volume: Null<Float> = 1.0): Void {
-        var bellId2: Int = this.bellId;
-        var snd: hxd.res.Sound = switch (bellId2) {
+        var bellId: Int = this.bellId;
+        var snd: hxd.res.Sound = switch (bellId) {
             case 0: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/clock_bell8.wav", hxd.res.Sound); }) : hxd.res.Sound);
             case 1: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/clock_bell6.wav", hxd.res.Sound); }) : hxd.res.Sound);
             case 2: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/clock_bell2.wav", hxd.res.Sound); }) : hxd.res.Sound);
@@ -91,8 +91,8 @@ class BigBell extends en.Interactive {
                 if (!e.bellActive) {
                     var eBellId: Int;
                     eBellId = e.bellId;
-                    var var90: Int = (nextBellId < eBellId ? nextBellId : eBellId);
-                    nextBellId = var90;
+                    var nextBellId2: Int = (nextBellId < eBellId ? nextBellId : eBellId);
+                    nextBellId = nextBellId2;
                 }
             }
             if (this.bellId != nextBellId && this.bellId != nextBellId - 1) {
@@ -116,27 +116,27 @@ class BigBell extends en.Interactive {
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var var3: Null<Int> = 0;
-        var var5: Null<Float> = 0.5;
-        var var6: Null<Float> = 0.5;
-        if (var6 == null) {
-            var6 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var5 == null) {
-            var5 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var3 == null) {
-            var3 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "trackBall", var3);
+        var hSprite: HSprite = new HSprite(this._level.slib, "trackBall", n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var5, Float);
-        pivot2.centerFactorY = cast(var6, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
@@ -145,25 +145,25 @@ class BigBell extends en.Interactive {
         this.ball.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.ball, "MainBackProps");
         super.initSprite(this._level.slib, "bigBell", 0.5, cast 0, Const.DP_ROOM_BACK, true, 0.76, this._level.norm);
-        var spr2: HSprite = this.spr;
+        var spr: HSprite = this.spr;
         var chooseFrame:Int->Int = null;
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            if (!spr.destroyed && spr.lib != null && spr.groupName != null) {
             var overrideLib:SpriteLib = null;
-                var groupName2: String = spr2.groupName;
-            var var32: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
-            var lib2: SpriteLib = spr2.lib;
+                var groupName: String = spr.groupName;
+            var chooseFrame2: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
+            var lib: SpriteLib = spr.lib;
             var firstFrame:Int = 0;
-                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
-                throw "Unknown group " + groupName2;
+                if (groupName == null || firstFrame < 0 || !lib.groups.exists(groupName) || (lib.groups.get(groupName) : LibGroup).frames.length <= firstFrame) {
+                throw "Unknown group " + groupName;
             }
-            var var92: LibGroup;
-            if (groupName2 == null) {
-                var92 = lib2.currentGroup;
+            var currentGroup: LibGroup;
+            if (groupName == null) {
+                currentGroup = lib.currentGroup;
             } else {
-                var92 = lib2.groups.get(groupName2);
+                currentGroup = lib.groups.get(groupName);
             }
-            var var97: Int = (var32 == null ? Std.random : var32)(var92.frames.length);
-                        spr2.set(overrideLib, groupName2, var97);
+            var n2: Int = (chooseFrame2 == null ? Std.random : chooseFrame2)(currentGroup.frames.length);
+                        spr.set(overrideLib, groupName, n2);
         }
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackProps");
@@ -178,17 +178,17 @@ class BigBell extends en.Interactive {
 
     public override function dispose(): Void {
         super.dispose();
-        var ball2: HSprite = this.ball;
-        if (ball2 != null && ball2.parent != null) {
-            ball2.parent.removeChild(ball2);
+        var ball: HSprite = this.ball;
+        if (ball != null && ball.parent != null) {
+            ball.parent.removeChild(ball);
         }
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
-        var spr2: HSprite = this.spr;
-        var var11: Float = spr2.rotation + a.dirSourceToTarget() * -0.1;
-        spr2.rotation = var11;
+        var spr: HSprite = this.spr;
+        var rotation: Float = spr.rotation + a.dirSourceToTarget() * -0.1;
+        spr.rotation = rotation;
         this.dr += a.dirSourceToTarget() * -0.06;
         this.bdr += a.dirSourceToTarget() * -0.08;
         this.lastHitSide = 0;
@@ -208,8 +208,8 @@ class BigBell extends en.Interactive {
         }
         this.dr *= Math.pow(0.99, super.get_tmod());
         var spr3: HSprite = this.spr;
-        var var57: Float = spr3.rotation + this.dr * super.get_tmod();
-        spr3.rotation = var57;
+        var rotation: Float = spr3.rotation + this.dr * super.get_tmod();
+        spr3.rotation = rotation;
         if (this.bAng > 0.0) {
             this.bdr += -this.bAng * 0.005 * super.get_tmod();
         } else {
@@ -218,83 +218,83 @@ class BigBell extends en.Interactive {
             }
         }
         this.bdr *= Math.pow(0.995, super.get_tmod());
-        var var88: Float = this.bAng + this.bdr * super.get_tmod();
-        this.bAng = var88;
+        var bAng: Float = this.bAng + this.bdr * super.get_tmod();
+        this.bAng = bAng;
         var sprRotation: Float = this.spr.rotation;
-        var var91: Float = var88;
-        while (var91 < -3.141592653589793) {
-            var91 += 6.283185307179586;
+        var bAng2: Float = bAng;
+        while (bAng2 < -3.141592653589793) {
+            bAng2 += 6.283185307179586;
         }
-        while (var91 > 3.141592653589793) {
-            var91 -= 6.283185307179586;
+        while (bAng2 > 3.141592653589793) {
+            bAng2 -= 6.283185307179586;
         }
-        var var97: Float = sprRotation;
-        while (var97 < -3.141592653589793) {
-            var97 += 6.283185307179586;
+        var sprRotation3: Float = sprRotation;
+        while (sprRotation3 < -3.141592653589793) {
+            sprRotation3 += 6.283185307179586;
         }
-        while (var97 > 3.141592653589793) {
-            var97 -= 6.283185307179586;
+        while (sprRotation3 > 3.141592653589793) {
+            sprRotation3 -= 6.283185307179586;
         }
-        var var103: Float = var91 - var97;
-        while (var103 < -3.141592653589793) {
-            var103 += 6.283185307179586;
+        var value: Float = bAng2 - sprRotation3;
+        while (value < -3.141592653589793) {
+            value += 6.283185307179586;
         }
-        while (var103 > 3.141592653589793) {
-            var103 -= 6.283185307179586;
+        while (value > 3.141592653589793) {
+            value -= 6.283185307179586;
         }
-        if (var103 >= en.inter.BigBell.MAX_BALL_ANG) {
+        if (value >= en.inter.BigBell.MAX_BALL_ANG) {
             this.bAng = this.spr.rotation + en.inter.BigBell.MAX_BALL_ANG;
             if (this.lastHitSide != 1) {
                 this.lastHitSide = 1;
-                var var121: Float = Math.abs(this.dr - this.bdr) * 20.0;
-                var vol: Float = (var121 < 0.1 ? 0.1 : (var121 > 1.0 ? 1.0 : var121));
+                var value2: Float = Math.abs(this.dr - this.bdr) * 20.0;
+                var vol: Float = (value2 < 0.1 ? 0.1 : (value2 > 1.0 ? 1.0 : value2));
                 this.ring(false, vol);
                 var bdr2: Float = this.bdr;
-                var var128: Float = (bdr2 < 0.0 ? -bdr2 : bdr2) * 0.7;
-                this.bdr = -(var128 < 0.005 ? 0.005 : var128);
+                var value3: Float = (bdr2 < 0.0 ? -bdr2 : bdr2) * 0.7;
+                this.bdr = -(value3 < 0.005 ? 0.005 : value3);
             }
         } else {
             var sprRotation2: Float = this.spr.rotation;
-            var var135: Float = this.bAng;
-            while (var135 < -3.141592653589793) {
-                var135 += 6.283185307179586;
+            var bAng3: Float = this.bAng;
+            while (bAng3 < -3.141592653589793) {
+                bAng3 += 6.283185307179586;
             }
-            while (var135 > 3.141592653589793) {
-                var135 -= 6.283185307179586;
+            while (bAng3 > 3.141592653589793) {
+                bAng3 -= 6.283185307179586;
             }
-            var var142: Float = sprRotation2;
-            while (var142 < -3.141592653589793) {
-                var142 += 6.283185307179586;
+            var sprRotation4: Float = sprRotation2;
+            while (sprRotation4 < -3.141592653589793) {
+                sprRotation4 += 6.283185307179586;
             }
-            while (var142 > 3.141592653589793) {
-                var142 -= 6.283185307179586;
+            while (sprRotation4 > 3.141592653589793) {
+                sprRotation4 -= 6.283185307179586;
             }
-            var var148: Float = var135 - var142;
-            while (var148 < -3.141592653589793) {
-                var148 += 6.283185307179586;
+            var value4: Float = bAng3 - sprRotation4;
+            while (value4 < -3.141592653589793) {
+                value4 += 6.283185307179586;
             }
-            while (var148 > 3.141592653589793) {
-                var148 -= 6.283185307179586;
+            while (value4 > 3.141592653589793) {
+                value4 -= 6.283185307179586;
             }
-            if (var148 < -en.inter.BigBell.MAX_BALL_ANG) {
+            if (value4 < -en.inter.BigBell.MAX_BALL_ANG) {
                 this.bAng = this.spr.rotation - en.inter.BigBell.MAX_BALL_ANG;
                 if (this.lastHitSide != -1) {
                     this.lastHitSide = -1;
-                    var var170: Float = Math.abs(this.dr - this.bdr) * 20.0;
-                    var vol2: Float = (var170 < 0.1 ? 0.1 : (var170 > 1.0 ? 1.0 : var170));
+                    var value5: Float = Math.abs(this.dr - this.bdr) * 20.0;
+                    var vol2: Float = (value5 < 0.1 ? 0.1 : (value5 > 1.0 ? 1.0 : value5));
                     this.ring(false, vol2);
                     var bdr3: Float = this.bdr;
-                    var var178: Float = (bdr3 < 0.0 ? -bdr3 : bdr3) * 0.7;
-                    this.bdr = (var178 < 0.005 ? 0.005 : var178);
+                    var value6: Float = (bdr3 < 0.0 ? -bdr3 : bdr3) * 0.7;
+                    this.bdr = (value6 < 0.005 ? 0.005 : value6);
                 }
             }
         }
         var ball2: HSprite = this.ball;
-        var var191: Float = this.spr.x + Math.cos(this.bAng + 1.57) * (this.hei + 21.0);
+        var x: Float = this.spr.x + Math.cos(this.bAng + 1.57) * (this.hei + 21.0);
         var sprY: Float = this.spr.y;
-        var var197: Float = Math.sin(this.bAng + 1.57);
-        ball2.x = var191;
-        ball2.y = sprY + var197 * (this.hei + 21.0);
+        var value7: Float = Math.sin(this.bAng + 1.57);
+        ball2.x = x;
+        ball2.y = sprY + value7 * (this.hei + 21.0);
         var ball3: HSprite = this.ball;
         ball3.rotation = this.bAng;
     }

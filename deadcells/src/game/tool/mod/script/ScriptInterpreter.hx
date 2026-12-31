@@ -130,8 +130,8 @@ class ScriptInterpreter extends hscript.Interp {
         try {
             return super.call(o, this.get(o, f), cast args);
         } catch (var4:Dynamic) {
-            var string2: String = Std.string(var4);
-            if (string2 == "Invalid function null") {
+            var string: String = Std.string(var4);
+            if (string == "Invalid function null") {
                 throw hscript.Expr.Error.EInvalidAccess(f);
             }
             throw Std.string(var4) + " in " + f;

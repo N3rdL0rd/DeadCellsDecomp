@@ -34,19 +34,19 @@ class MoreMobs extends pr.InfectionRule {
     }
 
     public override function onActiveUpdate(): Void {
-        var var15: Bool;
+        var flag: Bool;
         if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.get_isInGracePeriod()) {
-            var zzShiftGen0: Null<Int> = null;
-            var zzShiftLoot0: Null<Int> = null;
-            var zzShiftGameplay0: Null<Int> = null;
-            var zzShiftMeta0: Null<Int> = 0;
-            var zzShiftVisual0: Null<Int> = null;
+            var zzShiftGen: Null<Int> = null;
+            var zzShiftLoot: Null<Int> = null;
+            var zzShiftGameplay: Null<Int> = null;
+            var zzShiftMeta: Null<Int> = 0;
+            var zzShiftVisual: Null<Int> = null;
             var infosFlagsProps = super.get_game().curLevel.map.infos.flagsProps;
-            var15 = zzShiftGen0 != null ? infosFlagsProps.genFlags & 1 << cast(zzShiftGen0, Int) != 0 : zzShiftLoot0 != null ? infosFlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0 : zzShiftGameplay0 != null ? infosFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0 : zzShiftMeta0 != null ? infosFlagsProps.metaFlags & 1 << cast(zzShiftMeta0, Int) != 0 : zzShiftVisual0 == null || infosFlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
+            flag = zzShiftGen != null ? infosFlagsProps.genFlags & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? infosFlagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? infosFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? infosFlagsProps.metaFlags & 1 << cast(zzShiftMeta, Int) != 0 : zzShiftVisual == null || infosFlagsProps.visualFlags & 1 << cast(zzShiftVisual, Int) != 0;
         } else {
-            var15 = true;
+            flag = true;
         }
-        if (var15 || super.get_game().curLevel.map.infos.group == 1 || super.get_game().hasCinematic() || super.get_game().paused || this.cd.fastCheck.exists(734003200)) {
+        if (flag || super.get_game().curLevel.map.infos.group == 1 || super.get_game().hasCinematic() || super.get_game().paused || this.cd.fastCheck.exists(734003200)) {
             return;
         }
         var hero: en.Hero = super.get_game().hero;
@@ -69,22 +69,22 @@ class MoreMobs extends pr.InfectionRule {
         } else {
             heroRoom = ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy);
         }
-        var var60: Bool;
+        var flag: Bool;
         if (heroMap != null && heroRoom != null) {
             if (heroRoom.rType != "Combat" && heroRoom.rType != "Corridor") {
                 if (heroRoom.hasMarker("BossSpot", null) && super.get_game().curLevel.boss != null) {
                     var curLevelBoss: en.mob.Boss = super.get_game().curLevel.boss;
-                    var60 = curLevelBoss.life > 0 && !curLevelBoss.destroyed;
+                    flag = curLevelBoss.life > 0 && !curLevelBoss.destroyed;
                 } else {
-                    var60 = false;
+                    flag = false;
                 }
             } else {
-                var60 = true;
+                flag = true;
             }
         } else {
-            var60 = false;
+            flag = false;
         }
-        if (var60) {
+        if (flag) {
             if (heroRoom.hasMarker("BossSpot", null)) {
                 var spot: Marker = heroRoom.getMarker("CustomSpot", "mobSpawnSpot", false);
                 if (spot == null) {
@@ -94,99 +94,99 @@ class MoreMobs extends pr.InfectionRule {
             }
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(hero.cx, hero.cy, 20) : Array<h2d.col.IPoint>));
             dh.keepOnly(function(element1) {
-                var var86: LevelMap = (hero._level == null ? null : hero._level.map);
-                var var90: Int = element1.x + element1.y * var86.wid;
-                var var32: Bool;
-                if (var90 >= var86.fastSpots.length) {
-                    var32 = false;
+                var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                var n: Int = element1.x + element1.y * levelMap.wid;
+                var result: Bool;
+                if (n >= levelMap.fastSpots.length) {
+                    result = false;
                 } else {
-                    var var33: SpotFlags = var86.fastSpots[var90];
+                    var fastSpot: SpotFlags = levelMap.fastSpots[n];
                     var spotK: Int = 11;
-                    if (var33 != null && (spotK > 31 ? var33.high : var33.low) & 1 << spotK != 0) { var32 = true; } else { var32 = false; }
+                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { result = true; } else { result = false; }
                 }
-                return var32;
+                return result;
             });
             dh.keepOnly(function(element2) {
-                var var128: LevelMap = (hero._level == null ? null : hero._level.map);
-                var var135: Int = element2.x + element2.y * var128.wid;
-                var var138: Bool;
-                if (var135 >= var128.fastSpots.length) {
-                    var138 = false;
+                var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                var n2: Int = element2.x + element2.y * levelMap2.wid;
+                var flag2: Bool;
+                if (n2 >= levelMap2.fastSpots.length) {
+                    flag2 = false;
                 } else {
-                    var var141: SpotFlags = var128.fastSpots[var135];
+                    var fastSpot2: SpotFlags = levelMap2.fastSpots[n2];
                     var spotK2: Int = 26;
-                    if (var141 != null && (spotK2 > 31 ? var141.high : var141.low) & 1 << spotK2 != 0) { var138 = true; } else { var138 = false; }
+                    if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag2 = true; } else { flag2 = false; }
                 }
-                return (!var138);
+                return (!flag2);
             });
             dh.keepOnly(function(element3) {
-                var var177: LevelMap = (hero._level == null ? null : hero._level.map);
-                var var184: Int = element3.x + element3.y * var177.wid;
-                var var187: Bool;
-                if (var184 >= var177.fastSpots.length) {
-                    var187 = false;
+                var levelMap3: LevelMap = (hero._level == null ? null : hero._level.map);
+                var n3: Int = element3.x + element3.y * levelMap3.wid;
+                var flag3: Bool;
+                if (n3 >= levelMap3.fastSpots.length) {
+                    flag3 = false;
                 } else {
-                    var var190: SpotFlags = var177.fastSpots[var184];
+                    var fastSpot3: SpotFlags = levelMap3.fastSpots[n3];
                     var spotK3: Int = 17;
-                    if (var190 != null && (spotK3 > 31 ? var190.high : var190.low) & 1 << spotK3 != 0) { var187 = true; } else { var187 = false; }
+                    if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag3 = true; } else { flag3 = false; }
                 }
-                return (!var187);
+                return (!flag3);
             });
             dh.keepOnly(function(element4) {
-                var viewport2: Viewport = hero._level.viewport;
-                var var229: Float = element4.x * 24 - viewport2.x;
-                var var246: Bool;
-                if ((var229 < 0.0 ? -var229 : var229) <= (viewport2.wid >> 1 : Float)) {
-                    var var240: Float = element4.y * 24 - viewport2.y;
-                    var246 = (var240 < 0.0 ? -var240 : var240) <= (viewport2.hei >> 1 : Float);
+                var viewport: Viewport = hero._level.viewport;
+                var value: Float = element4.x * 24 - viewport.x;
+                var result2: Bool;
+                if ((value < 0.0 ? -value : value) <= (viewport.wid >> 1 : Float)) {
+                    var value2: Float = element4.y * 24 - viewport.y;
+                    result2 = (value2 < 0.0 ? -value2 : value2) <= (viewport.hei >> 1 : Float);
                 } else {
-                    var246 = false;
+                    result2 = false;
                 }
-                return var246;
+                return result2;
             });
             dh.keepOnly(function(element5) {
                 var roomAt: Room = ((hero._level == null ? null : hero._level.map)).getRoomAt(element5.x, element5.y);
                 return roomAt != null && (roomAt.rType == "Combat" || roomAt.rType == "Corridor");
             });
             dh.score(function(element6) {
-                var var308: Float = hero.cx + hero.xr;
-                var var316: Float = hero.cy + hero.yr - 0.020833333333333332 * hero.hei;
-                var var320: Float = element6.x + 0.5;
-                var var323: Float = element6.y + 0.5;
-                return Math.sqrt((var308 - var320) * (var308 - var320) + (var316 - var323) * (var316 - var323));
+                var value3: Float = hero.cx + hero.xr;
+                var value4: Float = hero.cy + hero.yr - 0.020833333333333332 * hero.hei;
+                var value5: Float = element6.x + 0.5;
+                var value6: Float = element6.y + 0.5;
+                return Math.sqrt((value3 - value5) * (value3 - value5) + (value4 - value6) * (value4 - value6));
             });
             dh.score(function(element7) {
-                var var370: Bool;
+                var flag4: Bool;
                 if (hero.dx != 0.0) {
                     var heroDx: Float = hero.dx;
-                    var var363: Float = element7.x - hero.cx;
-                    var370 = (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) == (var363 > 0.0 ? 1 : (var363 < 0.0 ? -1 : 0));
+                    var value7: Float = element7.x - hero.cx;
+                    flag4 = (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) == (value7 > 0.0 ? 1 : (value7 < 0.0 ? -1 : 0));
                 } else {
-                    var370 = false;
+                    flag4 = false;
                 }
-                var var384: Bool;
-                if (!var370) {
+                var flag5: Bool;
+                if (!flag4) {
                     if (hero.dy != 0.0) {
                         var heroDy: Float = hero.dy;
-                        var var377: Float = element7.y - hero.cy;
-                        var384 = (heroDy > 0.0 ? 1 : (heroDy < 0.0 ? -1 : 0)) == (var377 > 0.0 ? 1 : (var377 < 0.0 ? -1 : 0));
+                        var value8: Float = element7.y - hero.cy;
+                        flag5 = (heroDy > 0.0 ? 1 : (heroDy < 0.0 ? -1 : 0)) == (value8 > 0.0 ? 1 : (value8 < 0.0 ? -1 : 0));
                     } else {
-                        var384 = false;
+                        flag5 = false;
                     }
                 } else {
-                    var384 = true;
+                    flag5 = true;
                 }
-                var var412: Float;
-                if (var384) {
-                    var var388: Float = hero.cx + hero.xr;
-                    var var396: Float = hero.cy + hero.yr - 0.020833333333333332 * hero.hei;
-                    var var400: Float = element7.x + 0.5;
-                    var var404: Float = element7.y + 0.5;
-                    var412 = Math.sqrt((var388 - var400) * (var388 - var400) + (var396 - var404) * (var396 - var404));
+                var result3: Float;
+                if (flag5) {
+                    var value9: Float = hero.cx + hero.xr;
+                    var value10: Float = hero.cy + hero.yr - 0.020833333333333332 * hero.hei;
+                    var value11: Float = element7.x + 0.5;
+                    var value12: Float = element7.y + 0.5;
+                    result3 = Math.sqrt((value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12));
                 } else {
-                    var412 = 0.0;
+                    result3 = 0.0;
                 }
-                return var412;
+                return result3;
             });
             dh.score(function(element8) {
                 element8;
@@ -201,14 +201,14 @@ class MoreMobs extends pr.InfectionRule {
     }
 
     public function spawnMobAtPos(pos: tool.CPoint): Void {
-        var var52: Bool;
+        var flag: Bool;
         if (super.get_game().hero != null) {
-            var hero2: en.Hero = super.get_game().hero;
-            var52 = !(hero2.life > 0 && !hero2.destroyed);
+            var hero: en.Hero = super.get_game().hero;
+            flag = !(hero.life > 0 && !hero.destroyed);
         } else {
-            var52 = true;
+            flag = true;
         }
-        if (!var52 && super.get_game().curLevel != null) {
+        if (!flag && super.get_game().curLevel != null) {
             var mobKind: String = this.infection.mobDeck.pop();
             if (mobKind == null) {
                 return;
@@ -224,17 +224,17 @@ class MoreMobs extends pr.InfectionRule {
             mobCd3._setF(322961408, 99999.0 * mob.cd.baseFps, false);
             var game: pr.Game = super.get_game();
             mob.setAttackTarget(game.hero);
-            var audioTmp1 = mob._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/gpfeedback/malaise_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioTmp = mob._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/gpfeedback/malaise_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             super.get_game().curLevel.fx.risingMob((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0, 0.5, 14305573, 1501552);
             mob.setAffectS(8, 0.5);
             mob.lockAiS(2.0);
             if (Math.random() < 0.5) {
-                var var165: String;
-                var165 = GetText.inlineL113(Lang.t, "Coucou toi!", null);
+                var inlineL113: String;
+                inlineL113 = GetText.inlineL113(Lang.t, "Coucou toi!", null);
                 if (mob.life > 0 && !mob.destroyed) {
-                    mob.say(var165, null, null, null);
+                    mob.say(inlineL113, null, null, null);
                     if (mob.lastSay != null) {
                         var mobCd4: tool.Cooldown;
                         mobCd4 = mob.cd;
@@ -242,9 +242,9 @@ class MoreMobs extends pr.InfectionRule {
                         mobCd5 = mob.cd;
                         var get5: tool.Cooldown.ToolCdInst;
                         get5 = mob.cd.fastCheck.get(226492416);
-                        var var176: Float = (get5 == null ? 0.0 : get5.frames);
-                        var var188: Float;
-                        mobCd4._setF(226492416, var176 / mob.cd.baseFps * 0.7 * mobCd5.baseFps, false);
+                        var frames: Float = (get5 == null ? 0.0 : get5.frames);
+                        var value: Float;
+                        mobCd4._setF(226492416, frames / mob.cd.baseFps * 0.7 * mobCd5.baseFps, false);
                         mob.lastSay.hideBg();
                         mob.lastSay.tf.set_textColor(16777215);
                     }

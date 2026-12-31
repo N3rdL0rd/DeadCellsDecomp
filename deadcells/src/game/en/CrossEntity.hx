@@ -23,11 +23,11 @@ class CrossFake extends HSprite {
     public function new() {
         super(Assets.gameElements, "crossAvrilFlat");
         super.set_visible(false);
-        var pivot2: SpritePivot = this.pivot;
-        pivot2.centerFactorX = 0.5;
-        pivot2.centerFactorY = 0.5;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = this.pivot;
+        pivot.centerFactorX = 0.5;
+        pivot.centerFactorY = 0.5;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
     }
 
     public function init(parentCross: en.CrossEntity, posX: Float, posY: Float, dx: Float, dr: Float, alpha: Float): Void {
@@ -133,8 +133,8 @@ class CrossEntity extends Entity {
     public var fakeCrosses: Array<en.CrossEntity.CrossFake>;
 
     public function new(from: Entity, w: tool.weap.Cross, item: tool.InventItem, shootX: Float, shootY: Float, shootDir: Int) {
-        var var19: String;
-        var var29: tool.atk.AttackData;
+        var enumParam: String;
+        var fromHeroWeapon: tool.atk.AttackData;
         super(from._level, from.cx, from.cy);
         this.parent = from;
         this.weapon = w;
@@ -146,65 +146,65 @@ class CrossEntity extends Entity {
             var itemKind: tool.InventItemKind = item.kind;
             switch (itemKind) {
                 case Weapon(enumParam122):
-                    var19 = enumParam122;
+                    enumParam = enumParam122;
                 case Active(enumParam123):
-                    var19 = enumParam123;
+                    enumParam = enumParam123;
                 case Talisman(enumParam124):
-                    var19 = enumParam124;
+                    enumParam = enumParam124;
                 case BagItem(enumParam125):
-                    var19 = enumParam125;
+                    enumParam = enumParam125;
                 case __D_Passive:
-                    var19 = null;
+                    enumParam = null;
                 case Consumable(enumParam126):
-                    var19 = enumParam126;
+                    enumParam = enumParam126;
                 case PreciousLoot(enumParam127):
-                    var19 = enumParam127;
+                    enumParam = enumParam127;
                 case Meta(enumParam128):
-                    var19 = enumParam128;
+                    enumParam = enumParam128;
                 case Perk(enumParam129):
-                    var19 = enumParam129;
+                    enumParam = enumParam129;
                 case Skin(enumParam130):
-                    var19 = enumParam130;
+                    enumParam = enumParam130;
                 case Head(enumParam131):
-                    var19 = enumParam131;
+                    enumParam = enumParam131;
                 case Aspect(enumParam132):
-                    var19 = enumParam132;
+                    enumParam = enumParam132;
                 case BossRushStatueUnlock(enumParam133):
-                    var19 = enumParam133;
+                    enumParam = enumParam133;
             }
-            item._itemData = dataItem.byId.get(var19);
+            item._itemData = dataItem.byId.get(enumParam);
         }
         this.infos = (cast item._itemData);
         super.setPosPixel(shootX, shootY);
         this.initDir = shootDir;
-        var var57: Int = (shootDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var57) {
-            this.onDirChange(var57);
+        var dir: Int = (shootDir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var57;
+        @:bypassAccessor this.dir = dir;
         this.isReturning = false;
         this.targetX = this.cx + this.xr + cast(this.infos.props.range, Float) * this.dir;
         this.dx = cast(this.infos.props.speed, Float) * this.dir;
         this.frict = 1.0;
         this.hasGravity = false;
         if (this.weapon != null) {
-            var29 = tool.atk.AttackUtils.createFromHeroWeapon(this.weapon, null);
+            fromHeroWeapon = tool.atk.AttackUtils.createFromHeroWeapon(this.weapon, null);
         } else {
-            var29 = tool.atk.AttackUtils.createFromHeroItem(from, item, this.infos.props.dps);
+            fromHeroWeapon = tool.atk.AttackUtils.createFromHeroItem(from, item, this.infos.props.dps);
         }
-        this.attackData = var29;
+        this.attackData = fromHeroWeapon;
         this.attackData.carrier = this;
         if (this.parent.affects[48].length > 0) {
             if (this.parent.affects[123].length > 0) {
                 super.setAffectS(123, 99999.0, this.parent.getHighestAffectValue(123), null);
             }
         }
-        var var98: Int = en.CrossEntity.NB_ONION;
-        var var101: Array<en.CrossEntity.CrossFake> = ([] : Array<en.CrossEntity.CrossFake>);
-        if (var98 > 0) {
-            var101[var98 - 1] = cast null;
+        var nbOnion: Int = en.CrossEntity.NB_ONION;
+        var fakeCrosses: Array<en.CrossEntity.CrossFake> = ([] : Array<en.CrossEntity.CrossFake>);
+        if (nbOnion > 0) {
+            fakeCrosses[nbOnion - 1] = cast null;
         }
-        this.fakeCrosses = var101;
+        this.fakeCrosses = fakeCrosses;
         this.registering = false;
         this.registeredPos = cast hl.types.ArrayBase.allocF64(new hl.Bytes(0), 0);
         this.counter = -en.CrossEntity.DELAY_COUNTER * 2;
@@ -226,39 +226,39 @@ class CrossEntity extends Entity {
         var color: Int;
         var propsColor: Null<Int> = this.infos.props.color;
         var propsColor2: Null<Int> = this.infos.props.color2;
-        var var64: Float = i / en.CrossEntity.NB_ONION;
-        var var65: Int = Type.enumIndex(Type.typeof(propsColor));
-        switch (var65) {
+        var value: Float = i / en.CrossEntity.NB_ONION;
+        var enumIndex: Int = Type.enumIndex(Type.typeof(propsColor));
+        switch (enumIndex) {
             case 1:
-                var var66: UInt = cast(propsColor, UInt);
-                var var24: UInt = cast(propsColor2, UInt);
-                var var67: Float = var66 >>> 16;
-                var var73: Float = var67 + ((var24 >>> 16) - var67) * var64;
-                var var78: Float = var66 >>> 8 & 255;
-                var var85: Float = var78 + ((var24 >>> 8 & 255) - var78) * var64;
-                var var88: Float = var66 & 255;
-                var var28: Float = var88 + ((var24 & 255) - var88) * var64;
-                color = Std.int((var73 > 0.0 ? var73 + 0.5 : (var73 < 0.0 ? var73 - 0.5 : 0.0))) << 16 | Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0))) << 8 | Std.int((var28 > 0.0 ? var28 + 0.5 : (var28 < 0.0 ? var28 - 0.5 : 0.0)));
+                var propsColor3: UInt = cast(propsColor, UInt);
+                var propsColor4: UInt = cast(propsColor2, UInt);
+                var value2: Float = propsColor3 >>> 16;
+                var value3: Float = value2 + ((propsColor4 >>> 16) - value2) * value;
+                var value4: Float = propsColor3 >>> 8 & 255;
+                var value5: Float = value4 + ((propsColor4 >>> 8 & 255) - value4) * value;
+                var value6: Float = propsColor3 & 255;
+                var value7: Float = value6 + ((propsColor4 & 255) - value6) * value;
+                color = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
             case 4:
-                var var33: { var b: Int; var g: Int; var r: Int; } = cast propsColor;
-                var var34: { var b: Int; var g: Int; var r: Int; } = cast propsColor2;
-                var var114: Float = (var64 < 0.0 ? 0.0 : (var64 > 1.0 ? 1.0 : var64));
-                var var125: Int = Std.int(var33.r + (var34.r - var33.r) * var114);
-                var var134: Int = Std.int(var33.g + (var34.g - var33.g) * var114);
-                color = cast({ r: var125, g: var134, b: Std.int(var33.b + (var34.b - var33.b) * var114) }, Int);
+                var propsColor5: { var b: Int; var g: Int; var r: Int; } = cast propsColor;
+                var propsColor6: { var b: Int; var g: Int; var r: Int; } = cast propsColor2;
+                var value8: Float = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
+                var n: Int = Std.int(propsColor5.r + (propsColor6.r - propsColor5.r) * value8);
+                var n2: Int = Std.int(propsColor5.g + (propsColor6.g - propsColor5.g) * value8);
+                color = cast({ r: n, g: n2, b: Std.int(propsColor5.b + (propsColor6.b - propsColor5.b) * value8) }, Int);
             default:
                 throw "error";
         }
         var fakeCrossColor: h3d.Vector = fakeCross.color;
-        var var145: Null<Float> = 1.0;
-        if (var145 == null) {
-            var145 = 1.0;
+        var value9: Null<Float> = 1.0;
+        if (value9 == null) {
+            value9 = 1.0;
         }
-        var var153: Int = Std.int(cast(var145, Float) * 255.0) << 24 | color;
-        fakeCrossColor.x = (var153 >> 16 & 255) / 255.0;
-        fakeCrossColor.y = (var153 >> 8 & 255) / 255.0;
-        fakeCrossColor.z = (var153 & 255) / 255.0;
-        fakeCrossColor.w = (var153 >>> 24) / 255.0;
+        var n3: Int = Std.int(cast(value9, Float) * 255.0) << 24 | color;
+        fakeCrossColor.x = (n3 >> 16 & 255) / 255.0;
+        fakeCrossColor.y = (n3 >> 8 & 255) / 255.0;
+        fakeCrossColor.z = (n3 & 255) / 255.0;
+        fakeCrossColor.w = (n3 >>> 24) / 255.0;
         this.fakeCrosses[i] = fakeCross;
     }
 
@@ -400,9 +400,9 @@ class CrossEntity extends Entity {
         if (this.cd.fastCheck.exists(1361051648)) {
             mul = 2;
         }
-        var spr2: HSprite = this.spr;
-        var var33: Float = spr2.rotation + cast(this.infos.props.speed2, Float) * super.get_tmod() * mul;
-        spr2.rotation = var33;
+        var spr: HSprite = this.spr;
+        var rotation: Float = spr.rotation + cast(this.infos.props.speed2, Float) * super.get_tmod() * mul;
+        spr.rotation = rotation;
     }
 
     public override function onDie(): Void {
@@ -426,11 +426,11 @@ class CrossEntity extends Entity {
 
     public function beginReturn(): Void {
         this.returnBeginCounter = this.counter;
-        var var21: Int = (-this.initDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var21) {
-            this.onDirChange(var21);
+        var dir: Int = (-this.initDir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var21;
+        @:bypassAccessor this.dir = dir;
         this.dx = 0.05 * this.dir;
         this.isReturning = true;
         var cd2: tool.Cooldown = this.cd;
@@ -455,113 +455,113 @@ class CrossEntity extends Entity {
     }
 
     public function retrieve(): Void {
-        var var26: String;
+        var enumParam: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var33: Bool;
+        var flag: Bool;
         var maxAmmo: Int;
-        var var38: Int;
-        var var37: Int;
-        var var70: Bool;
+        var maxAmmo2: Int;
+        var maxAmmo3: Int;
+        var flag2: Bool;
         if (this.item != null && !this.cd._hasSetF(1358954496, 99999.0 * this.cd.baseFps, false) && this.parent != null) {
-            var parent2: Entity = this.parent;
-            var70 = parent2.life > 0 && !parent2.destroyed;
+            var parent: Entity = this.parent;
+            flag2 = parent.life > 0 && !parent.destroyed;
         } else {
-            var70 = false;
+            flag2 = false;
         }
-        if (var70) {
-            var item2: tool.InventItem = this.item;
-            var var74: Int = item2.ammo + 1;
-            var var28: Bool;
+        if (flag2) {
+            var item: tool.InventItem = this.item;
+            var n: Int = item.ammo + 1;
+            var flag3: Bool;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                var28 = false;
+                flag3 = false;
             } else {
                 var kind2: tool.InventItemKind;
-                kind2 = item2.kind;
+                kind2 = item.kind;
                 switch (kind2) {
                     case Weapon(enumParam150):
-                        var26 = enumParam150;
+                        enumParam = enumParam150;
                     case Active(enumParam151):
-                        var26 = enumParam151;
+                        enumParam = enumParam151;
                     case Talisman(enumParam152):
-                        var26 = enumParam152;
+                        enumParam = enumParam152;
                     case BagItem(enumParam153):
-                        var26 = enumParam153;
+                        enumParam = enumParam153;
                     case __D_Passive:
-                        var26 = null;
+                        enumParam = null;
                     case Consumable(enumParam154):
-                        var26 = enumParam154;
+                        enumParam = enumParam154;
                     case PreciousLoot(enumParam155):
-                        var26 = enumParam155;
+                        enumParam = enumParam155;
                     case Meta(enumParam156):
-                        var26 = enumParam156;
+                        enumParam = enumParam156;
                     case Perk(enumParam157):
-                        var26 = enumParam157;
+                        enumParam = enumParam157;
                     case Skin(enumParam158):
-                        var26 = enumParam158;
+                        enumParam = enumParam158;
                     case Head(enumParam159):
-                        var26 = enumParam159;
+                        enumParam = enumParam159;
                     case Aspect(enumParam160):
-                        var26 = enumParam160;
+                        enumParam = enumParam160;
                     case BossRushStatueUnlock(enumParam161):
-                        var26 = enumParam161;
+                        enumParam = enumParam161;
                 }
-                var28 = var26 != null;
+                flag3 = enumParam != null;
             }
-            if (var28) {
-                if (item2._itemData == null) {
+            if (flag3) {
+                if (item._itemData == null) {
                     dataItem = Data.item;
-                    kind3 = item2.kind;
+                    kind3 = item.kind;
                     switch (kind3) {
                         case Weapon(enumParam162):
-                            var26 = enumParam162;
+                            enumParam = enumParam162;
                         case Active(enumParam163):
-                            var26 = enumParam163;
+                            enumParam = enumParam163;
                         case Talisman(enumParam164):
-                            var26 = enumParam164;
+                            enumParam = enumParam164;
                         case BagItem(enumParam165):
-                            var26 = enumParam165;
+                            enumParam = enumParam165;
                         case __D_Passive:
-                            var26 = null;
+                            enumParam = null;
                         case Consumable(enumParam166):
-                            var26 = enumParam166;
+                            enumParam = enumParam166;
                         case PreciousLoot(enumParam167):
-                            var26 = enumParam167;
+                            enumParam = enumParam167;
                         case Meta(enumParam168):
-                            var26 = enumParam168;
+                            enumParam = enumParam168;
                         case Perk(enumParam169):
-                            var26 = enumParam169;
+                            enumParam = enumParam169;
                         case Skin(enumParam170):
-                            var26 = enumParam170;
+                            enumParam = enumParam170;
                         case Head(enumParam171):
-                            var26 = enumParam171;
+                            enumParam = enumParam171;
                         case Aspect(enumParam172):
-                            var26 = enumParam172;
+                            enumParam = enumParam172;
                         case BossRushStatueUnlock(enumParam173):
-                            var26 = enumParam173;
+                            enumParam = enumParam173;
                     }
-                    item2._itemData = dataItem.byId.get(var26);
+                    item._itemData = dataItem.byId.get(enumParam);
                 }
-                var33 = item2._itemData.commonProps.ammo != null;
+                flag = item._itemData.commonProps.ammo != null;
             } else {
-                var33 = false;
+                flag = false;
             }
-            if (var33) {
-                maxAmmo = item2.getMaxAmmo();
-                if (var74 < 0) {
-                    var38 = 0;
+            if (flag) {
+                maxAmmo = item.getMaxAmmo();
+                if (n < 0) {
+                    maxAmmo2 = 0;
                 } else {
-                    if (maxAmmo < var74) {
-                        var38 = maxAmmo;
+                    if (maxAmmo < n) {
+                        maxAmmo2 = maxAmmo;
                     } else {
-                        var38 = var74;
+                        maxAmmo2 = n;
                     }
                 }
-                var37 = var38;
+                maxAmmo3 = maxAmmo2;
             } else {
-                var37 = var74;
+                maxAmmo3 = n;
             }
-            @:bypassAccessor item2.ammo = var37;
+            @:bypassAccessor item.ammo = maxAmmo3;
             HUD.ME.updateAmmo(this.item);
             this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.3, 9742526);
         }
@@ -579,38 +579,38 @@ class CrossEntity extends Entity {
         }
         var tick: Float = cast(this.infos.props.tick, Float) * (this.cd.fastCheck.exists(1361051648) ? 0.5 : 1.0);
         var cd2: tool.Cooldown = this.cd;
-        var var39: Int = 956301312 | (opponent.__uid & 2097151);
-        var var44: Float = cast(this.infos.props.tick, Float) * this.cd.baseFps;
-        var var18: Bool;
-        if (cd2.fastCheck.exists(var39)) {
-            var18 = true;
+        var n: Int = 956301312 | (opponent.__uid & 2097151);
+        var value: Float = cast(this.infos.props.tick, Float) * this.cd.baseFps;
+        var flag: Bool;
+        if (cd2.fastCheck.exists(n)) {
+            flag = true;
         } else {
-            cd2._setF(var39, var44, false);
-            var18 = false;
+            cd2._setF(n, value, false);
+            flag = false;
         }
-        if (!var18) {
-            var attackData2: tool.atk.AttackData = this.attackData;
-            var atk: tool.atk.AttackData = tool.atk.AttackData._create(attackData2.source, attackData2.baseDmg, attackData2.sourceTier);
-            atk.carrier = attackData2.carrier;
-            atk.lastHitTarget = attackData2.lastHitTarget;
-            atk.rawFinalDmg = attackData2.rawFinalDmg;
-            atk.dmgBonusMul = attackData2.dmgBonusMul;
-            atk.dmgScaledAdd = attackData2.dmgScaledAdd;
-            atk.breachBonus = attackData2.breachBonus;
-            atk.targetFreezeCast = attackData2.targetFreezeCast;
-            atk.dmgMultiplier = attackData2.dmgMultiplier;
-            atk.useHeroScaling = attackData2.useHeroScaling;
-            atk.critMul = attackData2.critMul;
-            atk.hitResult = attackData2.hitResult;
-            atk.dmgType = attackData2.dmgType;
-            atk.affixes = attackData2.affixes;
-            atk.sourceTier = attackData2.sourceTier;
-            atk.onHit = attackData2.onHit;
-            atk.volleyDmg = attackData2.volleyDmg;
-            atk.inflictedDmg = attackData2.inflictedDmg;
-            atk.tags = attackData2.tags.copy();
-            atk.sourceItem = attackData2.sourceItem;
-            atk.sourceWeapon = attackData2.sourceWeapon;
+        if (!flag) {
+            var attackData: tool.atk.AttackData = this.attackData;
+            var atk: tool.atk.AttackData = tool.atk.AttackData._create(attackData.source, attackData.baseDmg, attackData.sourceTier);
+            atk.carrier = attackData.carrier;
+            atk.lastHitTarget = attackData.lastHitTarget;
+            atk.rawFinalDmg = attackData.rawFinalDmg;
+            atk.dmgBonusMul = attackData.dmgBonusMul;
+            atk.dmgScaledAdd = attackData.dmgScaledAdd;
+            atk.breachBonus = attackData.breachBonus;
+            atk.targetFreezeCast = attackData.targetFreezeCast;
+            atk.dmgMultiplier = attackData.dmgMultiplier;
+            atk.useHeroScaling = attackData.useHeroScaling;
+            atk.critMul = attackData.critMul;
+            atk.hitResult = attackData.hitResult;
+            atk.dmgType = attackData.dmgType;
+            atk.affixes = attackData.affixes;
+            atk.sourceTier = attackData.sourceTier;
+            atk.onHit = attackData.onHit;
+            atk.volleyDmg = attackData.volleyDmg;
+            atk.inflictedDmg = attackData.inflictedDmg;
+            atk.tags = attackData.tags.copy();
+            atk.sourceItem = attackData.sourceItem;
+            atk.sourceWeapon = attackData.sourceWeapon;
             tool.atk.AttackUtils.hit(atk, opponent);
         }
     }

@@ -65,13 +65,13 @@ class Stuff extends en.Bullet {
                 }
         }
     }
-    var color2: Int = this.color;
-    var var35: Null<Float> = cast 2;
-    if (var35 == null) {
-        var35 = 1.0;
+    var color: Int = this.color;
+    var value: Null<Float> = cast 2;
+    if (value == null) {
+        value = 1.0;
     }
     super.removeAllLights(true);
-    super.createLight(color2, 1.2 * cast(var35, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+    super.createLight(color, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
 }
 
     public function generateOnionSkinBetween(e: Entity, ox: Float, tx: Float, onionDist: Float): Void {
@@ -82,48 +82,48 @@ class Stuff extends en.Bullet {
         var oDir: Int = (ox - tx > 0.0 ? 1 : -1);
         while (travDist < Math.abs(ox - tx)) {
             var eSpr: HSprite = e.spr;
-            var var21: h2d.col.IPoint;
+            var iPoint: h2d.col.IPoint;
             if (!eSpr.destroyed && eSpr.lib != null && eSpr.groupName != null && eSpr.frameData != null) {
-                var frameData2: FrameData = eSpr.frameData;
-                eSpr.rawTile.setPosition(frameData2.x, frameData2.y);
-                eSpr.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var var7: Float = frameData2.realX;
-                var var9: Float = frameData2.realY;
-                var realWid2: Float = frameData2.realWid;
-                var realHei2: Float = frameData2.realHei;
-                var21 = new h2d.col.IPoint();
+                var frameData: FrameData = eSpr.frameData;
+                eSpr.rawTile.setPosition(frameData.x, frameData.y);
+                eSpr.rawTile.setSize(frameData.wid, frameData.hei);
+                var realX: Float = frameData.realX;
+                var realY: Float = frameData.realY;
+                var realWid: Float = frameData.realWid;
+                var realHei: Float = frameData.realHei;
+                iPoint = new h2d.col.IPoint();
                 var pivot2: SpritePivot = eSpr.pivot;
                 if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                    var21.x = -Std.int(eSpr.pivot.coordX + var7);
-                    var21.y = -Std.int(eSpr.pivot.coordY + var9);
+                    iPoint.x = -Std.int(eSpr.pivot.coordX + realX);
+                    iPoint.y = -Std.int(eSpr.pivot.coordY + realY);
                 } else {
                     var pivot3: SpritePivot = eSpr.pivot;
                     if (!pivot3.isUndefined && pivot3.usingFactor) {
-                        var21.x = -Std.int(realWid2 * eSpr.pivot.centerFactorX + var7);
-                        var21.y = -Std.int(realHei2 * eSpr.pivot.centerFactorY + var9);
+                        iPoint.x = -Std.int(realWid * eSpr.pivot.centerFactorX + realX);
+                        iPoint.y = -Std.int(realHei * eSpr.pivot.centerFactorY + realY);
                     }
                 }
             } else {
-                var var7: Float = eSpr.rawTile.width;
-                var var9: Float = eSpr.rawTile.height;
-                var21 = new h2d.col.IPoint();
+                var realX: Float = eSpr.rawTile.width;
+                var realY: Float = eSpr.rawTile.height;
+                iPoint = new h2d.col.IPoint();
                 var pivot4: SpritePivot = eSpr.pivot;
                 if (!pivot4.isUndefined && !pivot4.usingFactor) {
-                    var21.x = -Std.int(eSpr.pivot.coordX);
-                    var21.y = -Std.int(eSpr.pivot.coordY);
+                    iPoint.x = -Std.int(eSpr.pivot.coordX);
+                    iPoint.y = -Std.int(eSpr.pivot.coordY);
                 } else {
                     var pivot5: SpritePivot = eSpr.pivot;
                     if (!pivot5.isUndefined && pivot5.usingFactor) {
-                        var21.x = -Std.int(var7 * eSpr.pivot.centerFactorX);
-                        var21.y = -Std.int(var9 * eSpr.pivot.centerFactorY);
+                        iPoint.x = -Std.int(realX * eSpr.pivot.centerFactorX);
+                        iPoint.y = -Std.int(realY * eSpr.pivot.centerFactorY);
                     }
                 }
             }
-            eSpr.rawTile.dx = var21.x;
-            eSpr.rawTile.dy = var21.y;
+            eSpr.rawTile.dx = iPoint.x;
+            eSpr.rawTile.dy = iPoint.y;
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, eSpr.rawTile.clone(), 11141323, 0.7, 0.3, true, true, 0.7);
-            var parent2: Entity = this.parent;
-            o.dx = cast(e == null ? parent2.dir : ((parent2.cx + parent2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1), Int);
+            var parent: Entity = this.parent;
+            o.dx = cast(e == null ? parent.dir : ((parent.cx + parent.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1), Int);
             o.x = ox + (oDir == 1 ? travDist : -travDist);
             o.y = (e.cy + e.yr) * 24.0;
             o.onKill = function() {
@@ -139,9 +139,9 @@ class Stuff extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        var var26: Float = spr2.rotation + this.rotationSpeed * super.get_tmod();
-        spr2.rotation = var26;
+        var spr: HSprite = this.spr;
+        var rotation: Float = spr.rotation + this.rotationSpeed * super.get_tmod();
+        spr.rotation = rotation;
         if (!this.cd._hasSetF(1369440256, 0.015 * this.cd.baseFps, false)) {
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16777215, 0.6, 0.15);
             o.rotation = this.spr.rotation;
@@ -162,11 +162,11 @@ class Stuff extends en.Bullet {
             var parent3: Entity = this.parent;
             var parent4: Entity = this.parent;
             this._level.fx.katanaZeroHitLine((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5, e == null ? parent4.dir : (parent4.cx + parent4.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1, this.ang);
-            var var19: en.Mob = cast e;
-            if (var19._infos == null) {
-                var19._infos = Data.mob.byId.get(var19.type);
+            var mob: en.Mob = cast e;
+            if (mob._infos == null) {
+                mob._infos = Data.mob.byId.get(mob.type);
             }
-            if (!(cast(var19._infos.props.bumpResistance, Float) >= 1.0)) {
+            if (!(cast(mob._infos.props.bumpResistance, Float) >= 1.0)) {
                 var parent5: Entity = this.parent;
                 e.safeTpTo(e.cx + (e == null ? parent5.dir : (parent5.cx + parent5.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1), e.cy, e.xr, e.yr, false);
                 var parent6: Entity = this.parent;

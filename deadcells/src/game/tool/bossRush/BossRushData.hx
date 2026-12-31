@@ -104,13 +104,13 @@ class BossRushData implements hxbit.Serializable {
             this.unlockedGameMode.push({ idx: idx, unlock: false });
             return false;
         }
-        var var16: Bool;
+        var flag: Bool;
         if (this.unlockedGameMode[idx].unlock) {
-            var16 = idx < 2;
+            flag = idx < 2;
         } else {
             return false;
         }
-        return this.hasSeenEnoughBoss(var16);
+        return this.hasSeenEnoughBoss(flag);
     }
 
     public function hasUnlockPart(kind: String, step: Int): Bool {
@@ -137,8 +137,8 @@ class BossRushData implements hxbit.Serializable {
     }
 
     public function getMaterial(): String {
-        var material2: Int = this.material;
-        switch (material2) {
+        var material: Int = this.material;
+        switch (material) {
             case 0:
                 return "Stone";
             case 1:
@@ -174,83 +174,83 @@ class BossRushData implements hxbit.Serializable {
                 var stage = rtIterator345Rows[rtIterator345Index++];
                 var dlc2: String;
                 dlc2 = (stage : Data.BossRush_bosses).boss.dlc;
-                var var13: Bool;
+                var installMaskCacheDirty: Bool;
                 if (dlc2 != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc2);
-                    var13 = tool.DLC.installMaskCacheDirty;
-                    if (var13) {
-                        var var40: Int;
-                        var40 = 0;
-                        var var41: Int;
-                        var41 = 1;
-                        for (var28 in Type.allEnums(tool.DLCId)) {
-                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var28))) {
-                                var40 = var40 | var41;
+                    installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+                    if (installMaskCacheDirty) {
+                        var installMask: Int;
+                        installMask = 0;
+                        var n: Int;
+                        n = 1;
+                        for (allEnum in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                                installMask = installMask | n;
                             }
-                            var41 = var41 << 1;
+                            n = n << 1;
                         }
-                        tool.DLC.installMask = var40;
-                        var13 = false;
+                        tool.DLC.installMask = installMask;
+                        installMaskCacheDirty = false;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId) {
                         case RiseOfTheGiant:
-                            var13 = tool.DLC.installMask & 1 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                         case BadSeed:
-                            var13 = tool.DLC.installMask & 2 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                         case FatalFalls:
-                            var13 = tool.DLC.installMask & 4 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                         case TheQueenAndTheSea:
-                            var13 = tool.DLC.installMask & 8 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                         case Purple:
-                            var13 = tool.DLC.installMask & 16 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
                     }
                 } else {
-                    var13 = true;
+                    installMaskCacheDirty = true;
                 }
-                var var85: Bool;
-                if (var13) {
+                var installMaskCacheDirty2: Bool;
+                if (installMaskCacheDirty) {
                     var dlc3: String;
                     dlc3 = (stage : Data.BossRush_bosses).level.dlc;
                     if (dlc3 != null) {
                         var enumFromCdbId2: tool.DLCId;
                         enumFromCdbId2 = tool.DLC.getEnumFromCdbId(dlc3);
-                        var85 = tool.DLC.installMaskCacheDirty;
-                        if (var85) {
-                            var var86: Int;
-                            var86 = 0;
-                            var var87: Int;
-                            var87 = 1;
-                            for (var94 in Type.allEnums(tool.DLCId)) {
-                                if (Api.isDlcInstalled(tool.DLC.getSteamId(var94))) {
-                                    var86 = var86 | var87;
+                        installMaskCacheDirty2 = tool.DLC.installMaskCacheDirty;
+                        if (installMaskCacheDirty2) {
+                            var installMask2: Int;
+                            installMask2 = 0;
+                            var n2: Int;
+                            n2 = 1;
+                            for (allEnum2 in Type.allEnums(tool.DLCId)) {
+                                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum2))) {
+                                    installMask2 = installMask2 | n2;
                                 }
-                                var87 = var87 << 1;
+                                n2 = n2 << 1;
                             }
-                            tool.DLC.installMask = var86;
-                            var85 = false;
+                            tool.DLC.installMask = installMask2;
+                            installMaskCacheDirty2 = false;
                             tool.DLC.installMaskCacheDirty = false;
                         }
                         switch (enumFromCdbId2) {
                             case RiseOfTheGiant:
-                                var85 = tool.DLC.installMask & 1 != 0;
+                                installMaskCacheDirty2 = tool.DLC.installMask & 1 != 0;
                             case BadSeed:
-                                var85 = tool.DLC.installMask & 2 != 0;
+                                installMaskCacheDirty2 = tool.DLC.installMask & 2 != 0;
                             case FatalFalls:
-                                var85 = tool.DLC.installMask & 4 != 0;
+                                installMaskCacheDirty2 = tool.DLC.installMask & 4 != 0;
                             case TheQueenAndTheSea:
-                                var85 = tool.DLC.installMask & 8 != 0;
+                                installMaskCacheDirty2 = tool.DLC.installMask & 8 != 0;
                             case Purple:
-                                var85 = tool.DLC.installMask & 16 != 0;
+                                installMaskCacheDirty2 = tool.DLC.installMask & 16 != 0;
                         }
                     } else {
-                        var85 = true;
+                        installMaskCacheDirty2 = true;
                     }
                 } else {
-                    var85 = false;
+                    installMaskCacheDirty2 = false;
                 }
-                if (!var85 || pr.Game.ME.user.userStats.getReachedBiomeCount(stage.level) <= 0) {
+                if (!installMaskCacheDirty2 || pr.Game.ME.user.userStats.getReachedBiomeCount(stage.level) <= 0) {
                     continue;
                 }
                 count++;

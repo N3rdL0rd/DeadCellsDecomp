@@ -27,65 +27,65 @@ class GiantEscape extends GameCinematic {
         this.hero = h;
         this.rng = new Rand(0);
         this.diveZone = new h2d.col.Bounds();
-        var var8: Null<Float> = 0.5;
-        var var9: Null<Float> = 0.5;
-        if (var9 == null) {
-            var9 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var8 == null) {
-            var8 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(this.hero._level.slib, "rightHeadSide", 0);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var8, Float);
-        pivot2.centerFactorY = cast(var9, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
         this.head = hSprite;
         var hero4: en.Hero = this.hero;
-        var var23: Room;
+        var roomAt: Room;
         if (hero4._level == null) {
-            var23 = null;
+            roomAt = null;
         } else {
-            var var25: LevelMap = (hero4._level == null ? null : hero4._level.map);
-            var23 = var25.getRoomAt(hero4.cx, hero4.cy);
+            var levelMap: LevelMap = (hero4._level == null ? null : hero4._level.map);
+            roomAt = levelMap.getRoomAt(hero4.cx, hero4.cy);
         }
-        var m: Marker = var23.getMarker("CustomSpot", "diveZone");
+        var m: Marker = roomAt.getMarker("CustomSpot", "diveZone");
         var diveZone3: h2d.col.Bounds = this.diveZone;
         var hero2: en.Hero = this.hero;
-        var var56: Room;
+        var roomAt2: Room;
         if (hero2._level == null) {
-            var56 = null;
+            roomAt2 = null;
         } else {
-            var var58: LevelMap = (hero2._level == null ? null : hero2._level.map);
-            var56 = var58.getRoomAt(hero2.cx, hero2.cy);
+            var levelMap2: LevelMap = (hero2._level == null ? null : hero2._level.map);
+            roomAt2 = levelMap2.getRoomAt(hero2.cx, hero2.cy);
         }
-        var var67: Float = (var56.x + m.cx) * 24;
+        var xMin: Float = (roomAt2.x + m.cx) * 24;
         var hero3: en.Hero = this.hero;
-        var var69: Room;
+        var roomAt3: Room;
         if (hero3._level == null) {
-            var69 = null;
+            roomAt3 = null;
         } else {
-            var var71: LevelMap = (hero3._level == null ? null : hero3._level.map);
-            var69 = var71.getRoomAt(hero3.cx, hero3.cy);
+            var levelMap3: LevelMap = (hero3._level == null ? null : hero3._level.map);
+            roomAt3 = levelMap3.getRoomAt(hero3.cx, hero3.cy);
         }
-        var var31: Float = (var69.y + m.cy) * 24;
-        diveZone3.xMin = var67;
-        diveZone3.yMin = var31;
-        diveZone3.xMax = var67 + m.width * 24;
-        diveZone3.yMax = var31 + m.height * 24;
+        var yMin: Float = (roomAt3.y + m.cy) * 24;
+        diveZone3.xMin = xMin;
+        diveZone3.yMin = yMin;
+        diveZone3.xMax = xMin + m.width * 24;
+        diveZone3.yMax = yMin + m.height * 24;
         pr.Game.ME.curLevel.scroller.addChildAt(this.head, Const.DP_ROOM_WALLS);
-        var head2: HSprite = this.head;
+        var head: HSprite = this.head;
         var diveZone4: h2d.col.Bounds = this.diveZone;
         var diveZone2: h2d.col.Bounds = this.diveZone;
-        head2.x = this.diveZone.xMin + (diveZone4.xMax - diveZone4.xMin) * 0.5;
-        head2.y = this.diveZone.yMin + (diveZone2.yMax - diveZone2.yMin);
+        head.x = this.diveZone.xMin + (diveZone4.xMax - diveZone4.xMin) * 0.5;
+        head.y = this.diveZone.yMin + (diveZone2.yMax - diveZone2.yMin);
         this.headTargetY = this.head.y + 144.0;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
@@ -109,10 +109,10 @@ class GiantEscape extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_fist_lavaout.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_fist_lavaout.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;
-        curLevelLAudio.playEventAt(loadCache2, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, null, null, null);
+        curLevelLAudio.playEventAt(loadCache, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 3.0);
@@ -129,21 +129,21 @@ class GiantEscape extends GameCinematic {
 
     public override function postUpdate(): Void {
         var cd2: Cooldown = this.cd;
-        var var34: Float = 0.06 * this.cd.baseFps;
-        var var9: Bool;
+        var value: Float = 0.06 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(566231040)) {
-            var9 = true;
+            flag = true;
         } else {
-            cd2._setCd(566231040, var34, false, null);
-            var9 = false;
+            cd2._setCd(566231040, value, false, null);
+            flag = false;
         }
-        if (!var9) {
+        if (!flag) {
             var wid: Int = 120;
             var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
-            var var72: Float = this.head.x - wid * 0.5;
-            var var75: Float = this.diveZone.yMax + 8.0;
-            var var76: Float = wid;
-            curLevelFx.lavaDive(var72, var75, var76, cast((this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null ? this.hero._level.map.biome.lavaSurface : 16567075), Int), cast((this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null ? this.hero._level.map.biome.lavaBg : 9115141), Int));
+            var value2: Float = this.head.x - wid * 0.5;
+            var value3: Float = this.diveZone.yMax + 8.0;
+            var wid2: Float = wid;
+            curLevelFx.lavaDive(value2, value3, wid2, cast((this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null ? this.hero._level.map.biome.lavaSurface : 16567075), Int), cast((this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null ? this.hero._level.map.biome.lavaBg : 9115141), Int));
         }
     }
 

@@ -223,9 +223,9 @@ class LightedLayers extends h2d.Layers {
         this.decalB = new h3d.Vector();
         this.decalC = new h3d.Vector();
         this.decalD = new h3d.Vector();
-        var var311: Array<h3d.mat.Texture> = ([] : Array<h3d.mat.Texture>);
-        var311[31] = cast null;
-        this.rtFree = var311;
+        var rtFree: Array<h3d.mat.Texture> = ([] : Array<h3d.mat.Texture>);
+        rtFree[31] = cast null;
+        this.rtFree = rtFree;
         if (!h3d.Engine.CURRENT.driver.hasFeature(h3d.impl.Driver.Feature.MultipleRenderTargets)) {
             throw "no mrt";
         }
@@ -267,8 +267,8 @@ class LightedLayers extends h2d.Layers {
             this.rtFree[i] = null;
         }
         this.rtFreeIdx = 0;
-        var var223: h3d.mat.Texture;
-        var223 =     if (this.rtFreeIdx > 0) {
+        var texture: h3d.mat.Texture;
+        texture =     if (this.rtFreeIdx > 0) {
             this.rtFree[--this.rtFreeIdx];
         } else {
             this.ctx.textures.allocTarget(null, width, height, false, null, null);
@@ -279,8 +279,8 @@ class LightedLayers extends h2d.Layers {
             }
             this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
         }
-        var223.depthBuffer = this.depthBuffer;
-        var colorSillu: h3d.mat.Texture = var223;
+        texture.depthBuffer = this.depthBuffer;
+        var colorSillu: h3d.mat.Texture = texture;
         var lightData: h3d.mat.Texture;
         lightData =     if (this.rtFreeIdx > 0) {
             this.rtFree[--this.rtFreeIdx];
@@ -322,8 +322,8 @@ class LightedLayers extends h2d.Layers {
         depth.depthBuffer = this.depthBuffer;
         var rdepth: h3d.mat.Texture;
         if (this.hasReflect) {
-            var var37: h3d.mat.Texture;
-            var37 =         if (this.rtFreeIdx > 0) {
+            var texture2: h3d.mat.Texture;
+            texture2 =         if (this.rtFreeIdx > 0) {
                 this.rtFree[--this.rtFreeIdx];
             } else {
                 this.ctx.textures.allocTarget(null, width, height, false, null, null);
@@ -334,15 +334,15 @@ class LightedLayers extends h2d.Layers {
                 }
                 this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
             }
-            var37.depthBuffer = this.depthBuffer;
-            rdepth = var37;
+            texture2.depthBuffer = this.depthBuffer;
+            rdepth = texture2;
         } else {
             rdepth = null;
         }
         var rbg: h3d.mat.Texture;
         if (this.hasReflect && this.hasReflectBg) {
-            var var312: h3d.mat.Texture;
-            var312 =         if (this.rtFreeIdx > 0) {
+            var texture3: h3d.mat.Texture;
+            texture3 =         if (this.rtFreeIdx > 0) {
                 this.rtFree[--this.rtFreeIdx];
             } else {
                 this.ctx.textures.allocTarget(null, width, height, false, null, null);
@@ -353,8 +353,8 @@ class LightedLayers extends h2d.Layers {
                 }
                 this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
             }
-            var312.depthBuffer = this.depthBuffer;
-            rbg = var312;
+            texture3.depthBuffer = this.depthBuffer;
+            rbg = texture3;
         } else {
             rbg = null;
         }
@@ -413,8 +413,8 @@ class LightedLayers extends h2d.Layers {
         }
         this.setState(this.opaqueState);
         var ctx3: h2d.RenderContext = this.ctx;
-        var var467: Array<h3d.mat.Texture> = (this.hasReflect ? this.opaqueReflectedTargets : this.opaqueTargets);
-        RenderContextExtender.pushTargets(ctx3, cast var467, xmin, ymin, width, height);
+        var opaqueReflectedTargets: Array<h3d.mat.Texture> = (this.hasReflect ? this.opaqueReflectedTargets : this.opaqueTargets);
+        RenderContextExtender.pushTargets(ctx3, cast opaqueReflectedTargets, xmin, ymin, width, height);
         owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         super.drawRec(this.ctx);
         var ctx4: h2d.RenderContext = this.ctx;
@@ -504,8 +504,8 @@ class LightedLayers extends h2d.Layers {
         if (this.captureFrameRTs) {
             this.saveRenderTarget(splatters, "splatters");
         }
-        var var99: h3d.mat.Texture;
-        var99 =     if (this.rtFreeIdx > 0) {
+        var texture4: h3d.mat.Texture;
+        texture4 =     if (this.rtFreeIdx > 0) {
             this.rtFree[--this.rtFreeIdx];
         } else {
             this.ctx.textures.allocTarget(null, width, height, false, null, null);
@@ -516,8 +516,8 @@ class LightedLayers extends h2d.Layers {
             }
             this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
         }
-        var99.depthBuffer = this.depthBuffer;
-        var output: h3d.mat.Texture = var99;
+        texture4.depthBuffer = this.depthBuffer;
+        var output: h3d.mat.Texture = texture4;
         colorSillu.set_filter(h3d.mat.Data.Filter.Nearest);
         lightData.set_filter(h3d.mat.Data.Filter.Nearest);
         lightAccu.set_filter(h3d.mat.Data.Filter.Nearest);
@@ -540,18 +540,18 @@ class LightedLayers extends h2d.Layers {
         sViewport__.w = height;
         s.fogScale = this.fogFactor;
         var sFogColor__: h3d.Vector = s.fogColor;
-        var fogColor2: h3d.Vector = this.fogColor;
-        sFogColor__.x = fogColor2.x;
-        sFogColor__.y = fogColor2.y;
-        sFogColor__.z = fogColor2.z;
-        sFogColor__.w = fogColor2.w;
+        var fogColor: h3d.Vector = this.fogColor;
+        sFogColor__.x = fogColor.x;
+        sFogColor__.y = fogColor.y;
+        sFogColor__.z = fogColor.z;
+        sFogColor__.w = fogColor.w;
         this.lightCombine.render();
         var ctx8: h2d.RenderContext = this.ctx;
         ctx8.hasRenderZone = false;
         ctx8.engine.setRenderZone();
         this.ctx.popTarget(this.captureFrameRTs);
-        var var116: Bool = this.captureFrameRTs;
-        if (var116) {
+        var captureFrameRTs: Bool = this.captureFrameRTs;
+        if (captureFrameRTs) {
             this.saveRenderTarget(output, "lightCombined");
         }
         this.releaseRenderTarget(colorSillu);
@@ -560,32 +560,32 @@ class LightedLayers extends h2d.Layers {
         var levelMap: LevelMap = this.level.map;
         var rpGen: Null<Int> = null;
         var rpLoot: Null<Int> = null;
-        var var118: Null<Int> = 3;
+        var n: Null<Int> = 3;
         var rpMeta: Null<Int> = null;
         var rpVisual: Null<Int> = null;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
         if (rpGen != null) {
-            var116 = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
+            captureFrameRTs = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
         } else {
             if (rpLoot != null) {
-                var116 = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
+                captureFrameRTs = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
             } else {
-                if (var118 != null) {
-                    var116 = infosFlagsProps.gameplayFlags & 1 << cast(var118, Int) != 0;
+                if (n != null) {
+                    captureFrameRTs = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (rpMeta != null) {
-                        var116 = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
+                        captureFrameRTs = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
                     } else {
                         if (rpVisual != null) {
-                            var116 = infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                            captureFrameRTs = infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
                         } else {
-                            var116 = true;
+                            captureFrameRTs = true;
                         }
                     }
                 }
             }
         }
-        if (var116 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
+        if (captureFrameRTs || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
             var t: h3d.mat.Texture;
             t =         if (this.rtFreeIdx > 0) {
                 this.rtFree[--this.rtFreeIdx];
@@ -648,8 +648,8 @@ class LightedLayers extends h2d.Layers {
             this.saveRenderTarget(output, "output_darkness");
         }
         this.releaseRenderTarget(lightData);
-        var var108: h3d.mat.Texture;
-        var108 =     if (this.rtFreeIdx > 0) {
+        var texture5: h3d.mat.Texture;
+        texture5 =     if (this.rtFreeIdx > 0) {
             this.rtFree[--this.rtFreeIdx];
         } else {
             this.ctx.textures.allocTarget(null, width, height, false, null, null);
@@ -660,10 +660,10 @@ class LightedLayers extends h2d.Layers {
             }
             this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
         }
-        var108.depthBuffer = this.depthBuffer;
-        var lscatocc: h3d.mat.Texture = var108;
-        var var130: h3d.mat.Texture;
-        var130 =     if (this.rtFreeIdx > 0) {
+        texture5.depthBuffer = this.depthBuffer;
+        var lscatocc: h3d.mat.Texture = texture5;
+        var texture6: h3d.mat.Texture;
+        texture6 =     if (this.rtFreeIdx > 0) {
             this.rtFree[--this.rtFreeIdx];
         } else {
             this.ctx.textures.allocTarget(null, width, height, false, null, null);
@@ -674,8 +674,8 @@ class LightedLayers extends h2d.Layers {
             }
             this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
         }
-        var130.depthBuffer = this.depthBuffer;
-        var displace: h3d.mat.Texture = var130;
+        texture6.depthBuffer = this.depthBuffer;
+        var displace: h3d.mat.Texture = texture6;
         this.transparentTargets[0] = output;
         this.transparentTargets[1] = displace;
         this.transparentTargets[2] = glowColor;
@@ -693,8 +693,8 @@ class LightedLayers extends h2d.Layers {
         this.ctx.engine.clear(LightedLayers.CLEAR_COLOR_DISPLACE, null, null);
         this.ctx.engine.popTarget();
         var ctx11: h2d.RenderContext = this.ctx;
-        var var893: Array<h3d.mat.Texture> = (this.hasReflect ? this.transparentReflectedTargets : this.transparentTargets);
-        RenderContextExtender.pushTargets(ctx11, cast var893, xmin, ymin, width, height);
+        var transparentReflectedTargets: Array<h3d.mat.Texture> = (this.hasReflect ? this.transparentReflectedTargets : this.transparentTargets);
+        RenderContextExtender.pushTargets(ctx11, cast transparentReflectedTargets, xmin, ymin, width, height);
         owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         super.drawRec(this.ctx);
         var ctx12: h2d.RenderContext = this.ctx;
@@ -753,8 +753,8 @@ class LightedLayers extends h2d.Layers {
         }
         this.setState(this.transpState);
         var ctx14: h2d.RenderContext = this.ctx;
-        var var987: Array<h3d.mat.Texture> = (this.hasReflect ? this.transparentReflectedTargets : this.transparentTargets);
-        RenderContextExtender.pushTargets(ctx14, cast var987, xmin, ymin, width, height);
+        var transparentReflectedTargets2: Array<h3d.mat.Texture> = (this.hasReflect ? this.transparentReflectedTargets : this.transparentTargets);
+        RenderContextExtender.pushTargets(ctx14, cast transparentReflectedTargets2, xmin, ymin, width, height);
         owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         this.renderDeferred(TopFx.GROUP);
         var ctx15: h2d.RenderContext = this.ctx;
@@ -763,49 +763,49 @@ class LightedLayers extends h2d.Layers {
         this.ctx.popTarget(this.captureFrameRTs);
         if (this.captureFrameRTs) {
             this.saveRenderTarget(output, "topfx_output");
-            this.saveRenderTarget(var130, "displace");
+            this.saveRenderTarget(texture6, "displace");
             this.saveRenderTarget(glowColor, "glow");
-            this.saveRenderTarget(var108, "lscatocc");
+            this.saveRenderTarget(texture5, "lscatocc");
         }
         this.releaseRenderTarget(glowColor);
         this.setState(this.normalState);
         var nlscats: Int = 0;
         {    var deferredsFirst: DeferredSprite = this.deferreds.first;
-            var var174: Int = Scatterer.GROUP;
-            var var179: Int;
-            var var175: DeferredSprite;
+            var group: Int = Scatterer.GROUP;
+            var n2: Int;
+            var deferredSprite: DeferredSprite;
             if (deferredsFirst == null) {
-                var175 = null;
+                deferredSprite = null;
             } else {
-                var var1010: DeferredSprite = deferredsFirst;
-                var var177: DeferredSprite = null;
-                while (var1010 != null) {
-                    var179 = var1010.groups & var174;
-                    if (var179 != 0) {
-                        var177 = var1010;
+                var deferredsFirst2: DeferredSprite = deferredsFirst;
+                var deferredsFirst3: DeferredSprite = null;
+                while (deferredsFirst2 != null) {
+                    n2 = deferredsFirst2.groups & group;
+                    if (n2 != 0) {
+                        deferredsFirst3 = deferredsFirst2;
                         break;
                     }
-                    var1010 = var1010.next;
+                    deferredsFirst2 = deferredsFirst2.next;
                 }
-                var175 = var177;
+                deferredSprite = deferredsFirst3;
             }
-            while (var175 != null) {
-                var s3: DeferredSprite = var175;
-                var next2: DeferredSprite = var175.next;
-                if (next2 == null) {
-                    var175 = null;
+            while (deferredSprite != null) {
+                var s3: DeferredSprite = deferredSprite;
+                var next: DeferredSprite = deferredSprite.next;
+                if (next == null) {
+                    deferredSprite = null;
                 } else {
-                    var var1013: DeferredSprite = next2;
-                    var var181: DeferredSprite = null;
-                    while (var1013 != null) {
-                        var179 = var1013.groups & var174;
-                        if (var179 != 0) {
-                            var181 = var1013;
+                    var next3: DeferredSprite = next;
+                    var next4: DeferredSprite = null;
+                    while (next3 != null) {
+                        n2 = next3.groups & group;
+                        if (n2 != 0) {
+                            next4 = next3;
                             break;
                         }
-                        var1013 = var1013.next;
+                        next3 = next3.next;
                     }
-                    var175 = var181;
+                    deferredSprite = next4;
                 }
                 var tex: h3d.mat.Texture;
                 tex =         if (this.rtFreeIdx > 0) {
@@ -826,7 +826,7 @@ class LightedLayers extends h2d.Layers {
                 var tmp2: h3d.mat.Texture = ctx18.textures.allocTarget(null, width >> 1, height >> 1, false, null, null);
                 tex.set_filter(lscatocc.set_filter(tmp1.set_filter(tmp2.set_filter(h3d.mat.Data.Filter.Linear)))); var s1:Scatterer=Std.downcast(s3,Scatterer);
                 this.ctx.pushTarget(tex, xmin, ymin, width, height);
-                var var48:Float;
+                var value:Float;
                 owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
                 var ctx19: h2d.RenderContext = this.ctx;
                 var ctxEngine: h3d.Engine = ctx19.engine;
@@ -853,8 +853,8 @@ class LightedLayers extends h2d.Layers {
                 shader_.weight = s1Weight;
                 var s1Density: Float = s1.density;
                 shader_.density = s1Density;
-                var tmpPoint2: h2d.col.Point = this.tmpPoint;
-                tmpPoint2.x=s1.absX+s1.offsetX;tmpPoint2.y=s1.absY+s1.offsetY;this.calcFilterPos(this.tmpPoint);
+                var tmpPoint: h2d.col.Point = this.tmpPoint;
+                tmpPoint.x=s1.absX+s1.offsetX;tmpPoint.y=s1.absY+s1.offsetY;this.calcFilterPos(this.tmpPoint);
                 var shader_LightPos__: h3d.Vector = shader_.lightPos;
                 shader_LightPos__.x=(this.tmpPoint.x-xmin)/width;shader_LightPos__.y=(this.tmpPoint.y-ymin)/height;
                 shader_LightPos__.z = 0.0;
@@ -872,8 +872,8 @@ class LightedLayers extends h2d.Layers {
                 if (this.captureFrameRTs) {
                     this.saveRenderTarget(tmp2, "scatter_processed");
                 }
-                var var1122: h2d.BlendMode = h2d.BlendMode.Add;
-                h3d.pass.Copy.run(tmp2, output, var1122, null);
+                var add: h2d.BlendMode = h2d.BlendMode.Add;
+                h3d.pass.Copy.run(tmp2, output, add, null);
                 this.releaseRenderTarget(tex);
                 if (this.captureFrameRTs) {
                     this.saveRenderTarget(output, "scatter_combined");
@@ -916,8 +916,8 @@ class LightedLayers extends h2d.Layers {
         s2.enableChromaticAberration = this.chromaticAberration > 1e-05;
         s2.enableDesaturation = this.desatAmount > 1e-05;
         s2.enableGlitch = this.glitchAmount > 1e-05;
-        {var var205:Bool = this.level.game.cd.fastCheck.exists(247463936) || this.vhsHShift > 1e-05;
-            s2.enableVhs = var205;}
+        {var enableVhs:Bool = this.level.game.cd.fastCheck.exists(247463936) || this.vhsHShift > 1e-05;
+            s2.enableVhs = enableVhs;}
         s2.enableDecal = this.decalAlpha > 0.0;
         s2.enableCropping = this.croppingRatio > 0.0;
         s2.enableFlipX = this.flipX;
@@ -932,11 +932,11 @@ class LightedLayers extends h2d.Layers {
             s2.caAmount = this.chromaticAberration / height;
             s2.desatAmount = this.desatAmount;
             var s2DesatKeepColor__: h3d.Vector = s2.desatKeepColor;
-            var desatKeepColor2: h3d.Vector = this.desatKeepColor;
-            s2DesatKeepColor__.x = desatKeepColor2.x;
-            s2DesatKeepColor__.y = desatKeepColor2.y;
-            s2DesatKeepColor__.z = desatKeepColor2.z;
-            s2DesatKeepColor__.w = desatKeepColor2.w;
+            var desatKeepColor: h3d.Vector = this.desatKeepColor;
+            s2DesatKeepColor__.x = desatKeepColor.x;
+            s2DesatKeepColor__.y = desatKeepColor.y;
+            s2DesatKeepColor__.z = desatKeepColor.z;
+            s2DesatKeepColor__.w = desatKeepColor.w;
             var s2InputScale__: h3d.Vector = s2.inputScale;
             s2InputScale__.x = 1.0 / width;
             s2InputScale__.y = 1.0 / height;
@@ -1079,60 +1079,60 @@ class LightedLayers extends h2d.Layers {
     public override function drawRec(ctx: h2d.RenderContext): Void {
         this.ctx = ctx;
         this.defaultState.manager = ctx.manager;
-        var var55: Float = this.absX / this.matA + 1.0;
-        var var9: Int;
-        if (var55 > 0.0) {
-            var var8: Int = Std.int(var55 + 0.5);
-            var9 = (var8 < var55 ? var8 + 1 : var8);
+        var value: Float = this.absX / this.matA + 1.0;
+        var n: Int;
+        if (value > 0.0) {
+            var n2: Int = Std.int(value + 0.5);
+            n = (n2 < value ? n2 + 1 : n2);
         } else {
-            if (var55 < 0.0) {
-                var var62: Int;
-                var62 = Std.int(var55 - 0.5);
-                var9 = (var62 < var55 ? var62 + 1 : var62);
+            if (value < 0.0) {
+                var n3: Int;
+                n3 = Std.int(value - 0.5);
+                n = (n3 < value ? n3 + 1 : n3);
             } else {
-                var9 = 0;
+                n = 0;
             }
         }
-        var xmin: Int = -var9;
-        var var71: Float = this.absY / this.matD + 1.0;
-        var var76: Int;
-        if (var71 > 0.0) {
-            var var74: Int = Std.int(var71 + 0.5);
-            var76 = (var74 < var71 ? var74 + 1 : var74);
+        var xmin: Int = -n;
+        var value2: Float = this.absY / this.matD + 1.0;
+        var n4: Int;
+        if (value2 > 0.0) {
+            var n5: Int = Std.int(value2 + 0.5);
+            n4 = (n5 < value2 ? n5 + 1 : n5);
         } else {
-            if (var71 < 0.0) {
-                var var80: Int;
-                var80 = Std.int(var71 - 0.5);
-                var76 = (var80 < var71 ? var80 + 1 : var80);
+            if (value2 < 0.0) {
+                var n6: Int;
+                n6 = Std.int(value2 - 0.5);
+                n4 = (n6 < value2 ? n6 + 1 : n6);
             } else {
-                var76 = 0;
+                n4 = 0;
             }
         }
-        var ymin: Int = -var76;
-        var var90: Float = ctx.curWidth / this.matA + 2.0;
+        var ymin: Int = -n4;
+        var value3: Float = ctx.curWidth / this.matA + 2.0;
         var width: Int;
-        if (var90 > 0.0) {
-            var var93: Int = Std.int(var90 + 0.5);
-            width = (var93 < var90 ? var93 + 1 : var93);
+        if (value3 > 0.0) {
+            var n7: Int = Std.int(value3 + 0.5);
+            width = (n7 < value3 ? n7 + 1 : n7);
         } else {
-            if (var90 < 0.0) {
-                var var98: Int;
-                var98 = Std.int(var90 - 0.5);
-                width = (var98 < var90 ? var98 + 1 : var98);
+            if (value3 < 0.0) {
+                var n8: Int;
+                n8 = Std.int(value3 - 0.5);
+                width = (n8 < value3 ? n8 + 1 : n8);
             } else {
                 width = 0;
             }
         }
-        var var108: Float = ctx.curHeight / this.matD + 2.0;
+        var value4: Float = ctx.curHeight / this.matD + 2.0;
         var height: Int;
-        if (var108 > 0.0) {
-            var var111: Int = Std.int(var108 + 0.5);
-            height = (var111 < var108 ? var111 + 1 : var111);
+        if (value4 > 0.0) {
+            var n9: Int = Std.int(value4 + 0.5);
+            height = (n9 < value4 ? n9 + 1 : n9);
         } else {
-            if (var108 < 0.0) {
-                var var117: Int;
-                var117 = Std.int(var108 - 0.5);
-                height = (var117 < var108 ? var117 + 1 : var117);
+            if (value4 < 0.0) {
+                var n10: Int;
+                n10 = Std.int(value4 - 0.5);
+                height = (n10 < value4 ? n10 + 1 : n10);
             } else {
                 height = 0;
             }
@@ -1171,30 +1171,30 @@ class LightedLayers extends h2d.Layers {
         ctx.globalAlpha = 1.0;
         ctx.onBeginDraw = this.onBeginDraw;
         ctx.inFilter = this;
-        var var148: Float = ctx.curWidth / Math.min(this.minScale, this.matA) + 2.0;
+        var value5: Float = ctx.curWidth / Math.min(this.minScale, this.matA) + 2.0;
         var maxWidth: Int;
-        if (var148 > 0.0) {
-            var var152: Int = Std.int(var148 + 0.5);
-            maxWidth = (var152 < var148 ? var152 + 1 : var152);
+        if (value5 > 0.0) {
+            var n11: Int = Std.int(value5 + 0.5);
+            maxWidth = (n11 < value5 ? n11 + 1 : n11);
         } else {
-            if (var148 < 0.0) {
-                var var158: Int;
-                var158 = Std.int(var148 - 0.5);
-                maxWidth = (var158 < var148 ? var158 + 1 : var158);
+            if (value5 < 0.0) {
+                var n12: Int;
+                n12 = Std.int(value5 - 0.5);
+                maxWidth = (n12 < value5 ? n12 + 1 : n12);
             } else {
                 maxWidth = 0;
             }
         }
-        var var169: Float = ctx.curHeight / Math.min(this.minScale, this.matD) + 2.0;
+        var value6: Float = ctx.curHeight / Math.min(this.minScale, this.matD) + 2.0;
         var maxHeight: Int;
-        if (var169 > 0.0) {
-            var var173: Int = Std.int(var169 + 0.5);
-            maxHeight = (var173 < var169 ? var173 + 1 : var173);
+        if (value6 > 0.0) {
+            var n13: Int = Std.int(value6 + 0.5);
+            maxHeight = (n13 < value6 ? n13 + 1 : n13);
         } else {
-            if (var169 < 0.0) {
-                var var179: Int;
-                var179 = Std.int(var169 - 0.5);
-                maxHeight = (var179 < var169 ? var179 + 1 : var179);
+            if (value6 < 0.0) {
+                var n14: Int;
+                n14 = Std.int(value6 - 0.5);
+                maxHeight = (n14 < value6 ? n14 + 1 : n14);
             } else {
                 maxHeight = 0;
             }
@@ -1230,7 +1230,7 @@ class LightedLayers extends h2d.Layers {
     }
 
     public function setState(state: ContextState): Void {
-        var ctx2: h2d.RenderContext = this.ctx;
+        var ctx: h2d.RenderContext = this.ctx;
         if (state.manager != null) {
             state.manager.globals = this.ctx.manager.globals;
             this.ctx.manager = state.manager;
@@ -1276,42 +1276,42 @@ class LightedLayers extends h2d.Layers {
         var oldMask: Int = this.deferredMask;
         this.deferredMask = mask;
         var deferredsFirst: DeferredSprite = this.deferreds.first;
-        var var7: DeferredSprite;
+        var deferredSprite: DeferredSprite;
         if (deferredsFirst == null) {
-            var7 = null;
+            deferredSprite = null;
         } else {
-            var var16: DeferredSprite = deferredsFirst;
-            var var9: DeferredSprite = null;
-            while (var16 != null) {
+            var deferredsFirst2: DeferredSprite = deferredsFirst;
+            var deferredsFirst3: DeferredSprite = null;
+            while (deferredsFirst2 != null) {
                 var groups2: Int;
-                groups2 = var16.groups;
-                if (var16.groups & mask != 0) {
-                    var9 = var16;
+                groups2 = deferredsFirst2.groups;
+                if (deferredsFirst2.groups & mask != 0) {
+                    deferredsFirst3 = deferredsFirst2;
                     break;
                 }
-                var16 = var16.next;
+                deferredsFirst2 = deferredsFirst2.next;
             }
-            var7 = var9;
+            deferredSprite = deferredsFirst3;
         }
-        while (var7 != null) {
-            var s: DeferredSprite = var7;
+        while (deferredSprite != null) {
+            var s: DeferredSprite = deferredSprite;
             var sNext: DeferredSprite;
             sNext = s.next;
             if (sNext == null) {
-                var7 = null;
+                deferredSprite = null;
             } else {
-                var var20: DeferredSprite = sNext;
-                var var13: DeferredSprite = null;
-                while (var20 != null) {
+                var sNext2: DeferredSprite = sNext;
+                var sNext3: DeferredSprite = null;
+                while (sNext2 != null) {
                     var groups3: Int;
-                    groups3 = var20.groups;
-                    if (var20.groups & mask != 0) {
-                        var13 = var20;
+                    groups3 = sNext2.groups;
+                    if (sNext2.groups & mask != 0) {
+                        sNext3 = sNext2;
                         break;
                     }
-                    var20 = var20.next;
+                    sNext2 = sNext2.next;
                 }
-                var7 = var13;
+                deferredSprite = sNext3;
             }
             s.drawRec(this.ctx);
         }
@@ -1337,8 +1337,8 @@ class LightedLayers extends h2d.Layers {
             sys.FileSystem.createDirectory(path + "capture");
         }
         name = StringTools.lpad(Std.string(this.captureCount++), "0", 2) + "_" + name;
-        var var34: String = path + "capture/" + name;
-        path = var34 + ".png";
+        var str: String = path + "capture/" + name;
+        path = str + ".png";
         var pixels: hxd.Pixels = rt.capturePixels();
         if (pixels.bytesPerPixel == 4) {
             var pixelsHeight: Int = pixels.height;

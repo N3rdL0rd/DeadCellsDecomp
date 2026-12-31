@@ -17,11 +17,11 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         var cpoint: Marker = room.getMarker("SpecialEquipment", null);
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
         var userStory2: tool.StoryManager = pr.Game.ME.user.story;
-        var var17: Null<Int> = (userStory2.counters.exists("hasMetCastleScreamer") ? userStory2.counters.get("hasMetCastleScreamer") : 0);
-        userStory.counters.set("hasMetCastleScreamer", cast(var17, Int) + 1);
+        var counter: Null<Int> = (userStory2.counters.exists("hasMetCastleScreamer") ? userStory2.counters.get("hasMetCastleScreamer") : 0);
+        userStory.counters.set("hasMetCastleScreamer", cast(counter, Int) + 1);
         this.mob = this.getScreamerWithScroll(pr.Game.ME.curLevel);
-        var var58: pr.Level = this.mob._level;
-        if (var58 != pr.Game.ME.curLevel) {
+        var level2: pr.Level = this.mob._level;
+        if (level2 != pr.Game.ME.curLevel) {
             var oldMob: en.mob.Screamer = this.mob;
             var screamer: en.mob.Screamer = new en.mob.Screamer(pr.Game.ME.curLevel, room.x + cpoint.cx, room.y + cpoint.cy, Std.int((oldMob.brutalityTier + oldMob.survivalTier + oldMob.tacticTier) / 3.0), Std.int((oldMob.brutalityTier + oldMob.survivalTier + oldMob.tacticTier) / 3.0));
             screamer.init();
@@ -78,7 +78,7 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.25, null, 200.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.25, null, 200.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 200, null);
@@ -96,7 +96,7 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 300, null);

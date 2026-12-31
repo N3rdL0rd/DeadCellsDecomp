@@ -40,8 +40,8 @@ class WaterFall extends Process {
         this.water = new h2d.Bitmap(tileWater, null);
         this.water.set_tileWrap(true);
         if (alpha < 0.0) {
-            var var70: Float = 0.1 + Math.random() * 0.1;
-            this.water.alpha = var70;
+            var alpha2: Float = 0.1 + Math.random() * 0.1;
+            this.water.alpha = alpha2;
         } else {
             this.water.alpha = alpha;
         }
@@ -53,11 +53,11 @@ class WaterFall extends Process {
         var water3: h2d.Bitmap = this.water;
         water3.scaleY = sY;
         var waterColor: h3d.Vector = this.water.color;
-        var var91: Int = Std.int(255.0) << 24 | this.color;
-        waterColor.x = (var91 >> 16 & 255) / 255.0;
-        waterColor.y = (var91 >> 8 & 255) / 255.0;
-        waterColor.z = (var91 & 255) / 255.0;
-        waterColor.w = (var91 >>> 24) / 255.0;
+        var n: Int = Std.int(255.0) << 24 | this.color;
+        waterColor.x = (n >> 16 & 255) / 255.0;
+        waterColor.y = (n >> 8 & 255) / 255.0;
+        waterColor.z = (n & 255) / 255.0;
+        waterColor.w = (n >>> 24) / 255.0;
         var water4: h2d.Bitmap = this.water;
         water4.x = this.x;
         var water5: h2d.Bitmap = this.water;
@@ -78,80 +78,80 @@ class WaterFall extends Process {
     public function setColor(value: Int): Void {
         this.color = value;
         var waterColor: h3d.Vector = this.water.color;
-        var var12: Int = Std.int(255.0) << 24 | this.color;
-        waterColor.x = (var12 >> 16 & 255) / 255.0;
-        waterColor.y = (var12 >> 8 & 255) / 255.0;
-        waterColor.z = (var12 & 255) / 255.0;
-        waterColor.w = (var12 >>> 24) / 255.0;
+        var n: Int = Std.int(255.0) << 24 | this.color;
+        waterColor.x = (n >> 16 & 255) / 255.0;
+        waterColor.y = (n >> 8 & 255) / 255.0;
+        waterColor.z = (n & 255) / 255.0;
+        waterColor.w = (n >>> 24) / 255.0;
     }
 
     public override function update(): Void {
         var levelViewport: Viewport = this.lDisp.level.viewport;
         var bounds: h2d.col.Bounds = this.water.getBounds(this.water.parent, this.cullingBounds);
-        var var9: Bool;
+        var flag: Bool;
         if (bounds == null) {
-            var9 = false;
+            flag = false;
         } else {
-            var xMin2: Float = bounds.xMin;
-            var yMin2: Float = bounds.yMin;
-            if (!(levelViewport.x + (levelViewport.wid >> 1) + 10.0 < xMin2) && !(xMin2 + (bounds.xMax - bounds.xMin) < levelViewport.x - (levelViewport.wid >> 1) - 10.0)) {
-                var9 = !(levelViewport.y + (levelViewport.hei >> 1) + 10.0 < yMin2) && !(yMin2 + (bounds.yMax - bounds.yMin) < levelViewport.y - (levelViewport.hei >> 1) - 10.0);
+            var xMin: Float = bounds.xMin;
+            var yMin: Float = bounds.yMin;
+            if (!(levelViewport.x + (levelViewport.wid >> 1) + 10.0 < xMin) && !(xMin + (bounds.xMax - bounds.xMin) < levelViewport.x - (levelViewport.wid >> 1) - 10.0)) {
+                flag = !(levelViewport.y + (levelViewport.hei >> 1) + 10.0 < yMin) && !(yMin + (bounds.yMax - bounds.yMin) < levelViewport.y - (levelViewport.hei >> 1) - 10.0);
             } else {
-                var9 = false;
+                flag = false;
             }
         }
-        this.set_visible(var9);
+        this.set_visible(flag);
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var2: Float = this.cx * 24;
-        var var59: Float = this.lDisp.level.viewport.x + this.lDisp.level.viewport.wid * 0.5 - this.cx * 24;
-        this.x = var2 - var59 / this.speedPara;
-        var water2: h2d.Bitmap = this.water;
-        water2.x = this.x;
+        var value: Float = this.cx * 24;
+        var value2: Float = this.lDisp.level.viewport.x + this.lDisp.level.viewport.wid * 0.5 - this.cx * 24;
+        this.x = value - value2 / this.speedPara;
+        var water: h2d.Bitmap = this.water;
+        water.x = this.x;
         this.water.tile.setPosition(0, Std.int(this.ftime * -this.speedWater));
         var vp: Viewport = this.lDisp.level.viewport;
-        var var148: Bool;
+        var flag: Bool;
         if (this.x >= vp.realX - vp.wid * 0.5 - 50.0 && vp.realX + vp.wid * 0.5 + 50.0 >= this.x && vp.realY - vp.hei * 0.5 - 50.0 < this.ymax && this.ymin < vp.realY + vp.hei * 0.5 + 50.0) {
             var cd2: Cooldown = this.cd;
-            var var110: Float = 0.03 * this.cd.baseFps;
-            var var18: Bool;
+            var value3: Float = 0.03 * this.cd.baseFps;
+            var flag2: Bool;
             if (cd2.fastCheck.exists(239075328)) {
-                var18 = true;
+                flag2 = true;
             } else {
-                cd2._setCd(239075328, var110, false, null);
-                var18 = false;
+                cd2._setCd(239075328, value3, false, null);
+                flag2 = false;
             }
-            var148 = !var18;
+            flag = !flag2;
         } else {
-            var148 = false;
+            flag = false;
         }
-        if (var148) {
+        if (flag) {
             var levelFx: Fx = this.lDisp.level.fx;
-            var var154: Float = this.wid - 5.0;
-            var var159: Float = 5.0 + Math.random() * (var154 - 5.0);
+            var value4: Float = this.wid - 5.0;
+            var value5: Float = 5.0 + Math.random() * (value4 - 5.0);
             var max2: Float = Math.max(vp.realY - vp.hei * 0.5, this.ymin);
             var min2: Float = Math.min(200.0, this.ymax);
-            levelFx.waterfallDisp(this, var159, max2 + Math.random() * min2, this.displaceSb, this.ymax);
+            levelFx.waterfallDisp(this, value5, max2 + Math.random() * min2, this.displaceSb, this.ymax);
             var levelFx2: Fx = this.lDisp.level.fx;
-            var var177: Float = this.wid - 5.0;
-            var var180: Float = 5.0 + Math.random() * (var177 - 5.0);
+            var value6: Float = this.wid - 5.0;
+            var value7: Float = 5.0 + Math.random() * (value6 - 5.0);
             var max3: Float = Math.max(vp.realY - vp.hei * 0.5, this.ymin);
             var min3: Float = Math.min(200.0, this.ymax);
-            levelFx2.waterfallDisp(this, var180, max3 + Math.random() * min3, this.displaceSb, this.ymax);
+            levelFx2.waterfallDisp(this, value7, max3 + Math.random() * min3, this.displaceSb, this.ymax);
             var levelFx3: Fx = this.lDisp.level.fx;
-            var var200: Float = this.wid - 5.0;
-            var var203: Float = 5.0 + Math.random() * (var200 - 5.0);
+            var value8: Float = this.wid - 5.0;
+            var value9: Float = 5.0 + Math.random() * (value8 - 5.0);
             var max4: Float = Math.max(vp.realY - vp.hei * 0.5, this.ymin);
             var min4: Float = Math.min(200.0, this.ymax);
-            levelFx3.waterfallDisp(this, var203, max4 + Math.random() * min4, this.displaceSb, this.ymax);
+            levelFx3.waterfallDisp(this, value9, max4 + Math.random() * min4, this.displaceSb, this.ymax);
             var levelFx4: Fx = this.lDisp.level.fx;
             var waterfallWidth: Float = this.wid;
-            var var224: Float = Math.random() * waterfallWidth;
+            var value10: Float = Math.random() * waterfallWidth;
             var max5: Float = Math.max(vp.realY - vp.hei * 0.5, this.ymin);
             var min5: Float = Math.min(100.0, this.ymax);
-            levelFx4.waterfallLine(this, var224, max5 + (-50.0 + Math.random() * (min5 - (cast -50))), this.addSb, this.ymax);
+            levelFx4.waterfallLine(this, value10, max5 + (-50.0 + Math.random() * (min5 - (cast -50))), this.addSb, this.ymax);
         }
     }
 

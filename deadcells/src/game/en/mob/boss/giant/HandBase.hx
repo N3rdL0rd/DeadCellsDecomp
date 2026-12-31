@@ -19,11 +19,11 @@ class ShootGridPattern implements hxbit.Serializable {
     @:s public var hei: Int;
 
     public function new(grid: Array<Int>, wid: Int, hei: Int) {
-        var var7 = [];
+        var grid2 = [];
         for (i in 0...grid.length) {
-            var7.push(grid[i] > 0);
+            grid2.push(grid[i] > 0);
         }
-        this.grid = var7;
+        this.grid = grid2;
         this.wid = wid;
         this.hei = hei;
     }
@@ -143,21 +143,21 @@ class HandBase extends en.Mob {
             this.sprScaleX = -1.0;
         }
         var get3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var80: Null<Float> = 0.5;
-        var var82: Null<Float> = 0.5;
-        if (var82 == null) {
-            var82 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var80 == null) {
-            var80 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(get3, (this.right ? "rightHandSpellFront" : "leftHandSpellFront"), 0, null);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var80, Float);
-        pivot2.centerFactorY = cast(var82, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (__dcNs != null) {
@@ -167,21 +167,21 @@ class HandBase extends en.Mob {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var var99: Null<Float> = 0.5;
-        var var31: Null<Float> = 0.5;
-        if (var31 == null) {
-            var31 = 0.0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var99 == null) {
-            var99 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(get2, (this.right ? "rightHandGlow" : "leftHandGlow"), 0, null);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var99, Float);
-        pivot3.centerFactorY = cast(var31, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (__dcNs != null) {
@@ -193,57 +193,57 @@ class HandBase extends en.Mob {
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         this.maskShader = new h3d.shader.AlphaMap(t);
         var maskShaderUvScale__: h3d.Vector = this.maskShader.uvScale;
-        var spr2: HSprite = this.spr;
-        var var53: h2d.col.IPoint;
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
-            var frameData2: FrameData = spr2.frameData;
-            spr2.rawTile.setPosition(frameData2.x, frameData2.y);
-            spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var53 = new h2d.col.IPoint();
-            var checkedPivot = spr2.pivot;
+        var spr: HSprite = this.spr;
+        var iPoint: h2d.col.IPoint;
+        if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
+            var frameData: FrameData = spr.frameData;
+            spr.rawTile.setPosition(frameData.x, frameData.y);
+            spr.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
+            var checkedPivot = spr.pivot;
             if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
-                var53.x = -Std.int(spr2.pivot.coordX + realX2);
-                var53.y = -Std.int(spr2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(spr.pivot.coordX + realX2);
+                iPoint.y = -Std.int(spr.pivot.coordY + realY2);
             } else {
-                var checkedPivot2 = spr2.pivot;
+                var checkedPivot2 = spr.pivot;
                 if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
-                    var53.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
-                    var53.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * spr.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * spr.pivot.centerFactorY + realY2);
                 }
             }
         } else {
-            var rawTileWidth: Float = spr2.rawTile.width;
-            var rawTileHeight: Float = spr2.rawTile.height;
-            var53 = new h2d.col.IPoint();
-            var checkedPivot3 = spr2.pivot;
+            var rawTileWidth: Float = spr.rawTile.width;
+            var rawTileHeight: Float = spr.rawTile.height;
+            iPoint = new h2d.col.IPoint();
+            var checkedPivot3 = spr.pivot;
             if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
-                var53.x = -Std.int(spr2.pivot.coordX);
-                var53.y = -Std.int(spr2.pivot.coordY);
+                iPoint.x = -Std.int(spr.pivot.coordX);
+                iPoint.y = -Std.int(spr.pivot.coordY);
             } else {
-                var checkedPivot4 = spr2.pivot;
+                var checkedPivot4 = spr.pivot;
                 if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
-                    var53.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
-                    var53.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
                 }
             }
         }
-        spr2.rawTile.dx = var53.x;
-        spr2.rawTile.dy = var53.y;
-        maskShaderUvScale__.x = spr2.rawTile.width / t.width * 2.0;
+        spr.rawTile.dx = iPoint.x;
+        spr.rawTile.dy = iPoint.y;
+        maskShaderUvScale__.x = spr.rawTile.width / t.width * 2.0;
         maskShaderUvScale__.y = 1.0;
         maskShaderUvScale__.z = 0.0;
         maskShaderUvScale__.w = 1.0;
         (cast this.glowFx.addShader(this.maskShader) : h3d.shader.AlphaMap);
-        var var204: String = (this.right ? "rightHandOpened" : "leftHandOpened");
-        this.spr.get_anim().registerStateAnim(var204, 0, null, null);
-        var var60: String = (this.right ? "rightHandSpell" : "leftHandSpell");
-        this.spr.get_anim().registerStateAnim(var60, 1, null, () -> this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid);
-        var var64: String = (this.right ? "rightHandClosed" : "leftHandClosed");
-        this.spr.get_anim().registerStateAnim(var64, 2, null, function(): Bool {
+        var str: String = (this.right ? "rightHandOpened" : "leftHandOpened");
+        this.spr.get_anim().registerStateAnim(str, 0, null, null);
+        var str2: String = (this.right ? "rightHandSpell" : "leftHandSpell");
+        this.spr.get_anim().registerStateAnim(str2, 1, null, () -> this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid);
+        var str3: String = (this.right ? "rightHandClosed" : "leftHandClosed");
+        this.spr.get_anim().registerStateAnim(str3, 2, null, function(): Bool {
         if (this.curAction != en.mob.boss.giant.GHAction.GH_Stomp && this.curAction != en.mob.boss.giant.GHAction.GH_Grounded && this.curAction != en.mob.boss.giant.GHAction.GH_DoubleStomp && this.curAction != en.mob.boss.giant.GHAction.GH_StompHell && !this.cd.fastCheck.exists(1075838976) && !this.isChargingSkill("swipe") && !this.isChargingSkill("chargeSuper") && !this.cd.fastCheck.exists(20971520) && this.moveTargetSkill != "bulletHell" && this.moveTargetSkill != "stompHell" && !this.isChargingSkill("bulletHell")) {
             return this.forceClosed;
         }
@@ -285,19 +285,19 @@ class HandBase extends en.Mob {
             this.collisionMode = CollisionMode.Normal;
             return;
         }
-        var var25: Float = (this.cx + this.xr) * 24.0;
-        var var30: Float = (this.cy + this.yr) * 24.0;
+        var value: Float = (this.cx + this.xr) * 24.0;
+        var value2: Float = (this.cy + this.yr) * 24.0;
         var moveTargetX2: Float = this.moveTargetX;
-        if (Math.sqrt((var25 - moveTargetX2) * (var25 - moveTargetX2) + (var30 - this.moveTargetY) * (var30 - this.moveTargetY)) < this.moveTargetTolerance) {
+        if (Math.sqrt((value - moveTargetX2) * (value - moveTargetX2) + (value2 - this.moveTargetY) * (value2 - this.moveTargetY)) < this.moveTargetTolerance) {
             this.moveTargetReached = true;
             this.collisionMode = CollisionMode.Normal;
             if (this.moveTargetSkill != null) {
-                var moveTargetSkill2: String;
-                moveTargetSkill2 = this.moveTargetSkill;
+                var moveTargetSkill: String;
+                moveTargetSkill = this.moveTargetSkill;
                 var oldSkill: OldSkill;
-                oldSkill = super.getOldSkill(moveTargetSkill2);
+                oldSkill = super.getOldSkill(moveTargetSkill);
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                    throw "Not a OldMobSkill: " + moveTargetSkill2;
+                    throw "Not a OldMobSkill: " + moveTargetSkill;
                 }
                 Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                 this.moveTargetSkill = null;
@@ -376,8 +376,8 @@ class HandBase extends en.Mob {
     }
 
     public function getIdleMinTime(): Float {
-        var var2: Float = (this.giant.bossRushModifiers.enabled ? this.giant.bossRushModifiers.idleTimeMultiplier : 1.0);
-        return 1.5 * var2;
+        var idleTimeMultiplier: Float = (this.giant.bossRushModifiers.enabled ? this.giant.bossRushModifiers.idleTimeMultiplier : 1.0);
+        return 1.5 * idleTimeMultiplier;
     }
 
     public function canChoose(): Bool {
@@ -404,32 +404,32 @@ class HandBase extends en.Mob {
         if (this._team == null) {
             e = null;
         } else {
-            var var33: tool.Team = this._team;
-            e = var33.opponentsIterator.reset(var33);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
-            var var38: Float;
-            var38 = (e1.cx + e1.xr) * 24.0;
-            var var46: Float;
-            var46 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-            var var77: Bool;
-            if ((var38 - x) * (var38 - x) + (var46 - y) * (var46 - y) <= 2304.0) {
+            var value: Float;
+            value = (e1.cx + e1.xr) * 24.0;
+            var value2: Float;
+            value2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var flag: Bool;
+            if ((value - x) * (value - x) + (value2 - y) * (value2 - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e1.cd;
-                var var56: Int = 2084569088 | (this.__uid & 2097151);
-                var var59: Float = 0.5 * e1.cd.baseFps;
-                var var25: Bool;
-                if (e1Cd.fastCheck.exists(var56)) {
-                    var25 = true;
+                var n: Int = 2084569088 | (this.__uid & 2097151);
+                var value3: Float = 0.5 * e1.cd.baseFps;
+                var flag2: Bool;
+                if (e1Cd.fastCheck.exists(n)) {
+                    flag2 = true;
                 } else {
-                    e1Cd._setF(var56, var59, false);
-                    var25 = false;
+                    e1Cd._setF(n, value3, false);
+                    flag2 = false;
                 }
-                var77 = !var25;
+                flag = !flag2;
             } else {
-                var77 = false;
+                flag = false;
             }
-            if (var77) {
+            if (flag) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, null);
                 a.addTag(7);
                 a.addTag(9);
@@ -627,19 +627,19 @@ class HandBase extends en.Mob {
             bCx2 = b.cx;
             var bXr: Float;
             bXr = b.xr;
-            var var62: Float;
-            var62 = bCx2 + b.xr;
+            var value: Float;
+            value = bCx2 + b.xr;
             var bCy: Int;
             bCy = b.cy;
             var bCy2: Float;
             bCy2 = b.cy;
             var bYr: Float;
             bYr = b.yr;
-            var var68: Float;
-            var68 = bCy2 + b.yr;
+            var value2: Float;
+            value2 = bCy2 + b.yr;
             var bHei: Float;
             bHei = b.hei;
-            fx2.playAnimOld("shot", var62 * 24.0, var68 * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+            fx2.playAnimOld("shot", value * 24.0, value2 * 24.0 - b.hei * 0.5, this.dir, null, null, null);
             b.maxDist = 480.0;
             b.tail = en.BulletTail.Line(7819992, 1.0, null);
             var bSpr: HSprite;
@@ -685,9 +685,9 @@ class HandBase extends en.Mob {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(1067450368);
-                var audioTmp1 = this._level.lAudio;
-                var loaderTmp1 = hxd.Res.get_loader();
-                audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_giant_stomp_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var audioTmp = this._level.lAudio;
+                var loaderTmp = hxd.Res.get_loader();
+                audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_giant_stomp_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
         }
         if (this._level.game.hasCinematic() || !this.giant.isReady()) {
@@ -730,16 +730,16 @@ class HandBase extends en.Mob {
         this.bump(0.0, -0.2, true);
         this.justGotKilled = true;
         this.stopMove();
-        var audioTmp2 = this._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_giant_fist_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_giant_fist_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         return false;
     }
 
     public override function onStep(): Void {
         super.onStep();
-        var var2: Int = Type.enumIndex(this.curAction);
-        switch (var2) {
+        var enumIndex: Int = Type.enumIndex(this.curAction);
+        switch (enumIndex) {
             case 2:
                 if (this.cd.fastCheck.exists(144703488)) {
                     this.checkStompDamages("stomp");
@@ -760,48 +760,48 @@ class HandBase extends en.Mob {
         if (this._team == null) {
             e = null;
         } else {
-            var var40: tool.Team = this._team;
-            e = var40.opponentsIterator.reset(var40);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
-            var var17: Bool;
+            var flag: Bool;
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
-                var var9: Float;
+                var value: Float;
                 if (e1 == null) {
-                    var9 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var49: Float;
-                    var49 = (this.cx + this.xr) * 24.0;
-                    var var57: Float;
-                    var57 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var63: Float;
-                    var63 = (e1.cx + e1.xr) * 24.0;
-                    var var71: Float;
-                    var71 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                    var9 = Math.sqrt((var49 - var63) * (var49 - var63) + (var57 - var71) * (var57 - var71));
+                    var value2: Float;
+                    value2 = (this.cx + this.xr) * 24.0;
+                    var value3: Float;
+                    value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var value4: Float;
+                    value4 = (e1.cx + e1.xr) * 24.0;
+                    var value5: Float;
+                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
                 }
-                var17 = var9 <= this.radius + e1.radius;
+                flag = value <= this.radius + e1.radius;
             } else {
-                var17 = false;
+                flag = false;
             }
-            var var105: Bool;
-            if (var17) {
+            var flag2: Bool;
+            if (flag) {
                 var e1Cd: tool.Cooldown = e1.cd;
-                var var85: Int = -1614807040 | (this.__uid & 2097151);
+                var n: Int = -1614807040 | (this.__uid & 2097151);
                 var cdBaseFps: Float = e1.cd.baseFps;
-                var var22: Bool;
-                if (e1Cd.fastCheck.exists(var85)) {
-                    var22 = true;
+                var flag3: Bool;
+                if (e1Cd.fastCheck.exists(n)) {
+                    flag3 = true;
                 } else {
-                    e1Cd._setF(var85, cdBaseFps, false);
-                    var22 = false;
+                    e1Cd._setF(n, cdBaseFps, false);
+                    flag3 = false;
                 }
-                var105 = !var22;
+                flag2 = !flag3;
             } else {
-                var105 = false;
+                flag2 = false;
             }
-            if (var105) {
+            if (flag2) {
                 var inf: Rows.MobSkillRow = super.getOldSkillInfos("swipe");
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 tool.atk.AttackUtils.hit(a, e1);
@@ -829,48 +829,48 @@ class HandBase extends en.Mob {
         if (this._team == null) {
             e = null;
         } else {
-            var var32: tool.Team = this._team;
-            e = var32.opponentsIterator.reset(var32);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
-            var var18: Bool;
+            var flag: Bool;
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
-                var var10: Float;
+                var value: Float;
                 if (e1 == null) {
-                    var10 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var41: Float;
-                    var41 = (this.cx + this.xr) * 24.0;
-                    var var49: Float;
-                    var49 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var55: Float;
-                    var55 = (e1.cx + e1.xr) * 24.0;
-                    var var63: Float;
-                    var63 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                    var10 = Math.sqrt((var41 - var55) * (var41 - var55) + (var49 - var63) * (var49 - var63));
+                    var value2: Float;
+                    value2 = (this.cx + this.xr) * 24.0;
+                    var value3: Float;
+                    value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var value4: Float;
+                    value4 = (e1.cx + e1.xr) * 24.0;
+                    var value5: Float;
+                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
                 }
-                var18 = var10 <= this.radius + e1.radius;
+                flag = value <= this.radius + e1.radius;
             } else {
-                var18 = false;
+                flag = false;
             }
-            var var97: Bool;
-            if (var18) {
+            var flag2: Bool;
+            if (flag) {
                 var e1Cd: tool.Cooldown = e1.cd;
-                var var77: Int = -1612709888 | (this.__uid & 2097151);
+                var n: Int = -1612709888 | (this.__uid & 2097151);
                 var cdBaseFps: Float = e1.cd.baseFps;
-                var var23: Bool;
-                if (e1Cd.fastCheck.exists(var77)) {
-                    var23 = true;
+                var flag3: Bool;
+                if (e1Cd.fastCheck.exists(n)) {
+                    flag3 = true;
                 } else {
-                    e1Cd._setF(var77, cdBaseFps, false);
-                    var23 = false;
+                    e1Cd._setF(n, cdBaseFps, false);
+                    flag3 = false;
                 }
-                var97 = !var23;
+                flag2 = !flag3;
             } else {
-                var97 = false;
+                flag2 = false;
             }
-            if (var97) {
+            if (flag2) {
                 var inf: Rows.MobSkillRow = super.getOldSkillInfos(skillInfo);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 tool.atk.AttackUtils.hit(a, e1);
@@ -895,12 +895,12 @@ class HandBase extends en.Mob {
     maskShaderUvScale__.w = 1.0;
     if (this.curAction == en.mob.boss.giant.GHAction.GH_Idle && !this.forceClosed) {
         var spr3: HSprite = this.spr;
-        var var88: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 0.06 + this.__uid) * 2.0;
-        spr3.x = var88;
+        var x: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 0.06 + this.__uid) * 2.0;
+        spr3.x = x;
         var spr4: HSprite = this.spr;
         var y2: Float = spr4.y;
-        var var98: Float = Math.sin(pr.Game.ME.ftime * 0.04 + this.__uid);
-        spr4.y = y2 + var98 * 4.0;
+        var value: Float = Math.sin(pr.Game.ME.ftime * 0.04 + this.__uid);
+        spr4.y = y2 + value * 4.0;
         if (!super.aiLocked()) {
             this.idleTime += super.get_tmod() / 60.0;
         }
@@ -910,9 +910,9 @@ class HandBase extends en.Mob {
             if (!this.cd._hasSetS(-1610612736, 0.015, false)) {
                 var spr5: HSprite = this.spr;
                 var x2: Float = spr5.x;
-                var var6: Float = 2.0 + Math.random() * 2.0;
-                var6 *= Std.random(2) * 2 - 1;
-                spr5.x = x2 + var6;
+                var value2: Float = 2.0 + Math.random() * 2.0;
+                value2 *= Std.random(2) * 2 - 1;
+                spr5.x = x2 + value2;
             }
             if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
@@ -936,17 +936,17 @@ class HandBase extends en.Mob {
         if (chargingOldSkill.chargeF <= 0.01) {
             r = 1.0;
         } else {
-            var var410: Float = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
-            r = var410 < 0.0 ? 0.0 : (var410 > 1.0 ? 1.0 : var410);
+            var value3: Float = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
+            r = value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3);
         }
         this.setGlowAlpha(r, 1);
         if (!this.cd._hasSetS(-1604321280, 0.03, false)) {
             var spr6: HSprite = this.spr;
-            var var42: Float = spr6.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
-            spr6.x = var42;
+            var x3: Float = spr6.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
+            spr6.x = x3;
             var spr7: HSprite = this.spr;
-            var42 = spr7.y + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
-            spr7.y = var42;
+            x3 = spr7.y + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
+            spr7.y = x3;
         }
     } else {
         if (!super.isChargingSkill("bulletHell") && !super.isChargingSkill("stompHell") && this.moveTargetSkill != "bulletHell" && this.moveTargetSkill != "stompHell") {
@@ -995,35 +995,35 @@ class HandBase extends en.Mob {
             if (chargingOldSkill2.chargeF <= 0.01) {
                 r2 = 1.0;
             } else {
-                var var410b: Float = 1.0 - chargingOldSkill2.chargeF / (chargingOldSkill2.chargeMaxF * chargingOldSkill2.chargeMul);
-                r2 = var410b < 0.0 ? 0.0 : (var410b > 1.0 ? 1.0 : var410b);
+                var value4: Float = 1.0 - chargingOldSkill2.chargeF / (chargingOldSkill2.chargeMaxF * chargingOldSkill2.chargeMul);
+                r2 = value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4);
             }
             this.giant.fxChargeBulletGrid(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 128.0, r2, 16737860);
         }
         if (super.isChargingSkill("shootGrid") || this.cd.fastCheck.exists(1082130432)) {
             if (!this.cd._hasSetS(-1602224128, 0.03, false)) {
                 var spr8: HSprite = this.spr;
-                var var487: Float = spr8.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
-                spr8.x = var487;
+                var x4: Float = spr8.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
+                spr8.x = x4;
             }
             if (!this.cd._hasSetS(897581056, 0.06, false)) {
                 this.giant.fxBulletPortal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 64.0, (this.right ? -1 : 1), 16737860);
             }
         }
     }
-    var var545: Int = ((this.right ? -1 : 1) >= 0 ? 1 : -1);
-    if (this.onDirChange != null && this.dir != var545) {
-        this.onDirChange(var545);
+    var dir: Int = ((this.right ? -1 : 1) >= 0 ? 1 : -1);
+    if (this.onDirChange != null && this.dir != dir) {
+        this.onDirChange(dir);
     }
-    @:bypassAccessor this.dir = var545;
+    @:bypassAccessor this.dir = dir;
     var anim2: AnimManager = this.spr.get_anim();
-    var var559: String;
+    var group: String;
     if (!anim2.destroyed && anim2.stack.length > 0) {
-        var559 = anim2.stack[0].group;
+        group = anim2.stack[0].group;
     } else {
-        var559 = null;
+        group = null;
     }
-    if (var559 == (this.right ? "rightHandSpell" : "leftHandSpell")) {
+    if (group == (this.right ? "rightHandSpell" : "leftHandSpell")) {
         var overFx2: HSprite = this.overFx;
         overFx2.x = this.spr.x;
         overFx2.y = this.spr.y;
@@ -1056,7 +1056,7 @@ class HandBase extends en.Mob {
     public function startAction(action: en.mob.boss.giant.GHAction): Void {
         this.move.stop();
         var targetX: Int;
-        var var87: Int;
+        var n: Int;
         switch (action) {
             case GH_Idle, GH_Stomp:
             case GH_Grounded:
@@ -1076,11 +1076,11 @@ class HandBase extends en.Mob {
                 cd2._setF(1084227584, 99999.0 * this.cd.baseFps, false);
             case GH_Swipe:
                 if (this.right) {
-                    var87 = (this.giant.combatZoneCXMax - 1) * 24;
+                    n = (this.giant.combatZoneCXMax - 1) * 24;
                 } else {
-                    var87 = (this.giant.combatZoneCXMin + 1) * 24;
+                    n = (this.giant.combatZoneCXMin + 1) * 24;
                 }
-                this.moveTo(var87, (this.giant.combatZoneCYMax - 1 + 1) * 24, 0.25, "swipe");
+                this.moveTo(n, (this.giant.combatZoneCYMax - 1 + 1) * 24, 0.25, "swipe");
             case GH_ShootGrid:
                 if (this.laserViseOnlyOnNextShoot) {
                     if (!this.giant.bossRushModifiers.enabled) {
@@ -1090,12 +1090,12 @@ class HandBase extends en.Mob {
                     this.laserViseOnlyOnNextShoot = false;
                     this.resetAction();
                 } else {
-                    var var118: Int = (this.right ? (this.giant.combatZoneCXMax - 1) * 24 : (this.giant.combatZoneCXMin + 1) * 24);
+                    var n2: Int = (this.right ? (this.giant.combatZoneCXMax - 1) * 24 : (this.giant.combatZoneCXMin + 1) * 24);
                     this.shootGrid = this.shootGridPatterns.pop();
                     if (this.giant.hasLaserVise()) {
                         this.giant.laserVise();
                     }
-                    this.moveTo(var118, this.getShootY(), 0.25, "shootGrid");
+                    this.moveTo(n2, this.getShootY(), 0.25, "shootGrid");
                 }
             case GH_ChargeSuper:
                 this.moveTo(this.get_idleX(), this.get_idleY(), 0.25, "chargeSuper");
@@ -1129,10 +1129,10 @@ class HandBase extends en.Mob {
             }
             var a: Float = Math.atan2((this.giant.combatZoneCYMax - 1 - 5) * 24 - (this.cy + this.yr) * 24.0, trackX - (this.cx + this.xr) * 24.0);
             var s: Float = 0.04 * cast(super.getOldSkillInfos("stomp").props.move, Float) * super.getMoveSpeedMul();
-            var var99: Float = (this.cx + this.xr) * 24.0;
-            var var104: Float = (this.cy + this.yr) * 24.0;
-            var var113: Float = (this.giant.combatZoneCYMax - 1 - 5) * 24;
-            if ((var99 - trackX) * (var99 - trackX) + (var104 - var113) * (var104 - var113) >= 576.0) {
+            var value: Float = (this.cx + this.xr) * 24.0;
+            var value2: Float = (this.cy + this.yr) * 24.0;
+            var value3: Float = (this.giant.combatZoneCYMax - 1 - 5) * 24;
+            if ((value - trackX) * (value - trackX) + (value2 - value3) * (value2 - value3) >= 576.0) {
                 this.dx += s * Math.cos(a);
                 this.dy += s * Math.sin(a);
             } else {
@@ -1211,8 +1211,8 @@ class HandBase extends en.Mob {
     }
 
     public function updateAction(): Void {
-        var var2: Int = Type.enumIndex(this.curAction);
-        switch (var2) {
+        var enumIndex: Int = Type.enumIndex(this.curAction);
+        switch (enumIndex) {
             case 0:
                 this.doIdle();
             case 1:

@@ -57,10 +57,10 @@ class BreakableTile extends en.Interactive {
     public override function setPosCase(x: Int, y: Int, xr: Null<Float>, yr: Null<Float>): Void {
         this.cx = x;
         this.cy = y;
-        var var10: Float = (xr == null ? 0.3 + Math.random() * 0.39999999999999997 : cast(xr, Float));
-        this.xr = var10;
-        var var11: Float = (yr == null ? 1.0 : cast(yr, Float));
-        this.yr = var11;
+        var xr2: Float = (xr == null ? 0.3 + Math.random() * 0.39999999999999997 : cast(xr, Float));
+        this.xr = xr2;
+        var yr2: Float = (yr == null ? 1.0 : cast(yr, Float));
+        this.yr = yr2;
         super.updateLastSprPos();
     }
 
@@ -101,13 +101,13 @@ class BreakableTile extends en.Interactive {
         if (name == null || rtSpriteZero18 < 0 || !slib2.groups.exists(name) || rtSpriteZero18 >= (slib2.groups.get(name) : LibGroup).frames.length) {
             throw "Unknown group " + name;
         }
-        var var93: LibGroup = (name == null ? slib2.currentGroup : slib2.groups.get(name));
-        var var31: Null<Int> = (rtSpriteRandom18 == null ? Std.random : rtSpriteRandom18)(var93.frames.length);
+        var currentGroup: LibGroup = (name == null ? slib2.currentGroup : slib2.groups.get(name));
+        var n: Null<Int> = (rtSpriteRandom18 == null ? Std.random : rtSpriteRandom18)(currentGroup.frames.length);
         var rtSpriteSmooth26: Null<Bool> = null;
-        if (var31 == null) {
-            var31 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var tile: HSprite = new HSprite(slib2, name, var31);
+        var tile: HSprite = new HSprite(slib2, name, n);
         if (root3 != null) {
             root3.addChild(tile);
         }
@@ -136,12 +136,12 @@ class BreakableTile extends en.Interactive {
             if (rtSpriteZero52 < 0 || !slib3.groups.exists("breakableStampRight") || rtSpriteZero52 >= (slib3.groups.get("breakableStampRight") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampRight";
             }
-            var var133: Null<Int> = (rtSpriteRandom52 == null ? Std.random : rtSpriteRandom52)((slib3.groups.get("breakableStampRight") : LibGroup).frames.length);
+            var n2: Null<Int> = (rtSpriteRandom52 == null ? Std.random : rtSpriteRandom52)((slib3.groups.get("breakableStampRight") : LibGroup).frames.length);
             var rtSpriteSmooth62: Null<Bool> = null;
-            if (var133 == null) {
-                var133 = 0;
+            if (n2 == null) {
+                n2 = 0;
             }
-            var hSprite: HSprite = new HSprite(slib3, "breakableStampRight", var133);
+            var hSprite: HSprite = new HSprite(slib3, "breakableStampRight", n2);
             if (root4 != null) {
                 root4.addChild(hSprite);
             }
@@ -161,12 +161,12 @@ class BreakableTile extends en.Interactive {
             if (rtSpriteZero77 < 0 || !slib4.groups.exists("breakableStampLeft") || rtSpriteZero77 >= (slib4.groups.get("breakableStampLeft") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampLeft";
             }
-            var var160: Null<Int> = (rtSpriteRandom77 == null ? Std.random : rtSpriteRandom77)((slib4.groups.get("breakableStampLeft") : LibGroup).frames.length);
+            var n3: Null<Int> = (rtSpriteRandom77 == null ? Std.random : rtSpriteRandom77)((slib4.groups.get("breakableStampLeft") : LibGroup).frames.length);
             var rtSpriteSmooth87: Null<Bool> = null;
-            if (var160 == null) {
-                var160 = 0;
+            if (n3 == null) {
+                n3 = 0;
             }
-            var hSprite2: HSprite = new HSprite(slib4, "breakableStampLeft", var160);
+            var hSprite2: HSprite = new HSprite(slib4, "breakableStampLeft", n3);
             if (root5 != null) {
                 root5.addChild(hSprite2);
             }
@@ -179,12 +179,12 @@ class BreakableTile extends en.Interactive {
                 hSprite2.smooth = rtSpriteSmooth87;
             }
             this.tileLeft = hSprite2;
-            var tileLeft2: HSprite = this.tileLeft;
-            tileLeft2.x = -0.5;
-            tileLeft2.y = 0.0;
-            var tileRight2: HSprite = this.tileRight;
-            tileRight2.x = 1.0;
-            tileRight2.y = 0.0;
+            var tileLeft: HSprite = this.tileLeft;
+            tileLeft.x = -0.5;
+            tileLeft.y = 0.0;
+            var tileRight: HSprite = this.tileRight;
+            tileRight.x = 1.0;
+            tileRight.y = 0.0;
             var tileRightPivot: SpritePivot = this.tileRight.pivot;
             tileRightPivot.centerFactorX = -0.75;
             tileRightPivot.centerFactorY = 0.0;
@@ -209,12 +209,12 @@ class BreakableTile extends en.Interactive {
             if (rtSpriteZero129 < 0 || !slib5.groups.exists("breakableStampUp") || rtSpriteZero129 >= (slib5.groups.get("breakableStampUp") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampUp";
             }
-            var var234: Null<Int> = (rtSpriteRandom129 == null ? Std.random : rtSpriteRandom129)((slib5.groups.get("breakableStampUp") : LibGroup).frames.length);
+            var n4: Null<Int> = (rtSpriteRandom129 == null ? Std.random : rtSpriteRandom129)((slib5.groups.get("breakableStampUp") : LibGroup).frames.length);
             var rtSpriteSmooth139: Null<Bool> = null;
-            if (var234 == null) {
-                var234 = 0;
+            if (n4 == null) {
+                n4 = 0;
             }
-            var hSprite3: HSprite = new HSprite(slib5, "breakableStampUp", var234);
+            var hSprite3: HSprite = new HSprite(slib5, "breakableStampUp", n4);
             if (root6 != null) {
                 root6.addChild(hSprite3);
             }
@@ -234,12 +234,12 @@ class BreakableTile extends en.Interactive {
             if (rtSpriteZero154 < 0 || !slib6.groups.exists("breakableStampDown") || rtSpriteZero154 >= (slib6.groups.get("breakableStampDown") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampDown";
             }
-            var var268: Null<Int> = (rtSpriteRandom154 == null ? Std.random : rtSpriteRandom154)((slib6.groups.get("breakableStampDown") : LibGroup).frames.length);
+            var n5: Null<Int> = (rtSpriteRandom154 == null ? Std.random : rtSpriteRandom154)((slib6.groups.get("breakableStampDown") : LibGroup).frames.length);
             var rtSpriteSmooth164: Null<Bool> = null;
-            if (var268 == null) {
-                var268 = 0;
+            if (n5 == null) {
+                n5 = 0;
             }
-            var hSprite4: HSprite = new HSprite(slib6, "breakableStampDown", var268);
+            var hSprite4: HSprite = new HSprite(slib6, "breakableStampDown", n5);
             if (root7 != null) {
                 root7.addChild(hSprite4);
             }
@@ -252,12 +252,12 @@ class BreakableTile extends en.Interactive {
                 hSprite4.smooth = rtSpriteSmooth164;
             }
             this.tileDown = hSprite4;
-            var tileUp2: HSprite = this.tileUp;
-            tileUp2.x = 0.0;
-            tileUp2.y = 1.0;
-            var tileDown2: HSprite = this.tileDown;
-            tileDown2.x = 0.0;
-            tileDown2.y = -0.5;
+            var tileUp: HSprite = this.tileUp;
+            tileUp.x = 0.0;
+            tileUp.y = 1.0;
+            var tileDown: HSprite = this.tileDown;
+            tileDown.x = 0.0;
+            tileDown.y = -0.5;
             var tileUpPivot: SpritePivot = this.tileUp.pivot;
             tileUpPivot.centerFactorX = 0.0;
             tileUpPivot.centerFactorY = 1.0;
@@ -278,9 +278,9 @@ class BreakableTile extends en.Interactive {
     }
 
     public override function disposeGfx(): Void {
-        var root2: h2d.Object = this.root;
-        if (root2 != null && root2.parent != null) {
-            root2.parent.removeChild(root2);
+        var root: h2d.Object = this.root;
+        if (root != null && root.parent != null) {
+            root.parent.removeChild(root);
         }
         super.disposeGfx();
     }
@@ -310,14 +310,14 @@ class BreakableTile extends en.Interactive {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
-        var var3: Int;
+        var dir: Int;
         if (a.carrier != null) {
-            var var6: Entity = (a.carrier != null ? a.carrier : a.source);
-            var3 = var6.dir;
+            var carrier: Entity = (a.carrier != null ? a.carrier : a.source);
+            dir = carrier.dir;
         } else {
-            var3 = a.dirSourceToTarget();
+            dir = a.dirSourceToTarget();
         }
-        this.lastHitDir = var3;
+        this.lastHitDir = dir;
         this.lastReceivedAtkSource = a.source;
     }
 
@@ -327,50 +327,50 @@ class BreakableTile extends en.Interactive {
         var dirTo: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.shake = 1.5;
         this._level.fx.hitLines((this.cx + this.xr) * 24.0 + 24.0 * (this.cwid * 0.5) * dirTo, (this.cy + this.yr) * 24.0 - this.hei * 0.5, dirTo, 16777215, null, 5, 7);
-        var var58: Null<Bool> = true;
-        if (var58 == null) {
-            var58 = false;
+        var flag: Null<Bool> = true;
+        if (flag == null) {
+            flag = false;
         }
-        var e: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, var58, true);
+        var e: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag, true);
         e.init();
         e.xr = 0.25;
         e.yr = 0.5;
-        var var68: Int = this.lastHitDir * 2;
-        var var73: Float = Math.random() * 0.4;
-        e.bump(var68 + (-0.2 + var73), -0.2 + Math.random() * 0.4, null);
-        var var82: Null<Bool> = true;
-        if (var82 == null) {
-            var82 = false;
+        var n: Int = this.lastHitDir * 2;
+        var value: Float = Math.random() * 0.4;
+        e.bump(n + (-0.2 + value), -0.2 + Math.random() * 0.4, null);
+        var flag2: Null<Bool> = true;
+        if (flag2 == null) {
+            flag2 = false;
         }
-        var e1: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, var82, true);
+        var e1: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag2, true);
         e1.init();
         e1.xr = 0.5;
         e1.yr = 0.5;
-        var var95: Int = this.lastHitDir * 2;
-        var var100: Float = Math.random() * 0.4;
-        e1.bump(var95 + (-0.2 + var100), -0.2 + Math.random() * 0.4, null);
-        var var109: Null<Bool> = true;
-        if (var109 == null) {
-            var109 = false;
+        var n2: Int = this.lastHitDir * 2;
+        var value2: Float = Math.random() * 0.4;
+        e1.bump(n2 + (-0.2 + value2), -0.2 + Math.random() * 0.4, null);
+        var flag3: Null<Bool> = true;
+        if (flag3 == null) {
+            flag3 = false;
         }
-        var e11: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, var109, true);
+        var e11: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag3, true);
         e11.init();
         e11.xr = 0.25;
         e11.yr = 1.0;
-        var var122: Int = this.lastHitDir * 2;
-        var var127: Float = Math.random() * 0.4;
-        e11.bump(var122 + (-0.2 + var127), -0.2 + Math.random() * 0.4, null);
-        var var136: Null<Bool> = true;
-        if (var136 == null) {
-            var136 = false;
+        var n3: Int = this.lastHitDir * 2;
+        var value3: Float = Math.random() * 0.4;
+        e11.bump(n3 + (-0.2 + value3), -0.2 + Math.random() * 0.4, null);
+        var flag4: Null<Bool> = true;
+        if (flag4 == null) {
+            flag4 = false;
         }
-        e = new en.GroundPart(this._level, this.cx, this.cy, a.source, var136, true);
+        e = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag4, true);
         e.init();
         e.xr = 0.5;
         e.yr = 1.0;
-        var var149: Int = this.lastHitDir * 2;
-        var var154: Float = Math.random() * 0.4;
-        e.bump(var149 + (-0.2 + var154), -0.2 + Math.random() * 0.4, null);
+        var n4: Int = this.lastHitDir * 2;
+        var value4: Float = Math.random() * 0.4;
+        e.bump(n4 + (-0.2 + value4), -0.2 + Math.random() * 0.4, null);
     }
 
     public override function onDie(): Void {
@@ -434,34 +434,34 @@ class BreakableTile extends en.Interactive {
             }
         }
         var map7: LevelMap = this._level.map;
-        var var193: Int = this.cx - 1;
+        var n: Int = this.cx - 1;
         var cy2: Int = this.cy;
-        var var197: Bool = (var193 >= 0 && var193 < map7.wid && cy2 >= 0 && cy2 < map7.hei ? map7.collisions[var193 + cy2 * map7.wid] & 1 != 0 : true);
-        if (var197) {
+        var flag: Bool = (n >= 0 && n < map7.wid && cy2 >= 0 && cy2 < map7.hei ? map7.collisions[n + cy2 * map7.wid] & 1 != 0 : true);
+        if (flag) {
             this.removeSpotLogic(this.cx - 1, this.cy);
             this.setColSpotLogic(this._level, this.cx - 1, this.cy);
         }
         var map4: LevelMap = this._level.map;
-        var var203: Int = this.cx + 1;
+        var n2: Int = this.cx + 1;
         var cy3: Int = this.cy;
-        var var207: Bool = (var203 >= 0 && var203 < map4.wid && cy3 >= 0 && cy3 < map4.hei ? map4.collisions[var203 + cy3 * map4.wid] & 1 != 0 : true);
-        if (var207) {
+        var flag2: Bool = (n2 >= 0 && n2 < map4.wid && cy3 >= 0 && cy3 < map4.hei ? map4.collisions[n2 + cy3 * map4.wid] & 1 != 0 : true);
+        if (flag2) {
             this.removeSpotLogic(this.cx + 1, this.cy);
             this.setColSpotLogic(this._level, this.cx + 1, this.cy);
         }
         var map5: LevelMap = this._level.map;
         var cx2: Int = this.cx;
-        var var213: Int = this.cy - 1;
-        var var216: Bool = (cx2 >= 0 && cx2 < map5.wid && var213 >= 0 && var213 < map5.hei ? map5.collisions[cx2 + var213 * map5.wid] & 1 != 0 : true);
-        if (var216) {
+        var n3: Int = this.cy - 1;
+        var flag3: Bool = (cx2 >= 0 && cx2 < map5.wid && n3 >= 0 && n3 < map5.hei ? map5.collisions[cx2 + n3 * map5.wid] & 1 != 0 : true);
+        if (flag3) {
             this.removeSpotLogic(this.cx, this.cy - 1);
             this.setColSpotLogic(this._level, this.cx, this.cy - 1);
         }
         var map6: LevelMap = this._level.map;
         var cx3: Int = this.cx;
-        var var224: Int = this.cy + 1;
-        var var227: Bool = (cx3 >= 0 && cx3 < map6.wid && var224 >= 0 && var224 < map6.hei ? map6.collisions[cx3 + var224 * map6.wid] & 1 != 0 : true);
-        if (var227) {
+        var n4: Int = this.cy + 1;
+        var flag4: Bool = (cx3 >= 0 && cx3 < map6.wid && n4 >= 0 && n4 < map6.hei ? map6.collisions[cx3 + n4 * map6.wid] & 1 != 0 : true);
+        if (flag4) {
             this.removeSpotLogic(this.cx, this.cy + 1);
             this.setColSpotLogic(this._level, this.cx, this.cy + 1);
         }
@@ -489,79 +489,79 @@ class BreakableTile extends en.Interactive {
             lvl.map.addSpot(20, cx - 1, cy);
         }
         var lvlMap7: LevelMap = lvl.map;
-        var var111: Bool;
+        var flag: Bool;
         if (!(lvlMap7.hasColl(cx - 1, cy))) {
             var lvlMap2: LevelMap = lvl.map;
-            var var94: Int = cx - 1;
-            var111 = !(lvlMap2.hasColl(var94, cy - 1));
+            var n: Int = cx - 1;
+            flag = !(lvlMap2.hasColl(n, cy - 1));
         } else {
-            var111 = false;
+            flag = false;
         }
-        var var129: Bool;
-        if (var111) {
+        var flag2: Bool;
+        if (flag) {
             var lvlMap8: LevelMap = lvl.map;
-            var129 = !(cx >= 0 && cx < lvlMap8.wid && cy >= 0 && cy < lvlMap8.hei && lvlMap8.collisions[cx + cy * lvlMap8.wid] & 512 != 0);
+            flag2 = !(cx >= 0 && cx < lvlMap8.wid && cy >= 0 && cy < lvlMap8.hei && lvlMap8.collisions[cx + cy * lvlMap8.wid] & 512 != 0);
         } else {
-            var129 = false;
+            flag2 = false;
         }
-        if (var129) {
+        if (flag2) {
             lvl.map.addSpot(10, cx - 1, cy);
         }
         var lvlMap9: LevelMap = lvl.map;
-        var var175: Bool;
+        var flag3: Bool;
         if (!(lvlMap9.hasColl(cx + 1, cy))) {
             var lvlMap3: LevelMap = lvl.map;
-            var var157: Int = cx + 1;
-            var175 = !(lvlMap3.hasColl(var157, cy - 1));
+            var n2: Int = cx + 1;
+            flag3 = !(lvlMap3.hasColl(n2, cy - 1));
         } else {
-            var175 = false;
+            flag3 = false;
         }
-        var var193: Bool;
-        if (var175) {
+        var flag4: Bool;
+        if (flag3) {
             var lvlMap10: LevelMap = lvl.map;
-            var193 = !(cx >= 0 && cx < lvlMap10.wid && cy >= 0 && cy < lvlMap10.hei && lvlMap10.collisions[cx + cy * lvlMap10.wid] & 512 != 0);
+            flag4 = !(cx >= 0 && cx < lvlMap10.wid && cy >= 0 && cy < lvlMap10.hei && lvlMap10.collisions[cx + cy * lvlMap10.wid] & 512 != 0);
         } else {
-            var193 = false;
+            flag4 = false;
         }
-        if (var193) {
+        if (flag4) {
             lvl.map.addSpot(9, cx + 1, cy);
         }
         var lvlMap11: LevelMap = lvl.map;
-        var var238: Bool;
+        var flag5: Bool;
         if (!(lvlMap11.hasColl(cx - 1, cy))) {
             var lvlMap4: LevelMap = lvl.map;
-            var238 = !(lvlMap4.hasColl(cx, cy - 1));
+            flag5 = !(lvlMap4.hasColl(cx, cy - 1));
         } else {
-            var238 = false;
+            flag5 = false;
         }
-        var var258: Bool;
-        if (var238) {
+        var flag6: Bool;
+        if (flag5) {
             var lvlMap12: LevelMap = lvl.map;
-            var258 = !(lvlMap12.hasColl(cx, cy - 2));
+            flag6 = !(lvlMap12.hasColl(cx, cy - 2));
         } else {
-            var258 = false;
+            flag6 = false;
         }
-        if (var258) {
+        if (flag6) {
             lvl.map.addSpot(15, cx - 1, cy);
             lvl.map.addSpot(15, cx - 1, cy + 1);
             lvl.map.addSpot(15, cx - 1, cy + 2);
         }
         var lvlMap13: LevelMap = lvl.map;
-        var var318: Bool;
+        var flag7: Bool;
         if (!(lvlMap13.hasColl(cx + 1, cy))) {
             var lvlMap5: LevelMap = lvl.map;
-            var318 = !(lvlMap5.hasColl(cx, cy - 1));
+            flag7 = !(lvlMap5.hasColl(cx, cy - 1));
         } else {
-            var318 = false;
+            flag7 = false;
         }
-        var var338: Bool;
-        if (var318) {
+        var flag8: Bool;
+        if (flag7) {
             var lvlMap14: LevelMap = lvl.map;
-            var338 = !(lvlMap14.hasColl(cx, cy - 2));
+            flag8 = !(lvlMap14.hasColl(cx, cy - 2));
         } else {
-            var338 = false;
+            flag8 = false;
         }
-        if (var338) {
+        if (flag8) {
             lvl.map.addSpot(14, cx + 1, cy);
             lvl.map.addSpot(14, cx + 1, cy + 1);
             lvl.map.addSpot(14, cx + 1, cy + 2);
@@ -595,9 +595,9 @@ class BreakableTile extends en.Interactive {
             var h: en.Hero = this._level.game.hero;
             if (h.life > 0 && !h.destroyed && h.canBreakTiles()) {
                 if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1) && h.cy == this.cy) {
-                    var var43: Float;
-                    var43 = h.cx - this.cx;
-                    if ((var43 < 0.0 ? -var43 : var43) <= 2.0 && !this.cd._hasSetF(421527552, this.cd.baseFps, false)) {
+                    var value: Float;
+                    value = h.cx - this.cx;
+                    if ((value < 0.0 ? -value : value) <= 2.0 && !this.cd._hasSetF(421527552, this.cd.baseFps, false)) {
                         tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                         this.destroyBreakableAbove(null);
                     }

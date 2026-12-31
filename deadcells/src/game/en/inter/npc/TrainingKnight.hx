@@ -22,8 +22,8 @@ class TrainingKnight extends en.inter.Npc {
             this.isInMobsRoom = true;
             super.autoPlace(r, "trainingKnightMobs", -1);
         } else {
-            var progress2: Int = this.progress;
-            switch (progress2) {
+            var progress: Int = this.progress;
+            switch (progress) {
                 case 0, 1, 2:
                     super.autoPlace(r, "trainingKnightEntrance", -1);
                 default:
@@ -89,8 +89,8 @@ class TrainingKnight extends en.inter.Npc {
     }
 
     public function onCompleteProgress(): Void {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        var3.story.incNpcProgress(this.npcId);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.incNpcProgress(this.npcId);
         this.onComplete();
     }
 
@@ -174,8 +174,8 @@ class TrainingKnight extends en.inter.Npc {
                 gc.onSkip = this.onCompleteProgress;
             }
         } else {
-            var progress2: Int = this.progress;
-            switch (progress2) {
+            var progress: Int = this.progress;
+            switch (progress) {
                 case 0:
                     this.setHeadFlip(false);
                     var gc1: GameCinematic = new GameCinematic();
@@ -208,58 +208,58 @@ class TrainingKnight extends en.inter.Npc {
                     var sentenceIndex: Int = Std.random(3);
                     switch (sentenceIndex) {
                         case 0:
-                            var var232: String = GetText.inlineL113(Lang.t, "Hello again! || TutoKnight training room emote", null);
+                            var inlineL113: String = GetText.inlineL113(Lang.t, "Hello again! || TutoKnight training room emote", null);
                             if (this.life > 0 && !this.destroyed) {
-                                super.say(var232, null, null, null);
+                                super.say(inlineL113, null, null, null);
                                 if (this.lastSay != null) {
                                     var cd3: tool.Cooldown = this.cd;
                                     var cd4: tool.Cooldown = this.cd;
                                     var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
-                                    var var241: Float;
+                                    var frames: Float;
                                     if (get3 == null) {
-                                        var241 = 0.0;
+                                        frames = 0.0;
                                     } else {
-                                        var241 = get3.frames;
+                                        frames = get3.frames;
                                     }
-                                    cd3._setF(226492416, var241 / this.cd.baseFps * 0.7 * cd4.baseFps, false);
+                                    cd3._setF(226492416, frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                                     this.lastSay.hideBg();
                                     this.lastSay.tf.set_textColor(16777215);
                                 }
                             }
                         case 1:
-                            var var280: String = GetText.inlineL113(Lang.t, "It's great to see you invested in your training!", null);
+                            var inlineL113_2: String = GetText.inlineL113(Lang.t, "It's great to see you invested in your training!", null);
                             if (this.life > 0 && !this.destroyed) {
-                                super.say(var280, null, null, null);
+                                super.say(inlineL113_2, null, null, null);
                                 if (this.lastSay != null) {
                                     var cd5: tool.Cooldown = this.cd;
                                     var cd6: tool.Cooldown = this.cd;
                                     var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
-                                    var var295: Float;
+                                    var frames2: Float;
                                     if (get5 == null) {
-                                        var295 = 0.0;
+                                        frames2 = 0.0;
                                     } else {
-                                        var295 = get5.frames;
+                                        frames2 = get5.frames;
                                     }
-                                    cd5._setF(226492416, var295 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
+                                    cd5._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                                     this.lastSay.hideBg();
                                     this.lastSay.tf.set_textColor(16777215);
                                 }
                             }
                         case 2:
-                            var var336: String = GetText.inlineL113(Lang.t, "No pain, no gain!", null);
+                            var inlineL113_3: String = GetText.inlineL113(Lang.t, "No pain, no gain!", null);
                             if (this.life > 0 && !this.destroyed) {
-                                super.say(var336, null, null, null);
+                                super.say(inlineL113_3, null, null, null);
                                 if (this.lastSay != null) {
                                     var cd7: tool.Cooldown = this.cd;
                                     var cd8: tool.Cooldown = this.cd;
                                     var get7: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
-                                    var var351: Float;
+                                    var frames3: Float;
                                     if (get7 == null) {
-                                        var351 = 0.0;
+                                        frames3 = 0.0;
                                     } else {
-                                        var351 = get7.frames;
+                                        frames3 = get7.frames;
                                     }
-                                    cd7._setF(226492416, var351 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
+                                    cd7._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                                     this.lastSay.hideBg();
                                     this.lastSay.tf.set_textColor(16777215);
                                 }
@@ -277,9 +277,9 @@ class TrainingKnight extends en.inter.Npc {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.fastCheck.exists(884998144)) {
-            var spr2: HSprite = this.spr;
-            var var23: Float = tool.Cooldown.inlineL243(spr2.x, (1.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, 884998144);
-            spr2.x = var23;
+            var spr: HSprite = this.spr;
+            var inlineL243: Float = tool.Cooldown.inlineL243(spr.x, (1.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, 884998144);
+            spr.x = inlineL243;
         }
     }
 
@@ -288,16 +288,16 @@ class TrainingKnight extends en.inter.Npc {
         var h: en.Hero = this._level.game.hero;
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var20: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var var14: Bool;
-            if (var20 != this.dir) {
-                var var36: Float;
-                var36 = this._level.game.hero.cx - this.cx;
-                var14 = (var36 < 0.0 ? -var36 : var36) >= 2.0;
+            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var flag: Bool;
+            if (dir != this.dir) {
+                var value: Float;
+                value = this._level.game.hero.cx - this.cx;
+                flag = (value < 0.0 ? -value : value) >= 2.0;
             } else {
-                var14 = false;
+                flag = false;
             }
-            this.setHeadFlip(var14);
+            this.setHeadFlip(flag);
         }
     }
 

@@ -20,17 +20,17 @@ class Tumulus extends level.LevelStruct {
         var addFlag2: RoomNode = super.createNode(null, "TU_BasicEntrance", null, "start").addFlag(RoomFlag.Outside);
         var addFlag3: RoomNode = super.createNode(null, "TU_LastTeleport", null, "end").addFlag(RoomFlag.Outside);
         addFlag3.set_parent(addFlag2);
-        var createExit2: RoomNode = super.createExit("T_AfterTumulus", "TU_ElevatorExit", null, "exitCrypt");
-        createExit2.set_parent(addFlag3);
-        super.createExit("T_Cliff", "TU_CliffExit", null, "exitCliff").set_parent(createExit2);
+        var createExit: RoomNode = super.createExit("T_AfterTumulus", "TU_ElevatorExit", null, "exitCrypt");
+        createExit.set_parent(addFlag3);
+        super.createExit("T_Cliff", "TU_CliffExit", null, "exitCliff").set_parent(createExit);
         var counter: Int = 0;
         super.createNode("Combat", null, 89, "rock" + counter++).addFlag(RoomFlag.Outside).addBefore(super.getId("end"), null);
         this.createLargeBuildingBefore(super.getId("end"), counter++, true);
         this.createBuildingBefore(super.getId("end"), counter++, true);
-        var rng2: Rand = this.rng;
-        var var65: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var65;
-        var arenaFirst: Bool = (Std.int(var65) & 1073741823) % 10007 / 10007.0 < 0.5;
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        var arenaFirst: Bool = (Std.int(seed) & 1073741823) % 10007 / 10007.0 < 0.5;
         var id3: RoomNode = super.getId("rockR1");
         super.createNode("Combat", null, (arenaFirst ? 90 : 89), "rock" + counter++).addFlag(RoomFlag.Outside).set_parent(id3);
         var temp: RoomNode = super.createNode("Combat", null, (!arenaFirst ? 90 : 89), "rock" + counter++).addFlag(RoomFlag.Outside).setConstraint(LinkConstraint.LeftOnly);
@@ -40,19 +40,19 @@ class Tumulus extends level.LevelStruct {
 
     public function createBuildingBefore(tr: RoomNode, counter: Int, withZDoor: Bool): Void {
         var parts: Array<RoomNode> = ([] : Array<RoomNode>);
-        var var12: Null<Int> = (withZDoor ? 87 : 86);
-        super.createNode("Combat", null, var12, "rockL" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: false }).addBefore(tr, null).addToList(parts, null);
-        var var36: Null<Int> = (withZDoor ? 87 : 86);
-        super.createNode("Combat", null, var36, "rockR" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: true }).addBefore(tr, null).addToList(parts, null).setConstraint(LinkConstraint.RightOnly).setChildPriority(2);
+        var n: Null<Int> = (withZDoor ? 87 : 86);
+        super.createNode("Combat", null, n, "rockL" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: false }).addBefore(tr, null).addToList(parts, null);
+        var n2: Null<Int> = (withZDoor ? 87 : 86);
+        super.createNode("Combat", null, n2, "rockR" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: true }).addBefore(tr, null).addToList(parts, null).setConstraint(LinkConstraint.RightOnly).setChildPriority(2);
     }
 
     public function createLargeBuildingBefore(tr: RoomNode, counter: Int, withZDoor: Bool): Void {
         var parts: Array<RoomNode> = ([] : Array<RoomNode>);
-        var var12: Null<Int> = (withZDoor ? 87 : 86);
-        super.createNode("Combat", null, var12, "rockL" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: false }).addBefore(tr, null).addToList(parts, null);
+        var n: Null<Int> = (withZDoor ? 87 : 86);
+        super.createNode("Combat", null, n, "rockL" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: false }).addBefore(tr, null).addToList(parts, null);
         super.createNode("Combat", null, 88, "rockM" + counter).addFlag(RoomFlag.Outside).addBefore(tr, null).addToList(parts, null);
-        var var53: Null<Int> = (withZDoor ? 87 : 86);
-        super.createNode("Combat", null, var53, "rockR" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: true }).addBefore(tr, null).addToList(parts, null).setConstraint(LinkConstraint.RightOnly).setChildPriority(2);
+        var n2: Null<Int> = (withZDoor ? 87 : 86);
+        super.createNode("Combat", null, n2, "rockR" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: true }).addBefore(tr, null).addToList(parts, null).setConstraint(LinkConstraint.RightOnly).setChildPriority(2);
     }
 
     public function replaceByRunicZDoor(roomToFill: RoomNode, content: RoomNode, neededRunes: Int, clue: ZDoorContentClue, combatRooms: Null<Int>, combatGroup: Null<Int>): RoomNode {
@@ -90,8 +90,8 @@ class Tumulus extends level.LevelStruct {
             cross = addGenData2;
             sub = cross;
             i = 0;
-            var var77: Int = cast(combatRooms, Int) - 1;
-            while (i < var77) {
+            var n: Int = cast(combatRooms, Int) - 1;
+            while (i < n) {
                 i++;
                 var addGenData3: RoomNode;
                 addGenData3 = super.createNode("Combat", null, combatGroup, null).addGenData({ specificBiome: "TumulusInt" });
@@ -100,11 +100,11 @@ class Tumulus extends level.LevelStruct {
             }
             super.createNode("Combat", null, combatGroup, null).addGenData({ specificBiome: "TumulusInt" }).set_parent(cross);
         } else {
-            var var94: Int = cast(combatRooms, Int);
+            var combatRooms2: Int = cast(combatRooms, Int);
             var addGenData4: RoomNode;
-            var var107: Int;
+            var n2: Int;
             var addGenData6: RoomNode;
-            switch (var94) {
+            switch (combatRooms2) {
                 case 0:
                 case 1:
                     addGenData6 = super.createNode("Combat", null, combatGroup, null).addGenData({ specificBiome: "TumulusInt" });
@@ -116,8 +116,8 @@ class Tumulus extends level.LevelStruct {
                     cross = addGenData4;
                     sub = cross;
                     i = 0;
-                    var107 = cast(combatRooms, Int) - 1;
-                    while (i < var107) {
+                    n2 = cast(combatRooms, Int) - 1;
+                    while (i < n2) {
                         i++;
                         var addGenData5: RoomNode;
                         addGenData5 = super.createNode("Combat", null, combatGroup, null).addGenData({ specificBiome: "TumulusInt" });
@@ -144,16 +144,16 @@ class Tumulus extends level.LevelStruct {
     public override function buildSecondaryRooms(): Void {
         var node: RoomNode = super.getId("rock0");
         var rng2: Rand = this.rng;
-        var var29: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var29;
-        var shouldFlipped: Bool = ((Std.int(var29) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
+        var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed;
+        var shouldFlipped: Bool = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
         super.createNode("Combat", null, 93, "stones").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
         super.createNode("Combat", null, 93, "stones").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
         node = super.getId("rockL1");
         var rng3: Rand = this.rng;
-        var var67: Float = (rng3.seed * 16807.0) % 2147483647.0;
-        rng3.seed = var67;
-        shouldFlipped = ((Std.int(var67) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
+        var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+        rng3.seed = seed2;
+        shouldFlipped = ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
         super.createNode("Combat", null, 92, "stones").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
         super.createNode("Corridor", null, 94, "stonesZDoor").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
         super.createNode("Combat", null, 92, "stones").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
@@ -163,9 +163,9 @@ class Tumulus extends level.LevelStruct {
         super.createNode("Combat", null, 92, "stones").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
         node = super.getId("rock3");
         var rng4: Rand = this.rng;
-        var var169: Float = (rng4.seed * 16807.0) % 2147483647.0;
-        rng4.seed = var169;
-        shouldFlipped = ((Std.int(var169) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
+        var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
+        rng4.seed = seed3;
+        shouldFlipped = ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
         super.createNode("Combat", null, 93, "stones").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
         super.createNode("Combat", null, 92, "stones").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
         node = super.getId("rockL2");
@@ -175,21 +175,21 @@ class Tumulus extends level.LevelStruct {
         super.createNode("Combat", null, 92, "stones").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
         node = super.getId("end");
         var rng5: Rand = this.rng;
-        var var271: Float = (rng5.seed * 16807.0) % 2147483647.0;
-        rng5.seed = var271;
-        shouldFlipped = ((Std.int(var271) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
+        var seed4: Float = (rng5.seed * 16807.0) % 2147483647.0;
+        rng5.seed = seed4;
+        shouldFlipped = ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
         super.createNode("Combat", null, 92, "stones").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
         super.createNode("Combat", null, 92, "stones").addGenData({ shouldBeFlipped: shouldFlipped }).addFlag(RoomFlag.Outside).addBetween(node.parent.uid, node.uid, null);
     }
 
     public override function addTeleports(): Void {
-        var var1: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (var10.children.length == 0 && !var10.isInZBranch()) {
-                var1.push(var10);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (item.children.length == 0 && !item.isInZBranch()) {
+                roomNodes.push(item);
             }
         }
-        var branches: Array<RoomNode> = var1;
+        var branches: Array<RoomNode> = roomNodes;
         var room: RoomNode = null;
         for (room_it in branches) {
             room = room_it;
@@ -227,10 +227,10 @@ class Tumulus extends level.LevelStruct {
         start = super.createNode("GenericZDoor", null, null, null).addGenData({ specificBiome: "TumulusInt" });
         var sub: RoomNode = start;
         for (node in super.createCursedChestNodes(1.0)) {
-            var addGenData2: RoomNode;
-            addGenData2 = node.addGenData({ specificBiome: "TumulusInt" });
-            addGenData2.set_parent(sub);
-            sub = addGenData2;
+            var addGenData: RoomNode;
+            addGenData = node.addGenData({ specificBiome: "TumulusInt" });
+            addGenData.set_parent(sub);
+            sub = addGenData;
         }
         var createNode4: RoomNode = super.createNode("EntranceTeleport", null, null, null);
         createNode4.set_parent(sub);
@@ -250,23 +250,23 @@ class Tumulus extends level.LevelStruct {
             zDoorTypeDeck.push(ZDoorContentClue.CShop);
         }
         zDoorTypeDeck.shuffle();
-        var var101: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var104 in this.all) {
-            if (var104.group != 89 && var104.group != 94 || var104.zChildren.length != 0) {
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (item.group != 89 && item.group != 94 || item.zChildren.length != 0) {
                 continue;
             }
-            var101.push(var104);
+            roomNodes.push(item);
         }
-        var allZDoors: Array<RoomNode> = var101;
-        var var117: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var121 in this.all) {
-            if (var121.group == 87) {
-                var117.push(var121);
+        var allZDoors: Array<RoomNode> = roomNodes;
+        var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item2 in this.all) {
+            if (item2.group == 87) {
+                roomNodes2.push(item2);
             }
         }
-        allZDoors = cast allZDoors.concat(var117);
-        var var128: Int = nbTreasure + nbShop;
-        for (i in 0...var128) {
+        allZDoors = cast allZDoors.concat(roomNodes2);
+        var n: Int = nbTreasure + nbShop;
+        for (i in 0...n) {
             var zdoorRoom: RoomNode;
             zdoorRoom = allZDoors[i];
             start = super.createNode("GenericZDoor", null, null, null).addGenData({ specificBiome: "TumulusInt" });
@@ -295,9 +295,9 @@ class Tumulus extends level.LevelStruct {
             zdoorRoom.addZChild(start, zDoorClue);
         }
         var allAntichambers: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var174 in this.all) {
-            if (var174.group == 88) {
-                allAntichambers.push(var174);
+        for (item3 in this.all) {
+            if (item3.group == 88) {
+                allAntichambers.push(item3);
             }
         }
         if (allAntichambers.length > 0) {
@@ -306,13 +306,13 @@ class Tumulus extends level.LevelStruct {
             zDoor.addGenData({ zDoorType: ZDoorType.TumulusAntichamber });
             zDoor.addZChild(start, null);
         }
-        var var43: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var203 in this.all) {
-            if (var203.group == 87 && var203.spawnDistance >= 2 && var203.zChildren.length == 0) {
-                var43.push(var203);
+        var roomNodes3: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item4 in this.all) {
+            if (item4.group == 87 && item4.spawnDistance >= 2 && item4.zChildren.length == 0) {
+                roomNodes3.push(item4);
             }
         }
-        var roomWithoutZDoor: Array<RoomNode> = var43;
+        var roomWithoutZDoor: Array<RoomNode> = roomNodes3;
         var roomDeck: RandDeck = new RandDeck(this.rng.random);
         for (room in roomWithoutZDoor) {
             roomDeck.push(room);
@@ -325,9 +325,9 @@ class Tumulus extends level.LevelStruct {
 
     public override function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
         var allAntichambers: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var11 in this.all) {
-            if (var11.group == 90) {
-                allAntichambers.push(var11);
+        for (item in this.all) {
+            if (item.group == 90) {
+                allAntichambers.push(item);
             }
         }
         if (allAntichambers.length > 0) {
@@ -344,9 +344,9 @@ class Tumulus extends level.LevelStruct {
     public override function finalize(): Void {
         if (!this.user.itemMeta.hasRevealedItem("FlyingSword")) {
             var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
-            for (var14 in this.all) {
-                if (var14.rType == "Teleport" && var14.children.length == 0) {
-                    rooms.push(var14);
+            for (item in this.all) {
+                if (item.rType == "Teleport" && item.children.length == 0) {
+                    rooms.push(item);
                 }
             }
             if (rooms.length == 2) {

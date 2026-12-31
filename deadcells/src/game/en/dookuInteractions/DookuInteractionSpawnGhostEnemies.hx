@@ -20,72 +20,72 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
     }
 
     public override function initTexts(): Void {
-        var var2: hl.NativeArray<String> = new hl.NativeArray<String>(5);
+        var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(5);
         var langT: GetText = Lang.t;
-        var2[0] = GetText.inlineL113(langT, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_01", null);
+        nativeArray[0] = GetText.inlineL113(langT, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_01", null);
         var langT2: GetText = Lang.t;
-        var2[1] = GetText.inlineL113(langT2, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_02", null);
+        nativeArray[1] = GetText.inlineL113(langT2, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_02", null);
         var langT3: GetText = Lang.t;
-        var2[2] = GetText.inlineL113(langT3, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_03", null);
+        nativeArray[2] = GetText.inlineL113(langT3, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_03", null);
         var langT4: GetText = Lang.t;
-        var2[3] = GetText.inlineL113(langT4, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_04", null);
+        nativeArray[3] = GetText.inlineL113(langT4, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_04", null);
         var langT5: GetText = Lang.t;
-        var2[4] = GetText.inlineL113(langT5, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_05", null);
-        this.textsToSay = cast hl.types.ArrayObj.alloc(var2);
+        nativeArray[4] = GetText.inlineL113(langT5, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_05", null);
+        this.textsToSay = cast hl.types.ArrayObj.alloc(nativeArray);
     }
 
     public override function canTrigger(): Bool {
-        var var1: Array<en.Mob> = ([] : Array<en.Mob>);
-        for (var12 in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            var var19: Bool;
-            if (var12.isOnScreen) {
-                if (var12._infos == null) {
-                    var12._infos = Data.mob.byId.get(var12.type);
+        var possibleMobs: Array<en.Mob> = ([] : Array<en.Mob>);
+        for (item in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            var active: Bool;
+            if (item.isOnScreen) {
+                if (item._infos == null) {
+                    item._infos = Data.mob.byId.get(item.type);
                 }
-                var19 = var12._infos.active;
+                active = item._infos.active;
             } else {
-                var19 = false;
+                active = false;
             }
-            var var20: Bool;
-            if (var19) {
-                if (var12._infos == null) {
-                    var12._infos = Data.mob.byId.get(var12.type);
+            var flag: Bool;
+            if (active) {
+                if (item._infos == null) {
+                    item._infos = Data.mob.byId.get(item.type);
                 }
-                var20 = var12._infos.group != 6;
+                flag = item._infos.group != 6;
             } else {
-                var20 = false;
+                flag = false;
             }
-            if (var20 && !var12.cd.fastCheck.exists(1132462080)) {
-                var1.push(var12);
+            if (flag && !item.cd.fastCheck.exists(1132462080)) {
+                possibleMobs.push(item);
             }
         }
-        this.possibleMobs = var1;
-        var var69: Bool;
+        this.possibleMobs = possibleMobs;
+        var flag2: Bool;
         if (super.canTrigger() && this.possibleMobs.length >= cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.min, Float) && this.parent.hero != null) {
             var parentHero: en.Hero = this.parent.hero;
-            var var27: Room;
+            var roomAt: Room;
             if (parentHero._level == null) {
-                var27 = null;
+                roomAt = null;
             } else {
-                var var28: LevelMap = (parentHero._level == null ? null : parentHero._level.map);
-                var27 = var28.getRoomAt(parentHero.cx, parentHero.cy);
+                var levelMap: LevelMap = (parentHero._level == null ? null : parentHero._level.map);
+                roomAt = levelMap.getRoomAt(parentHero.cx, parentHero.cy);
             }
-            var69 = var27 != null;
+            flag2 = roomAt != null;
         } else {
-            var69 = false;
+            flag2 = false;
         }
-        if (!var69) {
+        if (!flag2) {
             return false;
         }
         var parentHero2: en.Hero = this.parent.hero;
-        var var73: Room;
+        var roomAt2: Room;
         if (parentHero2._level == null) {
-            var73 = null;
+            roomAt2 = null;
         } else {
-            var var75: LevelMap = (parentHero2._level == null ? null : parentHero2._level.map);
-            var73 = var75.getRoomAt(parentHero2.cx, parentHero2.cy);
+            var levelMap2: LevelMap = (parentHero2._level == null ? null : parentHero2._level.map);
+            roomAt2 = levelMap2.getRoomAt(parentHero2.cx, parentHero2.cy);
         }
-        return var73.rType == "Combat";
+        return roomAt2.rType == "Combat";
     }
 
     public override function dynOnExecute(): Void {

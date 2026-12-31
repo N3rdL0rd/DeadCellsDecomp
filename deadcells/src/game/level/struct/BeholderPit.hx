@@ -13,9 +13,9 @@ class BeholderPit extends level.LevelStruct {
         var createNode2: RoomNode = super.createNode("Entrance", null, null, "start");
         var createNode3: RoomNode = super.createNode(null, "BossBeholder", null, "end");
         createNode3.set_parent(createNode2);
-        var createExit2: RoomNode = super.createExit("T_AncientTemple", "BossBeholderExit", null, null);
-        createExit2.set_parent(createNode3);
-        super.createExit("T_Cemetery", null, null, null).set_parent(createExit2);
+        var createExit: RoomNode = super.createExit("T_AncientTemple", "BossBeholderExit", null, null);
+        createExit.set_parent(createNode3);
+        super.createExit("T_Cemetery", null, null, null).set_parent(createExit);
         return this.nodes.get("start");
     }
 

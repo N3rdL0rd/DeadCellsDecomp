@@ -70,19 +70,19 @@ class Screamer extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/hammer_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
-        if (var18) {
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        if (flag) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
@@ -90,18 +90,18 @@ class Screamer extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
-        if (var18) {
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -166,66 +166,66 @@ class Screamer extends en.Mob {
                 atk.playReleaseSfx(null, null);
             };
             atk.dynOnExecute = (this_) -> {
-            var var12: LevelMap;
-            var var37: Int;
+            var levelMap: LevelMap;
+            var n: Int;
             var cy2: Int;
-            var var19: LevelMap;
-            var var60: Int;
-            var var64: Int;
-            var var79: Bool;
-            var var83: LevelMap;
-            var var90: Int;
+            var levelMap2: LevelMap;
+            var n2: Int;
+            var n3: Int;
+            var flag: Bool;
+            var levelMap3: LevelMap;
+            var n4: Int;
             var cy3: Int;
-            var var25: LevelMap;
-            var var118: Int;
-            var var122: Int;
-            var var137: Bool;
+            var levelMap4: LevelMap;
+            var n5: Int;
+            var n6: Int;
+            var flag2: Bool;
             var left: Bool = true;
             var right: Bool = true;
-            var radius2: Int = Std.int(inf.radius);
-            for (i in 0...radius2) {
+            var radius: Int = Std.int(inf.radius);
+            for (i in 0...radius) {
                 if (this._level == null) {
-                    var12 = null;
+                    levelMap = null;
                 } else {
-                    var12 = this._level.map;
+                    levelMap = this._level.map;
                 }
-                var37 = this.cx + i + 1;
+                n = this.cx + i + 1;
                 cy2 = this.cy;
-                if (!(var12.hasColl(var37, cy2))) {
+                if (!(levelMap.hasColl(n, cy2))) {
                     if (this._level == null) {
-                        var19 = null;
+                        levelMap2 = null;
                     } else {
-                        var19 = this._level.map;
+                        levelMap2 = this._level.map;
                     }
-                    var60 = this.cx + i + 1;
-                    var64 = this.cy + 1;
-                    var79 = !(var19.hasColl(var60, var64));
+                    n2 = this.cx + i + 1;
+                    n3 = this.cy + 1;
+                    flag = !(levelMap2.hasColl(n2, n3));
                 } else {
-                    var79 = true;
+                    flag = true;
                 }
-                if (var79) {
+                if (flag) {
                     left = false;
                 }
                 if (this._level == null) {
-                    var83 = null;
+                    levelMap3 = null;
                 } else {
-                    var83 = this._level.map;
+                    levelMap3 = this._level.map;
                 }
-                var90 = this.cx - (i + 1);
+                n4 = this.cx - (i + 1);
                 cy3 = this.cy;
-                if (!(var83.hasColl(var90, cy3))) {
+                if (!(levelMap3.hasColl(n4, cy3))) {
                     if (this._level == null) {
-                        var25 = null;
+                        levelMap4 = null;
                     } else {
-                        var25 = this._level.map;
+                        levelMap4 = this._level.map;
                     }
-                    var118 = this.cx - (i + 1);
-                    var122 = this.cy + 1;
-                    var137 = !(var25.hasColl(var118, var122));
+                    n5 = this.cx - (i + 1);
+                    n6 = this.cy + 1;
+                    flag2 = !(levelMap4.hasColl(n5, n6));
                 } else {
-                    var137 = true;
+                    flag2 = true;
                 }
-                if (var137) {
+                if (flag2) {
                     right = false;
                 }
                 if (left) {
@@ -284,10 +284,10 @@ class Screamer extends en.Mob {
             this.initLife(this.maxLife * lifeRatio, this.maxLife);
             this.lockAiS(2.0);
             var arg0Cd: tool.Cooldown = this.cd;
-            var var55: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
+            var frames: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(654311424);
-            if (get2 == null || !(var55 < get2.frames) || !false) {
-                if (var55 <= 0.0 && get2 != null) {
+            if (get2 == null || !(frames < get2.frames) || !false) {
+                if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -295,9 +295,9 @@ class Screamer extends en.Mob {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var55;
+                        get2.frames = frames;
                     } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(654311424, var55);
+                        cdInst = new tool.Cooldown.ToolCdInst(654311424, frames);
                         arg0Cd.fastCheck.set(654311424, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -305,17 +305,17 @@ class Screamer extends en.Mob {
             }
             this._level.fx.behemothScream(this.get_headX(), this.get_headY(), this.dir);
             this._level.viewport.shakeS(0.0, 1.0, 3.0);
-            var audioTmp1 = this._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_behemoth_shout.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioTmp = this._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_behemoth_shout.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
             this._level.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null);
-            var var85: Int = 0;
-            for (var37 in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
-                if (var37.life > 0 && !var37.destroyed && var37.get_pf() == this.get_pf()) {
-                    var85++;
+            var n7: Int = 0;
+            for (n in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
+                if (n.life > 0 && !n.destroyed && n.get_pf() == this.get_pf()) {
+                    n7++;
                 }
             }
-            if (var85 <= 3) {
+            if (n7 <= 3) {
                 var randList: RandList = new RandList(Std.random, cast null);
                 randList.add((["Lancer", "Lancer", "Lancer", "Grenader"] : Array<String>), 5);
                 randList.add((["Lancer", "Lancer", "Grenader", "Grenader"] : Array<String>), 5);
@@ -323,14 +323,14 @@ class Screamer extends en.Mob {
                 randList.add((["Lancer", "Grenader", "Shield", "Shield"] : Array<String>), 4);
                 randList.add((["Hooker", "Lancer", "Lancer"] : Array<String>), 3);
                 randList.add((["Hooker", "Shield", "Shield"] : Array<String>), 2);
-                for (var187 in (cast randList.draw(null) : Array<String>)) {
-                    en.Mob.create(var187, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
+                for (item in (cast randList.draw(null) : Array<String>)) {
+                    en.Mob.create(item, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                 }
             }
         };
             atk1.dynOnInterrupt = (this_) -> {
-            var var2: en.mob.Screamer = this;
-            var2.chargescreamS *= 0.75;
+            var this2: en.mob.Screamer = this;
+            this2.chargescreamS *= 0.75;
             atk1.setTimers(this.chargescreamS, inf2.coolDown, inf2.lockAiAfter);
             atk1.startCooldown(null);
             return;
@@ -343,32 +343,32 @@ class Screamer extends en.Mob {
             atk11.dynOnChargeStart = function(): Void { atk11.playChargeSfx(null, null); };
             atk11.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
             atk11.dynOnChargeComplete = () -> {
-            var var67: Int;
+            var dir: Int;
             var cdInst: tool.Cooldown.ToolCdInst;
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast(this.tcx, Int) + 0.5) * 24.0, (cast(this.tcy, Int) + 0.5) * 24.0, 16737792);
             var tcx2: Int = cast(this.tcx, Int);
             if (this.cx < tcx2) {
-                var67 = 1;
+                dir = 1;
             } else {
                 var tcx3: Int = cast(this.tcx, Int);
                 if (tcx3 < this.cx) {
-                    var67 = -1;
+                    dir = -1;
                 } else {
-                    var67 = this.dir;
+                    dir = this.dir;
                 }
             }
-            var var75: Int = (var67 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var75) {
-                this.onDirChange(var75);
+            var dir2: Int = (dir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir2) {
+                this.onDirChange(dir2);
             }
-            @:bypassAccessor this.dir = var75;
+            @:bypassAccessor this.dir = dir2;
             this.setPosCase(cast(this.tcx, Int), cast(this.tcy, Int), null, null);
             atk11.playReleaseSfx(null, null);
             this.tcx = this.tcy = null;
-            var var94: en.mob.Screamer = this;
-            var94.tpCounter--;
-            var tpCounter2: Int = this.tpCounter;
-            if (tpCounter2 == 0) {
+            var this3: en.mob.Screamer = this;
+            this3.tpCounter--;
+            var tpCounter: Int = this.tpCounter;
+            if (tpCounter == 0) {
                 var cd2: tool.Cooldown = this.cd;
                 var cd3: tool.Cooldown = this.cd;
                 cd2._setF(656408576, (10.0 + Math.random() * 5.0) * cd3.baseFps, false);
@@ -395,33 +395,33 @@ class Screamer extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var32: Bool;
+        var flag: Bool;
         if (!super.hasSkillCharging() && this.isAwake && this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
-            var32 = aTarget2.life > 0 && !aTarget2.destroyed;
+            flag = aTarget2.life > 0 && !aTarget2.destroyed;
         } else {
-            var32 = false;
+            flag = false;
         }
-        if (var32) {
+        if (flag) {
             if (!this.elite) {
-                var var21: Bool;
+                var flag2: Bool;
                 if (this.tpCounter == 0 && !this.cd.fastCheck.exists(656408576)) {
                     var aTarget3: Entity;
                     aTarget3 = this.aTarget;
-                    var var44: Float;
-                    var44 = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
-                    var var57: Float;
-                    var57 = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
-                    var var61: Float;
-                    var61 = Math.sqrt(var44 * var44 + var57 * var57);
+                    var value: Float;
+                    value = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
+                    var value2: Float;
+                    value2 = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
+                    var value3: Float;
+                    value3 = Math.sqrt(value * value + value2 * value2);
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
-                    var21 = var61 < cast(this._infos.props.near, Float);
+                    flag2 = value3 < cast(this._infos.props.near, Float);
                 } else {
-                    var21 = false;
+                    flag2 = false;
                 }
-                if (var21 && this.aTarget.get_pf() == super.get_pf()) {
+                if (flag2 && this.aTarget.get_pf() == super.get_pf()) {
                     this.tpCounter = 3;
                     this.visitedPoint = ([] : Array<{ var cx: Int; var cy: Int; var radius: Float; }>);
                 } else {
@@ -446,144 +446,144 @@ class Screamer extends en.Mob {
         var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius));
         var radiusCheck: Float = inf.radius;
         var h: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast pts : Array<h2d.col.IPoint>));
-        for (var57 in 0...(h.elementsCount)) {
-            var var110: Bool;
-            if (!h.all[var57].out) {
-                var item2: h2d.col.IPoint = untyped h.all[var57].item;
-                var var22: LevelMap;
+        for (i in 0...(h.elementsCount)) {
+            var flag: Bool;
+            if (!h.all[i].out) {
+                var item2: h2d.col.IPoint = untyped h.all[i].item;
+                var levelMap: LevelMap;
                 if (s._level == null) {
-                    var22 = null;
+                    levelMap = null;
                 } else {
-                    var22 = s._level.map;
+                    levelMap = s._level.map;
                 }
                 var x2: Int;
                 x2 = item2.x;
                 var y2: Int;
                 y2 = item2.y;
-                var var98: Bool;
-                if (!(var22.hasColl(x2, y2))) {
-                    var var26: LevelMap;
+                var flag2: Bool;
+                if (!(levelMap.hasColl(x2, y2))) {
+                    var levelMap2: LevelMap;
                     if (s._level == null) {
-                        var26 = null;
+                        levelMap2 = null;
                     } else {
-                        var26 = s._level.map;
+                        levelMap2 = s._level.map;
                     }
                     var x3: Int;
                     x3 = item2.x;
-                    var var83: Int;
-                    var83 = item2.y + 1;
-                    var98 = !(var26.hasColl(x3, var83));
+                    var n: Int;
+                    n = item2.y + 1;
+                    flag2 = !(levelMap2.hasColl(x3, n));
                 } else {
-                    var98 = true;
+                    flag2 = true;
                 }
-                if (!var98) {
-                    var var100: LevelMap;
+                if (!flag2) {
+                    var levelMap3: LevelMap;
                     if (s._level == null) {
-                        var100 = null;
+                        levelMap3 = null;
                     } else {
-                        var100 = s._level.map;
+                        levelMap3 = s._level.map;
                     }
-                    var var107: Int;
-                    var107 = item2.x + item2.y * var100.wid;
-                    if (var107 >= var100.fastSpots.length) {
-                        var110 = false;
+                    var n2: Int;
+                    n2 = item2.x + item2.y * levelMap3.wid;
+                    if (n2 >= levelMap3.fastSpots.length) {
+                        flag = false;
                     } else {
-                        var var34: SpotFlags;
-                        var34 = var100.fastSpots[var107];
-                        var var121: Bool;
+                        var fastSpot: SpotFlags;
+                        fastSpot = levelMap3.fastSpots[n2];
+                        var flag3: Bool;
                         var spotK: Int = 17;
-                        if (var34 != null && (spotK > 31 ? var34.high : var34.low) & 1 << spotK != 0) { var121 = true; } else { var121 = false; }
-                        var110 = var121;
+                        if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag3 = true; } else { flag3 = false; }
+                        flag = flag3;
                     }
                 } else {
-                    var110 = true;
+                    flag = true;
                 }
             } else {
-                var110 = false;
+                flag = false;
             }
-            if (var110) {
-                h.all[var57].out = true;
+            if (flag) {
+                h.all[i].out = true;
             }
         }
-        for (var132 in 0...(h.elementsCount)) {
-            var var173: Bool;
-            if (!h.all[var132].out) {
-                var item3: h2d.col.IPoint = untyped h.all[var132].item;
-                var var147: LevelMap;
+        for (i2 in 0...(h.elementsCount)) {
+            var flag4: Bool;
+            if (!h.all[i2].out) {
+                var item3: h2d.col.IPoint = untyped h.all[i2].item;
+                var levelMap4: LevelMap;
                 if (s._level == null) {
-                    var147 = null;
+                    levelMap4 = null;
                 } else {
-                    var147 = s._level.map;
+                    levelMap4 = s._level.map;
                 }
-                if (var147.platformGrid[item3.x + item3.y * var147.wid] != null) {
-                    var var159: LevelMap;
+                if (levelMap4.platformGrid[item3.x + item3.y * levelMap4.wid] != null) {
+                    var levelMap5: LevelMap;
                     if (s._level == null) {
-                        var159 = null;
+                        levelMap5 = null;
                     } else {
-                        var159 = s._level.map;
+                        levelMap5 = s._level.map;
                     }
-                    var173 = var159.platformGrid[item3.x + item3.y * var159.wid].wid < 3;
+                    flag4 = levelMap5.platformGrid[item3.x + item3.y * levelMap5.wid].wid < 3;
                 } else {
-                    var173 = true;
+                    flag4 = true;
                 }
             } else {
-                var173 = false;
+                flag4 = false;
             }
-            if (var173) {
-                h.all[var132].out = true;
+            if (flag4) {
+                h.all[i2].out = true;
             }
         }
-        for (var182 in 0...(h.elementsCount)) {
-            var var206: Bool;
-            if (!h.all[var182].out) {
-                var item4: h2d.col.IPoint = untyped h.all[var182].item;
-                var var197: LevelMap;
+        for (i3 in 0...(h.elementsCount)) {
+            var flag5: Bool;
+            if (!h.all[i3].out) {
+                var item4: h2d.col.IPoint = untyped h.all[i3].item;
+                var levelMap6: LevelMap;
                 if (s._level == null) {
-                    var197 = null;
+                    levelMap6 = null;
                 } else {
-                    var197 = s._level.map;
+                    levelMap6 = s._level.map;
                 }
                 var roomAt: Room;
-                roomAt = var197.getRoomAt(item4.x, item4.y);
-                var206 = roomAt != null && (roomAt.rType == "Trap_1" || roomAt.rType == "Trap_2" || roomAt.rType == "Trap_3");
+                roomAt = levelMap6.getRoomAt(item4.x, item4.y);
+                flag5 = roomAt != null && (roomAt.rType == "Trap_1" || roomAt.rType == "Trap_2" || roomAt.rType == "Trap_3");
             } else {
-                var206 = false;
+                flag5 = false;
             }
-            if (var206) {
-                h.all[var182].out = true;
+            if (flag5) {
+                h.all[i3].out = true;
             }
         }
-        for (var215 in 0...(h.elementsCount)) {
-            var var234: Bool;
-            if (!h.all[var215].out) {
-                var itemX: h2d.col.IPoint = untyped h.all[var215].item;
+        for (i4 in 0...(h.elementsCount)) {
+            var flag6: Bool;
+            if (!h.all[i4].out) {
+                var itemX: h2d.col.IPoint = untyped h.all[i4].item;
                 path.length = path.offset = 0;
-                var234 = path.length == 0 || path.length >= 10;
+                flag6 = path.length == 0 || path.length >= 10;
             } else {
-                var234 = false;
+                flag6 = false;
             }
-            if (var234) {
-                h.all[var215].out = true;
+            if (flag6) {
+                h.all[i4].out = true;
             }
         }
-        for (var243 in 0...(h.elementsCount)) {
-            if (!h.all[var243].out) {
-                var item5: h2d.col.IPoint = untyped h.all[var243].item;
-                var var258: LevelMap;
+        for (i5 in 0...(h.elementsCount)) {
+            if (!h.all[i5].out) {
+                var item5: h2d.col.IPoint = untyped h.all[i5].item;
+                var levelMap7: LevelMap;
                 if (s._level == null) {
-                    var258 = null;
+                    levelMap7 = null;
                 } else {
-                    var258 = s._level.map;
+                    levelMap7 = s._level.map;
                 }
-                var var262: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var262 = h.all[var243];
-                var262.score += (var258.platformGrid[item5.x + item5.y * var258.wid] != s.aTarget.get_pf() ? 10.0 : 0.0);
+                var all: tool.DecisionHelper.DecisionElement<Dynamic>;
+                all = h.all[i5];
+                all.score += (levelMap7.platformGrid[item5.x + item5.y * levelMap7.wid] != s.aTarget.get_pf() ? 10.0 : 0.0);
             }
         }
         for (vp in this.visitedPoint) {
-            for (var284 in 0...(h.elementsCount)) {
-                if (!h.all[var284].out) {
-                    var item6: h2d.col.IPoint = untyped h.all[var284].item;
+            for (i6 in 0...(h.elementsCount)) {
+                if (!h.all[i6].out) {
+                    var item6: h2d.col.IPoint = untyped h.all[i6].item;
                     var x4: Float;
                     x4 = item6.x;
                     var y3: Float;
@@ -592,62 +592,62 @@ class Screamer extends en.Mob {
                     vpCx = vp.cx;
                     var vpCy: Float;
                     vpCy = vp.cy;
-                    var var305: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var305 = h.all[var284];
-                    var305.score += ((x4 - vpCx) * (x4 - vpCx) + (y3 - vpCy) * (y3 - vpCy) < radiusCheck * radiusCheck ? -15 : 0);
+                    var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
+                    all2 = h.all[i6];
+                    all2.score += ((x4 - vpCx) * (x4 - vpCx) + (y3 - vpCy) * (y3 - vpCy) < radiusCheck * radiusCheck ? -15 : 0);
                 }
             }
         }
-        for (var318 in 0...(h.elementsCount)) {
-            if (!h.all[var318].out) {
-                var var327: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var327 = h.all[var318];
-                var score2: Float;
-                score2 = var327.score;
-                var item7: h2d.col.IPoint = untyped h.all[var318].item;
-                var var338: LevelMap;
+        for (i7 in 0...(h.elementsCount)) {
+            if (!h.all[i7].out) {
+                var all3: tool.DecisionHelper.DecisionElement<Dynamic>;
+                all3 = h.all[i7];
+                var score: Float;
+                score = all3.score;
+                var item7: h2d.col.IPoint = untyped h.all[i7].item;
+                var levelMap8: LevelMap;
                 if (s._level == null) {
-                    var338 = null;
+                    levelMap8 = null;
                 } else {
-                    var338 = s._level.map;
+                    levelMap8 = s._level.map;
                 }
                 var roomAt2: Room;
-                roomAt2 = var338.getRoomAt(item7.x, item7.y);
-                var327.score = score2 + (roomAt2 != null && roomAt2.rType != "Combat" && roomAt2.rType != "Corridor" ? -100.0 : 0.0);
+                roomAt2 = levelMap8.getRoomAt(item7.x, item7.y);
+                all3.score = score + (roomAt2 != null && roomAt2.rType != "Combat" && roomAt2.rType != "Corridor" ? -100.0 : 0.0);
             }
         }
-        for (var351 in 0...(h.elementsCount)) {
-            if (!h.all[var351].out) {
-                var item8: h2d.col.IPoint = untyped h.all[var351].item;
-                var var368: Float;
-                var368 = s.cx + s.xr;
-                var var376: Float;
-                var376 = s.cy + s.yr - 0.020833333333333332 * s.hei;
-                var var380: Float;
-                var380 = item8.x + 0.5;
-                var var384: Float;
-                var384 = item8.y + 0.5;
-                var var387: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var387 = h.all[var351];
-                var387.score += Math.sqrt((var368 - var380) * (var368 - var380) + (var376 - var384) * (var376 - var384));
+        for (i8 in 0...(h.elementsCount)) {
+            if (!h.all[i8].out) {
+                var item8: h2d.col.IPoint = untyped h.all[i8].item;
+                var value: Float;
+                value = s.cx + s.xr;
+                var value2: Float;
+                value2 = s.cy + s.yr - 0.020833333333333332 * s.hei;
+                var value3: Float;
+                value3 = item8.x + 0.5;
+                var value4: Float;
+                value4 = item8.y + 0.5;
+                var all4: tool.DecisionHelper.DecisionElement<Dynamic>;
+                all4 = h.all[i8];
+                all4.score += Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4));
             }
         }
-        for (var402 in 0...(h.elementsCount)) {
-            if (!h.all[var402].out) {
-                var item9: h2d.col.IPoint = untyped h.all[var402].item;
-                var aTarget2: Entity;
-                aTarget2 = s.aTarget;
-                var var420: Float;
-                var420 = aTarget2.cx + aTarget2.xr;
-                var var428: Float;
-                var428 = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
-                var var432: Float;
-                var432 = item9.x + 0.5;
-                var var436: Float;
-                var436 = item9.y + 0.5;
-                var var439: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var439 = h.all[var402];
-                var439.score += Math.sqrt((var420 - var432) * (var420 - var432) + (var428 - var436) * (var428 - var436));
+        for (i9 in 0...(h.elementsCount)) {
+            if (!h.all[i9].out) {
+                var item9: h2d.col.IPoint = untyped h.all[i9].item;
+                var aTarget: Entity;
+                aTarget = s.aTarget;
+                var value5: Float;
+                value5 = aTarget.cx + aTarget.xr;
+                var value6: Float;
+                value6 = aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei;
+                var value7: Float;
+                value7 = item9.x + 0.5;
+                var value8: Float;
+                value8 = item9.y + 0.5;
+                var all5: tool.DecisionHelper.DecisionElement<Dynamic>;
+                all5 = h.all[i9];
+                all5.score += Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
             }
         }
         for (dbg in this.dbgs) {

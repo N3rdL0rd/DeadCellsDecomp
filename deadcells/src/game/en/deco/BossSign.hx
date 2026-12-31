@@ -33,16 +33,16 @@ class BossSign extends en.Deco {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var2: Int = Type.enumIndex(this.direction);
-        switch (var2) {
+        var enumIndex: Int = Type.enumIndex(this.direction);
+        switch (enumIndex) {
             case 0, 1:
                 var spr2: HSprite = this.spr;
-                var var15: Float = spr2.y + Math.cos(Std.int(pr.Game.ME.ftime) * 0.2);
-                spr2.y = var15;
+                var y: Float = spr2.y + Math.cos(Std.int(pr.Game.ME.ftime) * 0.2);
+                spr2.y = y;
             case 2, 3:
                 var spr3: HSprite = this.spr;
-                var var26: Float = spr3.x + Math.cos(Std.int(pr.Game.ME.ftime) * 0.2);
-                spr3.x = var26;
+                var x: Float = spr3.x + Math.cos(Std.int(pr.Game.ME.ftime) * 0.2);
+                spr3.x = x;
         }
     }
 

@@ -45,15 +45,15 @@ class GameOver extends Process {
         }
         this.topLine = hSprite;
         var topLineColor: h3d.Vector = this.topLine.color;
-        var var103: Null<Float> = 1.0;
-        if (var103 == null) {
-            var103 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var110: Int = Std.int(cast(var103, Float) * 255.0) << 24 | 8593714;
-        topLineColor.x = (var110 >> 16 & 255) / 255.0;
-        topLineColor.y = (var110 >> 8 & 255) / 255.0;
-        topLineColor.z = (var110 & 255) / 255.0;
-        topLineColor.w = (var110 >>> 24) / 255.0;
+        var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 8593714;
+        topLineColor.x = (n2 >> 16 & 255) / 255.0;
+        topLineColor.y = (n2 >> 8 & 255) / 255.0;
+        topLineColor.z = (n2 & 255) / 255.0;
+        topLineColor.w = (n2 >>> 24) / 255.0;
         this.mainText = Assets.makeMedievalText(str1, true, this.f, customFont);
         this.mainText.set_textColor(12070470);
         var n: Int = pr.Game.ME.hero.cells;
@@ -69,27 +69,27 @@ class GameOver extends Process {
             this.cellText = Assets.makeMedievalText(msg, null, this.f, customFont);
             this.cellText.set_textColor(11620660);
         }
-        var var55: Null<Int> = 0;
-        var var151: Null<Float> = cast 0;
-        var var153: Null<Float> = cast 1;
+        var n3: Null<Int> = 0;
+        var centerFactorX: Null<Float> = cast 0;
+        var centerFactorY: Null<Float> = cast 1;
         var zzSmooth1: Null<Bool> = null;
         var f3: h2d.Flow = this.f;
-        if (var153 == null) {
-            var153 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var151 == null) {
-            var151 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var55 == null) {
-            var55 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "levelNameLine", var55);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "levelNameLine", n3);
         if (f3 != null) {
             f3.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var151, Float);
-        pivot3.centerFactorY = cast(var153, Float);
+        pivot3.centerFactorX = cast(centerFactorX, Float);
+        pivot3.centerFactorY = cast(centerFactorY, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (zzSmooth1 != null) {
@@ -97,15 +97,15 @@ class GameOver extends Process {
         }
         this.botLine = hSprite2;
         var botLineColor: h3d.Vector = this.botLine.color;
-        var var171: Null<Float> = 1.0;
-        if (var171 == null) {
-            var171 = 1.0;
+        var value2: Null<Float> = 1.0;
+        if (value2 == null) {
+            value2 = 1.0;
         }
-        var var179: Int = Std.int(cast(var171, Float) * 255.0) << 24 | 8593714;
-        botLineColor.x = (var179 >> 16 & 255) / 255.0;
-        botLineColor.y = (var179 >> 8 & 255) / 255.0;
-        botLineColor.z = (var179 & 255) / 255.0;
-        botLineColor.w = (var179 >>> 24) / 255.0;
+        var n4: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 8593714;
+        botLineColor.x = (n4 >> 16 & 255) / 255.0;
+        botLineColor.y = (n4 >> 8 & 255) / 255.0;
+        botLineColor.z = (n4 & 255) / 255.0;
+        botLineColor.w = (n4 >>> 24) / 255.0;
         this.onResize();
     }
 
@@ -117,8 +117,8 @@ class GameOver extends Process {
         s.scaleX = p;
         s.scaleY = p;
         this.mainText.onResize();
-        var var29: Int = Std.int(this.get_pixelScale() * 10.0);
-        this.f.getProperties(this.mainText).paddingTop = -var29;
+        var n: Int = Std.int(this.get_pixelScale() * 10.0);
+        this.f.getProperties(this.mainText).paddingTop = -n;
         if (this.cellText != null) {
             this.cellText.onResize();
         }
@@ -131,14 +131,14 @@ class GameOver extends Process {
         this.f.set_minWidth(this.f.set_maxWidth((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width() : Int)));
         this.f.reflow();
         var f4: h2d.Flow = this.f;
-        var var63: Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.25 - this.f.get_outerHeight() * 0.5;
-        f4.y = var63;
+        var y: Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.25 - this.f.get_outerHeight() * 0.5;
+        f4.y = y;
     }
 
     public function dispose(): Void {
-        var root2: h2d.Layers = this.root;
-        if (root2 != null && root2.parent != null) {
-            root2.parent.removeChild(root2);
+        var root: h2d.Layers = this.root;
+        if (root != null && root.parent != null) {
+            root.parent.removeChild(root);
         }
     }
 

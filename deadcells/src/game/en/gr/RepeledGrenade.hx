@@ -31,8 +31,8 @@ class RepeledGrenade extends en.Grenade {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "repeledGrenade");
+        var spr: HSprite = this.spr;
+                spr.set(null, "repeledGrenade");
     }
 
     public override function init(): Void {
@@ -54,61 +54,61 @@ class RepeledGrenade extends en.Grenade {
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
         th.filterByGrenadeDistance(range, null);
-        var var11: Array<Entity> = ([] : Array<Entity>);
-        for (var17 in th.currents) {
-            if (!var17.out) {
-                var11.push(var17.e);
+        var entitys: Array<Entity> = ([] : Array<Entity>);
+        for (current in th.currents) {
+            if (!current.out) {
+                entitys.push(current.e);
             }
         }
-        var targets: Array<Entity> = var11;
+        var targets: Array<Entity> = entitys;
         for (e in targets) {
             var ratio: Float;
             ratio = super.getIntensityFromDist(e, range);
-            var item2: tool.InventItem;
-            item2 = this.item;
-            var var21: Array<Float>;
-            var21 = [90.0];
-            var var24: libs.Rand;
-            var24 = null;
-            var var68: Float;
-            if (var21.length == 1) {
+            var item: tool.InventItem;
+            item = this.item;
+            var values: Array<Float>;
+            values = [90.0];
+            var rand: libs.Rand;
+            rand = null;
+            var value: Float;
+            if (values.length == 1) {
                 if (Cdb.NO_RANDOM) {
-                    var68 = var21[0];
+                    value = values[0];
                 } else {
-                    var var71: Float;
-                    var71 = var21[0];
-                    var var27: Float;
-                    if (var24 == null) {
-                        var27 = 0.9 + Math.random() * 0.20000000000000007;
+                    var value2: Float;
+                    value2 = values[0];
+                    var value3: Float;
+                    if (rand == null) {
+                        value3 = 0.9 + Math.random() * 0.20000000000000007;
                     } else {
-                        var var81: Float;
-                        var81 = (var24.seed * 16807.0) % 2147483647.0;
-                        var24.seed = var81;
-                        var27 = 0.9 + ((Std.int(var81) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                        var seed: Float;
+                        seed = (rand.seed * 16807.0) % 2147483647.0;
+                        rand.seed = seed;
+                        value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                     }
-                    var var93: Float;
-                    var93 = var71 * var27;
-                    var var107: Float = (Type.typeof(var21[0]) == Type.ValueType.TInt ? Std.int((var93 > 0.0 ? var93 + 0.5 : (var93 < 0.0 ? var93 - 0.5 : 0.0))) : var93);
-                    var68 = var107;
+                    var value4: Float;
+                    value4 = value2 * value3;
+                    var value5: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
+                    value = value5;
                 }
             } else {
-                if (var24 == null) {
-                    var var110: Float;
-                    var110 = var21[0];
-                    var var116: Float;
-                    var116 = var21[1];
-                    var68 = var110 + Math.random() * (var116 - var110);
+                if (rand == null) {
+                    var value6: Float;
+                    value6 = values[0];
+                    var value7: Float;
+                    value7 = values[1];
+                    value = value6 + Math.random() * (value7 - value6);
                 } else {
-                    var var126: Float;
-                    var126 = var21[0];
-                    var var134: Float;
-                    var134 = (var24.seed * 16807.0) % 2147483647.0;
-                    var24.seed = var134;
-                    var68 = var126 + ((Std.int(var134) & 1073741823) : Int) % 10007 / 10007.0 * (var21[1] - var126);
+                    var value8: Float;
+                    value8 = values[0];
+                    var seed2: Float;
+                    seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                    rand.seed = seed2;
+                    value = value8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value8);
                 }
             }
             var atk: tool.atk.AttackData;
-            atk = tool.atk.AttackUtils.createFromHeroItem(this, item2, var68 * ratio);
+            atk = tool.atk.AttackUtils.createFromHeroItem(this, item, value * ratio);
             this.onBeforeHit(e, atk);
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {

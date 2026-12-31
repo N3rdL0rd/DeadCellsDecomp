@@ -87,10 +87,10 @@ class LevelAudio extends Process {
         var s: Segment = new Segment();
         s.space = space;
         s.ref = ref / 24.0;
-        var var9: Null<Float> = (from == null ? null : cast(from, Float) / 24.0);
-        s.from = var9;
-        var var25: Null<Float> = (to == null ? null : cast(to, Float) / 24.0);
-        s.to = var25;
+        var value: Null<Float> = (from == null ? null : cast(from, Float) / 24.0);
+        s.from = value;
+        var value2: Null<Float> = (to == null ? null : cast(to, Float) / 24.0);
+        s.to = value2;
         s.vertical = vertical;
         s.update(hxd.snd.Manager.get().listener.position);
         this.ambientSpatializer.push(s);
@@ -158,25 +158,25 @@ class LevelAudio extends Process {
                 if(closestEvent.pitch != 1.0){
                     var effect43 = TypedEffect.attach(c.addEffect(new hxd.snd.effect.Pitch(closestEvent.pitch)));
                 }
-                var var93: Event = closestEvent;
-                if (var93.lowPass != null) {
+                var closestEvent2: Event = closestEvent;
+                if (closestEvent2.lowPass != null) {
                     lowPassEffect = new hxd.snd.effect.LowPass();
                     lowPassEffect.gainHF = cast(closestEvent.lowPass, Float);
                     var effect49 = TypedEffect.attach(c.addEffect(lowPassEffect));
                 }
                 c.priority = Std.int(this.ftime);
-                var fadeInTime2: Float = closestEvent.fadeInTime;
-                if (fadeInTime2 > 0.0) {
+                var fadeInTime: Float = closestEvent.fadeInTime;
+                if (fadeInTime > 0.0) {
                     c.set_volume(0.0);
                     c.fadeTo(biggestVolume, closestEvent.fadeInTime, null);
                 } else {
                     c.set_volume(biggestVolume);
                 }
-                var var144: Float = closestDist;
-                if (var144 >= 0.0) {
-                    var var159: Float = 1.0 / (groupCount * 24);
-                    center.x *= var159;
-                    center.y *= var159;
+                var closestDist2: Float = closestDist;
+                if (closestDist2 >= 0.0) {
+                    var value: Float = 1.0 / (groupCount * 24);
+                    center.x *= value;
+                    center.y *= value;
                     s = this.createEventSpace();
                     s.position.x = center.x;
                     s.position.y = center.y;
@@ -242,16 +242,16 @@ class LevelAudio extends Process {
                     closestEvent = e;
                 } else {
                     var ePos: h2d.col.Point = e.pos;
-                    var var211: Float = listenerPosX - ePos.x;
-                    var var212: Float = listenerPosY - ePos.y;
-                    var dist: Float = var211 * var211 + var212 * var212;
+                    var value2: Float = listenerPosX - ePos.x;
+                    var value3: Float = listenerPosY - ePos.y;
+                    var dist: Float = value2 * value2 + value3 * value3;
                     if (dist < closestDist) {
                         closestDist = dist;
                         closestEvent = e;
                     }
-                    var var234: Float = center.y + e.pos.y;
+                    var y2: Float = center.y + e.pos.y;
                     center.x += e.pos.x;
-                    center.y = var234;
+                    center.y = y2;
                     groupCount++;
                 }
                 if(e.volume > biggestVolume){
@@ -271,14 +271,14 @@ class LevelAudio extends Process {
             if (e1.channel.manager == null) {
                 e1 = next;
             } else {
-                var var277: Bool;
+                var flag: Bool;
                 if (e1.target != null) {
                     var e1Target2: Entity = e1.target;
-                    var277 = !(e1Target2.life > 0 && !e1Target2.destroyed);
+                    flag = !(e1Target2.life > 0 && !e1Target2.destroyed);
                 } else {
-                    var277 = false;
+                    flag = false;
                 }
-                if(var277 || (e1.holdCond != null && !e1.holdCond())) {                if (e1.fadeOutTime <= 0.0) {                    e1.channel.stop();                } else {                    e1.channel.fadeTo(0.0, e1.fadeOutTime, e1.channel.stop);                }} else {                e1.channel.priority = Std.int(this.ftime);                e1.nextOnHold = this.onHoldEvents;                this.onHoldEvents = e1;                if (e1.target != null) {                    var s1: hxd.snd.effect.Spatialization = (cast e1.channel.getEffect(hxd.snd.effect.Spatialization) : hxd.snd.effect.Spatialization);                    var e1Target3: Entity = e1.target;                    s1.position.x = (e1Target3.cx + e1Target3.xr) * 24.0 / 24.0;                    var e1Target: Entity = e1.target;                    s1.position.y = ((e1Target.cy + e1Target.yr) * 24.0 - e1Target.hei * 0.5) / 24.0;                }                if (e1.update != null) {                    e1.update(e1.channel);                }
+                if(flag || (e1.holdCond != null && !e1.holdCond())) {                if (e1.fadeOutTime <= 0.0) {                    e1.channel.stop();                } else {                    e1.channel.fadeTo(0.0, e1.fadeOutTime, e1.channel.stop);                }} else {                e1.channel.priority = Std.int(this.ftime);                e1.nextOnHold = this.onHoldEvents;                this.onHoldEvents = e1;                if (e1.target != null) {                    var s1: hxd.snd.effect.Spatialization = (cast e1.channel.getEffect(hxd.snd.effect.Spatialization) : hxd.snd.effect.Spatialization);                    var e1Target3: Entity = e1.target;                    s1.position.x = (e1Target3.cx + e1Target3.xr) * 24.0 / 24.0;                    var e1Target: Entity = e1.target;                    s1.position.y = ((e1Target.cy + e1Target.yr) * 24.0 - e1Target.hei * 0.5) / 24.0;                }                if (e1.update != null) {                    e1.update(e1.channel);                }
                 }
                 e1 = next;
             }
@@ -337,8 +337,8 @@ class LevelAudio extends Process {
     }
 
     public function getSfxChannelGroup(event: Event): hxd.snd.ChannelGroup {
-        var split2: Array<String> = event.snd.entry.get_directory().split("/");
-        var dirString: String = split2[split2.length - 1];
+        var split: Array<String> = event.snd.entry.get_directory().split("/");
+        var dirString: String = split[split.length - 1];
         switch (dirString) {
             case "active":
                 return Audio.ME.sfxActiveChanGroup;
@@ -402,8 +402,8 @@ class Event {
         this.target = target;
         this.fadeOutTime = 0.0;
         this.fadeInTime = 0.0;
-        var var18: Float = (pitch != null ? cast(pitch, Float) : 0.9 + Math.random() * 0.2);
-        this.pitch = var18;
+        var pitch2: Float = (pitch != null ? cast(pitch, Float) : 0.9 + Math.random() * 0.2);
+        this.pitch = pitch2;
         this.lowPass = null;
         if (group == null) {
             group = haxe.io.Path.withoutExtension(snd.entry.name);
@@ -448,15 +448,15 @@ class Zone implements ISpatializerManager {
 
     public function update(listener: h3d.Vector): Void {
         var listenerX: Float = listener.x;
-        var cxMin2: Float = this.cxMin;
-        var cxMax2: Float = this.cxMax;
+        var cxMin: Float = this.cxMin;
+        var cxMax: Float = this.cxMax;
         var spacePosition: h3d.Vector = this.space.position;
-        spacePosition.x = listenerX < cxMin2 ? cxMin2 : (cxMax2 < listenerX ? cxMax2 : listenerX);
+        spacePosition.x = listenerX < cxMin ? cxMin : (cxMax < listenerX ? cxMax : listenerX);
         var listenerY: Float = listener.y;
-        var cyMin2: Float = this.cyMin;
-        var cyMax2: Float = this.cyMax;
+        var cyMin: Float = this.cyMin;
+        var cyMax: Float = this.cyMax;
         var spacePosition2: h3d.Vector = this.space.position;
-        spacePosition2.y = listenerY < cyMin2 ? cyMin2 : (cyMax2 < listenerY ? cyMax2 : listenerY);
+        spacePosition2.y = listenerY < cyMin ? cyMin : (cyMax < listenerY ? cyMax : listenerY);
     }
 }
 

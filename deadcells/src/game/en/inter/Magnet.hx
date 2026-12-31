@@ -41,16 +41,16 @@ class Magnet extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var var36: Float = 0.06 * this.cd.baseFps;
-        var var9: Bool;
+        var value: Float = 0.06 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(-1866465280)) {
-            var9 = true;
+            flag = true;
         } else {
-            var var10: Float = Math.ffloor(var36 * 1000.0);
-            var10 /= 1000.0;
+            var ffloor: Float = Math.ffloor(value * 1000.0);
+            ffloor /= 1000.0;
             var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-1866465280);
-            if (get2 == null || !(var10 < get2.frames) || !false) {
-                if (var10 <= 0.0 && get2 != null) {
+            if (get2 == null || !(ffloor < get2.frames) || !false) {
+                if (ffloor <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -58,32 +58,32 @@ class Magnet extends en.Interactive {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var10;
+                        get2.frames = ffloor;
                     } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1866465280, var10);
+                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1866465280, ffloor);
                         cd2.fastCheck.set(-1866465280, cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
             }
-            var9 = false;
+            flag = false;
         }
-        if (!var9) {
+        if (!flag) {
             this._level.fx.electricBall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.8, 5429502, 5329407);
-            var var29: Bool;
+            var flag2: Bool;
             if (this._level != null) {
                 if ((this._level == null ? null : this._level.map) != null) {
                     if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
                         if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            var29 = true;
+                            flag2 = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                                 var lmap2: LevelMap = (this._level == null ? null : this._level.map);
                                 var cx2: Int = this.cx;
                                 var cy2: Int = this.cy;
-                                var29 = cx2 >= 0 && cx2 < lmap2.wid && cy2 >= 0 && cy2 < lmap2.hei && lmap2.collisions[cx2 + cy2 * lmap2.wid] & 512 != 0;
+                                flag2 = cx2 >= 0 && cx2 < lmap2.wid && cy2 >= 0 && cy2 < lmap2.hei && lmap2.collisions[cx2 + cy2 * lmap2.wid] & 512 != 0;
                             } else {
-                                var29 = false;
+                                flag2 = false;
                             }
                         }
                     } else {
@@ -91,18 +91,18 @@ class Magnet extends en.Interactive {
                             var lmap3: LevelMap = (this._level == null ? null : this._level.map);
                             var cx3: Int = this.cx;
                             var cy3: Int = this.cy;
-                            var29 = cx3 >= 0 && cx3 < lmap3.wid && cy3 >= 0 && cy3 < lmap3.hei && lmap3.collisions[cx3 + cy3 * lmap3.wid] & 512 != 0;
+                            flag2 = cx3 >= 0 && cx3 < lmap3.wid && cy3 >= 0 && cy3 < lmap3.hei && lmap3.collisions[cx3 + cy3 * lmap3.wid] & 512 != 0;
                         } else {
-                            var29 = false;
+                            flag2 = false;
                         }
                     }
                 } else {
-                    var29 = false;
+                    flag2 = false;
                 }
             } else {
-                var29 = false;
+                flag2 = false;
             }
-            if (var29) {
+            if (flag2) {
                 this._level.fx.electricGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 6245072);
             }
         }
@@ -116,41 +116,41 @@ class Magnet extends en.Interactive {
             if (Std.is(e, en.Mob) && e._team != this._level.teamMob) {
                 continue;
             }
-            var var25: Bool;
+            var flag: Bool;
             if (e.canBeHitBy(this)) {
-                var var17: Float;
+                var value: Float;
                 if (e == null) {
-                    var17 = 99999.0;
+                    value = 99999.0;
                 } else {
                     var x1: Float = (this.cx + this.xr) * 24.0;
                     var y1: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var x2: Float = (e.cx + e.xr) * 24.0;
                     var y2: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    var17 = Math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
+                    value = Math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
                 }
-                var25 = var17 <= this.radius;
+                flag = value <= this.radius;
             } else {
-                var25 = false;
+                flag = false;
             }
-            if (var25) {
+            if (flag) {
                 var p: Float;
                 p = pow_ * (0.7 / e.frict);
                 var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
-                var var35: Bool;
-                var35 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (var35) {
-                    var var155: Float;
-                    var155 = Math.cos(a) * p;
-                    e.bump(var155, 0.0, null);
+                var is2: Bool;
+                is2 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                if (is2) {
+                    var value2: Float;
+                    value2 = Math.cos(a) * p;
+                    e.bump(value2, 0.0, null);
                 } else {
-                    var var158: Float;
-                    var158 = Math.cos(a) * p;
-                    var var160: Float;
-                    var160 = Math.sin(a) * p;
-                    e.bump(var158, var160, null);
+                    var value3: Float;
+                    value3 = Math.cos(a) * p;
+                    var value4: Float;
+                    value4 = Math.sin(a) * p;
+                    e.bump(value3, value4, null);
                 }
-                var35 = Std.is(e, en.Grenade);
-                if (var35 && !Std.is(e, en.gr.RepeledGrenade) && e._team == this._level.teamMob) {
+                is2 = Std.is(e, en.Grenade);
+                if (is2 && !Std.is(e, en.gr.RepeledGrenade) && e._team == this._level.teamMob) {
                     var tier: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
                     for (g in (cast e : en.Grenade).counter(this.item, Std.int(tier), false)) {
                         g.cancelVelocities();
@@ -178,18 +178,18 @@ class Magnet extends en.Interactive {
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
         th.filterByGrenadeDistance(cast(range, Float), null);
-        var var12: Array<Entity> = ([] : Array<Entity>);
-        for (var19 in th.currents) {
-            if (!var19.out) {
-                var12.push(var19.e);
+        var entitys: Array<Entity> = ([] : Array<Entity>);
+        for (current in th.currents) {
+            if (!current.out) {
+                entitys.push(current.e);
             }
         }
-        var targets: Array<Entity> = var12;
+        var targets: Array<Entity> = entitys;
         for (e in targets) {
             var infosProps: Rows.ItemRowProps;
             infosProps = this.infos.props;
-            var power22: Dynamic;
-            power22 = infosProps.power2;
+            var power: Dynamic;
+            power = infosProps.power2;
             var a: tool.atk.AttackData;
             a = tool.atk.AttackUtils.createFromHeroItem(this, this.item, infosProps.power2);
             a.setTag(14, this.item.hasTag("Ranged"));
@@ -202,15 +202,15 @@ class Magnet extends en.Interactive {
             }
         }
         this._level.fx.elecNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(range, Float));
-        var var96: Null<Float> = 0.2;
-        var var36: Null<Float> = 0.1;
-        if (var36 == null) {
-            var36 = 0.1;
+        var value: Null<Float> = 0.2;
+        var value2: Null<Float> = 0.1;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var96 == null) {
-            var96 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(5429502, cast(var96, Float), 0.04, cast(var36, Float), cast(var36, Float) * 1.5, null);
+        this._level.fx.customMask(5429502, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 3158271, 24.0 * cast(range, Float), 0.8, cast 2, null);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
         var audioRecv = this._level.lAudio;

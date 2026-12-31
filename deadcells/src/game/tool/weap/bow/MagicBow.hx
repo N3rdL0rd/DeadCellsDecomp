@@ -27,46 +27,46 @@ class MagicBow extends tool.weap.BaseBow {
         var spreadPosOffset: Null<Float> = this.itemInf.props.offsetY;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var i: Int = 0;
-        var hitEntityIds2: Array<Int> = this.hitEntityIds;
-        (cast hitEntityIds2.splice(0, hitEntityIds2.length) : Array<Int>);
+        var hitEntityIds: Array<Int> = this.hitEntityIds;
+        (cast hitEntityIds.splice(0, hitEntityIds.length) : Array<Int>);
         var arrowsToShoot: Float = (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo ? arrowCount : Math.min(arrowCount, this.item.ammo));
         while (i < arrowsToShoot) {
             if (!super.consumeAmmo()) {
                 break;
             }
             var spreadStartAngle: Float = (arrowsToShoot - 1.0) * cast(spreadAngle, Float) / 2.0;
-            var var36: Null<Float> = speed;
+            var speed2: Null<Float> = speed;
             if (speed == null) {
-                var36 = 1.0;
+                speed2 = 1.0;
             }
-            var bullet: en.bu.MagicBowArrow = new en.bu.MagicBowArrow(this.owner, atk, (this.owner.dir == 1 ? 0.0 : 3.14) - spreadStartAngle + cast(spreadAngle, Float) * i, cast(range, Float), cast(dist, Float), cast(homingAngle, Float), var36);
+            var bullet: en.bu.MagicBowArrow = new en.bu.MagicBowArrow(this.owner, atk, (this.owner.dir == 1 ? 0.0 : 3.14) - spreadStartAngle + cast(spreadAngle, Float) * i, cast(range, Float), cast(dist, Float), cast(homingAngle, Float), speed2);
             bullet.init();
             var halfOffset: Float = (arrowsToShoot - 1.0) * cast(spreadPosOffset, Float) / 2.0;
             bullet.shootFromWeapon(this, 0.0, (-halfOffset + cast(spreadPosOffset, Float) * i) * this.owner.dir);
             bullet.maxDist = (cast 11) * 24.0;
             var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
-            var var47: en.BulletTail = en.BulletTail.Line((cast(curSkillInf.glowColor, Int)), 0.3, null);
-            bullet.tail = var47;
+            var line: en.BulletTail = en.BulletTail.Line((cast(curSkillInf.glowColor, Int)), 0.3, null);
+            bullet.tail = line;
             var bulletSpr: HSprite = bullet.spr;
-            var rtVisualLibrary40:SpriteLib = null;
-            var rtVisualFrame40:Int = 0;
-            if (rtVisualLibrary40 != null) {
-                if (rtVisualLibrary40.pages == null || rtVisualLibrary40.pages.length == 0) {
+            var rtVisualLibrary:SpriteLib = null;
+            var rtVisualFrame:Int = 0;
+            if (rtVisualLibrary != null) {
+                if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (bulletSpr.allocated && bulletSpr.lib != null) {
                     bulletSpr.lib.removeChild(bulletSpr);
                 }
-                bulletSpr.lib = rtVisualLibrary40;
+                bulletSpr.lib = rtVisualLibrary;
                 if (bulletSpr.allocated) {
                     bulletSpr.lib.addChild(bulletSpr);
                 }
                 if (bulletSpr.pivot.isUndefined) {
-                    var pivot2: SpritePivot = bulletSpr.pivot;
-                    pivot2.centerFactorX = bulletSpr.lib.defaultCenterX;
-                    pivot2.centerFactorY = bulletSpr.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    var pivot: SpritePivot = bulletSpr.pivot;
+                    pivot.centerFactorX = bulletSpr.lib.defaultCenterX;
+                    pivot.centerFactorY = bulletSpr.lib.defaultCenterY;
+                    pivot.usingFactor = true;
+                    pivot.isUndefined = false;
                 }
             }
             if ("magicalArrow" != bulletSpr.groupName) {
@@ -75,15 +75,15 @@ class MagicBow extends tool.weap.BaseBow {
             if (!bulletSpr.destroyed && bulletSpr.lib != null && bulletSpr.groupName != null) {
                 var lib3: SpriteLib = bulletSpr.lib;
                 var groupName2: String = bulletSpr.groupName;
-                var var58: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                bulletSpr.group = var58;
+                var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                bulletSpr.group = currentGroup;
                 var lib2: SpriteLib = bulletSpr.lib;
                 var groupName3: String = bulletSpr.groupName;
-                var var169: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var63: FrameData = (var169 == null ? null : var169.frames[rtVisualFrame40]);
-                bulletSpr.frameData = var63;
+                var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[rtVisualFrame]);
+                bulletSpr.frameData = frame;
                 if (bulletSpr.frameData == null) {
-                    throw 'Unknown frame: ${bulletSpr.groupName}(${rtVisualFrame40})';
+                    throw 'Unknown frame: ${bulletSpr.groupName}(${rtVisualFrame})';
                 }
                 if (bulletSpr.rawTile == null) {
                     bulletSpr.rawTile = bulletSpr.lib.pages[bulletSpr.frameData.page].clone();
@@ -94,25 +94,25 @@ class MagicBow extends tool.weap.BaseBow {
                     bulletSpr.onPageChange();
                 }
                 bulletSpr.lastPage = bulletSpr.frameData.page;
-                bulletSpr.setFrame(rtVisualFrame40);
+                bulletSpr.setFrame(rtVisualFrame);
             } else {
                 bulletSpr.setEmptyTexture();
             }
             var curSkillInf2: Rows.StrikeRow = super.get_curSkillInf();
-            var glowColor5: Int = cast(curSkillInf2.glowColor, Int);
-            var var210: Null<Float> = cast 2;
-            if (var210 == null) {
-                var210 = 1.0;
+            var glowColor: Int = cast(curSkillInf2.glowColor, Int);
+            var value: Null<Float> = cast 2;
+            if (value == null) {
+                value = 1.0;
             }
             bullet.removeAllLights(true);
-            var var216: Float = 0.9 + Math.random() * 0.20000000000000007;
-            bullet.createLight(glowColor5, 1.2 * cast(var210, Float), 5.0 * var216, 0.35);
+            var value2: Float = 0.9 + Math.random() * 0.20000000000000007;
+            bullet.createLight(glowColor, 1.2 * cast(value, Float), 5.0 * value2, 0.35);
             bullet.hitLightIntensity = 1.0 / arrowCount;
             var curSkillInf3: Rows.StrikeRow = super.get_curSkillInf();
             bullet.setGlowColor(cast(curSkillInf3.glowColor, Int), null, null, null);
             bullet.beforeHit = (this_, entity) -> {
-        var var19: Float;
-        var var30: Float;
+        var dmgPower2: Float;
+        var value3: Float;
         var hitCount: Int = 0;
         for (id in this.hitEntityIds) {
             if (id == this_.__uid) {
@@ -125,27 +125,27 @@ class MagicBow extends tool.weap.BaseBow {
         var dmgPower: Dynamic = entity.baseDmg;
         var dmgRng: libs.Rand = null;
         var dmgDet: Bool = false;
-        var var19: Float;
+        var dmgPower2: Float;
         if (dmgPower == null) {
-            var19 = 0.0;
+            dmgPower2 = 0.0;
         } else {
             switch (Type.typeof(dmgPower)) {
                 case TInt, TFloat:
-                    var19 = cast(dmgPower, Float);
+                    dmgPower2 = cast(dmgPower, Float);
                 case TBool:
-                    var19 = (cast(dmgPower, Bool) == true ? 1.0 : 0.0);
+                    dmgPower2 = (cast(dmgPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(dmgCls):
                     if (dmgCls != hl.types.ArrayBase) {
                         if (dmgCls != String) {
-                            var19 = 0.0;
+                            dmgPower2 = 0.0;
                         } else {
-                            var19 = cast(Std.parseInt("0x" + ((dmgPower == null ? null : Std.string(dmgPower))).substr(1, 999)), Int);
+                            dmgPower2 = cast(Std.parseInt("0x" + ((dmgPower == null ? null : Std.string(dmgPower))).substr(1, 999)), Int);
                         }
                     } else {
                         var dmgArr: Array<Float> = dmgPower;
                         if (dmgArr.length == 1) {
                             if (dmgDet || Cdb.NO_RANDOM) {
-                                var19 = dmgArr[0];
+                                dmgPower2 = dmgArr[0];
                             } else {
                                 var dmgBase: Float = dmgArr[0];
                                 var dmgFactor: Float;
@@ -156,40 +156,40 @@ class MagicBow extends tool.weap.BaseBow {
                                 }
                                 var dmgVal: Float;
                                 dmgVal = dmgBase * dmgFactor;
-                                var19 = ((Type.typeof(dmgArr[0]) == Type.ValueType.TInt ? Std.int((dmgVal > 0.0 ? dmgVal + 0.5 : (dmgVal < 0.0 ? dmgVal - 0.5 : 0.0))) : dmgVal));
+                                dmgPower2 = ((Type.typeof(dmgArr[0]) == Type.ValueType.TInt ? Std.int((dmgVal > 0.0 ? dmgVal + 0.5 : (dmgVal < 0.0 ? dmgVal - 0.5 : 0.0))) : dmgVal));
                             }
                         } else {
                             if (dmgDet) {
-                                var19 = (dmgArr[0] + dmgArr[1]) * 0.5;
+                                dmgPower2 = (dmgArr[0] + dmgArr[1]) * 0.5;
                             } else {
                                 if (dmgRng == null) {
                                     var dmgLo: Float;
                                     dmgLo = dmgArr[0];
                                     var dmgHi: Float = dmgArr[1];
-                                    var19 = dmgLo + Math.random() * (dmgHi - dmgLo);
+                                    dmgPower2 = dmgLo + Math.random() * (dmgHi - dmgLo);
                                 } else {
                                     var dmgLow: Float;
                                     dmgLow = dmgArr[0];
-                                    var19 = dmgLow + dmgRng.rand() * (dmgArr[1] - dmgLow);
+                                    dmgPower2 = dmgLow + dmgRng.rand() * (dmgArr[1] - dmgLow);
                                 }
                             }
                         }
                     }
                 default:
-                    var19 = 0.0;
+                    dmgPower2 = 0.0;
             }
         }
-        entity.overrideBaseDamage(var19 * Math.pow(cast(comboBuffMultiplier, Float), hitCount));
+        entity.overrideBaseDamage(dmgPower2 * Math.pow(cast(comboBuffMultiplier, Float), hitCount));
         return;
     };
-            var var232: ((Entity, tool.atk.AttackData) -> Void) = (this_, entity) -> {
+            var onBulletHit: ((Entity, tool.atk.AttackData) -> Void) = (this_, entity) -> {
         this.hitEntityIds.push(this_.__uid);
         if (entity != null && entity.hitResult == HitResult.Miss) {
             bullet.disableTracking();
         }
         return;
     };
-            bullet.onBulletHit = var232;
+            bullet.onBulletHit = onBulletHit;
             if (bulletsOut != null) {
                 bulletsOut.push(bullet);
             }

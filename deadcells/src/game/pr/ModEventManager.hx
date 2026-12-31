@@ -36,36 +36,36 @@ class ModEventManager extends Process {
     public override function update(): Void {
         if (pr.Game.ME != null && pr.Game.ME.hero != null) {
             var hero4: en.Hero = pr.Game.ME.hero;
-            var var5: Room;
+            var roomAt: Room;
             if (hero4._level == null) {
-                var5 = null;
+                roomAt = null;
             } else {
-                var var8: LevelMap = (hero4._level == null ? null : hero4._level.map);
-                var5 = var8.getRoomAt(hero4.cx, hero4.cy);
+                var levelMap: LevelMap = (hero4._level == null ? null : hero4._level.map);
+                roomAt = levelMap.getRoomAt(hero4.cx, hero4.cy);
             }
-            if (var5 != null) {
+            if (roomAt != null) {
                 var hero2: en.Hero;
                 hero2 = pr.Game.ME.hero;
-                var var26: Room;
+                var roomAt2: Room;
                 if (hero2._level == null) {
-                    var26 = null;
+                    roomAt2 = null;
                 } else {
-                    var var28: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                    var26 = var28.getRoomAt(hero2.cx, hero2.cy);
+                    var levelMap2: LevelMap = (hero2._level == null ? null : hero2._level.map);
+                    roomAt2 = levelMap2.getRoomAt(hero2.cx, hero2.cy);
                 }
                 var roomName: String;
-                roomName = var26.name;
+                roomName = roomAt2.name;
                 if (this.lastRoom != roomName) {
                     var hero3: en.Hero;
                     hero3 = pr.Game.ME.hero;
-                    var var35: Room;
+                    var roomAt3: Room;
                     if (hero3._level == null) {
-                        var35 = null;
+                        roomAt3 = null;
                     } else {
-                        var var37: LevelMap = (hero3._level == null ? null : hero3._level.map);
-                        var35 = var37.getRoomAt(hero3.cx, hero3.cy);
+                        var levelMap3: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                        roomAt3 = levelMap3.getRoomAt(hero3.cx, hero3.cy);
                     }
-                    if (var35.rType == "Exit" && this.lastRoom != roomName) {
+                    if (roomAt3.rType == "Exit" && this.lastRoom != roomName) {
                         this.onHeroEnteredExitRoom.invoke(roomName);
                     }
                     this.lastRoom = roomName;

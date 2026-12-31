@@ -12,60 +12,60 @@ class Indulgence extends Power {
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
-        var var8;
+        var itemData;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var13: String;
-        var owner2: en.Hero = (cast this.owner : en.Hero);
+        var kind: tool.InventItemKind;
+        var enumParam: String;
+        var owner: en.Hero = (cast this.owner : en.Hero);
         if (this.item == null) {
-            var8 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 dataItem = Data.item;
-                kind2 = item3.kind;
-                switch (kind2) {
+                kind = item.kind;
+                switch (kind) {
                     case Weapon(enumParam39):
-                        var13 = enumParam39;
+                        enumParam = enumParam39;
                     case Active(enumParam40):
-                        var13 = enumParam40;
+                        enumParam = enumParam40;
                     case Talisman(enumParam41):
-                        var13 = enumParam41;
+                        enumParam = enumParam41;
                     case BagItem(enumParam42):
-                        var13 = enumParam42;
+                        enumParam = enumParam42;
                     case __D_Passive:
-                        var13 = null;
+                        enumParam = null;
                     case Consumable(enumParam43):
-                        var13 = enumParam43;
+                        enumParam = enumParam43;
                     case PreciousLoot(enumParam44):
-                        var13 = enumParam44;
+                        enumParam = enumParam44;
                     case Meta(enumParam45):
-                        var13 = enumParam45;
+                        enumParam = enumParam45;
                     case Perk(enumParam46):
-                        var13 = enumParam46;
+                        enumParam = enumParam46;
                     case Skin(enumParam47):
-                        var13 = enumParam47;
+                        enumParam = enumParam47;
                     case Head(enumParam48):
-                        var13 = enumParam48;
+                        enumParam = enumParam48;
                     case Aspect(enumParam49):
-                        var13 = enumParam49;
+                        enumParam = enumParam49;
                     case BossRushStatueUnlock(enumParam50):
-                        var13 = enumParam50;
+                        enumParam = enumParam50;
                 }
-                item3._itemData = dataItem.byId.get(var13);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var8 = item3._itemData;
+            itemData = item._itemData;
         }
-        owner2.setAffectS(63, cast(var8.props.duration, Float));
+        owner.setAffectS(63, cast(itemData.props.duration, Float));
         this.start();
     }
 
     public function start(): Void {
-        var curseCounter2: Int = (cast this.owner : en.Hero).curseCounter;
-        var var6: Rows.ItemRow2;
-        var var12: String;
+        var curseCounter: Int = (cast this.owner : en.Hero).curseCounter;
+        var itemData: Rows.ItemRow2;
+        var enumParam: String;
         if (this.item == null) {
-            var6 = null;
+            itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
@@ -75,40 +75,40 @@ class Indulgence extends Power {
                 kind2 = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam218):
-                        var12 = enumParam218;
+                        enumParam = enumParam218;
                     case Active(enumParam219):
-                        var12 = enumParam219;
+                        enumParam = enumParam219;
                     case Talisman(enumParam220):
-                        var12 = enumParam220;
+                        enumParam = enumParam220;
                     case BagItem(enumParam221):
-                        var12 = enumParam221;
+                        enumParam = enumParam221;
                     case __D_Passive:
-                        var12 = null;
+                        enumParam = null;
                     case Consumable(enumParam222):
-                        var12 = enumParam222;
+                        enumParam = enumParam222;
                     case PreciousLoot(enumParam223):
-                        var12 = enumParam223;
+                        enumParam = enumParam223;
                     case Meta(enumParam224):
-                        var12 = enumParam224;
+                        enumParam = enumParam224;
                     case Perk(enumParam225):
-                        var12 = enumParam225;
+                        enumParam = enumParam225;
                     case Skin(enumParam226):
-                        var12 = enumParam226;
+                        enumParam = enumParam226;
                     case Head(enumParam227):
-                        var12 = enumParam227;
+                        enumParam = enumParam227;
                     case Aspect(enumParam228):
-                        var12 = enumParam228;
+                        enumParam = enumParam228;
                     case BossRushStatueUnlock(enumParam229):
-                        var12 = enumParam229;
+                        enumParam = enumParam229;
                 }
-                item3._itemData = dataItem.byId.get(var12);
+                item3._itemData = dataItem.byId.get(enumParam);
             }
-            var6 = (cast item3._itemData);
+            itemData = (cast item3._itemData);
         }
-        var var67: Int = 1 + Std.int(curseCounter2 / cast(var6.props.bonus, Float));
-        var var20: Rows.ItemRow2;
+        var n: Int = 1 + Std.int(curseCounter / cast(itemData.props.bonus, Float));
+        var itemData2: Rows.ItemRow2;
         if (this.item == null) {
-            var20 = null;
+            itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
@@ -118,47 +118,47 @@ class Indulgence extends Power {
                 kind3 = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam230):
-                        var12 = enumParam230;
+                        enumParam = enumParam230;
                     case Active(enumParam231):
-                        var12 = enumParam231;
+                        enumParam = enumParam231;
                     case Talisman(enumParam232):
-                        var12 = enumParam232;
+                        enumParam = enumParam232;
                     case BagItem(enumParam233):
-                        var12 = enumParam233;
+                        enumParam = enumParam233;
                     case __D_Passive:
-                        var12 = null;
+                        enumParam = null;
                     case Consumable(enumParam234):
-                        var12 = enumParam234;
+                        enumParam = enumParam234;
                     case PreciousLoot(enumParam235):
-                        var12 = enumParam235;
+                        enumParam = enumParam235;
                     case Meta(enumParam236):
-                        var12 = enumParam236;
+                        enumParam = enumParam236;
                     case Perk(enumParam237):
-                        var12 = enumParam237;
+                        enumParam = enumParam237;
                     case Skin(enumParam238):
-                        var12 = enumParam238;
+                        enumParam = enumParam238;
                     case Head(enumParam239):
-                        var12 = enumParam239;
+                        enumParam = enumParam239;
                     case Aspect(enumParam240):
-                        var12 = enumParam240;
+                        enumParam = enumParam240;
                     case BossRushStatueUnlock(enumParam241):
-                        var12 = enumParam241;
+                        enumParam = enumParam241;
                 }
-                item4._itemData = dataItem2.byId.get(var12);
+                item4._itemData = dataItem2.byId.get(enumParam);
             }
-            var20 = (cast item4._itemData);
+            itemData2 = (cast item4._itemData);
         }
-        var propsLimit: Int = Std.int(cast(var20.props.limit, Float));
-        var var22: Int = (var67 < propsLimit ? var67 : propsLimit);
-        this.nbExecute = var22;
+        var propsLimit: Int = Std.int(cast(itemData2.props.limit, Float));
+        var nbExecute: Int = (n < propsLimit ? n : propsLimit);
+        this.nbExecute = nbExecute;
         this.target = this.getTarget();
         if (this.target == null) {
             this.fail();
             return;
         }
-        var var25: Rows.ItemRow2;
+        var itemData3: Rows.ItemRow2;
         if (this.item == null) {
-            var25 = null;
+            itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
             if (item5._itemData == null) {
@@ -168,41 +168,41 @@ class Indulgence extends Power {
                 kind4 = item5.kind;
                 switch (kind4) {
                     case Weapon(enumParam242):
-                        var12 = enumParam242;
+                        enumParam = enumParam242;
                     case Active(enumParam243):
-                        var12 = enumParam243;
+                        enumParam = enumParam243;
                     case Talisman(enumParam244):
-                        var12 = enumParam244;
+                        enumParam = enumParam244;
                     case BagItem(enumParam245):
-                        var12 = enumParam245;
+                        enumParam = enumParam245;
                     case __D_Passive:
-                        var12 = null;
+                        enumParam = null;
                     case Consumable(enumParam246):
-                        var12 = enumParam246;
+                        enumParam = enumParam246;
                     case PreciousLoot(enumParam247):
-                        var12 = enumParam247;
+                        enumParam = enumParam247;
                     case Meta(enumParam248):
-                        var12 = enumParam248;
+                        enumParam = enumParam248;
                     case Perk(enumParam249):
-                        var12 = enumParam249;
+                        enumParam = enumParam249;
                     case Skin(enumParam250):
-                        var12 = enumParam250;
+                        enumParam = enumParam250;
                     case Head(enumParam251):
-                        var12 = enumParam251;
+                        enumParam = enumParam251;
                     case Aspect(enumParam252):
-                        var12 = enumParam252;
+                        enumParam = enumParam252;
                     case BossRushStatueUnlock(enumParam253):
-                        var12 = enumParam253;
+                        enumParam = enumParam253;
                 }
-                item5._itemData = dataItem3.byId.get(var12);
+                item5._itemData = dataItem3.byId.get(enumParam);
             }
-            var25 = (cast item5._itemData);
+            itemData3 = (cast item5._itemData);
         }
-        super.setDurationS(cast(var25.props.duration, Float));
-        var owner2: en.Hero = (cast this.owner : en.Hero);
-        var var26: Rows.ItemRow2;
+        super.setDurationS(cast(itemData3.props.duration, Float));
+        var owner: en.Hero = (cast this.owner : en.Hero);
+        var itemData4: Rows.ItemRow2;
         if (this.item == null) {
-            var26 = null;
+            itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
             if (item6._itemData == null) {
@@ -212,42 +212,42 @@ class Indulgence extends Power {
                 kind5 = item6.kind;
                 switch (kind5) {
                     case Weapon(enumParam254):
-                        var12 = enumParam254;
+                        enumParam = enumParam254;
                     case Active(enumParam255):
-                        var12 = enumParam255;
+                        enumParam = enumParam255;
                     case Talisman(enumParam256):
-                        var12 = enumParam256;
+                        enumParam = enumParam256;
                     case BagItem(enumParam257):
-                        var12 = enumParam257;
+                        enumParam = enumParam257;
                     case __D_Passive:
-                        var12 = null;
+                        enumParam = null;
                     case Consumable(enumParam258):
-                        var12 = enumParam258;
+                        enumParam = enumParam258;
                     case PreciousLoot(enumParam259):
-                        var12 = enumParam259;
+                        enumParam = enumParam259;
                     case Meta(enumParam260):
-                        var12 = enumParam260;
+                        enumParam = enumParam260;
                     case Perk(enumParam261):
-                        var12 = enumParam261;
+                        enumParam = enumParam261;
                     case Skin(enumParam262):
-                        var12 = enumParam262;
+                        enumParam = enumParam262;
                     case Head(enumParam263):
-                        var12 = enumParam263;
+                        enumParam = enumParam263;
                     case Aspect(enumParam264):
-                        var12 = enumParam264;
+                        enumParam = enumParam264;
                     case BossRushStatueUnlock(enumParam265):
-                        var12 = enumParam265;
+                        enumParam = enumParam265;
                 }
-                item6._itemData = dataItem4.byId.get(var12);
+                item6._itemData = dataItem4.byId.get(enumParam);
             }
-            var26 = (cast item6._itemData);
+            itemData4 = (cast item6._itemData);
         }
-        owner2.lockControlsS(cast(var26.props.duration, Float));
+        owner.lockControlsS(cast(itemData4.props.duration, Float));
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var var30: Rows.ItemRow2;
+        var itemData5: Rows.ItemRow2;
         if (this.item == null) {
-            var30 = null;
+            itemData5 = null;
         } else {
             var item7: tool.InventItem = this.item;
             if (item7._itemData == null) {
@@ -257,37 +257,37 @@ class Indulgence extends Power {
                 kind6 = item7.kind;
                 switch (kind6) {
                     case Weapon(enumParam266):
-                        var12 = enumParam266;
+                        enumParam = enumParam266;
                     case Active(enumParam267):
-                        var12 = enumParam267;
+                        enumParam = enumParam267;
                     case Talisman(enumParam268):
-                        var12 = enumParam268;
+                        enumParam = enumParam268;
                     case BagItem(enumParam269):
-                        var12 = enumParam269;
+                        enumParam = enumParam269;
                     case __D_Passive:
-                        var12 = null;
+                        enumParam = null;
                     case Consumable(enumParam270):
-                        var12 = enumParam270;
+                        enumParam = enumParam270;
                     case PreciousLoot(enumParam271):
-                        var12 = enumParam271;
+                        enumParam = enumParam271;
                     case Meta(enumParam272):
-                        var12 = enumParam272;
+                        enumParam = enumParam272;
                     case Perk(enumParam273):
-                        var12 = enumParam273;
+                        enumParam = enumParam273;
                     case Skin(enumParam274):
-                        var12 = enumParam274;
+                        enumParam = enumParam274;
                     case Head(enumParam275):
-                        var12 = enumParam275;
+                        enumParam = enumParam275;
                     case Aspect(enumParam276):
-                        var12 = enumParam276;
+                        enumParam = enumParam276;
                     case BossRushStatueUnlock(enumParam277):
-                        var12 = enumParam277;
+                        enumParam = enumParam277;
                 }
-                item7._itemData = dataItem5.byId.get(var12);
+                item7._itemData = dataItem5.byId.get(enumParam);
             }
-            var30 = (cast item7._itemData);
+            itemData5 = (cast item7._itemData);
         }
-        cd2._setF(-2017460224, cast(var30.props.duration2, Float) * cd3.baseFps, false);
+        cd2._setF(-2017460224, cast(itemData5.props.duration2, Float) * cd3.baseFps, false);
         (cast this.owner : en.Hero).spr.get_anim().play("AtkIndulgence", null, null);
         this.owner._level.fx.playWeaponFx(this.owner, "fxIndulgence", 1.0, null, null, null);
         var targetMob: en.Mob = (cast this.target : en.Mob);
@@ -313,10 +313,10 @@ class Indulgence extends Power {
         this.owner._level.fx.indulgenceRay(this.target);
         var owner4: Entity = this.owner;
         var item3: tool.InventItem = this.item;
-        var var7: Rows.ItemRow2;
-        var var13: String;
+        var itemData: Rows.ItemRow2;
+        var enumParam: String;
         if (this.item == null) {
-            var7 = null;
+            itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
@@ -326,116 +326,116 @@ class Indulgence extends Power {
                 kind2 = item4.kind;
                 switch (kind2) {
                     case Weapon(enumParam385):
-                        var13 = enumParam385;
+                        enumParam = enumParam385;
                     case Active(enumParam386):
-                        var13 = enumParam386;
+                        enumParam = enumParam386;
                     case Talisman(enumParam387):
-                        var13 = enumParam387;
+                        enumParam = enumParam387;
                     case BagItem(enumParam388):
-                        var13 = enumParam388;
+                        enumParam = enumParam388;
                     case __D_Passive:
-                        var13 = null;
+                        enumParam = null;
                     case Consumable(enumParam389):
-                        var13 = enumParam389;
+                        enumParam = enumParam389;
                     case PreciousLoot(enumParam390):
-                        var13 = enumParam390;
+                        enumParam = enumParam390;
                     case Meta(enumParam391):
-                        var13 = enumParam391;
+                        enumParam = enumParam391;
                     case Perk(enumParam392):
-                        var13 = enumParam392;
+                        enumParam = enumParam392;
                     case Skin(enumParam393):
-                        var13 = enumParam393;
+                        enumParam = enumParam393;
                     case Head(enumParam394):
-                        var13 = enumParam394;
+                        enumParam = enumParam394;
                     case Aspect(enumParam395):
-                        var13 = enumParam395;
+                        enumParam = enumParam395;
                     case BossRushStatueUnlock(enumParam396):
-                        var13 = enumParam396;
+                        enumParam = enumParam396;
                 }
-                item4._itemData = dataItem.byId.get(var13);
+                item4._itemData = dataItem.byId.get(enumParam);
             }
-            var7 = (cast item4._itemData);
+            itemData = (cast item4._itemData);
         }
-        var propsPower: Dynamic = var7.props.power;
-        var var20: Float;
+        var propsPower: Dynamic = itemData.props.power;
+        var propsPower2: Float;
         var rangeRng: libs.Rand = null;
         var rangeDeterministic: Bool = false;
         if (propsPower == null) {
-            var20 = 0.0;
+            propsPower2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(propsPower);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(propsPower);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var20 = cast(propsPower, Float);
+                    propsPower2 = cast(propsPower, Float);
                 case TBool:
-                    var20 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
+                    propsPower2 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(var26):
                     if (var26 != hl.types.ArrayBase) {
                         if (var26 != String) {
-                            var20 = 0.0;
+                            propsPower2 = 0.0;
                         } else {
-                            var var192: String;
+                            var propsPower3: String;
                             if (propsPower == null) {
-                                var192 = null;
+                                propsPower3 = null;
                             } else {
-                                var192 = Std.string(propsPower);
+                                propsPower3 = Std.string(propsPower);
                             }
-                            var13 = var192.substr(1, 999);
-                            var20 = cast(Std.parseInt("0x" + var13), Int);
+                            enumParam = propsPower3.substr(1, 999);
+                            propsPower2 = cast(Std.parseInt("0x" + enumParam), Int);
                         }
                     } else {
-                        var var29: Array<Float>;
-                        var29 = propsPower;
-                        if (var29.length == 1) {
+                        var propsPower4: Array<Float>;
+                        propsPower4 = propsPower;
+                        if (propsPower4.length == 1) {
                             if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var var96: Float;
-                                var96 = var29[0];
-                                var var33: Float;
+                                var propsPower5: Float;
+                                propsPower5 = propsPower4[0];
+                                var value: Float;
                                 if (rangeRng == null) {
-                                    var33 = 0.9 + Math.random() * 0.20000000000000007;
+                                    value = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var var106: Float;
-                                    var106 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = var106;
-                                    var33 = 0.9 + ((Std.int(var106) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var seed: Float;
+                                    seed = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = seed;
+                                    value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var var118: Float;
-                                var118 = var96 * var33;
-                                var var131: Float;
-                                if (Type.typeof(var29[0]) == Type.ValueType.TInt) {
-                                    var131 = Std.int((var118 > 0.0 ? var118 + 0.5 : (var118 < 0.0 ? var118 - 0.5 : 0.0)));
+                                var value2: Float;
+                                value2 = propsPower5 * value;
+                                var value3: Float;
+                                if (Type.typeof(propsPower4[0]) == Type.ValueType.TInt) {
+                                    value3 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
                                 } else {
-                                    var131 = var118;
+                                    value3 = value2;
                                 }
-                                var20 = var131;
+                                propsPower2 = value3;
                             } else {
-                                var20 = var29[0];
+                                propsPower2 = propsPower4[0];
                             }
                         } else {
                             if (rangeDeterministic) {
-                                var20 = (var29[0] + var29[1]) * 0.5;
+                                propsPower2 = (propsPower4[0] + propsPower4[1]) * 0.5;
                             } else {
                                 if (rangeRng == null) {
-                                    var var149: Float;
-                                    var149 = var29[0];
-                                    var rangeUpper: Float = var29[1];
-                                    var20 = var149 + Math.random() * (rangeUpper - var149);
+                                    var propsPower6: Float;
+                                    propsPower6 = propsPower4[0];
+                                    var rangeUpper: Float = propsPower4[1];
+                                    propsPower2 = propsPower6 + Math.random() * (rangeUpper - propsPower6);
                                 } else {
-                                    var var165: Float;
-                                    var165 = var29[0];
-                                    var var173: Float;
-                                    var173 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = var173;
-                                    var20 = var165 + ((Std.int(var173) & 1073741823) : Int) % 10007 / 10007.0 * (var29[1] - var165);
+                                    var propsPower7: Float;
+                                    propsPower7 = propsPower4[0];
+                                    var seed2: Float;
+                                    seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = seed2;
+                                    propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower4[1] - propsPower7);
                                 }
                             }
                         }
                     }
                 default:
-                    var20 = 0.0;
+                    propsPower2 = 0.0;
             }
         }
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner4, item3, var20);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner4, item3, propsPower2);
         a.addTag(14);
         a.addTag(7);
         var owner2: en.Hero = (cast this.owner : en.Hero);
@@ -447,9 +447,9 @@ class Indulgence extends Power {
         var targetMob: en.Mob = (cast this.target : en.Mob);
         if (a.isSuccess() && this.target.life <= 0 && !targetMob.isTrashMob()) {
             var owner3: en.Hero = (cast this.owner : en.Hero);
-            var var53: Rows.ItemRow2;
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var53 = null;
+                itemData2 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
@@ -460,48 +460,48 @@ class Indulgence extends Power {
                     kind3 = item5.kind;
                     switch (kind3) {
                         case Weapon(enumParam397):
-                            var13 = enumParam397;
+                            enumParam = enumParam397;
                         case Active(enumParam398):
-                            var13 = enumParam398;
+                            enumParam = enumParam398;
                         case Talisman(enumParam399):
-                            var13 = enumParam399;
+                            enumParam = enumParam399;
                         case BagItem(enumParam400):
-                            var13 = enumParam400;
+                            enumParam = enumParam400;
                         case __D_Passive:
-                            var13 = null;
+                            enumParam = null;
                         case Consumable(enumParam401):
-                            var13 = enumParam401;
+                            enumParam = enumParam401;
                         case PreciousLoot(enumParam402):
-                            var13 = enumParam402;
+                            enumParam = enumParam402;
                         case Meta(enumParam403):
-                            var13 = enumParam403;
+                            enumParam = enumParam403;
                         case Perk(enumParam404):
-                            var13 = enumParam404;
+                            enumParam = enumParam404;
                         case Skin(enumParam405):
-                            var13 = enumParam405;
+                            enumParam = enumParam405;
                         case Head(enumParam406):
-                            var13 = enumParam406;
+                            enumParam = enumParam406;
                         case Aspect(enumParam407):
-                            var13 = enumParam407;
+                            enumParam = enumParam407;
                         case BossRushStatueUnlock(enumParam408):
-                            var13 = enumParam408;
+                            enumParam = enumParam408;
                     }
-                    item5._itemData = dataItem2.byId.get(var13);
+                    item5._itemData = dataItem2.byId.get(enumParam);
                 }
-                var53 = (cast item5._itemData);
+                itemData2 = (cast item5._itemData);
             }
-            owner3.reduceCurse((cast(var53.props.count, Int) : Int) - 1);
+            owner3.reduceCurse((cast(itemData2.props.count, Int) : Int) - 1);
             if (this.item.hasAffix("PureHeart")) {
-                var var286: Int;
-                var286 = 1 + Std.int((cast this.owner : en.Hero).curseCounter / 5.0);
-                this.nbExecute = (var286 < 5 ? var286 : 5);
+                var n: Int;
+                n = 1 + Std.int((cast this.owner : en.Hero).curseCounter / 5.0);
+                this.nbExecute = (n < 5 ? n : 5);
             }
         }
         this.owner._level.lAudio.playEvent(GetAudio.inlineL62(Audio.a, "indulgence_trigger", SoundType.Active), null, null, null);
         if (this.nbExecute > 0) {
-            var var296: Rows.ItemRow2;
+            var itemData3: Rows.ItemRow2;
             if (this.item == null) {
-                var296 = null;
+                itemData3 = null;
             } else {
                 var item6: tool.InventItem;
                 item6 = this.item;
@@ -512,42 +512,42 @@ class Indulgence extends Power {
                     kind4 = item6.kind;
                     switch (kind4) {
                         case Weapon(enumParam409):
-                            var13 = enumParam409;
+                            enumParam = enumParam409;
                         case Active(enumParam410):
-                            var13 = enumParam410;
+                            enumParam = enumParam410;
                         case Talisman(enumParam411):
-                            var13 = enumParam411;
+                            enumParam = enumParam411;
                         case BagItem(enumParam412):
-                            var13 = enumParam412;
+                            enumParam = enumParam412;
                         case __D_Passive:
-                            var13 = null;
+                            enumParam = null;
                         case Consumable(enumParam413):
-                            var13 = enumParam413;
+                            enumParam = enumParam413;
                         case PreciousLoot(enumParam414):
-                            var13 = enumParam414;
+                            enumParam = enumParam414;
                         case Meta(enumParam415):
-                            var13 = enumParam415;
+                            enumParam = enumParam415;
                         case Perk(enumParam416):
-                            var13 = enumParam416;
+                            enumParam = enumParam416;
                         case Skin(enumParam417):
-                            var13 = enumParam417;
+                            enumParam = enumParam417;
                         case Head(enumParam418):
-                            var13 = enumParam418;
+                            enumParam = enumParam418;
                         case Aspect(enumParam419):
-                            var13 = enumParam419;
+                            enumParam = enumParam419;
                         case BossRushStatueUnlock(enumParam420):
-                            var13 = enumParam420;
+                            enumParam = enumParam420;
                     }
-                    item6._itemData = dataItem3.byId.get(var13);
+                    item6._itemData = dataItem3.byId.get(enumParam);
                 }
-                var296 = (cast item6._itemData);
+                itemData3 = (cast item6._itemData);
             }
-            super.setDurationS(cast(var296.props.duration3, Float) + 0.1);
+            super.setDurationS(cast(itemData3.props.duration3, Float) + 0.1);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var var63: Rows.ItemRow2;
+            var itemData4: Rows.ItemRow2;
             if (this.item == null) {
-                var63 = null;
+                itemData4 = null;
             } else {
                 var item7: tool.InventItem;
                 item7 = this.item;
@@ -558,37 +558,37 @@ class Indulgence extends Power {
                     kind5 = item7.kind;
                     switch (kind5) {
                         case Weapon(enumParam421):
-                            var13 = enumParam421;
+                            enumParam = enumParam421;
                         case Active(enumParam422):
-                            var13 = enumParam422;
+                            enumParam = enumParam422;
                         case Talisman(enumParam423):
-                            var13 = enumParam423;
+                            enumParam = enumParam423;
                         case BagItem(enumParam424):
-                            var13 = enumParam424;
+                            enumParam = enumParam424;
                         case __D_Passive:
-                            var13 = null;
+                            enumParam = null;
                         case Consumable(enumParam425):
-                            var13 = enumParam425;
+                            enumParam = enumParam425;
                         case PreciousLoot(enumParam426):
-                            var13 = enumParam426;
+                            enumParam = enumParam426;
                         case Meta(enumParam427):
-                            var13 = enumParam427;
+                            enumParam = enumParam427;
                         case Perk(enumParam428):
-                            var13 = enumParam428;
+                            enumParam = enumParam428;
                         case Skin(enumParam429):
-                            var13 = enumParam429;
+                            enumParam = enumParam429;
                         case Head(enumParam430):
-                            var13 = enumParam430;
+                            enumParam = enumParam430;
                         case Aspect(enumParam431):
-                            var13 = enumParam431;
+                            enumParam = enumParam431;
                         case BossRushStatueUnlock(enumParam432):
-                            var13 = enumParam432;
+                            enumParam = enumParam432;
                     }
-                    item7._itemData = dataItem4.byId.get(var13);
+                    item7._itemData = dataItem4.byId.get(enumParam);
                 }
-                var63 = (cast item7._itemData);
+                itemData4 = (cast item7._itemData);
             }
-            cd2._setF(-1956642816, cast(var63.props.duration3, Float) * cd3.baseFps, false);
+            cd2._setF(-1956642816, cast(itemData4.props.duration3, Float) * cd3.baseFps, false);
         } else {
             if (!this.destroyed) {
                 this.destroyed = true;
@@ -611,13 +611,13 @@ class Indulgence extends Power {
 
     public function getTarget(): en.Mob {
         var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>) : Array<en.Mob>));
-        dh.remove(function(item2) {
-            var var683: Bool;
-            if (item2.life > 0 && !item2.destroyed && item2._targetable && this.owner.isOpponent(item2)) {
+        dh.remove(function(item) {
+            var flag: Bool;
+            if (item.life > 0 && !item.destroyed && item._targetable && this.owner.isOpponent(item)) {
                 var owner2: Entity;
                 owner2 = this.owner;
                 var is2: Bool;
-                var var120: Bool;
+                var tr0_var361_2: Bool;
                 var tr0_var9: level.LevelMap;
                 var tr0_var129: level.LevelMap;
                 var tr0_var16: level.LevelMap;
@@ -641,25 +641,25 @@ class Indulgence extends Power {
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = owner2;
                 var tr0_var13: Bool;
-                if (Std.is(item2, en.inter.Door) || Std.is(item2, en.active.EtheralDoorSocle)) {
+                if (Std.is(item, en.inter.Door) || Std.is(item, en.active.EtheralDoorSocle)) {
                     if (owner2._level == null) {
                         tr0_var9 = null;
                     } else {
                         tr0_var9 = owner2._level.map;
                     }
-                    var tr0_eCx: Int = item2.cx;
-                    var tr0_eCy: Int = item2.cy;
+                    var tr0_eCx: Int = item.cx;
+                    var tr0_eCy: Int = item.cy;
                     tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                 } else {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    var120 = owner2.sightCheckCase(item2.cx - 1, item2.cy, (null : Null<Int>)) || owner2.sightCheckCase(item2.cx + 1, item2.cy, (null : Null<Int>));
+                    tr0_var361_2 = owner2.sightCheckCase(item.cx - 1, item.cy, (null : Null<Int>)) || owner2.sightCheckCase(item.cx + 1, item.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((owner2.cx + owner2.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((item2.cx + item2.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((item2.cy + item2.yr) * 24.0 - item2.hei * 0.5) / 24.0);
+                    var tr0_var115: Int = Std.int((item.cx + item.xr) * 24.0 / 24.0);
+                    var tr0_var126: Int = Std.int(((item.cy + item.yr) * 24.0 - item.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
                         var tr0_var127: Int = tr0_var95;
                         var tr0_var29: Int = tr0_var106;
@@ -774,7 +774,7 @@ class Indulgence extends Power {
                             tr0_var341 = true;
                         }
                         if (tr0_var341) {
-                            var120 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var344: Int = tr0_var126 - tr0_var106;
                             var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -932,7 +932,7 @@ class Indulgence extends Power {
                                     }
                                 }
                             }
-                            var120 = tr0_var361;
+                            tr0_var361_2 = tr0_var361;
                         }
                     } else {
                         var tr0_var598: Int = tr0_var95;
@@ -941,7 +941,7 @@ class Indulgence extends Power {
                         var tr0_var601: Int = tr0_var126;
                         var tr0_var61: ((Int, Int) -> Bool) = (true ? owner2.isPositionEmptyWithoutOneWay : owner2.isPositionEmpty);
                         if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                            var120 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var605: Int = tr0_var126 - tr0_var106;
                             var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -997,67 +997,67 @@ class Indulgence extends Power {
                                     }
                                 }
                             }
-                            var120 = tr0_var626;
+                            tr0_var361_2 = tr0_var626;
                         }
                     }
                 }
-                var683 = !var120;
+                flag = !tr0_var361_2;
             } else {
-                var683 = true;
+                flag = true;
             }
-            var var722: Bool;
-            if (!var683 && item2.canBeDetected()) {
+            var flag2: Bool;
+            if (!flag && item.canBeDetected()) {
                 var owner3: Entity;
                 owner3 = this.owner;
-                var viewport2: Viewport;
-                viewport2 = this.owner._level.viewport;
+                var viewport: Viewport;
+                viewport = this.owner._level.viewport;
                 var cx8: Int;
-                cx8 = item2.cx;
+                cx8 = item.cx;
                 var cx9: Float;
-                cx9 = item2.cx;
+                cx9 = item.cx;
                 var xr5: Float;
-                xr5 = item2.xr;
-                var var693: Float;
-                var693 = (cx9 + item2.xr) * 24.0;
+                xr5 = item.xr;
+                var value: Float;
+                value = (cx9 + item.xr) * 24.0;
                 var x2: Float;
-                x2 = viewport2.x;
-                var var695: Float;
-                var695 = var693 - viewport2.x;
-                var var697: Float;
-                var697 = (var695 < 0.0 ? -var695 : var695);
-                var wid15: Int;
-                wid15 = viewport2.wid;
-                var var720: Bool;
-                if (viewport2.wid >> 1 >= var697) {
+                x2 = viewport.x;
+                var value2: Float;
+                value2 = value - viewport.x;
+                var value3: Float;
+                value3 = (value2 < 0.0 ? -value2 : value2);
+                var wid: Int;
+                wid = viewport.wid;
+                var flag3: Bool;
+                if (viewport.wid >> 1 >= value3) {
                     var cy8: Int;
-                    cy8 = item2.cy;
+                    cy8 = item.cy;
                     var cy9: Float;
-                    cy9 = item2.cy;
+                    cy9 = item.cy;
                     var yr4: Float;
-                    yr4 = item2.yr;
-                    var var707: Float;
-                    var707 = (cy9 + item2.yr) * 24.0;
+                    yr4 = item.yr;
+                    var value4: Float;
+                    value4 = (cy9 + item.yr) * 24.0;
                     var hei6: Float;
-                    hei6 = item2.hei;
-                    var var711: Float;
-                    var711 = var707 - item2.hei * 0.5;
+                    hei6 = item.hei;
+                    var value5: Float;
+                    value5 = value4 - item.hei * 0.5;
                     var y2: Float;
-                    y2 = viewport2.y;
-                    var var713: Float;
-                    var713 = var711 - viewport2.y;
-                    var var715: Float;
-                    var715 = (var713 < 0.0 ? -var713 : var713);
+                    y2 = viewport.y;
+                    var value6: Float;
+                    value6 = value5 - viewport.y;
+                    var value7: Float;
+                    value7 = (value6 < 0.0 ? -value6 : value6);
                     var hei7: Int;
-                    hei7 = viewport2.hei;
-                    var720 = var715 <= viewport2.hei >> 1;
+                    hei7 = viewport.hei;
+                    flag3 = value7 <= viewport.hei >> 1;
                 } else {
-                    var720 = false;
+                    flag3 = false;
                 }
-                var722 = !var720;
+                flag2 = !flag3;
             } else {
-                var722 = true;
+                flag2 = true;
             }
-            return var722 || !item2.canBeHitBy(this.owner) || item2.cd.fastCheck.exists(-1962934272);
+            return flag2 || !item.canBeHitBy(this.owner) || item.cd.fastCheck.exists(-1962934272);
         });
         dh.score(function(element1) {
             var trSelf = this.owner;
@@ -1073,13 +1073,13 @@ class Indulgence extends Power {
         dh.score(function(element6) {
             var owner6: Entity;
             owner6 = this.owner;
-            var var915: Float;
+            var value8: Float;
             if (owner6 == null) {
-                var915 = 99999.0;
+                value8 = 99999.0;
             } else {
-                var var917: Float;
+                var value9: Float;
                 if (owner6 == null) {
-                    var917 = 99999.0;
+                    value9 = 99999.0;
                 } else {
                     var cx18: Int;
                     cx18 = element6.cx;
@@ -1087,45 +1087,45 @@ class Indulgence extends Power {
                     cx19 = element6.cx;
                     var xr10: Float;
                     xr10 = element6.xr;
-                    var var922: Float;
-                    var922 = cx19 + element6.xr;
+                    var value10: Float;
+                    value10 = cx19 + element6.xr;
                     var cx20: Int;
                     cx20 = owner6.cx;
                     var cx21: Float;
                     cx21 = owner6.cx;
                     var xr3: Float;
                     xr3 = owner6.xr;
-                    var var926: Float;
-                    var926 = var922 - (cx21 + owner6.xr);
+                    var value11: Float;
+                    value11 = value10 - (cx21 + owner6.xr);
                     var cy10: Int;
                     cy10 = element6.cy;
                     var cy11: Float;
                     cy11 = element6.cy;
                     var yr5: Float;
                     yr5 = element6.yr;
-                    var var930: Float;
-                    var930 = cy11 + element6.yr;
+                    var value12: Float;
+                    value12 = cy11 + element6.yr;
                     var hei2: Float;
                     hei2 = element6.hei;
-                    var var932: Float;
-                    var932 = var930 - 0.020833333333333332 * element6.hei;
+                    var value13: Float;
+                    value13 = value12 - 0.020833333333333332 * element6.hei;
                     var cy12: Int;
                     cy12 = owner6.cy;
                     var cy13: Float;
                     cy13 = owner6.cy;
                     var yr6: Float;
                     yr6 = owner6.yr;
-                    var var936: Float;
-                    var936 = cy13 + owner6.yr;
+                    var value14: Float;
+                    value14 = cy13 + owner6.yr;
                     var hei3: Float;
                     hei3 = owner6.hei;
-                    var var938: Float;
-                    var938 = var936 - 0.020833333333333332 * owner6.hei;
-                    var917 = var926 * var926 + (var932 - var938) * (var932 - var938);
+                    var value15: Float;
+                    value15 = value14 - 0.020833333333333332 * owner6.hei;
+                    value9 = value11 * value11 + (value13 - value15) * (value13 - value15);
                 }
-                var915 = Math.sqrt(var917);
+                value8 = Math.sqrt(value9);
             }
-            return -var915 / 2.0;
+            return -value8 / 2.0;
         });
         dh.score(function(element7) return (element7.affects[28].length > 0 || element7.affects[5].length > 0) ? -100.0 : 0.0);
         dh.score(function(element8) return (element8.affects[23].length > 0 || element8.affects[8].length > 0) ? -2.0 : 0.0);

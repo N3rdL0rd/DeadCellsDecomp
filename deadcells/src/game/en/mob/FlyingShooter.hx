@@ -23,12 +23,12 @@ class FlyingShooter extends en.Mob {
         this.radius = 24.0;
         this.targetPt = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
         this.wang = Math.random() * 6.28;
-        var var45: Float = 0.9 + Math.random() * 0.20000000000000007;
+        var value: Float = 0.9 + Math.random() * 0.20000000000000007;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
         var propsSpeed: Float = cast(this._infos.props.speed, Float);
-        this.speed = var45 * propsSpeed;
+        this.speed = value * propsSpeed;
         this.wSpeed = this.speed * (0.2 + Math.random() * 0.14999999999999997);
         super.disableAllPhysics(true);
         super.disableRepellingForS(99999.0, true);
@@ -63,22 +63,22 @@ class FlyingShooter extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(cast 11);
         atk.canUseOn = function(e: Entity): Bool {
-        var var38: Float;
+        var value: Float;
         var arg0TargetPt: tool.FPoint = this.targetPt;
         if (this != null) {
             var x2: Float = arg0TargetPt.x;
             var y2: Float = arg0TargetPt.y;
-            var var24: Float = (this.cx + this.xr) * 24.0;
-            var var32: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var38 = Math.sqrt((var24 - x2) * (var24 - x2) + (var32 - y2) * (var32 - y2));
+            var value2: Float = (this.cx + this.xr) * 24.0;
+            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            value = Math.sqrt((value2 - x2) * (value2 - x2) + (value3 - y2) * (value3 - y2));
         } else {
             var x3: Float = arg0TargetPt.x;
             var y3: Float = arg0TargetPt.y;
-            var var41: Float = (null : Null<Float>);
-            var var43: Float = (null : Null<Float>);
-            var38 = Math.sqrt((x3 - var41) * (x3 - var41) + (y3 - var43) * (y3 - var43));
+            var value4: Float = (null : Null<Float>);
+            var value5: Float = (null : Null<Float>);
+            value = Math.sqrt((x3 - value4) * (x3 - value4) + (y3 - value5) * (y3 - value5));
         }
-        return var38 / 24.0 <= 4.0 && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
+        return value / 24.0 <= 4.0 && !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy));
     };
         atk.dynNeedFacing = () -> false;
         atk.dynOnChargeStart = function() {
@@ -88,47 +88,47 @@ class FlyingShooter extends en.Mob {
         atk.dynOnAttackAnim = function(): Void { this.lookAt(this.aTarget); };
         atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
         atk.dynOnAnnounce = () -> {};
-        atk.dynOnExecute = function(__lam0: Float): Void {
-                var aTarget2: Entity = this.aTarget;
-                var a: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
+        atk.dynOnExecute = function(value6: Float): Void {
+                var aTarget: Entity = this.aTarget;
+                var a: Float = (aTarget == null ? 0.0 : Math.atan2((aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - this.get_shootY(), (aTarget.cx + aTarget.xr) * 24.0 - this.get_shootX()));
                 var dist: Int = 15;
                 var propsCount: Null<Int> = inf.props.count;
                 for (i in 0...propsCount) {
-                    var var47: en.mob.FlyingShooter;
-                    var47 = this;
-                    var var48: Rows.MobSkillRow;
-                    var48 = inf;
-                    var power3: Dynamic;
-                    power3 = var48.power;
+                    var this2: en.mob.FlyingShooter;
+                    this2 = this;
+                    var inf2: Rows.MobSkillRow;
+                    inf2 = inf;
+                    var power: Dynamic;
+                    power = inf2.power;
                     var atk: tool.atk.AttackData;
-                    atk = tool.atk.AttackUtils.createFromMob(var47, var48.power, null);
-                    var var52: Float;
-                    var52 = -dist * 0.5;
-                    var var55: Rows.MobSkillRow;
-                    var55 = inf;
+                    atk = tool.atk.AttackUtils.createFromMob(this2, inf2.power, null);
+                    var value7: Float;
+                    value7 = -dist * 0.5;
+                    var inf3: Rows.MobSkillRow;
+                    inf3 = inf;
                     var props2: Rows.MobSkillRowProps;
-                    props2 = var55.props;
+                    props2 = inf3.props;
                     var off: Float;
-                    off = var52 + dist * i / ((cast(var55.props.count, Int) : Int) - 1);
-                    var var61: Rows.MobSkillRow;
-                    var61 = inf;
+                    off = value7 + dist * i / ((cast(inf3.props.count, Int) : Int) - 1);
+                    var inf4: Rows.MobSkillRow;
+                    inf4 = inf;
                     var props3: Rows.MobSkillRowProps;
-                    props3 = var61.props;
-                    var var20: Null<Float>;
-                    var20 = var61.props.speed;
-                    if (var20 == null) {
-                        var20 = 1.0;
+                    props3 = inf4.props;
+                    var speed: Null<Float>;
+                    speed = inf4.props.speed;
+                    if (speed == null) {
+                        speed = 1.0;
                     }
                     var b: en.Bullet;
-                    b = new en.Bullet(this, atk, a, var20, "smallArrow");
+                    b = new en.Bullet(this, atk, a, speed, "smallArrow");
                     b.init();
                     b.offsetOrigin(Math.cos(a + 1.57) * off, Math.sin(a + 1.57) * off);
                     b.maxDist = (cast 11) * 1.5 * 24.0;
                     b.tail = en.BulletTail.Line(16722731, 0.7, null);
                     b.sprScaleX = b.sprScaleY = 0.75;
-                    b.onBulletHit = function(__lam0: Entity, e: tool.atk.AttackData) {
+                    b.onBulletHit = function(value6: Entity, e: tool.atk.AttackData) {
                 if (e.isSuccess()) {
-                    __lam0.setAffectS(90, inf.props.duration, Const.scaleMobValueToTier(inf.props.dps, Std.int(((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0 : Float))), null);
+                    value6.setAffectS(90, inf.props.duration, Const.scaleMobValueToTier(inf.props.dps, Std.int(((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0 : Float))), null);
                 }
             };
                 }
@@ -137,23 +137,23 @@ class FlyingShooter extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var var2: Float;
+        var value: Float;
         if (e == null) {
-            var2 = 99999.0;
+            value = 99999.0;
         } else {
-            var var12: Float;
+            var value2: Float;
             if (e == null) {
-                var12 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var var18: Float;
-                var18 = this.cx + this.xr - (e.cx + e.xr);
-                var var31: Float;
-                var31 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                var12 = var18 * var18 + var31 * var31;
+                var value3: Float;
+                value3 = this.cx + this.xr - (e.cx + e.xr);
+                var value4: Float;
+                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var2 = Math.sqrt(var12);
+            value = Math.sqrt(value2);
         }
-        return var2 <= (cast 15);
+        return value <= (cast 15);
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
@@ -173,64 +173,64 @@ class FlyingShooter extends en.Mob {
         var spr2: HSprite = this.spr;
         spr2.y -= this.hei * 0.5;
         var spr3: HSprite = this.spr;
-        var var26: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 0.06) * 7.0;
-        spr3.x = var26;
+        var x: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 0.06) * 7.0;
+        spr3.x = x;
         var spr4: HSprite = this.spr;
-        var var36: Float = spr4.y + Math.cos(pr.Game.ME.ftime * 0.11) * 5.0;
-        spr4.y = var36;
+        var y: Float = spr4.y + Math.cos(pr.Game.ME.ftime * 0.11) * 5.0;
+        spr4.y = y;
         this._level.fx.tailLine(this, 9256386, 0.5, 1.0, 1.0, cast 0, this.hei * 0.5);
     }
 
     public override function behaviourAi(): Void {
-        var var143: Bool;
+        var flag: Bool;
         if (!super.isUnconscious() && this.aTarget != null) {
             if (this.cd.fastCheck.exists(2139095040)) {
                 var targetPt2: tool.FPoint = this.targetPt;
                 var aTarget3: Entity = this.aTarget;
-                var var82: Float;
+                var value: Float;
                 if (aTarget3 != null) {
                     var x2: Float = targetPt2.x;
                     var y2: Float = targetPt2.y;
-                    var var68: Float = (aTarget3.cx + aTarget3.xr) * 24.0;
-                    var var76: Float = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
-                    var82 = Math.sqrt((var68 - x2) * (var68 - x2) + (var76 - y2) * (var76 - y2));
+                    var value2: Float = (aTarget3.cx + aTarget3.xr) * 24.0;
+                    var value3: Float = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
+                    value = Math.sqrt((value2 - x2) * (value2 - x2) + (value3 - y2) * (value3 - y2));
                 } else {
                     var x4: Float = targetPt2.x;
                     var y3: Float = targetPt2.y;
-                    var var85: Float = (null : Null<Float>);
-                    var var87: Float = (null : Null<Float>);
-                    var82 = Math.sqrt((x4 - var85) * (x4 - var85) + (y3 - var87) * (y3 - var87));
+                    var value4: Float = (null : Null<Float>);
+                    var value5: Float = (null : Null<Float>);
+                    value = Math.sqrt((x4 - value4) * (x4 - value4) + (y3 - value5) * (y3 - value5));
                 }
-                var var22: Bool;
-                if (var82 / 24.0 <= 6.0) {
-                    var22 = true;
+                var flag2: Bool;
+                if (value / 24.0 <= 6.0) {
+                    flag2 = true;
                 } else {
                     var targetPt3: tool.FPoint = this.targetPt;
                     var aTarget2: Entity = this.aTarget;
-                    var var122: Float;
+                    var value6: Float;
                     if (aTarget2 != null) {
                         var x5: Float = targetPt3.x;
                         var y4: Float = targetPt3.y;
-                        var var105: Float = (aTarget2.cx + aTarget2.xr) * 24.0;
-                        var var115: Float = (aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5;
-                        var122 = Math.sqrt((var105 - x5) * (var105 - x5) + (var115 - y4) * (var115 - y4));
+                        var value7: Float = (aTarget2.cx + aTarget2.xr) * 24.0;
+                        var value8: Float = (aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5;
+                        value6 = Math.sqrt((value7 - x5) * (value7 - x5) + (value8 - y4) * (value8 - y4));
                     } else {
                         var x6: Float = targetPt3.x;
                         var y5: Float = targetPt3.y;
-                        var var126: Float = (null : Null<Float>);
-                        var var128: Float = (null : Null<Float>);
-                        var122 = Math.sqrt((x6 - var126) * (x6 - var126) + (y5 - var128) * (y5 - var128));
+                        var value9: Float = (null : Null<Float>);
+                        var value10: Float = (null : Null<Float>);
+                        value6 = Math.sqrt((x6 - value9) * (x6 - value9) + (y5 - value10) * (y5 - value10));
                     }
-                    var22 = var122 / 24.0 >= 12.0;
+                    flag2 = value6 / 24.0 >= 12.0;
                 }
-                var143 = var22 && !this.cd.fastCheck.exists(2141192192);
+                flag = flag2 && !this.cd.fastCheck.exists(2141192192);
             } else {
-                var143 = true;
+                flag = true;
             }
         } else {
-            var143 = false;
+            flag = false;
         }
-        if (var143) {
+        if (flag) {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(2139095040, 5.0 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
@@ -239,41 +239,41 @@ class FlyingShooter extends en.Mob {
             var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.aTarget.cx, this.aTarget.cy, 12);
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast pts : Array<h2d.col.IPoint>));
             dh.keepOnly(function(element1) {
-                var var39: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var x3: Int = element1.x;
-                var var217: Int = element1.y + 1;
-                var var250: Bool;
-                if (var39.hasColl(x3, var217)) {
-                    var var43: LevelMap = (this._level == null ? null : this._level.map);
+                var n: Int = element1.y + 1;
+                var flag3: Bool;
+                if (levelMap.hasColl(x3, n)) {
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var x7: Int = element1.x;
                     var y6: Int = element1.y;
-                    var250 = !(var43.hasColl(x7, y6));
+                    flag3 = !(levelMap2.hasColl(x7, y6));
                 } else {
-                    var250 = false;
+                    flag3 = false;
                 }
-                var var49: Bool;
-                if (var250) {
+                var flag4: Bool;
+                if (flag3) {
                     var aTarget4: Entity = this.aTarget;
-                    var var255: Float = aTarget4.cx + aTarget4.xr;
-                    var var263: Float = aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei;
-                    var var267: Float = element1.x + 0.5;
-                    var var271: Float = element1.y + 0.5;
-                    var49 = Math.sqrt((var255 - var267) * (var255 - var267) + (var263 - var271) * (var263 - var271)) > 6.0;
+                    var value11: Float = aTarget4.cx + aTarget4.xr;
+                    var value12: Float = aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei;
+                    var value13: Float = element1.x + 0.5;
+                    var value14: Float = element1.y + 0.5;
+                    flag4 = Math.sqrt((value11 - value13) * (value11 - value13) + (value12 - value14) * (value12 - value14)) > 6.0;
                 } else {
-                    var49 = false;
+                    flag4 = false;
                 }
-                var var50: Bool;
-                if (var49) {
+                var result: Bool;
+                if (flag4) {
                     var aTarget5: Entity = this.aTarget;
-                    var var285: Float = aTarget5.cx + aTarget5.xr;
-                    var var293: Float = aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei;
-                    var var297: Float = element1.x + 0.5;
-                    var var301: Float = element1.y + 0.5;
-                    var50 = Math.sqrt((var285 - var297) * (var285 - var297) + (var293 - var301) * (var293 - var301)) < 12.0;
+                    var value15: Float = aTarget5.cx + aTarget5.xr;
+                    var value16: Float = aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei;
+                    var value17: Float = element1.x + 0.5;
+                    var value18: Float = element1.y + 0.5;
+                    result = Math.sqrt((value15 - value17) * (value15 - value17) + (value16 - value18) * (value16 - value18)) < 12.0;
                 } else {
-                    var50 = false;
+                    result = false;
                 }
-                return var50;
+                return result;
             });
             dh.score(function(element2) {
                 element2;
@@ -282,53 +282,53 @@ class FlyingShooter extends en.Mob {
             dh.score(function(element3) return this.aTarget.sightCheckCase(element3.x, element3.y, (null : Null<Int>)) ? 4.0 : 0.0);
             dh.score(function(element4) {
                 var aTarget6: Entity = this.aTarget;
-                var var393: Float = aTarget6.cx + aTarget6.xr;
-                var var401: Float = aTarget6.cy + aTarget6.yr - 0.020833333333333332 * aTarget6.hei;
-                var var405: Float = element4.x + 0.5;
-                var var409: Float = element4.y + 0.5;
-                return Math.sqrt((var393 - var405) * (var393 - var405) + (var401 - var409) * (var401 - var409)) <= 6.0 ? -10.0 : 0.0;
+                var value19: Float = aTarget6.cx + aTarget6.xr;
+                var value20: Float = aTarget6.cy + aTarget6.yr - 0.020833333333333332 * aTarget6.hei;
+                var value21: Float = element4.x + 0.5;
+                var value22: Float = element4.y + 0.5;
+                return Math.sqrt((value19 - value21) * (value19 - value21) + (value20 - value22) * (value20 - value22)) <= 6.0 ? -10.0 : 0.0;
             });
             dh.score(function(element5) {
                 var aTarget7: Entity = this.aTarget;
-                var var452: Float = aTarget7.cx + aTarget7.xr;
-                var var460: Float = aTarget7.cy + aTarget7.yr - 0.020833333333333332 * aTarget7.hei;
-                var var464: Float = element5.x + 0.5;
-                var var468: Float = element5.y + 0.5;
-                var var479: Float = -Math.sqrt((var452 - var464) * (var452 - var464) + (var460 - var468) * (var460 - var468)) / 10.0;
-                var var483: Float = this.cx + this.xr;
-                var var490: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                var var494: Float = element5.x + 0.5;
-                var var497: Float = element5.y + 0.5;
-                return var479 + Math.sqrt((var483 - var494) * (var483 - var494) + (var490 - var497) * (var490 - var497)) / 15.0;
+                var value23: Float = aTarget7.cx + aTarget7.xr;
+                var value24: Float = aTarget7.cy + aTarget7.yr - 0.020833333333333332 * aTarget7.hei;
+                var value25: Float = element5.x + 0.5;
+                var value26: Float = element5.y + 0.5;
+                var value27: Float = -Math.sqrt((value23 - value25) * (value23 - value25) + (value24 - value26) * (value24 - value26)) / 10.0;
+                var value28: Float = this.cx + this.xr;
+                var value29: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var value30: Float = element5.x + 0.5;
+                var value31: Float = element5.y + 0.5;
+                return value27 + Math.sqrt((value28 - value30) * (value28 - value30) + (value29 - value31) * (value29 - value31)) / 15.0;
             });
             var pt: h2d.col.IPoint = dh.getBest();
             if (pt != null) {
                 var targetPt4: tool.FPoint = this.targetPt;
                 targetPt4.x = (pt.x + 0.5) * 24.0;
                 targetPt4.y = (pt.y + 0.5) * 24.0;
-                var var524: Int = Std.int(this.targetPt.y / 24.0);
-                var var526: LevelMap = (this._level == null ? null : this._level.map);
-                var h: Int = var524 - var526.getCeilY(Std.int(this.targetPt.x / 24.0), Std.int(this.targetPt.y / 24.0), null, null) + 1;
+                var n2: Int = Std.int(this.targetPt.y / 24.0);
+                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var h: Int = n2 - levelMap3.getCeilY(Std.int(this.targetPt.x / 24.0), Std.int(this.targetPt.y / 24.0), null, null) + 1;
                 var hm: Int = h - 1;
-                var var544: Float = ((hm > 4 ? 4 : hm) : Int);
+                var value32: Float = ((hm > 4 ? 4 : hm) : Int);
                 var targetPt5: tool.FPoint = this.targetPt;
-                targetPt5.y -= (2.0 + Math.random() * (var544 - 2.0)) * 24.0;
+                targetPt5.y -= (2.0 + Math.random() * (value32 - 2.0)) * 24.0;
             }
         }
-        var var589: Bool;
+        var flag5: Bool;
         if (!super.moveBlocked()) {
             var targetPt6: tool.FPoint = this.targetPt;
             var ex: Null<Float> = null;
             var ey: Null<Float> = null;
             var x8: Float = targetPt6.x;
             var y7: Float = targetPt6.y;
-            var var567: Float = (this.cx + this.xr) * 24.0;
-            var var577: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var589 = Math.sqrt((var567 - x8) * (var567 - x8) + (var577 - y7) * (var577 - y7)) / 24.0 >= 1.5;
+            var value33: Float = (this.cx + this.xr) * 24.0;
+            var value34: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            flag5 = Math.sqrt((value33 - x8) * (value33 - x8) + (value34 - y7) * (value34 - y7)) / 24.0 >= 1.5;
         } else {
-            var589 = false;
+            flag5 = false;
         }
-        if (var589) {
+        if (flag5) {
             var targetPt7: tool.FPoint = this.targetPt;
             var a: Float = Math.atan2(targetPt7.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), targetPt7.x - (this.cx + this.xr) * 24.0);
             this.dx += Math.cos(a) * this.speed;
@@ -338,9 +338,9 @@ class FlyingShooter extends en.Mob {
             var ey2: Null<Float> = null;
             var x9: Float = targetPt8.x;
             var y8: Float = targetPt8.y;
-            var var631: Float = (this.cx + this.xr) * 24.0;
-            var var641: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            if (Math.sqrt((var631 - x9) * (var631 - x9) + (var641 - y8) * (var641 - y8)) / 24.0 <= 2.0) {
+            var value35: Float = (this.cx + this.xr) * 24.0;
+            var value36: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            if (Math.sqrt((value35 - x9) * (value35 - x9) + (value36 - y8) * (value36 - y8)) / 24.0 <= 2.0) {
                 this.dx *= 0.8;
                 this.dy *= 0.8;
             }

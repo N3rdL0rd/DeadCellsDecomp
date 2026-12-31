@@ -41,23 +41,23 @@ class EndCollectorPostSmash extends GameCinematic {
         this.onResize();
         var spriteLib: SpriteLib = Assets.getHeroLib(this.hero.getSkinInfo());
         var animGroup: String = "knee";
-        var var13: Null<Float> = 0.5;
-        var var14: Null<Float> = 0.5;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var rpSmooth0: Null<Bool> = null;
         var rpParent0: h2d.Object = null;
-        if (var14 == null) {
-            var14 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var13 == null) {
-            var13 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(spriteLib, animGroup, 0);
         if (rpParent0 != null) {
             rpParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var13, Float);
-        pivot2.centerFactorY = cast(var14, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (rpSmooth0 != null) {
@@ -94,55 +94,55 @@ class EndCollectorPostSmash extends GameCinematic {
         }
         this.blackBg = hSprite2;
         var blackBgColor: h3d.Vector = this.blackBg.color;
-        var var100: Null<Float> = 1.0;
-        if (var100 == null) {
-            var100 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var33: Int = Std.int(cast(var100, Float) * 255.0) << 24 | 0;
-        @:bypassAccessor blackBgColor.x = (var33 >> 16 & 255) / 255.0;
-        @:bypassAccessor blackBgColor.y = (var33 >> 8 & 255) / 255.0;
-        blackBgColor.z = (var33 & 255) / 255.0;
-        blackBgColor.w = (var33 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+        @:bypassAccessor blackBgColor.x = (n >> 16 & 255) / 255.0;
+        @:bypassAccessor blackBgColor.y = (n >> 8 & 255) / 255.0;
+        blackBgColor.z = (n & 255) / 255.0;
+        blackBgColor.w = (n >>> 24) / 255.0;
         this.blackBg.alpha = 0.0;
         pr.Game.ME.curLevel.scroller.addChildAt(this.blackBg, Const.DP_ROOM_MAIN_BACK);
-        var var138: Null<Float> = 0.5;
-        var var140: Null<Float> = cast 1;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = cast 1;
         var rpSmooth2: Null<Bool> = null;
         var rpParent2: h2d.Object = null;
-        if (var140 == null) {
-            var140 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var138 == null) {
-            var138 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
         var hSprite3: HSprite = new HSprite(pr.Game.ME.curLevel.slib, "endingLight", 0);
         if (rpParent2 != null) {
             rpParent2.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var138, Float);
-        pivot4.centerFactorY = cast(var140, Float);
+        pivot4.centerFactorX = cast(centerFactorX2, Float);
+        pivot4.centerFactorY = cast(centerFactorY2, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (rpSmooth2 != null) {
             hSprite3.smooth = rpSmooth2;
         }
         this.rayOfLight = hSprite3;
-        var rayOfLight2: HSprite = this.rayOfLight;
-        rayOfLight2.posChanged = true;
-        @:bypassAccessor rayOfLight2.scaleX = -this.hero.dir;
+        var rayOfLight: HSprite = this.rayOfLight;
+        rayOfLight.posChanged = true;
+        @:bypassAccessor rayOfLight.scaleX = -this.hero.dir;
         this.rayOfLight.alpha = 0.0;
         pr.Game.ME.curLevel.scroller.addChildAt(this.rayOfLight, Const.DP_ROOM_MAIN_BACK);
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_collector_dissolve_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> !this.destroyed, true, function(chan: hxd.snd.Channel): Void { chan.set_volume(chan.volume + (this.dissolutionLevel / 100.0 - chan.volume) * 0.05); });
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/rtc_collector_dissolve_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> !this.destroyed, true, function(chan: hxd.snd.Channel): Void { chan.set_volume(chan.volume + (this.dissolutionLevel / 100.0 - chan.volume) * 0.05); });
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-        var var10: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
@@ -215,13 +215,13 @@ class EndCollectorPostSmash extends GameCinematic {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var49: CdInst;
+        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var var6: Null<Float> = 0.2;
-        if (var6 == null) {
-            var6 = cast -1;
+        var customSlowSpeed: Null<Float> = 0.2;
+        if (customSlowSpeed == null) {
+            customSlowSpeed = cast -1;
         }
-        curLevelViewport.customSlowSpeed = cast(var6, Float);
+        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(159383552, 3.0 * curLevelViewport.cd.baseFps, false, null);
         }, 0, null);
@@ -246,14 +246,14 @@ class EndCollectorPostSmash extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-        var var9: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.rayOfLight.alpha; }, function(_setV: Dynamic): Void { (this).rayOfLight.alpha = cast(_setV, Float); }, null, 0.75, null, cast 1000);
         }, 350, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-        var var9: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.blackBg.alpha; }, function(_setV: Dynamic): Void { (this).blackBg.alpha = cast(_setV, Float); }, null, 1.0, null, cast 1000);
         }, 350, null);
@@ -275,8 +275,8 @@ class EndCollectorPostSmash extends GameCinematic {
         this.dissolutionLevel = 100;
     }, 0, null);
         this.cm.__add(function() {
-        var var6: Float;
-        var var36: Float;
+        var customSlowSpeed: Float;
+        var y: Float;
         this.hero.visible = false;
         this.deadHero.set_visible(true);
         var arg0DeadHero: HSprite = this.deadHero;
@@ -284,23 +284,23 @@ class EndCollectorPostSmash extends GameCinematic {
         var arg0Hero: en.Hero = this.hero;
         arg0DeadHero.posChanged = true;
         if (arg0Hero2.spr != null) {
-            var6 = arg0Hero2.spr.x;
+            customSlowSpeed = arg0Hero2.spr.x;
         } else {
-            var6 = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
+            customSlowSpeed = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
         }
-        @:bypassAccessor arg0DeadHero.x = var6;
+        @:bypassAccessor arg0DeadHero.x = customSlowSpeed;
         arg0DeadHero.posChanged = true;
         if (arg0Hero.spr != null) {
-            var36 = arg0Hero.spr.y;
+            y = arg0Hero.spr.y;
         } else {
-            var36 = (arg0Hero.cy + arg0Hero.yr) * 24.0;
+            y = (arg0Hero.cy + arg0Hero.yr) * 24.0;
         }
-        @:bypassAccessor arg0DeadHero.y = var36;
-        var play2: AnimManager = this.deadHero.get_anim().play("knee", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.1;
+        @:bypassAccessor arg0DeadHero.y = y;
+        var play: AnimManager = this.deadHero.get_anim().play("knee", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.1;
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         this.consumeFx = new Consume(this.deadHero, false);
         this.consumeFx.consume(tool.ConsumeDir.Down, 12, 1.5, 4.0);
     }, 0, null);
@@ -313,11 +313,11 @@ class EndCollectorPostSmash extends GameCinematic {
         var arg0Hero: en.Hero = (this).hero;
         (this).hom.setPosPixel((arg0Hero2.cx + arg0Hero2.xr) * 24.0, (arg0Hero.cy + arg0Hero.yr) * 24.0 - 1.0);
         var arg0Hom: en.Homunculus = (this).hom;
-        var var35: Int = ((this).hero.dir >= 0 ? 1 : -1);
-        if (arg0Hom.onDirChange != null && arg0Hom.dir != var35) {
-            arg0Hom.onDirChange(var35);
+        var dir: Int = ((this).hero.dir >= 0 ? 1 : -1);
+        if (arg0Hom.onDirChange != null && arg0Hom.dir != dir) {
+            arg0Hom.onDirChange(dir);
         }
-        @:bypassAccessor arg0Hom.dir = var35;
+        @:bypassAccessor arg0Hom.dir = dir;
         }, 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -344,12 +344,12 @@ class EndCollectorPostSmash extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hom, null);
     }, 0, null);
         this.cm.__add(function() {
-        var var9: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.rayOfLight.alpha; }, function(_setV: Dynamic): Void { this.rayOfLight.alpha = cast(_setV, Float); }, null, 0.0, null, 300.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var9: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.blackBg.alpha; }, function(_setV: Dynamic): Void { this.blackBg.alpha = cast(_setV, Float); }, null, 0.0, null, 300.0);
     }, 0, null);
@@ -370,19 +370,19 @@ class EndCollectorPostSmash extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-        var var6: ((Float) -> Void);
+        var customSlowSpeed: ((Float) -> Void);
         var arg0Tw: Tweenie = (this).tw;
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { (this).endMask.alpha = cast(_setV, Float); }, null, 1.0, null, cast 3000);
         }, 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var49: CdInst;
+        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var var6: Null<Float> = 0.1;
-        if (var6 == null) {
-            var6 = cast -1;
+        var customSlowSpeed: Null<Float> = 0.1;
+        if (customSlowSpeed == null) {
+            customSlowSpeed = cast -1;
         }
-        curLevelViewport.customSlowSpeed = cast(var6, Float);
+        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
         }, 0, null);
@@ -398,12 +398,12 @@ class EndCollectorPostSmash extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        for (var13 in cd2.cdList) {
-            if (var13.k == 159383552) {
-                cd2.cdList.remove(var13);
-                var13.frames = 0.0;
-                var13.cb = null;
-                cd2.fastCheck.remove(var13.k);
+        for (centerFactorX in cd2.cdList) {
+            if (centerFactorX.k == 159383552) {
+                cd2.cdList.remove(centerFactorX);
+                centerFactorX.frames = 0.0;
+                centerFactorX.cb = null;
+                cd2.fastCheck.remove(centerFactorX.k);
                 break;
             }
         }
@@ -417,21 +417,21 @@ class EndCollectorPostSmash extends GameCinematic {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var deadHero2: HSprite = this.deadHero;
-        if (deadHero2 != null && deadHero2.parent != null) {
-            deadHero2.parent.removeChild(deadHero2);
+        var deadHero: HSprite = this.deadHero;
+        if (deadHero != null && deadHero.parent != null) {
+            deadHero.parent.removeChild(deadHero);
         }
-        var blackBg2: HSprite = this.blackBg;
-        if (blackBg2 != null && blackBg2.parent != null) {
-            blackBg2.parent.removeChild(blackBg2);
+        var blackBg: HSprite = this.blackBg;
+        if (blackBg != null && blackBg.parent != null) {
+            blackBg.parent.removeChild(blackBg);
         }
-        var endMask2: h2d.Graphics = this.endMask;
-        if (endMask2 != null && endMask2.parent != null) {
-            endMask2.parent.removeChild(endMask2);
+        var endMask: h2d.Graphics = this.endMask;
+        if (endMask != null && endMask.parent != null) {
+            endMask.parent.removeChild(endMask);
         }
-        var rayOfLight2: HSprite = this.rayOfLight;
-        if (rayOfLight2 != null && rayOfLight2.parent != null) {
-            rayOfLight2.parent.removeChild(rayOfLight2);
+        var rayOfLight: HSprite = this.rayOfLight;
+        if (rayOfLight != null && rayOfLight.parent != null) {
+            rayOfLight.parent.removeChild(rayOfLight);
         }
         if (this.consumeFx != null) {
             this.consumeFx.dispose();
@@ -451,23 +451,23 @@ class EndCollectorPostSmash extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         blackBg4.x = curLevelViewport2.realX - curLevelViewport2.wid * 0.5;
         blackBg4.y = curLevelViewport.realY - curLevelViewport.hei * 0.5;
-        var var101: Bool;
+        var flag: Bool;
         if (this.dissolutionLevel > 0) {
             var cd2: Cooldown = this.cd;
-            var var64: Float = 0.15 * this.cd.baseFps;
-            var var17: Bool;
+            var value: Float = 0.15 * this.cd.baseFps;
+            var flag2: Bool;
             if (cd2.fastCheck.exists(834666496)) {
-                var17 = true;
+                flag2 = true;
             } else {
-                var var70: Float;
-                cd2._setCd(834666496, var64, false, null);
-                var17 = false;
+                var value2: Float;
+                cd2._setCd(834666496, value, false, null);
+                flag2 = false;
             }
-            var101 = !var17;
+            flag = !flag2;
         } else {
-            var101 = false;
+            flag = false;
         }
-        if (var101) {
+        if (flag) {
             pr.Game.ME.curLevel.fx.heroDissolution(this.hero, this.dissolutionLevel);
         }
     }

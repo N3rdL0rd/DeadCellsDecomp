@@ -20,50 +20,50 @@ class BloodFountain extends en.Interactive {
         super(_level, _cx, _cy);
         this.isAlwaysUpdated = true;
         this.radius = 96.0;
-        var var10: User = (this._level == null ? null : this._level.game.user);
-        var story2: tool.StoryManager = var10.story;
-        var var12: Null<Int> = (story2.counters.exists("activatedBloodFountain") ? story2.counters.get("activatedBloodFountain") : 0);
-        this.bloodFlowActive = var12 == 1;
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var story: tool.StoryManager = user.story;
+        var counter: Null<Int> = (story.counters.exists("activatedBloodFountain") ? story.counters.get("activatedBloodFountain") : 0);
+        this.bloodFlowActive = counter == 1;
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(this._level.slib, "bloodFountain", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
-        var var53: Bool;
+        var flag: Bool;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
-            var53 = false;
+            flag = false;
         } else {
-            var slib2: SpriteLib = this._level.slib;
-            if (!slib2.groups.exists("bloodFountainFlow_noblood")) {
-                var53 = false;
+            var slib: SpriteLib = this._level.slib;
+            if (!slib.groups.exists("bloodFountainFlow_noblood")) {
+                flag = false;
             } else {
                 var get2: LibGroup;
-                get2 = slib2.groups.get("bloodFountainFlow_noblood");
-                var53 = get2.frames.length > 0 && get2.frames[0] != null;
+                get2 = slib.groups.get("bloodFountainFlow_noblood");
+                flag = get2.frames.length > 0 && get2.frames[0] != null;
             }
         }
-        if (var53) {
-            var var58: Null<Int> = 0;
-            var var60: Null<Float> = 0.5;
-            var var62: Null<Float> = cast 1;
+        if (flag) {
+            var n: Null<Int> = 0;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = cast 1;
             var smooth = null;
             var spr2: h2d.Object = this.spr;
-            if (var62 == null) {
-                var62 = 0.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var60 == null) {
-                var60 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var58 == null) {
-                var58 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var hSprite: HSprite = new HSprite(this._level.slib, "bloodFountainFlow_noblood", var58);
+            var hSprite: HSprite = new HSprite(this._level.slib, "bloodFountainFlow_noblood", n);
             if (spr2 != null) {
                 spr2.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var60, Float);
-            pivot2.centerFactorY = cast(var62, Float);
+            pivot2.centerFactorX = cast(centerFactorX, Float);
+            pivot2.centerFactorY = cast(centerFactorY, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             if (smooth != null) {
@@ -71,27 +71,27 @@ class BloodFountain extends en.Interactive {
             }
             this.bloodFlow = hSprite;
         } else {
-            var var76: Null<Int> = 0;
-            var var78: Null<Float> = 0.5;
-            var var80: Null<Float> = cast 1;
+            var n2: Null<Int> = 0;
+            var centerFactorX2: Null<Float> = 0.5;
+            var centerFactorY2: Null<Float> = cast 1;
             var smooth2 = null;
             var spr3: h2d.Object = this.spr;
-            if (var80 == null) {
-                var80 = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var78 == null) {
-                var78 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
-            if (var76 == null) {
-                var76 = 0;
+            if (n2 == null) {
+                n2 = 0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, "bloodFountainFlow", var76);
+            var hSprite2: HSprite = new HSprite(this._level.slib, "bloodFountainFlow", n2);
             if (spr3 != null) {
                 spr3.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(var78, Float);
-            pivot3.centerFactorY = cast(var80, Float);
+            pivot3.centerFactorX = cast(centerFactorX2, Float);
+            pivot3.centerFactorY = cast(centerFactorY2, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
             if (smooth2 != null) {
@@ -117,8 +117,8 @@ class BloodFountain extends en.Interactive {
     }
 
     public function triggerFountainCine(): Void {
-        var var4: User = (this._level == null ? null : this._level.game.user);
-        var4.story.counters.set("activatedBloodFountain", 1);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.counters.set("activatedBloodFountain", 1);
         new BloodFountainTrigger(this);
     }
 
@@ -150,20 +150,20 @@ class BloodFountain extends en.Interactive {
         var shouldUseNoBlood: Bool = !(Main.ME != null && Main.ME.options.noBlood == false);
         this.bloodFlowActive = true;
         this.bloodFlow.set_visible(this.visible);
-        var var15: Bool;
+        var flag: Bool;
         if (shouldUseNoBlood) {
             var slib2: SpriteLib = this._level.slib;
             if (0 >= 0 && slib2.groups.exists("BloodFountainStart_noblood")) {
                 var get2: LibGroup;
                 get2 = slib2.groups.get("BloodFountainStart_noblood");
-                var15 = get2.frames.length > 0 && get2.frames[0] != null;
+                flag = get2.frames.length > 0 && get2.frames[0] != null;
             } else {
-                var15 = false;
+                flag = false;
             }
         } else {
-            var15 = false;
+            flag = false;
         }
-        if (var15) {
+        if (flag) {
             this.bloodFlow.get_anim().play("BloodFountainStart_noblood", null, null);
         } else {
             this.bloodFlow.get_anim().play("BloodFountainStart", null, null);
@@ -172,20 +172,20 @@ class BloodFountain extends en.Interactive {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = 0.25;
         }
-        var var28: Bool;
+        var flag2: Bool;
         if (shouldUseNoBlood) {
             var slib3: SpriteLib = this._level.slib;
             if (0 >= 0 && slib3.groups.exists("bloodFountainFlow_noblood")) {
                 var get3: LibGroup;
                 get3 = slib3.groups.get("bloodFountainFlow_noblood");
-                var28 = get3.frames.length > 0 && get3.frames[0] != null;
+                flag2 = get3.frames.length > 0 && get3.frames[0] != null;
             } else {
-                var28 = false;
+                flag2 = false;
             }
         } else {
-            var28 = false;
+            flag2 = false;
         }
-        if (var28) {
+        if (flag2) {
             this.bloodFlow.get_anim().play("bloodFountainFlow_noblood", 99999, true);
         } else {
             this.bloodFlow.get_anim().play("bloodFountainFlow", 99999, true);

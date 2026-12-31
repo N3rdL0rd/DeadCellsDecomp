@@ -47,11 +47,11 @@ class HiddenGroundBlock extends en.Interactive {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var var2: String = (this.item != null ? "wallSecret" : "wallSecretBroken");
+        var str: String = (this.item != null ? "wallSecret" : "wallSecretBroken");
         var slib2: SpriteLib = this._level.slib;
-        var var43: String = "override_" + var2;
-        var var8: LibGroup = (var43 == null ? slib2.currentGroup : slib2.groups.get(var43));
-        var frontSpriteName: String = (var8 != null ? "override_" + var2 : var2);
+        var str2: String = "override_" + str;
+        var currentGroup: LibGroup = (str2 == null ? slib2.currentGroup : slib2.groups.get(str2));
+        var frontSpriteName: String = (currentGroup != null ? "override_" + str : str);
         if (frontSpriteName == "wallSecret" || frontSpriteName == "wallSecretBroken") {
             this.initSprite(Assets.common, frontSpriteName, 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
         } else {
@@ -59,31 +59,31 @@ class HiddenGroundBlock extends en.Interactive {
         }
         this._level.lDisp.applyLayerConf(this.spr, "MainFrontWalls");
         var slib3: SpriteLib = this._level.slib;
-        var var62: String = "override_" + "wallSecretBack";
-        var var63: LibGroup = (var62 == null ? slib3.currentGroup : slib3.groups.get(var62));
-        var backSpriteName: String = (var63 != null ? "override_" + "wallSecretBack" : "wallSecretBack");
+        var str3: String = "override_" + "wallSecretBack";
+        var currentGroup2: LibGroup = (str3 == null ? slib3.currentGroup : slib3.groups.get(str3));
+        var backSpriteName: String = (currentGroup2 != null ? "override_" + "wallSecretBack" : "wallSecretBack");
         if (backSpriteName == "wallSecretBack") {
-            var var67: Null<Int> = 0;
-            var var69: Null<Float> = 0.5;
-            var var71: Null<Float> = 0.5;
+            var n: Null<Int> = 0;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = 0.5;
             var parent: h2d.Object = null;
             var smooth: Null<Bool> = null;
-            if (var71 == null) {
-                var71 = 0.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var69 == null) {
-                var69 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var67 == null) {
-                var67 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.common, backSpriteName, var67, null);
+            var hSprite: HSprite = new HSprite(Assets.common, backSpriteName, n, null);
             if (parent != null) {
                 parent.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var69, Float);
-            pivot2.centerFactorY = cast(var71, Float);
+            pivot2.centerFactorX = cast(centerFactorX, Float);
+            pivot2.centerFactorY = cast(centerFactorY, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             if (smooth != null) {
@@ -91,27 +91,27 @@ class HiddenGroundBlock extends en.Interactive {
             }
             this.back = hSprite;
         } else {
-            var var82: Null<Int> = 0;
-            var var84: Null<Float> = 0.5;
-            var var86: Null<Float> = 0.5;
+            var n2: Null<Int> = 0;
+            var centerFactorX2: Null<Float> = 0.5;
+            var centerFactorY2: Null<Float> = 0.5;
             var parent2: h2d.Object = null;
             var smooth2: Null<Bool> = null;
-            if (var86 == null) {
-                var86 = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var84 == null) {
-                var84 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
-            if (var82 == null) {
-                var82 = 0;
+            if (n2 == null) {
+                n2 = 0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, backSpriteName, var82, null);
+            var hSprite2: HSprite = new HSprite(this._level.slib, backSpriteName, n2, null);
             if (parent2 != null) {
                 parent2.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(var84, Float);
-            pivot3.centerFactorY = cast(var86, Float);
+            pivot3.centerFactorX = cast(centerFactorX2, Float);
+            pivot3.centerFactorY = cast(centerFactorY2, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
             if (smooth2 != null) {
@@ -122,27 +122,27 @@ class HiddenGroundBlock extends en.Interactive {
         this.back.blendMode = h2d.BlendMode.None;
         this._level.scroller.addChildAt(this.back, Const.DP_ROOM_BACK);
         this._level.lDisp.applyLayerConf(this.back, "MainFrontWalls");
-        var var114: Null<Int> = 0;
-        var var116: Null<Float> = 0.5;
-        var var118: Null<Float> = 0.5;
+        var n3: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = 0.5;
         var parent3: h2d.Object = null;
         var smooth3: Null<Bool> = null;
-        if (var118 == null) {
-            var118 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var116 == null) {
-            var116 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var114 == null) {
-            var114 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.gameElements, "stompRune", var114, null);
+        var hSprite3: HSprite = new HSprite(Assets.gameElements, "stompRune", n3, null);
         if (parent3 != null) {
             parent3.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var116, Float);
-        pivot4.centerFactorY = cast(var118, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (smooth3 != null) {
@@ -173,93 +173,93 @@ class HiddenGroundBlock extends en.Interactive {
 
     public override function onDie(): Void {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var15: String;
-        var var100: Bool;
-        var var29: h2d.Tile;
-        var var181: Int;
-        var var64: LibGroup;
-        var var225: String;
-        var pivot2: SpritePivot;
-        var var252: LibGroup;
-        var var256: LibGroup;
-        var var259: FrameData;
-        var var313: Bool;
+        var kind: tool.InventItemKind;
+        var enumParam: String;
+        var flag: Bool;
+        var item3: h2d.Tile;
+        var dirSourceToTarget: Int;
+        var currentGroup: LibGroup;
+        var groupName: String;
+        var pivot: SpritePivot;
+        var currentGroup2: LibGroup;
+        var currentGroup3: LibGroup;
+        var frame: FrameData;
+        var flag2: Bool;
         if (this._level.game.hero.inventory.hasEquipedAffix("BetterSecrets")) {
-            var item2: tool.InventItem = this.item;
-            if (item2._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 dataItem = Data.item;
-                kind2 = item2.kind;
-                switch (kind2) {
+                kind = item.kind;
+                switch (kind) {
                     case Weapon(enumParam343):
-                        var15 = enumParam343;
+                        enumParam = enumParam343;
                     case Active(enumParam344):
-                        var15 = enumParam344;
+                        enumParam = enumParam344;
                     case Talisman(enumParam345):
-                        var15 = enumParam345;
+                        enumParam = enumParam345;
                     case BagItem(enumParam346):
-                        var15 = enumParam346;
+                        enumParam = enumParam346;
                     case __D_Passive:
-                        var15 = null;
+                        enumParam = null;
                     case Consumable(enumParam347):
-                        var15 = enumParam347;
+                        enumParam = enumParam347;
                     case PreciousLoot(enumParam348):
-                        var15 = enumParam348;
+                        enumParam = enumParam348;
                     case Meta(enumParam349):
-                        var15 = enumParam349;
+                        enumParam = enumParam349;
                     case Perk(enumParam350):
-                        var15 = enumParam350;
+                        enumParam = enumParam350;
                     case Skin(enumParam351):
-                        var15 = enumParam351;
+                        enumParam = enumParam351;
                     case Head(enumParam352):
-                        var15 = enumParam352;
+                        enumParam = enumParam352;
                     case Aspect(enumParam353):
-                        var15 = enumParam353;
+                        enumParam = enumParam353;
                     case BossRushStatueUnlock(enumParam354):
-                        var15 = enumParam354;
+                        enumParam = enumParam354;
                 }
-                item2._itemData = dataItem.byId.get(var15);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var100 = item2._itemData.group == 11 || this.item.isHealing();
+            flag = item._itemData.group == 11 || this.item.isHealing();
         } else {
-            var100 = false;
+            flag = false;
         }
-        if (var100) {
+        if (flag) {
             this.levelUpLoot();
         }
         this._level.fx.hiddenGroundBlockExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4940167);
         var gameLog: LogManager = this._level.game.log;
-        var var119: String = GetText.inlineL113(Lang.t, "Secret découvert", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "Secret découvert", null);
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
             case Weapon(enumParam331):
-                var29 = Assets.getItem(enumParam331);
+                item3 = Assets.getItem(enumParam331);
             case Active(enumParam332):
-                var29 = Assets.getItem(enumParam332);
+                item3 = Assets.getItem(enumParam332);
             case Talisman(enumParam333):
-                var29 = Assets.getItem(enumParam333);
+                item3 = Assets.getItem(enumParam333);
             case BagItem(enumParam334):
-                var29 = Assets.getItem(enumParam334);
+                item3 = Assets.getItem(enumParam334);
             case __D_Passive:
-                var29 = null;
+                item3 = null;
             case Consumable(enumParam335):
-                var29 = Assets.getItem(enumParam335);
+                item3 = Assets.getItem(enumParam335);
             case PreciousLoot(enumParam336):
-                var29 = Assets.getItem(enumParam336);
+                item3 = Assets.getItem(enumParam336);
             case Meta(enumParam337):
-                var29 = Assets.getItem(enumParam337);
+                item3 = Assets.getItem(enumParam337);
             case Perk(enumParam338):
-                var29 = Assets.getItem(enumParam338);
+                item3 = Assets.getItem(enumParam338);
             case Skin(enumParam339):
-                var29 = Assets.getItem(enumParam339);
+                item3 = Assets.getItem(enumParam339);
             case Head(enumParam340):
-                var29 = Assets.getItem(enumParam340);
+                item3 = Assets.getItem(enumParam340);
             case Aspect(enumParam341):
-                var29 = Assets.getItem(enumParam341);
+                item3 = Assets.getItem(enumParam341);
             case BossRushStatueUnlock(enumParam342):
-                var29 = Assets.getItem(enumParam342);
+                item3 = Assets.getItem(enumParam342);
         }
-        gameLog.text(var119, 16777215, var29, 0.6);
+        gameLog.text(inlineL113, 16777215, item3, 0.6);
         tool.vote.SecretTip.onSecretFound();
         var audioRecv = Audio.ME;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -272,83 +272,83 @@ class HiddenGroundBlock extends en.Interactive {
         e.init();
         e.xr = 0.5;
         e.yr = 1.0;
-        var var179: Float = 0.05 + Math.random() * 0.020000000000000004;
-        var181 = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : Std.random(2) * 2 - 1);
-        e.dx = var179 * var181;
+        var value: Float = 0.05 + Math.random() * 0.020000000000000004;
+        dirSourceToTarget = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : Std.random(2) * 2 - 1);
+        e.dx = value * dirSourceToTarget;
         e.dy = -(0.6 + Math.random() * 0.09999999999999998);
         var eCd: tool.Cooldown = e.cd;
         eCd._setF(234881024, 99999.0 * e.cd.baseFps, false);
         e.minimapTracking();
-        var spr2: HSprite = this.spr;
-        var rtVisualLibrary113: SpriteLib = null;
-        var slib2: SpriteLib = this._level.slib;
-        var var221: String = "override_" + "wallSecretBroken";
-        var64 = (var221 == null ? slib2.currentGroup : slib2.groups.get(var221));
-        var225 = (var64 != null ? "override_" + "wallSecretBroken" : "wallSecretBroken");
-        var rtVisualFrame113:Int = 0;
-        if (rtVisualLibrary113 != null) {
-            if (rtVisualLibrary113.pages == null || rtVisualLibrary113.pages.length == 0) {
+        var spr: HSprite = this.spr;
+        var rtVisualLibrary: SpriteLib = null;
+        var slib: SpriteLib = this._level.slib;
+        var str: String = "override_" + "wallSecretBroken";
+        currentGroup = (str == null ? slib.currentGroup : slib.groups.get(str));
+        groupName = (currentGroup != null ? "override_" + "wallSecretBroken" : "wallSecretBroken");
+        var rtVisualFrame:Int = 0;
+        if (rtVisualLibrary != null) {
+            if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
-            if (var225 == null) {
-                spr2.groupName = null;
-                spr2.group = null;
-                spr2.frameData = null;
+            if (groupName == null) {
+                spr.groupName = null;
+                spr.group = null;
+                spr.frameData = null;
             }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
+            if (spr.allocated && spr.lib != null) {
+                spr.lib.removeChild(spr);
             }
-            spr2.lib = rtVisualLibrary113;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
+            spr.lib = rtVisualLibrary;
+            if (spr.allocated) {
+                spr.lib.addChild(spr);
             }
-            if (spr2.pivot.isUndefined) {
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
+            if (spr.pivot.isUndefined) {
+                pivot = spr.pivot;
+                pivot.centerFactorX = spr.lib.defaultCenterX;
+                pivot.centerFactorY = spr.lib.defaultCenterY;
+                pivot.usingFactor = true;
+                pivot.isUndefined = false;
             }
         }
-        if (var225 != null && var225 != spr2.groupName) {
-            spr2.groupName = var225;
+        if (groupName != null && groupName != spr.groupName) {
+            spr.groupName = groupName;
         }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var252 = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            spr2.group = var252;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var256 = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var259 = (var256 == null ? null : var256.frames[rtVisualFrame113]);
-            spr2.frameData = var259;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${rtVisualFrame113})';
+        if (!spr.destroyed && spr.lib != null && spr.groupName != null) {
+            var lib3: SpriteLib = spr.lib;
+            var groupName2: String = spr.groupName;
+            currentGroup2 = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+            spr.group = currentGroup2;
+            var lib2: SpriteLib = spr.lib;
+            var groupName3: String = spr.groupName;
+            currentGroup3 = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            frame = (currentGroup3 == null ? null : currentGroup3.frames[rtVisualFrame]);
+            spr.frameData = frame;
+            if (spr.frameData == null) {
+                throw 'Unknown frame: ${spr.groupName}(${rtVisualFrame})';
             }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
+            if (spr.rawTile == null) {
+                spr.rawTile = spr.lib.pages[spr.frameData.page].clone();
             } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
+                spr.rawTile.setTexture(spr.lib.pages[spr.frameData.page].innerTex);
             }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
+            if (spr.lastPage != spr.frameData.page && spr.onPageChange != null) {
+                spr.onPageChange();
             }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(rtVisualFrame113);
+            spr.lastPage = spr.frameData.page;
+            spr.setFrame(rtVisualFrame);
         } else {
-            spr2.setEmptyTexture();
+            spr.setEmptyTexture();
         }
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_MAIN);
         this.item = null;
         this._level.game.addScore(this, Std.int(cast 20));
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
-            var313 = gameHero.life > 0 && !gameHero.destroyed;
+            flag2 = gameHero.life > 0 && !gameHero.destroyed;
         } else {
-            var313 = false;
+            flag2 = false;
         }
-        if (var313) {
+        if (flag2) {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
             heroCd._unsetK(427819008);
         }
@@ -358,38 +358,38 @@ class HiddenGroundBlock extends en.Interactive {
     }
 
     public function levelUpLoot(): Void {
-        var var6: String;
+        var enumParam: String;
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
             case Weapon(enumParam58):
-                var6 = enumParam58;
+                enumParam = enumParam58;
             case Active(enumParam59):
-                var6 = enumParam59;
+                enumParam = enumParam59;
             case Talisman(enumParam60):
-                var6 = enumParam60;
+                enumParam = enumParam60;
             case BagItem(enumParam61):
-                var6 = enumParam61;
+                enumParam = enumParam61;
             case __D_Passive:
-                var6 = null;
+                enumParam = null;
             case Consumable(enumParam62):
-                var6 = enumParam62;
+                enumParam = enumParam62;
             case PreciousLoot(enumParam63):
-                var6 = enumParam63;
+                enumParam = enumParam63;
             case Meta(enumParam64):
-                var6 = enumParam64;
+                enumParam = enumParam64;
             case Perk(enumParam65):
-                var6 = enumParam65;
+                enumParam = enumParam65;
             case Skin(enumParam66):
-                var6 = enumParam66;
+                enumParam = enumParam66;
             case Head(enumParam67):
-                var6 = enumParam67;
+                enumParam = enumParam67;
             case Aspect(enumParam68):
-                var6 = enumParam68;
+                enumParam = enumParam68;
             case BossRushStatueUnlock(enumParam69):
-                var6 = enumParam69;
+                enumParam = enumParam69;
         }
-        if (var6 != null) {
-            switch (var6) {
+        if (enumParam != null) {
+            switch (enumParam) {
                 case "BigGem":
                     this.item = tool.InventItem.fromItem("HugeGem", null);
                 case "HugeGem":
@@ -422,8 +422,8 @@ class HiddenGroundBlock extends en.Interactive {
         if (this.item == null) {
             return;
         }
-        var isWrongHealingKind2: Bool = this.item.isWrongHealingKind();
-        if (isWrongHealingKind2) {
+        var isWrongHealingKind: Bool = this.item.isWrongHealingKind();
+        if (isWrongHealingKind) {
             this.item = tool.InventItem.fixHealingKind(this.item);
         }
     }
@@ -435,9 +435,9 @@ class HiddenGroundBlock extends en.Interactive {
         var spr3: HSprite = this.spr;
         spr3.y -= 12.0;
         this.rune.set_visible(this.item != null);
-        var rune2: HSprite = this.rune;
-        rune2.x = this.spr.x;
-        rune2.y = this.spr.y;
+        var rune: HSprite = this.rune;
+        rune.x = this.spr.x;
+        rune.y = this.spr.y;
         var back2: HSprite = this.back;
         back2.x = (this.cx + this.xr) * 24.0;
         back2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -450,101 +450,101 @@ class HiddenGroundBlock extends en.Interactive {
             if (this._team == null) {
                 e = null;
             } else {
-                var var111: tool.Team;
-                var111 = this._team;
-                e = var111.opponentsIterator.reset(var111);
+                var team: tool.Team;
+                team = this._team;
+                e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
                 var e1: Entity;
                 e1 = e.next();
-                var var116: Float;
+                var value: Float;
                 if (e1 == null) {
-                    var116 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var123: Float;
-                    var123 = this.cx + this.xr - (e1.cx + e1.xr);
-                    var var136: Float;
-                    var136 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
-                    var116 = var123 * var123 + var136 * var136;
+                    var value2: Float;
+                    value2 = this.cx + this.xr - (e1.cx + e1.xr);
+                    var value3: Float;
+                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                    value = value2 * value2 + value3 * value3;
                 }
-                if (max * max >= var116) {
-                    var var143: Float;
+                if (max * max >= value) {
+                    var value4: Float;
                     if (e1 == null) {
-                        var143 = 99999.0;
+                        value4 = 99999.0;
                     } else {
-                        var var145: Float;
+                        var value5: Float;
                         if (e1 == null) {
-                            var145 = 99999.0;
+                            value5 = 99999.0;
                         } else {
-                            var var155: Float;
-                            var155 = this.cx + this.xr - (e1.cx + e1.xr);
-                            var var168: Float;
-                            var168 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
-                            var145 = var155 * var155 + var168 * var168;
+                            var value6: Float;
+                            value6 = this.cx + this.xr - (e1.cx + e1.xr);
+                            var value7: Float;
+                            value7 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                            value5 = value6 * value6 + value7 * value7;
                         }
-                        var143 = Math.sqrt(var145);
+                        value4 = Math.sqrt(value5);
                     }
-                    var var176: Float;
-                    var176 = 1.0 - var143 / max;
-                    var var177: Float = (var176 < int ? int : var176);
-                    int = var177;
+                    var value8: Float;
+                    value8 = 1.0 - value4 / max;
+                    var value9: Float = (value8 < int ? int : value8);
+                    int = value9;
                 }
             }
-            var var181: Bool;
+            var flag: Bool;
             if (int >= 0.1) {
                 var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
-                var181 = gameHero.life > 0 && !gameHero.destroyed;
+                flag = gameHero.life > 0 && !gameHero.destroyed;
             } else {
-                var181 = false;
+                flag = false;
             }
-            if (var181) {
+            if (flag) {
                 var heroCd: tool.Cooldown;
                 heroCd = this._level.game.hero.cd;
                 heroCd._setF(427819008, (cast 25) * this._level.game.hero.cd.baseFps, false);
             }
-            var var223: Float = Math.cos(pr.Game.ME.ftime * 0.12 * int);
-            this.rune.alpha = 0.4 * int + var223 * int * 0.1;
-            var var235: Float = 16711680 >>> 16;
-            var var242: Float = var235 + ((39929 >>> 16) - var235) * int;
-            var var248: Float = 16711680 >>> 8 & 255;
-            var var257: Float = var248 + ((39929 >>> 8 & 255) - var248) * int;
-            var var261: Float = 16711680 & 255;
-            var var268: Float = var261 + ((39929 & 255) - var261) * int;
-            var var291: Int = Std.int((var242 > 0.0 ? var242 + 0.5 : (var242 < 0.0 ? var242 - 0.5 : 0.0))) << 16 | Std.int((var257 > 0.0 ? var257 + 0.5 : (var257 < 0.0 ? var257 - 0.5 : 0.0))) << 8 | Std.int((var268 > 0.0 ? var268 + 0.5 : (var268 < 0.0 ? var268 - 0.5 : 0.0)));
+            var value10: Float = Math.cos(pr.Game.ME.ftime * 0.12 * int);
+            this.rune.alpha = 0.4 * int + value10 * int * 0.1;
+            var value11: Float = 16711680 >>> 16;
+            var value12: Float = value11 + ((39929 >>> 16) - value11) * int;
+            var value13: Float = 16711680 >>> 8 & 255;
+            var value14: Float = value13 + ((39929 >>> 8 & 255) - value13) * int;
+            var value15: Float = 16711680 & 255;
+            var value16: Float = value15 + ((39929 & 255) - value15) * int;
+            var n: Int = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) << 16 | Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) << 8 | Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0)));
             var runeColor: h3d.Vector = this.rune.color;
-            var var39: Null<Float> = 1.0;
-            if (var39 == null) {
-                var39 = 1.0;
+            var value17: Null<Float> = 1.0;
+            if (value17 == null) {
+                value17 = 1.0;
             }
-            var var300: Int = Std.int(cast(var39, Float) * 255.0) << 24 | var291;
-            runeColor.x = (var300 >> 16 & 255) / 255.0;
-            runeColor.y = (var300 >> 8 & 255) / 255.0;
-            runeColor.z = (var300 & 255) / 255.0;
-            runeColor.w = (var300 >>> 24) / 255.0;
+            var n2: Int = Std.int(cast(value17, Float) * 255.0) << 24 | n;
+            runeColor.x = (n2 >> 16 & 255) / 255.0;
+            runeColor.y = (n2 >> 8 & 255) / 255.0;
+            runeColor.z = (n2 & 255) / 255.0;
+            runeColor.w = (n2 >>> 24) / 255.0;
             if (this.outlineShader != null) {
                 this.outlineShader.color.w = int;
             }
             if (this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
                 var gameHero2: en.Hero;
                 gameHero2 = this._level.game.hero;
-                var var334: Float;
+                var value18: Float;
                 if (gameHero2 == null) {
-                    var334 = 99999.0;
+                    value18 = 99999.0;
                 } else {
-                    var var336: Float;
+                    var value19: Float;
                     if (gameHero2 == null) {
-                        var336 = 99999.0;
+                        value19 = 99999.0;
                     } else {
-                        var var346: Float;
-                        var346 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                        var var361: Float;
-                        var361 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
-                        var336 = var346 * var346 + var361 * var361;
+                        var value20: Float;
+                        value20 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                        var value21: Float;
+                        value21 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                        value19 = value20 * value20 + value21 * value21;
                     }
-                    var334 = Math.sqrt(var336);
+                    value18 = Math.sqrt(value19);
                 }
-                if (var334 <= 6.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
+                if (value18 <= 6.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
                     this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
                 }
             }
@@ -560,10 +560,10 @@ class HiddenGroundBlock extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.cachedLights != null && this.cachedLights.length > 0) {
-            var var5: tool.EntityLight = this.cachedLights[0];
-            var var30: Float = 0.4 + 0.05 * Math.sin(pr.Game.ME.ftime * 0.06);
-            var5.invalidateDebug = true;
-            var5.l.shader.decayStart = var30;
+            var cachedLight: tool.EntityLight = this.cachedLights[0];
+            var decayStart: Float = 0.4 + 0.05 * Math.sin(pr.Game.ME.ftime * 0.06);
+            cachedLight.invalidateDebug = true;
+            cachedLight.l.shader.decayStart = decayStart;
         }
         if (!this.cd._hasSetF(452984832, this.cd.baseFps, false)) {
             this.patchUsingOptions();

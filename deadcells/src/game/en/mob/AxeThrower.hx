@@ -29,24 +29,24 @@ class AxeThrower extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/axeKnight.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/axeKnight_n.png", hxd.res.Image) : hxd.res.Image)));
-        var spr2: HSprite = this.spr;
-        var var41: Float = 0.9 + Math.random() * 0.09999999999999998;
-        spr2.scaleX = var41;
-        spr2.scaleY = var41;
+        var spr: HSprite = this.spr;
+        var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
+        spr.scaleX = scaleX;
+        spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
+        var flag: Bool;
+        var levelMap3: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -55,53 +55,53 @@ class AxeThrower extends en.Mob {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var26 = null;
+                    levelMap = null;
                 } else {
-                    var26 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n = this.cy + 1;
+                if ((levelMap.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap3 = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap3 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             return false;
         }
-        return !var71;
+        return !flag2;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
+        var flag: Bool;
+        var levelMap3: LevelMap;
+        var cx: Int;
+        var cy: Int;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -110,35 +110,35 @@ class AxeThrower extends en.Mob {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var26 = null;
+                    levelMap = null;
                 } else {
-                    var26 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n = this.cy + 1;
+                if ((levelMap.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap3 = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap3 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -146,19 +146,19 @@ class AxeThrower extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var91_src = ["land"];
-        var var30: Array<String> = ["walk"];
-        for (var91 in var91_src) {
-            for (var94 in var30) {
-                anim.registerTransition(var91, var94, "rise", 1.0, false, null);
+        var value = ["land"];
+        var list: Array<String> = ["walk"];
+        for (item in value) {
+            for (item2 in list) {
+                anim.registerTransition(item, item2, "rise", 1.0, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var121_src = ["stun"];
-        var var117: Array<String> = ["idle", "walk"];
-        for (var121 in var121_src) {
-            for (var127 in var117) {
-                anim2.registerTransition(var121, var127, "stunIdle", 1.0, false, null);
+        var value2 = ["stun"];
+        var list2: Array<String> = ["idle", "walk"];
+        for (item3 in value2) {
+            for (item4 in list2) {
+                anim2.registerTransition(item3, item4, "stunIdle", 1.0, false, null);
             }
         }
         this.spr.get_anim().registerTransition("idle", "atk", "idleAtk", null, null, null);
@@ -196,14 +196,14 @@ class AxeThrower extends en.Mob {
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         var fx2: Fx = this._level.fx;
-        var var41: Float = (this.cx + this.xr) * 24.0 - this.dir * 30;
-        var var46: Float = (this.cy + this.yr) * 24.0 - 93.0;
-        var charge2: Float = inf.charge;
+        var value: Float = (this.cx + this.xr) * 24.0 - this.dir * 30;
+        var value2: Float = (this.cy + this.yr) * 24.0 - 93.0;
+        var charge: Float = inf.charge;
         if (this._infos == null) {
             var get2: Rows.MobRow = Data.mob.byId.get(this.type);
             this._infos = get2;
         }
-        fx2.chargeStarFree(var41, var46, charge2, cast(this._infos.glowOuterColor, Int));
+        fx2.chargeStarFree(value, value2, charge, cast(this._infos.glowOuterColor, Int));
         atk.playChargeSfx(null, null);
     };
         atk.dynOnAttackAnim = function(): Void {
@@ -211,7 +211,7 @@ class AxeThrower extends en.Mob {
         atk.playReleaseSfx(null, null);
     };
         atk.dynOnInterrupt = function(_arg): Void { this.spr.get_anim().stopWithStateAnims(); };
-        atk.dynOnExecute = function(__lam0: Float): Void {
+        atk.dynOnExecute = function(value3: Float): Void {
         this.bump(this.dir * 0.2, 0.0, null);
         var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         atkData.addTag(14);

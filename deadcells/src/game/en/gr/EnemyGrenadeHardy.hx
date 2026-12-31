@@ -26,20 +26,20 @@ class EnemyGrenadeHardy extends en.Grenade {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "hardyShield");
+        var spr: HSprite = this.spr;
+                spr.set(null, "hardyShield");
     }
 
     public override function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
-        var var20: String;
-        var var62: Bool;
+        var enumParam: String;
+        var flag: Bool;
         var tHardy2: en.mob.ThrowableMushroom;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind2: tool.InventItemKind;
-        var var31: Float;
+        var value: Float;
         var tHardy3: Entity;
         var tHardy4: en.mob.ThrowableMushroom;
-        var var107: Int;
+        var n: Int;
         var itemKind4: tool.InventItemKind;
         var atk: tool.atk.AttackData;
         var hero: en.Hero = pr.Game.ME.hero;
@@ -52,73 +52,73 @@ class EnemyGrenadeHardy extends en.Grenade {
                 itemKind = item.kind;
                 switch (itemKind) {
                     case Weapon(enumParam151):
-                        var20 = enumParam151;
+                        enumParam = enumParam151;
                     case Active(enumParam152):
-                        var20 = enumParam152;
+                        enumParam = enumParam152;
                     case Talisman(enumParam153):
-                        var20 = enumParam153;
+                        enumParam = enumParam153;
                     case BagItem(enumParam154):
-                        var20 = enumParam154;
+                        enumParam = enumParam154;
                     case __D_Passive:
-                        var20 = null;
+                        enumParam = null;
                     case Consumable(enumParam155):
-                        var20 = enumParam155;
+                        enumParam = enumParam155;
                     case PreciousLoot(enumParam156):
-                        var20 = enumParam156;
+                        enumParam = enumParam156;
                     case Meta(enumParam157):
-                        var20 = enumParam157;
+                        enumParam = enumParam157;
                     case Perk(enumParam158):
-                        var20 = enumParam158;
+                        enumParam = enumParam158;
                     case Skin(enumParam159):
-                        var20 = enumParam159;
+                        enumParam = enumParam159;
                     case Head(enumParam160):
-                        var20 = enumParam160;
+                        enumParam = enumParam160;
                     case Aspect(enumParam161):
-                        var20 = enumParam161;
+                        enumParam = enumParam161;
                     case BossRushStatueUnlock(enumParam162):
-                        var20 = enumParam162;
+                        enumParam = enumParam162;
                 }
-                item._itemData = dataItem.byId.get(var20);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var var54: Rows.ItemRow2 = (cast item._itemData);
-            var62 = (var54.group == 4 || var54.group == 5 || var54.group == 6) && item.hasTag("Shield");
+            var itemData: Rows.ItemRow2 = (cast item._itemData);
+            flag = (itemData.group == 4 || itemData.group == 5 || itemData.group == 6) && item.hasTag("Shield");
         } else {
-            var62 = false;
+            flag = false;
         }
-        if (var62) {
+        if (flag) {
             tool.atk.AttackUtils.createFromMobAndHit(this.tHardy, this.skillInf.power, null, hero);
         } else {
             var itemKind3: tool.InventItemKind = item.kind;
             switch (itemKind3) {
                 case Weapon(enumParam163):
-                    var20 = enumParam163;
+                    enumParam = enumParam163;
                 case Active(enumParam164):
-                    var20 = enumParam164;
+                    enumParam = enumParam164;
                 case Talisman(enumParam165):
-                    var20 = enumParam165;
+                    enumParam = enumParam165;
                 case BagItem(enumParam166):
-                    var20 = enumParam166;
+                    enumParam = enumParam166;
                 case __D_Passive:
-                    var20 = null;
+                    enumParam = null;
                 case Consumable(enumParam167):
-                    var20 = enumParam167;
+                    enumParam = enumParam167;
                 case PreciousLoot(enumParam168):
-                    var20 = enumParam168;
+                    enumParam = enumParam168;
                 case Meta(enumParam169):
-                    var20 = enumParam169;
+                    enumParam = enumParam169;
                 case Perk(enumParam170):
-                    var20 = enumParam170;
+                    enumParam = enumParam170;
                 case Skin(enumParam171):
-                    var20 = enumParam171;
+                    enumParam = enumParam171;
                 case Head(enumParam172):
-                    var20 = enumParam172;
+                    enumParam = enumParam172;
                 case Aspect(enumParam173):
-                    var20 = enumParam173;
+                    enumParam = enumParam173;
                 case BossRushStatueUnlock(enumParam174):
-                    var20 = enumParam174;
+                    enumParam = enumParam174;
             }
-            var var21: String = "ParryBlade";
-            if (var20 == "ParryBlade") {
+            var enumParam2: String = "ParryBlade";
+            if (enumParam == "ParryBlade") {
                 var tier2: Int = hero.getRelevantTierFor(item);
                 tHardy2 = this.tHardy;
                 if (item._itemData == null) {
@@ -126,33 +126,33 @@ class EnemyGrenadeHardy extends en.Grenade {
                     itemKind2 = item.kind;
                     switch (itemKind2) {
                         case Weapon(enumParam175):
-                            var21 = enumParam175;
+                            enumParam2 = enumParam175;
                         case Active(enumParam176):
-                            var21 = enumParam176;
+                            enumParam2 = enumParam176;
                         case Talisman(enumParam177):
-                            var21 = enumParam177;
+                            enumParam2 = enumParam177;
                         case BagItem(enumParam178):
-                            var21 = enumParam178;
+                            enumParam2 = enumParam178;
                         case __D_Passive:
-                            var21 = null;
+                            enumParam2 = null;
                         case Consumable(enumParam179):
-                            var21 = enumParam179;
+                            enumParam2 = enumParam179;
                         case PreciousLoot(enumParam180):
-                            var21 = enumParam180;
+                            enumParam2 = enumParam180;
                         case Meta(enumParam181):
-                            var21 = enumParam181;
+                            enumParam2 = enumParam181;
                         case Perk(enumParam182):
-                            var21 = enumParam182;
+                            enumParam2 = enumParam182;
                         case Skin(enumParam183):
-                            var21 = enumParam183;
+                            enumParam2 = enumParam183;
                         case Head(enumParam184):
-                            var21 = enumParam184;
+                            enumParam2 = enumParam184;
                         case Aspect(enumParam185):
-                            var21 = enumParam185;
+                            enumParam2 = enumParam185;
                         case BossRushStatueUnlock(enumParam186):
-                            var21 = enumParam186;
+                            enumParam2 = enumParam186;
                     }
-                    item._itemData = dataItem2.byId.get(var21);
+                    item._itemData = dataItem2.byId.get(enumParam2);
                 }
                 tHardy2.setAffectS(104, 0.66, Const.scaleHeroValueToTier(item._itemData.props.power2, tier2) * (1.0 + item.getDamageBonus()), null);
                 tHardy3 = this.tHardy;
@@ -161,33 +161,33 @@ class EnemyGrenadeHardy extends en.Grenade {
                 itemKind4 = item.kind;
                 switch (itemKind4) {
                     case Weapon(enumParam187):
-                        var21 = enumParam187;
+                        enumParam2 = enumParam187;
                     case Active(enumParam188):
-                        var21 = enumParam188;
+                        enumParam2 = enumParam188;
                     case Talisman(enumParam189):
-                        var21 = enumParam189;
+                        enumParam2 = enumParam189;
                     case BagItem(enumParam190):
-                        var21 = enumParam190;
+                        enumParam2 = enumParam190;
                     case __D_Passive:
-                        var21 = null;
+                        enumParam2 = null;
                     case Consumable(enumParam191):
-                        var21 = enumParam191;
+                        enumParam2 = enumParam191;
                     case PreciousLoot(enumParam192):
-                        var21 = enumParam192;
+                        enumParam2 = enumParam192;
                     case Meta(enumParam193):
-                        var21 = enumParam193;
+                        enumParam2 = enumParam193;
                     case Perk(enumParam194):
-                        var21 = enumParam194;
+                        enumParam2 = enumParam194;
                     case Skin(enumParam195):
-                        var21 = enumParam195;
+                        enumParam2 = enumParam195;
                     case Head(enumParam196):
-                        var21 = enumParam196;
+                        enumParam2 = enumParam196;
                     case Aspect(enumParam197):
-                        var21 = enumParam197;
+                        enumParam2 = enumParam197;
                     case BossRushStatueUnlock(enumParam198):
-                        var21 = enumParam198;
+                        enumParam2 = enumParam198;
                 }
-                if (var21 == "BubbleShieldPower") {
+                if (enumParam2 == "BubbleShieldPower") {
                     atk = tool.atk.AttackUtils.createFromHeroItem(hero, item, (cast Data.item.byId.get("BubbleShieldPower") : Rows.ItemRow2).props.power);
                     tool.atk.AttackUtils.hit(atk, this.tHardy);
                 }

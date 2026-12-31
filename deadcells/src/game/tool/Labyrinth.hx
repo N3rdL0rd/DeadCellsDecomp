@@ -13,17 +13,17 @@ class Labyrinth {
     public function new(width: Int, height: Int, startCoords: Array<Int>, endCoords: Array<Int>) {
         this.width = width;
         this.height = height;
-        var var6: Array<tool.Labyrinth.LabyrinthNode> = ([] : Array<tool.Labyrinth.LabyrinthNode>);
+        var nodes: Array<tool.Labyrinth.LabyrinthNode> = ([] : Array<tool.Labyrinth.LabyrinthNode>);
         for (x in 0...width) {
             for (y in 0...height) {
-                var6.push(new tool.Labyrinth.LabyrinthNode(x, y, this));
+                nodes.push(new tool.Labyrinth.LabyrinthNode(x, y, this));
             }
         }
-        this.nodes = var6;
-        var var21: tool.Labyrinth.LabyrinthNode = (startCoords == null ? this.getNode(0, 0) : this.getNode(startCoords[0], startCoords[1]));
-        this.startNode = var21;
-        var var36: tool.Labyrinth.LabyrinthNode = (endCoords == null ? this.getNode(width - 1, height - 1) : this.getNode(endCoords[0], endCoords[1]));
-        this.endNode = var36;
+        this.nodes = nodes;
+        var node: tool.Labyrinth.LabyrinthNode = (startCoords == null ? this.getNode(0, 0) : this.getNode(startCoords[0], startCoords[1]));
+        this.startNode = node;
+        var node2: tool.Labyrinth.LabyrinthNode = (endCoords == null ? this.getNode(width - 1, height - 1) : this.getNode(endCoords[0], endCoords[1]));
+        this.endNode = node2;
         if (this.startNode == null) {
             this.startNode = this.getNode(0, 0);
         }
@@ -34,9 +34,9 @@ class Labyrinth {
 
     public function getNode(x: Int, y: Int): tool.Labyrinth.LabyrinthNode {
         var ret: Array<tool.Labyrinth.LabyrinthNode> = ([] : Array<tool.Labyrinth.LabyrinthNode>);
-        for (var10 in this.nodes) {
-            if (var10.x == x && var10.y == y) {
-                ret.push(var10);
+        for (node in this.nodes) {
+            if (node.x == x && node.y == y) {
+                ret.push(node);
             }
         }
         if (ret.length != 1) {
@@ -56,24 +56,24 @@ class Labyrinth {
             if (deadEnd.length >= connected.length) {
                 break;
             }
-            var var39: Array<tool.Labyrinth.LabyrinthNode> = ([] : Array<tool.Labyrinth.LabyrinthNode>);
-            for (var43 in connected) {
-                if (deadEnd.indexOf(var43, null) == -1) {
-                    var39.push(var43);
+            var labyrinthNodes: Array<tool.Labyrinth.LabyrinthNode> = ([] : Array<tool.Labyrinth.LabyrinthNode>);
+            for (item in connected) {
+                if (deadEnd.indexOf(item, null) == -1) {
+                    labyrinthNodes.push(item);
                 }
             }
-            var node: tool.Labyrinth.LabyrinthNode = rseed.vectorPick((cast var39.copy() : Array<Dynamic>));
+            var node: tool.Labyrinth.LabyrinthNode = rseed.vectorPick((cast labyrinthNodes.copy() : Array<Dynamic>));
             var unconnected: Array<tool.Labyrinth.LabyrinthNode> = ([] : Array<tool.Labyrinth.LabyrinthNode>);
-            for (var11 in this.nodes) {
-                if (connected.indexOf(var11, null) == -1) {
-                    unconnected.push(var11);
+            for (node2 in this.nodes) {
+                if (connected.indexOf(node2, null) == -1) {
+                    unconnected.push(node2);
                 }
             }
             var neighbors: Array<tool.Labyrinth.LabyrinthNode>;
             neighbors = ([] : Array<tool.Labyrinth.LabyrinthNode>);
-            for (var69 in unconnected) {
-                if (var69.isNeighborOf(node)) {
-                    neighbors.push(var69);
+            for (item2 in unconnected) {
+                if (item2.isNeighborOf(node)) {
+                    neighbors.push(item2);
                 }
             }
             if (neighbors.length <= 0) {

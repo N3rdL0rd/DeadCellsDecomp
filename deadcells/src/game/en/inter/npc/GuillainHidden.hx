@@ -33,8 +33,8 @@ class GuillainHidden extends en.inter.Npc {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var random2: Int = Std.random(3);
-        switch (random2) {
+        var random: Int = Std.random(3);
+        switch (random) {
             case 0:
                 super.initSprite(Assets.lib.get("atlas/bankGuillains.atlas"), "GuillainHiden0Idle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
                 this.spr.get_anim().registerStateAnim("GuillainHiden0Idle", 0, 0.11, null);

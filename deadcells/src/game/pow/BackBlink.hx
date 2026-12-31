@@ -12,19 +12,19 @@ class BackBlink extends Power {
         var all: Array<en.Mob> = ([] : Array<en.Mob>);
         var e: en.Mob;
         var e: en.Mob;
-        var var32: String;
-        var var20: Float;
+        var enumParam: String;
+        var distance: Float;
         for (e_it in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
             e = e_it;
             var owner3: Entity;
             owner3 = this.owner;
-            var var18: Float;
+            var value: Float;
             if (e == null) {
-                var18 = 99999.0;
+                value = 99999.0;
             } else {
-                var var131: Float;
+                var value2: Float;
                 if (e == null) {
-                    var131 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var cx4: Int;
                     cx4 = owner3.cx;
@@ -32,47 +32,47 @@ class BackBlink extends Power {
                     cx2 = owner3.cx;
                     var xr2: Float;
                     xr2 = owner3.xr;
-                    var var133: Float;
-                    var133 = cx2 + owner3.xr;
+                    var value3: Float;
+                    value3 = cx2 + owner3.xr;
                     var eCx: Int;
                     eCx = e.cx;
                     var eCx2: Float;
                     eCx2 = e.cx;
                     var eXr: Float;
                     eXr = e.xr;
-                    var var137: Float;
-                    var137 = var133 - (eCx2 + e.xr);
+                    var value4: Float;
+                    value4 = value3 - (eCx2 + e.xr);
                     var cy2: Int;
                     cy2 = owner3.cy;
                     var cy3: Float;
                     cy3 = owner3.cy;
                     var yr2: Float;
                     yr2 = owner3.yr;
-                    var var141: Float;
-                    var141 = cy3 + owner3.yr;
+                    var value5: Float;
+                    value5 = cy3 + owner3.yr;
                     var hei2: Float;
                     hei2 = owner3.hei;
-                    var var143: Float;
-                    var143 = var141 - 0.020833333333333332 * owner3.hei;
+                    var value6: Float;
+                    value6 = value5 - 0.020833333333333332 * owner3.hei;
                     var eCy: Int;
                     eCy = e.cy;
                     var eCy2: Float;
                     eCy2 = e.cy;
                     var eYr: Float;
                     eYr = e.yr;
-                    var var147: Float;
-                    var147 = eCy2 + e.yr;
+                    var value7: Float;
+                    value7 = eCy2 + e.yr;
                     var eHei: Float;
                     eHei = e.hei;
-                    var var149: Float;
-                    var149 = var147 - 0.020833333333333332 * e.hei;
-                    var131 = var137 * var137 + (var143 - var149) * (var143 - var149);
+                    var value8: Float;
+                    value8 = value7 - 0.020833333333333332 * e.hei;
+                    value2 = value4 * value4 + (value6 - value8) * (value6 - value8);
                 }
-                var18 = Math.sqrt(var131);
+                value = Math.sqrt(value2);
             }
-            var var27: Rows.ItemRow2;
+            var itemData: Rows.ItemRow2;
             if (this.item == null) {
-                var27 = null;
+                itemData = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
@@ -83,42 +83,42 @@ class BackBlink extends Power {
                     kind2 = item4.kind;
                     switch (kind2) {
                         case Weapon(enumParam1296):
-                            var32 = enumParam1296;
+                            enumParam = enumParam1296;
                         case Active(enumParam1297):
-                            var32 = enumParam1297;
+                            enumParam = enumParam1297;
                         case Talisman(enumParam1298):
-                            var32 = enumParam1298;
+                            enumParam = enumParam1298;
                         case BagItem(enumParam1299):
-                            var32 = enumParam1299;
+                            enumParam = enumParam1299;
                         case __D_Passive:
-                            var32 = null;
+                            enumParam = null;
                         case Consumable(enumParam1300):
-                            var32 = enumParam1300;
+                            enumParam = enumParam1300;
                         case PreciousLoot(enumParam1301):
-                            var32 = enumParam1301;
+                            enumParam = enumParam1301;
                         case Meta(enumParam1302):
-                            var32 = enumParam1302;
+                            enumParam = enumParam1302;
                         case Perk(enumParam1303):
-                            var32 = enumParam1303;
+                            enumParam = enumParam1303;
                         case Skin(enumParam1304):
-                            var32 = enumParam1304;
+                            enumParam = enumParam1304;
                         case Head(enumParam1305):
-                            var32 = enumParam1305;
+                            enumParam = enumParam1305;
                         case Aspect(enumParam1306):
-                            var32 = enumParam1306;
+                            enumParam = enumParam1306;
                         case BossRushStatueUnlock(enumParam1307):
-                            var32 = enumParam1307;
+                            enumParam = enumParam1307;
                     }
-                    var byId2: haxe.ds.StringMap<Dynamic>;
-                    byId2 = dataItem.byId;
-                    item4._itemData = dataItem.byId.get(var32);
+                    var byId: haxe.ds.StringMap<Dynamic>;
+                    byId = dataItem.byId;
+                    item4._itemData = dataItem.byId.get(enumParam);
                 }
-                var27 = (cast item4._itemData);
+                itemData = (cast item4._itemData);
             }
-            var props2: Rows.ItemRowProps;
-            props2 = var27.props;
-            var20 = cast(var27.props.distance, Float);
-            if (var20 >= var18 && e._targetable && this.owner.isOpponent(e) && e.canBeDetected()) {
+            var props: Rows.ItemRowProps;
+            props = itemData.props;
+            distance = cast(itemData.props.distance, Float);
+            if (distance >= value && e._targetable && this.owner.isOpponent(e) && e.canBeDetected()) {
                 all.push(e);
             }
         }
@@ -126,33 +126,33 @@ class BackBlink extends Power {
         dh.remove(function(item3) {
             var owner4: Entity;
             owner4 = this.owner;
-            var map2: LevelMap;
-            map2 = this.owner._level.map;
+            var map: LevelMap;
+            map = this.owner._level.map;
             var cx3: Int;
             cx3 = item3.cx;
-            var dir2: Int;
-            dir2 = item3.dir;
-            var radius2: Float;
-            radius2 = item3.radius;
-            var var43: Int;
-            var43 = Math.floor(item3.radius / 24.0);
-            var var194: Int;
-            var194 = cx3 - dir2 * var43;
+            var dir: Int;
+            dir = item3.dir;
+            var radius: Float;
+            radius = item3.radius;
+            var n: Int;
+            n = Math.floor(item3.radius / 24.0);
+            var n2: Int;
+            n2 = cx3 - dir * n;
             var cy4: Int;
             cy4 = item3.cy;
-            var var208: Bool;
-            if (var194 >= 0 && var194 < map2.wid && cy4 >= 0 && cy4 < map2.hei) {
-                var wid2: Int;
-                wid2 = map2.wid;
-                var208 = map2.collisions[var194 + cy4 * map2.wid] & 1 != 0;
+            var flag: Bool;
+            if (n2 >= 0 && n2 < map.wid && cy4 >= 0 && cy4 < map.hei) {
+                var wid: Int;
+                wid = map.wid;
+                flag = map.collisions[n2 + cy4 * map.wid] & 1 != 0;
             } else {
-                var208 = true;
+                flag = true;
             }
-            if (!var208) {
+            if (!flag) {
                 var owner5: Entity;
                 owner5 = this.owner;
                 var is2: Bool;
-                var var243: Bool;
+                var tr0_var361_2: Bool;
                 var tr0_var9: level.LevelMap;
                 var tr0_var129: level.LevelMap;
                 var tr0_var16: level.LevelMap;
@@ -189,7 +189,7 @@ class BackBlink extends Power {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    var243 = owner5.sightCheckCase(item3.cx - 1, item3.cy, (null : Null<Int>)) || owner5.sightCheckCase(item3.cx + 1, item3.cy, (null : Null<Int>));
+                    tr0_var361_2 = owner5.sightCheckCase(item3.cx - 1, item3.cy, (null : Null<Int>)) || owner5.sightCheckCase(item3.cx + 1, item3.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((owner5.cx + owner5.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5) / 24.0);
@@ -309,7 +309,7 @@ class BackBlink extends Power {
                             tr0_var341 = true;
                         }
                         if (tr0_var341) {
-                            var243 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var344: Int = tr0_var126 - tr0_var106;
                             var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -467,7 +467,7 @@ class BackBlink extends Power {
                                     }
                                 }
                             }
-                            var243 = tr0_var361;
+                            tr0_var361_2 = tr0_var361;
                         }
                     } else {
                         var tr0_var598: Int = tr0_var95;
@@ -476,7 +476,7 @@ class BackBlink extends Power {
                         var tr0_var601: Int = tr0_var126;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? owner5.isPositionEmptyWithoutOneWay : owner5.isPositionEmpty);
                         if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                            var243 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var605: Int = tr0_var126 - tr0_var106;
                             var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -532,11 +532,11 @@ class BackBlink extends Power {
                                     }
                                 }
                             }
-                            var243 = tr0_var626;
+                            tr0_var361_2 = tr0_var626;
                         }
                     }
                 }
-                return !var243;
+                return !tr0_var361_2;
             } else {
                 return true;
             }
@@ -550,20 +550,20 @@ class BackBlink extends Power {
             return element2.dir == (trSelf == null ? element2.dir : ((element2.cx + element2.xr) * 24.0 > (trSelf.cx + trSelf.xr) * 24.0 ? -1 : 1)) ? 1.0 : 0.0;
         });
         dh.score(function(element3) {
-            var20 = element3.getLifeRatio();
-            var var902: Float;
-            var902 = 1.0 - var20;
-            var20 = 3.0;
-            return var902 * 3.0;
+            distance = element3.getLifeRatio();
+            var value9: Float;
+            value9 = 1.0 - distance;
+            distance = 3.0;
+            return value9 * 3.0;
         });
         dh.score(function(element4) return element4.isSideKick() ? -5.0 : 0.0);
         dh.score(function(item13) {
             var owner8: Entity;
                 owner8 = this.owner;
-                var var953: Float;
+                var value10: Float;
                 var trDistanceSq: Float;
                 if (item13 == null) {
-                    var953 = 99999.0;
+                    value10 = 99999.0;
                 } else {
                     if (item13 == null) {
                         trDistanceSq = 99999.0;
@@ -574,45 +574,45 @@ class BackBlink extends Power {
                         cx17 = owner8.cx;
                         var xr7: Float;
                         xr7 = owner8.xr;
-                        var var959: Float;
-                        var959 = cx17 + owner8.xr;
+                        var value11: Float;
+                        value11 = cx17 + owner8.xr;
                         var cx18: Int;
                         cx18 = item13.cx;
                         var cx19: Float;
                         cx19 = item13.cx;
                         var xr8: Float;
                         xr8 = item13.xr;
-                        var var964: Float;
-                        var964 = var959 - (cx19 + item13.xr);
+                        var value12: Float;
+                        value12 = value11 - (cx19 + item13.xr);
                         var cy11: Int;
                         cy11 = owner8.cy;
                         var cy12: Float;
                         cy12 = owner8.cy;
                         var yr4: Float;
                         yr4 = owner8.yr;
-                        var var968: Float;
-                        var968 = cy12 + owner8.yr;
+                        var value13: Float;
+                        value13 = cy12 + owner8.yr;
                         var hei5: Float;
                         hei5 = owner8.hei;
-                        var var971: Float;
-                        var971 = var968 - 0.020833333333333332 * owner8.hei;
+                        var value14: Float;
+                        value14 = value13 - 0.020833333333333332 * owner8.hei;
                         var cy13: Int;
                         cy13 = item13.cy;
                         var cy14: Float;
                         cy14 = item13.cy;
                         var yr5: Float;
                         yr5 = item13.yr;
-                        var var975: Float;
-                        var975 = cy14 + item13.yr;
+                        var value15: Float;
+                        value15 = cy14 + item13.yr;
                         var hei3: Float;
                         hei3 = item13.hei;
-                        var var977: Float;
-                        var977 = var975 - 0.020833333333333332 * item13.hei;
-                        trDistanceSq = var964 * var964 + (var971 - var977) * (var971 - var977);
+                        var value16: Float;
+                        value16 = value15 - 0.020833333333333332 * item13.hei;
+                        trDistanceSq = value12 * value12 + (value14 - value16) * (value14 - value16);
                     }
-                    var953 = Math.sqrt(trDistanceSq);
+                    value10 = Math.sqrt(trDistanceSq);
                 }
-                return -var953 * 0.5;
+                return -value10 * 0.5;
         });
         e = dh.getBest();
         if (e != null) {
@@ -631,9 +631,9 @@ class BackBlink extends Power {
             e.xr = (posDir == 1 ? 0.05 : 0.95);
             e.bump(-posDir * 0.3, 0.0, null);
             e.setAffectS(15, 0.5);
-            var var1040: Rows.ItemRow2;
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var1040 = null;
+                itemData2 = null;
             } else {
                 var item14: tool.InventItem;
                 item14 = this.item;
@@ -644,67 +644,67 @@ class BackBlink extends Power {
                     kind3 = item14.kind;
                     switch (kind3) {
                         case Weapon(enumParam1308):
-                            var32 = enumParam1308;
+                            enumParam = enumParam1308;
                         case Active(enumParam1309):
-                            var32 = enumParam1309;
+                            enumParam = enumParam1309;
                         case Talisman(enumParam1310):
-                            var32 = enumParam1310;
+                            enumParam = enumParam1310;
                         case BagItem(enumParam1311):
-                            var32 = enumParam1311;
+                            enumParam = enumParam1311;
                         case __D_Passive:
-                            var32 = null;
+                            enumParam = null;
                         case Consumable(enumParam1312):
-                            var32 = enumParam1312;
+                            enumParam = enumParam1312;
                         case PreciousLoot(enumParam1313):
-                            var32 = enumParam1313;
+                            enumParam = enumParam1313;
                         case Meta(enumParam1314):
-                            var32 = enumParam1314;
+                            enumParam = enumParam1314;
                         case Perk(enumParam1315):
-                            var32 = enumParam1315;
+                            enumParam = enumParam1315;
                         case Skin(enumParam1316):
-                            var32 = enumParam1316;
+                            enumParam = enumParam1316;
                         case Head(enumParam1317):
-                            var32 = enumParam1317;
+                            enumParam = enumParam1317;
                         case Aspect(enumParam1318):
-                            var32 = enumParam1318;
+                            enumParam = enumParam1318;
                         case BossRushStatueUnlock(enumParam1319):
-                            var32 = enumParam1319;
+                            enumParam = enumParam1319;
                     }
-                    item14._itemData = dataItem2.byId.get(var32);
+                    item14._itemData = dataItem2.byId.get(enumParam);
                 }
-                var1040 = (cast item14._itemData);
+                itemData2 = (cast item14._itemData);
             }
-            var dmg: Float = Const.scaleHeroValueToTier(var1040.props.power, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
+            var dmg: Float = Const.scaleHeroValueToTier(itemData2.props.power, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
             e.setAffectS(111, 2.5, dmg, null);
             if (Std.is(e.attackTarget, tool.atk.atkTargets.MobAttackTarget)) {
                 (cast e.attackTarget : tool.atk.atkTargets.MobAttackTarget).addTargetAffixes(111, cast this.item.affixes);
             }
             var owner10: Entity = this.owner;
             var owner2: Entity = this.owner;
-            var var1082: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
-            var var1096: Int = (var1082 >= 0 ? 1 : -1);
-            if (owner10.onDirChange != null && owner10.dir != var1096) {
-                owner10.onDirChange(var1096);
+            var dir3: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
+            var dir4: Int = (dir3 >= 0 ? 1 : -1);
+            if (owner10.onDirChange != null && owner10.dir != dir4) {
+                owner10.onDirChange(dir4);
             }
-            @:bypassAccessor owner10.dir = var1096;
+            @:bypassAccessor owner10.dir = dir4;
             Boot.ME.slowMo(0.18, 0.1, null, null);
             var owner11: Entity = this.owner;
             var other: tool.Team.TeamIterator;
             if (owner11._team == null) {
                 other = null;
             } else {
-                var var1103: tool.Team;
-                var1103 = owner11._team;
-                other = var1103.opponentsIterator.reset(var1103);
+                var team: tool.Team;
+                team = owner11._team;
+                other = team.opponentsIterator.reset(team);
             }
             while (other.hasNext()) {
                 var other1: Entity;
                 other1 = other.next();
-                var var1138: Bool;
+                var flag2: Bool;
                 if (other1 != e) {
-                    var var1108: Float;
+                    var value17: Float;
                     if (other1 == null) {
-                        var1108 = 99999.0;
+                        value17 = 99999.0;
                     } else {
                         var eCx3: Int;
                         eCx3 = e.cx;
@@ -712,47 +712,47 @@ class BackBlink extends Power {
                         eCx4 = e.cx;
                         var eXr2: Float;
                         eXr2 = e.xr;
-                        var var1113: Float;
-                        var1113 = eCx4 + e.xr;
+                        var value18: Float;
+                        value18 = eCx4 + e.xr;
                         var other1Cx: Int;
                         other1Cx = other1.cx;
                         var other1Cx2: Float;
                         other1Cx2 = other1.cx;
                         var other1Xr: Float;
                         other1Xr = other1.xr;
-                        var var1118: Float;
-                        var1118 = var1113 - (other1Cx2 + other1.xr);
+                        var value19: Float;
+                        value19 = value18 - (other1Cx2 + other1.xr);
                         var eCy3: Int;
                         eCy3 = e.cy;
                         var eCy4: Float;
                         eCy4 = e.cy;
                         var eYr2: Float;
                         eYr2 = e.yr;
-                        var var1122: Float;
-                        var1122 = eCy4 + e.yr;
+                        var value20: Float;
+                        value20 = eCy4 + e.yr;
                         var eHei2: Float;
                         eHei2 = e.hei;
-                        var var1125: Float;
-                        var1125 = var1122 - 0.020833333333333332 * e.hei;
+                        var value21: Float;
+                        value21 = value20 - 0.020833333333333332 * e.hei;
                         var other1Cy: Int;
                         other1Cy = other1.cy;
                         var other1Cy2: Float;
                         other1Cy2 = other1.cy;
                         var other1Yr: Float;
                         other1Yr = other1.yr;
-                        var var1129: Float;
-                        var1129 = other1Cy2 + other1.yr;
+                        var value22: Float;
+                        value22 = other1Cy2 + other1.yr;
                         var other1Hei: Float;
                         other1Hei = other1.hei;
-                        var var1132: Float;
-                        var1132 = var1129 - 0.020833333333333332 * other1.hei;
-                        var1108 = var1118 * var1118 + (var1125 - var1132) * (var1125 - var1132);
+                        var value23: Float;
+                        value23 = value22 - 0.020833333333333332 * other1.hei;
+                        value17 = value19 * value19 + (value21 - value23) * (value21 - value23);
                     }
-                    var1138 = var1108 <= 64.0;
+                    flag2 = value17 <= 64.0;
                 } else {
-                    var1138 = false;
+                    flag2 = false;
                 }
-                if (var1138) {
+                if (flag2) {
                     other1.setAffectS(25, 2.0);
                 }
             }
@@ -770,15 +770,15 @@ class BackBlink extends Power {
             (cast this.owner : en.Hero).startCooldownForItem(this.item, 0.5);
             var oCd: tool.Cooldown = o.cd;
             var cdBaseFps: Float = o.cd.baseFps;
-            var var1192: Bool;
+            var flag3: Bool;
             if (oCd.fastCheck.exists(-1981808640)) {
-                var1192 = true;
+                flag3 = true;
             } else {
-                var var1197: Float;
+                var value24: Float;
                 oCd._setF(-1981808640, cdBaseFps, false);
-                var1192 = false;
+                flag3 = false;
             }
-            if (!var1192) {
+            if (!flag3) {
                 var owner14: Entity;
                 owner14 = this.owner;
                 var owner15: Entity;
@@ -788,8 +788,8 @@ class BackBlink extends Power {
             var oCd2: tool.Cooldown = o.cd;
             oCd2._setF(482344960, 0.2 * o.cd.baseFps, false);
         }
-        var audioTmp1 = this.owner._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/active/active_phaser.wav", hxd.res.Sound) : hxd.res.Sound), (o.cx + o.xr) * 24.0, (o.cy + o.yr) * 24.0 - o.hei * 0.5, 0.8, null, null);
+        var audioTmp = this.owner._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_phaser.wav", hxd.res.Sound) : hxd.res.Sound), (o.cx + o.xr) * 24.0, (o.cy + o.yr) * 24.0 - o.hei * 0.5, 0.8, null, null);
     }
 }

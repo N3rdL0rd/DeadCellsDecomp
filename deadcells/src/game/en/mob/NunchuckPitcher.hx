@@ -27,8 +27,8 @@ class NunchuckPitcher extends en.mob.Pitcher {
     public override function initGfx(): Void {
         super.initGfx();
         this.spr.get_anim().play("land", null, null).stopOnLastFrame();
-        var spr2: HSprite = this.spr;
-        spr2.y += 30.0;
+        var spr: HSprite = this.spr;
+        spr.y += 30.0;
         this.visible = true;
     }
 
@@ -50,27 +50,27 @@ class NunchuckPitcher extends en.mob.Pitcher {
         this.hidden = false;
         super.enableRepelling();
         if (this.revealer != null) {
-            var revealer2: Entity = this.revealer;
-            var var5: Int = (revealer2 == null ? this.dir : ((revealer2.cx + revealer2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var var48: Int = (var5 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var48) {
-                this.onDirChange(var48);
+            var revealer: Entity = this.revealer;
+            var dir: Int = (revealer == null ? this.dir : ((revealer.cx + revealer.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir2: Int = (dir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir2) {
+                this.onDirChange(dir2);
             }
-            @:bypassAccessor this.dir = var48;
+            @:bypassAccessor this.dir = dir2;
             super.addThreat(this.revealer, 100.0);
         }
         super.lockAiS(this.revealDurationS);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(260046848, this.revealDurationS * 0.75 * this.cd.baseFps, false);
-        var play2: AnimManager = this.spr.get_anim().play("rise", null, null);
-        var var83: Float = 0.6 + Math.random() * 0.09999999999999998;
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = var83;
+        var play: AnimManager = this.spr.get_anim().play("rise", null, null);
+        var speed: Float = 0.6 + Math.random() * 0.09999999999999998;
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = speed;
         }
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
     }
 
     public override function canBeRevealedBy(h: en.Hero): Bool {
@@ -91,13 +91,13 @@ class NunchuckPitcher extends en.mob.Pitcher {
 
     public override function dropLoot(): Void {
         super.dropLoot();
-        var var4:User;
+        var user:User;
         if (this._level == null) {
-            var4 = null;
+            user = null;
         } else {
-            var4 = this._level.game.user;
+            user = this._level.game.user;
         }
-        if (!var4.itemMeta.hasRevealedItem("NunchuckPan")) {
+        if (!user.itemMeta.hasRevealedItem("NunchuckPan")) {
             this._level.game.user.itemMeta.unlockItem("NunchuckPan");
             var r:String = Cdb.getBlueprintRarity("NunchuckPan");
             this._level.game.log.blueprint("NunchuckPan", r, true, false);

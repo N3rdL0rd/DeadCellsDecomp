@@ -148,8 +148,8 @@ class Text extends h2d.HtmlText {
         var tile: h2d.Tile = Assets.ui.getTile(k);
         if (shouldResize) {
             var ratio: Float = targetSize / curSize;
-            var var80: Float = tile.width;
-            var newWidth: Int = Std.int(var80 * ratio);
+            var width: Float = tile.width;
+            var newWidth: Int = Std.int(width * ratio);
             var newHeight: Int = Std.int(tile.height * ratio);
             tile.scaleToSize(newWidth, newHeight);
         }
@@ -164,37 +164,37 @@ class Text extends h2d.HtmlText {
             return;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        var zzParent0: h2d.Object = null;
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
+        var zzParent: h2d.Object = null;
+        if (zzParent != null) {
+            zzParent.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        var zzSmooth: Null<Bool> = null;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.background = hSprite;
         var backgroundColor: h3d.Vector = this.background.color;
-        var var16: Null<Float> = 1.0;
-        if (var16 == null) {
-            var16 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var32: Int = Std.int(cast(var16, Float) * 255.0) << 24 | 0;
-        backgroundColor.x = (var32 >> 16 & 255) / 255.0;
-        backgroundColor.y = (var32 >> 8 & 255) / 255.0;
-        backgroundColor.z = (var32 & 255) / 255.0;
-        backgroundColor.w = (var32 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+        backgroundColor.x = (n >> 16 & 255) / 255.0;
+        backgroundColor.y = (n >> 8 & 255) / 255.0;
+        backgroundColor.z = (n & 255) / 255.0;
+        backgroundColor.w = (n >>> 24) / 255.0;
         this.background.set_visible(false);
         super.addChildAt(this.background, 0);
     }
 
     public function autoCharset(altText: String): Void {
-        var var2: String = (altText == null ? this.text : altText);
-        this.charset = Lang.detectUnknownStringCharset(var2);
+        var text: String = (altText == null ? this.text : altText);
+        this.charset = Lang.detectUnknownStringCharset(text);
         this.onResize();
     }
 
@@ -221,11 +221,11 @@ class Text extends h2d.HtmlText {
 
     public function getColorFrom(id: String = ""): String {
         var color: Null<Int> = (Text.COLORS.exists(id) ? Text.COLORS.get(id) : this.textColor);
-        var var16: String = StringTools.hex(cast(color, Int), null);
-        while (var16.length < 6) {
-            var16 = "0" + var16;
+        var hex: String = StringTools.hex(cast(color, Int), null);
+        while (hex.length < 6) {
+            hex = "0" + hex;
         }
-        return "<font color=\"" + "#" + var16 + "\">";
+        return "<font color=\"" + "#" + hex + "\">";
     }
 
     public override function set_text(t: String): String {
@@ -274,9 +274,9 @@ class Text extends h2d.HtmlText {
             var b: h2d.Bitmap;
             b = Std.downcast(e, h2d.Bitmap);
             if (b != null) {
-                var var12: Int;
-                var12 = Type.enumIndex(this.imageVerticalAlign);
-                switch (var12) {
+                var enumIndex: Int;
+                enumIndex = Type.enumIndex(this.imageVerticalAlign);
+                switch (enumIndex) {
                     case 0:
                     case 1:
                         b.y -= this.font.baseLine - b.tile.height;
@@ -297,8 +297,8 @@ class Text extends h2d.HtmlText {
                 conf = Assets.getFont(this.charset, Main.ME.options.font);
             }
         } else {
-            var var23: String = (this.charset == null ? this.customFont.chars : this.charset);
-            conf = Assets.getFont(var23, this.customFont.font);
+            var chars: String = (this.charset == null ? this.customFont.chars : this.charset);
+            conf = Assets.getFont(chars, this.customFont.font);
         }
         var f: hxd.res.BitmapFont = conf.font12;
         var s: Float = 2.0;
@@ -429,20 +429,20 @@ class Text extends h2d.HtmlText {
             background3.scaleY = textHeight;
             var optionsTextBackgroundColor: Int = Main.ME.options.textBackgroundColor;
             var backgroundColor: h3d.Vector = this.background.color;
-            var var13: Null<Float> = 1.0;
-            if (var13 == null) {
-                var13 = 1.0;
+            var value: Null<Float> = 1.0;
+            if (value == null) {
+                value = 1.0;
             }
-            var var43: Int = Std.int(cast(var13, Float) * 255.0) << 24 | optionsTextBackgroundColor;
-            backgroundColor.x = (var43 >> 16 & 255) / 255.0;
-            backgroundColor.y = (var43 >> 8 & 255) / 255.0;
-            backgroundColor.z = (var43 & 255) / 255.0;
-            backgroundColor.w = (var43 >>> 24) / 255.0;
+            var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | optionsTextBackgroundColor;
+            backgroundColor.x = (n >> 16 & 255) / 255.0;
+            backgroundColor.y = (n >> 8 & 255) / 255.0;
+            backgroundColor.z = (n & 255) / 255.0;
+            backgroundColor.w = (n >>> 24) / 255.0;
             this.background.alpha = Main.ME.options.textBackgroundAlpha;
             var background4: HSprite = this.background;
-            var xMax2: Int = this.xMax;
+            var xMax: Int = this.xMax;
             var textWidth2: Int = super.get_textWidth();
-            background4.x = xMax2 - textWidth2;
+            background4.x = xMax - textWidth2;
             var background5: HSprite = this.background;
             background5.y = 0.0;
             var parentContainer: h2d.Object = this.background.parentContainer;

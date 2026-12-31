@@ -33,23 +33,23 @@ class PileOfGold extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var4: Int = Const.DP_ROOM_MAIN;
+        var dpRoomMain: Int = Const.DP_ROOM_MAIN;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "guillainThiefPileofGold", 0.5, cast 1, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
-        var spr2: HSprite = this.spr;
+        super.initSprite(assetsGameElements, "guillainThiefPileofGold", 0.5, cast 1, dpRoomMain, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        var spr: HSprite = this.spr;
         var chooseFrame:Int->Int = null;
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            if (!spr.destroyed && spr.lib != null && spr.groupName != null) {
             var overrideLib:SpriteLib = null;
-                var groupName2: String = spr2.groupName;
-            var var24: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
-            var lib2: SpriteLib = spr2.lib;
+                var groupName: String = spr.groupName;
+            var chooseFrame2: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
+            var lib: SpriteLib = spr.lib;
             var firstFrame:Int = 0;
-                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
-                throw "Unknown group " + groupName2;
+                if (groupName == null || firstFrame < 0 || !lib.groups.exists(groupName) || (lib.groups.get(groupName) : LibGroup).frames.length <= firstFrame) {
+                throw "Unknown group " + groupName;
             }
-            var var60: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
-            var var65: Int = (var24 == null ? Std.random : var24)(var60.frames.length);
-                        spr2.set(overrideLib, groupName2, var65);
+            var currentGroup: LibGroup = (groupName == null ? lib.currentGroup : lib.groups.get(groupName));
+            var n: Int = (chooseFrame2 == null ? Std.random : chooseFrame2)(currentGroup.frames.length);
+                        spr.set(overrideLib, groupName, n);
         }
     }
 
@@ -57,22 +57,22 @@ class PileOfGold extends en.Interactive {
         super.onDamage(a);
         super.colorBlink(16767334, cast 1, 0.25);
         if (a.source != null && Std.is(a.source, en.Hero)) {
-            var life2: Int = this.life;
-            var lAudio2: LevelAudio;
-            var random2: Int;
-            var var27: hxd.res.Sound;
-            switch (life2) {
+            var life: Int = this.life;
+            var lAudio: LevelAudio;
+            var random: Int;
+            var bankGoldpileHit: hxd.res.Sound;
+            switch (life) {
                 case 1, 2, 3:
                     this.dropLoot(90, 10);
                     this._level.fx.hitLooseGold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, a.source.dir, 15, 25);
-                    lAudio2 = this._level.lAudio;
-                    random2 = Std.random(2);
-                    var27 = switch (random2) {
+                    lAudio = this._level.lAudio;
+                    random = Std.random(2);
+                    bankGoldpileHit = switch (random) {
                         case 0: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_goldpile_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound);
                         case 1: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_goldpile_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound);
                         default: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_goldpile_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound);
                     }
-                    lAudio2.playEventAt(var27, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+                    lAudio.playEventAt(bankGoldpileHit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
                 default:
                     this.dropLoot(230, 30);
                     var audioRecv = this._level.lAudio;
@@ -85,15 +85,15 @@ class PileOfGold extends en.Interactive {
 
     public override function onDie(): Void {
         this._level.fx.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var random2: Int = Std.random(4);
-        var var19: hxd.res.Sound = switch (random2) {
+        var lAudio: LevelAudio = this._level.lAudio;
+        var random: Int = Std.random(4);
+        var itemBreak: hxd.res.Sound = switch (random) {
             case 0: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break1.wav", hxd.res.Sound) : hxd.res.Sound);
             case 1: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break2.wav", hxd.res.Sound) : hxd.res.Sound);
             case 2: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break3.wav", hxd.res.Sound) : hxd.res.Sound);
             default: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break4.wav", hxd.res.Sound) : hxd.res.Sound);
         }
-        lAudio2.playEventAt(var19, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
         super.onDie();
     }
 
@@ -106,8 +106,8 @@ class PileOfGold extends en.Interactive {
     public function dropLoot(goldAmount: Int, dropNumber: Int, speed: Float = 0.6): Void {
         var totalDropped: Int = 0;
         var i: Int = 0;
-        var var8: Int = dropNumber - 1;
-        while (i < var8) {
+        var n: Int = dropNumber - 1;
+        while (i < n) {
             i++;
             var droppedAmount: Int = Math.floor(goldAmount / dropNumber);
             totalDropped += droppedAmount;

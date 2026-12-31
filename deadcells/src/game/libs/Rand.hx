@@ -25,30 +25,30 @@ class Rand {
         if (a.length == 0) {
             return cast null;
         }
-        var length2: Int = a.length;
-        var var11: Float = (this.seed * 16807.0) % 2147483647.0;
-        this.seed = var11;
-        return cast (a[((Std.int(var11) & 1073741823) : Int) % length2]);
+        var length: Int = a.length;
+        var seed: Float = (this.seed * 16807.0) % 2147483647.0;
+        this.seed = seed;
+        return cast (a[((Std.int(seed) & 1073741823) : Int) % length]);
     }
 
     public function arraySplice<T, T1>(a: Array<T>): T1 {
         if (a.length == 0) {
             return cast null;
         }
-        var length2: Int = a.length;
-        var var12: Float = (this.seed * 16807.0) % 2147483647.0;
-        this.seed = var12;
-        return cast (a.splice(((Std.int(var12) & 1073741823) : Int) % length2, 1)[0]);
+        var length: Int = a.length;
+        var seed: Float = (this.seed * 16807.0) % 2147483647.0;
+        this.seed = seed;
+        return cast (a.splice(((Std.int(seed) & 1073741823) : Int) % length, 1)[0]);
     }
 
     public function vectorPick<T, T1>(a: Array<T>): T1 {
         if (a.length == 0) {
             return cast null;
         }
-        var length2: Int = a.length;
-        var var11: Float = (this.seed * 16807.0) % 2147483647.0;
-        this.seed = var11;
-        return cast (a[((Std.int(var11) & 1073741823) : Int) % length2]);
+        var length: Int = a.length;
+        var seed: Float = (this.seed * 16807.0) % 2147483647.0;
+        this.seed = seed;
+        return cast (a[((Std.int(seed) & 1073741823) : Int) % length]);
     }
 
     public inline function rand(): Float {

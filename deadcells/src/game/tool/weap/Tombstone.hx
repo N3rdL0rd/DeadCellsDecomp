@@ -38,31 +38,31 @@ class Tombstone extends tool.Cooldown.Weapon {
             this.owner._level.viewport.shakeS(0.5, 0.3, 0.4);
             this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
             var owner2: en.Hero = this.owner;
-            var var76: Float = this.owner.dir * cast(super.get_curSkillInf().props.speed, Float);
+            var value: Float = this.owner.dir * cast(super.get_curSkillInf().props.speed, Float);
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var81: Int;
-                var81 = (var76 > 0.0 ? 1 : -1);
-                var var87: Float;
-                var87 = 0.5 + (owner2.dx + owner2.bdx + (var76 < 0.0 ? -var76 : var76)) * 5.0;
-                var var88: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var88 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var16: Float = owner2.cx + owner2.xr;
-                    var var92: Int;
-                    if (var81 == -1) {
-                        var92 = owner2.get_pf().left;
+                    var value4: Float = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var92 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var99: Float;
-                    var99 = var16 - var92;
-                    var88 = (var99 < 0.0 ? -var99 : var99);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var87 < var88) {
-                    (cast owner2 : Entity).bump(var76, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -72,7 +72,7 @@ class Tombstone extends tool.Cooldown.Weapon {
             var targetPX: Float = (owner3.cx + owner3.xr) * 24.0 + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float) * 24.0;
             this.owner.breakBreakableGround(targetCX, this.owner.cy);
             var owner4: en.Hero = this.owner;
-            var var33: Bool;
+            var flag: Bool;
             if (owner4._level != null && (owner4._level == null ? null : owner4._level.map) != null) {
                 var groundMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
                 var groundX: Int = owner4.cx;
@@ -82,17 +82,17 @@ class Tombstone extends tool.Cooldown.Weapon {
                         var slopeMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var slopeX: Int = owner4.cx;
                         var slopeY: Int = owner4.cy;
-                        var33 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                        flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        var33 = false;
+                        flag = false;
                     }
                 } else {
-                    var33 = true;
+                    flag = true;
                 }
             } else {
-                var33 = false;
+                flag = false;
             }
-            if (var33 && this.owner.sightCheckCase(targetCX, this.owner.cy, (null : Null<Int>))) {
+            if (flag && this.owner.sightCheckCase(targetCX, this.owner.cy, (null : Null<Int>))) {
                 var owner5: en.Hero;
                 owner5 = this.owner;
                 this.owner._level.fx.groundStones(targetPX, (owner5.cy + owner5.yr) * 24.0, null, super.get_curSkillInf().props.scale);
@@ -104,8 +104,8 @@ class Tombstone extends tool.Cooldown.Weapon {
         if (owner6._team == null) {
             e = null;
         } else {
-            var var207: tool.Team = owner6._team;
-            e = var207.opponentsIterator.reset(var207);
+            var team: tool.Team = owner6._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -128,8 +128,8 @@ class Tombstone extends tool.Cooldown.Weapon {
         var ratio: Float = 1.0;
         var maxDiminishingFactor: Null<Float> = (this.item.hasAffix("CascadingTomb") ? cast(this.itemInf.props.limit, Float) + cast(this.itemInf.props.buff, Float) : this.itemInf.props.limit);
         var i: Int = 0;
-        var var8: Int = wave + 1;
-        while (i < var8) {
+        var n: Int = wave + 1;
+        while (i < n) {
             i++;
             ratio = this.owner.getDiminishingFactor(69, 1, Std.int(cast(maxDiminishingFactor, Float)), null);
         }
@@ -162,23 +162,23 @@ class Tombstone extends tool.Cooldown.Weapon {
         for (tombstone in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 16736) : Array<en.TombstoneEntity>)) {
             tombstone.addTargetedMobs(targetedMobs);
         }
-        var owner2: en.Hero = this.owner;
-        var var15: tool.Team.TeamMobIterator;
-        if (owner2._team == null) {
-            var15 = null;
+        var owner: en.Hero = this.owner;
+        var reset: tool.Team.TeamMobIterator;
+        if (owner._team == null) {
+            reset = null;
         } else {
-            var var26: tool.Team = owner2._team;
-            var15 = var26.opponentMobsIterator.reset(var26);
+            var team: tool.Team = owner._team;
+            reset = team.opponentMobsIterator.reset(team);
         }
-        while (var15.team.opposingTeams != null) {
-            if (var15.teamIdx >= var15.team.opposingTeams.length) {
+        while (reset.team.opposingTeams != null) {
+            if (reset.teamIdx >= reset.team.opposingTeams.length) {
                 break;
             }
-            if (var15.team.opposingTeams[var15.teamIdx] != null) {
-                if (var15.memberIdx >= var15.team.opposingTeams[var15.teamIdx].asMobs.length) {
+            if (reset.team.opposingTeams[reset.teamIdx] != null) {
+                if (reset.memberIdx >= reset.team.opposingTeams[reset.teamIdx].asMobs.length) {
                     break;
                 }
-                var mob: en.Mob = var15.next();
+                var mob: en.Mob = reset.next();
                 if (targetedMobs.indexOf(mob, null) == -1) {
                     mob.customStatuses.remove("affectTombstone");
                     mob.refreshIcons();
@@ -196,8 +196,8 @@ class Tombstone extends tool.Cooldown.Weapon {
             skill.dynOnChargeStart = function(): Bool {
         return bumped = false;
     };
-            skill.dynOnCharging = function(__lam0: Float): Void {
-                if (__lam0 >= cast(chainInf.props.fullCharge, Float)) {
+            skill.dynOnCharging = function(value: Float): Void {
+                if (value >= cast(chainInf.props.fullCharge, Float)) {
                     if (!bumped) {
                         Boot.ME.slowMo((((skill.chargeF : Float) > 0.0 ? skill.framesToSec(skill.chargeF) : 0.0) : Float), 0.7, null, null);
                         this.owner.bump(this.owner.dir * cast(chainInf.props.speed, Float), 0.0, null);
@@ -210,17 +210,17 @@ class Tombstone extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var18: en.Mob;
-        var var25: Bool;
-        var var55: tool.Team.TeamMobIterator;
-        var var162: tool.Team;
+        var mob2: en.Mob;
+        var flag: Bool;
+        var reset: tool.Team.TeamMobIterator;
+        var team: tool.Team;
         var mob: en.Mob;
-        var var189: Float;
-        var var195: Float;
-        var var204: Float;
-        var var210: Float;
-        var var218: Float;
-        var var232: Bool;
+        var value: Float;
+        var value2: Float;
+        var value3: Float;
+        var value4: Float;
+        var value5: Float;
+        var flag2: Bool;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(7, super.isLastCycle());
@@ -230,60 +230,60 @@ class Tombstone extends tool.Cooldown.Weapon {
         }
         if (super.isLastCycle() && Std.is(e, en.Mob)) {
             if (e.life > 0) {
-                var18 = (cast e : en.Mob);
-                if (var18._infos == null) {
-                    var18._infos = Data.mob.byId.get(var18.type);
+                mob2 = (cast e : en.Mob);
+                if (mob2._infos == null) {
+                    mob2._infos = Data.mob.byId.get(mob2.type);
                 }
-                var25 = var18._infos.genTags & 1 << 2 != 0;
+                flag = mob2._infos.genTags & 1 << 2 != 0;
             } else {
-                var25 = true;
+                flag = true;
             }
         } else {
-            var25 = false;
+            flag = false;
         }
-        if (var25 && !this.owner.cd._hasSetF(1423966208, 1.0, false)) {
+        if (flag && !this.owner.cd._hasSetF(1423966208, 1.0, false)) {
             var tombstone: en.TombstoneEntity = new en.TombstoneEntity(this.owner._level, e.cx, e.cy, this.item, this.owner, this.modelNum, this.owner.dir, null, 0.0, -1, null);
             tombstone.init();
             var ratio: Float = this.owner.spr.get_anim().getPlayRatio();
-            var play2: AnimManager = this.owner.spr.get_anim().play(super.get_curSkillInf().animId + "without", null, null);
-            var animSpd2: Float = cast(super.get_curSkillInf().animSpd, Float);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = animSpd2;
+            var play: AnimManager = this.owner.spr.get_anim().play(super.get_curSkillInf().animId + "without", null, null);
+            var animSpd: Float = cast(super.get_curSkillInf().animSpd, Float);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = animSpd;
             }
             this.owner.spr.get_anim().setPlayRatio(ratio);
             this.owner._level.fx.radiusExplosion((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, cast(super.get_curSkillInf().props.range, Float) - 0.5, 5587165);
             var targets: Array<en.Mob> = ([] : Array<en.Mob>);
-            var owner2: en.Hero = this.owner;
-            if (owner2._team == null) {
-                var55 = null;
+            var owner: en.Hero = this.owner;
+            if (owner._team == null) {
+                reset = null;
             } else {
-                var162 = owner2._team;
-                var55 = var162.opponentMobsIterator.reset(var162);
+                team = owner._team;
+                reset = team.opponentMobsIterator.reset(team);
             }
-            while (var55.team.opposingTeams != null) {
-                if (var55.teamIdx >= var55.team.opposingTeams.length) {
+            while (reset.team.opposingTeams != null) {
+                if (reset.teamIdx >= reset.team.opposingTeams.length) {
                     break;
                 }
-                if (var55.team.opposingTeams[var55.teamIdx] != null) {
-                    if (var55.memberIdx >= var55.team.opposingTeams[var55.teamIdx].asMobs.length) {
+                if (reset.team.opposingTeams[reset.teamIdx] != null) {
+                    if (reset.memberIdx >= reset.team.opposingTeams[reset.teamIdx].asMobs.length) {
                         break;
                     }
-                    mob = var55.next();
+                    mob = reset.next();
                     if (mob != e) {
                         if (e == null) {
-                            var189 = 99999.0;
+                            value = 99999.0;
                         } else {
-                            var195 = (mob.cx + mob.xr) * 24.0;
-                            var204 = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
-                            var210 = (e.cx + e.xr) * 24.0;
-                            var218 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                            var189 = Math.sqrt((var195 - var210) * (var195 - var210) + (var204 - var218) * (var204 - var218));
+                            value2 = (mob.cx + mob.xr) * 24.0;
+                            value3 = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
+                            value4 = (e.cx + e.xr) * 24.0;
+                            value5 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
                         }
-                        var232 = var189 <= cast(super.get_curSkillInf().props.range, Float) * 24.0;
+                        flag2 = value <= cast(super.get_curSkillInf().props.range, Float) * 24.0;
                     } else {
-                        var232 = false;
+                        flag2 = false;
                     }
-                    if (var232) {
+                    if (flag2) {
                         targets.push(mob);
                         mob.customStatuses.remove("affectTombstone");
                         mob.refreshIcons();
@@ -301,17 +301,17 @@ class Tombstone extends tool.Cooldown.Weapon {
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         if (cinf.animId != null) {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId + this.modelNum, null, null).stopOnLastFrame();
-            var var17: Float;
+            var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float;
                 cinfAnimSpd = cast(cinf.animSpd, Float);
-                var17 = cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd;
+                cinfAnimSpd2 = cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd;
             } else {
-                var17 = 1.0;
+                cinfAnimSpd2 = 1.0;
             }
-            var var35: Float = var17 * super.get_curSkill().getCastSpeed();
+            var speed: Float = cinfAnimSpd2 * super.get_curSkill().getCastSpeed();
             if (!a.destroyed && a.stack.length > 0) {
-                a.stack[a.stack.length - 1].speed = var35;
+                a.stack[a.stack.length - 1].speed = speed;
             }
             if (cinf.animSpd != null && cast(cinf.animSpd, Float) < 0.0) {
                 a.reverse();
@@ -321,8 +321,8 @@ class Tombstone extends tool.Cooldown.Weapon {
 
     public override function set_cycle(v: Int): Int {
         if (v == 0) {
-            var var2: Int = (this.modelNumRandDeck != null ? cast((this.modelNumRandDeck.pop() : Null<Int>), Int) : 1);
-            this.modelNum = var2;
+            var modelNumRandDeck: Int = (this.modelNumRandDeck != null ? cast((this.modelNumRandDeck.pop() : Null<Int>), Int) : 1);
+            this.modelNum = modelNumRandDeck;
         }
         return super.set_cycle(v);
     }

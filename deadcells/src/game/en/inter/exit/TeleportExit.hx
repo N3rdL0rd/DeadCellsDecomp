@@ -41,21 +41,21 @@ class TeleportExit extends en.inter.Exit {
         this.lightTip = null;
         var cont: h2d.Object = new h2d.Object(null);
         var bgLib: SpriteLib = Assets.common;
-        var var80: Null<Float> = 0.5;
-        var var82: Null<Float> = 0.5;
-        if (var82 == null) {
-            var82 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var80 == null) {
-            var80 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(bgLib, "PortalBackIn", 0, null);
         if (cont != null) {
             cont.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var80, Float);
-        pivot2.centerFactorY = cast(var82, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (__dcNs != null) {
@@ -75,42 +75,42 @@ class TeleportExit extends en.inter.Exit {
         cont.x = wid >> 1;
         cont.y = hei >> 1;
         this.root.addChild(cont);
-        var var115: Null<Float> = 0.5;
-        var var40: Null<Float> = 0.5;
-        if (var40 == null) {
-            var40 = 0.0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var115 == null) {
-            var115 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
         var hSprite3: HSprite = new HSprite(Assets.fx, "portalEnterRing", 0, null);
         if (cont != null) {
             cont.addChild(hSprite3);
         }
         var pivot3: SpritePivot = hSprite3.pivot;
-        pivot3.centerFactorX = cast(var115, Float);
-        pivot3.centerFactorY = cast(var40, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (__dcNs != null) {
             hSprite3.smooth = __dcNs;
         }
         this.ring = hSprite3;
-        var var131: Null<Float> = 0.5;
-        var var44: Null<Float> = 0.5;
-        if (var44 == null) {
-            var44 = 0.0;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = 0.5;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var131 == null) {
-            var131 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(Assets.fx, "portalEnterAdd", 0, null);
         if (cont != null) {
             cont.addChild(hSprite2);
         }
         var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(var131, Float);
-        pivot4.centerFactorY = cast(var44, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (__dcNs != null) {
@@ -118,21 +118,21 @@ class TeleportExit extends en.inter.Exit {
         }
         this.add = hSprite2;
         this.add.blendMode = h2d.BlendMode.Add;
-        var var147: Null<Float> = 0.5;
-        var var49: Null<Float> = 0.5;
-        if (var49 == null) {
-            var49 = 0.0;
+        var centerFactorX4: Null<Float> = 0.5;
+        var centerFactorY4: Null<Float> = 0.5;
+        if (centerFactorY4 == null) {
+            centerFactorY4 = 0.0;
         }
-        if (var147 == null) {
-            var147 = 0.0;
+        if (centerFactorX4 == null) {
+            centerFactorX4 = 0.0;
         }
         var hSprite4: HSprite = new HSprite(Assets.fxDisplace, "dispFire", 0, null);
         if (cont != null) {
             cont.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(var147, Float);
-        pivot5.centerFactorY = cast(var49, Float);
+        pivot5.centerFactorX = cast(centerFactorX4, Float);
+        pivot5.centerFactorY = cast(centerFactorY4, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
         if (__dcNs != null) {
@@ -141,21 +141,21 @@ class TeleportExit extends en.inter.Exit {
         this.displace1 = hSprite4;
         this.displace1.smooth = true;
         (cast this.displace1.addShader(new RedirectToDisplace()) : RedirectToDisplace);
-        var var168: Null<Float> = 0.5;
-        var var55: Null<Float> = 0.5;
-        if (var55 == null) {
-            var55 = 0.0;
+        var centerFactorX5: Null<Float> = 0.5;
+        var centerFactorY5: Null<Float> = 0.5;
+        if (centerFactorY5 == null) {
+            centerFactorY5 = 0.0;
         }
-        if (var168 == null) {
-            var168 = 0.0;
+        if (centerFactorX5 == null) {
+            centerFactorX5 = 0.0;
         }
         var hSprite5: HSprite = new HSprite(Assets.fxDisplace, "dispFire", 0, null);
         if (cont != null) {
             cont.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(var168, Float);
-        pivot6.centerFactorY = cast(var55, Float);
+        pivot6.centerFactorX = cast(centerFactorX5, Float);
+        pivot6.centerFactorY = cast(centerFactorY5, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
         if (__dcNs != null) {
@@ -224,8 +224,8 @@ class TeleportExit extends en.inter.Exit {
                 this._level.fx.portalPart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY, 8450041);
             }
         }
-        var var90: Float = Math.cos(Std.int(pr.Game.ME.ftime) / 20.0);
-        this.add.alpha = 0.75 + var90 * 0.25;
+        var value: Float = Math.cos(Std.int(pr.Game.ME.ftime) / 20.0);
+        this.add.alpha = 0.75 + value * 0.25;
         this.varDX = ((this.cx + this.xr) * 24.0 - this._level.viewport.x) / 10.0;
         this.varDY = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this._level.viewport.y) / 10.0;
         var bg2: HSprite = this.bg;
@@ -252,40 +252,40 @@ class TeleportExit extends en.inter.Exit {
         alphaMapUvScale__.y = this.alphaMapSV;
         alphaMapUvScale__.z = 0.0;
         alphaMapUvScale__.w = 1.0;
-        var root2: h2d.Mask = this.root;
-        root2.x = (this.cx + this.xr) * 24.0 - (this.root.width >> 1);
-        root2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY - (this.root.height >> 1);
+        var root: h2d.Mask = this.root;
+        root.x = (this.cx + this.xr) * 24.0 - (this.root.width >> 1);
+        root.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY - (this.root.height >> 1);
         var ring2: HSprite = this.ring;
-        var var217: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.03;
-        ring2.scaleX = var217;
+        var scaleX: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.03;
+        ring2.scaleX = scaleX;
         var ring3: HSprite = this.ring;
-        var var231: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 20.0) * 0.03;
-        ring3.scaleY = var231;
+        var scaleY: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 20.0) * 0.03;
+        ring3.scaleY = scaleY;
         var displace12: HSprite = this.displace1;
-        var var238: Float = displace12.rotation + 0.01 * super.get_tmod();
-        displace12.rotation = var238;
+        var rotation: Float = displace12.rotation + 0.01 * super.get_tmod();
+        displace12.rotation = rotation;
         var displace13: HSprite = this.displace1;
-        var var252: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.05;
-        displace13.scaleX = var252;
+        var scaleX2: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.05;
+        displace13.scaleX = scaleX2;
         var displace14: HSprite = this.displace1;
-        var var266: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 20.0) * 0.05;
-        displace14.scaleY = var266;
+        var scaleY2: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 20.0) * 0.05;
+        displace14.scaleY = scaleY2;
         var displace22: HSprite = this.displace2;
-        var var273: Float = displace22.rotation - 0.02 * super.get_tmod();
-        displace22.rotation = var273;
+        var rotation2: Float = displace22.rotation - 0.02 * super.get_tmod();
+        displace22.rotation = rotation2;
         var displace23: HSprite = this.displace2;
-        var var287: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 50.0) * 0.05;
-        displace23.scaleX = var287;
+        var scaleX3: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 50.0) * 0.05;
+        displace23.scaleX = scaleX3;
         var displace24: HSprite = this.displace2;
-        var var301: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 50.0) * 0.05;
-        displace24.scaleY = var301;
+        var scaleY3: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 50.0) * 0.05;
+        displace24.scaleY = scaleY3;
         if (!this.lightVisible && this.visible) {
             this.lightVisible = true;
         }
         var l: tool.EntityLight = this.cachedLights[0];
         var lGlobalAlpha: Float = l.globalAlpha;
-        var var318: Float = ((this.lightVisible ? 1 : 0) - l.globalAlpha) * 0.02;
-        l.globalAlpha = lGlobalAlpha + var318;
+        var value2: Float = ((this.lightVisible ? 1 : 0) - l.globalAlpha) * 0.02;
+        l.globalAlpha = lGlobalAlpha + value2;
         l.offY = this.floatingY;
     }
 

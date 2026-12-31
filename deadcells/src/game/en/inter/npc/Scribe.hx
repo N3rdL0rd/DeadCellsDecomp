@@ -53,29 +53,29 @@ class Scribe extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         if (this.progress == 0) {
-            var var27: String = GetText.inlineL113(Lang.t, "Encore mort ?", null);
+            var inlineL113: String = GetText.inlineL113(Lang.t, "Encore mort ?", null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(var27, null, null, null);
+                super.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    var var20: Float;
+                    var frames: Float;
                     var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
                     if (get2 == null) {
-                        var20 = 0.0;
+                        frames = 0.0;
                     } else {
-                        var20 = get2.frames;
+                        frames = get2.frames;
                     }
-                    cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
             }
         } else {
-            var var67: String = switch (Std.random(4)) {
+            var str: String = switch (Std.random(4)) {
                 case 0: GetText.inlineL113(Lang.t, "Vous avez été lamentable.", null);
                 case 1: GetText.inlineL113(Lang.t, "J'ai noté vos \"exploits\". Enfin si on peut appeler ça comme ça.", null);
                 case 2: GetText.inlineL113(Lang.t, "Vous revoila. Evidemment.", null);
@@ -83,7 +83,7 @@ class Scribe extends en.inter.Npc {
                 default: GetText.inlineL113(Lang.t, "Vous mourez de plus en plus vite à ce que je vois.", null);
             }
             if (this.life > 0 && !this.destroyed) {
-                super.say(var67, null, null, null);
+                super.say(str, null, null, null);
                 if (this.lastSay != null) {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
@@ -91,13 +91,13 @@ class Scribe extends en.inter.Npc {
                     cd5 = this.cd;
                     var get4: tool.Cooldown.ToolCdInst;
                     get4 = this.cd.fastCheck.get(226492416);
-                    var var98: Float;
+                    var frames2: Float;
                     if (get4 == null) {
-                        var98 = 0.0;
+                        frames2 = 0.0;
                     } else {
-                        var98 = get4.frames;
+                        frames2 = get4.frames;
                     }
-                    cd4._setF(226492416, var98 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }

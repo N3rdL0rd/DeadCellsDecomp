@@ -4,9 +4,9 @@ package libs.misc;
 class Bresenham {
     public static function getFatLine(x0: Int, y0: Int, x1: Int, y1: Int, respectOrder: Null<Bool> = false): Array<{ var x: Int; var y: Int; }> {
         var pts: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
-        var var31: Int = y1 - y0;
-        var var11: Int = x1 - x0;
-        var swapXY: Bool = (var31 < 0 ? -var31 : var31) > (var11 < 0 ? -var11 : var11);
+        var n: Int = y1 - y0;
+        var n2: Int = x1 - x0;
+        var swapXY: Bool = (n < 0 ? -n : n) > (n2 < 0 ? -n2 : n2);
         var swapped: Bool = false;
         var tmp: Int;
         if (swapXY) {
@@ -27,34 +27,34 @@ class Bresenham {
             y1 = tmp;
         }
         var deltax: Int = x1 - x0;
-        var var33: Int = y1 - y0;
-        var var19T: Int = (var33 < 0 ? -var33 : var33);
-        var var19: Float = var19T;
+        var n3: Int = y1 - y0;
+        var n4: Int = (n3 < 0 ? -n3 : n3);
+        var value: Float = n4;
         var deltay: Int;
-        if (var19 >= 0.0) {
-            deltay = Std.int(var19);
+        if (value >= 0.0) {
+            deltay = Std.int(value);
         } else {
-            var var35: Int = Std.int(var19);
-            deltay = (var19 == var35 ? var35 : var35 - 1);
+            var value2: Int = Std.int(value);
+            deltay = (value == value2 ? value2 : value2 - 1);
         }
-        var var38: Float = deltax / 2.0;
+        var value3: Float = deltax / 2.0;
         var error: Int;
-        if (var38 >= 0.0) {
-            error = Std.int(var38);
+        if (value3 >= 0.0) {
+            error = Std.int(value3);
         } else {
-            var var40: Int = Std.int(var38);
-            error = (var38 == var40 ? var40 : var40 - 1);
+            var value4: Int = Std.int(value3);
+            error = (value3 == value4 ? value4 : value4 - 1);
         }
         var y: Int = y0;
         var ystep: Int = (y0 < y1 ? 1 : -1);
         if (swapXY) {
-            var var26: Int = x1 + 1;
-            for (x in x0...var26) {
+            var n5: Int = x1 + 1;
+            for (x in x0...n5) {
                 pts.push({ x: y, y: x });
-                var var44: Int;
-                var44 = error - deltay;
-                error = var44;
-                if (var44 < 0) {
+                var n6: Int;
+                n6 = error - deltay;
+                error = n6;
+                if (n6 < 0) {
                     if (x < x1) {
                         pts.push({ x: y + ystep, y: x });
                         pts.push({ x: y, y: x + 1 });
@@ -64,13 +64,13 @@ class Bresenham {
                 }
             }
         } else {
-            var var56: Int = x1 + 1;
-            for (x in x0...var56) {
+            var n7: Int = x1 + 1;
+            for (x in x0...n7) {
                 pts.push({ x: x, y: y });
-                var var59: Int;
-                var59 = error - deltay;
-                error = var59;
-                if (var59 < 0) {
+                var n8: Int;
+                n8 = error - deltay;
+                error = n8;
+                if (n8 < 0) {
                     if (x < x1) {
                         pts.push({ x: x, y: y + ystep });
                         pts.push({ x: x + 1, y: y });
@@ -97,30 +97,30 @@ class Bresenham {
         var y: Int = 0;
         var radiusError: Int = 1 - radius;
         while (x >= y) {
-            var var8: Int = y + y0;
-            var var13: Int = x + x0 + 1;
-            for (var14 in -x + x0...var13) {
-                cb(var14, var8);
+            var n: Int = y + y0;
+            var n2: Int = x + x0 + 1;
+            for (i in -x + x0...n2) {
+                cb(i, n);
             }
             if ((radius <= 1 || x != y && y != 0) && radiusError >= 0) {
-                var var18: Int = x + y0;
-                var var23: Int = y + x0 + 1;
-                for (var24 in -y + x0...var23) {
-                    cb(var24, var18);
+                var n3: Int = x + y0;
+                var n4: Int = y + x0 + 1;
+                for (i2 in -y + x0...n4) {
+                    cb(i2, n3);
                 }
             }
             if (y != 0) {
-                var var27: Int = -y + y0;
-                var var32: Int = x + x0 + 1;
-                for (var33 in -x + x0...var32) {
-                    cb(var33, var27);
+                var n5: Int = -y + y0;
+                var n6: Int = x + x0 + 1;
+                for (i3 in -x + x0...n6) {
+                    cb(i3, n5);
                 }
             }
             if ((radius <= 1 || x != y && y != 0) && radiusError >= 0) {
-                var var38: Int = -x + y0;
-                var var43: Int = y + x0 + 1;
-                for (var44 in -y + x0...var43) {
-                    cb(var44, var38);
+                var n7: Int = -x + y0;
+                var n8: Int = y + x0 + 1;
+                for (i4 in -y + x0...n8) {
+                    cb(i4, n7);
                 }
             }
             y++;

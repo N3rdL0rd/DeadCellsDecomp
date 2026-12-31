@@ -246,10 +246,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._infos = Data.mob.byId.get(this.type);
             }
             for (blueprint in this._infos.blueprints) {
-                var dlc2: String = (cast blueprint : Data.Mob_blueprints).item.dlc;
+                var dlc: String = (cast blueprint : Data.Mob_blueprints).item.dlc;
                 var hasDlc: Bool;
-                if (dlc2 != null) {
-                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
+                if (dlc != null) {
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc);
                     if (tool.DLC.installMaskCacheDirty) {
                         var mask: Int = 0;
                         var bit: Int = 1;
@@ -330,15 +330,15 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.color.w = 0.0;
         this.sprite.anim.blendMode = h2d.BlendMode.None;
         if (this.sbDookuFx != null) {
-            var sbDookuFx2: HSpriteBatch = this.sbDookuFx;
-            if (sbDookuFx2 != null && sbDookuFx2.parent != null) {
-                sbDookuFx2.parent.removeChild(sbDookuFx2);
+            var sbDookuFx: HSpriteBatch = this.sbDookuFx;
+            if (sbDookuFx != null && sbDookuFx.parent != null) {
+                sbDookuFx.parent.removeChild(sbDookuFx);
             }
         }
         if (this.sbDookuFxAdd != null) {
-            var sbDookuFxAdd2: HSpriteBatch = this.sbDookuFxAdd;
-            if (sbDookuFxAdd2 != null && sbDookuFxAdd2.parent != null) {
-                sbDookuFxAdd2.parent.removeChild(sbDookuFxAdd2);
+            var sbDookuFxAdd: HSpriteBatch = this.sbDookuFxAdd;
+            if (sbDookuFxAdd != null && sbDookuFxAdd.parent != null) {
+                sbDookuFxAdd.parent.removeChild(sbDookuFxAdd);
             }
         }
         var fxDooku: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
@@ -378,8 +378,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:analyzer(ignore)
     public override function postDeserialize(): Void {
         super.postDeserialize();
-        var var2: Int = Type.enumIndex(this.curAction);
-        switch (var2) {
+        var enumIndex: Int = Type.enumIndex(this.curAction);
+        switch (enumIndex) {
             case 0:
                 if (this.isOnBg || this.isGoingBg) {
                     super.setPosPixel(this._level.viewport.x, this._level.viewport.y);
@@ -434,11 +434,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.resetAction();
                 } else {
                     this.phasefloatingPlatforms = ([] : Array<en.inter.DookuBreakableFloor>);
-                    var var612: Int = 0;
-                    var var617: Array<en.inter.DookuBreakableFloor> = pr.Level.inlineL41(this._level.entitiesByClass, 24137);
-                        while (var612 < var617.length) {
-                        var pf: en.inter.DookuBreakableFloor = var617[var612];
-                        var612++;
+                    var n: Int = 0;
+                    var inlineL41: Array<en.inter.DookuBreakableFloor> = pr.Level.inlineL41(this._level.entitiesByClass, 24137);
+                        while (n < inlineL41.length) {
+                        var pf: en.inter.DookuBreakableFloor = inlineL41[n];
+                        n++;
                         if (pf.customId == "platformTemporaryLittle" || pf.customId == "platformTemporaryMedium" || pf.customId == "platformTemporaryBig") {
                         this.phasefloatingPlatforms.push(pf);
                         }
@@ -506,10 +506,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.cd.fastCheck.exists(1639972864)) {
             var cd3: tool.Cooldown = this.cd;
             var cd2: tool.Cooldown = this.cd;
-            var rseed2: Rand = this.rseed;
-            var var20: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-            rseed2.seed = var20;
-            cd3._setF(1639972864, (((Std.int(var20) & 1073741823) : Int) % 10007 / 10007.0 + 0.2) * 2.2 * cd2.baseFps, false);
+            var rseed: Rand = this.rseed;
+            var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+            rseed.seed = seed;
+            cd3._setF(1639972864, (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 + 0.2) * 2.2 * cd2.baseFps, false);
         }
     }
 
@@ -568,9 +568,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dy = 0.0;
         this.frict = 0.3;
         this.sprite.resetGlowToBaseColor();
-        var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
-        if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
-            sprite2.anim.state.setAnimationByName(0, "death", false);
+        var sprite: en.mob.boss.DookuBeastSpr = this.sprite;
+        if (sprite.dooku.cd == null || !sprite.dooku.cd.fastCheck.exists(1629487104)) {
+            sprite.anim.state.setAnimationByName(0, "death", false);
         }
         this.head.visible = false;
         var cd9: tool.Cooldown = this.cd;
@@ -578,8 +578,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd10: tool.Cooldown = this.cd;
         cd10._setF(180355072, 99999.0 * this.cd.baseFps, false);
         var gc: GameCinematic = new GameCinematic();
-        var var80: User = (this._level == null ? null : this._level.game.user);
-        var80.story.counters.set("killedDookuBeast", 1);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.counters.set("killedDookuBeast", 1);
         if (a != null && a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.VampireKiller)) {
             this._level.game.endGameAchievements.push(EAchievement.FEAT_VKILLER_KILL_DOOKU);
         }
@@ -606,9 +606,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onDie(): Void {
-        var var22: String;
-        var var83: Rows.ItemRow2;
-        var var91: tool.InventItemKind;
+        var enumParam: String;
+        var itemData: Rows.ItemRow2;
+        var kind: tool.InventItemKind;
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
         }
@@ -623,221 +623,221 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         itemKind = item.kind;
                         switch (itemKind) {
                             case Weapon(enumParam192):
-                                var22 = enumParam192;
+                                enumParam = enumParam192;
                             case Active(enumParam193):
-                                var22 = enumParam193;
+                                enumParam = enumParam193;
                             case Talisman(enumParam194):
-                                var22 = enumParam194;
+                                enumParam = enumParam194;
                             case BagItem(enumParam195):
-                                var22 = enumParam195;
+                                enumParam = enumParam195;
                             case __D_Passive:
-                                var22 = null;
+                                enumParam = null;
                             case Consumable(enumParam196):
-                                var22 = enumParam196;
+                                enumParam = enumParam196;
                             case PreciousLoot(enumParam197):
-                                var22 = enumParam197;
+                                enumParam = enumParam197;
                             case Meta(enumParam198):
-                                var22 = enumParam198;
+                                enumParam = enumParam198;
                             case Perk(enumParam199):
-                                var22 = enumParam199;
+                                enumParam = enumParam199;
                             case Skin(enumParam200):
-                                var22 = enumParam200;
+                                enumParam = enumParam200;
                             case Head(enumParam201):
-                                var22 = enumParam201;
+                                enumParam = enumParam201;
                             case Aspect(enumParam202):
-                                var22 = enumParam202;
+                                enumParam = enumParam202;
                             case BossRushStatueUnlock(enumParam203):
-                                var22 = enumParam203;
+                                enumParam = enumParam203;
                         }
-                        item._itemData = dataItem.byId.get(var22);
+                        item._itemData = dataItem.byId.get(enumParam);
                     }
-                    var83 = (cast item._itemData);
-                    if (var83.group == 9) {
-                        var22 = "BossRune1";
-                        if (var83.id != "BossRune1") {
-                            var22 = "BossRune2";
-                            if (var83.id != "BossRune2") {
-                                var22 = "BossRune3";
-                                if (var83.id != "BossRune3") {
-                                    var22 = "BossRune4";
-                                    if (var83.id != "BossRune4") {
-                                        var22 = "BossRune5";
-                                        if (var83.id == "BossRune5") {
+                    itemData = (cast item._itemData);
+                    if (itemData.group == 9) {
+                        enumParam = "BossRune1";
+                        if (itemData.id != "BossRune1") {
+                            enumParam = "BossRune2";
+                            if (itemData.id != "BossRune2") {
+                                enumParam = "BossRune3";
+                                if (itemData.id != "BossRune3") {
+                                    enumParam = "BossRune4";
+                                    if (itemData.id != "BossRune4") {
+                                        enumParam = "BossRune5";
+                                        if (itemData.id == "BossRune5") {
                                             if (!isTrainingOrBossRush) {
-                                                var91 = item.kind;
-                                                switch (var91) {
+                                                kind = item.kind;
+                                                switch (kind) {
                                                     case Weapon(enumParam204):
-                                                        var22 = enumParam204;
+                                                        enumParam = enumParam204;
                                                     case Active(enumParam205):
-                                                        var22 = enumParam205;
+                                                        enumParam = enumParam205;
                                                     case Talisman(enumParam206):
-                                                        var22 = enumParam206;
+                                                        enumParam = enumParam206;
                                                     case BagItem(enumParam207):
-                                                        var22 = enumParam207;
+                                                        enumParam = enumParam207;
                                                     case __D_Passive:
-                                                        var22 = null;
+                                                        enumParam = null;
                                                     case Consumable(enumParam208):
-                                                        var22 = enumParam208;
+                                                        enumParam = enumParam208;
                                                     case PreciousLoot(enumParam209):
-                                                        var22 = enumParam209;
+                                                        enumParam = enumParam209;
                                                     case Meta(enumParam210):
-                                                        var22 = enumParam210;
+                                                        enumParam = enumParam210;
                                                     case Perk(enumParam211):
-                                                        var22 = enumParam211;
+                                                        enumParam = enumParam211;
                                                     case Skin(enumParam212):
-                                                        var22 = enumParam212;
+                                                        enumParam = enumParam212;
                                                     case Head(enumParam213):
-                                                        var22 = enumParam213;
+                                                        enumParam = enumParam213;
                                                     case Aspect(enumParam214):
-                                                        var22 = enumParam214;
+                                                        enumParam = enumParam214;
                                                     case BossRushStatueUnlock(enumParam215):
-                                                        var22 = enumParam215;
+                                                        enumParam = enumParam215;
                                                 }
-                                                Main.ME.user.deathItem = var22;
+                                                Main.ME.user.deathItem = enumParam;
                                             }
                                             this.loots.remove(loot);
                                             break;
                                         }
                                     } else {
                                         if (!isTrainingOrBossRush) {
-                                            var91 = item.kind;
-                                            switch (var91) {
+                                            kind = item.kind;
+                                            switch (kind) {
                                                 case Weapon(enumParam216):
-                                                    var22 = enumParam216;
+                                                    enumParam = enumParam216;
                                                 case Active(enumParam217):
-                                                    var22 = enumParam217;
+                                                    enumParam = enumParam217;
                                                 case Talisman(enumParam218):
-                                                    var22 = enumParam218;
+                                                    enumParam = enumParam218;
                                                 case BagItem(enumParam219):
-                                                    var22 = enumParam219;
+                                                    enumParam = enumParam219;
                                                 case __D_Passive:
-                                                    var22 = null;
+                                                    enumParam = null;
                                                 case Consumable(enumParam220):
-                                                    var22 = enumParam220;
+                                                    enumParam = enumParam220;
                                                 case PreciousLoot(enumParam221):
-                                                    var22 = enumParam221;
+                                                    enumParam = enumParam221;
                                                 case Meta(enumParam222):
-                                                    var22 = enumParam222;
+                                                    enumParam = enumParam222;
                                                 case Perk(enumParam223):
-                                                    var22 = enumParam223;
+                                                    enumParam = enumParam223;
                                                 case Skin(enumParam224):
-                                                    var22 = enumParam224;
+                                                    enumParam = enumParam224;
                                                 case Head(enumParam225):
-                                                    var22 = enumParam225;
+                                                    enumParam = enumParam225;
                                                 case Aspect(enumParam226):
-                                                    var22 = enumParam226;
+                                                    enumParam = enumParam226;
                                                 case BossRushStatueUnlock(enumParam227):
-                                                    var22 = enumParam227;
+                                                    enumParam = enumParam227;
                                             }
-                                            Main.ME.user.deathItem = var22;
+                                            Main.ME.user.deathItem = enumParam;
                                         }
                                         this.loots.remove(loot);
                                         break;
                                     }
                                 } else {
                                     if (!isTrainingOrBossRush) {
-                                        var91 = item.kind;
-                                        switch (var91) {
+                                        kind = item.kind;
+                                        switch (kind) {
                                             case Weapon(enumParam228):
-                                                var22 = enumParam228;
+                                                enumParam = enumParam228;
                                             case Active(enumParam229):
-                                                var22 = enumParam229;
+                                                enumParam = enumParam229;
                                             case Talisman(enumParam230):
-                                                var22 = enumParam230;
+                                                enumParam = enumParam230;
                                             case BagItem(enumParam231):
-                                                var22 = enumParam231;
+                                                enumParam = enumParam231;
                                             case __D_Passive:
-                                                var22 = null;
+                                                enumParam = null;
                                             case Consumable(enumParam232):
-                                                var22 = enumParam232;
+                                                enumParam = enumParam232;
                                             case PreciousLoot(enumParam233):
-                                                var22 = enumParam233;
+                                                enumParam = enumParam233;
                                             case Meta(enumParam234):
-                                                var22 = enumParam234;
+                                                enumParam = enumParam234;
                                             case Perk(enumParam235):
-                                                var22 = enumParam235;
+                                                enumParam = enumParam235;
                                             case Skin(enumParam236):
-                                                var22 = enumParam236;
+                                                enumParam = enumParam236;
                                             case Head(enumParam237):
-                                                var22 = enumParam237;
+                                                enumParam = enumParam237;
                                             case Aspect(enumParam238):
-                                                var22 = enumParam238;
+                                                enumParam = enumParam238;
                                             case BossRushStatueUnlock(enumParam239):
-                                                var22 = enumParam239;
+                                                enumParam = enumParam239;
                                         }
-                                        Main.ME.user.deathItem = var22;
+                                        Main.ME.user.deathItem = enumParam;
                                     }
                                     this.loots.remove(loot);
                                     break;
                                 }
                             } else {
                                 if (!isTrainingOrBossRush) {
-                                    var91 = item.kind;
-                                    switch (var91) {
+                                    kind = item.kind;
+                                    switch (kind) {
                                         case Weapon(enumParam240):
-                                            var22 = enumParam240;
+                                            enumParam = enumParam240;
                                         case Active(enumParam241):
-                                            var22 = enumParam241;
+                                            enumParam = enumParam241;
                                         case Talisman(enumParam242):
-                                            var22 = enumParam242;
+                                            enumParam = enumParam242;
                                         case BagItem(enumParam243):
-                                            var22 = enumParam243;
+                                            enumParam = enumParam243;
                                         case __D_Passive:
-                                            var22 = null;
+                                            enumParam = null;
                                         case Consumable(enumParam244):
-                                            var22 = enumParam244;
+                                            enumParam = enumParam244;
                                         case PreciousLoot(enumParam245):
-                                            var22 = enumParam245;
+                                            enumParam = enumParam245;
                                         case Meta(enumParam246):
-                                            var22 = enumParam246;
+                                            enumParam = enumParam246;
                                         case Perk(enumParam247):
-                                            var22 = enumParam247;
+                                            enumParam = enumParam247;
                                         case Skin(enumParam248):
-                                            var22 = enumParam248;
+                                            enumParam = enumParam248;
                                         case Head(enumParam249):
-                                            var22 = enumParam249;
+                                            enumParam = enumParam249;
                                         case Aspect(enumParam250):
-                                            var22 = enumParam250;
+                                            enumParam = enumParam250;
                                         case BossRushStatueUnlock(enumParam251):
-                                            var22 = enumParam251;
+                                            enumParam = enumParam251;
                                     }
-                                    Main.ME.user.deathItem = var22;
+                                    Main.ME.user.deathItem = enumParam;
                                 }
                                 this.loots.remove(loot);
                                 break;
                             }
                         } else {
                             if (!isTrainingOrBossRush) {
-                                var91 = item.kind;
-                                switch (var91) {
+                                kind = item.kind;
+                                switch (kind) {
                                     case Weapon(enumParam252):
-                                        var22 = enumParam252;
+                                        enumParam = enumParam252;
                                     case Active(enumParam253):
-                                        var22 = enumParam253;
+                                        enumParam = enumParam253;
                                     case Talisman(enumParam254):
-                                        var22 = enumParam254;
+                                        enumParam = enumParam254;
                                     case BagItem(enumParam255):
-                                        var22 = enumParam255;
+                                        enumParam = enumParam255;
                                     case __D_Passive:
-                                        var22 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam256):
-                                        var22 = enumParam256;
+                                        enumParam = enumParam256;
                                     case PreciousLoot(enumParam257):
-                                        var22 = enumParam257;
+                                        enumParam = enumParam257;
                                     case Meta(enumParam258):
-                                        var22 = enumParam258;
+                                        enumParam = enumParam258;
                                     case Perk(enumParam259):
-                                        var22 = enumParam259;
+                                        enumParam = enumParam259;
                                     case Skin(enumParam260):
-                                        var22 = enumParam260;
+                                        enumParam = enumParam260;
                                     case Head(enumParam261):
-                                        var22 = enumParam261;
+                                        enumParam = enumParam261;
                                     case Aspect(enumParam262):
-                                        var22 = enumParam262;
+                                        enumParam = enumParam262;
                                     case BossRushStatueUnlock(enumParam263):
-                                        var22 = enumParam263;
+                                        enumParam = enumParam263;
                                 }
-                                Main.ME.user.deathItem = var22;
+                                Main.ME.user.deathItem = enumParam;
                             }
                             this.loots.remove(loot);
                             break;
@@ -878,15 +878,15 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.endGameLoots = this.loots.copy();
             new KillDookuBeastCinem();
         } else {
-            var var37: Null<Float> = 0.5;
-            var var38: Null<Float> = 0.2;
-            if (var38 == null) {
-                var38 = 0.1;
+            var value: Null<Float> = 0.5;
+            var value2: Null<Float> = 0.2;
+            if (value2 == null) {
+                value2 = 0.1;
             }
-            if (var37 == null) {
-                var37 = 0.35;
+            if (value == null) {
+                value = 0.35;
             }
-            this._level.fx.customMask(16777215, cast(var37, Float), 0.04, cast(var38, Float), cast(var38, Float) * 1.5, null);
+            this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
             this._level.fx.heavyMobDeath(this, 9987943);
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             en.BodyPart.fromEntity(this, [535815], 2.0, cast 2, null, null, null, null, null);
@@ -918,10 +918,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function getLeftHandX(reverseDir: Bool = false): Float {
-        var var11: Float = this.cx * 24 + this.dookuHandOffset;
+        var value: Float = this.cx * 24 + this.dookuHandOffset;
         var leftHandBoneWorldX: Float = this.sprite.leftHandBone.worldX;
-        var var14: Int = (reverseDir ? -this.dir : this.dir);
-        return var11 + (leftHandBoneWorldX * var14 - this.sprite.leftHandBone.x) + this.xr * 24.0;
+        var dir: Int = (reverseDir ? -this.dir : this.dir);
+        return value + (leftHandBoneWorldX * dir - this.sprite.leftHandBone.x) + this.xr * 24.0;
     }
 
     public function getLeftHandY(): Float {
@@ -945,10 +945,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk.playChargeSfx(null, null);
             this.sprite.lerpGlowColorTo(16759927, 16730441);
             var cd2: tool.Cooldown = this.cd;
-            var var72: Float = Math.ffloor(this.laserInf.charge * this.cd.baseFps * 1000.0) / 1000.0;
+            var frames2: Float = Math.ffloor(this.laserInf.charge * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1614807040);
-            if (get2 == null || !(var72 < get2.frames) || !(false:Bool)) {
-                if (var72 <= 0.0 && get2 != null) {
+            if (get2 == null || !(frames2 < get2.frames) || !(false:Bool)) {
+                if (frames2 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -956,9 +956,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var72;
+                        get2.frames = frames2;
                     } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1614807040, var72);
+                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1614807040, frames2);
                         cd2.fastCheck.set(1614807040, cdInst);
                         cd2.cdList.push(cdInst);
                     }
@@ -970,34 +970,34 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 sprite2.anim.state.setAnimationByName(0, "atkSmallLaserStart", false);
             }
             return;
-        };    atk.dynOnCharging = function(__lam0: Float): Void {
-            var var6: Bool = announced;
-            if (!var6) {
+        };    atk.dynOnCharging = function(fromMob: Float): Void {
+            var announced5: Bool = announced;
+            if (!announced5) {
                 var chargeF2: Float = atk.chargeF;
-                var var19: Float = (chargeF2 > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0);
-                if (var19 <= 0.32) {
+                var framesToSec: Float = (chargeF2 > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0);
+                if (framesToSec <= 0.32) {
                     this._level.fx.attackAnnounceFree(this.get_headX(), this.get_headY(), null);
                     announced = true;
                 }
             }
         };    atk.dynOnExecute = (this_) -> {
             var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
-            var var30: Float;
+            var baseFps: Float;
             if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
                 {
                     sprite2.anim.state.setAnimationByName(0, "atkSmallLaserLoop", true);
                 }
             }
             this.floatingPlatforms[this.actualTl[this.targetIndex].pf].addForce(cast(this.laserInf.props.move, Float));
-            var var324: en.mob.boss.DookuBeast = this;
-            var324.targetIndex++;
+            var this2: en.mob.boss.DookuBeast = this;
+            this2.targetIndex++;
             {    var cd3: tool.Cooldown = this.cd;
                 var cd2: tool.Cooldown = this.cd;
-                var var30:Float=cast(this.laserInf.props.duration,Float)*this.bossRushModifiers.laserDurationMul*(this.get_diffReduc()*1.1)*cd2.baseFps;
-                var var345: Float = Math.ffloor(var30 * 1000.0) / 1000.0;
+                var baseFps:Float=cast(this.laserInf.props.duration,Float)*this.bossRushModifiers.laserDurationMul*(this.get_diffReduc()*1.1)*cd2.baseFps;
+                var frames3: Float = Math.ffloor(baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(192937984);
-                if (get2 == null || !(var345 < get2.frames) || !(false:Bool)) {
-                    if (var345 <= 0.0 && get2 != null) {
+                if (get2 == null || !(frames3 < get2.frames) || !(false:Bool)) {
+                    if (frames3 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd3.cdList.remove(get2);
                             get2.frames = 0.0;
@@ -1005,9 +1005,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                     } else {
                         if (get2 != null) {
-                            get2.frames = var345;
+                            get2.frames = frames3;
                         } else {
-                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(192937984, var345);
+                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(192937984, frames3);
                             cd3.fastCheck.set(192937984, cdInst);
                             cd3.cdList.push(cdInst);
                         }
@@ -1019,15 +1019,15 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     gameController.parent.gc.rumble(0.05, duration);
                 }}
             this._level.viewport.shakeS(1.0, 1.0, 0.5);
-            var var387: Null<Float> = 0.15;
-            var var73: Null<Float> = 0.3;
-            if (var73 == null) {
-                var73 = 0.1;
+            var value: Null<Float> = 0.15;
+            var value2: Null<Float> = 0.3;
+            if (value2 == null) {
+                value2 = 0.1;
             }
-            if (var387 == null) {
-                var387 = 0.35;
+            if (value == null) {
+                value = 0.35;
             }
-            this._level.fx.customMask(16711680, cast(var387, Float), 0.04, cast(var73, Float), cast(var73, Float) * 1.5, null);
+            this._level.fx.customMask(16711680, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
             atk.playReleaseSfx(null, null);
             var audioTmp1 = this._level.lAudio;
             var loaderTmp1 = hxd.Res.get_loader();
@@ -1048,36 +1048,36 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
                 sprite2.anim.state.setAnimationByName(0, "atkLaserLoad", false);
             }
-            var var315: Float = this.headlaserTargetX / 24.0;
-            this.head.targetAndLock(Std.int(var315), this._level.game.hero.cy);
+            var value3: Float = this.headlaserTargetX / 24.0;
+            this.head.targetAndLock(Std.int(value3), this._level.game.hero.cy);
             this.head.visible = false;
             announced1 = false;
             return;
         };    atk1.dynOnCharging = (this_) -> {
-            var var6: Bool = announced1;
-            if (!var6) {
+            var announced5: Bool = announced1;
+            if (!announced5) {
                 var chargeF2: Float = atk1.chargeF;
-                var var19: Float;
+                var framesToSec: Float;
                 if (chargeF2 > 0.0) {
-                    var19 = atk1.framesToSec(atk1.chargeF);
+                    framesToSec = atk1.framesToSec(atk1.chargeF);
                 } else {
-                    var19 = 0.0;
+                    framesToSec = 0.0;
                 }
-                if (var19 <= 0.32) {
+                if (framesToSec <= 0.32) {
                     this._level.fx.attackAnnounceFree(this.get_headX(), this.get_headY(), null);
                     announced1 = true;
                 }
             }
             return;
-        };    atk1.dynOnExecute = function(__lam0: Float): Void {
+        };    atk1.dynOnExecute = function(fromMob: Float): Void {
             this.onLastAnimEnd = function():Void {
                 this.head.visible = true;
                 var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
                 var queue11: spine.AnimationState.EventQueue;
-                var var31: Float;
-                var var40: Float;
-                var var240: Int;
-                var var282: Int;
+                var baseFps2: Float;
+                var value4: Float;
+                var n: Int;
+                var n2: Int;
                 if (sprite3.dooku.cd == null || !sprite3.dooku.cd.fastCheck.exists(1629487104)) {
                     {
                         sprite3.anim.state.setAnimationByName(0, "atkLaserHit", false);
@@ -1085,9 +1085,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.onLastAnimEnd = function() {
                     var queue11: Float;
-                    var var42: spine.AnimationState.TrackEntry;
-                    var var240: Int;
-                    var var282: Int;
+                    var trackEntry: spine.AnimationState.TrackEntry;
+                    var n: Int;
+                    var n2: Int;
                     var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
                     if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
                         {
@@ -1096,15 +1096,15 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     this.onLastAnimEnd = null;
                 };
-                var headCX=this.headlaserTargetX/24.0; var var320=Std.int(headCX);
-                var pf: en.inter.DookuBreakableFloor = this.getPfOnXPos(var320, false);
+                var headCX=this.headlaserTargetX/24.0; var headCX2=Std.int(headCX);
+                var pf: en.inter.DookuBreakableFloor = this.getPfOnXPos(headCX2, false);
                 if (pf != null) {
                     pf.addForce(cast(this.onHeroLaserInf.props.move,Float)*this.bossRushModifiers.bigLaserPlatformMoveMul);
                     pf.laserImpactFeedback();
                 }
                 {        var cd2: tool.Cooldown = this.cd;
-                    var var31:Float=cast(this.onHeroLaserInf.props.duration,Float)*this.cd.baseFps;
-                    var ctlFrames = Math.ffloor(var31 * 1000.0) / 1000.0;
+                    var baseFps2:Float=cast(this.onHeroLaserInf.props.duration,Float)*this.cd.baseFps;
+                    var ctlFrames = Math.ffloor(baseFps2 * 1000.0) / 1000.0;
                     var ctlInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(197132288);
                     if (ctlInst == null || !(ctlFrames < ctlInst.frames) || !(false:Bool)) {
                         if (ctlFrames <= 0.0 && ctlInst != null) {
@@ -1126,32 +1126,32 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     gameController.parent.gc.rumble(0.3, cast(this.onHeroLaserInf.props.duration, Float));
                 }
                 this._level.viewport.shakeS(2.0, 2.0, cast(this.onHeroLaserInf.props.duration, Float));
-                var var373: Null<Float> = 0.45;
-                var var378:Null<Float>=cast(this.onHeroLaserInf.props.duration,Float)/1.5;
-                if (var378 == null) {
-                    var378 = 0.1;
+                var value6: Null<Float> = 0.45;
+                var value8:Null<Float>=cast(this.onHeroLaserInf.props.duration,Float)/1.5;
+                if (value8 == null) {
+                    value8 = 0.1;
                 }
-                if (var373 == null) {
-                    var373 = 0.35;
+                if (value6 == null) {
+                    value6 = 0.35;
                 }
-                this._level.fx.customMask(16711680, cast(var373, Float), 0.04, cast(var378, Float), cast(var378, Float) * 1.5, null);
+                this._level.fx.customMask(16711680, cast(value6, Float), 0.04, cast(value8, Float), cast(value8, Float) * 1.5, null);
                 atk1.playReleaseSfx(null, null);
                 var audioSource=this._level.lAudio;var soundLoader=hxd.Res.get_loader();         var e: Event = audioSource.playEvent((cast soundLoader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav",hxd.res.Sound):hxd.res.Sound), 0.65, null, null);
                 e.holdWhile(this.isLasering, true, 0.2, null);
                 this.head.unlockHead();
                 this.head.waitSprFor(cast(this.onHeroLaserInf.props.duration, Float));
                 var waitFor=cast(this.onHeroLaserInf.props.duration, Float)+this.onHeroLaserInf.lockAiAfter*this.get_diffReduc();this.resetAndWait(waitFor);
-                var bossRushModifiers2: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; } = this.bossRushModifiers;
-                if (bossRushModifiers2.enabled) {
+                var bossRushModifiers: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; } = this.bossRushModifiers;
+                if (bossRushModifiers.enabled) {
                     this.delayer.addS(null, function() {
-                        var var5: Int = Std.int(this.headlaserTargetX / 24.0);
-                        var pf: en.inter.DookuBreakableFloor = this.getPfOnXPos(var5, false);
+                        var duration2: Int = Std.int(this.headlaserTargetX / 24.0);
+                        var pf: en.inter.DookuBreakableFloor = this.getPfOnXPos(duration2, false);
                         if (pf != null) {
                             pf.killPf(null);
                         }
                     }, this.bossRushModifiers.bigLaserPlatformDestroyDelay);
-                    var var93: en.inter.DookuBreakableFloor = this.floatingPlatforms[1];
-                    if (pf != var93 && this.floatingPlatforms[1].cd.fastCheck.exists(834666496)) {
+                    var floatingPlatform: en.inter.DookuBreakableFloor = this.floatingPlatforms[1];
+                    if (pf != floatingPlatform && this.floatingPlatforms[1].cd.fastCheck.exists(834666496)) {
                         this.floatingPlatforms[1].respawn();
                     }
                 }
@@ -1163,8 +1163,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk2.addSurroundingCircle(inf.radius);
         var announced2:Bool=false;    atk2.dynOnChargeStart = function(): Void {
             if (this.targetHLPf == null) {
-                var var29: Float = inf.lockAiAfter * this.get_diffReduc();
-                this.resetAndWait(var29);
+                var value9: Float = inf.lockAiAfter * this.get_diffReduc();
+                this.resetAndWait(value9);
             } else {
                 atk2.playChargeSfx(null, null);
                 this.sprite.lerpGlowColorTo(16759927, 16730441);
@@ -1173,23 +1173,23 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 announced2 = false;
             }
         };    atk2.dynOnCharging = (this_) -> {
-            var var6: Bool = announced2;
-            if (!var6) {
+            var announced5: Bool = announced2;
+            if (!announced5) {
                 var chargeF2: Float = atk2.chargeF;
-                var var19: Float;
+                var framesToSec: Float;
                 if (chargeF2 > 0.0) {
-                    var19 = atk2.framesToSec(atk2.chargeF);
+                    framesToSec = atk2.framesToSec(atk2.chargeF);
                 } else {
-                    var19 = 0.0;
+                    framesToSec = 0.0;
                 }
-                if (var19 <= 0.32) {
+                if (framesToSec <= 0.32) {
                     this._level.fx.attackAnnounceFree(this.get_headX(), this.get_headY(), null);
                     announced2 = true;
                 }
             }
             return;
-        };    atk2.dynOnExecute = function(__lam0: Float): Void {
-            var var5: Float;
+        };    atk2.dynOnExecute = function(fromMob: Float): Void {
+            var duration2: Float;
             if (this.targetHLPf == null) {
                 var waitFor=inf.lockAiAfter*this.get_diffReduc();
                 this.resetAndWait(waitFor);
@@ -1197,10 +1197,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var5 = cast(inf.props.duration, Float);
-            var5 *= this.get_diffReduc();
-            var5 *= cd3.baseFps;
-            var ctlFrames = Math.ffloor(var5 * 1000.0) / 1000.0;
+            duration2 = cast(inf.props.duration, Float);
+            duration2 *= this.get_diffReduc();
+            duration2 *= cd3.baseFps;
+            var ctlFrames = Math.ffloor(duration2 * 1000.0) / 1000.0;
             var ctlInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(195035136);
             if (ctlInst == null || !(ctlFrames < ctlInst.frames) || !(false:Bool)) {
                 if (ctlFrames <= 0.0 && ctlInst != null) {
@@ -1218,23 +1218,23 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             this._level.viewport.shakeS(1.0, 1.0, 0.5);
-            var var63: Null<Float> = 0.15;
-            var var24: Null<Float> = 0.3;
-            if (var24 == null) {
-                var24 = 0.1;
+            var value10: Null<Float> = 0.15;
+            var value5: Null<Float> = 0.3;
+            if (value5 == null) {
+                value5 = 0.1;
             }
-            if (var63 == null) {
-                var63 = 0.35;
+            if (value10 == null) {
+                value10 = 0.35;
             }
-            this._level.fx.customMask(16711680, cast(var63, Float), 0.04, cast(var24, Float), cast(var24, Float) * 1.5, null);
+            this._level.fx.customMask(16711680, cast(value10, Float), 0.04, cast(value5, Float), cast(value5, Float) * 1.5, null);
             atk2.playReleaseSfx(null, null);
             var audioSource=this._level.lAudio;var soundLoader=hxd.Res.get_loader();         var e: Event = audioSource.playEvent((cast soundLoader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav",hxd.res.Sound):hxd.res.Sound), 0.5, null, null);
             e.holdWhile(this.isLasering, true, 0.2, null);
             this.sprite.resetGlowToBaseColor();
             this.head.unlockHead();
-            var var89: Float = cast(inf.props.duration, Float) * this.get_diffReduc();
-            var var15: Float = inf.lockAiAfter;
-            var delayWait=var89+var15*this.get_diffReduc(); this.resetAndWait(delayWait);
+            var value11: Float = cast(inf.props.duration, Float) * this.get_diffReduc();
+            var lockAiAfter: Float = inf.lockAiAfter;
+            var delayWait=value11+lockAiAfter*this.get_diffReduc(); this.resetAndWait(delayWait);
         };
         var inf1: Rows.MobSkillRow = super.getOldSkillInfos("screenFlight");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
@@ -1244,7 +1244,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var tPf: en.inter.DookuBreakableFloor = this.getPfOnXPos(this._level.game.hero.cx);
             if (tPf != null) {
                 var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
-                var obtain3: spine.AnimationState.TrackEntry;
+                var obtain: spine.AnimationState.TrackEntry;
                 var dyn6: Dynamic;
                 if (sprite3.dooku.cd == null || !sprite3.dooku.cd.fastCheck.exists(1629487104)) {
                     {
@@ -1282,20 +1282,20 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             sprite2.anim.state.setAnimationByName(0, "atkDashDestrPlatform", true);
                         }
                     }
-                    var var368: en.inter.DookuBreakableFloor = tPf;
-                    var var373: en.inter.DookuBreakableFloor = this.floatingPlatforms[1];
-                    if (var368 == var373) {
-                        var var385: Int = this.floatingPlatforms[0].get_rightX() - 50;
-                        this.setPosCase(var385, tPf.attractPoint.cy + 3, null, null);
-                        var var398: en.inter.DookuBreakableFloor = this.floatingPlatforms[1];
-                        var398.target(atk3.chargeF>0.0?atk3.framesToSec(atk3.chargeF):0.0);
+                    var tPf2: en.inter.DookuBreakableFloor = tPf;
+                    var value6: en.inter.DookuBreakableFloor = this.floatingPlatforms[1];
+                    if (tPf2 == value6) {
+                        var n3: Int = this.floatingPlatforms[0].get_rightX() - 50;
+                        this.setPosCase(n3, tPf.attractPoint.cy + 3, null, null);
+                        var floatingPlatform2: en.inter.DookuBreakableFloor = this.floatingPlatforms[1];
+                        floatingPlatform2.target(atk3.chargeF>0.0?atk3.framesToSec(atk3.chargeF):0.0);
                     } else {
-                        var var416: Int = this.floatingPlatforms[0].get_rightX() - 50;
-                        this.setPosCase(var416, tPf.attractPoint.cy - 1, null, null);
-                        var var429: en.inter.DookuBreakableFloor = this.floatingPlatforms[0];
-                        var429.target(atk3.chargeF>0.0?atk3.framesToSec(atk3.chargeF):0.0);
-                        var var443: en.inter.DookuBreakableFloor = this.floatingPlatforms[2];
-                        var443.target(atk3.chargeF>0.0?atk3.framesToSec(atk3.chargeF):0.0);
+                        var n4: Int = this.floatingPlatforms[0].get_rightX() - 50;
+                        this.setPosCase(n4, tPf.attractPoint.cy - 1, null, null);
+                        var floatingPlatform3: en.inter.DookuBreakableFloor = this.floatingPlatforms[0];
+                        floatingPlatform3.target(atk3.chargeF>0.0?atk3.framesToSec(atk3.chargeF):0.0);
+                        var floatingPlatform4: en.inter.DookuBreakableFloor = this.floatingPlatforms[2];
+                        floatingPlatform4.target(atk3.chargeF>0.0?atk3.framesToSec(atk3.chargeF):0.0);
                         if (this.floatingPlatforms[1].cd.fastCheck.exists(834666496)) {
                             this.floatingPlatforms[1].respawn();
                         }
@@ -1312,14 +1312,14 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };    atk3.dynOnExecute = (inf) -> {
             this.cancelVelocities();
-            var var23: Float = cast(inf1.props.duration, Float) * this.get_diffReduc();
-            this.setAffectS(5, var23);
+            var value15: Float = cast(inf1.props.duration, Float) * this.get_diffReduc();
+            this.setAffectS(5, value15);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var var38: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.get_diffReduc() * cd3.baseFps * 1000.0) / 1000.0;
+            var frames4: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.get_diffReduc() * cd3.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1642070016);
-            if (get2 == null || !(var38 < get2.frames) || !(false:Bool)) {
-                if (var38 <= 0.0 && get2 != null) {
+            if (get2 == null || !(frames4 < get2.frames) || !(false:Bool)) {
+                if (frames4 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -1327,9 +1327,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var38;
+                        get2.frames = frames4;
                     } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1642070016, var38);
+                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1642070016, frames4);
                         cd2.fastCheck.set(1642070016, cdInst);
                         cd2.cdList.push(cdInst);
                     }
@@ -1350,11 +1350,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this._level.fx.attackAnnounceOutOfScreen(null, this.targetStpPf.get_pfCenterX(), this._level.viewport.y - this._level.viewport.hei / 2.0 - 1200.0, this._level.viewport);
             var fx2: Fx = this._level.fx;
-            var sbDookuFx2: HSpriteBatch = this.sbDookuFx;
+            var sbDookuFx: HSpriteBatch = this.sbDookuFx;
             var pfCenterX: Float = this.targetStpPf.get_pfCenterX();
-            this.stompFxWarningTop = fx2.playDookuAnim(sbDookuFx2, "fxOutsideWarning/fxOutsideWarning", pfCenterX, this._level.viewport.y - this._level.viewport.hei / 2.0 + 96.0, 1);
+            this.stompFxWarningTop = fx2.playDookuAnim(sbDookuFx, "fxOutsideWarning/fxOutsideWarning", pfCenterX, this._level.viewport.y - this._level.viewport.hei / 2.0 + 96.0, 1);
             return;
-        };    atk4.dynOnExecute = function(__lam0: Float): Void {
+        };    atk4.dynOnExecute = function(fromMob: Float): Void {
             if (this.targetStpPf == null) {
                 this.resetAndWait(inf2.lockAiAfter);
                 this.stompFxWarningTop = null;
@@ -1364,18 +1364,18 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var length11: Int;
             var animation5: spine.Animation;
             var timelinesRotation5: Array<Float>;
-            var var242: spine.AnimationState.TrackEntry;
-            var var246: Int;
-            var var271: Int;
-            var var299: Int;
+            var n5: spine.AnimationState.TrackEntry;
+            var n6: Int;
+            var n7: Int;
+            var value16: Int;
             if (sprite5.dooku.cd == null || !sprite5.dooku.cd.fastCheck.exists(1629487104)) {
                 {
                     sprite5.anim.state.setAnimationByName(0, "atkLandingPlatformImpactFromtop", false);
                 }
             }
-            var var321: Int = Std.int(this.targetStpPf.get_pfCenterX() / 24.0);
+            var n8: Int = Std.int(this.targetStpPf.get_pfCenterX() / 24.0);
             var floorY: Int = this.targetStpPf.get_floorY();
-            this.setPosCase(var321, floorY, null, null);
+            this.setPosCase(n8, floorY, null, null);
             atk4.playReleaseSfx(null, null);
             this.targetStpPf.addForce(1.0);
             var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
@@ -1383,14 +1383,14 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 gameController.parent.gc.rumble(0.3, 0.2);
             }
             this.onLastAnimEnd = function() {
-                var var242: Int;
-                var var246: spine.AnimationState.TrackEntry;
+                var n5: Int;
+                var n6: spine.AnimationState.TrackEntry;
                 this.stompFxWarningTop = null;
                 var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
                 var objects8: Array<Dynamic>;
-                var var40: Float;
-                var var250: Int;
-                var var258: Int;
+                var value4: Float;
+                var n9: Int;
+                var n10: Int;
                 if (sprite4.dooku.cd == null || !sprite4.dooku.cd.fastCheck.exists(1629487104)) {
                     {
                         sprite4.anim.state.setAnimationByName(0, "atkLandingPlatformPostimpact", false);
@@ -1404,12 +1404,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this._team == null) {
                     e = null;
                 } else {
-                    var var350: tool.Team = this._team;
-                    e = var350.opponentsIterator.reset(var350);
+                    var team: tool.Team = this._team;
+                    e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
                     var e1: Entity = e.next();
-                    var var361: Bool;
+                    var flag2: Bool;
                     if (e1 != this && e1.life > 0) {
                         if (e1.life > 0 && !e1.destroyed) {
                             if (e1.useRectHitbox) {
@@ -1471,9 +1471,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + a.y;
                                             }
                                         }
-                                        var361 = rpHit0Var153 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        flag2 = rpHit0Var153 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var361 = false;
+                                        flag2 = false;
                                     }
                                 } else {
                                     var rpHit0Var215: Float;
@@ -1533,9 +1533,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + a.y;
                                             }
                                         }
-                                        var361 = rpHit0Var323 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.heiPx * 0.5;
+                                        flag2 = rpHit0Var323 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.heiPx * 0.5;
                                     } else {
-                                        var361 = false;
+                                        flag2 = false;
                                     }
                                 }
                             } else {
@@ -1566,7 +1566,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     rpHit0Var438 = (e1.cx + e1.xr) * 24.0;
                                     var rpHit0Var448: Float;
                                     rpHit0Var448 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                    var361 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                    flag2 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
                                 } else {
                                     var rpHit0Var476: Float;
                                     if (a.relativeTo == null) {
@@ -1625,19 +1625,19 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + a.y;
                                             }
                                         }
-                                        var361 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < rpHit0Var595 + a.heiPx * 0.5 + e1.radius * 0.75;
+                                        flag2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < rpHit0Var595 + a.heiPx * 0.5 + e1.radius * 0.75;
                                     } else {
-                                        var361 = false;
+                                        flag2 = false;
                                     }
                                 }
                             }
                         } else {
-                            var361 = false;
+                            flag2 = false;
                         }
                     } else {
-                        var361 = false;
+                        flag2 = false;
                     }
-                    if (var361) {
+                    if (flag2) {
                         tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e1);
                     }
                 }
@@ -1645,11 +1645,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.onLastAnimEnd = function() {
                     var animation5: spine.AnimationState.TrackEntry;
                     var tracks8: spine.AnimationState.TrackEntry;
-                    var var258: Int;
+                    var n10: Int;
                     var timelinesRotation5: spine.Event;
                     var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
-                    var var39: Float;
-                    var var42: spine.AnimationState.TrackEntry;
+                    var value13: Float;
+                    var trackEntry: spine.AnimationState.TrackEntry;
                     var dyn4: Dynamic;
                     if (sprite3.dooku.cd == null || !sprite3.dooku.cd.fastCheck.exists(1629487104)) {
                         {
@@ -1660,13 +1660,13 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var animation5: spine.AnimationState.TrackEntry;
                         var length11: spine.AnimationState.TrackEntry;
                         var objects8: Float;
-                        var var39: Float;
-                        var var42: spine.AnimationState.TrackEntry;
+                        var value13: Float;
+                        var trackEntry: spine.AnimationState.TrackEntry;
                         var dyn4: Int;
                         var queue22: Int;
-                        var var242: Int;
-                        var var250: Int;
-                        var var271: Int;
+                        var n5: Int;
+                        var n9: Int;
+                        var n7: Int;
                         var timelinesRotation5: spine.Event;
                         var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
                         if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
@@ -1675,8 +1675,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                         }
                         this.onLastAnimEnd = null;
-                        var var299: Float = inf2.lockAiAfter * this.get_diffReduc();
-                        this.resetAndWait(var299);
+                        var value16: Float = inf2.lockAiAfter * this.get_diffReduc();
+                        this.resetAndWait(value16);
                     };
                 };
             };
@@ -1696,8 +1696,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var queue30: spine.AnimationState.EventQueue;
             var objects13: Array<Dynamic>;
             var dyn14: Dynamic;
-            var var282: Int;
-            var var306: Int;
+            var n2: Int;
+            var n11: Int;
             if (sprite6.dooku.cd == null || !sprite6.dooku.cd.fastCheck.exists(1629487104)) {
                 {
                     sprite6.anim.state.setAnimationByName(0, "atkLandingPlatformLoad", false);
@@ -1705,14 +1705,14 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.onLastAnimEnd = function() {
                 var queue30: spine.AnimationState.TrackEntry;
-                var var306: Int;
-                var var51: spine.Event;
+                var n11: Int;
+                var event2: spine.Event;
                 var sprite5: en.mob.boss.DookuBeastSpr = this.sprite;
-                var var21: spine.AnimationState.TrackEntry;
+                var trackEntry2: spine.AnimationState.TrackEntry;
                 var objects9: Array<Dynamic>;
-                var var39: Float;
+                var value13: Float;
                 var listeners5: Array<Dynamic>;
-                var var260: Int;
+                var n12: Int;
                 if (sprite5.dooku.cd == null || !sprite5.dooku.cd.fastCheck.exists(1629487104)) {
                     {
                         sprite5.anim.state.setAnimationByName(0, "atkLandingPlatformImpact", false);
@@ -1732,12 +1732,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this._team == null) {
                     e = null;
                 } else {
-                    var var380: tool.Team = this._team;
-                    e = var380.opponentsIterator.reset(var380);
+                    var team2: tool.Team = this._team;
+                    e = team2.opponentsIterator.reset(team2);
                 }
                 while (e.hasNext()) {
                     var e1: Entity = e.next();
-                    var var391: Bool;
+                    var flag3: Bool;
                     if (e1 != this && e1.life > 0) {
                         if (e1.life > 0 && !e1.destroyed) {
                             if (e1.useRectHitbox) {
@@ -1799,9 +1799,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + a.y;
                                             }
                                         }
-                                        var391 = rpHit1Var153 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        flag3 = rpHit1Var153 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
-                                        var391 = false;
+                                        flag3 = false;
                                     }
                                 } else {
                                     var rpHit1Var215: Float;
@@ -1861,9 +1861,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + a.y;
                                             }
                                         }
-                                        var391 = rpHit1Var323 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.heiPx * 0.5;
+                                        flag3 = rpHit1Var323 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.heiPx * 0.5;
                                     } else {
-                                        var391 = false;
+                                        flag3 = false;
                                     }
                                 }
                             } else {
@@ -1894,7 +1894,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     rpHit1Var438 = (e1.cx + e1.xr) * 24.0;
                                     var rpHit1Var448: Float;
                                     rpHit1Var448 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                    var391 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                    flag3 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
                                 } else {
                                     var rpHit1Var476: Float;
                                     if (a.relativeTo == null) {
@@ -1953,66 +1953,66 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + a.y;
                                             }
                                         }
-                                        var391 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < rpHit1Var595 + a.heiPx * 0.5 + e1.radius * 0.75;
+                                        flag3 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < rpHit1Var595 + a.heiPx * 0.5 + e1.radius * 0.75;
                                     } else {
-                                        var391 = false;
+                                        flag3 = false;
                                     }
                                 }
                             }
                         } else {
-                            var391 = false;
+                            flag3 = false;
                         }
                     } else {
-                        var391 = false;
+                        flag3 = false;
                     }
-                    if (var391) {
+                    if (flag3) {
                         tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, e1);
                     }
                 }
                 this.onLastAnimEnd = function() {
-                    var var21: spine.AnimationState.TrackEntry;
-                    var var39: Float;
+                    var trackEntry2: spine.AnimationState.TrackEntry;
+                    var value13: Float;
                     var queue30: spine.AnimationState.TrackEntry;
                     var listeners5: Int;
-                    var var51: spine.Event;
-                    var var282: Int;
+                    var event2: spine.Event;
+                    var n2: Int;
                     var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
-                    var var89: spine.AnimationState.TrackEntry;
-                    var var99: spine.AnimationState.TrackEntry;
-                    var var130: Float;
-                    var var212: Int;
-                    var var215: Int;
-                    var var219: spine.AnimationState.TrackEntry;
-                    var var223: Int;
-                    var var231: Int;
-                    var var240: Int;
-                    var var258: Int;
-                    var var269: Int;
-                    var var276: Int;
+                    var value11: spine.AnimationState.TrackEntry;
+                    var trackEntry3: spine.AnimationState.TrackEntry;
+                    var value17: Float;
+                    var n13: Int;
+                    var n14: Int;
+                    var trackEntry4: spine.AnimationState.TrackEntry;
+                    var n15: Int;
+                    var n16: Int;
+                    var n: Int;
+                    var n10: Int;
+                    var n17: Int;
+                    var n18: Int;
                     if (sprite4.dooku.cd == null || !sprite4.dooku.cd.fastCheck.exists(1629487104)) {
                         {
                             sprite4.anim.state.setAnimationByName(0, "atkLandingPlatformPostimpact", false);
                         }
                     }
                     this.onLastAnimEnd = function() {
-                        var var21: spine.AnimationState.TrackEntry;
-                        var var89: spine.AnimationState.TrackEntry;
-                        var var99: spine.AnimationState.TrackEntry;
-                        var var130: Float;
-                        var var39: Float;
+                        var trackEntry2: spine.AnimationState.TrackEntry;
+                        var value11: spine.AnimationState.TrackEntry;
+                        var trackEntry3: spine.AnimationState.TrackEntry;
+                        var value17: Float;
+                        var value13: Float;
                         var queue30: spine.AnimationState.TrackEntry;
-                        var var212: Int;
-                        var var215: Int;
-                        var var219: spine.AnimationState.TrackEntry;
-                        var var223: Int;
-                        var var231: Int;
-                        var var240: Int;
+                        var n13: Int;
+                        var n14: Int;
+                        var trackEntry4: spine.AnimationState.TrackEntry;
+                        var n15: Int;
+                        var n16: Int;
+                        var n: Int;
                         var listeners5: Int;
-                        var var258: Int;
-                        var var269: Int;
-                        var var276: Int;
-                        var var51: spine.Event;
-                        var var282: Int;
+                        var n10: Int;
+                        var n17: Int;
+                        var n18: Int;
+                        var event2: spine.Event;
+                        var n2: Int;
                         var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
                         var dyn4: Dynamic;
                         if (sprite3.dooku.cd == null || !sprite3.dooku.cd.fastCheck.exists(1629487104)) {
@@ -2021,16 +2021,16 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                         }
                         this.onLastAnimEnd = function() {
-                            var var21: spine.AnimationState.TrackEntry;
+                            var trackEntry2: spine.AnimationState.TrackEntry;
                             var objects9: Float;
-                            var var39: Float;
+                            var value13: Float;
                             var queue30: spine.AnimationState.TrackEntry;
                             var dyn4: Int;
                             var queue35: spine.AnimationState.TrackEntry;
                             var objects13: Int;
                             var dyn14: Int;
-                            var var260: Int;
-                            var var51: spine.Event;
+                            var n12: Int;
+                            var event2: spine.Event;
                             var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
                             if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
                                 {
@@ -2038,29 +2038,29 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                             }
                             this.onLastAnimEnd = null;
-                            var var299: Float = inf3.lockAiAfter * this.get_diffReduc();
-                            this.resetAndWait(var299);
+                            var value16: Float = inf3.lockAiAfter * this.get_diffReduc();
+                            this.resetAndWait(value16);
                         };
                     };
                 };
             };
         };    atk5.dynOnCharging = (atk) -> {
             if (this.targetStpPf != null) {
-                var var8: Float = this.basePos.cx * 24;
-                var newFootX: Int = Std.int(var8 + (this.targetStpPf.get_pfCenterX() - var8) * atk);
-                var var37: Float = this.basePos.cy * 24;
-                var newFootY: Int = Std.int(var37 + (this.targetStpPf.get_floorY() * 24 - var37) * atk);
+                var value12: Float = this.basePos.cx * 24;
+                var newFootX: Int = Std.int(value12 + (this.targetStpPf.get_pfCenterX() - value12) * atk);
+                var value7: Float = this.basePos.cy * 24;
+                var newFootY: Int = Std.int(value7 + (this.targetStpPf.get_floorY() * 24 - value7) * atk);
                 this.setPosPixel(newFootX, newFootY);
-                var var17: Bool = announced3;
-                if (!var17) {
+                var announced7: Bool = announced3;
+                if (!announced7) {
                     var chargeF2: Float = atk5.chargeF;
-                    var var52: Float;
+                    var framesToSec2: Float;
                     if (chargeF2 > 0.0) {
-                        var52 = atk5.framesToSec(atk5.chargeF);
+                        framesToSec2 = atk5.framesToSec(atk5.chargeF);
                     } else {
-                        var52 = 0.0;
+                        framesToSec2 = 0.0;
                     }
-                    if (var52 <= 0.32) {
+                    if (framesToSec2 <= 0.32) {
                         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 48.0, null);
                         announced3 = true;
                     }
@@ -2071,50 +2071,50 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var inf4: Rows.MobSkillRow = super.getOldSkillInfos("wallRocks");
         var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk6.ignoreInterrupt = true;
-        atk6.addSurroundingCircle(inf4.radius);    atk6.dynOnExecute = function(__lam0: Float): Void {
+        atk6.addSurroundingCircle(inf4.radius);    atk6.dynOnExecute = function(fromMob: Float): Void {
             var scaled:Float=(cast(inf4.props.count,Int):Float)*this.get_diffMult()*this.bossRushModifiers.wallRocksCountMul;var rockCount=Std.int(scaled);
             var spawnInterval: Float = cast(inf4.props.duration, Float) / rockCount;
             atk6.playReleaseSfx(null, null);
             for (i in 0...rockCount) {
                 var launch1:(Float,Float,Float,Int,?Bool)->Void;var launch2:(Float,Float,Float,Int,?Bool)->Void;            var leftHandX: Float = this.getLeftHandX(true);
                 var rseed2: Rand = this.rseed;
-                var var87: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-                rseed2.seed = var87;
-                var x:Float = leftHandX + (-12 + ((Std.int(var87) & 1073741823) : Int) % 25);
+                var seed2: Float = (rseed2.seed * 16807.0) % 2147483647.0;
+                rseed2.seed = seed2;
+                var x:Float = leftHandX + (-12 + ((Std.int(seed2) & 1073741823) : Int) % 25);
                 var leftHandY: Float = this.getLeftHandY();
                 var rseed3: Rand = this.rseed;
-                var var97: Float = (rseed3.seed * 16807.0) % 2147483647.0;
-                rseed3.seed = var97;
-                var y:Float = leftHandY + (-12 + ((Std.int(var97) & 1073741823) : Int) % 25);
+                var seed3: Float = (rseed3.seed * 16807.0) % 2147483647.0;
+                rseed3.seed = seed3;
+                var y:Float = leftHandY + (-12 + ((Std.int(seed3) & 1073741823) : Int) % 25);
                 var rseed4: Rand = this.rseed;
-                var var106: Rows.MobSkillRow;
-                var106 = inf4;
-                var propsSpeed: Float = cast(var106.props.speed, Float);
-                var var110: Rows.MobSkillRow;
-                var110 = inf4;
-                var propsDistance: Float = cast(var110.props.distance, Float);
-                var var115: Float = (rseed4.seed * 16807.0) % 2147483647.0;
-                rseed4.seed = var115;
-                var vel: Float = (propsSpeed + ((Std.int(var115) & 1073741823) : Int) % 10007 / 10007.0 * (propsDistance - propsSpeed)) * this.get_wallDir();
+                var inf6: Rows.MobSkillRow;
+                inf6 = inf4;
+                var propsSpeed: Float = cast(inf6.props.speed, Float);
+                var inf7: Rows.MobSkillRow;
+                inf7 = inf4;
+                var propsDistance: Float = cast(inf7.props.distance, Float);
+                var seed4: Float = (rseed4.seed * 16807.0) % 2147483647.0;
+                rseed4.seed = seed4;
+                var vel: Float = (propsSpeed + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (propsDistance - propsSpeed)) * this.get_wallDir();
                 var dmg: Dynamic = inf4.power;
                 var delayer2: Delayer = this.delayer;
-                var var44: (Void -> Void);
-                launch1=this.createRock;var rockDmg=cast(dmg,Int);var44=function():Void{launch1(x,y,vel,rockDmg);};
+                var fn: (Void -> Void);
+                launch1=this.createRock;var rockDmg=cast(dmg,Int);fn=function():Void{launch1(x,y,vel,rockDmg);};
                 var rseed5: Rand = this.rseed;
-                var var135: Float = (rseed5.seed * 16807.0) % 2147483647.0;
-                rseed5.seed = var135;
-                delayer2.addS(null, var44, spawnInterval * i * (0.8 + ((Std.int(var135) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999) * this.get_diffReduc());
-                var bossRushModifiers2: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; };
-                bossRushModifiers2 = this.bossRushModifiers;
-                if (bossRushModifiers2.enabled && i == rockCount - 1) {
+                var seed5: Float = (rseed5.seed * 16807.0) % 2147483647.0;
+                rseed5.seed = seed5;
+                delayer2.addS(null, fn, spawnInterval * i * (0.8 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999) * this.get_diffReduc());
+                var bossRushModifiers: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; };
+                bossRushModifiers = this.bossRushModifiers;
+                if (bossRushModifiers.enabled && i == rockCount - 1) {
                     var delayer3: Delayer = this.delayer;
-                    var var50: (Void -> Void);
-                    launch2=this.createRock;var rockDmg=cast(dmg,Int);var50=function():Void{launch2(x,y,vel,rockDmg,true);};
+                    var fn2: (Void -> Void);
+                    launch2=this.createRock;var rockDmg=cast(dmg,Int);fn2=function():Void{launch2(x,y,vel,rockDmg,true);};
                     var propsDuration: Null<Float> = inf4.props.duration;
                     var rseed6: Rand = this.rseed;
-                    var var165: Float = (rseed6.seed * 16807.0) % 2147483647.0;
-                    rseed6.seed = var165;
-                    delayer3.addS(null, var50, cast(propsDuration, Float) + spawnInterval * (0.8 + ((Std.int(var165) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999) * this.get_diffReduc());
+                    var seed6: Float = (rseed6.seed * 16807.0) % 2147483647.0;
+                    rseed6.seed = seed6;
+                    delayer3.addS(null, fn2, cast(propsDuration, Float) + spawnInterval * (0.8 + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999) * this.get_diffReduc());
                 }
             }
             var e: Event = this._level.lAudio.playEvent(hxd.Res.load(inf4.sfxCharge).toSound(), 0.2, null, null);
@@ -2129,36 +2129,36 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         s.setTimers(inf5.charge, inf5.coolDown, inf5.lockAiAfter);    s.dynOnChargeStart = function() {
             this.pickedWallIdx = this.getClosestWallPos();
             this.pickedWallIdx = this.get_otherWallIdx();
-            var var57: Int = (this.get_wallDir() >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var57) {
-                this.onDirChange(var57);
+            var dir: Int = (this.get_wallDir() >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var57;
+            @:bypassAccessor this.dir = dir;
             this.basePos = new tool.CPoint(this.cx, this.cy);
             var arg0Sprite: en.mob.boss.DookuBeastSpr = this.sprite;
             if (arg0Sprite.dooku.cd == null || !arg0Sprite.dooku.cd.fastCheck.exists(1629487104)) {
                 arg0Sprite.anim.state.setAnimationByName(0, "hangTheTowerLoad", false);
             }
-        };    s.dynOnCharging = function(__lam0: Float): Void {
-            if (__lam0 > 0.65) {
-                var lerpR: Float = (__lam0 - 0.65) / 0.35;
-                var var49: Float = this.basePos.cx * 24;
-                var newFootX: Int = Std.int(var49 + (this.wallPos[this.pickedWallIdx].cx * 24 - var49) * lerpR);
-                var var64: Float = this.basePos.cy * 24;
-                var newFootY: Int = Std.int(var64 + (this.wallPos[this.pickedWallIdx].cy * 24 - var64) * lerpR);
+        };    s.dynOnCharging = function(fromMob: Float): Void {
+            if (fromMob > 0.65) {
+                var lerpR: Float = (fromMob - 0.65) / 0.35;
+                var value18: Float = this.basePos.cx * 24;
+                var newFootX: Int = Std.int(value18 + (this.wallPos[this.pickedWallIdx].cx * 24 - value18) * lerpR);
+                var value19: Float = this.basePos.cy * 24;
+                var newFootY: Int = Std.int(value19 + (this.wallPos[this.pickedWallIdx].cy * 24 - value19) * lerpR);
                 this.setPosPixel(newFootX, newFootY);
             }
-            var var18: Bool;
-            if (__lam0 > 0.86) {
-                var var86: Float = this.cx + this.xr;
-                var var97: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                var var109: Float = this.wallPos[this.pickedWallIdx].cx + 0.5;
-                var var121: Float = this.wallPos[this.pickedWallIdx].cy + 0.5;
-                var18 = Math.sqrt((var86 - var109) * (var86 - var109) + (var97 - var121) * (var97 - var121)) < 7.2;
+            var flag4: Bool;
+            if (fromMob > 0.86) {
+                var value20: Float = this.cx + this.xr;
+                var seed3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var value21: Float = this.wallPos[this.pickedWallIdx].cx + 0.5;
+                var value22: Float = this.wallPos[this.pickedWallIdx].cy + 0.5;
+                flag4 = Math.sqrt((value20 - value21) * (value20 - value21) + (seed3 - value22) * (seed3 - value22)) < 7.2;
             } else {
-                var18 = false;
+                flag4 = false;
             }
-            var maySpawn:Bool;if(var18){var c=this.cd;var time=this.cd.baseFps;var running:Bool;if(c.fastCheck.exists(1644167168)){running=true;}else{c._setF(1644167168,time,false);running=false;}maySpawn=!running;}else maySpawn=false;if(maySpawn){
+            var maySpawn:Bool;if(flag4){var c=this.cd;var time=this.cd.baseFps;var running:Bool;if(c.fastCheck.exists(1644167168)){running=true;}else{c._setF(1644167168,time,false);running=false;}maySpawn=!running;}else maySpawn=false;if(maySpawn){
                 this._level.fx.dispShockWave(this.getLeftHandX(true) + 24 * this.dir, this.getLeftHandY() + 24.0, 120.0, null, null);
                 this._level.fx.stoneExplosion(this.getLeftHandX(true) + 24 * this.dir, this.getLeftHandY(), 120.0, 14211288, null, null);
                 this._level.fx.shockwave(this.getLeftHandX(true) + 24 * this.dir, this.getLeftHandY(), 120.0);
@@ -2181,78 +2181,78 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         s1.chargeMul = this.get_diffReduc();    s1.dynOnChargeStart = function() {
             Audio.ME.playUIEvent(hxd.Res.load(this.mobSpawnInf.sfxCharge).toSound(), null);
             this.onScream();
-        };    s1.dynOnCharging = function(r): Void { this._level.viewport.shakeS(0.3, 0.3, 0.4); };    s1.dynOnExecute = function(__lam0: Float): Void {
+        };    s1.dynOnCharging = function(r): Void { this._level.viewport.shakeS(0.3, 0.3, 0.4); };    s1.dynOnExecute = function(fromMob: Float): Void {
             this.head.visible = false;
             var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
             var queue18: spine.AnimationState.EventQueue;
             var queue19: spine.AnimationState.EventQueue;
             var data4: spine.AnimationStateData;
-            var var41: Float;
-            var var235: Int;
+            var value14: Float;
+            var n19: Int;
             if (sprite4.dooku.cd == null || !sprite4.dooku.cd.fastCheck.exists(1629487104)) {
                 {
                     sprite4.anim.state.setAnimationByName(0, "callMobs", false);
                 }
             }
             this.onLastAnimEnd = function() {
-                var var235: Int;
+                var n19: Int;
                 s1.playReleaseSfx(null, null);
                 var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
-                var var263: Int;
-                var var281: Int;
+                var n20: Int;
+                var n21: Int;
                 if (sprite3.dooku.cd == null || !sprite3.dooku.cd.fastCheck.exists(1629487104)) {
                     {
                         sprite3.anim.state.setAnimationByName(0, "callMobsEnd", false);
                     }
                 }
-                var var317: Null<Float> = 0.35;
-                var var319: Null<Float> = 0.4;
-                if (var319 == null) {
-                    var319 = 0.1;
+                var value24: Null<Float> = 0.35;
+                var value25: Null<Float> = 0.4;
+                if (value25 == null) {
+                    value25 = 0.1;
                 }
-                if (var317 == null) {
-                    var317 = 0.35;
+                if (value24 == null) {
+                    value24 = 0.35;
                 }
-                this._level.fx.customMask(6858958, cast(var317, Float), 0.04, cast(var319, Float), cast(var319, Float) * 1.5, null);
+                this._level.fx.customMask(6858958, cast(value24, Float), 0.04, cast(value25, Float), cast(value25, Float) * 1.5, null);
                 var rlist: RandList = new RandList(this.rseed.random, cast null);
                 rlist.add("BoneThrower", 1);
                 rlist.add("Merman", 1);
-                var bossLevel2: Int = this.bossLevel;
-                var var349: Null<Int>;
-                var var356: Null<Int>;
-                var var363: Null<Int>;
-                if(bossLevel2>2 || this.get_hardMode()){
+                var bossLevel: Int = this.bossLevel;
+                var n22: Null<Int>;
+                var n23: Null<Int>;
+                var n24: Null<Int>;
+                if(bossLevel>2 || this.get_hardMode()){
                     rlist.add("HauntedArmor",this.get_hardMode()?2:1);
                     rlist.add("LancerPurple",this.get_hardMode()?2:1);
                     rlist.add("Werewolf",this.get_hardMode()?2:1);
                 }
                 for (m in this.combatRoom.markers) {
                     if (m.kind == "CustomSpot" && m.customId == "spawnMob") {
-                        var var385: Int = Std.int(cast(this.mobSpawnInf.props.count, Int) * this.bossRushModifiers.spawnMobMul);
-                        for (i in 0...var385) {
-                            var var386: en.mob.boss.DookuBeast = this;
-                            var spawnCx: Int = var386.combatRoom.x + m.cx + i - 1;
-                            var var393: en.mob.boss.DookuBeast = this;
-                            var spawnCy: Int = var393.combatRoom.y + m.cy;
-                            var draw2: String = rlist.draw(null);
-                            this.createAlly(spawnCx, spawnCy, draw2, false);
+                        var n3: Int = Std.int(cast(this.mobSpawnInf.props.count, Int) * this.bossRushModifiers.spawnMobMul);
+                        for (i in 0...n3) {
+                            var this3: en.mob.boss.DookuBeast = this;
+                            var spawnCx: Int = this3.combatRoom.x + m.cx + i - 1;
+                            var this4: en.mob.boss.DookuBeast = this;
+                            var spawnCy: Int = this4.combatRoom.y + m.cy;
+                            var draw: String = rlist.draw(null);
+                            this.createAlly(spawnCx, spawnCy, draw, false);
                         }
                     }
                 }
                 for (aerialSpawn in this.aerialSpawnPos) {
                     var harpy: en.Mob = this.createAlly(aerialSpawn.cx, aerialSpawn.cy, "Harpy", false);
-                    var var416: en.mob.boss.DookuBeast = this;
-                    var fx2: Fx = var416._level.fx;
-                    var var421: en.mob.boss.DookuBeast = this;
-                    fx2.attackAnnounceOutOfScreen(harpy, null, null, var421._level.viewport);
+                    var n4: en.mob.boss.DookuBeast = this;
+                    var fx2: Fx = n4._level.fx;
+                    var this5: en.mob.boss.DookuBeast = this;
+                    fx2.attackAnnounceOutOfScreen(harpy, null, null, this5._level.viewport);
                 }
                 this.onLastAnimEnd = function() {
                     var queue18: spine.AnimationState.TrackEntry;
                     var queue19: spine.AnimationState.TrackEntry;
                     var data4: Float;
                     var queue14: Int;
-                    var var263: Int;
-                    var var281: Int;
+                    var n20: Int;
+                    var n21: Int;
                     this.head.visible = true;
                     var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
                     if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
@@ -2261,8 +2261,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                     }
                     this.onLastAnimEnd = null;
-                    var var303: Float = this.mobSpawnInf.lockAiAfter * this.get_diffReduc();
-                    this.resetAndWait(var303);
+                    var value26: Float = this.mobSpawnInf.lockAiAfter * this.get_diffReduc();
+                    this.resetAndWait(value26);
                 };
             };
         };
@@ -2285,10 +2285,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
-            var var48: spine.AnimationState.TrackEntry;
+            var trackEntry5: spine.AnimationState.TrackEntry;
             var timelinesRotation3: Array<Float>;
-            var var255: Int;
-            var var301: Int;
+            var n25: Int;
+            var n26: Int;
             if (sprite3.dooku.cd == null || !sprite3.dooku.cd.fastCheck.exists(1629487104)) {
                 {
                     sprite3.anim.state.setAnimationByName(0, "goUp", false);
@@ -2297,10 +2297,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             s2.playChargeSfx(null, null);
             this.delayer.addS("sfxWait", () -> s2.playReleaseSfx(null, null), 2.0);
             this.onLastAnimEnd = function() {
-                var var48: Float;
+                var trackEntry5: Float;
                 var timelinesRotation3: spine.AnimationState.TrackEntry;
-                var var255: Int;
-                var var301: Int;
+                var n25: Int;
+                var n26: Int;
                 this.sprite.anim.blendMode = h2d.BlendMode.Alpha;
                 this.setDepth(Const.DP_BACKGROUND);
                 this.onLastAnimEnd = null;
@@ -2320,14 +2320,14 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.isOnBg = true;
                 this.isGoingBg = false;
             };
-        };    s2.dynOnCharging = (r) -> {};    s2.dynOnExecute = function(__lam0: Float): Void {
+        };    s2.dynOnCharging = (r) -> {};    s2.dynOnExecute = function(fromMob: Float): Void {
             this.resetAndWait(backgroundInf.lockAiAfter);
             this.setAffectS(5, 15.0);
         };
         this.phaseAttackInf = super.getOldSkillInfos("phaseAttack");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(this.phaseAttackInf);
         atk7.addSurroundingCircle(this.phaseAttackInf.radius);    atk7.dynOnExecute = function(_arg: Float) {
-            var var66: (Void -> Void);
+            var seed7: (Void -> Void);
             var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
             tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
             var fogShader: Foggy = new Foggy(tex);
@@ -2335,21 +2335,21 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             fogShader.contrib = 1.0;
             fogShader.mode = 2;
             fogShader.alpha = 1.0;
-            var var14: Null<Float> = 0.5;
-            var var15: Null<Float> = 0.5;
-            var parent:Null<h2d.Object>=null;var smooth:Null<Bool>=null;    if (var15 == null) {
-                var15 = 0.0;
+            var centerFactorX: Null<Float> = 0.5;
+            var lockAiAfter: Null<Float> = 0.5;
+            var parent:Null<h2d.Object>=null;var smooth:Null<Bool>=null;    if (lockAiAfter == null) {
+                lockAiAfter = 0.0;
             }
-            if (var14 == null) {
-                var14 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
             var alertGradient: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor",0);
             if (parent != null) {
                 parent.addChild(alertGradient);
             }
             var alertGradientPivot: SpritePivot = alertGradient.pivot;
-            alertGradientPivot.centerFactorX = cast(var14, Float);
-            alertGradientPivot.centerFactorY = cast(var15, Float);
+            alertGradientPivot.centerFactorX = cast(centerFactorX, Float);
+            alertGradientPivot.centerFactorY = cast(lockAiAfter, Float);
             alertGradientPivot.usingFactor = true;
             alertGradientPivot.isUndefined = false;
             if (smooth != null) {
@@ -2369,21 +2369,21 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             alertGradient.alpha = 0.0;
             this._level.scroller.addChildAt(alertGradient, Const.DP_FOREGROUND_FX);
             this.alertGradients.push(alertGradient);
-            var var96: Null<Float> = 0.5;
-            var var98: Null<Float> = 0.5;
-            var parent:Null<h2d.Object>=null;var smooth:Null<Bool>=null;    if (var98 == null) {
-                var98 = 0.0;
+            var centerFactorX2: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = 0.5;
+            var parent:Null<h2d.Object>=null;var smooth:Null<Bool>=null;    if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var96 == null) {
-                var96 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
             var alertGradient1: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor",0);
             if (parent != null) {
                 parent.addChild(alertGradient1);
             }
             var alertGradient1Pivot: SpritePivot = alertGradient1.pivot;
-            alertGradient1Pivot.centerFactorX = cast(var96, Float);
-            alertGradient1Pivot.centerFactorY = cast(var98, Float);
+            alertGradient1Pivot.centerFactorX = cast(centerFactorX2, Float);
+            alertGradient1Pivot.centerFactorY = cast(centerFactorY, Float);
             alertGradient1Pivot.usingFactor = true;
             alertGradient1Pivot.isUndefined = false;
             if (smooth != null) {
@@ -2403,21 +2403,21 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             alertGradient1.alpha = 0.0;
             this._level.scroller.addChildAt(alertGradient1, Const.DP_FOREGROUND_FX);
             this.alertGradients.push(alertGradient1);
-            var var134: Null<Float> = 0.5;
-            var var136: Null<Float> = 0.5;
-            var parent:Null<h2d.Object>=null;var smooth:Null<Bool>=null;    if (var136 == null) {
-                var136 = 0.0;
+            var centerFactorX3: Null<Float> = 0.5;
+            var centerFactorY2: Null<Float> = 0.5;
+            var parent:Null<h2d.Object>=null;var smooth:Null<Bool>=null;    if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var134 == null) {
-                var134 = 0.0;
+            if (centerFactorX3 == null) {
+                centerFactorX3 = 0.0;
             }
             var alertGradient11: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor",0);
             if (parent != null) {
                 parent.addChild(alertGradient11);
             }
             var alertGradient11Pivot: SpritePivot = alertGradient11.pivot;
-            alertGradient11Pivot.centerFactorX = cast(var134, Float);
-            alertGradient11Pivot.centerFactorY = cast(var136, Float);
+            alertGradient11Pivot.centerFactorX = cast(centerFactorX3, Float);
+            alertGradient11Pivot.centerFactorY = cast(centerFactorY2, Float);
             alertGradient11Pivot.usingFactor = true;
             alertGradient11Pivot.isUndefined = false;
             if (smooth != null) {
@@ -2437,7 +2437,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             alertGradient11.alpha = 0.0;
             this._level.scroller.addChildAt(alertGradient11, Const.DP_FOREGROUND_FX);
             this.alertGradients.push(alertGradient11);
-            var createSmoke: ((Int, Int) -> Void) = function(__lam0: Int, __lam1: Int): Void {
+            var createSmoke: ((Int, Int) -> Void) = function(fromMob: Int, __lam1: Int): Void {
                 var fxDooku: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
                 var __dcNp: Null<h2d.Object> = null;
                 var __dcNs: Null<Bool> = null;
@@ -2460,16 +2460,16 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 alertSmokePivot2.usingFactor = true;
                 alertSmokePivot2.isUndefined = false;
                 var anim: AnimManager = alertSmoke.get_anim();
-                var var61: Float = 0.8 + Math.random() * 0.30000000000000004;
+                var speed2: Float = 0.8 + Math.random() * 0.30000000000000004;
                 if (!anim.destroyed && anim.stack.length > 0) {
-                    anim.stack[anim.stack.length - 1].speed = var61;
+                    anim.stack[anim.stack.length - 1].speed = speed2;
                 }
-                var var75: Float = this.lvlDisp.emitterSpot.x + 4 * __lam0 * 24;
-                var var81: Float = this.lvlDisp.emitterSpot.y + __lam1;
+                var x2: Float = this.lvlDisp.emitterSpot.x + 4 * fromMob * 24;
+                var y2: Float = this.lvlDisp.emitterSpot.y + __lam1;
                 alertSmoke.posChanged = true;
-                @:bypassAccessor alertSmoke.x = var75;
+                @:bypassAccessor alertSmoke.x = x2;
                 alertSmoke.posChanged = true;
-                @:bypassAccessor alertSmoke.y = var81;
+                @:bypassAccessor alertSmoke.y = y2;
                 alertSmoke.posChanged = true;
                 @:bypassAccessor alertSmoke.scaleX = 1.0;
                 alertSmoke.posChanged = true;
@@ -2508,44 +2508,44 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_phaseAttack_giantFireBall.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             var magmaBallSpeed: Null<Float> = this.phaseAttackInf.props.speed;
             if (this.get_hardMode() && !this.bossRushModifiers.enabled) {
-                var var222: Float = cast(magmaBallSpeed, Float);
-                magmaBallSpeed = var222 * this.get_diffMult();
+                var magmaBallSpeed2: Float = cast(magmaBallSpeed, Float);
+                magmaBallSpeed = magmaBallSpeed2 * this.get_diffMult();
             }
-            var var226: pr.Level = this._level;
-            var var234: Int = Std.int(this.floatingPlatforms[1].get_pfCenterX() / 24.0);
-            var var242: Int = this.floatingPlatforms[1].get_floorY() - 50;
+            var level2: pr.Level = this._level;
+            var n27: Int = Std.int(this.floatingPlatforms[1].get_pfCenterX() / 24.0);
+            var n5: Int = this.floatingPlatforms[1].get_floorY() - 50;
             var propsDistance: Float = cast(this.phaseAttackInf.props.distance, Float);
             var propsHeight: Float = cast(this.phaseAttackInf.props.height, Float);
-            var var253: Int = Std.int(cast(this.phaseAttackInf.power, Float) * this.get_diffMult());
-            var dookuMagmaBall: en.mob.boss.dooku.DookuMagmaBall = new en.mob.boss.dooku.DookuMagmaBall(var226, var234, var242, this, cast(magmaBallSpeed, Float), propsDistance, propsHeight, var253);
+            var n28: Int = Std.int(cast(this.phaseAttackInf.power, Float) * this.get_diffMult());
+            var dookuMagmaBall: en.mob.boss.dooku.DookuMagmaBall = new en.mob.boss.dooku.DookuMagmaBall(level2, n27, n5, this, cast(magmaBallSpeed, Float), propsDistance, propsHeight, n28);
             dookuMagmaBall.init();
             this.magmaBall = dookuMagmaBall;
             var spawnInterval: Float = cast(this.phaseAttackInf.props.duration, Float) / cast(this.phaseAttackInf.props.count, Int);
             for(i in 0...Std.int(cast(this.phaseAttackInf.props.count,Int)*this.get_diffMult()*this.bossRushModifiers.phaseAttackFireballMul)){
                 var arg0Delayer: Delayer = this.delayer;
                 var arg0Rseed4: Rand = this.rseed;
-                var var274: Float = (arg0Rseed4.seed * 16807.0) % 2147483647.0;
-                arg0Rseed4.seed = var274;
+                var seed8: Float = (arg0Rseed4.seed * 16807.0) % 2147483647.0;
+                arg0Rseed4.seed = seed8;
                 arg0Delayer.addS("phaseAttackInf"+i,function(){
                     var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, Std.int(cast(this.fireBallInf.power, Float) / 3.0), null);
                     var arg0Rseed: Rand = this.rseed;
-                    var var35: Float = (arg0Rseed.seed * 16807.0) % 2147483647.0;
-                    arg0Rseed.seed = var35;
-                    var var46: Float = Math.PI / 2.0 * (0.8 + ((Std.int(var35) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999);
+                    var seed: Float = (arg0Rseed.seed * 16807.0) % 2147483647.0;
+                    arg0Rseed.seed = seed;
+                    var value27: Float = Math.PI / 2.0 * (0.8 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999);
                     var propsMove: Null<Float> = this.fireBallInf.props.move;
                     var arg0Rseed2: Rand = this.rseed;
-                    var var52: Float = (arg0Rseed2.seed * 16807.0) % 2147483647.0;
-                    arg0Rseed2.seed = var52;
-                    var bu: en.bu.DookuBFireBall = new en.bu.DookuBFireBall(this, atk, var46, cast(propsMove, Float) * (0.8 + ((Std.int(var52) & 1073741823) : Int) % 10007 / 10007.0 * 0.30000000000000004) * this.get_diffMult(), 10289152);
+                    var framesToSec2: Float = (arg0Rseed2.seed * 16807.0) % 2147483647.0;
+                    arg0Rseed2.seed = framesToSec2;
+                    var bu: en.bu.DookuBFireBall = new en.bu.DookuBFireBall(this, atk, value27, cast(propsMove, Float) * (0.8 + ((Std.int(framesToSec2) & 1073741823) : Int) % 10007 / 10007.0 * 0.30000000000000004) * this.get_diffMult(), 10289152);
                     bu.init();
                     var arg0Rseed3: Rand = this.rseed;
-                    var var76: Float = (this.floatingPlatforms[0].get_leftX() - 2) * 24;
-                    var var88: Float = (this.floatingPlatforms[2].get_rightX() + 2) * 24;
-                    var var92: Float = (arg0Rseed3.seed * 16807.0) % 2147483647.0;
-                    arg0Rseed3.seed = var92;
-                    bu.initOrigin(var76 + ((Std.int(var92) & 1073741823) : Int) % 10007 / 10007.0 * (var88 - var76), this.skyBallYSpawnPos);
+                    var value28: Float = (this.floatingPlatforms[0].get_leftX() - 2) * 24;
+                    var value29: Float = (this.floatingPlatforms[2].get_rightX() + 2) * 24;
+                    var seed9: Float = (arg0Rseed3.seed * 16807.0) % 2147483647.0;
+                    arg0Rseed3.seed = seed9;
+                    bu.initOrigin(value28 + ((Std.int(seed9) & 1073741823) : Int) % 10007 / 10007.0 * (value29 - value28), this.skyBallYSpawnPos);
                     bu.maxDist = 2040.0;
-                },spawnInterval*i*(0.8+((Std.int(var274)&1073741823):Int)%10007/10007.0*0.3999999999999999));
+                },spawnInterval*i*(0.8+((Std.int(seed8)&1073741823):Int)%10007/10007.0*0.3999999999999999));
             }
         };
         this.phaseAttackEndInf = super.getOldSkillInfos("phaseAttackEnd");
@@ -2569,11 +2569,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk7.chargeMul = this.get_diffReduc();    atk7.dynOnChargeStart = () -> {
             atk7.playChargeSfx(null, null);
             this.pickedWallIdx = this.getClosestWallPos();
-            var var65: Int = (-this.get_wallDir() >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var65) {
-                this.onDirChange(var65);
+            var dir2: Int = (-this.get_wallDir() >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir2) {
+                this.onDirChange(dir2);
             }
-            @:bypassAccessor this.dir = var65;
+            @:bypassAccessor this.dir = dir2;
             var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
             if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
                 sprite2.anim.state.setAnimationByName(0, "atkFireballLoad", false);
@@ -2581,10 +2581,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.basePos = new tool.CPoint(this.cx, this.cy);
             return;
         };    atk7.dynOnCharging = function(r: Float) {
-            var var5: Float = this.basePos.cx * 24;
-            var newFootX: Int = Std.int(var5 + (this.wallPos[this.pickedWallIdx].cx * 24 - var5) * r);
-            var var31: Float = this.basePos.cy * 24;
-            var newFootY: Int = Std.int(var31 + ((this.wallPos[this.pickedWallIdx].cy + cast(this.fireBallInf.props.height, Float)) * 24.0 - var31) * r);
+            var duration2: Float = this.basePos.cx * 24;
+            var newFootX: Int = Std.int(duration2 + (this.wallPos[this.pickedWallIdx].cx * 24 - duration2) * r);
+            var baseFps2: Float = this.basePos.cy * 24;
+            var newFootY: Int = Std.int(baseFps2 + ((this.wallPos[this.pickedWallIdx].cy + cast(this.fireBallInf.props.height, Float)) * 24.0 - baseFps2) * r);
             this.setPosPixel(newFootX, newFootY);
         };    atk7.dynOnExecute = function(_arg: Float) {
             var arg0Sprite: en.mob.boss.DookuBeastSpr = this.sprite;
@@ -2597,10 +2597,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var wallDir: Int = this.get_wallDir();
             this.dx = cast(propsSpeed, Float) * wallDir;
             var arg0Cd: tool.Cooldown = this.cd;
-            var var314: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
+            var frames5: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1637875712);
-            if (get2 == null || !(var314 < get2.frames) || !(false:Bool)) {
-                if (var314 <= 0.0 && get2 != null) {
+            if (get2 == null || !(frames5 < get2.frames) || !(false:Bool)) {
+                if (frames5 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -2608,9 +2608,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var314;
+                        get2.frames = frames5;
                     } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1637875712, var314);
+                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1637875712, frames5);
                         arg0Cd.fastCheck.set(1637875712, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -2629,10 +2629,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.fireCount = Std.int(cast(this.kindleInf.props.count, Int) * this.bossRushModifiers.firepillarCountMul);
             this.onLastAnimEnd = function() {
-                var var42: spine.AnimationState.TrackEntry;
+                var trackEntry: spine.AnimationState.TrackEntry;
                 var queue15: Int;
                 var objects5: Int;
-                var var281: Int;
+                var n21: Int;
                 var arg0Sprite: en.mob.boss.DookuBeastSpr = this.sprite;
                 if (arg0Sprite.dooku.cd == null || !arg0Sprite.dooku.cd.fastCheck.exists(1629487104)) {
                     {
@@ -2647,11 +2647,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk8 = super.createOldMobSkill(volleyInf);
         atk8.ignoreInterrupt = true;
         var propsCount2: Int = cast(volleyInf.props.count, Int);
-        var var31: Array<Int> = ([] : Array<Int>);
+        var baseFps2: Array<Int> = ([] : Array<Int>);
         if (propsCount2 > 0) {
-            var31[propsCount2 - 1] = cast(null, Int);
+            baseFps2[propsCount2 - 1] = cast(null, Int);
         }
-        this.batVolleySpawnOrder = var31;
+        this.batVolleySpawnOrder = baseFps2;
         var num=0;    var propsCount3: Null<Int> = volleyInf.props.count;
         while(num<cast(propsCount3,Int)){var i=num++;
             this.batVolleySpawnOrder[i] = i;
@@ -2660,10 +2660,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk8.chargeMul = this.get_diffReduc();    atk8.dynOnChargeStart = () -> {
             atk8.playChargeSfx(null, null);
             var rseed2: Rand = this.rseed;
-            var var66: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-            rseed2.seed = var66;
-            var var69: Int = ((Std.int(var66) & 1073741823) : Int) % 2;
-            this.batPickedDir = var69 * 2 - 1;
+            var seed7: Float = (rseed2.seed * 16807.0) % 2147483647.0;
+            rseed2.seed = seed7;
+            var n29: Int = ((Std.int(seed7) & 1073741823) : Int) % 2;
+            this.batPickedDir = n29 * 2 - 1;
             this.head.visible = false;
             if (this.batPickedDir * this.dir == 1) {
                 var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
@@ -2678,7 +2678,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.sprite.lerpGlowColorTo(11982760, 3700253);
             return;
-        };    atk8.dynOnExecute = function(__lam0: Float): Void {
+        };    atk8.dynOnExecute = function(fromMob: Float): Void {
             this.onLastAnimEnd = function():Void {
                 Lib.shuffleVector((cast (this.batVolleySpawnOrder) : Array<Dynamic>), this.rseed.random);
                 this.sprite.resetGlowToBaseColor();
@@ -2691,10 +2691,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var power: Dynamic = volleyInf.power;
                 var sineAmp: Null<Float> = volleyInf.props.height;
                 var sineFreq: Null<Float> = volleyInf.props.width;
-                var bossRushModifiers2: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; } = this.bossRushModifiers;
-                if (!bossRushModifiers2.enabled) {
-                    var batPickedDir2: Int = this.batPickedDir;
-                    var cx1: Int = (batPickedDir2 == 1 ? this.aerialSpawnPos[0].cx : this.aerialSpawnPos[1].cx);
+                var bossRushModifiers: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; } = this.bossRushModifiers;
+                if (!bossRushModifiers.enabled) {
+                    var batPickedDir: Int = this.batPickedDir;
+                    var cx1: Int = (batPickedDir == 1 ? this.aerialSpawnPos[0].cx : this.aerialSpawnPos[1].cx);
                     var cy = Std.int(this.aerialSpawnPos[0].cy + cast(volleyInf.props.distance, Float));
                     this.spawnBatVolley(cx1, cy, this.batPickedDir, 0, count, delayQ, this.batVolleySpawnOrder, height, cast(speed, Float), power, cast(sineAmp, Float), cast(sineFreq, Float), () -> atk8.playReleaseSfx(null, null));
                 } else {
@@ -2736,30 +2736,30 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             announced4 = false;
             return;
         };    atk9.dynOnCharging = (atk) -> {
-            var var6: Float = this.basePos.cx * 24;
+            var announced5: Float = this.basePos.cx * 24;
             var gameHero: en.Hero = this._level.game.hero;
-            var var12: Float = (gameHero.spr != null ? gameHero.spr.x : (gameHero.cx + gameHero.xr) * 24.0);
-            var newFootX: Int = Std.int(var6 + (var12 - var6) * atk);
-            var var46: Float = this.basePos.cy * 24;
+            var value23: Float = (gameHero.spr != null ? gameHero.spr.x : (gameHero.cx + gameHero.xr) * 24.0);
+            var newFootX: Int = Std.int(announced5 + (value23 - announced5) * atk);
+            var value27: Float = this.basePos.cy * 24;
             var gameHero2: en.Hero = this._level.game.hero;
-            var var17: Float;
+            var announced7: Float;
             if (gameHero2.spr != null) {
-                var17 = gameHero2.spr.y;
+                announced7 = gameHero2.spr.y;
             } else {
-                var17 = (gameHero2.cy + gameHero2.yr) * 24.0;
+                announced7 = (gameHero2.cy + gameHero2.yr) * 24.0;
             }
-            var newFootY: Int = Std.int(var46 + (var17 - var46) * atk);
+            var newFootY: Int = Std.int(value27 + (announced7 - value27) * atk);
             this.setPosPixel(newFootX, newFootY);
-            var var22: Bool = announced4;
-            if (!var22) {
+            var announced6: Bool = announced4;
+            if (!announced6) {
                 var chargeF2: Float = atk9.chargeF;
-                var var67: Float;
+                var framesToSec3: Float;
                 if (chargeF2 > 0.0) {
-                    var67 = atk9.framesToSec(atk9.chargeF);
+                    framesToSec3 = atk9.framesToSec(atk9.chargeF);
                 } else {
-                    var67 = 0.0;
+                    framesToSec3 = 0.0;
                 }
-                if (var67 <= 0.32) {
+                if (framesToSec3 <= 0.32) {
                     this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 48.0, null);
                     announced4 = true;
                 }
@@ -2768,14 +2768,14 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 atk9.interrupt();
             }
             return;
-        };    atk9.dynOnExecute = function(__lam0: Float): Void {
+        };    atk9.dynOnExecute = function(fromMob: Float): Void {
             this.targetGrabPf = this.getPfOnXPos(this._level.game.hero.cx);
             if(this._level.game.hero.cd.fastCheck.exists(264241152) || this.targetGrabPf==null){atk9.interrupt();return;}
             var sprite5: en.mob.boss.DookuBeastSpr = this.sprite;
             var tracks8: Array<Dynamic>;
-            var var119: spine.AnimationState.TrackEntry;
+            var trackEntry6: spine.AnimationState.TrackEntry;
             var get7: Array<Dynamic>;
-            var var53: spine.AnimationState.TrackEntry;
+            var trackEntry7: spine.AnimationState.TrackEntry;
             if (sprite5.dooku.cd == null || !sprite5.dooku.cd.fastCheck.exists(1629487104)) {
                 {
                     sprite5.anim.state.setAnimationByName(0, "atkGrabCatch", false);
@@ -2784,47 +2784,47 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk9.playReleaseSfx(null, null);
             this._level.fx.playDookuAnim(this.sbDookuFx, "fxAtkGrab/fxAtkGrabCatch", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);
             this.onLastAnimEnd = function() {
-                var var119: Float;
+                var trackEntry6: Float;
                 var get7: Float;
-                var var1216: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var var1225: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var var1234: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var var1241: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var var1252: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var var1263: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
-                var var1277: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+                var info: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+                var info2: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+                var info3: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+                var info4: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+                var info5: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+                var info6: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+                var info7: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
                 var r: Float = cast(this.grabInf.props.width, Float) * 24.0;
                 var h: Float = cast(this.grabInf.props.height, Float) * 24.0;
                 var a: tool.Area = new tool.Area(r, h);
                 a.setAbsolutePos(this.cx * 24, this.cy * 24);
-                var var116: Bool;
+                var flag5: Bool;
                 var aRelativeTo9: Entity;
-                var var431: Float;
+                var value30: Float;
                 if(this._level.game.hero.life>0){
                     var gameHero6: en.Hero = this._level.game.hero;
-                    if(!(gameHero6.life>0) || gameHero6.destroyed){var116=false;}else{
+                    if(!(gameHero6.life>0) || gameHero6.destroyed){flag5=false;}else{
                         if (gameHero6.useRectHitbox) {
                             if (a.isCircle) {
                                 if (a.relativeTo == null) {
-                                    var119 = a.x;
+                                    trackEntry6 = a.x;
                                 } else {
                                     var aRelativeTo: Entity = a.relativeTo;
-                                    var119 = (aRelativeTo.cx + aRelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    trackEntry6 = (aRelativeTo.cx + aRelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                var var23: Bool;                        if (var119 >= (gameHero6.cx + gameHero6.xr) * 24.0 - gameHero6.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                    var var144: Float;
+                                var value15: Bool;                        if (trackEntry6 >= (gameHero6.cx + gameHero6.xr) * 24.0 - gameHero6.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    var value31: Float;
                                     if (a.relativeTo == null) {
-                                        var144 = a.x;
+                                        value31 = a.x;
                                     } else {
                                         var aRelativeTo2: Entity = a.relativeTo;
-                                        var144 = (aRelativeTo2.cx + aRelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                        value31 = (aRelativeTo2.cx + aRelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
                                     }
-                                    var23 = var144 < (gameHero6.cx + gameHero6.xr) * 24.0 + gameHero6.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    value15 = value31 < (gameHero6.cx + gameHero6.xr) * 24.0 + gameHero6.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
-                                    var23 = false;
+                                    value15 = false;
                                 }
-                                var var28: Bool;
-                                if (var23) {
+                                var flag: Bool;
+                                if (value15) {
                                     if (a.relativeTo == null) {
                                         get7 = a.y;
                                     } else {
@@ -2836,229 +2836,229 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             get7 = (aRelativeTo4.cy + aRelativeTo4.yr) * 24.0 - aRelativeTo4.hei * 0.5 + a.y;
                                         }
                                     }
-                                    var28 = get7 >= (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 - gameHero6.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag = get7 >= (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 - gameHero6.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
-                                    var28 = false;
+                                    flag = false;
                                 }
-                                if (var28) {
-                                    var var224: Float;
+                                if (flag) {
+                                    var value32: Float;
                                     if (a.relativeTo == null) {
-                                        var224 = a.y;
+                                        value32 = a.y;
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             var aRelativeTo5: Entity = a.relativeTo;
-                                            var224 = (aRelativeTo5.cy + aRelativeTo5.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value32 = (aRelativeTo5.cy + aRelativeTo5.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var aRelativeTo6: Entity = a.relativeTo;
-                                            var224 = (aRelativeTo6.cy + aRelativeTo6.yr) * 24.0 - aRelativeTo6.hei * 0.5 + a.y;
+                                            value32 = (aRelativeTo6.cy + aRelativeTo6.yr) * 24.0 - aRelativeTo6.hei * 0.5 + a.y;
                                         }
                                     }
-                                    var116 = var224 < (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 + gameHero6.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag5 = value32 < (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 + gameHero6.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
-                                    var116 = false;
+                                    flag5 = false;
                                 }
                             } else {
-                                var var281: Float;
+                                var n21: Float;
                                 if (a.relativeTo == null) {
-                                    var281 = a.x;
+                                    n21 = a.x;
                                 } else {
                                     var aRelativeTo7: Entity = a.relativeTo;
-                                    var281 = (aRelativeTo7.cx + aRelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    n21 = (aRelativeTo7.cx + aRelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                var var326: Bool;
-                                if (var281 >= (gameHero6.cx + gameHero6.xr) * 24.0 - gameHero6.radius - a.widPx * 0.5) {
-                                    var var304: Float;
+                                var flag6: Bool;
+                                if (n21 >= (gameHero6.cx + gameHero6.xr) * 24.0 - gameHero6.radius - a.widPx * 0.5) {
+                                    var value33: Float;
                                     if (a.relativeTo == null) {
-                                        var304 = a.x;
+                                        value33 = a.x;
                                     } else {
                                         var aRelativeTo8: Entity = a.relativeTo;
-                                        var304 = (aRelativeTo8.cx + aRelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                        value33 = (aRelativeTo8.cx + aRelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
                                     }
-                                    var326 = var304 < (gameHero6.cx + gameHero6.xr) * 24.0 + gameHero6.radius + a.widPx * 0.5;
+                                    flag6 = value33 < (gameHero6.cx + gameHero6.xr) * 24.0 + gameHero6.radius + a.widPx * 0.5;
                                 } else {
-                                    var326 = false;
+                                    flag6 = false;
                                 }
-                                var var376: Bool;
-                                if (var326) {
-                                    var var328: Float;
+                                var flag7: Bool;
+                                if (flag6) {
+                                    var value34: Float;
                                     if (a.relativeTo == null) {
-                                        var328 = a.y;
+                                        value34 = a.y;
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             aRelativeTo9 = a.relativeTo;
-                                            var328 = (aRelativeTo9.cy + aRelativeTo9.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value34 = (aRelativeTo9.cy + aRelativeTo9.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var aRelativeTo10: Entity = a.relativeTo;
-                                            var328 = (aRelativeTo10.cy + aRelativeTo10.yr) * 24.0 - aRelativeTo10.hei * 0.5 + a.y;
+                                            value34 = (aRelativeTo10.cy + aRelativeTo10.yr) * 24.0 - aRelativeTo10.hei * 0.5 + a.y;
                                         }
                                     }
-                                    var376 = var328 >= (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 - gameHero6.hei * 0.5 - a.heiPx * 0.5;
+                                    flag7 = value34 >= (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 - gameHero6.hei * 0.5 - a.heiPx * 0.5;
                                 } else {
-                                    var376 = false;
+                                    flag7 = false;
                                 }
-                                if (var376) {
-                                    var var378: Float;
+                                if (flag7) {
+                                    var value8: Float;
                                     if (a.relativeTo == null) {
-                                        var378 = a.y;
+                                        value8 = a.y;
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             var aRelativeTo11: Entity = a.relativeTo;
-                                            var378 = (aRelativeTo11.cy + aRelativeTo11.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value8 = (aRelativeTo11.cy + aRelativeTo11.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var aRelativeTo12: Entity = a.relativeTo;
-                                            var378 = (aRelativeTo12.cy + aRelativeTo12.yr) * 24.0 - aRelativeTo12.hei * 0.5 + a.y;
+                                            value8 = (aRelativeTo12.cy + aRelativeTo12.yr) * 24.0 - aRelativeTo12.hei * 0.5 + a.y;
                                         }
                                     }
-                                    var116 = var378 < (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 + gameHero6.hei * 0.5 + a.heiPx * 0.5;
+                                    flag5 = value8 < (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 + gameHero6.hei * 0.5 + a.heiPx * 0.5;
                                 } else {
-                                    var116 = false;
+                                    flag5 = false;
                                 }
                             }
                         } else {
                             if (a.isCircle) {
                                 if (a.relativeTo == null) {
-                                    var431 = a.x;
+                                    value30 = a.x;
                                 } else {
                                     var aRelativeTo13: Entity = a.relativeTo;
-                                    var431 = (aRelativeTo13.cx + aRelativeTo13.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value30 = (aRelativeTo13.cx + aRelativeTo13.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                var var445: Float;
+                                var value35: Float;
                                 if (a.relativeTo == null) {
-                                    var445 = a.y;
+                                    value35 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo14: Entity = a.relativeTo;
-                                        var445 = (aRelativeTo14.cy + aRelativeTo14.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value35 = (aRelativeTo14.cy + aRelativeTo14.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo15: Entity = a.relativeTo;
-                                        var445 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
+                                        value35 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
                                     }
                                 }
-                                var var482: Float = (gameHero6.cx + gameHero6.xr) * 24.0;
-                                var var491: Float = (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5;
-                                var116 = (var431 - var482) * (var431 - var482) + (var445 - var491) * (var445 - var491) <= (a.widPx / 24.0 * 24.0 * 0.5 + gameHero6.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + gameHero6.radius);
+                                var value36: Float = (gameHero6.cx + gameHero6.xr) * 24.0;
+                                var value37: Float = (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5;
+                                flag5 = (value30 - value36) * (value30 - value36) + (value35 - value37) * (value35 - value37) <= (a.widPx / 24.0 * 24.0 * 0.5 + gameHero6.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + gameHero6.radius);
                             } else {
-                                var var519: Float;
+                                var value38: Float;
                                 if (a.relativeTo == null) {
-                                    var519 = a.x;
+                                    value38 = a.x;
                                 } else {
                                     var aRelativeTo16: Entity = a.relativeTo;
-                                    var519 = (aRelativeTo16.cx + aRelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value38 = (aRelativeTo16.cx + aRelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                var var571: Bool;
-                                if ((gameHero6.cx + gameHero6.xr) * 24.0 >= var519 - a.widPx * 0.5 - gameHero6.radius * 0.75) {
-                                    var var546: Float;
+                                var flag8: Bool;
+                                if ((gameHero6.cx + gameHero6.xr) * 24.0 >= value38 - a.widPx * 0.5 - gameHero6.radius * 0.75) {
+                                    var value39: Float;
                                     if (a.relativeTo == null) {
-                                        var546 = a.x;
+                                        value39 = a.x;
                                     } else {
                                         var aRelativeTo17: Entity = a.relativeTo;
-                                        var546 = (aRelativeTo17.cx + aRelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                        value39 = (aRelativeTo17.cx + aRelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
                                     }
-                                    var571 = (gameHero6.cx + gameHero6.xr) * 24.0 < var546 + a.widPx * 0.5 + gameHero6.radius * 0.75;
+                                    flag8 = (gameHero6.cx + gameHero6.xr) * 24.0 < value39 + a.widPx * 0.5 + gameHero6.radius * 0.75;
                                 } else {
-                                    var571 = false;
+                                    flag8 = false;
                                 }
-                                var var624: Bool;
-                                if (var571) {
-                                    var var574: Float;
+                                var flag9: Bool;
+                                if (flag8) {
+                                    var value40: Float;
                                     if (a.relativeTo == null) {
-                                        var574 = a.y;
+                                        value40 = a.y;
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             var aRelativeTo18: Entity = a.relativeTo;
-                                            var574 = (aRelativeTo18.cy + aRelativeTo18.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value40 = (aRelativeTo18.cy + aRelativeTo18.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var aRelativeTo19: Entity = a.relativeTo;
-                                            var574 = (aRelativeTo19.cy + aRelativeTo19.yr) * 24.0 - aRelativeTo19.hei * 0.5 + a.y;
+                                            value40 = (aRelativeTo19.cy + aRelativeTo19.yr) * 24.0 - aRelativeTo19.hei * 0.5 + a.y;
                                         }
                                     }
-                                    var624 = (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 >= var574 - a.heiPx * 0.5 - gameHero6.radius * 0.75;
+                                    flag9 = (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 >= value40 - a.heiPx * 0.5 - gameHero6.radius * 0.75;
                                 } else {
-                                    var624 = false;
+                                    flag9 = false;
                                 }
-                                if (var624) {
-                                    var var627: Float;
+                                if (flag9) {
+                                    var value41: Float;
                                     if (a.relativeTo == null) {
-                                        var627 = a.y;
+                                        value41 = a.y;
                                     } else {
                                         if (a.relativeTo.affects[0].length > 0) {
                                             var aRelativeTo20: Entity = a.relativeTo;
-                                            var627 = (aRelativeTo20.cy + aRelativeTo20.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                            value41 = (aRelativeTo20.cy + aRelativeTo20.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                         } else {
                                             var aRelativeTo21: Entity = a.relativeTo;
-                                            var627 = (aRelativeTo21.cy + aRelativeTo21.yr) * 24.0 - aRelativeTo21.hei * 0.5 + a.y;
+                                            value41 = (aRelativeTo21.cy + aRelativeTo21.yr) * 24.0 - aRelativeTo21.hei * 0.5 + a.y;
                                         }
                                     }
-                                    var116 = (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 < var627 + a.heiPx * 0.5 + gameHero6.radius * 0.75;
+                                    flag5 = (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5 < value41 + a.heiPx * 0.5 + gameHero6.radius * 0.75;
                                 } else {
-                                    var116 = false;
+                                    flag5 = false;
                                 }
                             }
                         }
                     }
                 } else {
-                    var116 = false;
+                    flag5 = false;
                 }
                 var animation4: spine.Animation;
-                var var68: spine.Event;
-                var var999: en.mob.boss.DookuBeastSpr;
-                var var1008: spine.AnimationState;
-                var var1012: spine.Animation;
-                var var1019: Bool;
-                var var1026: spine.AnimationState.TrackEntry;
-                var var1029: Array<Dynamic>;
-                var var1031: Int;
-                var var1047: spine.AnimationState.EventQueue;
-                var var1054: spine.AnimationState.EventQueue;
-                var var1063: spine.AnimationState.TrackEntry;
-                var var1064: spine.AnimationState.EventQueue;
-                var var1065: Array<Dynamic>;
-                var var1067: Dynamic;
-                var var1069: Array<Dynamic>;
-                var var1075: spine.AnimationState.TrackEntry;
-                var var1076: spine.AnimationState.EventQueue;
-                var var1077: Array<Dynamic>;
-                var var1079: Dynamic;
-                var var1081: Array<Dynamic>;
-                var var1087: spine.AnimationState.TrackEntry;
-                var var1107: Float;
-                var var1108: spine.AnimationStateData;
-                var var1109: spine.Animation;
-                var var1116: spine.AnimationStateData.AnimationStateDataKey;
-                var var1117: Float;
-                var var1121: Array<Dynamic>;
-                var var1122: Float;
-                var var1124: Int;
-                var var1130: Dynamic;
-                var var1131: spine.AnimationStateData.AnimationStateDataKey;
-                var var1133: Dynamic;
-                var var1134: Float;
-                var var1141: spine.AnimationState.TrackEntry;
-                var var1144: Array<Dynamic>;
-                var var1146: Int;
-                var var1159: spine.AnimationState.EventQueue;
-                var var1181: Array<Float>;
-                var var1186: spine.AnimationState.EventQueue;
-                var var1195: spine.AnimationState.EventQueue;
-                var var1198: Array<Dynamic>;
-                var var1200: Array<Dynamic>;
-                var var1201: Int;
-                var var1203: Dynamic;
-                var var1204: Int;
-                var var1207: Dynamic;
-                var var1208: spine.AnimationState.TrackEntry;
-                var var1213: Int;
-                var var1222: Int;
-                var var1231: Int;
-                var var1239: Int;
-                var var1249: Int;
-                var var1260: Int;
-                var var1267: Int;
-                var var1270: Dynamic;
-                var var1271: spine.Event;
-                var var1274: Int;
-                var var1282: Array<Dynamic>;
-                if (var116 && this._level.game.hero.canBeHitBy(this) && this._level.game.hero.affects[3].length <= 0) {
+                var event3: spine.Event;
+                var sprite: en.mob.boss.DookuBeastSpr;
+                var animationState: spine.AnimationState;
+                var animation: spine.Animation;
+                var flag10: Bool;
+                var trackEntry8: spine.AnimationState.TrackEntry;
+                var list: Array<Dynamic>;
+                var n30: Int;
+                var eventQueue: spine.AnimationState.EventQueue;
+                var eventQueue2: spine.AnimationState.EventQueue;
+                var trackEntry9: spine.AnimationState.TrackEntry;
+                var eventQueue3: spine.AnimationState.EventQueue;
+                var list2: Array<Dynamic>;
+                var obj: Dynamic;
+                var list3: Array<Dynamic>;
+                var trackEntry10: spine.AnimationState.TrackEntry;
+                var eventQueue4: spine.AnimationState.EventQueue;
+                var list4: Array<Dynamic>;
+                var obj2: Dynamic;
+                var list5: Array<Dynamic>;
+                var trackEntry11: spine.AnimationState.TrackEntry;
+                var value42: Float;
+                var animationStateData: spine.AnimationStateData;
+                var animation3: spine.Animation;
+                var animationStateDataKey: spine.AnimationStateData.AnimationStateDataKey;
+                var value43: Float;
+                var list6: Array<Dynamic>;
+                var value44: Float;
+                var n31: Int;
+                var obj3: Dynamic;
+                var animationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey;
+                var obj4: Dynamic;
+                var value45: Float;
+                var trackEntry12: spine.AnimationState.TrackEntry;
+                var list7: Array<Dynamic>;
+                var n32: Int;
+                var eventQueue5: spine.AnimationState.EventQueue;
+                var values: Array<Float>;
+                var eventQueue6: spine.AnimationState.EventQueue;
+                var eventQueue7: spine.AnimationState.EventQueue;
+                var list8: Array<Dynamic>;
+                var list9: Array<Dynamic>;
+                var n33: Int;
+                var obj5: Dynamic;
+                var n34: Int;
+                var obj6: Dynamic;
+                var trackEntry13: spine.AnimationState.TrackEntry;
+                var n35: Int;
+                var n36: Int;
+                var n37: Int;
+                var n38: Int;
+                var n39: Int;
+                var n40: Int;
+                var n41: Int;
+                var obj7: Dynamic;
+                var event4: spine.Event;
+                var n42: Int;
+                var list10: Array<Dynamic>;
+                if (flag5 && this._level.game.hero.canBeHitBy(this) && this._level.game.hero.affects[3].length <= 0) {
                     this._level.game.hero.collisionMode = CollisionMode.None;
                     var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
                     if (sprite4.dooku.cd == null || !sprite4.dooku.cd.fastCheck.exists(1629487104)) {
@@ -3068,24 +3068,24 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var cd3: tool.Cooldown = this.cd;
                     var frames=Math.ffloor(10.0*this.cd.baseFps*1000.0)/1000.0;var cdInst:tool.Cooldown.ToolCdInst=cd3.fastCheck.get(1646264320);if(cdInst==null || !(frames<cdInst.frames) || !false){if(frames<=0.0 && cdInst!=null){if(cdInst!=null){cd3.cdList.remove(cdInst);cdInst.frames=0.0;cd3.fastCheck.remove(cdInst.k);}}else if(cdInst!=null){cdInst.frames=frames;}else{var ci=new tool.Cooldown.ToolCdInst(1646264320,frames);cd3.fastCheck.set(1646264320,ci);cd3.cdList.push(ci);}}
-                    var tryGetAtlas2: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
-                    var var942: Null<Float> = 0.5;
-                    var var75: Null<Float> = 0.5;
-                    var __dcNp: Null<h2d.Object> = null;        var __dcNs: Null<Bool> = null;                    if (var75 == null) {
-                        var75 = 0.0;
+                    var tryGetAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
+                    var centerFactorX4: Null<Float> = 0.5;
+                    var x2: Null<Float> = 0.5;
+                    var __dcNp: Null<h2d.Object> = null;        var __dcNs: Null<Bool> = null;                    if (x2 == null) {
+                        x2 = 0.0;
                     }
-                    if (var942 == null) {
-                        var942 = 0.0;
+                    if (centerFactorX4 == null) {
+                        centerFactorX4 = 0.0;
                     }
-                    var hSprite: HSprite = new HSprite(tryGetAtlas2, "dookuFist",0);
+                    var hSprite: HSprite = new HSprite(tryGetAtlas, "dookuFist",0);
                     if (__dcNp != null) {
                         __dcNp.addChild(hSprite);
                     }
-                    var pivot2: SpritePivot = hSprite.pivot;
-                    pivot2.centerFactorX = cast(var942, Float);
-                    pivot2.centerFactorY = cast(var75, Float);
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
+                    var pivot: SpritePivot = hSprite.pivot;
+                    pivot.centerFactorX = cast(centerFactorX4, Float);
+                    pivot.centerFactorY = cast(x2, Float);
+                    pivot.usingFactor = true;
+                    pivot.isUndefined = false;
                     if (__dcNs != null) {
                         hSprite.smooth = __dcNs;
                     }
@@ -3105,11 +3105,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         gameController.parent.gc.rumble(0.2, 0.1);
                     }
                     this.onLastAnimEnd = function() {
-                        var __lam0: tool.atk.AttackData;
-                        var var247: Bool;
-                        var var59: spine.AnimationState.TrackEntry;
-                        var var289: spine.AnimationState.TrackEntry;
-                        var var431: Int;
+                        var fromMob: tool.atk.AttackData;
+                        var flag11: Bool;
+                        var trackEntry14: spine.AnimationState.TrackEntry;
+                        var trackEntry15: spine.AnimationState.TrackEntry;
+                        var value30: Int;
                         this._level.viewport.shakeS(0.2, 0.5, 1.3);
                         var gameHero: en.Hero = this._level.game.hero;
                         if(gameHero.spr==null || !(this._level.game.hero.life>0)){        tool.log.LogUtils.logWarning("Hero Spr null or hero dead in dooku beast grab last anim end", cast { fileName: "src/en/mob/boss/DookuBeast.hx", lineNumber: 1757, className: "en.mob.boss.DookuBeast", methodName: "initSkills" }); return;}
@@ -3121,11 +3121,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         this._level.game.hero.setAffectS(63, cast(this.grabInf.props.duration, Float));
                         this._level.game.hero.setAffectS(0, cast(this.grabInf.props.duration, Float));
                         this._level.game.hero.interruptHeroSkills();
-                        __lam0 = tool.atk.AttackUtils.createFromMob(this, this.grabInf.power, null);
-                        __lam0.addTag(7);
-                        __lam0.addTag(5);
-                        __lam0.addTag(9);
-                        tool.atk.AttackUtils.hit(__lam0, this._level.game.hero);
+                        fromMob = tool.atk.AttackUtils.createFromMob(this, this.grabInf.power, null);
+                        fromMob.addTag(7);
+                        fromMob.addTag(5);
+                        fromMob.addTag(9);
+                        tool.atk.AttackUtils.hit(fromMob, this._level.game.hero);
                         var gameHero5: en.Hero = this._level.game.hero;
                         var gameHero2: en.Hero = this._level.game.hero;
                         this._level.fx.landHeavy((gameHero5.cx + gameHero5.xr) * 24.0, (gameHero2.cy + gameHero2.yr) * 24.0, null, null);
@@ -3149,45 +3149,45 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var cd2: tool.Cooldown = this.cd;
                         cd2._unsetK(1646264320);
                         this.onLastAnimEnd = function() {
-                            var var23: spine.AnimationState.TrackEntry;
+                            var value15: spine.AnimationState.TrackEntry;
                             var tracks2: Array<Dynamic>;
                             var length2: Int;
                             var queue2: spine.AnimationState.EventQueue;
                             var queue3: spine.AnimationState.EventQueue;
                             var tracks8: spine.AnimationState.TrackEntry;
                             var queue4: spine.AnimationState.EventQueue;
-                            var var106: spine.AnimationState.TrackEntry;
+                            var inf6: spine.AnimationState.TrackEntry;
                             var queue5: spine.AnimationState.EventQueue;
-                            var var137: Float;
+                            var value46: Float;
                             var data2: spine.AnimationStateData;
                             var animation2: spine.Animation;
-                            var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey;
-                            var defaultMix2: Float;
+                            var tempAnimationStateDataKey: spine.AnimationStateData.AnimationStateDataKey;
+                            var defaultMix: Float;
                             var get2: Array<Dynamic>;
-                            var var41: Float;
+                            var value14: Float;
                             var length3: Int;
-                            var var44: spine.AnimationState.TrackEntry;
+                            var fn: spine.AnimationState.TrackEntry;
                             var tracks3: Array<Dynamic>;
                             var length4: Int;
                             var queue6: spine.AnimationState.EventQueue;
                             var timelinesRotation2: Array<Float>;
                             var objects3: Array<Dynamic>;
                             var listeners2: Array<Dynamic>;
-                            var var219: Int;
+                            var trackEntry4: Int;
                             var dyn: Dynamic;
-                            var var222: Int;
+                            var magmaBallSpeed2: Int;
                             var dyn2: Dynamic;
-                            var var226: spine.AnimationState.TrackEntry;
-                            var var230: Int;
-                            var var238: Int;
-                            var var247: Int;
-                            var var255: Int;
-                            var var265: Int;
-                            var var276: Int;
-                            var var283: Int;
+                            var level2: spine.AnimationState.TrackEntry;
+                            var n43: Int;
+                            var n44: Int;
+                            var flag11: Int;
+                            var n25: Int;
+                            var n45: Int;
+                            var n18: Int;
+                            var n46: Int;
                             var dyn3: Dynamic;
-                            var var53: spine.Event;
-                            var var289: Int;
+                            var trackEntry7: spine.Event;
+                            var trackEntry15: Int;
                             var objects2: Array<Dynamic>;
                             this.onLastAnimEnd = null;
                             this.head.visible = true;
@@ -3201,52 +3201,52 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         };
                     };
                 } else {
-                    var999 = this.sprite;
-                    if (var999.dooku.cd == null || !var999.dooku.cd.fastCheck.exists(1629487104)) {
+                    sprite = this.sprite;
+                    if (sprite.dooku.cd == null || !sprite.dooku.cd.fastCheck.exists(1629487104)) {
                         {
-                            var999.anim.state.setAnimationByName(0, "atkGrabMissed", false);
+                            sprite.anim.state.setAnimationByName(0, "atkGrabMissed", false);
                         }
                     }
                     this.onLastAnimEnd = function() {
-                        var var23: spine.AnimationState.TrackEntry;
+                        var value15: spine.AnimationState.TrackEntry;
                         var tracks2: Array<Dynamic>;
                         var length2: Int;
                         var queue2: spine.AnimationState.EventQueue;
                         var queue3: spine.AnimationState.EventQueue;
                         var tracks8: spine.AnimationState.TrackEntry;
                         var queue4: spine.AnimationState.EventQueue;
-                        var var106: spine.AnimationState.TrackEntry;
+                        var inf6: spine.AnimationState.TrackEntry;
                         var queue5: spine.AnimationState.EventQueue;
-                        var var137: Float;
+                        var value46: Float;
                         var data2: spine.AnimationStateData;
                         var animation2: spine.Animation;
-                        var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey;
-                        var defaultMix2: Float;
+                        var tempAnimationStateDataKey: spine.AnimationStateData.AnimationStateDataKey;
+                        var defaultMix: Float;
                         var get2: Array<Dynamic>;
-                        var var41: Float;
+                        var value14: Float;
                         var length3: Int;
-                        var var44: spine.AnimationState.TrackEntry;
+                        var fn: spine.AnimationState.TrackEntry;
                         var tracks3: Array<Dynamic>;
                         var length4: Int;
                         var queue6: spine.AnimationState.EventQueue;
                         var timelinesRotation2: Array<Float>;
                         var objects3: Array<Dynamic>;
                         var listeners2: Array<Dynamic>;
-                        var var219: Int;
+                        var trackEntry4: Int;
                         var dyn: Dynamic;
-                        var var222: Int;
+                        var magmaBallSpeed2: Int;
                         var dyn2: Dynamic;
-                        var var226: spine.AnimationState.TrackEntry;
-                        var var230: Int;
-                        var var238: Int;
-                        var var247: Int;
-                        var var255: Int;
-                        var var265: Int;
-                        var var276: Int;
-                        var var283: Int;
+                        var level2: spine.AnimationState.TrackEntry;
+                        var n43: Int;
+                        var n44: Int;
+                        var flag11: Int;
+                        var n25: Int;
+                        var n45: Int;
+                        var n18: Int;
+                        var n46: Int;
                         var dyn3: Dynamic;
-                        var var53: spine.Event;
-                        var var289: Int;
+                        var trackEntry7: spine.Event;
+                        var trackEntry15: Int;
                         var objects2: Array<Dynamic>;
                         this.onLastAnimEnd = null;
                         this.head.visible = true;
@@ -3362,94 +3362,94 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var largeCustomId: String;
             largeCustomId = "PhasePfLarge";
             if (this.bossRushModifiers.enabled) {
-                var var16: String;
-                var16 = smallCustomId + "Modified";
-                smallCustomId = var16;
-                var var44: String;
-                var44 = medCustomId + "Modified";
-                medCustomId = var44;
+                var str: String;
+                str = smallCustomId + "Modified";
+                smallCustomId = str;
+                var str2: String;
+                str2 = medCustomId + "Modified";
+                medCustomId = str2;
                 largeCustomId = largeCustomId + "Modified";
             }
             var pfT: en.inter.DookuBreakableFloor;
             pfT = null;
             if (m.kind == "CustomSpot" && m.customId == smallCustomId) {
-                var var19: pr.Level;
-                var19 = this._level;
-                var var52: Int;
-                var52 = this.combatRoom.x + m.cx;
-                var var55: Int;
-                var55 = this.combatRoom.y + m.cy;
-                var var21: Null<Int>;
-                var21 = -18;
+                var level2: pr.Level;
+                level2 = this._level;
+                var n: Int;
+                n = this.combatRoom.x + m.cx;
+                var n2: Int;
+                n2 = this.combatRoom.y + m.cy;
+                var n3: Null<Int>;
+                n3 = -18;
                 var rseed2: Rand;
                 rseed2 = this.rseed;
-                var var59: Float;
-                var59 = (rseed2.seed * 16807.0) % 2147483647.0;
-                rseed2.seed = var59;
-                var var27: Null<Float>;
-                var27 = ((Std.int(var59) & 1073741823) : Int) % 10007 / 10007.0 * 0.6;
-                if (var27 == null) {
-                    var27 = cast 0;
+                var seed: Float;
+                seed = (rseed2.seed * 16807.0) % 2147483647.0;
+                rseed2.seed = seed;
+                var value: Null<Float>;
+                value = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.6;
+                if (value == null) {
+                    value = cast 0;
                 }
-                if (var21 == null) {
-                    var21 = 0;
+                if (n3 == null) {
+                    n3 = 0;
                 }
                 var dookuBreakableFloor: en.inter.DookuBreakableFloor;
-                dookuBreakableFloor = new en.inter.DookuBreakableFloor(var19, var52, var55, "platformTemporaryLittle", var21, var27);
+                dookuBreakableFloor = new en.inter.DookuBreakableFloor(level2, n, n2, "platformTemporaryLittle", n3, value);
                 dookuBreakableFloor.init();
                 pfT = dookuBreakableFloor;
             }
             if (m.kind == "CustomSpot" && m.customId == medCustomId) {
-                var var75: pr.Level;
-                var75 = this._level;
-                var var79: Int;
-                var79 = this.combatRoom.x + m.cx;
-                var var83: Int;
-                var83 = this.combatRoom.y + m.cy;
-                var var85: Null<Int>;
-                var85 = -20;
+                var level3: pr.Level;
+                level3 = this._level;
+                var n4: Int;
+                n4 = this.combatRoom.x + m.cx;
+                var n5: Int;
+                n5 = this.combatRoom.y + m.cy;
+                var n6: Null<Int>;
+                n6 = -20;
                 var rseed3: Rand;
                 rseed3 = this.rseed;
-                var var91: Float;
-                var91 = (rseed3.seed * 16807.0) % 2147483647.0;
-                rseed3.seed = var91;
-                var var103: Null<Float>;
-                var103 = 0.6 + ((Std.int(var91) & 1073741823) : Int) % 10007 / 10007.0 * 0.7000000000000001;
-                if (var103 == null) {
-                    var103 = cast 0;
+                var seed2: Float;
+                seed2 = (rseed3.seed * 16807.0) % 2147483647.0;
+                rseed3.seed = seed2;
+                var value2: Null<Float>;
+                value2 = 0.6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * 0.7000000000000001;
+                if (value2 == null) {
+                    value2 = cast 0;
                 }
-                if (var85 == null) {
-                    var85 = 0;
+                if (n6 == null) {
+                    n6 = 0;
                 }
                 var dookuBreakableFloor2: en.inter.DookuBreakableFloor;
-                dookuBreakableFloor2 = new en.inter.DookuBreakableFloor(var75, var79, var83, "platformTemporaryMedium", var85, var103);
+                dookuBreakableFloor2 = new en.inter.DookuBreakableFloor(level3, n4, n5, "platformTemporaryMedium", n6, value2);
                 dookuBreakableFloor2.init();
                 pfT = dookuBreakableFloor2;
             }
             if (m.kind == "CustomSpot" && m.customId == largeCustomId) {
-                var var114: pr.Level;
-                var114 = this._level;
-                var var118: Int;
-                var118 = this.combatRoom.x + m.cx;
-                var var122: Int;
-                var122 = this.combatRoom.y + m.cy;
-                var var124: Null<Int>;
-                var124 = -25;
+                var level4: pr.Level;
+                level4 = this._level;
+                var n7: Int;
+                n7 = this.combatRoom.x + m.cx;
+                var n8: Int;
+                n8 = this.combatRoom.y + m.cy;
+                var n9: Null<Int>;
+                n9 = -25;
                 var rseed4: Rand;
                 rseed4 = this.rseed;
-                var var130: Float;
-                var130 = (rseed4.seed * 16807.0) % 2147483647.0;
-                rseed4.seed = var130;
-                var var143: Null<Float>;
-                var143 = 1.6 + ((Std.int(var130) & 1073741823) : Int) % 10007 / 10007.0 * 0.8999999999999999;
-                if (var143 == null) {
-                    var143 = cast 0;
+                var seed3: Float;
+                seed3 = (rseed4.seed * 16807.0) % 2147483647.0;
+                rseed4.seed = seed3;
+                var value3: Null<Float>;
+                value3 = 1.6 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.8999999999999999;
+                if (value3 == null) {
+                    value3 = cast 0;
                 }
-                if (var124 == null) {
-                    var124 = 0;
+                if (n9 == null) {
+                    n9 = 0;
                 }
                 var dookuBreakableFloor3: en.inter.DookuBreakableFloor;
-                dookuBreakableFloor3 = new en.inter.DookuBreakableFloor(var114, var118, var122, "platformTemporaryBig", var124, var143);
+                dookuBreakableFloor3 = new en.inter.DookuBreakableFloor(level4, n7, n8, "platformTemporaryBig", n9, value3);
                 dookuBreakableFloor3.init();
                 pfT = dookuBreakableFloor3;
                 var pointer: Pointer;
@@ -3480,240 +3480,240 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._team == null) {
             e = null;
         } else {
-            var var78: tool.Team = this._team;
-            e = var78.opponentsIterator.reset(var78);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var var16: Bool;
+            var flag: Bool;
             var e1: Entity;
             e1 = e.next();
             if (e1 != this && e1.life > 0) {
                 if (!(e1.life > 0 && !e1.destroyed)) {
-                    var16 = false;
+                    flag = false;
                 } else {
                     if (e1.useRectHitbox) {
-                        var var24: Bool;
+                        var flag2: Bool;
                         if (a.isCircle) {
-                            var var81: Float;
+                            var value: Float;
                             if (a.relativeTo == null) {
-                                var81 = a.x;
+                                value = a.x;
                             } else {
                                 var aRelativeTo: Entity;
                                 aRelativeTo = a.relativeTo;
-                                var81 = (aRelativeTo.cx + aRelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value = (aRelativeTo.cx + aRelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            if (var81 >= (e1.cx + e1.xr) * 24.0 - e1.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                var var106: Float;
+                            if (value >= (e1.cx + e1.xr) * 24.0 - e1.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var value2: Float;
                                 if (a.relativeTo == null) {
-                                    var106 = a.x;
+                                    value2 = a.x;
                                 } else {
                                     var aRelativeTo2: Entity;
                                     aRelativeTo2 = a.relativeTo;
-                                    var106 = (aRelativeTo2.cx + aRelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value2 = (aRelativeTo2.cx + aRelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                var24 = var106 < (e1.cx + e1.xr) * 24.0 + e1.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < (e1.cx + e1.xr) * 24.0 + e1.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var24 = false;
+                                flag2 = false;
                             }
-                            var var29: Bool;
-                            if (var24) {
-                                var var134: Float;
+                            var flag3: Bool;
+                            if (flag2) {
+                                var value3: Float;
                                 if (a.relativeTo == null) {
-                                    var134 = a.y;
+                                    value3 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo3: Entity;
                                         aRelativeTo3 = a.relativeTo;
-                                        var134 = (aRelativeTo3.cy + aRelativeTo3.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value3 = (aRelativeTo3.cy + aRelativeTo3.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo4: Entity;
                                         aRelativeTo4 = a.relativeTo;
-                                        var134 = (aRelativeTo4.cy + aRelativeTo4.yr) * 24.0 - aRelativeTo4.hei * 0.5 + a.y;
+                                        value3 = (aRelativeTo4.cy + aRelativeTo4.yr) * 24.0 - aRelativeTo4.hei * 0.5 + a.y;
                                     }
                                 }
-                                var29 = var134 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var29 = false;
+                                flag3 = false;
                             }
-                            if (var29) {
-                                var var184: Float;
+                            if (flag3) {
+                                var value4: Float;
                                 if (a.relativeTo == null) {
-                                    var184 = a.y;
+                                    value4 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo5: Entity;
                                         aRelativeTo5 = a.relativeTo;
-                                        var184 = (aRelativeTo5.cy + aRelativeTo5.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value4 = (aRelativeTo5.cy + aRelativeTo5.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo6: Entity;
                                         aRelativeTo6 = a.relativeTo;
-                                        var184 = (aRelativeTo6.cy + aRelativeTo6.yr) * 24.0 - aRelativeTo6.hei * 0.5 + a.y;
+                                        value4 = (aRelativeTo6.cy + aRelativeTo6.yr) * 24.0 - aRelativeTo6.hei * 0.5 + a.y;
                                     }
                                 }
-                                var16 = var184 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value4 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var16 = false;
+                                flag = false;
                             }
                         } else {
-                            var var239: Float;
+                            var value5: Float;
                             if (a.relativeTo == null) {
-                                var239 = a.x;
+                                value5 = a.x;
                             } else {
                                 var aRelativeTo7: Entity;
                                 aRelativeTo7 = a.relativeTo;
-                                var239 = (aRelativeTo7.cx + aRelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value5 = (aRelativeTo7.cx + aRelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            if (var239 >= (e1.cx + e1.xr) * 24.0 - e1.radius - a.widPx * 0.5) {
-                                var var262: Float;
+                            if (value5 >= (e1.cx + e1.xr) * 24.0 - e1.radius - a.widPx * 0.5) {
+                                var value6: Float;
                                 if (a.relativeTo == null) {
-                                    var262 = a.x;
+                                    value6 = a.x;
                                 } else {
                                     var aRelativeTo8: Entity;
                                     aRelativeTo8 = a.relativeTo;
-                                    var262 = (aRelativeTo8.cx + aRelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value6 = (aRelativeTo8.cx + aRelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                var24 = var262 < (e1.cx + e1.xr) * 24.0 + e1.radius + a.widPx * 0.5;
+                                flag2 = value6 < (e1.cx + e1.xr) * 24.0 + e1.radius + a.widPx * 0.5;
                             } else {
-                                var24 = false;
+                                flag2 = false;
                             }
-                            var var331: Bool;
-                            if (var24) {
-                                var var285: Float;
+                            var flag4: Bool;
+                            if (flag2) {
+                                var value7: Float;
                                 if (a.relativeTo == null) {
-                                    var285 = a.y;
+                                    value7 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo9: Entity;
                                         aRelativeTo9 = a.relativeTo;
-                                        var285 = (aRelativeTo9.cy + aRelativeTo9.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value7 = (aRelativeTo9.cy + aRelativeTo9.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo10: Entity;
                                         aRelativeTo10 = a.relativeTo;
-                                        var285 = (aRelativeTo10.cy + aRelativeTo10.yr) * 24.0 - aRelativeTo10.hei * 0.5 + a.y;
+                                        value7 = (aRelativeTo10.cy + aRelativeTo10.yr) * 24.0 - aRelativeTo10.hei * 0.5 + a.y;
                                     }
                                 }
-                                var331 = var285 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a.heiPx * 0.5;
+                                flag4 = value7 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a.heiPx * 0.5;
                             } else {
-                                var331 = false;
+                                flag4 = false;
                             }
-                            if (var331) {
-                                var var333: Float;
+                            if (flag4) {
+                                var value8: Float;
                                 if (a.relativeTo == null) {
-                                    var333 = a.y;
+                                    value8 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo11: Entity;
                                         aRelativeTo11 = a.relativeTo;
-                                        var333 = (aRelativeTo11.cy + aRelativeTo11.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value8 = (aRelativeTo11.cy + aRelativeTo11.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo12: Entity;
                                         aRelativeTo12 = a.relativeTo;
-                                        var333 = (aRelativeTo12.cy + aRelativeTo12.yr) * 24.0 - aRelativeTo12.hei * 0.5 + a.y;
+                                        value8 = (aRelativeTo12.cy + aRelativeTo12.yr) * 24.0 - aRelativeTo12.hei * 0.5 + a.y;
                                     }
                                 }
-                                var16 = var333 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.heiPx * 0.5;
+                                flag = value8 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.heiPx * 0.5;
                             } else {
-                                var16 = false;
+                                flag = false;
                             }
                         }
                     } else {
-                        var var24: Bool;
+                        var flag2: Bool;
                         if (a.isCircle) {
-                            var var383: Float;
+                            var value9: Float;
                             if (a.relativeTo == null) {
-                                var383 = a.x;
+                                value9 = a.x;
                             } else {
                                 var aRelativeTo13: Entity;
                                 aRelativeTo13 = a.relativeTo;
-                                var383 = (aRelativeTo13.cx + aRelativeTo13.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value9 = (aRelativeTo13.cx + aRelativeTo13.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            var var397: Float;
+                            var value10: Float;
                             if (a.relativeTo == null) {
-                                var397 = a.y;
+                                value10 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
                                     var aRelativeTo14: Entity;
                                     aRelativeTo14 = a.relativeTo;
-                                    var397 = (aRelativeTo14.cy + aRelativeTo14.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                    value10 = (aRelativeTo14.cy + aRelativeTo14.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
                                     var aRelativeTo15: Entity;
                                     aRelativeTo15 = a.relativeTo;
-                                    var397 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
+                                    value10 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
                                 }
                             }
-                            var var432: Float;
-                            var432 = (e1.cx + e1.xr) * 24.0;
-                            var var441: Float;
-                            var441 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                            var16 = (var383 - var432) * (var383 - var432) + (var397 - var441) * (var397 - var441) <= (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                            var value11: Float;
+                            value11 = (e1.cx + e1.xr) * 24.0;
+                            var value12: Float;
+                            value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
                         } else {
-                            var var468: Float;
+                            var value13: Float;
                             if (a.relativeTo == null) {
-                                var468 = a.x;
+                                value13 = a.x;
                             } else {
                                 var aRelativeTo16: Entity;
                                 aRelativeTo16 = a.relativeTo;
-                                var468 = (aRelativeTo16.cx + aRelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value13 = (aRelativeTo16.cx + aRelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            if ((e1.cx + e1.xr) * 24.0 >= var468 - a.widPx * 0.5 - e1.radius * 0.75) {
-                                var var495: Float;
+                            if ((e1.cx + e1.xr) * 24.0 >= value13 - a.widPx * 0.5 - e1.radius * 0.75) {
+                                var value14: Float;
                                 if (a.relativeTo == null) {
-                                    var495 = a.x;
+                                    value14 = a.x;
                                 } else {
                                     var aRelativeTo17: Entity;
                                     aRelativeTo17 = a.relativeTo;
-                                    var495 = (aRelativeTo17.cx + aRelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value14 = (aRelativeTo17.cx + aRelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                var24 = (e1.cx + e1.xr) * 24.0 < var495 + a.widPx * 0.5 + e1.radius * 0.75;
+                                flag2 = (e1.cx + e1.xr) * 24.0 < value14 + a.widPx * 0.5 + e1.radius * 0.75;
                             } else {
-                                var24 = false;
+                                flag2 = false;
                             }
-                            var var570: Bool;
-                            if (var24) {
-                                var var522: Float;
+                            var flag5: Bool;
+                            if (flag2) {
+                                var value15: Float;
                                 if (a.relativeTo == null) {
-                                    var522 = a.y;
+                                    value15 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo18: Entity;
                                         aRelativeTo18 = a.relativeTo;
-                                        var522 = (aRelativeTo18.cy + aRelativeTo18.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value15 = (aRelativeTo18.cy + aRelativeTo18.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo19: Entity;
                                         aRelativeTo19 = a.relativeTo;
-                                        var522 = (aRelativeTo19.cy + aRelativeTo19.yr) * 24.0 - aRelativeTo19.hei * 0.5 + a.y;
+                                        value15 = (aRelativeTo19.cy + aRelativeTo19.yr) * 24.0 - aRelativeTo19.hei * 0.5 + a.y;
                                     }
                                 }
-                                var570 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= var522 - a.heiPx * 0.5 - e1.radius * 0.75;
+                                flag5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= value15 - a.heiPx * 0.5 - e1.radius * 0.75;
                             } else {
-                                var570 = false;
+                                flag5 = false;
                             }
-                            if (var570) {
-                                var var573: Float;
+                            if (flag5) {
+                                var value16: Float;
                                 if (a.relativeTo == null) {
-                                    var573 = a.y;
+                                    value16 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo20: Entity;
                                         aRelativeTo20 = a.relativeTo;
-                                        var573 = (aRelativeTo20.cy + aRelativeTo20.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value16 = (aRelativeTo20.cy + aRelativeTo20.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo21: Entity;
                                         aRelativeTo21 = a.relativeTo;
-                                        var573 = (aRelativeTo21.cy + aRelativeTo21.yr) * 24.0 - aRelativeTo21.hei * 0.5 + a.y;
+                                        value16 = (aRelativeTo21.cy + aRelativeTo21.yr) * 24.0 - aRelativeTo21.hei * 0.5 + a.y;
                                     }
                                 }
-                                var16 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < var573 + a.heiPx * 0.5 + e1.radius * 0.75;
+                                flag = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < value16 + a.heiPx * 0.5 + e1.radius * 0.75;
                             } else {
-                                var16 = false;
+                                flag = false;
                             }
                         }
                     }
                 }
             } else {
-                var16 = false;
+                flag = false;
             }
-            if (var16 && super.isOpponent(e1)) {
+            if (flag && super.isOpponent(e1)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.phaseAttackEndInf.power, null);
                 atk.addTag(9);
                 atk.addTag(7);
@@ -3724,15 +3724,15 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.floatingPlatforms[0].killPf(cast 7, 0, true);
         this.floatingPlatforms[1].killPf(cast 0, 0, true);
         this.floatingPlatforms[2].killPf(cast 7, 0, true);
-        var var646: Null<Float> = 0.35;
-        var var40: Null<Float> = cast 2;
-        if (var40 == null) {
-            var40 = 0.1;
+        var value17: Null<Float> = 0.35;
+        var value18: Null<Float> = cast 2;
+        if (value18 == null) {
+            value18 = 0.1;
         }
-        if (var646 == null) {
-            var646 = 0.35;
+        if (value17 == null) {
+            value17 = 0.35;
         }
-        this._level.fx.customMask(10092544, cast(var646, Float), 0.04, cast(var40, Float), cast(var40, Float) * 1.5, null);
+        this._level.fx.customMask(10092544, cast(value17, Float), 0.04, cast(value18, Float), cast(value18, Float) * 1.5, null);
         this._level.viewport.cancelShake();
         this._level.viewport.shakeS(2.0, 2.0, 2.0);
         var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
@@ -3822,14 +3822,14 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             dookuRock.init();
             bu = dookuRock;
         }
-        var audioTmp3 = this._level.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEventAt((cast loaderTmp3.loadCache("sfx/enm/purpleDLC_dookuBeast_wallRocks_release.wav", hxd.res.Sound) : hxd.res.Sound), this.get_headX(), this.get_headY(), null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/purpleDLC_dookuBeast_wallRocks_release.wav", hxd.res.Sound) : hxd.res.Sound), this.get_headX(), this.get_headY(), null, null, null);
         bu.initOrigin(x, y);
-        var rseed2: Rand = this.rseed;
-        var var55: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var55;
-        bu.dy = -1.0 * (0.8 + ((Std.int(var55) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999);
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        bu.dy = -1.0 * (0.8 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999);
         bu.dx = vel;
     }
 
@@ -3896,14 +3896,14 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case Idle:
                 return 0.0;
             case HeadLaser:
-                var var20: Int = 0;
+                var n: Int = 0;
                 var floatingPlatforms2: Array<en.inter.DookuBreakableFloor> = cast this.floatingPlatforms;
                 while (true) {
-                    if (var20 >= floatingPlatforms2.length) {
+                    if (n >= floatingPlatforms2.length) {
                         break;
                     }
-                    pf = floatingPlatforms2[var20];
-                    var20++;
+                    pf = floatingPlatforms2[n];
+                    n++;
                     if (pf.cd != null && (pf.cd.fastCheck.exists(1623195648) || pf.cd.fastCheck.exists(834666496))) {
                         return 1000.0;
                     }
@@ -3912,51 +3912,51 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "headLaser";
                 }
-                var var17: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-                return var17.framesToSec(var17.coolDownF);
+                var downcast: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+                return downcast.framesToSec(downcast.coolDownF);
             case OnHeroHeadLaser:
                 var oldSkill2: OldSkill = super.getOldSkill("onHeroHeadLaser");
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "onHeroHeadLaser";
                 }
-                var var44: tool.skill.OldMobSkill = Std.downcast(oldSkill2, tool.skill.OldMobSkill);
-                return var44.framesToSec(var44.coolDownF);
+                var downcast2: tool.skill.OldMobSkill = Std.downcast(oldSkill2, tool.skill.OldMobSkill);
+                return downcast2.framesToSec(downcast2.coolDownF);
             case TargetedHeadLaser:
                 var oldSkill3: OldSkill = super.getOldSkill("targetHeadLaser");
                 if (!Std.is(oldSkill3, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "targetHeadLaser";
                 }
-                var var56: tool.skill.OldMobSkill = Std.downcast(oldSkill3, tool.skill.OldMobSkill);
-                return var56.framesToSec(var56.coolDownF);
+                var downcast3: tool.skill.OldMobSkill = Std.downcast(oldSkill3, tool.skill.OldMobSkill);
+                return downcast3.framesToSec(downcast3.coolDownF);
             case ScreenFlight:
                 var oldSkill4: OldSkill = super.getOldSkill("screenFlight");
                 if (!Std.is(oldSkill4, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "screenFlight";
                 }
-                var var68: tool.skill.OldMobSkill = Std.downcast(oldSkill4, tool.skill.OldMobSkill);
-                return var68.framesToSec(var68.coolDownF);
+                var downcast4: tool.skill.OldMobSkill = Std.downcast(oldSkill4, tool.skill.OldMobSkill);
+                return downcast4.framesToSec(downcast4.coolDownF);
             case SpawnMobs:
-                var var71: Int = 0;
-                var var75: Array<en.Mob> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
+                var n2: Int = 0;
+                var inlineL41: Array<en.Mob> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
                 while (true) {
-                    if (var71 >= var75.length) {
+                    if (n2 >= inlineL41.length) {
                         break;
                     }
                     var m: en.Mob;
-                    m = var75[var71];
-                    var71++;
+                    m = inlineL41[n2];
+                    n2++;
                     if (m != this) {
                         return 1000.0;
                     }
                 }
-                var var81: Int = 0;
+                var n3: Int = 0;
                 var floatingPlatforms3: Array<en.inter.DookuBreakableFloor> = cast this.floatingPlatforms;
                 while (true) {
-                    if (var81 >= floatingPlatforms3.length) {
+                    if (n3 >= floatingPlatforms3.length) {
                         break;
                     }
-                    pf = floatingPlatforms3[var81];
-                    var81++;
+                    pf = floatingPlatforms3[n3];
+                    n3++;
                     if (pf.cd != null && (pf.cd.fastCheck.exists(1623195648) || pf.cd.fastCheck.exists(834666496))) {
                         return 1000.0;
                     }
@@ -3968,8 +3968,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (!Std.is(oldSkill6, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "wallRocks";
                 }
-                var var110: tool.skill.OldMobSkill = Std.downcast(oldSkill6, tool.skill.OldMobSkill);
-                return var110.framesToSec(var110.coolDownF);
+                var downcast5: tool.skill.OldMobSkill = Std.downcast(oldSkill6, tool.skill.OldMobSkill);
+                return downcast5.framesToSec(downcast5.coolDownF);
             case GrabWall:
                 return 0.0;
             case PfStompFromBg:
@@ -3987,38 +3987,38 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (!Std.is(oldSkill7, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "fireBall";
                 }
-                var var128: tool.skill.OldMobSkill = Std.downcast(oldSkill7, tool.skill.OldMobSkill);
-                return var128.framesToSec(var128.coolDownF);
+                var downcast6: tool.skill.OldMobSkill = Std.downcast(oldSkill7, tool.skill.OldMobSkill);
+                return downcast6.framesToSec(downcast6.coolDownF);
             case KindleFire:
                 var oldSkill8: OldSkill = super.getOldSkill("kindleFire");
                 if (!Std.is(oldSkill8, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "kindleFire";
                 }
-                var var140: tool.skill.OldMobSkill = Std.downcast(oldSkill8, tool.skill.OldMobSkill);
-                return var140.framesToSec(var140.coolDownF);
+                var downcast7: tool.skill.OldMobSkill = Std.downcast(oldSkill8, tool.skill.OldMobSkill);
+                return downcast7.framesToSec(downcast7.coolDownF);
             case BatVolley:
                 var oldSkill9: OldSkill = super.getOldSkill("batVolley");
                 if (!Std.is(oldSkill9, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "batVolley";
                 }
-                var var152: tool.skill.OldMobSkill = Std.downcast(oldSkill9, tool.skill.OldMobSkill);
-                return var152.framesToSec(var152.coolDownF);
+                var downcast8: tool.skill.OldMobSkill = Std.downcast(oldSkill9, tool.skill.OldMobSkill);
+                return downcast8.framesToSec(downcast8.coolDownF);
             case Grab:
                 var oldSkill10: OldSkill = super.getOldSkill("grab");
                 if (!Std.is(oldSkill10, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "grab";
                 }
-                var var164: tool.skill.OldMobSkill = Std.downcast(oldSkill10, tool.skill.OldMobSkill);
-                return var164.framesToSec(var164.coolDownF);
+                var downcast9: tool.skill.OldMobSkill = Std.downcast(oldSkill10, tool.skill.OldMobSkill);
+                return downcast9.framesToSec(downcast9.coolDownF);
             default:
                 return 0.0;
         }
     }
 
     public function createAlly(posX: Int, posY: Int, k: String, elite: Null<Bool> = false): en.Mob {
-        var var7: pr.Level = this._level;
-        var var11: LevelMap = (this._level == null ? null : this._level.map);
-        var e: en.Mob = en.Mob.create(k, var7, posX, posY, var11.mobDmgTier);
+        var level2: pr.Level = this._level;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var e: en.Mob = en.Mob.create(k, level2, posX, posY, levelMap.mobDmgTier);
         e.setAffectS(35, 99999.0);
         e.setAffectS(63, 3.0);
         e.setNemesisTarget(this.aTarget);
@@ -4026,8 +4026,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         e.disableSplatter = true;
         e.forceBodyPart = true;
         var i: Int = 0;
-        var countAffect2: Int = super.countAffect(115);
-        while (i < countAffect2) {
+        var countAffect: Int = super.countAffect(115);
+        while (i < countAffect) {
             i++;
             e.setAffectS(115, 99999.0, cast 0, null);
         }
@@ -4123,18 +4123,18 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.forcedNextAttack = null;
         } else {
             var phaseDeck: RandDeck = (this.bossLevel < 2 ? this.phase1Action : this.phase2Action);
-            var var18: en.mob.boss.DookuBeastAction;
+            var nextAnticipatedAttack: en.mob.boss.DookuBeastAction;
             if (this.nextAnticipatedAttack != null) {
-                var18 = this.nextAnticipatedAttack;
-                newAction = var18;
+                nextAnticipatedAttack = this.nextAnticipatedAttack;
+                newAction = nextAnticipatedAttack;
             } else {
-                var18 = phaseDeck.pop();
-                newAction = var18;
+                nextAnticipatedAttack = phaseDeck.pop();
+                newAction = nextAnticipatedAttack;
             }
             if (this.checkAllActionInCD(phaseDeck)) {
                 this.resetAndWait(cast 1);
             }
-            if (var18 != null) {
+            if (nextAnticipatedAttack != null) {
                 while (this.getActionCooldown(newAction) > 0.0) {
                     newAction = phaseDeck.pop();
                 }
@@ -4290,9 +4290,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.3, 1.0);
         }
-        var audioTmp4 = this._level.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_shout.wav", hxd.res.Sound) : hxd.res.Sound), this.get_headX(), this.get_headY(), null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_shout.wav", hxd.res.Sound) : hxd.res.Sound), this.get_headX(), this.get_headY(), null, null, null);
     }
 
     public override function canLevelUp(): Bool {
@@ -4379,7 +4379,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function colorBlink(c: Int, pow_: Null<Float> = 1.0, t: Null<Float> = 0.1): Void {
-        var var6: Null<Float> = cast(pow_, Float) / 1.5;
+        var value: Null<Float> = cast(pow_, Float) / 1.5;
         var spr: HSprite = (this.damageSprOverride != null ? this.damageSprOverride : this.spr);
         if (this.destroyed || spr == null) {
             return;
@@ -4388,7 +4388,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.sprite.anim.set_colorMatrix(h3d.Matrix.I());
         }
         var powers: hl.NativeArray<Null<Float>> = new hl.NativeArray<Null<Float>>(1);
-        powers[0] = var6;
+        powers[0] = value;
         var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
             return blinkPow[0];
@@ -4411,7 +4411,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.sprite.anim.set_colorMatrix(this.colorMatrix);
     };
-        this.head.colorBlink(c, var6, t);
+        this.head.colorBlink(c, value, t);
     }
 
     public function getPfOnXPos(xPos: Int, returnCloserIfNull: Bool = true, forceEnabled: Bool = true, safeOffset: Float = 1.0): en.inter.DookuBreakableFloor {
@@ -4426,24 +4426,24 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         var closer: en.inter.DookuBreakableFloor = null;
-        var floatingPlatforms2: Array<en.inter.DookuBreakableFloor>;
+        var floatingPlatforms: Array<en.inter.DookuBreakableFloor>;
         if (returnCloserIfNull) {
-            floatingPlatforms2 = cast this.floatingPlatforms;
+            floatingPlatforms = cast this.floatingPlatforms;
         } else {
             return null;
         }
-        for (pf in floatingPlatforms2) {
+        for (pf in floatingPlatforms) {
             if (!pf.enabled && forceEnabled) {
                 continue;
             }
             if (closer == null) {
                 closer = pf;
             } else {
-                var var40: Float;
-                var40 = Math.abs(Math.abs(xPos) - Math.abs(pf.get_pfCenterX() / 24.0));
-                var var47: Float;
-                var47 = Math.abs(Math.abs(xPos) - Math.abs(closer.get_pfCenterX() / 24.0));
-                if (var40 < var47) {
+                var value: Float;
+                value = Math.abs(Math.abs(xPos) - Math.abs(pf.get_pfCenterX() / 24.0));
+                var value2: Float;
+                value2 = Math.abs(Math.abs(xPos) - Math.abs(closer.get_pfCenterX() / 24.0));
+                if (value < value2) {
                     closer = pf;
                 }
             }
@@ -4452,16 +4452,16 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function getClosestWallPos(): Int {
-        var var7: Float = this.wallPos[0].cx * 24;
-        var var8: Float = this.wallPos[0].cy * 24;
-        var var35: Float = (this.cx + this.xr) * 24.0;
-        var var43: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var50: Float = Math.sqrt((var35 - var7) * (var35 - var7) + (var43 - var8) * (var43 - var8));
-        var var60: Float = this.wallPos[1].cx * 24;
-        var var70: Float = this.wallPos[1].cy * 24;
-        var var74: Float = (this.cx + this.xr) * 24.0;
-        var var82: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        return (Math.sqrt((var74 - var60) * (var74 - var60) + (var82 - var70) * (var82 - var70)) >= var50 ? 0 : 1);
+        var value: Float = this.wallPos[0].cx * 24;
+        var value2: Float = this.wallPos[0].cy * 24;
+        var value3: Float = (this.cx + this.xr) * 24.0;
+        var value4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var value5: Float = Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2));
+        var value6: Float = this.wallPos[1].cx * 24;
+        var value7: Float = this.wallPos[1].cy * 24;
+        var value8: Float = (this.cx + this.xr) * 24.0;
+        var value9: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return (Math.sqrt((value8 - value6) * (value8 - value6) + (value9 - value7) * (value9 - value7)) >= value5 ? 0 : 1);
     }
 
     public override function behaviourAi(): Void {
@@ -4489,10 +4489,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function postUpdate(): Void {
         if (this.cd.fastCheck.exists(1646264320) && this.targetGrabPf != null) {
-            var var55: Float = (this.cx + this.xr) * 24.0;
-            var newFootX: Int = Std.int(var55 + (this.targetGrabPf.get_pfCenterX() - var55) * (this.grabS * super.get_tmod()));
-            var var65: Float = (this.cy + this.yr) * 24.0;
-            var newFootY: Int = Std.int(var65 + (this.targetGrabPf.get_rFootY() - var65) * (this.grabS * super.get_tmod()));
+            var value: Float = (this.cx + this.xr) * 24.0;
+            var newFootX: Int = Std.int(value + (this.targetGrabPf.get_pfCenterX() - value) * (this.grabS * super.get_tmod()));
+            var value2: Float = (this.cy + this.yr) * 24.0;
+            var newFootY: Int = Std.int(value2 + (this.targetGrabPf.get_rFootY() - value2) * (this.grabS * super.get_tmod()));
             super.setPosPixel(newFootX, newFootY);
             var x: Float = this.getLeftHandX();
             var y: Float = this.getLeftHandY();
@@ -4501,10 +4501,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.hero.xr = (x - this._level.game.hero.cx * 24) / 24.0;
             this._level.game.hero.yr = (y - this._level.game.hero.cy * 24) / 24.0;
             if (this.dookuFist != null) {
-                var dookuFist2: HSprite;
-                dookuFist2 = this.dookuFist;
-                dookuFist2.x = x;
-                dookuFist2.y = y;
+                var dookuFist: HSprite;
+                dookuFist = this.dookuFist;
+                dookuFist.x = x;
+                dookuFist.y = y;
             }
         }
         super.postUpdate();
@@ -4536,9 +4536,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (chargingOldSkill.chargeF <= 0.01) {
                 r = 1.0;
             } else {
-                var var203: Float;
-                var203 = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
-                r = (var203 < 0.0 ? 0.0 : (var203 > 1.0 ? 1.0 : var203));
+                var value3: Float;
+                value3 = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
+                r = (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
             }
             if (!this.cd._hasSetF(1656750080, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.dookuLaserCharge(r, this.getJawX(), this.getJawY(), 16711706);
@@ -4552,14 +4552,14 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.isOnBg && this.anchorPoint != null) {
             var anchorPointBounds: h2d.col.Bounds = this.anchorPoint.bounds;
-            var var289: Float = this.anchorPoint.x / (anchorPointBounds.xMax - anchorPointBounds.xMin) * this.anchorPoint.vwid + this.anchorPoint.view.x - this.anchorPoint.vwid * 0.5;
+            var value4: Float = this.anchorPoint.x / (anchorPointBounds.xMax - anchorPointBounds.xMin) * this.anchorPoint.vwid + this.anchorPoint.view.x - this.anchorPoint.vwid * 0.5;
             var anchorPointBounds2: h2d.col.Bounds = this.anchorPoint.bounds;
             var newY: Float = this.anchorPoint.y / (anchorPointBounds2.yMax - anchorPointBounds2.yMin) * this.anchorPoint.vhei + this.anchorPoint.view.y - this.anchorPoint.vhei * 0.5;
-            super.setPosPixel(var289, newY);
+            super.setPosPixel(value4, newY);
         }
         if (this.bossRushModifiers.enabled && this.sprite.isPlaying("atkGrabCaught")) {
-            var var48: spine.AnimationState.TrackEntry = this.sprite.anim.state.getCurrent(0);
-            var curAnimTime: Float = var48.animationLast;
+            var current: spine.AnimationState.TrackEntry = this.sprite.anim.state.getCurrent(0);
+            var curAnimTime: Float = current.animationLast;
             if (!this.bossRushModifiers.grabHeal && curAnimTime >= cast(this.grabInf.props.triggerDelay, Float)) {
                 this.sprite.anim.timeScale = cast(this.grabInf.props.move, Float);
                 this.bossRushModifiers.grabHeal = true;
@@ -4577,8 +4577,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (toX >= (pf.get_leftX() - 1) * 24 && (pf.get_rightX() + 1) * 24 >= toX && !pf.cd.fastCheck.exists(834666496)) {
                 foundPf = true;
                 this.headlaserTargetY = pf.get_floorY() * 24;
-                var var20: Null<Float> = (this.cd.fastCheck.exists(197132288) ? this.onHeroLaserInf.props.bump : this.laserInf.props.bump);
-                pf.addForce(cast(var20, Float) * super.get_tmod());
+                var bump: Null<Float> = (this.cd.fastCheck.exists(197132288) ? this.onHeroLaserInf.props.bump : this.laserInf.props.bump);
+                pf.addForce(cast(bump, Float) * super.get_tmod());
             }
         }
         if (!foundPf) {
@@ -4596,38 +4596,38 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._team == null) {
                 e = null;
             } else {
-                var var114: tool.Team;
-                var114 = this._team;
-                e = var114.opponentsIterator.reset(var114);
+                var team: tool.Team;
+                team = this._team;
+                e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
                 var e1: Entity;
                 e1 = e.next();
-                var var123: Float;
-                var123 = (e1.cx + e1.xr) * 24.0;
-                var var133: Float;
-                var133 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                var var140: Float;
-                var140 = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
-                var var149: Float;
+                var value: Float;
+                value = (e1.cx + e1.xr) * 24.0;
+                var value2: Float;
+                value2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                var value3: Float;
+                value3 = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
+                var value4: Float;
                 if ((fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY) == 0.0) {
-                    var149 = (var123 - fromX) * (var123 - fromX) + (var133 - fromY) * (var133 - fromY);
+                    value4 = (value - fromX) * (value - fromX) + (value2 - fromY) * (value2 - fromY);
                 } else {
-                    var var157: Float;
-                    var157 = ((var123 - fromX) * (toX - fromX) + (var133 - fromY) * (toY - fromY)) / var140;
-                    var var159: Float;
-                    var159 = (var157 < 0.0 ? 0.0 : (var157 > 1.0 ? 1.0 : var157));
-                    var var162: Float;
-                    var162 = fromX + var159 * (toX - fromX);
-                    var149 = (var123 - var162) * (var123 - var162) + (var133 - (fromY + var159 * (toY - fromY))) * (var133 - (fromY + var159 * (toY - fromY)));
+                    var value5: Float;
+                    value5 = ((value - fromX) * (toX - fromX) + (value2 - fromY) * (toY - fromY)) / value3;
+                    var value6: Float;
+                    value6 = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
+                    var value7: Float;
+                    value7 = fromX + value6 * (toX - fromX);
+                    value4 = (value - value7) * (value - value7) + (value2 - (fromY + value6 * (toY - fromY))) * (value2 - (fromY + value6 * (toY - fromY)));
                 }
                 var d: Float;
-                d = Math.sqrt(var149);
+                d = Math.sqrt(value4);
                 if (d < (this.cd.fastCheck.exists(197132288) ? 1.0 : 0.5) * 24.0) {
                     if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !e1.cd._hasSetF(1654652928, e1.cd.baseFps, false)) {
-                        var var218: Dynamic = (this.cd.fastCheck.exists(197132288) ? this.onHeroLaserInf.power : this.laserInf.power);
+                        var power: Dynamic = (this.cd.fastCheck.exists(197132288) ? this.onHeroLaserInf.power : this.laserInf.power);
                         var a: tool.atk.AttackData;
-                        a = tool.atk.AttackUtils.createFromMob(this, var218, null);
+                        a = tool.atk.AttackUtils.createFromMob(this, power, null);
                         tool.atk.AttackUtils.hit(a, e1);
                     }
                 }
@@ -4672,11 +4672,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!rpOn) {
                 this.createFireBall();
             }
-            var var123: Float = Math.abs(this.cx - this.wallPos[this.get_otherWallIdx()].cx);
-            if (var123 < 2.0) {
-                var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
-                if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
-                    sprite2.anim.state.setAnimationByName(0, "atkFireballEnd", false);
+            var value: Float = Math.abs(this.cx - this.wallPos[this.get_otherWallIdx()].cx);
+            if (value < 2.0) {
+                var sprite: en.mob.boss.DookuBeastSpr = this.sprite;
+                if (sprite.dooku.cd == null || !sprite.dooku.cd.fastCheck.exists(1629487104)) {
+                    sprite.anim.state.setAnimationByName(0, "atkFireballEnd", false);
                 }
                 var cd3: tool.Cooldown = this.cd;
                 cd3._unsetK(1637875712);
@@ -4719,21 +4719,21 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 if (!rpOn) {
                     super.heal(Std.int(this.maxLife * cast(this.grabInf.props.life, Float)));
-                    var propsPower2: Dynamic = this.grabInf.props.power2;
+                    var propsPower: Dynamic = this.grabInf.props.power2;
                     var trR1_var2: libs.Rand = null;
                     var trR1_var3: Bool = false;
                     var dmg: Float;
-                    if (propsPower2 == null) {
+                    if (propsPower == null) {
                         dmg = 0.0;
                     } else {
-                        var trR1_typeof2: Type.ValueType = Type.typeof(propsPower2);
+                        var trR1_typeof2: Type.ValueType = Type.typeof(propsPower);
                         switch (trR1_typeof2) {
                             case TInt, TFloat:
-                                dmg = cast(propsPower2, Float);
+                                dmg = cast(propsPower, Float);
                             case TBool:
-                                dmg = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
+                                dmg = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var trR1_var15: Array<Float> = propsPower2;
+                                var trR1_var15: Array<Float> = propsPower;
                                 if (trR1_var15.length == 1) {
                                     if (trR1_var3 || Cdb.NO_RANDOM) {
                                         dmg = trR1_var15[0];
@@ -4767,7 +4767,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                 }
                             case TClass(String):
-                                dmg = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
+                                dmg = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                             default:
                                 dmg = 0.0;
                         }
@@ -4781,15 +4781,15 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     fxPts.push(new h2d.col.IPoint(this._level.game.hero.cx, this._level.game.hero.cy - 1));
                     fxPts.push(new h2d.col.IPoint(this._level.game.hero.cx, this._level.game.hero.cy - 2));
                     this._level.fx.flaskHealFree(this, 2337619, fxPts);
-                    var var543: Null<Float> = 0.15;
-                    var var90: Null<Float> = 0.1;
-                    if (var90 == null) {
-                        var90 = 0.1;
+                    var value2: Null<Float> = 0.15;
+                    var value3: Null<Float> = 0.1;
+                    if (value3 == null) {
+                        value3 = 0.1;
                     }
-                    if (var543 == null) {
-                        var543 = 0.35;
+                    if (value2 == null) {
+                        value2 = 0.35;
                     }
-                    this._level.fx.customMask(2337619, cast(var543, Float), 0.04, cast(var90, Float), cast(var90, Float) * 1.5, null);
+                    this._level.fx.customMask(2337619, cast(value2, Float), 0.04, cast(value3, Float), cast(value3, Float) * 1.5, null);
                     this._level.fx.healing(this, 16777215);
                     this._level.fx.healFountainSplash(this.get_headX(), this.get_headY(), 16777215);
                 }
@@ -4800,21 +4800,21 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function disposeGfx(): Void {
         super.disposeGfx();
         if (this.sbDookuFx != null) {
-            var sbDookuFx2: HSpriteBatch = this.sbDookuFx;
-            if (sbDookuFx2 != null && sbDookuFx2.parent != null) {
-                sbDookuFx2.parent.removeChild(sbDookuFx2);
+            var sbDookuFx: HSpriteBatch = this.sbDookuFx;
+            if (sbDookuFx != null && sbDookuFx.parent != null) {
+                sbDookuFx.parent.removeChild(sbDookuFx);
             }
         }
         if (this.sbDookuFxAdd != null) {
-            var sbDookuFxAdd2: HSpriteBatch = this.sbDookuFxAdd;
-            if (sbDookuFxAdd2 != null && sbDookuFxAdd2.parent != null) {
-                sbDookuFxAdd2.parent.removeChild(sbDookuFxAdd2);
+            var sbDookuFxAdd: HSpriteBatch = this.sbDookuFxAdd;
+            if (sbDookuFxAdd != null && sbDookuFxAdd.parent != null) {
+                sbDookuFxAdd.parent.removeChild(sbDookuFxAdd);
             }
         }
         if (this.dookuFist != null) {
-            var dookuFist2: HSprite = this.dookuFist;
-            if (dookuFist2 != null && dookuFist2.parent != null) {
-                dookuFist2.parent.removeChild(dookuFist2);
+            var dookuFist: HSprite = this.dookuFist;
+            if (dookuFist != null && dookuFist.parent != null) {
+                dookuFist.parent.removeChild(dookuFist);
             }
         }
     }

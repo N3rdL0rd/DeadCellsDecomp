@@ -17,342 +17,342 @@ class Pokecharge extends Power {
         var self: pow.Pokecharge = this;
         var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>) : Array<en.Mob>));
         dh.remove(function(element1) return element1.affects[60].length <= 0);
-        var var80: String;
-        for (var136 in 0...dh.elementsCount) {
-            var var795: Bool;
-            if (!dh.all[var136].out) {
+        var enumParam: String;
+        for (i2 in 0...dh.elementsCount) {
+            var flag: Bool;
+            if (!dh.all[i2].out) {
                 var item6: en.Mob;
-                item6 = dh.all[var136].item;
-                var pickFlag0: Bool = false;
+                item6 = dh.all[i2].item;
+                var pickFlag: Bool = false;
                 var pickLimit: Null<Int> = null;
                 var is2: Bool;
                 is2 = Std.is(item6, en.inter.Door);
-                var var27: Bool;
-                var27 = (is2 || Std.is(item6, en.active.EtheralDoorSocle)) && ({ var var26: LevelMap = (owner._level == null ? null : owner._level.map); var cx2: Int = item6.cx; var cy2: Int = item6.cy; cx2 >= 0 && cx2 < var26.wid && cy2 >= 0 && cy2 < var26.hei ? var26.collisions[cx2 + cy2 * var26.wid] & 1 != 0 : true; });
-                var var180: Bool;
-                if (var27) {
-                    var180 = owner.sightCheckCase((item6.cx - 1), item6.cy, (null : Null<Int>)) || owner.sightCheckCase(item6.cx + 1, item6.cy, (null : Null<Int>));
+                var flag2: Bool;
+                flag2 = (is2 || Std.is(item6, en.active.EtheralDoorSocle)) && ({ var levelMap: LevelMap = (owner._level == null ? null : owner._level.map); var cx2: Int = item6.cx; var cy2: Int = item6.cy; cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.collisions[cx2 + cy2 * levelMap.wid] & 1 != 0 : true; });
+                var flag3: Bool;
+                if (flag2) {
+                    flag3 = owner.sightCheckCase((item6.cx - 1), item6.cy, (null : Null<Int>)) || owner.sightCheckCase(item6.cx + 1, item6.cy, (null : Null<Int>));
                 } else {
                     var ownerCx: Float;
                     ownerCx = owner.cx;
-                    var var187: Int;
-                    var187 = Std.int((ownerCx + owner.xr) * 24.0 / 24.0);
+                    var n: Int;
+                    n = Std.int((ownerCx + owner.xr) * 24.0 / 24.0);
                     var ownerCy2: Float;
                     ownerCy2 = owner.cy;
-                    var var192: Float;
-                    var192 = (ownerCy2 + owner.yr) * 24.0;
-                    var var198: Int;
-                    var198 = Std.int((var192 - owner.hei * 0.5) / 24.0);
+                    var value: Float;
+                    value = (ownerCy2 + owner.yr) * 24.0;
+                    var n2: Int;
+                    n2 = Std.int((value - owner.hei * 0.5) / 24.0);
                     var cx5: Float;
                     cx5 = item6.cx;
-                    var var207: Int;
-                    var207 = Std.int((cx5 + item6.xr) * 24.0 / 24.0);
+                    var n3: Int;
+                    n3 = Std.int((cx5 + item6.xr) * 24.0 / 24.0);
                     var cy5: Float;
                     cy5 = item6.cy;
-                    var var212: Float;
-                    var212 = (cy5 + item6.yr) * 24.0;
-                    var var218: Int;
-                    var218 = Std.int((var212 - item6.hei * 0.5) / 24.0);
+                    var value2: Float;
+                    value2 = (cy5 + item6.yr) * 24.0;
+                    var n4: Int;
+                    n4 = Std.int((value2 - item6.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
-                        var var219: Int;
-                        var219 = var187;
-                        var var43: Int;
-                        var43 = var198;
-                        var var44: Int;
-                        var44 = var207;
-                        var var45: Int;
-                        var45 = var218;
-                        var var221: LevelMap = (owner._level == null ? null : owner._level.map);
-                        var var51: Bool;
-                        var51 = (var187 >= 0 && var187 < var221.wid && var198 >= 0 && var198 < var221.hei) && (!(var221.hasColl(var187, var198) && var221.collisions[var187 + var198 * var221.wid] & 4 == 0)) || (pickFlag0 && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); var187 >= 0 && var187 < probeMap.wid && var198 >= 0 && var198 < probeMap.hei && (probeMap.collisions[var187 + var198 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(var187, var198 + 1)) || ({ var probeY: Int = var198 - 1; var187 >= 0 && var187 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[var187 + probeY * probeMap.wid] & 512 != 0; }))); }));
-                        var var53: Bool;
-                        if (!var51) {
-                            var var307: LevelMap = (owner._level == null ? null : owner._level.map);
-                            var var309: Int;
-                            var309 = cast(pickLimit, Int);
-                            var var312: Int;
-                            var312 = var187 + var198 * var307.wid;
-                            if (var312 >= var307.fastSpots.length) {
-                                var53 = false;
+                        var n5: Int;
+                        n5 = n;
+                        var n6: Int;
+                        n6 = n2;
+                        var n7: Int;
+                        n7 = n3;
+                        var n8: Int;
+                        n8 = n4;
+                        var levelMap2: LevelMap = (owner._level == null ? null : owner._level.map);
+                        var flag4: Bool;
+                        flag4 = (n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) && (!(levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); n >= 0 && n < probeMap.wid && n2 >= 0 && n2 < probeMap.hei && (probeMap.collisions[n + n2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n, n2 + 1)) || ({ var probeY: Int = n2 - 1; n >= 0 && n < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n + probeY * probeMap.wid] & 512 != 0; }))); }));
+                        var flag5: Bool;
+                        if (!flag4) {
+                            var levelMap3: LevelMap = (owner._level == null ? null : owner._level.map);
+                            var pickLimit2: Int;
+                            pickLimit2 = cast(pickLimit, Int);
+                            var n9: Int;
+                            n9 = n + n2 * levelMap3.wid;
+                            if (n9 >= levelMap3.fastSpots.length) {
+                                flag5 = false;
                             } else {
-                                var var54: SpotFlags;
-                                var54 = var307.fastSpots[var312];
-                                if (var54 != null && (var309 > 31 ? var54.high : var54.low) & 1 << var309 != 0) { var53 = true; } else { var53 = false; }
+                                var fastSpot: SpotFlags;
+                                fastSpot = levelMap3.fastSpots[n9];
+                                if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag5 = true; } else { flag5 = false; }
                             }
                         } else {
-                            var53 = true;
+                            flag5 = true;
                         }
-                        var var436: Bool;
-                        if (var53) {
-                            var var326: LevelMap = (owner._level == null ? null : owner._level.map);
-                            var var55: Bool;
-                            var55 = (var207 >= 0 && var207 < var326.wid && var218 >= 0 && var218 < var326.hei) && (!(var326.hasColl(var207, var218) && var326.collisions[var207 + var218 * var326.wid] & 4 == 0)) || (pickFlag0 && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); var207 >= 0 && var207 < probeMap.wid && var218 >= 0 && var218 < probeMap.hei && (probeMap.collisions[var207 + var218 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(var207, var218 + 1)) || ({ var probeY: Int = var218 - 1; var207 >= 0 && var207 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[var207 + probeY * probeMap.wid] & 512 != 0; }))); }));
-                            var var56: Bool;
-                            if (!var55) {
-                                var var417: LevelMap = (owner._level == null ? null : owner._level.map);
-                                var var419: Int;
-                                var419 = cast(pickLimit, Int);
-                                var var422: Int;
-                                var422 = var207 + var218 * var417.wid;
-                                if (var422 >= var417.fastSpots.length) {
-                                    var56 = false;
+                        var flag6: Bool;
+                        if (flag5) {
+                            var levelMap4: LevelMap = (owner._level == null ? null : owner._level.map);
+                            var flag7: Bool;
+                            flag7 = (n3 >= 0 && n3 < levelMap4.wid && n4 >= 0 && n4 < levelMap4.hei) && (!(levelMap4.hasColl(n3, n4) && levelMap4.collisions[n3 + n4 * levelMap4.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); n3 >= 0 && n3 < probeMap.wid && n4 >= 0 && n4 < probeMap.hei && (probeMap.collisions[n3 + n4 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n3, n4 + 1)) || ({ var probeY: Int = n4 - 1; n3 >= 0 && n3 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n3 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                            var flag8: Bool;
+                            if (!flag7) {
+                                var levelMap5: LevelMap = (owner._level == null ? null : owner._level.map);
+                                var pickLimit3: Int;
+                                pickLimit3 = cast(pickLimit, Int);
+                                var n10: Int;
+                                n10 = n3 + n4 * levelMap5.wid;
+                                if (n10 >= levelMap5.fastSpots.length) {
+                                    flag8 = false;
                                 } else {
-                                    var var427: SpotFlags;
-                                    var427 = var417.fastSpots[var422];
-                                    if (var427 != null && (var419 > 31 ? var427.high : var427.low) & 1 << var419 != 0) { var56 = true; } else { var56 = false; }
+                                    var fastSpot2: SpotFlags;
+                                    fastSpot2 = levelMap5.fastSpots[n10];
+                                    if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag8 = true; } else { flag8 = false; }
                                 }
                             } else {
-                                var56 = true;
+                                flag8 = true;
                             }
-                            var436 = !var56;
+                            flag6 = !flag8;
                         } else {
-                            var436 = true;
+                            flag6 = true;
                         }
-                        if (var436) {
-                            var180 = false;
+                        if (flag6) {
+                            flag3 = false;
                         } else {
-                            var var439: Int;
-                            var439 = var218 - var198;
-                            var var440: Int;
-                            var440 = var207 - var187;
-                            var var442: Int;
-                            var442 = (var439 < 0 ? -var439 : var439);
-                            var var444: Int;
-                            var444 = (var440 < 0 ? -var440 : var440);
-                            var var445: Bool;
-                            var445 = var442 > var444;
-                            if (var445) {
-                                var219 = var198;
-                                var43 = var187;
-                                var44 = var218;
-                                var45 = var207;
+                            var n11: Int;
+                            n11 = n4 - n2;
+                            var n12: Int;
+                            n12 = n3 - n;
+                            var n13: Int;
+                            n13 = (n11 < 0 ? -n11 : n11);
+                            var n14: Int;
+                            n14 = (n12 < 0 ? -n12 : n12);
+                            var flag9: Bool;
+                            flag9 = n13 > n14;
+                            if (flag9) {
+                                n5 = n2;
+                                n6 = n;
+                                n7 = n4;
+                                n8 = n3;
                             }
-                            if (var44 < var219) {
-                                var var446: Int;
-                                var446 = var219;
-                                var219 = var44;
-                                var44 = var446;
-                                var var447: Int;
-                                var447 = var43;
-                                var43 = var45;
-                                var45 = var447;
+                            if (n7 < n5) {
+                                var n15: Int;
+                                n15 = n5;
+                                n5 = n7;
+                                n7 = n15;
+                                var n16: Int;
+                                n16 = n6;
+                                n6 = n8;
+                                n8 = n16;
                             }
-                            var var448: Int;
-                            var448 = var44 - var219;
-                            var var449: Int;
-                            var449 = var45 - var43;
-                            var var451: Int;
-                            var var451T: Int = (var449 < 0 ? -var449 : var449);
-                            var451 = Math.floor(var451T);
-                            var var455: Int;
-                            var455 = Math.floor(var448 / 2.0);
-                            var var60: Int;
-                            var60 = var43;
-                            var var61: Int;
-                            var61 = (var43 < var45 ? 1 : -1);
-                            var var456: Bool;
-                            var456 = true;
-                            if (var445) {
-                                for (var457 in var219...var44 + 1) {
-                                    var var459: LevelMap = (owner._level == null ? null : owner._level.map);
-                                    var var69: Bool;
-                                    var69 = (var60 >= 0 && var60 < var459.wid && var457 >= 0 && var457 < var459.hei) && (!(var459.hasColl(var60, var457) && var459.collisions[var60 + var457 * var459.wid] & 4 == 0)) || (pickFlag0 && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); var60 >= 0 && var60 < probeMap.wid && var457 >= 0 && var457 < probeMap.hei && (probeMap.collisions[var60 + var457 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(var60, var457 + 1)) || ({ var probeY: Int = var457 - 1; var60 >= 0 && var60 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[var60 + probeY * probeMap.wid] & 512 != 0; }))); }));
-                                    var var71: Bool;
-                                    if (!var69) {
-                                        var var546: LevelMap = (owner._level == null ? null : owner._level.map);
-                                        var var548: Int;
-                                        var548 = cast(pickLimit, Int);
-                                        var var551: Int;
-                                        var551 = var60 + var457 * var546.wid;
-                                        if (var551 >= var546.fastSpots.length) {
-                                            var71 = false;
+                            var n17: Int;
+                            n17 = n7 - n5;
+                            var n18: Int;
+                            n18 = n8 - n6;
+                            var n19: Int;
+                            var n20: Int = (n18 < 0 ? -n18 : n18);
+                            n19 = Math.floor(n20);
+                            var n21: Int;
+                            n21 = Math.floor(n17 / 2.0);
+                            var n22: Int;
+                            n22 = n6;
+                            var n23: Int;
+                            n23 = (n6 < n8 ? 1 : -1);
+                            var flag10: Bool;
+                            flag10 = true;
+                            if (flag9) {
+                                for (i3 in n5...n7 + 1) {
+                                    var levelMap6: LevelMap = (owner._level == null ? null : owner._level.map);
+                                    var flag11: Bool;
+                                    flag11 = (n22 >= 0 && n22 < levelMap6.wid && i3 >= 0 && i3 < levelMap6.hei) && (!(levelMap6.hasColl(n22, i3) && levelMap6.collisions[n22 + i3 * levelMap6.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); n22 >= 0 && n22 < probeMap.wid && i3 >= 0 && i3 < probeMap.hei && (probeMap.collisions[n22 + i3 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n22, i3 + 1)) || ({ var probeY: Int = i3 - 1; n22 >= 0 && n22 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n22 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                    var flag12: Bool;
+                                    if (!flag11) {
+                                        var levelMap7: LevelMap = (owner._level == null ? null : owner._level.map);
+                                        var pickLimit4: Int;
+                                        pickLimit4 = cast(pickLimit, Int);
+                                        var n24: Int;
+                                        n24 = n22 + i3 * levelMap7.wid;
+                                        if (n24 >= levelMap7.fastSpots.length) {
+                                            flag12 = false;
                                         } else {
-                                            var var556: SpotFlags;
-                                            var556 = var546.fastSpots[var551];
-                                            if (var556 != null && (var548 > 31 ? var556.high : var556.low) & 1 << var548 != 0) { var71 = true; } else { var71 = false; }
+                                            var fastSpot3: SpotFlags;
+                                            fastSpot3 = levelMap7.fastSpots[n24];
+                                            if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag12 = true; } else { flag12 = false; }
                                         }
                                     } else {
-                                        var71 = true;
+                                        flag12 = true;
                                     }
-                                    if (!var71) {
-                                        var456 = false;
+                                    if (!flag12) {
+                                        flag10 = false;
                                         break;
                                     }
-                                    var var566: Int;
-                                    var566 = var455 - var451;
-                                    var455 = var566;
-                                    if (var566 < 0) {
-                                        var60 += var61;
-                                        var455 += var448;
+                                    var n25: Int;
+                                    n25 = n21 - n19;
+                                    n21 = n25;
+                                    if (n25 < 0) {
+                                        n22 += n23;
+                                        n21 += n17;
                                     }
                                 }
                             } else {
-                                for (var573 in var219...var44 + 1) {
-                                    var var575: LevelMap = (owner._level == null ? null : owner._level.map);
-                                    var var666: Bool;
-                                    var666 = (var573 >= 0 && var573 < var575.wid && var60 >= 0 && var60 < var575.hei) && (!(var575.hasColl(var573, var60) && var575.collisions[var573 + var60 * var575.wid] & 4 == 0)) || (pickFlag0 && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); var573 >= 0 && var573 < probeMap.wid && var60 >= 0 && var60 < probeMap.hei && (probeMap.collisions[var573 + var60 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(var573, var60 + 1)) || ({ var probeY: Int = var60 - 1; var573 >= 0 && var573 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[var573 + probeY * probeMap.wid] & 512 != 0; }))); }));
-                                    var var676: Bool;
-                                    if (!var666) {
-                                        var var668: LevelMap = (owner._level == null ? null : owner._level.map);
-                                        var var670: Int;
-                                        var670 = cast(pickLimit, Int);
-                                        var var673: Int;
-                                        var673 = var573 + var60 * var668.wid;
-                                        if (var673 >= var668.fastSpots.length) {
-                                            var676 = false;
+                                for (i4 in n5...n7 + 1) {
+                                    var levelMap8: LevelMap = (owner._level == null ? null : owner._level.map);
+                                    var flag13: Bool;
+                                    flag13 = (i4 >= 0 && i4 < levelMap8.wid && n22 >= 0 && n22 < levelMap8.hei) && (!(levelMap8.hasColl(i4, n22) && levelMap8.collisions[i4 + n22 * levelMap8.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); i4 >= 0 && i4 < probeMap.wid && n22 >= 0 && n22 < probeMap.hei && (probeMap.collisions[i4 + n22 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(i4, n22 + 1)) || ({ var probeY: Int = n22 - 1; i4 >= 0 && i4 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[i4 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                                    var flag14: Bool;
+                                    if (!flag13) {
+                                        var levelMap9: LevelMap = (owner._level == null ? null : owner._level.map);
+                                        var pickLimit5: Int;
+                                        pickLimit5 = cast(pickLimit, Int);
+                                        var n26: Int;
+                                        n26 = i4 + n22 * levelMap9.wid;
+                                        if (n26 >= levelMap9.fastSpots.length) {
+                                            flag14 = false;
                                         } else {
-                                            var var679: SpotFlags;
-                                            var679 = var668.fastSpots[var673];
-                                            if (var679 != null && (var670 > 31 ? var679.high : var679.low) & 1 << var670 != 0) { var676 = true; } else { var676 = false; }
+                                            var fastSpot4: SpotFlags;
+                                            fastSpot4 = levelMap9.fastSpots[n26];
+                                            if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                         }
                                     } else {
-                                        var676 = true;
+                                        flag14 = true;
                                     }
-                                    if (!var676) {
-                                        var456 = false;
+                                    if (!flag14) {
+                                        flag10 = false;
                                         break;
                                     }
-                                    var var689: Int;
-                                    var689 = var455 - var451;
-                                    var455 = var689;
-                                    if (var689 < 0) {
-                                        var60 += var61;
-                                        var455 += var448;
+                                    var n27: Int;
+                                    n27 = n21 - n19;
+                                    n21 = n27;
+                                    if (n27 < 0) {
+                                        n22 += n23;
+                                        n21 += n17;
                                     }
                                 }
                             }
-                            var180 = var456;
+                            flag3 = flag10;
                         }
                     } else {
-                        var var693: Int;
-                        var693 = var187;
-                        var var694: Int;
-                        var694 = var198;
-                        var var695: Int;
-                        var695 = var207;
-                        var var696: Int;
-                        var696 = var218;
-                        var var72: ((Int, Int) -> Bool) = (pickFlag0 ? owner.isPositionEmptyWithoutOneWay : owner.isPositionEmpty);
-                        if (!(var72(var187, var198) && var72(var207, var218))) {
-                            var180 = false;
+                        var n28: Int;
+                        n28 = n;
+                        var n29: Int;
+                        n29 = n2;
+                        var n30: Int;
+                        n30 = n3;
+                        var n31: Int;
+                        n31 = n4;
+                        var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner.isPositionEmptyWithoutOneWay : owner.isPositionEmpty);
+                        if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                            flag3 = false;
                         } else {
-                            var var700: Int;
-                            var700 = var218 - var198;
-                            var var701: Int;
-                            var701 = var207 - var187;
-                            var var703: Int;
-                            var703 = (var700 < 0 ? -var700 : var700);
-                            var var705: Int;
-                            var705 = (var701 < 0 ? -var701 : var701);
-                            var var706: Bool;
-                            var706 = var703 > var705;
-                            if (var706) {
-                                var693 = var198;
-                                var694 = var187;
-                                var695 = var218;
-                                var696 = var207;
+                            var n32: Int;
+                            n32 = n4 - n2;
+                            var n33: Int;
+                            n33 = n3 - n;
+                            var n34: Int;
+                            n34 = (n32 < 0 ? -n32 : n32);
+                            var n35: Int;
+                            n35 = (n33 < 0 ? -n33 : n33);
+                            var flag15: Bool;
+                            flag15 = n34 > n35;
+                            if (flag15) {
+                                n28 = n2;
+                                n29 = n;
+                                n30 = n4;
+                                n31 = n3;
                             }
-                            if (var695 < var693) {
-                                var var707: Int;
-                                var707 = var693;
-                                var693 = var695;
-                                var695 = var707;
-                                var var708: Int;
-                                var708 = var694;
-                                var694 = var696;
-                                var696 = var708;
+                            if (n30 < n28) {
+                                var n36: Int;
+                                n36 = n28;
+                                n28 = n30;
+                                n30 = n36;
+                                var n37: Int;
+                                n37 = n29;
+                                n29 = n31;
+                                n31 = n37;
                             }
-                            var var709: Int;
-                            var709 = var695 - var693;
-                            var var710: Int;
-                            var710 = var696 - var694;
-                            var var714: Int;
-                            var var714T: Int = (var710 < 0 ? -var710 : var710);
-                            var714 = Math.floor(var714T);
-                            var var718: Int;
-                            var718 = Math.floor(var709 / 2.0);
-                            var var719: Int;
-                            var719 = var694;
-                            var var720: Int;
-                            var720 = (var694 < var696 ? 1 : -1);
-                            var var721: Bool;
-                            var721 = true;
-                            if (var706) {
-                                for (var725 in var693...var695 + 1) {
-                                    var var726: Bool;
-                                    var726 = var72(var719, var725);
-                                    if (!var726) {
-                                        var721 = false;
+                            var n38: Int;
+                            n38 = n30 - n28;
+                            var n39: Int;
+                            n39 = n31 - n29;
+                            var n40: Int;
+                            var n41: Int = (n39 < 0 ? -n39 : n39);
+                            n40 = Math.floor(n41);
+                            var n42: Int;
+                            n42 = Math.floor(n38 / 2.0);
+                            var n43: Int;
+                            n43 = n29;
+                            var n44: Int;
+                            n44 = (n29 < n31 ? 1 : -1);
+                            var flag16: Bool;
+                            flag16 = true;
+                            if (flag15) {
+                                for (i5 in n28...n30 + 1) {
+                                    var flag17: Bool;
+                                    flag17 = isPositionEmptyWithoutOneWay(n43, i5);
+                                    if (!flag17) {
+                                        flag16 = false;
                                         break;
                                     }
-                                    var var728: Int;
-                                    var728 = var718 - var714;
-                                    var718 = var728;
-                                    if (var728 < 0) {
-                                        var719 += var720;
-                                        var718 += var709;
+                                    var n45: Int;
+                                    n45 = n42 - n40;
+                                    n42 = n45;
+                                    if (n45 < 0) {
+                                        n43 += n44;
+                                        n42 += n38;
                                     }
                                 }
                             } else {
-                                for (var735 in var693...var695 + 1) {
-                                    var var736: Bool;
-                                    var736 = var72(var735, var719);
-                                    if (!var736) {
-                                        var721 = false;
+                                for (i6 in n28...n30 + 1) {
+                                    var flag18: Bool;
+                                    flag18 = isPositionEmptyWithoutOneWay(i6, n43);
+                                    if (!flag18) {
+                                        flag16 = false;
                                         break;
                                     }
-                                    var var738: Int;
-                                    var738 = var718 - var714;
-                                    var718 = var738;
-                                    if (var738 < 0) {
-                                        var719 += var720;
-                                        var718 += var709;
+                                    var n46: Int;
+                                    n46 = n42 - n40;
+                                    n42 = n46;
+                                    if (n46 < 0) {
+                                        n43 += n44;
+                                        n42 += n38;
                                     }
                                 }
                             }
-                            var180 = var721;
+                            flag3 = flag16;
                         }
                     }
                 }
-                var var793: Bool;
-                if (var180) {
-                    var var743: Float;
+                var flag19: Bool;
+                if (flag3) {
+                    var value3: Float;
                     if (item6 == null) {
-                        var743 = 99999.0;
+                        value3 = 99999.0;
                     } else {
-                        var var745: Float;
+                        var value4: Float;
                         if (item6 == null) {
-                            var745 = 99999.0;
+                            value4 = 99999.0;
                         } else {
                             var ownerCx4: Float;
                             ownerCx4 = owner.cx;
-                            var var750: Float;
-                            var750 = ownerCx4 + owner.xr;
+                            var value5: Float;
+                            value5 = ownerCx4 + owner.xr;
                             var cx7: Float;
                             cx7 = item6.cx;
-                            var var755: Float;
-                            var755 = var750 - (cx7 + item6.xr);
+                            var value6: Float;
+                            value6 = value5 - (cx7 + item6.xr);
                             var ownerCy4: Float;
                             ownerCy4 = owner.cy;
-                            var var759: Float;
-                            var759 = ownerCy4 + owner.yr;
-                            var var761: Float;
+                            var value7: Float;
+                            value7 = ownerCy4 + owner.yr;
+                            var value8: Float;
                             var footOffset2: Float = 0.020833333333333332;
-                            var761 = var759 - footOffset2 * owner.hei;
+                            value8 = value7 - footOffset2 * owner.hei;
                             var cy7: Float;
                             cy7 = item6.cy;
-                            var var765: Float;
-                            var765 = cy7 + item6.yr;
-                            var var767: Float;
-                            var767 = var765 - footOffset2 * item6.hei;
-                            var deltaY2: Float = var761 - var767;
-                            var745 = var755 * var755 + deltaY2 * deltaY2;
+                            var value9: Float;
+                            value9 = cy7 + item6.yr;
+                            var value10: Float;
+                            value10 = value9 - footOffset2 * item6.hei;
+                            var deltaY2: Float = value8 - value10;
+                            value4 = value6 * value6 + deltaY2 * deltaY2;
                         }
-                        var743 = Math.sqrt(var745);
+                        value3 = Math.sqrt(value4);
                     }
-                    var var75: Rows.ItemRow2;
+                    var itemData: Rows.ItemRow2;
                     if (self.item == null) {
-                        var75 = null;
+                        itemData = null;
                     } else {
                         var item7: tool.InventItem;
                         item7 = self.item;
@@ -363,93 +363,93 @@ class Pokecharge extends Power {
                             kind2 = item7.kind;
                             switch (kind2) {
                                 case Weapon(enumParam1069):
-                                    var80 = enumParam1069;
+                                    enumParam = enumParam1069;
                                 case Active(enumParam1070):
-                                    var80 = enumParam1070;
+                                    enumParam = enumParam1070;
                                 case Talisman(enumParam1071):
-                                    var80 = enumParam1071;
+                                    enumParam = enumParam1071;
                                 case BagItem(enumParam1072):
-                                    var80 = enumParam1072;
+                                    enumParam = enumParam1072;
                                 case __D_Passive:
-                                    var80 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam1073):
-                                    var80 = enumParam1073;
+                                    enumParam = enumParam1073;
                                 case PreciousLoot(enumParam1074):
-                                    var80 = enumParam1074;
+                                    enumParam = enumParam1074;
                                 case Meta(enumParam1075):
-                                    var80 = enumParam1075;
+                                    enumParam = enumParam1075;
                                 case Perk(enumParam1076):
-                                    var80 = enumParam1076;
+                                    enumParam = enumParam1076;
                                 case Skin(enumParam1077):
-                                    var80 = enumParam1077;
+                                    enumParam = enumParam1077;
                                 case Head(enumParam1078):
-                                    var80 = enumParam1078;
+                                    enumParam = enumParam1078;
                                 case Aspect(enumParam1079):
-                                    var80 = enumParam1079;
+                                    enumParam = enumParam1079;
                                 case BossRushStatueUnlock(enumParam1080):
-                                    var80 = enumParam1080;
+                                    enumParam = enumParam1080;
                             }
-                            item7._itemData = dataItem.byId.get(var80);
+                            item7._itemData = dataItem.byId.get(enumParam);
                         }
-                        var75 = (cast item7._itemData);
+                        itemData = (cast item7._itemData);
                     }
-                    var793 = var743 <= cast(var75.props.distance, Float) * 1.5;
+                    flag19 = value3 <= cast(itemData.props.distance, Float) * 1.5;
                 } else {
-                    var793 = false;
+                    flag19 = false;
                 }
-                var795 = !var793;
+                flag = !flag19;
             } else {
-                var795 = false;
+                flag = false;
             }
-            if (var795) {
-                dh.all[var136].out = true;
+            if (flag) {
+                dh.all[i2].out = true;
             }
         }
         dh.score(function(element2) {
-            var var825: Float;
+            var value11: Float;
             if (element2 == null) {
-                var825 = 99999.0;
+                value11 = 99999.0;
             } else {
-                var var827: Float;
+                var value12: Float;
                 if (element2 == null) {
-                    var827 = 99999.0;
+                    value12 = 99999.0;
                 } else {
                     var ownerCx6: Float;
                     ownerCx6 = owner.cx;
-                    var var832: Float;
-                    var832 = ownerCx6 + owner.xr;
+                    var value13: Float;
+                    value13 = ownerCx6 + owner.xr;
                     var cx9: Float;
                     cx9 = element2.cx;
-                    var var837: Float;
-                    var837 = var832 - (cx9 + element2.xr);
+                    var value14: Float;
+                    value14 = value13 - (cx9 + element2.xr);
                     var ownerCy6: Float;
                     ownerCy6 = owner.cy;
-                    var var841: Float;
-                    var841 = ownerCy6 + owner.yr;
-                    var var844: Float;
+                    var value15: Float;
+                    value15 = ownerCy6 + owner.yr;
+                    var value16: Float;
                     var footOffset: Float = 0.020833333333333332;
-                    var844 = var841 - footOffset * owner.hei;
+                    value16 = value15 - footOffset * owner.hei;
                     var cy9: Float;
                     cy9 = element2.cy;
-                    var var848: Float;
-                    var848 = cy9 + element2.yr;
-                    var var850: Float;
-                    var850 = var848 - footOffset * element2.hei;
-                    var deltaY: Float = var844 - var850;
-                    var827 = var837 * var837 + deltaY * deltaY;
+                    var value17: Float;
+                    value17 = cy9 + element2.yr;
+                    var value18: Float;
+                    value18 = value17 - footOffset * element2.hei;
+                    var deltaY: Float = value16 - value18;
+                    value12 = value14 * value14 + deltaY * deltaY;
                 }
-                var825 = Math.sqrt(var827);
+                value11 = Math.sqrt(value12);
             }
-            return -var825;
+            return -value11;
         });
         this.target = dh.getBest();
         this.ok = false;
         if (this.target == null) {
             owner.popError(GetText.inlineL113(Lang.t, "Aucune cible", null), null);
         } else {
-            var var868: Rows.ItemRow2;
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var868 = null;
+                itemData2 = null;
             } else {
                 var item10: tool.InventItem;
                 item10 = this.item;
@@ -460,49 +460,49 @@ class Pokecharge extends Power {
                     kind3 = item10.kind;
                     switch (kind3) {
                         case Weapon(enumParam1081):
-                            var80 = enumParam1081;
+                            enumParam = enumParam1081;
                         case Active(enumParam1082):
-                            var80 = enumParam1082;
+                            enumParam = enumParam1082;
                         case Talisman(enumParam1083):
-                            var80 = enumParam1083;
+                            enumParam = enumParam1083;
                         case BagItem(enumParam1084):
-                            var80 = enumParam1084;
+                            enumParam = enumParam1084;
                         case __D_Passive:
-                            var80 = null;
+                            enumParam = null;
                         case Consumable(enumParam1085):
-                            var80 = enumParam1085;
+                            enumParam = enumParam1085;
                         case PreciousLoot(enumParam1086):
-                            var80 = enumParam1086;
+                            enumParam = enumParam1086;
                         case Meta(enumParam1087):
-                            var80 = enumParam1087;
+                            enumParam = enumParam1087;
                         case Perk(enumParam1088):
-                            var80 = enumParam1088;
+                            enumParam = enumParam1088;
                         case Skin(enumParam1089):
-                            var80 = enumParam1089;
+                            enumParam = enumParam1089;
                         case Head(enumParam1090):
-                            var80 = enumParam1090;
+                            enumParam = enumParam1090;
                         case Aspect(enumParam1091):
-                            var80 = enumParam1091;
+                            enumParam = enumParam1091;
                         case BossRushStatueUnlock(enumParam1092):
-                            var80 = enumParam1092;
+                            enumParam = enumParam1092;
                     }
-                    item10._itemData = dataItem2.byId.get(var80);
+                    item10._itemData = dataItem2.byId.get(enumParam);
                 }
-                var868 = (cast item10._itemData);
+                itemData2 = (cast item10._itemData);
             }
-            var ct: Null<Float> = var868.props.castTime;
-            var play2: AnimManager = owner.spr.get_anim().play("idleCastA", null, null);
-            var var905: Float = (owner.spr.lib.groups.get("idleCastA") : LibGroup).anim.length / 30.0 / cast(ct, Float);
-                        if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = var905;
+            var ct: Null<Float> = itemData2.props.castTime;
+            var play: AnimManager = owner.spr.get_anim().play("idleCastA", null, null);
+            var speed: Float = (owner.spr.lib.groups.get("idleCastA") : LibGroup).anim.length / 30.0 / cast(ct, Float);
+                        if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = speed;
             }
-            play2.play("castA", 1, true);
-            play2.loop(null);
+            play.play("castA", 1, true);
+            play.loop(null);
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(134217728, cast(ct, Float) * this.cd.baseFps, false);
-            var var101: Rows.ItemRow2;
+            var itemData3: Rows.ItemRow2;
             if (this.item == null) {
-                var101 = null;
+                itemData3 = null;
             } else {
                 var item11: tool.InventItem;
                 item11 = this.item;
@@ -513,46 +513,46 @@ class Pokecharge extends Power {
                     kind4 = item11.kind;
                     switch (kind4) {
                         case Weapon(enumParam1093):
-                            var80 = enumParam1093;
+                            enumParam = enumParam1093;
                         case Active(enumParam1094):
-                            var80 = enumParam1094;
+                            enumParam = enumParam1094;
                         case Talisman(enumParam1095):
-                            var80 = enumParam1095;
+                            enumParam = enumParam1095;
                         case BagItem(enumParam1096):
-                            var80 = enumParam1096;
+                            enumParam = enumParam1096;
                         case __D_Passive:
-                            var80 = null;
+                            enumParam = null;
                         case Consumable(enumParam1097):
-                            var80 = enumParam1097;
+                            enumParam = enumParam1097;
                         case PreciousLoot(enumParam1098):
-                            var80 = enumParam1098;
+                            enumParam = enumParam1098;
                         case Meta(enumParam1099):
-                            var80 = enumParam1099;
+                            enumParam = enumParam1099;
                         case Perk(enumParam1100):
-                            var80 = enumParam1100;
+                            enumParam = enumParam1100;
                         case Skin(enumParam1101):
-                            var80 = enumParam1101;
+                            enumParam = enumParam1101;
                         case Head(enumParam1102):
-                            var80 = enumParam1102;
+                            enumParam = enumParam1102;
                         case Aspect(enumParam1103):
-                            var80 = enumParam1103;
+                            enumParam = enumParam1103;
                         case BossRushStatueUnlock(enumParam1104):
-                            var80 = enumParam1104;
+                            enumParam = enumParam1104;
                     }
-                    item11._itemData = dataItem3.byId.get(var80);
+                    item11._itemData = dataItem3.byId.get(enumParam);
                 }
-                var101 = (cast item11._itemData);
+                itemData3 = (cast item11._itemData);
             }
-            super.setDurationS(cast(ct, Float) + cast(var101.props.duration, Float));
+            super.setDurationS(cast(ct, Float) + cast(itemData3.props.duration, Float));
             if (this.isTooFar()) {
                 super.setDurationS(cast(ct, Float) + 0.15);
                 owner.popError(GetText.inlineL113(Lang.t, "Trop loin!", null), 8885980);
             } else {
                 var lifeRatio: Float;
                 lifeRatio = this.target.getLifeRatio();
-                var var102: Rows.ItemRow2;
+                var itemData4: Rows.ItemRow2;
                 if (this.item == null) {
-                    var102 = null;
+                    itemData4 = null;
                 } else {
                     var item12: tool.InventItem;
                     item12 = this.item;
@@ -563,37 +563,37 @@ class Pokecharge extends Power {
                         kind5 = item12.kind;
                         switch (kind5) {
                             case Weapon(enumParam1105):
-                                var80 = enumParam1105;
+                                enumParam = enumParam1105;
                             case Active(enumParam1106):
-                                var80 = enumParam1106;
+                                enumParam = enumParam1106;
                             case Talisman(enumParam1107):
-                                var80 = enumParam1107;
+                                enumParam = enumParam1107;
                             case BagItem(enumParam1108):
-                                var80 = enumParam1108;
+                                enumParam = enumParam1108;
                             case __D_Passive:
-                                var80 = null;
+                                enumParam = null;
                             case Consumable(enumParam1109):
-                                var80 = enumParam1109;
+                                enumParam = enumParam1109;
                             case PreciousLoot(enumParam1110):
-                                var80 = enumParam1110;
+                                enumParam = enumParam1110;
                             case Meta(enumParam1111):
-                                var80 = enumParam1111;
+                                enumParam = enumParam1111;
                             case Perk(enumParam1112):
-                                var80 = enumParam1112;
+                                enumParam = enumParam1112;
                             case Skin(enumParam1113):
-                                var80 = enumParam1113;
+                                enumParam = enumParam1113;
                             case Head(enumParam1114):
-                                var80 = enumParam1114;
+                                enumParam = enumParam1114;
                             case Aspect(enumParam1115):
-                                var80 = enumParam1115;
+                                enumParam = enumParam1115;
                             case BossRushStatueUnlock(enumParam1116):
-                                var80 = enumParam1116;
+                                enumParam = enumParam1116;
                         }
-                        item12._itemData = dataItem4.byId.get(var80);
+                        item12._itemData = dataItem4.byId.get(enumParam);
                     }
-                    var102 = (cast item12._itemData);
+                    itemData4 = (cast item12._itemData);
                 }
-                if (cast(var102.props.prct, Float) < lifeRatio) {
+                if (cast(itemData4.props.prct, Float) < lifeRatio) {
                     super.setDurationS(cast(ct, Float) + 0.15);
                     this.target.popError(GetText.inlineL113(Lang.t, "Trop de vie!", null), 16764994);
                 } else {
@@ -604,9 +604,9 @@ class Pokecharge extends Power {
             var owner2: en.Hero = (cast this.owner : en.Hero);
             var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
                         owner2.lockControlsS((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + 0.06);
-            var audioTmp1 = this.owner._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/active/active_extractor.wav", hxd.res.Sound) : hxd.res.Sound), (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.8, null, null);
+            var audioTmp = this.owner._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_extractor.wav", hxd.res.Sound) : hxd.res.Sound), (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.8, null, null);
         }
     }
 
@@ -615,14 +615,14 @@ class Pokecharge extends Power {
         if (this.ok && this.target != null) {
             var k: String;
             if (this.target.forcedBlueprint == null) {
-                var user2: User;
-                user2 = pr.Game.ME.user;
-                var target2: en.Mob;
-                target2 = this.target;
-                if (target2._infos == null) {
-                    target2._infos = Data.mob.byId.get(target2.type);
+                var user: User;
+                user = pr.Game.ME.user;
+                var target: en.Mob;
+                target = this.target;
+                if (target._infos == null) {
+                    target._infos = Data.mob.byId.get(target.type);
                 }
-                k = user2.getPokebombBlueprintFor(target2._infos.id, (cast this.owner : en.Hero).blueprints);
+                k = user.getPokebombBlueprintFor(target._infos.id, (cast this.owner : en.Hero).blueprints);
             } else {
                 k = this.target.forcedBlueprint;
             }
@@ -653,68 +653,68 @@ class Pokecharge extends Power {
     }
 
     public function isTooFar(): Bool {
-        var owner2: Entity = this.owner;
-        var target2: en.Mob = this.target;
-        var var3: Float;
-        if (target2 == null) {
-            var3 = 99999.0;
+        var owner: Entity = this.owner;
+        var target: en.Mob = this.target;
+        var value: Float;
+        if (target == null) {
+            value = 99999.0;
         } else {
-            var var24: Float;
-            if (target2 == null) {
-                var24 = 99999.0;
+            var value2: Float;
+            if (target == null) {
+                value2 = 99999.0;
             } else {
-                var var30: Float;
-                var30 = owner2.cx + owner2.xr - (target2.cx + target2.xr);
-                var var43: Float;
-                var43 = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (target2.cy + target2.yr - 0.020833333333333332 * target2.hei);
-                var24 = var30 * var30 + var43 * var43;
+                var value3: Float;
+                value3 = owner.cx + owner.xr - (target.cx + target.xr);
+                var value4: Float;
+                value4 = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var3 = Math.sqrt(var24);
+            value = Math.sqrt(value2);
         }
-        var var13: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         if (this.item == null) {
-            var13 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                var var18: String;
-                switch (kind2) {
+                var kind: tool.InventItemKind;
+                kind = item.kind;
+                var enumParam: String;
+                switch (kind) {
                     case Weapon(enumParam65):
-                        var18 = enumParam65;
+                        enumParam = enumParam65;
                     case Active(enumParam66):
-                        var18 = enumParam66;
+                        enumParam = enumParam66;
                     case Talisman(enumParam67):
-                        var18 = enumParam67;
+                        enumParam = enumParam67;
                     case BagItem(enumParam68):
-                        var18 = enumParam68;
+                        enumParam = enumParam68;
                     case __D_Passive:
-                        var18 = null;
+                        enumParam = null;
                     case Consumable(enumParam69):
-                        var18 = enumParam69;
+                        enumParam = enumParam69;
                     case PreciousLoot(enumParam70):
-                        var18 = enumParam70;
+                        enumParam = enumParam70;
                     case Meta(enumParam71):
-                        var18 = enumParam71;
+                        enumParam = enumParam71;
                     case Perk(enumParam72):
-                        var18 = enumParam72;
+                        enumParam = enumParam72;
                     case Skin(enumParam73):
-                        var18 = enumParam73;
+                        enumParam = enumParam73;
                     case Head(enumParam74):
-                        var18 = enumParam74;
+                        enumParam = enumParam74;
                     case Aspect(enumParam75):
-                        var18 = enumParam75;
+                        enumParam = enumParam75;
                     case BossRushStatueUnlock(enumParam76):
-                        var18 = enumParam76;
+                        enumParam = enumParam76;
                 }
-                item3._itemData = dataItem.byId.get(var18);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var13 = (cast item3._itemData);
+            itemData = (cast item._itemData);
         }
-        return var3 > cast(var13.props.distance, Float);
+        return value > cast(itemData.props.distance, Float);
     }
 
     public override function fixedUpdate(): Void {
@@ -728,14 +728,14 @@ class Pokecharge extends Power {
             }
             return;
         }
-        var var65: Bool;
+        var flag: Bool;
         if (this.target != null) {
             var target7: en.Mob = this.target;
-            var65 = !(target7.life > 0 && !target7.destroyed);
+            flag = !(target7.life > 0 && !target7.destroyed);
         } else {
-            var65 = false;
+            flag = false;
         }
-        if (var65) {
+        if (flag) {
             this.owner.popError(GetText.inlineL113(Lang.t, "Échec", null), null);
             this.removeItem();
             if (!this.destroyed) {
@@ -757,95 +757,95 @@ class Pokecharge extends Power {
             return;
         }
         this.owner.lookAt(this.target);
-        var var104: Bool;
+        var flag2: Bool;
         if (!this.cd.fastCheck.exists(134217728)) {
             var anim: AnimManager = this.owner.spr.get_anim();
-            var104 = !(!anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "castA");
+            flag2 = !(!anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "castA");
         } else {
-            var104 = false;
+            flag2 = false;
         }
-        if (var104) {
+        if (flag2) {
             this.owner.spr.get_anim().play("castA", null, null).loop(null);
         }
-        var var142: Bool;
+        var flag3: Bool;
         if (!this.cd.fastCheck.exists(134217728)) {
             var cd2: tool.Cooldown = this.cd;
-            var var118: Float = 0.12 * this.cd.baseFps;
-            var var28: Bool;
+            var value: Float = 0.12 * this.cd.baseFps;
+            var flag4: Bool;
             if (cd2.fastCheck.exists(423624704)) {
-                var28 = true;
+                flag4 = true;
             } else {
-                var var124: Float;
-                cd2._setF(423624704, var118, false);
-                var28 = false;
+                var value2: Float;
+                cd2._setF(423624704, value, false);
+                flag4 = false;
             }
-            var142 = !var28;
+            flag3 = !flag4;
         } else {
-            var142 = false;
+            flag3 = false;
         }
-        if (var142) {
+        if (flag3) {
             var shootX: Float = this.owner.get_shootX();
             var shootY: Float = this.owner.get_shootY();
             var target8: en.Mob = this.target;
-            var var154: Float = (target8.cx + target8.xr) * 24.0;
+            var value3: Float = (target8.cx + target8.xr) * 24.0;
             var target2: en.Mob = this.target;
-            var var162: Float = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
-            var d: Float = Math.sqrt((shootX - var154) * (shootX - var154) + (shootY - var162) * (shootY - var162));
+            var value4: Float = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
+            var d: Float = Math.sqrt((shootX - value3) * (shootX - value3) + (shootY - value4) * (shootY - value4));
             if (this.isTooFar()) {
-                var var40: Rows.ItemRow2;
+                var itemData: Rows.ItemRow2;
                 if (this.item == null) {
-                    var40 = null;
+                    itemData = null;
                 } else {
-                    var item3: tool.InventItem;
-                    item3 = this.item;
-                    if (item3._itemData == null) {
+                    var item: tool.InventItem;
+                    item = this.item;
+                    if (item._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
-                        var kind2: tool.InventItemKind;
-                        kind2 = item3.kind;
-                        var var23: String;
-                        switch (kind2) {
+                        var kind: tool.InventItemKind;
+                        kind = item.kind;
+                        var enumParam: String;
+                        switch (kind) {
                             case Weapon(enumParam280):
-                                var23 = enumParam280;
+                                enumParam = enumParam280;
                             case Active(enumParam281):
-                                var23 = enumParam281;
+                                enumParam = enumParam281;
                             case Talisman(enumParam282):
-                                var23 = enumParam282;
+                                enumParam = enumParam282;
                             case BagItem(enumParam283):
-                                var23 = enumParam283;
+                                enumParam = enumParam283;
                             case __D_Passive:
-                                var23 = null;
+                                enumParam = null;
                             case Consumable(enumParam284):
-                                var23 = enumParam284;
+                                enumParam = enumParam284;
                             case PreciousLoot(enumParam285):
-                                var23 = enumParam285;
+                                enumParam = enumParam285;
                             case Meta(enumParam286):
-                                var23 = enumParam286;
+                                enumParam = enumParam286;
                             case Perk(enumParam287):
-                                var23 = enumParam287;
+                                enumParam = enumParam287;
                             case Skin(enumParam288):
-                                var23 = enumParam288;
+                                enumParam = enumParam288;
                             case Head(enumParam289):
-                                var23 = enumParam289;
+                                enumParam = enumParam289;
                             case Aspect(enumParam290):
-                                var23 = enumParam290;
+                                enumParam = enumParam290;
                             case BossRushStatueUnlock(enumParam291):
-                                var23 = enumParam291;
+                                enumParam = enumParam291;
                         }
-                        item3._itemData = dataItem.byId.get(var23);
+                        item._itemData = dataItem.byId.get(enumParam);
                     }
-                    var40 = (cast item3._itemData);
+                    itemData = (cast item._itemData);
                 }
-                d = (cast(var40.props.distance, Float) - 1.5) * 24.0;
+                d = (cast(itemData.props.distance, Float) - 1.5) * 24.0;
             } else {
                 if (!this.ok) {
                     d -= 36.0;
                 }
             }
             var target3: en.Mob = this.target;
-            var var207: Float = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5 - this.owner.get_shootY();
+            var value5: Float = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5 - this.owner.get_shootY();
             var target4: en.Mob = this.target;
-            var a: Float = Math.atan2(var207, (target4.cx + target4.xr) * 24.0 - this.owner.get_shootX());
+            var a: Float = Math.atan2(value5, (target4.cx + target4.xr) * 24.0 - this.owner.get_shootX());
             var c: Int = (this.ok ? 8443688 : 14182761);
             this.owner._level.fx.lightningBolt(this.owner.get_shootX(), this.owner.get_shootY(), this.owner.get_shootX() + Math.cos(a) * d, this.owner.get_shootY() + Math.sin(a) * d, Math.random() * 3.0 * (Std.random(2) * 2 - 1), c, c, 0.8, true, false);
             if (this.ok) {

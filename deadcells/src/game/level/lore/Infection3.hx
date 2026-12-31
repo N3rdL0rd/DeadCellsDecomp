@@ -23,15 +23,15 @@ class Infection3 extends LoreManager {
     public override function postUpdate(dt: Float): Void {
         super.postUpdate(dt);
         var cd2: tool.Cooldown = this.cd;
-        var var24: Float = 0.03 * this.cd.baseFps;
-        var var10: Bool;
+        var value: Float = 0.03 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
-            var10 = true;
+            flag = true;
         } else {
-            var var27: Float = Math.ffloor(var24 * 1000.0) / 1000.0;
+            var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
-            if (get2 == null || !(var27 < get2.frames) || !false) {
-                if (var27 <= 0.0 && get2 != null) {
+            if (get2 == null || !(frames < get2.frames) || !false) {
+                if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -39,18 +39,18 @@ class Infection3 extends LoreManager {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var27;
+                        get2.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 843055104 #else 849346560 #end, var27);
+                        cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 843055104 #else 849346560 #end, frames);
                         cd2.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
             }
-            var10 = false;
+            flag = false;
         }
-        if (!var10) {
+        if (!flag) {
             var fx: Fx = this.get_fx();
             fx.flies(((this._pt == null ? this._pt = super.getMarkerPoint("massGrave") : this._pt).cx + 0.5) * 24.0, ((this._pt == null ? this._pt = super.getMarkerPoint("massGrave") : this._pt).cy + 1) * 24 - 72.0, cast 72, 60.0);
         }

@@ -31,11 +31,11 @@ class LightningWall extends en.LevelTrap {
         super.disableAllPhysics();
         this.rot = -1;
         if (custId != null) {
-            var var10: Int;
+            var rot: Int;
             if (custId == null) {
-                var10 = -1;
+                rot = -1;
             } else {
-                var10 = switch (custId) {
+                rot = switch (custId) {
                     case "bottom", "down": 2;
                     case "left": 3;
                     case "right": 1;
@@ -43,30 +43,30 @@ class LightningWall extends en.LevelTrap {
                     default: -1;
                 }
             }
-            this.rot = var10;
+            this.rot = rot;
         }
         if (this.rot < 0) {
             this.rot = 0;
-            var var16: LevelMap = (this._level == null ? null : this._level.map);
-            var var71: Int = this.cx - 1;
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var n: Int = this.cx - 1;
             var cy2: Int = this.cy;
-            if (var16.hasColl(var71, cy2)) {
+            if (levelMap.hasColl(n, cy2)) {
                 this.rot = 1;
             } else {
-                var var19: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var var92: Int;
-                var92 = this.cy - 1;
-                if (var19.hasColl(cx2, var92)) {
+                var n2: Int;
+                n2 = this.cy - 1;
+                if (levelMap2.hasColl(cx2, n2)) {
                     this.rot = 2;
                 } else {
-                    var var23: LevelMap = (this._level == null ? null : this._level.map);
-                    var var113: Int;
-                    var113 = this.cx + 1;
+                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    var n3: Int;
+                    n3 = this.cx + 1;
                     var cy3: Int;
                     cy3 = this.cy;
-                    if (var23.hasColl(var113, cy3)) {
+                    if (levelMap3.hasColl(n3, cy3)) {
                         this.rot = 3;
                     }
                 }
@@ -100,12 +100,12 @@ class LightningWall extends en.LevelTrap {
         var x: Int = this.cx;
         var y: Int = this.cy;
         while (true) {
-            var var5: LevelMap = (this._level == null ? null : this._level.map);
-            if (var5.hasColl(x, y)) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (levelMap.hasColl(x, y)) {
                 break;
             }
-            var rot2: Int = this.rot;
-            switch (rot2) {
+            var rot: Int = this.rot;
+            switch (rot) {
                 case 0:
                     y--;
                 case 1:
@@ -117,23 +117,23 @@ class LightningWall extends en.LevelTrap {
             }
             this.len++;
         }
-        var len2: Int = this.len;
-        var var31: Int = Std.int(cast 15);
-        var var32: Int = (len2 < var31 ? len2 : var31);
-        this.len = var32;
+        var len: Int = this.len;
+        var n: Int = Std.int(cast 15);
+        var len3: Int = (len < n ? len : n);
+        this.len = len3;
     }
 
     public function setSpot(x: Int, y: Int, active: Bool): Void {
         if (active) {
-            var var5: LevelMap = (this._level == null ? null : this._level.map);
-            var5.addSpot(28, x, y);
-            var var12: LevelMap = (this._level == null ? null : this._level.map);
-            var12.addSpot(23, x, y);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap.addSpot(28, x, y);
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap2.addSpot(23, x, y);
         } else {
-            var var18: LevelMap = (this._level == null ? null : this._level.map);
-            var18.removeSpot(28, x, y);
-            var var22: LevelMap = (this._level == null ? null : this._level.map);
-            var22.removeSpot(23, x, y);
+            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap3.removeSpot(28, x, y);
+            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap4.removeSpot(23, x, y);
         }
     }
 
@@ -142,48 +142,48 @@ class LightningWall extends en.LevelTrap {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var invert: Bool = this.rot == 0 || this.rot == 3;
-        var rot2: Int = this.rot;
-        var ang: Float = switch (rot2) {
+        var rot: Int = this.rot;
+        var ang: Float = switch (rot) {
             case 0, 2: Math.PI * 0.5;
             default: 0.0;
         }
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var11: String = (invert ? "trapWall_Right" : "trapWall_Left");
-        var var13: Null<Float> = (invert ? cast 0 : cast 1);
-        super.initSprite(assetsGameElements, var11, var13, 0.5, Const.DP_FOREGROUND, null, null, null);
-        var spr2: HSprite = this.spr;
-        spr2.rotation = ang;
-        var var43: Null<Int> = 0;
-        var var45: Null<Float> = (invert ? 1.0 : 0.0);
-        var var48: Null<Float> = 0.5;
-        if (var48 == null) {
-            var48 = 0.0;
+        var str: String = (invert ? "trapWall_Right" : "trapWall_Left");
+        var value: Null<Float> = (invert ? cast 0 : cast 1);
+        super.initSprite(assetsGameElements, str, value, 0.5, Const.DP_FOREGROUND, null, null, null);
+        var spr: HSprite = this.spr;
+        spr.rotation = ang;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = (invert ? 1.0 : 0.0);
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var45 == null) {
-            var45 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var43 == null) {
-            var43 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, (invert ? "trapWall_Left" : "trapWall_Right"), var43);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, (invert ? "trapWall_Left" : "trapWall_Right"), n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var45, Float);
-        pivot2.centerFactorY = cast(var48, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
         this.endBall = hSprite;
-        var endBall2: HSprite = this.endBall;
-        endBall2.rotation = ang;
+        var endBall: HSprite = this.endBall;
+        endBall.rotation = ang;
         this._level.scroller.addChildAt(this.endBall, this.curLayer);
-        var var30: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var30[0] = cast { inner: -7540481 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var30);
+        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        nativeArray[0] = cast { inner: -7540481 };
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.spr.addShader(glowShader) : GlowKey);
         (cast this.endBall.addShader(glowShader) : GlowKey);
@@ -194,11 +194,11 @@ class LightningWall extends en.LevelTrap {
         var right: Int = (this.rot != 1 ? this.cx : this.cx + this.len - 1);
         var top: Int = (this.rot != 0 ? this.cy : this.cy - this.len + 1);
         var bottom: Int = (this.rot != 2 ? this.cy : this.cy + this.len - 1);
-        var var8: Int = right + 1;
-        for (x in left...var8) {
-            var var11: Int;
-            var11 = bottom + 1;
-            for (y in top...var11) {
+        var n: Int = right + 1;
+        for (x in left...n) {
+            var n2: Int;
+            n2 = bottom + 1;
+            for (y in top...n2) {
                 cb(x, y);
             }
         }
@@ -208,9 +208,9 @@ class LightningWall extends en.LevelTrap {
         super.init();
         this.endBallX = this.getEndX();
         this.endBallY = this.getEndY();
-        var endBall2: HSprite = this.endBall;
-        endBall2.x = this.endBallX;
-        endBall2.y = this.endBallY;
+        var endBall: HSprite = this.endBall;
+        endBall.x = this.endBallX;
+        endBall.y = this.endBallY;
         this.initSfx();
     }
 
@@ -220,14 +220,14 @@ class LightningWall extends en.LevelTrap {
         var la: level.LevelAudio = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         this.soundEvent = la.playEventAt((cast loader.loadCache("sfx/env/trap_electric_loop.wav", hxd.res.Sound) : hxd.res.Sound), soundX, soundY, 0.25, null, null);
-        this.soundEvent.holdWhile(() -> this.canBeActive(), true, 0.25, function(__lam0: hxd.snd.Channel): Void {
+        this.soundEvent.holdWhile(() -> this.canBeActive(), true, 0.25, function(channel: hxd.snd.Channel): Void {
             var hero1: en.Hero = this._level.game.hero;
             var heroX: Float = (hero1.cx + hero1.xr) * 24.0;
             var hero2: en.Hero = this._level.game.hero;
             var heroY: Float = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
             var dist: Float = Math.sqrt((soundX - heroX) * (soundX - heroX) + (soundY - heroY) * (soundY - heroY));
             var k: Float = dist / (24 * (10 + this.len));
-            __lam0.set_volume(1.0 - (k < 0.0 ? 0.0 : (k > 1.0 ? 1.0 : k)));
+            channel.set_volume(1.0 - (k < 0.0 ? 0.0 : (k > 1.0 ? 1.0 : k)));
         });
     }
 
@@ -240,38 +240,38 @@ class LightningWall extends en.LevelTrap {
 
     public override function dispose(): Void {
         super.dispose();
-        var endBall2: HSprite = this.endBall;
-        if (endBall2 != null && endBall2.parent != null) {
-            endBall2.parent.removeChild(endBall2);
+        var endBall: HSprite = this.endBall;
+        if (endBall != null && endBall.parent != null) {
+            endBall.parent.removeChild(endBall);
         }
         this.endBall = null;
     }
 
     public function getEndX(): Float {
-        var var7: Float = this.cx + this.xr;
-        var rot2: Int = this.rot;
-        var var4: Int = switch (rot2) {
+        var value: Float = this.cx + this.xr;
+        var rot: Int = this.rot;
+        var n: Int = switch (rot) {
             case 1: (this.len - 1) * 24;
             case 3: -(this.len - 1) * 24;
             default: 0;
         }
-        return var7 * 24.0 + var4;
+        return value * 24.0 + n;
     }
 
     public function getEndY(): Float {
-        var var12: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var rot2: Int = this.rot;
-        var var5: Int = switch (rot2) {
+        var value: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var rot: Int = this.rot;
+        var n: Int = switch (rot) {
             case 0: -(this.len - 1) * 24;
             case 2: (this.len - 1) * 24;
             default: 0;
         }
-        return var12 + var5;
+        return value + n;
     }
 
     public function getWallAng(): Float {
-        var rot2: Int = this.rot;
-        switch (rot2) {
+        var rot: Int = this.rot;
+        switch (rot) {
             case 0:
                 return -1.57;
             case 1:
@@ -286,54 +286,54 @@ class LightningWall extends en.LevelTrap {
     public function hitHero(e: en.Hero, from: tool.FPoint): Void {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(e.lastStablePt.cx, e.lastStablePt.cy, 10) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var var91: Bool;
+            var flag: Bool;
             if (((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1))) {
-                var91 = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
+                flag = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
             } else {
-                var91 = false;
+                flag = false;
             }
-            var var113: Bool;
-            if (var91) {
-                var var93: LevelMap = (this._level == null ? null : this._level.map);
-                var var100: Int = element1.x + element1.y * var93.wid;
-                var var30: Bool;
-                if (var100 >= var93.fastSpots.length) {
-                    var30 = false;
+            var result: Bool;
+            if (flag) {
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var n: Int = element1.x + element1.y * levelMap.wid;
+                var flag2: Bool;
+                if (n >= levelMap.fastSpots.length) {
+                    flag2 = false;
                 } else {
-                    var var31: SpotFlags = var93.fastSpots[var100];
+                    var fastSpot: SpotFlags = levelMap.fastSpots[n];
                     var spotK: Int = 28;
-                    if (var31 != null && (spotK > 31 ? var31.high : var31.low) & 1 << spotK != 0) { var30 = true; } else { var30 = false; }
+                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
                 }
-                var113 = !var30;
+                result = !flag2;
             } else {
-                var113 = false;
+                result = false;
             }
-            return var113;
+            return result;
         });
         dh.score(function(element2) {
             var eLastStablePt: tool.CPoint = e.lastStablePt;
-            var var157: Float;
+            var value: Float;
             if (null != null) {
                 var cx3: Float = eLastStablePt.cx;
                 var cy2: Float = eLastStablePt.cy;
                 var cx2: Float = null.cx;
                 var cy3: Float = null.cy;
-                var157 = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy2 - cy3) * (cy2 - cy3));
+                value = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy2 - cy3) * (cy2 - cy3));
             } else {
                 var cx4: Float = eLastStablePt.cx;
                 var cy4: Float = eLastStablePt.cy;
-                var var162: Float = cast(((element2.x : Float)), Float);
-                var var163: Float = cast(((element2.y : Float)), Float);
-                var157 = Math.sqrt((cx4 - var162) * (cx4 - var162) + (cy4 - var163) * (cy4 - var163));
+                var value2: Float = cast(((element2.x : Float)), Float);
+                var value3: Float = cast(((element2.y : Float)), Float);
+                value = Math.sqrt((cx4 - value2) * (cx4 - value2) + (cy4 - value3) * (cy4 - value3));
             }
-            return -var157;
+            return -value;
         });
         dh.score(function(element3) {
-            var var192: Float = e.cx + e.xr;
-            var var200: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
-            var var204: Float = element3.x + 0.5;
-            var var208: Float = element3.y + 0.5;
-            return -Math.sqrt((var192 - var204) * (var192 - var204) + (var200 - var208) * (var200 - var208)) * 0.2;
+            var value4: Float = e.cx + e.xr;
+            var value5: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
+            var value6: Float = element3.x + 0.5;
+            var value7: Float = element3.y + 0.5;
+            return -Math.sqrt((value4 - value6) * (value4 - value6) + (value5 - value7) * (value5 - value7)) * 0.2;
         });
         if (this.rot != 1 && this.rot != 3) {
             dh.score(function(element4) return this.lastStablePt.cx < this.cx && element4.x < this.cx || this.cx < this.lastStablePt.cx && this.cx < element4.x ? 50.0 : 0.0);
@@ -368,8 +368,8 @@ class LightningWall extends en.LevelTrap {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.y -= this.hei * 0.5;
+        var spr: HSprite = this.spr;
+        spr.y -= this.hei * 0.5;
         this.updateLightning();
     }
 
@@ -377,20 +377,20 @@ class LightningWall extends en.LevelTrap {
         if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetS(954204160, 0.03, false) && this.canBeActive()) {
             var fx2: Fx = this._level.fx;
             fx2.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.endBallX, this.endBallY, 0.0, 0.0, this.cd.fastCheck.exists(952107008) ? 16776960 : this.lightningMainColor, this.cd.fastCheck.exists(952107008) ? 16721408 : this.lightningSecColor, true, null);
-            var var25: LevelMap = this._level == null ? null : this._level.map;
-            if (var25.hasColl(Std.int(this.endBallX / 24.0), Std.int(this.endBallY / 24.0))) {
+            var levelMap: LevelMap = this._level == null ? null : this._level.map;
+            if (levelMap.hasColl(Std.int(this.endBallX / 24.0), Std.int(this.endBallY / 24.0))) {
                 this._level.fx.lightningWallEnd(this.endBallX, this.endBallY, this.getWallAng(), 7169732);
             }
         }
-        var var132: Bool;
+        var flag: Bool;
         if (this.cd.fastCheck.exists(134217728)) {
             var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(134217728);
-            var var124: Float = get3 == null ? 0.0 : get3.frames;
-            var132 = var124 / this.cd.baseFps <= (cast 0) * 0.5;
+            var frames: Float = get3 == null ? 0.0 : get3.frames;
+            flag = frames / this.cd.baseFps <= (cast 0) * 0.5;
         } else {
-            var132 = false;
+            flag = false;
         }
-        if (var132 && !this.cd._hasSetS(987758592, 0.03, false)) {
+        if (flag && !this.cd._hasSetS(987758592, 0.03, false)) {
             this._level.fx.lightningWallPreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.getWallAng(), (this.len - 0.5) * 24.0, 16711680);
         }
     }
@@ -407,49 +407,49 @@ class LightningWall extends en.LevelTrap {
                     if (e.affects[73].length > 0) {
                         continue;
                     }
-                    var var20: Bool;
+                    var flag: Bool;
                     if (this.rot == 0 || this.rot == 2) {
-                        var var101: Float = this.cx - e.cx;
-                        var20 = (var101 < 0.0 ? -var101 : var101) > 2.0;
+                        var value: Float = this.cx - e.cx;
+                        flag = (value < 0.0 ? -value : value) > 2.0;
                     } else {
-                        var20 = false;
+                        flag = false;
                     }
-                    var var21: Bool;
-                    if (!var20) {
+                    var flag2: Bool;
+                    if (!flag) {
                         if (this.rot == 1 || this.rot == 3) {
-                            var var112: Float = this.cy - e.cy;
-                            var21 = (var112 < 0.0 ? -var112 : var112) > 2.0;
+                            var value2: Float = this.cy - e.cy;
+                            flag2 = (value2 < 0.0 ? -value2 : value2) > 2.0;
                         } else {
-                            var21 = false;
+                            flag2 = false;
                         }
                     } else {
-                        var21 = true;
+                        flag2 = true;
                     }
-                    if (var21) {
+                    if (flag2) {
                         continue;
                     }
                     var pLen: Int = this.len * 24;
-                    var var23: Bool;
+                    var flag3: Bool;
                     if (this.canBeActive()) {
                         var rot2: Int = this.rot;
                         switch (rot2) {
                             case 0:
-                                var var180: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                                var23 = (var180 < 0.0 ? -var180 : var180) <= this.radius + e.radius && (e.cy + e.yr) * 24.0 - e.hei * 0.5 > this.endBallY && (e.cy + e.yr) * 24.0 - e.hei * 0.5 <= (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                                var value3: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                                flag3 = (value3 < 0.0 ? -value3 : value3) <= this.radius + e.radius && (e.cy + e.yr) * 24.0 - e.hei * 0.5 > this.endBallY && (e.cy + e.yr) * 24.0 - e.hei * 0.5 <= (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                             case 1:
-                                var var236: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                                var23 = (var236 < 0.0 ? -var236 : var236) <= this.radius + e.radius && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 15.0 && (e.cx + e.xr) * 24.0 < this.endBallX + 15.0;
+                                var value4: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                                flag3 = (value4 < 0.0 ? -value4 : value4) <= this.radius + e.radius && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 15.0 && (e.cx + e.xr) * 24.0 < this.endBallX + 15.0;
                             case 2:
-                                var var277: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                                var23 = (var277 < 0.0 ? -var277 : var277) <= this.radius + e.radius && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 && (e.cy + e.yr) * 24.0 - e.hei * 0.5 < this.endBallY;
+                                var value5: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                                flag3 = (value5 < 0.0 ? -value5 : value5) <= this.radius + e.radius && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 && (e.cy + e.yr) * 24.0 - e.hei * 0.5 < this.endBallY;
                             default:
-                                var var139: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                                var23 = (var139 < 0.0 ? -var139 : var139) <= this.radius + e.radius && (e.cx + e.xr) * 24.0 > this.endBallX - 15.0 && (e.cx + e.xr) * 24.0 <= (this.cx + this.xr) * 24.0 + 15.0;
+                                var value6: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                                flag3 = (value6 < 0.0 ? -value6 : value6) <= this.radius + e.radius && (e.cx + e.xr) * 24.0 > this.endBallX - 15.0 && (e.cx + e.xr) * 24.0 <= (this.cx + this.xr) * 24.0 + 15.0;
                         }
                     } else {
-                        var23 = false;
+                        flag3 = false;
                     }
-                    if (var23) {
+                    if (flag3) {
                         var amount:Int = 10;
                         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, (amount:Float), null);
                         a.addTag(7);
@@ -465,24 +465,24 @@ class LightningWall extends en.LevelTrap {
                         }
                         e.cancelVelocities();
                         var rot3: Int = this.rot;
-                        var var370: tool.Cooldown;
-                        var var399: tool.Cooldown;
-                        var var431: Int;
+                        var cd: tool.Cooldown;
+                        var cd3: tool.Cooldown;
+                        var rot: Int;
                         var hero: en.Hero;
-                        var from1: tool.FPoint;
+                        var from: tool.FPoint;
                         switch (rot3) {
                             case 0, 2:
                                 e.bump(0.45 * ((e.cx + e.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1), 0.0, null);
                             default:
                                 e.bump(0.0, 0.45 * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 > (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1), null);
                         }
-                        var370 = e.cd;
-                        var370._setF(981467136, 0.1 * e.cd.baseFps, false);
-                        var399 = this.cd;
-                        var399._setF(952107008, 0.25 * this.cd.baseFps, false);
+                        cd = e.cd;
+                        cd._setF(981467136, 0.1 * e.cd.baseFps, false);
+                        cd3 = this.cd;
+                        cd3._setF(952107008, 0.25 * this.cd.baseFps, false);
                         var r = (Std.is(e, en.Mob) || Std.is(e, en.Hero)) ? 1.0 : 0.1;
-                        var431 = this.rot;
-                        switch (var431) {
+                        rot = this.rot;
+                        switch (rot) {
                             case 0, 2:
                                 this._level.fx.lightningWallHit((this.cx + this.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, this.getWallAng(), r, this.lightningSecColor);
                             default:
@@ -495,8 +495,8 @@ class LightningWall extends en.LevelTrap {
                             } else {
                                 hero = (cast e : en.Hero);
                             }
-                            from1 = new tool.FPoint((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5);
-                            this.hitHero(hero, from1);
+                            from = new tool.FPoint((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5);
+                            this.hitHero(hero, from);
                         } else {
                             e.kill();
                         }
@@ -512,9 +512,9 @@ class LightningWall extends en.LevelTrap {
         var w: Float = 0.0;
         var h: Float = 0.0;
         if (this.isVertical) {
-            var var34: Float = (this.cx + this.xr) * 24.0;
+            var value: Float = (this.cx + this.xr) * 24.0;
             var spr2: HSprite = this.spr;
-            var var20: h2d.col.IPoint;
+            var iPoint: h2d.col.IPoint;
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
                 var frameData2: FrameData;
                 frameData2 = spr2.frameData;
@@ -528,16 +528,16 @@ class LightningWall extends en.LevelTrap {
                 realWid2 = frameData2.realWid;
                 var realHei2: Float;
                 realHei2 = frameData2.realHei;
-                var20 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var pivotA: libs.heaps.slib.SpritePivot = spr2.pivot;
                 if (!pivotA.isUndefined && !pivotA.usingFactor) {
-                    var20.x = -Std.int(spr2.pivot.coordX + realX2);
-                    var20.y = -Std.int(spr2.pivot.coordY + realY2);
+                    iPoint.x = -Std.int(spr2.pivot.coordX + realX2);
+                    iPoint.y = -Std.int(spr2.pivot.coordY + realY2);
                 } else {
                     var pivotB: libs.heaps.slib.SpritePivot = spr2.pivot;
                     if (!pivotB.isUndefined && pivotB.usingFactor) {
-                        var20.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
-                        var20.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
+                        iPoint.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
+                        iPoint.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
@@ -545,28 +545,28 @@ class LightningWall extends en.LevelTrap {
                 rawTileWidth = spr2.rawTile.width;
                 var rawTileHeight: Float;
                 rawTileHeight = spr2.rawTile.height;
-                var20 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var pivotC: libs.heaps.slib.SpritePivot = spr2.pivot;
                 if (!pivotC.isUndefined && !pivotC.usingFactor) {
-                    var20.x = -Std.int(spr2.pivot.coordX);
-                    var20.y = -Std.int(spr2.pivot.coordY);
+                    iPoint.x = -Std.int(spr2.pivot.coordX);
+                    iPoint.y = -Std.int(spr2.pivot.coordY);
                 } else {
                     var pivotD: libs.heaps.slib.SpritePivot = spr2.pivot;
                     if (!pivotD.isUndefined && pivotD.usingFactor) {
-                        var20.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
-                        var20.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
+                        iPoint.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
+                        iPoint.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                     }
                 }
             }
-            spr2.rawTile.dx = var20.x;
-            spr2.rawTile.dy = var20.y;
-            x = var34 - spr2.rawTile.width / 2.0;
-            var var121: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            spr2.rawTile.dx = iPoint.x;
+            spr2.rawTile.dy = iPoint.y;
+            x = value - spr2.rawTile.width / 2.0;
+            var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var endBallY2: Float = this.endBallY;
-            var var123: Float = (var121 < endBallY2 ? var121 : endBallY2);
-            y = var123;
+            var value3: Float = (value2 < endBallY2 ? value2 : endBallY2);
+            y = value3;
             var spr3: HSprite = this.spr;
-            var var143: h2d.col.IPoint;
+            var iPoint2: h2d.col.IPoint;
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
                 var frameData3: FrameData;
                 frameData3 = spr3.frameData;
@@ -580,16 +580,16 @@ class LightningWall extends en.LevelTrap {
                 realWid3 = frameData3.realWid;
                 var realHei3: Float;
                 realHei3 = frameData3.realHei;
-                var143 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 var pivotE: libs.heaps.slib.SpritePivot = spr3.pivot;
                 if (!pivotE.isUndefined && !pivotE.usingFactor) {
-                    var143.x = -Std.int(spr3.pivot.coordX + realX3);
-                    var143.y = -Std.int(spr3.pivot.coordY + realY3);
+                    iPoint2.x = -Std.int(spr3.pivot.coordX + realX3);
+                    iPoint2.y = -Std.int(spr3.pivot.coordY + realY3);
                 } else {
                     var pivotF: libs.heaps.slib.SpritePivot = spr3.pivot;
                     if (!pivotF.isUndefined && pivotF.usingFactor) {
-                        var143.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
-                        var143.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
+                        iPoint2.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
+                        iPoint2.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                     }
                 }
             } else {
@@ -597,32 +597,32 @@ class LightningWall extends en.LevelTrap {
                 rawTileWidth2 = spr3.rawTile.width;
                 var rawTileHeight2: Float;
                 rawTileHeight2 = spr3.rawTile.height;
-                var143 = new h2d.col.IPoint();
+                iPoint2 = new h2d.col.IPoint();
                 var pivotG: libs.heaps.slib.SpritePivot = spr3.pivot;
                 if (!pivotG.isUndefined && !pivotG.usingFactor) {
-                    var143.x = -Std.int(spr3.pivot.coordX);
-                    var143.y = -Std.int(spr3.pivot.coordY);
+                    iPoint2.x = -Std.int(spr3.pivot.coordX);
+                    iPoint2.y = -Std.int(spr3.pivot.coordY);
                 } else {
                     var pivotH: libs.heaps.slib.SpritePivot = spr3.pivot;
                     if (!pivotH.isUndefined && pivotH.usingFactor) {
-                        var143.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
-                        var143.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
+                        iPoint2.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
+                        iPoint2.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                     }
                 }
             }
-            spr3.rawTile.dx = var143.x;
-            spr3.rawTile.dy = var143.y;
+            spr3.rawTile.dx = iPoint2.x;
+            spr3.rawTile.dy = iPoint2.y;
             w = spr3.rawTile.width;
-            var var222: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.endBallY;
-            h = (var222 < 0.0 ? -var222 : var222);
+            var value4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.endBallY;
+            h = (value4 < 0.0 ? -value4 : value4);
         } else {
-            var var229: Float = (this.cx + this.xr) * 24.0;
+            var value5: Float = (this.cx + this.xr) * 24.0;
             var endBallX2: Float = this.endBallX;
-            var var231: Float = (var229 < endBallX2 ? var229 : endBallX2);
-            x = var231;
-            var var241: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var value6: Float = (value5 < endBallX2 ? value5 : endBallX2);
+            x = value6;
+            var value7: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var spr4: HSprite = this.spr;
-            var var262: h2d.col.IPoint;
+            var iPoint3: h2d.col.IPoint;
             if (!spr4.destroyed && spr4.lib != null && spr4.groupName != null && spr4.frameData != null) {
                 var frameData4: FrameData;
                 frameData4 = spr4.frameData;
@@ -636,16 +636,16 @@ class LightningWall extends en.LevelTrap {
                 realWid4 = frameData4.realWid;
                 var realHei4: Float;
                 realHei4 = frameData4.realHei;
-                var262 = new h2d.col.IPoint();
+                iPoint3 = new h2d.col.IPoint();
                 var pivotI: libs.heaps.slib.SpritePivot = spr4.pivot;
                 if (!pivotI.isUndefined && !pivotI.usingFactor) {
-                    var262.x = -Std.int(spr4.pivot.coordX + realX4);
-                    var262.y = -Std.int(spr4.pivot.coordY + realY4);
+                    iPoint3.x = -Std.int(spr4.pivot.coordX + realX4);
+                    iPoint3.y = -Std.int(spr4.pivot.coordY + realY4);
                 } else {
                     var pivotJ: libs.heaps.slib.SpritePivot = spr4.pivot;
                     if (!pivotJ.isUndefined && pivotJ.usingFactor) {
-                        var262.x = -Std.int(realWid4 * spr4.pivot.centerFactorX + realX4);
-                        var262.y = -Std.int(realHei4 * spr4.pivot.centerFactorY + realY4);
+                        iPoint3.x = -Std.int(realWid4 * spr4.pivot.centerFactorX + realX4);
+                        iPoint3.y = -Std.int(realHei4 * spr4.pivot.centerFactorY + realY4);
                     }
                 }
             } else {
@@ -653,26 +653,26 @@ class LightningWall extends en.LevelTrap {
                 rawTileWidth3 = spr4.rawTile.width;
                 var rawTileHeight3: Float;
                 rawTileHeight3 = spr4.rawTile.height;
-                var262 = new h2d.col.IPoint();
+                iPoint3 = new h2d.col.IPoint();
                 var pivotK: libs.heaps.slib.SpritePivot = spr4.pivot;
                 if (!pivotK.isUndefined && !pivotK.usingFactor) {
-                    var262.x = -Std.int(spr4.pivot.coordX);
-                    var262.y = -Std.int(spr4.pivot.coordY);
+                    iPoint3.x = -Std.int(spr4.pivot.coordX);
+                    iPoint3.y = -Std.int(spr4.pivot.coordY);
                 } else {
                     var pivotL: libs.heaps.slib.SpritePivot = spr4.pivot;
                     if (!pivotL.isUndefined && pivotL.usingFactor) {
-                        var262.x = -Std.int(rawTileWidth3 * spr4.pivot.centerFactorX);
-                        var262.y = -Std.int(rawTileHeight3 * spr4.pivot.centerFactorY);
+                        iPoint3.x = -Std.int(rawTileWidth3 * spr4.pivot.centerFactorX);
+                        iPoint3.y = -Std.int(rawTileHeight3 * spr4.pivot.centerFactorY);
                     }
                 }
             }
-            spr4.rawTile.dx = var262.x;
-            spr4.rawTile.dy = var262.y;
-            y = var241 - spr4.rawTile.height / 2.0;
-            var var342: Float = (this.cx + this.xr) * 24.0 - this.endBallX;
-            w = (var342 < 0.0 ? -var342 : var342);
+            spr4.rawTile.dx = iPoint3.x;
+            spr4.rawTile.dy = iPoint3.y;
+            y = value7 - spr4.rawTile.height / 2.0;
+            var value8: Float = (this.cx + this.xr) * 24.0 - this.endBallX;
+            w = (value8 < 0.0 ? -value8 : value8);
             var spr5: HSprite = this.spr;
-            var var365: h2d.col.IPoint;
+            var iPoint4: h2d.col.IPoint;
             if (!spr5.destroyed && spr5.lib != null && spr5.groupName != null && spr5.frameData != null) {
                 var frameData5: FrameData;
                 frameData5 = spr5.frameData;
@@ -686,16 +686,16 @@ class LightningWall extends en.LevelTrap {
                 realWid5 = frameData5.realWid;
                 var realHei5: Float;
                 realHei5 = frameData5.realHei;
-                var365 = new h2d.col.IPoint();
+                iPoint4 = new h2d.col.IPoint();
                 var pivotM: libs.heaps.slib.SpritePivot = spr5.pivot;
                 if (!pivotM.isUndefined && !pivotM.usingFactor) {
-                    var365.x = -Std.int(spr5.pivot.coordX + realX5);
-                    var365.y = -Std.int(spr5.pivot.coordY + realY5);
+                    iPoint4.x = -Std.int(spr5.pivot.coordX + realX5);
+                    iPoint4.y = -Std.int(spr5.pivot.coordY + realY5);
                 } else {
                     var pivotN: libs.heaps.slib.SpritePivot = spr5.pivot;
                     if (!pivotN.isUndefined && pivotN.usingFactor) {
-                        var365.x = -Std.int(realWid5 * spr5.pivot.centerFactorX + realX5);
-                        var365.y = -Std.int(realHei5 * spr5.pivot.centerFactorY + realY5);
+                        iPoint4.x = -Std.int(realWid5 * spr5.pivot.centerFactorX + realX5);
+                        iPoint4.y = -Std.int(realHei5 * spr5.pivot.centerFactorY + realY5);
                     }
                 }
             } else {
@@ -703,26 +703,26 @@ class LightningWall extends en.LevelTrap {
                 rawTileWidth4 = spr5.rawTile.width;
                 var rawTileHeight4: Float;
                 rawTileHeight4 = spr5.rawTile.height;
-                var365 = new h2d.col.IPoint();
+                iPoint4 = new h2d.col.IPoint();
                 var pivotO: libs.heaps.slib.SpritePivot = spr5.pivot;
                 if (!pivotO.isUndefined && !pivotO.usingFactor) {
-                    var365.x = -Std.int(spr5.pivot.coordX);
-                    var365.y = -Std.int(spr5.pivot.coordY);
+                    iPoint4.x = -Std.int(spr5.pivot.coordX);
+                    iPoint4.y = -Std.int(spr5.pivot.coordY);
                 } else {
                     var pivotP: libs.heaps.slib.SpritePivot = spr5.pivot;
                     if (!pivotP.isUndefined && pivotP.usingFactor) {
-                        var365.x = -Std.int(rawTileWidth4 * spr5.pivot.centerFactorX);
-                        var365.y = -Std.int(rawTileHeight4 * spr5.pivot.centerFactorY);
+                        iPoint4.x = -Std.int(rawTileWidth4 * spr5.pivot.centerFactorX);
+                        iPoint4.y = -Std.int(rawTileHeight4 * spr5.pivot.centerFactorY);
                     }
                 }
             }
-            spr5.rawTile.dx = var365.x;
-            spr5.rawTile.dy = var365.y;
+            spr5.rawTile.dx = iPoint4.x;
+            spr5.rawTile.dy = iPoint4.y;
             h = spr5.rawTile.height;
         }
-        var viewport2: Viewport = this._level.viewport;
-        if (!(viewport2.x + (viewport2.wid >> 1) + 24.0 < x) && !(x + w < viewport2.x - (viewport2.wid >> 1) - 24.0)) {
-            if (!(viewport2.y + (viewport2.hei >> 1) + 24.0 < y) && !(y + h < viewport2.y - (viewport2.hei >> 1) - 24.0)) {
+        var viewport: Viewport = this._level.viewport;
+        if (!(viewport.x + (viewport.wid >> 1) + 24.0 < x) && !(x + w < viewport.x - (viewport.wid >> 1) - 24.0)) {
+            if (!(viewport.y + (viewport.hei >> 1) + 24.0 < y) && !(y + h < viewport.y - (viewport.hei >> 1) - 24.0)) {
                 return true;
             }
             return false;

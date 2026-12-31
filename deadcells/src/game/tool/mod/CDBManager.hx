@@ -27,13 +27,13 @@ class CDBManager {
                 this.parseOverloadedCDB(function(_subDirName: String, _entry: hxd.fmt.pak.FileSystem.PakEntry, _additionalData: String): Bool {
         filesContent.set(_subDirName + _entry.name, { content: _entry.getBytes().toString(), additionalData: _additionalData });
         return true;
-    }, function(__lam0: String, __lam1: hxd.fmt.pak.FileSystem.PakEntry): Bool {
-        var key: String = (__lam0 == "" ? "" : __lam0.substring(0, __lam0.length - 1));
+    }, function(str: String, __lam1: hxd.fmt.pak.FileSystem.PakEntry): Bool {
+        var key: String = (str == "" ? "" : str.substring(0, str.length - 1));
         if (!fileTree.exists(key)) {
             fileTree.set(key, ([] : Array<String>));
         }
         (cast fileTree : haxe.ds.StringMap<Array<String>>).get(key).push(__lam1.name);
-        filesContent.set((__lam0 + __lam1.name), { content: __lam1.getBytes().toString(), additionalData: "" });
+        filesContent.set((str + __lam1.name), { content: __lam1.getBytes().toString(), additionalData: "" });
         return true;
     }, filesContent);
                 jsonStr = this.collapse(filesContent, fileTree);
@@ -58,8 +58,8 @@ class CDBManager {
         dirFullName.push("");
         var i: Int = 0;
         while (i < dirUnfolder.length) {
-            var var11: hxd.fmt.pak.FileSystem.PakEntry = dirUnfolder[i];
-            for (entry in var11.subs) {
+            var dirUnfolder2: hxd.fmt.pak.FileSystem.PakEntry = dirUnfolder[i];
+            for (entry in dirUnfolder2.subs) {
                 var subDirName: String;
                 subDirName = dirFullName[i];
                 if (subDirName != "") {
@@ -122,8 +122,8 @@ class CDBManager {
             var separatorsCount: Int = separators.length;
             var lineIndex: Int;
             if (separatorsCount > 0) {
-                var var39: ((Dynamic, Dynamic) -> Int) = (a:tool.mod.CDBManager.CDBSeparator, b:tool.mod.CDBManager.CDBSeparator) -> Reflect.compare(a.lineIndex, b.lineIndex);
-                separators.sort(var39);
+                var compare: ((Dynamic, Dynamic) -> Int) = (a:tool.mod.CDBManager.CDBSeparator, b:tool.mod.CDBManager.CDBSeparator) -> Reflect.compare(a.lineIndex, b.lineIndex);
+                separators.sort(compare);
             }
             sheet.props.separatorTitles = null;
             var value: String = haxe.format.JsonPrinter.print(sheet.props, null, null);
@@ -147,34 +147,34 @@ class CDBManager {
                 Reflect.setField(line, "__separator_group_Name", groupName);
                 Reflect.setField(line, "__original_Index", lineIndex);
                 var fileName: String = null;
-                var var23: Dynamic;
+                var property: Dynamic;
                 if (columnID == "") {
                     var i = 0;
                     while (i < lineids.length && fileName == null) {
                         try {
-                            var23 = Reflect.getProperty(line, lineids[i]);
-                            var var115: String;
-                            if (var23 == null) {
-                                var115 = null;
+                            property = Reflect.getProperty(line, lineids[i]);
+                            var property2: String;
+                            if (property == null) {
+                                property2 = null;
                             } else {
-                                var115 = Std.string(var23);
+                                property2 = Std.string(property);
                             }
-                            fileName = var115;
-                        } catch (var23:Dynamic) {
+                            fileName = property2;
+                        } catch (property:Dynamic) {
                         }
                         i++;
                     }
                 } else {
                     try {
-                        var23 = Reflect.getProperty(line, columnID);
-                        var var116: String;
-                        if (var23 == null) {
-                            var116 = null;
+                        property = Reflect.getProperty(line, columnID);
+                        var property3: String;
+                        if (property == null) {
+                            property3 = null;
                         } else {
-                            var116 = Std.string(var23);
+                            property3 = Std.string(property);
                         }
-                        fileName = var116;
-                    } catch (var23:Dynamic) {
+                        fileName = property3;
+                    } catch (property:Dynamic) {
                     }
                 }
                 var indexString: String = Std.string(lineIndex);
@@ -253,25 +253,25 @@ class CDBManager {
                     if (groupID != -1 && !findOccurence(name)) {
                         var bFound: Bool = false;
                         var bExistedInMaster: Bool = originalSeparatorList.indexOf(sep1.name, null) != -1;
-                        var removeDuplicates = function(rtLiftedArg0: tool.mod.CDBManager.CDBSeparator): Void {
+                        var removeDuplicates = function(rtLiftedArg: tool.mod.CDBManager.CDBSeparator): Void {
                             while (true) {
-                                var length2: Int = separatorList.length;
-                                if (length2 != 0) {
+                                var length: Int = separatorList.length;
+                                if (length != 0) {
                                     var i: Int = 0;
-                                    while (i < separatorList.length && separatorList[i].id != rtLiftedArg0.id) {
+                                    while (i < separatorList.length && separatorList[i].id != rtLiftedArg.id) {
                                         i++;
                                     }
                                     bFound = i < separatorList.length;
                                     if (bFound) {
-                                        var var31: Int = 0;
-                                        while (var31 < separatorList.length) {
-                                            var separator: tool.mod.CDBManager.CDBSeparator = separatorList[var31];
-                                            var31++;
-                                            if (separator.id > rtLiftedArg0.id) {
+                                        var n: Int = 0;
+                                        while (n < separatorList.length) {
+                                            var separator: tool.mod.CDBManager.CDBSeparator = separatorList[n];
+                                            n++;
+                                            if (separator.id > rtLiftedArg.id) {
                                                 separator.id += 1;
                                             }
                                         }
-                                        rtLiftedArg0.id += 1;
+                                        rtLiftedArg.id += 1;
                                     }
                                 }
                                 if (bFound != true) {
@@ -304,8 +304,8 @@ class CDBManager {
             separatorList.sort((a,b) -> Reflect.compare(a.id, b.id));
             var i = 0;
             while (i < separatorList.length) {
-                var var36: tool.mod.CDBManager.CDBSeparator = separatorList[i];
-                var36.id = i;
+                var separatorList2: tool.mod.CDBManager.CDBSeparator = separatorList[i];
+                separatorList2.id = i;
                 i++;
             }
             var sortedLines: Array<{ var index: Int; var sorter: haxe.Int64; }> = new Array();
@@ -334,13 +334,13 @@ class CDBManager {
                         props = jsonObj;
                     } else {
                         var line = jsonObj;
-                        var getGroupIDForName = function(rtLiftedArg0: String): Int {
-                            var length2: Int = separatorList.length;
-                            if (length2 == 0 || rtLiftedArg0 == "") {
+                        var getGroupIDForName = function(rtLiftedArg: String): Int {
+                            var length: Int = separatorList.length;
+                            if (length == 0 || rtLiftedArg == "") {
                                 return -1;
                             }
                             var i: Int = 0;
-                            while (i < separatorList.length && separatorList[i].name != rtLiftedArg0) {
+                            while (i < separatorList.length && separatorList[i].name != rtLiftedArg) {
                                 i++;
                             }
                             if (i < separatorList.length) {
@@ -365,8 +365,8 @@ class CDBManager {
                                 }
                             }
                             var originalIndex: Int = cast(Reflect.field(line, "__original_Index"), Int);
-                            var var60: haxe.Int64 = haxe.Int64.make(groupID + 1, originalIndex);
-                            sortedLines.push({ sorter: var60, index: lineObjs.length });
+                            var n2: haxe.Int64 = haxe.Int64.make(groupID + 1, originalIndex);
+                            sortedLines.push({ sorter: n2, index: lineObjs.length });
                             lineObjs.push(line);
                             Reflect.deleteField(line, "__separator_group_ID");
                             Reflect.deleteField(line, "__separator_group_Name");
@@ -422,16 +422,16 @@ class CDBManager {
             var start: Int = 0;
             var res: String = "";
             while (whereIs != -1) {
-                var substring2: String;
-                substring2 = _reference.substring(start, whereIs);
-                res = res + substring2;
-                var var15: String;
-                var15 = res + _newString;
-                res = var15;
+                var substring: String;
+                substring = _reference.substring(start, whereIs);
+                res = res + substring;
+                var str: String;
+                str = res + _newString;
+                res = str;
                 start = whereIs;
-                var var16: Null<Int>;
-                var16 = whereIs + oldStringLength;
-                whereIs = _reference.indexOf(_oldString, var16);
+                var n: Null<Int>;
+                n = whereIs + oldStringLength;
+                whereIs = _reference.indexOf(_oldString, n);
             }
             if (start + oldStringLength < _reference.length) {
                 res = res + _reference.substring(start + oldStringLength, null);
@@ -444,8 +444,8 @@ class CDBManager {
     public function digitCount(_value: Int): Int {
         var res: Int = 0;
         while (true) {
-            var var5: Int = cast(_value / 10.0, Int);
-            _value = var5;
+            var n: Int = cast(_value / 10.0, Int);
+            _value = n;
             if (_value <= 0) {
                 break;
             }

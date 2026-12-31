@@ -30,8 +30,8 @@ class TerrariaSoulsEaterCorpse extends en.Deco {
     }
 
     public function removeSword(): Void {
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "terrariaEaterOfSoulsCorpse");
+        var spr: HSprite = this.spr;
+                spr.set(null, "terrariaEaterOfSoulsCorpse");
         this.spr.addOrUpdateNormalMapTexture(this.friendAtlas.getNormalMapFromSprite(this.spr));
         this.swordOut = true;
         this._level.fx.gibExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 30.0);

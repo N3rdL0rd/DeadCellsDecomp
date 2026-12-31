@@ -104,8 +104,8 @@ class RiskOfRainRoom extends LoreManager {
         super.postUpdate(dt);
         this.tw.update(dt);
         if (!this.cd._hasSetF(853540864, 0.1 * this.cd.baseFps, false)) {
-            var var60: Float = this.droneLightSpr.alpha + Math.random() * 0.5 * (Std.random(2) * 2 - 1);
-            this.droneLightSpr.alpha = (var60 < 0.0 ? 0.0 : (var60 > 1.0 ? 1.0 : var60));
+            var value: Float = this.droneLightSpr.alpha + Math.random() * 0.5 * (Std.random(2) * 2 - 1);
+            this.droneLightSpr.alpha = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
         }
         var lightConfDrone: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get("RiskOfRainDrone");
         var lightConfGolem: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get("RiskOfRainGolem");

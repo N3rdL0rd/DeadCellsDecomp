@@ -17,12 +17,12 @@ class Revealed extends GameCinematic {
         (new en.UsableBody(this.hero._level, throne.cx - 3, throne.cy, 1, pr.Game.ME.user.heroSkin)).init();
         pr.Game.ME.hero.applySkin("KingDefault");
         this.hero.setPosCase(throne.cx, throne.cy - 5, null, null);
-        var hero2: en.Hero = this.hero;
+        var hero: en.Hero = this.hero;
         var rtBatchDir = 1;
-        if (hero2.onDirChange != null && hero2.dir != rtBatchDir) {
-            hero2.onDirChange(rtBatchDir);
+        if (hero.onDirChange != null && hero.dir != rtBatchDir) {
+            hero.onDirChange(rtBatchDir);
         }
-        @:bypassAccessor hero2.dir = rtBatchDir;
+        @:bypassAccessor hero.dir = rtBatchDir;
         var tw2: Tweenie = this.tw;
         tw2.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
         this.bars = 1.0;
@@ -67,7 +67,7 @@ class Revealed extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-        var var40: CdInst;
+        var cdInst: CdInst;
         var arg0Cd: Cooldown = (this).cd;
         arg0Cd._setCd(591396864, 99999.0 * (this).cd.baseFps, false, null);
         }, 300, null);
@@ -75,7 +75,7 @@ class Revealed extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "startFall");
         this.cm.__add(function() {
-        var var40: CdInst;
+        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd._setCd(171966464, 99999.0 * this.cd.baseFps, false, null);
     }, 0, null);
@@ -155,7 +155,7 @@ class Revealed extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         };
     }
 
@@ -170,72 +170,72 @@ class Revealed extends GameCinematic {
         super.update();
         if (this.cd.fastCheck.exists(591396864) && this.hero.dy > 0.0) {
             var cd2: Cooldown = this.cd;
-            for (var13 in cd2.cdList) {
-                if (var13.k == 591396864) {
-                    cd2.cdList.remove(var13);
-                    var13.frames = 0.0;
-                    var13.cb = null;
-                    cd2.fastCheck.remove(var13.k);
+            for (item in cd2.cdList) {
+                if (item.k == 591396864) {
+                    cd2.cdList.remove(item);
+                    item.frames = 0.0;
+                    item.cb = null;
+                    cd2.fastCheck.remove(item.k);
                     break;
                 }
             }
             this.cm.signal("startFall");
         }
-        var var30: Bool;
+        var flag: Bool;
         if (this.cd.fastCheck.exists(171966464)) {
-            var hero2: en.Hero = this.hero;
-            if (hero2._level != null) {
-                var var20: LevelMap;
-                if (hero2._level == null) {
-                    var20 = null;
+            var hero: en.Hero = this.hero;
+            if (hero._level != null) {
+                var levelMap: LevelMap;
+                if (hero._level == null) {
+                    levelMap = null;
                 } else {
-                    var20 = hero2._level.map;
+                    levelMap = hero._level.map;
                 }
-                if (var20 != null) {
-                    var var50: LevelMap;
-                    if (hero2._level == null) {
-                        var50 = null;
+                if (levelMap != null) {
+                    var levelMap2: LevelMap;
+                    if (hero._level == null) {
+                        levelMap2 = null;
                     } else {
-                        var50 = hero2._level.map;
+                        levelMap2 = hero._level.map;
                     }
                     var cx2: Int;
-                    cx2 = hero2.cx;
-                    var var55: Int;
-                    var55 = hero2.cy + 1;
-                    if (var50.hasColl(cx2, var55) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
-                        var30 = true;
-                    } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                        var var80: LevelMap;
-                        if (hero2._level == null) {
-                            var80 = null;
+                    cx2 = hero.cx;
+                    var n: Int;
+                    n = hero.cy + 1;
+                    if (levelMap2.hasColl(cx2, n) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                        flag = true;
+                    } else if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
+                        var levelMap3: LevelMap;
+                        if (hero._level == null) {
+                            levelMap3 = null;
                         } else {
-                            var80 = hero2._level.map;
+                            levelMap3 = hero._level.map;
                         }
-                        var var82: Int;
-                        var82 = hero2.cx;
-                        var var83: Int;
-                        var83 = hero2.cy;
-                        var30 = var82 >= 0 && var82 < var80.wid && var83 >= 0 && var83 < var80.hei && var80.collisions[var82 + var83 * var80.wid] & 512 != 0;
+                        var cx: Int;
+                        cx = hero.cx;
+                        var cy: Int;
+                        cy = hero.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var30 = false;
+                        flag = false;
                     }
                 } else {
-                    var30 = false;
+                    flag = false;
                 }
             } else {
-                var30 = false;
+                flag = false;
             }
         } else {
-            var30 = false;
+            flag = false;
         }
-        if (var30) {
+        if (flag) {
             var cd3: Cooldown = this.cd;
-            for (var103 in cd3.cdList) {
-                if (var103.k == 171966464) {
-                    cd3.cdList.remove(var103);
-                    var103.frames = 0.0;
-                    var103.cb = null;
-                    cd3.fastCheck.remove(var103.k);
+            for (item2 in cd3.cdList) {
+                if (item2.k == 171966464) {
+                    cd3.cdList.remove(item2);
+                    item2.frames = 0.0;
+                    item2.cb = null;
+                    cd3.fastCheck.remove(item2.k);
                     break;
                 }
             }

@@ -108,14 +108,14 @@ class TrainingWeaponSpawner extends en.Interactive {
 
     public function disable(): Void {
         this.isActivated = true;
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "switchCopper_off");
+        var spr: HSprite = this.spr;
+                spr.set(null, "switchCopper_off");
     }
 
     public function enable(): Void {
         this.isActivated = false;
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "switchCopper");
+        var spr: HSprite = this.spr;
+                spr.set(null, "switchCopper");
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -130,8 +130,8 @@ class TrainingWeaponSpawner extends en.Interactive {
     }
 
     public function spawnItem(item: String): Void {
-        var random2: Int = Std.random(999);
-        this.rseed = new Rand(this.baseSeed + random2);
+        var random: Int = Std.random(999);
+        this.rseed = new Rand(this.baseSeed + random);
         var inventItem: tool.InventItem = tool.InventItem.fromItem(item, null);
         if (inventItem != null) {
             if (this.get_weaponLegendary()) {
@@ -148,8 +148,8 @@ class TrainingWeaponSpawner extends en.Interactive {
             if (this.get_weaponColorless() && !this.get_weaponLegendary()) {
                 inventItem.addAffix("Colorless");
             }
-            var var46: Int = this.cy - this.spawnHeight;
-            var spawnedItem: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, var46, inventItem, true, false);
+            var n: Int = this.cy - this.spawnHeight;
+            var spawnedItem: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, n, inventItem, true, false);
             spawnedItem.init();
             spawnedItem.setPosCase(spawnedItem.cx, spawnedItem.cy, this.xr, this.yr);
             this.spawnedItems.push(spawnedItem);

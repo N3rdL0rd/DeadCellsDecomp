@@ -25,16 +25,16 @@ class StatusIcon {
                 icon2.onAnimManAlloc(icon2._animManager);
             }
         }
-        var var25: AnimManager = icon2._animManager;
-        if (!var25.destroyed && var25.stack.length > 0) {
-            var25.stack[var25.stack.length - 1].speed = 0.2;
+        var animManager: AnimManager = icon2._animManager;
+        if (!animManager.destroyed && animManager.stack.length > 0) {
+            animManager.stack[animManager.stack.length - 1].speed = 0.2;
         }
         var icon3: HSpriteBE = this.icon;
-        var pivot2: SpritePivot = icon3.pivot;
-        pivot2.centerFactorX = 0.5;
-        pivot2.centerFactorY = 0.5;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = icon3.pivot;
+        pivot.centerFactorX = 0.5;
+        pivot.centerFactorY = 0.5;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         icon3.updateTile();
         this.set_visible(true);
     }

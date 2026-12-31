@@ -29,9 +29,9 @@ class SeededRandom {
             throw "The seeded random from the level is not set yet and cannot be called in a structure script at this point";
         }
         var seededRandomP_seededRandom: Rand = tool.mod.script.SeededRandom.p_seededRandom;
-        var var15: Float = (seededRandomP_seededRandom.seed * 16807.0) % 2147483647.0;
-        seededRandomP_seededRandom.seed = var15;
-        return _lowBound + ((Std.int(var15) & 1073741823) : Int) % ((_highBound - _lowBound + 1) : Int);
+        var seed: Float = (seededRandomP_seededRandom.seed * 16807.0) % 2147483647.0;
+        seededRandomP_seededRandom.seed = seed;
+        return _lowBound + ((Std.int(seed) & 1073741823) : Int) % ((_highBound - _lowBound + 1) : Int);
     }
 
     public static function range(_lowBound: Float, _highBound: Float): Float {
@@ -39,9 +39,9 @@ class SeededRandom {
             throw "The seeded random from the level is not set yet and cannot be called in a structure script at this point";
         }
         var seededRandomP_seededRandom: Rand = tool.mod.script.SeededRandom.p_seededRandom;
-        var var15: Float = (seededRandomP_seededRandom.seed * 16807.0) % 2147483647.0;
-        seededRandomP_seededRandom.seed = var15;
-        return _lowBound + ((Std.int(var15) & 1073741823) : Int) % 10007 / 10007.0 * (_highBound - _lowBound);
+        var seed: Float = (seededRandomP_seededRandom.seed * 16807.0) % 2147483647.0;
+        seededRandomP_seededRandom.seed = seed;
+        return _lowBound + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * (_highBound - _lowBound);
     }
 
     public static function isBelow(_value: Float): Bool {

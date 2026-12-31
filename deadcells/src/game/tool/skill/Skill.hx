@@ -186,8 +186,8 @@ class Skill extends Process {
         if (this.chargeF <= 0.01) {
             r = 1.0;
         } else {
-            var var23: Float = (1.0 - this.chargeF) / (this.chargeMaxF * this.chargeMul);
-            r = (var23 < 0.0 ? 0.0 : (var23 > 1.0 ? 1.0 : var23));
+            var value: Float = (1.0 - this.chargeF) / (this.chargeMaxF * this.chargeMul);
+            r = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
         }
         this.resetCharge();
         this.startCooldown(null);
@@ -205,19 +205,19 @@ class Skill extends Process {
             this.destroyed = true;
             return;
         }
-        var var29: Bool;
+        var flag: Bool;
         if (this.owner.life <= 0) {
             if (Std.is(this.owner, en.Mob)) {
-                var owner2: en.Mob;
-                owner2 = (cast this.owner : en.Mob);
-                var29 = !(owner2.cd != null && owner2.cd.fastCheck.exists(46137344));
+                var owner: en.Mob;
+                owner = (cast this.owner : en.Mob);
+                flag = !(owner.cd != null && owner.cd.fastCheck.exists(46137344));
             } else {
-                var29 = true;
+                flag = true;
             }
         } else {
-            var29 = false;
+            flag = false;
         }
-        if (var29) {
+        if (flag) {
             this.resetCooldown();
             this.resetCharge();
             return;
@@ -267,8 +267,8 @@ class Skill extends Process {
             if (this.chargeF <= 0.01) {
                 chargeRatio = 1.0;
             } else {
-                var var37: Float = (1.0 - this.chargeF) / (this.chargeMaxF * this.chargeMul);
-                chargeRatio = (var37 < 0.0 ? 0.0 : (var37 > 1.0 ? 1.0 : var37));
+                var value: Float = (1.0 - this.chargeF) / (this.chargeMaxF * this.chargeMul);
+                chargeRatio = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             }
             this.onCharging(chargeRatio);
             if (this.chargeF <= 0.0 && oldCharge == this.chargeF) {
@@ -510,27 +510,27 @@ class Skill extends Process {
     }
 
     public function onTouchQuadElements(skillArea: tool.skill.SkillArea, quadElements: Array<Entity>): Void {
-        var var7: Null<Int> = 5;
+        var n: Null<Int> = 5;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
-        var var15: Bool;
+        var flag: Bool;
         if (null != null) {
-            var15 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                var15 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
-                if (var7 != null) {
-                    var15 = infosFlagsProps.gameplayFlags & 1 << cast(var7, Int) != 0;
+                if (n != null) {
+                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        var15 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        var15 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (var15) {
+        if (flag) {
             this.tryHitEntities(skillArea, quadElements, false);
         }
     }
@@ -542,23 +542,23 @@ class Skill extends Process {
         var skillData: tool.atk.AttackData = this.createAttackData();
         var isSuccess: Bool = false;
         for (target in targets) {
-            var var10: Int;
-            var10 = -1;
-            var var24: Int;
-            var24 = -1;
-            for (var19 in this.hitEntities) {
-                var24++;
-                if (var19 == target) {
-                    var10 = var24;
+            var n: Int;
+            n = -1;
+            var n2: Int;
+            n2 = -1;
+            for (hitEntity in this.hitEntities) {
+                n2++;
+                if (hitEntity == target) {
+                    n = n2;
                     break;
                 }
             }
-            if (var10 >= 0) {
+            if (n >= 0) {
                 continue;
             }
             tool.atk.AttackUtils.hit(skillData, target);
-            var var30: Bool = (skillArea.noDamage ? skillData.hitResult != HitResult.Miss && skillData.hitResult != HitResult.Block : skillData.isSuccess());
-            if (var30) {
+            var isSuccess2: Bool = (skillArea.noDamage ? skillData.hitResult != HitResult.Miss && skillData.hitResult != HitResult.Block : skillData.isSuccess());
+            if (isSuccess2) {
                 this.hitEntities.push(target);
                 isSuccess = true;
             }

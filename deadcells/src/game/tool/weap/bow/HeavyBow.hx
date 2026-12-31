@@ -27,11 +27,11 @@ class HeavyBow extends tool.weap.BaseBow {
         this.owner._level.scroller.addChildAt(this.bulletSprite, Const.DP_ROOM_FRONT_HERO);
         this.bulletSprite.set_visible(false);
         for (s in this.skills) {
-            var var28: ((Float) -> Bool);
-            var28 = (r) -> this.bulletSprite.set_visible(false);
-            var var29: ((Float) -> Void);
-            var29 = var28;
-            s.dynOnInterrupt = var29;
+            var visible: ((Float) -> Bool);
+            visible = (r) -> this.bulletSprite.set_visible(false);
+            var visible2: ((Float) -> Void);
+            visible2 = visible;
+            s.dynOnInterrupt = visible2;
         }
     }
 
@@ -40,10 +40,10 @@ class HeavyBow extends tool.weap.BaseBow {
             this.bulletSprite.set_visible(true);
             var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
             var bulletSprite2: HSprite = this.bulletSprite;
-            var var17: Float = this.get_shootX() + Math.cos(ang) * 15.0;
-            var var21: Float = this.get_shootY() + Math.sin(ang) * 15.0;
-            bulletSprite2.x = var17;
-            bulletSprite2.y = var21;
+            var x: Float = this.get_shootX() + Math.cos(ang) * 15.0;
+            var y: Float = this.get_shootY() + Math.sin(ang) * 15.0;
+            bulletSprite2.x = x;
+            bulletSprite2.y = y;
             var bulletSprite3: HSprite = this.bulletSprite;
             bulletSprite3.scaleX = this.owner.dir;
         }
@@ -54,12 +54,12 @@ class HeavyBow extends tool.weap.BaseBow {
         this.bulletSprite.set_visible(false);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-        var owner2: en.Hero = this.owner;
-        var var12: Null<Float> = super.get_curSkillInf().props.speed;
-        if (var12 == null) {
-            var12 = 1.0;
+        var owner: en.Hero = this.owner;
+        var speed: Null<Float> = super.get_curSkillInf().props.speed;
+        if (speed == null) {
+            speed = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(owner2, atk, ang, var12, "smallArrow");
+        var b: en.Bullet = new en.Bullet(owner, atk, ang, speed, "smallArrow");
         b.init();
         b.enableHeroFalling(cast 10);
         b.shootFromWeapon(this);
@@ -80,11 +80,11 @@ class HeavyBow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
+                var pivot: SpritePivot = bSpr.pivot;
+                pivot.centerFactorX = bSpr.lib.defaultCenterX;
+                pivot.centerFactorY = bSpr.lib.defaultCenterY;
+                pivot.usingFactor = true;
+                pivot.isUndefined = false;
             }
         }
         var groupKey = "heavyArrow";
@@ -94,13 +94,13 @@ class HeavyBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var34: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            bSpr.group = var34;
+            var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+            bSpr.group = currentGroup;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var105: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var39: FrameData = (var105 == null ? null : var105.frames[frame]);
-            bSpr.frameData = var39;
+            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var frame2: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[frame]);
+            bSpr.frameData = frame2;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${frame})';
             }
@@ -120,10 +120,10 @@ class HeavyBow extends tool.weap.BaseBow {
         var bSpr2: HSprite = b.spr;
         bSpr2.scaleX *= 0.5;
         bSpr2.scaleY *= 0.5;
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
+        var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
-        var var157: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor2, 1.2, 5.0 * var157, 0.35);
+        var value: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(glowColor, 1.2, 5.0 * value, 0.35);
         var attachedEntity:en.Mob = null;
         function onSecondHit(hitTarget:Entity, this_:Bool=false):Void {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -137,18 +137,18 @@ class HeavyBow extends tool.weap.BaseBow {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var var47: Float;
+                    var value2: Float;
                     if (e == null) {
-                        var47 = 99999.0;
+                        value2 = 99999.0;
                     } else {
                         var half = 0.020833333333333332;
-                        var var54: Float;
-                        var54 = b.cx + b.xr - (e.cx + e.xr);
-                        var var70: Float;
-                        var70 = b.cy + b.yr - half * b.hei - (e.cy + e.yr - half * e.hei);
-                        var47 = var54 * var54 + var70 * var70;
+                        var value3: Float;
+                        value3 = b.cx + b.xr - (e.cx + e.xr);
+                        var value4: Float;
+                        value4 = b.cy + b.yr - half * b.hei - (e.cy + e.yr - half * e.hei);
+                        value2 = value3 * value3 + value4 * value4;
                     }
-                    dist = Math.sqrt(var47);
+                    dist = Math.sqrt(value2);
                 }
                 var range = this.get_curSkillInf().props.range;
                 if (dist < cast(range,Float) && e.life > 0 && !e.cd.fastCheck.exists(188743680)) {
@@ -159,13 +159,13 @@ class HeavyBow extends tool.weap.BaseBow {
                     e.setAffectS(104, 0.5, Const.scaleHeroValueToTier(this.get_curSkillInf().props.power2,this.owner.getRelevantTierFor(this.item)), null);
                 }
             }
-            var var20: en.Mob = attachedEntity;
-            if (var20 != null) {
-                var life2: Int = attachedEntity.life;
-                if (life2 > 0) {
-                    var var131: en.Mob;
-                    var131 = attachedEntity;
-                    if (!var131.destroyed) {
+            var attachedEntity4: en.Mob = attachedEntity;
+            if (attachedEntity4 != null) {
+                var life: Int = attachedEntity.life;
+                if (life > 0) {
+                    var attachedEntity5: en.Mob;
+                    attachedEntity5 = attachedEntity;
+                    if (!attachedEntity5.destroyed) {
                         var cd2: tool.Cooldown;
                         cd2 = attachedEntity.cd;
                         cd2._unsetK(713031680);
@@ -191,15 +191,15 @@ class HeavyBow extends tool.weap.BaseBow {
         b.pierceCount += 99999;
         b.switchToMagicOnPierce = false;
         b.onBulletHit = function(hitTarget:Entity, hitInfo:tool.atk.AttackData):Void {
-            var var7: en.Mob = attachedEntity;
-            if (var7 != null) {
+            var attachedEntity3: en.Mob = attachedEntity;
+            if (attachedEntity3 != null) {
                 if (attachedEntity.life <= 0 || attachedEntity.destroyed) {
                     attachedEntity = null;
                 }
             }
             if (!b.cd.fastCheck.exists(702545920)) {
-                var var67: en.Mob = attachedEntity;
-                if (var67 == null && hitInfo.isSuccess() && Std.is(hitTarget, en.Mob) && hitTarget.life > 0 && !hitTarget.cd.fastCheck.exists(188743680)) {
+                var attachedEntity6: en.Mob = attachedEntity;
+                if (attachedEntity6 == null && hitInfo.isSuccess() && Std.is(hitTarget, en.Mob) && hitTarget.life > 0 && !hitTarget.cd.fastCheck.exists(188743680)) {
                     attachedEntity = (cast hitTarget : en.Mob);
                     if (!Std.is(hitTarget, en.mob.Boss) && !Std.is(hitTarget, en.mob.boss.giant.Hand)) {
                         attachedEntity.interruptSkills();
@@ -212,27 +212,27 @@ class HeavyBow extends tool.weap.BaseBow {
                     attachTimer = 99999;
                     var resistant: Bool;
                     if (Std.is(attachedEntity, en.Mob)) {
-                        var var142: en.Mob;
-                        var142 = attachedEntity;
-                        if (var142._infos == null) {
-                            var142._infos = Data.mob.byId.get(var142.type);
+                        var attachedEntity8: en.Mob;
+                        attachedEntity8 = attachedEntity;
+                        if (attachedEntity8._infos == null) {
+                            attachedEntity8._infos = Data.mob.byId.get(attachedEntity8.type);
                         }
-                        resistant = cast(var142._infos.props.bumpResistance, Float) > 0.0;
+                        resistant = cast(attachedEntity8._infos.props.bumpResistance, Float) > 0.0;
                     } else {
                         resistant = false;
                     }
                     if (resistant) {
                         var baseTime: Float;
                         baseTime = cast(this.itemInf.props.range, Float) / (cast(this.get_curSkillInf().props.speed, Float) * 0.9) * 2.0;
-                        var var162: en.Mob;
-                        var162 = attachedEntity;
-                        if (var162._infos == null) {
-                            var162._infos = Data.mob.byId.get(var162.type);
+                        var attachedEntity9: en.Mob;
+                        attachedEntity9 = attachedEntity;
+                        if (attachedEntity9._infos == null) {
+                            attachedEntity9._infos = Data.mob.byId.get(attachedEntity9.type);
                         }
-                        var var178: Float;
-                        var178 = 1.0 - cast(var162._infos.props.bumpResistance, Float) * 0.75;
+                        var value5: Float;
+                        value5 = 1.0 - cast(attachedEntity9._infos.props.bumpResistance, Float) * 0.75;
                         var pct: Float;
-                        pct = (var178 < 0.0 ? 0.0 : (var178 > 99999.0 ? 99999.0 : var178));
+                        pct = (value5 < 0.0 ? 0.0 : (value5 > 99999.0 ? 99999.0 : value5));
                         attachTimer = Std.int(baseTime * pct);
                     }
                     if (attachTimer == 0) {
@@ -242,12 +242,12 @@ class HeavyBow extends tool.weap.BaseBow {
                     }
                     var cd3: tool.Cooldown;
                     cd3 = b.cd;
-                    var var198: Float;
-                    var198 = Math.ffloor(attachTimer * 1000.0) / 1000.0;
+                    var frames: Float;
+                    frames = Math.ffloor(attachTimer * 1000.0) / 1000.0;
                     var get3: tool.Cooldown.ToolCdInst;
                     get3 = cd3.fastCheck.get(1396703232);
-                    if (!(get3 != null && var198 < get3.frames && false)) {
-                        if (var198 <= 0.0 && get3 != null) {
+                    if (!(get3 != null && frames < get3.frames && false)) {
+                        if (frames <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
                                 get3.frames = 0.0;
@@ -255,23 +255,23 @@ class HeavyBow extends tool.weap.BaseBow {
                             }
                         } else {
                             if (get3 != null) {
-                                get3.frames = var198;
+                                get3.frames = frames;
                             } else {
-                                var cdInst2: tool.Cooldown.ToolCdInst;
-                                cdInst2 = new tool.Cooldown.ToolCdInst(1396703232, var198);
-                                cd3.fastCheck.set(1396703232, cdInst2);
-                                cd3.cdList.push(cdInst2);
+                                var cdInst: tool.Cooldown.ToolCdInst;
+                                cdInst = new tool.Cooldown.ToolCdInst(1396703232, frames);
+                                cd3.fastCheck.set(1396703232, cdInst);
+                                cd3.cdList.push(cdInst);
                             }
                         }
                     }
                 } else {
-                    var var218: en.Mob;
-                    var218 = attachedEntity;
-                    if (var218 != null) {
+                    var attachedEntity10: en.Mob;
+                    attachedEntity10 = attachedEntity;
+                    if (attachedEntity10 != null) {
                         var is2: Bool;
                         is2 = Std.is(hitTarget, en.Mob);
-                        var var41 = onSecondHit;
-                        var41(hitTarget, is2);
+                        var onSecondHit2 = onSecondHit;
+                        onSecondHit2(hitTarget, is2);
                     }
                 }
             } else {
@@ -285,12 +285,12 @@ class HeavyBow extends tool.weap.BaseBow {
             var get3: tool.Cooldown.ToolCdInst;
             var atk: tool.atk.AttackData;
             var bSpr: Array<Dynamic>;
-            var var5: en.Mob = attachedEntity;
-            if (var5 != null) {
-                var life2: Int = attachedEntity.life;
-                if (life2 > 0) {
-                    var var30: en.Mob = attachedEntity;
-                    if (!var30.destroyed) {
+            var attachedEntity2: en.Mob = attachedEntity;
+            if (attachedEntity2 != null) {
+                var life: Int = attachedEntity.life;
+                if (life > 0) {
+                    var attachedEntity11: en.Mob = attachedEntity;
+                    if (!attachedEntity11.destroyed) {
                         cd2 = attachedEntity.cd;
                         get2 = cd2.fastCheck.get(713031680);
                         if (get2 != null) {
@@ -325,8 +325,8 @@ class HeavyBow extends tool.weap.BaseBow {
             var get2: tool.Cooldown.ToolCdInst;
             var cd3: tool.Cooldown;
             var get3: tool.Cooldown.ToolCdInst;
-            var var5: en.Mob = attachedEntity;
-            if (var5 == null) {
+            var attachedEntity2: en.Mob = attachedEntity;
+            if (attachedEntity2 == null) {
                 return;
             }
             var targetX: Float = (b.cx + b.xr) * 24.0;
@@ -334,14 +334,14 @@ class HeavyBow extends tool.weap.BaseBow {
             var cx: Int = Std.int(targetX / 24.0);
             var cy: Int = Std.int(targetY / 24.0);
             var map2: LevelMap = this.owner._level.map;
-            var var91: Bool;
+            var flag: Bool;
             if (map2.hasColl(cx, cy)) {
                 var map3: LevelMap = this.owner._level.map;
-                var91 = !(map3.hasColl(cx, cy - 1));
+                flag = !(map3.hasColl(cx, cy - 1));
             } else {
-                var91 = false;
+                flag = false;
             }
-            if (var91) {
+            if (flag) {
                 targetY = (cy - 0.1) * 24.0;
                 cy = Std.int(targetY / 24.0);
             }
@@ -350,10 +350,10 @@ class HeavyBow extends tool.weap.BaseBow {
                 setPosFluid(attachedEntity, targetX, targetY);
             }
             attachedEntity.setAffectS(9, 0.016666666666666666);
-            var life2: Int = attachedEntity.life;
-            if (life2 > 0) {
-                var var148: en.Mob = attachedEntity;
-                if (!var148.destroyed && !b.cd.fastCheck.exists(1396703232)) {
+            var life: Int = attachedEntity.life;
+            if (life > 0) {
+                var attachedEntity12: en.Mob = attachedEntity;
+                if (!attachedEntity12.destroyed && !b.cd.fastCheck.exists(1396703232)) {
                     cd2 = attachedEntity.cd;
                     cd2._unsetK(713031680);
                     cd3 = attachedEntity.cd;
@@ -366,8 +366,8 @@ class HeavyBow extends tool.weap.BaseBow {
         };
         b.onBlock = function(hitInfo:Bool):Void {
             if (!hitInfo) {
-                var var6: en.Mob = attachedEntity;
-                if (var6 != null) {
+                var attachedEntity7: en.Mob = attachedEntity;
+                if (attachedEntity7 != null) {
                     onSecondHit(null);
                 }
             }
@@ -397,9 +397,9 @@ class HeavyBow extends tool.weap.BaseBow {
     public override function dispose(): Void {
         super.dispose();
         if (this.bulletSprite != null) {
-            var bulletSprite2: HSprite = this.bulletSprite;
-            if (bulletSprite2 != null && bulletSprite2.parent != null) {
-                bulletSprite2.parent.removeChild(bulletSprite2);
+            var bulletSprite: HSprite = this.bulletSprite;
+            if (bulletSprite != null && bulletSprite.parent != null) {
+                bulletSprite.parent.removeChild(bulletSprite);
             }
             this.bulletSprite = null;
         }

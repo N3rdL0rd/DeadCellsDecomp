@@ -26,11 +26,11 @@ class EnemyGrenadeSub extends en.Grenade {
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot3: SpritePivot = hSprite.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
@@ -53,9 +53,9 @@ class EnemyGrenadeSub extends en.Grenade {
 
     public override function dispose(): Void {
         super.dispose();
-        var glow2: HSprite = this.glow;
-        if (glow2 != null && glow2.parent != null) {
-            glow2.parent.removeChild(glow2);
+        var glow: HSprite = this.glow;
+        if (glow != null && glow.parent != null) {
+            glow.parent.removeChild(glow);
         }
         this.glow = null;
     }
@@ -65,12 +65,12 @@ class EnemyGrenadeSub extends en.Grenade {
         var glow2: HSprite = this.glow;
         glow2.x = (this.cx + this.xr) * 24.0;
         glow2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var38: Float = 0.7 + Math.random() * 0.30000000000000004;
-        this.glow.alpha = var38;
+        var alpha: Float = 0.7 + Math.random() * 0.30000000000000004;
+        this.glow.alpha = alpha;
         var glow3: HSprite = this.glow;
-        var var45: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
-        glow3.scaleX = var45;
-        glow3.scaleY = var45;
+        var scaleX: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
+        glow3.scaleX = scaleX;
+        glow3.scaleY = scaleX;
         if (super.isAboutToExplode() && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.enemyGrenade(this, false);
         }

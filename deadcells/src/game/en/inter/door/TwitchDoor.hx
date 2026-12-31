@@ -22,8 +22,8 @@ class TwitchDoor extends en.inter.Door {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         if (this._closed) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
-            if (!var3.hasMarker("NoMinimap", this.cx, this.cy)) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (!levelMap.hasMarker("NoMinimap", this.cx, this.cy)) {
                 HUD.ME.minimap.track(this, 14300965, "minimapMagicGate", null, null, null, null, null);
             }
         }
@@ -36,9 +36,9 @@ class TwitchDoor extends en.inter.Door {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var var27: String = GetText.inlineL113(Lang.t, "Cette porte s'ouvrira à la fin des votes en cours.", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "Cette porte s'ouvrira à la fin des votes en cours.", null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(var27, null, null, null);
+            by.say(inlineL113, null, null, null);
             if (by.lastSay != null) {
                 var byCd: tool.Cooldown;
                 byCd = by.cd;
@@ -46,8 +46,8 @@ class TwitchDoor extends en.inter.Door {
                 byCd2 = by.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = by.cd.fastCheck.get(226492416);
-                var var20: Float = (get2 == null ? 0.0 : get2.frames);
-                byCd._setF(226492416, var20 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }

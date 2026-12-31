@@ -30,8 +30,8 @@ class Cliff extends level.LevelStruct {
         var current: RoomNode = super.createNode("Entrance", null, 96, "start");
         var i: Int = 0;
         while (i < 2) {
-            var var12: RoomNode = (i == 0 ? super.createNode(null, "CL_TransitionOutHigh", null, "startBorder" + i) : super.createNode("Combat", null, 97, "startBorder" + i));
-            var addToList2: RoomNode = var12.addToList(cast this.mainPath, null);
+            var node: RoomNode = (i == 0 ? super.createNode(null, "CL_TransitionOutHigh", null, "startBorder" + i) : super.createNode("Combat", null, 97, "startBorder" + i));
+            var addToList2: RoomNode = node.addToList(cast this.mainPath, null);
             var addToList3: RoomNode = addToList2.addToList(cast this.zDoorHost, null);
             var addFlag2: RoomNode = addToList3.addFlag(RoomFlag.Outside);
             var setConstraint2: RoomNode = addFlag2.setConstraint(LinkConstraint.RightOnly);
@@ -43,13 +43,13 @@ class Cliff extends level.LevelStruct {
             current2.set_parent(current);
             var current3: RoomNode = super.createNode("Combat", null, 98, null).addToList(cast this.mainPath, null).addToList(cast this.benchLoreHost, null).setChildPriority(100).addFlag(RoomFlag.Outside).setConstraint(LinkConstraint.DownOnly);
             current3.set_parent(current2);
-            var var103: Null<Int> = 97;
-            var var108: String = Std.string(i);
-            var var109: String = "endBorder" + var108;
-            var createNode2: RoomNode = super.createNode("Combat", null, var103, var109);
-            var addToList4: RoomNode = createNode2.addToList(cast this.mainPath, null);
-            var setChildPriority2: RoomNode = addToList4.setChildPriority(100);
-            var addFlag3: RoomNode = setChildPriority2.addFlag(RoomFlag.Outside);
+            var n: Null<Int> = 97;
+            var str: String = Std.string(i);
+            var str2: String = "endBorder" + str;
+            var createNode: RoomNode = super.createNode("Combat", null, n, str2);
+            var addToList4: RoomNode = createNode.addToList(cast this.mainPath, null);
+            var setChildPriority: RoomNode = addToList4.setChildPriority(100);
+            var addFlag3: RoomNode = setChildPriority.addFlag(RoomFlag.Outside);
             var setConstraint3: RoomNode = addFlag3.setConstraint(LinkConstraint.LeftOnly);
             setConstraint3.set_parent(current3);
             current = setConstraint3;
@@ -110,10 +110,10 @@ class Cliff extends level.LevelStruct {
         dh.score(function(element2) return -element2.children.length);
         dh.score(function(element3) {
             element3;
-            var rng2: Rand = this.rng;
-            var var90: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var90;
-            return ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0;
+            var rng: Rand = this.rng;
+            var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+            rng.seed = seed;
+            return ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
         });
         var parent: RoomNode = dh.getBest();
         if (parent != null) {
@@ -162,9 +162,9 @@ class Cliff extends level.LevelStruct {
                 lr.set_parent(exit);
                 entrance.addZChild(exit, null);
             } else {
-                var group2: Int;
-                group2 = (lore : Data.LoreRoom).room.group;
-                if (group2 == 52 && structMode != 1) {
+                var group: Int;
+                group = (lore : Data.LoreRoom).room.group;
+                if (group == 52 && structMode != 1) {
                     var lr1: RoomNode;
                     lr1 = super.createNode(null, lore.room, null, null);
                     this.addInside(lr1);

@@ -26,14 +26,14 @@ class Save {
 
     public static function fileName(slot: Null<Int>): String {
         if (slot == null) {
-            var var1: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
-            slot = var1;
+            var curSlot: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
+            slot = curSlot;
         }
         if (slot == null) {
             slot = 0;
         }
-        var var7: String = (slot == null ? null : Std.string(slot));
-        return "user_" + var7 + ".dat";
+        var slot2: String = (slot == null ? null : Std.string(slot));
+        return "user_" + slot2 + ".dat";
     }
 
     public static function copy(slotFrom: Int, slotTo: Int): Void {
@@ -66,44 +66,44 @@ class Save {
                 s.onReload();
             } else {
                 dlc = (cast lvl : Data.Level).dlc;
-                var var68: Bool;
+                var flag: Bool;
                 if (dlc != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc.id);
-                    var var15: Bool;
-                    var15 = tool.DLC.installMaskCacheDirty;
-                    if (var15) {
-                        var var17: Int;
-                        var17 = 0;
-                        var var18: Int;
-                        var18 = 1;
-                        for (var25 in Type.allEnums(tool.DLCId)) {
-                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var25))) {
-                                var17 = var17 | var18;
+                    var installMaskCacheDirty: Bool;
+                    installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+                    if (installMaskCacheDirty) {
+                        var installMask: Int;
+                        installMask = 0;
+                        var n: Int;
+                        n = 1;
+                        for (allEnum in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                                installMask = installMask | n;
                             }
-                            var18 = var18 << 1;
+                            n = n << 1;
                         }
-                        tool.DLC.installMask = var17;
-                        var15 = false;
+                        tool.DLC.installMask = installMask;
+                        installMaskCacheDirty = false;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId) {
                         case RiseOfTheGiant:
-                            var15 = tool.DLC.installMask & 1 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                         case BadSeed:
-                            var15 = tool.DLC.installMask & 2 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                         case FatalFalls:
-                            var15 = tool.DLC.installMask & 4 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                         case TheQueenAndTheSea:
-                            var15 = tool.DLC.installMask & 8 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                         case Purple:
-                            var15 = tool.DLC.installMask & 16 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
                     }
-                    var68 = !var15;
+                    flag = !installMaskCacheDirty;
                 } else {
-                    var68 = false;
+                    flag = false;
                 }
-                if (var68) {
+                if (flag) {
                     s.endMainGame();
                     s.onReload();
                 }
@@ -301,30 +301,30 @@ class Save {
             chunks.set(tool.SaveContent.S_UserAndGameData, endSave4);
         }
         var bdate: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
-        var var60: Float = Date.now().getTime() / 1000.0;
+        var value: Float = Date.now().getTime() / 1000.0;
         if ((@:privateAccess bdate.size) < (@:privateAccess bdate.pos) + 8) {
             (@:privateAccess bdate.__expand(0));
         }
         if ((@:privateAccess bdate.pos) & 7 == 0) {
-            (@:privateAccess bdate.b).setF64((@:privateAccess bdate.pos), var60);
+            (@:privateAccess bdate.b).setF64((@:privateAccess bdate.pos), value);
         } else {
             var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF64(0, var60);
+            bytesAlignBuffer.setF64(0, value);
             ((@:privateAccess bdate.b)).blit((@:privateAccess bdate.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 8);
         }
         @:privateAccess bdate.pos += 8;
         var bytes: haxe.io.Bytes = bdate.getBytes();
         chunks.set(tool.SaveContent.S_Date, bytes);
         var bVN: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
-        var var81: Float = Main.GAME_VERSION;
+        var gameVersion: Float = Main.GAME_VERSION;
         if ((@:privateAccess bVN.size) < (@:privateAccess bVN.pos) + 4) {
             (@:privateAccess bVN.__expand(0));
         }
         if ((@:privateAccess bVN.pos) & 3 == 0) {
-            (@:privateAccess bVN.b).setF32((@:privateAccess bVN.pos), var81);
+            (@:privateAccess bVN.b).setF32((@:privateAccess bVN.pos), gameVersion);
         } else {
             var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, var81);
+            bytesAlignBuffer2.setF32(0, gameVersion);
             ((@:privateAccess bVN.b)).blit((@:privateAccess bVN.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
         }
         @:privateAccess bVN.pos += 4;
@@ -332,15 +332,15 @@ class Save {
         chunks.set(tool.SaveContent.S_VersionNumber, bytes2);
         var bDLCMask: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
         if (tool.DLC.installMaskCacheDirty) {
-            var var109: Int = 0;
-            var var110: Int = 1;
-            for (var35 in Type.allEnums(tool.DLCId)) {
-                if (Api.isDlcInstalled(tool.DLC.getSteamId(var35))) {
-                    var109 = var109 | var110;
+            var installMask: Int = 0;
+            var n: Int = 1;
+            for (allEnum in Type.allEnums(tool.DLCId)) {
+                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                    installMask = installMask | n;
                 }
-                var110 = var110 << 1;
+                n = n << 1;
             }
-            tool.DLC.installMask = var109;
+            tool.DLC.installMask = installMask;
             tool.DLC.installMaskCacheDirty = false;
         }
         var dLCInstallMask: Int = tool.DLC.installMask;
@@ -360,18 +360,18 @@ class Save {
             if (!chunks.exists(chunkID)) {
                 continue;
             }
-            var var152: Int;
-            var152 = flags | 1 << Type.enumIndex(chunkID);
-            flags = var152;
+            var n2: Int;
+            n2 = flags | 1 << Type.enumIndex(chunkID);
+            flags = n2;
             if (!tool.Save.isDataChunk(chunkID)) {
                 throw "not a data chunk: " + Std.string(chunkID);
             }
-            var length2: Int;
-            length2 = (chunks.get(chunkID) : haxe.io.Bytes).length;
+            var length: Int;
+            length = (chunks.get(chunkID) : haxe.io.Bytes).length;
             if ((@:privateAccess payload.size) < (@:privateAccess payload.pos) + 4) {
                 (@:privateAccess payload.__expand(0));
             }
-            (@:privateAccess payload.b).setI32((@:privateAccess payload.pos), length2);
+            (@:privateAccess payload.b).setI32((@:privateAccess payload.pos), length);
             @:privateAccess payload.pos += 4;
             var get2: haxe.io.Bytes;
             get2 = chunks.get(chunkID);
@@ -382,41 +382,41 @@ class Save {
     }
 
     public static function packData(data: haxe.io.Bytes, header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }): haxe.io.Bytes {
-        var var3: Int = 9;
-        var dataz: haxe.io.Bytes = haxe.zip.Compress.run(data, var3);
+        var hsign: Int = 9;
+        var dataz: haxe.io.Bytes = haxe.zip.Compress.run(data, hsign);
         var b: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
-        var3 = tool.Save.HSIGN;
+        hsign = tool.Save.HSIGN;
         if ((@:privateAccess b.size) < (@:privateAccess b.pos) + 4) {
             (@:privateAccess b.__expand(0));
         }
-        (@:privateAccess b.b).setI32((@:privateAccess b.pos), var3);
+        (@:privateAccess b.b).setI32((@:privateAccess b.pos), hsign);
         @:privateAccess b.pos += 4;
-        var3 = tool.Save.CURRENT_FORMAT;
+        hsign = tool.Save.CURRENT_FORMAT;
         if ((@:privateAccess b.pos) == (@:privateAccess b.size)) {
             (@:privateAccess b.__expand(0));
         }
         var bB: hl.Bytes = (@:privateAccess b.b);
         var bPos: Int = (@:privateAccess b.pos);
         @:privateAccess b.pos = bPos + 1;
-        bB[bPos] = var3;
-        var3 = 20;
-        var alloc2: haxe.io.Bytes = haxe.io.Bytes.alloc(var3);
-        var b2: hl.Bytes = (@:privateAccess alloc2.b);
-        var3 = 0;
-        (@:privateAccess b.__add(b2, var3, alloc2.length));
+        bB[bPos] = hsign;
+        hsign = 20;
+        var alloc: haxe.io.Bytes = haxe.io.Bytes.alloc(hsign);
+        var b2: hl.Bytes = (@:privateAccess alloc.b);
+        hsign = 0;
+        (@:privateAccess b.__add(b2, hsign, alloc.length));
         var bc: haxe.crypto.BaseCode = new haxe.crypto.BaseCode(haxe.io.Bytes.ofString("0123456789abcdef", null));
         var version: haxe.io.Bytes = bc.decodeBytes(haxe.io.Bytes.ofString(header.version, null));
         var versionB: hl.Bytes = (@:privateAccess version.b);
-        var3 = 0;
-        (@:privateAccess b.__add(versionB, var3, version.length));
+        hsign = 0;
+        (@:privateAccess b.__add(versionB, hsign, version.length));
         var headerBuildDate: String = header.buildDate;
-        var3 = 0;
+        hsign = 0;
         if (haxe.io.Encoding.RawNative == null) {
             (@:privateAccess b.__add((@:privateAccess headerBuildDate.bytes), 0, headerBuildDate.length << 1));
         } else {
             var bytes2: hl.Bytes = (@:privateAccess headerBuildDate.bytes);
-            var var17: hl.Ref<Int> = new hl.Ref(var3);
-            (@:privateAccess b.__add(bytes2.utf16ToUtf8(0, var17), 0, var3));
+            var ref: hl.Ref<Int> = new hl.Ref(hsign);
+            (@:privateAccess b.__add(bytes2.utf16ToUtf8(0, ref), 0, hsign));
         }
         var headerFlags: Int = header.flags;
         if ((@:privateAccess b.size) < (@:privateAccess b.pos) + 4) {
@@ -473,13 +473,13 @@ class Save {
         if (format_ != tool.Save.CURRENT_FORMAT) {
             return null;
         }
-        var sha1: haxe.io.Bytes = bytes.sub(p, 20);
+        var sha: haxe.io.Bytes = bytes.sub(p, 20);
         p += 20;
         bytes.blit(5, haxe.io.Bytes.alloc(20), 0, 20);
-        if (haxe.crypto.Sha1.make(bytes).compare(sha1) != 0) {
+        if (haxe.crypto.Sha1.make(bytes).compare(sha) != 0) {
             return null;
         }
-        bytes.blit(5, sha1, 0, 20);
+        bytes.blit(5, sha, 0, 20);
         var bhash: haxe.io.Bytes = bytes.sub(p, 20);
         p += 20;
         var bc: haxe.crypto.BaseCode = new haxe.crypto.BaseCode(haxe.io.Bytes.ofString("0123456789abcdef", null));
@@ -493,16 +493,16 @@ class Save {
 
     public static function getPosition(bytes: haxe.io.Bytes, header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }, part: tool.SaveContent): Int {
         var pos: Int = 0;
-        var var5: Int = Type.enumIndex(part);
-        for (i in 0...var5) {
+        var enumIndex: Int = Type.enumIndex(part);
+        for (i in 0...enumIndex) {
             var p: tool.SaveContent;
             p = Type.createEnumIndex(tool.SaveContent, i, null);
             if (!tool.Save.isDataChunk(p) || header.flags & 1 << Type.enumIndex(p) == 0) {
                 continue;
             }
-            var int32: Int;
-            int32 = bytes.getInt32(pos);
-            pos += 4 + int32;
+            var int: Int;
+            int = bytes.getInt32(pos);
+            pos += 4 + int;
         }
         return pos + 4;
     }

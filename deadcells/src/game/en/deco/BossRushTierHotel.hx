@@ -45,31 +45,31 @@ class BossRushTierHotel extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var6: Int = Const.DP_ROOM_BACK;
+        var dpRoomBack: Int = Const.DP_ROOM_BACK;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "scrollerHotel", 0.5, cast 1, var6, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/bossRushZone_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "scrollerHotel", 0.5, cast 1, dpRoomBack, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/bossRushZone_n.png", hxd.res.Image) : hxd.res.Image)));
         var get3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var59: Null<Int> = 0;
-        var var61: Null<Float> = 0.5;
-        var var63: Null<Float> = cast 1;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
         var smooth = null;
         var spr2: h2d.Object = this.spr;
-        if (var63 == null) {
-            var63 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var61 == null) {
-            var61 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var59 == null) {
-            var59 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(get3, "scrollerHotelGlow", var59);
+        var hSprite: HSprite = new HSprite(get3, "scrollerHotelGlow", n);
         if (spr2 != null) {
             spr2.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var61, Float);
-        pivot2.centerFactorY = cast(var63, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (smooth != null) {
@@ -77,27 +77,27 @@ class BossRushTierHotel extends Entity {
         }
         this.brutalitySprite = hSprite;
         var get4: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var77: Null<Int> = 1;
-        var var79: Null<Float> = 0.5;
-        var var33: Null<Float> = cast 1;
+        var n2: Null<Int> = 1;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = cast 1;
         var smooth2 = null;
         var spr3: h2d.Object = this.spr;
-        if (var33 == null) {
-            var33 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var79 == null) {
-            var79 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var77 == null) {
-            var77 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(get4, "scrollerHotelGlow", var77);
+        var hSprite2: HSprite = new HSprite(get4, "scrollerHotelGlow", n2);
         if (spr3 != null) {
             spr3.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var79, Float);
-        pivot3.centerFactorY = cast(var33, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (smooth2 != null) {
@@ -105,27 +105,27 @@ class BossRushTierHotel extends Entity {
         }
         this.tacticSprite = hSprite2;
         var get5: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var96: Null<Int> = 2;
-        var var98: Null<Float> = 0.5;
-        var var41: Null<Float> = cast 1;
+        var n3: Null<Int> = 2;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = cast 1;
         var smooth3 = null;
         var spr4: h2d.Object = this.spr;
-        if (var41 == null) {
-            var41 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var98 == null) {
-            var98 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var96 == null) {
-            var96 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite3: HSprite = new HSprite(get5, "scrollerHotelGlow", var96);
+        var hSprite3: HSprite = new HSprite(get5, "scrollerHotelGlow", n3);
         if (spr4 != null) {
             spr4.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var98, Float);
-        pivot4.centerFactorY = cast(var41, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (smooth3 != null) {
@@ -150,41 +150,41 @@ class BossRushTierHotel extends Entity {
         var survivalColor: Int = Main.ME.options.getTierColor("Survival");
         var activatedColor: Int = 2500647;
         var brutalityGlowHiColor__: h3d.Vector = this.brutalityGlow.hiColor;
-        var var26: Int = (this.activated ? -16777216 | activatedColor : -1);
-        brutalityGlowHiColor__.x = (var26 >> 16 & 255) / 255.0;
-        brutalityGlowHiColor__.y = (var26 >> 8 & 255) / 255.0;
-        brutalityGlowHiColor__.z = (var26 & 255) / 255.0;
-        brutalityGlowHiColor__.w = (var26 >>> 24) / 255.0;
+        var n: Int = (this.activated ? -16777216 | activatedColor : -1);
+        brutalityGlowHiColor__.x = (n >> 16 & 255) / 255.0;
+        brutalityGlowHiColor__.y = (n >> 8 & 255) / 255.0;
+        brutalityGlowHiColor__.z = (n & 255) / 255.0;
+        brutalityGlowHiColor__.w = (n >>> 24) / 255.0;
         var brutalityGlowLoColor__: h3d.Vector = this.brutalityGlow.loColor;
-        var var51: Int = (this.activated ? 0 | activatedColor : brutalityColor);
-        brutalityGlowLoColor__.x = (var51 >> 16 & 255) / 255.0;
-        brutalityGlowLoColor__.y = (var51 >> 8 & 255) / 255.0;
-        brutalityGlowLoColor__.z = (var51 & 255) / 255.0;
-        brutalityGlowLoColor__.w = (var51 >>> 24) / 255.0;
+        var brutalityColor2: Int = (this.activated ? 0 | activatedColor : brutalityColor);
+        brutalityGlowLoColor__.x = (brutalityColor2 >> 16 & 255) / 255.0;
+        brutalityGlowLoColor__.y = (brutalityColor2 >> 8 & 255) / 255.0;
+        brutalityGlowLoColor__.z = (brutalityColor2 & 255) / 255.0;
+        brutalityGlowLoColor__.w = (brutalityColor2 >>> 24) / 255.0;
         var tacticGlowHiColor__: h3d.Vector = this.tacticGlow.hiColor;
-        var var80: Int = (this.activated ? -16777216 | activatedColor : 16777215);
-        tacticGlowHiColor__.x = (var80 >> 16 & 255) / 255.0;
-        tacticGlowHiColor__.y = (var80 >> 8 & 255) / 255.0;
-        tacticGlowHiColor__.z = (var80 & 255) / 255.0;
-        tacticGlowHiColor__.w = (var80 >>> 24) / 255.0;
+        var n2: Int = (this.activated ? -16777216 | activatedColor : 16777215);
+        tacticGlowHiColor__.x = (n2 >> 16 & 255) / 255.0;
+        tacticGlowHiColor__.y = (n2 >> 8 & 255) / 255.0;
+        tacticGlowHiColor__.z = (n2 & 255) / 255.0;
+        tacticGlowHiColor__.w = (n2 >>> 24) / 255.0;
         var tacticGlowLoColor__: h3d.Vector = this.tacticGlow.loColor;
-        var var109: Int = (this.activated ? 0 | activatedColor : tacticColor);
-        tacticGlowLoColor__.x = (var109 >> 16 & 255) / 255.0;
-        tacticGlowLoColor__.y = (var109 >> 8 & 255) / 255.0;
-        tacticGlowLoColor__.z = (var109 & 255) / 255.0;
-        tacticGlowLoColor__.w = (var109 >>> 24) / 255.0;
+        var tacticColor2: Int = (this.activated ? 0 | activatedColor : tacticColor);
+        tacticGlowLoColor__.x = (tacticColor2 >> 16 & 255) / 255.0;
+        tacticGlowLoColor__.y = (tacticColor2 >> 8 & 255) / 255.0;
+        tacticGlowLoColor__.z = (tacticColor2 & 255) / 255.0;
+        tacticGlowLoColor__.w = (tacticColor2 >>> 24) / 255.0;
         var survivalGlowHiColor__: h3d.Vector = this.survivalGlow.hiColor;
-        var var138: Int = (this.activated ? -16777216 | activatedColor : 16777215);
-        survivalGlowHiColor__.x = (var138 >> 16 & 255) / 255.0;
-        survivalGlowHiColor__.y = (var138 >> 8 & 255) / 255.0;
-        survivalGlowHiColor__.z = (var138 & 255) / 255.0;
-        survivalGlowHiColor__.w = (var138 >>> 24) / 255.0;
+        var n3: Int = (this.activated ? -16777216 | activatedColor : 16777215);
+        survivalGlowHiColor__.x = (n3 >> 16 & 255) / 255.0;
+        survivalGlowHiColor__.y = (n3 >> 8 & 255) / 255.0;
+        survivalGlowHiColor__.z = (n3 & 255) / 255.0;
+        survivalGlowHiColor__.w = (n3 >>> 24) / 255.0;
         var survivalGlowLoColor__: h3d.Vector = this.survivalGlow.loColor;
-        var var167: Int = (this.activated ? 0 | activatedColor : survivalColor);
-        survivalGlowLoColor__.x = (var167 >> 16 & 255) / 255.0;
-        survivalGlowLoColor__.y = (var167 >> 8 & 255) / 255.0;
-        survivalGlowLoColor__.z = (var167 & 255) / 255.0;
-        survivalGlowLoColor__.w = (var167 >>> 24) / 255.0;
+        var survivalColor2: Int = (this.activated ? 0 | activatedColor : survivalColor);
+        survivalGlowLoColor__.x = (survivalColor2 >> 16 & 255) / 255.0;
+        survivalGlowLoColor__.y = (survivalColor2 >> 8 & 255) / 255.0;
+        survivalGlowLoColor__.z = (survivalColor2 & 255) / 255.0;
+        survivalGlowLoColor__.w = (survivalColor2 >>> 24) / 255.0;
     }
 
     public override function onApplyOptions(): Void {
@@ -192,10 +192,10 @@ class BossRushTierHotel extends Entity {
     }
 
     public function setActivated(tier: String, onInit: Bool = false): Void {
-        var pivot2: SpritePivot;
-        var var22: LibGroup;
-        var var85: LibGroup;
-        var var27: FrameData;
+        var pivot: SpritePivot;
+        var currentGroup: LibGroup;
+        var currentGroup2: LibGroup;
+        var frame: FrameData;
         if (tier != "Brutality") {
             this.brutalityButton.setActivated();
             this.brutalitySprite.set_visible(false);
@@ -221,73 +221,73 @@ class BossRushTierHotel extends Entity {
             this.activationFx(tier);
         }
         var tierCase: SwitchCases.TierCase = tier;
-        var var1110: Int;
+        var n: Int;
         switch (tierCase) {
-            case Brutality: var1110 = 0;
-            case Survival: var1110 = 2;
-            case Tactic: var1110 = 1;
+            case Brutality: n = 0;
+            case Survival: n = 2;
+            case Tactic: n = 1;
         }
-        var spr2: HSprite = this.spr;
-        var rtVisualLibrary37:SpriteLib = null;
-        if (rtVisualLibrary37 != null) {
-            if (rtVisualLibrary37.pages == null || rtVisualLibrary37.pages.length == 0) {
+        var spr: HSprite = this.spr;
+        var rtVisualLibrary:SpriteLib = null;
+        if (rtVisualLibrary != null) {
+            if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
+            if (spr.allocated && spr.lib != null) {
+                spr.lib.removeChild(spr);
             }
-            spr2.lib = rtVisualLibrary37;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
+            spr.lib = rtVisualLibrary;
+            if (spr.allocated) {
+                spr.lib.addChild(spr);
             }
-            if (spr2.pivot.isUndefined) {
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
+            if (spr.pivot.isUndefined) {
+                pivot = spr.pivot;
+                pivot.centerFactorX = spr.lib.defaultCenterX;
+                pivot.centerFactorY = spr.lib.defaultCenterY;
+                pivot.usingFactor = true;
+                pivot.isUndefined = false;
             }
         }
-        if ("scrollerHotelActive" != spr2.groupName) {
-            spr2.groupName = "scrollerHotelActive";
+        if ("scrollerHotelActive" != spr.groupName) {
+            spr.groupName = "scrollerHotelActive";
         }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
+        if (!spr.destroyed && spr.lib != null && spr.groupName != null) {
+            var lib3: SpriteLib = spr.lib;
+            var groupName2: String = spr.groupName;
             if (groupName2 == null) {
-                var22 = lib3.currentGroup;
+                currentGroup = lib3.currentGroup;
             } else {
-                var22 = lib3.groups.get(groupName2);
+                currentGroup = lib3.groups.get(groupName2);
             }
-            spr2.group = var22;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
+            spr.group = currentGroup;
+            var lib2: SpriteLib = spr.lib;
+            var groupName3: String = spr.groupName;
             if (groupName3 == null) {
-                var85 = lib2.currentGroup;
+                currentGroup2 = lib2.currentGroup;
             } else {
-                var85 = lib2.groups.get(groupName3);
+                currentGroup2 = lib2.groups.get(groupName3);
             }
-            if (var85 == null) {
-                var27 = null;
+            if (currentGroup2 == null) {
+                frame = null;
             } else {
-                var27 = var85.frames[var1110];
+                frame = currentGroup2.frames[n];
             }
-            spr2.frameData = var27;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}($var1110)';
+            spr.frameData = frame;
+            if (spr.frameData == null) {
+                throw 'Unknown frame: ${spr.groupName}($n)';
             }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
+            if (spr.rawTile == null) {
+                spr.rawTile = spr.lib.pages[spr.frameData.page].clone();
             } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
+                spr.rawTile.setTexture(spr.lib.pages[spr.frameData.page].innerTex);
             }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
+            if (spr.lastPage != spr.frameData.page && spr.onPageChange != null) {
+                spr.onPageChange();
             }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(var1110);
+            spr.lastPage = spr.frameData.page;
+            spr.setFrame(n);
         } else {
-            spr2.setEmptyTexture();
+            spr.setEmptyTexture();
         }
         this.activated = !onInit;
         this.applyShaderColors();

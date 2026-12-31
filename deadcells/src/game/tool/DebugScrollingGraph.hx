@@ -21,8 +21,8 @@ class DebugScrollingGraph extends h2d.Drawable {
         this.scaleX = 2.0;
         this.nQuads = nHistoryEntries;
         this.tile = h2d.Tile.fromColor(16777215, null, null, null, null);
-        var var40: Int = 32 * this.nQuads;
-        var arrayBytes_Single: hxd.FloatBuffer = new hxd.FloatBuffer(var40);
+        var n: Int = 32 * this.nQuads;
+        var arrayBytes_Single: hxd.FloatBuffer = new hxd.FloatBuffer(n);
         this.fbuf = arrayBytes_Single;
         for (i in 0...this.nQuads) {
             this.setQuad(i, i, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0);
@@ -92,18 +92,18 @@ class DebugScrollingGraph extends h2d.Drawable {
 
     public function setQuad(quadNumber: Int, x: Float, y: Float, w: Float, h: Float, r: Float, g: Float, b: Float): Void {
         var j: Int = quadNumber * 4;
-        var var15: Int = j;
+        var n: Int = j;
         j++;
-        this.setVertex(var15, x, y, r, g, b, 0.3);
-        var var16: Int = j;
+        this.setVertex(n, x, y, r, g, b, 0.3);
+        var n2: Int = j;
         j++;
-        this.setVertex(var16, x + w, y, r, g, b, 0.3);
-        var var18: Int = j;
+        this.setVertex(n2, x + w, y, r, g, b, 0.3);
+        var n3: Int = j;
         j++;
-        this.setVertex(var18, x, y + h, r, g, b, 0.8);
-        var var20: Int = j;
+        this.setVertex(n3, x, y + h, r, g, b, 0.8);
+        var n4: Int = j;
         j++;
-        this.setVertex(var20, x + w, y + h, r, g, b, 0.8);
+        this.setVertex(n4, x + w, y + h, r, g, b, 0.8);
     }
 
     public override function draw(ctx: h2d.RenderContext): Void {

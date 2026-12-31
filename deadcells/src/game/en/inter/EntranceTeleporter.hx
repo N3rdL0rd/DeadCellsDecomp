@@ -18,11 +18,11 @@ class EntranceTeleporter extends en.Interactive {
         super.setAffectS(31, 99999.0);
         var tr: Room = this.getTargetRoom();
         if (tr != null) {
-            var var16: Int = ((tr.x >= this.cx ? -1 : 1) >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var16) {
-                this.onDirChange(var16);
+            var dir: Int = ((tr.x >= this.cx ? -1 : 1) >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var16;
+            @:bypassAccessor this.dir = dir;
         }
     }
 
@@ -30,9 +30,9 @@ class EntranceTeleporter extends en.Interactive {
         super.initGfx();
         super.initSprite(Assets.gameElements, "stoneOut", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
-        var var18: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var18[0] = { inner: 16773277, outer: (16749312 : Null<Int>) };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var18);
+        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        nativeArray[0] = { inner: 16773277, outer: (16749312 : Null<Int>) };
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.spr.addShader(glowShader) : GlowKey);
         var l: tool.EntityLight = super.createConfLight("EntranceTeleporter");
@@ -50,8 +50,8 @@ class EntranceTeleporter extends en.Interactive {
         if (this._level == null) {
             tr = null;
         } else {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
-            tr = var3.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            tr = levelMap.getRoomAt(this.cx, this.cy);
         }
         while (tr != null) {
             if (tr.parent == null) {
@@ -93,9 +93,9 @@ class EntranceTeleporter extends en.Interactive {
     }
 
     public function failed(h: en.Hero): Void {
-        var var26: String = GetText.inlineL113(Lang.t, "Ca ne semble pas fonctionner.", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "Ca ne semble pas fonctionner.", null);
         if (h.life > 0 && !h.destroyed) {
-            h.say(var26, null, null, null);
+            h.say(inlineL113, null, null, null);
             if (h.lastSay != null) {
                 var hCd: tool.Cooldown;
                 hCd = h.cd;
@@ -103,8 +103,8 @@ class EntranceTeleporter extends en.Interactive {
                 hCd2 = h.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = h.cd.fastCheck.get(226492416);
-                var var19: Float = (get2 == null ? 0.0 : get2.frames);
-                hCd._setF(226492416, var19 / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                hCd._setF(226492416, frames / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
                 h.lastSay.hideBg();
                 h.lastSay.tf.set_textColor(16777215);
             }

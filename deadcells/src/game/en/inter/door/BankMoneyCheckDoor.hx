@@ -67,8 +67,8 @@ class BankMoneyCheckDoor extends en.inter.Door {
 
     public override function onDie(): Void {
         super.onDie();
-        var face2: HSprite = this.face;
-                face2.set(null, "goldExitDoorBroken");
+        var face: HSprite = this.face;
+                face.set(null, "goldExitDoorBroken");
         var moneyLeftToPay: Int = this._level.game.data.debt;
         if (moneyLeftToPay > 0) {
             this._level.game.hero.curse(Std.int(moneyLeftToPay * 0.005), null);
@@ -94,17 +94,17 @@ class BankMoneyCheckDoor extends en.inter.Door {
                 fx2 = this._level.fx;
                 var get2: Int;
                 get2 = cast(Text.COLORS.get("GO"), Int);
-                var var86: Null<Float>;
-                var86 = 0.025;
-                var var88: Null<Float>;
-                var88 = 0.05;
-                if (var88 == null) {
-                    var88 = 0.1;
+                var value: Null<Float>;
+                value = 0.025;
+                var value2: Null<Float>;
+                value2 = 0.05;
+                if (value2 == null) {
+                    value2 = 0.1;
                 }
-                if (var86 == null) {
-                    var86 = 0.35;
+                if (value == null) {
+                    value = 0.35;
                 }
-                fx2.customMask(get2, cast(var86, Float), 0.04, cast(var88, Float), cast(var88, Float) * 1.5, null);
+                fx2.customMask(get2, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
                 this._level.lAudio.playEvent(this.repaymentSound, null, null, null);
             }
             return;
@@ -112,15 +112,15 @@ class BankMoneyCheckDoor extends en.inter.Door {
         if ((this.totalRepaidAmount : UInt) > (0 : UInt)) {
             this._level.lAudio.playEvent(this.fullyRepayedSound, null, null, null);
             super.popText(GetText.inlineL113(Lang.t, "U28_MONEY_CHECKDOOR_FINALPAY", null), cast(Text.COLORS.get("GO"), Int));
-            var var125: Null<Float> = 0.2;
-            var var127: Null<Float> = 0.3;
-            if (var127 == null) {
-                var127 = 0.1;
+            var value3: Null<Float> = 0.2;
+            var value4: Null<Float> = 0.3;
+            if (value4 == null) {
+                value4 = 0.1;
             }
-            if (var125 == null) {
-                var125 = 0.35;
+            if (value3 == null) {
+                value3 = 0.35;
             }
-            this._level.fx.customMask(15979416, cast(var125, Float), 0.04, cast(var127, Float), cast(var127, Float) * 1.5, null);
+            this._level.fx.customMask(15979416, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
         }
         this.locked = false;
         super.open(((by.cx + by.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1), 400, 0.8);

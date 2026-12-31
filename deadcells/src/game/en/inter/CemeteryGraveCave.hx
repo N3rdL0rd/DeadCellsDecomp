@@ -35,8 +35,8 @@ class CemeteryGraveCave extends en.Interactive {
 
     public function getKeySprite(): h2d.Bitmap {
         var keyTile: h2d.Tile;
-        var kind2: tool.InventItemKind = tool.InventItem.fromItem("CavernKey", null).kind;
-        switch (kind2) {
+        var kind: tool.InventItemKind = tool.InventItem.fromItem("CavernKey", null).kind;
+        switch (kind) {
             case Weapon(enumParam48):
                 keyTile = Assets.getItem(enumParam48);
             case Active(enumParam49):
@@ -74,14 +74,14 @@ class CemeteryGraveCave extends en.Interactive {
         super.initSprite(this._level.slib, "cemeteryGraveCave", 0.5, cast 1, Const.DP_ROOM_BACK, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var var21: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var21[0] = cast { inner: 1713446, outer: (cast 16711680 : Null<Int>), power: (cast 0.0 : Null<Float>), animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var21);
+        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        nativeArray[0] = cast { inner: 1713446, outer: (cast 16711680 : Null<Int>), power: (cast 0.0 : Null<Float>), animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.glow = new GlowKey(colorsData);
         (cast this.spr.addShader(this.glow) : GlowKey);
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var64: Null<Int> = (userStory.counters.exists("cavernDoorOpened") ? userStory.counters.get("cavernDoorOpened") : 0);
-        if (var64 == 1) {
+        var counter: Null<Int> = (userStory.counters.exists("cavernDoorOpened") ? userStory.counters.get("cavernDoorOpened") : 0);
+        if (counter == 1) {
             var keySpr: h2d.Bitmap = this.getKeySprite();
             this._level.scroller.addChildAt(keySpr, Const.DP_ROOM_BACK);
             this._level.lDisp.applyLayerConf(keySpr, "MainBackWalls");
@@ -99,8 +99,8 @@ class CemeteryGraveCave extends en.Interactive {
 
     public override function canBeActivated(by: en.Hero): Bool {
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var7: Null<Int> = (userStory.counters.exists("cavernDoorOpened") ? userStory.counters.get("cavernDoorOpened") : 0);
-        return var7 != 1;
+        var counter: Null<Int> = (userStory.counters.exists("cavernDoorOpened") ? userStory.counters.get("cavernDoorOpened") : 0);
+        return counter != 1;
     }
 
     public function hasKey(): Bool {
@@ -127,58 +127,58 @@ class CemeteryGraveCave extends en.Interactive {
     public function openDoor(by: Entity): Void {
         var checkedSelf = this;
         var targets: Array<en.inter.door.TriggeredDoor> = ([] : Array<en.inter.door.TriggeredDoor>);
-        for (var14 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 64804) : Array<en.inter.door.TriggeredDoor>)) {
-            var var30: Int;
-            if (var14._level == null) {
-                var30 = -1;
+        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 64804) : Array<en.inter.door.TriggeredDoor>)) {
+            var n: Int;
+            if (item._level == null) {
+                n = -1;
             } else {
-                var var15: LevelMap;
-                if (var14._level == null) {
-                    var15 = null;
+                var levelMap: LevelMap;
+                if (item._level == null) {
+                    levelMap = null;
                 } else {
-                    var15 = var14._level.map;
+                    levelMap = item._level.map;
                 }
                 var cx2: Int;
-                cx2 = var14.cx;
+                cx2 = item.cx;
                 var cy2: Int;
-                cy2 = var14.cy;
-                var var39: Int;
-                if (cx2 >= 0 && cx2 < var15.wid && cy2 >= 0 && cy2 < var15.hei) {
-                    var39 = var15.cellToRoom[cx2 + cy2 * var15.wid];
+                cy2 = item.cy;
+                var cellToRoom: Int;
+                if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
+                    cellToRoom = levelMap.cellToRoom[cx2 + cy2 * levelMap.wid];
                 } else {
-                    var39 = -1;
+                    cellToRoom = -1;
                 }
-                var30 = var39;
+                n = cellToRoom;
             }
-            var var44: Int;
+            var n2: Int;
             if (checkedSelf._level == null) {
-                var44 = -1;
+                n2 = -1;
             } else {
-                var var46: LevelMap;
+                var levelMap2: LevelMap;
                 if (checkedSelf._level == null) {
-                    var46 = null;
+                    levelMap2 = null;
                 } else {
-                    var46 = checkedSelf._level.map;
+                    levelMap2 = checkedSelf._level.map;
                 }
                 var cx3: Int;
                 cx3 = checkedSelf.cx;
                 var cy3: Int;
                 cy3 = checkedSelf.cy;
-                var var58: Int;
-                if (cx3 >= 0 && cx3 < var46.wid && cy3 >= 0 && cy3 < var46.hei) {
-                    var58 = var46.cellToRoom[cx3 + cy3 * var46.wid];
+                var cellToRoom2: Int;
+                if (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei) {
+                    cellToRoom2 = levelMap2.cellToRoom[cx3 + cy3 * levelMap2.wid];
                 } else {
-                    var58 = -1;
+                    cellToRoom2 = -1;
                 }
-                var44 = var58;
+                n2 = cellToRoom2;
             }
-            if (var30 == var44) {
-                targets.push(var14);
+            if (n == n2) {
+                targets.push(item);
             }
         }
         var door: en.inter.door.TriggeredDoor = targets[0];
-        var var67: Int = Type.enumIndex(door.triggerability);
-        switch (var67) {
+        var enumIndex: Int = Type.enumIndex(door.triggerability);
+        switch (enumIndex) {
             case 0:
             case 1:
                 door.triggerability = Triggerability.Never;
@@ -190,79 +190,79 @@ class CemeteryGraveCave extends en.Interactive {
 
     public function consumeKey(): Void {
         var kind2: tool.InventItemKind;
-        var var23: String;
-        var var25: Bool;
+        var enumParam: String;
+        var flag: Bool;
         var kind3: tool.InventItemKind;
         this._level.game.hero.inventory.removeOne("CavernKey");
         this._level.game.user.story.counters.set("cavernDoorOpened", 1);
-        var var13: HUD = HUD.ME;
-        var13.keyStock.removeChildren();
-        for (var19 in var13.game.hero.inventory.items) {
-            if (!var19.hasTag("Key")) {
-                kind2 = var19.kind;
+        var me: HUD = HUD.ME;
+        me.keyStock.removeChildren();
+        for (item in me.game.hero.inventory.items) {
+            if (!item.hasTag("Key")) {
+                kind2 = item.kind;
                 switch (kind2) {
                     case Weapon(enumParam70):
-                        var23 = enumParam70;
+                        enumParam = enumParam70;
                     case Active(enumParam71):
-                        var23 = enumParam71;
+                        enumParam = enumParam71;
                     case Talisman(enumParam72):
-                        var23 = enumParam72;
+                        enumParam = enumParam72;
                     case BagItem(enumParam73):
-                        var23 = enumParam73;
+                        enumParam = enumParam73;
                     case __D_Passive:
-                        var23 = null;
+                        enumParam = null;
                     case Consumable(enumParam74):
-                        var23 = enumParam74;
+                        enumParam = enumParam74;
                     case PreciousLoot(enumParam75):
-                        var23 = enumParam75;
+                        enumParam = enumParam75;
                     case Meta(enumParam76):
-                        var23 = enumParam76;
+                        enumParam = enumParam76;
                     case Perk(enumParam77):
-                        var23 = enumParam77;
+                        enumParam = enumParam77;
                     case Skin(enumParam78):
-                        var23 = enumParam78;
+                        enumParam = enumParam78;
                     case Head(enumParam79):
-                        var23 = enumParam79;
+                        enumParam = enumParam79;
                     case Aspect(enumParam80):
-                        var23 = enumParam80;
+                        enumParam = enumParam80;
                     case BossRushStatueUnlock(enumParam81):
-                        var23 = enumParam81;
+                        enumParam = enumParam81;
                 }
-                var25 = var23 == "QuarterUp";
+                flag = enumParam == "QuarterUp";
             } else {
-                var25 = true;
+                flag = true;
             }
-            if (var25) {
-                kind3 = var19.kind;
+            if (flag) {
+                kind3 = item.kind;
                 switch (kind3) {
                     case Weapon(enumParam82):
-                        var23 = enumParam82;
+                        enumParam = enumParam82;
                     case Active(enumParam83):
-                        var23 = enumParam83;
+                        enumParam = enumParam83;
                     case Talisman(enumParam84):
-                        var23 = enumParam84;
+                        enumParam = enumParam84;
                     case BagItem(enumParam85):
-                        var23 = enumParam85;
+                        enumParam = enumParam85;
                     case __D_Passive:
-                        var23 = null;
+                        enumParam = null;
                     case Consumable(enumParam86):
-                        var23 = enumParam86;
+                        enumParam = enumParam86;
                     case PreciousLoot(enumParam87):
-                        var23 = enumParam87;
+                        enumParam = enumParam87;
                     case Meta(enumParam88):
-                        var23 = enumParam88;
+                        enumParam = enumParam88;
                     case Perk(enumParam89):
-                        var23 = enumParam89;
+                        enumParam = enumParam89;
                     case Skin(enumParam90):
-                        var23 = enumParam90;
+                        enumParam = enumParam90;
                     case Head(enumParam91):
-                        var23 = enumParam91;
+                        enumParam = enumParam91;
                     case Aspect(enumParam92):
-                        var23 = enumParam92;
+                        enumParam = enumParam92;
                     case BossRushStatueUnlock(enumParam93):
-                        var23 = enumParam93;
+                        enumParam = enumParam93;
                 }
-                Icon.createItemIcon(var23, var13.keyStock);
+                Icon.createItemIcon(enumParam, me.keyStock);
             }
         }
         Main.ME.writeSave();
@@ -359,15 +359,15 @@ class CemeteryGraveCave extends en.Interactive {
             gc1.cm.__add(function() {}, 100, null);
             gc1.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
             gc1.cm.__add(() -> {
-                var var9: String = GetText.inlineL113(Lang.t, "Drôle d'idée d'avoir placé une tombe sous terre...", null);
-                this.narrate(by, var9, null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "Drôle d'idée d'avoir placé une tombe sous terre...", null);
+                this.narrate(by, inlineL113, null);
                 return;
             }, 0, null);
             gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(function() { by.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
             gc1.cm.__add(() -> {
-                var var9: String = GetText.inlineL113(Lang.t, "Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !", null);
-                this.narrate(by, var9, null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !", null);
+                this.narrate(by, inlineL113, null);
                 return;
             }, 0, null);
             gc1.cm.__add(function() {}, 0, "");

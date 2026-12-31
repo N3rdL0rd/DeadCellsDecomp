@@ -49,17 +49,17 @@ class DeathMage extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
+        var flag: Bool;
+        var levelMap3: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -68,53 +68,53 @@ class DeathMage extends en.Mob {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var26 = null;
+                    levelMap = null;
                 } else {
-                    var26 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n = this.cy + 1;
+                if ((levelMap.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap3 = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap3 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             return false;
         }
-        return !var71;
+        return !flag2;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
+        var flag: Bool;
+        var levelMap3: LevelMap;
+        var cx: Int;
+        var cy: Int;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -123,52 +123,52 @@ class DeathMage extends en.Mob {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var26 = null;
+                    levelMap = null;
                 } else {
-                    var26 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n = this.cy + 1;
+                if ((levelMap.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap3 = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap3 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
         var get2: LevelMap;
-        var var25: LevelMap;
+        var levelMap4: LevelMap;
         var arg0Cx: Int;
-        var var27: Int;
+        var n2: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var50: LevelMap;
-        var var52: Int;
-        var var53: Int;
-        var var71: Float;
+        var flag: Bool;
+        var levelMap5: LevelMap;
+        var cx2: Int;
+        var cx: Int;
+        var flag2: Float;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -177,41 +177,41 @@ class DeathMage extends en.Mob {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var25 = null;
+                    levelMap4 = null;
                 } else {
-                    var25 = this._level.map;
+                    levelMap4 = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var27 = this.cy + 1;
-                if ((var25.hasColl(arg0Cx, var27)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                n2 = this.cy + 1;
+                if ((levelMap4.hasColl(arg0Cx, n2)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var50 = null;
+                            levelMap5 = null;
                         } else {
-                            var50 = this._level.map;
+                            levelMap5 = this._level.map;
                         }
-                        var52 = this.cx;
-                        var53 = this.cy;
-                        var18 = var52 >= 0 && var52 < var50.wid && var53 >= 0 && var53 < var50.hei && var50.collisions[var52 + var53 * var50.wid] & 512 != 0;
+                        cx2 = this.cx;
+                        cx = this.cy;
+                        flag = cx2 >= 0 && cx2 < levelMap5.wid && cx >= 0 && cx < levelMap5.hei && levelMap5.collisions[cx2 + cx * levelMap5.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
-            var var70: Float = this.dx + this.bdx;
-            var71 = (var70 < 0.0 ? -var70 : var70);
+        if (flag) {
+            var value: Float = this.dx + this.bdx;
+            flag2 = (value < 0.0 ? -value : value);
         } else {
             return false;
         }
-        return var71 >= 0.01;
+        return flag2 >= 0.01;
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("*", "dodgeLoad", "idleDodgeLoad", null, null, null);
@@ -220,60 +220,60 @@ class DeathMage extends en.Mob {
         this.spr.get_anim().registerTransition("atk", "*", "atkIdle", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var142_src = ["land"];
-        var var30: Array<String> = ["idle", "walk"];
-        for (var142 in var142_src) {
-            for (var145 in var30) {
-                anim.registerTransition(var142, var145, "rise", 1.0, false, null);
+        var value2 = ["land"];
+        var list: Array<String> = ["idle", "walk"];
+        for (item in value2) {
+            for (item2 in list) {
+                anim.registerTransition(item, item2, "rise", 1.0, false, null);
             }
         }
         var get3: SpriteLib = Assets.lib.get("atlas/deathMageBook.atlas");
-        var var156: Null<Int> = 0;
-        var var158: Null<Float> = 0.5;
-        var var160: Null<Float> = 0.5;
-        if (var160 == null) {
-            var160 = 0.0;
+        var n3: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var158 == null) {
-            var158 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var156 == null) {
-            var156 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite: HSprite = new HSprite(get3, "idle", var156);
+        var hSprite: HSprite = new HSprite(get3, "idle", n3);
         if (null != null) {
             null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var158, Float);
-        pivot2.centerFactorY = cast(var160, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (null != null) {
             hSprite.smooth = null;
         }
         this.book = hSprite;
         this._level.scroller.addChildAt(this.book, Const.DP_ROOM_MAIN);
-        var book2: HSprite = this.book;
-        book2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        book2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var book: HSprite = this.book;
+        book.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        book.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var glowInnerColor2: Int = cast(this._infos.glowInnerColor, Int);
+        var glowInnerColor: Int = cast(this._infos.glowInnerColor, Int);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowInnerColor2, outer: this._infos.glowOuterColor }];
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowInnerColor, outer: this._infos.glowOuterColor }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.book.addShader(glowShader) : GlowKey);
     }
 
     public override function dispose(): Void {
         super.dispose();
-        var book2: HSprite = this.book;
-        if (book2 != null && book2.parent != null) {
-            book2.parent.removeChild(book2);
+        var book: HSprite = this.book;
+        if (book != null && book.parent != null) {
+            book.parent.removeChild(book);
         }
         this.book = null;
         this.atk = null;
@@ -297,22 +297,22 @@ class DeathMage extends en.Mob {
         atk.canUse = () -> !this.cd.fastCheck.exists(-2143289344);
         atk.addSurroundingCircle((cast 11) * 1.5);
         atk.canUseOn = (this_) -> {
-        var var5: Float = this.cx - this_.cx;
-        return (var5 < 0.0 ? -var5 : var5) >= cast(inf.props.triggerDistance, Float);
+        var dir: Float = this.cx - this_.cx;
+        return (dir < 0.0 ? -dir : dir) >= cast(inf.props.triggerDistance, Float);
     };
         atk.dynOnChargeStart = () -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         this.lookAt(this.aTarget);
         atk.playChargeSfx(null, null);
-        var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
         var cd2: tool.Cooldown = this.cd;
-        var var52: Float = Math.ffloor(inf.charge * this.cd.baseFps * 1000.0) / 1000.0;
+        var frames: Float = Math.ffloor(inf.charge * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-2141192192);
-        if (get2 == null || !(var52 < get2.frames) || !false) {
-            if (var52 <= 0.0 && get2 != null) {
+        if (get2 == null || !(frames < get2.frames) || !false) {
+            if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
                     get2.frames = 0.0;
@@ -320,9 +320,9 @@ class DeathMage extends en.Mob {
                 }
             } else {
                 if (get2 != null) {
-                    get2.frames = var52;
+                    get2.frames = frames;
                 } else {
-                    cdInst = new tool.Cooldown.ToolCdInst(-2141192192, var52);
+                    cdInst = new tool.Cooldown.ToolCdInst(-2141192192, frames);
                     cd2.fastCheck.set(-2141192192, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -331,17 +331,17 @@ class DeathMage extends en.Mob {
         return;
     };
         atk.dynOnCharging = function(r: Float) {
-        var var10: Bool;
+        var flag: Bool;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var21: Float = 0.03 * this.cd.baseFps;
+        var value: Float = 0.03 * this.cd.baseFps;
         if (arg0Cd.fastCheck.exists(987758592)) {
-            var10 = true;
+            flag = true;
         } else {
-            var var24: Float = Math.ffloor(var21 * 1000.0) / 1000.0;
+            var frames2: Float = Math.ffloor(value * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(987758592);
-            if (get2 == null || !(var24 < get2.frames) || !false) {
-                if (var24 <= 0.0 && get2 != null) {
+            if (get2 == null || !(frames2 < get2.frames) || !false) {
+                if (frames2 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -349,24 +349,24 @@ class DeathMage extends en.Mob {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var24;
+                        get2.frames = frames2;
                     } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(987758592, var24);
+                        cdInst = new tool.Cooldown.ToolCdInst(987758592, frames2);
                         arg0Cd.fastCheck.set(987758592, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }
             }
-            var10 = false;
+            flag = false;
         }
-        if (!var10) {
+        if (!flag) {
             this._level.fx.deathMageBookCharge(this, this.book.x - this.dir * 7, this.book.y - 24.0, 2727382);
         }
     };
         atk.dynOnAttackAnim = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         return;
     };
@@ -386,100 +386,100 @@ class DeathMage extends en.Mob {
         s.setTimers(inf1.charge, inf1.coolDown, null);
         s.useSoundsFromMob(inf1);
         s.dynOnChargeStart = () -> {
-        var var51: Int;
-        var var66: Float;
-        var var75: Int;
+        var dir2: Int;
+        var value2: Float;
+        var left: Int;
         var pf: Platform;
-        var var92: Float;
-        var var98: Float;
-        var var103: Int;
+        var value4: Float;
+        var value5: Float;
+        var left2: Int;
         var pf2: Platform;
-        var var113: Float;
-        var var29: Bool;
-        var var126: Float;
-        var var136: Int;
+        var value6: Float;
+        var flag2: Bool;
+        var value7: Float;
+        var left3: Int;
         var pf3: Platform;
-        var var31: Float;
-        var loop2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+        var propsDistance2: Float;
+        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
-            var51 = this.dir;
+            dir2 = this.dir;
         } else {
-            var var56: Float = (this.cx + this.xr) * 24.0;
-            var51 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var56 ? -1 : 1);
+            var value8: Float = (this.cx + this.xr) * 24.0;
+            dir2 = ((aTarget2.cx + aTarget2.xr) * 24.0 < value8 ? -1 : 1);
         }
-        var bdir: Int = -var51;
+        var bdir: Int = -dir2;
         if (this.get_pf() == null) {
-            var66 = 0.0;
+            value2 = 0.0;
         } else {
-            var var72: Float = this.cx + this.xr;
+            var value9: Float = this.cx + this.xr;
             if (bdir == -1) {
-                var75 = this.get_pf().left;
+                left = this.get_pf().left;
             } else {
                 pf = this.get_pf();
-                var75 = pf.left + pf.wid - 1 + 1;
+                left = pf.left + pf.wid - 1 + 1;
             }
-            var var83: Float = var72 - var75;
-            var66 = (var83 < 0.0 ? -var83 : var83);
+            var value10: Float = value9 - left;
+            value2 = (value10 < 0.0 ? -value10 : value10);
         }
         var propsRange: Float = cast(inf1.props.range, Int);
-        if (propsRange >= var66) {
+        if (propsRange >= value2) {
             if (this.get_pf() == null) {
-                var92 = 0.0;
+                value4 = 0.0;
             } else {
-                var98 = this.cx + this.xr;
+                value5 = this.cx + this.xr;
                 if (-bdir == -1) {
-                    var103 = this.get_pf().left;
+                    left2 = this.get_pf().left;
                 } else {
                     pf2 = this.get_pf();
-                    var103 = pf2.left + pf2.wid - 1 + 1;
+                    left2 = pf2.left + pf2.wid - 1 + 1;
                 }
-                var var113Local = var98 - var103;
-                var92 = (var113Local < 0.0 ? -var113Local : var113Local);
+                var value11 = value5 - left2;
+                value4 = (value11 < 0.0 ? -value11 : value11);
             }
-            var29 = var92 >= cast(inf1.props.distance, Float);
+            flag2 = value4 >= cast(inf1.props.distance, Float);
         } else {
-            var29 = false;
+            flag2 = false;
         }
-        if (var29) {
+        if (flag2) {
             bdir *= -1;
         }
         var cx2: Int = this.cx;
         if (this.get_pf() == null) {
-            var126 = 0.0;
+            value7 = 0.0;
         } else {
-            var var132: Float = this.cx + this.xr;
+            var value12: Float = this.cx + this.xr;
             if (bdir == -1) {
-                var136 = this.get_pf().left;
+                left3 = this.get_pf().left;
             } else {
                 pf3 = this.get_pf();
-                var136 = pf3.left + pf3.wid - 1 + 1;
+                left3 = pf3.left + pf3.wid - 1 + 1;
             }
-            var var145: Float = var132 - var136;
-            var126 = (var145 < 0.0 ? -var145 : var145);
+            var value13: Float = value12 - left3;
+            value7 = (value13 < 0.0 ? -value13 : value13);
         }
-        var var149: Float = var126 - 1.0;
+        var value14: Float = value7 - 1.0;
         var propsDistance: Float = cast(inf1.props.distance, Float);
-        var var154: Float = cx2;
-        var var155: Float = bdir;
-        if (var149 < propsDistance) {
-            var31 = var149;
+        var cx2_2: Float = cx2;
+        var bdir2: Float = bdir;
+        if (value14 < propsDistance) {
+            propsDistance2 = value14;
         } else {
-            var31 = propsDistance;
+            propsDistance2 = propsDistance;
         }
-        var var158: Int = Std.int(var154 + var155 * var31);
-        this.blinkTcx = var158;
+        var blinkTcx: Int = Std.int(cx2_2 + bdir2 * propsDistance2);
+        this.blinkTcx = blinkTcx;
         this._level.fx.chargeStarFree((this.blinkTcx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - 5.0, inf1.charge, 1282002);
         s.playChargeSfx(null, null);
         return;
     };
         s.dynOnAttackAnim = () -> {
-        var loop2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+        var loop: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
         s.playReleaseSfx(null, null);
         return;
@@ -488,11 +488,11 @@ class DeathMage extends en.Mob {
         s.dynOnExecute = function(_arg: Float) {
         var cdInst: tool.Cooldown.ToolCdInst;
         this.cd._setS(-2143289344, 3.0, false);
-        var var42: Int = ((this.cx < this.blinkTcx ? -1 : 1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var42) {
-            this.onDirChange(var42);
+        var dir3: Int = ((this.cx < this.blinkTcx ? -1 : 1) >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir3) {
+            this.onDirChange(dir3);
         }
-        @:bypassAccessor this.dir = var42;
+        @:bypassAccessor this.dir = dir3;
         tool.OnionSkin.fromEntity(this, null, 16711680, 0.6, false);
     };
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
@@ -502,64 +502,64 @@ class DeathMage extends en.Mob {
         s1.setTimers(inf2.charge, inf2.coolDown, inf2.lockAiAfter);
         s1.useSoundsFromMob(inf2);
         s1.dynOnChargeStart = () -> {
-        var loop2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
+        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
         s1.playChargeSfx(null, null);
         return;
     };
         s1.dynOnAttackAnim = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
         s1.playReleaseSfx(null, null);
         return;
     };
         s1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };
         s1.dynOnExecute = (inf) -> {
-        var var5: Int;
-        var var51: Int;
-        var var95: Int;
+        var dir: Int;
+        var dir2: Int;
+        var left4: Int;
         var pf: Platform;
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
-            var5 = this.dir;
+            dir = this.dir;
         } else {
             var rtCenter = (this.cx + this.xr) * 24.0;
-            var5 = ((aTarget2.cx + aTarget2.xr) * 24.0 < rtCenter ? -1 : 1);
+            dir = ((aTarget2.cx + aTarget2.xr) * 24.0 < rtCenter ? -1 : 1);
         }
-        var var41: Int = (var5 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var41) {
-            this.onDirChange(var41);
+        var dir4: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir4) {
+            this.onDirChange(dir4);
         }
-        @:bypassAccessor this.dir = var41;
+        @:bypassAccessor this.dir = dir4;
         {
             var aTarget3: Entity = this.aTarget;
-            var var6 = cast(inf2.props.bump, Float) * -(aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var life2: Int = this.life;
-            if (life2 > 0) {
-                var destroyed2: Bool = this.destroyed;
-                if (!destroyed2) {
-                    var var72 = (var6 > 0.0 ? 1 : -1);
-                    var var86: Float;
-                    var var83 = 0.5 + (this.dx + this.bdx + (var6 < 0.0 ? -var6 : var6)) * 5.0;
+            var value3 = cast(inf2.props.bump, Float) * -(aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var life: Int = this.life;
+            if (life > 0) {
+                var destroyed: Bool = this.destroyed;
+                if (!destroyed) {
+                    var value9 = (value3 > 0.0 ? 1 : -1);
+                    var value15: Float;
+                    var value10 = 0.5 + (this.dx + this.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
                     if (this.get_pf() == null) {
-                        var86 = 0.0;
+                        value15 = 0.0;
                     } else {
-                        var var92 = this.cx + this.xr;
-                        if (var72 == -1) {
-                            var95 = this.get_pf().left;
+                        var value4 = this.cx + this.xr;
+                        if (value9 == -1) {
+                            left4 = this.get_pf().left;
                         } else {
                             pf = this.get_pf();
-                            var95 = pf.left + pf.wid - 1 + 1;
+                            left4 = pf.left + pf.wid - 1 + 1;
                         }
-                        var var103Local = var92 - var95;
-                        var86 = (var103Local < 0.0 ? -var103Local : var103Local);
+                        var value16 = value4 - left4;
+                        value15 = (value16 < 0.0 ? -value16 : value16);
                     }
-                    if (var83 < var86) {
-                        this.bump(var6, 0.0, true);
+                    if (value10 < value15) {
+                        this.bump(value3, 0.0, true);
                     }
                 }
             }
@@ -581,11 +581,11 @@ class DeathMage extends en.Mob {
         e.init();
         e.setNemesisTarget(this.aTarget);
         e.moveDir = sdir;
-        var var34: Int = (sdir >= 0 ? 1 : -1);
-        if (e.onDirChange != null && e.dir != var34) {
-            e.onDirChange(var34);
+        var dir: Int = (sdir >= 0 ? 1 : -1);
+        if (e.onDirChange != null && e.dir != dir) {
+            e.onDirChange(dir);
         }
-        @:bypassAccessor e.dir = var34;
+        @:bypassAccessor e.dir = dir;
         e.setPosPixel(this.book.x, this.book.y - 24.0);
         e.bump(sdir * 0.1, -(0.3 + Math.random() * 0.10000000000000003), null);
         e.floatLineY = (this.cy + this.yr) * 24.0 - 24.0 * (1.1 + Math.random() * 0.19999999999999996);
@@ -593,23 +593,23 @@ class DeathMage extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var var2: Float;
+        var value: Float;
         if (e == null) {
-            var2 = 99999.0;
+            value = 99999.0;
         } else {
-            var var16: Float;
+            var value2: Float;
             if (e == null) {
-                var16 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var var22: Float;
-                var22 = this.cx + this.xr - (e.cx + e.xr);
-                var var35: Float;
-                var35 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                var16 = var22 * var22 + var35 * var35;
+                var value3: Float;
+                value3 = this.cx + this.xr - (e.cx + e.xr);
+                var value4: Float;
+                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var2 = Math.sqrt(var16);
+            value = Math.sqrt(value2);
         }
-        return var2 <= (cast 15) * (this.affects[33].length > 0 ? 0.4 : 1.0);
+        return value <= (cast 15) * (this.affects[33].length > 0 ? 0.4 : 1.0);
     }
 
     public override function postUpdate(): Void {
@@ -666,17 +666,17 @@ class DeathMage extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var19: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (!var19) {
+        var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (!flag) {
             return;
         }
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            var var161: Bool;
+            var tr0_var361_2: Bool;
             if (this.atk.getTouchingAreaFor(this.aTarget) != null) {
                 var aTarget2: Entity = this.aTarget;
-                var var32: Bool;
+                var flag2: Bool;
                 var tr0_rtFlag0:Bool = false;
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = this;
@@ -695,7 +695,7 @@ class DeathMage extends en.Mob {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    var161 = super.sightCheckCase(aTarget2.cx - 1, aTarget2.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget2.cx + 1, aTarget2.cy, (null : Null<Int>));
+                    tr0_var361_2 = super.sightCheckCase(aTarget2.cx - 1, aTarget2.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget2.cx + 1, aTarget2.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -821,7 +821,7 @@ class DeathMage extends en.Mob {
                             tr0_var341 = true;
                         }
                         if (tr0_var341) {
-                            var161 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var344: Int = tr0_var126 - tr0_var106;
                             var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -986,7 +986,7 @@ class DeathMage extends en.Mob {
                                     }
                                 }
                             }
-                            var161 = tr0_var361;
+                            tr0_var361_2 = tr0_var361;
                         }
                     } else {
                         var tr0_var598: Int = tr0_var95;
@@ -995,7 +995,7 @@ class DeathMage extends en.Mob {
                         var tr0_var601: Int = tr0_var126;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                            var161 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var605: Int = tr0_var126 - tr0_var106;
                             var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -1052,83 +1052,83 @@ class DeathMage extends en.Mob {
                                     }
                                 }
                             }
-                            var161 = tr0_var626;
+                            tr0_var361_2 = tr0_var626;
                         }
                     }
                 }
             } else {
-                var161 = false;
+                tr0_var361_2 = false;
             }
-            if (var161) {
+            if (tr0_var361_2) {
                 var aTarget3: Entity = this.aTarget;
-                var var728: Float;
+                var value: Float;
                 if (aTarget3 == null) {
-                    var728 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var730: Float;
+                    var value2: Float;
                     if (aTarget3 == null) {
-                        var730 = 99999.0;
+                        value2 = 99999.0;
                     } else {
                         var ctlHalf = 0.020833333333333332;
-                        var var740: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                        var var753: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget3.cy + aTarget3.yr - ctlHalf * aTarget3.hei);
-                        var730 = var740 * var740 + var753 * var753;
+                        var value3: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var value4: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget3.cy + aTarget3.yr - ctlHalf * aTarget3.hei);
+                        value2 = value3 * value3 + value4 * value4;
                     }
-                    var728 = Math.sqrt(var730);
+                    value = Math.sqrt(value2);
                 }
-                if (cast(this.blinkInfos.props.range, Int) >= var728) {
+                if (cast(this.blinkInfos.props.range, Int) >= value) {
                     if (this.move.hasTarget()) {
                         this.move.stop();
                     }
-                    var var779: Float;
-                    var var781: Float;
-                    var var813: Bool;
-                    var var829: Float;
-                    var var837: Int;
-                    var var855: Bool;
+                    var value5: Float;
+                    var value6: Float;
+                    var flag3: Bool;
+                    var value7: Float;
+                    var left: Int;
+                    var flag4: Bool;
                     if (this.blink.isReady() && this.affects[9].length <= 0) {
                             this.blink.prepare(null);
                         } else {
                             if (this.dodge.isReady()) {
-                                var var777 = this.aTarget;
-                                if (var777 == null) {
-                                    var779 = 99999.0;
+                                var aTarget = this.aTarget;
+                                if (aTarget == null) {
+                                    value5 = 99999.0;
                                 } else {
-                                    if (var777 == null) {
-                                        var781 = 99999.0;
+                                    if (aTarget == null) {
+                                        value6 = 99999.0;
                                     } else {
                                         var ctlHalf = 0.020833333333333332;
-                                        var var791 = this.cx + this.xr - (var777.cx + var777.xr);
-                                        var var805 = this.cy + this.yr - ctlHalf * this.hei - (var777.cy + var777.yr - ctlHalf * var777.hei);
-                                        var781 = var791 * var791 + var805 * var805;
+                                        var value8 = this.cx + this.xr - (aTarget.cx + aTarget.xr);
+                                        var value9 = this.cy + this.yr - ctlHalf * this.hei - (aTarget.cy + aTarget.yr - ctlHalf * aTarget.hei);
+                                        value6 = value8 * value8 + value9 * value9;
                                     }
-                                    var779 = Math.sqrt(var781);
+                                    value5 = Math.sqrt(value6);
                                 }
-                                var813 = var779 <= cast(this.dodgeInfos.props.triggerDistance, Float);
+                                flag3 = value5 <= cast(this.dodgeInfos.props.triggerDistance, Float);
                             } else {
-                                var813 = false;
+                                flag3 = false;
                             }
-                            if (var813) {
-                                var var814 = this.aTarget;
-                    var var815 = (var814 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (var814.cx + var814.xr) * 24.0 ? -1 : 1));
+                            if (flag3) {
+                                var aTarget6 = this.aTarget;
+                    var dir = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
                                 if (super.get_pf() == null) {
-                                    var829 = 0.0;
+                                    value7 = 0.0;
                                 } else {
-                                    var var833 = this.cx + this.xr;
-                                    if (-var815 == -1) {
-                                        var837 = super.get_pf().left;
+                                    var value10 = this.cx + this.xr;
+                                    if (-dir == -1) {
+                                        left = super.get_pf().left;
                                     } else {
-                                        var var838 = super.get_pf();
-                                        var837 = var838.left + var838.wid - 1 + 1;
+                                        var pf2 = super.get_pf();
+                                        left = pf2.left + pf2.wid - 1 + 1;
                                     }
-                                    var var846 = var833 - var837;
-                                    var829 = (var846 < 0.0 ? -var846 : var846);
+                                    var value11 = value10 - left;
+                                    value7 = (value11 < 0.0 ? -value11 : value11);
                                 }
-                                var855 = var829 >= cast(this.dodgeInfos.props.triggerDistance, Float) - 1.0;
+                                flag4 = value7 >= cast(this.dodgeInfos.props.triggerDistance, Float) - 1.0;
                             } else {
-                                var855 = false;
+                                flag4 = false;
                             }
-                            if (var855 && super.lookAtDelayed(this.aTarget)) {
+                            if (flag4 && super.lookAtDelayed(this.aTarget)) {
                                 this.dodge.prepare(null);
                             }
                         }
@@ -1137,34 +1137,34 @@ class DeathMage extends en.Mob {
                 }
             } else {
                 if (super.lookAtDelayed(this.aTarget)) {
-                    var var868: Float = this.cx - this.aTarget.cx;
-                    var var908: Bool;
-                    if ((var868 < 0.0 ? -var868 : var868) >= 6.0) {
+                    var value12: Float = this.cx - this.aTarget.cx;
+                    var flag5: Bool;
+                    if ((value12 < 0.0 ? -value12 : value12) >= 6.0) {
                         var aTarget4: Entity = this.aTarget;
-                        var var873: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
-                        var var888: Float;
+                        var dir2: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
+                        var value13: Float;
                         if (super.get_pf() == null) {
-                            var888 = 0.0;
+                            value13 = 0.0;
                         } else {
-                            var var892: Float = this.cx + this.xr;
-                            var var895: Int;
-                            if (var873 == -1) {
-                                var895 = super.get_pf().left;
+                            var value14: Float = this.cx + this.xr;
+                            var left2: Int;
+                            if (dir2 == -1) {
+                                left2 = super.get_pf().left;
                             } else {
                                 var pf: Platform = super.get_pf();
-                                var895 = pf.left + pf.wid - 1 + 1;
+                                left2 = pf.left + pf.wid - 1 + 1;
                             }
-                            var var904: Float = var892 - var895;
-                            var888 = (var904 < 0.0 ? -var904 : var904);
+                            var value15: Float = value14 - left2;
+                            value13 = (value15 < 0.0 ? -value15 : value15);
                         }
-                        var908 = var888 > 1.0;
+                        flag5 = value13 > 1.0;
                     } else {
-                        var908 = false;
+                        flag5 = false;
                     }
-                    if (var908) {
+                    if (flag5) {
                         var aTarget5: Entity = this.aTarget;
-                        var move2: tool.AutoMove = this.move;
-                        move2.goto(this.cx + (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)), this.cy);
+                        var move: tool.AutoMove = this.move;
+                        move.goto(this.cx + (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)), this.cy);
                     } else {
                         this.move.stop();
                     }

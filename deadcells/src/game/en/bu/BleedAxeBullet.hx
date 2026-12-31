@@ -31,9 +31,9 @@ class BleedAxeBullet extends en.Bullet {
     }
 
     public override function playBlockSound(): Void {
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var loader2 = hxd.Res.get_loader();
-        lAudio2.playEventAt(loader2.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        var lAudio: LevelAudio = this._level.lAudio;
+        var loader = hxd.Res.get_loader();
+        lAudio.playEventAt(loader.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public override function init(): Void {
@@ -47,9 +47,9 @@ class BleedAxeBullet extends en.Bullet {
     public override function initAmmo(a: en.loot.Ammo): Void {
         super.initAmmo(a);
         a.sprScaleX = this.sprScaleX;
-        var dir2: Float = this.dir;
+        var dir: Float = this.dir;
         var sprScaleY2: Float = this.sprScaleY;
-        a.sprScaleY = dir2 * sprScaleY2;
+        a.sprScaleY = dir * sprScaleY2;
         a.baseAng += this.dir * 0.25;
         a.setGlowColor(this.glowColIn, this.glowColOut, null, null);
         var sprPivot: SpritePivot = a.spr.pivot;
@@ -68,36 +68,36 @@ class BleedAxeBullet extends en.Bullet {
         this.spr.set(null, "bleedAxe");
         this.rot = this.spr.rotation;
         super.setGlowColor(this.glowColIn, this.glowColOut, null, null);
-        var var129: Array<HSprite> = ([] : Array<HSprite>);
-        var129[2] = cast null;
-        this.retinas = var129;
+        var retinas: Array<HSprite> = ([] : Array<HSprite>);
+        retinas[2] = cast null;
+        this.retinas = retinas;
         for (i in 0...this.retinas.length) {
-            var var135: Null<Int>;
-            var135 = 0;
-            var var137: Null<Float>;
-            var137 = 0.5;
-            var var139: Null<Float>;
-            var139 = 0.5;
-            if (var139 == null) {
-                var139 = 0.0;
+            var n: Null<Int>;
+            n = 0;
+            var centerFactorX: Null<Float>;
+            centerFactorX = 0.5;
+            var centerFactorY: Null<Float>;
+            centerFactorY = 0.5;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var137 == null) {
-                var137 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var135 == null) {
-                var135 = 0;
+            if (n == null) {
+                n = 0;
             }
             var parent: h2d.Object = null;
             var smooth: Null<Bool> = null;
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "bleedAxe", var135);
+            e = new HSprite(Assets.gameElements, "bleedAxe", n);
             if (parent != null) {
                 parent.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
-            ePivot.centerFactorX = cast(var137, Float);
-            ePivot.centerFactorY = cast(var139, Float);
+            ePivot.centerFactorX = cast(centerFactorX, Float);
+            ePivot.centerFactorY = cast(centerFactorY, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
             if (smooth != null) {
@@ -139,19 +139,19 @@ class BleedAxeBullet extends en.Bullet {
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
-            var var31: HSprite;
-            var31 = this.retinas[i];
-            var31.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var31.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var var50: HSprite;
-            var50 = this.retinas[i];
-            var50.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
-            var var69: HSprite;
-            var69 = this.retinas[i];
-            var69.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
-            var var83: HSprite;
-            var83 = this.retinas[i];
-            var83.scaleY = (this.sprScaleX + this.sprScaleY) * 0.5;
+            var retina: HSprite;
+            retina = this.retinas[i];
+            retina.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            retina.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            var retina2: HSprite;
+            retina2 = this.retinas[i];
+            retina2.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
+            var retina3: HSprite;
+            retina3 = this.retinas[i];
+            retina3.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
+            var retina4: HSprite;
+            retina4 = this.retinas[i];
+            retina4.scaleY = (this.sprScaleX + this.sprScaleY) * 0.5;
         }
         var spr3: HSprite = this.spr;
         spr3.rotation = this.rot;

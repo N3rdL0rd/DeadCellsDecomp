@@ -37,14 +37,14 @@ class AttackSourceImpl<T:Entity> implements tool.atk.AttackSource {
             this.parent.removeAllAffects(83);
         }
     }
-    var var16: Bool;
+    var flag: Bool;
     if (atk.hasAffix("FullLifeDamage")) {
-        var parent2: Entity = this.parent;
-        var16 = parent2.life >= parent2.maxLife;
+        var parent: Entity = this.parent;
+        flag = parent.life >= parent.maxLife;
     } else {
-        var16 = false;
+        flag = false;
     }
-    if (var16) {
+    if (flag) {
         dmgBonusMul += cast((cast Data.affix.byId.get("FullLifeDamage") : Rows.AffixRow).props.prct, Float);
     }
     if (!atk.hasTag(13)) {

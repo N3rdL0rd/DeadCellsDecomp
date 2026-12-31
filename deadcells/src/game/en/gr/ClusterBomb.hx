@@ -24,24 +24,24 @@ class ClusterBomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var16: String;
-        var var104: Null<Float>;
-        var var133: Float;
-        var var42: Float;
-        var var367: Float;
-        var var401: Float;
-        var var544: Float;
-        var var546: Float;
-        var byId9: haxe.ds.StringMap<Dynamic>;
-        var props5: Rows.ItemRowProps;
-        var count3: Null<Int>;
+        var enumParam: String;
+        var prct: Null<Float>;
+        var propsPower3: Float;
+        var value: Float;
+        var propsPower4: Float;
+        var value2: Float;
+        var value3: Float;
+        var value4: Float;
+        var byId: haxe.ds.StringMap<Dynamic>;
+        var props: Rows.ItemRowProps;
+        var count: Null<Int>;
         var item11: tool.InventItem;
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
-            var var80: tool.Team = this._team;
-            e = var80.opponentsIterator.reset(var80);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e11: Entity = e.next();
@@ -78,14 +78,14 @@ class ClusterBomb extends en.gr.GrenadeSkill {
                 };
                 item4._itemData = dataItem2.byId.get(itemKey);
             }
-            var commonProps2: Rows.ItemRowCommonProps = item4._itemData.commonProps;
-            var explosionRange2: Float = cast(commonProps2.explosionRange, Float);
+            var commonProps: Rows.ItemRowCommonProps = item4._itemData.commonProps;
+            var explosionRange: Float = cast(commonProps.explosionRange, Float);
             if (this.item.hasAffix("BiggerExplosion")) {
-                var104 = (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct;
+                prct = (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct;
             } else {
-                var104 = cast 1;
+                prct = cast 1;
             }
-            var ratio: Float = super.getIntensityFromDist(e11, explosionRange2 * cast(var104, Float));
+            var ratio: Float = super.getIntensityFromDist(e11, explosionRange * cast(prct, Float));
             var item12: tool.InventItem = this.item;
             if (item12._itemData == null) {
                 var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -123,44 +123,44 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             var rng: libs.Rand = null;
         var avg: Bool = false;
         if (propsPower == null) {
-            var133 = 0.0;
+            propsPower3 = 0.0;
         } else {
             switch (Type.typeof(propsPower)) {
                 case TInt, TFloat:
-                    var133 = cast(propsPower, Float);
+                    propsPower3 = cast(propsPower, Float);
                 case TBool:
-                    var133 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
+                    propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
                     var values: Array<Float> = propsPower;
                     if (values.length == 1) {
                         if (avg || Cdb.NO_RANDOM) {
-                            var133 = values[0];
+                            propsPower3 = values[0];
                         } else {
                             var base: Float = values[0];
                             var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                            var133 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
+                            propsPower3 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
                         }
                     } else {
                         if (avg) {
-                            var133 = (values[0] + values[1]) * 0.5;
+                            propsPower3 = (values[0] + values[1]) * 0.5;
                         } else {
                             if (rng == null) {
                                 var low: Float = values[0];
                                 var high: Float = values[1];
-                                var133 = low + Math.random() * (high - low);
+                                propsPower3 = low + Math.random() * (high - low);
                             } else {
                                 var low: Float = values[0];
-                                var133 = low + rng.rand() * (values[1] - low);
+                                propsPower3 = low + rng.rand() * (values[1] - low);
                             }
                         }
                     }
                 case TClass(String):
-                    var133 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
+                    propsPower3 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                 default:
-                    var133 = 0.0;
+                    propsPower3 = 0.0;
             }
         }
-            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, var133 * ratio);
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, propsPower3 * ratio);
             tool.atk.AttackUtils.hit(atk, e11);
             var item6: tool.InventItem = this.item;
             if (item6._itemData == null) {
@@ -233,7 +233,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             };
             item13._itemData = dataItem5.byId.get(itemKey);
         }
-        var var338: Float = cast(item13._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
+        var value5: Float = cast(item13._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
         var item14: tool.InventItem = this.item;
         if (item14._itemData == null) {
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -271,78 +271,78 @@ class ClusterBomb extends en.gr.GrenadeSkill {
         var rng: libs.Rand = null;
         var avg: Bool = false;
         if (propsPower2 == null) {
-            var367 = 0.0;
+            propsPower4 = 0.0;
         } else {
             switch (Type.typeof(propsPower2)) {
                 case TInt, TFloat:
-                    var367 = cast(propsPower2, Float);
+                    propsPower4 = cast(propsPower2, Float);
                 case TBool:
-                    var367 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
+                    propsPower4 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
                     var values: Array<Float> = propsPower2;
                     if (values.length == 1) {
                         if (avg || Cdb.NO_RANDOM) {
-                            var367 = values[0];
+                            propsPower4 = values[0];
                         } else {
                             var base: Float = values[0];
                             var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                            var367 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
+                            propsPower4 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
                         }
                     } else {
                         if (avg) {
-                            var367 = (values[0] + values[1]) * 0.5;
+                            propsPower4 = (values[0] + values[1]) * 0.5;
                         } else {
                             if (rng == null) {
                                 var low: Float = values[0];
                                 var high: Float = values[1];
-                                var367 = low + Math.random() * (high - low);
+                                propsPower4 = low + Math.random() * (high - low);
                             } else {
                                 var low: Float = values[0];
-                                var367 = low + rng.rand() * (values[1] - low);
+                                propsPower4 = low + rng.rand() * (values[1] - low);
                             }
                         }
                     }
                 case TClass(String):
-                    var367 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
+                    propsPower4 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
                 default:
-                    var367 = 0.0;
+                    propsPower4 = 0.0;
             }
         }
-        if (!(0.0 >= var367) && this._level != null) {
+        if (!(0.0 >= propsPower4) && this._level != null) {
             var genBit: Null<Int> = null;
             var lootBit: Null<Int> = null;
-            var var54: Null<Int> = 5;
+            var n: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visBit: Null<Int> = null;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            if ((genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (var54 != null ? infosFlagsProps.gameplayFlags & 1 << cast(var54, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags & 1 << cast(visBit, Int) != 0 : true)))))) {
-                for (var7 in this._level.listCurrentQuadElements) {
-                    if (var7 == null) {
-                        var544 = 99999.0;
+            if ((genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags & 1 << cast(visBit, Int) != 0 : true)))))) {
+                for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
+                    if (listCurrentQuadElement == null) {
+                        value3 = 99999.0;
                     } else {
-                        if (var7 == null) {
-                            var546 = 99999.0;
+                        if (listCurrentQuadElement == null) {
+                            value4 = 99999.0;
                         } else {
                             var k: Float = 0.020833333333333332;
-                            var var556: Float = ((this.cx : Float) + this.xr : Float) - ((var7.cx : Float) + var7.xr);
-                            var var569: Float = (((this.cy : Float) + this.yr : Float) - k * this.hei : Float) - (((var7.cy : Float) + var7.yr : Float) - k * var7.hei);
-                            var546 = var556 * var556 + var569 * var569;
+                            var value6: Float = ((this.cx : Float) + this.xr : Float) - ((listCurrentQuadElement.cx : Float) + listCurrentQuadElement.xr);
+                            var value7: Float = (((this.cy : Float) + this.yr : Float) - k * this.hei : Float) - (((listCurrentQuadElement.cy : Float) + listCurrentQuadElement.yr : Float) - k * listCurrentQuadElement.hei);
+                            value4 = value6 * value6 + value7 * value7;
                         }
-                        var544 = Math.sqrt(var546);
+                        value3 = Math.sqrt(value4);
                     }
-                    if (var544 < var338) {
-                        var var575: Float = var367 * super.getIntensityFromDist(var7, var338);
-                        if (var575 <= 0.0) {
+                    if (value3 < value5) {
+                        var value8: Float = propsPower4 * super.getIntensityFromDist(listCurrentQuadElement, value5);
+                        if (value8 <= 0.0) {
                             continue;
                         }
-                        var var577: Bool = true;
+                        var is2: Bool = true;
                         if (this.parent != null) {
-                            var577 = Std.is(this.parent, en.Hero);
+                            is2 = Std.is(this.parent, en.Hero);
                         }
-                        if (var577) {
-                            tool.atk.AttackUtils.createFromHeroAndHit(this.parent, var575, null, var7);
+                        if (is2) {
+                            tool.atk.AttackUtils.createFromHeroAndHit(this.parent, value8, null, listCurrentQuadElement);
                         } else {
-                            tool.atk.AttackUtils.createFromMobAndHit(this.parent, var575, null, var7);
+                            tool.atk.AttackUtils.createFromMobAndHit(this.parent, value8, null, listCurrentQuadElement);
                         }
                     }
                 }
@@ -416,7 +416,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             item16._itemData = dataItem8.byId.get(itemKey);
         }
         for (i in 0...item16._itemData.props.count) {
-            var var67: en.Hero = Std.downcast(this.parent, en.Hero);
+            var downcast: en.Hero = Std.downcast(this.parent, en.Hero);
             var item17: tool.InventItem = this.item;
             var item7: tool.InventItem = this.item;
             if (item7._itemData == null) {
@@ -485,7 +485,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
                 };
                 item8._itemData = dataItem10.byId.get(itemKey);
             }
-            var var689: Float = cast(item8._itemData.props.duration, Float) * i;
+            var value9: Float = cast(item8._itemData.props.duration, Float) * i;
             var item9: tool.InventItem = this.item;
             if (item9._itemData == null) {
                 var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -519,54 +519,54 @@ class ClusterBomb extends en.gr.GrenadeSkill {
                 };
                 item9._itemData = dataItem11.byId.get(itemKey);
             }
-            var var711: Float = cast(propsCastTime, Float);
-            var e1: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(var67, item17, var711 + var689 / ((cast(item9._itemData.props.count, Int) : Int) - 1));
+            var propsCastTime2: Float = cast(propsCastTime, Float);
+            var e1: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(downcast, item17, propsCastTime2 + value9 / ((cast(item9._itemData.props.count, Int) : Int) - 1));
             e1.init();
             e1.setPosPixel(((this.cx : Float) + this.xr : Float) * 24.0, ((this.cy : Float) + this.yr) * 24.0 - 1.0);
-            var var734: Float = cast(throwPow, Float);
-            var var738: Float = cast(throwPow, Float);
-            var var739: Float = i;
+            var throwPow2: Float = cast(throwPow, Float);
+            var throwPow3: Float = cast(throwPow, Float);
+            var value10: Float = i;
             var item10: tool.InventItem = this.item;
             if (item10._itemData == null) {
                 var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 switch (item10.kind) {
                     case Weapon(enumParam940):
-                        var16 = enumParam940;
+                        enumParam = enumParam940;
                     case Active(enumParam941):
-                        var16 = enumParam941;
+                        enumParam = enumParam941;
                     case Talisman(enumParam942):
-                        var16 = enumParam942;
+                        enumParam = enumParam942;
                     case BagItem(enumParam943):
-                        var16 = enumParam943;
+                        enumParam = enumParam943;
                     case __D_Passive:
-                        var16 = null;
+                        enumParam = null;
                     case Consumable(enumParam944):
-                        var16 = enumParam944;
+                        enumParam = enumParam944;
                     case PreciousLoot(enumParam945):
-                        var16 = enumParam945;
+                        enumParam = enumParam945;
                     case Meta(enumParam946):
-                        var16 = enumParam946;
+                        enumParam = enumParam946;
                     case Perk(enumParam947):
-                        var16 = enumParam947;
+                        enumParam = enumParam947;
                     case Skin(enumParam948):
-                        var16 = enumParam948;
+                        enumParam = enumParam948;
                     case Head(enumParam949):
-                        var16 = enumParam949;
+                        enumParam = enumParam949;
                     case Aspect(enumParam950):
-                        var16 = enumParam950;
+                        enumParam = enumParam950;
                     case BossRushStatueUnlock(enumParam951):
-                        var16 = enumParam951;
+                        enumParam = enumParam951;
                 }
-                byId9 = dataItem12.byId;
-                item10._itemData = dataItem12.byId.get(var16);
+                byId = dataItem12.byId;
+                item10._itemData = dataItem12.byId.get(enumParam);
             }
-            props5 = item10._itemData.props;
-            count3 = props5.count;
-            e1.throwFree(-var734 * 0.5 + var738 * var739 / ((cast(props5.count, Int) : Int) - 1) + Math.random() * 0.1 * (Std.random(2) * 2 - 1), -(0.4 + Math.random() * 0.29999999999999993));
+            props = item10._itemData.props;
+            count = props.count;
+            e1.throwFree(-throwPow2 * 0.5 + throwPow3 * value10 / ((cast(props.count, Int) : Int) - 1) + Math.random() * 0.1 * (Std.random(2) * 2 - 1), -(0.4 + Math.random() * 0.29999999999999993));
             item11 = this.item;
             if (this.item.hasAffix("Echo")) {
                 e1.onExplode = () -> {
-        var parent2: en.Hero = (cast this.parent : en.Hero);
+        var parent: en.Hero = (cast this.parent : en.Hero);
         var item2: tool.InventItem = this.item;
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
@@ -601,7 +601,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             };
             item3._itemData = dataItem.byId.get(itemKey);
         }
-        var echoGr: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(parent2, item2, cast(item3._itemData.props.duration, Float));
+        var echoGr: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(parent, item2, cast(item3._itemData.props.duration, Float));
         echoGr.init();
         echoGr.setPosPixel((e1.cx + e1.xr) * 24.0, (e1.cy + e1.yr) * 24.0);
         echoGr.throwFree(0.0, -(0.4 + Math.random() * 0.29999999999999993));

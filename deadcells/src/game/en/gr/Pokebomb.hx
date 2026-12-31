@@ -63,45 +63,45 @@ class Pokebomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var12: String;
-        var var28: Bool;
-        var var33: User;
+        var enumParam: String;
+        var flag: Bool;
+        var user: User;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
-        var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            switch (kind) {
                 case Weapon(enumParam131):
-                    var12 = enumParam131;
+                    enumParam = enumParam131;
                 case Active(enumParam132):
-                    var12 = enumParam132;
+                    enumParam = enumParam132;
                 case Talisman(enumParam133):
-                    var12 = enumParam133;
+                    enumParam = enumParam133;
                 case BagItem(enumParam134):
-                    var12 = enumParam134;
+                    enumParam = enumParam134;
                 case __D_Passive:
-                    var12 = null;
+                    enumParam = null;
                 case Consumable(enumParam135):
-                    var12 = enumParam135;
+                    enumParam = enumParam135;
                 case PreciousLoot(enumParam136):
-                    var12 = enumParam136;
+                    enumParam = enumParam136;
                 case Meta(enumParam137):
-                    var12 = enumParam137;
+                    enumParam = enumParam137;
                 case Perk(enumParam138):
-                    var12 = enumParam138;
+                    enumParam = enumParam138;
                 case Skin(enumParam139):
-                    var12 = enumParam139;
+                    enumParam = enumParam139;
                 case Head(enumParam140):
-                    var12 = enumParam140;
+                    enumParam = enumParam140;
                 case Aspect(enumParam141):
-                    var12 = enumParam141;
+                    enumParam = enumParam141;
                 case BossRushStatueUnlock(enumParam142):
-                    var12 = enumParam142;
+                    enumParam = enumParam142;
             }
-            item2._itemData = dataItem.byId.get(var12);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var range: Null<Float> = item2._itemData.commonProps.explosionRange;
+        var range: Null<Float> = item._itemData.commonProps.explosionRange;
         th.filterUntargetables();
         th.filterByClass(en.Mob);
         th.filterBySight(null, (null : Null<Int>));
@@ -116,23 +116,23 @@ class Pokebomb extends en.gr.GrenadeSkill {
                 if (t._infos == null) {
                     t._infos = Data.mob.byId.get(t.type);
                 }
-                var28 = t._infos.genTags & 1 << 2 != 0;
+                flag = t._infos.genTags & 1 << 2 != 0;
             } else {
-                var28 = true;
+                flag = true;
             }
-            if (var28) {
+            if (flag) {
                 super.popError(GetText.inlineL113(Lang.t, "Cette créature ne peut être transformée !", null), null);
                 this.dropItem(this.item);
             } else {
                 if (this._level == null) {
-                    var33 = null;
+                    user = null;
                 } else {
-                    var33 = this._level.game.user;
+                    user = this._level.game.user;
                 }
                 if (t._infos == null) {
                     t._infos = Data.mob.byId.get(t.type);
                 }
-                if (var33.getPokebombBlueprintFor(t._infos.id, cast this._level.game.hero.blueprints) == null) {
+                if (user.getPokebombBlueprintFor(t._infos.id, cast this._level.game.hero.blueprints) == null) {
                     super.popError(GetText.inlineL113(Lang.t, "Aucun nouveau schéma à tirer de cette créature.", null), null);
                     this.dropItem(this.item);
                 } else {

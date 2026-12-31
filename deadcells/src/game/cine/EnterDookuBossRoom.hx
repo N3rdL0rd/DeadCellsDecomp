@@ -57,14 +57,14 @@ class EnterDookuBossRoom {
         this.boss.setAffectS(5, 99999.0);
         this.boss.ignoreDetection = true;
         var boss2: en.mob.Boss = this.boss;
-        var var19: Room;
+        var roomAt: Room;
         if (boss2._level == null) {
-            var19 = null;
+            roomAt = null;
         } else {
-            var var21: LevelMap = (boss2._level == null ? null : boss2._level.map);
-            var19 = var21.getRoomAt(boss2.cx, boss2.cy);
+            var levelMap: LevelMap = (boss2._level == null ? null : boss2._level.map);
+            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
-        this.middleM = var19.getMarker("CustomSpot", "middle", false);
+        this.middleM = roomAt.getMarker("CustomSpot", "middle", false);
         var manager: en.DookuManager = (pr.Level.inlineL41(this.h._level.entitiesByClass, 23126) : Array<en.DookuManager>)[0];
         this.fakeDooku = manager.fakeDooku;
         this.h.cancelMainSkills(null);
@@ -80,13 +80,13 @@ class EnterDookuBossRoom {
             this.nameBossTxt = Assets.makeMedievalText(name, true, null, { chars: Lang.getCurrentCharset(), font: "avril" });
             game.root.addChildAt(this.nameBossTxt, Const.ROOT_DP_CTX_UI);
             var nameBossTxt3: Text = this.nameBossTxt;
-            var var125: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var nameBossTxt2: Text = this.nameBossTxt;
-            var var133: Int = Std.int(var125 - Std.int(nameBossTxt2.get_textWidth() * nameBossTxt2.scaleX)) >> 1;
-            nameBossTxt3.x = var133;
+            var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt2.get_textWidth() * nameBossTxt2.scaleX)) >> 1;
+            nameBossTxt3.x = x;
             var nameBossTxt4: Text = this.nameBossTxt;
-            var var140: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            nameBossTxt4.y = var140 * 0.18;
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            nameBossTxt4.y = customStageHeight * 0.18;
             this.nameBossTxt.alpha = 0.0;
             this.nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             var skipCine: Bool = false;
@@ -182,9 +182,9 @@ class EnterDookuBossRoom {
         if (boss4._infos == null) {
             boss4._infos = Data.mob.byId.get(boss4.type);
         }
-        var props2: Rows.MobRowProps = boss4._infos.props;
-        if (props2.combatMusic != null && Audio.ME.getOverrideMusicPosition() == 0.0) {
-            var var101: Audio = Audio.ME;
+        var props: Rows.MobRowProps = boss4._infos.props;
+        if (props.combatMusic != null && Audio.ME.getOverrideMusicPosition() == 0.0) {
+            var me: Audio = Audio.ME;
             var boss2: en.mob.Boss = this.boss;
             if (boss2._infos == null) {
                 boss2._infos = Data.mob.byId.get(boss2.type);
@@ -194,25 +194,25 @@ class EnterDookuBossRoom {
             if (boss3._infos == null) {
                 boss3._infos = Data.mob.byId.get(boss3.type);
             }
-            var101.overrideMusic(get2, tool.MusicManager.get(boss3._infos.props.combatMusicIntro, null), null);
+            me.overrideMusic(get2, tool.MusicManager.get(boss3._infos.props.combatMusicIntro, null), null);
         }
         this.boss._level.viewport.track(this.h, false);
         var viewportCd: Cooldown = this.boss._level.viewport.cd;
-        for (var53 in viewportCd.cdList) {
-            if (var53.k == 226492416) {
-                viewportCd.cdList.remove(var53);
-                var53.frames = 0.0;
-                var53.cb = null;
-                viewportCd.fastCheck.remove(var53.k);
+        for (item in viewportCd.cdList) {
+            if (item.k == 226492416) {
+                viewportCd.cdList.remove(item);
+                item.frames = 0.0;
+                item.cb = null;
+                viewportCd.fastCheck.remove(item.k);
                 break;
             }
         }
         HUD.ME.show(null);
         this.boss.setNemesisTarget(this.h);
         this.boss.unlockAi();
-        var viewport2: Viewport = this.boss._level.viewport;
-        var tw3: Tweenie = viewport2.tw;
-        tw3.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        var viewport: Viewport = this.boss._level.viewport;
+        var tw3: Tweenie = viewport.tw;
+        tw3.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
         var bossCd: tool.Cooldown = this.boss.cd;
         bossCd._setF(1031798784, 5.0 * this.boss.cd.baseFps, false);
         var bossCd2: tool.Cooldown = this.boss.cd;

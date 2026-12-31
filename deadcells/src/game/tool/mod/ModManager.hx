@@ -126,8 +126,8 @@ class ModManager {
         if (this.workshopTest || _activatedMods == null) {
             return;
         }
-        var modStates2: Array<tool.mod.ModManager.ModState> = cast this.modStates;
-        for (modState in modStates2) {
+        var modStates: Array<tool.mod.ModManager.ModState> = cast this.modStates;
+        for (modState in modStates) {
             if (modState.activated) {
                 _activatedMods.push((modState.item.id : UID).getInt64());
             }
@@ -195,8 +195,8 @@ class ModManager {
         var modState: tool.mod.ModManager.ModState = null;
         var i: Int = 0;
         while (modState == null && i < this.modStates.length) {
-            var int64 = (this.modStates[i].item.id : UID).getInt64();
-            if (int64 == _modID) {
+            var int = (this.modStates[i].item.id : UID).getInt64();
+            if (int == _modID) {
                 modState = this.modStates[i];
             }
             i++;

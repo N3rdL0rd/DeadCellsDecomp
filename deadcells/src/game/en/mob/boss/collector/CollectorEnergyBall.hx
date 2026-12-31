@@ -22,8 +22,8 @@ class CollectorEnergyBall extends Entity {
         this.radius = this.inf.radius * 24.0;
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
-        var var14: LevelMap = (this._level == null ? null : this._level.map);
-        this.inWall = var14.hasColl(cx, cy);
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        this.inWall = levelMap.hasColl(cx, cy);
     }
 
     public override function shouldSave(): Bool {
@@ -43,10 +43,10 @@ class CollectorEnergyBall extends Entity {
     }
 
     public function launchTo(e: Entity): Void {
-        var var2: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-        this.dx = Math.cos(var2) * cast(this.inf.props.speed, Float);
-        var var44: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-        this.dy = Math.sin(var44) * cast(this.inf.props.speed, Float);
+        var value: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        this.dx = Math.cos(value) * cast(this.inf.props.speed, Float);
+        var value2: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        this.dy = Math.sin(value2) * cast(this.inf.props.speed, Float);
     }
 
     public override function onTouchWall(wDir: Int): Void {
@@ -81,23 +81,23 @@ class CollectorEnergyBall extends Entity {
         var lAudio = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         lAudio.playEventAt((cast loader.loadCache("sfx/env/explode.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        var coll2: en.mob.boss.Collector = this.coll;
-        if (coll2.life <= 0 || coll2.destroyed) {
+        var coll: en.mob.boss.Collector = this.coll;
+        if (coll.life <= 0 || coll.destroyed) {
             super.destroy();
         }
     }
 
     public override function fixedUpdate(): Void {
-        var var25: Bool;
+        var flag: Bool;
         if (this.inWall) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var25 = !(var3.hasColl(cx2, cy2));
+            flag = !(levelMap.hasColl(cx2, cy2));
         } else {
-            var25 = false;
+            flag = false;
         }
-        if (var25) {
+        if (flag) {
             this.inWall = false;
         }
         super.fixedUpdate();
@@ -105,8 +105,8 @@ class CollectorEnergyBall extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.radius;
+        var spr: HSprite = this.spr;
+        spr.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.radius;
         if (this.cd._hasSetF(597688320, 0.1 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);
         }

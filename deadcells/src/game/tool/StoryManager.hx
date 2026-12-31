@@ -41,27 +41,27 @@ class StoryManager implements hxbit.Serializable {
             this.counters.set("kingKilled", 1);
             this.counters.set("collectorKilled", 0);
         } else {
-            var var62: Null<Int> = (this.counters.exists("kickedBackByBerserk") ? this.counters.get("kickedBackByBerserk") : 0);
-            if (var62 == 1) {
+            var counter: Null<Int> = (this.counters.exists("kickedBackByBerserk") ? this.counters.get("kickedBackByBerserk") : 0);
+            if (counter == 1) {
                 this.counters.set("kingKilled", 0);
-                var var75: Null<Int> = (this.counters.exists("collectorKilled") ? this.counters.get("collectorKilled") : 0);
-                if (var75 == 1) {
+                var counter2: Null<Int> = (this.counters.exists("collectorKilled") ? this.counters.get("collectorKilled") : 0);
+                if (counter2 == 1) {
                     this.counters.set("collectorKilled", 0);
                     this.counters.set("collectorMet", 0);
                 }
             }
         }
         if ((this.counters.exists("kingKilled") ? cast(this.counters.get("kingKilled"), Null<Int>) : 0) == 1 || (this.counters.exists("kickedBackByBerserk") ? cast(this.counters.get("kickedBackByBerserk"), Null<Int>) : 0) == 1) {
-            var var113: Int = cast((Main.ME != null ? Main.ME.user : null).story.getNpcProgress(NpcId.Knight), Int);
-            if (var113 < 3) {
+            var npcProgress: Int = cast((Main.ME != null ? Main.ME.user : null).story.getNpcProgress(NpcId.Knight), Int);
+            if (npcProgress < 3) {
                 (Main.ME != null ? Main.ME.user : null).story.setNpcProgress(NpcId.Knight, 3);
             }
         }
     }
 
     public function onLoadMainLevel(game: pr.Game, k: String): Void {
-        var var4: Null<Int> = (this.counters.exists("newGame") ? this.counters.get("newGame") : 0);
-        if (cast(var4, Int) >= 4 && cast(this.getNpcProgress(NpcId.Knight), Int) < 2) {
+        var counter: Null<Int> = (this.counters.exists("newGame") ? this.counters.get("newGame") : 0);
+        if (cast(counter, Int) >= 4 && cast(this.getNpcProgress(NpcId.Knight), Int) < 2) {
             this.setNpcProgress(NpcId.Knight, 2);
         }
         if (game.user.itemMeta.hasPermanentItem("TeleportKey") && this.getNpcProgress(NpcId.SewerCreature) == 0) {
@@ -157,11 +157,11 @@ class StoryManager implements hxbit.Serializable {
 
     public function cleanStoryData(): Void {
         if (this.storyDataVersion < 1) {
-            var var6: User = (Main.ME != null ? Main.ME.user : null);
-            var hasSeenLevel2: Bool = var6.userStats.hasSeenLevel("Throne");
-            if (!hasSeenLevel2) {
-                var var21: User = (Main.ME != null ? Main.ME.user : null);
-                if (!var21.userStats.hasSeenLevel("QueenArena")) {
+            var user: User = (Main.ME != null ? Main.ME.user : null);
+            var hasSeenLevel: Bool = user.userStats.hasSeenLevel("Throne");
+            if (!hasSeenLevel) {
+                var user2: User = (Main.ME != null ? Main.ME.user : null);
+                if (!user2.userStats.hasSeenLevel("QueenArena")) {
                     this.counters.set("BankUnlockPopUp", 0);
                     this.counters.set("BRUnlockPopUp", 0);
                 }
@@ -169,8 +169,8 @@ class StoryManager implements hxbit.Serializable {
             this.storyDataVersion = 1;
         } else {
             if (this.storyDataVersion < 2) {
-                var var39: Null<Int> = (this.counters.exists("killedDookuBeast") ? this.counters.get("killedDookuBeast") : 0);
-                if (var39 == 1 && cast(this.getNpcProgress(NpcId.AlucardNpc), Int) <= 2) {
+                var counter: Null<Int> = (this.counters.exists("killedDookuBeast") ? this.counters.get("killedDookuBeast") : 0);
+                if (counter == 1 && cast(this.getNpcProgress(NpcId.AlucardNpc), Int) <= 2) {
                     this.counters.set("killedDookuBeast", 0);
                 }
                 this.storyDataVersion = 2;

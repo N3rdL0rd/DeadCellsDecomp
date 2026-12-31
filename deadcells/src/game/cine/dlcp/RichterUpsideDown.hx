@@ -23,9 +23,9 @@ class RichterUpsideDown extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
     }, 0, null);
         this.cm.__add(() -> {
-        var hero2: en.Hero = this.hero;
-        var var17: RichterUpsideDown = this;
-        var17.heroWalkUntil(this.hero, ((npc.cx + 3 * -npc.dir) * 24), ((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
+        var hero: en.Hero = this.hero;
+        var this2: RichterUpsideDown = this;
+        this2.heroWalkUntil(this.hero, ((npc.cx + 3 * -npc.dir) * 24), ((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -54,9 +54,9 @@ class RichterUpsideDown extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(() -> {
-        var hero2: en.Hero = this.hero;
-        var var17: RichterUpsideDown = this;
-        var17.heroWalkUntil(this.hero, ((npc.cx + 2 * -npc.dir) * 24), ((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
+        var hero: en.Hero = this.hero;
+        var this2: RichterUpsideDown = this;
+        this2.heroWalkUntil(this.hero, ((npc.cx + 2 * -npc.dir) * 24), ((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -70,29 +70,29 @@ class RichterUpsideDown extends GameCinematic {
         pr.Game.ME.curLevel.fx.footKick(this.hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);
     }, 0, null);
         this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var15: LibGroup;
-        var var49: LibGroup;
-        var var20: FrameData;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var npcCage: HSprite = npc.cage;
                 npcCage.set(null, "upsideDownCage", 1);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        var play2: AnimManager = npc.spr.get_anim().play("npcRichterJump", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.3;
+        var play: AnimManager = npc.spr.get_anim().play("npcRichterJump", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.3;
         }
-        play2.onEnd(() -> this.cm.signal("jumped"));
+        play.onEnd(() -> this.cm.signal("jumped"));
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 200, null);

@@ -38,17 +38,17 @@ class SkillAnim extends tool.skill.SkillEvent {
         } else {
             if (this.duration != null) {
                 anim = spr.get_anim();
-                var duration2: Float;
-                duration2 = cast(this.duration, Float);
+                var duration: Float;
+                duration = cast(this.duration, Float);
                 if (!anim.destroyed && anim.stack.length > 0) {
                     var sprLib: SpriteLib;
                     sprLib = anim.spr.lib;
-                    var group2: String;
-                    group2 = anim.stack[0].group;
-                    var var25: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
-                    var speed2: Float;
-                    speed2 = var25.anim.length * (1.0 / duration2 / 30.0);
-                    anim.stack[anim.stack.length - 1].speed = speed2;
+                    var group: String;
+                    group = anim.stack[0].group;
+                    var currentGroup: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
+                    var speed: Float;
+                    speed = currentGroup.anim.length * (1.0 / duration / 30.0);
+                    anim.stack[anim.stack.length - 1].speed = speed;
                 }
             }
         }

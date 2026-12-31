@@ -16,12 +16,12 @@ class FastBow extends tool.weap.BaseBow {
     }
 
     public override function playShootAnim(): Void {
-        var play2: AnimManager = this.owner.spr.get_anim().play(super.getAnimId(), null, null);
+        var play: AnimManager = this.owner.spr.get_anim().play(super.getAnimId(), null, null);
         var animSpeed: Float = cast(super.getAnimSpeed(), Float);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = animSpeed;
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = animSpeed;
         }
-        play2.setPlayRatio(0.5).stopOnLastFrame();
+        play.setPlayRatio(0.5).stopOnLastFrame();
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
@@ -29,37 +29,37 @@ class FastBow extends tool.weap.BaseBow {
         super.consumeAmmo();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast(this.itemInf.props.range, Float), null, null) + Math.random() * 0.08 * (Std.random(2) * 2 - 1);
-        var var70: Null<Float> = this.itemInf.props.speed;
-        if (var70 == null) {
-            var70 = 1.0;
+        var speed: Null<Float> = this.itemInf.props.speed;
+        if (speed == null) {
+            speed = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, var70, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, speed, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = cast(this.itemInf.props.range, Float) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
-        var rtVisualLibrary16:SpriteLib = null;
-        var rtVisualFrame16:Int = 0;
-        if (rtVisualLibrary16 != null) {
-            if (rtVisualLibrary16.pages == null || rtVisualLibrary16.pages.length == 0) {
+        var rtVisualLibrary:SpriteLib = null;
+        var rtVisualFrame:Int = 0;
+        if (rtVisualLibrary != null) {
+            if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bSpr.allocated && bSpr.lib != null) {
                 bSpr.lib.removeChild(bSpr);
             }
-            bSpr.lib = rtVisualLibrary16;
+            bSpr.lib = rtVisualLibrary;
             if (bSpr.allocated) {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
+                var pivot: SpritePivot;
+                pivot = bSpr.pivot;
+                pivot.centerFactorX = bSpr.lib.defaultCenterX;
+                pivot.centerFactorY = bSpr.lib.defaultCenterY;
+                pivot.usingFactor = true;
+                pivot.isUndefined = false;
             }
         }
         if ("tinyArrow" != bSpr.groupName) {
@@ -68,15 +68,15 @@ class FastBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var35: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            bSpr.group = var35;
+            var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+            bSpr.group = currentGroup;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var110: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var40: FrameData = (var110 == null ? null : var110.frames[rtVisualFrame16]);
-            bSpr.frameData = var40;
+            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[rtVisualFrame]);
+            bSpr.frameData = frame;
             if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame16})';
+                throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame})';
             }
             if (bSpr.rawTile == null) {
                 bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
@@ -87,162 +87,162 @@ class FastBow extends tool.weap.BaseBow {
                 bSpr.onPageChange();
             }
             bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(rtVisualFrame16);
+            bSpr.setFrame(rtVisualFrame);
         } else {
             bSpr.setEmptyTexture();
         }
         var bSpr2: HSprite = b.spr;
         bSpr2.scaleX *= 0.5;
         bSpr2.scaleY *= 0.5;
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
+        var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
-        b.createLight(glowColor2, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         b.beforeHit = (this_, e) -> {
-        var var13: String;
-        var countOnEntity2: Int = en.loot.Ammo.countOnEntity(this_);
-        var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
+        var enumParam: String;
+        var countOnEntity: Int = en.loot.Ammo.countOnEntity(this_);
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
+            var kind2: tool.InventItemKind = item.kind;
             switch (kind2) {
                 case Weapon(enumParam37):
-                    var13 = enumParam37;
+                    enumParam = enumParam37;
                 case Active(enumParam38):
-                    var13 = enumParam38;
+                    enumParam = enumParam38;
                 case Talisman(enumParam39):
-                    var13 = enumParam39;
+                    enumParam = enumParam39;
                 case BagItem(enumParam40):
-                    var13 = enumParam40;
+                    enumParam = enumParam40;
                 case __D_Passive:
-                    var13 = null;
+                    enumParam = null;
                 case Consumable(enumParam41):
-                    var13 = enumParam41;
+                    enumParam = enumParam41;
                 case PreciousLoot(enumParam42):
-                    var13 = enumParam42;
+                    enumParam = enumParam42;
                 case Meta(enumParam43):
-                    var13 = enumParam43;
+                    enumParam = enumParam43;
                 case Perk(enumParam44):
-                    var13 = enumParam44;
+                    enumParam = enumParam44;
                 case Skin(enumParam45):
-                    var13 = enumParam45;
+                    enumParam = enumParam45;
                 case Head(enumParam46):
-                    var13 = enumParam46;
+                    enumParam = enumParam46;
                 case Aspect(enumParam47):
-                    var13 = enumParam47;
+                    enumParam = enumParam47;
                 case BossRushStatueUnlock(enumParam48):
-                    var13 = enumParam48;
+                    enumParam = enumParam48;
             }
-            item2._itemData = dataItem.byId.get(var13);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        atk.setTag(2, countOnEntity2 >= cast(item2._itemData.props.count, Int));
+        atk.setTag(2, countOnEntity >= cast(item._itemData.props.count, Int));
         return;
     };
         b.onBulletHit = (this_, e) -> {
-        var item2: tool.InventItem;
-        var var39: Int;
-        var var20: Bool;
+        var item: tool.InventItem;
+        var n: Int;
+        var flag: Bool;
         var kind2: tool.InventItemKind;
-        var var18: String;
+        var enumParam2: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var bSpr: Bool;
         var maxAmmo: Int;
-        var var31: Int;
-        var var30: Int;
+        var maxAmmo2: Int;
+        var maxAmmo3: Int;
         atk.removeTag(2);
         if (this.item.hasAffix("SharpShooter") && atk.isSuccess()) {
-            var hitResult2: HitResult = atk.hitResult;
-            if (hitResult2 == HitResult.Critical) {
-                item2 = this.item;
-                var39 = item2.ammo + 1;
+            var hitResult: HitResult = atk.hitResult;
+            if (hitResult == HitResult.Critical) {
+                item = this.item;
+                n = item.ammo + 1;
                 if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                    var20 = false;
+                    flag = false;
                 } else {
-                    kind2 = item2.kind;
+                    kind2 = item.kind;
                     switch (kind2) {
                         case Weapon(enumParam81):
-                            var18 = enumParam81;
+                            enumParam2 = enumParam81;
                         case Active(enumParam82):
-                            var18 = enumParam82;
+                            enumParam2 = enumParam82;
                         case Talisman(enumParam83):
-                            var18 = enumParam83;
+                            enumParam2 = enumParam83;
                         case BagItem(enumParam84):
-                            var18 = enumParam84;
+                            enumParam2 = enumParam84;
                         case __D_Passive:
-                            var18 = null;
+                            enumParam2 = null;
                         case Consumable(enumParam85):
-                            var18 = enumParam85;
+                            enumParam2 = enumParam85;
                         case PreciousLoot(enumParam86):
-                            var18 = enumParam86;
+                            enumParam2 = enumParam86;
                         case Meta(enumParam87):
-                            var18 = enumParam87;
+                            enumParam2 = enumParam87;
                         case Perk(enumParam88):
-                            var18 = enumParam88;
+                            enumParam2 = enumParam88;
                         case Skin(enumParam89):
-                            var18 = enumParam89;
+                            enumParam2 = enumParam89;
                         case Head(enumParam90):
-                            var18 = enumParam90;
+                            enumParam2 = enumParam90;
                         case Aspect(enumParam91):
-                            var18 = enumParam91;
+                            enumParam2 = enumParam91;
                         case BossRushStatueUnlock(enumParam92):
-                            var18 = enumParam92;
+                            enumParam2 = enumParam92;
                     }
-                    var20 = var18 != null;
+                    flag = enumParam2 != null;
                 }
-                if (var20) {
-                    if (item2._itemData == null) {
+                if (flag) {
+                    if (item._itemData == null) {
                         dataItem = Data.item;
-                        kind3 = item2.kind;
+                        kind3 = item.kind;
                         switch (kind3) {
                             case Weapon(enumParam93):
-                                var18 = enumParam93;
+                                enumParam2 = enumParam93;
                             case Active(enumParam94):
-                                var18 = enumParam94;
+                                enumParam2 = enumParam94;
                             case Talisman(enumParam95):
-                                var18 = enumParam95;
+                                enumParam2 = enumParam95;
                             case BagItem(enumParam96):
-                                var18 = enumParam96;
+                                enumParam2 = enumParam96;
                             case __D_Passive:
-                                var18 = null;
+                                enumParam2 = null;
                             case Consumable(enumParam97):
-                                var18 = enumParam97;
+                                enumParam2 = enumParam97;
                             case PreciousLoot(enumParam98):
-                                var18 = enumParam98;
+                                enumParam2 = enumParam98;
                             case Meta(enumParam99):
-                                var18 = enumParam99;
+                                enumParam2 = enumParam99;
                             case Perk(enumParam100):
-                                var18 = enumParam100;
+                                enumParam2 = enumParam100;
                             case Skin(enumParam101):
-                                var18 = enumParam101;
+                                enumParam2 = enumParam101;
                             case Head(enumParam102):
-                                var18 = enumParam102;
+                                enumParam2 = enumParam102;
                             case Aspect(enumParam103):
-                                var18 = enumParam103;
+                                enumParam2 = enumParam103;
                             case BossRushStatueUnlock(enumParam104):
-                                var18 = enumParam104;
+                                enumParam2 = enumParam104;
                         }
-                        item2._itemData = dataItem.byId.get(var18);
+                        item._itemData = dataItem.byId.get(enumParam2);
                     }
-                    bSpr = item2._itemData.commonProps.ammo != null;
+                    bSpr = item._itemData.commonProps.ammo != null;
                 } else {
                     bSpr = false;
                 }
                 if (bSpr) {
-                    maxAmmo = item2.getMaxAmmo();
-                    if (var39 < 0) {
-                        var31 = 0;
+                    maxAmmo = item.getMaxAmmo();
+                    if (n < 0) {
+                        maxAmmo2 = 0;
                     } else {
-                        if (maxAmmo < var39) {
-                            var31 = maxAmmo;
+                        if (maxAmmo < n) {
+                            maxAmmo2 = maxAmmo;
                         } else {
-                            var31 = var39;
+                            maxAmmo2 = n;
                         }
                     }
-                    var30 = var31;
+                    maxAmmo3 = maxAmmo2;
                 } else {
-                    var30 = var39;
+                    maxAmmo3 = n;
                 }
-                @:bypassAccessor item2.ammo = var30;
+                @:bypassAccessor item.ammo = maxAmmo3;
                 this.updateAmmoHud();
             }
         }

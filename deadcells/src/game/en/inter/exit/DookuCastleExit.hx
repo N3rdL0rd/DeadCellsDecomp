@@ -22,13 +22,13 @@ class DookuCastleExit extends en.inter.Exit {
     }
 
     public override function get_globalUiX(): Float {
-        var var1: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        return (var1 + this.tipOffX) * this._level.scroller.scaleX + this._level.scroller.x;
+        var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        return (value + this.tipOffX) * this._level.scroller.scaleX + this._level.scroller.x;
     }
 
     public override function get_globalUiY(): Float {
-        var var1: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        return (var1 + this.tipOffY) * this._level.scroller.scaleY + this._level.scroller.y;
+        var value: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        return (value + this.tipOffY) * this._level.scroller.scaleY + this._level.scroller.y;
     }
 
     public override function initGfx(): Void {
@@ -46,25 +46,25 @@ class DookuCastleExit extends en.inter.Exit {
             light_.l.setColor(destColor2);
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-            var var67: Null<Int> = 0;
-            var var71: Null<Float> = (this.dir > 0 ? cast 1 : cast 0);
-            var var75: Null<Float> = 1.0;
-            if (var75 == null) {
-                var75 = 0.0;
+            var n: Null<Int> = 0;
+            var centerFactorX: Null<Float> = (this.dir > 0 ? cast 1 : cast 0);
+            var centerFactorY: Null<Float> = 1.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var71 == null) {
-                var71 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var67 == null) {
-                var67 = 0;
+            if (n == null) {
+                n = 0;
             }
             if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
                 lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
             }
-            var gadd: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitGroundGlow", var67);
+            var gadd: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitGroundGlow", n);
             var gaddPivot: SpritePivot = gadd.pivot;
-            gaddPivot.centerFactorX = cast(var71, Float);
-            gaddPivot.centerFactorY = cast(var75, Float);
+            gaddPivot.centerFactorX = cast(centerFactorX, Float);
+            gaddPivot.centerFactorY = cast(centerFactorY, Float);
             gaddPivot.usingFactor = true;
             gaddPivot.isUndefined = false;
             gadd.updateTile();
@@ -74,15 +74,15 @@ class DookuCastleExit extends en.inter.Exit {
             gadd.y = (this.cy + this.yr) * 24.0;
             var destColor3: Int = cast(this.destColor, Int);
             var ratio: Float = 1.0;
-            var var117: Float = (16777215 >>> 16 : UInt);
-            var var42: Float = var117 + (((destColor3 >>> 16 : UInt) : Float) - var117) * ratio;
-            gadd.r = Std.int((var42 > 0.0 ? var42 + 0.5 : (var42 < 0.0 ? var42 - 0.5 : 0.0))) / 255.0;
-            var var135: Float = (16777215 >>> 8 & 255 : UInt);
-            var var142: Float = var135 + ((((destColor3 >>> 8 & 255 : UInt) : Float)) - var135) * ratio;
-            gadd.g = Std.int((var142 > 0.0 ? var142 + 0.5 : (var142 < 0.0 ? var142 - 0.5 : 0.0))) / 255.0;
-            var var154: Float = (16777215 & 255 : UInt);
-            var var159: Float = var154 + ((((destColor3 & 255 : UInt) : Float)) - var154) * ratio;
-            gadd.b = Std.int((var159 > 0.0 ? var159 + 0.5 : (var159 < 0.0 ? var159 - 0.5 : 0.0))) / 255.0;
+            var value: Float = (16777215 >>> 16 : UInt);
+            var value2: Float = value + (((destColor3 >>> 16 : UInt) : Float) - value) * ratio;
+            gadd.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
+            var value3: Float = (16777215 >>> 8 & 255 : UInt);
+            var value4: Float = value3 + ((((destColor3 >>> 8 & 255 : UInt) : Float)) - value3) * ratio;
+            gadd.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
+            var value5: Float = (16777215 & 255 : UInt);
+            var value6: Float = value5 + ((((destColor3 & 255 : UInt) : Float)) - value5) * ratio;
+            gadd.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
             gadd.a = 1.0;
         }
     }
@@ -94,41 +94,41 @@ class DookuCastleExit extends en.inter.Exit {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var19: Bool;
+        var flag: Bool;
         if (by._level != null) {
-            var var3: LevelMap = (by._level == null ? null : by._level.map);
-            if (var3 != null) {
-                var var25: LevelMap = (by._level == null ? null : by._level.map);
+            var levelMap: LevelMap = (by._level == null ? null : by._level.map);
+            if (levelMap != null) {
+                var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
                 var byCx: Int;
                 byCx = by.cx;
-                var var27: Int;
-                var27 = by.cy + 1;
-                var var50: LevelMap;
-                var var52: Int;
-                var var53: Int;
-                if ((byCx >= 0 && byCx < var25.wid && var27 >= 0 && var27 < var25.hei ? var25.collisions[byCx + var27 * var25.wid] & 1 != 0 : true) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
-                    var19 = true;
+                var n: Int;
+                n = by.cy + 1;
+                var levelMap3: LevelMap;
+                var cx: Int;
+                var cy: Int;
+                if ((byCx >= 0 && byCx < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[byCx + n * levelMap2.wid] & 1 != 0 : true) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
                         if (by._level == null) {
-                            var50 = null;
+                            levelMap3 = null;
                         } else {
-                            var50 = by._level.map;
+                            levelMap3 = by._level.map;
                         }
-                        var52 = by.cx;
-                        var53 = by.cy;
-                        var19 = var52 >= 0 && var52 < var50.wid && var53 >= 0 && var53 < var50.hei && var50.collisions[var52 + var53 * var50.wid] & 512 != 0;
+                        cx = by.cx;
+                        cy = by.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var19 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var19 = false;
+                flag = false;
             }
         } else {
-            var19 = false;
+            flag = false;
         }
-        if (var19) {
+        if (flag) {
             return super.canBeActivated(by);
         }
         return false;

@@ -71,27 +71,27 @@ class BossRushChest extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var7: Null<Int> = 0;
-        var var9: Null<Float> = 0.5;
-        var var10: Null<Float> = cast 1;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
         var smooth1: Null<Bool> = null;
         var parent1: h2d.Object = null;
-        if (var10 == null) {
-            var10 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var9 == null) {
-            var9 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var7 == null) {
-            var7 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(get2, "chestBossRushRockBack", var7);
+        var hSprite: HSprite = new HSprite(get2, "chestBossRushRockBack", n);
         if (parent1 != null) {
             parent1.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var9, Float);
-        pivot2.centerFactorY = cast(var10, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (smooth1 != null) {
@@ -105,27 +105,27 @@ class BossRushChest extends en.Interactive {
         super.initSprite(Assets.lib.get("atlas/bossRushZone.atlas"), (this.isOpen ? "chestBossRushOpen" : "chestBossRushClosed"), 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
         var get6: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var145: Null<Int> = 0;
-        var var147: Null<Float> = 0.5;
-        var var149: Null<Float> = cast 1;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = cast 1;
         var smooth2: Null<Bool> = null;
         var parent2: h2d.Object = null;
-        if (var149 == null) {
-            var149 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var147 == null) {
-            var147 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var145 == null) {
-            var145 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(get6, "chestBossRushRockFront", var145);
+        var hSprite2: HSprite = new HSprite(get6, "chestBossRushRockFront", n2);
         if (parent2 != null) {
             parent2.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var147, Float);
-        pivot3.centerFactorY = cast(var149, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (smooth2 != null) {
@@ -136,34 +136,34 @@ class BossRushChest extends en.Interactive {
         this.rockFront.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.rockFront, "MainProps");
         (cast this.rockFront.addShader(new NormalMap(this.rockFront.lib.getNormalMapFromSprite(this.rockFront))) : NormalMap);
-        var rockBack2: HSprite = this.rockBack;
-        rockBack2.x = (this.cx + this.xr) * 24.0;
-        rockBack2.y = (this.cy + this.yr) * 24.0;
-        var rockFront2: HSprite = this.rockFront;
-        rockFront2.x = (this.cx + this.xr) * 24.0;
-        rockFront2.y = (this.cy + this.yr) * 24.0;
+        var rockBack: HSprite = this.rockBack;
+        rockBack.x = (this.cx + this.xr) * 24.0;
+        rockBack.y = (this.cy + this.yr) * 24.0;
+        var rockFront: HSprite = this.rockFront;
+        rockFront.x = (this.cx + this.xr) * 24.0;
+        rockFront.y = (this.cy + this.yr) * 24.0;
         var get7: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var211: Null<Int> = 0;
-        var var213: Null<Float> = 0.5;
-        var var44: Null<Float> = 0.5;
+        var n3: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = 0.5;
         var smooth3: Null<Bool> = null;
         var parent3: h2d.Object = null;
-        if (var44 == null) {
-            var44 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var213 == null) {
-            var213 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var211 == null) {
-            var211 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite3: HSprite = new HSprite(get7, "chestBossRushRune", var211);
+        var hSprite3: HSprite = new HSprite(get7, "chestBossRushRune", n3);
         if (parent3 != null) {
             parent3.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var213, Float);
-        pivot4.centerFactorY = cast(var44, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (smooth3 != null) {
@@ -172,27 +172,27 @@ class BossRushChest extends en.Interactive {
         this.rune = hSprite3;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
         var get3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var234: Null<Int> = 0;
-        var var236: Null<Float> = 0.5;
-        var var51: Null<Float> = 0.5;
+        var n4: Null<Int> = 0;
+        var centerFactorX4: Null<Float> = 0.5;
+        var centerFactorY4: Null<Float> = 0.5;
         var smooth4: Null<Bool> = null;
         var parent4: h2d.Object = null;
-        if (var51 == null) {
-            var51 = 0.0;
+        if (centerFactorY4 == null) {
+            centerFactorY4 = 0.0;
         }
-        if (var236 == null) {
-            var236 = 0.0;
+        if (centerFactorX4 == null) {
+            centerFactorX4 = 0.0;
         }
-        if (var234 == null) {
-            var234 = 0;
+        if (n4 == null) {
+            n4 = 0;
         }
-        var hSprite4: HSprite = new HSprite(get3, "chestBossRushRuneGlow", var234);
+        var hSprite4: HSprite = new HSprite(get3, "chestBossRushRuneGlow", n4);
         if (parent4 != null) {
             parent4.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(var236, Float);
-        pivot5.centerFactorY = cast(var51, Float);
+        pivot5.centerFactorX = cast(centerFactorX4, Float);
+        pivot5.centerFactorY = cast(centerFactorY4, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
         if (smooth4 != null) {
@@ -202,27 +202,27 @@ class BossRushChest extends en.Interactive {
         this.runeGlow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.runeGlow, Const.DP_ROOM_BACK);
         var get4: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var258: Null<Int> = 0;
-        var var260: Null<Float> = 0.5;
-        var var59: Null<Float> = 0.5;
+        var n5: Null<Int> = 0;
+        var centerFactorX5: Null<Float> = 0.5;
+        var centerFactorY5: Null<Float> = 0.5;
         var smooth5: Null<Bool> = null;
         var parent5: h2d.Object = null;
-        if (var59 == null) {
-            var59 = 0.0;
+        if (centerFactorY5 == null) {
+            centerFactorY5 = 0.0;
         }
-        if (var260 == null) {
-            var260 = 0.0;
+        if (centerFactorX5 == null) {
+            centerFactorX5 = 0.0;
         }
-        if (var258 == null) {
-            var258 = 0;
+        if (n5 == null) {
+            n5 = 0;
         }
-        var hSprite5: HSprite = new HSprite(get4, "ramSkull", var258);
+        var hSprite5: HSprite = new HSprite(get4, "ramSkull", n5);
         if (parent5 != null) {
             parent5.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(var260, Float);
-        pivot6.centerFactorY = cast(var59, Float);
+        pivot6.centerFactorX = cast(centerFactorX5, Float);
+        pivot6.centerFactorY = cast(centerFactorY5, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
         if (smooth5 != null) {
@@ -232,27 +232,27 @@ class BossRushChest extends en.Interactive {
         this._level.scroller.addChildAt(this.ramSkull, Const.DP_ROOM_BACK);
         this._level.lDisp.applyLayerConf(this.ramSkull, "MainBackWalls");
         var get5: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var var286: Null<Int> = 0;
-        var var288: Null<Float> = 0.5;
-        var var67: Null<Float> = 0.5;
+        var n6: Null<Int> = 0;
+        var centerFactorX6: Null<Float> = 0.5;
+        var centerFactorY6: Null<Float> = 0.5;
         var smooth6: Null<Bool> = null;
         var parent6: h2d.Object = null;
-        if (var67 == null) {
-            var67 = 0.0;
+        if (centerFactorY6 == null) {
+            centerFactorY6 = 0.0;
         }
-        if (var288 == null) {
-            var288 = 0.0;
+        if (centerFactorX6 == null) {
+            centerFactorX6 = 0.0;
         }
-        if (var286 == null) {
-            var286 = 0;
+        if (n6 == null) {
+            n6 = 0;
         }
-        var hSprite6: HSprite = new HSprite(get5, "ramSkull_glow", var286);
+        var hSprite6: HSprite = new HSprite(get5, "ramSkull_glow", n6);
         if (parent6 != null) {
             parent6.addChild(hSprite6);
         }
         var pivot7: SpritePivot = hSprite6.pivot;
-        pivot7.centerFactorX = cast(var288, Float);
-        pivot7.centerFactorY = cast(var67, Float);
+        pivot7.centerFactorX = cast(centerFactorX6, Float);
+        pivot7.centerFactorY = cast(centerFactorY6, Float);
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
         if (smooth6 != null) {
@@ -261,64 +261,64 @@ class BossRushChest extends en.Interactive {
         this.ramSkullGlow = hSprite6;
         this.ramSkullGlow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.ramSkullGlow, Const.DP_ROOM_BACK);
-        var ramSkull2: HSprite = this.ramSkull;
-        ramSkull2.x = (this.cx + this.xr) * 24.0;
-        ramSkull2.y = (this.cy + this.yr) * 24.0 - 144.0;
-        var ramSkullGlow2: HSprite = this.ramSkullGlow;
-        ramSkullGlow2.x = (this.cx + this.xr) * 24.0;
-        ramSkullGlow2.y = (this.cy + this.yr) * 24.0 - 144.0;
+        var ramSkull: HSprite = this.ramSkull;
+        ramSkull.x = (this.cx + this.xr) * 24.0;
+        ramSkull.y = (this.cy + this.yr) * 24.0 - 144.0;
+        var ramSkullGlow: HSprite = this.ramSkullGlow;
+        ramSkullGlow.x = (this.cx + this.xr) * 24.0;
+        ramSkullGlow.y = (this.cy + this.yr) * 24.0 - 144.0;
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
-        var var339: Null<Int> = 0;
-        var var341: Null<Float> = 0.5;
-        var var77: Null<Float> = cast 0;
-        if (var77 == null) {
-            var77 = 0.0;
+        var n7: Null<Int> = 0;
+        var centerFactorX7: Null<Float> = 0.5;
+        var centerFactorY7: Null<Float> = cast 0;
+        if (centerFactorY7 == null) {
+            centerFactorY7 = 0.0;
         }
-        if (var341 == null) {
-            var341 = 0.0;
+        if (centerFactorX7 == null) {
+            centerFactorX7 = 0.0;
         }
-        if (var339 == null) {
-            var339 = 0;
+        if (n7 == null) {
+            n7 = 0;
         }
         if (fxMidAddSb.tile.isDisposed() && assetsFx.pages.length == 1) {
             fxMidAddSb.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "treasureGodRay", var339);
+        var hSpriteBE: HSpriteBE = new HSpriteBE(fxMidAddSb, assetsFx, "treasureGodRay", n7);
         var pivot8: SpritePivot = hSpriteBE.pivot;
-        pivot8.centerFactorX = cast(var341, Float);
-        pivot8.centerFactorY = cast(var77, Float);
+        pivot8.centerFactorX = cast(centerFactorX7, Float);
+        pivot8.centerFactorY = cast(centerFactorY7, Float);
         pivot8.usingFactor = true;
         pivot8.isUndefined = false;
         hSpriteBE.updateTile();
         this.godRays = hSpriteBE;
-        var godRays2: HSpriteBE = this.godRays;
-        var rtChannelWeight223: Float = 1.0;
-        var var361: Float = (((16777215 : UInt) >>> 16) : UInt);
-        godRays2.r = libs.MLib.round(var361 + ((((2575891 : UInt) >>> 16) : UInt) - var361) * rtChannelWeight223) / 255.0;
-        var var377: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        godRays2.g = libs.MLib.round(var377 + ((((2575891 : UInt) >>> 8 & 255) : UInt) - var377) * rtChannelWeight223) / 255.0;
-        var var394: Float = (((16777215 : UInt) & 255) : UInt);
-        godRays2.b = libs.MLib.round(var394 + ((((2575891 : UInt) & 255) : UInt) - var394) * rtChannelWeight223) / 255.0;
+        var godRays: HSpriteBE = this.godRays;
+        var rtChannelWeight: Float = 1.0;
+        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
+        godRays.r = libs.MLib.round(value + ((((2575891 : UInt) >>> 16) : UInt) - value) * rtChannelWeight) / 255.0;
+        var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        godRays.g = libs.MLib.round(value2 + ((((2575891 : UInt) >>> 8 & 255) : UInt) - value2) * rtChannelWeight) / 255.0;
+        var value3: Float = (((16777215 : UInt) & 255) : UInt);
+        godRays.b = libs.MLib.round(value3 + ((((2575891 : UInt) & 255) : UInt) - value3) * rtChannelWeight) / 255.0;
         this.godRays.x = super.get_headX();
-        var var97: LevelMap = (this._level == null ? null : this._level.map);
-        var var416: Float = var97.getCeilY(this.cx, this.cy, null, null) - 1.5;
-        this.godRays.y = var416 * 24.0;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var value4: Float = levelMap.getCeilY(this.cx, this.cy, null, null) - 1.5;
+        this.godRays.y = value4 * 24.0;
         this.godRays.a = 1.0;
         if (this.isOpen) {
-            var spr2: HSprite = this.spr;
-                        spr2.set(null, "chestBossRushOpen");
+            var spr: HSprite = this.spr;
+                        spr.set(null, "chestBossRushOpen");
         }
     }
 
     public function canAddBlueprint(isBossRushBlueprint: Bool, kind: String): Bool {
-        var var17: Bool;
+        var flag: Bool;
         if (!isBossRushBlueprint) {
-            var17 = this._level.game.user.itemMeta.hasRevealedItemOrInCollector(kind) || this._level.game.hero.hasBlueprint(kind) || this._level.game.user.itemMeta.hasUnlockedItem(kind);
+            flag = this._level.game.user.itemMeta.hasRevealedItemOrInCollector(kind) || this._level.game.hero.hasBlueprint(kind) || this._level.game.user.itemMeta.hasUnlockedItem(kind);
         } else {
             return true;
         }
-        return !var17;
+        return !flag;
     }
 
     public function tryAddBlueprint(kind: String, step: Int = -1, flawless: Bool = false): Bool {
@@ -346,49 +346,49 @@ class BossRushChest extends en.Interactive {
     }
 
     public function hasMultipleInvItem(): Bool {
-        var var14: String;
+        var enumParam: String;
         var invCount: Int;
-        var var3: Int;
+        var n: Int;
         var contentsLength: Int;
         if (this.hasContent()) {
             invCount = 0;
-            var3 = 0;
+            n = 0;
             contentsLength = this.contents.length;
         } else {
             return false;
         }
-        for (i in var3...contentsLength) {
-            var kind2: tool.InventItemKind;
-            kind2 = this.contents[i].kind;
-            switch (kind2) {
+        for (i in n...contentsLength) {
+            var kind: tool.InventItemKind;
+            kind = this.contents[i].kind;
+            switch (kind) {
                 case Weapon(enumParam32):
-                    var14 = enumParam32;
+                    enumParam = enumParam32;
                 case Active(enumParam33):
-                    var14 = enumParam33;
+                    enumParam = enumParam33;
                 case Talisman(enumParam34):
-                    var14 = enumParam34;
+                    enumParam = enumParam34;
                 case BagItem(enumParam35):
-                    var14 = enumParam35;
+                    enumParam = enumParam35;
                 case __D_Passive:
-                    var14 = null;
+                    enumParam = null;
                 case Consumable(enumParam36):
-                    var14 = enumParam36;
+                    enumParam = enumParam36;
                 case PreciousLoot(enumParam37):
-                    var14 = enumParam37;
+                    enumParam = enumParam37;
                 case Meta(enumParam38):
-                    var14 = enumParam38;
+                    enumParam = enumParam38;
                 case Perk(enumParam39):
-                    var14 = enumParam39;
+                    enumParam = enumParam39;
                 case Skin(enumParam40):
-                    var14 = enumParam40;
+                    enumParam = enumParam40;
                 case Head(enumParam41):
-                    var14 = enumParam41;
+                    enumParam = enumParam41;
                 case Aspect(enumParam42):
-                    var14 = enumParam42;
+                    enumParam = enumParam42;
                 case BossRushStatueUnlock(enumParam43):
-                    var14 = enumParam43;
+                    enumParam = enumParam43;
             }
-            if (var14 != "Cell") {
+            if (enumParam != "Cell") {
                 invCount++;
             }
         }
@@ -418,16 +418,16 @@ class BossRushChest extends en.Interactive {
         if (!this.isOpen) {
             new BRChestOpening(by, this);
             if (this._level.slm != null) {
-                for (var14 in (cast this._level.slm.lvl.entitiesByClass.get(45184) : Array<en.inter.Portal>)) {
-                    var var17: Room;
-                    if (var14._level == null) {
-                        var17 = null;
+                for (entitiesByCla in (cast this._level.slm.lvl.entitiesByClass.get(45184) : Array<en.inter.Portal>)) {
+                    var roomAt: Room;
+                    if (entitiesByCla._level == null) {
+                        roomAt = null;
                     } else {
-                        var var18: LevelMap = (var14._level == null ? null : var14._level.map);
-                        var17 = var18.getRoomAt(var14.cx, var14.cy);
+                        var levelMap: LevelMap = (entitiesByCla._level == null ? null : entitiesByCla._level.map);
+                        roomAt = levelMap.getRoomAt(entitiesByCla.cx, entitiesByCla.cy);
                     }
-                    if (var17.rType == "Entrance") {
-                        var14.close();
+                    if (roomAt.rType == "Entrance") {
+                        entitiesByCla.close();
                     }
                 }
             }
@@ -528,38 +528,38 @@ class BossRushChest extends en.Interactive {
         super.postUpdate();
         var d: Float = 99999.0;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-            var var12: Float;
+            var value: Float;
             if (e == null) {
-                var12 = 99999.0;
+                value = 99999.0;
             } else {
-                var var39: Float;
+                var value2: Float;
                 if (e == null) {
-                    var39 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var46: Float;
-                    var46 = this.cx + this.xr - (e.cx + e.xr);
-                    var var59: Float;
-                    var59 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    var39 = var46 * var46 + var59 * var59;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (e.cx + e.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var12 = Math.sqrt(var39);
+                value = Math.sqrt(value2);
             }
-            var rtDistance = var12 - 1.0;
-            var var66: Float = (d < rtDistance ? d : rtDistance);
-            d = var66;
+            var rtDistance = value - 1.0;
+            var value5: Float = (d < rtDistance ? d : rtDistance);
+            d = value5;
         }
-        var var70: Float = 1.0 - d / 9.0;
-        var int: Float = (var70 < 0.0 ? 0.0 : (var70 > 1.0 ? 1.0 : var70));
-        var rune2: HSprite = this.rune;
-        rune2.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
-        rune2.y = (this.cy + this.yr) * 24.0 - 52.0;
-        var runeGlow2: HSprite = this.runeGlow;
-        runeGlow2.x = this.rune.x;
-        runeGlow2.y = this.rune.y;
+        var value6: Float = 1.0 - d / 9.0;
+        var int: Float = (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6));
+        var rune: HSprite = this.rune;
+        rune.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
+        rune.y = (this.cy + this.yr) * 24.0 - 52.0;
+        var runeGlow: HSprite = this.runeGlow;
+        runeGlow.x = this.rune.x;
+        runeGlow.y = this.rune.y;
         this.glowT += super.get_tmod() * 0.3 * (0.4 + 0.6 * int);
-        var var114: Float = 0.7 + 0.3 * Math.cos(this.glowT);
-        this.runeGlow.alpha = (0.3 + 0.7 * int) * var114;
+        var value7: Float = 0.7 + 0.3 * Math.cos(this.glowT);
+        this.runeGlow.alpha = (0.3 + 0.7 * int) * value7;
         this.rune.alpha = 0.6 + 0.4 * int;
         this.ramSkullGlow.set_visible(this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen)));
         if (!this.isOpen) {
@@ -570,22 +570,22 @@ class BossRushChest extends en.Interactive {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
-        var var241: Bool;
+        var flag: Bool;
         if (this.cd.fastCheck.exists(855638016) || this.isOpen) {
             var cd3: tool.Cooldown = this.cd;
-            var var212: Float = 0.06 * this.cd.baseFps;
-            var var216: Bool;
+            var value8: Float = 0.06 * this.cd.baseFps;
+            var flag2: Bool;
             if (cd3.fastCheck.exists(910163968)) {
-                var216 = true;
+                flag2 = true;
             } else {
-                cd3._setF(910163968, var212, false);
-                var216 = false;
+                cd3._setF(910163968, value8, false);
+                flag2 = false;
             }
-            var241 = !var216;
+            flag = !flag2;
         } else {
-            var241 = false;
+            flag = false;
         }
-        if (var241) {
+        if (flag) {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 2575891);
         }
         if (this.isOpen) {
@@ -593,9 +593,9 @@ class BossRushChest extends en.Interactive {
             rtSprite.a = 0.8 + (0.2 * Math.cos(pr.Game.ME.ftime * 0.03));
         } else {
             if (!this.isOpen && this.godRays.a > 0.0) {
-                var godRays2: HSpriteBE;
-                godRays2 = this.godRays;
-                godRays2.a *= 0.99;
+                var godRays: HSpriteBE;
+                godRays = this.godRays;
+                godRays.a *= 0.99;
                 var godRaysA: Float;
                 godRaysA = this.godRays.a;
                 if (godRaysA <= 0.02) {
@@ -607,7 +607,7 @@ class BossRushChest extends en.Interactive {
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
         var cKind: tool.InventItemKind;
-        var var14: String;
+        var enumParam: String;
         var e: en.loot.GenericCell;
         var e1: en.inter.ItemDrop;
         super.onCooldownEnd(k, idx);
@@ -621,33 +621,33 @@ class BossRushChest extends en.Interactive {
                     cKind = c.kind;
                     switch (cKind) {
                         case Weapon(enumParam200):
-                            var14 = enumParam200;
+                            enumParam = enumParam200;
                         case Active(enumParam201):
-                            var14 = enumParam201;
+                            enumParam = enumParam201;
                         case Talisman(enumParam202):
-                            var14 = enumParam202;
+                            enumParam = enumParam202;
                         case BagItem(enumParam203):
-                            var14 = enumParam203;
+                            enumParam = enumParam203;
                         case __D_Passive:
-                            var14 = null;
+                            enumParam = null;
                         case Consumable(enumParam204):
-                            var14 = enumParam204;
+                            enumParam = enumParam204;
                         case PreciousLoot(enumParam205):
-                            var14 = enumParam205;
+                            enumParam = enumParam205;
                         case Meta(enumParam206):
-                            var14 = enumParam206;
+                            enumParam = enumParam206;
                         case Perk(enumParam207):
-                            var14 = enumParam207;
+                            enumParam = enumParam207;
                         case Skin(enumParam208):
-                            var14 = enumParam208;
+                            enumParam = enumParam208;
                         case Head(enumParam209):
-                            var14 = enumParam209;
+                            enumParam = enumParam209;
                         case Aspect(enumParam210):
-                            var14 = enumParam210;
+                            enumParam = enumParam210;
                         case BossRushStatueUnlock(enumParam211):
-                            var14 = enumParam211;
+                            enumParam = enumParam211;
                     }
-                    if (var14 == "Cell") {
+                    if (enumParam == "Cell") {
                         e = new en.loot.GenericCell(this._level, this.cx, this.cy - 1, true, 0.75 + Math.random() * 0.25, null);
                         e.init();
                         e.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
@@ -657,8 +657,8 @@ class BossRushChest extends en.Interactive {
                         e1.init();
                         if (hasMultipleItem) {
                             var maxVel: Int = 50;
-                            var var91: Float = -maxVel;
-                            var spwnPos: Float = var91 + Math.random() * (maxVel - var91);
+                            var value: Float = -maxVel;
+                            var spwnPos: Float = value + Math.random() * (maxVel - value);
                             e1.setPosPixel((this.cx + this.xr) * 24.0 + spwnPos, (this.cy + this.yr) * 24.0 - 30.0);
                             e1.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
                             e1.dy = -(0.3 + Math.random() * 0.3);
@@ -675,9 +675,9 @@ class BossRushChest extends en.Interactive {
                 if (this.contents.length > 0) {
                     var cd2: tool.Cooldown = this.cd;
                     var cd3: tool.Cooldown = this.cd;
-                    var var12: Float = 0.04 + Math.random() * 0.04;
-                    var12 *= cd3.baseFps;
-                    cd2._setF(859832320, var12, false);
+                    var value2: Float = 0.04 + Math.random() * 0.04;
+                    value2 *= cd3.baseFps;
+                    cd2._setF(859832320, value2, false);
                 }
         }
     }
@@ -715,443 +715,443 @@ class BossRushChest extends en.Interactive {
         }
         @:bypassAccessor this.dir = rtDirection;
         super.fixedUpdate();
-        var var20: Bool;
+        var flag: Bool;
         if (!this.cd.fastCheck.exists(914358272)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var13: Float;
+            var value: Float;
             if (gameHero == null) {
-                var13 = 99999.0;
+                value = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var var108: Float;
-                var108 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var var121: Float;
-                var121 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
-                var13 = var108 * var108 + var121 * var121;
+                var value2: Float;
+                value2 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var value3: Float;
+                value3 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                value = value2 * value2 + value3 * value3;
             }
-            var20 = var13 <= 169.0;
+            flag = value <= 169.0;
         } else {
-            var20 = false;
+            flag = false;
         }
-        var var158: Bool;
-        if (var20) {
+        var flag2: Bool;
+        if (flag) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var var27: Bool;
+            var hasColl: Bool;
             var rtFlag0:Bool = false;
             var rtLimit0:Null<Int> = null;
             var rtOwner0:Entity = this;
             if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
-                var var26: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
-                var27 = var26.hasColl(cx2, cy2);
+                hasColl = levelMap.hasColl(cx2, cy2);
             } else {
-                var27 = false;
+                hasColl = false;
             }
-            if (var27) {
-                var158 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, (null : Null<Int>));
+            if (hasColl) {
+                flag2 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, (null : Null<Int>));
             } else {
-                var var163: Int;
-                var163 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var var176: Int;
-                var176 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var var185: Int;
-                var185 = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
-                var var198: Int;
-                var198 = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
+                var n: Int;
+                n = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var n2: Int;
+                n2 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var n3: Int;
+                n3 = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
+                var n4: Int;
+                n4 = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
                 if (rtLimit0 != null) {
-                    var var199: Int;
-                    var199 = var163;
-                    var var36: Int;
-                    var36 = var176;
-                    var var37: Int;
-                    var37 = var185;
-                    var var38: Int;
-                    var38 = var198;
-                    var var201: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                    var var29: LevelMap;
-                    var var44: Bool;
-                    if (!(var163 >= 0 && var163 < var201.wid && var176 >= 0 && var176 < var201.hei) || var201.hasColl(var163, var176) && var201.collisions[var163 + var176 * var201.wid] & 4 == 0) {
+                    var n5: Int;
+                    n5 = n;
+                    var n6: Int;
+                    n6 = n2;
+                    var n7: Int;
+                    n7 = n3;
+                    var n8: Int;
+                    n8 = n4;
+                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap3: LevelMap;
+                    var flag3: Bool;
+                    if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
                         if (rtFlag0) {
                             if ((this : Entity)._level == null) {
-                                var29 = null;
+                                levelMap3 = null;
                             } else {
-                                var29 = (this : Entity)._level.map;
+                                levelMap3 = (this : Entity)._level.map;
                             }
-                            if (var163 >= 0 && var163 < var29.wid && var176 >= 0 && var176 < var29.hei) {
-                                if (var29.collisions[var163 + var176 * var29.wid] & 8 != 0) {
-                                    if (var29.hasColl(var163, var176 + 1)) {
-                                        var rtIndex = var176 - 1;
-                                        var44 = var163 >= 0 && var163 < var29.wid && rtIndex >= 0 && rtIndex < var29.hei && var29.collisions[var163 + (rtIndex) * var29.wid] & 512 != 0;
+                            if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
+                                if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(n, n2 + 1)) {
+                                        var rtIndex = n2 - 1;
+                                        flag3 = n >= 0 && n < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
-                                        var44 = true;
+                                        flag3 = true;
                                     }
                                 } else {
-                                    var44 = false;
+                                    flag3 = false;
                                 }
                             } else {
-                                var44 = false;
+                                flag3 = false;
                             }
                         } else {
-                            var44 = false;
+                            flag3 = false;
                         }
                     } else {
-                        var44 = true;
+                        flag3 = true;
                     }
-                    var var47: Bool;
-                    if (!var44) {
-                        var var287: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var var289: Int;
-                        var289 = cast(rtLimit0, Int);
-                        var var292: Int;
-                        var292 = var163 + var176 * var287.wid;
-                        if (var292 >= var287.fastSpots.length) {
-                            var47 = false;
+                    var flag4: Bool;
+                    if (!flag3) {
+                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var rtLimit: Int;
+                        rtLimit = cast(rtLimit0, Int);
+                        var n9: Int;
+                        n9 = n + n2 * levelMap4.wid;
+                        if (n9 >= levelMap4.fastSpots.length) {
+                            flag4 = false;
                         } else {
-                            var var48: SpotFlags;
-                            var48 = var287.fastSpots[var292];
-                            if (var48 != null && (var289 > 31 ? var48.high : var48.low) & 1 << var289 != 0) { var47 = true; } else { var47 = false; }
+                            var fastSpot: SpotFlags;
+                            fastSpot = levelMap4.fastSpots[n9];
+                            if (fastSpot != null && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0) { flag4 = true; } else { flag4 = false; }
                         }
                     } else {
-                        var47 = true;
+                        flag4 = true;
                     }
-                    var var413: Bool;
-                    if (var47) {
-                        var var303: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var var42: LevelMap;
-                        var var51: Bool;
-                        if (!(var185 >= 0 && var185 < var303.wid && var198 >= 0 && var198 < var303.hei) || var303.hasColl(var185, var198) && var303.collisions[var185 + var198 * var303.wid] & 4 == 0) {
+                    var flag5: Bool;
+                    if (flag4) {
+                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap6: LevelMap;
+                        var flag6: Bool;
+                        if (!(n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) || levelMap5.hasColl(n3, n4) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0) {
                             if (rtFlag0) {
                                 if ((this : Entity)._level == null) {
-                                    var42 = null;
+                                    levelMap6 = null;
                                 } else {
-                                    var42 = (this : Entity)._level.map;
+                                    levelMap6 = (this : Entity)._level.map;
                                 }
-                                if (var185 >= 0 && var185 < var42.wid && var198 >= 0 && var198 < var42.hei) {
-                                    if (var42.collisions[var185 + var198 * var42.wid] & 8 != 0) {
-                                        if (var42.hasColl(var185, var198 + 1)) {
-                                            var rtIndex = var198 - 1;
-                                            var51 = var185 >= 0 && var185 < var42.wid && rtIndex >= 0 && rtIndex < var42.hei && var42.collisions[var185 + (rtIndex) * var42.wid] & 512 != 0;
+                                if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
+                                    if (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(n3, n4 + 1)) {
+                                            var rtIndex = n4 - 1;
+                                            flag6 = n3 >= 0 && n3 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n3 + (rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
-                                            var51 = true;
+                                            flag6 = true;
                                         }
                                     } else {
-                                        var51 = false;
+                                        flag6 = false;
                                     }
                                 } else {
-                                    var51 = false;
+                                    flag6 = false;
                                 }
                             } else {
-                                var51 = false;
+                                flag6 = false;
                             }
                         } else {
-                            var51 = true;
+                            flag6 = true;
                         }
-                        var var52: Bool;
-                        if (!var51) {
-                            var var394: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            var var396: Int;
-                            var396 = cast(rtLimit0, Int);
-                            var var399: Int;
-                            var399 = var185 + var198 * var394.wid;
-                            if (var399 >= var394.fastSpots.length) {
-                                var52 = false;
+                        var flag7: Bool;
+                        if (!flag6) {
+                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var rtLimit3: Int;
+                            rtLimit3 = cast(rtLimit0, Int);
+                            var n10: Int;
+                            n10 = n3 + n4 * levelMap7.wid;
+                            if (n10 >= levelMap7.fastSpots.length) {
+                                flag7 = false;
                             } else {
-                                var var404: SpotFlags;
-                                var404 = var394.fastSpots[var399];
-                                if (var404 != null && (var396 > 31 ? var404.high : var404.low) & 1 << var396 != 0) { var52 = true; } else { var52 = false; }
+                                var fastSpot2: SpotFlags;
+                                fastSpot2 = levelMap7.fastSpots[n10];
+                                if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag7 = true; } else { flag7 = false; }
                             }
                         } else {
-                            var52 = true;
+                            flag7 = true;
                         }
-                        var413 = !var52;
+                        flag5 = !flag7;
                     } else {
-                        var413 = true;
+                        flag5 = true;
                     }
-                    if (var413) {
-                        var158 = false;
+                    if (flag5) {
+                        flag2 = false;
                     } else {
-                        var var416: Int;
-                        var416 = var198 - var176;
-                        var var417: Int;
-                        var417 = var185 - var163;
-                        var var419: Int;
-                        var419 = (var416 < 0 ? -var416 : var416);
-                        var var421: Int;
-                        var421 = (var417 < 0 ? -var417 : var417);
-                        var var422: Bool;
-                        var422 = var419 > var421;
-                        if (var422) {
-                            var199 = var176;
-                            var36 = var163;
-                            var37 = var198;
-                            var38 = var185;
+                        var n11: Int;
+                        n11 = n4 - n2;
+                        var n12: Int;
+                        n12 = n3 - n;
+                        var n13: Int;
+                        n13 = (n11 < 0 ? -n11 : n11);
+                        var n14: Int;
+                        n14 = (n12 < 0 ? -n12 : n12);
+                        var flag8: Bool;
+                        flag8 = n13 > n14;
+                        if (flag8) {
+                            n5 = n2;
+                            n6 = n;
+                            n7 = n4;
+                            n8 = n3;
                         }
-                        if (var37 < var199) {
-                            var var423: Int;
-                            var423 = var199;
-                            var199 = var37;
-                            var37 = var423;
-                            var var424: Int;
-                            var424 = var36;
-                            var36 = var38;
-                            var38 = var424;
+                        if (n7 < n5) {
+                            var n15: Int;
+                            n15 = n5;
+                            n5 = n7;
+                            n7 = n15;
+                            var n16: Int;
+                            n16 = n6;
+                            n6 = n8;
+                            n8 = n16;
                         }
-                        var var425: Int;
-                        var425 = var37 - var199;
-                        var var426: Int;
-                        var426 = var38 - var36;
-                        var var428: Int;
-                        var var428T: Int = (var426 < 0 ? -var426 : var426);
-                        var428 = Math.floor(var428T);
-                        var var432: Int;
-                        var432 = Math.floor(var425 / 2.0);
-                        var var56: Int;
-                        var56 = var36;
-                        var var57: Int;
-                        var57 = (var36 < var38 ? 1 : -1);
-                        var var433: Bool;
-                        var433 = true;
-                        if (var422) {
-                            var var59: Int;
-                            for (var434 in var199...(var37 + 1)) {
-                                var var436: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
-                                var var469: LevelMap;
-                                var var475: Array<Int>;
-                                var var476: Int;
-                                var var478: Int;
-                                var var480: Int;
-                                var var65: Bool;
-                                if (!(var56 >= 0 && var56 < var436.wid && var434 >= 0 && var434 < var436.hei) || (var56 >= 0 && var56 < var436.wid && var434 >= 0 && var434 < var436.hei ? var436.collisions[var56 + var434 * var436.wid] & 1 != 0 : true) && var436.collisions[var56 + var434 * var436.wid] & 4 == 0) {
+                        var n17: Int;
+                        n17 = n7 - n5;
+                        var n18: Int;
+                        n18 = n8 - n6;
+                        var n19: Int;
+                        var n20: Int = (n18 < 0 ? -n18 : n18);
+                        n19 = Math.floor(n20);
+                        var n21: Int;
+                        n21 = Math.floor(n17 / 2.0);
+                        var n22: Int;
+                        n22 = n6;
+                        var n23: Int;
+                        n23 = (n6 < n8 ? 1 : -1);
+                        var flag9: Bool;
+                        flag9 = true;
+                        if (flag8) {
+                            var n24: Int;
+                            for (i in n5...(n7 + 1)) {
+                                var levelMap8: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap9: LevelMap;
+                                var list: Array<Int>;
+                                var n25: Int;
+                                var n26: Int;
+                                var collision: Int;
+                                var flag10: Bool;
+                                if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
                                     if (rtFlag0) {
                                         if (rtOwner0._level == null) {
-                                            var469 = null;
+                                            levelMap9 = null;
                                         } else {
-                                            var469 = rtOwner0._level.map;
+                                            levelMap9 = rtOwner0._level.map;
                                         }
-                                        if (var56 >= 0 && var56 < var469.wid && var434 >= 0 && var434 < var469.hei) {
-                                            var480 = var469.collisions[var56 + var434 * var469.wid];
-                                            if (var480 & 8 != 0) {
-                                                if (var469.hasColl(var56, var434 + 1)) {
-                                                    var rtIndex = var434 - 1;
-                                                    var65 = var56 >= 0 && var56 < var469.wid && rtIndex >= 0 && rtIndex < var469.hei && var469.collisions[var56 + (rtIndex) * var469.wid] & 512 != 0;
+                                        if (n22 >= 0 && n22 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                            collision = levelMap9.collisions[n22 + i * levelMap9.wid];
+                                            if (collision & 8 != 0) {
+                                                if (levelMap9.hasColl(n22, i + 1)) {
+                                                    var rtIndex = i - 1;
+                                                    flag10 = n22 >= 0 && n22 < levelMap9.wid && rtIndex >= 0 && rtIndex < levelMap9.hei && levelMap9.collisions[n22 + (rtIndex) * levelMap9.wid] & 512 != 0;
                                                 } else {
-                                                    var65 = true;
+                                                    flag10 = true;
                                                 }
                                             } else {
-                                                var65 = false;
+                                                flag10 = false;
                                             }
                                         } else {
-                                            var65 = false;
+                                            flag10 = false;
                                         }
                                     } else {
-                                        var65 = false;
+                                        flag10 = false;
                                     }
                                 } else {
-                                    var65 = true;
+                                    flag10 = true;
                                 }
-                                var var67: Bool;
-                                if (!var65) {
-                                    var var523: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
-                                    var var525: Int;
-                                    var525 = cast(rtLimit0, Int);
+                                var flag11: Bool;
+                                if (!flag10) {
+                                    var levelMap10: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var rtLimit4: Int;
+                                    rtLimit4 = cast(rtLimit0, Int);
                                     var wid4: Int;
-                                    var var528: Int;
-                                    var528 = var56 + var434 * var523.wid;
-                                    if (var528 >= var523.fastSpots.length) {
-                                        var67 = false;
+                                    var n27: Int;
+                                    n27 = n22 + i * levelMap10.wid;
+                                    if (n27 >= levelMap10.fastSpots.length) {
+                                        flag11 = false;
                                     } else {
                                         var fastSpots2: Array<SpotFlags>;
-                                        var var533: SpotFlags;
-                                        var533 = var523.fastSpots[var528];
-                                        if (var533 != null && (var525 > 31 ? var533.high : var533.low) & 1 << var525 != 0) { var67 = true; } else { var67 = false; }
+                                        var fastSpot3: SpotFlags;
+                                        fastSpot3 = levelMap10.fastSpots[n27];
+                                        if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag11 = true; } else { flag11 = false; }
                                     }
                                 } else {
-                                    var67 = true;
+                                    flag11 = true;
                                 }
-                                if (!var67) {
-                                    var433 = false;
+                                if (!flag11) {
+                                    flag9 = false;
                                     break;
                                 }
-                                var var543: Int;
-                                var543 = var432 - var428;
-                                var432 = var543;
-                                if (var543 < 0) {
-                                    var56 += var57;
-                                    var432 += var425;
+                                var n28: Int;
+                                n28 = n21 - n19;
+                                n21 = n28;
+                                if (n28 < 0) {
+                                    n22 += n23;
+                                    n21 += n17;
                                 }
                             }
                         } else {
-                            var var549: Int;
-                            for (var550 in var199...(var37 + 1)) {
-                                var var552: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
-                                var var588: LevelMap;
-                                var var594: Array<Int>;
-                                var var595: Int;
-                                var var597: Int;
-                                var var599: Int;
-                                var var643: Bool;
-                                if (!(var550 >= 0 && var550 < var552.wid && var56 >= 0 && var56 < var552.hei) || (var550 >= 0 && var550 < var552.wid && var56 >= 0 && var56 < var552.hei ? var552.collisions[var550 + var56 * var552.wid] & 1 != 0 : true) && var552.collisions[var550 + var56 * var552.wid] & 4 == 0) {
+                            var n29: Int;
+                            for (i2 in n5...(n7 + 1)) {
+                                var levelMap11: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                var levelMap12: LevelMap;
+                                var list2: Array<Int>;
+                                var n30: Int;
+                                var n31: Int;
+                                var collision2: Int;
+                                var flag12: Bool;
+                                if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
                                     if (rtFlag0) {
                                         if (rtOwner0._level == null) {
-                                            var588 = null;
+                                            levelMap12 = null;
                                         } else {
-                                            var588 = rtOwner0._level.map;
+                                            levelMap12 = rtOwner0._level.map;
                                         }
-                                        if (var550 >= 0 && var550 < var588.wid && var56 >= 0 && var56 < var588.hei) {
-                                            var599 = var588.collisions[var550 + var56 * var588.wid];
-                                            if (var599 & 8 != 0) {
-                                                if (var588.hasColl(var550, var56 + 1)) {
-                                                    var rtIndex = var56 - 1;
-                                                    var643 = var550 >= 0 && var550 < var588.wid && rtIndex >= 0 && rtIndex < var588.hei && var588.collisions[var550 + (rtIndex) * var588.wid] & 512 != 0;
+                                        if (i2 >= 0 && i2 < levelMap12.wid && n22 >= 0 && n22 < levelMap12.hei) {
+                                            collision2 = levelMap12.collisions[i2 + n22 * levelMap12.wid];
+                                            if (collision2 & 8 != 0) {
+                                                if (levelMap12.hasColl(i2, n22 + 1)) {
+                                                    var rtIndex = n22 - 1;
+                                                    flag12 = i2 >= 0 && i2 < levelMap12.wid && rtIndex >= 0 && rtIndex < levelMap12.hei && levelMap12.collisions[i2 + (rtIndex) * levelMap12.wid] & 512 != 0;
                                                 } else {
-                                                    var643 = true;
+                                                    flag12 = true;
                                                 }
                                             } else {
-                                                var643 = false;
+                                                flag12 = false;
                                             }
                                         } else {
-                                            var643 = false;
+                                            flag12 = false;
                                         }
                                     } else {
-                                        var643 = false;
+                                        flag12 = false;
                                     }
                                 } else {
-                                    var643 = true;
+                                    flag12 = true;
                                 }
-                                var var653: Bool;
-                                if (!var643) {
-                                    var var645: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
-                                    var var647: Int;
-                                    var647 = cast(rtLimit0, Int);
+                                var flag13: Bool;
+                                if (!flag12) {
+                                    var levelMap13: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
+                                    var rtLimit5: Int;
+                                    rtLimit5 = cast(rtLimit0, Int);
                                     var wid7: Int;
-                                    var var650: Int;
-                                    var650 = var550 + var56 * var645.wid;
-                                    if (var650 >= var645.fastSpots.length) {
-                                        var653 = false;
+                                    var n32: Int;
+                                    n32 = i2 + n22 * levelMap13.wid;
+                                    if (n32 >= levelMap13.fastSpots.length) {
+                                        flag13 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
-                                        var var656: SpotFlags;
-                                        var656 = var645.fastSpots[var650];
-                                        if (var656 != null && (var647 > 31 ? var656.high : var656.low) & 1 << var647 != 0) { var653 = true; } else { var653 = false; }
+                                        var fastSpot4: SpotFlags;
+                                        fastSpot4 = levelMap13.fastSpots[n32];
+                                        if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag13 = true; } else { flag13 = false; }
                                     }
                                 } else {
-                                    var653 = true;
+                                    flag13 = true;
                                 }
-                                if (!var653) {
-                                    var433 = false;
+                                if (!flag13) {
+                                    flag9 = false;
                                     break;
                                 }
-                                var var666: Int;
-                                var666 = var432 - var428;
-                                var432 = var666;
-                                if (var666 < 0) {
-                                    var56 += var57;
-                                    var432 += var425;
+                                var n33: Int;
+                                n33 = n21 - n19;
+                                n21 = n33;
+                                if (n33 < 0) {
+                                    n22 += n23;
+                                    n21 += n17;
                                 }
                             }
                         }
-                        var158 = var433;
+                        flag2 = flag9;
                     }
                 } else {
-                    var var670: Int;
-                    var670 = var163;
-                    var var671: Int;
-                    var671 = var176;
-                    var var672: Int;
-                    var672 = var185;
-                    var var673: Int;
-                    var673 = var198;
-                    var var68: ((Int, Int) -> Bool) = (rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(var68(var163, var176) && var68(var185, var198))) {
-                        var158 = false;
+                    var n34: Int;
+                    n34 = n;
+                    var n35: Int;
+                    n35 = n2;
+                    var n36: Int;
+                    n36 = n3;
+                    var n37: Int;
+                    n37 = n4;
+                    var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                    if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                        flag2 = false;
                     } else {
-                        var var677: Int;
-                        var677 = var198 - var176;
-                        var var678: Int;
-                        var678 = var185 - var163;
-                        var var680: Int;
-                        var680 = (var677 < 0 ? -var677 : var677);
-                        var var682: Int;
-                        var682 = (var678 < 0 ? -var678 : var678);
-                        var var683: Bool;
-                        var683 = var680 > var682;
-                        if (var683) {
-                            var670 = var176;
-                            var671 = var163;
-                            var672 = var198;
-                            var673 = var185;
+                        var n38: Int;
+                        n38 = n4 - n2;
+                        var n39: Int;
+                        n39 = n3 - n;
+                        var n40: Int;
+                        n40 = (n38 < 0 ? -n38 : n38);
+                        var n41: Int;
+                        n41 = (n39 < 0 ? -n39 : n39);
+                        var flag14: Bool;
+                        flag14 = n40 > n41;
+                        if (flag14) {
+                            n34 = n2;
+                            n35 = n;
+                            n36 = n4;
+                            n37 = n3;
                         }
-                        if (var672 < var670) {
-                            var var684: Int;
-                            var684 = var670;
-                            var670 = var672;
-                            var672 = var684;
-                            var var685: Int;
-                            var685 = var671;
-                            var671 = var673;
-                            var673 = var685;
+                        if (n36 < n34) {
+                            var n42: Int;
+                            n42 = n34;
+                            n34 = n36;
+                            n36 = n42;
+                            var n43: Int;
+                            n43 = n35;
+                            n35 = n37;
+                            n37 = n43;
                         }
-                        var var686: Int;
-                        var686 = var672 - var670;
-                        var var687: Int;
-                        var687 = var673 - var671;
-                        var var691: Int;
-                        var var691T: Int = (var687 < 0 ? -var687 : var687);
-                        var691 = Math.floor(var691T);
-                        var var695: Int;
-                        var695 = Math.floor(var686 / 2.0);
-                        var var696: Int;
-                        var696 = var671;
-                        var var697: Int;
-                        var697 = (var671 < var673 ? 1 : -1);
-                        var var698: Bool;
-                        var698 = true;
-                        if (var683) {
-                            var var701: Int;
-                            for (var702 in var670...(var672 + 1)) {
-                                var var703: Bool;
-                                var703 = var68(var696, var702);
-                                if (!var703) {
-                                    var698 = false;
+                        var n44: Int;
+                        n44 = n36 - n34;
+                        var n45: Int;
+                        n45 = n37 - n35;
+                        var n46: Int;
+                        var n47: Int = (n45 < 0 ? -n45 : n45);
+                        n46 = Math.floor(n47);
+                        var n48: Int;
+                        n48 = Math.floor(n44 / 2.0);
+                        var n49: Int;
+                        n49 = n35;
+                        var n50: Int;
+                        n50 = (n35 < n37 ? 1 : -1);
+                        var flag15: Bool;
+                        flag15 = true;
+                        if (flag14) {
+                            var n51: Int;
+                            for (i3 in n34...(n36 + 1)) {
+                                var flag16: Bool;
+                                flag16 = isPositionEmptyWithoutOneWay(n49, i3);
+                                if (!flag16) {
+                                    flag15 = false;
                                     break;
                                 }
-                                var var705: Int;
-                                var705 = var695 - var691;
-                                var695 = var705;
-                                if (var705 < 0) {
-                                    var696 += var697;
-                                    var695 += var686;
+                                var n52: Int;
+                                n52 = n48 - n46;
+                                n48 = n52;
+                                if (n52 < 0) {
+                                    n49 += n50;
+                                    n48 += n44;
                                 }
                             }
                         } else {
-                            var var711: Int;
-                            for (var712 in var670...(var672 + 1)) {
-                                var var713: Bool;
-                                var713 = var68(var712, var696);
-                                if (!var713) {
-                                    var698 = false;
+                            var n53: Int;
+                            for (i4 in n34...(n36 + 1)) {
+                                var flag17: Bool;
+                                flag17 = isPositionEmptyWithoutOneWay(i4, n49);
+                                if (!flag17) {
+                                    flag15 = false;
                                     break;
                                 }
-                                var var715: Int;
-                                var715 = var695 - var691;
-                                var695 = var715;
-                                if (var715 < 0) {
-                                    var696 += var697;
-                                    var695 += var686;
+                                var n54: Int;
+                                n54 = n48 - n46;
+                                n48 = n54;
+                                if (n54 < 0) {
+                                    n49 += n50;
+                                    n48 += n44;
                                 }
                             }
                         }
-                        var158 = var698;
+                        flag2 = flag15;
                     }
                 }
             }
         } else {
-            var158 = false;
+            flag2 = false;
         }
-        if (var158) {
+        if (flag2) {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(914358272, 99999.0 * this.cd.baseFps, false);
             var audioRecv = Audio.ME;
@@ -1159,879 +1159,879 @@ class BossRushChest extends en.Interactive {
             audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/prison_chestroom2.wav", hxd.res.Sound) : hxd.res.Sound), cast 2);
         }
         var gameHero3: en.Hero = this._level.game.hero;
-        var var749: Float;
+        var value4: Float;
         if (gameHero3 == null) {
-            var749 = 99999.0;
+            value4 = 99999.0;
         } else {
             var roundtripScale:Float = 0.020833333333333332;
-            var var759: Float = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-            var var773: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero3.cy + gameHero3.yr - roundtripScale * gameHero3.hei);
-            var749 = var759 * var759 + var773 * var773;
+            var value5: Float = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+            var value6: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero3.cy + gameHero3.yr - roundtripScale * gameHero3.hei);
+            value4 = value5 * value5 + value6 * value6;
         }
-        var var824: Bool;
-        if (var749 <= 100.0) {
+        var flag18: Bool;
+        if (value4 <= 100.0) {
             var gameHero4: en.Hero = this._level.game.hero;
-            var var808: Bool;
+            var hasColl2: Bool;
             var rtFlag1:Bool = false;
             var rtLimit1:Null<Int> = null;
             var rtOwner1:Entity = this;
             if (Std.is(gameHero4, en.inter.Door) || Std.is(gameHero4, en.active.EtheralDoorSocle)) {
-                var var788: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = gameHero4.cx;
                 var cy3: Int;
                 cy3 = gameHero4.cy;
-                var808 = var788.hasColl(cx3, cy3);
+                hasColl2 = levelMap14.hasColl(cx3, cy3);
             } else {
-                var808 = false;
+                hasColl2 = false;
             }
-            if (var808) {
-                var824 = super.sightCheckCase(gameHero4.cx - 1, gameHero4.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero4.cx + 1, gameHero4.cy, (null : Null<Int>));
+            if (hasColl2) {
+                flag18 = super.sightCheckCase(gameHero4.cx - 1, gameHero4.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero4.cx + 1, gameHero4.cy, (null : Null<Int>));
             } else {
-                var var833: Int;
-                var833 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var var846: Int;
-                var846 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var var855: Int;
-                var855 = Std.int((gameHero4.cx + gameHero4.xr) * 24.0 / 24.0);
-                var var868: Int;
-                var868 = Std.int(((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5) / 24.0);
+                var n55: Int;
+                n55 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var n56: Int;
+                n56 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var n57: Int;
+                n57 = Std.int((gameHero4.cx + gameHero4.xr) * 24.0 / 24.0);
+                var n58: Int;
+                n58 = Std.int(((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5) / 24.0);
                 if (rtLimit1 != null) {
-                    var var869: Int;
-                    var869 = var833;
-                    var var870: Int;
-                    var870 = var846;
-                    var var871: Int;
-                    var871 = var855;
-                    var var872: Int;
-                    var872 = var868;
-                    var var874: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                    var var910: LevelMap;
-                    var var965: Bool;
-                    if (!(var833 >= 0 && var833 < var874.wid && var846 >= 0 && var846 < var874.hei) || var874.hasColl(var833, var846) && var874.collisions[var833 + var846 * var874.wid] & 4 == 0) {
+                    var n59: Int;
+                    n59 = n55;
+                    var n60: Int;
+                    n60 = n56;
+                    var n61: Int;
+                    n61 = n57;
+                    var n62: Int;
+                    n62 = n58;
+                    var levelMap15: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap16: LevelMap;
+                    var flag20: Bool;
+                    if (!(n55 >= 0 && n55 < levelMap15.wid && n56 >= 0 && n56 < levelMap15.hei) || levelMap15.hasColl(n55, n56) && levelMap15.collisions[n55 + n56 * levelMap15.wid] & 4 == 0) {
                         if (rtFlag1) {
                             if ((this : Entity)._level == null) {
-                                var910 = null;
+                                levelMap16 = null;
                             } else {
-                                var910 = (this : Entity)._level.map;
+                                levelMap16 = (this : Entity)._level.map;
                             }
-                            if (var833 >= 0 && var833 < var910.wid && var846 >= 0 && var846 < var910.hei) {
-                                if (var910.collisions[var833 + var846 * var910.wid] & 8 != 0) {
-                                    if (var910.hasColl(var833, var846 + 1)) {
-                                        var rtIndex = var846 - 1;
-                                        var965 = var833 >= 0 && var833 < var910.wid && rtIndex >= 0 && rtIndex < var910.hei && var910.collisions[var833 + (rtIndex) * var910.wid] & 512 != 0;
+                            if (n55 >= 0 && n55 < levelMap16.wid && n56 >= 0 && n56 < levelMap16.hei) {
+                                if (levelMap16.collisions[n55 + n56 * levelMap16.wid] & 8 != 0) {
+                                    if (levelMap16.hasColl(n55, n56 + 1)) {
+                                        var rtIndex = n56 - 1;
+                                        flag20 = n55 >= 0 && n55 < levelMap16.wid && rtIndex >= 0 && rtIndex < levelMap16.hei && levelMap16.collisions[n55 + (rtIndex) * levelMap16.wid] & 512 != 0;
                                     } else {
-                                        var965 = true;
+                                        flag20 = true;
                                     }
                                 } else {
-                                    var965 = false;
+                                    flag20 = false;
                                 }
                             } else {
-                                var965 = false;
+                                flag20 = false;
                             }
                         } else {
-                            var965 = false;
+                            flag20 = false;
                         }
                     } else {
-                        var965 = true;
+                        flag20 = true;
                     }
-                    var var975: Bool;
-                    if (!var965) {
-                        var var967: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var var969: Int;
-                        var969 = cast(rtLimit1, Int);
-                        var var972: Int;
-                        var972 = var833 + var846 * var967.wid;
-                        if (var972 >= var967.fastSpots.length) {
-                            var975 = false;
+                    var flag21: Bool;
+                    if (!flag20) {
+                        var levelMap17: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var rtLimit6: Int;
+                        rtLimit6 = cast(rtLimit1, Int);
+                        var n63: Int;
+                        n63 = n55 + n56 * levelMap17.wid;
+                        if (n63 >= levelMap17.fastSpots.length) {
+                            flag21 = false;
                         } else {
-                            var var978: SpotFlags;
-                            var978 = var967.fastSpots[var972];
-                            if (var978 != null && (var969 > 31 ? var978.high : var978.low) & 1 << var969 != 0) { var975 = true; } else { var975 = false; }
+                            var fastSpot5: SpotFlags;
+                            fastSpot5 = levelMap17.fastSpots[n63];
+                            if (fastSpot5 != null && (rtLimit6 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit6 != 0) { flag21 = true; } else { flag21 = false; }
                         }
                     } else {
-                        var975 = true;
+                        flag21 = true;
                     }
-                    var var1102: Bool;
-                    if (var975) {
-                        var var988: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var var1024: LevelMap;
-                        var var1079: Bool;
-                        if (!(var855 >= 0 && var855 < var988.wid && var868 >= 0 && var868 < var988.hei) || var988.hasColl(var855, var868) && var988.collisions[var855 + var868 * var988.wid] & 4 == 0) {
+                    var flag22: Bool;
+                    if (flag21) {
+                        var levelMap18: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap19: LevelMap;
+                        var flag23: Bool;
+                        if (!(n57 >= 0 && n57 < levelMap18.wid && n58 >= 0 && n58 < levelMap18.hei) || levelMap18.hasColl(n57, n58) && levelMap18.collisions[n57 + n58 * levelMap18.wid] & 4 == 0) {
                             if (rtFlag1) {
                                 if ((this : Entity)._level == null) {
-                                    var1024 = null;
+                                    levelMap19 = null;
                                 } else {
-                                    var1024 = (this : Entity)._level.map;
+                                    levelMap19 = (this : Entity)._level.map;
                                 }
-                                if (var855 >= 0 && var855 < var1024.wid && var868 >= 0 && var868 < var1024.hei) {
-                                    if (var1024.collisions[var855 + var868 * var1024.wid] & 8 != 0) {
-                                        if (var1024.hasColl(var855, var868 + 1)) {
-                                            var rtIndex = var868 - 1;
-                                            var1079 = var855 >= 0 && var855 < var1024.wid && rtIndex >= 0 && rtIndex < var1024.hei && var1024.collisions[var855 + (rtIndex) * var1024.wid] & 512 != 0;
+                                if (n57 >= 0 && n57 < levelMap19.wid && n58 >= 0 && n58 < levelMap19.hei) {
+                                    if (levelMap19.collisions[n57 + n58 * levelMap19.wid] & 8 != 0) {
+                                        if (levelMap19.hasColl(n57, n58 + 1)) {
+                                            var rtIndex = n58 - 1;
+                                            flag23 = n57 >= 0 && n57 < levelMap19.wid && rtIndex >= 0 && rtIndex < levelMap19.hei && levelMap19.collisions[n57 + (rtIndex) * levelMap19.wid] & 512 != 0;
                                         } else {
-                                            var1079 = true;
+                                            flag23 = true;
                                         }
                                     } else {
-                                        var1079 = false;
+                                        flag23 = false;
                                     }
                                 } else {
-                                    var1079 = false;
+                                    flag23 = false;
                                 }
                             } else {
-                                var1079 = false;
+                                flag23 = false;
                             }
                         } else {
-                            var1079 = true;
+                            flag23 = true;
                         }
-                        var var1089: Bool;
-                        if (!var1079) {
-                            var var1081: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            var var1083: Int;
-                            var1083 = cast(rtLimit1, Int);
-                            var var1086: Int;
-                            var1086 = var855 + var868 * var1081.wid;
-                            if (var1086 >= var1081.fastSpots.length) {
-                                var1089 = false;
+                        var flag24: Bool;
+                        if (!flag23) {
+                            var levelMap20: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var rtLimit7: Int;
+                            rtLimit7 = cast(rtLimit1, Int);
+                            var n64: Int;
+                            n64 = n57 + n58 * levelMap20.wid;
+                            if (n64 >= levelMap20.fastSpots.length) {
+                                flag24 = false;
                             } else {
-                                var var1092: SpotFlags;
-                                var1092 = var1081.fastSpots[var1086];
-                                if (var1092 != null && (var1083 > 31 ? var1092.high : var1092.low) & 1 << var1083 != 0) { var1089 = true; } else { var1089 = false; }
+                                var fastSpot6: SpotFlags;
+                                fastSpot6 = levelMap20.fastSpots[n64];
+                                if (fastSpot6 != null && (rtLimit7 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit7 != 0) { flag24 = true; } else { flag24 = false; }
                             }
                         } else {
-                            var1089 = true;
+                            flag24 = true;
                         }
-                        var1102 = !var1089;
+                        flag22 = !flag24;
                     } else {
-                        var1102 = true;
+                        flag22 = true;
                     }
-                    if (var1102) {
-                        var824 = false;
+                    if (flag22) {
+                        flag18 = false;
                     } else {
-                        var var1105: Int;
-                        var1105 = var868 - var846;
-                        var var1106: Int;
-                        var1106 = var855 - var833;
-                        var var1108: Int;
-                        var1108 = (var1105 < 0 ? -var1105 : var1105);
-                        var var1110: Int;
-                        var1110 = (var1106 < 0 ? -var1106 : var1106);
-                        var var1111: Bool;
-                        var1111 = var1108 > var1110;
-                        if (var1111) {
-                            var869 = var846;
-                            var870 = var833;
-                            var871 = var868;
-                            var872 = var855;
+                        var n65: Int;
+                        n65 = n58 - n56;
+                        var n66: Int;
+                        n66 = n57 - n55;
+                        var n67: Int;
+                        n67 = (n65 < 0 ? -n65 : n65);
+                        var n68: Int;
+                        n68 = (n66 < 0 ? -n66 : n66);
+                        var flag25: Bool;
+                        flag25 = n67 > n68;
+                        if (flag25) {
+                            n59 = n56;
+                            n60 = n55;
+                            n61 = n58;
+                            n62 = n57;
                         }
-                        if (var871 < var869) {
-                            var var1112: Int;
-                            var1112 = var869;
-                            var869 = var871;
-                            var871 = var1112;
-                            var var1113: Int;
-                            var1113 = var870;
-                            var870 = var872;
-                            var872 = var1113;
+                        if (n61 < n59) {
+                            var n69: Int;
+                            n69 = n59;
+                            n59 = n61;
+                            n61 = n69;
+                            var n70: Int;
+                            n70 = n60;
+                            n60 = n62;
+                            n62 = n70;
                         }
-                        var var1114: Int;
-                        var1114 = var871 - var869;
-                        var var1115: Int;
-                        var1115 = var872 - var870;
-                        var var1119: Int;
-                        var var1119T: Int = (var1115 < 0 ? -var1115 : var1115);
-                        var1119 = Math.floor(var1119T);
-                        var var1123: Int;
-                        var1123 = Math.floor(var1114 / 2.0);
-                        var var1124: Int;
-                        var1124 = var870;
-                        var var1125: Int;
-                        var1125 = (var870 < var872 ? 1 : -1);
-                        var var1126: Bool;
-                        var1126 = true;
-                        if (var1111) {
-                            var var1129: Int;
-                            for (var1130 in var869...(var871 + 1)) {
-                                var var1132: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
-                                var var1168: LevelMap;
-                                var var1174: Array<Int>;
-                                var var1175: Int;
-                                var var1177: Int;
-                                var var1179: Int;
-                                var var1223: Bool;
-                                if (!(var1124 >= 0 && var1124 < var1132.wid && var1130 >= 0 && var1130 < var1132.hei) || (var1124 >= 0 && var1124 < var1132.wid && var1130 >= 0 && var1130 < var1132.hei ? var1132.collisions[var1124 + var1130 * var1132.wid] & 1 != 0 : true) && var1132.collisions[var1124 + var1130 * var1132.wid] & 4 == 0) {
+                        var n71: Int;
+                        n71 = n61 - n59;
+                        var n72: Int;
+                        n72 = n62 - n60;
+                        var n73: Int;
+                        var n74: Int = (n72 < 0 ? -n72 : n72);
+                        n73 = Math.floor(n74);
+                        var n75: Int;
+                        n75 = Math.floor(n71 / 2.0);
+                        var n76: Int;
+                        n76 = n60;
+                        var n77: Int;
+                        n77 = (n60 < n62 ? 1 : -1);
+                        var flag26: Bool;
+                        flag26 = true;
+                        if (flag25) {
+                            var n78: Int;
+                            for (i5 in n59...(n61 + 1)) {
+                                var levelMap21: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap22: LevelMap;
+                                var list3: Array<Int>;
+                                var n79: Int;
+                                var n80: Int;
+                                var collision3: Int;
+                                var flag27: Bool;
+                                if (!(n76 >= 0 && n76 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) || (n76 >= 0 && n76 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei ? levelMap21.collisions[n76 + i5 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[n76 + i5 * levelMap21.wid] & 4 == 0) {
                                     if (rtFlag1) {
                                         if (rtOwner1._level == null) {
-                                            var1168 = null;
+                                            levelMap22 = null;
                                         } else {
-                                            var1168 = rtOwner1._level.map;
+                                            levelMap22 = rtOwner1._level.map;
                                         }
-                                        if (var1124 >= 0 && var1124 < var1168.wid && var1130 >= 0 && var1130 < var1168.hei) {
-                                            var1179 = var1168.collisions[var1124 + var1130 * var1168.wid];
-                                            if (var1179 & 8 != 0) {
-                                                if (var1168.hasColl(var1124, var1130 + 1)) {
-                                                    var rtIndex = var1130 - 1;
-                                                    var1223 = var1124 >= 0 && var1124 < var1168.wid && rtIndex >= 0 && rtIndex < var1168.hei && var1168.collisions[var1124 + (rtIndex) * var1168.wid] & 512 != 0;
+                                        if (n76 >= 0 && n76 < levelMap22.wid && i5 >= 0 && i5 < levelMap22.hei) {
+                                            collision3 = levelMap22.collisions[n76 + i5 * levelMap22.wid];
+                                            if (collision3 & 8 != 0) {
+                                                if (levelMap22.hasColl(n76, i5 + 1)) {
+                                                    var rtIndex = i5 - 1;
+                                                    flag27 = n76 >= 0 && n76 < levelMap22.wid && rtIndex >= 0 && rtIndex < levelMap22.hei && levelMap22.collisions[n76 + (rtIndex) * levelMap22.wid] & 512 != 0;
                                                 } else {
-                                                    var1223 = true;
+                                                    flag27 = true;
                                                 }
                                             } else {
-                                                var1223 = false;
+                                                flag27 = false;
                                             }
                                         } else {
-                                            var1223 = false;
+                                            flag27 = false;
                                         }
                                     } else {
-                                        var1223 = false;
+                                        flag27 = false;
                                     }
                                 } else {
-                                    var1223 = true;
+                                    flag27 = true;
                                 }
-                                var var85: Bool;
-                                if (!var1223) {
-                                    var var1225: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
-                                    var var1227: Int;
-                                    var1227 = cast(rtLimit1, Int);
+                                var flag19: Bool;
+                                if (!flag27) {
+                                    var levelMap23: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var rtLimit8: Int;
+                                    rtLimit8 = cast(rtLimit1, Int);
                                     var wid10: Int;
-                                    var var1230: Int;
-                                    var1230 = var1124 + var1130 * var1225.wid;
-                                    if (var1230 >= var1225.fastSpots.length) {
-                                        var85 = false;
+                                    var n81: Int;
+                                    n81 = n76 + i5 * levelMap23.wid;
+                                    if (n81 >= levelMap23.fastSpots.length) {
+                                        flag19 = false;
                                     } else {
                                         var fastSpots4: Array<SpotFlags>;
-                                        var var1235: SpotFlags;
-                                        var1235 = var1225.fastSpots[var1230];
-                                        if (var1235 != null && (var1227 > 31 ? var1235.high : var1235.low) & 1 << var1227 != 0) { var85 = true; } else { var85 = false; }
+                                        var fastSpot7: SpotFlags;
+                                        fastSpot7 = levelMap23.fastSpots[n81];
+                                        if (fastSpot7 != null && (rtLimit8 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit8 != 0) { flag19 = true; } else { flag19 = false; }
                                     }
                                 } else {
-                                    var85 = true;
+                                    flag19 = true;
                                 }
-                                if (!var85) {
-                                    var1126 = false;
+                                if (!flag19) {
+                                    flag26 = false;
                                     break;
                                 }
-                                var var1245: Int;
-                                var1245 = var1123 - var1119;
-                                var1123 = var1245;
-                                if (var1245 < 0) {
-                                    var1124 += var1125;
-                                    var1123 += var1114;
+                                var n82: Int;
+                                n82 = n75 - n73;
+                                n75 = n82;
+                                if (n82 < 0) {
+                                    n76 += n77;
+                                    n75 += n71;
                                 }
                             }
                         } else {
-                            var var1251: Int;
-                            for (var1252 in var869...(var871 + 1)) {
-                                var var1254: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
-                                var var1290: LevelMap;
-                                var var1296: Array<Int>;
-                                var var1297: Int;
-                                var var1299: Int;
-                                var var1301: Int;
-                                var var1345: Bool;
-                                if (!(var1252 >= 0 && var1252 < var1254.wid && var1124 >= 0 && var1124 < var1254.hei) || (var1252 >= 0 && var1252 < var1254.wid && var1124 >= 0 && var1124 < var1254.hei ? var1254.collisions[var1252 + var1124 * var1254.wid] & 1 != 0 : true) && var1254.collisions[var1252 + var1124 * var1254.wid] & 4 == 0) {
+                            var n83: Int;
+                            for (i6 in n59...(n61 + 1)) {
+                                var levelMap24: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                var levelMap25: LevelMap;
+                                var list4: Array<Int>;
+                                var n84: Int;
+                                var n85: Int;
+                                var collision4: Int;
+                                var flag28: Bool;
+                                if (!(i6 >= 0 && i6 < levelMap24.wid && n76 >= 0 && n76 < levelMap24.hei) || (i6 >= 0 && i6 < levelMap24.wid && n76 >= 0 && n76 < levelMap24.hei ? levelMap24.collisions[i6 + n76 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i6 + n76 * levelMap24.wid] & 4 == 0) {
                                     if (rtFlag1) {
                                         if (rtOwner1._level == null) {
-                                            var1290 = null;
+                                            levelMap25 = null;
                                         } else {
-                                            var1290 = rtOwner1._level.map;
+                                            levelMap25 = rtOwner1._level.map;
                                         }
-                                        if (var1252 >= 0 && var1252 < var1290.wid && var1124 >= 0 && var1124 < var1290.hei) {
-                                            var1301 = var1290.collisions[var1252 + var1124 * var1290.wid];
-                                            if (var1301 & 8 != 0) {
-                                                if (var1290.hasColl(var1252, var1124 + 1)) {
-                                                    var rtIndex = var1124 - 1;
-                                                    var1345 = var1252 >= 0 && var1252 < var1290.wid && rtIndex >= 0 && rtIndex < var1290.hei && var1290.collisions[var1252 + (rtIndex) * var1290.wid] & 512 != 0;
+                                        if (i6 >= 0 && i6 < levelMap25.wid && n76 >= 0 && n76 < levelMap25.hei) {
+                                            collision4 = levelMap25.collisions[i6 + n76 * levelMap25.wid];
+                                            if (collision4 & 8 != 0) {
+                                                if (levelMap25.hasColl(i6, n76 + 1)) {
+                                                    var rtIndex = n76 - 1;
+                                                    flag28 = i6 >= 0 && i6 < levelMap25.wid && rtIndex >= 0 && rtIndex < levelMap25.hei && levelMap25.collisions[i6 + (rtIndex) * levelMap25.wid] & 512 != 0;
                                                 } else {
-                                                    var1345 = true;
+                                                    flag28 = true;
                                                 }
                                             } else {
-                                                var1345 = false;
+                                                flag28 = false;
                                             }
                                         } else {
-                                            var1345 = false;
+                                            flag28 = false;
                                         }
                                     } else {
-                                        var1345 = false;
+                                        flag28 = false;
                                     }
                                 } else {
-                                    var1345 = true;
+                                    flag28 = true;
                                 }
-                                var var1355: Bool;
-                                if (!var1345) {
-                                    var var1347: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
-                                    var var1349: Int;
-                                    var1349 = cast(rtLimit1, Int);
+                                var flag29: Bool;
+                                if (!flag28) {
+                                    var levelMap26: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
+                                    var rtLimit9: Int;
+                                    rtLimit9 = cast(rtLimit1, Int);
                                     var wid13: Int;
-                                    var var1352: Int;
-                                    var1352 = var1252 + var1124 * var1347.wid;
-                                    if (var1352 >= var1347.fastSpots.length) {
-                                        var1355 = false;
+                                    var n86: Int;
+                                    n86 = i6 + n76 * levelMap26.wid;
+                                    if (n86 >= levelMap26.fastSpots.length) {
+                                        flag29 = false;
                                     } else {
                                         var fastSpots5: Array<SpotFlags>;
-                                        var var1358: SpotFlags;
-                                        var1358 = var1347.fastSpots[var1352];
-                                        if (var1358 != null && (var1349 > 31 ? var1358.high : var1358.low) & 1 << var1349 != 0) { var1355 = true; } else { var1355 = false; }
+                                        var fastSpot8: SpotFlags;
+                                        fastSpot8 = levelMap26.fastSpots[n86];
+                                        if (fastSpot8 != null && (rtLimit9 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit9 != 0) { flag29 = true; } else { flag29 = false; }
                                     }
                                 } else {
-                                    var1355 = true;
+                                    flag29 = true;
                                 }
-                                if (!var1355) {
-                                    var1126 = false;
+                                if (!flag29) {
+                                    flag26 = false;
                                     break;
                                 }
-                                var var1368: Int;
-                                var1368 = var1123 - var1119;
-                                var1123 = var1368;
-                                if (var1368 < 0) {
-                                    var1124 += var1125;
-                                    var1123 += var1114;
+                                var n87: Int;
+                                n87 = n75 - n73;
+                                n75 = n87;
+                                if (n87 < 0) {
+                                    n76 += n77;
+                                    n75 += n71;
                                 }
                             }
                         }
-                        var824 = var1126;
+                        flag18 = flag26;
                     }
                 } else {
-                    var var1372: Int;
-                    var1372 = var833;
-                    var var1373: Int;
-                    var1373 = var846;
-                    var var1374: Int;
-                    var1374 = var855;
-                    var var1375: Int;
-                    var1375 = var868;
-                    var var1376: ((Int, Int) -> Bool) = (rtFlag1 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(var1376(var833, var846) && var1376(var855, var868))) {
-                        var824 = false;
+                    var n88: Int;
+                    n88 = n55;
+                    var n89: Int;
+                    n89 = n56;
+                    var n90: Int;
+                    n90 = n57;
+                    var n91: Int;
+                    n91 = n58;
+                    var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool) = (rtFlag1 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                    if (!(isPositionEmptyWithoutOneWay2(n55, n56) && isPositionEmptyWithoutOneWay2(n57, n58))) {
+                        flag18 = false;
                     } else {
-                        var var1380: Int;
-                        var1380 = var868 - var846;
-                        var var1381: Int;
-                        var1381 = var855 - var833;
-                        var var1383: Int;
-                        var1383 = (var1380 < 0 ? -var1380 : var1380);
-                        var var1385: Int;
-                        var1385 = (var1381 < 0 ? -var1381 : var1381);
-                        var var1386: Bool;
-                        var1386 = var1383 > var1385;
-                        if (var1386) {
-                            var1372 = var846;
-                            var1373 = var833;
-                            var1374 = var868;
-                            var1375 = var855;
+                        var n92: Int;
+                        n92 = n58 - n56;
+                        var n93: Int;
+                        n93 = n57 - n55;
+                        var n94: Int;
+                        n94 = (n92 < 0 ? -n92 : n92);
+                        var n95: Int;
+                        n95 = (n93 < 0 ? -n93 : n93);
+                        var flag30: Bool;
+                        flag30 = n94 > n95;
+                        if (flag30) {
+                            n88 = n56;
+                            n89 = n55;
+                            n90 = n58;
+                            n91 = n57;
                         }
-                        if (var1374 < var1372) {
-                            var var1387: Int;
-                            var1387 = var1372;
-                            var1372 = var1374;
-                            var1374 = var1387;
-                            var var1388: Int;
-                            var1388 = var1373;
-                            var1373 = var1375;
-                            var1375 = var1388;
+                        if (n90 < n88) {
+                            var n96: Int;
+                            n96 = n88;
+                            n88 = n90;
+                            n90 = n96;
+                            var n97: Int;
+                            n97 = n89;
+                            n89 = n91;
+                            n91 = n97;
                         }
-                        var var1389: Int;
-                        var1389 = var1374 - var1372;
-                        var var1390: Int;
-                        var1390 = var1375 - var1373;
-                        var var1394: Int;
-                        var var1394T: Int = (var1390 < 0 ? -var1390 : var1390);
-                        var1394 = Math.floor(var1394T);
-                        var var1398: Int;
-                        var1398 = Math.floor(var1389 / 2.0);
-                        var var1399: Int;
-                        var1399 = var1373;
-                        var var1400: Int;
-                        var1400 = (var1373 < var1375 ? 1 : -1);
-                        var var1401: Bool;
-                        var1401 = true;
-                        if (var1386) {
-                            var var1404: Int;
-                            for (var1405 in var1372...(var1374 + 1)) {
-                                var var1406: Bool;
-                                var1406 = var1376(var1399, var1405);
-                                if (!var1406) {
-                                    var1401 = false;
+                        var n98: Int;
+                        n98 = n90 - n88;
+                        var n99: Int;
+                        n99 = n91 - n89;
+                        var n100: Int;
+                        var n101: Int = (n99 < 0 ? -n99 : n99);
+                        n100 = Math.floor(n101);
+                        var n102: Int;
+                        n102 = Math.floor(n98 / 2.0);
+                        var n103: Int;
+                        n103 = n89;
+                        var n104: Int;
+                        n104 = (n89 < n91 ? 1 : -1);
+                        var flag31: Bool;
+                        flag31 = true;
+                        if (flag30) {
+                            var n105: Int;
+                            for (i7 in n88...(n90 + 1)) {
+                                var flag32: Bool;
+                                flag32 = isPositionEmptyWithoutOneWay2(n103, i7);
+                                if (!flag32) {
+                                    flag31 = false;
                                     break;
                                 }
-                                var var1408: Int;
-                                var1408 = var1398 - var1394;
-                                var1398 = var1408;
-                                if (var1408 < 0) {
-                                    var1399 += var1400;
-                                    var1398 += var1389;
+                                var n106: Int;
+                                n106 = n102 - n100;
+                                n102 = n106;
+                                if (n106 < 0) {
+                                    n103 += n104;
+                                    n102 += n98;
                                 }
                             }
                         } else {
-                            var var1414: Int;
-                            for (var1415 in var1372...(var1374 + 1)) {
-                                var var1416: Bool;
-                                var1416 = var1376(var1415, var1399);
-                                if (!var1416) {
-                                    var1401 = false;
+                            var n107: Int;
+                            for (i8 in n88...(n90 + 1)) {
+                                var flag33: Bool;
+                                flag33 = isPositionEmptyWithoutOneWay2(i8, n103);
+                                if (!flag33) {
+                                    flag31 = false;
                                     break;
                                 }
-                                var var1418: Int;
-                                var1418 = var1398 - var1394;
-                                var1398 = var1418;
-                                if (var1418 < 0) {
-                                    var1399 += var1400;
-                                    var1398 += var1389;
+                                var n108: Int;
+                                n108 = n102 - n100;
+                                n102 = n108;
+                                if (n108 < 0) {
+                                    n103 += n104;
+                                    n102 += n98;
                                 }
                             }
                         }
-                        var824 = var1401;
+                        flag18 = flag31;
                     }
                 }
             }
         } else {
-            var824 = false;
+            flag18 = false;
         }
-        if (var824 && !this.isFocused && !this.isOpen) {
+        if (flag18 && !this.isFocused && !this.isOpen) {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
-            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.25, null, 500.0).update(viewport2.updateSizes);
+            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(obj: Dynamic): Void { viewport2.set_zoom(cast(obj, Float)); }, null, 1.25, null, 500.0).update(viewport2.updateSizes);
             this.isFocused = true;
         } else {
             var gameHero5: en.Hero = this._level.game.hero;
-            var var1434: Float;
+            var value7: Float;
             if (gameHero5 == null) {
-                var1434 = 99999.0;
+                value7 = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var var1444: Float;
-                var1444 = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
-                var var1458: Float;
-                var1458 = this.cy + this.yr - roundtripScale * this.hei - (gameHero5.cy + gameHero5.yr - roundtripScale * gameHero5.hei);
-                var1434 = var1444 * var1444 + var1458 * var1458;
+                var value8: Float;
+                value8 = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
+                var value9: Float;
+                value9 = this.cy + this.yr - roundtripScale * this.hei - (gameHero5.cy + gameHero5.yr - roundtripScale * gameHero5.hei);
+                value7 = value8 * value8 + value9 * value9;
             }
-            var var2108: Bool;
-            if (!(100.0 < var1434)) {
+            var flag34: Bool;
+            if (!(100.0 < value7)) {
                 var gameHero6: en.Hero;
                 gameHero6 = this._level.game.hero;
-                var var1493: Bool;
+                var hasColl3: Bool;
                 var rtFlag2:Bool = false;
                 var rtLimit2:Null<Int> = null;
                 var rtOwner2:Entity = this;
                 if (Std.is(gameHero6, en.inter.Door) || Std.is(gameHero6, en.active.EtheralDoorSocle)) {
-                    var var1473: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap27: LevelMap = (this._level == null ? null : this._level.map);
                     var cx4: Int;
                     cx4 = gameHero6.cx;
                     var cy4: Int;
                     cy4 = gameHero6.cy;
-                    var1493 = var1473.hasColl(cx4, cy4);
+                    hasColl3 = levelMap27.hasColl(cx4, cy4);
                 } else {
-                    var1493 = false;
+                    hasColl3 = false;
                 }
-                var var1509: Bool;
-                if (var1493) {
-                    var1509 = super.sightCheckCase(gameHero6.cx - 1, gameHero6.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero6.cx + 1, gameHero6.cy, (null : Null<Int>));
+                var flag35: Bool;
+                if (hasColl3) {
+                    flag35 = super.sightCheckCase(gameHero6.cx - 1, gameHero6.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero6.cx + 1, gameHero6.cy, (null : Null<Int>));
                 } else {
-                    var var1518: Int;
-                    var1518 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                    var var1531: Int;
-                    var1531 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var var1540: Int;
-                    var1540 = Std.int((gameHero6.cx + gameHero6.xr) * 24.0 / 24.0);
-                    var var1553: Int;
-                    var1553 = Std.int(((gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5) / 24.0);
+                    var n109: Int;
+                    n109 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                    var n110: Int;
+                    n110 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var n111: Int;
+                    n111 = Std.int((gameHero6.cx + gameHero6.xr) * 24.0 / 24.0);
+                    var n112: Int;
+                    n112 = Std.int(((gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5) / 24.0);
                     if (rtLimit2 != null) {
-                        var var1554: Int;
-                        var1554 = var1518;
-                        var var1555: Int;
-                        var1555 = var1531;
-                        var var1556: Int;
-                        var1556 = var1540;
-                        var var1557: Int;
-                        var1557 = var1553;
-                        var var1559: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var var1595: LevelMap;
-                        var var1650: Bool;
-                        if (!(var1518 >= 0 && var1518 < var1559.wid && var1531 >= 0 && var1531 < var1559.hei) || var1559.hasColl(var1518, var1531) && var1559.collisions[var1518 + var1531 * var1559.wid] & 4 == 0) {
+                        var n113: Int;
+                        n113 = n109;
+                        var n114: Int;
+                        n114 = n110;
+                        var n115: Int;
+                        n115 = n111;
+                        var n116: Int;
+                        n116 = n112;
+                        var levelMap28: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap29: LevelMap;
+                        var flag36: Bool;
+                        if (!(n109 >= 0 && n109 < levelMap28.wid && n110 >= 0 && n110 < levelMap28.hei) || levelMap28.hasColl(n109, n110) && levelMap28.collisions[n109 + n110 * levelMap28.wid] & 4 == 0) {
                             if (rtFlag2) {
                                 if ((this : Entity)._level == null) {
-                                    var1595 = null;
+                                    levelMap29 = null;
                                 } else {
-                                    var1595 = (this : Entity)._level.map;
+                                    levelMap29 = (this : Entity)._level.map;
                                 }
-                                if (var1518 >= 0 && var1518 < var1595.wid && var1531 >= 0 && var1531 < var1595.hei) {
-                                    if (var1595.collisions[var1518 + var1531 * var1595.wid] & 8 != 0) {
-                                        if (var1595.hasColl(var1518, var1531 + 1)) {
-                                            var rtIndex = var1531 - 1;
-                                            var1650 = var1518 >= 0 && var1518 < var1595.wid && rtIndex >= 0 && rtIndex < var1595.hei && var1595.collisions[var1518 + (rtIndex) * var1595.wid] & 512 != 0;
+                                if (n109 >= 0 && n109 < levelMap29.wid && n110 >= 0 && n110 < levelMap29.hei) {
+                                    if (levelMap29.collisions[n109 + n110 * levelMap29.wid] & 8 != 0) {
+                                        if (levelMap29.hasColl(n109, n110 + 1)) {
+                                            var rtIndex = n110 - 1;
+                                            flag36 = n109 >= 0 && n109 < levelMap29.wid && rtIndex >= 0 && rtIndex < levelMap29.hei && levelMap29.collisions[n109 + (rtIndex) * levelMap29.wid] & 512 != 0;
                                         } else {
-                                            var1650 = true;
+                                            flag36 = true;
                                         }
                                     } else {
-                                        var1650 = false;
+                                        flag36 = false;
                                     }
                                 } else {
-                                    var1650 = false;
+                                    flag36 = false;
                                 }
                             } else {
-                                var1650 = false;
+                                flag36 = false;
                             }
                         } else {
-                            var1650 = true;
+                            flag36 = true;
                         }
-                        var var1660: Bool;
-                        if (!var1650) {
-                            var var1652: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            var var1654: Int;
-                            var1654 = cast(rtLimit2, Int);
-                            var var1657: Int;
-                            var1657 = var1518 + var1531 * var1652.wid;
-                            if (var1657 >= var1652.fastSpots.length) {
-                                var1660 = false;
+                        var flag37: Bool;
+                        if (!flag36) {
+                            var levelMap30: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var rtLimit10: Int;
+                            rtLimit10 = cast(rtLimit2, Int);
+                            var n117: Int;
+                            n117 = n109 + n110 * levelMap30.wid;
+                            if (n117 >= levelMap30.fastSpots.length) {
+                                flag37 = false;
                             } else {
-                                var var1663: SpotFlags;
-                                var1663 = var1652.fastSpots[var1657];
-                                if (var1663 != null && (var1654 > 31 ? var1663.high : var1663.low) & 1 << var1654 != 0) { var1660 = true; } else { var1660 = false; }
+                                var fastSpot9: SpotFlags;
+                                fastSpot9 = levelMap30.fastSpots[n117];
+                                if (fastSpot9 != null && (rtLimit10 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << rtLimit10 != 0) { flag37 = true; } else { flag37 = false; }
                             }
                         } else {
-                            var1660 = true;
+                            flag37 = true;
                         }
-                        var var1787: Bool;
-                        if (var1660) {
-                            var var1673: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            var var1709: LevelMap;
-                            var var1764: Bool;
-                            if (!(var1540 >= 0 && var1540 < var1673.wid && var1553 >= 0 && var1553 < var1673.hei) || var1673.hasColl(var1540, var1553) && var1673.collisions[var1540 + var1553 * var1673.wid] & 4 == 0) {
+                        var flag38: Bool;
+                        if (flag37) {
+                            var levelMap31: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var levelMap32: LevelMap;
+                            var flag39: Bool;
+                            if (!(n111 >= 0 && n111 < levelMap31.wid && n112 >= 0 && n112 < levelMap31.hei) || levelMap31.hasColl(n111, n112) && levelMap31.collisions[n111 + n112 * levelMap31.wid] & 4 == 0) {
                                 if (rtFlag2) {
                                     if ((this : Entity)._level == null) {
-                                        var1709 = null;
+                                        levelMap32 = null;
                                     } else {
-                                        var1709 = (this : Entity)._level.map;
+                                        levelMap32 = (this : Entity)._level.map;
                                     }
-                                    if (var1540 >= 0 && var1540 < var1709.wid && var1553 >= 0 && var1553 < var1709.hei) {
-                                        if (var1709.collisions[var1540 + var1553 * var1709.wid] & 8 != 0) {
-                                            if (var1709.hasColl(var1540, var1553 + 1)) {
-                                                var rtIndex = var1553 - 1;
-                                                var1764 = var1540 >= 0 && var1540 < var1709.wid && rtIndex >= 0 && rtIndex < var1709.hei && var1709.collisions[var1540 + (rtIndex) * var1709.wid] & 512 != 0;
+                                    if (n111 >= 0 && n111 < levelMap32.wid && n112 >= 0 && n112 < levelMap32.hei) {
+                                        if (levelMap32.collisions[n111 + n112 * levelMap32.wid] & 8 != 0) {
+                                            if (levelMap32.hasColl(n111, n112 + 1)) {
+                                                var rtIndex = n112 - 1;
+                                                flag39 = n111 >= 0 && n111 < levelMap32.wid && rtIndex >= 0 && rtIndex < levelMap32.hei && levelMap32.collisions[n111 + (rtIndex) * levelMap32.wid] & 512 != 0;
                                             } else {
-                                                var1764 = true;
+                                                flag39 = true;
                                             }
                                         } else {
-                                            var1764 = false;
+                                            flag39 = false;
                                         }
                                     } else {
-                                        var1764 = false;
+                                        flag39 = false;
                                     }
                                 } else {
-                                    var1764 = false;
+                                    flag39 = false;
                                 }
                             } else {
-                                var1764 = true;
+                                flag39 = true;
                             }
-                            var var1774: Bool;
-                            if (!var1764) {
-                                var var1766: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                                var var1768: Int;
-                                var1768 = cast(rtLimit2, Int);
-                                var var1771: Int;
-                                var1771 = var1540 + var1553 * var1766.wid;
-                                if (var1771 >= var1766.fastSpots.length) {
-                                    var1774 = false;
+                            var flag40: Bool;
+                            if (!flag39) {
+                                var levelMap33: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                                var rtLimit11: Int;
+                                rtLimit11 = cast(rtLimit2, Int);
+                                var n118: Int;
+                                n118 = n111 + n112 * levelMap33.wid;
+                                if (n118 >= levelMap33.fastSpots.length) {
+                                    flag40 = false;
                                 } else {
-                                    var var1777: SpotFlags;
-                                    var1777 = var1766.fastSpots[var1771];
-                                    if (var1777 != null && (var1768 > 31 ? var1777.high : var1777.low) & 1 << var1768 != 0) { var1774 = true; } else { var1774 = false; }
+                                    var fastSpot10: SpotFlags;
+                                    fastSpot10 = levelMap33.fastSpots[n118];
+                                    if (fastSpot10 != null && (rtLimit11 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << rtLimit11 != 0) { flag40 = true; } else { flag40 = false; }
                                 }
                             } else {
-                                var1774 = true;
+                                flag40 = true;
                             }
-                            var1787 = !var1774;
+                            flag38 = !flag40;
                         } else {
-                            var1787 = true;
+                            flag38 = true;
                         }
-                        if (var1787) {
-                            var1509 = false;
+                        if (flag38) {
+                            flag35 = false;
                         } else {
-                            var var1790: Int;
-                            var1790 = var1553 - var1531;
-                            var var1791: Int;
-                            var1791 = var1540 - var1518;
-                            var var1793: Int;
-                            var1793 = (var1790 < 0 ? -var1790 : var1790);
-                            var var1795: Int;
-                            var1795 = (var1791 < 0 ? -var1791 : var1791);
-                            var var1796: Bool;
-                            var1796 = var1793 > var1795;
-                            if (var1796) {
-                                var1554 = var1531;
-                                var1555 = var1518;
-                                var1556 = var1553;
-                                var1557 = var1540;
+                            var n119: Int;
+                            n119 = n112 - n110;
+                            var n120: Int;
+                            n120 = n111 - n109;
+                            var n121: Int;
+                            n121 = (n119 < 0 ? -n119 : n119);
+                            var n122: Int;
+                            n122 = (n120 < 0 ? -n120 : n120);
+                            var flag41: Bool;
+                            flag41 = n121 > n122;
+                            if (flag41) {
+                                n113 = n110;
+                                n114 = n109;
+                                n115 = n112;
+                                n116 = n111;
                             }
-                            if (var1556 < var1554) {
-                                var var1797: Int;
-                                var1797 = var1554;
-                                var1554 = var1556;
-                                var1556 = var1797;
-                                var var1798: Int;
-                                var1798 = var1555;
-                                var1555 = var1557;
-                                var1557 = var1798;
+                            if (n115 < n113) {
+                                var n123: Int;
+                                n123 = n113;
+                                n113 = n115;
+                                n115 = n123;
+                                var n124: Int;
+                                n124 = n114;
+                                n114 = n116;
+                                n116 = n124;
                             }
-                            var var1799: Int;
-                            var1799 = var1556 - var1554;
-                            var var1800: Int;
-                            var1800 = var1557 - var1555;
-                            var var1804: Int;
-                            var var1804T: Int = (var1800 < 0 ? -var1800 : var1800);
-                            var1804 = Math.floor(var1804T);
-                            var var1808: Int;
-                            var1808 = Math.floor(var1799 / 2.0);
-                            var var1809: Int;
-                            var1809 = var1555;
-                            var var1810: Int;
-                            var1810 = (var1555 < var1557 ? 1 : -1);
-                            var var1811: Bool;
-                            var1811 = true;
-                            if (var1796) {
-                                var var1814: Int;
-                                for (var1815 in var1554...(var1556 + 1)) {
-                                    var var1817: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
-                                    var var1853: LevelMap;
-                                    var var1859: Array<Int>;
-                                    var var1860: Int;
-                                    var var1862: Int;
-                                    var var1864: Int;
-                                    var var1908: Bool;
-                                    if (!(var1809 >= 0 && var1809 < var1817.wid && var1815 >= 0 && var1815 < var1817.hei) || (var1809 >= 0 && var1809 < var1817.wid && var1815 >= 0 && var1815 < var1817.hei ? var1817.collisions[var1809 + var1815 * var1817.wid] & 1 != 0 : true) && var1817.collisions[var1809 + var1815 * var1817.wid] & 4 == 0) {
+                            var n125: Int;
+                            n125 = n115 - n113;
+                            var n126: Int;
+                            n126 = n116 - n114;
+                            var n127: Int;
+                            var n128: Int = (n126 < 0 ? -n126 : n126);
+                            n127 = Math.floor(n128);
+                            var n129: Int;
+                            n129 = Math.floor(n125 / 2.0);
+                            var n130: Int;
+                            n130 = n114;
+                            var n131: Int;
+                            n131 = (n114 < n116 ? 1 : -1);
+                            var flag42: Bool;
+                            flag42 = true;
+                            if (flag41) {
+                                var n132: Int;
+                                for (i9 in n113...(n115 + 1)) {
+                                    var levelMap34: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                    var levelMap35: LevelMap;
+                                    var list5: Array<Int>;
+                                    var n133: Int;
+                                    var n134: Int;
+                                    var collision5: Int;
+                                    var flag43: Bool;
+                                    if (!(n130 >= 0 && n130 < levelMap34.wid && i9 >= 0 && i9 < levelMap34.hei) || (n130 >= 0 && n130 < levelMap34.wid && i9 >= 0 && i9 < levelMap34.hei ? levelMap34.collisions[n130 + i9 * levelMap34.wid] & 1 != 0 : true) && levelMap34.collisions[n130 + i9 * levelMap34.wid] & 4 == 0) {
                                         if (rtFlag2) {
                                             if (rtOwner2._level == null) {
-                                                var1853 = null;
+                                                levelMap35 = null;
                                             } else {
-                                                var1853 = rtOwner2._level.map;
+                                                levelMap35 = rtOwner2._level.map;
                                             }
-                                            if (var1809 >= 0 && var1809 < var1853.wid && var1815 >= 0 && var1815 < var1853.hei) {
-                                                var1864 = var1853.collisions[var1809 + var1815 * var1853.wid];
-                                                if (var1864 & 8 != 0) {
-                                                    if (var1853.hasColl(var1809, var1815 + 1)) {
-                                                        var rtIndex = var1815 - 1;
-                                                        var1908 = var1809 >= 0 && var1809 < var1853.wid && rtIndex >= 0 && rtIndex < var1853.hei && var1853.collisions[var1809 + (rtIndex) * var1853.wid] & 512 != 0;
+                                            if (n130 >= 0 && n130 < levelMap35.wid && i9 >= 0 && i9 < levelMap35.hei) {
+                                                collision5 = levelMap35.collisions[n130 + i9 * levelMap35.wid];
+                                                if (collision5 & 8 != 0) {
+                                                    if (levelMap35.hasColl(n130, i9 + 1)) {
+                                                        var rtIndex = i9 - 1;
+                                                        flag43 = n130 >= 0 && n130 < levelMap35.wid && rtIndex >= 0 && rtIndex < levelMap35.hei && levelMap35.collisions[n130 + (rtIndex) * levelMap35.wid] & 512 != 0;
                                                     } else {
-                                                        var1908 = true;
+                                                        flag43 = true;
                                                     }
                                                 } else {
-                                                    var1908 = false;
+                                                    flag43 = false;
                                                 }
                                             } else {
-                                                var1908 = false;
+                                                flag43 = false;
                                             }
                                         } else {
-                                            var1908 = false;
+                                            flag43 = false;
                                         }
                                     } else {
-                                        var1908 = true;
+                                        flag43 = true;
                                     }
-                                    var var99: Bool;
-                                    if (!var1908) {
-                                        var var1910: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
-                                        var var1912: Int;
-                                        var1912 = cast(rtLimit2, Int);
+                                    var flag44: Bool;
+                                    if (!flag43) {
+                                        var levelMap36: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                        var rtLimit12: Int;
+                                        rtLimit12 = cast(rtLimit2, Int);
                                         var wid16: Int;
-                                        var var1915: Int;
-                                        var1915 = var1809 + var1815 * var1910.wid;
-                                        if (var1915 >= var1910.fastSpots.length) {
-                                            var99 = false;
+                                        var n135: Int;
+                                        n135 = n130 + i9 * levelMap36.wid;
+                                        if (n135 >= levelMap36.fastSpots.length) {
+                                            flag44 = false;
                                         } else {
                                             var fastSpots6: Array<SpotFlags>;
-                                            var var1920: SpotFlags;
-                                            var1920 = var1910.fastSpots[var1915];
-                                            if (var1920 != null && (var1912 > 31 ? var1920.high : var1920.low) & 1 << var1912 != 0) { var99 = true; } else { var99 = false; }
+                                            var fastSpot11: SpotFlags;
+                                            fastSpot11 = levelMap36.fastSpots[n135];
+                                            if (fastSpot11 != null && (rtLimit12 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << rtLimit12 != 0) { flag44 = true; } else { flag44 = false; }
                                         }
                                     } else {
-                                        var99 = true;
+                                        flag44 = true;
                                     }
-                                    if (!var99) {
-                                        var1811 = false;
+                                    if (!flag44) {
+                                        flag42 = false;
                                         break;
                                     }
-                                    var var1930: Int;
-                                    var1930 = var1808 - var1804;
-                                    var1808 = var1930;
-                                    if (var1930 < 0) {
-                                        var1809 += var1810;
-                                        var1808 += var1799;
+                                    var n136: Int;
+                                    n136 = n129 - n127;
+                                    n129 = n136;
+                                    if (n136 < 0) {
+                                        n130 += n131;
+                                        n129 += n125;
                                     }
                                 }
                             } else {
-                                var var1936: Int;
-                                for (var1937 in var1554...(var1556 + 1)) {
-                                    var var1939: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
-                                    var var1975: LevelMap;
-                                    var var1981: Array<Int>;
-                                    var var1982: Int;
-                                    var var1984: Int;
-                                    var var1986: Int;
-                                    var var2030: Bool;
-                                    if (!(var1937 >= 0 && var1937 < var1939.wid && var1809 >= 0 && var1809 < var1939.hei) || (var1937 >= 0 && var1937 < var1939.wid && var1809 >= 0 && var1809 < var1939.hei ? var1939.collisions[var1937 + var1809 * var1939.wid] & 1 != 0 : true) && var1939.collisions[var1937 + var1809 * var1939.wid] & 4 == 0) {
+                                var n137: Int;
+                                for (i10 in n113...(n115 + 1)) {
+                                    var levelMap37: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                    var levelMap38: LevelMap;
+                                    var list6: Array<Int>;
+                                    var n138: Int;
+                                    var n139: Int;
+                                    var collision6: Int;
+                                    var flag45: Bool;
+                                    if (!(i10 >= 0 && i10 < levelMap37.wid && n130 >= 0 && n130 < levelMap37.hei) || (i10 >= 0 && i10 < levelMap37.wid && n130 >= 0 && n130 < levelMap37.hei ? levelMap37.collisions[i10 + n130 * levelMap37.wid] & 1 != 0 : true) && levelMap37.collisions[i10 + n130 * levelMap37.wid] & 4 == 0) {
                                         if (rtFlag2) {
                                             if (rtOwner2._level == null) {
-                                                var1975 = null;
+                                                levelMap38 = null;
                                             } else {
-                                                var1975 = rtOwner2._level.map;
+                                                levelMap38 = rtOwner2._level.map;
                                             }
-                                            if (var1937 >= 0 && var1937 < var1975.wid && var1809 >= 0 && var1809 < var1975.hei) {
-                                                var1986 = var1975.collisions[var1937 + var1809 * var1975.wid];
-                                                if (var1986 & 8 != 0) {
-                                                    if (var1975.hasColl(var1937, var1809 + 1)) {
-                                                        var rtIndex = var1809 - 1;
-                                                        var2030 = var1937 >= 0 && var1937 < var1975.wid && rtIndex >= 0 && rtIndex < var1975.hei && var1975.collisions[var1937 + (rtIndex) * var1975.wid] & 512 != 0;
+                                            if (i10 >= 0 && i10 < levelMap38.wid && n130 >= 0 && n130 < levelMap38.hei) {
+                                                collision6 = levelMap38.collisions[i10 + n130 * levelMap38.wid];
+                                                if (collision6 & 8 != 0) {
+                                                    if (levelMap38.hasColl(i10, n130 + 1)) {
+                                                        var rtIndex = n130 - 1;
+                                                        flag45 = i10 >= 0 && i10 < levelMap38.wid && rtIndex >= 0 && rtIndex < levelMap38.hei && levelMap38.collisions[i10 + (rtIndex) * levelMap38.wid] & 512 != 0;
                                                     } else {
-                                                        var2030 = true;
+                                                        flag45 = true;
                                                     }
                                                 } else {
-                                                    var2030 = false;
+                                                    flag45 = false;
                                                 }
                                             } else {
-                                                var2030 = false;
+                                                flag45 = false;
                                             }
                                         } else {
-                                            var2030 = false;
+                                            flag45 = false;
                                         }
                                     } else {
-                                        var2030 = true;
+                                        flag45 = true;
                                     }
-                                    var var2040: Bool;
-                                    if (!var2030) {
-                                        var var2032: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
-                                        var var2034: Int;
-                                        var2034 = cast(rtLimit2, Int);
+                                    var flag46: Bool;
+                                    if (!flag45) {
+                                        var levelMap39: LevelMap = (rtOwner2._level == null ? null : rtOwner2._level.map);
+                                        var rtLimit13: Int;
+                                        rtLimit13 = cast(rtLimit2, Int);
                                         var wid19: Int;
-                                        var var2037: Int;
-                                        var2037 = var1937 + var1809 * var2032.wid;
-                                        if (var2037 >= var2032.fastSpots.length) {
-                                            var2040 = false;
+                                        var n140: Int;
+                                        n140 = i10 + n130 * levelMap39.wid;
+                                        if (n140 >= levelMap39.fastSpots.length) {
+                                            flag46 = false;
                                         } else {
                                             var fastSpots7: Array<SpotFlags>;
-                                            var var2043: SpotFlags;
-                                            var2043 = var2032.fastSpots[var2037];
-                                            if (var2043 != null && (var2034 > 31 ? var2043.high : var2043.low) & 1 << var2034 != 0) { var2040 = true; } else { var2040 = false; }
+                                            var fastSpot12: SpotFlags;
+                                            fastSpot12 = levelMap39.fastSpots[n140];
+                                            if (fastSpot12 != null && (rtLimit13 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << rtLimit13 != 0) { flag46 = true; } else { flag46 = false; }
                                         }
                                     } else {
-                                        var2040 = true;
+                                        flag46 = true;
                                     }
-                                    if (!var2040) {
-                                        var1811 = false;
+                                    if (!flag46) {
+                                        flag42 = false;
                                         break;
                                     }
-                                    var var2053: Int;
-                                    var2053 = var1808 - var1804;
-                                    var1808 = var2053;
-                                    if (var2053 < 0) {
-                                        var1809 += var1810;
-                                        var1808 += var1799;
+                                    var n141: Int;
+                                    n141 = n129 - n127;
+                                    n129 = n141;
+                                    if (n141 < 0) {
+                                        n130 += n131;
+                                        n129 += n125;
                                     }
                                 }
                             }
-                            var1509 = var1811;
+                            flag35 = flag42;
                         }
                     } else {
-                        var var2057: Int;
-                        var2057 = var1518;
-                        var var2058: Int;
-                        var2058 = var1531;
-                        var var2059: Int;
-                        var2059 = var1540;
-                        var var2060: Int;
-                        var2060 = var1553;
-                        var var2061: ((Int, Int) -> Bool) = (rtFlag2 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                        if (!(var2061(var1518, var1531) && var2061(var1540, var1553))) {
-                            var1509 = false;
+                        var n142: Int;
+                        n142 = n109;
+                        var n143: Int;
+                        n143 = n110;
+                        var n144: Int;
+                        n144 = n111;
+                        var n145: Int;
+                        n145 = n112;
+                        var isPositionEmptyWithoutOneWay3: ((Int, Int) -> Bool) = (rtFlag2 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                        if (!(isPositionEmptyWithoutOneWay3(n109, n110) && isPositionEmptyWithoutOneWay3(n111, n112))) {
+                            flag35 = false;
                         } else {
-                            var var2065: Int;
-                            var2065 = var1553 - var1531;
-                            var var2066: Int;
-                            var2066 = var1540 - var1518;
-                            var var2068: Int;
-                            var2068 = (var2065 < 0 ? -var2065 : var2065);
-                            var var2070: Int;
-                            var2070 = (var2066 < 0 ? -var2066 : var2066);
-                            var var2071: Bool;
-                            var2071 = var2068 > var2070;
-                            if (var2071) {
-                                var2057 = var1531;
-                                var2058 = var1518;
-                                var2059 = var1553;
-                                var2060 = var1540;
+                            var n146: Int;
+                            n146 = n112 - n110;
+                            var n147: Int;
+                            n147 = n111 - n109;
+                            var n148: Int;
+                            n148 = (n146 < 0 ? -n146 : n146);
+                            var n149: Int;
+                            n149 = (n147 < 0 ? -n147 : n147);
+                            var flag47: Bool;
+                            flag47 = n148 > n149;
+                            if (flag47) {
+                                n142 = n110;
+                                n143 = n109;
+                                n144 = n112;
+                                n145 = n111;
                             }
-                            if (var2059 < var2057) {
-                                var var2072: Int;
-                                var2072 = var2057;
-                                var2057 = var2059;
-                                var2059 = var2072;
-                                var var2073: Int;
-                                var2073 = var2058;
-                                var2058 = var2060;
-                                var2060 = var2073;
+                            if (n144 < n142) {
+                                var n150: Int;
+                                n150 = n142;
+                                n142 = n144;
+                                n144 = n150;
+                                var n151: Int;
+                                n151 = n143;
+                                n143 = n145;
+                                n145 = n151;
                             }
-                            var var2074: Int;
-                            var2074 = var2059 - var2057;
-                            var var2075: Int;
-                            var2075 = var2060 - var2058;
-                            var var2079: Int;
-                            var var2079T: Int = (var2075 < 0 ? -var2075 : var2075);
-                            var2079 = Math.floor(var2079T);
-                            var var2083: Int;
-                            var2083 = Math.floor(var2074 / 2.0);
-                            var var2084: Int;
-                            var2084 = var2058;
-                            var var2085: Int;
-                            var2085 = (var2058 < var2060 ? 1 : -1);
-                            var var2086: Bool;
-                            var2086 = true;
-                            if (var2071) {
-                                var var2089: Int;
-                                for (var2090 in var2057...(var2059 + 1)) {
-                                    var var2091: Bool;
-                                    var2091 = var2061(var2084, var2090);
-                                    if (!var2091) {
-                                        var2086 = false;
+                            var n152: Int;
+                            n152 = n144 - n142;
+                            var n153: Int;
+                            n153 = n145 - n143;
+                            var n154: Int;
+                            var n155: Int = (n153 < 0 ? -n153 : n153);
+                            n154 = Math.floor(n155);
+                            var n156: Int;
+                            n156 = Math.floor(n152 / 2.0);
+                            var n157: Int;
+                            n157 = n143;
+                            var n158: Int;
+                            n158 = (n143 < n145 ? 1 : -1);
+                            var flag48: Bool;
+                            flag48 = true;
+                            if (flag47) {
+                                var n159: Int;
+                                for (i11 in n142...(n144 + 1)) {
+                                    var flag49: Bool;
+                                    flag49 = isPositionEmptyWithoutOneWay3(n157, i11);
+                                    if (!flag49) {
+                                        flag48 = false;
                                         break;
                                     }
-                                    var var2093: Int;
-                                    var2093 = var2083 - var2079;
-                                    var2083 = var2093;
-                                    if (var2093 < 0) {
-                                        var2084 += var2085;
-                                        var2083 += var2074;
+                                    var n160: Int;
+                                    n160 = n156 - n154;
+                                    n156 = n160;
+                                    if (n160 < 0) {
+                                        n157 += n158;
+                                        n156 += n152;
                                     }
                                 }
                             } else {
-                                var var2099: Int;
-                                for (var2100 in var2057...(var2059 + 1)) {
-                                    var var2101: Bool;
-                                    var2101 = var2061(var2100, var2084);
-                                    if (!var2101) {
-                                        var2086 = false;
+                                var n161: Int;
+                                for (i12 in n142...(n144 + 1)) {
+                                    var flag50: Bool;
+                                    flag50 = isPositionEmptyWithoutOneWay3(i12, n157);
+                                    if (!flag50) {
+                                        flag48 = false;
                                         break;
                                     }
-                                    var var2103: Int;
-                                    var2103 = var2083 - var2079;
-                                    var2083 = var2103;
-                                    if (var2103 < 0) {
-                                        var2084 += var2085;
-                                        var2083 += var2074;
+                                    var n162: Int;
+                                    n162 = n156 - n154;
+                                    n156 = n162;
+                                    if (n162 < 0) {
+                                        n157 += n158;
+                                        n156 += n152;
                                     }
                                 }
                             }
-                            var1509 = var2086;
+                            flag35 = flag48;
                         }
                     }
                 }
-                var2108 = !var1509;
+                flag34 = !flag35;
             } else {
-                var2108 = true;
+                flag34 = true;
             }
-            if (var2108 && this.isFocused) {
+            if (flag34 && this.isFocused) {
                 var viewport3: Viewport;
                 viewport3 = this._level.viewport;
                 var tw3: Tweenie;
                 tw3 = viewport3.tw;
 
-                tw3.create_(function(): Dynamic { return viewport3.zoom; }, function(var1: Dynamic): Void { viewport3.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport3.updateSizes);
+                tw3.create_(function(): Dynamic { return viewport3.zoom; }, function(obj: Dynamic): Void { viewport3.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport3.updateSizes);
                 this.isFocused = false;
             }
         }
@@ -2045,24 +2045,24 @@ class BossRushChest extends en.Interactive {
         var popDir: Int = -1;
         this.dx = -popDir * 0.25;
         this.dy = -0.1;
-        var var9: Null<Float> = 0.3;
-        var var10: Null<Float> = 0.6;
-        if (var10 == null) {
-            var10 = 0.1;
+        var value: Null<Float> = 0.3;
+        var value2: Null<Float> = 0.6;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var9 == null) {
-            var9 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(8936388, cast(var9, Float), 0.04, cast(var10, Float), cast(var10, Float) * 1.5, null);
+        this._level.fx.customMask(8936388, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(855638016, 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function(): Void { FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null); }, 0.2);
-        var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        var viewport: Viewport = this._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
         this.isFocused = false;
-        var spr2: HSprite = this.spr;
-        spr2.set(null, "chestBossRushOpen");
+        var spr: HSprite = this.spr;
+        spr.set(null, "chestBossRushOpen");
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/inter/bossrush_chest.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);

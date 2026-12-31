@@ -38,23 +38,23 @@ class QueenRapier extends tool.Cooldown.Weapon {
 
     public function get_sliceLength(): Float {
         var propsDistance: Float = cast(this.itemInf.props.distance, Float);
-        var var17: Null<Float> = (this.item.hasAffix("SuperSlice") ? (cast Data.affix.byId.get("SuperSlice") : Rows.AffixRow).props.multiplier : cast 1);
-        return propsDistance * cast(var17, Float);
+        var multiplier: Null<Float> = (this.item.hasAffix("SuperSlice") ? (cast Data.affix.byId.get("SuperSlice") : Rows.AffixRow).props.multiplier : cast 1);
+        return propsDistance * cast(multiplier, Float);
     }
 
     public override function get_shootX(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 16;
+        var owner: en.Hero = this.owner;
+        return (owner.cx + owner.xr) * 24.0 + this.owner.dir * 16;
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5;
     }
 
     public function getStrikeAngle(c: Int): Float {
-        var var2: Float = (this.owner.dir > 0 ? 0.0 : Math.PI);
-        return var2 + this.owner.dir * cast(this.wInfos.strikeChain[c].props.angle, Float);
+        var pi: Float = (this.owner.dir > 0 ? 0.0 : Math.PI);
+        return pi + this.owner.dir * cast(this.wInfos.strikeChain[c].props.angle, Float);
     }
 
     public override function onExecute(): Bool {
@@ -64,32 +64,32 @@ class QueenRapier extends tool.Cooldown.Weapon {
             this.owner.cancelVelocities();
         } else {
             var owner2: en.Hero = this.owner;
-            var var34: Float = 0.1 * this.owner.dir;
+            var value: Float = 0.1 * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var37: Int;
-                var37 = (var34 > 0.0 ? 1 : -1);
-                var var45: Float;
-                var45 = 0.5 + (owner2.dx + owner2.bdx + (var34 < 0.0 ? -var34 : var34)) * 5.0;
-                var var47: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var47 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var51: Float;
-                    var51 = owner2.cx + owner2.xr;
-                    var var53: Int;
-                    if (var37 == -1) {
-                        var53 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var53 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var60: Float;
-                    var60 = var51 - var53;
-                    var47 = (var60 < 0.0 ? -var60 : var60);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var45 < var47) {
-                    (cast owner2 : Entity).bump(var34, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -99,8 +99,8 @@ class QueenRapier extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var65: tool.Team = owner3._team;
-            e = var65.opponentsIterator.reset(var65);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -136,20 +136,20 @@ class QueenRapier extends tool.Cooldown.Weapon {
     }
 
     public function queenStrike(target: Entity, x: Float, y: Float, angle: Float): Void {
-        var var14: Bool;
+        var flag: Bool;
         if (target != null && target.life > 0 && !target.destroyed) {
             var targetCd: tool.Cooldown = target.cd;
-            var var103: Float = 0.1 * target.cd.baseFps;
+            var value: Float = 0.1 * target.cd.baseFps;
             if (targetCd.fastCheck.exists(1390411776)) {
-                var14 = true;
+                flag = true;
             } else {
-                targetCd._setF(1390411776, var103, false);
-                var14 = false;
+                targetCd._setF(1390411776, value, false);
+                flag = false;
             }
         } else {
-            var14 = true;
+            flag = true;
         }
-        if (var14) {
+        if (flag) {
             return;
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -256,14 +256,14 @@ class QueenRapier extends tool.Cooldown.Weapon {
 
     public function queenStrikeTrigger(): Void {
         var owner5: en.Hero = this.owner;
-        var var113: Float = (owner5.cx + owner5.xr) * 24.0 + cast(super.get_curSkillInf().props.offsetX, Float) * this.owner.dir * 24.0;
+        var value: Float = (owner5.cx + owner5.xr) * 24.0 + cast(super.get_curSkillInf().props.offsetX, Float) * this.owner.dir * 24.0;
         var owner6: en.Hero = this.owner;
-        var var130: Float = (owner6.cy + owner6.yr) * 24.0 - owner6.hei * 0.5 + cast(super.get_curSkillInf().props.offsetY, Float) * 24.0;
+        var value2: Float = (owner6.cy + owner6.yr) * 24.0 - owner6.hei * 0.5 + cast(super.get_curSkillInf().props.offsetY, Float) * 24.0;
         var angle: Float = this.getStrikeAngle(super.get_cycle());
-        var x1: Float = var113 + Math.cos(angle) * this.get_sliceLength();
-        var y1: Float = var130 + Math.sin(angle) * this.get_sliceLength();
-        var x2: Float = var113 - Math.cos(angle) * this.get_sliceLength();
-        var y2: Float = var130 - Math.sin(angle) * this.get_sliceLength();
+        var x1: Float = value + Math.cos(angle) * this.get_sliceLength();
+        var y1: Float = value2 + Math.sin(angle) * this.get_sliceLength();
+        var x2: Float = value - Math.cos(angle) * this.get_sliceLength();
+        var y2: Float = value2 - Math.sin(angle) * this.get_sliceLength();
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
         var sin: ((Float) -> Float) = Math.sin;
@@ -296,42 +296,42 @@ class QueenRapier extends tool.Cooldown.Weapon {
         var rpBatch: HSpriteBatch = null;
         var color: Int = 43775;
         var thickness: Float = 1.0;
-        var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            var var58: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam450):
-                    var58 = enumParam450;
+                    enumParam = enumParam450;
                 case Active(enumParam451):
-                    var58 = enumParam451;
+                    enumParam = enumParam451;
                 case Talisman(enumParam452):
-                    var58 = enumParam452;
+                    enumParam = enumParam452;
                 case BagItem(enumParam453):
-                    var58 = enumParam453;
+                    enumParam = enumParam453;
                 case __D_Passive:
-                    var58 = null;
+                    enumParam = null;
                 case Consumable(enumParam454):
-                    var58 = enumParam454;
+                    enumParam = enumParam454;
                 case PreciousLoot(enumParam455):
-                    var58 = enumParam455;
+                    enumParam = enumParam455;
                 case Meta(enumParam456):
-                    var58 = enumParam456;
+                    enumParam = enumParam456;
                 case Perk(enumParam457):
-                    var58 = enumParam457;
+                    enumParam = enumParam457;
                 case Skin(enumParam458):
-                    var58 = enumParam458;
+                    enumParam = enumParam458;
                 case Head(enumParam459):
-                    var58 = enumParam459;
+                    enumParam = enumParam459;
                 case Aspect(enumParam460):
-                    var58 = enumParam460;
+                    enumParam = enumParam460;
                 case BossRushStatueUnlock(enumParam461):
-                    var58 = enumParam461;
+                    enumParam = enumParam461;
             }
-            item2._itemData = dataItem.byId.get(var58);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var duration: Null<Float> = item2._itemData.props.duration;
+        var duration: Null<Float> = item._itemData.props.duration;
         var noFade: Bool = true;
         var alpha: Float = 0.3;
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
@@ -357,15 +357,15 @@ class QueenRapier extends tool.Cooldown.Weapon {
         p.animXr = 0.5;
         p.animYr = 0.5;
         var rtChannelWeight101: Float = 1.0;
-        var var175: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var180: Float = var175 + (((color >>> 16) : UInt) - var175) * rtChannelWeight101;
-        p.r = Std.int((var180 > 0.0 ? var180 + 0.5 : (var180 < 0.0 ? var180 - 0.5 : 0.0))) / 255.0;
-        var var194: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var201: Float = var194 + (((color >>> 8 & 255) : UInt) - var194) * rtChannelWeight101;
-        p.g = Std.int((var201 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0))) / 255.0;
-        var var213: Float = (((16777215 : UInt) & 255) : UInt);
-        var var218: Float = var213 + (((color & 255) : UInt) - var213) * rtChannelWeight101;
-        p.b = Std.int((var218 > 0.0 ? var218 + 0.5 : (var218 < 0.0 ? var218 - 0.5 : 0.0))) / 255.0;
+        var value3: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value4: Float = value3 + (((color >>> 16) : UInt) - value3) * rtChannelWeight101;
+        p.r = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
+        var value5: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value6: Float = value5 + (((color >>> 8 & 255) : UInt) - value5) * rtChannelWeight101;
+        p.g = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
+        var value7: Float = (((16777215 : UInt) & 255) : UInt);
+        var value8: Float = value7 + (((color & 255) : UInt) - value7) * rtChannelWeight101;
+        p.b = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
         p.rotation = ang;
         if (noFade) {
             p.a = alpha;
@@ -382,15 +382,15 @@ class QueenRapier extends tool.Cooldown.Weapon {
         p.animXr = 1.0;
         p.animYr = 0.5;
         var rtChannelWeight125: Float = 1.0;
-        var var265: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var271: Float = var265 + (((color >>> 16) : UInt) - var265) * rtChannelWeight125;
-        p.r = Std.int((var271 > 0.0 ? var271 + 0.5 : (var271 < 0.0 ? var271 - 0.5 : 0.0))) / 255.0;
-        var var286: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var294: Float = var286 + (((color >>> 8 & 255) : UInt) - var286) * rtChannelWeight125;
-        p.g = Std.int((var294 > 0.0 ? var294 + 0.5 : (var294 < 0.0 ? var294 - 0.5 : 0.0))) / 255.0;
-        var var307: Float = (((16777215 : UInt) & 255) : UInt);
-        var var313: Float = var307 + (((color & 255) : UInt) - var307) * rtChannelWeight125;
-        p.b = Std.int((var313 > 0.0 ? var313 + 0.5 : (var313 < 0.0 ? var313 - 0.5 : 0.0))) / 255.0;
+        var value9: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value10: Float = value9 + (((color >>> 16) : UInt) - value9) * rtChannelWeight125;
+        p.r = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) / 255.0;
+        var value11: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value12: Float = value11 + (((color >>> 8 & 255) : UInt) - value11) * rtChannelWeight125;
+        p.g = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
+        var value13: Float = (((16777215 : UInt) & 255) : UInt);
+        var value14: Float = value13 + (((color & 255) : UInt) - value13) * rtChannelWeight125;
+        p.b = Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) / 255.0;
         p.rotation = ang;
         if (noFade) {
             p.a = alpha;
@@ -407,15 +407,15 @@ class QueenRapier extends tool.Cooldown.Weapon {
         p.animXr = 0.0;
         p.animYr = 0.5;
         var rtChannelWeight149: Float = 1.0;
-        var var362: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var368: Float = var362 + (((color >>> 16) : UInt) - var362) * rtChannelWeight149;
-        p.r = Std.int((var368 > 0.0 ? var368 + 0.5 : (var368 < 0.0 ? var368 - 0.5 : 0.0))) / 255.0;
-        var var383: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var391: Float = var383 + (((color >>> 8 & 255) : UInt) - var383) * rtChannelWeight149;
-        p.g = Std.int((var391 > 0.0 ? var391 + 0.5 : (var391 < 0.0 ? var391 - 0.5 : 0.0))) / 255.0;
-        var var404: Float = (((16777215 : UInt) & 255) : UInt);
-        var var410: Float = var404 + (((color & 255) : UInt) - var404) * rtChannelWeight149;
-        p.b = Std.int((var410 > 0.0 ? var410 + 0.5 : (var410 < 0.0 ? var410 - 0.5 : 0.0))) / 255.0;
+        var value15: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value16: Float = value15 + (((color >>> 16) : UInt) - value15) * rtChannelWeight149;
+        p.r = Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0))) / 255.0;
+        var value17: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value18: Float = value17 + (((color >>> 8 & 255) : UInt) - value17) * rtChannelWeight149;
+        p.g = Std.int((value18 > 0.0 ? value18 + 0.5 : (value18 < 0.0 ? value18 - 0.5 : 0.0))) / 255.0;
+        var value19: Float = (((16777215 : UInt) & 255) : UInt);
+        var value20: Float = value19 + (((color & 255) : UInt) - value19) * rtChannelWeight149;
+        p.b = Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) / 255.0;
         p.rotation = ang;
         if (noFade) {
             p.a = alpha;
@@ -433,125 +433,125 @@ class QueenRapier extends tool.Cooldown.Weapon {
         if (owner2._team == null) {
             e = null;
         } else {
-            var var56: tool.Team = owner2._team;
-            e = var56.opponentsIterator.reset(var56);
+            var team: tool.Team = owner2._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
             if (!e1.isOnScreen) {
                 continue;
             }
-            var var70: Float = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
-            if (var70 == 0.0) {
+            var value21: Float = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
+            if (value21 == 0.0) {
                 pt = { x: x1, y: y1 };
             } else {
-                var var101: Float = (((e1.cx + e1.xr) * 24.0 - x1) * (x2 - x1) + ((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - y1) * (y2 - y1)) / var70;
-                var var103: Float = (var101 < 0.0 ? 0.0 : (var101 > 1.0 ? 1.0 : var101));
-                pt = { x: x1 + var103 * (x2 - x1), y: y1 + var103 * (y2 - y1) };
+                var value22: Float = (((e1.cx + e1.xr) * 24.0 - x1) * (x2 - x1) + ((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - y1) * (y2 - y1)) / value21;
+                var value23: Float = (value22 < 0.0 ? 0.0 : (value22 > 1.0 ? 1.0 : value22));
+                pt = { x: x1 + value23 * (x2 - x1), y: y1 + value23 * (y2 - y1) };
             }
-            var var122: Float = (e1.cx + e1.xr) * 24.0 - pt.x;
-            var var134: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - pt.y;
-            var var138: Float = Math.sqrt(var122 * var122 + var134 * var134);
-            if (e1.radius + cast(this.itemInf.props.width, Float) * 24.0 >= var138) {
-                var var148: Int = Std.int(x2 / 24.0);
-                var var23: Int = Std.int(y2 / 24.0);
-                var var159: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                var var171: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+            var value24: Float = (e1.cx + e1.xr) * 24.0 - pt.x;
+            var value25: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - pt.y;
+            var value26: Float = Math.sqrt(value24 * value24 + value25 * value25);
+            if (e1.radius + cast(this.itemInf.props.width, Float) * 24.0 >= value26) {
+                var n: Int = Std.int(x2 / 24.0);
+                var n2: Int = Std.int(y2 / 24.0);
+                var n3: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
+                var n4: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
                 var map2: LevelMap = this.owner._level.map;
-                var var30: LevelMap;
-                var var36: Bool;
-                if (!(var148 >= 0 && var148 < map2.wid && var23 >= 0 && var23 < map2.hei) || map2.hasColl(var148, var23) && map2.collisions[var148 + var23 * map2.wid] & 4 == 0) {
-                        var30 = this.owner._level.map;
-                        if (var148 >= 0 && var148 < var30.wid && var23 >= 0 && var23 < var30.hei) {
-                            if (var30.collisions[var148 + var23 * var30.wid] & 8 != 0) {
-                                if (var30.hasColl(var148, var23 + 1)) {
-                                    var rpAbove = var23 - 1;
-                                    var36 = var148 >= 0 && var148 < var30.wid && rpAbove >= 0 && rpAbove < var30.hei && var30.collisions[var148 + rpAbove * var30.wid] & 512 != 0;
+                var levelMap: LevelMap;
+                var flag: Bool;
+                if (!(n >= 0 && n < map2.wid && n2 >= 0 && n2 < map2.hei) || map2.hasColl(n, n2) && map2.collisions[n + n2 * map2.wid] & 4 == 0) {
+                        levelMap = this.owner._level.map;
+                        if (n >= 0 && n < levelMap.wid && n2 >= 0 && n2 < levelMap.hei) {
+                            if (levelMap.collisions[n + n2 * levelMap.wid] & 8 != 0) {
+                                if (levelMap.hasColl(n, n2 + 1)) {
+                                    var rpAbove = n2 - 1;
+                                    flag = n >= 0 && n < levelMap.wid && rpAbove >= 0 && rpAbove < levelMap.hei && levelMap.collisions[n + rpAbove * levelMap.wid] & 512 != 0;
                                 } else {
-                                    var36 = true;
+                                    flag = true;
                                 }
                             } else {
-                                var36 = false;
+                                flag = false;
                             }
                         } else {
-                            var36 = false;
+                            flag = false;
                         }
                     } else {
-                        var36 = true;
+                        flag = true;
                     }
-                var var348: Bool;
-                if (var36) {
+                var flag4: Bool;
+                if (flag) {
                     var map3: LevelMap = this.owner._level.map;
-                    var var34: LevelMap;
-                    var var38: Bool;
-                    if (!(var159 >= 0 && var159 < map3.wid && var171 >= 0 && var171 < map3.hei) || map3.hasColl(var159, var171) && map3.collisions[var159 + var171 * map3.wid] & 4 == 0) {
-                            var34 = this.owner._level.map;
-                            if (var159 >= 0 && var159 < var34.wid && var171 >= 0 && var171 < var34.hei) {
-                                if (var34.collisions[var159 + var171 * var34.wid] & 8 != 0) {
-                                    if (var34.hasColl(var159, var171 + 1)) {
-                                        var rpAbove3 = var171 - 1;
-                                        var38 = var159 >= 0 && var159 < var34.wid && rpAbove3 >= 0 && rpAbove3 < var34.hei && var34.collisions[var159 + rpAbove3 * var34.wid] & 512 != 0;
+                    var levelMap2: LevelMap;
+                    var flag2: Bool;
+                    if (!(n3 >= 0 && n3 < map3.wid && n4 >= 0 && n4 < map3.hei) || map3.hasColl(n3, n4) && map3.collisions[n3 + n4 * map3.wid] & 4 == 0) {
+                            levelMap2 = this.owner._level.map;
+                            if (n3 >= 0 && n3 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) {
+                                if (levelMap2.collisions[n3 + n4 * levelMap2.wid] & 8 != 0) {
+                                    if (levelMap2.hasColl(n3, n4 + 1)) {
+                                        var rpAbove3 = n4 - 1;
+                                        flag2 = n3 >= 0 && n3 < levelMap2.wid && rpAbove3 >= 0 && rpAbove3 < levelMap2.hei && levelMap2.collisions[n3 + rpAbove3 * levelMap2.wid] & 512 != 0;
                                     } else {
-                                        var38 = true;
+                                        flag2 = true;
                                     }
                                 } else {
-                                    var38 = false;
+                                    flag2 = false;
                                 }
                             } else {
-                                var38 = false;
+                                flag2 = false;
                             }
                         } else {
-                            var38 = true;
+                            flag2 = true;
                         }
-                    var348 = !var38;
+                    flag4 = !flag2;
                 } else {
-                    var348 = true;
+                    flag4 = true;
                 }
                 var canHitEnnemy: Bool;
-                if (var348) {
+                if (flag4) {
                     canHitEnnemy = false;
                 } else {
-                    var var351: Int = var171 - var23;
-                    var var352: Int = var159 - var148;
-                    var var354: Int = (var351 < 0 ? -var351 : var351);
-                    var var356: Int = (var352 < 0 ? -var352 : var352);
-                    var var357: Bool = var354 > var356;
-                    if (var357) {
-                        var var358: Int = var148;
-                        var148 = var23;
-                        var23 = var358;
-                        var var359: Int = var159;
-                        var159 = var171;
-                        var171 = var359;
+                    var n5: Int = n4 - n2;
+                    var n6: Int = n3 - n;
+                    var n7: Int = (n5 < 0 ? -n5 : n5);
+                    var n8: Int = (n6 < 0 ? -n6 : n6);
+                    var flag5: Bool = n7 > n8;
+                    if (flag5) {
+                        var n9: Int = n;
+                        n = n2;
+                        n2 = n9;
+                        var n10: Int = n3;
+                        n3 = n4;
+                        n4 = n10;
                     }
-                    if (var159 < var148) {
-                        var var360: Int = var148;
-                        var148 = var159;
-                        var159 = var360;
-                        var var361: Int = var23;
-                        var23 = var171;
-                        var171 = var361;
+                    if (n3 < n) {
+                        var n11: Int = n;
+                        n = n3;
+                        n3 = n11;
+                        var n12: Int = n2;
+                        n2 = n4;
+                        n4 = n12;
                     }
-                    var var362 = var159 - var148;
-                    var var363: Int = var171 - var23;
-                    var var365T: Int = (var363 < 0 ? -var363 : var363);
-                    var var365: Int = Math.floor(var365T);
-                    var var369: Int = Math.floor(var362 / 2.0);
-                    var var43: Int = var23;
-                    var var44: Int = (var23 < var171 ? 1 : -1);
-                    var var40: Bool = true;
-                    if (var357) {
-                        for (var370 in var148...(var159 + 1)) {
+                    var value15 = n3 - n;
+                    var n13: Int = n4 - n2;
+                    var n14: Int = (n13 < 0 ? -n13 : n13);
+                    var n15: Int = Math.floor(n14);
+                    var n16: Int = Math.floor(value15 / 2.0);
+                    var n17: Int = n2;
+                    var n18: Int = (n2 < n4 ? 1 : -1);
+                    var flag3: Bool = true;
+                    if (flag5) {
+                        for (i in n...(n3 + 1)) {
                             var map4: LevelMap = this.owner._level.map;
-                            var var407: LevelMap;
+                            var levelMap3: LevelMap;
         var dataItem: Bool;
-                            if (!(var43 >= 0 && var43 < map4.wid && var370 >= 0 && var370 < map4.hei) || map4.hasColl(var43, var370) && map4.collisions[var43 + var370 * map4.wid] & 4 == 0) {
-                                    var407 = this.owner._level.map;
-                                    if (var43 >= 0 && var43 < var407.wid && var370 >= 0 && var370 < var407.hei) {
-                                        if (var407.collisions[var43 + var370 * var407.wid] & 8 != 0) {
-                                            if (var407.hasColl(var43, var370 + 1)) {
-                                                var rpAbove5 = var370 - 1;
-                                                dataItem = var43 >= 0 && var43 < var407.wid && rpAbove5 >= 0 && rpAbove5 < var407.hei && var407.collisions[var43 + rpAbove5 * var407.wid] & 512 != 0;
+                            if (!(n17 >= 0 && n17 < map4.wid && i >= 0 && i < map4.hei) || map4.hasColl(n17, i) && map4.collisions[n17 + i * map4.wid] & 4 == 0) {
+                                    levelMap3 = this.owner._level.map;
+                                    if (n17 >= 0 && n17 < levelMap3.wid && i >= 0 && i < levelMap3.hei) {
+                                        if (levelMap3.collisions[n17 + i * levelMap3.wid] & 8 != 0) {
+                                            if (levelMap3.hasColl(n17, i + 1)) {
+                                                var rpAbove5 = i - 1;
+                                                dataItem = n17 >= 0 && n17 < levelMap3.wid && rpAbove5 >= 0 && rpAbove5 < levelMap3.hei && levelMap3.collisions[n17 + rpAbove5 * levelMap3.wid] & 512 != 0;
                                             } else {
                                                 dataItem = true;
                                             }
@@ -565,53 +565,53 @@ class QueenRapier extends tool.Cooldown.Weapon {
                                     dataItem = true;
                                 }
                             if (!dataItem) {
-                                var40 = false;
+                                flag3 = false;
                                 break;
                             }
-                            var var460: Int = var369 - var365;
-                            var369 = var460;
-                            if (var460 < 0) {
-                                var43 += var44;
-                                var369 += var362;
+                            var n19: Int = n16 - n15;
+                            n16 = n19;
+                            if (n19 < 0) {
+                                n17 += n18;
+                                n16 += value15;
                             }
                         }
                     } else {
-                        for (var467 in var148...(var159 + 1)) {
+                        for (i2 in n...(n3 + 1)) {
                             var map5: LevelMap = this.owner._level.map;
-                            var var508: LevelMap;
-                            var var562: Bool;
-                            if (!(var467 >= 0 && var467 < map5.wid && var43 >= 0 && var43 < map5.hei) || map5.hasColl(var467, var43) && map5.collisions[var467 + var43 * map5.wid] & 4 == 0) {
-                                    var508 = this.owner._level.map;
-                                    if (var467 >= 0 && var467 < var508.wid && var43 >= 0 && var43 < var508.hei) {
-                                        if (var508.collisions[var467 + var43 * var508.wid] & 8 != 0) {
-                                            if (var508.hasColl(var467, var43 + 1)) {
-                                                var rpAbove7 = var43 - 1;
-                                                var562 = var467 >= 0 && var467 < var508.wid && rpAbove7 >= 0 && rpAbove7 < var508.hei && var508.collisions[var467 + rpAbove7 * var508.wid] & 512 != 0;
+                            var levelMap4: LevelMap;
+                            var flag6: Bool;
+                            if (!(i2 >= 0 && i2 < map5.wid && n17 >= 0 && n17 < map5.hei) || map5.hasColl(i2, n17) && map5.collisions[i2 + n17 * map5.wid] & 4 == 0) {
+                                    levelMap4 = this.owner._level.map;
+                                    if (i2 >= 0 && i2 < levelMap4.wid && n17 >= 0 && n17 < levelMap4.hei) {
+                                        if (levelMap4.collisions[i2 + n17 * levelMap4.wid] & 8 != 0) {
+                                            if (levelMap4.hasColl(i2, n17 + 1)) {
+                                                var rpAbove7 = n17 - 1;
+                                                flag6 = i2 >= 0 && i2 < levelMap4.wid && rpAbove7 >= 0 && rpAbove7 < levelMap4.hei && levelMap4.collisions[i2 + rpAbove7 * levelMap4.wid] & 512 != 0;
                                             } else {
-                                                var562 = true;
+                                                flag6 = true;
                                             }
                                         } else {
-                                            var562 = false;
+                                            flag6 = false;
                                         }
                                     } else {
-                                        var562 = false;
+                                        flag6 = false;
                                     }
                                 } else {
-                                    var562 = true;
+                                    flag6 = true;
                                 }
-                            if (!var562) {
-                                var40 = false;
+                            if (!flag6) {
+                                flag3 = false;
                                 break;
                             }
-                            var var564: Int = var369 - var365;
-                            var369 = var564;
-                            if (var564 < 0) {
-                                var43 += var44;
-                                var369 += var362;
+                            var n20: Int = n16 - n15;
+                            n16 = n20;
+                            if (n20 < 0) {
+                                n17 += n18;
+                                n16 += value15;
                             }
                         }
                     }
-                    canHitEnnemy = var40;
+                    canHitEnnemy = flag3;
                 }
                 if (canHitEnnemy) {
                     this.queenStrike(e1, pt.x, pt.y, angle);

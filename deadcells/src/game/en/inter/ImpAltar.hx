@@ -33,10 +33,10 @@ class ImpAltar extends en.Interactive {
     public function activateLight(): Void {
         var __dcNs: Null<Bool> = null;
         var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
-        var spr2: h2d.Object = this.spr;
+        var spr: h2d.Object = this.spr;
         var lightSpr: HSprite = new HSprite(loreAtlas, "RoR_impAltar_light", 0, null);
-        if (spr2 != null) {
-            spr2.addChild(lightSpr);
+        if (spr != null) {
+            spr.addChild(lightSpr);
         }
         var lightSprPivot: SpritePivot = lightSpr.pivot;
         lightSprPivot.centerFactorX = 0.0;
@@ -71,31 +71,31 @@ class ImpAltar extends en.Interactive {
     public function getSpawnPosition(m: en.mob.Imp): { var x: Int; var y: Int; } {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(m.cx, m.cy, 3) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var var87: Bool;
+            var flag: Bool;
             if (!(((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y - 1)))) {
-                var87 = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
+                flag = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
             } else {
-                var87 = false;
+                flag = false;
             }
-            var var28: Bool;
-            if (var87) {
-                var28 = ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
+            var hasColl: Bool;
+            if (flag) {
+                hasColl = ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
             } else {
-                var28 = false;
+                hasColl = false;
             }
-            return var28;
+            return hasColl;
         });
         dh.score(function(element2) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var137: Float = gameHero.cx + gameHero.xr;
-            var var143: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
-            var var147: Float = element2.x + 0.5;
-            var var150: Float = element2.y + 0.5;
-            return Math.sqrt((var137 - var147) * (var137 - var147) + (var143 - var150) * (var143 - var150)) * 5.0;
+            var value: Float = gameHero.cx + gameHero.xr;
+            var value2: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
+            var value3: Float = element2.x + 0.5;
+            var value4: Float = element2.y + 0.5;
+            return Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) * 5.0;
         });
         dh.score(function(element3) {
-            var var182: LevelMap = (this._level == null ? null : this._level.map);
-            return var182.platformGrid[element3.x + (element3.y + 1) * var182.wid] != m.get_pf() ? 10.0 : 0.0;
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            return levelMap.platformGrid[element3.x + (element3.y + 1) * levelMap.wid] != m.get_pf() ? 10.0 : 0.0;
         });
         dh.score(function(element4) {
             element4;

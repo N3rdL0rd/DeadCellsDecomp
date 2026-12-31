@@ -88,21 +88,21 @@ class PopDamage extends Process {
 
     public function doMovement(e: Entity, ad: tool.atk.AttackData): Void {
         var tw2: Tweenie = this.tw;
-        var var9: Int = ad.dirSourceToTarget() * Std.int(this.get_pixelScale() * 45.0);
-        var random2: Int = Std.random(5);
-        var var34: Int = Std.random(2) * 2 - 1;
-        var var38: Float = random2 * var34 * this.get_pixelScale();
-        var var40: Int = Std.int(var38);
+        var n: Int = ad.dirSourceToTarget() * Std.int(this.get_pixelScale() * 45.0);
+        var random: Int = Std.random(5);
+        var n2: Int = Std.random(2) * 2 - 1;
+        var value: Float = random * n2 * this.get_pixelScale();
+        var value2: Int = Std.int(value);
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.flow.x; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
         arg0Flow.x = cast(_setV, Float);
-    }, null, var9 + var40, TType.TEaseOut, cast 120);
+    }, null, n + value2, TType.TEaseOut, cast 120);
         var tw4: Tweenie = this.tw;
-        var var53: Int = Std.int(this.get_pixelScale() * 5.0);
+        var n3: Int = Std.int(this.get_pixelScale() * 5.0);
         _tween = tw4.create_(function(): Dynamic { return this.flow.y; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
         arg0Flow.y = cast(_setV, Float);
-    }, null, -var53, TType.TEaseOut, cast 100);
+    }, null, -n3, TType.TEaseOut, cast 100);
         _tween.chainMs(this.flow.y - Std.int(this.get_pixelScale() * 4.0), null, cast 200);
         var tw3: Tweenie = this.tw;
         _tween = tw3.create_(function(): Dynamic { return this.flow.scaleY; }, function(_setV: Dynamic) {
@@ -126,10 +126,10 @@ class PopDamage extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var root2: h2d.Layers = this.root;
+        var root: h2d.Layers = this.root;
         var toGlobalX2: Float = this.tracked._level.toGlobalX(this.startIGX);
         var toGlobalY2: Float = this.tracked._level.toGlobalY(this.startIGY);
-        root2.x = toGlobalX2;
-        root2.y = toGlobalY2;
+        root.x = toGlobalX2;
+        root.y = toGlobalY2;
     }
 }

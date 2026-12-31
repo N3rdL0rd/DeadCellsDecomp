@@ -27,12 +27,12 @@ class EndQueenPreSmash extends GameCinematic {
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;
         var arg0Queen: en.mob.boss.Queen = this.queen;
-        var var5: Int = (arg0Queen == null ? arg0Hero2.dir : ((arg0Queen.cx + arg0Queen.xr) * 24.0 < (arg0Hero2.cx + arg0Hero2.xr) * 24.0 ? -1 : 1));
-        var var20: Int = (var5 >= 0 ? 1 : -1);
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != var20) {
-            arg0Hero.onDirChange(var20);
+        var dir: Int = (arg0Queen == null ? arg0Hero2.dir : ((arg0Queen.cx + arg0Queen.xr) * 24.0 < (arg0Hero2.cx + arg0Hero2.xr) * 24.0 ? -1 : 1));
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (arg0Hero.onDirChange != null && arg0Hero.dir != dir2) {
+            arg0Hero.onDirChange(dir2);
         }
-        @:bypassAccessor arg0Hero.dir = var20;
+        @:bypassAccessor arg0Hero.dir = dir2;
     }, 0, null);
         this.cm.__add(function(): Void {
         lt.show();

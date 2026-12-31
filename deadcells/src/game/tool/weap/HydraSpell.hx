@@ -53,12 +53,12 @@ class HydraSpell extends tool.Cooldown.Weapon {
         var ang: Float = super.getBowTargetAng(cast 11, 0.2, null);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);
-        var owner2: en.Hero = this.owner;
-        var var64: Null<Float> = 0.8 + Math.random() * 0.09999999999999998;
-        if (var64 == null) {
-            var64 = 1.0;
+        var owner: en.Hero = this.owner;
+        var value: Null<Float> = 0.8 + Math.random() * 0.09999999999999998;
+        if (value == null) {
+            value = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(owner2, atk, ang, var64, "smallArrow");
+        var b: en.Bullet = new en.Bullet(owner, atk, ang, value, "smallArrow");
         b.init();
         if (super.get_cycle() == 6) {
             b.spr.get_anim().play("shamanicIncenseProjectileEnd", null, null).loop(null);
@@ -75,14 +75,14 @@ class HydraSpell extends tool.Cooldown.Weapon {
         b.shootFromWeapon(this);
         b.maxDist = (cast 11) * 1.25 * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var var107: Null<Float> = cast 2;
-        if (var107 == null) {
-            var107 = 1.0;
+        var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
+        var value2: Null<Float> = cast 2;
+        if (value2 == null) {
+            value2 = 1.0;
         }
         b.removeAllLights(true);
-        var var114: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor2, 1.2 * cast(var107, Float), 5.0 * var114, 0.35);
+        var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * value3, 0.35);
         b.removeAmmoDrop();
         b.canStickInWall = false;
         b.onBlock = (e) -> b.destroy();
@@ -93,44 +93,44 @@ class HydraSpell extends tool.Cooldown.Weapon {
         this.owner._level.fx.shoot(super.get_shootX(), super.get_shootY(), ang, 15297046);
         FlashLight.create(this.owner._level, super.get_shootX(), super.get_shootY(), 15297046, 48.0, 0.8, null, null);
         if (this.fxCircle != null) {
-            var fxCircle2: HSprite = this.fxCircle;
-            if (fxCircle2 != null && fxCircle2.parent != null) {
-                fxCircle2.parent.removeChild(fxCircle2);
+            var fxCircle: HSprite = this.fxCircle;
+            if (fxCircle != null && fxCircle.parent != null) {
+                fxCircle.parent.removeChild(fxCircle);
             }
         }
         var assetsFxWeapon: SpriteLib = Assets.fxWeapon;
         var propsHitFx: String = super.get_curSkillInf().props.hitFx;
-        var var146: Null<Int> = 1;
-        var var148: Null<Bool> = this.isLastCycle();
+        var n: Null<Int> = 1;
+        var isLastCycle: Null<Bool> = this.isLastCycle();
         var rtSmooth: Null<Bool> = null;
         var ownerSpr: h2d.Object = this.owner.spr;
-        if (var148 == null) {
-            var148 = false;
+        if (isLastCycle == null) {
+            isLastCycle = false;
         }
-        if (var146 == null) {
-            var146 = 99999;
+        if (n == null) {
+            n = 99999;
         }
         var hSprite: HSprite = new HSprite(assetsFxWeapon, propsHitFx, 0);
         if (ownerSpr != null) {
             ownerSpr.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (rtSmooth != null) {
             hSprite.smooth = rtSmooth;
         }
-        hSprite.get_anim().play(propsHitFx, var146, null);
-        if (cast(var148, Bool)) {
+        hSprite.get_anim().play(propsHitFx, n, null);
+        if (cast(isLastCycle, Bool)) {
             hSprite.get_anim().killAfterPlay();
         }
         this.fxCircle = hSprite;
         var anim: AnimManager = this.fxCircle.get_anim();
-        var var167: Float = super.get_curSkill().getCastSpeed() * 0.5;
+        var speed: Float = super.get_curSkill().getCastSpeed() * 0.5;
         if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = var167;
+            anim.stack[anim.stack.length - 1].speed = speed;
         }
         var fxCirclePivot: SpritePivot = this.fxCircle.pivot;
         fxCirclePivot.centerFactorX = 0.5;
@@ -162,9 +162,9 @@ class HydraSpell extends tool.Cooldown.Weapon {
         this.lastFxCircle = this.fxCircle;
         this.lastFxCircle.blendMode = h2d.BlendMode.Add;
         if (instant) {
-            var lastFxCircle2: HSprite = this.lastFxCircle;
-            if (lastFxCircle2 != null && lastFxCircle2.parent != null) {
-                lastFxCircle2.parent.removeChild(lastFxCircle2);
+            var lastFxCircle: HSprite = this.lastFxCircle;
+            if (lastFxCircle != null && lastFxCircle.parent != null) {
+                lastFxCircle.parent.removeChild(lastFxCircle);
             }
         } else {
             this.owner._level.tw.create_(function(): Dynamic {

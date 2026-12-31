@@ -33,15 +33,15 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         var spotTacEnd: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "airShootLeft");
         var spotBrutalStart: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "brutalSpawnPoint");
         var spotSurvivalStart: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "SurvivalSpawnPoint");
-        var var167: Bool;
+        var flag: Bool;
         if (this.servanteSurvival != null) {
             var servanteSurvival5: en.mob.AmazonSurvival = this.servanteSurvival;
-            var167 = servanteSurvival5.life > 0 && !servanteSurvival5.destroyed;
+            flag = servanteSurvival5.life > 0 && !servanteSurvival5.destroyed;
         } else {
-            var167 = false;
+            flag = false;
         }
         var cdInst2: tool.Cooldown.ToolCdInst;
-        if (var167) {
+        if (flag) {
             this.servanteSurvival.setAffectS(27, 99999.0);
             this.servanteSurvival.setAffectS(25, 99999.0);
             this.servanteSurvival.setAffectS(5, 99999.0);
@@ -63,14 +63,14 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servanteSurvival.inThirdBossFight = true;
             this.manager.inFightAmazon = 0;
         }
-        var var299: Bool;
+        var flag2: Bool;
         if (this.servanteTactic != null) {
             var servanteTactic3: en.mob.AmazonTactic = this.servanteTactic;
-            var299 = servanteTactic3.life > 0 && !servanteTactic3.destroyed;
+            flag2 = servanteTactic3.life > 0 && !servanteTactic3.destroyed;
         } else {
-            var299 = false;
+            flag2 = false;
         }
-        if (var299) {
+        if (flag2) {
             this.servanteTactic.setAffectS(27, 99999.0);
             this.servanteTactic.setAffectS(25, 99999.0);
             this.servanteTactic.setAffectS(5, 99999.0);
@@ -91,14 +91,14 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servanteTactic.inThirdBossFight = true;
             this.manager.inFightAmazon = 0;
         }
-        var var447: Bool;
+        var flag3: Bool;
         if (this.servante != null) {
             var servante4: en.mob.AmazonBase = this.servante;
-            var447 = servante4.life > 0 && !servante4.destroyed;
+            flag3 = servante4.life > 0 && !servante4.destroyed;
         } else {
-            var447 = false;
+            flag3 = false;
         }
-        if (var447) {
+        if (flag3) {
             this.servante.setAffectS(27, 99999.0);
             this.servante.setAffectS(25, 99999.0);
             this.servante.setAffectS(5, 99999.0);
@@ -115,37 +115,37 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servante.didIntroduce = true;
             var servante7: en.mob.AmazonBase = this.servante;
             var servante3: en.mob.AmazonBase = this.servante;
-            var var567: Int = ((hero == null ? servante3.dir : ((servante3.cx + servante3.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
-            if (servante7.onDirChange != null && servante7.dir != var567) {
-                servante7.onDirChange(var567);
+            var dir: Int = ((hero == null ? servante3.dir : ((servante3.cx + servante3.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
+            if (servante7.onDirChange != null && servante7.dir != dir) {
+                servante7.onDirChange(dir);
             }
-            @:bypassAccessor servante7.dir = var567;
+            @:bypassAccessor servante7.dir = dir;
             this.manager.inFightAmazon = 0;
             this.servante.spr.get_anim().play("wallLand", null, null).stopOnLastFrame();
             for (e in (cast pr.Level.inlineL41(this.servante._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
                 e.destroy();
             }
         } else {
-            var var594: Bool;
+            var flag4: Bool;
             if (this.servanteSurvival != null) {
                 var servanteSurvival8: en.mob.AmazonSurvival;
                 servanteSurvival8 = this.servanteSurvival;
-                var594 = servanteSurvival8.life > 0 && !servanteSurvival8.destroyed;
+                flag4 = servanteSurvival8.life > 0 && !servanteSurvival8.destroyed;
             } else {
-                var594 = false;
+                flag4 = false;
             }
-            if (var594) {
+            if (flag4) {
                 this.servante = this.servanteSurvival;
             } else {
-                var var600: Bool;
+                var flag5: Bool;
                 if (this.servanteTactic != null) {
                     var servanteTactic6: en.mob.AmazonTactic;
                     servanteTactic6 = this.servanteTactic;
-                    var600 = servanteTactic6.life > 0 && !servanteTactic6.destroyed;
+                    flag5 = servanteTactic6.life > 0 && !servanteTactic6.destroyed;
                 } else {
-                    var600 = false;
+                    flag5 = false;
                 }
-                if (var600) {
+                if (flag5) {
                     this.servante = this.servanteTactic;
                 }
             }
@@ -173,11 +173,11 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         }, 500, null);
         if (bossDoors.length > 0) {
             for (e1 in bossDoors) {
-                var var640: Room;
-                var640 = (e1._level == null ? null : (e1._level == null ? null : e1._level.map).getRoomAt(e1.cx, e1.cy));
+                var roomAt: Room;
+                roomAt = (e1._level == null ? null : (e1._level == null ? null : e1._level.map).getRoomAt(e1.cx, e1.cy));
                 var servante8: en.mob.AmazonBase;
                 servante8 = this.servante;
-                if (var640 == (servante8._level == null ? null : (servante8._level == null ? null : servante8._level.map).getRoomAt(servante8.cx, servante8.cy))) {
+                if (roomAt == (servante8._level == null ? null : (servante8._level == null ? null : servante8._level.map).getRoomAt(servante8.cx, servante8.cy))) {
                     this.cm.__add(function(): Void {
         e1.closeAndLock(function() {
         if (e1.isMain) {
@@ -417,27 +417,27 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.cm.__add(function(): Void {
         this.servanteSurvival.lockAiS(0.3);
     }, 0, null);
-            var var945: Bool;
+            var flag6: Bool;
             if (this.servanteTactic != null) {
                 var servanteTactic7: en.mob.AmazonTactic;
                 servanteTactic7 = this.servanteTactic;
-                var945 = servanteTactic7.life > 0 && !servanteTactic7.destroyed;
+                flag6 = servanteTactic7.life > 0 && !servanteTactic7.destroyed;
             } else {
-                var945 = false;
+                flag6 = false;
             }
-            var var951: Bool;
-            if (!var945) {
+            var flag7: Bool;
+            if (!flag6) {
                 if (this.servante != null) {
                     var servante9: en.mob.AmazonBase;
                     servante9 = this.servante;
-                    var951 = servante9.life > 0 && !servante9.destroyed;
+                    flag7 = servante9.life > 0 && !servante9.destroyed;
                 } else {
-                    var951 = false;
+                    flag7 = false;
                 }
             } else {
-                var951 = true;
+                flag7 = true;
             }
-            if (var951) {
+            if (flag7) {
                 this.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         this.servanteSurvival.cd._setF(1042284544, 99999.0 * this.servanteSurvival.cd.baseFps, false);
@@ -478,27 +478,27 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.cm.__add(function(): Void {
         this.servanteTactic.lockAiS(0.3);
     }, 0, null);
-            var var1006: Bool;
+            var flag8: Bool;
             if (this.servanteSurvival != null) {
                 var servanteSurvival9: en.mob.AmazonSurvival;
                 servanteSurvival9 = this.servanteSurvival;
-                var1006 = servanteSurvival9.life > 0 && !servanteSurvival9.destroyed;
+                flag8 = servanteSurvival9.life > 0 && !servanteSurvival9.destroyed;
             } else {
-                var1006 = false;
+                flag8 = false;
             }
-            var var1012: Bool;
-            if (!var1006) {
+            var flag9: Bool;
+            if (!flag8) {
                 if (this.servante != null) {
                     var servante10: en.mob.AmazonBase;
                     servante10 = this.servante;
-                    var1012 = servante10.life > 0 && !servante10.destroyed;
+                    flag9 = servante10.life > 0 && !servante10.destroyed;
                 } else {
-                    var1012 = false;
+                    flag9 = false;
                 }
             } else {
-                var1012 = true;
+                flag9 = true;
             }
-            if (var1012) {
+            if (flag9) {
                 this.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         this.servanteTactic.cd._setF(1042284544, 99999.0 * this.servanteTactic.cd.baseFps, false);
@@ -524,8 +524,8 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.manager.resetBossFightData();
     }, 0, null);
         this.cm.__add(function() {
-        var viewport2: Viewport = hero._level.viewport;
-        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(_setV: Dynamic): Void { viewport2.set_zoom(cast(_setV, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        var viewport: Viewport = hero._level.viewport;
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(_setV: Dynamic): Void { viewport.set_zoom(cast(_setV, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;

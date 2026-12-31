@@ -23,18 +23,18 @@ class Astrolab extends level.LevelStruct {
         r.set_parent(super.getId("towerBase"));
         this.createAstrolabBranch(super.createNode(null, "ALKeyA", null, null)).addBetween("start", "towerBase", null);
         this.createAstrolabBranch(super.createNode(null, "ALKeyB", null, null)).addBetween("start", "towerBase", null);
-        var var11: hl.NativeArray<RoomNode> = new hl.NativeArray<RoomNode>(3);
+        var nativeArray: hl.NativeArray<RoomNode> = new hl.NativeArray<RoomNode>(3);
         var createNode4: RoomNode = super.createNode("Shop", null, null, null);
-        var11[0] = createNode4.addGenData(cast { forcedMerchantType: MerchantType.Heals });
-        var11[1] = super.createNode("Shop", null, null, null);
-        var11[2] = super.createNode("Treasure", null, null, null);
-        var pois: Array<RoomNode> = cast hl.types.ArrayObj.alloc(var11);
+        nativeArray[0] = createNode4.addGenData(cast { forcedMerchantType: MerchantType.Heals });
+        nativeArray[1] = super.createNode("Shop", null, null, null);
+        nativeArray[2] = super.createNode("Treasure", null, null, null);
+        var pois: Array<RoomNode> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.createAstrolabBranch(this.rng.arraySplice((cast pois : Array<Dynamic>))).addBetween("start", "towerBase", null);
         var base: RoomNode = super.getId("towerBase");
         var branches: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var99 in this.all) {
-            if (!var99.isInZBranch() && var99.parent != null && var99.children.length == 0 && !var99.hasParent(base, true)) {
-                branches.push(var99);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.parent != null && item.children.length == 0 && !item.hasParent(base, true)) {
+                branches.push(item);
             }
         }
         (this.rng.arraySplice((cast pois : Array<Dynamic>)) : RoomNode).addBefore(this.rng.arraySplice((cast branches : Array<Dynamic>)), null);
@@ -55,18 +55,18 @@ class Astrolab extends level.LevelStruct {
         super.createNode("Combat", null, 58, null).addBefore(super.getId("towerBottom"), null);
         super.createNode("Combat", null, 58, null).addBefore(super.getId("towerBottom"), null);
         var branches: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var50 in this.all) {
-            if (!var50.isInZBranch() && var50.parent != null && var50.children.length == 0 && !var50.hasParent(base, null)) {
-                branches.push(var50);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.parent != null && item.children.length == 0 && !item.hasParent(base, null)) {
+                branches.push(item);
             }
         }
         super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
         super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
         super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var93 in this.all) {
-            if (!var93.isInZBranch() && var93.parent != null && var93.spawnDistance >= 2 && var93.isParentOf(base, false)) {
-                targets.push(var93);
+        for (item2 in this.all) {
+            if (!item2.isInZBranch() && item2.parent != null && item2.spawnDistance >= 2 && item2.isParentOf(base, false)) {
+                targets.push(item2);
             }
         }
         super.createNode(null, "ALSecret", null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
@@ -77,13 +77,13 @@ class Astrolab extends level.LevelStruct {
         var base: RoomNode = super.getId("towerBase");
         var top: RoomNode = super.getId("towerTop");
         var bottom: RoomNode = super.getId("towerBottom");
-        var var8: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var16 in this.all) {
-            if (!var16.isInZBranch() && var16.rType == "Corridor" && var16.isParentOf(base, null)) {
-                var8.push(var16);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.rType == "Corridor" && item.isParentOf(base, null)) {
+                roomNodes.push(item);
             }
         }
-        for (r in var8) {
+        for (r in roomNodes) {
             r.rType = "Teleport";
         }
         for (r in this.all.copy()) {
@@ -91,13 +91,13 @@ class Astrolab extends level.LevelStruct {
                 super.createNode("Teleport", null, 59, null).addBefore(r, null);
             }
         }
-        var var64: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var69 in this.all) {
-            if (!var69.isInZBranch() && var69.parent != null && !astrolab.isTower(var69) && var69.children.length > 0) {
-                var64.push(var69);
+        var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item2 in this.all) {
+            if (!item2.isInZBranch() && item2.parent != null && !astrolab.isTower(item2) && item2.children.length > 0) {
+                roomNodes2.push(item2);
             }
         }
-        var targets: Array<RoomNode> = var64;
+        var targets: Array<RoomNode> = roomNodes2;
         targets.sort(function(a: RoomNode, b: RoomNode): Int {
             return Reflect.compare(a.spawnDistance, b.spawnDistance);
         });
@@ -106,23 +106,23 @@ class Astrolab extends level.LevelStruct {
                 super.createTeleportBefore(r, 55);
             }
         }
-        var var93: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var97 in this.all) {
-            if (!var97.isInZBranch() && !astrolab.isTower(var97) && var97.children.length == 0 && var97.calcTypeDistance("Teleport", true) > 1) {
-                var93.push(var97);
+        var roomNodes3: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item3 in this.all) {
+            if (!item3.isInZBranch() && !astrolab.isTower(item3) && item3.children.length == 0 && item3.calcTypeDistance("Teleport", true) > 1) {
+                roomNodes3.push(item3);
             }
         }
-        targets = var93;
+        targets = roomNodes3;
         for (r in targets) {
             super.createTeleportAfter(r, 55);
         }
-        var var120: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var124 in this.all) {
-            if (astrolab.isTower(var124) && !var124.isParentOf(top, true)) {
-                var120.push(var124);
+        var roomNodes4: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item4 in this.all) {
+            if (astrolab.isTower(item4) && !item4.isParentOf(top, true)) {
+                roomNodes4.push(item4);
             }
         }
-        var towers: Array<RoomNode> = var120;
+        var towers: Array<RoomNode> = roomNodes4;
         super.createTeleportBefore(bottom, 58);
         for (r in towers) {
             if (r.parent.rType != "Teleport" && r.calcTypeDistance("Teleport", true) > 1) {

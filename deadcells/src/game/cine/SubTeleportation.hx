@@ -14,35 +14,35 @@ class SubTeleportation extends GameCinematic {
         if (!targetIsTeleporter) {
             xOff = 0;
         } else {
-            var var48: Bool;
+            var flag: Bool;
             if (teleporter.cx < t.cx) {
                 var map2: LevelMap;
                 map2 = hero._level.map;
-                var var35: Int;
-                var35 = t.cx + 1;
+                var n: Int;
+                n = t.cx + 1;
                 var tCy: Int;
                 tCy = t.cy;
-                var48 = !(map2.hasColl(var35, tCy));
+                flag = !(map2.hasColl(n, tCy));
             } else {
-                var48 = false;
+                flag = false;
             }
-            if (var48) {
+            if (flag) {
                 xOff = 1;
             } else {
                 var map3: LevelMap;
                 map3 = hero._level.map;
-                var var54: Int;
-                var54 = t.cx - 1;
+                var n2: Int;
+                n2 = t.cx - 1;
                 var tCy2: Int;
                 tCy2 = t.cy;
-                xOff = (!(map3.hasColl(var54, tCy2)) ? -1 : 0);
+                xOff = (!(map3.hasColl(n2, tCy2)) ? -1 : 0);
             }
         }
         var tang: Float = Math.atan2((t.cy + 0.5) * 24.0 - ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5), (t.cx + 0.5) * 24.0 - (hero.cx + hero.xr) * 24.0);
         if (hero.cy != teleporter.cy) {
             var teleporterCx: Int = teleporter.cx;
-            var var103: Int = cast((hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int);
-            hero.setPosCase(teleporterCx + var103, teleporter.cy, null, null);
+            var dir: Int = cast((hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int);
+            hero.setPosCase(teleporterCx + dir, teleporter.cy, null, null);
         }
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
@@ -51,9 +51,9 @@ class SubTeleportation extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 200, null);
@@ -61,9 +61,9 @@ class SubTeleportation extends GameCinematic {
         pr.Game.ME.curLevel.viewport.stopTracking();
     }, 0, null);
         this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("secretPortal", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.4;
+        var play: AnimManager = hero.spr.get_anim().play("secretPortal", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.4;
         }
     }, 0, null);
         this.cm.__add(function(): Void {

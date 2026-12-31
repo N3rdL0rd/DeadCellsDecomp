@@ -31,13 +31,13 @@ class TimeMaster2 extends LoreManager {
             }
             var swordY2: Float;
             swordY2 = this.swordY;
-            var var15: pr.Game;
-            var15 = pr.Game.ME;
-            var ftime2: Float;
-            ftime2 = var15.ftime;
-            var var25: Float;
-            var25 = Math.cos(var15.ftime * 0.02 + i * 2.4);
-            e.y = swordY2 + 2.0 * var25;
+            var me: pr.Game;
+            me = pr.Game.ME;
+            var ftime: Float;
+            ftime = me.ftime;
+            var value: Float;
+            value = Math.cos(me.ftime * 0.02 + i * 2.4);
+            e.y = swordY2 + 2.0 * value;
             i++;
         }
     }

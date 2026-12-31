@@ -49,12 +49,12 @@ class TumulusMapBuilder extends MapBuilder {
             } else {
                 for (m in (cast room.markers : Array<Marker>)) {
                     if (m.cx >= 0 && m.cx < room.wid && m.cy >= 0 && m.cy < room.hei && m.kind == "BgWall") {
-                        var var48: Int;
-                        var48 = m.cx + m.width;
-                        for (cx in m.cx...var48) {
-                            var var51: Int;
-                            var51 = m.cy + m.height;
-                            for (cy in m.cy...var51) {
+                        var n: Int;
+                        n = m.cx + m.width;
+                        for (cx in m.cx...n) {
+                            var n2: Int;
+                            n2 = m.cy + m.height;
+                            for (cy in m.cy...n2) {
                                 levelMap.addSpot(29, room.x + cx, room.y + cy);
                             }
                         }
@@ -75,50 +75,50 @@ class TumulusMapBuilder extends MapBuilder {
         var cy: Int = room.y + room.hei;
         var lx: Int = 0;
         var rx: Int = 0;
-        var var17: Int = roomHalfWidth + offset;
+        var n: Int = roomHalfWidth + offset;
         var cx: Int;
-        for (i in 0...var17) {
-            var var20: Int;
-            var20 = roomCenterX - i;
-            cx = var20;
-            if (var20 < 0) {
+        for (i in 0...n) {
+            var n2: Int;
+            n2 = roomCenterX - i;
+            cx = n2;
+            if (n2 < 0) {
                 lx = 0;
                 break;
             }
-            var var45: Int = (var20 >= 0 && var20 < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
-            if (var45 != -1) {
+            var cellToRoom: Int = (n2 >= 0 && n2 < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
+            if (cellToRoom != -1) {
                 lx = cx + nextToRoomOffset;
                 break;
             }
             lx = cx;
         }
-        var var51: Int = roomHalfWidth + offset;
-        for (i in 0...var51) {
-            var var52: Int;
-            var52 = roomCenterX + i;
-            cx = var52;
-            if (levelMap.wid < var52) {
-                rx = var52 - 1;
+        var n3: Int = roomHalfWidth + offset;
+        for (i in 0...n3) {
+            var n4: Int;
+            n4 = roomCenterX + i;
+            cx = n4;
+            if (levelMap.wid < n4) {
+                rx = n4 - 1;
                 break;
             }
-            var var65: Int = (var52 >= 0 && var52 < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
-            if (var65 != -1) {
+            var cellToRoom2: Int = (n4 >= 0 && n4 < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
+            if (cellToRoom2 != -1) {
                 rx = cx - nextToRoomOffset;
                 break;
             }
             rx = cx;
         }
         var paddingFFAbove: Int = 1;
-        var var18: Int = rx + 1;
-        for (cx in lx...var18) {
+        var n5: Int = rx + 1;
+        for (cx in lx...n5) {
             for (ry in 0...fatalFallHeight) {
                 cy = room.y + room.hei + ry;
                 var canPlace: Bool;
                 canPlace = true;
                 for (py in 0...paddingFFAbove) {
                     if (canPlace) {
-                        var var85: Int = (cx >= 0 && cx < levelMap.wid && cy + py >= 0 && cy + py < levelMap.hei ? levelMap.cellToRoom[cx + (cy + py) * levelMap.wid] : -1);
-                        canPlace = var85 == -1;
+                        var cellToRoom3: Int = (cx >= 0 && cx < levelMap.wid && cy + py >= 0 && cy + py < levelMap.hei ? levelMap.cellToRoom[cx + (cy + py) * levelMap.wid] : -1);
+                        canPlace = cellToRoom3 == -1;
                     } else {
                         canPlace = false;
                     }
@@ -136,14 +136,14 @@ class TumulusMapBuilder extends MapBuilder {
         var t: RoomLinkType;
         var peerNode: RoomNode;
         var idx: Int;
-        var var205: Bool;
+        var flag: Bool;
         var lnkVert: Bool;
         var dir: Direction;
         var lnkDoorX: Int;
         var lnkDoorY: Int;
         var peerNodeId: Int;
-        var var231: Int;
-        var var391: ColType;
+        var enumIndex: Int;
+        var plain: ColType;
         var cellValue: ColType;
         var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId3: haxe.ds.StringMap<Dynamic>;
@@ -221,13 +221,13 @@ class TumulusMapBuilder extends MapBuilder {
                 t = RoomLinkType.Exit;
                 peerNode = rn.children[idx];
             }
-            var205 = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
+            flag = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
             lnkVert = lnk.vert;
             switch (t) {
                 case Enter:
-                    dir = (lnkVert ? (var205 ? Direction.Down : Direction.Up) : (var205 ? Direction.Right : Direction.Left));
+                    dir = (lnkVert ? (flag ? Direction.Down : Direction.Up) : (flag ? Direction.Right : Direction.Left));
                 case Exit:
-                    dir = (lnkVert ? (var205 ? Direction.Up : Direction.Down) : (var205 ? Direction.Left : Direction.Right));
+                    dir = (lnkVert ? (flag ? Direction.Up : Direction.Down) : (flag ? Direction.Left : Direction.Right));
                 default:
                     dir = null;
             }
@@ -241,15 +241,15 @@ class TumulusMapBuilder extends MapBuilder {
         }
         var blocks: Array<RndBlock> = rn.template.getVariant(this.rnd);
         for (b in blocks) {
-            var231 = Type.enumIndex(b.type);
-            switch ((var231 : SwitchCases.ScarfBlendModeCase)) {
+            enumIndex = Type.enumIndex(b.type);
+            switch ((enumIndex : SwitchCases.ScarfBlendModeCase)) {
                 case 0:
-                    var391 = ColType.Plain;
+                    plain = ColType.Plain;
                 case 1:
-                    var391 = ColType.Empty;
+                    plain = ColType.Empty;
             }
             for (p in b.cells) {
-                dat.setCell(rn.x + p.cx, rn.y + p.cy, var391);
+                dat.setCell(rn.x + p.cx, rn.y + p.cy, plain);
                 for (m in rd.markers.copy()) {
                     dataRoomMarker2 = Data.roomMarker;
                     byId3 = dataRoomMarker2.byId;
@@ -300,31 +300,31 @@ class TumulusMapBuilder extends MapBuilder {
             dat.forcedBiome = root.genData.specificBiome;
         }
         dat.seed = this.seed;
-        var var29: Null<Int> = 1;
+        var n: Null<Int> = 1;
         var lootFlag: Null<Int> = null;
         var gameplayFlag: Null<Int> = null;
         var metaFlag: Null<Int> = null;
         var visualFlag: Null<Int> = null;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
-        var var35: Bool;
-        if (var29 != null) {
-            var35 = infosFlagsProps.genFlags & 1 << cast(var29, Int) != 0;
+        var flag: Bool;
+        if (n != null) {
+            flag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
         } else {
             if (lootFlag != null) {
-                var35 = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                flag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
             } else {
                 if (gameplayFlag != null) {
-                    var35 = infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                    flag = infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                 } else {
                     if (metaFlag != null) {
-                        var35 = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                        flag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                     } else {
-                        var35 = visualFlag == null || infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
+                        flag = visualFlag == null || infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
                     }
                 }
             }
         }
-        if (var35 && !this.isSubLevel(dat)) {
+        if (flag && !this.isSubLevel(dat)) {
             for (cx in 0...dat.wid) {
                 for (cy in 0...dat.hei) {
                     dat.setCell(cx, cy, ColType.Invisible);
@@ -343,12 +343,12 @@ class TumulusMapBuilder extends MapBuilder {
                 drooms[rn.id] = rd;
             }
         }
-        var var164: Int = dat.wid * dat.hei;
-        var var168: Array<Bool> = [];
-        if (var164 > 0) {
-            var168[var164 - 1] = cast(null, Bool);
+        var n2: Int = dat.wid * dat.hei;
+        var list: Array<Bool> = [];
+        if (n2 > 0) {
+            list[n2 - 1] = cast(null, Bool);
         }
-        var inRoomCells: Array<Bool> = var168;
+        var inRoomCells: Array<Bool> = list;
         for (i in 0...inRoomCells.length) {
             inRoomCells[i] = false;
         }
@@ -415,30 +415,30 @@ class TumulusMapBuilder extends MapBuilder {
                         if (m.cy > 0 && m.customId != "up") {
                             var viewportRectYMax: Int;
                             viewportRectYMax = dat.viewportRect.yMax;
-                            var var291: Int;
-                            var291 = r.y + m.cy;
-                            dat.viewportRect.yMax = ((var291 < viewportRectYMax ? var291 : viewportRectYMax));
+                            var n3: Int;
+                            n3 = r.y + m.cy;
+                            dat.viewportRect.yMax = ((n3 < viewportRectYMax ? n3 : viewportRectYMax));
                         } else {
                             var viewportRectYMin: Int;
                             viewportRectYMin = dat.viewportRect.yMin;
-                            var var298: Int;
-                            var298 = r.y + m.cy;
-                            dat.viewportRect.yMin = ((viewportRectYMin < var298 ? var298 : viewportRectYMin));
+                            var n4: Int;
+                            n4 = r.y + m.cy;
+                            dat.viewportRect.yMin = ((viewportRectYMin < n4 ? n4 : viewportRectYMin));
                         }
                     } else {
                         if (m.height == r.hei) {
                             if (m.cx > 0 && m.customId != "left") {
                                 var viewportRectXMax: Int;
                                 viewportRectXMax = dat.viewportRect.xMax;
-                                var var311: Int;
-                                var311 = r.x + m.cx;
-                                dat.viewportRect.xMax = ((var311 < viewportRectXMax ? var311 : viewportRectXMax));
+                                var n5: Int;
+                                n5 = r.x + m.cx;
+                                dat.viewportRect.xMax = ((n5 < viewportRectXMax ? n5 : viewportRectXMax));
                             } else {
                                 var viewportRectXMin: Int;
                                 viewportRectXMin = dat.viewportRect.xMin;
-                                var var318: Int;
-                                var318 = r.x + m.cx;
-                                dat.viewportRect.xMin = ((viewportRectXMin < var318 ? var318 : viewportRectXMin));
+                                var n6: Int;
+                                n6 = r.x + m.cx;
+                                dat.viewportRect.xMin = ((viewportRectXMin < n6 ? n6 : viewportRectXMin));
                             }
                         } else {
                             throw "Invalid ViewportLimit marker";

@@ -108,41 +108,41 @@ class DLC {
     }
 
     public static function dlcIsPressHidden(dlc: String): Bool {
-        var var2: Bool;
+        var installMaskCacheDirty: Bool;
         if (dlc != null) {
             var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc);
-            var2 = tool.DLC.installMaskCacheDirty;
-            if (var2) {
-                var var4: Int;
-                var4 = 0;
-                var var5: Int;
-                var5 = 1;
-                for (var12 in Type.allEnums(tool.DLCId)) {
-                    if (Api.isDlcInstalled(tool.DLC.getSteamId(var12))) {
-                        var4 = var4 | var5;
+            installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+            if (installMaskCacheDirty) {
+                var installMask: Int;
+                installMask = 0;
+                var n: Int;
+                n = 1;
+                for (allEnum in Type.allEnums(tool.DLCId)) {
+                    if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                        installMask = installMask | n;
                     }
-                    var5 = var5 << 1;
+                    n = n << 1;
                 }
-                tool.DLC.installMask = var4;
-                var2 = false;
+                tool.DLC.installMask = installMask;
+                installMaskCacheDirty = false;
                 tool.DLC.installMaskCacheDirty = false;
             }
             switch (enumFromCdbId) {
                 case RiseOfTheGiant:
-                    var2 = tool.DLC.installMask & 1 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
-                    var2 = tool.DLC.installMask & 2 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                 case FatalFalls:
-                    var2 = tool.DLC.installMask & 4 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                 case TheQueenAndTheSea:
-                    var2 = tool.DLC.installMask & 8 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                 case Purple:
-                    var2 = tool.DLC.installMask & 16 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
             }
         } else {
-            var2 = true;
+            installMaskCacheDirty = true;
         }
-        if (!var2 && (cast Data.dlc.byId.get(dlc) : { var icon: Rows.ItemRowIcon; var id: String; var lockByDefault: Bool; var pressHidden: Bool; }).pressHidden) {
+        if (!installMaskCacheDirty && (cast Data.dlc.byId.get(dlc) : { var icon: Rows.ItemRowIcon; var id: String; var lockByDefault: Bool; var pressHidden: Bool; }).pressHidden) {
             return true;
         }
         return false;
@@ -151,8 +151,8 @@ class DLC {
     public static function cdbIsPressHidden(inf: Dynamic): Bool {
         if (inf != null && (inf : Dynamic).dlc != null) {
             var infDlc: Dynamic = (inf : Dynamic).dlc;
-            var var3: String = (infDlc == null ? null : Std.string(infDlc));
-            if (tool.DLC.dlcIsPressHidden(var3)) {
+            var infDlc2: String = (infDlc == null ? null : Std.string(infDlc));
+            if (tool.DLC.dlcIsPressHidden(infDlc2)) {
                 return true;
             }
         }

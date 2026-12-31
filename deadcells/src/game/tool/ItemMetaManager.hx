@@ -25,10 +25,10 @@ class ItemMetaManager implements hxbit.Serializable {
                 this.itemProgress.remove(i);
             } else {
                 var iInvestedCells: Int = i.investedCells;
-                var var22: Int = (i.unlocked ? -1 : (cast Data.item.byId.get(i.itemId) : Rows.ItemRow2).cellCost);
-                if (var22 < iInvestedCells) {
-                    var var30: Int = (i.unlocked ? -1 : (cast Data.item.byId.get(i.itemId) : Rows.ItemRow2).cellCost);
-                    i.investedCells = var30 - 1;
+                var cellCost: Int = (i.unlocked ? -1 : (cast Data.item.byId.get(i.itemId) : Rows.ItemRow2).cellCost);
+                if (cellCost < iInvestedCells) {
+                    var cellCost2: Int = (i.unlocked ? -1 : (cast Data.item.byId.get(i.itemId) : Rows.ItemRow2).cellCost);
+                    i.investedCells = cellCost2 - 1;
                 }
             }
         }
@@ -37,10 +37,10 @@ class ItemMetaManager implements hxbit.Serializable {
     public function importOldUser(user: User): Void {
         var p: tool.ItemMetaManager.ItemProgress;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
+        var byId: haxe.ds.StringMap<Dynamic>;
         var it: Rows.ItemRow2;
         var eUpgradeLevel: Null<Int>;
-        var var20: Int;
+        var eUpgradeLevel2: Int;
         if (user.meta != null) {
             for (m in user.meta) {
                 this.revealItem(m.itemId, false);
@@ -53,8 +53,8 @@ class ItemMetaManager implements hxbit.Serializable {
         if (user.metaItems != null) {
             for (k in user.metaItems) {
                 dataItem = Data.item;
-                byId2 = dataItem.byId;
-                it = byId2.get(k);
+                byId = dataItem.byId;
+                it = byId.get(k);
                 if (it == null || it.group != 9) {
                     continue;
                 }
@@ -73,8 +73,8 @@ class ItemMetaManager implements hxbit.Serializable {
                 }
                 eUpgradeLevel = e.upgradeLevel;
                 if (eUpgradeLevel != null) {
-                    var20 = cast(eUpgradeLevel, Int);
-                    switch (var20) {
+                    eUpgradeLevel2 = cast(eUpgradeLevel, Int);
+                    switch (eUpgradeLevel2) {
                         case 0:
                             n0++;
                         case 1:
@@ -92,14 +92,14 @@ class ItemMetaManager implements hxbit.Serializable {
         }
         this.forgeInvestedCells = new haxe.ds.IntMap<Int>();
         var forgeInvestedCells2: haxe.Constraints.IMap<Dynamic, Dynamic> = this.forgeInvestedCells;
-        var var53: Float = n1 / total;
-        (cast forgeInvestedCells2 : haxe.ds.IntMap<Dynamic>).set(1, Std.int(this.f_getMaxCells(1) * (var53 < 0.0 ? 0.0 : (var53 > 1.0 ? 1.0 : var53))));
+        var value: Float = n1 / total;
+        (cast forgeInvestedCells2 : haxe.ds.IntMap<Dynamic>).set(1, Std.int(this.f_getMaxCells(1) * (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value))));
         var forgeInvestedCells3: haxe.Constraints.IMap<Dynamic, Dynamic> = this.forgeInvestedCells;
-        var var66: Float = n2 / total;
-        (cast forgeInvestedCells3 : haxe.ds.IntMap<Dynamic>).set(2, Std.int(this.f_getMaxCells(2) * (var66 < 0.0 ? 0.0 : (var66 > 1.0 ? 1.0 : var66))));
+        var value2: Float = n2 / total;
+        (cast forgeInvestedCells3 : haxe.ds.IntMap<Dynamic>).set(2, Std.int(this.f_getMaxCells(2) * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2))));
         var forgeInvestedCells4: haxe.Constraints.IMap<Dynamic, Dynamic> = this.forgeInvestedCells;
-        var var81: Float = n3 / total;
-        (cast forgeInvestedCells4 : haxe.ds.IntMap<Dynamic>).set(3, Std.int(this.f_getMaxCells(3) * (var81 < 0.0 ? 0.0 : (var81 > 1.0 ? 1.0 : var81))));
+        var value3: Float = n3 / total;
+        (cast forgeInvestedCells4 : haxe.ds.IntMap<Dynamic>).set(3, Std.int(this.f_getMaxCells(3) * (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3))));
     }
 
     public function revealAllBaseItems(): Void {
@@ -109,7 +109,7 @@ class ItemMetaManager implements hxbit.Serializable {
             var i = rtIterator45Rows[rtIterator45Index++];
             var ii: tool.InventItem;
             ii = tool.InventItem.fromItem(i.id, null);
-            var var17: String;
+            var enumParam: String;
             if (ii._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
@@ -117,40 +117,40 @@ class ItemMetaManager implements hxbit.Serializable {
                 iiKind = ii.kind;
                 switch (iiKind) {
                     case Weapon(enumParam226):
-                        var17 = enumParam226;
+                        enumParam = enumParam226;
                     case Active(enumParam227):
-                        var17 = enumParam227;
+                        enumParam = enumParam227;
                     case Talisman(enumParam228):
-                        var17 = enumParam228;
+                        enumParam = enumParam228;
                     case BagItem(enumParam229):
-                        var17 = enumParam229;
+                        enumParam = enumParam229;
                     case __D_Passive:
-                        var17 = null;
+                        enumParam = null;
                     case Consumable(enumParam230):
-                        var17 = enumParam230;
+                        enumParam = enumParam230;
                     case PreciousLoot(enumParam231):
-                        var17 = enumParam231;
+                        enumParam = enumParam231;
                     case Meta(enumParam232):
-                        var17 = enumParam232;
+                        enumParam = enumParam232;
                     case Perk(enumParam233):
-                        var17 = enumParam233;
+                        enumParam = enumParam233;
                     case Skin(enumParam234):
-                        var17 = enumParam234;
+                        enumParam = enumParam234;
                     case Head(enumParam235):
-                        var17 = enumParam235;
+                        enumParam = enumParam235;
                     case Aspect(enumParam236):
-                        var17 = enumParam236;
+                        enumParam = enumParam236;
                     case BossRushStatueUnlock(enumParam237):
-                        var17 = enumParam237;
+                        enumParam = enumParam237;
                 }
-                ii._itemData = dataItem.byId.get(var17);
+                ii._itemData = dataItem.byId.get(enumParam);
             }
-            var var47: Rows.ItemRow2;
-            var47 = ii._itemData;
-            var group2: Int;
-            group2 = ii._itemData.group;
-            var var78: Bool;
-            if (group2 != 9) {
+            var itemData: Rows.ItemRow2;
+            itemData = ii._itemData;
+            var group: Int;
+            group = ii._itemData.group;
+            var flag: Bool;
+            if (group != 9) {
                 if (ii._itemData == null) {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem2 = Data.item;
@@ -158,42 +158,42 @@ class ItemMetaManager implements hxbit.Serializable {
                     iiKind2 = ii.kind;
                     switch (iiKind2) {
                         case Weapon(enumParam238):
-                            var17 = enumParam238;
+                            enumParam = enumParam238;
                         case Active(enumParam239):
-                            var17 = enumParam239;
+                            enumParam = enumParam239;
                         case Talisman(enumParam240):
-                            var17 = enumParam240;
+                            enumParam = enumParam240;
                         case BagItem(enumParam241):
-                            var17 = enumParam241;
+                            enumParam = enumParam241;
                         case __D_Passive:
-                            var17 = null;
+                            enumParam = null;
                         case Consumable(enumParam242):
-                            var17 = enumParam242;
+                            enumParam = enumParam242;
                         case PreciousLoot(enumParam243):
-                            var17 = enumParam243;
+                            enumParam = enumParam243;
                         case Meta(enumParam244):
-                            var17 = enumParam244;
+                            enumParam = enumParam244;
                         case Perk(enumParam245):
-                            var17 = enumParam245;
+                            enumParam = enumParam245;
                         case Skin(enumParam246):
-                            var17 = enumParam246;
+                            enumParam = enumParam246;
                         case Head(enumParam247):
-                            var17 = enumParam247;
+                            enumParam = enumParam247;
                         case Aspect(enumParam248):
-                            var17 = enumParam248;
+                            enumParam = enumParam248;
                         case BossRushStatueUnlock(enumParam249):
-                            var17 = enumParam249;
+                            enumParam = enumParam249;
                     }
-                    ii._itemData = dataItem2.byId.get(var17);
+                    ii._itemData = dataItem2.byId.get(enumParam);
                 }
-                var var71: Rows.ItemRow2;
-                var71 = ii._itemData;
-                var78 = !(var71.group == 4 || var71.group == 5 || var71.group == 6);
+                var itemData2: Rows.ItemRow2;
+                itemData2 = ii._itemData;
+                flag = !(itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6);
             } else {
-                var78 = false;
+                flag = false;
             }
-            var var109: Bool;
-            if (var78) {
+            var flag2: Bool;
+            if (flag) {
                 if (ii._itemData == null) {
                     var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem3 = Data.item;
@@ -201,42 +201,42 @@ class ItemMetaManager implements hxbit.Serializable {
                     iiKind3 = ii.kind;
                     switch (iiKind3) {
                         case Weapon(enumParam250):
-                            var17 = enumParam250;
+                            enumParam = enumParam250;
                         case Active(enumParam251):
-                            var17 = enumParam251;
+                            enumParam = enumParam251;
                         case Talisman(enumParam252):
-                            var17 = enumParam252;
+                            enumParam = enumParam252;
                         case BagItem(enumParam253):
-                            var17 = enumParam253;
+                            enumParam = enumParam253;
                         case __D_Passive:
-                            var17 = null;
+                            enumParam = null;
                         case Consumable(enumParam254):
-                            var17 = enumParam254;
+                            enumParam = enumParam254;
                         case PreciousLoot(enumParam255):
-                            var17 = enumParam255;
+                            enumParam = enumParam255;
                         case Meta(enumParam256):
-                            var17 = enumParam256;
+                            enumParam = enumParam256;
                         case Perk(enumParam257):
-                            var17 = enumParam257;
+                            enumParam = enumParam257;
                         case Skin(enumParam258):
-                            var17 = enumParam258;
+                            enumParam = enumParam258;
                         case Head(enumParam259):
-                            var17 = enumParam259;
+                            enumParam = enumParam259;
                         case Aspect(enumParam260):
-                            var17 = enumParam260;
+                            enumParam = enumParam260;
                         case BossRushStatueUnlock(enumParam261):
-                            var17 = enumParam261;
+                            enumParam = enumParam261;
                     }
-                    ii._itemData = dataItem3.byId.get(var17);
+                    ii._itemData = dataItem3.byId.get(enumParam);
                 }
-                var var100: Rows.ItemRow2;
-                var100 = ii._itemData;
-                var109 = !(var100.group == 0 || var100.group == 1 || var100.group == 2 || var100.group == 3);
+                var itemData3: Rows.ItemRow2;
+                itemData3 = ii._itemData;
+                flag2 = !(itemData3.group == 0 || itemData3.group == 1 || itemData3.group == 2 || itemData3.group == 3);
             } else {
-                var109 = false;
+                flag2 = false;
             }
-            var var21: Bool;
-            if (var109) {
+            var flag3: Bool;
+            if (flag2) {
                 if (ii._itemData == null) {
                     var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem4 = Data.item;
@@ -244,40 +244,40 @@ class ItemMetaManager implements hxbit.Serializable {
                     iiKind4 = ii.kind;
                     switch (iiKind4) {
                         case Weapon(enumParam262):
-                            var17 = enumParam262;
+                            enumParam = enumParam262;
                         case Active(enumParam263):
-                            var17 = enumParam263;
+                            enumParam = enumParam263;
                         case Talisman(enumParam264):
-                            var17 = enumParam264;
+                            enumParam = enumParam264;
                         case BagItem(enumParam265):
-                            var17 = enumParam265;
+                            enumParam = enumParam265;
                         case __D_Passive:
-                            var17 = null;
+                            enumParam = null;
                         case Consumable(enumParam266):
-                            var17 = enumParam266;
+                            enumParam = enumParam266;
                         case PreciousLoot(enumParam267):
-                            var17 = enumParam267;
+                            enumParam = enumParam267;
                         case Meta(enumParam268):
-                            var17 = enumParam268;
+                            enumParam = enumParam268;
                         case Perk(enumParam269):
-                            var17 = enumParam269;
+                            enumParam = enumParam269;
                         case Skin(enumParam270):
-                            var17 = enumParam270;
+                            enumParam = enumParam270;
                         case Head(enumParam271):
-                            var17 = enumParam271;
+                            enumParam = enumParam271;
                         case Aspect(enumParam272):
-                            var17 = enumParam272;
+                            enumParam = enumParam272;
                         case BossRushStatueUnlock(enumParam273):
-                            var17 = enumParam273;
+                            enumParam = enumParam273;
                     }
-                    ii._itemData = dataItem4.byId.get(var17);
+                    ii._itemData = dataItem4.byId.get(enumParam);
                 }
-                var21 = ii._itemData.group != 12;
+                flag3 = ii._itemData.group != 12;
             } else {
-                var21 = false;
+                flag3 = false;
             }
-            var var22: Bool;
-            if (var21) {
+            var flag4: Bool;
+            if (flag3) {
                 if (ii._itemData == null) {
                     var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem5 = Data.item;
@@ -285,42 +285,42 @@ class ItemMetaManager implements hxbit.Serializable {
                     iiKind5 = ii.kind;
                     switch (iiKind5) {
                         case Weapon(enumParam274):
-                            var17 = enumParam274;
+                            enumParam = enumParam274;
                         case Active(enumParam275):
-                            var17 = enumParam275;
+                            enumParam = enumParam275;
                         case Talisman(enumParam276):
-                            var17 = enumParam276;
+                            enumParam = enumParam276;
                         case BagItem(enumParam277):
-                            var17 = enumParam277;
+                            enumParam = enumParam277;
                         case __D_Passive:
-                            var17 = null;
+                            enumParam = null;
                         case Consumable(enumParam278):
-                            var17 = enumParam278;
+                            enumParam = enumParam278;
                         case PreciousLoot(enumParam279):
-                            var17 = enumParam279;
+                            enumParam = enumParam279;
                         case Meta(enumParam280):
-                            var17 = enumParam280;
+                            enumParam = enumParam280;
                         case Perk(enumParam281):
-                            var17 = enumParam281;
+                            enumParam = enumParam281;
                         case Skin(enumParam282):
-                            var17 = enumParam282;
+                            enumParam = enumParam282;
                         case Head(enumParam283):
-                            var17 = enumParam283;
+                            enumParam = enumParam283;
                         case Aspect(enumParam284):
-                            var17 = enumParam284;
+                            enumParam = enumParam284;
                         case BossRushStatueUnlock(enumParam285):
-                            var17 = enumParam285;
+                            enumParam = enumParam285;
                     }
-                    ii._itemData = dataItem5.byId.get(var17);
+                    ii._itemData = dataItem5.byId.get(enumParam);
                 }
-                var22 = ii._itemData.group != 13;
+                flag4 = ii._itemData.group != 13;
             } else {
-                var22 = false;
+                flag4 = false;
             }
-            if (var22 || ii.hasTag("NotRealItem") || this.hasRevealedItem(i.id)) {
+            if (flag4 || ii.hasTag("NotRealItem") || this.hasRevealedItem(i.id)) {
                 continue;
             }
-            var var23: Bool;
+            var flag5: Bool;
             if (!i.droppable) {
                 if (ii._itemData == null) {
                     var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -329,40 +329,40 @@ class ItemMetaManager implements hxbit.Serializable {
                     iiKind6 = ii.kind;
                     switch (iiKind6) {
                         case Weapon(enumParam286):
-                            var17 = enumParam286;
+                            enumParam = enumParam286;
                         case Active(enumParam287):
-                            var17 = enumParam287;
+                            enumParam = enumParam287;
                         case Talisman(enumParam288):
-                            var17 = enumParam288;
+                            enumParam = enumParam288;
                         case BagItem(enumParam289):
-                            var17 = enumParam289;
+                            enumParam = enumParam289;
                         case __D_Passive:
-                            var17 = null;
+                            enumParam = null;
                         case Consumable(enumParam290):
-                            var17 = enumParam290;
+                            enumParam = enumParam290;
                         case PreciousLoot(enumParam291):
-                            var17 = enumParam291;
+                            enumParam = enumParam291;
                         case Meta(enumParam292):
-                            var17 = enumParam292;
+                            enumParam = enumParam292;
                         case Perk(enumParam293):
-                            var17 = enumParam293;
+                            enumParam = enumParam293;
                         case Skin(enumParam294):
-                            var17 = enumParam294;
+                            enumParam = enumParam294;
                         case Head(enumParam295):
-                            var17 = enumParam295;
+                            enumParam = enumParam295;
                         case Aspect(enumParam296):
-                            var17 = enumParam296;
+                            enumParam = enumParam296;
                         case BossRushStatueUnlock(enumParam297):
-                            var17 = enumParam297;
+                            enumParam = enumParam297;
                     }
-                    ii._itemData = dataItem6.byId.get(var17);
+                    ii._itemData = dataItem6.byId.get(enumParam);
                 }
-                var23 = ii._itemData.group == 12;
+                flag5 = ii._itemData.group == 12;
             } else {
-                var23 = true;
+                flag5 = true;
             }
-            var var24: Bool;
-            if (!var23) {
+            var flag6: Bool;
+            if (!flag5) {
                 if (ii._itemData == null) {
                     var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem7 = Data.item;
@@ -370,39 +370,39 @@ class ItemMetaManager implements hxbit.Serializable {
                     iiKind7 = ii.kind;
                     switch (iiKind7) {
                         case Weapon(enumParam298):
-                            var17 = enumParam298;
+                            enumParam = enumParam298;
                         case Active(enumParam299):
-                            var17 = enumParam299;
+                            enumParam = enumParam299;
                         case Talisman(enumParam300):
-                            var17 = enumParam300;
+                            enumParam = enumParam300;
                         case BagItem(enumParam301):
-                            var17 = enumParam301;
+                            enumParam = enumParam301;
                         case __D_Passive:
-                            var17 = null;
+                            enumParam = null;
                         case Consumable(enumParam302):
-                            var17 = enumParam302;
+                            enumParam = enumParam302;
                         case PreciousLoot(enumParam303):
-                            var17 = enumParam303;
+                            enumParam = enumParam303;
                         case Meta(enumParam304):
-                            var17 = enumParam304;
+                            enumParam = enumParam304;
                         case Perk(enumParam305):
-                            var17 = enumParam305;
+                            enumParam = enumParam305;
                         case Skin(enumParam306):
-                            var17 = enumParam306;
+                            enumParam = enumParam306;
                         case Head(enumParam307):
-                            var17 = enumParam307;
+                            enumParam = enumParam307;
                         case Aspect(enumParam308):
-                            var17 = enumParam308;
+                            enumParam = enumParam308;
                         case BossRushStatueUnlock(enumParam309):
-                            var17 = enumParam309;
+                            enumParam = enumParam309;
                     }
-                    ii._itemData = dataItem7.byId.get(var17);
+                    ii._itemData = dataItem7.byId.get(enumParam);
                 }
-                var24 = ii._itemData.group == 13;
+                flag6 = ii._itemData.group == 13;
             } else {
-                var24 = true;
+                flag6 = true;
             }
-            if (var24 && Cdb.itemHasTag((cast i), "AutoUnlocked") && !Cdb.itemHasTag((cast i), "NeedManualUnlock")) {
+            if (flag6 && Cdb.itemHasTag((cast i), "AutoUnlocked") && !Cdb.itemHasTag((cast i), "NeedManualUnlock")) {
                 this.revealItem(i.id, false);
                 var mp: tool.ItemMetaManager.ItemProgress;
                 mp = this.getItemProgress(i.id);
@@ -442,49 +442,49 @@ class ItemMetaManager implements hxbit.Serializable {
         if (inf == null) {
             return false;
         }
-        var var71: Bool;
+        var flag: Bool;
         if (inf.dlc != null) {
             var infDlc: String = inf.dlc;
-            var var31: Bool;
+            var installMaskCacheDirty: Bool;
             if (infDlc != null) {
                 var enumFromCdbId: tool.DLCId;
                 enumFromCdbId = tool.DLC.getEnumFromCdbId(infDlc);
-                var31 = tool.DLC.installMaskCacheDirty;
-                if (var31) {
-                    var var12: Int;
-                    var12 = 0;
-                    var var13: Int;
-                    var13 = 1;
-                    for (var21 in Type.allEnums(tool.DLCId)) {
-                        if (Api.isDlcInstalled(tool.DLC.getSteamId(var21))) {
-                            var12 = var12 | var13;
+                installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+                if (installMaskCacheDirty) {
+                    var installMask: Int;
+                    installMask = 0;
+                    var n: Int;
+                    n = 1;
+                    for (allEnum in Type.allEnums(tool.DLCId)) {
+                        if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                            installMask = installMask | n;
                         }
-                        var13 = var13 << 1;
+                        n = n << 1;
                     }
-                    tool.DLC.installMask = var12;
-                    var31 = false;
+                    tool.DLC.installMask = installMask;
+                    installMaskCacheDirty = false;
                     tool.DLC.installMaskCacheDirty = false;
                 }
                 switch (enumFromCdbId) {
                     case RiseOfTheGiant:
-                        var31 = tool.DLC.installMask & 1 != 0;
+                        installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                     case BadSeed:
-                        var31 = tool.DLC.installMask & 2 != 0;
+                        installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                     case FatalFalls:
-                        var31 = tool.DLC.installMask & 4 != 0;
+                        installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                     case TheQueenAndTheSea:
-                        var31 = tool.DLC.installMask & 8 != 0;
+                        installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                     case Purple:
-                        var31 = tool.DLC.installMask & 16 != 0;
+                        installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
                 }
             } else {
-                var31 = true;
+                installMaskCacheDirty = true;
             }
-            var71 = !var31;
+            flag = !installMaskCacheDirty;
         } else {
-            var71 = false;
+            flag = false;
         }
-        if (var71) {
+        if (flag) {
             return false;
         }
         if (Cdb.itemHasTag((cast inf), "NotRealItem")) {
@@ -493,21 +493,21 @@ class ItemMetaManager implements hxbit.Serializable {
         if (inf.cellCost <= 0 && !Cdb.itemHasTag((cast inf), "NeedManualUnlock")) {
             return true;
         }
-        var var84: Array<{ var tag: String; }>;
-        var84 = ([] : Array<{ var tag: String; }>);
+        var list: Array<{ var tag: String; }>;
+        list = ([] : Array<{ var tag: String; }>);
         var infTags: Array<{ var tag: String; }>;
         infTags = cast inf.tags;
-        for (var26 in infTags) {
-            if (var26.tag == "DualWeaponOffhand") {
-                var84.push(var26);
+        for (infTag in infTags) {
+            if (infTag.tag == "DualWeaponOffhand") {
+                list.push(infTag);
             }
         }
-        if (var84.length > 0) {
+        if (list.length > 0) {
             return this.hasUnlockedItem(inf.commonProps.item);
         }
-        var itemProgress2: Array<tool.ItemMetaManager.ItemProgress>;
-        itemProgress2 = cast this.itemProgress;
-        for (e in itemProgress2) {
+        var itemProgress: Array<tool.ItemMetaManager.ItemProgress>;
+        itemProgress = cast this.itemProgress;
+        for (e in itemProgress) {
             if (e.itemId == k) {
                 return e.unlocked;
             }
@@ -569,53 +569,53 @@ class ItemMetaManager implements hxbit.Serializable {
     public function getAllUnlockedWeapons(): Array<String> {
         var all: Array<String> = ([] : Array<String>);
         for (i in this.itemProgress) {
-            var var20: Bool;
+            var flag: Bool;
             if (this.hasUnlockedItem(i.itemId)) {
-                var fromItem2: tool.InventItem;
-                fromItem2 = tool.InventItem.fromItem(i.itemId, null);
-                if (fromItem2._itemData == null) {
+                var fromItem: tool.InventItem;
+                fromItem = tool.InventItem.fromItem(i.itemId, null);
+                if (fromItem._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
-                    var kind2: tool.InventItemKind;
-                    kind2 = fromItem2.kind;
-                    var var18: String;
-                    switch (kind2) {
+                    var kind: tool.InventItemKind;
+                    kind = fromItem.kind;
+                    var enumParam: String;
+                    switch (kind) {
                         case Weapon(enumParam49):
-                            var18 = enumParam49;
+                            enumParam = enumParam49;
                         case Active(enumParam50):
-                            var18 = enumParam50;
+                            enumParam = enumParam50;
                         case Talisman(enumParam51):
-                            var18 = enumParam51;
+                            enumParam = enumParam51;
                         case BagItem(enumParam52):
-                            var18 = enumParam52;
+                            enumParam = enumParam52;
                         case __D_Passive:
-                            var18 = null;
+                            enumParam = null;
                         case Consumable(enumParam53):
-                            var18 = enumParam53;
+                            enumParam = enumParam53;
                         case PreciousLoot(enumParam54):
-                            var18 = enumParam54;
+                            enumParam = enumParam54;
                         case Meta(enumParam55):
-                            var18 = enumParam55;
+                            enumParam = enumParam55;
                         case Perk(enumParam56):
-                            var18 = enumParam56;
+                            enumParam = enumParam56;
                         case Skin(enumParam57):
-                            var18 = enumParam57;
+                            enumParam = enumParam57;
                         case Head(enumParam58):
-                            var18 = enumParam58;
+                            enumParam = enumParam58;
                         case Aspect(enumParam59):
-                            var18 = enumParam59;
+                            enumParam = enumParam59;
                         case BossRushStatueUnlock(enumParam60):
-                            var18 = enumParam60;
+                            enumParam = enumParam60;
                     }
-                    fromItem2._itemData = dataItem.byId.get(var18);
+                    fromItem._itemData = dataItem.byId.get(enumParam);
                 }
-                var var40: Rows.ItemRow2;
-                var var40 = fromItem2._itemData;
-                var20 = var40.group == 4 || var40.group == 5 || var40.group == 6;
+                var itemData: Rows.ItemRow2;
+                var itemData = fromItem._itemData;
+                flag = itemData.group == 4 || itemData.group == 5 || itemData.group == 6;
             } else {
-                var20 = false;
+                flag = false;
             }
-            if (var20) {
+            if (flag) {
                 all.push(i.itemId);
             }
         }
@@ -625,53 +625,53 @@ class ItemMetaManager implements hxbit.Serializable {
     public function getAllUnlockedSkills(): Array<String> {
         var all: Array<String> = ([] : Array<String>);
         for (i in this.itemProgress) {
-            var var20: Bool;
+            var flag: Bool;
             if (this.hasUnlockedItem(i.itemId)) {
-                var fromItem2: tool.InventItem;
-                fromItem2 = tool.InventItem.fromItem(i.itemId, null);
-                if (fromItem2._itemData == null) {
+                var fromItem: tool.InventItem;
+                fromItem = tool.InventItem.fromItem(i.itemId, null);
+                if (fromItem._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
-                    var kind2: tool.InventItemKind;
-                    kind2 = fromItem2.kind;
-                    var var18: String;
-                    switch (kind2) {
+                    var kind: tool.InventItemKind;
+                    kind = fromItem.kind;
+                    var enumParam: String;
+                    switch (kind) {
                         case Weapon(enumParam51):
-                            var18 = enumParam51;
+                            enumParam = enumParam51;
                         case Active(enumParam52):
-                            var18 = enumParam52;
+                            enumParam = enumParam52;
                         case Talisman(enumParam53):
-                            var18 = enumParam53;
+                            enumParam = enumParam53;
                         case BagItem(enumParam54):
-                            var18 = enumParam54;
+                            enumParam = enumParam54;
                         case __D_Passive:
-                            var18 = null;
+                            enumParam = null;
                         case Consumable(enumParam55):
-                            var18 = enumParam55;
+                            enumParam = enumParam55;
                         case PreciousLoot(enumParam56):
-                            var18 = enumParam56;
+                            enumParam = enumParam56;
                         case Meta(enumParam57):
-                            var18 = enumParam57;
+                            enumParam = enumParam57;
                         case Perk(enumParam58):
-                            var18 = enumParam58;
+                            enumParam = enumParam58;
                         case Skin(enumParam59):
-                            var18 = enumParam59;
+                            enumParam = enumParam59;
                         case Head(enumParam60):
-                            var18 = enumParam60;
+                            enumParam = enumParam60;
                         case Aspect(enumParam61):
-                            var18 = enumParam61;
+                            enumParam = enumParam61;
                         case BossRushStatueUnlock(enumParam62):
-                            var18 = enumParam62;
+                            enumParam = enumParam62;
                     }
-                    fromItem2._itemData = dataItem.byId.get(var18);
+                    fromItem._itemData = dataItem.byId.get(enumParam);
                 }
-                var var40: Rows.ItemRow2;
-                var var40 = fromItem2._itemData;
-                var20 = var40.group == 0 || var40.group == 1 || var40.group == 2 || var40.group == 3;
+                var itemData: Rows.ItemRow2;
+                var itemData = fromItem._itemData;
+                flag = itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3;
             } else {
-                var20 = false;
+                flag = false;
             }
-            if (var20) {
+            if (flag) {
                 all.push(i.itemId);
             }
         }
@@ -681,51 +681,51 @@ class ItemMetaManager implements hxbit.Serializable {
     public function getAllUnlockedPerks(): Array<String> {
         var all: Array<String> = ([] : Array<String>);
         for (i in this.itemProgress) {
-            var var20: Bool;
+            var flag: Bool;
             if (this.hasUnlockedItem(i.itemId)) {
-                var fromItem2: tool.InventItem;
-                fromItem2 = tool.InventItem.fromItem(i.itemId, null);
-                if (fromItem2._itemData == null) {
+                var fromItem: tool.InventItem;
+                fromItem = tool.InventItem.fromItem(i.itemId, null);
+                if (fromItem._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
-                    var kind2: tool.InventItemKind;
-                    kind2 = fromItem2.kind;
-                    var var18: String;
-                    switch (kind2) {
+                    var kind: tool.InventItemKind;
+                    kind = fromItem.kind;
+                    var enumParam: String;
+                    switch (kind) {
                         case Weapon(enumParam45):
-                            var18 = enumParam45;
+                            enumParam = enumParam45;
                         case Active(enumParam46):
-                            var18 = enumParam46;
+                            enumParam = enumParam46;
                         case Talisman(enumParam47):
-                            var18 = enumParam47;
+                            enumParam = enumParam47;
                         case BagItem(enumParam48):
-                            var18 = enumParam48;
+                            enumParam = enumParam48;
                         case __D_Passive:
-                            var18 = null;
+                            enumParam = null;
                         case Consumable(enumParam49):
-                            var18 = enumParam49;
+                            enumParam = enumParam49;
                         case PreciousLoot(enumParam50):
-                            var18 = enumParam50;
+                            enumParam = enumParam50;
                         case Meta(enumParam51):
-                            var18 = enumParam51;
+                            enumParam = enumParam51;
                         case Perk(enumParam52):
-                            var18 = enumParam52;
+                            enumParam = enumParam52;
                         case Skin(enumParam53):
-                            var18 = enumParam53;
+                            enumParam = enumParam53;
                         case Head(enumParam54):
-                            var18 = enumParam54;
+                            enumParam = enumParam54;
                         case Aspect(enumParam55):
-                            var18 = enumParam55;
+                            enumParam = enumParam55;
                         case BossRushStatueUnlock(enumParam56):
-                            var18 = enumParam56;
+                            enumParam = enumParam56;
                     }
-                    fromItem2._itemData = dataItem.byId.get(var18);
+                    fromItem._itemData = dataItem.byId.get(enumParam);
                 }
-                var20 = fromItem2._itemData.group == 12;
+                flag = fromItem._itemData.group == 12;
             } else {
-                var20 = false;
+                flag = false;
             }
-            if (var20) {
+            if (flag) {
                 all.push(i.itemId);
             }
         }
@@ -747,54 +747,54 @@ class ItemMetaManager implements hxbit.Serializable {
             return false;
         }
         var inf: Rows.ItemRow2 = Data.item.byId.get(k);
-        var var65: Bool;
+        var flag: Bool;
         if (inf != null) {
             if (inf.dlc != null) {
                 var infDlc: String;
                 infDlc = inf.dlc;
-                var var25: Bool;
+                var installMaskCacheDirty: Bool;
                 if (infDlc != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(infDlc);
-                    var25 = tool.DLC.installMaskCacheDirty;
-                    if (var25) {
-                        var var11: Int;
-                        var11 = 0;
-                        var var12: Int;
-                        var12 = 1;
-                        for (var19 in Type.allEnums(tool.DLCId)) {
-                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var19))) {
-                                var11 = var11 | var12;
+                    installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+                    if (installMaskCacheDirty) {
+                        var installMask: Int;
+                        installMask = 0;
+                        var n: Int;
+                        n = 1;
+                        for (allEnum in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                                installMask = installMask | n;
                             }
-                            var12 = var12 << 1;
+                            n = n << 1;
                         }
-                        tool.DLC.installMask = var11;
-                        var25 = false;
+                        tool.DLC.installMask = installMask;
+                        installMaskCacheDirty = false;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId) {
                         case RiseOfTheGiant:
-                            var25 = tool.DLC.installMask & 1 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                         case BadSeed:
-                            var25 = tool.DLC.installMask & 2 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                         case FatalFalls:
-                            var25 = tool.DLC.installMask & 4 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                         case TheQueenAndTheSea:
-                            var25 = tool.DLC.installMask & 8 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                         case Purple:
-                            var25 = tool.DLC.installMask & 16 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
                     }
                 } else {
-                    var25 = true;
+                    installMaskCacheDirty = true;
                 }
-                var65 = !var25;
+                flag = !installMaskCacheDirty;
             } else {
-                var65 = false;
+                flag = false;
             }
         } else {
-            var65 = true;
+            flag = true;
         }
-        if (var65) {
+        if (flag) {
             return false;
         }
         for (e in this.itemProgress) {
@@ -810,54 +810,54 @@ class ItemMetaManager implements hxbit.Serializable {
             return true;
         }
         var inf: Rows.ItemRow2 = Data.item.byId.get(k);
-        var var66: Bool;
+        var flag: Bool;
         if (inf != null) {
             if (inf.dlc != null) {
                 var infDlc: String;
                 infDlc = inf.dlc;
-                var var26: Bool;
+                var installMaskCacheDirty: Bool;
                 if (infDlc != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(infDlc);
-                    var26 = tool.DLC.installMaskCacheDirty;
-                    if (var26) {
-                        var var11: Int;
-                        var11 = 0;
-                        var var12: Int;
-                        var12 = 1;
-                        for (var19 in Type.allEnums(tool.DLCId)) {
-                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var19))) {
-                                var11 = var11 | var12;
+                    installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+                    if (installMaskCacheDirty) {
+                        var installMask: Int;
+                        installMask = 0;
+                        var n: Int;
+                        n = 1;
+                        for (allEnum in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                                installMask = installMask | n;
                             }
-                            var12 = var12 << 1;
+                            n = n << 1;
                         }
-                        tool.DLC.installMask = var11;
-                        var26 = false;
+                        tool.DLC.installMask = installMask;
+                        installMaskCacheDirty = false;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId) {
                         case RiseOfTheGiant:
-                            var26 = tool.DLC.installMask & 1 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                         case BadSeed:
-                            var26 = tool.DLC.installMask & 2 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                         case FatalFalls:
-                            var26 = tool.DLC.installMask & 4 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                         case TheQueenAndTheSea:
-                            var26 = tool.DLC.installMask & 8 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                         case Purple:
-                            var26 = tool.DLC.installMask & 16 != 0;
+                            installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
                     }
                 } else {
-                    var26 = true;
+                    installMaskCacheDirty = true;
                 }
-                var66 = !var26;
+                flag = !installMaskCacheDirty;
             } else {
-                var66 = false;
+                flag = false;
             }
         } else {
-            var66 = true;
+            flag = true;
         }
-        if (var66) {
+        if (flag) {
             for (e in this.itemProgress) {
                 if (e.itemId == k) {
                     return true;
@@ -900,8 +900,8 @@ class ItemMetaManager implements hxbit.Serializable {
         if (this.hasPermanentItem(k)) {
             return false;
         }
-        var group2: Int = (cast Data.item.byId.get(k) : Rows.ItemRow2).group;
-        if (group2 != 9) {
+        var group: Int = (cast Data.item.byId.get(k) : Rows.ItemRow2).group;
+        if (group != 9) {
             throw "Not a permanent item!";
         }
         this.permanentItems.push(k);
@@ -962,9 +962,9 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function canInvestOnItem(k: String): Bool {
-        var var28: Bool;
-        var var13: Int;
-        var var14: Int;
+        var installMaskCacheDirty: Bool;
+        var installMask: Int;
+        var n: Int;
         var inf: Rows.ItemRow2 = Data.item.byId.get(k);
         if (k != "Flask1" && !this.hasUnlockedItem("Flask1")) {
             return false;
@@ -972,36 +972,36 @@ class ItemMetaManager implements hxbit.Serializable {
         var infDlc: String = inf.dlc;
         if (infDlc != null) {
             var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(infDlc);
-            var28 = tool.DLC.installMaskCacheDirty;
-            if (var28) {
-                var13 = 0;
-                var14 = 1;
-                for (var21 in Type.allEnums(tool.DLCId)) {
-                    if (Api.isDlcInstalled(tool.DLC.getSteamId(var21))) {
-                        var13 = var13 | var14;
+            installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
+            if (installMaskCacheDirty) {
+                installMask = 0;
+                n = 1;
+                for (allEnum in Type.allEnums(tool.DLCId)) {
+                    if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                        installMask = installMask | n;
                     }
-                    var14 = var14 << 1;
+                    n = n << 1;
                 }
-                tool.DLC.installMask = var13;
-                var28 = false;
+                tool.DLC.installMask = installMask;
+                installMaskCacheDirty = false;
                 tool.DLC.installMaskCacheDirty = false;
             }
             switch (enumFromCdbId) {
                 case RiseOfTheGiant:
-                    var28 = tool.DLC.installMask & 1 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
-                    var28 = tool.DLC.installMask & 2 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
                 case FatalFalls:
-                    var28 = tool.DLC.installMask & 4 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
                 case TheQueenAndTheSea:
-                    var28 = tool.DLC.installMask & 8 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
                 case Purple:
-                    var28 = tool.DLC.installMask & 16 != 0;
+                    installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
             }
         } else {
-            var28 = true;
+            installMaskCacheDirty = true;
         }
-        if (!var28) {
+        if (!installMaskCacheDirty) {
             return false;
         }
         if (inf.commonProps.reqUnlocks != null && this.countUnlockedItems() < cast(inf.commonProps.reqUnlocks, Int)) {
@@ -1017,9 +1017,9 @@ class ItemMetaManager implements hxbit.Serializable {
         var e: tool.ItemMetaManager.ItemProgress = this.getItemProgress(k);
         e.investedCells++;
         var eInvestedCells: Int = e.investedCells;
-        var var5: Int;
-        var5 = (e.unlocked ? -1 : (cast Data.item.byId.get(e.itemId) : Rows.ItemRow2).cellCost);
-        if (eInvestedCells >= var5) {
+        var cellCost: Int;
+        cellCost = (e.unlocked ? -1 : (cast Data.item.byId.get(e.itemId) : Rows.ItemRow2).cellCost);
+        if (eInvestedCells >= cellCost) {
             e.investedCells = 0;
             if (!e.unlocked) {
                 e.unlocked = true;
@@ -1032,9 +1032,9 @@ class ItemMetaManager implements hxbit.Serializable {
     public function listSkinAvailable(): Array<String> {
         var out: Array<String> = ([] : Array<String>);
         var skinsAll = (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>);
-        var idx2: Int = 0;
-        while (idx2 < skinsAll.length) {
-            var skin = skinsAll[idx2++];
+        var idx: Int = 0;
+        while (idx < skinsAll.length) {
+            var skin = skinsAll[idx++];
             if (this.hasUnlockedItem(skin.item)) {
                 out.push(skin.item);
             }
@@ -1045,9 +1045,9 @@ class ItemMetaManager implements hxbit.Serializable {
     public function listHeadsAvailable(): Array<String> {
         var out: Array<String> = ([] : Array<String>);
         var headsAll = (cast (cast (Data.customHead.all)) : Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }>);
-        var idx3: Int = 0;
-        while (idx3 < headsAll.length) {
-            var head = headsAll[idx3++];
+        var idx: Int = 0;
+        while (idx < headsAll.length) {
+            var head = headsAll[idx++];
             if (this.hasUnlockedItem(head.item)) {
                 out.push(head.item);
             }
@@ -1062,18 +1062,18 @@ class ItemMetaManager implements hxbit.Serializable {
     public function cleanDuplicatedItemProgress(): Void {
         var uniqueItemProgress: Array<tool.ItemMetaManager.ItemProgress> = new Array();
         for (item in this.itemProgress) {
-            var var5: Int;
-            var5 = -1;
-            var var15: Int;
-            var15 = -1;
-            for (var13 in uniqueItemProgress) {
-                var15++;
-                if (var13 == item) {
-                    var5 = var15;
+            var n: Int;
+            n = -1;
+            var n2: Int;
+            n2 = -1;
+            for (uniqueItemProgres in uniqueItemProgress) {
+                n2++;
+                if (uniqueItemProgres == item) {
+                    n = n2;
                     break;
                 }
             }
-            if (var5 < 0) {
+            if (n < 0) {
                 uniqueItemProgress.push(item);
             }
         }
@@ -1088,8 +1088,8 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function f_getMaxCells(upLevel: Int): Float {
-        var var2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeCellCosts"));
-        var a: Array<Float> = (var2 == null ? null : var2.value0);
+        var info: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeCellCosts"));
+        var a: Array<Float> = (info == null ? null : info.value0);
         if (upLevel - 1 >= a.length) {
             return a[a.length - 1];
         }
@@ -1101,20 +1101,20 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function f_getInvestedCells(upLevel: Int): Float {
-        var var2: Float = (this.forgeInvestedCells.exists(upLevel) ? cast(this.forgeInvestedCells.get(upLevel), Int) : 0.0);
-        var f_getMaxCells2: Float = this.f_getMaxCells(upLevel);
-        if (var2 < 0.0) {
+        var forgeInvestedCell: Float = (this.forgeInvestedCells.exists(upLevel) ? cast(this.forgeInvestedCells.get(upLevel), Int) : 0.0);
+        var f_getMaxCells: Float = this.f_getMaxCells(upLevel);
+        if (forgeInvestedCell < 0.0) {
             return 0.0;
         }
-        return (f_getMaxCells2 < var2 ? f_getMaxCells2 : var2);
+        return (f_getMaxCells < forgeInvestedCell ? f_getMaxCells : forgeInvestedCell);
     }
 
     public function f_getRawInvestedRatio(upLevel: Int): Float {
-        var var5: Float = this.f_getInvestedCells(upLevel) / this.f_getMaxCells(upLevel);
-        if (var5 < 0.0) {
+        var value: Float = this.f_getInvestedCells(upLevel) / this.f_getMaxCells(upLevel);
+        if (value < 0.0) {
             return 0.0;
         }
-        return (var5 > 1.0 ? 1.0 : var5);
+        return (value > 1.0 ? 1.0 : value);
     }
 
     public function f_getUnlockedLootRatio(upLevel: Int): Float {

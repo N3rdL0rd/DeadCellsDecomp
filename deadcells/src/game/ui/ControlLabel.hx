@@ -47,15 +47,15 @@ class ControlLabel extends h2d.Flow {
 
     public function addCustomIconAt(index: Int, tile: h2d.Tile): Void {
         var customIcon: h2d.Bitmap = new h2d.Bitmap(tile, this);
-        var pixelScale2: Float = Main.ME.pixelScale;
-        customIcon.scaleX = pixelScale2;
-        customIcon.scaleY = pixelScale2;
+        var pixelScale: Float = Main.ME.pixelScale;
+        customIcon.scaleX = pixelScale;
+        customIcon.scaleY = pixelScale;
         if (this.flip) {
             super.addChildAt(customIcon, index + 1);
         } else {
             var iconsLength: Int = this.icons.length;
-            var var15: Int = (index < iconsLength ? index : iconsLength);
-            super.addChildAt(customIcon, var15);
+            var index2: Int = (index < iconsLength ? index : iconsLength);
+            super.addChildAt(customIcon, index2);
         }
         this.customIcons.push(customIcon);
     }
@@ -66,20 +66,20 @@ class ControlLabel extends h2d.Flow {
             icon.onResize();
         }
         for (bitmap in this.customIcons) {
-            var pixelScale2: Float;
-            pixelScale2 = Main.ME.pixelScale;
-            bitmap.scaleX = pixelScale2;
-            bitmap.scaleY = pixelScale2;
+            var pixelScale: Float;
+            pixelScale = Main.ME.pixelScale;
+            bitmap.scaleX = pixelScale;
+            bitmap.scaleY = pixelScale;
         }
         this.tfLabel.onResize();
-        var var35: Int = Std.int(3.0 * Main.ME.pixelScale);
-        super.getProperties(this.tfLabel).paddingTop = -var35;
+        var n: Int = Std.int(3.0 * Main.ME.pixelScale);
+        super.getProperties(this.tfLabel).paddingTop = -n;
         if (this.flip) {
-            var var42: Int = Std.int(4.0 * Main.ME.pixelScale);
-            super.getProperties(this.tfLabel).paddingRight = var42;
+            var paddingRight: Int = Std.int(4.0 * Main.ME.pixelScale);
+            super.getProperties(this.tfLabel).paddingRight = paddingRight;
         } else {
-            var var50: Int = Std.int(4.0 * Main.ME.pixelScale);
-            super.getProperties(this.tfLabel).paddingLeft = var50;
+            var paddingLeft: Int = Std.int(4.0 * Main.ME.pixelScale);
+            super.getProperties(this.tfLabel).paddingLeft = paddingLeft;
         }
         super.reflow();
     }

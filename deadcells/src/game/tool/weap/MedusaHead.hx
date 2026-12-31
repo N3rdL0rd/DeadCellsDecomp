@@ -12,42 +12,42 @@ class MedusaHead extends tool.Cooldown.Weapon {
 
     public function new(owner: en.Hero, i: tool.InventItem) {
         super(owner, i);
-        var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            var var11: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam29):
-                    var11 = enumParam29;
+                    enumParam = enumParam29;
                 case Active(enumParam30):
-                    var11 = enumParam30;
+                    enumParam = enumParam30;
                 case Talisman(enumParam31):
-                    var11 = enumParam31;
+                    enumParam = enumParam31;
                 case BagItem(enumParam32):
-                    var11 = enumParam32;
+                    enumParam = enumParam32;
                 case __D_Passive:
-                    var11 = null;
+                    enumParam = null;
                 case Consumable(enumParam33):
-                    var11 = enumParam33;
+                    enumParam = enumParam33;
                 case PreciousLoot(enumParam34):
-                    var11 = enumParam34;
+                    enumParam = enumParam34;
                 case Meta(enumParam35):
-                    var11 = enumParam35;
+                    enumParam = enumParam35;
                 case Perk(enumParam36):
-                    var11 = enumParam36;
+                    enumParam = enumParam36;
                 case Skin(enumParam37):
-                    var11 = enumParam37;
+                    enumParam = enumParam37;
                 case Head(enumParam38):
-                    var11 = enumParam38;
+                    enumParam = enumParam38;
                 case Aspect(enumParam39):
-                    var11 = enumParam39;
+                    enumParam = enumParam39;
                 case BossRushStatueUnlock(enumParam40):
-                    var11 = enumParam40;
+                    enumParam = enumParam40;
             }
-            item2._itemData = dataItem.byId.get(var11);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        this.itemInf = item2._itemData;
+        this.itemInf = item._itemData;
     }
 
     public override function get_cycle(): Int {
@@ -58,10 +58,10 @@ class MedusaHead extends tool.Cooldown.Weapon {
         var owner2: en.Hero = this.owner;
         var curX: Float = (owner2.cx + owner2.xr) * 24.0 + cast(this.itemInf.props.offsetX, Float) * this.owner.dir;
         var owner4: en.Hero = this.owner;
-        var var10: LevelMap = (owner4._level == null ? null : owner4._level.map);
-        var var31: Int = Std.int(curX * 0.041666666666666664);
-        var var13: Int = Std.int(this.get_shootY() * 0.041666666666666664);
-        if (var10.hasColl(var31, var13)) {
+        var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+        var n: Int = Std.int(curX * 0.041666666666666664);
+        var n2: Int = Std.int(this.get_shootY() * 0.041666666666666664);
+        if (levelMap.hasColl(n, n2)) {
             var owner3: en.Hero = this.owner;
             curX = (owner3.cx + owner3.xr) * 24.0;
         }
@@ -69,8 +69,8 @@ class MedusaHead extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 + cast(this.itemInf.props.offsetY, Float);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 + cast(this.itemInf.props.offsetY, Float);
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
@@ -99,10 +99,10 @@ class MedusaHead extends tool.Cooldown.Weapon {
         medusaHeadBullet.init();
         this.spawnedBullet = medusaHeadBullet;
         this.spawnedBullet.initOrigin(this.get_shootX(), this.get_shootY());
-        var setFrame2: AnimManager = this.owner.spr.get_anim().play("AtkBowlingEnd", null, null).setFrame(super.get_curSkillInf().hitFrame);
-        var animSpd2: Float = cast(super.get_curSkillInf().animSpd, Float);
-        if (!setFrame2.destroyed && setFrame2.stack.length > 0) {
-            setFrame2.stack[setFrame2.stack.length - 1].speed = animSpd2;
+        var setFrame: AnimManager = this.owner.spr.get_anim().play("AtkBowlingEnd", null, null).setFrame(super.get_curSkillInf().hitFrame);
+        var animSpd: Float = cast(super.get_curSkillInf().animSpd, Float);
+        if (!setFrame.destroyed && setFrame.stack.length > 0) {
+            setFrame.stack[setFrame.stack.length - 1].speed = animSpd;
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1340080128, cast(aoeSkillInf.props.duration, Float) * this.cd.baseFps, false);

@@ -17,8 +17,8 @@ class Spacer extends WindowElement {
 
     public override function beforeReflow(): Void {
         super.beforeReflow();
-        var filler2: h2d.Bitmap = this.filler;
-        var var6: Float = this.uHei * super.get_pixelScale();
-        filler2.scaleY = var6;
+        var filler: h2d.Bitmap = this.filler;
+        var scaleY: Float = this.uHei * super.get_pixelScale();
+        filler.scaleY = scaleY;
     }
 }

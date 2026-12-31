@@ -50,30 +50,30 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(918552576, 99999.0 * this.cd.baseFps, false);
         if (this.hsFront != null) {
-            var hsFront2: HSprite = this.hsFront;
-            if (hsFront2 != null && hsFront2.parent != null) {
-                hsFront2.parent.removeChild(hsFront2);
+            var hsFront: HSprite = this.hsFront;
+            if (hsFront != null && hsFront.parent != null) {
+                hsFront.parent.removeChild(hsFront);
             }
         }
-        var var17: Null<Int> = 0;
-        var var18: Null<Float> = 0.5;
-        var var19: Null<Float> = cast 1;
-        if (var19 == null) {
-            var19 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var18 == null) {
-            var18 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var17 == null) {
-            var17 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "enigmaDoorFrame", var17);
+        var hSprite: HSprite = new HSprite(this._level.slib, "enigmaDoorFrame", n);
         if (null != null) {
             null.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var18, Float);
-        pivot2.centerFactorY = cast(var19, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (null != null) {
@@ -87,25 +87,25 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         this._level.scroller.addChildAt(this.hsFront, this.curLayer);
         var runeName1: String = (this.runes == en.inter.zdoor.CliffRuneCombo.BC ? "enigmaRune2" : "enigmaRune1");
         var runeName2: String = (this.runes == en.inter.zdoor.CliffRuneCombo.AB ? "enigmaRune2" : "enigmaRune3");
-        var var99: Null<Int> = 0;
-        var var101: Null<Float> = 0.5;
-        var var43: Null<Float> = 0.5;
-        if (var43 == null) {
-            var43 = 0.0;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var101 == null) {
-            var101 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var99 == null) {
-            var99 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.fx, runeName1, var99);
+        var hSprite2: HSprite = new HSprite(Assets.fx, runeName1, n2);
         if (null != null) {
             null.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var101, Float);
-        pivot3.centerFactorY = cast(var43, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (null != null) {
@@ -116,25 +116,25 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         var hsRune12: HSprite = this.hsRune1;
         hsRune12.x = (this.cx + this.xr) * 24.0 - 12.0;
         hsRune12.y = (this.cy + this.yr) * 24.0 - 84.0;
-        var var134: Null<Int> = 0;
-        var var136: Null<Float> = 0.5;
-        var var53: Null<Float> = 0.5;
-        if (var53 == null) {
-            var53 = 0.0;
+        var n3: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = 0.5;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var136 == null) {
-            var136 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var134 == null) {
-            var134 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.fx, runeName2, var134);
+        var hSprite3: HSprite = new HSprite(Assets.fx, runeName2, n3);
         if (null != null) {
             null.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var136, Float);
-        pivot4.centerFactorY = cast(var53, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (null != null) {

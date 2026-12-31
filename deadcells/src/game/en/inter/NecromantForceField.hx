@@ -26,14 +26,14 @@ class Hitbox extends Entity {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var8: Bool;
+        var flag: Bool;
         if (this.parent != null) {
-            var parent2: Entity = this.parent;
-            var8 = parent2.life > 0 && !parent2.destroyed;
+            var parent: Entity = this.parent;
+            flag = parent.life > 0 && !parent.destroyed;
         } else {
-            var8 = false;
+            flag = false;
         }
-        if (var8) {
+        if (flag) {
             this.parent.applyAttackResult(a);
         }
     }
@@ -63,12 +63,12 @@ class NecromantForceField extends en.Interactive {
         this.radius = 12.0;
         this.cHei = 1;
         while (true) {
-            var var13: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int;
             cx2 = this.cx;
-            var var37: Int;
-            var37 = this.cy - this.cHei;
-            if (var13.hasColl(cx2, var37)) {
+            var n: Int;
+            n = this.cy - this.cHei;
+            if (levelMap.hasColl(cx2, n)) {
                 break;
             }
             this.cHei++;
@@ -93,14 +93,14 @@ class NecromantForceField extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        var var9: Bool;
+        var flag: Bool;
         if (this.hitbox != null) {
             var hitbox2: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            var9 = !(hitbox2.life > 0 && !hitbox2.destroyed);
+            flag = !(hitbox2.life > 0 && !hitbox2.destroyed);
         } else {
-            var9 = true;
+            flag = true;
         }
-        if (var9) {
+        if (flag) {
             var hitbox3: en.inter.NecromantForceField.Hitbox = new en.inter.NecromantForceField.Hitbox(this._level, this.cx, this.cy, this);
             hitbox3.init();
             this.hitbox = hitbox3;
@@ -150,10 +150,10 @@ class NecromantForceField extends en.Interactive {
             var cos: ((Float) -> Float) = Math.cos;
             var fx2: Fx = this._level.fx;
             var hitbox2: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            var var96: Float = (hitbox2.cx + hitbox2.xr) * 24.0;
+            var value: Float = (hitbox2.cx + hitbox2.xr) * 24.0;
             var hitbox3: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            var var106: Float = (hitbox3.cy + hitbox3.yr) * 24.0 - hitbox3.hei * 0.5;
-            var dirSourceToTarget2: Int = a.dirSourceToTarget();
+            var value2: Float = (hitbox3.cy + hitbox3.yr) * 24.0 - hitbox3.hei * 0.5;
+            var dirSourceToTarget: Int = a.dirSourceToTarget();
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var colorMain: Int = 54783;
             var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
@@ -167,19 +167,19 @@ class NecromantForceField extends en.Interactive {
             var GRID: Int = 24;
             var fx: Fx = fx2;
             var _assetsTile: tool.FxTileCache = assetsFxTile;
-            var y: Float = var106;
-            var x: Float = var96;
-            var dir: Int = dirSourceToTarget2;
+            var y: Float = value2;
+            var x: Float = value;
+            var dir: Int = dirSourceToTarget;
             var i: Int = 0;
             var p: HParticle;
             while (i < 20) {
                 i++;
                 p = fx.allocMid(_assetsTile._fxLineWhite[Std.random(_assetsTile._fxLineWhite.length)], x + rnd(10.0, 20.0) * dir, y + rnd(0.0, 10.0, true), (null : { var __alloc: Int; }));
                 colorizeWhite(p, colorMain);
-                var var178: Float = rnd(10.0, 25.0);
-                var var183: Float = Math.atan2((y - p.y : Float), x - p.x);
-                p.dx = -(Math.cos(var183) : Float) * var178;
-                p.dy = -(Math.sin(var183) : Float) * var178;
+                var rnd2: Float = rnd(10.0, 25.0);
+                var value3: Float = Math.atan2((y - p.y : Float), x - p.x);
+                p.dx = -(Math.cos(value3) : Float) * rnd2;
+                p.dy = -(Math.sin(value3) : Float) * rnd2;
                 p.rotation = (Math.atan2(p.dy, p.dx) : Float);
                 p.scaleX = p.scaleY = rnd(1.0, 3.0);
                 p.scaleMul = rnd(0.8, 0.95);
@@ -198,19 +198,19 @@ class NecromantForceField extends en.Interactive {
                 p.scaleX = p.scaleY = rnd(0.5, 0.8);
                 p.rotation = rnd(0.0, 6.28);
                 p.dr = rnd(0.1, 0.3, true);
-                var var330: Float = rnd(5.0, 15.0);
-                var var335: Float = Math.atan2((y - p.y : Float), x - p.x);
-                p.dx = -(Math.cos(var335) : Float) * var330;
-                p.dy = -(Math.sin(var335) : Float) * var330;
+                var rnd3: Float = rnd(5.0, 15.0);
+                var value4: Float = Math.atan2((y - p.y : Float), x - p.x);
+                p.dx = -(Math.cos(value4) : Float) * rnd3;
+                p.dy = -(Math.sin(value4) : Float) * rnd3;
                 p.frictX = p.frictY = rnd(0.88, 0.98);
                 p.setFadeS(0.6, 0.0, 0.5);
                 p.set_lifeS(rnd(0.25, 0.5));
             }
-            var lAudio2: LevelAudio = this._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_necromant_break_barrier.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            var lAudio: LevelAudio = this._level.lAudio;
+            var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_necromant_break_barrier.wav", hxd.res.Sound); }) : hxd.res.Sound);
             var hitbox4: en.inter.NecromantForceField.Hitbox = this.hitbox;
             var hitbox5: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            lAudio2.playEventAt(loadCache2, (hitbox4.cx + hitbox4.xr) * 24.0, (hitbox5.cy + hitbox5.yr) * 24.0 - hitbox5.hei * 0.5, null, null, null);
+            lAudio.playEventAt(loadCache, (hitbox4.cx + hitbox4.xr) * 24.0, (hitbox5.cy + hitbox5.yr) * 24.0 - hitbox5.hei * 0.5, null, null, null);
             this.open();
             this.destroy();
         }
@@ -226,21 +226,21 @@ class NecromantForceField extends en.Interactive {
     }
 
     public function applyCollisions(): Void {
-        var cHei2: Int = this.cHei;
-        for (d in 0...cHei2) {
-            var var6: LevelMap = (this._level == null ? null : this._level.map);
+        var cHei: Int = this.cHei;
+        for (d in 0...cHei) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var c: Int;
-            c = var6.collisions[this.cx + (this.cy - d) * var6.wid];
+            c = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
             c = c & -3;
             c = (this.closed ? c | 1 : c & -2);
             c = c & -5;
             c = c | 32;
-            var var9: LevelMap = (this._level == null ? null : this._level.map);
-            var9.collisions[this.cx + (this.cy - d) * var9.wid] = c;
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c;
         }
     }
 
-    public function open(): Void { if (!this.closed) return; this.closed = false; this.applyCollisions(); this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy)); var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap; var sqrt: ((Float) -> Float) = Math.sqrt; var sin: ((Float) -> Float) = Math.sin; var signMod: ((Float, Float) -> Float) = MLib.hMod; var sign: ((Float) -> Int) = MLib.sign; var round: ((Float) -> Int) = MLib.round; var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd; var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange; var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand; var rad: ((Float) -> Float) = MLib.toRad; var pow: ((Float, Float) -> Float) = Math.pow; var mod: ((Float, Float) -> Float) = MLib.sMod; var min: ((Float, Float) -> Float) = MLib.fmin; var max: ((Float, Float) -> Float) = MLib.fmax; var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt; var lerp: ((Float, Float, Float) -> Float) = MLib.lerp; var isNaN: ((Float) -> Bool) = Math.isNaN; var isEven: ((Int) -> Bool) = MLib.isEven; var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd; var int: ((Int) -> Int) = (v) -> v; var imin: ((Int, Int) -> Int) = MLib.min; var floor: ((Float) -> Int) = MLib.floor; var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist; var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance; var dist: ((Float, Float) -> Float) = MLib.dist2Sq; var deg: ((Float) -> Float) = MLib.toDeg; var cos: ((Float) -> Float) = Math.cos; var fx2: Fx = this._level.fx; var colorMain0: Int = 54783; var colorUnused: Int = 6306536; var assetsFxTile: tool.FxTileCache = Assets.fxTile; var ftime2: Float = pr.Game.ME.ftime; var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp; var ceil: ((Float) -> Int) = MLib.ceil; var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt; var atan2: ((Float, Float) -> Float) = Math.atan2; var abs: ((Float) -> Float) = MLib.fabs; var PIHALF: Float = 1.5707963267948966; var PI2: Float = 6.283185307179586; var PI: Float = 3.141592653589793; var GRID: Int = 24; var fx: Fx = fx2; var colorMain: Int = colorMain0; var _assetsTile: tool.FxTileCache = assetsFxTile; var ConstGRID: Int = 24; var self: en.inter.NecromantForceField = this; var hei: Int = self.cHei * ConstGRID; var w: Float = 0.3 * ConstGRID; var x: Float = (self.cx + self.xr) * 24.0; var y: Float = (self.cy + self.yr) * 24.0; var topY: Float = y - hei; for (i in 0...floor(hei / ConstGRID)) { for (teta in 0...6) { var tile: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)] : _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)]); var p: HParticle; p = fx.allocMid(tile, x, y - i * ConstGRID + rnd(0.0, 0.3 * ConstGRID, true), (null : { var __alloc: Int; })); p.setFadeS(rnd(0.3, 0.5), 0.0, rnd(0.5, 0.8)); p.colorAnimS(colorMain, 1118481, rnd(0.2, 0.3)); p.rotation = 1.57; p.dx = (teta % 2 == 0 ? -1 : 1) * 7; p.frictX = p.frictY = rnd(0.5, 0.8); p.scaleMul = rnd(0.94, 0.96); p.scaleX = p.scaleY = rnd(0.3, 0.5); p.ds = rnd(0.01, 0.02); p.dsFrict = 0.8; p.set_lifeS(rnd(0.4, 1.0)); } } }
+    public function open(): Void { if (!this.closed) return; this.closed = false; this.applyCollisions(); this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy)); var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap; var sqrt: ((Float) -> Float) = Math.sqrt; var sin: ((Float) -> Float) = Math.sin; var signMod: ((Float, Float) -> Float) = MLib.hMod; var sign: ((Float) -> Int) = MLib.sign; var round: ((Float) -> Int) = MLib.round; var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd; var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange; var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand; var rad: ((Float) -> Float) = MLib.toRad; var pow: ((Float, Float) -> Float) = Math.pow; var mod: ((Float, Float) -> Float) = MLib.sMod; var min: ((Float, Float) -> Float) = MLib.fmin; var max: ((Float, Float) -> Float) = MLib.fmax; var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt; var lerp: ((Float, Float, Float) -> Float) = MLib.lerp; var isNaN: ((Float) -> Bool) = Math.isNaN; var isEven: ((Int) -> Bool) = MLib.isEven; var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd; var int: ((Int) -> Int) = (v) -> v; var imin: ((Int, Int) -> Int) = MLib.min; var floor: ((Float) -> Int) = MLib.floor; var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist; var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance; var dist: ((Float, Float) -> Float) = MLib.dist2Sq; var deg: ((Float) -> Float) = MLib.toDeg; var cos: ((Float) -> Float) = Math.cos; var fx2: Fx = this._level.fx; var colorMain0: Int = 54783; var colorUnused: Int = 6306536; var assetsFxTile: tool.FxTileCache = Assets.fxTile; var ftime: Float = pr.Game.ME.ftime; var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp; var ceil: ((Float) -> Int) = MLib.ceil; var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt; var atan2: ((Float, Float) -> Float) = Math.atan2; var abs: ((Float) -> Float) = MLib.fabs; var PIHALF: Float = 1.5707963267948966; var PI2: Float = 6.283185307179586; var PI: Float = 3.141592653589793; var GRID: Int = 24; var fx: Fx = fx2; var colorMain: Int = colorMain0; var _assetsTile: tool.FxTileCache = assetsFxTile; var ConstGRID: Int = 24; var self: en.inter.NecromantForceField = this; var hei: Int = self.cHei * ConstGRID; var w: Float = 0.3 * ConstGRID; var x: Float = (self.cx + self.xr) * 24.0; var y: Float = (self.cy + self.yr) * 24.0; var topY: Float = y - hei; for (i in 0...floor(hei / ConstGRID)) { for (teta in 0...6) { var tile: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)] : _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)]); var p: HParticle; p = fx.allocMid(tile, x, y - i * ConstGRID + rnd(0.0, 0.3 * ConstGRID, true), (null : { var __alloc: Int; })); p.setFadeS(rnd(0.3, 0.5), 0.0, rnd(0.5, 0.8)); p.colorAnimS(colorMain, 1118481, rnd(0.2, 0.3)); p.rotation = 1.57; p.dx = (teta % 2 == 0 ? -1 : 1) * 7; p.frictX = p.frictY = rnd(0.5, 0.8); p.scaleMul = rnd(0.94, 0.96); p.scaleX = p.scaleY = rnd(0.3, 0.5); p.ds = rnd(0.01, 0.02); p.dsFrict = 0.8; p.set_lifeS(rnd(0.4, 1.0)); } } }
 
     public function close(feedbacks: Null<Bool> = true): Void {
         if (this.closed) {
@@ -282,7 +282,7 @@ class NecromantForceField extends en.Interactive {
             var cos: ((Float) -> Float) = Math.cos;
             var fx2: Fx = this._level.fx;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var ftime2: Float = pr.Game.ME.ftime;
+            var ftime: Float = pr.Game.ME.ftime;
             var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
             var ceil: ((Float) -> Int) = MLib.ceil;
             var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
@@ -346,31 +346,31 @@ class NecromantForceField extends en.Interactive {
             p.b = Std.int((b2 > 0.0 ? b2 + 0.5 : (b2 < 0.0 ? b2 - 0.5 : 0.0))) / 255.0;
         }
         super.fixedUpdate();
-        var var3: Bool;
+        var flag: Bool;
         if (this.get_hero() != null) {
             var hero: en.Hero = this.get_hero();
-            var3 = (hero.cy + hero.yr) * 24.0 <= (this.cy + this.yr) * 24.0;
+            flag = (hero.cy + hero.yr) * 24.0 <= (this.cy + this.yr) * 24.0;
         } else {
-            var3 = false;
+            flag = false;
         }
-        var var8: Bool;
-        if (var3) {
+        var flag2: Bool;
+        if (flag) {
             var hero2: en.Hero = this.get_hero();
-            var8 = (hero2.cy + hero2.yr) * 24.0 >= super.get_headY() + this.hitbox.hei;
+            flag2 = (hero2.cy + hero2.yr) * 24.0 >= super.get_headY() + this.hitbox.hei;
         } else {
-            var8 = false;
+            flag2 = false;
         }
-        if (var8) {
+        if (flag2) {
             this.hitbox.setPosPixel((this.cx + this.xr) * 24.0, ({ var hero3: en.Hero = this.get_hero(); (hero3.cy + hero3.yr) * 24.0; }));
         }
-        var var12: Bool;
+        var flag3: Bool;
         if (this.parent != null) {
-            var parent2: Entity = this.parent;
-            var12 = !(parent2.life > 0 && !parent2.destroyed);
+            var parent: Entity = this.parent;
+            flag3 = !(parent.life > 0 && !parent.destroyed);
         } else {
-            var12 = true;
+            flag3 = true;
         }
-        if (var12 || !this.cd.fastCheck.exists(1895825408)) {
+        if (flag3 || !this.cd.fastCheck.exists(1895825408)) {
             this.open();
             this.destroy();
         }
@@ -406,11 +406,11 @@ class NecromantForceField extends en.Interactive {
             var colorMain: Int = 54783;
             var colorCore: Int = 6306536;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var58: tool.FxTileCache.FxTile = assetsFxTile._fxLongChargeLine[Std.random(assetsFxTile._fxLongChargeLine.length)];
+            var fxLongChargeLine2: tool.FxTileCache.FxTile = assetsFxTile._fxLongChargeLine[Std.random(assetsFxTile._fxLongChargeLine.length)];
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-            var var61: tool.FxTileCache.FxTile = assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)];
+            var fxLightning2: tool.FxTileCache.FxTile = assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)];
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
-            var var63: tool.FxTileCache.FxTile = assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)];
+            var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)];
             var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
             var ftime: Float = pr.Game.ME.ftime;
             var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
@@ -424,9 +424,9 @@ class NecromantForceField extends en.Interactive {
             var GRID: Int = 24;
             var fx: Fx = fx2;
             var barrier: en.inter.NecromantForceField = this;
-            var fxLongChargeLine: tool.FxTileCache.FxTile = var58;
-            var fxLightning: tool.FxTileCache.FxTile = var61;
-            var fxDotWhite: tool.FxTileCache.FxTile = var63;
+            var fxLongChargeLine: tool.FxTileCache.FxTile = fxLongChargeLine2;
+            var fxLightning: tool.FxTileCache.FxTile = fxLightning2;
+            var fxDotWhite: tool.FxTileCache.FxTile = fxDotWhite2;
             var _assetsTile: tool.FxTileCache = assetsFxTile4;
             var ConstGRID: Int = 24;
             var hei: Int = barrier.cHei * ConstGRID;
@@ -488,11 +488,11 @@ class NecromantForceField extends en.Interactive {
                     var rtParticleValue144: HParticle = fx.allocTop(tile, x + rx * cos(time2), (y - h1 * ConstGRID - i * (ConstGRID / (rtParticleValue133 - 1))), (null : { var __alloc: Int; }));
                     colorizeWhite(rtParticleValue144, colorMain);
                     rtParticleValue144.setFadeS(rnd(0.3, 0.4) * (0.1 + 0.9 * sin(3.14 * i / (rtParticleValue133 - 1))), rnd(0.1, 0.3), rnd(0.2, 0.5));
-                    var var657: Float = rtParticleValue144.maxAlpha * (0.7 + 0.3 * sin(time2));
-                    if (var657 < rtParticleValue144.a) {
-                        rtParticleValue144.a = var657;
+                    var a2: Float = rtParticleValue144.maxAlpha * (0.7 + 0.3 * sin(time2));
+                    if (a2 < rtParticleValue144.a) {
+                        rtParticleValue144.a = a2;
                     }
-                    rtParticleValue144.maxAlpha = var657;
+                    rtParticleValue144.maxAlpha = a2;
                     rtParticleValue144.rotation = rnd(0.0, 6.28);
                     rtParticleValue144.scaleY = rnd(0.5, 0.8) * (0.7 + 0.3 * sin(time2));
                     rtParticleValue144.scaleX = rnd(0.3, 0.5);
@@ -510,11 +510,11 @@ class NecromantForceField extends en.Interactive {
             }
             var rtParticleValue167: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), y, (null : { var __alloc: Int; }));
             colorizeWhite(rtParticleValue167, colorMain);
-            var var850: Float = rnd(0.6, 0.9);
-            if (var850 < rtParticleValue167.a) {
-                rtParticleValue167.a = var850;
+            var rnd2: Float = rnd(0.6, 0.9);
+            if (rnd2 < rtParticleValue167.a) {
+                rtParticleValue167.a = rnd2;
             }
-            rtParticleValue167.maxAlpha = var850;
+            rtParticleValue167.maxAlpha = rnd2;
             rtParticleValue167.alphaFlicker = 0.5;
             rtParticleValue167.scaleX = rnd(0.6, 0.8, true);
             rtParticleValue167.scaleY = rnd(0.3, 0.5, true);
@@ -522,11 +522,11 @@ class NecromantForceField extends en.Interactive {
             rtParticleValue167.set_lifeS(rnd(0.03, 0.06));
             var rtParticleValue179: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), y, (null : { var __alloc: Int; }));
             colorizeWhite(rtParticleValue179, colorMain);
-            var var943: Float = rnd(0.6, 0.9);
-            if (var943 < rtParticleValue179.a) {
-                rtParticleValue179.a = var943;
+            var rnd3: Float = rnd(0.6, 0.9);
+            if (rnd3 < rtParticleValue179.a) {
+                rtParticleValue179.a = rnd3;
             }
-            rtParticleValue179.maxAlpha = var943;
+            rtParticleValue179.maxAlpha = rnd3;
             rtParticleValue179.alphaFlicker = 0.5;
             rtParticleValue179.scaleX = rnd(0.6, 0.8, true);
             rtParticleValue179.scaleY = rnd(0.3, 0.5, true);
@@ -539,10 +539,10 @@ class NecromantForceField extends en.Interactive {
                 var rtParticleValue197: HParticle = fx.allocTop(fxDotWhite, (x + d * 40.0 * irnd(1, 1, true)), y + rnd(-5.0, 10.0), (null : { var __alloc: Int; }));
                 rtParticleValue197.setFadeS(rnd(0.6, 1.0), rnd(0.1, 0.2), rnd(0.1, 0.2));
                 colorizeWhite(rtParticleValue197, colorMain);
-                var var1062: Float = rnd(2.0, 3.0) * d;
-                var var1067: Float = Math.atan2((y - rtParticleValue197.y), x - rtParticleValue197.x);
-                rtParticleValue197.dx = Math.cos(var1067) * var1062;
-                rtParticleValue197.dy = Math.sin(var1067) * var1062;
+                var value: Float = rnd(2.0, 3.0) * d;
+                var value2: Float = Math.atan2((y - rtParticleValue197.y), x - rtParticleValue197.x);
+                rtParticleValue197.dx = Math.cos(value2) * value;
+                rtParticleValue197.dy = Math.sin(value2) * value;
                 var a: Float = atan2((y - 100.0 - rtParticleValue197.y), x - rtParticleValue197.x);
                 var s: Float = rnd(0.15, 0.3) * (1.0 - d);
                 rtParticleValue197.gy = sin(a) * s;
@@ -551,11 +551,11 @@ class NecromantForceField extends en.Interactive {
             }
             var rtParticleValue210: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), topY, (null : { var __alloc: Int; }));
             colorizeWhite(rtParticleValue210, colorMain);
-            var var1168: Float = rnd(0.6, 0.9);
-            if (var1168 < rtParticleValue210.a) {
-                rtParticleValue210.a = var1168;
+            var rnd4: Float = rnd(0.6, 0.9);
+            if (rnd4 < rtParticleValue210.a) {
+                rtParticleValue210.a = rnd4;
             }
-            rtParticleValue210.maxAlpha = var1168;
+            rtParticleValue210.maxAlpha = rnd4;
             rtParticleValue210.alphaFlicker = 0.5;
             rtParticleValue210.scaleX = rnd(0.6, 0.8, true);
             rtParticleValue210.scaleY = rnd(0.3, 0.5, true);
@@ -563,11 +563,11 @@ class NecromantForceField extends en.Interactive {
             rtParticleValue210.set_lifeS(rnd(0.03, 0.06));
             var rtParticleValue222: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), topY, (null : { var __alloc: Int; }));
             colorizeWhite(rtParticleValue222, colorMain);
-            var var1261: Float = rnd(0.6, 0.9);
-            if (var1261 < rtParticleValue222.a) {
-                rtParticleValue222.a = var1261;
+            var rnd5: Float = rnd(0.6, 0.9);
+            if (rnd5 < rtParticleValue222.a) {
+                rtParticleValue222.a = rnd5;
             }
-            rtParticleValue222.maxAlpha = var1261;
+            rtParticleValue222.maxAlpha = rnd5;
             rtParticleValue222.alphaFlicker = 0.5;
             rtParticleValue222.scaleX = rnd(0.6, 0.8, true);
             rtParticleValue222.scaleY = rnd(0.3, 0.5, true);
@@ -580,10 +580,10 @@ class NecromantForceField extends en.Interactive {
                 var rtParticleValue238: HParticle = fx.allocTop(fxDotWhite, (x + rtParticleValue237 * 40.0 * irnd(1, 1, true)), topY + rnd(-10.0, 5.0), (null : { var __alloc: Int; }));
                 rtParticleValue238.setFadeS(rnd(0.6, 1.0), rnd(0.1, 0.2), rnd(0.1, 0.2));
                 colorizeWhite(rtParticleValue238, colorMain);
-                var var1380: Float = rnd(2.0, 3.0) * rtParticleValue237;
-                var var1385: Float = Math.atan2((topY - rtParticleValue238.y), x - rtParticleValue238.x);
-                rtParticleValue238.dx = Math.cos(var1385) * var1380;
-                rtParticleValue238.dy = Math.sin(var1385) * var1380;
+                var value3: Float = rnd(2.0, 3.0) * rtParticleValue237;
+                var value4: Float = Math.atan2((topY - rtParticleValue238.y), x - rtParticleValue238.x);
+                rtParticleValue238.dx = Math.cos(value4) * value3;
+                rtParticleValue238.dy = Math.sin(value4) * value3;
                 var rtParticleValue245: Float = atan2((topY - 100.0 - rtParticleValue238.y), x - rtParticleValue238.x);
                 var rtParticleValue246: Float = rnd(0.15, 0.3) * (1.0 - rtParticleValue237);
                 rtParticleValue238.gy = -sin(rtParticleValue245) * rtParticleValue246;

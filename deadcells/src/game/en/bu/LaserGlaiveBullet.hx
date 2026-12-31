@@ -63,14 +63,14 @@ class LaserGlaiveBullet extends en.Bullet {
     public function bounce(): Void {
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.removeIf(function(e: Entity): Bool {
-            var var8: Entity;
+            var entity: Entity;
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.inter.HiddenBlock)) {
                 var h: Array<Entity> = this.hitEntities;
-                var8 = h[h.length - 1];
+                entity = h[h.length - 1];
             } else {
                 return true;
             }
-            return e == var8;
+            return e == entity;
         });
         th.filterByDistance(this.maxDist * 0.041666666666666664, null, null);
         th.filterUntargetables();
@@ -95,9 +95,9 @@ class LaserGlaiveBullet extends en.Bullet {
             this.atk.addTag(2);
         } else {
             if (this.bounceCount >= this.critBounce + 1) {
-                var atk2: tool.atk.AttackData;
-                atk2 = this.atk;
-                atk2.critMul *= this.bounceDmgMul;
+                var atk: tool.atk.AttackData;
+                atk = this.atk;
+                atk.critMul *= this.bounceDmgMul;
             }
         }
         this.isFreeze = true;

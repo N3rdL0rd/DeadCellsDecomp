@@ -39,22 +39,22 @@ class HomingSoul extends en.Bullet {
             return;
         }
         var curAng: Float = Math.atan2(this.dy + this.bdy, this.dx + this.bdx);
-        var target2: Entity = this.target;
-        var targetAng: Float = (target2 == null ? 0.0 : Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target2.cx + target2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        var target: Entity = this.target;
+        var targetAng: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target.cx + target.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         var diffAng: Float = this.normalizeAngle(targetAng - curAng);
-        var var57: Float = -2.0 * Math.PI / 3.0;
-        var var62: Float = 2.0 * Math.PI / 3.0;
-        var var13: Float;
-        if (diffAng < var57) {
-            var13 = var57;
+        var value: Float = -2.0 * Math.PI / 3.0;
+        var value2: Float = 2.0 * Math.PI / 3.0;
+        var value3: Float;
+        if (diffAng < value) {
+            value3 = value;
         } else {
-            if (var62 < diffAng) {
-                var13 = var62;
+            if (value2 < diffAng) {
+                value3 = value2;
             } else {
-                var13 = diffAng;
+                value3 = diffAng;
             }
         }
-        this.ang = curAng + var13;
+        this.ang = curAng + value3;
         this.dx += Math.cos(this.ang) * this.speed * 0.12;
         this.dy += Math.sin(this.ang) * this.speed * 0.12;
     }

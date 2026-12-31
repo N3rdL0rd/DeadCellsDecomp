@@ -38,10 +38,10 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         this.preloadFx = this.owner._level.fx.playWeaponFx(this.owner, this.animations[this.animIndex].preloadFx, 0.0, null, null, null);
         this.preloadFxF = 0;
     };
-            skill.dynOnCharging = function(__lam0: Float): Void {
+            skill.dynOnCharging = function(value: Float): Void {
                 var sprGroupName: String = this.owner.spr.groupName;
-                var var11: { var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; } = this.animations[this.animIndex];
-                if (sprGroupName != var11.loadAnim) {
+                var animation: { var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; } = this.animations[this.animIndex];
+                if (sprGroupName != animation.loadAnim) {
                     this.owner.spr.get_anim().play(this.animations[this.animIndex].loadAnim, null, null).loop(null);
                 }
                 var frame: Int = Math.floor(this.preloadFxF / 30.0 / (cast(this.get_curSkillInf().props.threshold, Float) - this.get_curSkillInf().charge) * cast(this.get_curSkillInf().props.fullCharge, Float) * this.animations[this.animIndex].preloadTing);
@@ -49,35 +49,35 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                     this.preloadFx.setFrame(frame);
                 } else {
                     if (this.preloadFx != null) {
-                        var var97: HSprite = this.preloadFx;
-                        if (var97 != null && var97.parent != null) {
-                            var97.parent.removeChild(var97);
+                        var preloadFx3: HSprite = this.preloadFx;
+                        if (preloadFx3 != null && preloadFx3.parent != null) {
+                            preloadFx3.parent.removeChild(preloadFx3);
                         }
                     }
                 }
-                var var109: Float = this.hammerChargeF / 30.0 / cast(this.get_curSkillInf().props.threshold, Float);
-                var var119: Bool;
-                var var159: HSprite;
-                if ((var109 < 0.0 ? 0.0 : (var109 > 1.0 ? 1.0 : var109)) >= 1.0 || this.item.hasAffix("InstantCharge")) {
-                    var119 = wasDeclaredReady;
-                    if (!var119) {
+                var value2: Float = this.hammerChargeF / 30.0 / cast(this.get_curSkillInf().props.threshold, Float);
+                var wasDeclaredReady2: Bool;
+                var playWeaponFx: HSprite;
+                if ((value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)) >= 1.0 || this.item.hasAffix("InstantCharge")) {
+                    wasDeclaredReady2 = wasDeclaredReady;
+                    if (!wasDeclaredReady2) {
                         if (!this.item.hasAffix("InstantCharge")) {
                             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
                         }
                         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_behemoth_cc_charge2.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
                         wasDeclaredReady = true;
-                        var159 = this.owner._level.fx.playWeaponFx(this.owner, this.animations[this.animIndex].loadFx, (null : Array<Int>), null, null);
-                        loadFX = var159;
+                        playWeaponFx = this.owner._level.fx.playWeaponFx(this.owner, this.animations[this.animIndex].loadFx, (null : Array<Int>), null, null);
+                        loadFX = playWeaponFx;
                         loadFX.get_anim().loop(null);
                         this.setCritFeedback(null);
                     }
                 }
             };
-            skill.dynOnInterrupt = function(__lam0: Float): Void {
+            skill.dynOnInterrupt = function(value: Float): Void {
                 wasDeclaredReady = false;
                 this.owner.spr.get_anim().play(this.animations[this.animIndex].atkAnim, null, null);
-                var var29: HSprite = loadFX;
-                if (var29 != null) {
+                var fx: HSprite = loadFX;
+                if (fx != null) {
                     loadFX.get_anim().stopWithStateAnims();
                     if (loadFX != null && loadFX.parent != null) {
                         loadFX.parent.removeChild(loadFX);
@@ -99,21 +99,21 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             this.hammerChargeF++;
         }
         var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
-        var var13: Float;
+        var value: Float;
         if (curSkill.chargeF <= 0.01) {
-            var13 = 1.0;
+            value = 1.0;
         } else {
-            var var17: Float = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
-            var13 = (var17 < 0.0 ? 0.0 : (var17 > 1.0 ? 1.0 : var17));
+            var value2: Float = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
+            value = (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2));
         }
-        if (var13 >= 1.0 && this.preloadFx != null) {
+        if (value >= 1.0 && this.preloadFx != null) {
             this.preloadFxF++;
         }
     }
 
     public override function interrupt(): Void {
-        var dynamicCharge2: Int = super.get_curSkillInf().dynamicCharge;
-        if (dynamicCharge2 == 3) {
+        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge;
+        if (dynamicCharge == 3) {
             this.dynamicChargeExecute();
         }
         super.stopCritFeedback();
@@ -125,31 +125,31 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         var cd2: Pkg_libs_Cooldown = super.get_curSkill().cd;
         var cd3: Pkg_libs_Cooldown = super.get_curSkill().cd;
         cd2._setCd(524288000, super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps, false, null);
-        var var65: CdInst = super.get_curSkill().cd._getCdObject(524288000);
-        if (var65 == null) {
+        var getCdObject: CdInst = super.get_curSkill().cd._getCdObject(524288000);
+        if (getCdObject == null) {
             throw 'cannot bind onComplete(${524288000}): cooldown ${524288000} isn\'t running';
         }
-        var onExecute2: (Void -> Bool) = this.onExecute;
-        var var81: (Void -> Void);
-        var81 = onExecute2;
-        var65.cb = var81;
+        var onExecute: (Void -> Bool) = this.onExecute;
+        var onExecute3: (Void -> Void);
+        onExecute3 = onExecute;
+        getCdObject.cb = onExecute3;
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var atkDmgMultiplier: Float = atk.dmgMultiplier;
-        var var27: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
-        var var32: Float;
-        if (!((var27 < 0.0 ? 0.0 : (var27 > 1.0 ? 1.0 : var27)) >= 1.0) && !this.item.hasAffix("InstantCharge")) {
-            var var40: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
-            var32 = (var40 < 0.0 ? 0.0 : (var40 > 1.0 ? 1.0 : var40));
+        var value: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
+        var value2: Float;
+        if (!((value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)) >= 1.0) && !this.item.hasAffix("InstantCharge")) {
+            var value3: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
+            value2 = (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
         } else {
-            var32 = 1.0;
+            value2 = 1.0;
         }
-        atk.dmgMultiplier = atkDmgMultiplier * (1.0 + var32);
-        var var54: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
-        atk.setTag(2, (var54 < 0.0 ? 0.0 : (var54 > 1.0 ? 1.0 : var54)) >= 1.0 || this.item.hasAffix("InstantCharge"));
+        atk.dmgMultiplier = atkDmgMultiplier * (1.0 + value2);
+        var value4: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
+        atk.setTag(2, (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4)) >= 1.0 || this.item.hasAffix("InstantCharge"));
         tool.atk.AttackUtils.hit(atk, e);
         e.bump(0.2 * this.owner.dir * e.getDiminishingFactor(38, 2, 10, null), 0.0, null);
     }
@@ -157,34 +157,34 @@ class BehemothHammer extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
-        var var94: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
-        if (((var94 < 0.0 ? 0.0 : (var94 > 1.0 ? 1.0 : var94)) >= 1.0) || this.item.hasAffix("InstantCharge")) {
+        var value: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
+        if (((value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)) >= 1.0) || this.item.hasAffix("InstantCharge")) {
             this.owner._level.viewport.shakeS(0.7, 1.0, 0.6);
         } else {
             this.owner._level.viewport.shakeS(0.5, 0.8, 0.4);
         }
         var owner3: en.Hero = this.owner;
-        var var113: Float = 0.2 * this.owner.dir;
-        var var132: Int;
+        var value2: Float = 0.2 * this.owner.dir;
+        var left: Int;
         if (owner3.life > 0 && !owner3.destroyed) {
-            var var7 = (var113 > 0.0 ? 1 : -1);
-            var var124: Float = 0.5 + (owner3.dx + owner3.bdx + (var113 < 0.0 ? -var113 : var113)) * 5.0;
-            var var126: Float;
+            var value3 = (value2 > 0.0 ? 1 : -1);
+            var value4: Float = 0.5 + (owner3.dx + owner3.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
+            var value5: Float;
             if (owner3.get_pf() == null) {
-                var126 = 0.0;
+                value5 = 0.0;
             } else {
-                var var130: Float = owner3.cx + owner3.xr;
-                if (var7 == -1) {
-                    var132 = owner3.get_pf().left;
+                var value6: Float = owner3.cx + owner3.xr;
+                if (value3 == -1) {
+                    left = owner3.get_pf().left;
                 } else {
                     var pf: Platform = owner3.get_pf();
-                    var132 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var139: Float = var130 - var132;
-                var126 = (var139 < 0.0 ? -var139 : var139);
+                var value7: Float = value6 - left;
+                value5 = (value7 < 0.0 ? -value7 : value7);
             }
-            if (var124 < var126) {
-                (cast owner3 : Entity).bump(var113, 0.0, true);
+            if (value4 < value5) {
+                (cast owner3 : Entity).bump(value2, 0.0, true);
             }
         }
         if (super.checkGroundHit(3)) {
@@ -192,50 +192,50 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             var owner5: en.Hero = this.owner;
             this.owner._level.fx.groundStones((owner4.cx + owner4.xr) * 24.0 + this.owner.dir * 24 * 3.5, (owner5.cy + owner5.yr) * 24.0, null, null);
         }
-        var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            var var35: String;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            var enumParam: String;
+            switch (kind) {
                 case Weapon(enumParam399):
-                    var35 = enumParam399;
+                    enumParam = enumParam399;
                 case Active(enumParam400):
-                    var35 = enumParam400;
+                    enumParam = enumParam400;
                 case Talisman(enumParam401):
-                    var35 = enumParam401;
+                    enumParam = enumParam401;
                 case BagItem(enumParam402):
-                    var35 = enumParam402;
+                    enumParam = enumParam402;
                 case __D_Passive:
-                    var35 = null;
+                    enumParam = null;
                 case Consumable(enumParam403):
-                    var35 = enumParam403;
+                    enumParam = enumParam403;
                 case PreciousLoot(enumParam404):
-                    var35 = enumParam404;
+                    enumParam = enumParam404;
                 case Meta(enumParam405):
-                    var35 = enumParam405;
+                    enumParam = enumParam405;
                 case Perk(enumParam406):
-                    var35 = enumParam406;
+                    enumParam = enumParam406;
                 case Skin(enumParam407):
-                    var35 = enumParam407;
+                    enumParam = enumParam407;
                 case Head(enumParam408):
-                    var35 = enumParam408;
+                    enumParam = enumParam408;
                 case Aspect(enumParam409):
-                    var35 = enumParam409;
+                    enumParam = enumParam409;
                 case BossRushStatueUnlock(enumParam410):
-                    var35 = enumParam410;
+                    enumParam = enumParam410;
             }
-            item3._itemData = dataItem.byId.get(var35);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var inf: Rows.ItemRow2 = item3._itemData;
+        var inf: Rows.ItemRow2 = item._itemData;
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
         if (owner6._team == null) {
             e = null;
         } else {
-            var var180: tool.Team = owner6._team;
-            e = var180.opponentsIterator.reset(var180);
+            var team: tool.Team = owner6._team;
+            e = team.opponentsIterator.reset(team);
         }
         var e1: Entity;
         while (e.hasNext()) {
@@ -248,18 +248,18 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         super.stopCritFeedback();
         super.get_hudSkill().stopPoweredFeedback();
         if (this.owner.inventory.getBackpackWeapon() != this.item) {
-            var atkFx2: String = this.animations[this.animIndex].atkFx;
-            var var189: Null<Int> = 1;
-            var var191: Null<Bool> = true;
+            var atkFx: String = this.animations[this.animIndex].atkFx;
+            var n: Null<Int> = 1;
+            var flag: Null<Bool> = true;
             var ownerSpr: h2d.Object = this.owner.spr;
-            if (var191 == null) {
-                var191 = false;
+            if (flag == null) {
+                flag = false;
             }
-            if (var189 == null) {
-                var189 = 99999;
+            if (n == null) {
+                n = 99999;
             }
             var rpSoftp: Null<Bool> = null;
-            var p: HSprite = new HSprite(Assets.fxWeapon, atkFx2, 0);
+            var p: HSprite = new HSprite(Assets.fxWeapon, atkFx, 0);
             if (ownerSpr != null) {
                 ownerSpr.addChild(p);
             }
@@ -271,8 +271,8 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             if (rpSoftp != null) {
                 p.smooth = rpSoftp;
             }
-            p.get_anim().play(atkFx2, var189, null);
-            if (cast(var191, Bool)) {
+            p.get_anim().play(atkFx, n, null);
+            if (cast(flag, Bool)) {
                 p.get_anim().killAfterPlay();
             }
             p.x += 25.0;
@@ -286,27 +286,27 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         if (!this.disableSounds && this.skills != null && super.get_curSkill() != null) {
             super.playReleaseSfx(null, null);
         }
-        var var228: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
-        var var265: Bool;
-        if ((((var228 < 0.0 ? 0.0 : (var228 > 1.0 ? 1.0 : var228)) >= 1.0) || this.item.hasAffix("InstantCharge")) && super.get_curSkill() != null) {
+        var value8: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
+        var flag2: Bool;
+        if ((((value8 < 0.0 ? 0.0 : (value8 > 1.0 ? 1.0 : value8)) >= 1.0) || this.item.hasAffix("InstantCharge")) && super.get_curSkill() != null) {
             var cd2: tool.Cooldown = this.cd;
-            var var240: Float = super.get_curSkill().chargeMaxF - 1.0;
-            var var70: Bool;
+            var value9: Float = super.get_curSkill().chargeMaxF - 1.0;
+            var flag3: Bool;
             if (cd2.fastCheck.exists(1459617792)) {
-                var70 = true;
+                flag3 = true;
             } else {
-                cd2._setF(1459617792, var240, false);
-                var70 = false;
+                cd2._setF(1459617792, value9, false);
+                flag3 = false;
             }
-            var265 = !var70;
-        } else { var265 = false; }
-        if (var265) {
+            flag2 = !flag3;
+        } else { flag2 = false; }
+        if (flag2) {
             var map2: LevelMap;
             var shockWaveHit: ((Float, Float) -> Void) = (this_, x) -> {
         var area: tool.LevelAreaAffect;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
-        var var132: Bool;
+        var left: Bool;
         this.owner._level.fx.behemothAttack(this_, x);
         var cx: Int = Math.floor(this_ / 24.0);
         var cy: Int = Math.floor(x / 24.0) - 1;
@@ -329,9 +329,9 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         }
         while (e.hasNext()) {
             e1 = e.next();
-            var var88: Float = (e1.cx + e1.xr) * 24.0 - this_;
-            var var95: Float = (e1.cy + e1.yr) * 24.0 - x;
-            if (var88 * var88 + var95 * var95 <= 2304.0 && x >= (e1.cy + e1.yr) * 24.0 && !e1.cd._hasSetF(1461714944, 0.5 * e1.cd.baseFps, false)) {
+            var value10: Float = (e1.cx + e1.xr) * 24.0 - this_;
+            var value11: Float = (e1.cy + e1.yr) * 24.0 - x;
+            if (value10 * value10 + value11 * value11 <= 2304.0 && x >= (e1.cy + e1.yr) * 24.0 && !e1.cd._hasSetF(1461714944, 0.5 * e1.cd.baseFps, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, this.itemInf.props.power, this.owner.getRelevantTierFor(this.item));
                 a.addTag(1);
                 a.addTag(14);
@@ -352,23 +352,23 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             for (d in 0...Std.int(cast(super.get_curSkillInf().props.limit, Float) + cast(super.get_curSkillInf().props.range, Float))) {
                 var cx = this.owner.cx + d * this.owner.dir;
                 map2 = this.owner._level.map;
-                var var323: Int = this.owner.cy + 1;
-                var var356: Bool;
-                if (map2.hasColl(cx, var323)) {
+                var n2: Int = this.owner.cy + 1;
+                var hasColl: Bool;
+                if (map2.hasColl(cx, n2)) {
                     var map3: LevelMap = this.owner._level.map;
                     var ownerCy: Int = this.owner.cy;
-                    var356 = map3.hasColl(cx, ownerCy);
+                    hasColl = map3.hasColl(cx, ownerCy);
                 } else {
-                    var356 = true;
+                    hasColl = true;
                 }
-                if (var356) {
+                if (hasColl) {
                     break;
                 }
-                var var357: Float = d;
+                var value12: Float = d;
                 var curSkillInf: Rows.StrikeRow;
                 curSkillInf = super.get_curSkillInf();
-                var props2: Rows.StrikeRowProps;
-                if (cast(curSkillInf.props.range, Float) < var357) {
+                var props: Rows.StrikeRowProps;
+                if (cast(curSkillInf.props.range, Float) < value12) {
                     var rpDelayer = this.owner.delayer;
                     var rpX = (cx + 0.5) * 24.0;
                     var rpY: Float = (this.owner._level.map.getGroundY(cx, this.owner.cy) + 1) * 24;

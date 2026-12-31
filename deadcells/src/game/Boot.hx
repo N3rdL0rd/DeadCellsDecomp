@@ -118,17 +118,17 @@ class Boot extends hxd.App {
         pak.loadPak(file + ".pak");
         var i: Int = 1;
         while (true) {
-            var var44: String = Std.string(i);
-            var var45: String = file + var44;
-            var var47: String = var45 + ".pak";
-            var exists2: Bool = hxd.File.exists(var47);
-            if (!exists2) {
+            var str: String = Std.string(i);
+            var str2: String = file + str;
+            var str3: String = str2 + ".pak";
+            var exists: Bool = hxd.File.exists(str3);
+            if (!exists) {
                 break;
             }
-            var var52: String = Std.string(i);
-            var var53: String = file + var52;
-            var var55: String = var53 + ".pak";
-            pak.loadPak(var55);
+            var str4: String = Std.string(i);
+            var str5: String = file + str4;
+            var str6: String = str5 + ".pak";
+            pak.loadPak(str6);
             i++;
         }
         var loader: hxd.res.Loader = hxd.Res.set_loader(new hxd.res.Loader(pak));

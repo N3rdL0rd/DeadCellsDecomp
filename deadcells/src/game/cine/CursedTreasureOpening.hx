@@ -18,7 +18,7 @@ class CursedTreasureOpening extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.5, null, 500.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.5, null, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 100, null);
@@ -53,9 +53,9 @@ class CursedTreasureOpening extends GameCinematic {
         pr.Game.ME.curLevel.fx.cursedChestTongue(chest.get_headX() - 7.0, chest.get_headY() - 1.0, 0.48);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/chest_cursed_open.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/inter/chest_cursed_open.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 480, null);
@@ -66,15 +66,15 @@ class CursedTreasureOpening extends GameCinematic {
         chest.recoil(9.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.2;
-        var var3: Null<Float> = 0.9;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value: Null<Float> = 0.2;
+        var value2: Null<Float> = 0.9;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(15402245, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(15402245, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 900, null);
@@ -95,7 +95,7 @@ class CursedTreasureOpening extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().stopWithStateAnims();

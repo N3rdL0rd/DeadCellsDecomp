@@ -13,9 +13,9 @@ class StunShield extends tool.weap.BaseShield {
         if (sourceAtk != null && fullParry && (sourceAtk.hasTag(18) || sourceAtk.source != null && sourceAtk.carrier == null && !sourceAtk.hasTag(14) && !sourceAtk.hasTag(29))) {
             var t: Null<Float> = super.get_curSkillInf().props.duration2;
             if (this.item.hasAffix("LongStun")) {
-                var var32: Float;
-                var32 = cast(t, Float) * (1.0 + cast((cast Data.affix.byId.get("LongStun") : Rows.AffixRow).props.prct, Float));
-                t = var32;
+                var value: Float;
+                value = cast(t, Float) * (1.0 + cast((cast Data.affix.byId.get("LongStun") : Rows.AffixRow).props.prct, Float));
+                t = value;
             }
             sourceAtk.source.setAffectS(8, cast(t, Float));
         }
@@ -27,8 +27,8 @@ class StunShield extends tool.weap.BaseShield {
             counterBullet.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         var t: Null<Float> = this.get_curSkillInf().props.duration2;
         if (this.item.hasAffix("LongStun")) {
-            var var25: Float = cast(t, Float) * (1.0 + cast((cast Data.affix.byId.get("LongStun") : Rows.AffixRow).props.prct, Float));
-            t = var25;
+            var value: Float = cast(t, Float) * (1.0 + cast((cast Data.affix.byId.get("LongStun") : Rows.AffixRow).props.prct, Float));
+            t = value;
         }
         e.setAffectS(8, cast(t, Float));
     };

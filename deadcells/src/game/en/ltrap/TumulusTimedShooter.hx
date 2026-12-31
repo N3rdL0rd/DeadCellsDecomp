@@ -29,25 +29,25 @@ class TumulusTimedShooter extends en.LevelTrap {
         this.end = new tool.CPoint(this.cx, this.cy);
         var limit: Int = 10;
         while (true) {
-            var var17: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var endCx: Int = this.end.cx;
             var endCy: Int = this.end.cy;
-            if (var17.hasColl(endCx, endCy)) {
+            if (levelMap.hasColl(endCx, endCy)) {
                 break;
             }
-            var var51: Int = limit;
+            var limit2: Int = limit;
             limit--;
-            if (var51 <= 0) {
+            if (limit2 <= 0) {
                 break;
             }
             var end3: tool.CPoint = this.end;
             var cx2: Int = end3.cx;
-            var var56: Float = Math.cos(this.ang);
-            end3.cx = cx2 + Std.int((var56 > 0.0 ? var56 + 0.5 : (var56 < 0.0 ? var56 - 0.5 : 0.0)));
+            var value: Float = Math.cos(this.ang);
+            end3.cx = cx2 + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
             var end2: tool.CPoint = this.end;
             var cy2: Int = end2.cy;
-            var var65: Float = Math.sin(this.ang);
-            end2.cy = cy2 + Std.int((var65 > 0.0 ? var65 + 0.5 : (var65 < 0.0 ? var65 - 0.5 : 0.0)));
+            var value2: Float = Math.sin(this.ang);
+            end2.cy = cy2 + Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
         }
     }
 
@@ -71,50 +71,50 @@ class TumulusTimedShooter extends en.LevelTrap {
         this.shoot.dynOnChargeStart = () -> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_shot_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.shoot.dynOnCharging = function(r: Float) {
         var fx2: Fx = this._level.fx;
-        var var10: Float = Math.sin(this.ang);
-        fx2.warningTumulusTrap(this, (cast 1) * 24.0, (cast 10) * 24.0, var10, r, 16755097);
+        var value: Float = Math.sin(this.ang);
+        fx2.warningTumulusTrap(this, (cast 1) * 24.0, (cast 10) * 24.0, value, r, 16755097);
     };
         this.shoot.dynOnExecute = function(_arg: Float) {
-        var var76: Float;
-        var var2: Array<Float> = [15.0];
+        var value2: Float;
+        var values: Array<Float> = [15.0];
         var rand: libs.Rand = null;
-        if (var2.length == 1) {
+        if (values.length == 1) {
             if (Cdb.NO_RANDOM) {
-                var76 = var2[0];
+                value2 = values[0];
             } else {
-                var var79: Float;
-                var79 = var2[0];
-                var var85: Float;
+                var value3: Float;
+                value3 = values[0];
+                var value4: Float;
                 if (rand == null) {
-                    var85 = 0.9 + Math.random() * 0.20000000000000007;
+                    value4 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
-                    var var90: Float;
-                    var90 = (rand.seed * 16807.0) % 2147483647.0;
-                    rand.seed = var90;
-                    var85 = 0.9 + ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                    var seed: Float;
+                    seed = (rand.seed * 16807.0) % 2147483647.0;
+                    rand.seed = seed;
+                    value4 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
-                var var102: Float;
-                var102 = var79 * var85;
-                var var116: Float = (Type.typeof(var2[0]) == Type.ValueType.TInt ? Std.int((var102 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0))) : var102);
-                var76 = var116;
+                var value5: Float;
+                value5 = value3 * value4;
+                var value6: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                value2 = value6;
             }
         } else {
             if (rand == null) {
-                var var119: Float;
-                var119 = var2[0];
-                var var120: Float;
-                var120 = var2[1];
-                var76 = var119 + Math.random() * (var120 - var119);
+                var value7: Float;
+                value7 = values[0];
+                var value8: Float;
+                value8 = values[1];
+                value2 = value7 + Math.random() * (value8 - value7);
             } else {
-                var var135: Float;
-                var135 = var2[0];
-                var var143: Float;
-                var143 = (rand.seed * 16807.0) % 2147483647.0;
-                rand.seed = var143;
-                var76 = var135 + ((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 * (var2[1] - var135);
+                var value9: Float;
+                value9 = values[0];
+                var seed2: Float;
+                seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                rand.seed = seed2;
+                value2 = value9 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value9);
             }
         }
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var76, null);
+        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, value2, null);
         atk.addTag(19);
         (new en.bu.Saw(this, atk, this.ang, 0.5)).init();
         var audioRecv: level.LevelAudio = this._level.lAudio;
@@ -129,42 +129,42 @@ class TumulusTimedShooter extends en.LevelTrap {
 
     public override function _isOnScreen(): Bool {
         var viewport3: Viewport;
-        var var6: Int;
-        var var27: Float;
+        var n: Int;
+        var value: Float;
         if (pr.Game.ME.curLevel == this._level && this._level.viewport != null) {
             viewport3 = this._level.viewport;
-            var6 = 100;
-            var var26: Float = (this.cx + this.xr) * 24.0 - viewport3.x;
-            var27 = (var26 < 0.0 ? -var26 : var26);
+            n = 100;
+            var value2: Float = (this.cx + this.xr) * 24.0 - viewport3.x;
+            value = (value2 < 0.0 ? -value2 : value2);
         } else {
             return false;
         }
-        var var15: Bool;
-        if ((viewport3.wid >> 1) + var6 >= var27) {
-            var var42: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport3.y;
-            var15 = (var42 < 0.0 ? -var42 : var42) <= ((viewport3.hei >> 1) + var6 : Float);
+        var flag: Bool;
+        if ((viewport3.wid >> 1) + n >= value) {
+            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport3.y;
+            flag = (value3 < 0.0 ? -value3 : value3) <= ((viewport3.hei >> 1) + n : Float);
         } else {
-            var15 = false;
+            flag = false;
         }
         var viewport2: Viewport;
-        var var51: Int;
-        var var61: Float;
-        if (!var15) {
+        var n2: Int;
+        var value4: Float;
+        if (!flag) {
             viewport2 = this._level.viewport;
-            var51 = 100;
-            var var59: Float = (this.end.cx + 0.5) * 24.0 - viewport2.x;
-            var61 = (var59 < 0.0 ? -var59 : var59);
+            n2 = 100;
+            var value5: Float = (this.end.cx + 0.5) * 24.0 - viewport2.x;
+            value4 = (value5 < 0.0 ? -value5 : value5);
         } else {
             return true;
         }
-        var var75: Float;
-        if ((viewport2.wid >> 1) + var51 >= var61) {
-            var var74: Float = (this.end.cy + 0.5) * 24.0 - viewport2.y;
-            var75 = (var74 < 0.0 ? -var74 : var74);
+        var value6: Float;
+        if ((viewport2.wid >> 1) + n2 >= value4) {
+            var value7: Float = (this.end.cy + 0.5) * 24.0 - viewport2.y;
+            value6 = (value7 < 0.0 ? -value7 : value7);
         } else {
             return false;
         }
-        return var75 <= (viewport2.hei >> 1) + var51;
+        return value6 <= (viewport2.hei >> 1) + n2;
     }
 
     public override function postUpdate(): Void {

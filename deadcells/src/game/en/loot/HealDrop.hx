@@ -53,20 +53,20 @@ class HealDrop extends en.Loot {
         var chooseFrame:Int->Int = null;
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var overrideLib:SpriteLib = null;
-                var groupName2: String = spr2.groupName;
-            var var17: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
-            var lib2: SpriteLib = spr2.lib;
+                var groupName: String = spr2.groupName;
+            var chooseFrame2: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
+            var lib: SpriteLib = spr2.lib;
             var firstFrame:Int = 0;
-                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
-                throw "Unknown group " + groupName2;
+                if (groupName == null || firstFrame < 0 || !lib.groups.exists(groupName) || (lib.groups.get(groupName) : LibGroup).frames.length <= firstFrame) {
+                throw "Unknown group " + groupName;
             }
-            var var55: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
-            var var60: Int = (var17 == null ? Std.random : var17)(var55.frames.length);
-                        spr2.set(overrideLib, groupName2, var60);
+            var currentGroup: LibGroup = (groupName == null ? lib.currentGroup : lib.groups.get(groupName));
+            var n: Int = (chooseFrame2 == null ? Std.random : chooseFrame2)(currentGroup.frames.length);
+                        spr2.set(overrideLib, groupName, n);
         }
         var spr3: HSprite = this.spr;
-        var var137: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1);
-        spr3.rotation = var137;
+        var rotation: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1);
+        spr3.rotation = rotation;
         this.dr = (0.4 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
     }
 
@@ -80,8 +80,8 @@ class HealDrop extends en.Loot {
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
         this.dr *= -0.3;
-        var spr2: HSprite = this.spr;
-        spr2.rotation *= 0.75;
+        var spr: HSprite = this.spr;
+        spr.rotation *= 0.75;
         var sprPivot: SpritePivot = this.spr.pivot;
         sprPivot.centerFactorX = 0.5;
         sprPivot.centerFactorY = 1.0;
@@ -108,46 +108,46 @@ class HealDrop extends en.Loot {
         } else {
             var e = this;
             var dr2: Float = e.dr;
-            var var80: Float = 0.0;
+            var value: Float = 0.0;
             var sprRotation: Float = this.spr.rotation;
-            while (var80 < -3.141592653589793) {
-                var80 += 6.283185307179586;
+            while (value < -3.141592653589793) {
+                value += 6.283185307179586;
             }
-            while (var80 > 3.141592653589793) {
-                var80 -= 6.283185307179586;
+            while (value > 3.141592653589793) {
+                value -= 6.283185307179586;
             }
-            var var86: Float = sprRotation;
-            while (var86 < -3.141592653589793) {
-                var86 += 6.283185307179586;
+            var sprRotation2: Float = sprRotation;
+            while (sprRotation2 < -3.141592653589793) {
+                sprRotation2 += 6.283185307179586;
             }
-            while (var86 > 3.141592653589793) {
-                var86 -= 6.283185307179586;
+            while (sprRotation2 > 3.141592653589793) {
+                sprRotation2 -= 6.283185307179586;
             }
-            var var92: Float = var80 - var86;
-            while (var92 < -3.141592653589793) {
-                var92 += 6.283185307179586;
+            var value2: Float = value - sprRotation2;
+            while (value2 < -3.141592653589793) {
+                value2 += 6.283185307179586;
             }
-            while (var92 > 3.141592653589793) {
-                var92 -= 6.283185307179586;
+            while (value2 > 3.141592653589793) {
+                value2 -= 6.283185307179586;
             }
-            e.dr = dr2 + var92 * 0.15;
+            e.dr = dr2 + value2 * 0.15;
         }
         this.dr *= Math.pow(0.94, super.get_tmod());
         var spr3: HSprite = this.spr;
-        var var110: Float = this.spr.rotation + this.dr * super.get_tmod();
-        while (var110 < -3.141592653589793) {
-            var110 += 6.283185307179586;
+        var rotation: Float = this.spr.rotation + this.dr * super.get_tmod();
+        while (rotation < -3.141592653589793) {
+            rotation += 6.283185307179586;
         }
-        while (var110 > 3.141592653589793) {
-            var110 -= 6.283185307179586;
+        while (rotation > 3.141592653589793) {
+            rotation -= 6.283185307179586;
         }
-        spr3.rotation = var110;
+        spr3.rotation = rotation;
     }
 
     public override function pickUp(h: en.Hero): Void {
         super.pickUp(h);
-        var var22: Float = h.maxLife * this.healPct;
-        new pow.Heal(h, Const.getIdealMobTier(Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0)))), null, null);
+        var value: Float = h.maxLife * this.healPct;
+        new pow.Heal(h, Const.getIdealMobTier(Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)))), null, null);
         this._level.fx.pickUpLeech((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();

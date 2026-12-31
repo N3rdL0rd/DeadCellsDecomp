@@ -24,37 +24,37 @@ class MagicMissile extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "magicMissile");
+        var spr: HSprite = this.spr;
+                spr.set(null, "magicMissile");
         this.sprScaleX = 1.0;
         this.sprScaleY = 2.0;
         this.spr.blendMode = h2d.BlendMode.Add;
         var color2: Int = this.color;
-        var var110: Float = ((color2 >>> 16 : UInt));
-        var var31: Float = var110 + ((16777215 >>> 16) - var110) * 0.7;
-        var var120: Float = ((color2 >>> 8 & 255 : UInt));
-        var var128: Float = var120 + ((16777215 >>> 8 & 255) - var120) * 0.7;
-        var var131: Float = (color2 & 255 : UInt);
-        var var137: Float = var131 + ((16777215 & 255) - var131) * 0.7;
-        var var160: Int = Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) << 16 | Std.int((var128 > 0.0 ? var128 + 0.5 : (var128 < 0.0 ? var128 - 0.5 : 0.0))) << 8 | Std.int((var137 > 0.0 ? var137 + 0.5 : (var137 < 0.0 ? var137 - 0.5 : 0.0)));
+        var value: Float = ((color2 >>> 16 : UInt));
+        var value2: Float = value + ((16777215 >>> 16) - value) * 0.7;
+        var value3: Float = ((color2 >>> 8 & 255 : UInt));
+        var value4: Float = value3 + ((16777215 >>> 8 & 255) - value3) * 0.7;
+        var value5: Float = (color2 & 255 : UInt);
+        var value6: Float = value5 + ((16777215 & 255) - value5) * 0.7;
+        var n: Int = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) << 16 | Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
         var sprColor: h3d.Vector = this.spr.color;
-        var var40: Null<Float> = 1.0;
-        if (var40 == null) {
-            var40 = 1.0;
+        var value7: Null<Float> = 1.0;
+        if (value7 == null) {
+            value7 = 1.0;
         }
-        var var169: Int = Std.int(cast(var40, Float) * 255.0) << 24 | var160;
-        sprColor.x = (var169 >> 16 & 255) / 255.0;
-        sprColor.y = (var169 >> 8 & 255) / 255.0;
-        sprColor.z = (var169 & 255) / 255.0;
-        sprColor.w = (var169 >>> 24) / 255.0;
+        var n2: Int = Std.int(cast(value7, Float) * 255.0) << 24 | n;
+        sprColor.x = (n2 >> 16 & 255) / 255.0;
+        sprColor.y = (n2 >> 8 & 255) / 255.0;
+        sprColor.z = (n2 & 255) / 255.0;
+        sprColor.w = (n2 >>> 24) / 255.0;
         if (this.hasLight) {
             var color3: Int = this.color;
-            var var197: Null<Float> = cast 2;
-            if (var197 == null) {
-                var197 = 1.0;
+            var value8: Null<Float> = cast 2;
+            if (value8 == null) {
+                value8 = 1.0;
             }
             super.removeAllLights(true);
-            super.createLight(color3, 1.2 * cast(var197, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            super.createLight(color3, 1.2 * cast(value8, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         }
     }
 
@@ -64,9 +64,9 @@ class MagicMissile extends en.Bullet {
 
     public override function playBlockSound(): Void {
         if (this.hasSound) {
-            var lAudio2: LevelAudio = this._level.lAudio;
+            var lAudio: LevelAudio = this._level.lAudio;
             var loader = hxd.Res.get_loader();
-            lAudio2.playEventAt(loader.loadCache("sfx/env/magic_arrow_hit.wav", hxd.res.Sound), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
+            lAudio.playEventAt(loader.loadCache("sfx/env/magic_arrow_hit.wav", hxd.res.Sound), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
         }
     }
 

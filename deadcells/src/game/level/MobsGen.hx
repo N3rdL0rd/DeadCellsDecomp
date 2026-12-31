@@ -60,35 +60,35 @@ class MobGenInfos {
 
     public static function fromCdb(data: Rows.LevelMobsRow): MobGenInfos {
         var mg: MobGenInfos = new MobGenInfos(data.mob, data.quantityFactor);
-        var var6: Float;
+        var singleRoomRatio: Float;
         if (data.singleRoomRatio == null) {
-            var6 = -1.0;
+            singleRoomRatio = -1.0;
         } else {
-            var6 = cast(data.singleRoomRatio, Float);
+            singleRoomRatio = cast(data.singleRoomRatio, Float);
         }
-        mg.singleRoomRatio = var6;
+        mg.singleRoomRatio = singleRoomRatio;
         mg.minCombatsBefore = data.minCombatRoomsBefore;
-        var var22: Int;
+        var maxCombatRoomsBefore: Int;
         if (data.maxCombatRoomsBefore == null) {
-            var22 = -1;
+            maxCombatRoomsBefore = -1;
         } else {
-            var22 = cast(data.maxCombatRoomsBefore, Int);
+            maxCombatRoomsBefore = cast(data.maxCombatRoomsBefore, Int);
         }
-        mg.maxCombatsBefore = var22;
+        mg.maxCombatsBefore = maxCombatRoomsBefore;
         mg.minDiff = data.minDifficulty;
-        var var26: Int;
+        var maxDifficulty: Int;
         if (data.maxDifficulty == null) {
-            var26 = -1;
+            maxDifficulty = -1;
         } else {
-            var26 = cast(data.maxDifficulty, Int);
+            maxDifficulty = cast(data.maxDifficulty, Int);
         }
-        mg.maxDiff = var26;
+        mg.maxDiff = maxDifficulty;
         mg.requiredLevel = data.requiredLevel;
         mg.requiredDepth = data.requiredDepth;
         mg.maxSpawn = data.maxSpawn;
         if (data.packSize != null) {
-            var typeof2: Type.ValueType = Type.typeof(data.packSize);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(data.packSize);
+            switch (typeof) {
                 case TInt, TFloat:
                     mg.minPackSize = mg.maxPackSize = cast(data.packSize, Int);
                 case TClass(enumParam54):
@@ -104,20 +104,20 @@ class MobGenInfos {
             }
         }
         mg.cdbProps = data.props;
-        var var51: Array<{ var number: Dynamic; var type: String; }>;
+        var spawnWith: Array<{ var number: Dynamic; var type: String; }>;
         if (data.spawnWith != null) {
-            var51 = cast data.spawnWith.copy();
+            spawnWith = cast data.spawnWith.copy();
         } else {
-            var51 = ([] : Array<{ var number: Dynamic; var type: String; }>);
+            spawnWith = ([] : Array<{ var number: Dynamic; var type: String; }>);
         }
-        mg.spawnWith = var51;
+        mg.spawnWith = spawnWith;
         return mg;
     }
 
     public function setPack(min: Int, max: Null<Int>): Void {
         this.minPackSize = min;
-        var var3: Int = (max == null ? min : cast(max, Int));
-        this.maxPackSize = var3;
+        var maxPackSize: Int = (max == null ? min : cast(max, Int));
+        this.maxPackSize = maxPackSize;
     }
 
     public function getPackCount(rndFunc: ((Int) -> Int)): Int {
@@ -179,119 +179,119 @@ class MobsGen {
         var platforms: Array<Pkg_level_MobsGen_MobPlatform> = ([] : Array<Pkg_level_MobsGen_MobPlatform>);
         for (cx in room.x...room.x + room.wid) {
             for (cy in room.y...room.y + room.hei) {
-                var var14: Bool;
+                var flag: Bool;
                 if (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei) {
-                    var14 = map.collisions[cx + cy * map.wid] & 1 != 0;
+                    flag = map.collisions[cx + cy * map.wid] & 1 != 0;
                 } else {
-                    var14 = true;
+                    flag = true;
                 }
-                var var70: Bool;
-                if (!var14) {
-                    var70 = !(map.hasColl(cx, cy + 1));
+                var flag2: Bool;
+                if (!flag) {
+                    flag2 = !(map.hasColl(cx, cy + 1));
                 } else {
-                    var70 = true;
+                    flag2 = true;
                 }
-                var var23: Bool;
-                if (!var70) {
+                var flag3: Bool;
+                if (!flag2) {
                     var bit: Int = 17;
-                    var var74: Int = cx + cy * map.wid;
-                    if (var74 >= map.fastSpots.length) {
-                        var23 = false;
+                    var n: Int = cx + cy * map.wid;
+                    if (n >= map.fastSpots.length) {
+                        flag3 = false;
                     } else {
-                        var var24: SpotFlags = map.fastSpots[var74];
-                        if (var24 != null) {
-                            var var80: Int;
+                        var fastSpot: SpotFlags = map.fastSpots[n];
+                        if (fastSpot != null) {
+                            var high: Int;
                             if (31 < bit) {
-                                var80 = var24.high;
+                                high = fastSpot.high;
                             } else {
-                                var80 = var24.low;
+                                high = fastSpot.low;
                             }
-                            var23 = var80 & 1 << bit != 0;
+                            flag3 = high & 1 << bit != 0;
                         } else {
-                            var23 = false;
+                            flag3 = false;
                         }
                     }
                 } else {
-                    var23 = true;
+                    flag3 = true;
                 }
-                if (var23) {
+                if (flag3) {
                     continue;
                 }
                 var leftRoom: Room = map.getRoomAt(cx - 1, cy);
-                var var124: Bool;
+                var flag4: Bool;
                 if (!(map.hasColl(cx - 1, cy))) {
-                    var var107: Int = cx - 1;
-                    var124 = !(map.hasColl(var107, cy + 1));
+                    var n2: Int = cx - 1;
+                    flag4 = !(map.hasColl(n2, cy + 1));
                 } else {
-                    var124 = true;
+                    flag4 = true;
                 }
-                var var29: Bool;
-                if (!var124) {
+                var flag5: Bool;
+                if (!flag4) {
                     var bit: Int = 3;
-                    var var130: Int = cx - 1 + cy * map.wid;
-                    if (var130 >= map.fastSpots.length) {
-                        var29 = false;
+                    var n3: Int = cx - 1 + cy * map.wid;
+                    if (n3 >= map.fastSpots.length) {
+                        flag5 = false;
                     } else {
-                        var var135: SpotFlags = map.fastSpots[var130];
-                        if (var135 != null) {
-                            var var139: Int;
+                        var fastSpot2: SpotFlags = map.fastSpots[n3];
+                        if (fastSpot2 != null) {
+                            var high2: Int;
                             if (31 < bit) {
-                                var139 = var135.high;
+                                high2 = fastSpot2.high;
                             } else {
-                                var139 = var135.low;
+                                high2 = fastSpot2.low;
                             }
-                            var29 = var139 & 1 << bit != 0;
+                            flag5 = high2 & 1 << bit != 0;
                         } else {
-                            var29 = false;
+                            flag5 = false;
                         }
                     }
                 } else {
-                    var29 = true;
+                    flag5 = true;
                 }
-                if (!var29 && leftRoom != null && (leftRoom.id == room.id || leftRoom.rType == "Combat")) {
+                if (!flag5 && leftRoom != null && (leftRoom.id == room.id || leftRoom.rType == "Combat")) {
                     continue;
                 }
                 var wid: Int = 1;
                 while (true) {
-                    var var166: Bool;
+                    var flag6: Bool;
                     if (room.map.wid >= cx + wid) {
-                        var166 = !(cx + wid < 0 || cx + wid >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx + wid + cy * map.wid] & 1 != 0);
+                        flag6 = !(cx + wid < 0 || cx + wid >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx + wid + cy * map.wid] & 1 != 0);
                     } else {
-                        var166 = false;
+                        flag6 = false;
                     }
-                    var var34: Bool;
-                    if (var166) {
-                        var var167: Int = cx + wid;
-                        var34 = map.hasColl(var167, cy + 1);
+                    var hasColl: Bool;
+                    if (flag6) {
+                        var n4: Int = cx + wid;
+                        hasColl = map.hasColl(n4, cy + 1);
                     } else {
-                        var34 = false;
+                        hasColl = false;
                     }
-                    var var203: Bool;
-                    if (var34) {
+                    var flag7: Bool;
+                    if (hasColl) {
                         var bit: Int = 3;
-                        var var189: Int = cx + wid + cy * map.wid;
-                        var var36: Bool;
-                        if (var189 >= map.fastSpots.length) {
-                            var36 = false;
+                        var n5: Int = cx + wid + cy * map.wid;
+                        var flag8: Bool;
+                        if (n5 >= map.fastSpots.length) {
+                            flag8 = false;
                         } else {
-                            var var194: SpotFlags = map.fastSpots[var189];
-                            if (var194 != null) {
-                                var var198: Int;
+                            var fastSpot3: SpotFlags = map.fastSpots[n5];
+                            if (fastSpot3 != null) {
+                                var high3: Int;
                                 if (31 < bit) {
-                                    var198 = var194.high;
+                                    high3 = fastSpot3.high;
                                 } else {
-                                    var198 = var194.low;
+                                    high3 = fastSpot3.low;
                                 }
-                                var36 = var198 & 1 << bit != 0;
+                                flag8 = high3 & 1 << bit != 0;
                             } else {
-                                var36 = false;
+                                flag8 = false;
                             }
                         }
-                        var203 = !var36;
+                        flag7 = !flag8;
                     } else {
-                        var203 = false;
+                        flag7 = false;
                     }
-                    if (!var203) {
+                    if (!flag7) {
                         break;
                     }
                     var rightRoom: Room = map.getRoomAt(cx + wid, cy);
@@ -313,13 +313,13 @@ class MobsGen {
         var totalSize: Int = 0;
         var nRooms: Int = 0;
         var lInfosMobDensity: Float = this.lInfos.mobDensity;
-        var var11: Float = (this.lInfos.group != 4 ? this.user.br_getExtraMobDensity() : 0.0);
-        var density: Float = lInfosMobDensity + var11;
-        var var15: Null<Int> = 13885163;
-        if (var15 == null) {
-            var15 = 16777215;
+        var br_getExtraMobDensity: Float = (this.lInfos.group != 4 ? this.user.br_getExtraMobDensity() : 0.0);
+        var density: Float = lInfosMobDensity + br_getExtraMobDensity;
+        var n: Null<Int> = 13885163;
+        if (n == null) {
+            n = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: "Max mobs per rooms:", icon: null, c: cast(var15, Int) });
+        level.MobsGen.LAST_LOG.push({ str: "Max mobs per rooms:", icon: null, c: cast(n, Int) });
         for (map in this.maps) {
             for (r in (cast map.rooms : Array<Room>)) {
                 if (this.lInfos.id == "AncientTemple" && !this.inStone && r.hasParents("ATInterRoom", false)) {
@@ -341,62 +341,62 @@ class MobsGen {
                         }
                         var genFlag: Null<Int> = null;
                         var lootFlag: Null<Int> = null;
-                        var var35: Null<Int> = 0;
+                        var n2: Null<Int> = 0;
                         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                         var metaFlag: Null<Int> = null;
                         var visualFlag: Null<Int> = null;
                         infosFlagsProps = map.infos.flagsProps;
-                        var var99: Bool;
+                        var flag: Bool;
                         if (genFlag != null) {
-                            var99 = infosFlagsProps.genFlags & 1 << cast(genFlag, Int) != 0;
+                            flag = infosFlagsProps.genFlags & 1 << cast(genFlag, Int) != 0;
                         } else {
                             if (lootFlag != null) {
-                                var99 = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                                flag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
                             } else {
-                                if (var35 != null) {
-                                    var99 = infosFlagsProps.gameplayFlags & 1 << cast(var35, Int) != 0;
+                                if (n2 != null) {
+                                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
                                 } else {
                                     if (metaFlag != null) {
-                                        var99 = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                                        flag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                                     } else {
-                                        var99 = visualFlag != null ? infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0 : true;
+                                        flag = visualFlag != null ? infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0 : true;
                                     }
                                 }
                             }
                         }
-                        var var41: Bool;
-                        if (var99) {
+                        var flag2: Bool;
+                        if (flag) {
                             var spotK4: Int = 5;
-                            var var128: Int = p.left + p.walkY * (map.wid : Int);
-                            if (var128 >= map.fastSpots.length) {
-                                var41 = false;
+                            var n3: Int = p.left + p.walkY * (map.wid : Int);
+                            if (n3 >= map.fastSpots.length) {
+                                flag2 = false;
                             } else {
-                                var var42: SpotFlags = map.fastSpots[var128];
-                                if (var42 != null && (spotK4 > 31 ? var42.high : var42.low) & 1 << spotK4 != 0) { var41 = true; } else { var41 = false; }
+                                var fastSpot: SpotFlags = map.fastSpots[n3];
+                                if (fastSpot != null && (spotK4 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK4 != 0) { flag2 = true; } else { flag2 = false; }
                             }
                         } else {
-                            var41 = false;
+                            flag2 = false;
                         }
-                        if (var41) {
+                        if (flag2) {
                             continue;
                         }
                         var spotK5: Int = 26;
-                        var var145: Int = p.left + p.walkY * (map.wid : Int);
-                        var var44: Bool;
-                        if (var145 >= map.fastSpots.length) {
-                            var44 = false;
+                        var n4: Int = p.left + p.walkY * (map.wid : Int);
+                        var flag3: Bool;
+                        if (n4 >= map.fastSpots.length) {
+                            flag3 = false;
                         } else {
-                            var var150: SpotFlags = map.fastSpots[var145];
-                            if (var150 != null && (spotK5 > 31 ? var150.high : var150.low) & 1 << spotK5 != 0) { var44 = true; } else { var44 = false; }
+                            var fastSpot2: SpotFlags = map.fastSpots[n4];
+                            if (fastSpot2 != null && (spotK5 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK5 != 0) { flag3 = true; } else { flag3 = false; }
                         }
-                        if (var44) {
+                        if (flag3) {
                             continue;
                         }
                         this.platforms.push(p);
-                        var pfMaxMobs2: haxe.Constraints.IMap<Dynamic, Dynamic> = this.pfMaxMobs;
-                        var var165: Int = p.left + p.collY * 10000;
-                        var var179: Float = libs.MLib.round(p.wid / 6.0 * (0.6 + 0.4 * density));
-                        (cast pfMaxMobs2 : haxe.ds.IntMap<Float>).set(var165, (var179 < 1.0 ? 1.0 : var179));
+                        var pfMaxMobs: haxe.Constraints.IMap<Dynamic, Dynamic> = this.pfMaxMobs;
+                        var n5: Int = p.left + p.collY * 10000;
+                        var value: Float = libs.MLib.round(p.wid / 6.0 * (0.6 + 0.4 * density));
+                        (cast pfMaxMobs : haxe.ds.IntMap<Float>).set(n5, (value < 1.0 ? 1.0 : value));
                         totalSize += p.wid;
                         roomPfSize += p.wid;
                         roomPlatforms++;
@@ -404,99 +404,99 @@ class MobsGen {
                     var maxMobs: Float = 2.0 + roomPlatforms * 0.55 + roomPfSize / 30.0;
                     maxMobs *= density;
                     this.totalMobCount += maxMobs;
-                    var var200: Float = (maxMobs > 0.0 ? maxMobs + 0.5 : (maxMobs < 0.0 ? maxMobs - 0.5 : 0.0));
-                    var var208: String = Std.int(var200) + " max mobs in: " + Std.string(r);
-                    var var210: Null<Int> = 8035266;
-                    if (var210 == null) {
-                        var210 = 16777215;
+                    var value2: Float = (maxMobs > 0.0 ? maxMobs + 0.5 : (maxMobs < 0.0 ? maxMobs - 0.5 : 0.0));
+                    var str2: String = Std.int(value2) + " max mobs in: " + Std.string(r);
+                    var n6: Null<Int> = 8035266;
+                    if (n6 == null) {
+                        n6 = 16777215;
                     }
-                    level.MobsGen.LAST_LOG.push({ str: Std.string(var208), icon: null, c: cast(var210, Int) });
+                    level.MobsGen.LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n6, Int) });
                     this.roomMaxMobs.set(r, Std.int((maxMobs > 0.0 ? maxMobs + 0.5 : (maxMobs < 0.0 ? maxMobs - 0.5 : 0.0))));
                 }
                 this.ltick();
             }
         }
         this.minMobs = 0.0;
-        var var271: Bool;
+        var flag4: Bool;
         if (this.lInfos.group != 1) {
             var genFlag1: Null<Int> = null;
             var lootFlag1: Null<Int> = null;
-            var gameplayFlag1: Null<Int> = null;
-            var var236: Null<Int> = 0;
+            var gameplayFlag: Null<Int> = null;
+            var n7: Null<Int> = 0;
             var visualFlag1: Null<Int> = null;
             var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
-            var var246: Bool;
+            var flag5: Bool;
             if (genFlag1 != null) {
-                var246 = lInfosFlagsProps.genFlags & 1 << cast(genFlag1, Int) != 0;
+                flag5 = lInfosFlagsProps.genFlags & 1 << cast(genFlag1, Int) != 0;
             } else {
                 if (lootFlag1 != null) {
-                    var246 = lInfosFlagsProps.lootFlags & 1 << cast(lootFlag1, Int) != 0;
+                    flag5 = lInfosFlagsProps.lootFlags & 1 << cast(lootFlag1, Int) != 0;
                 } else {
-                    if (gameplayFlag1 != null) {
-                        var246 = lInfosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag1, Int) != 0;
+                    if (gameplayFlag != null) {
+                        flag5 = lInfosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                     } else {
-                        if (var236 != null) {
-                            var246 = lInfosFlagsProps.metaFlags & 1 << cast(var236, Int) != 0;
+                        if (n7 != null) {
+                            flag5 = lInfosFlagsProps.metaFlags & 1 << cast(n7, Int) != 0;
                         } else {
-                            var246 = visualFlag1 != null ? lInfosFlagsProps.visualFlags & 1 << cast(visualFlag1, Int) != 0 : true;
+                            flag5 = visualFlag1 != null ? lInfosFlagsProps.visualFlags & 1 << cast(visualFlag1, Int) != 0 : true;
                         }
                     }
                 }
             }
-            var271 = !var246;
+            flag4 = !flag5;
         } else {
-            var271 = false;
+            flag4 = false;
         }
-        if (var271) {
+        if (flag4) {
             this.minMobs = Std.int(cast 60);
             if (this.lInfos.props.minPerfectKillsMobCount != null) {
                 this.minMobs *= cast(this.lInfos.props.minPerfectKillsMobCount, Float);
             }
             this.minMobs += 2.0;
-            var totalMobCount2: Float = this.totalMobCount;
-            var minMobs2: Float = this.minMobs;
-            var var289: Float = (minMobs2 < totalMobCount2 ? totalMobCount2 : minMobs2);
-            this.totalMobCount = var289;
+            var totalMobCount: Float = this.totalMobCount;
+            var minMobs: Float = this.minMobs;
+            var totalMobCount3: Float = (minMobs < totalMobCount ? totalMobCount : minMobs);
+            this.totalMobCount = totalMobCount3;
         }
         level.MobsGen.LAST_MIN = Std.int(this.minMobs);
         if (this.bonusTotalMobCount > 0) {
             this.totalMobCount += this.bonusTotalMobCount;
-            var var310: String = libs.MLib.round(this.bonusTotalMobCount) + " max mobs bonus added to total";
-            var var312: Null<Int> = 6327748;
-            if (var312 == null) {
-                var312 = 16777215;
+            var str3: String = libs.MLib.round(this.bonusTotalMobCount) + " max mobs bonus added to total";
+            var n8: Null<Int> = 6327748;
+            if (n8 == null) {
+                n8 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: Std.string(var310), icon: null, c: cast(var312, Int) });
+            level.MobsGen.LAST_LOG.push({ str: Std.string(str3), icon: null, c: cast(n8, Int) });
         }
         level.MobsGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
-        var var350: String = 'Platforms=${this.platforms.length} totalMobs=${libs.MLib.round(this.totalMobCount)} density=';
-        var var352: Float = density * 100.0;
-        var var360: Float;
-        var shared2: Int = 2;
-        if (0 >= shared2) {
-            var360 = Std.int((var352 > 0.0 ? var352 + 0.5 : (var352 < 0.0 ? var352 - 0.5 : 0.0)));
+        var str4: String = 'Platforms=${this.platforms.length} totalMobs=${libs.MLib.round(this.totalMobCount)} density=';
+        var value3: Float = density * 100.0;
+        var value4: Float;
+        var shared: Int = 2;
+        if (0 >= shared) {
+            value4 = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
         } else {
-            var var363: Float = Math.pow(10.0, cast shared2);
-            var360 = libs.MLib.round(var352 * var363) / var363;
+            var value5: Float = Math.pow(10.0, cast shared);
+            value4 = libs.MLib.round(value3 * value5) / value5;
         }
-        var var372: Null<Int> = 1943288;
-        if (var372 == null) {
-            var372 = 16777215;
+        var n9: Null<Int> = 1943288;
+        if (n9 == null) {
+            n9 = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: Std.string(var350 + var360 + "%"), icon: null, c: cast(var372, Int) });
+        level.MobsGen.LAST_LOG.push({ str: Std.string(str4 + value4 + "%"), icon: null, c: cast(n9, Int) });
         if (this.user.br_hasInfection()) {
-            var var389: Null<Int> = 16742462;
-            if (var389 == null) {
-                var389 = 16777215;
+            var n10: Null<Int> = 16742462;
+            if (n10 == null) {
+                n10 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: "Mobs are infected in this level", icon: null, c: cast(var389, Int) });
+            level.MobsGen.LAST_LOG.push({ str: "Mobs are infected in this level", icon: null, c: cast(n10, Int) });
         }
         level.MobsGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
-        var var407: Null<Int> = 14527197;
-        if (var407 == null) {
-            var407 = 16777215;
+        var n11: Null<Int> = 14527197;
+        if (n11 == null) {
+            n11 = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: "Level path :", icon: null, c: cast(var407, Int) });
+        level.MobsGen.LAST_LOG.push({ str: "Level path :", icon: null, c: cast(n11, Int) });
     }
 
     public function filterAvailableMobs(m: Rows.LevelMobsRow): Bool {
@@ -504,47 +504,47 @@ class MobsGen {
             return false;
         }
         if (this.user.br_getDifficulty() < m.minDifficulty || (m.maxDifficulty != null && this.user.br_getDifficulty() > cast(m.maxDifficulty,Int))) return false;
-        var var87: Bool;
-        var var110: Bool;
+        var flag: Bool;
+        var flag2: Bool;
         if (m.requiredDepth != null) {
             if (pr.Game.ME != null && (pr.Game.ME.data.bankEntranceLevel == null || this.hasRequiredDepth((cast Data.level.byId.get(pr.Game.ME.data.bankEntranceLevel) : Rows.LevelRow2).worldDepth + 1, m.requiredDepth))) {
-                var var18 =                         if (pr.Game.ME.data.gameTimePerLevel != null) {
-                    var var58:Array<{var id:String;var t:Float;}> = cast pr.Game.ME.data.gameTimePerLevel;
-                    var58[var58.length - 1] != null;
+                var value =                         if (pr.Game.ME.data.gameTimePerLevel != null) {
+                    var gameTimePerLevel:Array<{var id:String;var t:Float;}> = cast pr.Game.ME.data.gameTimePerLevel;
+                    gameTimePerLevel[gameTimePerLevel.length - 1] != null;
                 } else {
                     false;
                 };
-                if (var18) {
-                    var var67:Array<{var id:String;var t:Float;}> = cast pr.Game.ME.data.gameTimePerLevel;
-                    var87 = !this.hasRequiredDepth((cast Data.level.byId.get(var67[var67.length - 1].id) : Rows.LevelRow2).worldDepth + 1, m.requiredDepth);
+                if (value) {
+                    var gameTimePerLevel2:Array<{var id:String;var t:Float;}> = cast pr.Game.ME.data.gameTimePerLevel;
+                    flag = !this.hasRequiredDepth((cast Data.level.byId.get(gameTimePerLevel2[gameTimePerLevel2.length - 1].id) : Rows.LevelRow2).worldDepth + 1, m.requiredDepth);
                 } else {
-                    var87 = false;
+                    flag = false;
                 }
             } else {
-                var87 = true;
+                flag = true;
             }
         } else {
-            var87 = false;
+            flag = false;
         }
-        if (var87) {
+        if (flag) {
             return false;
         }
         if ((m : Data.Level_mobs).requiredLevel != null) {
             if (pr.Game.ME != null) {
-                var var97 = ([] : Array<{ var id: String; var t: Float; }>);
-                for (var103 in pr.Game.ME.data.gameTimePerLevel) {
-                    if (var103.id == m.requiredLevel) {
-                        var97.push(var103);
+                var value2 = ([] : Array<{ var id: String; var t: Float; }>);
+                for (item in pr.Game.ME.data.gameTimePerLevel) {
+                    if (item.id == m.requiredLevel) {
+                        value2.push(item);
                     }
                 }
-                var110 = var97.length == 0;
+                flag2 = value2.length == 0;
             } else {
-                var110 = true;
+                flag2 = true;
             }
         } else {
-            var110 = false;
+            flag2 = false;
         }
-        if (var110) {
+        if (flag2) {
             return false;
         }
         if (this.lInfos.dlc == "Purple" && (m : Data.Level_mobs).mob.dlc != "Purple") {
@@ -570,19 +570,19 @@ class MobsGen {
 
     public function getAvailableMobs(extraMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Array<Pkg_level_MobsGen_MobGenInfos> {
         var self = this;
-        var var3: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
-        for (var12 in (cast this.lInfos.mobs : Array<Rows.LevelMobsRow>)) {
-            if (self.filterAvailableMobs(var12)) {
-                var3.push(var12);
+        var levelMobses: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
+        for (mob in (cast this.lInfos.mobs : Array<Rows.LevelMobsRow>)) {
+            if (self.filterAvailableMobs(mob)) {
+                levelMobses.push(mob);
             }
         }
-        var var23: Array<Pkg_level_MobsGen_MobGenInfos> = ([] : Array<Pkg_level_MobsGen_MobGenInfos>);
-        for (var27 in var3) {
-            var23.push(Pkg_level_MobsGen_MobGenInfos.fromCdb(var27));
+        var mobsGen_MobGenInfoses: Array<Pkg_level_MobsGen_MobGenInfos> = ([] : Array<Pkg_level_MobsGen_MobGenInfos>);
+        for (levelMobse in levelMobses) {
+            mobsGen_MobGenInfoses.push(Pkg_level_MobsGen_MobGenInfos.fromCdb(levelMobse));
         }
-        var avMobs: Array<Pkg_level_MobsGen_MobGenInfos> = var23;
+        var avMobs: Array<Pkg_level_MobsGen_MobGenInfos> = mobsGen_MobGenInfoses;
         if (extraMobs != null) {
-            avMobs = cast extraMobs.concat(var23);
+            avMobs = cast extraMobs.concat(mobsGen_MobGenInfoses);
         }
         return avMobs;
     }
@@ -595,31 +595,31 @@ class MobsGen {
         dh.score(function(element4) return Std.int(cast(this.roomMaxMobs.get(element4), Int) * 0.5));
         dh.score(function(element5) {
             element5;
-            var rseed2: Rand = this.rseed;
-            var var166: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-            rseed2.seed = var166;
-            return ((Std.int(var166) & 1073741823) : Int) % 4;
+            var rseed: Rand = this.rseed;
+            var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+            rseed.seed = seed;
+            return ((Std.int(seed) & 1073741823) : Int) % 4;
         });
         var r: Room = dh.getBest();
         if (r == null) {
-            var var177: Null<Int> = 16711680;
-            if (var177 == null) {
-                var177 = 16777215;
+            var n2: Null<Int> = 16711680;
+            if (n2 == null) {
+                n2 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: Std.string("ERROR: couldn't place single room mob " + m.mobId), icon: null, c: cast(var177, Int) });
+            level.MobsGen.LAST_LOG.push({ str: Std.string("ERROR: couldn't place single room mob " + m.mobId), icon: null, c: cast(n2, Int) });
             return false;
         }
         singleRoomsUsed.set(r.id, true);
-        var var192: String = " Selected room: " + Std.string(r);
-        var var194: Null<Int> = 65535;
-        if (var194 == null) {
-            var194 = 16777215;
+        var str2: String = " Selected room: " + Std.string(r);
+        var n3: Null<Int> = 65535;
+        if (n3 == null) {
+            n3 = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: Std.string(var192), icon: null, c: cast(var194, Int) });
-        var var210: Float = cast(this.roomMaxMobs.get(r), Int) * 0.66;
-        var var213: Float = (m.singleRoomRatio < 0.0 ? 1.0 : m.singleRoomRatio);
-        var var214: Float = var210 * var213;
-        var n: Int = Std.int((var214 > 0.0 ? var214 + 0.5 : (var214 < 0.0 ? var214 - 0.5 : 0.0)));
+        level.MobsGen.LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n3, Int) });
+        var value: Float = cast(this.roomMaxMobs.get(r), Int) * 0.66;
+        var singleRoomRatio: Float = (m.singleRoomRatio < 0.0 ? 1.0 : m.singleRoomRatio);
+        var value2: Float = value * singleRoomRatio;
+        var n: Int = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
         if (m.cdbProps != null && m.maxSpawn != null && cast(m.maxSpawn, Int) < n) {
             n = cast(m.maxSpawn, Int);
         }
@@ -635,23 +635,23 @@ class MobsGen {
         }
         this.totalMobCount -= placed;
         var ratio: Float = placed / n;
-        var var263: String = m.mobId + " => " + placed + "/" + n + " IN " + Std.string(r);
-        var mob2: h2d.Tile = Assets.getMob(m.mobId);
-        var var268: Null<Int> = (ratio <= 0.25 ? 16711680 : (ratio < 1.0 ? 16767232 : 65280));
-        if (var268 == null) {
-            var268 = 16777215;
+        var str3: String = m.mobId + " => " + placed + "/" + n + " IN " + Std.string(r);
+        var mob: h2d.Tile = Assets.getMob(m.mobId);
+        var n4: Null<Int> = (ratio <= 0.25 ? 16711680 : (ratio < 1.0 ? 16767232 : 65280));
+        if (n4 == null) {
+            n4 = 16777215;
         }
-        var var275: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = cast level.MobsGen.LAST_LOG;
-        var275.push({ str: Std.string(var263 + ((placed < n ? " (WARNING: " + (n - placed) + " missing)" : ""))), icon: mob2, c: cast(var268, Int) });
+        var lastLog: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = cast level.MobsGen.LAST_LOG;
+        lastLog.push({ str: Std.string(str3 + ((placed < n ? " (WARNING: " + (n - placed) + " missing)" : ""))), icon: mob, c: cast(n4, Int) });
         return true;
     }
 
     public function placeClassicMobs(m: Pkg_level_MobsGen_MobGenInfos, quantitySum: Float): Bool {
         var rseed2: Rand = this.rseed;
-        var var62: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var62;
-        var var74: Float = this.totalMobCount * (0.95 + ((Std.int(var62) & 1073741823) : Int) % 10007 / 10007.0 * 0.10000000000000009) * m.quantityFactor / quantitySum;
-        var n: Int = Std.int((var74 > 0.0 ? var74 + 0.5 : (var74 < 0.0 ? var74 - 0.5 : 0.0)));
+        var seed: Float = (rseed2.seed * 16807.0) % 2147483647.0;
+        rseed2.seed = seed;
+        var value: Float = this.totalMobCount * (0.95 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.10000000000000009) * m.quantityFactor / quantitySum;
+        var n: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
         if (m.quantityFactor > 0.0 && n == 0) {
             n = 1;
         }
@@ -663,16 +663,16 @@ class MobsGen {
         }
         var placed: Int = 0;
         for (i in 0...n) {
-            var var23: Bool;
+            var flag: Bool;
             if (m.cdbProps != null && m.cdbProps.spawnChance != null) {
                 var rseed3: Rand = this.rseed;
-                var var93: Float = (rseed3.seed * 16807.0) % 2147483647.0;
-                rseed3.seed = var93;
-                var23 = ((Std.int(var93) & 1073741823) : Int) % 10007 / 10007.0 > cast(m.cdbProps.spawnChance, Float);
+                var seed2: Float = (rseed3.seed * 16807.0) % 2147483647.0;
+                rseed3.seed = seed2;
+                flag = ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 > cast(m.cdbProps.spawnChance, Float);
             } else {
-                var23 = false;
+                flag = false;
             }
-            if (var23) {
+            if (flag) {
                 continue;
             }
             var pf: Pkg_level_MobsGen_MobPlatform = this.pickBestPlatform(m, null);
@@ -688,9 +688,9 @@ class MobsGen {
                     if (companion.number == null) {
                         n2 = 1;
                     } else {
-                        var typeof2: Type.ValueType;
-                        typeof2 = Type.typeof(companion.number);
-                        switch (typeof2) {
+                        var typeof: Type.ValueType;
+                        typeof = Type.typeof(companion.number);
+                        switch (typeof) {
                             case TInt, TFloat:
                                 n2 = companion.number;
                             case TClass(enumParam251):
@@ -702,10 +702,10 @@ class MobsGen {
                                         dyn = cast(companion.number[0], Int);
                                         var dyn2: Int;
                                         dyn2 = cast(companion.number[1], Int);
-                                        var var148: Float;
-                                        var148 = (rseed4.seed * 16807.0) % 2147483647.0;
-                                        rseed4.seed = var148;
-                                        n2 = dyn + ((Std.int(var148) & 1073741823) : Int) % ((dyn2 - dyn + 1) : Int);
+                                        var seed3: Float;
+                                        seed3 = (rseed4.seed * 16807.0) % 2147483647.0;
+                                        rseed4.seed = seed3;
+                                        n2 = dyn + ((Std.int(seed3) & 1073741823) : Int) % ((dyn2 - dyn + 1) : Int);
                                     } else {
                                         n2 = cast(companion.number[0], Int);
                                     }
@@ -730,25 +730,25 @@ class MobsGen {
         var ratio: Float = placed / n;
         var logText: String = "" + m.mobId;
         if (m.spawnWith != null) {
-            var var194: Array<String> = ([] : Array<String>);
-            for (var38 in m.spawnWith) {
-                var194.push(var38.type);
+            var list: Array<String> = ([] : Array<String>);
+            for (item in m.spawnWith) {
+                list.push(item.type);
             }
-            var companionList: String = var194.join(", ");
+            var companionList: String = list.join(", ");
             if (m.spawnWith.length > 0) {
                 logText += " (with " + companionList + ")";
             }
         }
-        var var218: String = ' => $placed/$n';
-        var var226: String = (placed < n ? " (WARNING: " + (n - placed) + " missing)" : "");
-        logText = logText + var218 + var226;
-        var mob2: h2d.Tile = Assets.getMob(m.mobId);
-        var var231: Null<Int>;
-        var231 = (ratio <= 0.25 ? 16711680 : (ratio < 1.0 ? 16767232 : 65280));
-        if (var231 == null) {
-            var231 = 16777215;
+        var str2: String = ' => $placed/$n';
+        var str3: String = (placed < n ? " (WARNING: " + (n - placed) + " missing)" : "");
+        logText = logText + str2 + str3;
+        var mob: h2d.Tile = Assets.getMob(m.mobId);
+        var n3: Null<Int>;
+        n3 = (ratio <= 0.25 ? 16711680 : (ratio < 1.0 ? 16767232 : 65280));
+        if (n3 == null) {
+            n3 = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: Std.string(logText), icon: mob2, c: cast(var231, Int) });
+        level.MobsGen.LAST_LOG.push({ str: Std.string(logText), icon: mob, c: cast(n3, Int) });
         return true;
     }
 
@@ -783,9 +783,9 @@ class MobsGen {
             if (r.rType == "Combat") {
                 var rSpawnDistance: Int;
                 rSpawnDistance = r.spawnDistance;
-                var var12: Int;
-                var12 = rSpawnDistance < levelMaxDist ? levelMaxDist : rSpawnDistance;
-                levelMaxDist = var12;
+                var levelMaxDist2: Int;
+                levelMaxDist2 = rSpawnDistance < levelMaxDist ? levelMaxDist : rSpawnDistance;
+                levelMaxDist = levelMaxDist2;
             }
         }
         return levelMaxDist;
@@ -799,20 +799,20 @@ class MobsGen {
 		var idx: Int = 0;
 		var gap: Float = ((pf.wid : Int) - 2) / pf.mobs.length;
 		for (m in (cast pf.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
-			var var100: Float = Std.int(pf.left + pf.wid * 0.5) - ((pf.mobs.length : Int) - 1) * gap * 0.5 + idx * gap;
-			var cx: Int = Std.int((var100 > 0.0 ? var100 + 0.5 : (var100 < 0.0 ? var100 - 0.5 : 0.0)));
+			var value: Float = Std.int(pf.left + pf.wid * 0.5) - ((pf.mobs.length : Int) - 1) * gap * 0.5 + idx * gap;
+			var cx: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
 			if (gap > 2.0) {
-				var rseed2: Rand = this.rseed;
-				var var112: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-				rseed2.seed = var112;
-				cx += -1 + ((Std.int(var112) & 1073741823) : Int) % 3;
+				var rseed: Rand = this.rseed;
+				var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+				rseed.seed = seed;
+				cx += -1 + ((Std.int(seed) & 1073741823) : Int) % 3;
 			}
 			var cy: Int = pf.walkY;
 			var get2: Dynamic = Data.mob.byId.get(m.mobId);
-			var var38: Rows.MobRow;
-			var38 = get2;
-			var genTags2: Int = var38.genTags;
-			if (var38.genTags & (1 << 4) != 0) {
+			var get3: Rows.MobRow;
+			get3 = get2;
+			var genTags: Int = get3.genTags;
+			if (get3.genTags & (1 << 4) != 0) {
 				cy = pf.lMap.getCeilY(cx, cy, false, false);
 			}
 			var n: Int = m.getPackCount(this.rseed.random);
@@ -821,10 +821,10 @@ class MobsGen {
 			if (this.lInfos.id == "AncientTemple") {
 				var extraDmg: Null<Int> = Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty());
 				var extraLife: Null<Int> = Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty(), true);
-				var var143: Float = cast(extraDmg, Int) * 0.5;
-				extraDmg = Std.int((var143 > 0.0 ? var143 + 0.5 : (var143 < 0.0 ? var143 - 0.5 : 0.0)));
-				var var152: Float = cast(extraLife, Int) * 0.5;
-				extraLife = Std.int((var152 > 0.0 ? var152 + 0.5 : (var152 < 0.0 ? var152 - 0.5 : 0.0)));
+				var value2: Float = cast(extraDmg, Int) * 0.5;
+				extraDmg = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
+				var value3: Float = cast(extraLife, Int) * 0.5;
+				extraLife = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
 				var switchRoom: Room = null;
 				for (r in (cast pf.room.map.rooms : Array<Room>)) {
 					if (r.rType == "AncientTempleSwitch") {
@@ -835,18 +835,18 @@ class MobsGen {
 				if (this.inStone && switchRoom != null) {
 					var maxDist: Int = 0;
 					for (r in this.rooms) {
-						var calcDistanceCond2: Int = r.calcDistanceCond((var1) -> var1 == switchRoom);
-						maxDist = calcDistanceCond2 < maxDist ? maxDist : calcDistanceCond2;
+						var calcDistanceCond: Int = r.calcDistanceCond((var1) -> var1 == switchRoom);
+						maxDist = calcDistanceCond < maxDist ? maxDist : calcDistanceCond;
 					}
-					var var211: Float = cast(extraDmg, Int) + cast(extraDmg, Int) * (pf.room.calcDistanceCond((var1) -> var1 == switchRoom) / maxDist);
-					dmgTier += Std.int((var211 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0)));
-					var var228: Float = cast(extraLife, Int) + cast(extraLife, Int) * (pf.room.calcDistanceCond((var1) -> var1 == switchRoom) / maxDist);
-					lifeTier += Std.int((var228 > 0.0 ? var228 + 0.5 : (var228 < 0.0 ? var228 - 0.5 : 0.0)));
+					var value4: Float = cast(extraDmg, Int) + cast(extraDmg, Int) * (pf.room.calcDistanceCond((var1) -> var1 == switchRoom) / maxDist);
+					dmgTier += Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0)));
+					var value5: Float = cast(extraLife, Int) + cast(extraLife, Int) * (pf.room.calcDistanceCond((var1) -> var1 == switchRoom) / maxDist);
+					lifeTier += Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
 				} else {
-					var var173: Float = cast(extraDmg, Int) * (pf.room.spawnDistance / levelMaxDist);
-					dmgTier += Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0)));
-					var var186: Float = cast(extraLife, Int) * (pf.room.spawnDistance / levelMaxDist);
-					lifeTier += Std.int((var186 > 0.0 ? var186 + 0.5 : (var186 < 0.0 ? var186 - 0.5 : 0.0)));
+					var value6: Float = cast(extraDmg, Int) * (pf.room.spawnDistance / levelMaxDist);
+					dmgTier += Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
+					var value7: Float = cast(extraLife, Int) * (pf.room.spawnDistance / levelMaxDist);
+					lifeTier += Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
 				}
 			} else {
 				dmgTier = this.getDmgTier(pf.lMap, pf.room, levelMaxDist);
@@ -901,36 +901,36 @@ class MobsGen {
 
     public function eliteTransform(placedMobs: Array<{ var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, isChallenge: Bool): Void {
         var rseed2: Rand = this.rseed;
-        var var76: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var76;
-        var n: Int = (((Std.int(var76) & 1073741823) : Int) % 10007 / 10007.0 < this.lInfos.eliteWanderChance ? 1 : 0);
+        var seed: Float = (rseed2.seed * 16807.0) % 2147483647.0;
+        rseed2.seed = seed;
+        var n: Int = (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < this.lInfos.eliteWanderChance ? 1 : 0);
         if (this.user.br_getDifficulty() > 0 && !isChallenge && this.lInfos.group != 4 && !cast(this.lInfos.props.noAdditionalElite, Bool)) {
             n += this.user.br_getExtraElites();
         }
         if (this.user.game != null && this.user.game.data.inventory.hasItem("P_CorruptedHealing") && !isChallenge && this.lInfos.group != 4 && !cast(this.lInfos.props.noAdditionalElite, Bool)) {
             n += Std.int(cast((cast Data.item.byId.get("P_CorruptedHealing") : Rows.ItemRow2).props.bonus, Float));
         }
-        var var29: Null<Int> = 14196448;
-        if (var29 == null) {
-            var29 = 16777215;
+        var n2: Null<Int> = 14196448;
+        if (n2 == null) {
+            n2 = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: Std.string("Required elites: " + n), icon: null, c: cast(var29, Int) });
+        level.MobsGen.LAST_LOG.push({ str: Std.string("Required elites: " + n), icon: null, c: cast(n2, Int) });
         var eliteSpots: Array<tool.CPoint> = new Array();
         level.MobsGen.LAST_ELITES = 0;
         while (n > 0) {
             var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast placedMobs : Array<Dynamic>));
             var m: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
-            for (var41 in 0...dh.elementsCount) {
-                var var129: Bool;
-                if (!dh.all[var41].out) {
+            for (i in 0...dh.elementsCount) {
+                var flag: Bool;
+                if (!dh.all[i].out) {
                     var item3: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
-                    item3 = dh.all[var41].item;
-                    var129 = !(item3.inf.canBeElite && !item3.m.elite);
+                    item3 = dh.all[i].item;
+                    flag = !(item3.inf.canBeElite && !item3.m.elite);
                 } else {
-                    var129 = false;
+                    flag = false;
                 }
-                if (var129) {
-                    dh.all[var41].out = true;
+                if (flag) {
+                    dh.all[i].out = true;
                 }
             }
             dh.remove(function(element1) {
@@ -942,81 +942,81 @@ class MobsGen {
                 var item5: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
                 item5 = element2;
                 var rseed3: Rand = this.rseed;
-                var var191: Float = (rseed3.seed * 16807.0) % 2147483647.0;
-                rseed3.seed = var191;
-                var var198: Float = ((Std.int(var191) & 1073741823) : Int) % 10007 / 10007.0;
-                for (var57 in eliteSpots) {
+                var seed2: Float = (rseed3.seed * 16807.0) % 2147483647.0;
+                rseed3.seed = seed2;
+                var result: Float = ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0;
+                for (eliteSpot in eliteSpots) {
                     var mCx3: Null<Float> = (item5.m.cx : Float);
                     var mCy: Null<Float> = (item5.m.cy : Float);
-                    var var219: Float;
+                    var value: Float;
                     if (null != null) {
-                        var cx3: Float = var57.cx;
-                        var cy2: Float = var57.cy;
+                        var cx3: Float = eliteSpot.cx;
+                        var cy2: Float = eliteSpot.cy;
                         var cx2: Float = null.cx;
                         var cy3: Float = null.cy;
-                        var219 = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy2 - cy3) * (cy2 - cy3));
+                        value = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy2 - cy3) * (cy2 - cy3));
                     } else {
-                        var cx4: Float = var57.cx;
-                        var cy4: Float = var57.cy;
-                        var var224: Float = cast(mCx3, Float);
-                        var var225: Float = cast(mCy, Float);
-                        var219 = Math.sqrt((cx4 - var224) * (cx4 - var224) + (cy4 - var225) * (cy4 - var225));
+                        var cx4: Float = eliteSpot.cx;
+                        var cy4: Float = eliteSpot.cy;
+                        var mCx4: Float = cast(mCx3, Float);
+                        var mCy4: Float = cast(mCy, Float);
+                        value = Math.sqrt((cx4 - mCx4) * (cx4 - mCx4) + (cy4 - mCy4) * (cy4 - mCy4));
                     }
-                    if (var219 <= 10.0) {
-                        var198 += -100.0;
+                    if (value <= 10.0) {
+                        result += -100.0;
                     } else {
                         var mCx: Null<Float> = (item5.m.cx : Float);
                         var mCy2: Null<Float> = (item5.m.cy : Float);
-                        var var256: Float;
+                        var value2: Float;
                         if (null != null) {
-                            var cx5: Float = var57.cx;
-                            var cy5: Float = var57.cy;
+                            var cx5: Float = eliteSpot.cx;
+                            var cy5: Float = eliteSpot.cy;
                             var cx6: Float = null.cx;
                             var cy6: Float = null.cy;
-                            var256 = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
+                            value2 = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
                         } else {
-                            var cx7: Float = var57.cx;
-                            var cy7: Float = var57.cy;
-                            var var261: Float = cast(mCx, Float);
-                            var var262: Float = cast(mCy2, Float);
-                            var256 = Math.sqrt((cx7 - var261) * (cx7 - var261) + (cy7 - var262) * (cy7 - var262));
+                            var cx7: Float = eliteSpot.cx;
+                            var cy7: Float = eliteSpot.cy;
+                            var mCx5: Float = cast(mCx, Float);
+                            var mCy5: Float = cast(mCy2, Float);
+                            value2 = Math.sqrt((cx7 - mCx5) * (cx7 - mCx5) + (cy7 - mCy5) * (cy7 - mCy5));
                         }
-                        if (var256 <= 20.0) {
-                            var198 += -20.0;
+                        if (value2 <= 20.0) {
+                            result += -20.0;
                         } else {
                             var mCx2: Null<Float> = (item5.m.cx : Float);
                             var mCy3: Null<Float> = (item5.m.cy : Float);
-                            var var293: Float;
+                            var value3: Float;
                             if (null != null) {
-                                var cx8: Float = var57.cx;
-                                var cy8: Float = var57.cy;
+                                var cx8: Float = eliteSpot.cx;
+                                var cy8: Float = eliteSpot.cy;
                                 var cx9: Float = null.cx;
                                 var cy9: Float = null.cy;
-                                var293 = Math.sqrt((cx8 - cx9) * (cx8 - cx9) + (cy8 - cy9) * (cy8 - cy9));
+                                value3 = Math.sqrt((cx8 - cx9) * (cx8 - cx9) + (cy8 - cy9) * (cy8 - cy9));
                             } else {
-                                var cx10: Float = var57.cx;
-                                var cy10: Float = var57.cy;
-                                var var298: Float = cast(mCx2, Float);
-                                var var299: Float = cast(mCy3, Float);
-                                var293 = Math.sqrt((cx10 - var298) * (cx10 - var298) + (cy10 - var299) * (cy10 - var299));
+                                var cx10: Float = eliteSpot.cx;
+                                var cy10: Float = eliteSpot.cy;
+                                var mCx6: Float = cast(mCx2, Float);
+                                var mCy6: Float = cast(mCy3, Float);
+                                value3 = Math.sqrt((cx10 - mCx6) * (cx10 - mCx6) + (cy10 - mCy6) * (cy10 - mCy6));
                             }
-                            if (var293 <= 40.0) {
-                                var198 += -5.0;
+                            if (value3 <= 40.0) {
+                                result += -5.0;
                             }
                         }
                     }
                 }
-                return var198;
+                return result;
             });
             var best: Dynamic = dh.getBest();
             m = best;
             if (m != null) {
-                var var321: String = 'Elite: ${m.m.kind} room=${Std.string(m.pf.room)}';
-                var var323: Null<Int> = 12542413;
-                if (var323 == null) {
-                    var323 = 16777215;
+                var str2: String = 'Elite: ${m.m.kind} room=${Std.string(m.pf.room)}';
+                var n3: Null<Int> = 12542413;
+                if (n3 == null) {
+                    n3 = 16777215;
                 }
-                level.MobsGen.LAST_LOG.push({ str: Std.string(var321), icon: null, c: cast(var323, Int) });
+                level.MobsGen.LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n3, Int) });
                 m.m.elite = true;
                 eliteSpots.push(new tool.CPoint(m.m.cx, m.m.cy));
                 level.MobsGen.LAST_ELITES++;
@@ -1058,21 +1058,21 @@ class MobsGen {
                     mobsPerRooms.get(r.id).push(m);
                 }
             }
-            for (roomMobs1 in mobsPerRooms) {
-                var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast roomMobs1 : Array<Dynamic>));
-                dh.keepOnly(function(element1) {
-                    var item2: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
-                    item2 = element1;
-                    return item2.inf.canBeElite && !item2.m.elite;
+            for (roomMobs in mobsPerRooms) {
+                var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast roomMobs : Array<Dynamic>));
+                dh.keepOnly(function(element) {
+                    var item: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+                    item = element;
+                    return item.inf.canBeElite && !item.m.elite;
                 });
                 m = dh.getBest();
                 if (m != null) {
-                    var var114: String = 'Elite: ${m.m.kind} room=${Std.string(m.pf.room)}';
-                    var var12: Null<Int> = 12542413;
-                    if (var12 == null) {
-                        var12 = 16777215;
+                    var str2: String = 'Elite: ${m.m.kind} room=${Std.string(m.pf.room)}';
+                    var n: Null<Int> = 12542413;
+                    if (n == null) {
+                        n = 16777215;
                     }
-                    level.MobsGen.LAST_LOG.push({ str: Std.string(var114), icon: null, c: cast(var12, Int) });
+                    level.MobsGen.LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n, Int) });
                     m.m.elite = true;
                     level.MobsGen.LAST_ELITES++;
                 }
@@ -1096,9 +1096,9 @@ class MobsGen {
                         var cx: Int;
                         var cy: Int;
                         var mob: Mob;
-                        var var160: Null<Int>;
+                        var n: Null<Int>;
                         var mob2: Mob;
-                        var var219: Null<Int>;
+                        var n2: Null<Int>;
                         switch (mKind) {
                             case "EliteShrine":
                                 id = m.mobId;
@@ -1108,17 +1108,17 @@ class MobsGen {
                                     id = this.rseed.arrayPick((cast ar : Array<Dynamic>));
                                 }
                                 if (id == null) {
-                                    var var19: Array<Rows.LevelMobsRow>;
-                                    var19 = ([] : Array<Rows.LevelMobsRow>);
+                                    var levelMobses: Array<Rows.LevelMobsRow>;
+                                    levelMobses = ([] : Array<Rows.LevelMobsRow>);
                                     var lInfosMobs: Array<Rows.LevelMobsRow>;
                                     lInfosMobs = cast this.lInfos.mobs;
-                                    for (var33 in lInfosMobs) {
-                                        if (self.user.br_getDifficulty() >= var33.minDifficulty && (var33.maxDifficulty == null || self.user.br_getDifficulty() <= cast(var33.maxDifficulty, Int))) {
-                                            var19.push(var33);
+                                    for (lInfosMob in lInfosMobs) {
+                                        if (self.user.br_getDifficulty() >= lInfosMob.minDifficulty && (lInfosMob.maxDifficulty == null || self.user.br_getDifficulty() <= cast(lInfosMob.maxDifficulty, Int))) {
+                                            levelMobses.push(lInfosMob);
                                         }
                                     }
                                     var avMobs: Array<Rows.LevelMobsRow>;
-                                    avMobs = var19;
+                                    avMobs = levelMobses;
                                     var mobMap: haxe.Constraints.IMap<Dynamic, Dynamic>;
                                     mobMap = new haxe.ds.StringMap<Dynamic>();
                                     for (m1 in avMobs) {
@@ -1128,9 +1128,9 @@ class MobsGen {
                                     all = ([] : Array<Rows.MobRow>);
                                     var mobAll: Array<Rows.MobRow>;
                                     mobAll = (cast (Data.mob.all));
-                                    for (var41 in mobAll) {
-                                        if (mobMap.exists(var41.id) && var41.canBeElite && var41.active) {
-                                            all.push(var41);
+                                    for (item in mobAll) {
+                                        if (mobMap.exists(item.id) && item.canBeElite && item.active) {
+                                            all.push(item);
                                         }
                                     }
                                     if (all.length == 0) {
@@ -1148,11 +1148,11 @@ class MobsGen {
                                 }
                                 r.mobs.push(mob);
                                 level.MobsGen.LAST_ELITES++;
-                                var160 = 12935935;
-                                if (var160 == null) {
-                                    var160 = 16777215;
+                                n = 12935935;
+                                if (n == null) {
+                                    n = 16777215;
                                 }
-                                level.MobsGen.LAST_LOG.push({ str: Std.string('Elite Jail $id at $cx,$cy'), icon: null, c: cast(var160, Int) });
+                                level.MobsGen.LAST_LOG.push({ str: Std.string('Elite Jail $id at $cx,$cy'), icon: null, c: cast(n, Int) });
                             case "ForcedMob":
                                 id = m.mobId;
                                 if (id == null) {
@@ -1174,11 +1174,11 @@ class MobsGen {
                                 if (m.dir != 0) {
                                     @:bypassAccessor mob2.dir = m.dir;
                                 }
-                                var219 = 12935935;
-                                if (var219 == null) {
-                                    var219 = 16777215;
+                                n2 = 12935935;
+                                if (n2 == null) {
+                                    n2 = 16777215;
                                 }
-                                level.MobsGen.LAST_LOG.push({ str: Std.string('Forced mob $id at $cx,$cy'), icon: null, c: cast(var219, Int) });
+                                level.MobsGen.LAST_LOG.push({ str: Std.string('Forced mob $id at $cx,$cy'), icon: null, c: cast(n2, Int) });
                             default:
                                 continue;
                         }
@@ -1191,18 +1191,18 @@ class MobsGen {
     public function generate(extraMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Void {
         var isChallenge: Bool = this.lInfos.group == 3;
         if (isChallenge) {
-            var var8: Null<Int> = 65484;
-            if (var8 == null) {
-                var8 = 16777215;
+            var n: Null<Int> = 65484;
+            if (n == null) {
+                n = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: "CHALLENGE MODE", icon: null, c: cast(var8, Int) });
+            level.MobsGen.LAST_LOG.push({ str: "CHALLENGE MODE", icon: null, c: cast(n, Int) });
         }
         if (this.lInfos.group == 4) {
-            var var40: Null<Int> = 65484;
-            if (var40 == null) {
-                var40 = 16777215;
+            var n2: Null<Int> = 65484;
+            if (n2 == null) {
+                n2 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: "SCORING MODE", icon: null, c: cast(var40, Int) });
+            level.MobsGen.LAST_LOG.push({ str: "SCORING MODE", icon: null, c: cast(n2, Int) });
         }
         level.MobsGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
         var avMobs: Array<Pkg_level_MobsGen_MobGenInfos> = cast this.getAvailableMobs(extraMobs);
@@ -1215,44 +1215,44 @@ class MobsGen {
         var r: Float = realPlacedCount / Std.int((totalMobCount2 > 0.0 ? totalMobCount2 + 0.5 : (totalMobCount2 < 0.0 ? totalMobCount2 - 0.5 : 0.0)));
         if (this.inStone) {
             var totalMobCount3: Float = this.totalMobCount;
-            var var79: String = 'Placed IN STONE =$realPlacedCount/${Std.int((totalMobCount3 > 0.0 ? totalMobCount3 + 0.5 : (totalMobCount3 < 0.0 ? totalMobCount3 - 0.5 : 0.0)))} (';
-            var var83: Float = Math.pow(10.0, 1.0);
-            var var84: Float = r * 100.0 * var83;
-            var var95: String = var79 + (Std.int((r * 100.0 * var83 > 0.0 ? var84 + 0.5 : (var84 < 0.0 ? var84 - 0.5 : 0.0))) / var83) + "%)";
-            var var98: Null<Int>;
+            var str2: String = 'Placed IN STONE =$realPlacedCount/${Std.int((totalMobCount3 > 0.0 ? totalMobCount3 + 0.5 : (totalMobCount3 < 0.0 ? totalMobCount3 - 0.5 : 0.0)))} (';
+            var value: Float = Math.pow(10.0, 1.0);
+            var value2: Float = r * 100.0 * value;
+            var str3: String = str2 + (Std.int((r * 100.0 * value > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / value) + "%)";
+            var n3: Null<Int>;
             if (r == 1.0) {
-                var98 = 65280;
+                n3 = 65280;
             } else {
                 if (r > 0.8) {
-                    var98 = 16762368;
+                    n3 = 16762368;
                 } else {
-                    var98 = 16711680;
+                    n3 = 16711680;
                 }
             }
-            if (var98 == null) {
-                var98 = 16777215;
+            if (n3 == null) {
+                n3 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: Std.string(var95), icon: null, c: cast(var98, Int) });
+            level.MobsGen.LAST_LOG.push({ str: Std.string(str3), icon: null, c: cast(n3, Int) });
         } else {
             var totalMobCount4: Float = this.totalMobCount;
-            var var130: String = 'Placed=$realPlacedCount/${Std.int((totalMobCount4 > 0.0 ? totalMobCount4 + 0.5 : (totalMobCount4 < 0.0 ? totalMobCount4 - 0.5 : 0.0)))} (';
-            var var135: Float = Math.pow(10.0, 1.0);
-            var var136: Float = r * 100.0 * var135;
-            var var150: String = var130 + (Std.int((r * 100.0 * var135 > 0.0 ? var136 + 0.5 : (var136 < 0.0 ? var136 - 0.5 : 0.0))) / var135) + "%)";
-            var var153: Null<Int>;
+            var str4: String = 'Placed=$realPlacedCount/${Std.int((totalMobCount4 > 0.0 ? totalMobCount4 + 0.5 : (totalMobCount4 < 0.0 ? totalMobCount4 - 0.5 : 0.0)))} (';
+            var value3: Float = Math.pow(10.0, 1.0);
+            var value4: Float = r * 100.0 * value3;
+            var str5: String = str4 + (Std.int((r * 100.0 * value3 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / value3) + "%)";
+            var n4: Null<Int>;
             if (r == 1.0) {
-                var153 = 65280;
+                n4 = 65280;
             } else {
                 if (r > 0.8) {
-                    var153 = 16762368;
+                    n4 = 16762368;
                 } else {
-                    var153 = 16711680;
+                    n4 = 16711680;
                 }
             }
-            if (var153 == null) {
-                var153 = 16777215;
+            if (n4 == null) {
+                n4 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: Std.string(var150), icon: null, c: cast(var153, Int) });
+            level.MobsGen.LAST_LOG.push({ str: Std.string(str5), icon: null, c: cast(n4, Int) });
         }
         level.MobsGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
         level.MobsGen.LAST_TOTAL = realPlacedCount;
@@ -1275,8 +1275,8 @@ class MobsGen {
         var dmgExtra: Int = 0;
         dmgExtra = cast(Cdb.getExtraMobTierValue(this.lInfos.id == "Bank" ? this.user.game.data.bankReplacedLevel : this.lInfos.id, this.user.br_getDifficulty()), Int);
         dmgExtra *= room.spawnDistance;
-        var var22: Float = dmgExtra / levelMaxDist;
-        return dmgTier + Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0)));
+        var value: Float = dmgExtra / levelMaxDist;
+        return dmgTier + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
     }
 
     public function getLifeTier(map: LevelMap, room: Room, levelMaxDist: Int): Int {
@@ -1284,17 +1284,17 @@ class MobsGen {
         var lifeExtra: Int = 0;
         lifeExtra = cast(Cdb.getExtraMobTierValue(this.lInfos.id == "Bank" ? this.user.game.data.bankReplacedLevel : this.lInfos.id, this.user.br_getDifficulty(), true), Int);
         lifeExtra *= room.spawnDistance;
-        var var23: Float = lifeExtra / levelMaxDist;
-        return lifeTier + Std.int((var23 > 0.0 ? var23 + 0.5 : (var23 < 0.0 ? var23 - 0.5 : 0.0)));
+        var value: Float = lifeExtra / levelMaxDist;
+        return lifeTier + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
     }
 
     public function pickBestPlatform(lmob: Pkg_level_MobsGen_MobGenInfos, r: Room): Pkg_level_MobsGen_MobPlatform {
         var self = this;
         var mob: Rows.MobRow = Data.mob.byId.get(lmob.mobId);
         var mPlatforms: Array<Pkg_level_MobsGen_MobPlatform> = ([] : Array<Pkg_level_MobsGen_MobPlatform>);
-        for (var20 in (cast this.pfPerMob.get(mob.id) : Array<Pkg_level_MobsGen_MobPlatform>)) {
-            if (self.testMobConstraint(var20, lmob)) {
-                mPlatforms.push(var20);
+        for (item in (cast this.pfPerMob.get(mob.id) : Array<Pkg_level_MobsGen_MobPlatform>)) {
+            if (self.testMobConstraint(item, lmob)) {
+                mPlatforms.push(item);
             }
         }
         this.pfPerMob.set(mob.id, mPlatforms);
@@ -1315,8 +1315,8 @@ class MobsGen {
             }
         } else {
             dh.remove(function(element6) return (function(pf: Pkg_level_MobsGen_MobPlatform): Bool {
-                var var10: Int = pf.left + pf.wid - 1;
-                for (cx in pf.left...var10) {
+                var n: Int = pf.left + pf.wid - 1;
+                for (cx in pf.left...n) {
                     if (pf.room.hasMarkerAt("Water", cx, pf.walkY)) {
                         return true;
                     }
@@ -1326,8 +1326,8 @@ class MobsGen {
         }
         dh.score(function(element7) {
             element7;
-            var rseed2: Rand = this.rseed;
-            return rseed2.random(10);
+            var rseed: Rand = this.rseed;
+            return rseed.random(10);
         });
         return dh.getBest();
     }
@@ -1360,8 +1360,8 @@ class MobsGen {
             return false;
         }
         if (m.genTags & 1 << 4 != 0) {
-            var var107: Int = pf.left + pf.wid - 1 + 1;
-            for (x in pf.left...var107) {
+            var n2: Int = pf.left + pf.wid - 1 + 1;
+            for (x in pf.left...n2) {
                 var lm1: LevelMap = pf.lMap;
                 var wy1: Int = pf.walkY;
                 var room1: Int = (x >= 0 && x < lm1.wid && wy1 >= 0 && wy1 < lm1.hei ? lm1.cellToRoom[x + wy1 * lm1.wid] : -1);

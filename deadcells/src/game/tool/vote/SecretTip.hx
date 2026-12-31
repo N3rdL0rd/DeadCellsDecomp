@@ -11,8 +11,8 @@ class SecretTip extends tool.Cooldown.TwitchVote {
         if (pr.Game.ME == null || pr.Game.ME.destroyed) {
             return;
         }
-        var twitchVotes2: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
-        for (v in twitchVotes2) {
+        var twitchVotes: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
+        for (v in twitchVotes) {
             if (Std.is(v, tool.vote.SecretTip) && !v.isSuspended()) {
                 v.userVotes = new haxe.ds.StringMap<Bool>();
             }
@@ -52,8 +52,8 @@ class SecretTip extends tool.Cooldown.TwitchVote {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(436207616, 30.0 * this.cd.baseFps, false);
         this.recentCount++;
-        var recentCount2: Int = this.recentCount;
-        switch (recentCount2) {
+        var recentCount: Int = this.recentCount;
+        switch (recentCount) {
             case 1, 2:
                 pr.Game.ME.log.twitchTaunt(m.displayName, GetText.inlineL113(Lang.t, "..secret ?", null), 7629272);
             case 3, 4, 5:

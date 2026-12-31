@@ -30,20 +30,20 @@ class PurpleBridge extends en.Interactive {
         this.hasGravity = false;
         this.onScreenPadding = 480;
         this.triggerability = Triggerability.Always;
-        var var16: User = (this._level == null ? null : this._level.game.user);
-        var story2: tool.StoryManager = var16.story;
-        var var18: Null<Int> = (story2.counters.exists("activatedGardenBridge") ? story2.counters.get("activatedGardenBridge") : 0);
-        this.isBridgeUp = var18 != 1;
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var story: tool.StoryManager = user.story;
+        var counter: Null<Int> = (story.counters.exists("activatedGardenBridge") ? story.counters.get("activatedGardenBridge") : 0);
+        this.isBridgeUp = counter != 1;
         this.detectGap();
         this.setBridgeCollisions();
-        var var24: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var24 = null;
+            roomAt = null;
         } else {
-            var var25: LevelMap = (this._level == null ? null : this._level.map);
-            var24 = var25.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        var leverMarker: Marker = var24.getMarker("CustomSpot", "bridgeLever", false);
+        var leverMarker: Marker = roomAt.getMarker("CustomSpot", "bridgeLever", false);
         (new BridgeLever(this._level, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + leverMarker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + leverMarker.cy)).init();
     }
 
@@ -72,7 +72,7 @@ class PurpleBridge extends en.Interactive {
         bridgeSprPivot.isUndefined = false;
         this._level.scroller.addChildAt(this.bridgeSpr, Const.DP_FOREGROUND_BG);
         var bridgeSpr2: HSprite = this.bridgeSpr;
-        var var22: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!bridgeSpr2.destroyed && bridgeSpr2.lib != null && bridgeSpr2.groupName != null && bridgeSpr2.frameData != null) {
             var frameData2: FrameData = bridgeSpr2.frameData;
             bridgeSpr2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -81,32 +81,32 @@ class PurpleBridge extends en.Interactive {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var22 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (bridgeSpr2.pivot.isUsingCoord()) {
-                var22.x = -Std.int(bridgeSpr2.pivot.coordX + realX2);
-                var22.y = -Std.int(bridgeSpr2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(bridgeSpr2.pivot.coordX + realX2);
+                iPoint.y = -Std.int(bridgeSpr2.pivot.coordY + realY2);
             } else {
                 if (bridgeSpr2.pivot.isUsingFactor()) {
-                    var22.x = -Std.int(realWid2 * bridgeSpr2.pivot.centerFactorX + realX2);
-                    var22.y = -Std.int(realHei2 * bridgeSpr2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid2 * bridgeSpr2.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei2 * bridgeSpr2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = bridgeSpr2.rawTile.width;
             var rawTileHeight: Float = bridgeSpr2.rawTile.height;
-            var22 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (bridgeSpr2.pivot.isUsingCoord()) {
-                var22.x = -Std.int(bridgeSpr2.pivot.coordX);
-                var22.y = -Std.int(bridgeSpr2.pivot.coordY);
+                iPoint.x = -Std.int(bridgeSpr2.pivot.coordX);
+                iPoint.y = -Std.int(bridgeSpr2.pivot.coordY);
             } else {
                 if (bridgeSpr2.pivot.isUsingFactor()) {
-                    var22.x = -Std.int(rawTileWidth * bridgeSpr2.pivot.centerFactorX);
-                    var22.y = -Std.int(rawTileHeight * bridgeSpr2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * bridgeSpr2.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * bridgeSpr2.pivot.centerFactorY);
                 }
             }
         }
-        bridgeSpr2.rawTile.dx = var22.x;
-        bridgeSpr2.rawTile.dy = var22.y;
+        bridgeSpr2.rawTile.dx = iPoint.x;
+        bridgeSpr2.rawTile.dy = iPoint.y;
         var offsetX: Int = bridgeSpr2.rawTile.width;
         var endBridge: HSprite = new HSprite(this._level.slib, "pontLevisEnd", this.bridgeSpr);
         var endBridgePivot: SpritePivot = endBridge.pivot;
@@ -114,8 +114,8 @@ class PurpleBridge extends en.Interactive {
         endBridgePivot.centerFactorY = 0.5;
         endBridgePivot.usingFactor = true;
         endBridgePivot.isUndefined = false;
-        var var136: Float = (this.gapLength + 0.5) * 24.0;
-        var var155: h2d.col.IPoint;
+        var value: Float = (this.gapLength + 0.5) * 24.0;
+        var iPoint2: h2d.col.IPoint;
         if (!endBridge.destroyed && endBridge.lib != null && endBridge.groupName != null && endBridge.frameData != null) {
             var endBridgeFrameData: FrameData = endBridge.frameData;
             endBridge.rawTile.setPosition(endBridgeFrameData.x, endBridgeFrameData.y);
@@ -124,36 +124,36 @@ class PurpleBridge extends en.Interactive {
             var realY3: Float = endBridgeFrameData.realY;
             var realWid3: Float = endBridgeFrameData.realWid;
             var realHei3: Float = endBridgeFrameData.realHei;
-            var155 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             if (endBridge.pivot.isUsingCoord()) {
-                var155.x = -Std.int(endBridge.pivot.coordX + realX3);
-                var155.y = -Std.int(endBridge.pivot.coordY + realY3);
+                iPoint2.x = -Std.int(endBridge.pivot.coordX + realX3);
+                iPoint2.y = -Std.int(endBridge.pivot.coordY + realY3);
             } else {
                 if (endBridge.pivot.isUsingFactor()) {
-                    var155.x = -Std.int(realWid3 * endBridge.pivot.centerFactorX + realX3);
-                    var155.y = -Std.int(realHei3 * endBridge.pivot.centerFactorY + realY3);
+                    iPoint2.x = -Std.int(realWid3 * endBridge.pivot.centerFactorX + realX3);
+                    iPoint2.y = -Std.int(realHei3 * endBridge.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawTileWidth2: Float = endBridge.rawTile.width;
             var rawTileHeight2: Float = endBridge.rawTile.height;
-            var155 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             if (endBridge.pivot.isUsingCoord()) {
-                var155.x = -Std.int(endBridge.pivot.coordX);
-                var155.y = -Std.int(endBridge.pivot.coordY);
+                iPoint2.x = -Std.int(endBridge.pivot.coordX);
+                iPoint2.y = -Std.int(endBridge.pivot.coordY);
             } else {
                 if (endBridge.pivot.isUsingFactor()) {
-                    var155.x = -Std.int(rawTileWidth2 * endBridge.pivot.centerFactorX);
-                    var155.y = -Std.int(rawTileHeight2 * endBridge.pivot.centerFactorY);
+                    iPoint2.x = -Std.int(rawTileWidth2 * endBridge.pivot.centerFactorX);
+                    iPoint2.y = -Std.int(rawTileHeight2 * endBridge.pivot.centerFactorY);
                 }
             }
         }
-        endBridge.rawTile.dx = var155.x;
-        endBridge.rawTile.dy = var155.y;
-        var endPosX: Float = var136 - endBridge.rawTile.width;
+        endBridge.rawTile.dx = iPoint2.x;
+        endBridge.rawTile.dy = iPoint2.y;
+        var endPosX: Float = value - endBridge.rawTile.width;
         while (true) {
-            var var224: Float = offsetX;
-            if (!(var224 < endPosX)) {
+            var offsetX2: Float = offsetX;
+            if (!(offsetX2 < endPosX)) {
                 break;
             }
             var middleBridge: HSprite = new HSprite(this._level.slib, "pontLevisTile", this.bridgeSpr);
@@ -163,7 +163,7 @@ class PurpleBridge extends en.Interactive {
             middleBridgePivot.usingFactor = true;
             middleBridgePivot.isUndefined = false;
             middleBridge.x = -offsetX;
-            var var256: h2d.col.IPoint;
+            var iPoint3: h2d.col.IPoint;
             if (!middleBridge.destroyed && middleBridge.lib != null && middleBridge.groupName != null && middleBridge.frameData != null) {
                 var middleBridgeFrameData: FrameData = middleBridge.frameData;
                 middleBridge.rawTile.setPosition(middleBridgeFrameData.x, middleBridgeFrameData.y);
@@ -172,40 +172,40 @@ class PurpleBridge extends en.Interactive {
                 var realY4: Float = middleBridgeFrameData.realY;
                 var realWid4: Float = middleBridgeFrameData.realWid;
                 var realHei4: Float = middleBridgeFrameData.realHei;
-                var256 = new h2d.col.IPoint();
+                iPoint3 = new h2d.col.IPoint();
                 if (middleBridge.pivot.isUsingCoord()) {
-                    var256.x = -Std.int(middleBridge.pivot.coordX + realX4);
-                    var256.y = -Std.int(middleBridge.pivot.coordY + realY4);
+                    iPoint3.x = -Std.int(middleBridge.pivot.coordX + realX4);
+                    iPoint3.y = -Std.int(middleBridge.pivot.coordY + realY4);
                 } else {
                     if (middleBridge.pivot.isUsingFactor()) {
-                        var256.x = -Std.int(realWid4 * middleBridge.pivot.centerFactorX + realX4);
-                        var256.y = -Std.int(realHei4 * middleBridge.pivot.centerFactorY + realY4);
+                        iPoint3.x = -Std.int(realWid4 * middleBridge.pivot.centerFactorX + realX4);
+                        iPoint3.y = -Std.int(realHei4 * middleBridge.pivot.centerFactorY + realY4);
                     }
                 }
             } else {
                 var rawTileWidth3: Float = middleBridge.rawTile.width;
                 var rawTileHeight3: Float = middleBridge.rawTile.height;
-                var256 = new h2d.col.IPoint();
+                iPoint3 = new h2d.col.IPoint();
                 if (middleBridge.pivot.isUsingCoord()) {
-                    var256.x = -Std.int(middleBridge.pivot.coordX);
-                    var256.y = -Std.int(middleBridge.pivot.coordY);
+                    iPoint3.x = -Std.int(middleBridge.pivot.coordX);
+                    iPoint3.y = -Std.int(middleBridge.pivot.coordY);
                 } else {
                     if (middleBridge.pivot.isUsingFactor()) {
-                        var256.x = -Std.int(rawTileWidth3 * middleBridge.pivot.centerFactorX);
-                        var256.y = -Std.int(rawTileHeight3 * middleBridge.pivot.centerFactorY);
+                        iPoint3.x = -Std.int(rawTileWidth3 * middleBridge.pivot.centerFactorX);
+                        iPoint3.y = -Std.int(rawTileHeight3 * middleBridge.pivot.centerFactorY);
                     }
                 }
             }
-            middleBridge.rawTile.dx = var256.x;
-            middleBridge.rawTile.dy = var256.y;
+            middleBridge.rawTile.dx = iPoint3.x;
+            middleBridge.rawTile.dy = iPoint3.y;
             offsetX += middleBridge.rawTile.width;
         }
         endBridge.x = -endPosX;
         var bridgeSpr3: HSprite = this.bridgeSpr;
-        var var331: Float = this.cx + this.xr;
-        var var339: Float = this.cy + this.yr;
+        var value2: Float = this.cx + this.xr;
+        var value3: Float = this.cy + this.yr;
         var bridgeSpr4: HSprite = this.bridgeSpr;
-        var var362: h2d.col.IPoint;
+        var iPoint4: h2d.col.IPoint;
         if (!bridgeSpr4.destroyed && bridgeSpr4.lib != null && bridgeSpr4.groupName != null && bridgeSpr4.frameData != null) {
             var frameData3: FrameData = bridgeSpr4.frameData;
             bridgeSpr4.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -214,34 +214,34 @@ class PurpleBridge extends en.Interactive {
             var realY5: Float = frameData3.realY;
             var realWid5: Float = frameData3.realWid;
             var realHei5: Float = frameData3.realHei;
-            var362 = new h2d.col.IPoint();
+            iPoint4 = new h2d.col.IPoint();
             if (bridgeSpr4.pivot.isUsingCoord()) {
-                var362.x = -Std.int(bridgeSpr4.pivot.coordX + realX5);
-                var362.y = -Std.int(bridgeSpr4.pivot.coordY + realY5);
+                iPoint4.x = -Std.int(bridgeSpr4.pivot.coordX + realX5);
+                iPoint4.y = -Std.int(bridgeSpr4.pivot.coordY + realY5);
             } else {
                 if (bridgeSpr4.pivot.isUsingFactor()) {
-                    var362.x = -Std.int(realWid5 * bridgeSpr4.pivot.centerFactorX + realX5);
-                    var362.y = -Std.int(realHei5 * bridgeSpr4.pivot.centerFactorY + realY5);
+                    iPoint4.x = -Std.int(realWid5 * bridgeSpr4.pivot.centerFactorX + realX5);
+                    iPoint4.y = -Std.int(realHei5 * bridgeSpr4.pivot.centerFactorY + realY5);
                 }
             }
         } else {
             var rawTileWidth4: Float = bridgeSpr4.rawTile.width;
             var rawTileHeight4: Float = bridgeSpr4.rawTile.height;
-            var362 = new h2d.col.IPoint();
+            iPoint4 = new h2d.col.IPoint();
             if (bridgeSpr4.pivot.isUsingCoord()) {
-                var362.x = -Std.int(bridgeSpr4.pivot.coordX);
-                var362.y = -Std.int(bridgeSpr4.pivot.coordY);
+                iPoint4.x = -Std.int(bridgeSpr4.pivot.coordX);
+                iPoint4.y = -Std.int(bridgeSpr4.pivot.coordY);
             } else {
                 if (bridgeSpr4.pivot.isUsingFactor()) {
-                    var362.x = -Std.int(rawTileWidth4 * bridgeSpr4.pivot.centerFactorX);
-                    var362.y = -Std.int(rawTileHeight4 * bridgeSpr4.pivot.centerFactorY);
+                    iPoint4.x = -Std.int(rawTileWidth4 * bridgeSpr4.pivot.centerFactorX);
+                    iPoint4.y = -Std.int(rawTileHeight4 * bridgeSpr4.pivot.centerFactorY);
                 }
             }
         }
-        bridgeSpr4.rawTile.dx = var362.x;
-        bridgeSpr4.rawTile.dy = var362.y;
-        bridgeSpr3.x = var331 * 24.0 + 12.0;
-        bridgeSpr3.y = var339 * 24.0 + bridgeSpr4.rawTile.height * 0.4;
+        bridgeSpr4.rawTile.dx = iPoint4.x;
+        bridgeSpr4.rawTile.dy = iPoint4.y;
+        bridgeSpr3.x = value2 * 24.0 + 12.0;
+        bridgeSpr3.y = value3 * 24.0 + bridgeSpr4.rawTile.height * 0.4;
         var bridgeSpr5: HSprite = this.bridgeSpr;
         bridgeSpr5.scaleX = -this.dir;
         var bridgeSpr6: HSprite = this.bridgeSpr;
@@ -268,9 +268,9 @@ class PurpleBridge extends en.Interactive {
     public override function destroy(): Void {
         super.destroy();
         if (this.bridgeSpr != null) {
-            var bridgeSpr2: HSprite = this.bridgeSpr;
-            if (bridgeSpr2 != null && bridgeSpr2.parent != null) {
-                bridgeSpr2.parent.removeChild(bridgeSpr2);
+            var bridgeSpr: HSprite = this.bridgeSpr;
+            if (bridgeSpr != null && bridgeSpr.parent != null) {
+                bridgeSpr.parent.removeChild(bridgeSpr);
             }
         }
         for (spr in this.mechaSpr) {
@@ -278,30 +278,30 @@ class PurpleBridge extends en.Interactive {
                 spr.parent.removeChild(spr);
             }
         }
-        var mechaSpr2: Array<HSprite> = cast this.mechaSpr;
-        mechaSpr2.splice(0, mechaSpr2.length);
+        var mechaSpr: Array<HSprite> = cast this.mechaSpr;
+        mechaSpr.splice(0, mechaSpr.length);
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.chain != null) {
             this.chain.tense();
-            var var39: Bool;
+            var flag: Bool;
             if (this.cd.fastCheck.exists(1140850688)) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                var var7: Bool;
+                var flag2: Bool;
                 if (cd2.fastCheck.exists(1142947840)) {
-                    var7 = true;
+                    flag2 = true;
                 } else {
                     cd2._setF(1142947840, 5.0, false);
-                    var7 = false;
+                    flag2 = false;
                 }
-                var39 = !var7;
+                flag = !flag2;
             } else {
-                var39 = true;
+                flag = true;
             }
-            if (var39) {
+            if (flag) {
                 this.chain.straighten();
             }
             this.chain.update();
@@ -343,41 +343,41 @@ class PurpleBridge extends en.Interactive {
 
     public function setBridgeCollisions(): Void {
         for (i in 0...this.gapLength) {
-            var var6: LevelMap;
+            var levelMap: LevelMap;
             if (this._level == null) {
-                var6 = null;
+                levelMap = null;
             } else {
-                var6 = this._level.map;
+                levelMap = this._level.map;
             }
-            var6.setCell(this.cx, this.cy - i, this.isBridgeUp ? ColType.Invisible : ColType.Empty);
-            var var16: LevelMap;
+            levelMap.setCell(this.cx, this.cy - i, this.isBridgeUp ? ColType.Invisible : ColType.Empty);
+            var levelMap2: LevelMap;
             if (this._level == null) {
-                var16 = null;
+                levelMap2 = null;
             } else {
-                var16 = this._level.map;
+                levelMap2 = this._level.map;
             }
-            var16.setCell(this.cx + (i + 1) * this.dir, this.cy + 1, this.isBridgeUp ? ColType.Empty : ColType.Invisible);
+            levelMap2.setCell(this.cx + (i + 1) * this.dir, this.cy + 1, this.isBridgeUp ? ColType.Empty : ColType.Invisible);
         }
         this._level.needReparsePlatforms(new tool.CPoint(this.cx + this.gapLength * this.dir, this.cy));
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
     }
 
     public override function onDistantTrigger(trigger: en.Interactive, by: Entity): Void {
-        var isBridgeUp2: Bool = this.isBridgeUp;
-        this.isBridgeUp = !isBridgeUp2;
+        var isBridgeUp: Bool = this.isBridgeUp;
+        this.isBridgeUp = !isBridgeUp;
         this.setBridgeCollisions();
         var i: Int = 1;
         for (spr in this.mechaSpr) {
-            var var13: Float;
-            var13 = 5 + i;
-            var var39: Float;
+            var value: Float;
+            value = 5 + i;
+            var value2: Float;
             if (i % 2 == 0) {
-                var39 = -Math.PI / 2.0;
+                value2 = -Math.PI / 2.0;
             } else {
-                var39 = Math.PI / 2.0;
+                value2 = Math.PI / 2.0;
             }
             var rotFactor: Float;
-            rotFactor = var13 * var39 * (this.isBridgeUp ? -1.0 : 1.0);
+            rotFactor = value * value2 * (this.isBridgeUp ? -1.0 : 1.0);
             var tw2: Tweenie;
             tw2 = this.tw;
 
@@ -396,8 +396,8 @@ class PurpleBridge extends en.Interactive {
         if (k == "bridgeMoveStart") {
             var tw2: Tweenie = this.tw;
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.bridgeSpr.rotation; }, function(_setV: Dynamic): Void {
-                var spr2: HSprite = this.bridgeSpr;
-                spr2.rotation = cast(_setV, Float);
+                var spr: HSprite = this.bridgeSpr;
+                spr.rotation = cast(_setV, Float);
             }, null, (this.isBridgeUp ? Math.PI / 2.0 : 0.0), TType.TEaseIn, 2000.0);
             _tween.onEnd = function() {
                 this._level.viewport.shakeS(0.0, 3.0, 0.6);

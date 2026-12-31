@@ -25,12 +25,12 @@ class RoomRect {
 
     public function checkFit(placed: haxe.ds.List<RoomRect>, dx: Int, dy: Int): Bool {
         var ret: Bool = true;
-        var var5 = (@:privateAccess placed.h);
-        while (var5 != null) {
-            var item2: Dynamic = var5.item;
-            var p: RoomRect = var5.item;
-            var next2 = var5.next;
-            var5 = var5.next;
+        var h = (@:privateAccess placed.h);
+        while (h != null) {
+            var item: Dynamic = h.item;
+            var p: RoomRect = h.item;
+            var next = h.next;
+            h = h.next;
             if (this.canOverlap && p.canOverlap) {
                 continue;
             }

@@ -56,40 +56,40 @@ class Process extends Pkg_libs_Process {
             }
         }
         this.fControlLabel.onBeforeReflow = () -> {
-        var var1: Int = 0;
+        var n: Int = 0;
         while (true) {
-            var length2: Int = cLbls.length;
-            if (var1 >= length2) {
+            var length: Int = cLbls.length;
+            if (n >= length) {
                 break;
             }
-            var c: { var cLbl: ControlLabel; var cond: (Void -> Bool); } = cLbls[var1];
-            var1++;
+            var c: { var cLbl: ControlLabel; var cond: (Void -> Bool); } = cLbls[n];
+            n++;
             c.cLbl.set_visible(c.cond == null || c.cond());
             c.cLbl.reflow();
         }
-        var fControlLabel2: h2d.Flow = this.fControlLabel;
+        var fControlLabel: h2d.Flow = this.fControlLabel;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_spacingButtons") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_spacingButtons";
         }
-        fControlLabel2.set_horizontalSpacing(Std.int(this.get_pixelScale() * cast(v02, Float)));
+        fControlLabel.set_horizontalSpacing(Std.int(this.get_pixelScale() * cast(v02, Float)));
         return;
     };
         this.fControlLabel.onAfterReflow = function() {
-        var var32: Int;
+        var customStageHeight: Int;
         var arg0FControlLabel: h2d.Flow = this.fControlLabel;
-        var var19: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var27: Float = Std.int(var19 * 0.95) - this.fControlLabel.get_outerWidth() - Std.int(this.get_pixelScale() * 5.0);
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var x: Float = Std.int(customStageWidth * 0.95) - this.fControlLabel.get_outerWidth() - Std.int(this.get_pixelScale() * 5.0);
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var32 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
+            customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            var32 = hxd.Window.getInstance().get_height();
+            customStageHeight = hxd.Window.getInstance().get_height();
         }
-        var var34: Float = var32 * 0.95;
-        var var38: Int = Std.int(var34) - this.fControlLabel.get_outerHeight();
-        var var16: Int = Std.int(this.get_pixelScale() * 5.0);
-        arg0FControlLabel.x = var27;
-        arg0FControlLabel.y = var38 - var16;
+        var value: Float = customStageHeight * 0.95;
+        var n2: Int = Std.int(value) - this.fControlLabel.get_outerHeight();
+        var n3: Int = Std.int(this.get_pixelScale() * 5.0);
+        arg0FControlLabel.x = x;
+        arg0FControlLabel.y = n2 - n3;
     };
         this.fControlLabel.reflow();
         this.root.addChildAt(this.fControlLabel, 1);

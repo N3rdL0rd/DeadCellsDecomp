@@ -63,16 +63,16 @@ class BoilerRoomNavigation extends Process {
         var currentCY: Int = startNode.y;
         open.push(startNode);
         while (true) {
-            var var28: Bool;
+            var flag: Bool;
             if (open.length > 0) {
-                var var48: Int = Std.int(Math.abs(currentCX - targetCX));
-                var var51: Int = Std.int(Math.abs(currentCY - targetCY));
-                var var57: Int = (var48 != 0 && var51 != 0 ? Std.int(10.0 * Math.sqrt(var48 * var48 + var51 * var51)) : 10 * (var48 + var51));
-                var28 = var57 > 15;
+                var n: Int = Std.int(Math.abs(currentCX - targetCX));
+                var n2: Int = Std.int(Math.abs(currentCY - targetCY));
+                var n3: Int = (n != 0 && n2 != 0 ? Std.int(10.0 * Math.sqrt(n * n + n2 * n2)) : 10 * (n + n2));
+                flag = n3 > 15;
             } else {
-                var28 = false;
+                flag = false;
             }
-            if (!var28) {
+            if (!flag) {
                 break;
             }
             currentNode = open[0];
@@ -82,11 +82,11 @@ class BoilerRoomNavigation extends Process {
             currentNode.closed = true;
             closed.set(this.posToKey(currentNode.x, currentNode.y), currentNode);
             open.remove(currentNode);
-            var var74: Int = currentCX + 2;
-            for (x in currentCX - 1...var74) {
-                var var77: Int;
-                var77 = currentCY + 2;
-                for (y in currentCY - 1...var77) {
+            var n4: Int = currentCX + 2;
+            for (x in currentCX - 1...n4) {
+                var n5: Int;
+                n5 = currentCY + 2;
+                for (y in currentCY - 1...n5) {
                     var currentGCost: Int;
                     currentGCost = currentNode.gCost + 10;
                     if (currentCX != x && currentCY != y) {
@@ -97,12 +97,12 @@ class BoilerRoomNavigation extends Process {
                         neighbour = this.getNodeFromPosition(x, y);
                         if (!neighbour.open) {
                             neighbour.gCost = currentGCost;
-                            var var88: Int;
-                            var88 = Std.int(Math.abs(x - targetCX));
-                            var var92: Int;
-                            var92 = Std.int(Math.abs(y - targetCY));
-                            var var100: Int = (var88 != 0 && var92 != 0 ? Std.int(10.0 * Math.sqrt(var88 * var88 + var92 * var92)) : 10 * (var88 + var92));
-                            neighbour.hCost = var100;
+                            var n6: Int;
+                            n6 = Std.int(Math.abs(x - targetCX));
+                            var n7: Int;
+                            n7 = Std.int(Math.abs(y - targetCY));
+                            var hCost: Int = (n6 != 0 && n7 != 0 ? Std.int(10.0 * Math.sqrt(n6 * n6 + n7 * n7)) : 10 * (n6 + n7));
+                            neighbour.hCost = hCost;
                             neighbour.fCost = neighbour.gCost + neighbour.hCost;
                             neighbour.parent = currentNode;
                             neighbour.open = true;
@@ -118,19 +118,19 @@ class BoilerRoomNavigation extends Process {
                     }
                 }
             }
-            var var39: ((Dynamic, Dynamic) -> Int) = function(a: CrashlinkStructs.Rec21129, b: CrashlinkStructs.Rec21129): Int {
+            var fn: ((Dynamic, Dynamic) -> Int) = function(a: CrashlinkStructs.Rec21129, b: CrashlinkStructs.Rec21129): Int {
                 var diff: Int = a.fCost - b.fCost;
                 if (diff == 0) {
                     diff = a.hCost - b.hCost;
                 }
                 return (diff > 0 ? 1 : -1);
             };
-            open.sort(var39);
+            open.sort(fn);
         }
-        var var116: Int = Std.int(Math.abs(currentCX - targetCX));
-        var var120: Int = Std.int(Math.abs(currentCY - targetCY));
-        var var130: Int = (var116 != 0 && var120 != 0 ? Std.int(10.0 * Math.sqrt(var116 * var116 + var120 * var120)) : 10 * (var116 + var120));
-        if (var130 <= 15) {
+        var n8: Int = Std.int(Math.abs(currentCX - targetCX));
+        var n9: Int = Std.int(Math.abs(currentCY - targetCY));
+        var n10: Int = (n8 != 0 && n9 != 0 ? Std.int(10.0 * Math.sqrt(n8 * n8 + n9 * n9)) : 10 * (n8 + n9));
+        if (n10 <= 15) {
             while (currentNode.parent != null) {
                 path.push(new tool.CPoint(currentNode.x, currentNode.y));
                 currentNode = currentNode.parent;
@@ -152,25 +152,25 @@ class BoilerRoomNavigation extends Process {
                 }
             }
             var levelMap3: LevelMap = this.level.map;
-            var var14: Bool;
+            var flag: Bool;
             if (x >= 0 && x < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                 if (x >= 0 && x < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                     if (levelMap3.collisions[x + y * levelMap3.wid] & 8 != 0) {
                         if (levelMap3.hasColl(x, y + 1)) {
-                            var14 = x >= 0 && x < levelMap3.wid && y - 1 >= 0 && y - 1 < levelMap3.hei && levelMap3.collisions[x + (y - 1) * levelMap3.wid] & 512 != 0;
+                            flag = x >= 0 && x < levelMap3.wid && y - 1 >= 0 && y - 1 < levelMap3.hei && levelMap3.collisions[x + (y - 1) * levelMap3.wid] & 512 != 0;
                         } else {
-                            var14 = true;
+                            flag = true;
                         }
                     } else {
-                        var14 = false;
+                        flag = false;
                     }
                 } else {
-                    var14 = false;
+                    flag = false;
                 }
             } else {
-                var14 = false;
+                flag = false;
             }
-            return !var14;
+            return !flag;
         }
         return false;
     }

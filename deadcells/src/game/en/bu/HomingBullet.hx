@@ -27,22 +27,22 @@ class HomingBullet extends en.Bullet {
             return;
         }
         var curAng: Float = Math.atan2(this.dy + this.bdy, this.dx + this.bdx);
-        var target2: Entity = this.target;
-        var targetAng: Float = (target2 == null ? 0.0 : Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target2.cx + target2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        var target: Entity = this.target;
+        var targetAng: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target.cx + target.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         var diffAng: Float = this.normalizeAngle(targetAng - curAng);
-        var var54: Float = -Math.PI;
-        var var56: Float = Math.PI;
-        var var13: Float;
-        if (diffAng < var54) {
-            var13 = var54;
+        var value: Float = -Math.PI;
+        var pi: Float = Math.PI;
+        var value2: Float;
+        if (diffAng < value) {
+            value2 = value;
         } else {
-            if (var56 < diffAng) {
-                var13 = var56;
+            if (pi < diffAng) {
+                value2 = pi;
             } else {
-                var13 = diffAng;
+                value2 = diffAng;
             }
         }
-        this.ang = curAng + var13;
+        this.ang = curAng + value2;
         this.dx += Math.cos(this.ang) * this.speed * 0.05;
         this.dy += Math.sin(this.ang) * this.speed * 0.05;
         var totalSpeed: Float = Math.sqrt(this.dx * this.dx + this.dy * this.dy);
@@ -56,9 +56,9 @@ class HomingBullet extends en.Bullet {
         if (this.spr == null) {
             return;
         }
-        var spr2: HSprite = this.spr;
-        var var11: Float = (this.dir > 0 ? Math.atan2(this.dy, this.dx) : Math.atan2(this.dy, this.dx) + Math.PI);
-        spr2.rotation = var11 + this.bulletRotation;
+        var spr: HSprite = this.spr;
+        var value: Float = (this.dir > 0 ? Math.atan2(this.dy, this.dx) : Math.atan2(this.dy, this.dx) + Math.PI);
+        spr.rotation = value + this.bulletRotation;
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

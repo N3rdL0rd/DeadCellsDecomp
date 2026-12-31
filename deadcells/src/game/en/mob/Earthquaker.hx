@@ -41,95 +41,95 @@ class Earthquaker extends en.Mob {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/earthquaker0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("land", 12, null, function(): Bool {
-        var var18: Bool;
-        var var51: LevelMap;
+        var flag: Bool;
+        var levelMap: LevelMap;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
                     if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var51 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                        levelMap = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var51 = (this._level == null ? null : this._level.map);
-                    var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                    levelMap = (this._level == null ? null : this._level.map);
+                    flag = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                 } else {
-                    var18 = false;
+                    flag = false;
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(2086666240);
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var var18: Bool;
-        var var51: LevelMap;
+        var flag: Bool;
+        var levelMap: LevelMap;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
                     if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var51 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                        levelMap = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var51 = (this._level == null ? null : this._level.map);
-                    var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                    levelMap = (this._level == null ? null : this._level.map);
+                    flag = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                 } else {
-                    var18 = false;
+                    flag = false;
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
+        if (!flag) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var var18: Bool;
-        var var51: LevelMap;
+        var flag: Bool;
+        var levelMap: LevelMap;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
                 if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
                     if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var51 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                        levelMap = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                    var51 = (this._level == null ? null : this._level.map);
-                    var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                    levelMap = (this._level == null ? null : this._level.map);
+                    flag = this.cx >= 0 && this.cx < levelMap.wid && this.cy >= 0 && this.cy < levelMap.hei && levelMap.collisions[this.cx + this.cy * levelMap.wid] & 512 != 0;
                 } else {
-                    var18 = false;
+                    flag = false;
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -158,11 +158,11 @@ class Earthquaker extends en.Mob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var glowInnerColor2: Null<Int> = this._infos.glowInnerColor;
+            var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            super.setGlowColor(cast(glowInnerColor2, Int), this._infos.glowOuterColor, null, null);
+            super.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, null);
         }
     }
 
@@ -170,10 +170,10 @@ class Earthquaker extends en.Mob {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd.fastCheck.exists(2088763392)) {
-                var var10: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                var10 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                var10[0] = cast { inner: 16777215, outer: (5359871 : Null<Int>) };
-                var glowDatas = hl.types.ArrayObj.alloc(var10);
+                var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
+                nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                nativeArray[0] = cast { inner: 16777215, outer: (5359871 : Null<Int>) };
+                var glowDatas = hl.types.ArrayObj.alloc(nativeArray);
                 ((cast this.spr.getShader(GlowKey) : GlowKey)).setGlowDatas((cast glowDatas));
                 this.cd._setF(2088763392, 0.06 * this.cd.baseFps, false);
             }
@@ -186,9 +186,9 @@ class Earthquaker extends en.Mob {
                 rtMotion1412Target.playEventAt(rtMotion1412Loader.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
-                var aSource2: Entity;
-                aSource2 = a.source;
-                a.source.bump(((aSource2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource2.cx + aSource2.xr) * 24.0 ? -1 : 1))) * 0.09, 0.0, null);
+                var aSource: Entity;
+                aSource = a.source;
+                a.source.bump(((aSource == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource.cx + aSource.xr) * 24.0 ? -1 : 1))) * 0.09, 0.0, null);
                 a.source.setAffectS(8, 0.15);
             }
         }
@@ -200,9 +200,9 @@ class Earthquaker extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
-        var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+        var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
         atk.playChargeSfx(null, null);
         return;
@@ -211,37 +211,37 @@ class Earthquaker extends en.Mob {
             this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk.getCastSpeed(), null);
         };
         atk.dynOnAttackAnim = () -> {
-        var var66: Float;
-        var var75: Int;
+        var value9: Float;
+        var left: Int;
         var pf: Platform;
-        var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         atk.playReleaseSfx(null, null);
-        var var47: Float = cast(inf.props.bump, Float) * this.dir;
+        var value: Float = cast(inf.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
-            var var53: Int = (var47 > 0.0 ? 1 : -1);
-            var var63: Float = 0.5 + (this.dx + this.bdx + (var47 < 0.0 ? -var47 : var47)) * 5.0;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (this.dx + this.bdx + (value < 0.0 ? -value : value)) * 5.0;
             if (this.get_pf() == null) {
-                var66 = 0.0;
+                value9 = 0.0;
             } else {
-                var var72: Float = this.cx + this.xr;
-                if (var53 == -1) {
-                    var75 = this.get_pf().left;
+                var value10: Float = this.cx + this.xr;
+                if (n == -1) {
+                    left = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
-                    var75 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var66 = hxd.Math.abs((var72 - var75 : Float));
+                value9 = hxd.Math.abs((value10 - left : Float));
             }
-            if (var63 < var66) {
-                this.bump(var47, 0.0, true);
+            if (value2 < value9) {
+                this.bump(value, 0.0, true);
             }
         }
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void {
+        atk.dynOnExecute = function(value3: Float): Void {
             atk.playHitSfx(null, null);
             this.legHitAt((this.cx + this.xr) * 24.0 + (this.dir * 24) * inf.radius * 0.5, (this.cy + this.yr) * 24.0, true);
             var oldSkill: OldSkill = this.getOldSkill("cc2");
@@ -252,100 +252,100 @@ class Earthquaker extends en.Mob {
             this._level.viewport.shakeS(0.2, 0.5, 1.0);
         };
         atk.dynOnTouchEntity = (this_) -> {
-        var var14: Bool;
-        var var10: LevelMap;
-        var var94: Bool;
-        var var138: Int;
-        var var30: Int;
-        var var31: Int;
-        var var32: Int;
-        var var140: LevelMap;
-        var var17: LevelMap;
-        var var38: Bool;
-        var var226: LevelMap;
-        var var228: Int;
-        var var231: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var236: Int;
-        var var242: LevelMap;
-        var var36: LevelMap;
-        var var45: Bool;
-        var var333: LevelMap;
-        var var335: Int;
-        var var338: Int;
-        var var46: Bool;
-        var var343: SpotFlags;
-        var var347: Int;
-        var var352: Bool;
-        var var355: Int;
-        var var356: Int;
-        var var358: Int;
-        var var360: Int;
-        var var361: Bool;
-        var var362: Int;
-        var var363: Int;
-        var var364: Int;
-        var var365: Int;
-        var var367: Int;
-        var var371: Int;
-        var var50: Int;
-        var var51: Int;
-        var var372: Bool;
-        var var53: Int;
-        var var375: LevelMap;
+        var flag: Bool;
+        var levelMap: LevelMap;
+        var tr0_var361_2: Bool;
+        var n2: Int;
+        var n3: Int;
+        var n4: Int;
+        var n5: Int;
+        var levelMap2: LevelMap;
+        var levelMap3: LevelMap;
+        var flag2: Bool;
+        var levelMap4: LevelMap;
+        var n6: Int;
+        var n7: Int;
+        var flag3: Bool;
+        var spotFlags: SpotFlags;
+        var n8: Int;
+        var levelMap5: LevelMap;
+        var levelMap6: LevelMap;
+        var flag4: Bool;
+        var levelMap7: LevelMap;
+        var n9: Int;
+        var n10: Int;
+        var flag5: Bool;
+        var spotFlags2: SpotFlags;
+        var n11: Int;
+        var flag6: Bool;
+        var n12: Int;
+        var n13: Int;
+        var n14: Int;
+        var n15: Int;
+        var flag7: Bool;
+        var n16: Int;
+        var n17: Int;
+        var n18: Int;
+        var n19: Int;
+        var n20: Int;
+        var n21: Int;
+        var n22: Int;
+        var n23: Int;
+        var flag8: Bool;
+        var n: Int;
+        var levelMap8: LevelMap;
         var wid2: Int;
-        var var394: Bool;
+        var flag9: Bool;
         var wid3: Int;
-        var var408: LevelMap;
-        var var59: Bool;
-        var var462: LevelMap;
-        var var464: Int;
+        var levelMap9: LevelMap;
+        var flag10: Bool;
+        var levelMap10: LevelMap;
+        var n24: Int;
         var wid4: Int;
-        var var467: Int;
-        var var61: Bool;
-        var var472: SpotFlags;
-        var var476: Int;
-        var var482: Int;
-        var var488: Int;
-        var var491: LevelMap;
+        var n25: Int;
+        var flag11: Bool;
+        var spotFlags3: SpotFlags;
+        var n26: Int;
+        var n27: Int;
+        var n28: Int;
+        var levelMap11: LevelMap;
         var wid5: Int;
-        var var513: Bool;
+        var flag12: Bool;
         var wid6: Int;
-        var var527: LevelMap;
-        var var582: Bool;
-        var var584: LevelMap;
-        var var586: Int;
+        var levelMap12: LevelMap;
+        var flag13: Bool;
+        var levelMap13: LevelMap;
+        var n29: Int;
         var wid7: Int;
-        var var589: Int;
-        var var592: Bool;
-        var var595: SpotFlags;
-        var var599: Int;
-        var var605: Int;
-        var var609: Int;
-        var var610: Int;
-        var var611: Int;
-        var var612: Int;
-        var var62: ((Int, Int) -> Bool);
-        var var618: Int;
-        var var619: Int;
-        var var621: Int;
-        var var623: Int;
-        var var624: Bool;
-        var var625: Int;
-        var var626: Int;
-        var var627: Int;
-        var var628: Int;
-        var var632: Int;
-        var var636: Int;
-        var var637: Int;
-        var var638: Int;
-        var var639: Bool;
-        var var642: Int;
-        var var646: Int;
-        var var652: Int;
-        var var656: Int;
-        var var6: Entity = this;
+        var n30: Int;
+        var flag14: Bool;
+        var spotFlags4: SpotFlags;
+        var n31: Int;
+        var n32: Int;
+        var n33: Int;
+        var n34: Int;
+        var n35: Int;
+        var n36: Int;
+        var value5: ((Int, Int) -> Bool);
+        var n37: Int;
+        var n38: Int;
+        var n39: Int;
+        var n40: Int;
+        var flag15: Bool;
+        var n41: Int;
+        var n42: Int;
+        var n43: Int;
+        var n44: Int;
+        var n45: Int;
+        var n46: Int;
+        var n47: Int;
+        var n48: Int;
+        var flag16: Bool;
+        var n49: Int;
+        var n50: Int;
+        var n51: Int;
+        var n52: Int;
+        var this2: Entity = this;
         var tr0_var9: level.LevelMap;
         var tr0_var129: level.LevelMap;
         var tr0_var16: level.LevelMap;
@@ -382,7 +382,7 @@ class Earthquaker extends en.Mob {
             tr0_var13 = false;
         }
         if (tr0_var13) {
-            var94 = this.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || this.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
+            tr0_var361_2 = this.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || this.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
         } else {
             var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
             var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -502,7 +502,7 @@ class Earthquaker extends en.Mob {
                     tr0_var341 = true;
                 }
                 if (tr0_var341) {
-                    var94 = false;
+                    tr0_var361_2 = false;
                 } else {
                     var tr0_var344: Int = tr0_var126 - tr0_var106;
                     var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -660,7 +660,7 @@ class Earthquaker extends en.Mob {
                             }
                         }
                     }
-                    var94 = tr0_var361;
+                    tr0_var361_2 = tr0_var361;
                 }
             } else {
                 var tr0_var598: Int = tr0_var95;
@@ -669,7 +669,7 @@ class Earthquaker extends en.Mob {
                 var tr0_var601: Int = tr0_var126;
                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                 if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                    var94 = false;
+                    tr0_var361_2 = false;
                 } else {
                     var tr0_var605: Int = tr0_var126 - tr0_var106;
                     var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -725,11 +725,11 @@ class Earthquaker extends en.Mob {
                             }
                         }
                     }
-                    var94 = tr0_var626;
+                    tr0_var361_2 = tr0_var626;
                 }
             }
         }
-        if (var94) {
+        if (tr0_var361_2) {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         }
         return;
@@ -738,9 +738,9 @@ class Earthquaker extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(inf1.radius, 3.0, null, null, null);
         atk1.dynOnChargeStart = () -> {
-        var loop2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
         atk1.playChargeSfx(null, null);
         return;
@@ -749,32 +749,32 @@ class Earthquaker extends en.Mob {
             this._level.fx.playEnmAnim("fxEarthQuakerAtkB/fxEarthQuakerAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
         };
         atk1.dynOnAttackAnim = () -> {
-        var var66: Float;
-        var var75: Int;
+        var value9: Float;
+        var left: Int;
         var pf: Platform;
-        var play2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
         atk1.playReleaseSfx(null, null);
-        var var47: Float = cast(inf1.props.bump, Float) * this.dir;
+        var value: Float = cast(inf1.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
-            var var53: Int = (var47 > 0.0 ? 1 : -1);
-            var var63: Float = 0.5 + (this.dx + this.bdx + (var47 < 0.0 ? -var47 : var47)) * 5.0;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (this.dx + this.bdx + (value < 0.0 ? -value : value)) * 5.0;
             if (this.get_pf() == null) {
-                var66 = 0.0;
+                value9 = 0.0;
             } else {
-                var var72: Float = this.cx + this.xr;
-                if (var53 == -1) {
-                    var75 = this.get_pf().left;
+                var value10: Float = this.cx + this.xr;
+                if (n == -1) {
+                    left = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
-                    var75 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var66 = hxd.Math.abs((var72 - var75 : Float));
+                value9 = hxd.Math.abs((value10 - left : Float));
             }
-            if (var63 < var66) {
-                this.bump(var47, 0.0, true);
+            if (value2 < value9) {
+                this.bump(value, 0.0, true);
             }
         }
         return;
@@ -792,100 +792,100 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk1.dynOnTouchEntity = (inf) -> {
-        var var14: Bool;
-        var var10: LevelMap;
-        var var94: Bool;
-        var var138: Int;
-        var var30: Int;
-        var var31: Int;
-        var var32: Int;
-        var var140: LevelMap;
-        var var17: LevelMap;
-        var var38: Bool;
-        var var226: LevelMap;
-        var var228: Int;
-        var var231: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var236: Int;
-        var var242: LevelMap;
-        var var36: LevelMap;
-        var var45: Bool;
-        var var333: LevelMap;
-        var var335: Int;
-        var var338: Int;
-        var var46: Bool;
-        var var343: SpotFlags;
-        var var347: Int;
-        var var352: Bool;
-        var var355: Int;
-        var var356: Int;
-        var var358: Int;
-        var var360: Int;
-        var var361: Bool;
-        var var362: Int;
-        var var363: Int;
-        var var364: Int;
-        var var365: Int;
-        var var367: Int;
-        var var371: Int;
-        var var50: Int;
-        var var51: Int;
-        var var372: Bool;
-        var var53: Int;
-        var var375: LevelMap;
+        var flag: Bool;
+        var levelMap: LevelMap;
+        var tr0_var361_2: Bool;
+        var n2: Int;
+        var n3: Int;
+        var n4: Int;
+        var n5: Int;
+        var levelMap2: LevelMap;
+        var levelMap3: LevelMap;
+        var flag2: Bool;
+        var levelMap4: LevelMap;
+        var n6: Int;
+        var n7: Int;
+        var flag3: Bool;
+        var spotFlags: SpotFlags;
+        var n8: Int;
+        var levelMap5: LevelMap;
+        var levelMap6: LevelMap;
+        var flag4: Bool;
+        var levelMap7: LevelMap;
+        var n9: Int;
+        var n10: Int;
+        var flag5: Bool;
+        var spotFlags2: SpotFlags;
+        var n11: Int;
+        var flag6: Bool;
+        var n12: Int;
+        var n13: Int;
+        var n14: Int;
+        var n15: Int;
+        var flag7: Bool;
+        var n16: Int;
+        var n17: Int;
+        var n18: Int;
+        var n19: Int;
+        var n20: Int;
+        var n21: Int;
+        var n22: Int;
+        var n23: Int;
+        var flag8: Bool;
+        var n: Int;
+        var levelMap8: LevelMap;
         var wid2: Int;
-        var var394: Bool;
+        var flag9: Bool;
         var wid3: Int;
-        var var408: LevelMap;
-        var var59: Bool;
-        var var462: LevelMap;
-        var var464: Int;
+        var levelMap9: LevelMap;
+        var flag10: Bool;
+        var levelMap10: LevelMap;
+        var n24: Int;
         var wid4: Int;
-        var var467: Int;
-        var var61: Bool;
-        var var472: SpotFlags;
-        var var476: Int;
-        var var482: Int;
-        var var488: Int;
-        var var491: LevelMap;
+        var n25: Int;
+        var flag11: Bool;
+        var spotFlags3: SpotFlags;
+        var n26: Int;
+        var n27: Int;
+        var n28: Int;
+        var levelMap11: LevelMap;
         var wid5: Int;
-        var var513: Bool;
+        var flag12: Bool;
         var wid6: Int;
-        var var527: LevelMap;
-        var var582: Bool;
-        var var584: LevelMap;
-        var var586: Int;
+        var levelMap12: LevelMap;
+        var flag13: Bool;
+        var levelMap13: LevelMap;
+        var n29: Int;
         var wid7: Int;
-        var var589: Int;
-        var var592: Bool;
-        var var595: SpotFlags;
-        var var599: Int;
-        var var605: Int;
-        var var609: Int;
-        var var610: Int;
-        var var611: Int;
-        var var612: Int;
-        var var62: ((Int, Int) -> Bool);
-        var var618: Int;
-        var var619: Int;
-        var var621: Int;
-        var var623: Int;
-        var var624: Bool;
-        var var625: Int;
-        var var626: Int;
-        var var627: Int;
-        var var628: Int;
-        var var632: Int;
-        var var636: Int;
-        var var637: Int;
-        var var638: Int;
-        var var639: Bool;
-        var var642: Int;
-        var var646: Int;
-        var var652: Int;
-        var var656: Int;
-        var var6: Entity = this;
+        var n30: Int;
+        var flag14: Bool;
+        var spotFlags4: SpotFlags;
+        var n31: Int;
+        var n32: Int;
+        var n33: Int;
+        var n34: Int;
+        var n35: Int;
+        var n36: Int;
+        var value5: ((Int, Int) -> Bool);
+        var n37: Int;
+        var n38: Int;
+        var n39: Int;
+        var n40: Int;
+        var flag15: Bool;
+        var n41: Int;
+        var n42: Int;
+        var n43: Int;
+        var n44: Int;
+        var n45: Int;
+        var n46: Int;
+        var n47: Int;
+        var n48: Int;
+        var flag16: Bool;
+        var n49: Int;
+        var n50: Int;
+        var n51: Int;
+        var n52: Int;
+        var this2: Entity = this;
         var tr1_var9: level.LevelMap;
         var tr1_var129: level.LevelMap;
         var tr1_var16: level.LevelMap;
@@ -922,7 +922,7 @@ class Earthquaker extends en.Mob {
             tr1_var13 = false;
         }
         if (tr1_var13) {
-            var94 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
+            tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
             var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
             var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -1042,7 +1042,7 @@ class Earthquaker extends en.Mob {
                     tr1_var341 = true;
                 }
                 if (tr1_var341) {
-                    var94 = false;
+                    tr0_var361_2 = false;
                 } else {
                     var tr1_var344: Int = tr1_var126 - tr1_var106;
                     var tr1_var345: Int = tr1_var115 - tr1_var95;
@@ -1200,7 +1200,7 @@ class Earthquaker extends en.Mob {
                             }
                         }
                     }
-                    var94 = tr1_var361;
+                    tr0_var361_2 = tr1_var361;
                 }
             } else {
                 var tr1_var598: Int = tr1_var95;
@@ -1209,7 +1209,7 @@ class Earthquaker extends en.Mob {
                 var tr1_var601: Int = tr1_var126;
                 var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                 if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
-                    var94 = false;
+                    tr0_var361_2 = false;
                 } else {
                     var tr1_var605: Int = tr1_var126 - tr1_var106;
                     var tr1_var606: Int = tr1_var115 - tr1_var95;
@@ -1265,11 +1265,11 @@ class Earthquaker extends en.Mob {
                             }
                         }
                     }
-                    var94 = tr1_var626;
+                    tr0_var361_2 = tr1_var626;
                 }
             }
         }
-        if (var94) {
+        if (tr0_var361_2) {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
         }
         return;
@@ -1278,9 +1278,9 @@ class Earthquaker extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 3.0, null, null, null);
         atk2.dynOnChargeStart = () -> {
-        var loop2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
+        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
         atk2.playChargeSfx(null, null);
         return;
@@ -1289,32 +1289,32 @@ class Earthquaker extends en.Mob {
             this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
         };
         atk2.dynOnAttackAnim = () -> {
-        var var66: Float;
-        var var75: Int;
+        var value9: Float;
+        var left: Int;
         var pf: Platform;
-        var play2: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
         atk2.playReleaseSfx(null, null);
-        var var47: Float = cast(inf2.props.bump, Float) * this.dir;
+        var value: Float = cast(inf2.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
-            var var53: Int = (var47 > 0.0 ? 1 : -1);
-            var var63: Float = 0.5 + (this.dx + this.bdx + (var47 < 0.0 ? -var47 : var47)) * 5.0;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (this.dx + this.bdx + (value < 0.0 ? -value : value)) * 5.0;
             if (this.get_pf() == null) {
-                var66 = 0.0;
+                value9 = 0.0;
             } else {
-                var var72: Float = this.cx + this.xr;
-                if (var53 == -1) {
-                    var75 = this.get_pf().left;
+                var value10: Float = this.cx + this.xr;
+                if (n == -1) {
+                    left = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
-                    var75 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var66 = hxd.Math.abs((var72 - var75 : Float));
+                value9 = hxd.Math.abs((value10 - left : Float));
             }
-            if (var63 < var66) {
-                this.bump(var47, 0.0, true);
+            if (value2 < value9) {
+                this.bump(value, 0.0, true);
             }
         }
         return;
@@ -1332,100 +1332,100 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk2.dynOnTouchEntity = (inf) -> {
-        var var14: Bool;
-        var var10: LevelMap;
-        var var94: Bool;
-        var var138: Int;
-        var var30: Int;
-        var var31: Int;
-        var var32: Int;
-        var var140: LevelMap;
-        var var17: LevelMap;
-        var var38: Bool;
-        var var226: LevelMap;
-        var var228: Int;
-        var var231: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var236: Int;
-        var var242: LevelMap;
-        var var36: LevelMap;
-        var var45: Bool;
-        var var333: LevelMap;
-        var var335: Int;
-        var var338: Int;
-        var var46: Bool;
-        var var343: SpotFlags;
-        var var347: Int;
-        var var352: Bool;
-        var var355: Int;
-        var var356: Int;
-        var var358: Int;
-        var var360: Int;
-        var var361: Bool;
-        var var362: Int;
-        var var363: Int;
-        var var364: Int;
-        var var365: Int;
-        var var367: Int;
-        var var371: Int;
-        var var50: Int;
-        var var51: Int;
-        var var372: Bool;
-        var var53: Int;
-        var var375: LevelMap;
+        var flag: Bool;
+        var levelMap: LevelMap;
+        var tr0_var361_2: Bool;
+        var n2: Int;
+        var n3: Int;
+        var n4: Int;
+        var n5: Int;
+        var levelMap2: LevelMap;
+        var levelMap3: LevelMap;
+        var flag2: Bool;
+        var levelMap4: LevelMap;
+        var n6: Int;
+        var n7: Int;
+        var flag3: Bool;
+        var spotFlags: SpotFlags;
+        var n8: Int;
+        var levelMap5: LevelMap;
+        var levelMap6: LevelMap;
+        var flag4: Bool;
+        var levelMap7: LevelMap;
+        var n9: Int;
+        var n10: Int;
+        var flag5: Bool;
+        var spotFlags2: SpotFlags;
+        var n11: Int;
+        var flag6: Bool;
+        var n12: Int;
+        var n13: Int;
+        var n14: Int;
+        var n15: Int;
+        var flag7: Bool;
+        var n16: Int;
+        var n17: Int;
+        var n18: Int;
+        var n19: Int;
+        var n20: Int;
+        var n21: Int;
+        var n22: Int;
+        var n23: Int;
+        var flag8: Bool;
+        var n: Int;
+        var levelMap8: LevelMap;
         var wid2: Int;
-        var var394: Bool;
+        var flag9: Bool;
         var wid3: Int;
-        var var408: LevelMap;
-        var var59: Bool;
-        var var462: LevelMap;
-        var var464: Int;
+        var levelMap9: LevelMap;
+        var flag10: Bool;
+        var levelMap10: LevelMap;
+        var n24: Int;
         var wid4: Int;
-        var var467: Int;
-        var var61: Bool;
-        var var472: SpotFlags;
-        var var476: Int;
-        var var482: Int;
-        var var488: Int;
-        var var491: LevelMap;
+        var n25: Int;
+        var flag11: Bool;
+        var spotFlags3: SpotFlags;
+        var n26: Int;
+        var n27: Int;
+        var n28: Int;
+        var levelMap11: LevelMap;
         var wid5: Int;
-        var var513: Bool;
+        var flag12: Bool;
         var wid6: Int;
-        var var527: LevelMap;
-        var var582: Bool;
-        var var584: LevelMap;
-        var var586: Int;
+        var levelMap12: LevelMap;
+        var flag13: Bool;
+        var levelMap13: LevelMap;
+        var n29: Int;
         var wid7: Int;
-        var var589: Int;
-        var var592: Bool;
-        var var595: SpotFlags;
-        var var599: Int;
-        var var605: Int;
-        var var609: Int;
-        var var610: Int;
-        var var611: Int;
-        var var612: Int;
-        var var62: ((Int, Int) -> Bool);
-        var var618: Int;
-        var var619: Int;
-        var var621: Int;
-        var var623: Int;
-        var var624: Bool;
-        var var625: Int;
-        var var626: Int;
-        var var627: Int;
-        var var628: Int;
-        var var632: Int;
-        var var636: Int;
-        var var637: Int;
-        var var638: Int;
-        var var639: Bool;
-        var var642: Int;
-        var var646: Int;
-        var var652: Int;
-        var var656: Int;
-        var var6: Entity = this;
+        var n30: Int;
+        var flag14: Bool;
+        var spotFlags4: SpotFlags;
+        var n31: Int;
+        var n32: Int;
+        var n33: Int;
+        var n34: Int;
+        var n35: Int;
+        var n36: Int;
+        var value5: ((Int, Int) -> Bool);
+        var n37: Int;
+        var n38: Int;
+        var n39: Int;
+        var n40: Int;
+        var flag15: Bool;
+        var n41: Int;
+        var n42: Int;
+        var n43: Int;
+        var n44: Int;
+        var n45: Int;
+        var n46: Int;
+        var n47: Int;
+        var n48: Int;
+        var flag16: Bool;
+        var n49: Int;
+        var n50: Int;
+        var n51: Int;
+        var n52: Int;
+        var this2: Entity = this;
         var tr2_var9: level.LevelMap;
         var tr2_var129: level.LevelMap;
         var tr2_var16: level.LevelMap;
@@ -1462,7 +1462,7 @@ class Earthquaker extends en.Mob {
             tr2_var13 = false;
         }
         if (tr2_var13) {
-            var94 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
+            tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
             var tr2_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
             var tr2_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -1582,7 +1582,7 @@ class Earthquaker extends en.Mob {
                     tr2_var341 = true;
                 }
                 if (tr2_var341) {
-                    var94 = false;
+                    tr0_var361_2 = false;
                 } else {
                     var tr2_var344: Int = tr2_var126 - tr2_var106;
                     var tr2_var345: Int = tr2_var115 - tr2_var95;
@@ -1740,7 +1740,7 @@ class Earthquaker extends en.Mob {
                             }
                         }
                     }
-                    var94 = tr2_var361;
+                    tr0_var361_2 = tr2_var361;
                 }
             } else {
                 var tr2_var598: Int = tr2_var95;
@@ -1749,7 +1749,7 @@ class Earthquaker extends en.Mob {
                 var tr2_var601: Int = tr2_var126;
                 var tr2_var61: ((Int, Int) -> Bool) = (tr2_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                 if (!(tr2_var61(tr2_var95, tr2_var106) && tr2_var61(tr2_var115, tr2_var126))) {
-                    var94 = false;
+                    tr0_var361_2 = false;
                 } else {
                     var tr2_var605: Int = tr2_var126 - tr2_var106;
                     var tr2_var606: Int = tr2_var115 - tr2_var95;
@@ -1805,11 +1805,11 @@ class Earthquaker extends en.Mob {
                             }
                         }
                     }
-                    var94 = tr2_var626;
+                    tr0_var361_2 = tr2_var626;
                 }
             }
         }
-        if (var94) {
+        if (tr0_var361_2) {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
         }
         return;
@@ -1826,19 +1826,19 @@ class Earthquaker extends en.Mob {
         if (!this.moveBlocked()) {
             this.lookAt(this.aTarget);
         }
-        var loop2: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
+        var loop: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
         }
         atk3.playChargeSfx(null, null);
         var x: Int = this.cx + this.dir * bodyOff;
         if (len > 0.0) {
-            var var63: Int = Std.int(len + 0.5);
-            d = (var63 < len ? var63 + 1 : var63);
+            var value2: Int = Std.int(len + 0.5);
+            d = (value2 < len ? value2 + 1 : value2);
         } else {
             if (len < 0.0) {
-                var var71: Int = Std.int(len - 0.5);
-                d = (var71 < len ? var71 + 1 : var71);
+                var n53: Int = Std.int(len - 0.5);
+                d = (n53 < len ? n53 + 1 : n53);
             } else {
                 d = 0;
             }
@@ -1847,9 +1847,9 @@ class Earthquaker extends en.Mob {
             if (!(!((this._level == null ? null : this._level.map).hasColl(x, this.cy)) ? (this._level == null ? null : this._level.map).hasColl(x, this.cy + 1) : false)) {
                 break;
             }
-            var var120: Int = d;
+            var n54: Int = d;
             d--;
-            if (var120 <= 0) {
+            if (n54 <= 0) {
                 break;
             }
             this._level.fx.groundAreaAnnounce((x + 0.5) * 24.0, (this.cy + 1) * 24, 16724787, 0.0, inf3.charge);
@@ -1861,48 +1861,48 @@ class Earthquaker extends en.Mob {
             this._level.fx.playEnmAnim("fxEarthQuakerAtkC/fxEarthQuakerAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), null);
         };
         atk3.dynOnAttackAnim = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
         }
         atk3.playReleaseSfx(null, null);
         return;
     };
         atk3.dynOnExecute = (inf) -> {
-        var var56: Float;
-        var var65: Int;
+        var value6: Float;
+        var left2: Int;
         var pf: Platform;
         var d: Int;
         atk3.playHitSfx(null, null);
-        var var39: Float = cast(inf3.props.bump, Float) * this.dir;
+        var value4: Float = cast(inf3.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
-            var var43: Int = (var39 > 0.0 ? 1 : -1);
-            var var53: Float = 0.5 + (this.dx + this.bdx + (var39 < 0.0 ? -var39 : var39)) * 5.0;
+            var n55: Int = (value4 > 0.0 ? 1 : -1);
+            var n: Float = 0.5 + (this.dx + this.bdx + (value4 < 0.0 ? -value4 : value4)) * 5.0;
             if (this.get_pf() == null) {
-                var56 = 0.0;
+                value6 = 0.0;
             } else {
-                var var62: Float = this.cx + this.xr;
-                if (var43 == -1) {
-                    var65 = this.get_pf().left;
+                var value5: Float = this.cx + this.xr;
+                if (n55 == -1) {
+                    left2 = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
-                    var65 = pf.left + pf.wid - 1 + 1;
+                    left2 = pf.left + pf.wid - 1 + 1;
                 }
-                var56 = hxd.Math.abs((var62 - var65 : Float));
+                value6 = hxd.Math.abs((value5 - left2 : Float));
             }
-            if (var53 < var56) {
-                this.bump(var39, 0.0, true);
+            if (n < value6) {
+                this.bump(value4, 0.0, true);
             }
         }
         this.legHitAt((this.cx + this.xr) * 24.0 + this.dir * 24 * 3, (this.cy + this.yr) * 24.0, true);
         var x: Int = this.cx + this.dir * bodyOff;
         if (len > 0.0) {
-            var var114: Int = Std.int(len + 0.5);
-            d = (var114 < len ? var114 + 1 : var114);
+            var n56: Int = Std.int(len + 0.5);
+            d = (n56 < len ? n56 + 1 : n56);
         } else {
             if (len < 0.0) {
-                var var123: Int = Std.int(len - 0.5);
-                d = (var123 < len ? var123 + 1 : var123);
+                var n57: Int = Std.int(len - 0.5);
+                d = (n57 < len ? n57 + 1 : n57);
             } else {
                 d = 0;
             }
@@ -1911,9 +1911,9 @@ class Earthquaker extends en.Mob {
             if (!(!((this._level == null ? null : this._level.map).hasColl(x, this.cy)) ? (this._level == null ? null : this._level.map).hasColl(x, this.cy + 1) : false)) {
                 break;
             }
-            var var172: Int = d;
+            var n58: Int = d;
             d--;
-            if (var172 <= 0) {
+            if (n58 <= 0) {
                 break;
             }
             this._level.fx.groundExplosion((x + 0.5) * 24.0, (this.cy + 1) * 24, 15620369, Math.random() * 0.15);
@@ -1924,100 +1924,100 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk3.dynOnTouchEntity = (inf) -> {
-        var var14: Bool;
-        var var10: LevelMap;
-        var var94: Bool;
-        var var138: Int;
-        var var30: Int;
-        var var31: Int;
-        var var32: Int;
-        var var140: LevelMap;
-        var var17: LevelMap;
-        var var38: Bool;
-        var var226: LevelMap;
-        var var228: Int;
-        var var231: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var236: Int;
-        var var242: LevelMap;
-        var var36: LevelMap;
-        var var45: Bool;
-        var var333: LevelMap;
-        var var335: Int;
-        var var338: Int;
-        var var46: Bool;
-        var var343: SpotFlags;
-        var var347: Int;
-        var var352: Bool;
-        var var355: Int;
-        var var356: Int;
-        var var358: Int;
-        var var360: Int;
-        var var361: Bool;
-        var var362: Int;
-        var var363: Int;
-        var var364: Int;
-        var var365: Int;
-        var var367: Int;
-        var var371: Int;
-        var var50: Int;
-        var var51: Int;
-        var var372: Bool;
-        var var53: Int;
-        var var375: LevelMap;
+        var flag: Bool;
+        var levelMap: LevelMap;
+        var tr0_var361_2: Bool;
+        var n2: Int;
+        var n3: Int;
+        var n4: Int;
+        var n5: Int;
+        var levelMap2: LevelMap;
+        var levelMap3: LevelMap;
+        var flag2: Bool;
+        var levelMap4: LevelMap;
+        var n6: Int;
+        var n7: Int;
+        var flag3: Bool;
+        var spotFlags: SpotFlags;
+        var n8: Int;
+        var levelMap5: LevelMap;
+        var levelMap6: LevelMap;
+        var flag4: Bool;
+        var levelMap7: LevelMap;
+        var n9: Int;
+        var n10: Int;
+        var flag5: Bool;
+        var spotFlags2: SpotFlags;
+        var n11: Int;
+        var flag6: Bool;
+        var n12: Int;
+        var n13: Int;
+        var n14: Int;
+        var n15: Int;
+        var flag7: Bool;
+        var n16: Int;
+        var n17: Int;
+        var n18: Int;
+        var n19: Int;
+        var n20: Int;
+        var n21: Int;
+        var n22: Int;
+        var n23: Int;
+        var flag8: Bool;
+        var n: Int;
+        var levelMap8: LevelMap;
         var wid2: Int;
-        var var394: Bool;
+        var flag9: Bool;
         var wid3: Int;
-        var var408: LevelMap;
-        var var59: Bool;
-        var var462: LevelMap;
-        var var464: Int;
+        var levelMap9: LevelMap;
+        var flag10: Bool;
+        var levelMap10: LevelMap;
+        var n24: Int;
         var wid4: Int;
-        var var467: Int;
-        var var61: Bool;
-        var var472: SpotFlags;
-        var var476: Int;
-        var var482: Int;
-        var var488: Int;
-        var var491: LevelMap;
+        var n25: Int;
+        var flag11: Bool;
+        var spotFlags3: SpotFlags;
+        var n26: Int;
+        var n27: Int;
+        var n28: Int;
+        var levelMap11: LevelMap;
         var wid5: Int;
-        var var513: Bool;
+        var flag12: Bool;
         var wid6: Int;
-        var var527: LevelMap;
-        var var582: Bool;
-        var var584: LevelMap;
-        var var586: Int;
+        var levelMap12: LevelMap;
+        var flag13: Bool;
+        var levelMap13: LevelMap;
+        var n29: Int;
         var wid7: Int;
-        var var589: Int;
-        var var592: Bool;
-        var var595: SpotFlags;
-        var var599: Int;
-        var var605: Int;
-        var var609: Int;
-        var var610: Int;
-        var var611: Int;
-        var var612: Int;
-        var var62: ((Int, Int) -> Bool);
-        var var618: Int;
-        var var619: Int;
-        var var621: Int;
-        var var623: Int;
-        var var624: Bool;
-        var var625: Int;
-        var var626: Int;
-        var var627: Int;
-        var var628: Int;
-        var var632: Int;
-        var var636: Int;
-        var var637: Int;
-        var var638: Int;
-        var var639: Bool;
-        var var642: Int;
-        var var646: Int;
-        var var652: Int;
-        var var656: Int;
-        var var6: Entity = this;
+        var n30: Int;
+        var flag14: Bool;
+        var spotFlags4: SpotFlags;
+        var n31: Int;
+        var n32: Int;
+        var n33: Int;
+        var n34: Int;
+        var n35: Int;
+        var n36: Int;
+        var value5: ((Int, Int) -> Bool);
+        var n37: Int;
+        var n38: Int;
+        var n39: Int;
+        var n40: Int;
+        var flag15: Bool;
+        var n41: Int;
+        var n42: Int;
+        var n43: Int;
+        var n44: Int;
+        var n45: Int;
+        var n46: Int;
+        var n47: Int;
+        var n48: Int;
+        var flag16: Bool;
+        var n49: Int;
+        var n50: Int;
+        var n51: Int;
+        var n52: Int;
+        var this2: Entity = this;
         var tr3_var9: level.LevelMap;
         var tr3_var129: level.LevelMap;
         var tr3_var16: level.LevelMap;
@@ -2054,7 +2054,7 @@ class Earthquaker extends en.Mob {
             tr3_var13 = false;
         }
         if (tr3_var13) {
-            var94 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
+            tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
             var tr3_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
             var tr3_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -2174,7 +2174,7 @@ class Earthquaker extends en.Mob {
                     tr3_var341 = true;
                 }
                 if (tr3_var341) {
-                    var94 = false;
+                    tr0_var361_2 = false;
                 } else {
                     var tr3_var344: Int = tr3_var126 - tr3_var106;
                     var tr3_var345: Int = tr3_var115 - tr3_var95;
@@ -2332,7 +2332,7 @@ class Earthquaker extends en.Mob {
                             }
                         }
                     }
-                    var94 = tr3_var361;
+                    tr0_var361_2 = tr3_var361;
                 }
             } else {
                 var tr3_var598: Int = tr3_var95;
@@ -2341,7 +2341,7 @@ class Earthquaker extends en.Mob {
                 var tr3_var601: Int = tr3_var126;
                 var tr3_var61: ((Int, Int) -> Bool) = (tr3_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                 if (!(tr3_var61(tr3_var95, tr3_var106) && tr3_var61(tr3_var115, tr3_var126))) {
-                    var94 = false;
+                    tr0_var361_2 = false;
                 } else {
                     var tr3_var605: Int = tr3_var126 - tr3_var106;
                     var tr3_var606: Int = tr3_var115 - tr3_var95;
@@ -2397,11 +2397,11 @@ class Earthquaker extends en.Mob {
                             }
                         }
                     }
-                    var94 = tr3_var626;
+                    tr0_var361_2 = tr3_var626;
                 }
             }
         }
-        if (var94) {
+        if (tr0_var361_2) {
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
             a.addTag(7);
             a.addTag(9);
@@ -2415,11 +2415,11 @@ class Earthquaker extends en.Mob {
         a.setRelativePos(this, 0.0, 0.0);
         atk4.areas.push(a);
         atk4.dynOnChargeStart = () -> {
-        var var38: Bool;
-        var var119: Int;
-        var loop2: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
+        var flag2: Bool;
+        var n59: Int;
+        var loop: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
         }
         atk4.playChargeSfx(null, null);
         this.fallCxs = ([] : Array<Int>);
@@ -2427,51 +2427,51 @@ class Earthquaker extends en.Mob {
         var r: Int = Std.int(inf4.radius);
         for (x in this.cx - r...this.cx + r) {
             if (!((this._level == null ? null : this._level.map).hasColl(x, this.fallCy))) {
-                var var27: Float = this.cy - (this._level == null ? null : this._level.map).getCeilY(x, this.fallCy, null, null);
-                var38 = (var27 < 0.0 ? -var27 : var27) <= 7.0;
+                var value7: Float = this.cy - (this._level == null ? null : this._level.map).getCeilY(x, this.fallCy, null, null);
+                flag2 = (value7 < 0.0 ? -value7 : value7) <= 7.0;
             } else {
-                var38 = false;
+                flag2 = false;
             }
-            if (var38) {
+            if (flag2) {
                 this.fallCxs.push(x);
             }
         }
         Lib.shuffleArray((cast this.fallCxs : Array<Dynamic>), Std.random);
-        var fallCxs2: Array<Int> = this.fallCxs;
-        var var112: Float = this.fallCxs.length * cast(inf4.props.chance, Float);
-        if (var112 > 0.0) {
-            var var116: Int = Std.int(var112 + 0.5);
-            var119 = (var116 < var112 ? var116 + 1 : var116);
+        var fallCxs: Array<Int> = this.fallCxs;
+        var value8: Float = this.fallCxs.length * cast(inf4.props.chance, Float);
+        if (value8 > 0.0) {
+            var n60: Int = Std.int(value8 + 0.5);
+            n59 = (n60 < value8 ? n60 + 1 : n60);
         } else {
-            if (var112 < 0.0) {
-                var var123: Int = Std.int(var112 - 0.5);
-                var119 = (var123 < var112 ? var123 + 1 : var123);
+            if (value8 < 0.0) {
+                var n57: Int = Std.int(value8 - 0.5);
+                n59 = (n57 < value8 ? n57 + 1 : n57);
             } else {
-                var119 = 0;
+                n59 = 0;
             }
         }
-        this.fallCxs = (cast fallCxs2.splice(0, var119) : Array<Int>);
+        this.fallCxs = (cast fallCxs.splice(0, n59) : Array<Int>);
         return;
     };
         atk4.dynOnAttackAnim = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
         }
         atk4.playReleaseSfx(null, null);
         return;
     };
         atk4.dynOnExecute = (inf) -> {
-        var var66: en.mob.Earthquaker;
-        var var67: pr.Level;
+        var value9: en.mob.Earthquaker;
+        var level2: pr.Level;
         var fx2: Fx;
-        var var72: Float;
-        var var23: LevelMap;
-        var var77: en.mob.Earthquaker;
-        var fallCy2: Int;
-        var var81: Float;
-        var var28: Rows.MobSkillRow;
-        var props2: Rows.MobSkillRowProps;
+        var value10: Float;
+        var levelMap14: LevelMap;
+        var earthquaker: en.mob.Earthquaker;
+        var fallCy: Int;
+        var value11: Float;
+        var mobSkill: Rows.MobSkillRow;
+        var props: Rows.MobSkillRowProps;
         this.legHitAt((this.cx + this.xr) * 24.0 + 60.0 * this.dir, (this.cy + this.yr) * 24.0, true);
         atk4.playHitSfx(null, null);
         this._level.viewport.bumpAng(0.0, cast 3);
@@ -2486,20 +2486,20 @@ class Earthquaker extends en.Mob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var var9: Bool;
+        var flag: Bool;
         if (this.spr.groupName == "walk") {
-            var var14: Int = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F0;
-            if ((var14 < 0 ? -var14 : var14) > 1) {
-                var var21: Int;
-                var21 = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F1;
-                var9 = (var21 < 0 ? -var21 : var21) <= 1;
+            var n: Int = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F0;
+            if ((n < 0 ? -n : n) > 1) {
+                var n2: Int;
+                n2 = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F1;
+                flag = (n2 < 0 ? -n2 : n2) <= 1;
             } else {
-                var9 = true;
+                flag = true;
             }
         } else {
-            var9 = false;
+            flag = false;
         }
-        return moveSpeedMul * (var9 ? 0.34 : 1.0);
+        return moveSpeedMul * (flag ? 0.34 : 1.0);
     }
 
     public override function isMovingAtWalkSpeed(): Bool {
@@ -2510,15 +2510,15 @@ class Earthquaker extends en.Mob {
     public function legHitAt(x: Float, y: Float, isHeavy: Bool): Void {
         var hcx: Int = Std.int(x / 24.0);
         var hcy: Int = Std.int((y - 5.0) / 24.0);
-        var var9: LevelMap = (this._level == null ? null : this._level.map);
-        var var58: Bool;
-        if (var9.hasColl(hcx, hcy + 1)) {
-            var var15: LevelMap = (this._level == null ? null : this._level.map);
-            var58 = !(var15.hasColl(hcx, hcy));
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var flag: Bool;
+        if (levelMap.hasColl(hcx, hcy + 1)) {
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            flag = !(levelMap2.hasColl(hcx, hcy));
         } else {
-            var58 = false;
+            flag = false;
         }
-        if (var58) {
+        if (flag) {
             this._level.fx.earthquakerLeg(x, y, isHeavy, 1711940, 11376235);
         }
     }
@@ -2531,10 +2531,10 @@ class Earthquaker extends en.Mob {
             var b: en.bu.WallFragment;
             b = new en.bu.WallFragment(this, atk, 1.57, cast(inf.props.speed, Float) * (0.8 + Math.random() * 0.3999999999999999), 4146016);
             b.init();
-            var var41: Float;
-            var41 = (x + (0.3 + Math.random() * 0.5)) * 24.0;
-            var var20: LevelMap = (this._level == null ? null : this._level.map);
-            b.initOrigin(var41, var20.getCeilY(x, this.fallCy, null, null) * 24);
+            var value: Float;
+            value = (x + (0.3 + Math.random() * 0.5)) * 24.0;
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            b.initOrigin(value, levelMap.getCeilY(x, this.fallCy, null, null) * 24);
             var fx2: Fx;
             fx2 = this._level.fx;
             var bCx: Int;
@@ -2543,31 +2543,31 @@ class Earthquaker extends en.Mob {
             bCx2 = b.cx;
             var bXr: Float;
             bXr = b.xr;
-            var var51: Float;
-            var51 = bCx2 + b.xr;
+            var value2: Float;
+            value2 = bCx2 + b.xr;
             var bCy: Int;
             bCy = b.cy;
             var bCy2: Float;
             bCy2 = b.cy;
             var bYr: Float;
             bYr = b.yr;
-            var var59: Float;
-            var59 = (bCy2 + b.yr) * 24.0;
+            var value3: Float;
+            value3 = (bCy2 + b.yr) * 24.0;
             var bHei: Float;
             bHei = b.hei;
-            var var63: Float;
-            var63 = var59 - b.hei * 0.5;
+            var value4: Float;
+            value4 = value3 - b.hei * 0.5;
             var bCy3: Int;
             bCy3 = b.cy;
             var bCy4: Float;
             bCy4 = b.cy;
             var bYr2: Float;
             bYr2 = b.yr;
-            var var67: Float;
-            var67 = bCy4 + b.yr;
+            var value5: Float;
+            value5 = bCy4 + b.yr;
             var bHei2: Float;
             bHei2 = b.hei;
-            fx2.wallFragmentExplosion(var51 * 24.0, var63, var67 * 24.0 - b.hei * 0.5 - 15.0, b.color);
+            fx2.wallFragmentExplosion(value2 * 24.0, value4, value5 * 24.0 - b.hei * 0.5 - 15.0, b.color);
         }
     }
 
@@ -2575,29 +2575,29 @@ class Earthquaker extends en.Mob {
         super.postUpdate();
         if (this.spr.groupName == "walk" && this.spr.frame != this.lastFrame && (this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F0 || this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F1)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var11: Float;
+            var value: Float;
             if (gameHero == null) {
-                var11 = 99999.0;
+                value = 99999.0;
             } else {
-                var var37: Float;
+                var value2: Float;
                 if (gameHero == null) {
-                    var37 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var var44: Float;
-                    var44 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var var57: Float;
-                    var57 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    var37 = var44 * var44 + var57 * var57;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var11 = Math.sqrt(var37);
+                value = Math.sqrt(value2);
             }
-            var var65: Float = 1.0 - var11 / 20.0;
-            var int: Float = (var65 < 0.0 ? 0.0 : (var65 > 1.0 ? 1.0 : var65));
+            var value5: Float = 1.0 - value / 20.0;
+            var int: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
             this.legHitAt((this.cx + this.xr) * 24.0 + this.dir * 24 * (this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F0 ? 2.1 : 1.1), (this.cy + this.yr) * 24.0, false);
             this._level.viewport.bumpAng(-1.57, int);
-            var audioTmp2 = this._level.lAudio;
-            var loaderTmp2 = hxd.Res.get_loader();
-            audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/active/active_turret_heavy.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.6, null, null);
+            var audioTmp = this._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_turret_heavy.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.6, null, null);
         }
         this.lastFrame = this.spr.frame;
     }

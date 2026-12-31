@@ -45,11 +45,11 @@ class BarrelLauncher extends tool.weap.BaseBow {
         var barrelSpr: HSprite = barrel.spr;
         barrelSpr.rotation = Math.PI * 0.45;
         barrel.activate();
-        var var35: Int = (this.owner.dir >= 0 ? 1 : -1);
-        if (barrel.onDirChange != null && barrel.dir != var35) {
-            barrel.onDirChange(var35);
+        var dir: Int = (this.owner.dir >= 0 ? 1 : -1);
+        if (barrel.onDirChange != null && barrel.dir != dir) {
+            barrel.onDirChange(dir);
         }
-        @:bypassAccessor barrel.dir = var35;
+        @:bypassAccessor barrel.dir = dir;
         barrel.bounce(true, false);
         barrel.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir, 0.2, null);
         barrel.setAffectS(5, 0.1);
@@ -63,9 +63,9 @@ class BarrelLauncher extends tool.weap.BaseBow {
         var px: Float = super.get_shootX() + this.owner.dir * 12;
         var cx: Int = Std.int(px / 24.0);
         var owner2: en.Hero = this.owner;
-        var var7: LevelMap = (owner2._level == null ? null : owner2._level.map);
-        var var24: Int = this.owner.cy - 2;
-        var throughWall: Bool = var7.hasColl(cx, var24) || !this.owner.sightCheckCase(cx, this.owner.cy - 2, false, (null : Null<Int>));
+        var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map);
+        var n: Int = this.owner.cy - 2;
+        var throughWall: Bool = levelMap.hasColl(cx, n) || !this.owner.sightCheckCase(cx, this.owner.cy - 2, false, (null : Null<Int>));
         if (throughWall) {
             var owner3: en.Hero = this.owner;
             return (owner3.cx + owner3.xr) * 24.0;
@@ -74,16 +74,16 @@ class BarrelLauncher extends tool.weap.BaseBow {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - 48.0 + 10.0;
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - 48.0 + 10.0;
     }
 
     public override function playShootAnim(): Void {
         this.owner.spr.get_anim().stopWithStateAnims();
-        var play2: AnimManager = this.owner.spr.get_anim().play(super.getShootAnimId(), null, null);
-        var animSpd2: Float = cast(super.get_curSkillInf().animSpd, Float);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = animSpd2;
+        var play: AnimManager = this.owner.spr.get_anim().play(super.getShootAnimId(), null, null);
+        var animSpd: Float = cast(super.get_curSkillInf().animSpd, Float);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = animSpd;
         }
         this.owner.pushScarf(1.5);
     }

@@ -29,8 +29,8 @@ class AlucardNpc extends en.inter.Npc {
 
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.AlucardNpc);
-        var var8: Null<Int> = (lvl.map.id == "RichterCastle" ? 1 : -1);
-        super.autoPlace(r, "alucardnpc", var8);
+        var n: Null<Int> = (lvl.map.id == "RichterCastle" ? 1 : -1);
+        super.autoPlace(r, "alucardnpc", n);
         this.radius = 24.0;
         this.hei = 72.0;
         if (this.progress == 0) {
@@ -61,8 +61,8 @@ class AlucardNpc extends en.inter.Npc {
     }
 
     public override function init(): Void {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        this.progress = cast(var3.story.getNpcProgress(NpcId.AlucardNpc), Int);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        this.progress = cast(user.story.getNpcProgress(NpcId.AlucardNpc), Int);
         super.init();
         this.rseed = new Rand(this._level.game.data.gameSeed);
     }
@@ -85,10 +85,10 @@ class AlucardNpc extends en.inter.Npc {
                 }
             } else {
                 if (this.progress == 1 && this._level.map.id == "DeathArena") {
-                    var loop2: AnimManager;
-                    loop2 = this.spr.get_anim().play("alucardBatFly", null, null).loop(null);
-                    if (!loop2.destroyed && loop2.stack.length > 0) {
-                        loop2.stack[loop2.stack.length - 1].speed = 0.3;
+                    var loop: AnimManager;
+                    loop = this.spr.get_anim().play("alucardBatFly", null, null).loop(null);
+                    if (!loop.destroyed && loop.stack.length > 0) {
+                        loop.stack[loop.stack.length - 1].speed = 0.3;
                     }
                     var spr2: HSprite;
                     spr2 = this.spr;
@@ -141,15 +141,15 @@ class AlucardNpc extends en.inter.Npc {
     }
 
     public function talkAfterEncounterCine(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 5;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "DLCP_MET_ALUCARD_NPC_TALK_1 || After First encounter in purple biome 1", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_MET_ALUCARD_NPC_TALK_1 || After First encounter in purple biome 1", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -157,16 +157,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "DLCP_MET_ALUCARD_NPC_TALK_2 || After First encounter in purple biome 1", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_MET_ALUCARD_NPC_TALK_2 || After First encounter in purple biome 1", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -174,16 +174,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "DLCP_MET_ALUCARD_NPC_TALK_3 || After First encounter in purple biome 1", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_MET_ALUCARD_NPC_TALK_3 || After First encounter in purple biome 1", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -191,16 +191,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 3:
-                var var240: String = GetText.inlineL113(Lang.t, "DLCP_MET_ALUCARD_NPC_TALK_4 || After First encounter in purple biome 1", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_MET_ALUCARD_NPC_TALK_4 || After First encounter in purple biome 1", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var240, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
@@ -208,16 +208,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        var frames4: Float = (get10 == null ? 0.0 : get10.frames);
+                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "DLCP_MET_ALUCARD_NPC_TALK_5 || After First encounter in purple biome 1", null);
+                var inlineL113_5: String = GetText.inlineL113(Lang.t, "DLCP_MET_ALUCARD_NPC_TALK_5 || After First encounter in purple biome 1", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -225,8 +225,8 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames5: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -235,15 +235,15 @@ class AlucardNpc extends en.inter.Npc {
     }
 
     public function talkAfterDeath(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 4;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "DLCP_DEATH_ALUCARD_NPC_TALK_1 || After encounter in death arena", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_DEATH_ALUCARD_NPC_TALK_1 || After encounter in death arena", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -251,16 +251,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "DLCP_DEATH_ALUCARD_NPC_TALK_2 || After encounter in death arena", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_DEATH_ALUCARD_NPC_TALK_2 || After encounter in death arena", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -268,16 +268,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "DLCP_DEATH_ALUCARD_NPC_TALK_3 || After encounter in death arena", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_DEATH_ALUCARD_NPC_TALK_3 || After encounter in death arena", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -285,16 +285,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "DLCP_DEATH_ALUCARD_NPC_TALK_4 || After encounter in death arena", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_DEATH_ALUCARD_NPC_TALK_4 || After encounter in death arena", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -302,8 +302,8 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -312,15 +312,15 @@ class AlucardNpc extends en.inter.Npc {
     }
 
     public function talkAfterPrisonCine(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 4;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_ALUCARD_NPC_TALK_1 || After encounter in prison", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_ALUCARD_NPC_TALK_1 || After encounter in prison", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -328,16 +328,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_ALUCARD_NPC_TALK_2 || After encounter in prison", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_ALUCARD_NPC_TALK_2 || After encounter in prison", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -345,16 +345,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_ALUCARD_NPC_TALK_3 || After encounter in prison", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_ALUCARD_NPC_TALK_3 || After encounter in prison", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -362,16 +362,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_ALUCARD_NPC_TALK_4 || After encounter in prison", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_ALUCARD_NPC_TALK_4 || After encounter in prison", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -379,8 +379,8 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -389,15 +389,15 @@ class AlucardNpc extends en.inter.Npc {
     }
 
     public function talkAfterClockInPrisonCine(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 4;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_1 || After encounter in clock in prison", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_1 || After encounter in clock in prison", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -405,16 +405,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_2 || After encounter in clock in prison", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_2 || After encounter in clock in prison", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -422,16 +422,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_3 || After encounter in clock in prison", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_3 || After encounter in clock in prison", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -439,16 +439,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_4 || After encounter in clock in prison", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_4 || After encounter in clock in prison", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -456,8 +456,8 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -466,15 +466,15 @@ class AlucardNpc extends en.inter.Npc {
     }
 
     public function talkAfterClockCine(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 4;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "DLCP_CLOCK_ALUCARD_NPC_TALK_1 || After encounter in clock", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_CLOCK_ALUCARD_NPC_TALK_1 || After encounter in clock", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -482,16 +482,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "DLCP_CLOCK_ALUCARD_NPC_TALK_2 || After encounter in clock", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_CLOCK_ALUCARD_NPC_TALK_2 || After encounter in clock", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -499,16 +499,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "DLCP_CLOCK_ALUCARD_NPC_TALK_3 || After encounter in clock", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_CLOCK_ALUCARD_NPC_TALK_3 || After encounter in clock", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -516,16 +516,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "DLCP_CLOCK_ALUCARD_NPC_TALK_4 || After encounter in clock", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_CLOCK_ALUCARD_NPC_TALK_4 || After encounter in clock", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -533,8 +533,8 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -543,15 +543,15 @@ class AlucardNpc extends en.inter.Npc {
     }
 
     public function talkAfterDookuCine(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 4;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_NPC_TALK_1 || After encounter in dookuA", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_NPC_TALK_1 || After encounter in dookuA", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -559,16 +559,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_NPC_TALK_2 || After encounter in dookuA", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_NPC_TALK_2 || After encounter in dookuA", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -576,16 +576,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_NPC_TALK_3 || After encounter in dookuA", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_NPC_TALK_3 || After encounter in dookuA", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -593,16 +593,16 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_NPC_TALK_4 || After encounter in dookuA", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_NPC_TALK_4 || After encounter in dookuA", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -610,8 +610,8 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -621,14 +621,14 @@ class AlucardNpc extends en.inter.Npc {
 
     public function onEndCine(popup: Bool = false): Void {
         var cd2: tool.Cooldown = this.cd;
-        var var42: Float = 99999.0 * this.cd.baseFps;
+        var value: Float = 99999.0 * this.cd.baseFps;
         if (!cd2.fastCheck.exists(520093696)) {
-            cd2._setF(520093696, var42, false);
+            cd2._setF(520093696, value, false);
         }
-        var var18: User = (this._level == null ? null : this._level.game.user);
-        var18.story.incNpcProgress(NpcId.AlucardNpc);
-        var var60: User = (this._level == null ? null : this._level.game.user);
-        this.progress = cast(var60.story.getNpcProgress(NpcId.AlucardNpc), Int);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.incNpcProgress(NpcId.AlucardNpc);
+        var user2: User = (this._level == null ? null : this._level.game.user);
+        this.progress = cast(user2.story.getNpcProgress(NpcId.AlucardNpc), Int);
         if (popup) {
             var p: ModalPopUp = new ModalPopUp(true, null);
             p.text(GetText.inlineL113(Lang.t, "DLCP_ALUCARD_POPUP", null), null, true);
@@ -653,16 +653,16 @@ class AlucardNpc extends en.inter.Npc {
         if (this.progress == 2) {
             new AlucardPrison(h, this);
         }
-        var var34: Bool;
+        var flag: Bool;
         if (this.progress == 3 && this._level.map.id == "TopClockTower" && tool.utils.GameUtils.haveVisitedPurpleBiome()) {
-            var var13: User = (this._level == null ? null : this._level.game.user);
-            var story2: tool.StoryManager = var13.story;
-            var var16: Null<Int> = (story2.counters.exists("alucardInClockTowerWithoutDoor") ? story2.counters.get("alucardInClockTowerWithoutDoor") : 0);
-            var34 = var16 != 1;
+            var user: User = (this._level == null ? null : this._level.game.user);
+            var story: tool.StoryManager = user.story;
+            var counter: Null<Int> = (story.counters.exists("alucardInClockTowerWithoutDoor") ? story.counters.get("alucardInClockTowerWithoutDoor") : 0);
+            flag = counter != 1;
         } else {
-            var34 = false;
+            flag = false;
         }
-        if (var34) {
+        if (flag) {
             new AlucardAfterClockTowerWithoutDoor(h, this);
         }
         if (this.progress == 3 && this._level.map.id == "TopClockTower" && !tool.utils.GameUtils.haveVisitedPurpleBiome()) {
@@ -690,38 +690,38 @@ class AlucardNpc extends en.inter.Npc {
             return;
         }
         var gameHero: en.Hero = this._level.game.hero;
-        var var19: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        this.headFlip = var19 != this.dir;
+        var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        this.headFlip = dir != this.dir;
     }
 
     public function richterModeUpdate(): Void {
-        var var15: Bool;
+        var flag: Bool;
         if (!this.richterTrigger) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var6: Float;
+            var value: Float;
             if (gameHero == null) {
-                var6 = 99999.0;
+                value = 99999.0;
             } else {
-                var var33: Float;
-                var33 = (this.cx + this.xr) * 24.0;
-                var var41: Float;
-                var41 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var var47: Float;
-                var47 = (gameHero.cx + gameHero.xr) * 24.0;
-                var var55: Float;
-                var55 = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
-                var6 = Math.sqrt((var33 - var47) * (var33 - var47) + (var41 - var55) * (var41 - var55));
+                var value2: Float;
+                value2 = (this.cx + this.xr) * 24.0;
+                var value3: Float;
+                value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var value4: Float;
+                value4 = (gameHero.cx + gameHero.xr) * 24.0;
+                var value5: Float;
+                value5 = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
             }
-            var15 = var6 < 240.0;
+            flag = value < 240.0;
         } else {
-            var15 = false;
+            flag = false;
         }
-        if (var15) {
-            var play2: AnimManager = this.spr.get_anim().play("alucardMorphBat", null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = 0.4;
+        if (flag) {
+            var play: AnimManager = this.spr.get_anim().play("alucardMorphBat", null, null);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = 0.4;
             }
-            var onEnd2: AnimManager = play2.onEnd(function() {
+            var onEnd: AnimManager = play.onEnd(function() {
         if (!this._level.game.user.itemMeta.hasRevealedItem("TPSword") && !this._level.game.hero.hasBlueprint("TPSword")) {
             (new en.loot.Blueprint(this._level, this.cx, this.cy, "TPSword")).init();
         }
@@ -730,9 +730,9 @@ class AlucardNpc extends en.inter.Npc {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (this.cx + this.xr) * 24.0; }, function(_setV: Dynamic): Void { var v: Float = cast _setV; this.setPosPixel(v, (this.cy + this.yr) * 24.0); }, basePosX, (this.cx + this.xr) * 24.0 + 700.0, TType.TBurnIn, 6500.0);
         _tween = this.tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { var v: Float = cast _setV; this.setPosPixel((this.cx + this.xr) * 24.0, v); }, basePosY, (this.cy + this.yr) * 24.0 - 500.0, TType.TBurnIn, 6500.0);
     });
-            onEnd2.play("alucardBatFly", 99999, true);
-            if (!onEnd2.destroyed && onEnd2.stack.length > 0) {
-                onEnd2.stack[onEnd2.stack.length - 1].speed = 0.4;
+            onEnd.play("alucardBatFly", 99999, true);
+            if (!onEnd.destroyed && onEnd.stack.length > 0) {
+                onEnd.stack[onEnd.stack.length - 1].speed = 0.4;
             }
             this.richterTrigger = true;
         }

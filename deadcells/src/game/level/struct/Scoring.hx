@@ -14,8 +14,8 @@ class Scoring extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var createNode2: RoomNode = super.createNode(null, "ScoreEntrance", null, "start");
-        super.createNode(null, "EndScoringBossRoom", null, "endScoreBoss").set_parent(createNode2);
+        var createNode: RoomNode = super.createNode(null, "ScoreEntrance", null, "start");
+        super.createNode(null, "EndScoringBossRoom", null, "endScoreBoss").set_parent(createNode);
         super.getId("start").genData.altarItemGroup = 4;
         var branchs: Array<Array<RoomNode>> = [];
         var rlistCursedChest: RandList = new RandList(this.rng.random, cast null);
@@ -42,7 +42,7 @@ class Scoring extends level.LevelStruct {
         nCursedChest--;
         while (branchs.length > 0) {
             var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
-            dh.remove(function(element1) return element1.parent == null);
+            dh.remove(function(element) return element.parent == null);
             var pn: RoomNode = dh.getRemainingRandom(this.rng.random);
             var b: Array<RoomNode> = this.rng.arraySplice((cast branchs : Array<Dynamic>));
             var first: Bool = true;
@@ -79,9 +79,9 @@ class Scoring extends level.LevelStruct {
 
     public override function addTeleports(): Void {
         var sorted: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (!var10.isZRoot) {
-                sorted.push(var10);
+        for (item in this.all) {
+            if (!item.isZRoot) {
+                sorted.push(item);
             }
         }
         sorted.sort(cast ((a: RoomNode, b: RoomNode) -> Reflect.compare(a.spawnDistance, b.spawnDistance)));
@@ -102,10 +102,10 @@ class Scoring extends level.LevelStruct {
 
     public override function finalize(): Void {
         super.finalize();
-        var owner102 = this.rng;
-        var var32: Float = (owner102.seed * 16807.0) % 2147483647.0;
-        owner102.seed = var32;
-        var nChoiceTreasure: Int = 2 + ((Std.int(var32) & 1073741823) : Int) % 2;
+        var owner = this.rng;
+        var seed: Float = (owner.seed * 16807.0) % 2147483647.0;
+        owner.seed = seed;
+        var nChoiceTreasure: Int = 2 + ((Std.int(seed) & 1073741823) : Int) % 2;
         var i: Int = 0;
         while (i < nChoiceTreasure) {
             i++;

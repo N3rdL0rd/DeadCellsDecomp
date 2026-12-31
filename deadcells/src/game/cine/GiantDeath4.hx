@@ -96,22 +96,22 @@ class GiantDeath4 extends GameCinematic {
         bossGlobalFxPivot.usingFactor = true;
         bossGlobalFxPivot.isUndefined = false;
         this.bossGlobalFx.blendMode = h2d.BlendMode.Add;
-        var bossGlobalFx2: HSprite = this.bossGlobalFx;
-        bossGlobalFx2.y = -24.0;
-        var var37: Null<Float> = 1.0;
-        if (var37 == null) {
-            var37 = 1.0;
+        var bossGlobalFx: HSprite = this.bossGlobalFx;
+        bossGlobalFx.y = -24.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
         var bossGlobalFxColor: h3d.Vector = this.bossGlobalFx.color;
-        var var126: Null<Float> = var37;
-        if (var37 == null) {
-            var126 = 1.0;
+        var value3: Null<Float> = value;
+        if (value == null) {
+            value3 = 1.0;
         }
-        var var132: Int = Std.int(cast(var126, Float) * 255.0) << 24 | 15554833;
-        bossGlobalFxColor.x = (var132 >> 16 & 255) / 255.0;
-        bossGlobalFxColor.y = (var132 >> 8 & 255) / 255.0;
-        bossGlobalFxColor.z = (var132 & 255) / 255.0;
-        bossGlobalFxColor.w = (var132 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 15554833;
+        bossGlobalFxColor.x = (n >> 16 & 255) / 255.0;
+        bossGlobalFxColor.y = (n >> 8 & 255) / 255.0;
+        bossGlobalFxColor.z = (n & 255) / 255.0;
+        bossGlobalFxColor.w = (n >>> 24) / 255.0;
         this.bossHeadFx.alpha = this.bossJawsFx.alpha = this.bossGlobalFx.alpha = 0.0;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
@@ -126,21 +126,21 @@ class GiantDeath4 extends GameCinematic {
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.5;
-        var var3: Null<Float> = 0.2;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value4: Null<Float> = 0.5;
+        var value2: Null<Float> = 0.2;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value4 == null) {
+            value4 = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value4, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function() {
         var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sadBroken", 0, false);
     }, 0, null);
@@ -223,9 +223,9 @@ class GiantDeath4 extends GameCinematic {
         }, 100, null);
         this.cm.__add(function() {
         var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughStart", 0, false);
     }, 0, null);
@@ -236,9 +236,9 @@ class GiantDeath4 extends GameCinematic {
         }, 300, null);
         this.cm.__add(function() {
         var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughEnd", 0, false);
     }, 0, null);
@@ -264,9 +264,9 @@ class GiantDeath4 extends GameCinematic {
         }, 300, null);
         this.cm.__add(function() {
         var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sadBroken", 0, false);
     }, 0, null);
@@ -287,9 +287,9 @@ class GiantDeath4 extends GameCinematic {
         }, 100, null);
         this.cm.__add(function() {
         var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughStart", 0, false);
     }, 0, null);
@@ -300,9 +300,9 @@ class GiantDeath4 extends GameCinematic {
         }, 300, null);
         this.cm.__add(function() {
         var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughEnd", 0, false);
     }, 0, null);
@@ -318,9 +318,9 @@ class GiantDeath4 extends GameCinematic {
         }, 300, null);
         this.cm.__add(function() {
         var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sadBroken", 0, false);
     }, 0, null);
@@ -345,9 +345,9 @@ class GiantDeath4 extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(() -> {
-        var bossCell2: en.loot.BossCell = new en.loot.BossCell(pr.Game.ME.curLevel, this.boss.rightHand.cx, Std.int(groundY / 24.0) + 2, "BossRune5");
-        bossCell2.init();
-        this.bossCell = bossCell2;
+        var bossCell: en.loot.BossCell = new en.loot.BossCell(pr.Game.ME.curLevel, this.boss.rightHand.cx, Std.int(groundY / 24.0) + 2, "BossRune5");
+        bossCell.init();
+        this.bossCell = bossCell;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -390,9 +390,9 @@ class GiantDeath4 extends GameCinematic {
         }, 1900, null);
         this.cm.__add(function() {
         var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "suspiciousBroken", 0, false);
     }, 0, null);
@@ -433,9 +433,9 @@ class GiantDeath4 extends GameCinematic {
         }, 1000, null);
         this.cm.__add(function() {
         var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
+        var libGroup: LibGroup;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughStart", 0, false);
     }, 0, null);
@@ -449,60 +449,60 @@ class GiantDeath4 extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var boss3: (Void -> Dynamic) = function(): Dynamic { return this.bossHeadFx.alpha; };
-        var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossHeadFx.alpha = cast(_setV, Float); };
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 200.0);
+        var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
+        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossHeadFx.alpha = cast(_setV, Float); };
+        fn2 = fn;
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, boss, fn2, null, 1.0, 200.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var boss3: (Void -> Dynamic) = function(): Dynamic { return this.bossJawsFx.alpha; };
-        var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossJawsFx.alpha = cast(_setV, Float); };
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 200.0);
+        var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
+        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossJawsFx.alpha = cast(_setV, Float); };
+        fn2 = fn;
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, boss, fn2, null, 1.0, 200.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var40: CdInst;
+        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd._setCd(813694976, 1.5 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var boss3: (Void -> Dynamic) = function(): Dynamic { return this.bossGlobalFx.alpha; };
-        var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossGlobalFx.alpha = cast(_setV, Float); };
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 1500.0);
+        var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
+        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossGlobalFx.alpha = cast(_setV, Float); };
+        fn2 = fn;
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, boss, fn2, null, 1.0, 1500.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var boss3: (Void -> Dynamic) = function(): Dynamic { return this.bossGlobalFx.scaleX; };
-        var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
+        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0BossGlobalFx: HSprite = this.bossGlobalFx;
         arg0BossGlobalFx.scaleX = cast(_setV, Float);
         };
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 4.0, 1500.0);
+        fn2 = fn;
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, boss, fn2, null, 4.0, 1500.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var boss3: (Void -> Dynamic) = function(): Dynamic { return this.bossGlobalFx.scaleY; };
-        var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
+        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0BossGlobalFx: HSprite = this.bossGlobalFx;
         arg0BossGlobalFx.scaleY = cast(_setV, Float);
         };
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 4.0, 1500.0);
+        fn2 = fn;
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, boss, fn2, null, 4.0, 1500.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1500, null);
@@ -510,15 +510,15 @@ class GiantDeath4 extends GameCinematic {
         this.boss.kill();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 1.0;
-        var var3: Null<Float> = 0.5;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value4: Null<Float> = 1.0;
+        var value2: Null<Float> = 0.5;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value4 == null) {
+            value4 = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value4, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 1000, null);
@@ -540,54 +540,54 @@ class GiantDeath4 extends GameCinematic {
 
     public override function update(): Void {
         super.update();
-        var var20: Bool;
+        var flag: Bool;
         if (!this.heroLanded) {
-            var hero2: en.Hero = this.hero;
-            if (hero2._level != null) {
-                var var5: LevelMap;
-                if (hero2._level == null) {
-                    var5 = null;
+            var hero: en.Hero = this.hero;
+            if (hero._level != null) {
+                var levelMap: LevelMap;
+                if (hero._level == null) {
+                    levelMap = null;
                 } else {
-                    var5 = hero2._level.map;
+                    levelMap = hero._level.map;
                 }
-                if (var5 != null) {
-                    var var34: LevelMap;
-                    if (hero2._level == null) {
-                        var34 = null;
+                if (levelMap != null) {
+                    var levelMap2: LevelMap;
+                    if (hero._level == null) {
+                        levelMap2 = null;
                     } else {
-                        var34 = hero2._level.map;
+                        levelMap2 = hero._level.map;
                     }
                     var cx2: Int;
-                    cx2 = hero2.cx;
-                    var var36: Int;
-                    var36 = hero2.cy + 1;
-                    var var60: LevelMap;
-                    var var62: Int;
-                    var var63: Int;
-                    if (var34.hasColl(cx2, var36) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
-                        var20 = true;
-                    } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                        if (hero2._level == null) {
-                            var60 = null;
+                    cx2 = hero.cx;
+                    var n: Int;
+                    n = hero.cy + 1;
+                    var levelMap3: LevelMap;
+                    var cx: Int;
+                    var cy: Int;
+                    if (levelMap2.hasColl(cx2, n) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                        flag = true;
+                    } else if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
+                        if (hero._level == null) {
+                            levelMap3 = null;
                         } else {
-                            var60 = hero2._level.map;
+                            levelMap3 = hero._level.map;
                         }
-                        var62 = hero2.cx;
-                        var63 = hero2.cy;
-                        var20 = var62 >= 0 && var62 < var60.wid && var63 >= 0 && var63 < var60.hei && var60.collisions[var62 + var63 * var60.wid] & 512 != 0;
+                        cx = hero.cx;
+                        cy = hero.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var20 = false;
+                        flag = false;
                     }
                 } else {
-                    var20 = false;
+                    flag = false;
                 }
             } else {
-                var20 = false;
+                flag = false;
             }
         } else {
-            var20 = false;
+            flag = false;
         }
-        if (var20) {
+        if (flag) {
             this.cm.signal("heroLanded");
             this.heroLanded = true;
         }

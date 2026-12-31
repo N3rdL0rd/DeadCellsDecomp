@@ -20,8 +20,8 @@ class Card extends en.Bullet {
         this.radius = 9.600000000000001;
         this.fromWeapon = null;
         this.isGoingBackToHero = _isGoingBackToHero;
-        var var18: Float = Math.PI;
-        this.rotationAng = Math.random() * var18;
+        var pi: Float = Math.PI;
+        this.rotationAng = Math.random() * pi;
         this.shootAng = ang;
         this.spd = spd;
         this.t = 0.0;
@@ -76,17 +76,17 @@ class Card extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.rotationAng += 1.0;
-        var spr2: HSprite = this.spr;
-        spr2.rotation += this.rotationAng;
+        var spr: HSprite = this.spr;
+        spr.rotation += this.rotationAng;
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var ox2: Float = this.ox;
         var oy2: Float = this.oy;
-        var var16: Float = (this.cx + this.xr) * 24.0;
-        var var21: Float = (this.cy + this.yr) * 24.0;
-        if ((ox2 - var16) * (ox2 - var16) + (oy2 - var21) * (oy2 - var21) < this.maxDist * this.maxDist && !this.cd.fastCheck.exists(1402994688)) {
+        var value: Float = (this.cx + this.xr) * 24.0;
+        var value2: Float = (this.cy + this.yr) * 24.0;
+        if ((ox2 - value) * (ox2 - value) + (oy2 - value2) * (oy2 - value2) < this.maxDist * this.maxDist && !this.cd.fastCheck.exists(1402994688)) {
             this.t += super.get_tmod();
             this.dx = Math.cos(this.shootAng) * 0.9 * this.spd;
             this.dy = Math.sin(this.shootAng) * 0.9 * this.spd + this.sinSign * 0.15 * Math.cos(this.t / 2.5);
@@ -96,8 +96,8 @@ class Card extends en.Bullet {
     public override function spriteUpdate(): Void {
         super.spriteUpdate();
         var tmp: Float = Math.cos(Math.PI * this.t / 10.0);
-        var spr2: HSprite = this.spr;
-        spr2.scaleX = tmp;
+        var spr: HSprite = this.spr;
+        spr.scaleX = tmp;
     }
 
     public function setShootAngle(newAng: Float): Void {

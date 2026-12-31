@@ -20,8 +20,8 @@ class EnterRoomDeathBoss extends GameCinematic {
         var game: pr.Game = pr.Game.ME;
         var boss: en.mob.boss.death.Death = (cast hero._level.boss : en.mob.boss.death.Death);
         var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(hero._level.entitiesByClass, 30847);
-        var entitiesByClass2: haxe.ds.IntMap<Array<Dynamic>> = hero._level.entitiesByClass;
-        var forceFields: Array<en.inter.ForceField> = pr.Level.inlineL41(entitiesByClass2, 47407);
+        var entitiesByClass: haxe.ds.IntMap<Array<Dynamic>> = hero._level.entitiesByClass;
+        var forceFields: Array<en.inter.ForceField> = pr.Level.inlineL41(entitiesByClass, 47407);
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         hero.resetTpItems();
@@ -30,46 +30,46 @@ class EnterRoomDeathBoss extends GameCinematic {
                 e.destroy();
             }
             var fxDeath: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath);
-            var var23: Null<Float> = 0.5;
-            var var24: Null<Float> = 0.5;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = 0.5;
             var smooth1: Null<Bool> = null;
             var parent1: h2d.Object = null;
-            if (var24 == null) {
-                var24 = 0.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var23 == null) {
-                var23 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
             var hSprite: HSprite = new HSprite(fxDeath, "AdeleShadow_background", 0);
             if (parent1 != null) {
                 parent1.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var23, Float);
-            pivot2.centerFactorY = cast(var24, Float);
+            pivot2.centerFactorX = cast(centerFactorX, Float);
+            pivot2.centerFactorY = cast(centerFactorY, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             if (smooth1 != null) {
                 hSprite.smooth = smooth1;
             }
             var shadowSprBack: HSprite = hSprite;
-            var var103: Null<Float> = 0.5;
-            var var36: Null<Float> = 0.5;
+            var centerFactorX2: Null<Float> = 0.5;
+            var centerFactorY2: Null<Float> = 0.5;
             var smooth2: Null<Bool> = null;
             var parent2: h2d.Object = null;
-            if (var36 == null) {
-                var36 = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var103 == null) {
-                var103 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
             var hSprite2: HSprite = new HSprite(fxDeath, "AdeleShadow_foreground", 0);
             if (parent2 != null) {
                 parent2.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(var103, Float);
-            pivot3.centerFactorY = cast(var36, Float);
+            pivot3.centerFactorX = cast(centerFactorX2, Float);
+            pivot3.centerFactorY = cast(centerFactorY2, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
             if (smooth2 != null) {
@@ -87,41 +87,41 @@ class EnterRoomDeathBoss extends GameCinematic {
             var name: String = langT.get(boss._infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var var149: Int = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-            nameBossTxt.x = var149;
-            var var155: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            nameBossTxt.y = var155 * 0.18;
+            var x: Int = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+            nameBossTxt.x = x;
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            nameBossTxt.y = customStageHeight * 0.18;
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
-            var var65: Room;
+            var roomAt: Room;
             if (hero._level == null) {
-                var65 = null;
+                roomAt = null;
             } else {
-                var var66: LevelMap = (hero._level == null ? null : hero._level.map);
-                var65 = var66.getRoomAt(hero.cx, hero.cy);
+                var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
+                roomAt = levelMap.getRoomAt(hero.cx, hero.cy);
             }
-            var m: Marker = var65.getMarker("BossSpot", null, false);
-            var var174: Room;
+            var m: Marker = roomAt.getMarker("BossSpot", null, false);
+            var roomAt2: Room;
             if (hero._level == null) {
-                var174 = null;
+                roomAt2 = null;
             } else {
-                var var176: LevelMap = (hero._level == null ? null : hero._level.map);
-                var174 = var176.getRoomAt(hero.cx, hero.cy);
+                var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
+                roomAt2 = levelMap2.getRoomAt(hero.cx, hero.cy);
             }
-            var moveDestX: Int = var174.x + m.cx;
-            var var183: Room;
+            var moveDestX: Int = roomAt2.x + m.cx;
+            var roomAt3: Room;
             if (hero._level == null) {
-                var183 = null;
+                roomAt3 = null;
             } else {
-                var var185: LevelMap = (hero._level == null ? null : hero._level.map);
-                var183 = var185.getRoomAt(hero.cx, hero.cy);
+                var levelMap3: LevelMap = (hero._level == null ? null : hero._level.map);
+                roomAt3 = levelMap3.getRoomAt(hero.cx, hero.cy);
             }
-            var moveDestY: Int = var183.y + m.cy;
+            var moveDestY: Int = roomAt3.y + m.cy;
             this.cm.__beginNewQueue();
             this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_death_intro.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/rtc_death_intro.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         boss.lookAt(hero);
@@ -240,7 +240,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             }
             if (boss._infos.props.combatMusic != null) {
                 this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me: Audio = Audio.ME;
         if (boss._infos == null) {
             boss._infos = Data.mob.byId.get(boss.type);
         }
@@ -248,7 +248,7 @@ class EnterRoomDeathBoss extends GameCinematic {
         if (boss._infos == null) {
             boss._infos = Data.mob.byId.get(boss.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(get2, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {
@@ -294,11 +294,11 @@ class EnterRoomDeathBoss extends GameCinematic {
         boss.unlockAi();
     }, 0, null);
             this.cm.__add(function() {
-        var viewport2: Viewport = boss._level.viewport;
+        var viewport: Viewport = boss._level.viewport;
 
-        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
+        (viewport).set_zoom(cast(me, Float));
+        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         boss.setReady();

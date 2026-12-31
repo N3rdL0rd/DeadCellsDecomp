@@ -22,13 +22,13 @@ class DebugSeb extends level.LevelStruct {
     public override function addTeleports(): Void {
         var checkedSelf: level.LevelStruct = this;
         super.createNode("Teleport", null, null, null).addBefore(null, "exit");
-        var var9: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var23 in this.all) {
-            if (!var23.isInZBranch() && var23.parent != null && var23.parent != checkedSelf.getId("start")) {
-                var9.push(var23);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.parent != null && item.parent != checkedSelf.getId("start")) {
+                roomNodes.push(item);
             }
         }
-        var targets: Array<RoomNode> = var9;
+        var targets: Array<RoomNode> = roomNodes;
         for (r in targets) {
             if (r.calcTypeDistance("Teleport", true) >= 2) {
                 super.createTeleportBefore(r, null);

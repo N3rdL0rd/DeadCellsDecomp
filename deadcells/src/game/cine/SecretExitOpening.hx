@@ -18,7 +18,7 @@ class SecretExitOpening extends GameCinematic {
         hero.lookAt(lever);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var10: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         tw2.create_((function():Dynamic { return curLevelViewport.zoom; }:Void->Dynamic), (function(v:Dynamic):Void { curLevelViewport.set_zoom(cast(v,Float)); }:Dynamic->Void), null, 1.5, null, 500.0).update(curLevelViewport.updateSizes);
@@ -29,9 +29,9 @@ class SecretExitOpening extends GameCinematic {
         hero.spr.get_anim().play("secretPortal", null, null).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = Audio.ME;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playUIEvent((cast loaderTmp1.loadCache("sfx/cine/rune_summon.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audioTmp = Audio.ME;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/cine/rune_summon.wav", hxd.res.Sound) : hxd.res.Sound), null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0), 750, null);
@@ -48,7 +48,7 @@ class SecretExitOpening extends GameCinematic {
         lever.runeShake = 1.0;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var7: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_((function():Dynamic { return lever.runeScale; }:Void->Dynamic), (function(v:Dynamic):Void { lever.runeScale = cast(v, Float); }:Dynamic->Void), 1.2, 2.0, null, cast 600);
         }, 0, null);
@@ -68,15 +68,15 @@ class SecretExitOpening extends GameCinematic {
         pr.Game.ME.curLevel.fx.secretLeverActivated((lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0, c);
     }, 0, null);
         this.cm.__add(() -> {
-        var var2: Null<Float> = 0.25;
-        var var4: Null<Float> = 0.2;
-        if (var4 == null) {
-            var4 = 0.1;
+        var value: Null<Float> = 0.25;
+        var value2: Null<Float> = 0.2;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var2 == null) {
-            var2 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(c, cast(var2, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(c, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -107,15 +107,15 @@ class SecretExitOpening extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(() -> {
-        var var2: Null<Float> = 0.25;
-        var var4: Null<Float> = 0.5;
-        if (var4 == null) {
-            var4 = 0.1;
+        var value: Null<Float> = 0.25;
+        var value2: Null<Float> = 0.5;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var2 == null) {
-            var2 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(c, cast(var2, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(c, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -133,35 +133,35 @@ class SecretExitOpening extends GameCinematic {
         var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
         var rtGen: Null<Int> = null;
         var rtLoot: Null<Int> = null;
-        var var32: Null<Int> = 3;
+        var n: Null<Int> = 3;
         var rtMeta: Null<Int> = null;
         var rtVisual: Null<Int> = null;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = curLevelMap.infos.flagsProps;
-        var var172: Bool;
+        var flag: Bool;
         if (rtGen != null) {
-            var172 = infosFlagsProps.genFlags & 1 << cast(rtGen, Int) != 0;
+            flag = infosFlagsProps.genFlags & 1 << cast(rtGen, Int) != 0;
         } else {
             if (rtLoot != null) {
-                var172 = infosFlagsProps.lootFlags & 1 << cast(rtLoot, Int) != 0;
+                flag = infosFlagsProps.lootFlags & 1 << cast(rtLoot, Int) != 0;
             } else {
-                if (var32 != null) {
-                    var172 = infosFlagsProps.gameplayFlags & 1 << cast(var32, Int) != 0;
+                if (n != null) {
+                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (rtMeta != null) {
-                        var172 = infosFlagsProps.metaFlags & 1 << cast(rtMeta, Int) != 0;
+                        flag = infosFlagsProps.metaFlags & 1 << cast(rtMeta, Int) != 0;
                     } else {
-                        var172 = rtVisual == null || infosFlagsProps.visualFlags & 1 << cast(rtVisual, Int) != 0;
+                        flag = rtVisual == null || infosFlagsProps.visualFlags & 1 << cast(rtVisual, Int) != 0;
                     }
                 }
             }
         }
-        if (var172 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != 3 && curLevelMap.infos.group != 1) {
+        if (flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != 3 && curLevelMap.infos.group != 1) {
             this.cm.__add(function() {
-        var var2: Null<Bool> = true;
-        if (var2 == null) {
-            var2 = false;
+        var value: Null<Bool> = true;
+        if (value == null) {
+            value = false;
         }
-        (new en.inter.DarknessRemover(pr.Game.ME.curLevel, lever.cx, lever.cy, cast 5, var2)).init();
+        (new en.inter.DarknessRemover(pr.Game.ME.curLevel, lever.cx, lever.cy, cast 5, value)).init();
     }, 0, null);
         }
         this.cm.__add(function(): Void {
@@ -178,7 +178,7 @@ class SecretExitOpening extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        var var10: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         tw2.create_((function():Dynamic { return curLevelViewport.zoom; }:Void->Dynamic), (function(v:Dynamic):Void { curLevelViewport.set_zoom(cast(v,Float)); }:Dynamic->Void), null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);

@@ -37,12 +37,12 @@ class Observatory extends Astrolab {
             if (m.customId.indexOf("battleZone4", null) != -1) {
                 super.addTile(this.groupBackWalls, "testObservatory_b", r.x + m.cx, r.y + m.cy + m.height - 1, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
                 super.addTile(this.groupFrontWalls, "stoneObservatory", r.x + m.cx - 1, r.y + m.cy + m.height - 1 - 10, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
-                var groupMainProps2: StaticGeometryGroup = this.groupMainProps;
+                var groupMainProps: StaticGeometryGroup = this.groupMainProps;
                 var tile: h2d.Tile = this.level.slib.getTile("telescopeObservatory", 0, 0.0, 1.0, null);
                 var fx: Float = r.x + m.cx - 2;
                 var px: Int = Std.int(fx) * 24;
                 var fy: Float = r.y + m.cy + m.height;
-                super.addPixelTile(groupMainProps2, tile, px, Std.int(fy) * 24 - 1, null, null, null, null, null, null);
+                super.addPixelTile(groupMainProps, tile, px, Std.int(fy) * 24 - 1, null, null, null, null, null, null);
                 super.addTile(this.groupBackWalls, "posterObservatory", r.x + m.cx + m.width - 2, r.y + m.cy + m.height - 3, cast 1, cast 1, cast 1, cast 1, null, null, null, null, null, null);
             }
         }

@@ -68,19 +68,19 @@ class ShovelCampFire extends en.Interactive {
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
         this.fire = hSprite;
         this._level.scroller.addChildAt(this.fire, Const.DP_ROOM_MAIN_FX);
-        var fire2: HSprite = this.fire;
-        fire2.x = (this.cx + this.xr) * 24.0;
-        fire2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var fire: HSprite = this.fire;
+        fire.x = (this.cx + this.xr) * 24.0;
+        fire.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var firePivot: SpritePivot = this.fire.pivot;
         firePivot.centerFactorX = 0.6;
         firePivot.centerFactorY = 0.5;
@@ -88,9 +88,9 @@ class ShovelCampFire extends en.Interactive {
         firePivot.isUndefined = false;
         this.fire.get_anim().play("fxLHFireSmall", null, null).loop(null);
         var anim: AnimManager = this.fire.get_anim();
-        var var88: Float = 0.4 + Math.random() * 0.19999999999999996;
+        var speed: Float = 0.4 + Math.random() * 0.19999999999999996;
         if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = var88;
+            anim.stack[anim.stack.length - 1].speed = speed;
         }
         (cast this.fire.addShader(new GradientHiLo(16753152, 16769570, null)) : GradientHiLo);
         this.fireSfx = this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_shovelknight_campfire.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
@@ -108,12 +108,12 @@ class ShovelCampFire extends en.Interactive {
             return;
         }
         super.colorBlink(16767334, cast 1, 0.25);
-        var life2: Int = this.life;
+        var life: Int = this.life;
         var i: tool.InventItem;
         var id: en.inter.ItemDrop;
         var id1: en.inter.ItemDrop;
         var id11: en.inter.ItemDrop;
-        switch (life2) {
+        switch (life) {
             case 0:
                 i = tool.InventItem.fromItem("BigGem", null);
                 id = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
@@ -195,15 +195,15 @@ class ShovelCampFire extends en.Interactive {
     public override function onDie(): Void {
         var fx2: Fx = this._level.fx;
         fx2.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var random2: Int = Std.random(4);
-        var var19: hxd.res.Sound = switch (random2) {
+        var lAudio: LevelAudio = this._level.lAudio;
+        var random: Int = Std.random(4);
+        var itemBreak: hxd.res.Sound = switch (random) {
             case 0: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break1.wav", hxd.res.Sound) : hxd.res.Sound);
             case 1: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break2.wav", hxd.res.Sound) : hxd.res.Sound);
             case 2: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break3.wav", hxd.res.Sound) : hxd.res.Sound);
             default: (cast hxd.Res.get_loader().loadCache("sfx/env/item_break4.wav", hxd.res.Sound) : hxd.res.Sound);
         }
-        lAudio2.playEventAt(var19, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
         super.onDie();
     }
 

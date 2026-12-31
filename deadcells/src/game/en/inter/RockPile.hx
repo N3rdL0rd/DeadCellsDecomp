@@ -35,22 +35,22 @@ class RockPile extends en.Interactive {
             a = i / (n - 1) * 6.28 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
             var d: Float;
             d = 3.0 + Math.random() * 10.0;
-            var slib2: SpriteLib;
-            slib2 = this._level.slib;
-            var rtSpriteRandom14: ((Int) -> Int) = null;
-            var rtSpriteParent33: h2d.Object = null;
-            var rtSpriteZero14: Int = 0;
-            if (rtSpriteZero14 < 0 || !slib2.groups.exists("gravatsParticle") || (slib2.groups.get("gravatsParticle") : LibGroup).frames.length <= rtSpriteZero14) {
+            var slib: SpriteLib;
+            slib = this._level.slib;
+            var rtSpriteRandom: ((Int) -> Int) = null;
+            var rtSpriteParent: h2d.Object = null;
+            var rtSpriteZero: Int = 0;
+            if (rtSpriteZero < 0 || !slib.groups.exists("gravatsParticle") || (slib.groups.get("gravatsParticle") : LibGroup).frames.length <= rtSpriteZero) {
                 throw "Unknown group " + "gravatsParticle";
             }
-            var var109: Null<Int> = (rtSpriteRandom14 == null ? Std.random : rtSpriteRandom14)((slib2.groups.get("gravatsParticle") : LibGroup).frames.length);
-            var rtSpriteSmooth33: Null<Bool> = null;
-            if (var109 == null) {
-                var109 = 0;
+            var n2: Null<Int> = (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((slib.groups.get("gravatsParticle") : LibGroup).frames.length);
+            var rtSpriteSmooth: Null<Bool> = null;
+            if (n2 == null) {
+                n2 = 0;
             }
-            e = new HSprite(slib2, "gravatsParticle", var109);
-            if (rtSpriteParent33 != null) {
-                rtSpriteParent33.addChild(e);
+            e = new HSprite(slib, "gravatsParticle", n2);
+            if (rtSpriteParent != null) {
+                rtSpriteParent.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -58,19 +58,19 @@ class RockPile extends en.Interactive {
             ePivot.centerFactorY = 0.0;
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (rtSpriteSmooth33 != null) {
-                e.smooth = rtSpriteSmooth33;
+            if (rtSpriteSmooth != null) {
+                e.smooth = rtSpriteSmooth;
             }
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK_FX);
-            var var121: Float;
-            var121 = Math.random() * 0.3;
-            var var126: Float;
-            var126 = Std.random(2) * 2 - 1;
-            e.rotation = var121 * var126;
-            var var132: Float;
-            var132 = 0.9 + Math.random() * 0.20000000000000007;
-            e.scaleX = var132;
-            e.scaleY = var132;
+            var value: Float;
+            value = Math.random() * 0.3;
+            var value2: Float;
+            value2 = Std.random(2) * 2 - 1;
+            e.rotation = value * value2;
+            var scaleX: Float;
+            scaleX = 0.9 + Math.random() * 0.20000000000000007;
+            e.scaleX = scaleX;
+            e.scaleY = scaleX;
             var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             ePivot2.centerFactorX = 0.5;
@@ -82,12 +82,12 @@ class RockPile extends en.Interactive {
                 e.y = this.hole.y;
                                 e.set(null, "gravatsRock");
             } else {
-                var var225: Float;
-                var225 = this.hole.x + Math.cos(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);
-                var var239: Float;
-                var239 = this.hole.y + Math.sin(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);
-                e.x = var225;
-                e.y = var239;
+                var x2: Float;
+                x2 = this.hole.x + Math.cos(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);
+                var y2: Float;
+                y2 = this.hole.y + Math.sin(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);
+                e.x = x2;
+                e.y = y2;
             }
             this.blocks.push({ e: e, x: e.x, y: e.y, fixed: true, onGround: false, dx: cast 0, dy: cast 0 });
         }
@@ -119,20 +119,20 @@ class RockPile extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-    var story2: tool.StoryManager = (this._level == null ? null : this._level.game.user).story;
-    var var7: Null<Int>;
-    if (story2.counters.exists("kingKilled")) {
-        var7 = story2.counters.get("kingKilled");
+    var story: tool.StoryManager = (this._level == null ? null : this._level.game.user).story;
+    var counter: Null<Int>;
+    if (story.counters.exists("kingKilled")) {
+        counter = story.counters.get("kingKilled");
     } else {
-        var7 = 0;
+        counter = 0;
     }
-    var var40: Bool;
-    if (var7 == 1) {
-        var40 = (this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("KingDefault") ? false : true;
+    var visible: Bool;
+    if (counter == 1) {
+        visible = (this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("KingDefault") ? false : true;
     } else {
-        var40 = false;
+        visible = false;
     }
-    this.visible = var40;
+    this.visible = visible;
     super.postUpdate();
     var spr2: HSprite = this.spr;
     spr2.x -= 10.0;
@@ -148,21 +148,21 @@ class RockPile extends en.Interactive {
         if (this.cd.fastCheck.exists(1163919360)) {
             var eE3: HSprite;
             eE3 = e.e;
-            var var70: Float;
-            var70 = tool.Cooldown.inlineL243(eE3.x, Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
-            eE3.x = var70;
+            var inlineL243: Float;
+            inlineL243 = tool.Cooldown.inlineL243(eE3.x, Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
+            eE3.x = inlineL243;
             var eE4: HSprite;
             eE4 = e.e;
-            var var94: Float;
-            var94 = tool.Cooldown.inlineL243(eE4.y, Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
-            eE4.y = var94;
+            var inlineL243_2: Float;
+            inlineL243_2 = tool.Cooldown.inlineL243(eE4.y, Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
+            eE4.y = inlineL243_2;
         }
         i++;
     }
     if (this.cd.fastCheck.exists(1163919360)) {
         var spr3: HSprite = this.spr;
-        var var112: Float = tool.Cooldown.inlineL243(spr3.x, Math.cos(pr.Game.ME.ftime * 1.5), this.cd, 1163919360);
-        spr3.x = var112;
+        var inlineL243_3: Float = tool.Cooldown.inlineL243(spr3.x, Math.cos(pr.Game.ME.ftime * 1.5), this.cd, 1163919360);
+        spr3.x = inlineL243_3;
     }
 }
 
@@ -172,12 +172,12 @@ class RockPile extends en.Interactive {
             if (e.fixed) {
                 continue;
             }
-            var var10: LevelMap = (this._level == null ? null : this._level.map);
-            var var4: Int;
-            var4 = Std.int(e.x / 24.0);
-            var var43: Int;
-            var43 = Std.int((e.y + 2.0) / 24.0);
-            if (!(var10.hasColl(var4, var43))) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var n: Int;
+            n = Std.int(e.x / 24.0);
+            var n2: Int;
+            n2 = Std.int((e.y + 2.0) / 24.0);
+            if (!(levelMap.hasColl(n, n2))) {
                 e.onGround = false;
             }
             if (!e.onGround) {
@@ -188,45 +188,45 @@ class RockPile extends en.Interactive {
             e.dx *= 0.96;
             e.dy *= 0.96;
             var eE: HSprite = e.e;
-            var rotation2: Float = eE.rotation;
-            var var74: Float = e.dx * 0.03;
-            var var129: Bool;
+            var rotation: Float = eE.rotation;
+            var value: Float = e.dx * 0.03;
+            var flag: Bool;
             if (this._level != null) {
-                var var17: LevelMap = (this._level == null ? null : this._level.map);
-                if (var17 != null) {
-                    var var79: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var79.hasColl(this.cx, this.cy + 1)) {
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                if (levelMap2 != null) {
+                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                    if (levelMap3.hasColl(this.cx, this.cy + 1)) {
                         if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            var129 = true;
+                            flag = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var var111: LevelMap = (this._level == null ? null : this._level.map);
-                            var129 = this.cx >= 0 && this.cx < var111.wid && this.cy >= 0 && this.cy < var111.hei && var111.collisions[this.cx + this.cy * var111.wid] & 512 != 0;
+                            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                            flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
-                            var129 = false;
+                            flag = false;
                         }
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var var111: LevelMap = (this._level == null ? null : this._level.map);
-                        var129 = this.cx >= 0 && this.cx < var111.wid && this.cy >= 0 && this.cy < var111.hei && var111.collisions[this.cx + this.cy * var111.wid] & 512 != 0;
+                        var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
-                        var129 = false;
+                        flag = false;
                     }
                 } else {
-                    var129 = false;
+                    flag = false;
                 }
             } else {
-                var129 = false;
+                flag = false;
             }
-            eE.rotation = rotation2 + (var74 < 0.0 ? -var74 : var74) * (var129 ? 1.0 : 0.5);
-            var var168: Bool;
+            eE.rotation = rotation + (value < 0.0 ? -value : value) * (flag ? 1.0 : 0.5);
+            var hasColl: Bool;
             if (!e.onGround) {
-                var var140: LevelMap = (this._level == null ? null : this._level.map);
-                var var145: Int = Std.int(e.x / 24.0);
-                var var151: Int = Std.int((e.y + 2.0) / 24.0);
-                var168 = var140.hasColl(var145, var151);
+                var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                var n3: Int = Std.int(e.x / 24.0);
+                var n4: Int = Std.int((e.y + 2.0) / 24.0);
+                hasColl = levelMap5.hasColl(n3, n4);
             } else {
-                var168 = false;
+                hasColl = false;
             }
-            if (var168) {
+            if (hasColl) {
                 e.dy = 0.0;
                 e.onGround = true;
             }

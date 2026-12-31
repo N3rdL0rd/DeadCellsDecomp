@@ -49,9 +49,9 @@ class Homing extends en.Bullet {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.canHome()) {
-            var target2: Entity = this.target;
-            var var4: Float = (target2 == null ? 0.0 : Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target2.cx + target2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-            this.ang = var4;
+            var target: Entity = this.target;
+            var ang: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target.cx + target.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            this.ang = ang;
         } else {
             this.onCantHome();
         }

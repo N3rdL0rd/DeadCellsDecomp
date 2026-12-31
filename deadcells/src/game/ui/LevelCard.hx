@@ -46,31 +46,31 @@ class LevelCard {
                 }
             }
         }
-        var var11: Null<Int> = 0;
-        var var13: Null<Float> = 0.5;
-        var var14: Null<Float> = 0.5;
-        var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object = null;
-        if (var14 == null) {
-            var14 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        var zzSmooth: Null<Bool> = null;
+        var zzParent: h2d.Object = null;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var13 == null) {
-            var13 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var11 == null) {
-            var11 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var frame: HSprite = new HSprite(Assets.ui, frameName, var11);
-        if (zzParent0 != null) {
-            zzParent0.addChild(frame);
+        var frame: HSprite = new HSprite(Assets.ui, frameName, n);
+        if (zzParent != null) {
+            zzParent.addChild(frame);
         }
         var framePivot: SpritePivot = frame.pivot;
-        framePivot.centerFactorX = cast(var13, Float);
-        framePivot.centerFactorY = cast(var14, Float);
+        framePivot.centerFactorX = cast(centerFactorX, Float);
+        framePivot.centerFactorY = cast(centerFactorY, Float);
         framePivot.usingFactor = true;
         framePivot.isUndefined = false;
-        if (zzSmooth0 != null) {
-            frame.smooth = zzSmooth0;
+        if (zzSmooth != null) {
+            frame.smooth = zzSmooth;
         }
         frame.x = width * 0.5;
         frame.y = height * 0.5;
@@ -98,9 +98,9 @@ class LevelCard {
             o.y = v;
         }
         var levelCard: h2d.Object = new h2d.Object(null);
-        var var9: Int = LevelCard.CARD_MAX_WIDTH;
-        var var11: Int = LevelCard.CARD_MAX_HEIGHT;
-        this.levelLogoBitmap.tile.setSize(((width < var9 ? width : var9)), (height < var11 ? height : var11));
+        var cardMaxWidth: Int = LevelCard.CARD_MAX_WIDTH;
+        var cardMaxHeight: Int = LevelCard.CARD_MAX_HEIGHT;
+        this.levelLogoBitmap.tile.setSize(((width < cardMaxWidth ? width : cardMaxWidth)), (height < cardMaxHeight ? height : cardMaxHeight));
         levelCard.addChild(this.levelLogoBitmap);
         if (locked) {
             var zzSmooth1: Null<Bool> = null;
@@ -123,25 +123,25 @@ class LevelCard {
             bgPivot2.usingFactor = true;
             bgPivot2.isUndefined = false;
             var bgColor: h3d.Vector = bg.color;
-            var var30: Null<Float> = 1.0;
-            if (var30 == null) {
-                var30 = 1.0;
+            var value: Null<Float> = 1.0;
+            if (value == null) {
+                value = 1.0;
             }
-            var var15: Int = Std.int(cast(var30, Float) * 255.0) << 24 | 0;
-            bgColor.x = (var15 >> 16 & 255) / 255.0;
-            bgColor.y = (var15 >> 8 & 255) / 255.0;
-            bgColor.z = (var15 & 255) / 255.0;
-            bgColor.w = (var15 >>> 24) / 255.0;
+            var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+            bgColor.x = (n >> 16 & 255) / 255.0;
+            bgColor.y = (n >> 8 & 255) / 255.0;
+            bgColor.z = (n & 255) / 255.0;
+            bgColor.w = (n >>> 24) / 255.0;
             bg.alpha = 0.5;
             bg.scaleX = width;
             bg.scaleY = height;
             levelCard.addChild(bg);
             var logo: h2d.Bitmap = this.getLevelLogo();
             if (logo != null) {
-                var var95: Float;
-                var95 = 2.0 * scale;
-                logo.scaleX = var95;
-                logo.scaleY = var95;
+                var scaleX: Float;
+                scaleX = 2.0 * scale;
+                logo.scaleX = scaleX;
+                logo.scaleY = scaleX;
                 logo.x = width * 0.5;
                 logo.y = height * 0.5;
                 levelCard.addChild(logo);
@@ -165,32 +165,32 @@ class LevelCard {
             this.levelLogoBitmap.set_filter(logoFilter);
         } else {
             if (showTitle) {
-                var var39: Null<Int>;
-                var39 = 0;
-                var var121: Null<Float>;
-                var121 = 0.5;
-                var var123: Null<Float>;
-                var123 = 0.5;
-                if (var123 == null) {
-                    var123 = 0.0;
+                var n2: Null<Int>;
+                n2 = 0;
+                var centerFactorX: Null<Float>;
+                centerFactorX = 0.5;
+                var centerFactorY: Null<Float>;
+                centerFactorY = 0.5;
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var121 == null) {
-                    var121 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
-                if (var39 == null) {
-                    var39 = 0;
+                if (n2 == null) {
+                    n2 = 0;
                 }
                 var nameBg: HSprite;
                 var zzSmooth2: Null<Bool> = null;
-                nameBg = new HSprite(Assets.ui, "worldMapFrameRamp", var39);
+                nameBg = new HSprite(Assets.ui, "worldMapFrameRamp", n2);
                 var zzParent2: h2d.Object = null;
                 if (zzParent2 != null) {
                     zzParent2.addChild(nameBg);
                 }
                 var nameBgPivot: SpritePivot;
                 nameBgPivot = nameBg.pivot;
-                nameBgPivot.centerFactorX = cast(var121, Float);
-                nameBgPivot.centerFactorY = cast(var123, Float);
+                nameBgPivot.centerFactorX = cast(centerFactorX, Float);
+                nameBgPivot.centerFactorY = cast(centerFactorY, Float);
                 nameBgPivot.usingFactor = true;
                 nameBgPivot.isUndefined = false;
                 if (zzSmooth2 != null) {
@@ -206,10 +206,10 @@ class LevelCard {
                 levelName.maxWidthWanted = width * 0.7;
                 levelName.onResize();
                 if (Std.int(levelName.get_textWidth() * levelName.scaleX) > width * 0.9) {
-                    var var171: Float;
-                    var171 = levelName.scaleX * (width * 0.9 / Std.int((levelName.get_textWidth() * levelName.scaleX)));
-                    levelName.scaleX = var171;
-                    levelName.scaleY = var171;
+                    var scaleX2: Float;
+                    scaleX2 = levelName.scaleX * (width * 0.9 / Std.int((levelName.get_textWidth() * levelName.scaleX)));
+                    levelName.scaleX = scaleX2;
+                    levelName.scaleY = scaleX2;
                 }
                 setX(levelName, width * 0.5 - Std.int((levelName.get_textWidth() * levelName.scaleX)) * 0.5);
                 setY(levelName, height * 0.75 - Std.int((levelName.get_textHeight() * levelName.scaleY)) * 0.5);

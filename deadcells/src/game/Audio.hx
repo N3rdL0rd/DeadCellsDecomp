@@ -228,19 +228,19 @@ class Audio extends Process {
             return;
         }
         if (this.musicOverride.duration < position) {
-            var var5: Float = position - this.musicOverride.duration * Math.floor(position / this.musicOverride.duration);
+            var value: Float = position - this.musicOverride.duration * Math.floor(position / this.musicOverride.duration);
             var musicOverrideDuration: Float = this.musicOverride.duration;
-            var var19: Float;
-            if (var5 < 0.0) {
-                var19 = 0.0;
+            var musicOverrideDuration2: Float;
+            if (value < 0.0) {
+                musicOverrideDuration2 = 0.0;
             } else {
-                if (musicOverrideDuration < var5) {
-                    var19 = musicOverrideDuration;
+                if (musicOverrideDuration < value) {
+                    musicOverrideDuration2 = musicOverrideDuration;
                 } else {
-                    var19 = var5;
+                    musicOverrideDuration2 = value;
                 }
             }
-            position = var19;
+            position = musicOverrideDuration2;
         }
         this.musicOverride.set_position(position);
     }
@@ -260,8 +260,8 @@ class Audio extends Process {
         var c: hxd.snd.Channel = snd.play(null, volume, this.sfxNpcChanGroup, this.speechEventSoundGroup);
         if (pitch != 1.0) {
             var e: hxd.snd.effect.Pitch = new hxd.snd.effect.Pitch();
-            var var18: Float = (pitch != null ? cast(pitch, Float) : 0.95 + Math.random() * 0.1);
-            e.value = var18;
+            var pitch2: Float = (pitch != null ? cast(pitch, Float) : 0.95 + Math.random() * 0.1);
+            e.value = pitch2;
             (cast c.addEffect(e) : hxd.snd.effect.Pitch);
         }
     }

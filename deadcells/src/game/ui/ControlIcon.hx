@@ -49,59 +49,59 @@ class ControlIcon extends h2d.Object {
     }
 
     public function setAction(act: Int): Void {
-        var var19: Null<Int> = null;
-        var var21: tool.MainKey;
+        var n: Null<Int> = null;
+        var mK_Gamepad: tool.MainKey;
         this.act = act;
-        var controller2: tool.Controller = Boot.ME.controller;
-        if (controller2.mainMode == tool.MainMode.MM_Gamepad) {
-            var var11: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
-            var var2: Int = var11.padA[act];
-            var var33: Null<Int>;
-            if (var2 < 0) {
-                var33 = null;
+        var controller: tool.Controller = Boot.ME.controller;
+        if (controller.mainMode == tool.MainMode.MM_Gamepad) {
+            var bindings: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+            var padA: Int = bindings.padA[act];
+            var n2: Null<Int>;
+            if (padA < 0) {
+                n2 = null;
             } else {
-                var19 = var2;
-                var33 = var19;
+                n = padA;
+                n2 = n;
             }
-            var var34: Int = cast(var19, Int);
-            if (var34 >= 0 && var34 < 28) {
-                var21 = tool.MainKey.MK_Gamepad(var19);
+            var n3: Int = cast(n, Int);
+            if (n3 >= 0 && n3 < 28) {
+                mK_Gamepad = tool.MainKey.MK_Gamepad(n);
             } else {
-                var var15: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
-                var var39: Int = var15.padB[act];
-                var var25: Null<Int> = (var39 < 0 ? null : var39);
-                var var43: Int = cast(var25, Int);
-                if (var43 >= 0 && var43 < 28) {
-                    var21 = tool.MainKey.MK_Gamepad(var25);
+                var bindings2: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+                var padB: Int = bindings2.padB[act];
+                var padB2: Null<Int> = (padB < 0 ? null : padB);
+                var padB3: Int = cast(padB2, Int);
+                if (padB3 >= 0 && padB3 < 28) {
+                    mK_Gamepad = tool.MainKey.MK_Gamepad(padB2);
                 } else {
-                    var var23: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
-                    var var48: Int = var23.padC[act];
-                    var var28: Null<Int> = (var48 < 0 ? null : var48);
-                    var var52: Int = cast(var28, Int);
-                    var21 = (var52 >= 0 && var52 < 28 ? tool.MainKey.MK_Gamepad(var28) : tool.MainKey.MK_Gamepad(var33));
+                    var bindings3: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+                    var padC: Int = bindings3.padC[act];
+                    var padC2: Null<Int> = (padC < 0 ? null : padC);
+                    var padC3: Int = cast(padC2, Int);
+                    mK_Gamepad = (padC3 >= 0 && padC3 < 28 ? tool.MainKey.MK_Gamepad(padC2) : tool.MainKey.MK_Gamepad(n2));
                 }
             }
         } else {
-            var var55: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
-            var var59: Int = var55.primary[act];
-            var var64: Null<Int> = (var59 < 0 ? null : var59);
-            if (cast(var64, Int) >= 0) {
-                var21 = tool.MainKey.MK_Keyboard(var64);
+            var bindings4: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+            var primary: Int = bindings4.primary[act];
+            var primary2: Null<Int> = (primary < 0 ? null : primary);
+            if (cast(primary2, Int) >= 0) {
+                mK_Gamepad = tool.MainKey.MK_Keyboard(primary2);
             } else {
-                var var68: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
-                var var72: Int = var68.secondary[act];
-                var var77: Null<Int> = (var72 < 0 ? null : var72);
-                if (cast(var77, Int) >= 0) {
-                    var21 = tool.MainKey.MK_Keyboard(var77);
+                var bindings5: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+                var secondary: Int = bindings5.secondary[act];
+                var secondary2: Null<Int> = (secondary < 0 ? null : secondary);
+                if (cast(secondary2, Int) >= 0) {
+                    mK_Gamepad = tool.MainKey.MK_Keyboard(secondary2);
                 } else {
-                    var var81: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
-                    var var85: Int = var81.third[act];
-                    var var90: Null<Int> = (var85 < 0 ? null : var85);
-                    var21 = (cast(var90, Int) >= 0 ? tool.MainKey.MK_Keyboard(var90) : tool.MainKey.MK_Keyboard(var64));
+                    var bindings6: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+                    var third: Int = bindings6.third[act];
+                    var third2: Null<Int> = (third < 0 ? null : third);
+                    mK_Gamepad = (cast(third2, Int) >= 0 ? tool.MainKey.MK_Keyboard(third2) : tool.MainKey.MK_Keyboard(primary2));
                 }
             }
         }
-        this.setKey(var21);
+        this.setKey(mK_Gamepad);
         if (this.parentContainer != null) {
             this.parentContainer.contentChanged(this);
         }
@@ -121,7 +121,7 @@ class ControlIcon extends h2d.Object {
         inline function setX(o: h2d.Object, v: Float): Void {
             o.x = v;
         }
-        var var34: String;
+        var str: String;
         super.removeChildren();
         this.id = id;
         this.width = this.height = 0.0;
@@ -133,13 +133,13 @@ class ControlIcon extends h2d.Object {
         var k: String = Assets.getControlId(id);
         if (k != null) {
             var t: h2d.Tile = Assets.ui.getTile(k);
-            var var3: Float = this.yr;
+            var yr: Float = this.yr;
             t.dx = -Std.int(this.xr * t.width);
-            t.dy = -Std.int(var3 * t.height);
+            t.dy = -Std.int(yr * t.height);
             var bmp: h2d.Bitmap = new h2d.Bitmap(t, this);
-            var3 = this.get_pixelScale();
-            bmp.scaleX = var3;
-            bmp.scaleY = var3;
+            yr = this.get_pixelScale();
+            bmp.scaleX = yr;
+            bmp.scaleY = yr;
             this.width = t.width * bmp.scaleX;
             this.height = t.height * bmp.scaleY;
         } else {
@@ -159,10 +159,10 @@ class ControlIcon extends h2d.Object {
                     icon.drawCircle(w * 0.3, w * 0.3, w * 0.25);
                     var tf: Text = new Text(this, null, null);
                     if (padKeyA == null) {
-                        var34 = "?";
+                        str = "?";
                     } else {
-                        var var27: Int = cast(padKeyA, Int);
-                        var34 = switch (var27) {
+                        var padKeyA2: Int = cast(padKeyA, Int);
+                        str = switch (padKeyA2) {
                             case 12: "UP";
                             case 13: "DOWN";
                             case 14: "LEFT";
@@ -170,7 +170,7 @@ class ControlIcon extends h2d.Object {
                             default: "?";
                         }
                     }
-                    tf.set_text(var34);
+                    tf.set_text(str);
                     setX(tf, w * 0.5 - tf.get_textWidth() * tf.scaleX * 0.5);
                     setY(tf, this.y + w * 0.5 - tf.get_textHeight() * tf.scaleY * 0.5);
                     this.width = fmax(w, tf.get_textWidth() * tf.scaleX);
@@ -185,12 +185,12 @@ class ControlIcon extends h2d.Object {
                     }
                     var tf1: h2d.Text = new h2d.Text(Assets.buttonFont, null);
                     tf1.set_textColor(0);
-                    var keyName2: String = Options.keyName(cast(code, Int));
-                    tf1.set_text(keyName2);
+                    var keyName: String = Options.keyName(cast(code, Int));
+                    tf1.set_text(keyName);
                     tf1.scaleX = 1.0;
                     tf1.scaleY = 1.0;
-                    var var112: Int = Math.ceil(tf1.get_textWidth() * tf1.scaleX) + 4;
-                    this.width = ((var112 > 16 ? var112 : 16) : Int);
+                    var n: Int = Math.ceil(tf1.get_textWidth() * tf1.scaleX) + 4;
+                    this.width = ((n > 16 ? n : 16) : Int);
                     this.height = 16.0;
                     setX(tf1, Std.int((this.width - tf1.get_textWidth() * tf1.scaleX) * 0.5));
                     var leftName: String = "keyboardLeft";
@@ -214,13 +214,13 @@ class ControlIcon extends h2d.Object {
                     var tileGroup: h2d.TileGroup = new h2d.TileGroup(assetsUi.pages[0], this);
                     var tile2: h2d.Tile = Assets.ui.getTile(leftName, 0, 0, 0);
                     tileGroup.content.addTransform(0, 0, 1.0, 1.0, 0.0, tileGroup.curColor, tile2);
-                    var width2: Int = Std.int(this.width);
+                    var width: Int = Std.int(this.width);
                     var tile3: h2d.Tile = Assets.ui.getTile(rightName, 0, 1, 0);
-                    tileGroup.content.addTransform(width2, 0, 1.0, 1.0, 0.0, tileGroup.curColor, tile3);
+                    tileGroup.content.addTransform(width, 0, 1.0, 1.0, 0.0, tileGroup.curColor, tile3);
                     if (this.width > 16.0) {
-                        var var163: Float = this.width - 16.0;
+                        var value: Float = this.width - 16.0;
                         var tile4: h2d.Tile = Assets.ui.getTile(middleName);
-                        tileGroup.content.addTransform(8, 0, var163, 1.0, 0.0, tileGroup.curColor, tile4);
+                        tileGroup.content.addTransform(8, 0, value, 1.0, 0.0, tileGroup.curColor, tile4);
                     }
                     super.addChild(tf1);
                     tileGroup.x -= this.width * this.xr;

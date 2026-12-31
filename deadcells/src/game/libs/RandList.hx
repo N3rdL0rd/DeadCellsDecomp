@@ -107,13 +107,13 @@ class RandList {
     }
 
     public function filteredDraw(filter: ((Dynamic) -> Bool), rndFunc: ((Int) -> Int)): Dynamic {
-        var var3: Array<{ var proba: Int; var value: Dynamic; }> = ([] : Array<{ var proba: Int; var value: Dynamic; }>);
-        for (var10 in this.drawList) {
-            if (filter(var10.value)) {
-                var3.push(var10);
+        var list: Array<{ var proba: Int; var value: Dynamic; }> = ([] : Array<{ var proba: Int; var value: Dynamic; }>);
+        for (item in this.drawList) {
+            if (filter(item.value)) {
+                list.push(item);
             }
         }
-        var fList: Array<{ var proba: Int; var value: Dynamic; }> = var3;
+        var fList: Array<{ var proba: Int; var value: Dynamic; }> = list;
         var total: Int = 0;
         var e: { var proba: Int; var value: Dynamic; } = null;
         for (e_it in fList) {

@@ -47,72 +47,72 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         switch (optionsDiveAttackBind) {
             case 0:
                 var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-                var var112: Bool = heroController.isPressed(0);
-                var var267: Bool;
-                if (var112) {
+                var isPressed: Bool = heroController.isPressed(0);
+                var flag: Bool;
+                if (isPressed) {
                     var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
-                    var var121: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                    var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     heroController2.getMovementSticks(true);
                     var ctlBackvar137 = 12;
                     var ctlForwardvar137 = 10;
                     var leftDeadZone2: Null<Float> = heroController2.leftDeadZone;
-                    var var137: Float;
+                    var value: Float;
                     if (heroController2.isInputLocked()) {
-                        var137 = 0.0;
+                        value = 0.0;
                     } else if (heroController2.parent.isHeld(ctlBackvar137)) {
-                        var137 = -1.0 * var121;
+                        value = -1.0 * n;
                     } else if (heroController2.parent.isHeld(ctlForwardvar137)) {
-                        var137 = 1.0 * var121;
+                        value = 1.0 * n;
                     } else {
-                        var137 = 0.0;
+                        value = 0.0;
                     }
-                    var267 = var137 < 0.0;
+                    flag = value < 0.0;
                 } else {
-                    var267 = false;
+                    flag = false;
                 }
-                if (var267) {
+                if (flag) {
                     return true;
                 }
             case 1:
                 if (!this.hero.cd.fastCheck.exists(729808896)) {
                     var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
-                    var var278: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                    var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     heroController3.getMovementSticks(true);
                     var ctlBackvar296 = 12;
                     var ctlForwardvar296 = 10;
                     var leftDeadZone3: Null<Float> = heroController3.leftDeadZone;
-                    var var296: Float;
+                    var value2: Float;
                     if (heroController3.isInputLocked()) {
-                        var296 = 0.0;
+                        value2 = 0.0;
                     } else if (heroController3.parent.isHeld(ctlBackvar296)) {
-                        var296 = -1.0 * var278;
+                        value2 = -1.0 * n2;
                     } else if (heroController3.parent.isHeld(ctlForwardvar296)) {
-                        var296 = 1.0 * var278;
+                        value2 = 1.0 * n2;
                     } else {
-                        var296 = 0.0;
+                        value2 = 0.0;
                     }
-                    if (var296 < 0.0) {
+                    if (value2 < 0.0) {
                         if (!this.hero.cd.fastCheck.exists(731906048)) {
                             this.hero.cd._setF(731906048, (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
                             var get3: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(731906048);
-                            var var474: Float = (get3 == null ? 0.0 : get3.frames);
-                            if (var474 / this.hero.cd.baseFps <= 0.1) {
+                            var frames: Float = (get3 == null ? 0.0 : get3.frames);
+                            if (frames / this.hero.cd.baseFps <= 0.1) {
                                 this.hero.cd._setF(729808896, 0.2 * this.hero.cd.baseFps, false);
                                 return true;
                             }
                         }
                     } else {
                         if (this.hero.cd.fastCheck.exists(731906048)) {
-                            var heroCd3: tool.Cooldown = this.hero.cd;
-                            heroCd3._unsetK(731906048);
+                            var heroCd: tool.Cooldown = this.hero.cd;
+                            heroCd._unsetK(731906048);
                         }
                     }
                 }
             case 2:
                 var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
-                var var609: Bool = heroController4.isPressed(12);
-                if (var609) {
+                var isPressed2: Bool = heroController4.isPressed(12);
+                if (isPressed2) {
                     if (this.hero.cd.fastCheck.exists(725614592)) {
                         return true;
                     }
@@ -120,8 +120,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                 }
             case 3:
                 var heroController5: tool.Controller.ControllerAccess = this.hero.controller;
-                var var731: Bool = heroController5.isPressed(36);
-                if (var731) {
+                var isPressed3: Bool = heroController5.isPressed(36);
+                if (isPressed3) {
                     return true;
                 }
             default:
@@ -131,64 +131,64 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function canUse(): Bool {
-        var var86: Bool;
+        var flag: Bool;
         if (super.canUse() && !this.hero.controlsLocked() && !this.hero.moveBlocked()) {
             var hero3: en.Hero = this.hero;
             if (hero3.collisionMode != CollisionMode.Ladder && hero3.collisionMode != CollisionMode.WallGrab) {
                 var hero2: en.Hero;
                 hero2 = this.hero;
-                var var23: Bool;
+                var flag2: Bool;
                 if (hero2._level != null) {
-                    var var8: LevelMap;
+                    var levelMap: LevelMap;
                     if (hero2._level == null) {
-                        var8 = null;
+                        levelMap = null;
                     } else {
-                        var8 = hero2._level.map;
+                        levelMap = hero2._level.map;
                     }
-                    if (var8 != null) {
-                        var var42: LevelMap;
+                    if (levelMap != null) {
+                        var levelMap2: LevelMap;
                         if (hero2._level == null) {
-                            var42 = null;
+                            levelMap2 = null;
                         } else {
-                            var42 = hero2._level.map;
+                            levelMap2 = hero2._level.map;
                         }
                         var cx2: Int;
                         cx2 = hero2.cx;
-                        var var44: Int;
-                        var44 = hero2.cy + 1;
-                        var var68: LevelMap;
-                        var var70: Int;
-                        var var71: Int;
-                        if ((cx2 >= 0 && cx2 < var42.wid && var44 >= 0 && var44 < var42.hei ? var42.collisions[cx2 + var44 * var42.wid] & 1 != 0 : true) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
-                            var23 = true;
+                        var n: Int;
+                        n = hero2.cy + 1;
+                        var levelMap3: LevelMap;
+                        var cx: Int;
+                        var cy: Int;
+                        if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                            flag2 = true;
                         } else {
                             if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
                                 if (hero2._level == null) {
-                                    var68 = null;
+                                    levelMap3 = null;
                                 } else {
-                                    var68 = hero2._level.map;
+                                    levelMap3 = hero2._level.map;
                                 }
-                                var70 = hero2.cx;
-                                var71 = hero2.cy;
-                                var23 = var70 >= 0 && var70 < var68.wid && var71 >= 0 && var71 < var68.hei && var68.collisions[var70 + var71 * var68.wid] & 512 != 0;
+                                cx = hero2.cx;
+                                cy = hero2.cy;
+                                flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                             } else {
-                                var23 = false;
+                                flag2 = false;
                             }
                         }
                     } else {
-                        var23 = false;
+                        flag2 = false;
                     }
                 } else {
-                    var23 = false;
+                    flag2 = false;
                 }
-                var86 = !var23;
+                flag = !flag2;
             } else {
-                var86 = true;
+                flag = true;
             }
         } else {
-            var86 = false;
+            flag = false;
         }
-        if (var86) {
+        if (flag) {
             if (!(this.hero.distToGroundCase() >= 1.5)) {
                 if (this.hero.affects[61].length <= 0 && !this.cd.fastCheck.exists(725614592)) {
                     return this.hero.ignoreGround != null && this.hero.ignoreGround.untilY > this.hero.cy + 1;
@@ -229,10 +229,10 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             map2 = this.hero._level.map;
             var heroCx: Int;
             heroCx = this.hero.cx;
-            var var102: Int;
-            var102 = this.hero.cy + i;
-            if (heroCx >= 0 && heroCx < map2.wid && var102 >= 0 && var102 < map2.hei) {
-                if (map2.collisions[heroCx + var102 * map2.wid] & 16 != 0) {
+            var n: Int;
+            n = this.hero.cy + i;
+            if (heroCx >= 0 && heroCx < map2.wid && n >= 0 && n < map2.hei) {
+                if (map2.collisions[heroCx + n * map2.wid] & 16 != 0) {
                     this.hero.ignoreGround = { cx: this.hero.cx, untilY: this.hero.cy + i };
                     break;
                 }
@@ -243,23 +243,23 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             map3 = this.hero._level.map;
             var heroCx2: Int;
             heroCx2 = this.hero.cx;
-            var var131: Int;
-            var131 = this.hero.cy + i;
-            var var50: Bool;
-            if (heroCx2 >= 0 && heroCx2 < map3.wid && var131 >= 0 && var131 < map3.hei) {
-                if (map3.collisions[heroCx2 + var131 * map3.wid] & 8 != 0) {
-                    if (map3.hasColl(heroCx2, var131 + 1)) {
-                        var50 = ({ var probeY: Int = var131 - 1; heroCx2 >= 0 && heroCx2 < map3.wid && probeY >= 0 && probeY < map3.hei && map3.collisions[heroCx2 + probeY * map3.wid] & 512 != 0; });
+            var n2: Int;
+            n2 = this.hero.cy + i;
+            var flag: Bool;
+            if (heroCx2 >= 0 && heroCx2 < map3.wid && n2 >= 0 && n2 < map3.hei) {
+                if (map3.collisions[heroCx2 + n2 * map3.wid] & 8 != 0) {
+                    if (map3.hasColl(heroCx2, n2 + 1)) {
+                        flag = ({ var probeY: Int = n2 - 1; heroCx2 >= 0 && heroCx2 < map3.wid && probeY >= 0 && probeY < map3.hei && map3.collisions[heroCx2 + probeY * map3.wid] & 512 != 0; });
                     } else {
-                        var50 = true;
+                        flag = true;
                     }
                 } else {
-                    var50 = false;
+                    flag = false;
                 }
             } else {
-                var50 = false;
+                flag = false;
             }
-            if (var50) {
+            if (flag) {
                 this.hero.ignoreGround = { cx: this.hero.cx, untilY: this.hero.cy + i };
                 break;
             }
@@ -275,23 +275,23 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         this.hero.enableRepelling();
         var high: Bool = height >= 1.0;
         var hasMeta: Bool = this.hero._level.game.user.itemMeta.hasPermanentItem("BreakableGroundKey");
-        var var152: Float;
+        var radius: Float;
         if (hasMeta) {
-            var var19: Null<Float>;
+            var radius2: Null<Float>;
             if (high) {
-                var19 = this.skillInfos.props.radius2;
+                radius2 = this.skillInfos.props.radius2;
             } else {
-                var19 = this.skillInfos.props.radius;
+                radius2 = this.skillInfos.props.radius;
             }
-            var152 = cast(var19, Float) * 2.0;
+            radius = cast(radius2, Float) * 2.0;
         } else {
             if (high) {
-                var152 = cast(this.skillInfos.props.radius2, Float);
+                radius = cast(this.skillInfos.props.radius2, Float);
             } else {
-                var152 = cast(this.skillInfos.props.radius, Float);
+                radius = cast(this.skillInfos.props.radius, Float);
             }
         }
-        var r: Int = Std.int(var152);
+        var r: Int = Std.int(radius);
         if (high) {
             this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/stomp_char2.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
         } else {
@@ -302,15 +302,15 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             color = 16754176;
         }
         if (high) {
-            var var185: Null<Float> = 0.15;
-            var var187: Null<Float> = 0.1;
-            if (var187 == null) {
-                var187 = 0.1;
+            var value: Null<Float> = 0.15;
+            var value2: Null<Float> = 0.1;
+            if (value2 == null) {
+                value2 = 0.1;
             }
-            if (var185 == null) {
-                var185 = 0.35;
+            if (value == null) {
+                value = 0.35;
             }
-            this.hero._level.fx.customMask(cast(color, Int), cast(var185, Float), 0.04, cast(var187, Float), cast(var187, Float) * 1.5, null);
+            this.hero._level.fx.customMask(cast(color, Int), cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }
         if (!this.hero._level.map.hasMarker("ReflectWater", this.hero.cx, this.hero.cy)) {
             var hero7: en.Hero = this.hero;
@@ -322,23 +322,23 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         FlashLight.create(this.hero._level, (hero8.cx + hero8.xr) * 24.0, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, cast(color, Int), 24 * r, 1.5, 1.5, null);
         this.hero._level.viewport.shakeS(0.5, 1.0, 0.3);
         for (ox in -r...(r + 1)) {
-            var var52:Bool;
+            var flag:Bool;
             if (this.hero.sightCheckCase(this.hero.cx + ox, this.hero.cy, (null:Null<Int>))) {
                 var hero11: en.Hero = this.hero;
-                var map2: LevelMap = hero11._level.map;
+                var map: LevelMap = hero11._level.map;
                 var hero12: en.Hero = this.hero;
-                var var256: Int = hero12.cx + ox;
+                var n: Int = hero12.cx + ox;
                 var hero13: en.Hero = this.hero;
-                var var259: Int = hero13.cy + 1;
-                if (var256 >= 0 && var256 < map2.wid && var259 >= 0 && var259 < map2.hei) {
-                    var52 = map2.collisions[var256 + var259 * map2.wid] & 1 != 0;
+                var n2: Int = hero13.cy + 1;
+                if (n >= 0 && n < map.wid && n2 >= 0 && n2 < map.hei) {
+                    flag = map.collisions[n + n2 * map.wid] & 1 != 0;
                 } else {
-                    var52 = true;
+                    flag = true;
                 }
             } else {
-                var52 = false;
+                flag = false;
             }
-            if (var52) {
+            if (flag) {
                 if (this.hero._level.map.hasMarker("ReflectWater", this.hero.cx, this.hero.cy)) {
                     if (ox != 0) {
                         var hero17: en.Hero = this.hero;
@@ -358,14 +358,14 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         }
         var dmg:Null<Float> = hasMeta ? ((high ? cast(this.skillInfos.props.power2, Float) + cast(this.skillInfos.props.buff2, Float) : cast(this.skillInfos.props.power, Float) + cast(this.skillInfos.props.buff, Float)) : Float) : (high ? this.skillInfos.props.power2 : this.skillInfos.props.power);
         if (height >= cast(this.skillInfos.props.threshold, Float)) {
-            var var336: Float = cast(dmg, Float);
-            dmg = var336 * cast(this.skillInfos.props.pct, Float);
+            var dmg2: Float = cast(dmg, Float);
+            dmg = dmg2 * cast(this.skillInfos.props.pct, Float);
         }
         var stomperDmgMult: Float;
         if (this.hero.inventory.hasItem("ASP_Stomper")) {
             var propsPrct: Dynamic = (cast Data.item.byId.get("ASP_Stomper") : Rows.ItemRow2).props.prct;
-            var var2D: libs.Rand = null;
-            var var3D: Bool = false;
+            var rand: libs.Rand = null;
+            var flag2: Bool = false;
             if (propsPrct == null) {
                 stomperDmgMult = 0.0;
             } else {
@@ -376,37 +376,37 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     case TBool:
                         stomperDmgMult = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var var15D: Array<Float>;
-                        var15D = propsPrct;
-                        if (var15D.length == 1) {
-                            if (var3D || Cdb.NO_RANDOM) {
-                                stomperDmgMult = var15D[0];
+                        var propsPrct2: Array<Float>;
+                        propsPrct2 = propsPrct;
+                        if (propsPrct2.length == 1) {
+                            if (flag2 || Cdb.NO_RANDOM) {
+                                stomperDmgMult = propsPrct2[0];
                             } else {
-                                var var41D: Float = var15D[0];
-                                var var19D: Float;
-                                if (var2D == null) {
-                                    var19D = 0.9 + Math.random() * 0.20000000000000007;
+                                var propsPrct3: Float = propsPrct2[0];
+                                var value3: Float;
+                                if (rand == null) {
+                                    value3 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var var51D: Float = (var2D.seed * 16807.0) % 2147483647.0;
-                                    var2D.seed = var51D;
-                                    var19D = 0.9 + ((Std.int(var51D) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                    rand.seed = seed;
+                                    value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var var63D: Float = var41D * var19D;
-                                stomperDmgMult = (Type.typeof(var15D[0]) == Type.ValueType.TInt ? Std.int((var63D > 0.0 ? var63D + 0.5 : (var63D < 0.0 ? var63D - 0.5 : 0.0))) : var63D);
+                                var value4: Float = propsPrct3 * value3;
+                                stomperDmgMult = (Type.typeof(propsPrct2[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
                             }
                         } else {
-                            if (var3D) {
-                                stomperDmgMult = (var15D[0] + var15D[1]) * 0.5;
+                            if (flag2) {
+                                stomperDmgMult = (propsPrct2[0] + propsPrct2[1]) * 0.5;
                             } else {
-                                if (var2D == null) {
-                                    var var94D: Float = var15D[0];
-                                    var var100D: Float = var15D[1];
-                                    stomperDmgMult = var94D + Math.random() * (var100D - var94D);
+                                if (rand == null) {
+                                    var propsPrct4: Float = propsPrct2[0];
+                                    var propsPrct5: Float = propsPrct2[1];
+                                    stomperDmgMult = propsPrct4 + Math.random() * (propsPrct5 - propsPrct4);
                                 } else {
-                                    var var110D: Float = var15D[0];
-                                    var var118D: Float = (var2D.seed * 16807.0) % 2147483647.0;
-                                    var2D.seed = var118D;
-                                    stomperDmgMult = var110D + ((Std.int(var118D) & 1073741823) : Int) % 10007 / 10007.0 * (var15D[1] - var110D);
+                                    var propsPrct6: Float = propsPrct2[0];
+                                    var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                    rand.seed = seed2;
+                                    stomperDmgMult = propsPrct6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPrct2[1] - propsPrct6);
                                 }
                             }
                         }
@@ -419,12 +419,12 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         } else {
             stomperDmgMult = 1.0;
         }
-        var var471: Float = cast(dmg, Float);
-        dmg = var471 * stomperDmgMult;
+        var dmg3: Float = cast(dmg, Float);
+        dmg = dmg3 * stomperDmgMult;
         var a: tool.atk.AttackData;
         for (element in this.hero._level.listCurrentQuadElements) {
             if (element.cx > this.hero.cx - 2 && element.cx < this.hero.cx + 2 && (element.cy == this.hero.cy + 1 || element.cy == this.hero.cy)) {
-                var var536: Bool;
+                var tr0_var361_2: Bool;
                 if (element.isBreakableByHero()) {
                     var hero21: Entity = this.hero;
                     var tr0_rtFlag0:Bool = false;
@@ -445,7 +445,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         tr0_var13 = false;
                     }
                     if (tr0_var13) {
-                        var536 = hero21.sightCheckCase(element.cx - 1, element.cy, (null : Null<Int>)) || hero21.sightCheckCase(element.cx + 1, element.cy, (null : Null<Int>));
+                        tr0_var361_2 = hero21.sightCheckCase(element.cx - 1, element.cy, (null : Null<Int>)) || hero21.sightCheckCase(element.cx + 1, element.cy, (null : Null<Int>));
                     } else {
                         var tr0_var95: Int = Std.int((hero21.cx + hero21.xr) * 24.0 / 24.0);
                         var tr0_var106: Int = Std.int(((hero21.cy + hero21.yr) * 24.0 - hero21.hei * 0.5) / 24.0);
@@ -571,7 +571,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                 tr0_var341 = true;
                             }
                             if (tr0_var341) {
-                                var536 = false;
+                                tr0_var361_2 = false;
                             } else {
                                 var tr0_var344: Int = tr0_var126 - tr0_var106;
                                 var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -736,7 +736,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                         }
                                     }
                                 }
-                                var536 = tr0_var361;
+                                tr0_var361_2 = tr0_var361;
                             }
                         } else {
                             var tr0_var598: Int = tr0_var95;
@@ -745,7 +745,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             var tr0_var601: Int = tr0_var126;
                             var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? hero21.isPositionEmptyWithoutOneWay : hero21.isPositionEmpty);
                             if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                                var536 = false;
+                                tr0_var361_2 = false;
                             } else {
                                 var tr0_var605: Int = tr0_var126 - tr0_var106;
                                 var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -802,33 +802,33 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                         }
                                     }
                                 }
-                                var536 = tr0_var626;
+                                tr0_var361_2 = tr0_var626;
                             }
                         }
                     }
                 } else {
-                    var536 = false;
+                    tr0_var361_2 = false;
                 }
-                if (var536) {
+                if (tr0_var361_2) {
                     var hero22: en.Hero = this.hero;
                     var brutalityTier2: Int = hero22.brutalityTier;
                     var survivalTier2: Int = hero22.survivalTier;
                     var tacticTier2: Int = hero22.tacticTier;
-                    var var1109: Int;
+                    var survivalTier: Int;
                     if (tacticTier2 < survivalTier2) {
-                        var1109 = survivalTier2;
+                        survivalTier = survivalTier2;
                     } else {
-                        var1109 = tacticTier2;
+                        survivalTier = tacticTier2;
                     }
                     var hero23: en.Hero = this.hero;
                     var alloc2 = ([dmg] : Array<Dynamic>);
-                    var var1116: Int;
-                    if (var1109 < brutalityTier2) {
-                        var1116 = brutalityTier2;
+                    var brutalityTier: Int;
+                    if (survivalTier < brutalityTier2) {
+                        brutalityTier = brutalityTier2;
                     } else {
-                        var1116 = var1109;
+                        brutalityTier = survivalTier;
                     }
-                    a = tool.atk.AttackUtils.createFromHero(hero23, alloc2, var1116);
+                    a = tool.atk.AttackUtils.createFromHero(hero23, alloc2, brutalityTier);
                     a.addTag(18);
                     a.addTag(14);
                     tool.atk.AttackUtils.hit(a, element);
@@ -840,35 +840,35 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         if (hero24._team == null) {
             e = null;
         } else {
-            var var1121: tool.Team = hero24._team;
-            e = var1121.opponentsIterator.reset(var1121);
+            var team: tool.Team = hero24._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e2: Entity = e.next();
-            var var52:Bool;
+            var flag:Bool;
             if (e2.canBeHitBy(this.hero)) {
                 var hero26: en.Hero = this.hero;
-                var var1127: Float;
+                var value5: Float;
                 if (e2 == null) {
-                    var1127 = 99999.0;
+                    value5 = 99999.0;
                 } else {
-                    var var1129: Float;
+                    var value6: Float;
                     if (e2 == null) {
-                        var1129 = 99999.0;
+                        value6 = 99999.0;
                     } else {
                         var half = 0.020833333333333332;
                         var dx = hero26.cx + hero26.xr - (e2.cx + e2.xr);
                         var dy = hero26.cy + hero26.yr - half * hero26.hei - (e2.cy + e2.yr - half * e2.hei);
-                        var1129 = dx * dx + dy * dy;
+                        value6 = dx * dx + dy * dy;
                     }
-                    var1127 = Math.sqrt(var1129);
+                    value5 = Math.sqrt(value6);
                 }
-                var52 = var1127 <= r + 1;
+                flag = value5 <= r + 1;
             } else {
-                var52 = false;
+                flag = false;
             }
-            var var1204: Bool;
-            if (var52) {
+            var tr1_var361_2: Bool;
+            if (flag) {
                 var hero27: Entity = this.hero;
                 var tr1_rtFlag0:Bool = false;
                 var tr1_rtLimit0:Null<Int> = null;
@@ -888,7 +888,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     tr1_var13 = false;
                 }
                 if (tr1_var13) {
-                    var1204 = hero27.sightCheckCase(e2.cx - 1, e2.cy, (null : Null<Int>)) || hero27.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
+                    tr1_var361_2 = hero27.sightCheckCase(e2.cx - 1, e2.cy, (null : Null<Int>)) || hero27.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
                     var tr1_var95: Int = Std.int((hero27.cx + hero27.xr) * 24.0 / 24.0);
                     var tr1_var106: Int = Std.int(((hero27.cy + hero27.yr) * 24.0 - hero27.hei * 0.5) / 24.0);
@@ -1014,7 +1014,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             tr1_var341 = true;
                         }
                         if (tr1_var341) {
-                            var1204 = false;
+                            tr1_var361_2 = false;
                         } else {
                             var tr1_var344: Int = tr1_var126 - tr1_var106;
                             var tr1_var345: Int = tr1_var115 - tr1_var95;
@@ -1179,7 +1179,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                     }
                                 }
                             }
-                            var1204 = tr1_var361;
+                            tr1_var361_2 = tr1_var361;
                         }
                     } else {
                         var tr1_var598: Int = tr1_var95;
@@ -1188,7 +1188,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         var tr1_var601: Int = tr1_var126;
                         var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? hero27.isPositionEmptyWithoutOneWay : hero27.isPositionEmpty);
                         if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
-                            var1204 = false;
+                            tr1_var361_2 = false;
                         } else {
                             var tr1_var605: Int = tr1_var126 - tr1_var106;
                             var tr1_var606: Int = tr1_var115 - tr1_var95;
@@ -1245,40 +1245,40 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                     }
                                 }
                             }
-                            var1204 = tr1_var626;
+                            tr1_var361_2 = tr1_var626;
                         }
                     }
                 }
             } else {
-                var52 = false;
-                var1204 = var52;
+                flag = false;
+                tr1_var361_2 = flag;
             }
-            if (var1204) {
+            if (tr1_var361_2) {
                 e2.setAffectS(16, 0.7);
                 var hero28: en.Hero = this.hero;
                 var dir:Int = (e2 == null ? hero28.dir : ((hero28.cx + hero28.xr) * 24.0 > (e2.cx + e2.xr) * 24.0 ? -1 : 1));
                 var direction:Float = dir;
-                var var1834 = (cast((null : Null<Bool>), Bool) ? (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1) : 0.2 + Math.random() * 0.09999999999999998);
-                e2.bump(direction * var1834, 0.0, null);
+                var value7 = (cast((null : Null<Bool>), Bool) ? (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1) : 0.2 + Math.random() * 0.09999999999999998);
+                e2.bump(direction * value7, 0.0, null);
                 var hero29: en.Hero = this.hero;
                 var brutalityTier3: Int = hero29.brutalityTier;
                 var survivalTier3: Int = hero29.survivalTier;
                 var tacticTier3: Int = hero29.tacticTier;
-                var var1846: Int;
+                var survivalTier4: Int;
                 if (tacticTier3 < survivalTier3) {
-                    var1846 = survivalTier3;
+                    survivalTier4 = survivalTier3;
                 } else {
-                    var1846 = tacticTier3;
+                    survivalTier4 = tacticTier3;
                 }
                 var hero6: en.Hero = this.hero;
                 var alloc3 = ([dmg] : Array<Dynamic>);
-                var var1854: Int;
-                if (var1846 < brutalityTier3) {
-                    var1854 = brutalityTier3;
+                var brutalityTier4: Int;
+                if (survivalTier4 < brutalityTier3) {
+                    brutalityTier4 = brutalityTier3;
                 } else {
-                    var1854 = var1846;
+                    brutalityTier4 = survivalTier4;
                 }
-                a = tool.atk.AttackUtils.createFromHero(hero6, alloc3, var1854);
+                a = tool.atk.AttackUtils.createFromHero(hero6, alloc3, brutalityTier4);
                 a.addTag(18);
                 a.addTag(14);
                 tool.atk.AttackUtils.hit(a, e2);
@@ -1291,31 +1291,31 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             var inf: Rows.AffixRow = Data.affix.byId.get("DiveAttackFire");
             for (dx in -4...5) {
                 if (this.hero.sightCheckCase(this.hero.cx + dx, this.hero.cy + -1, (null:Null<Int>))) {
-                    var var1892 = this.hero._level;
+                    var level2 = this.hero._level;
                     var cx = this.hero.cx + dx;
                     var cy = this.hero.cy + -1;
-                    var var1913 = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
+                    var value8 = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
                     var heroStats = this.hero;
                     var avgTier = (heroStats.brutalityTier + heroStats.survivalTier + heroStats.tacticTier) / 3.0;
-                    var1892.addAreaAffectS(cx, cy, var1913 * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
+                    level2.addAreaAffectS(cx, cy, value8 * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
                 }
                 if (this.hero.sightCheckCase(this.hero.cx + dx, this.hero.cy, (null:Null<Int>))) {
-                    var var1948 = this.hero._level;
+                    var level3 = this.hero._level;
                     var cx = this.hero.cx + dx;
                     var cy = this.hero.cy;
-                    var var1967 = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
+                    var value9 = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
                     var heroStats = this.hero;
                     var avgTier = (heroStats.brutalityTier + heroStats.survivalTier + heroStats.tacticTier) / 3.0;
-                    var1948.addAreaAffectS(cx, cy, var1967 * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
+                    level3.addAreaAffectS(cx, cy, value9 * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
                 }
                 if (this.hero.sightCheckCase(this.hero.cx + dx, this.hero.cy + 1, (null:Null<Int>))) {
-                    var var2005 = this.hero._level;
+                    var level4 = this.hero._level;
                     var cx = this.hero.cx + dx;
                     var cy = this.hero.cy + 1;
-                    var var2026 = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
+                    var value10 = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
                     var heroStats = this.hero;
                     var avgTier = (heroStats.brutalityTier + heroStats.survivalTier + heroStats.tacticTier) / 3.0;
-                    var2005.addAreaAffectS(cx, cy, var2026 * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
+                    level4.addAreaAffectS(cx, cy, value10 * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
                 }
             }
         }
@@ -1323,26 +1323,26 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             var inf: Rows.AffixRow = Data.affix.byId.get("DiveAttackOil");
             for (dx in -4...5) {
                 if (this.hero.sightCheckCase(this.hero.cx + dx, this.hero.cy + -1, (null:Null<Int>))) {
-                    var var2074 = this.hero._level;
-                    var2074.addAreaAffectS(this.hero.cx + dx, this.hero.cy + -1, (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999) * cast(inf.props.aoeDuration, Float), 94, cast(inf.props.duration, Float), 0.0, null);
+                    var level5 = this.hero._level;
+                    level5.addAreaAffectS(this.hero.cx + dx, this.hero.cy + -1, (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999) * cast(inf.props.aoeDuration, Float), 94, cast(inf.props.duration, Float), 0.0, null);
                 }
                 if (this.hero.sightCheckCase(this.hero.cx + dx, this.hero.cy, (null:Null<Int>))) {
-                    var var2119 = this.hero._level;
-                    var2119.addAreaAffectS(this.hero.cx + dx, this.hero.cy, (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999) * cast(inf.props.aoeDuration, Float), 94, cast(inf.props.duration, Float), 0.0, null);
+                    var level6 = this.hero._level;
+                    level6.addAreaAffectS(this.hero.cx + dx, this.hero.cy, (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999) * cast(inf.props.aoeDuration, Float), 94, cast(inf.props.duration, Float), 0.0, null);
                 }
                 if (this.hero.sightCheckCase(this.hero.cx + dx, this.hero.cy + 1, (null:Null<Int>))) {
-                    var var2164 = this.hero._level;
-                    var2164.addAreaAffectS(this.hero.cx + dx, this.hero.cy + 1, (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999) * cast(inf.props.aoeDuration, Float), 94, cast(inf.props.duration, Float), 0.0, null);
+                    var level7 = this.hero._level;
+                    level7.addAreaAffectS(this.hero.cx + dx, this.hero.cy + 1, (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999) * cast(inf.props.aoeDuration, Float), 94, cast(inf.props.duration, Float), 0.0, null);
                 }
             }
         }
         var d: Float = 0.35;
-        var anim2: AnimManager = this.hero.spr.get_anim();
-        var var2210: Float = super.secToFrames(d) - (this.hero.spr.lib.groups.get("rise") : LibGroup).anim.length;
-        if (var2210 > 0.0) {
-            anim2.play("land", null, null).loop(null);
-            if (!anim2.destroyed && anim2.stack.length > 0) {
-                anim2.stack[anim2.stack.length - 1].playDuration = var2210;
+        var anim: AnimManager = this.hero.spr.get_anim();
+        var playDuration: Float = super.secToFrames(d) - (this.hero.spr.lib.groups.get("rise") : LibGroup).anim.length;
+        if (playDuration > 0.0) {
+            anim.play("land", null, null).loop(null);
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].playDuration = playDuration;
             }
         }
         this.hero.lockControlsS(d);
@@ -1353,34 +1353,34 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             var sRadius: Float = s.radius;
             var r1: Float = heroRadius + sRadius;
             var hero64: en.Hero = this.hero;
-            var var2245: Float;
+            var value11: Float;
             if (s == null) {
-                var2245 = 99999.0;
+                value11 = 99999.0;
             } else {
                 var x1 = (hero64.cx + hero64.xr) * 24.0;
                 var y1 = (hero64.cy + hero64.yr) * 24.0 - hero64.hei * 0.5;
                 var x2 = (s.cx + s.xr) * 24.0;
                 var y2 = (s.cy + s.yr) * 24.0 - s.hei * 0.5;
-                var2245 = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
+                value11 = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
             }
-            if (r1 * r1 >= var2245) {
+            if (r1 * r1 >= value11) {
                 Achievements.setAchievement(EAchievement.FEAT_DIVE_SPIKES);
             }
         }
         this.hero.breakBreakableGround(this.hero.cx, this.hero.cy);
         this.hero.pushFloatingPlatform(this.hero.cx, this.hero.cy, height);
-        var var52:Bool;
+        var flag:Bool;
         for (e1 in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 56837) : Array<en.inter.HiddenGroundBlock>)) {
             if (e1.cy == this.hero.cy + 1) {
                 var hero66: en.Hero = this.hero;
-                var heroCx15: Int = hero66.cx;
+                var heroCx: Int = hero66.cx;
                 var e1Cx: Int = e1.cx;
-                var var2315: Float = heroCx15 - e1Cx;
-                var52 = (var2315 < 0.0 ? -var2315 : var2315) > 2.0;
+                var value12: Float = heroCx - e1Cx;
+                flag = (value12 < 0.0 ? -value12 : value12) > 2.0;
             } else {
-                var52 = true;
+                flag = true;
             }
-            if (var52 || !this.hero.sightCheckCase(e1.cx, e1.cy - 1, (null:Null<Int>))) {
+            if (flag || !this.hero.sightCheckCase(e1.cx, e1.cy - 1, (null:Null<Int>))) {
                 continue;
             }
             tool.atk.AttackUtils.createFromHeroAndHit(this.hero, 1, null, e1);
@@ -1394,89 +1394,89 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
 	if (!super.isActive()) {
 		return;
 	}
-	var var100: Bool;
+	var flag: Bool;
 	if (Std.is(e, en.Mob) && this.hero.isOpponent(e) && e._targetable) {
-		var var23: Bool;
+		var flag2: Bool;
 		if (e._level != null) {
-			var var8: LevelMap = (e._level == null ? null : e._level.map);
-			if (var8 != null) {
-				var var56: LevelMap = (e._level == null ? null : e._level.map);
-				if (var56.hasColl(e.cx, e.cy + 1)) {
+			var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+			if (levelMap != null) {
+				var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+				if (levelMap2.hasColl(e.cx, e.cy + 1)) {
 					if (e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-						var23 = true;
+						flag2 = true;
 					} else {
 						if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-							var var82: LevelMap = (e._level == null ? null : e._level.map);
-							var var84: Int = e.cx;
-							var var85: Int = e.cy;
-							var23 = var84 >= 0 && var84 < var82.wid && var85 >= 0 && var85 < var82.hei && var82.collisions[var84 + var85 * var82.wid] & 512 != 0;
+							var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
+							var cx: Int = e.cx;
+							var cy: Int = e.cy;
+							flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
 						} else {
-							var23 = false;
+							flag2 = false;
 						}
 					}
 				} else {
 					if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-						var var82: LevelMap = (e._level == null ? null : e._level.map);
-						var var84: Int = e.cx;
-						var var85: Int = e.cy;
-						var23 = var84 >= 0 && var84 < var82.wid && var85 >= 0 && var85 < var82.hei && var82.collisions[var84 + var85 * var82.wid] & 512 != 0;
+						var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
+						var cx: Int = e.cx;
+						var cy: Int = e.cy;
+						flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
 					} else {
-						var23 = false;
+						flag2 = false;
 					}
 				}
 			} else {
-				var23 = false;
+				flag2 = false;
 			}
 		} else {
-			var23 = false;
+			flag2 = false;
 		}
-		var100 = !var23;
+		flag = !flag2;
 	} else {
-		var100 = false;
+		flag = false;
 	}
-	var var125: Bool;
-	if (var100) {
+	var flag3: Bool;
+	if (flag) {
 		var cd2: tool.Cooldown = this.cd;
-		var var106: Int = 727711744 | (e.__uid & 2097151);
+		var n: Int = 727711744 | (e.__uid & 2097151);
 		var cdBaseFps: Float = this.cd.baseFps;
-		var var109: Bool;
-		if (cd2.fastCheck.exists(var106)) {
-			var109 = true;
+		var flag4: Bool;
+		if (cd2.fastCheck.exists(n)) {
+			flag4 = true;
 		} else {
-			cd2._setF(var106, cdBaseFps, false);
-			var109 = false;
+			cd2._setF(n, cdBaseFps, false);
+			flag4 = false;
 		}
-		var125 = !var109;
+		flag3 = !flag4;
 	} else {
-		var125 = false;
+		flag3 = false;
 	}
-	if (var125) {
+	if (flag3) {
 		var hero2: en.Hero = this.hero;
-		var var136: Dynamic;
+		var power: Dynamic;
 		if (this.hero._level.game.user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
-			var136 = cast(this.skillInfos.props.power, Float) + cast(this.skillInfos.props.buff, Float);
+			power = cast(this.skillInfos.props.power, Float) + cast(this.skillInfos.props.buff, Float);
 		} else {
-			var136 = this.skillInfos.props.power;
+			power = this.skillInfos.props.power;
 		}
 		var hero3: en.Hero = this.hero;
-		var brutalityTier2: Int = hero3.brutalityTier;
-		var survivalTier2: Int = hero3.survivalTier;
-		var var143: Int;
-		if (survivalTier2 < brutalityTier2) {
-			var143 = brutalityTier2;
+		var brutalityTier: Int = hero3.brutalityTier;
+		var survivalTier: Int = hero3.survivalTier;
+		var brutalityTier3: Int;
+		if (survivalTier < brutalityTier) {
+			brutalityTier3 = brutalityTier;
 		} else {
-			var143 = survivalTier2;
+			brutalityTier3 = survivalTier;
 		}
-		var tacticTier2: Int = hero3.tacticTier;
-		var var149: Int = hero3.brutalityTier + hero3.survivalTier + hero3.tacticTier;
-		var var150: Int;
-		if (tacticTier2 < var143) {
-			var150 = var143;
+		var tacticTier: Int = hero3.tacticTier;
+		var n2: Int = hero3.brutalityTier + hero3.survivalTier + hero3.tacticTier;
+		var brutalityTier4: Int;
+		if (tacticTier < brutalityTier3) {
+			brutalityTier4 = brutalityTier3;
 		} else {
-			var150 = tacticTier2;
+			brutalityTier4 = tacticTier;
 		}
-		var var154: Float = (var149 + var150) / 4.0;
-		var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(hero2, [var136], Std.int(var154));
+		var value: Float = (n2 + brutalityTier4) / 4.0;
+		var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(hero2, [power], Std.int(value));
 		tool.atk.AttackUtils.hit(a, e);
 	}
 }

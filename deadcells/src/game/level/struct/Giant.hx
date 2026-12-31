@@ -13,9 +13,9 @@ class Giant extends level.LevelStruct {
         var createNode2: RoomNode = super.createNode(null, "BasicEntrance_R", null, "start");
         var createNode3: RoomNode = super.createNode(null, "GiantArena", null, null);
         createNode3.set_parent(createNode2);
-        var createExit2: RoomNode = super.createExit("T_Castle", null, null, "eCastle");
-        createExit2.set_parent(createNode3);
-        super.createExit("T_ThroneAfterGiant", "ExitThroneAfterGiant", null, "eThrone").set_parent(createExit2);
+        var createExit: RoomNode = super.createExit("T_Castle", null, null, "eCastle");
+        createExit.set_parent(createNode3);
+        super.createExit("T_ThroneAfterGiant", "ExitThroneAfterGiant", null, "eThrone").set_parent(createExit);
         return this.nodes.get("start");
     }
 

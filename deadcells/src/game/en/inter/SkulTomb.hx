@@ -39,9 +39,9 @@ class SkulTomb extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var4: Int = Const.DP_ROOM_BACK;
+        var dpRoomBack: Int = Const.DP_ROOM_BACK;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "update26_CemeteryTombSkul_Clean", 0.5, cast 1, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "update26_CemeteryTombSkul_Clean", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
     }
@@ -72,15 +72,15 @@ class SkulTomb extends en.Interactive {
             this._level.viewport.shakeS(0.4, 0.4, 0.6);
             Boot.ME.slowMo(1.5, 0.4, true, null);
             this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 16777215);
-            var var24: Null<Float> = 0.3;
-            var var25: Null<Float> = 1.5;
-            if (var25 == null) {
-                var25 = 0.1;
+            var value: Null<Float> = 0.3;
+            var value2: Null<Float> = 1.5;
+            if (value2 == null) {
+                value2 = 0.1;
             }
-            if (var24 == null) {
-                var24 = 0.35;
+            if (value == null) {
+                value = 0.35;
             }
-            this._level.fx.customMask(16777215, cast(var24, Float), 0.04, cast(var25, Float), cast(var25, Float) * 1.5, null);
+            this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }
         this._level.fx.destroySkullTomb(this, 16777215);
         this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 19.200000000000003, 16777215, null, null);

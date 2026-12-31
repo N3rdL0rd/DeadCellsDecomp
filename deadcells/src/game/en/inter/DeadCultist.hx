@@ -18,27 +18,27 @@ class DeadCultist extends en.Interactive {
     public function new(lvl: pr.Level, x: Int, y: Int, deadCultistID: Int, dir: Int) {
         super(lvl, x, y);
         super.disableAllPhysics();
-        var var8: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var8) {
-            this.onDirChange(var8);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var8;
+        @:bypassAccessor this.dir = dir2;
         this.deadCultistID = deadCultistID;
     }
 
     public override function init(): Void {
         super.init();
-        var var4: User = (this._level == null ? null : this._level.game.user);
-        this.hasBlueprintToDrop = !var4.itemMeta.hasRevealedItem("Cultist");
+        var user: User = (this._level == null ? null : this._level.game.user);
+        this.hasBlueprintToDrop = !user.itemMeta.hasRevealedItem("Cultist");
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/DeadCultist.atlas");
-        var var29: String = "dead" + this.deadCultistID;
-        var var30: Int = Const.DP_ROOM_MAIN_BACK;
+        var str: String = "dead" + this.deadCultistID;
+        var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, var29, 0.5, 0.5, var30, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/DeadCultist0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, str, 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/DeadCultist0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().play("dead" + this.deadCultistID, null, null).stopOnLastFrame();
     }
 
@@ -54,8 +54,8 @@ class DeadCultist extends en.Interactive {
         if (this.hasBeenActivated || !this.hasBlueprintToDrop) {
             return;
         }
-        var var5: User = (this._level == null ? null : this._level.game.user);
-        this.hasBlueprintToDrop = !var5.itemMeta.hasRevealedItem("Cultist");
+        var user: User = (this._level == null ? null : this._level.game.user);
+        this.hasBlueprintToDrop = !user.itemMeta.hasRevealedItem("Cultist");
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;
         e.addActivate(GetText.inlineL113(Lang.t, "Inspecter", null), null, null);

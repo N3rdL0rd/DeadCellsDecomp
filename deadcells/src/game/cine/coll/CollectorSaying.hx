@@ -47,8 +47,8 @@ class CollectorSaying extends Pkg_ui_Process {
         this.tf.set_textColor(get2);
         this.text = str;
         var tf3: Text = this.tf;
-        var uMaxWid2: Float = this.uMaxWid;
-        tf3.maxWidthWanted = Std.int(this.get_pixelScale() * uMaxWid2);
+        var uMaxWid: Float = this.uMaxWid;
+        tf3.maxWidthWanted = Std.int(this.get_pixelScale() * uMaxWid);
         tf3.onResize();
         this.tf.set_text(this.text);
         var tf4: Text = this.tf;
@@ -59,12 +59,12 @@ class CollectorSaying extends Pkg_ui_Process {
         this.tags = ([] : Array<{ var from: Int; @:optional var id: String; @:optional var to: Null<Int>; }>);
         var stringBuf: StringBuf = new StringBuf();
         var stringBuf2: StringBuf = new StringBuf();
-        var var82: String = this.text;
-        while (var82.length > 0 && Text.REG_TAG.match(var82)) {
-            var var89: Bool = Text.REG_TAG.matched(2) == "img";
+        var text: String = this.text;
+        while (text.length > 0 && Text.REG_TAG.match(text)) {
+            var flag: Bool = Text.REG_TAG.matched(2) == "img";
             stringBuf.add(Text.REG_TAG.matchedLeft());
             stringBuf2.add(Text.REG_TAG.matchedLeft());
-            if (!var89) {
+            if (!flag) {
                 this.tags.push({ from: (@:privateAccess stringBuf.pos) >> 1, to: ((@:privateAccess stringBuf.pos) >> 1) + Text.REG_TAG.matched(1).length, id: Text.REG_TAG.matched(2) });
                 stringBuf.add(Text.REG_TAG.matched(1));
                 stringBuf2.add(Text.REG_TAG.matched(1));
@@ -72,19 +72,19 @@ class CollectorSaying extends Pkg_ui_Process {
                 this.tags.push({ from: (@:privateAccess stringBuf.pos) >> 1, to: null, id: Text.REG_TAG.matched(0) });
                 stringBuf2.add(Text.REG_TAG.matched(0));
             }
-            var82 = Text.REG_TAG.matchedRight();
+            text = Text.REG_TAG.matchedRight();
         }
-        if (var82.length > 0) {
-            stringBuf.add(var82);
+        if (text.length > 0) {
+            stringBuf.add(text);
         }
         this.tags.reverse();
         this.cleanedText = this.tf.splitText(stringBuf.toString());
         this.charId = 0.0;
-        var var43: Array<Int> = ([] : Array<Int>);
-        for (var45 in 0...this.cleanedText.length) {
-            var43.push(cast(this.cleanedText.charCodeAt(var45), Int));
+        var chars: Array<Int> = ([] : Array<Int>);
+        for (i in 0...this.cleanedText.length) {
+            chars.push(cast(this.cleanedText.charCodeAt(i), Int));
         }
-        this.chars = var43;
+        this.chars = chars;
         this.onResize();
         this.ox = (2 + Std.random(7)) * (Std.random(2) * 2 - 1);
         this.oy = -Std.random(9);
@@ -95,8 +95,8 @@ class CollectorSaying extends Pkg_ui_Process {
     public override function onResize(): Void {
         super.onResize();
         var tf2: Text = this.tf;
-        var uMaxWid2: Float = this.uMaxWid;
-        tf2.maxWidthWanted = Std.int(this.get_pixelScale() * uMaxWid2);
+        var uMaxWid: Float = this.uMaxWid;
+        tf2.maxWidthWanted = Std.int(this.get_pixelScale() * uMaxWid);
         tf2.onResize();
         this.tf.onResize();
         this.tf.set_text(this.text);
@@ -107,11 +107,11 @@ class CollectorSaying extends Pkg_ui_Process {
         this.box.onResize(this.tWid, this.tHei);
         var tf4: Text = this.tf;
         var box3: UIBox = this.box;
-        var var55: Float = Std.int(box3.wid + Std.int(box3.padH * box3.get_pixelScale()) * 2 - this.tWid) * 0.5;
+        var x: Float = Std.int(box3.wid + Std.int(box3.padH * box3.get_pixelScale()) * 2 - this.tWid) * 0.5;
         var box2: UIBox = this.box;
-        var var68: Float = Std.int(box2.hei + Std.int(box2.padV * box2.get_pixelScale()) * 2 - this.tHei) * 0.5;
-        tf4.x = var55;
-        tf4.y = var68;
+        var y: Float = Std.int(box2.hei + Std.int(box2.padV * box2.get_pixelScale()) * 2 - this.tHei) * 0.5;
+        tf4.x = x;
+        tf4.y = y;
     }
 
     public override function postUpdate(): Void {
@@ -120,12 +120,12 @@ class CollectorSaying extends Pkg_ui_Process {
             this.shake -= this.tmod * 0.05;
             var root2: h2d.Layers = this.root;
             var x2: Float = root2.x;
-            var var19: Int = ((Std.int(this.ftime) : Int) % 2 == 0 ? -1 : 1);
-            root2.x = x2 + var19 * this.shake * 3.0;
+            var n: Int = ((Std.int(this.ftime) : Int) % 2 == 0 ? -1 : 1);
+            root2.x = x2 + n * this.shake * 3.0;
             var root3: h2d.Layers = this.root;
             var y2: Float = root3.y;
-            var var31: Int = ((Std.int(this.ftime) : Int) % 3 == 0 ? -1 : 1);
-            root3.y = y2 + var31 * this.shake * 5.0;
+            var n2: Int = ((Std.int(this.ftime) : Int) % 3 == 0 ? -1 : 1);
+            root3.y = y2 + n2 * this.shake * 5.0;
         }
     }
 
@@ -146,17 +146,17 @@ class CollectorSaying extends Pkg_ui_Process {
                 punct = null;
                 while (i < this.chars.length) {
                     punct = this.chars[i];
-                    var var66: Int;
-                    var66 = this.chars[i];
-                    if (var66 != 33 && var66 != 65281) {
-                        var shared46: Int = 46;
-                        if (var66 != shared46) {
-                            if (var66 == 63 || var66 == 65311) {
+                    var char: Int;
+                    char = this.chars[i];
+                    if (char != 33 && char != 65281) {
+                        var shared: Int = 46;
+                        if (char != shared) {
+                            if (char == 63 || char == 65311) {
                                 speed = 1.2;
                                 break;
                             }
                         } else {
-                            if (this.chars[i + 1] == shared46) {
+                            if (this.chars[i + 1] == shared) {
                                 speed = 0.6;
                                 break;
                             }
@@ -184,29 +184,29 @@ class CollectorSaying extends Pkg_ui_Process {
                                 if (tag.to == null) {
                                     var substring2: String;
                                     substring2 = t.substring(0, tag.from);
-                                    var var105: String;
-                                    var105 = substring2 + tag.id;
+                                    var str: String;
+                                    str = substring2 + tag.id;
                                     var substring3: String;
                                     substring3 = t.substring(tag.from, null);
-                                    t = var105 + substring3;
+                                    t = str + substring3;
                                 } else {
                                     var substring4: String;
                                     substring4 = t.substring(0, tag.from);
-                                    var var115: String;
-                                    var115 = substring4 + "{";
+                                    var str2: String;
+                                    str2 = substring4 + "{";
                                     var substring5: String;
                                     substring5 = t.substring(tag.from, tag.to);
-                                    var var119: String;
-                                    var119 = var115 + substring5;
-                                    var var121: String;
-                                    var121 = var119 + "@";
-                                    var var123: String;
-                                    var123 = var121 + tag.id;
-                                    var var125: String;
-                                    var125 = var123 + "}";
+                                    var str3: String;
+                                    str3 = str2 + substring5;
+                                    var str4: String;
+                                    str4 = str3 + "@";
+                                    var str5: String;
+                                    str5 = str4 + tag.id;
+                                    var str6: String;
+                                    str6 = str5 + "}";
                                     var substring6: String;
                                     substring6 = t.substring(cast(tag.to, Int), null);
-                                    t = var125 + substring6;
+                                    t = str6 + substring6;
                                 }
                             }
                         }
@@ -217,26 +217,26 @@ class CollectorSaying extends Pkg_ui_Process {
                             this.shake = 0.5;
                             var cd2: Cooldown;
                             cd2 = this.cd;
-                            var var150: Float;
+                            var value: Float;
                             cd2._setCd(859832320, 0.5 * this.cd.baseFps, false, null);
                         }
                         if (c == 46 || c == 65294) {
                             var cd3: Cooldown;
                             cd3 = this.cd;
-                            var var224: Float;
+                            var value2: Float;
                             var cdFps: Cooldown = this.cd;
                             cd3._setCd(859832320, ((this.chars[Std.int(this.charId) + 1] : Null<Int>) == 46 || (this.chars[Std.int(this.charId) + 1] : Null<Int>) == 65294 ? 0.2 : 0.3) * cdFps.baseFps, false, null);
                         }
                         if (c == 8230) {
                             var cd4: Cooldown;
                             cd4 = this.cd;
-                            var var276: Float;
+                            var value3: Float;
                             cd4._setCd(859832320, 0.4 * this.cd.baseFps, false, null);
                         }
                         if (c == 44 || c == 65292) {
                             var cd5: Cooldown;
                             cd5 = this.cd;
-                            var var330: Float;
+                            var value4: Float;
                             cd5._setCd(859832320, 0.2 * this.cd.baseFps, false, null);
                         }
                         if ((this.chars[Std.int(this.charId)] : Null<Int>) != null && (this.chars[Std.int(this.charId) + 1] : Null<Int>) != null && cast((this.chars[Std.int(this.charId)] : Null<Int>), Int) >= 65 && cast((this.chars[Std.int(this.charId)] : Null<Int>), Int) <= 90 && cast((this.chars[Std.int(this.charId) + 1] : Null<Int>), Int) >= 65 && cast((this.chars[Std.int(this.charId) + 1] : Null<Int>), Int) <= 90) {
@@ -258,15 +258,15 @@ class CollectorSaying extends Pkg_ui_Process {
 
     public function playSpeechSfx(): Void {
         var cd2: Cooldown = this.cd;
-        var var28: Float = 0.075 * this.cd.baseFps;
-        var var9: Bool;
+        var value: Float = 0.075 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(817889280)) {
-            var9 = true;
+            flag = true;
         } else {
-            cd2._setCd(817889280, var28, false, null);
-            var9 = false;
+            cd2._setCd(817889280, value, false, null);
+            flag = false;
         }
-        if (var9) {
+        if (flag) {
             return;
         }
         if (this.onSfxPlay != null) {

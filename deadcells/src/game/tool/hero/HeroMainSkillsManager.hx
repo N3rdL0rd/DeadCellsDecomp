@@ -62,8 +62,8 @@ class HeroMainSkillsManager extends tool.HeroManager {
     }
 
     public override function dispose(): Void {
-        var skills2: Array<tool.Cooldown.HeroMainSkill> = cast this.skills;
-        skills2.splice(0, skills2.length);
+        var skills: Array<tool.Cooldown.HeroMainSkill> = cast this.skills;
+        skills.splice(0, skills.length);
     }
 
     public override function onOwnerCooldownEnd(k: String, subIndex: Int): Void {

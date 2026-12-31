@@ -23,9 +23,9 @@ class UseBRDoor extends GameCinematic {
         hero.hasGravity = false;
     }, 0, null);
         this.cm.__add(function() {
-        var loop2: AnimManager = hero.spr.get_anim().play("stairs", null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = 1.0;
+        var loop: AnimManager = hero.spr.get_anim().play("stairs", null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = 1.0;
         }
     }, 0, null);
         this.cm.__add(function(): Void {

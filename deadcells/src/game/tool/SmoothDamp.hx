@@ -10,8 +10,8 @@ class SmoothDamp {
         var num4: Float = current - target;
         var num5: Float = target;
         var num6: Float = maxSpeed * smoothTime;
-        var min2: Float = Math.min(num4, num6);
-        num4 = Math.max(min2, -num6);
+        var min: Float = Math.min(num4, num6);
+        num4 = Math.max(min, -num6);
         target = current - num4;
         var num7: Float = (currentVelocity.value + num * num4) * deltaTime;
         currentVelocity.value = (currentVelocity.value - num * num7) * num3;

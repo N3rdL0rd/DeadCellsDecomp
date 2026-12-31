@@ -28,34 +28,34 @@ class DecoZone {
         this.flags = 0;
         this.gFlags = -1;
         this.rooms = ([] : Array<Room>);
-        var xmax2: Int = this.xmax;
-        for (cx in this.xmin...xmax2) {
-            var ymax2: Int;
-            ymax2 = this.ymax;
-            for (cy in this.ymin...ymax2) {
+        var xmax: Int = this.xmax;
+        for (cx in this.xmin...xmax) {
+            var ymax: Int;
+            ymax = this.ymax;
+            for (cy in this.ymin...ymax) {
                 var f: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
                 this.flags = this.flags | f;
                 this.gFlags = this.gFlags & f;
                 var r: Room;
                 r = lmap.getRoomAt(cx, cy);
-                var var23: Bool;
+                var flag: Bool;
                 if (r != null) {
-                    var var39: Int;
-                    var39 = -1;
-                    var var40: Int;
-                    var40 = -1;
-                    for (var18 in this.rooms) {
-                        var40++;
-                        if (var18 == r) {
-                            var39 = var40;
+                    var n: Int;
+                    n = -1;
+                    var n2: Int;
+                    n2 = -1;
+                    for (room in this.rooms) {
+                        n2++;
+                        if (room == r) {
+                            n = n2;
                             break;
                         }
                     }
-                    var23 = var39 < 0;
+                    flag = n < 0;
                 } else {
-                    var23 = false;
+                    flag = false;
                 }
-                if (var23) {
+                if (flag) {
                     this.rooms.push(r);
                 }
             }

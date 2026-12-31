@@ -38,85 +38,85 @@ class CellFlask extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
-        var var12: String;
-        var var14: Bool;
-        var var71: LibGroup;
-        var var28: Float;
+        var enumParam: String;
+        var itemIsLocked: Bool;
+        var currentGroup: LibGroup;
+        var roll: Float;
         this.sbChain = this._level.sbPendulum_ChainFront;
         super.initGfx();
         if (this.invItem != null && pr.Game.ME.data.cgData != null) {
             var invItemKind: tool.InventItemKind = this.invItem.kind;
             switch (invItemKind) {
                 case Weapon(enumParam120):
-                    var12 = enumParam120;
+                    enumParam = enumParam120;
                 case Active(enumParam121):
-                    var12 = enumParam121;
+                    enumParam = enumParam121;
                 case Talisman(enumParam122):
-                    var12 = enumParam122;
+                    enumParam = enumParam122;
                 case BagItem(enumParam123):
-                    var12 = enumParam123;
+                    enumParam = enumParam123;
                 case __D_Passive:
-                    var12 = null;
+                    enumParam = null;
                 case Consumable(enumParam124):
-                    var12 = enumParam124;
+                    enumParam = enumParam124;
                 case PreciousLoot(enumParam125):
-                    var12 = enumParam125;
+                    enumParam = enumParam125;
                 case Meta(enumParam126):
-                    var12 = enumParam126;
+                    enumParam = enumParam126;
                 case Perk(enumParam127):
-                    var12 = enumParam127;
+                    enumParam = enumParam127;
                 case Skin(enumParam128):
-                    var12 = enumParam128;
+                    enumParam = enumParam128;
                 case Head(enumParam129):
-                    var12 = enumParam129;
+                    enumParam = enumParam129;
                 case Aspect(enumParam130):
-                    var12 = enumParam130;
+                    enumParam = enumParam130;
                 case BossRushStatueUnlock(enumParam131):
-                    var12 = enumParam131;
+                    enumParam = enumParam131;
             }
-            var14 = pr.Game.ME.data.cgData.itemIsLocked(var12);
+            itemIsLocked = pr.Game.ME.data.cgData.itemIsLocked(enumParam);
         } else {
-            var14 = false;
+            itemIsLocked = false;
         }
-        if (var14) {
+        if (itemIsLocked) {
             var slib2: SpriteLib = this._level.slib;
-            var var63: String = this.nameFlask + "Broken";
+            var str: String = this.nameFlask + "Broken";
             var slib3: SpriteLib = this._level.slib;
-            var var66: String = this.nameFlask + "Broken";
+            var str2: String = this.nameFlask + "Broken";
             var rnd: (Void -> Float) = null;
             var lo: Float = -0.4999;
             var zero: Int = 0;
-            if (var66 == null || zero < 0 || !slib3.groups.exists(var66) || (slib3.groups.get(var66) : LibGroup).frames.length <= zero) {
-                throw "Unknown group " + var66;
+            if (str2 == null || zero < 0 || !slib3.groups.exists(str2) || (slib3.groups.get(str2) : LibGroup).frames.length <= zero) {
+                throw "Unknown group " + str2;
             }
-            if (var66 == null) {
-                var71 = slib3.currentGroup;
+            if (str2 == null) {
+                currentGroup = slib3.currentGroup;
             } else {
-                var71 = slib3.groups.get(var66);
+                currentGroup = slib3.groups.get(str2);
             }
-            var var27: Float = var71.frames.length - 1 + 0.4999 - lo;
-            var28 = (rnd == null ? Math.random() : rnd());
-            var var29: Null<Int> = libs.MLib.round(lo + var27 * var28);
-            var var30: Null<Float> = 0.5;
-            var var31: Null<Float> = 0.5;
+            var value: Float = currentGroup.frames.length - 1 + 0.4999 - lo;
+            roll = (rnd == null ? Math.random() : rnd());
+            var n: Null<Int> = libs.MLib.round(lo + value * roll);
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = 0.5;
             var rtSpriteSmooth72: Null<Bool> = null;
             var rtSpriteParent72: h2d.Object = null;
-            if (var31 == null) {
-                var31 = 0.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var30 == null) {
-                var30 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var29 == null) {
-                var29 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var hSprite: HSprite = new HSprite(slib2, var63, var29);
+            var hSprite: HSprite = new HSprite(slib2, str, n);
             if (rtSpriteParent72 != null) {
                 rtSpriteParent72.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var30, Float);
-            pivot2.centerFactorY = cast(var31, Float);
+            pivot2.centerFactorX = cast(centerFactorX, Float);
+            pivot2.centerFactorY = cast(centerFactorY, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             if (rtSpriteSmooth72 != null) {
@@ -125,23 +125,23 @@ class CellFlask extends en.deco.Pendulum {
             this.flask = hSprite;
             this.invItem = null;
         } else {
-            var var95: Null<Float> = 0.5;
-            var var97: Null<Float> = 0.5;
+            var centerFactorX2: Null<Float> = 0.5;
+            var centerFactorY2: Null<Float> = 0.5;
             var rtSpriteSmooth95: Null<Bool> = null;
             var rtSpriteParent95: h2d.Object = null;
-            if (var97 == null) {
-                var97 = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var95 == null) {
-                var95 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
             var hSprite2: HSprite = new HSprite(this._level.slib, this.nameFlask, 0);
             if (rtSpriteParent95 != null) {
                 rtSpriteParent95.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(var95, Float);
-            pivot3.centerFactorY = cast(var97, Float);
+            pivot3.centerFactorX = cast(centerFactorX2, Float);
+            pivot3.centerFactorY = cast(centerFactorY2, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
             if (rtSpriteSmooth95 != null) {
@@ -173,13 +173,13 @@ class CellFlask extends en.deco.Pendulum {
 
     public function setItem(ii: tool.InventItem, immediate: Bool = true): Void {
         var t: h2d.Tile;
-        var var28: Bool;
-        var var266: Bool;
-        var var385: Bool;
+        var flag: Bool;
+        var flag2: Bool;
+        var flag3: Bool;
 
-        var var57: ((Float) -> Void);
+        var fn: ((Float) -> Void);
 
-        var var541: ((Float) -> Void);
+        var fn2: ((Float) -> Void);
         this.invItem = ii.clone(false, null);
         var iiKind: tool.InventItemKind = ii.kind;
         switch (iiKind) {
@@ -321,11 +321,11 @@ class CellFlask extends en.deco.Pendulum {
                     }
                     ii._itemData = dataItem3.byId.get(id2);
                 }
-                var28 = ii._itemData.tier2 != null;
+                flag = ii._itemData.tier2 != null;
             } else {
-                var28 = false;
+                flag = false;
             }
-            if (var28) {
+            if (flag) {
                 if (ii._itemData == null) {
                     var id3: String;
                     var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -361,7 +361,7 @@ class CellFlask extends en.deco.Pendulum {
                     ii._itemData = dataItem4.byId.get(id3);
                 }
                 var tier22: String = ii._itemData.tier2;
-                var var172: String;
+                var str: String;
                 if (tier22 == "Tactic") {
                     colorLiquid = "RedPurple";
                 } else {
@@ -442,7 +442,7 @@ class CellFlask extends en.deco.Pendulum {
                 ii._itemData = dataItem6.byId.get(id5);
             }
             var tier13: String = ii._itemData.tier1;
-            var var221: String;
+            var str2: String;
             if (tier13 == "Tactic") {
                 if (ii._itemData == null) {
                     var id6: String;
@@ -513,11 +513,11 @@ class CellFlask extends en.deco.Pendulum {
                         }
                         ii._itemData = dataItem8.byId.get(id7);
                     }
-                    var266 = ii._itemData.tier2 != null;
+                    flag2 = ii._itemData.tier2 != null;
                 } else {
-                    var266 = false;
+                    flag2 = false;
                 }
-                if (var266) {
+                if (flag2) {
                     if (ii._itemData == null) {
                         var id8: String;
                         var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -553,7 +553,7 @@ class CellFlask extends en.deco.Pendulum {
                         ii._itemData = dataItem9.byId.get(id8);
                     }
                     var tier23: String = ii._itemData.tier2;
-                    var var289: String;
+                    var str3: String;
                     if (tier23 == "Brutality") {
                         flip = true;
                         colorLiquid = "RedPurple";
@@ -636,7 +636,7 @@ class CellFlask extends en.deco.Pendulum {
                     ii._itemData = dataItem11.byId.get(id10);
                 }
                 var tier14: String = ii._itemData.tier1;
-                var var340: String;
+                var str4: String;
                 if (tier14 == "Survival") {
                     if (ii._itemData == null) {
                         var id11: String;
@@ -707,11 +707,11 @@ class CellFlask extends en.deco.Pendulum {
                             }
                             ii._itemData = dataItem13.byId.get(id12);
                         }
-                        var385 = ii._itemData.tier2 != null;
+                        flag3 = ii._itemData.tier2 != null;
                     } else {
-                        var385 = false;
+                        flag3 = false;
                     }
-                    if (var385) {
+                    if (flag3) {
                         if (ii._itemData == null) {
                             var id13: String;
                             var dataItem14: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -747,7 +747,7 @@ class CellFlask extends en.deco.Pendulum {
                             ii._itemData = dataItem14.byId.get(id13);
                         }
                         var tier24: String = ii._itemData.tier2;
-                        var var408: String;
+                        var str5: String;
                         if (tier24 == "Brutality") {
                             flip = true;
                             colorLiquid = "RedGreen";
@@ -836,23 +836,23 @@ class CellFlask extends en.deco.Pendulum {
                 }
             }
         }
-        var var30: Null<Float> = 0.5;
-        var var31: Null<Float> = 0.5;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var smooth1: Null<Bool> = null;
         var parent1: h2d.Object = null;
-        if (var31 == null) {
-            var31 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var30 == null) {
-            var30 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, this.nameFlask + "liquid" + colorLiquid, 0);
         if (parent1 != null) {
             parent1.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var30, Float);
-        pivot2.centerFactorY = cast(var31, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (smooth1 != null) {
@@ -860,27 +860,27 @@ class CellFlask extends en.deco.Pendulum {
         }
         this.liquid = hSprite;
         if (flip) {
-            var liquid2: HSprite = this.liquid;
-            liquid2.scaleX = -1.0;
+            var liquid: HSprite = this.liquid;
+            liquid.scaleX = -1.0;
         }
         this.cont.addChildAt(this.liquid, en.deco.CellFlask.DP_LIQU);
-        var var478: Null<Float> = 0.5;
-        var var43: Null<Float> = 0.5;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
         var smooth2: Null<Bool> = null;
         var parent2: h2d.Object = null;
-        if (var43 == null) {
-            var43 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var478 == null) {
-            var478 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(Assets.fx, "fioleGlow" + colorLiquid, 0);
         if (parent2 != null) {
             parent2.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var478, Float);
-        pivot3.centerFactorY = cast(var43, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (smooth2 != null) {
@@ -888,11 +888,11 @@ class CellFlask extends en.deco.Pendulum {
         }
         this.glow = hSprite2;
         this.glow.blendMode = h2d.BlendMode.Add;
-        var var498: Float = 0.5 + Math.random() * 0.5;
-        this.glow.alpha = var498;
-        var glow2: HSprite = this.glow;
-        var var509: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
-        glow2.rotation = var509;
+        var alpha: Float = 0.5 + Math.random() * 0.5;
+        this.glow.alpha = alpha;
+        var glow: HSprite = this.glow;
+        var rotation: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
+        glow.rotation = rotation;
         this.cont.addChildAt(this.glow, en.deco.CellFlask.DP_GLOW);
         this.isFree = false;
         this.dVItem = 15.0 + Math.random() * 15.0;
@@ -915,9 +915,9 @@ class CellFlask extends en.deco.Pendulum {
         if (this._level == null) {
             r = null;
         } else {
-            var var5: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
-            r = var5.getRoomAt(cx2, this.cy);
+            r = levelMap.getRoomAt(cx2, this.cy);
         }
         if (r != null) {
             for (fz in r.getMarkersOfType("CustomDeco")) {
@@ -930,8 +930,8 @@ class CellFlask extends en.deco.Pendulum {
                 }
             }
         }
-        var nameFlask2: String = this.nameFlask;
-        offset = switch (nameFlask2) {
+        var nameFlask: String = this.nameFlask;
+        offset = switch (nameFlask) {
             case "fioleA": 16;
             case "fioleB": 24;
             case "fioleC": 24;
@@ -953,11 +953,11 @@ class CellFlask extends en.deco.Pendulum {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.isFree && this.item != null && this.glow != null) {
-            var item2: h2d.Bitmap = this.item;
-            var var16: Float = Math.sin(Std.int(pr.Game.ME.ftime) / this.dVItem) * this.dItem;
-            item2.y = var16;
-            var var25: Float = Math.cos(Std.int(pr.Game.ME.ftime) / this.dGlow);
-            this.glow.alpha = var25 * 0.1 + 0.25;
+            var item: h2d.Bitmap = this.item;
+            var y: Float = Math.sin(Std.int(pr.Game.ME.ftime) / this.dVItem) * this.dItem;
+            item.y = y;
+            var value: Float = Math.cos(Std.int(pr.Game.ME.ftime) / this.dGlow);
+            this.glow.alpha = value * 0.1 + 0.25;
         }
     }
 

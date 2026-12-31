@@ -67,10 +67,10 @@ class CollectorShanoa extends en.inter.npc.CollectorPanelNpc {
     }
 
     public function sayGreet(): Void {
-        var rseed2: Rand = this.rseed;
-        var var16: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var16;
-        var randVal: Int = ((Std.int(var16) & 1073741823) : Int) % 4;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
                 super.say(GetText.inlineL113(Lang.t, "DLCP_SHANOA_GREET_1", null), null, null, null);

@@ -30,11 +30,11 @@ class MobThrowingAxe extends en.Bullet {
         this.frict = 0.94;
         this.hitFrequency = 0.1;
         this.autoSetDir = false;
-        var var26: Int = (throwDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var26) {
-            this.onDirChange(var26);
+        var dir: Int = (throwDir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var26;
+        @:bypassAccessor this.dir = dir;
         this.rotDir = throwDir;
         this.switchToMagicOnPierce = false;
         super.initOrigin(from.get_shootX(), from.get_shootY());
@@ -53,48 +53,48 @@ class MobThrowingAxe extends en.Bullet {
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
-        var spr2: HSprite = this.spr;
-        spr2.set(null, "axe");
+        var spr: HSprite = this.spr;
+        spr.set(null, "axe");
         this.rot = this.spr.rotation;
         var m: en.Mob = (cast this.parent : en.Mob);
         if (m._infos == null) {
             m._infos = Data.mob.byId.get(m.type);
         }
-        var glowInnerColor2: Null<Int> = m._infos.glowInnerColor;
+        var glowInnerColor: Null<Int> = m._infos.glowInnerColor;
         if (m._infos == null) {
             m._infos = Data.mob.byId.get(m.type);
         }
-        super.setGlowColor(cast(glowInnerColor2, Int), m._infos.glowOuterColor, null, null);
-        var var142: Array<HSprite> = ([] : Array<HSprite>);
-        var142[2] = cast null;
-        this.retinas = var142;
+        super.setGlowColor(cast(glowInnerColor, Int), m._infos.glowOuterColor, null, null);
+        var retinas: Array<HSprite> = ([] : Array<HSprite>);
+        retinas[2] = cast null;
+        this.retinas = retinas;
         for (i in 0...this.retinas.length) {
-            var var148: Null<Int>;
-            var148 = 0;
-            var var150: Null<Float>;
-            var150 = 0.5;
-            var var152: Null<Float>;
-            var152 = 0.5;
-            if (var152 == null) {
-                var152 = 0.0;
+            var n: Null<Int>;
+            n = 0;
+            var centerFactorX: Null<Float>;
+            centerFactorX = 0.5;
+            var centerFactorY: Null<Float>;
+            centerFactorY = 0.5;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var150 == null) {
-                var150 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var148 == null) {
-                var148 = 0;
+            if (n == null) {
+                n = 0;
             }
             var parent: Dynamic = null;
             var smooth: Null<Bool> = null;
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "axe", var148);
+            e = new HSprite(Assets.gameElements, "axe", n);
             if (parent != null) {
                 parent.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
-            ePivot.centerFactorX = cast(var150, Float);
-            ePivot.centerFactorY = cast(var152, Float);
+            ePivot.centerFactorX = cast(centerFactorX, Float);
+            ePivot.centerFactorY = cast(centerFactorY, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
             if (smooth != null) {
@@ -134,15 +134,15 @@ class MobThrowingAxe extends en.Bullet {
         this.dx = 0.0;
         this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_blade.wav", hxd.res.Sound); }) : hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, 0.5, null, null);
         while (true) {
-            var var20: LevelMap;
+            var levelMap: LevelMap;
             if (this._level == null) {
-                var20 = null;
+                levelMap = null;
             } else {
-                var20 = this._level.map;
+                levelMap = this._level.map;
             }
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            if (!(var20.hasColl(cx2, cy2))) {
+            if (!(levelMap.hasColl(cx2, cy2))) {
                 break;
             }
             this.xr = (this.dir == -1 ? 0.9 : 0.1);
@@ -155,11 +155,11 @@ class MobThrowingAxe extends en.Bullet {
             return;
         }
         var mob: en.bu.MobThrowingAxe = this;
-        var var18: Int = (mob.dir * -1 >= 0 ? 1 : -1);
-        if (mob.onDirChange != null && mob.dir != var18) {
-            mob.onDirChange(var18);
+        var dir: Int = (mob.dir * -1 >= 0 ? 1 : -1);
+        if (mob.onDirChange != null && mob.dir != dir) {
+            mob.onDirChange(dir);
         }
-        @:bypassAccessor mob.dir = var18;
+        @:bypassAccessor mob.dir = dir;
         var cd2: tool.Cooldown = mob.cd;
         cd2._setF(-2078277632, 0.25 * mob.cd.baseFps, false);
         this.comingBack = true;
@@ -176,13 +176,13 @@ class MobThrowingAxe extends en.Bullet {
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
-            var var25: HSprite;
-            var25 = this.retinas[i];
-            var25.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var25.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var var44: HSprite;
-            var44 = this.retinas[i];
-            var44.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
+            var retina: HSprite;
+            retina = this.retinas[i];
+            retina.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            retina.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            var retina2: HSprite;
+            retina2 = this.retinas[i];
+            retina2.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
         }
         var spr3: HSprite = this.spr;
         spr3.rotation = this.rot;
@@ -191,37 +191,37 @@ class MobThrowingAxe extends en.Bullet {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         this.dx += this.dir * this.accel;
-        var var23: Bool;
+        var flag: Bool;
         if (this.parent != null) {
             var parent2: Entity = this.parent;
-            var23 = parent2.life > 0 && !parent2.destroyed;
+            flag = parent2.life > 0 && !parent2.destroyed;
         } else {
-            var23 = false;
+            flag = false;
         }
-        var var14: Bool;
-        if (var23 && this.comingBack) {
+        var flag2: Bool;
+        if (flag && this.comingBack) {
             var parent3: Entity = this.parent;
-            var var27: Float;
+            var value: Float;
             if (parent3 == null) {
-                var27 = 99999.0;
+                value = 99999.0;
             } else {
-                var var29: Float;
+                var value2: Float;
                 if (parent3 == null) {
-                    var29 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var var36: Float;
-                    var36 = this.cx + this.xr - (parent3.cx + parent3.xr);
-                    var var49: Float;
-                    var49 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent3.cy + parent3.yr - 0.020833333333333332 * parent3.hei);
-                    var29 = var36 * var36 + var49 * var49;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (parent3.cx + parent3.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent3.cy + parent3.yr - 0.020833333333333332 * parent3.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var27 = Math.sqrt(var29);
+                value = Math.sqrt(value2);
             }
-            var14 = var27 <= 1.3;
+            flag2 = value <= 1.3;
         } else {
-            var14 = false;
+            flag2 = false;
         }
-        if (var14 && !this.parent.isUnconscious()) {
+        if (flag2 && !this.parent.isUnconscious()) {
             if (this.parent.affects[23].length <= 0) {
                 (cast this.parent : en.mob.AxeThrower).onCatch(this);
                 super.destroy();

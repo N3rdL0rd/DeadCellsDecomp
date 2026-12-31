@@ -15,21 +15,21 @@ class DarkCamp extends LoreManager {
     public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {
         super.onCustomEvent(id, e);
         if (id == "fx") {
-            var var7: Null<Float> = 0.35;
-            var var8: Null<Float> = 1.5;
-            if (var8 == null) {
-                var8 = 0.1;
+            var value: Null<Float> = 0.35;
+            var value2: Null<Float> = 1.5;
+            if (value2 == null) {
+                value2 = 0.1;
             }
-            if (var7 == null) {
-                var7 = 0.35;
+            if (value == null) {
+                value = 0.35;
             }
-            this.get_fx().customMask(7099060, cast(var7, Float), 0.04, cast(var8, Float), cast(var8, Float) * 1.5, null);
+            this.get_fx().customMask(7099060, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
             this.get_viewport().shakeS(0.4, 0.6, 5.0);
             var levelLAudio: LevelAudio = this.level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/lore_room_quake.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/lore_room_quake.wav", hxd.res.Sound); }) : hxd.res.Sound);
             var hero2: en.Hero = pr.Game.ME.hero;
             var hero3: en.Hero = pr.Game.ME.hero;
-            levelLAudio.playEventAt(loadCache2, (hero2.cx + hero2.xr) * 24.0 + 120.0, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, null, null, null);
+            levelLAudio.playEventAt(loadCache, (hero2.cx + hero2.xr) * 24.0 + 120.0, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, null, null, null);
         }
         if (id == "repop") {
             var rseed: Rand = new Rand(this.get_lMap().seed);
@@ -42,34 +42,34 @@ class DarkCamp extends LoreManager {
                 if (pf.wid < 6) {
                     continue;
                 }
-                var var111: Int = pf.left + 1;
-                var var117: Int = pf.left + pf.wid - 1 - 1;
-                var var122: Float = (rseed.seed * 16807.0) % 2147483647.0;
-                rseed.seed = var122;
-                var cx: Int = var111 + ((Std.int(var122) & 1073741823) : Int) % ((var117 - var111 + 1) : Int);
+                var n: Int = pf.left + 1;
+                var n2: Int = pf.left + pf.wid - 1 - 1;
+                var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+                rseed.seed = seed;
+                var cx: Int = n + ((Std.int(seed) & 1073741823) : Int) % ((n2 - n + 1) : Int);
                 var viewport: Viewport = this.get_viewport();
                 var margin: Int = 100;
-                var var134: Float = (cx + 0.5) * 24.0;
-                var var136: Float = var134 - viewport.x;
-                var var138: Float = (var136 < 0.0 ? -var136 : var136);
-                var var48: Bool;
-                if ((viewport.wid >> 1) + margin >= var138) {
-                    var var149: Float = (pf.walkY : Int) * 24 - viewport.y;
-                    var48 = (var149 < 0.0 ? -var149 : var149) <= ((viewport.hei >> 1) + margin : Float);
+                var value3: Float = (cx + 0.5) * 24.0;
+                var value4: Float = value3 - viewport.x;
+                var value5: Float = (value4 < 0.0 ? -value4 : value4);
+                var flag: Bool;
+                if ((viewport.wid >> 1) + margin >= value5) {
+                    var value6: Float = (pf.walkY : Int) * 24 - viewport.y;
+                    flag = (value6 < 0.0 ? -value6 : value6) <= ((viewport.hei >> 1) + margin : Float);
                 } else {
-                    var48 = false;
+                    flag = false;
                 }
-                if (var48) {
+                if (flag) {
                     continue;
                 }
                 mobs.push(en.Mob.create(rlist.draw(null), this.level, cx, pf.walkY, this.get_lMap().mobDmgTier));
             }
             if (mobs.length > 0) {
                 var i: Int = 0;
-                var var170: Float = (rseed.seed * 16807.0) % 2147483647.0;
-                rseed.seed = var170;
-                var var177: Int = 50 + ((Std.int(var170) & 1073741823) : Int) % 26;
-                while (i < var177) {
+                var seed2: Float = (rseed.seed * 16807.0) % 2147483647.0;
+                rseed.seed = seed2;
+                var n3: Int = 50 + ((Std.int(seed2) & 1073741823) : Int) % 26;
+                while (i < n3) {
                     i++;
                     (rseed.arrayPick((cast mobs : Array<Dynamic>)) : en.Mob).addToLoot(LootType.GenericCell);
                 }

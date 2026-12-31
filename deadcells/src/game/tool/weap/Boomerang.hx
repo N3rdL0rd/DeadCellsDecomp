@@ -4,108 +4,108 @@ package tool.weap;
 class Boomerang extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
-        var item2: tool.InventItem = this.item;
+        var item: tool.InventItem = this.item;
         var maxAmmo: Int = this.item.getMaxAmmo();
-        var var17: Bool;
-        var var15: String;
+        var flag: Bool;
+        var enumParam: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            var17 = false;
+            flag = false;
         } else {
-            var kind2: tool.InventItemKind = item2.kind;
+            var kind2: tool.InventItemKind = item.kind;
             switch (kind2) {
                 case Weapon(enumParam67):
-                    var15 = enumParam67;
+                    enumParam = enumParam67;
                 case Active(enumParam68):
-                    var15 = enumParam68;
+                    enumParam = enumParam68;
                 case Talisman(enumParam69):
-                    var15 = enumParam69;
+                    enumParam = enumParam69;
                 case BagItem(enumParam70):
-                    var15 = enumParam70;
+                    enumParam = enumParam70;
                 case __D_Passive:
-                    var15 = null;
+                    enumParam = null;
                 case Consumable(enumParam71):
-                    var15 = enumParam71;
+                    enumParam = enumParam71;
                 case PreciousLoot(enumParam72):
-                    var15 = enumParam72;
+                    enumParam = enumParam72;
                 case Meta(enumParam73):
-                    var15 = enumParam73;
+                    enumParam = enumParam73;
                 case Perk(enumParam74):
-                    var15 = enumParam74;
+                    enumParam = enumParam74;
                 case Skin(enumParam75):
-                    var15 = enumParam75;
+                    enumParam = enumParam75;
                 case Head(enumParam76):
-                    var15 = enumParam76;
+                    enumParam = enumParam76;
                 case Aspect(enumParam77):
-                    var15 = enumParam77;
+                    enumParam = enumParam77;
                 case BossRushStatueUnlock(enumParam78):
-                    var15 = enumParam78;
+                    enumParam = enumParam78;
             }
-            var17 = var15 != null;
+            flag = enumParam != null;
         }
-        var var23: Bool;
-        if (var17) {
-            if (item2._itemData == null) {
+        var flag2: Bool;
+        if (flag) {
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
                 var kind3: tool.InventItemKind;
-                kind3 = item2.kind;
+                kind3 = item.kind;
                 switch (kind3) {
                     case Weapon(enumParam79):
-                        var15 = enumParam79;
+                        enumParam = enumParam79;
                     case Active(enumParam80):
-                        var15 = enumParam80;
+                        enumParam = enumParam80;
                     case Talisman(enumParam81):
-                        var15 = enumParam81;
+                        enumParam = enumParam81;
                     case BagItem(enumParam82):
-                        var15 = enumParam82;
+                        enumParam = enumParam82;
                     case __D_Passive:
-                        var15 = null;
+                        enumParam = null;
                     case Consumable(enumParam83):
-                        var15 = enumParam83;
+                        enumParam = enumParam83;
                     case PreciousLoot(enumParam84):
-                        var15 = enumParam84;
+                        enumParam = enumParam84;
                     case Meta(enumParam85):
-                        var15 = enumParam85;
+                        enumParam = enumParam85;
                     case Perk(enumParam86):
-                        var15 = enumParam86;
+                        enumParam = enumParam86;
                     case Skin(enumParam87):
-                        var15 = enumParam87;
+                        enumParam = enumParam87;
                     case Head(enumParam88):
-                        var15 = enumParam88;
+                        enumParam = enumParam88;
                     case Aspect(enumParam89):
-                        var15 = enumParam89;
+                        enumParam = enumParam89;
                     case BossRushStatueUnlock(enumParam90):
-                        var15 = enumParam90;
+                        enumParam = enumParam90;
                 }
-                item2._itemData = dataItem.byId.get(var15);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var23 = item2._itemData.commonProps.ammo != null;
+            flag2 = item._itemData.commonProps.ammo != null;
         } else {
-            var23 = false;
+            flag2 = false;
         }
-        var var27: Int;
-        if (var23) {
-            var maxAmmo2: Int = item2.getMaxAmmo();
-            var var28: Int;
+        var maxAmmo3: Int;
+        if (flag2) {
+            var maxAmmo2: Int = item.getMaxAmmo();
+            var maxAmmo4: Int;
             if (maxAmmo < 0) {
-                var28 = 0;
+                maxAmmo4 = 0;
             } else {
                 if (maxAmmo2 < maxAmmo) {
-                    var28 = maxAmmo2;
+                    maxAmmo4 = maxAmmo2;
                 } else {
-                    var28 = maxAmmo;
+                    maxAmmo4 = maxAmmo;
                 }
             }
-            var27 = var28;
+            maxAmmo3 = maxAmmo4;
         } else {
-            var27 = maxAmmo;
+            maxAmmo3 = maxAmmo;
         }
-        @:bypassAccessor item2.ammo = var27;
+        @:bypassAccessor item.ammo = maxAmmo3;
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onExecute(): Bool {

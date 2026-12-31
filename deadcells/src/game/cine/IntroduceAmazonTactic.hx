@@ -20,18 +20,18 @@ class IntroduceAmazonTactic extends GameCinematic {
         this.hero = _hero;
         this.servante = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
         var langT: GetText = Lang.t;
-        var servante2: en.mob.AmazonTactic = this.servante;
-        if (servante2._infos == null) {
-            servante2._infos = Data.mob.byId.get(servante2.type);
+        var servante: en.mob.AmazonTactic = this.servante;
+        if (servante._infos == null) {
+            servante._infos = Data.mob.byId.get(servante.type);
         }
-        var name: String = langT.get(servante2._infos.name, null);
+        var name: String = langT.get(servante._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var var56: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var63: Int = Std.int(var56 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-        nameBossTxt.x = var63;
-        var var69: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        nameBossTxt.y = var69 * 0.18;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+        nameBossTxt.x = x;
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        nameBossTxt.y = customStageHeight * 0.18;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
         if (this.servante != null && this.servante.didIntroduce == false) {
@@ -61,12 +61,12 @@ class IntroduceAmazonTactic extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.servante, false);
     }, 0, null);
             this.cm.__add(function() {
-        var viewport2: Viewport = this.servante._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
+        var viewport: Viewport = this.servante._level.viewport;
+        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
+        (viewport).set_zoom(cast(obj, Float));
+        }, null, 1.3, null, 300.0).update(viewport.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
@@ -128,12 +128,12 @@ class IntroduceAmazonTactic extends GameCinematic {
         servanteCd._setF(1040187392, 2.0 * this.servante.cd.baseFps, false);
     }, 0, null);
             this.cm.__add(function() {
-        var viewport2: Viewport = this.hero._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
+        var viewport: Viewport = this.hero._level.viewport;
+        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
+        (viewport).set_zoom(cast(obj, Float));
+        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.hero.hasGravity = true;

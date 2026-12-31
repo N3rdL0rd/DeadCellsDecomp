@@ -27,44 +27,44 @@ class Jump extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function canUse(): Bool {
-        var var24:Bool;
+        var flag:Bool;
         if (super.canUse() && !this.hero.moveBlocked() && !this.hero.cd.fastCheck.exists(538968064) && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
             var hero2:en.Hero = this.hero;
             if (hero2._level != null) {
-                var var10:LevelMap = (hero2._level == null ? null : hero2._level.map);
-                if (var10 != null) {
-                    var var41:LevelMap = (hero2._level == null ? null : hero2._level.map);
+                var levelMap:LevelMap = (hero2._level == null ? null : hero2._level.map);
+                if (levelMap != null) {
+                    var levelMap2:LevelMap = (hero2._level == null ? null : hero2._level.map);
                     var cx2:Int;
                     cx2 = hero2.cx;
-                    var var44:Int;
-                    var44 = hero2.cy + 1;
-                    var var68:LevelMap;
-                    var var70:Int;
-                    var var71:Int;
-                    if (var41.hasColl(cx2, var44) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
-                        var24 = true;
+                    var n:Int;
+                    n = hero2.cy + 1;
+                    var levelMap3:LevelMap;
+                    var cx:Int;
+                    var cy:Int;
+                    if (levelMap2.hasColl(cx2, n) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                        flag = true;
                     } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
                         if (hero2._level == null) {
-                            var68 = null;
+                            levelMap3 = null;
                         } else {
-                            var68 = hero2._level.map;
+                            levelMap3 = hero2._level.map;
                         }
-                        var70 = hero2.cx;
-                        var71 = hero2.cy;
-                        var24 = var70 >= 0 && var70 < var68.wid && var71 >= 0 && var71 < var68.hei && var68.collisions[var70 + var71 * var68.wid] & 512 != 0;
+                        cx = hero2.cx;
+                        cy = hero2.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var24 = false;
+                        flag = false;
                     }
                 } else {
-                    var24 = false;
+                    flag = false;
                 }
             } else {
-                var24 = false;
+                flag = false;
             }
         } else {
             return false;
         }
-        if (!var24 && !this.hero.cd.fastCheck.exists(734003200)) {
+        if (!flag && !this.hero.cd.fastCheck.exists(734003200)) {
             var hero3:en.Hero = this.hero;
             return hero3.collisionMode == CollisionMode.Ladder || hero3.collisionMode == CollisionMode.WallGrab;
         }
@@ -72,10 +72,10 @@ class Jump extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function isUsingInputs(): Bool {
-        var var18: Bool;
-        var var93: Bool;
-        var var161: Bool;
-        var var175: Bool;
+        var isPressed: Bool;
+        var isPressed2: Bool;
+        var isDown: Bool;
+        var isDown2: Bool;
         if (!super.isEnabled()) {
             return false;
         }
@@ -84,81 +84,81 @@ class Jump extends tool.Cooldown.HeroMainSkill {
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent2: tool.Controller = heroController.parent;
             if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
-                var var59: Int = parent2.get_bindings().primary[__clAction1];
-                var var67: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var59 < 0 ? false : hxd.Key.isPressed(var59));
-                if (!var67) {
-                    var var71: Int = parent2.get_bindings().secondary[__clAction1];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var71 < 0) {
-                        var18 = false;
+                var primary: Int = parent2.get_bindings().primary[__clAction1];
+                var isPressed3: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
+                if (!isPressed3) {
+                    var secondary: Int = parent2.get_bindings().secondary[__clAction1];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
+                        isPressed = false;
                     } else {
-                        var18 = hxd.Key.isPressed(var71);
+                        isPressed = hxd.Key.isPressed(secondary);
                     }
                 } else {
-                    var18 = true;
+                    isPressed = true;
                 }
-                if (!var18) {
-                    var var83: Int = parent2.get_bindings().third[__clAction1];
-                    var93 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var83 < 0 ? false : hxd.Key.isPressed(var83));
+                if (!isPressed) {
+                    var third: Int = parent2.get_bindings().third[__clAction1];
+                    isPressed2 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                 } else {
-                    var93 = true;
+                    isPressed2 = true;
                 }
             } else {
-                var93 = true;
+                isPressed2 = true;
             }
         } else {
-            var93 = false;
+            isPressed2 = false;
         }
-        if (!var93) {
+        if (!isPressed2) {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
             var __clAction2: Int = 0;
             if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
                 var parent3: tool.Controller = heroController2.parent;
                 if (!parent3.padIsDown(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsDown(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsDown(parent3.get_bindings().padC[__clAction2])) {
-                    var var138: Int = parent3.get_bindings().primary[__clAction2];
-                    var var148: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var138 < 0 ? false : hxd.Key.isDown(var138));
-                    if (!var148) {
-                        var var152: Int = parent3.get_bindings().secondary[__clAction2];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var152 < 0) {
-                            var161 = false;
+                    var primary2: Int = parent3.get_bindings().primary[__clAction2];
+                    var isDown3: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2));
+                    if (!isDown3) {
+                        var secondary2: Int = parent3.get_bindings().secondary[__clAction2];
+                        if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
+                            isDown = false;
                         } else {
-                            var161 = hxd.Key.isDown(var152);
+                            isDown = hxd.Key.isDown(secondary2);
                         }
                     } else {
-                        var161 = true;
+                        isDown = true;
                     }
-                    if (!var161) {
-                        var var165: Int = parent3.get_bindings().third[__clAction2];
-                        var175 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var165 < 0 ? false : hxd.Key.isDown(var165));
+                    if (!isDown) {
+                        var third2: Int = parent3.get_bindings().third[__clAction2];
+                        isDown2 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2));
                     } else {
-                        var175 = true;
+                        isDown2 = true;
                     }
                 } else {
-                    var175 = true;
+                    isDown2 = true;
                 }
             } else {
-                var175 = false;
+                isDown2 = false;
             }
         } else {
             return true;
         }
-        return var175 && Main.ME.options.holdToJump && !this.blackboard.isHoldJumpLock && this.hero.collisionMode != CollisionMode.Ladder;
+        return isDown2 && Main.ME.options.holdToJump && !this.blackboard.isHoldJumpLock && this.hero.collisionMode != CollisionMode.Ladder;
     }
 
     public override function onStart(): Void {
-        var var10: Bool;
-        var var29: Int;
+        var flag: Bool;
+        var n: Int;
         var heroCd: tool.Cooldown;
         super.onStart();
-        var map2: LevelMap = this.hero._level.map;
-        var var24: Int = this.hero.cx + (this.hero.cy - 3) * map2.wid;
-        if (var24 >= map2.fastSpots.length) {
-            var10 = false;
+        var map: LevelMap = this.hero._level.map;
+        var n2: Int = this.hero.cx + (this.hero.cy - 3) * map.wid;
+        if (n2 >= map.fastSpots.length) {
+            flag = false;
         } else {
-            var var11: SpotFlags = map2.fastSpots[var24];
+            var fastSpot: SpotFlags = map.fastSpots[n2];
             var spotK: Int = 1;
-            if (var11 != null && (spotK > 31 ? var11.high : var11.low) & 1 << spotK != 0) { var10 = true; } else { var10 = false; }
+            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
         }
-        if (var10) {
+        if (flag) {
             this.hero.exitLadderTop(this.hero.cy - 3);
         } else {
             if (this.hero.affects[14].length <= 0) {
@@ -173,10 +173,10 @@ class Jump extends tool.Cooldown.HeroMainSkill {
 
     public function normalJump(): Void {
         this.hero.heroSignals.jumpSignal.dispatch(false);
-        var hero2: en.Hero = this.hero;
-        var var8: User = (hero2._level == null ? null : hero2._level.game.user);
-        if (var8.tutorial.complete("jump") && hero2.tutoTip != null) {
-            hero2.tutoTip.hide();
+        var hero: en.Hero = this.hero;
+        var user: User = (hero._level == null ? null : hero._level.game.user);
+        if (user.tutorial.complete("jump") && hero.tutoTip != null) {
+            hero.tutoTip.hide();
         }
         if (Main.ME.options.holdToJump) {
             this.blackboard.isHoldJumpLock = true;

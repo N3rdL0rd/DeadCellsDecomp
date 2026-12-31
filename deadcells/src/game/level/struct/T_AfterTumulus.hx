@@ -18,9 +18,9 @@ class T_AfterTumulus extends Transition {
         createNode4.set_parent(createNode3);
         var createNode5: RoomNode = super.createNode("Healing", null, null, null);
         createNode5.set_parent(createNode4);
-        var createCross2: RoomNode = this.createCross("exitCross");
-        createCross2.set_parent(createNode5);
-        super.createExit("ClockTower", "TU_TransitionExit", null, "elevatorExit").set_parent(createCross2);
+        var createCross: RoomNode = this.createCross("exitCross");
+        createCross.set_parent(createNode5);
+        super.createExit("ClockTower", "TU_TransitionExit", null, "elevatorExit").set_parent(createCross);
         var id: RoomNode = super.getId("exitCross");
         super.createNode("TeleportGate", null, null, "gate").set_parent(id);
         var id2: RoomNode = super.getId("gate");

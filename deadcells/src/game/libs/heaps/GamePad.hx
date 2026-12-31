@@ -163,13 +163,13 @@ class GamePad {
     }
 
     public function isPressed(k: Int): Bool {
-        var var5: Int;
+        var toggle: Int;
         if (this.device != null) {
-            var5 = this.toggles[k];
+            toggle = this.toggles[k];
         } else {
             return false;
         }
-        return var5 == 1;
+        return toggle == 1;
     }
 
     public dynamic function onEnable(pad: libs.heaps.GamePad): Void {

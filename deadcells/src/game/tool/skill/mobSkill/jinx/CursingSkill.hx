@@ -16,15 +16,15 @@ class CursingSkill extends tool.skill.MobSkill {
             var hit: Bool;
             if (Std.is(target, en.Hero)) {
                 var cd2: Cooldown = this.cd;
-                var var21: Bool;
+                var flag: Bool;
                 if (cd2.fastCheck.exists(222298112)) {
-                    var21 = true;
+                    flag = true;
                 } else {
                     cd2._setCd(222298112, 1.0, false, null);
-                    var21 = false;
+                    flag = false;
                 }
-                var21 = !var21;
-                hit = var21;
+                flag = !flag;
+                hit = flag;
             } else {
                 hit = false;
             }
@@ -36,16 +36,16 @@ class CursingSkill extends tool.skill.MobSkill {
                 tool.atk.AttackUtils.hit(atk, target);
                 if (atk.hitResult != HitResult.Miss && atk.hitResult != HitResult.Block) {
                     (cast target : en.Hero).curse(cast(this.infos.props.count, Int), null, true);
-                    var var96 = -1;
-                    var var97 = -1;
-                    for (var17 in this.hitEntities) {
-                        var97++;
-                        if (var17 == target) {
-                            var96 = var97;
+                    var value = -1;
+                    var value2 = -1;
+                    for (hitEntity in this.hitEntities) {
+                        value2++;
+                        if (hitEntity == target) {
+                            value = value2;
                             break;
                         }
                     }
-                    if (var96 < 0) {
+                    if (value < 0) {
                         this.hitEntities.push(target);
                     }
                 }

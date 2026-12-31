@@ -33,7 +33,7 @@ class OrbLauncher extends en.Mob {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/rockLauncher_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var var71: Bool;
+        var flag: Bool;
         var grounded: Bool;
         if (this._level != null) {
             if ((this._level == null ? null : this._level.map) != null) {
@@ -41,29 +41,29 @@ class OrbLauncher extends en.Mob {
                     if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         grounded = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var var51: LevelMap;
+                        var levelMap: LevelMap;
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap = this._level.map;
                         }
-                        var var53: Int = this.cx;
-                        var var54: Int = this.cy;
-                        grounded = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var cx: Int = this.cx;
+                        var cy: Int = this.cy;
+                        grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                     } else {
                         grounded = false;
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var var51: LevelMap;
+                        var levelMap: LevelMap;
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap = this._level.map;
                         }
-                        var var53: Int = this.cx;
-                        var var54: Int = this.cy;
-                        grounded = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var cx: Int = this.cx;
+                        var cy: Int = this.cy;
+                        grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                     } else {
                         grounded = false;
                     }
@@ -75,11 +75,11 @@ class OrbLauncher extends en.Mob {
             grounded = false;
         }
         if (!grounded) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+            flag = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             return false;
         }
-        return !var71;
+        return !flag;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
@@ -90,29 +90,29 @@ class OrbLauncher extends en.Mob {
                     if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         grounded = true;
                     } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var var51: LevelMap;
+                        var levelMap: LevelMap;
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap = this._level.map;
                         }
-                        var var53: Int = this.cx;
-                        var var54: Int = this.cy;
-                        grounded = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var cx: Int = this.cx;
+                        var cy: Int = this.cy;
+                        grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                     } else {
                         grounded = false;
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var var51: LevelMap;
+                        var levelMap: LevelMap;
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap = this._level.map;
                         }
-                        var var53: Int = this.cx;
-                        var var54: Int = this.cy;
-                        grounded = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var cx: Int = this.cx;
+                        var cy: Int = this.cy;
+                        grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                     } else {
                         grounded = false;
                     }
@@ -145,9 +145,9 @@ class OrbLauncher extends en.Mob {
         this.launchAtk.addFrontRect(cast(super.getOldSkillInfos("launch").props.range, Int), 3.0, cast 5, null, null);
         this.launchAtk.dynOnChargeStart = function() {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        var flail2: en.bu.Flail = new en.bu.Flail(this);
-        flail2.init();
-        this.flail = flail2;
+        var flail: en.bu.Flail = new en.bu.Flail(this);
+        flail.init();
+        this.flail = flail;
         this.launchAtk.playChargeSfx(null, null);
     };
         this.launchAtk.dynOnAttackAnim = function(): Void { this.spr.get_anim().play("atk", null, null); };
@@ -170,40 +170,40 @@ class OrbLauncher extends en.Mob {
         this.smokeBombAttk.dynOnExecute = function(r: Float) {
         if (this.get_pf() != null && this.aTarget != null) {
             var pf: Platform = this.get_pf();
-            var var5: Array<Int> = ([] : Array<Int>);
+            var list: Array<Int> = ([] : Array<Int>);
             var intIterator: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (intIterator.hasNext()) {
                 var n: Int = intIterator.next();
-                var5.push(n);
+                list.push(n);
             }
-            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast list : Array<Dynamic>));
             for (i in 0...dh.elementsCount) {
-                var var85: Bool;
+                var flag: Bool;
                 if (!dh.all[i].out) {
                     var item: Int = cast(dh.all[i].item, Int);
                     var viewport: Viewport = this._level.viewport;
-                    var var25: Float = this.get_pf().walkY * 24;
+                    var value: Float = this.get_pf().walkY * 24;
                     var pad: Int = this.onScreenPadding;
-                    var var70: Float = item * 24 - viewport.x;
+                    var value2: Float = item * 24 - viewport.x;
                     var onScreen: Bool;
-                    if ((var70 < 0.0 ? -var70 : var70) <= (viewport.wid >> 1) + pad) {
-                        var var78: Float = var25 - viewport.y;
-                        onScreen = (var78 < 0.0 ? -var78 : var78) <= (viewport.hei >> 1) + pad;
+                    if ((value2 < 0.0 ? -value2 : value2) <= (viewport.wid >> 1) + pad) {
+                        var value3: Float = value - viewport.y;
+                        onScreen = (value3 < 0.0 ? -value3 : value3) <= (viewport.hei >> 1) + pad;
                     } else {
                         onScreen = false;
                     }
-                    var85 = !onScreen;
+                    flag = !onScreen;
                 } else {
-                    var85 = false;
+                    flag = false;
                 }
-                if (var85) {
+                if (flag) {
                     dh.all[i].out = true;
                 }
             }
             for (i in 0...dh.elementsCount) {
                 if (!dh.all[i].out) {
-                    var var112: Float = this.aTarget.cx - cast(dh.all[i].item, Int);
-                    dh.all[i].score += (var112 < 0.0 ? -var112 : var112);
+                    var value4: Float = this.aTarget.cx - cast(dh.all[i].item, Int);
+                    dh.all[i].score += (value4 < 0.0 ? -value4 : value4);
                 }
             }
             var nextX: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
@@ -225,80 +225,80 @@ class OrbLauncher extends en.Mob {
     public override function behaviourAi(): Void {
         if (this.aTarget != null) {
             var aTarget4: Entity = this.aTarget;
-            var var4: Float;
+            var value: Float;
             if (aTarget4 == null) {
-                var4 = 99999.0;
+                value = 99999.0;
             } else {
-                var var39: Float;
+                var value2: Float;
                 if (aTarget4 == null) {
-                    var39 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var yOff1: Float = 0.020833333333333332;
-                    var var45: Float;
-                    var45 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                    var var58: Float;
-                    var58 = this.cy + this.yr - yOff1 * this.hei - (aTarget4.cy + aTarget4.yr - yOff1 * aTarget4.hei);
-                    var39 = var45 * var45 + var58 * var58;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - yOff1 * this.hei - (aTarget4.cy + aTarget4.yr - yOff1 * aTarget4.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var4 = Math.sqrt(var39);
+                value = Math.sqrt(value2);
             }
-            var var16: Bool;
-            if ((cast 5) < var4) {
+            var flag: Bool;
+            if ((cast 5) < value) {
                 var aTarget2: Entity;
                 aTarget2 = this.aTarget;
-                var var66: Float;
+                var value5: Float;
                 if (aTarget2 == null) {
-                    var66 = 99999.0;
+                    value5 = 99999.0;
                 } else {
-                    var var68: Float;
+                    var value6: Float;
                     if (aTarget2 == null) {
-                        var68 = 99999.0;
+                        value6 = 99999.0;
                     } else {
                         var yOff2: Float = 0.020833333333333332;
-                        var var78: Float;
-                        var78 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
-                        var var92: Float;
-                        var92 = this.cy + this.yr - yOff2 * this.hei - (aTarget2.cy + aTarget2.yr - yOff2 * aTarget2.hei);
-                        var68 = var78 * var78 + var92 * var92;
+                        var value7: Float;
+                        value7 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                        var value8: Float;
+                        value8 = this.cy + this.yr - yOff2 * this.hei - (aTarget2.cy + aTarget2.yr - yOff2 * aTarget2.hei);
+                        value6 = value7 * value7 + value8 * value8;
                     }
-                    var66 = Math.sqrt(var68);
+                    value5 = Math.sqrt(value6);
                 }
-                var16 = var66 < cast(super.getOldSkillInfos("launch").props.distance, Float) + cast(super.getOldSkillInfos("launch").props.range, Int);
+                flag = value5 < cast(super.getOldSkillInfos("launch").props.distance, Float) + cast(super.getOldSkillInfos("launch").props.range, Int);
             } else {
-                var16 = false;
+                flag = false;
             }
-            var var22: Bool;
-            if (!var16) {
+            var flag2: Bool;
+            if (!flag) {
                 var aTarget5: Entity;
                 aTarget5 = this.aTarget;
-                var var106: Float;
+                var value9: Float;
                 if (aTarget5 == null) {
-                    var106 = 99999.0;
+                    value9 = 99999.0;
                 } else {
-                    var var108: Float;
+                    var value10: Float;
                     if (aTarget5 == null) {
-                        var108 = 99999.0;
+                        value10 = 99999.0;
                     } else {
                         var yOff3: Float = 0.020833333333333332;
-                        var var118: Float;
-                        var118 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                        var var133: Float;
-                        var133 = this.cy + this.yr - yOff3 * this.hei - (aTarget5.cy + aTarget5.yr - yOff3 * aTarget5.hei);
-                        var108 = var118 * var118 + var133 * var133;
+                        var value11: Float;
+                        value11 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                        var value12: Float;
+                        value12 = this.cy + this.yr - yOff3 * this.hei - (aTarget5.cy + aTarget5.yr - yOff3 * aTarget5.hei);
+                        value10 = value11 * value11 + value12 * value12;
                     }
-                    var106 = Math.sqrt(var108);
+                    value9 = Math.sqrt(value10);
                 }
-                if (var106 < (cast 5)) {
+                if (value9 < (cast 5)) {
                     var aTarget3: Entity;
                     aTarget3 = this.aTarget;
-                    var22 = this.dir == (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+                    flag2 = this.dir == (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
                 } else {
-                    var22 = false;
+                    flag2 = false;
                 }
             } else {
-                var22 = true;
+                flag2 = true;
             }
-            if (var22 || !this.cd.fastCheck.exists(-1637875712)) {
+            if (flag2 || !this.cd.fastCheck.exists(-1637875712)) {
                 this.move.stop();
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -307,24 +307,24 @@ class OrbLauncher extends en.Mob {
             if (!this.move.hasTarget()) {
                 var aTarget6: Entity;
                 aTarget6 = this.aTarget;
-                var var183: Float;
+                var value13: Float;
                 if (aTarget6 == null) {
-                    var183 = 99999.0;
+                    value13 = 99999.0;
                 } else {
-                    var var185: Float;
+                    var value14: Float;
                     if (aTarget6 == null) {
-                        var185 = 99999.0;
+                        value14 = 99999.0;
                     } else {
                         var yOff4: Float = 0.020833333333333332;
-                        var var195: Float;
-                        var195 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                        var var210: Float;
-                        var210 = this.cy + this.yr - yOff4 * this.hei - (aTarget6.cy + aTarget6.yr - yOff4 * aTarget6.hei);
-                        var185 = var195 * var195 + var210 * var210;
+                        var value15: Float;
+                        value15 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                        var value16: Float;
+                        value16 = this.cy + this.yr - yOff4 * this.hei - (aTarget6.cy + aTarget6.yr - yOff4 * aTarget6.hei);
+                        value14 = value15 * value15 + value16 * value16;
                     }
-                    var183 = Math.sqrt(var185);
+                    value13 = Math.sqrt(value14);
                 }
-                if (var183 < (cast 5)) {
+                if (value13 < (cast 5)) {
                     if (this.smokeBombAttk != null && this.smokeBombAttk.isReady() && super.get_pf() != null && !super.aiLocked() && !super.hasSkillCharging()) {
                         this.smokeBombAttk.prepare(null);
                     } else {
@@ -335,24 +335,24 @@ class OrbLauncher extends en.Mob {
                 } else {
                     var aTarget8: Entity;
                     aTarget8 = this.aTarget;
-                    var var246: Float;
+                    var value17: Float;
                     if (aTarget8 == null) {
-                        var246 = 99999.0;
+                        value17 = 99999.0;
                     } else {
-                        var var248: Float;
+                        var value18: Float;
                         if (aTarget8 == null) {
-                            var248 = 99999.0;
+                            value18 = 99999.0;
                         } else {
                             var yOff5: Float = 0.020833333333333332;
-                            var var258: Float;
-                            var258 = this.cx + this.xr - (aTarget8.cx + aTarget8.xr);
-                            var var272: Float;
-                            var272 = this.cy + this.yr - yOff5 * this.hei - (aTarget8.cy + aTarget8.yr - yOff5 * aTarget8.hei);
-                            var248 = var258 * var258 + var272 * var272;
+                            var value19: Float;
+                            value19 = this.cx + this.xr - (aTarget8.cx + aTarget8.xr);
+                            var value20: Float;
+                            value20 = this.cy + this.yr - yOff5 * this.hei - (aTarget8.cy + aTarget8.yr - yOff5 * aTarget8.hei);
+                            value18 = value19 * value19 + value20 * value20;
                         }
-                        var246 = Math.sqrt(var248);
+                        value17 = Math.sqrt(value18);
                     }
-                    if (cast(super.getOldSkillInfos("launch").props.distance, Float) + cast(super.getOldSkillInfos("launch").props.range, Int) < var246) {
+                    if (cast(super.getOldSkillInfos("launch").props.distance, Float) + cast(super.getOldSkillInfos("launch").props.range, Int) < value17) {
                         this.move.goto(this.aTarget.cx, this.aTarget.cy);
                     } else {
                         var aTarget9: Entity;

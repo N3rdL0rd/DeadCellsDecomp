@@ -45,8 +45,8 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
         this.spr.get_anim().registerStateAnim("Idle", 0, 0.2, null);
         super.createConfLight("CollectorIntern");
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var49: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);
-        if (var49 == 1) {
+        var counter: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);
+        if (counter == 1) {
             super.setGlitch(true);
         }
     }
@@ -61,9 +61,9 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
         if (this.progress == 0) {
             new MeetCollectorIntern(h, this);
         } else {
-            var var27: String = GetText.inlineL113(Lang.t, "Salut !", null);
+            var inlineL113: String = GetText.inlineL113(Lang.t, "Salut !", null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(var27, null, null, null);
+                super.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
@@ -71,8 +71,8 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
                     cd3 = this.cd;
                     var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
-                    var var20: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -84,34 +84,34 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var16: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            this.headFlip = var16 != this.dir;
+            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            this.headFlip = dir != this.dir;
         }
     }
 
     public override function getIdleAnimForPanel(listMask: h2d.Mask): HSprite {
         var __dcNs: Null<Bool> = null;
-        var var3: Null<Int> = 0;
-        var var6: Null<Float> = cast 0;
-        var var7: Null<Float> = 0.5;
-        if (var7 == null) {
-            var7 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = cast 0;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var6 == null) {
-            var6 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var3 == null) {
-            var3 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(this.spr.lib, "Idle", var3);
+        var hSprite: HSprite = new HSprite(this.spr.lib, "Idle", n);
         if (listMask != null) {
             listMask.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var6, Float);
-        pivot2.centerFactorY = cast(var7, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
@@ -123,8 +123,8 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function onPanelClose(): Void {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        var3.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 5, true);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 5, true);
         if (tool.HeadCheckHelper.checkGuillainMeetHeads(null)) {
             this._level.game.log.head("Guillain");
         }

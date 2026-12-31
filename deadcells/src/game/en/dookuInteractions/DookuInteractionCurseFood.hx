@@ -14,28 +14,28 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
     }
 
     public override function initTexts(): Void {
-        var var2: hl.NativeArray<String> = new hl.NativeArray<String>(5);
+        var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(5);
         var langT: GetText = Lang.t;
-        var2[0] = GetText.inlineL113(langT, "DLCP_DOOKU_INTERACTION_CURSEFOOD_01", null);
+        nativeArray[0] = GetText.inlineL113(langT, "DLCP_DOOKU_INTERACTION_CURSEFOOD_01", null);
         var langT2: GetText = Lang.t;
-        var2[1] = GetText.inlineL113(langT2, "DLCP_DOOKU_INTERACTION_CURSEFOOD_02", null);
+        nativeArray[1] = GetText.inlineL113(langT2, "DLCP_DOOKU_INTERACTION_CURSEFOOD_02", null);
         var langT3: GetText = Lang.t;
-        var2[2] = GetText.inlineL113(langT3, "DLCP_DOOKU_INTERACTION_CURSEFOOD_03", null);
+        nativeArray[2] = GetText.inlineL113(langT3, "DLCP_DOOKU_INTERACTION_CURSEFOOD_03", null);
         var langT4: GetText = Lang.t;
-        var2[3] = GetText.inlineL113(langT4, "DLCP_DOOKU_INTERACTION_CURSEFOOD_04", null);
+        nativeArray[3] = GetText.inlineL113(langT4, "DLCP_DOOKU_INTERACTION_CURSEFOOD_04", null);
         var langT5: GetText = Lang.t;
-        var2[4] = GetText.inlineL113(langT5, "DLCP_DOOKU_INTERACTION_CURSEFOOD_05", null);
-        this.textsToSay = cast hl.types.ArrayObj.alloc(var2);
+        nativeArray[4] = GetText.inlineL113(langT5, "DLCP_DOOKU_INTERACTION_CURSEFOOD_05", null);
+        this.textsToSay = cast hl.types.ArrayObj.alloc(nativeArray);
     }
 
     public override function canTrigger(): Bool {
-        var var1: Array<en.inter.ItemDrop> = ([] : Array<en.inter.ItemDrop>);
-        for (var12 in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 21201) : Array<en.inter.ItemDrop>)) {
-            if (var12.item.isHealing() && var12.isOnScreen && !var12.item.hasAffix("InfectedFood")) {
-                var1.push(var12);
+        var possibleFoods: Array<en.inter.ItemDrop> = ([] : Array<en.inter.ItemDrop>);
+        for (item in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 21201) : Array<en.inter.ItemDrop>)) {
+            if (item.item.isHealing() && item.isOnScreen && !item.item.hasAffix("InfectedFood")) {
+                possibleFoods.push(item);
             }
         }
-        this.possibleFoods = var1;
+        this.possibleFoods = possibleFoods;
         return super.canTrigger() && this.possibleFoods.length > 0;
     }
 
@@ -63,19 +63,19 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
 
     public function getRandomFood(): en.inter.ItemDrop {
         var dh: tool.DecisionHelper<en.inter.ItemDrop> = new tool.DecisionHelper<en.inter.ItemDrop>((cast this.possibleFoods : Array<en.inter.ItemDrop>));
-        dh.score(function(element1) {
+        dh.score(function(element) {
             var parentHero: en.Hero = this.parent.hero;
-            var var20: Float;
+            var value: Float;
             if (parentHero == null) {
-                var20 = 99999.0;
+                value = 99999.0;
             } else {
-                var var42: Float = (element1.cx + element1.xr) * 24.0;
-                var var50: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5;
-                var var56: Float = (parentHero.cx + parentHero.xr) * 24.0;
-                var var64: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
-                var20 = Math.sqrt((var42 - var56) * (var42 - var56) + (var50 - var64) * (var50 - var64));
+                var value2: Float = (element.cx + element.xr) * 24.0;
+                var value3: Float = (element.cy + element.yr) * 24.0 - element.hei * 0.5;
+                var value4: Float = (parentHero.cx + parentHero.xr) * 24.0;
+                var value5: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
+                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
             }
-            return -var20;
+            return -value;
         });
         return dh.getBest();
     }
@@ -91,12 +91,12 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
         if (this.food == null) {
             return super.getDookuDir();
         }
-        var parent2: en.dookuInteractions.DookuInteractionsManager = this.parent;
-        var food2: en.inter.ItemDrop = this.food;
-        if (food2 == null) {
-            return parent2.dir;
+        var parent: en.dookuInteractions.DookuInteractionsManager = this.parent;
+        var food: en.inter.ItemDrop = this.food;
+        if (food == null) {
+            return parent.dir;
         }
-        var dookuX = (parent2.cx + parent2.xr) * 24.0;
-        return (food2.cx + food2.xr) * 24.0 < dookuX ? -1 : 1;
+        var dookuX = (parent.cx + parent.xr) * 24.0;
+        return (food.cx + food.xr) * 24.0 < dookuX ? -1 : 1;
     }
 }

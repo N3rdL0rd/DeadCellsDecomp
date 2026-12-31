@@ -42,23 +42,23 @@ class SideDoor extends en.inter.Exit {
         super.initSprite(this._level.slib, "enterDoorBack", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var var105: Null<Float> = 0.5;
-        var var107: Null<Float> = cast 1;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
         var rtSpriteSmooth14: Null<Bool> = null;
         var rtSpriteParent14: h2d.Object = null;
-        if (var107 == null) {
-            var107 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var105 == null) {
-            var105 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "enterDoorFront", 0);
         if (rtSpriteParent14 != null) {
             rtSpriteParent14.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var105, Float);
-        pivot2.centerFactorY = cast(var107, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (rtSpriteSmooth14 != null) {
@@ -76,23 +76,23 @@ class SideDoor extends en.inter.Exit {
         this._level.scroller.addChildAt(this.front, Const.DP_ROOM_FRONT_HERO);
         this.front.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.front, "MainBackWalls");
-        var var144: Null<Float> = 0.5;
-        var var35: Null<Float> = cast 1;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = cast 1;
         var rtSpriteSmooth46: Null<Bool> = null;
         var rtSpriteParent46: h2d.Object = null;
-        if (var35 == null) {
-            var35 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var144 == null) {
-            var144 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(this._level.slib, "enterDoorGrid", 0);
         if (rtSpriteParent46 != null) {
             rtSpriteParent46.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var144, Float);
-        pivot3.centerFactorY = cast(var35, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (rtSpriteSmooth46 != null) {
@@ -115,83 +115,83 @@ class SideDoor extends en.inter.Exit {
             light_.invalidateDebug = true;
             light_.l.setColor(destColor2);
             var destColor3: Int = cast(this.destColor, Int);
-            var rtChannelScale3538: Float = 0.00392156862745098;
-            var var192: Float = (destColor3 >> 16 & 255) * rtChannelScale3538;
-            var var197: Float = (destColor3 >> 8 & 255) * rtChannelScale3538;
-            var var200: Float = (destColor3 & 255) * rtChannelScale3538;
-            var var203: Float = (destColor3 >>> 24) * rtChannelScale3538;
-            var var204: Float = var192 * 0.3;
-            var var207: Float = var197 * 0.3;
-            var var210: Float = var200 * 0.3;
-            var var52: Float;
-            if (var203 < 0.0) {
-                var52 = 0.0;
+            var rtChannelScale: Float = 0.00392156862745098;
+            var value: Float = (destColor3 >> 16 & 255) * rtChannelScale;
+            var value2: Float = (destColor3 >> 8 & 255) * rtChannelScale;
+            var value3: Float = (destColor3 & 255) * rtChannelScale;
+            var value4: Float = (destColor3 >>> 24) * rtChannelScale;
+            var value5: Float = value * 0.3;
+            var value6: Float = value2 * 0.3;
+            var value7: Float = value3 * 0.3;
+            var value8: Float;
+            if (value4 < 0.0) {
+                value8 = 0.0;
             } else {
-                if (var203 > 1.0) {
-                    var52 = 1.0;
+                if (value4 > 1.0) {
+                    value8 = 1.0;
                 } else {
-                    var52 = var203;
+                    value8 = value4;
                 }
             }
-            var var217: Int = Std.int(var52 * 255.0 + 0.499) << 24;
-            var var56: Float;
-            if (!(var204 < 0.0)) {
-                if (var204 > 1.0) {
-                    var56 = 1.0;
+            var n: Int = Std.int(value8 * 255.0 + 0.499) << 24;
+            var value9: Float;
+            if (!(value5 < 0.0)) {
+                if (value5 > 1.0) {
+                    value9 = 1.0;
                 } else {
-                    var56 = var204;
+                    value9 = value5;
                 }
             } else {
-                var56 = 0.0;
+                value9 = 0.0;
             }
-            var var222: Int = var217 | Std.int(var56 * 255.0 + 0.499) << 16;
-            var var62: Float;
-            if (var207 < 0.0) {
-                var62 = 0.0;
+            var n2: Int = n | Std.int(value9 * 255.0 + 0.499) << 16;
+            var value10: Float;
+            if (value6 < 0.0) {
+                value10 = 0.0;
             } else {
-                if (var207 > 1.0) {
-                    var62 = 1.0;
+                if (value6 > 1.0) {
+                    value10 = 1.0;
                 } else {
-                    var62 = var207;
+                    value10 = value6;
                 }
             }
-            var var226: Int = var222 | Std.int(var62 * 255.0 + 0.499) << 8;
-            var var67: Float;
-            if (var210 < 0.0) {
-                var67 = 0.0;
+            var n3: Int = n2 | Std.int(value10 * 255.0 + 0.499) << 8;
+            var value11: Float;
+            if (value7 < 0.0) {
+                value11 = 0.0;
             } else {
-                if (var210 > 1.0) {
-                    var67 = 1.0;
+                if (value7 > 1.0) {
+                    value11 = 1.0;
                 } else {
-                    var67 = var210;
+                    value11 = value7;
                 }
             }
-            var var70: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var70[0] = cast { inner: var226 | Std.int(var67 * 255.0 + 0.499) };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var70);
+            var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            nativeArray[0] = cast { inner: n3 | Std.int(value11 * 255.0 + 0.499) };
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
             var glow: GlowKey = new GlowKey(colorsData);
             (cast this.spr.addShader(glow) : GlowKey);
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
-            var var236: Null<Int> = 0;
-            var var238: Null<Float> = 0.5;
-            var var80: Null<Float> = 1.0;
-            if (var80 == null) {
-                var80 = 0.0;
+            var n4: Null<Int> = 0;
+            var centerFactorX3: Null<Float> = 0.5;
+            var centerFactorY3: Null<Float> = 1.0;
+            if (centerFactorY3 == null) {
+                centerFactorY3 = 0.0;
             }
-            if (var238 == null) {
-                var238 = 0.0;
+            if (centerFactorX3 == null) {
+                centerFactorX3 = 0.0;
             }
-            if (var236 == null) {
-                var236 = 0;
+            if (n4 == null) {
+                n4 = 0;
             }
             if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
                 lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
             }
-            var hSpriteBE: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitDoorGodray", var236);
+            var hSpriteBE: HSpriteBE = new HSpriteBE(lDispSbAddProps, assetsFx, "exitDoorGodray", n4);
             var pivot4: SpritePivot = hSpriteBE.pivot;
-            pivot4.centerFactorX = cast(var238, Float);
-            pivot4.centerFactorY = cast(var80, Float);
+            pivot4.centerFactorX = cast(centerFactorX3, Float);
+            pivot4.centerFactorY = cast(centerFactorY3, Float);
             pivot4.usingFactor = true;
             pivot4.isUndefined = false;
             hSpriteBE.updateTile();
@@ -201,13 +201,13 @@ class SideDoor extends en.inter.Exit {
             gadd2.y = (this.cy + this.yr) * 24.0;
             var gadd3: HSpriteBE = this.gadd;
             var destColor4: Int = cast(this.destColor, Int);
-            var rtChannelWeight164: Float = 1.0;
-            var var272: Float = (((16777215 : UInt) >>> 16) : UInt);
-            gadd3.r = libs.MLib.round(var272 + (((destColor4 >>> 16) : UInt) - var272) * rtChannelWeight164) / 255.0;
-            var var290: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            gadd3.g = libs.MLib.round(var290 + (((destColor4 >>> 8 & 255) : UInt) - var290) * rtChannelWeight164) / 255.0;
-            var var309: Float = (((16777215 : UInt) & 255) : UInt);
-            gadd3.b = libs.MLib.round(var309 + (((destColor4 & 255) : UInt) - var309) * rtChannelWeight164) / 255.0;
+            var rtChannelWeight: Float = 1.0;
+            var value12: Float = (((16777215 : UInt) >>> 16) : UInt);
+            gadd3.r = libs.MLib.round(value12 + (((destColor4 >>> 16) : UInt) - value12) * rtChannelWeight) / 255.0;
+            var value13: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            gadd3.g = libs.MLib.round(value13 + (((destColor4 >>> 8 & 255) : UInt) - value13) * rtChannelWeight) / 255.0;
+            var value14: Float = (((16777215 : UInt) & 255) : UInt);
+            gadd3.b = libs.MLib.round(value14 + (((destColor4 & 255) : UInt) - value14) * rtChannelWeight) / 255.0;
             this.gadd.a = 1.0;
         }
     }
@@ -234,24 +234,24 @@ class SideDoor extends en.inter.Exit {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var front2: HSprite = this.front;
-        front2.x = this.spr.x;
-        front2.y = this.spr.y;
+        var front: HSprite = this.front;
+        front.x = this.spr.x;
+        front.y = this.spr.y;
         if (this.grid != null) {
-            var grid2: HSprite = this.grid;
-            grid2.x = this.spr.x;
-            grid2.y = this.spr.y;
+            var grid: HSprite = this.grid;
+            grid.x = this.spr.x;
+            grid.y = this.spr.y;
             this.grid.set_visible(this.fxLockFactor > 0.0);
             var l: Int = this.grid.group.anim.length - 1;
-            var var33: Int = Math.round(l * this.fxLockFactor);
+            var n: Int = Math.round(l * this.fxLockFactor);
             var f: Int;
-            if (var33 < 0) {
+            if (n < 0) {
                 f = 0;
             } else {
-                if (l < var33) {
+                if (l < n) {
                     f = l;
                 } else {
-                    f = var33;
+                    f = n;
                 }
             }
             if (f != this.grid.frame) {

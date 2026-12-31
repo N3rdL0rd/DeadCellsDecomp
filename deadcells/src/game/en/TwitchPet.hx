@@ -41,25 +41,25 @@ class TwitchPet extends Entity {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var22: Bool;
+        var flag: Bool;
         if (this.parent != null) {
-            var parent2: Entity = this.parent;
-            var22 = !(parent2.life > 0 && !parent2.destroyed);
+            var parent: Entity = this.parent;
+            flag = !(parent.life > 0 && !parent.destroyed);
         } else {
-            var22 = true;
+            flag = true;
         }
-        if (var22) {
+        if (flag) {
             this.depop();
             return;
         }
-        var var28: Bool;
+        var flag2: Bool;
         if (this.target != null) {
-            var target2: Entity = this.target;
-            var28 = !(target2.life > 0 && !target2.destroyed);
+            var target: Entity = this.target;
+            flag2 = !(target.life > 0 && !target.destroyed);
         } else {
-            var28 = false;
+            flag2 = false;
         }
-        if (var28) {
+        if (flag2) {
             this.target = null;
         }
         if (!this.cd.fastCheck.exists(486539264)) {

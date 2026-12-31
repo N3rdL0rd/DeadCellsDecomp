@@ -15,35 +15,35 @@ class BroadSword extends tool.Cooldown.Weapon {
         this.owner._level.viewport.shakeS(0.5, 0.8, 0.4);
         {
             var owner2: en.Hero = this.owner;
-            var var50: Float = 0.1 * this.owner.dir;
+            var value: Float = 0.1 * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var55: Int = (var50 > 0.0 ? 1 : -1);
-                var var10: Float = 0.5 + (owner2.dx + owner2.bdx + (var50 < 0.0 ? -var50 : var50)) * 5.0;
-                var var60: Float;
+                var n: Int = (value > 0.0 ? 1 : -1);
+                var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var60 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var13: Float = owner2.cx + owner2.xr;
-                    var var64: Int;
-                    if (var55 == -1) {
-                        var64 = owner2.get_pf().left;
+                    var value4: Float = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var64 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var71: Float;
-                    var71 = var13 - var64;
-                    var60 = (var71 < 0.0 ? -var71 : var71);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var10 < var60) {
-                    (cast owner2 : Entity).bump(var50, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
         if (super.get_cycle() == 1) {
             var owner3: en.Hero = this.owner;
-            var var28: Bool;
+            var flag: Bool;
             if (owner3._level != null && (owner3._level == null ? null : owner3._level.map) != null) {
                 var groundMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var groundX: Int = owner3.cx;
@@ -53,17 +53,17 @@ class BroadSword extends tool.Cooldown.Weapon {
                         var slopeMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var slopeX: Int = owner3.cx;
                         var slopeY: Int = owner3.cy;
-                        var28 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                        flag = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        var28 = false;
+                        flag = false;
                     }
                 } else {
-                    var28 = true;
+                    flag = true;
                 }
             } else {
-                var28 = false;
+                flag = false;
             }
-            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
+            if (flag && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
                 var owner4: en.Hero;
                 owner4 = this.owner;
                 var owner5: en.Hero;
@@ -73,7 +73,7 @@ class BroadSword extends tool.Cooldown.Weapon {
         }
         if (super.get_cycle() == 2) {
             var owner6: en.Hero = this.owner;
-            var var228: Bool;
+            var flag2: Bool;
             if (owner6._level != null && (owner6._level == null ? null : owner6._level.map) != null) {
                 var groundMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
                 var groundX: Int = owner6.cx;
@@ -83,17 +83,17 @@ class BroadSword extends tool.Cooldown.Weapon {
                         var slopeMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
                         var slopeX: Int = owner6.cx;
                         var slopeY: Int = owner6.cy;
-                        var228 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                        flag2 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        var228 = false;
+                        flag2 = false;
                     }
                 } else {
-                    var228 = true;
+                    flag2 = true;
                 }
             } else {
-                var228 = false;
+                flag2 = false;
             }
-            if (var228 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 4, this.owner.cy, (null : Null<Int>))) {
+            if (flag2 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 4, this.owner.cy, (null : Null<Int>))) {
                 var owner7: en.Hero;
                 owner7 = this.owner;
                 var owner8: en.Hero;
@@ -107,8 +107,8 @@ class BroadSword extends tool.Cooldown.Weapon {
         if (owner9._team == null) {
             e = null;
         } else {
-            var var271: tool.Team = owner9._team;
-            e = var271.opponentsIterator.reset(var271);
+            var team: tool.Team = owner9._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;

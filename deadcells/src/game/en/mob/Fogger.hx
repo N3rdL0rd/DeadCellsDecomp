@@ -27,9 +27,9 @@ class Fogger extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        var loop: Event = audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_fogger_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        var loop: Event = audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_fogger_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, null);
         loop.holdWhile(this.isAlive, true, 0.25, null);
     }
 
@@ -116,23 +116,23 @@ class Fogger extends en.Mob {
                         if (e == this) {
                             continue;
                         }
-                        var var39: Bool;
+                        var flag: Bool;
                         if (!super.isOpponent(e)) {
-                            var var138: Float;
+                            var value: Float;
                             if (e == null) {
-                                var138 = 99999.0;
+                                value = 99999.0;
                             } else {
-                                var var145: Float;
-                                var145 = this.cx + this.xr - (e.cx + e.xr);
-                                var var158: Float;
-                                var158 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                                var138 = var145 * var145 + var158 * var158;
+                                var value2: Float;
+                                value2 = this.cx + this.xr - (e.cx + e.xr);
+                                var value3: Float;
+                                value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                                value = value2 * value2 + value3 * value3;
                             }
-                            var39 = var138 >= d2;
+                            flag = value >= d2;
                         } else {
-                            var39 = true;
+                            flag = true;
                         }
-                        if (!var39 && Std.is(e, en.Mob)) {
+                        if (!flag && Std.is(e, en.Mob)) {
                             var e1: en.Mob;
                             e1 = (cast e : en.Mob);
                             if (e1._infos == null) {

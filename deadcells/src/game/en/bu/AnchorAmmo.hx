@@ -37,8 +37,8 @@ class AnchorAmmo extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "AnchorWeapon", (Const.DP_ROOM_FRONT : Float), null, null, null, null, null);
-        var spr2: HSprite = this.spr;
-        spr2.rotation = this.ang;
+        var spr: HSprite = this.spr;
+        spr.rotation = this.ang;
         super.setGlowColor(this.glowInnerColor, this.glowOuterColor, null, null);
     }
 
@@ -49,18 +49,18 @@ class AnchorAmmo extends Entity {
         this.baseAng = Math.atan2(b.dy + b.bdy, b.dx + b.bdx);
         var tries: Int = 72;
         while (true) {
-            var var35: Int = tries;
+            var tries2: Int = tries;
             tries--;
-            var var13: Bool;
-            if (var35 > 0) {
-                var var11: LevelMap = (this._level == null ? null : this._level.map);
+            var hasColl: Bool;
+            if (tries2 > 0) {
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
-                var13 = var11.hasColl(cx2, cy2);
+                hasColl = levelMap.hasColl(cx2, cy2);
             } else {
-                var13 = false;
+                hasColl = false;
             }
-            if (!var13) {
+            if (!hasColl) {
                 break;
             }
             this.xr += Math.cos(this.baseAng + 3.14) * 0.1;
@@ -92,28 +92,28 @@ class AnchorAmmo extends Entity {
 
     public override function onTouchGround(): Void {
         if (this.hasGravity) {
-            var var5: Float = this.ang;
-            while (var5 < -3.141592653589793) {
-                var5 += 6.283185307179586;
+            var ang: Float = this.ang;
+            while (ang < -3.141592653589793) {
+                ang += 6.283185307179586;
             }
-            while (var5 > 3.141592653589793) {
-                var5 -= 6.283185307179586;
+            while (ang > 3.141592653589793) {
+                ang -= 6.283185307179586;
             }
-            var var20: Float = 0.0;
-            while (var20 < -3.141592653589793) {
-                var20 += 6.283185307179586;
+            var value: Float = 0.0;
+            while (value < -3.141592653589793) {
+                value += 6.283185307179586;
             }
-            while (var20 > 3.141592653589793) {
-                var20 -= 6.283185307179586;
+            while (value > 3.141592653589793) {
+                value -= 6.283185307179586;
             }
-            var var26: Float = var5 - var20;
-            while (var26 < -3.141592653589793) {
-                var26 += 6.283185307179586;
+            var value2: Float = ang - value;
+            while (value2 < -3.141592653589793) {
+                value2 += 6.283185307179586;
             }
-            while (var26 > 3.141592653589793) {
-                var26 -= 6.283185307179586;
+            while (value2 > 3.141592653589793) {
+                value2 -= 6.283185307179586;
             }
-            var horiz: Float = ((var26 < 0.0 ? -var26 : var26) <= 1.57 ? 0.0 : 3.14);
+            var horiz: Float = ((value2 < 0.0 ? -value2 : value2) <= 1.57 ? 0.0 : 3.14);
             this.dr *= 0.7;
             this.dy = 0.0;
             this.dr = 0.0;
@@ -144,53 +144,53 @@ class AnchorAmmo extends Entity {
         spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
         if (!this.hasGravity) {
             var ang2: Float = this.ang;
-            var var22: Float = this.baseAng;
-            while (var22 < -3.141592653589793) {
-                var22 += 6.283185307179586;
+            var baseAng: Float = this.baseAng;
+            while (baseAng < -3.141592653589793) {
+                baseAng += 6.283185307179586;
             }
-            while (var22 > 3.141592653589793) {
-                var22 -= 6.283185307179586;
+            while (baseAng > 3.141592653589793) {
+                baseAng -= 6.283185307179586;
             }
-            var var28: Float = ang2;
-            while (var28 < -3.141592653589793) {
-                var28 += 6.283185307179586;
+            var ang: Float = ang2;
+            while (ang < -3.141592653589793) {
+                ang += 6.283185307179586;
             }
-            while (var28 > 3.141592653589793) {
-                var28 -= 6.283185307179586;
+            while (ang > 3.141592653589793) {
+                ang -= 6.283185307179586;
             }
-            var var34: Float = var22 - var28;
-            while (var34 < -3.141592653589793) {
-                var34 += 6.283185307179586;
+            var value: Float = baseAng - ang;
+            while (value < -3.141592653589793) {
+                value += 6.283185307179586;
             }
-            while (var34 > 3.141592653589793) {
-                var34 -= 6.283185307179586;
+            while (value > 3.141592653589793) {
+                value -= 6.283185307179586;
             }
-            if (var34 > 0.1) {
+            if (value > 0.1) {
                 this.dr += this.shakeRotSpd * super.get_tmod();
             }
             var ang3: Float = this.ang;
-            var var47: Float = this.baseAng;
-            while (var47 < -3.141592653589793) {
-                var47 += 6.283185307179586;
+            var baseAng2: Float = this.baseAng;
+            while (baseAng2 < -3.141592653589793) {
+                baseAng2 += 6.283185307179586;
             }
-            while (var47 > 3.141592653589793) {
-                var47 -= 6.283185307179586;
+            while (baseAng2 > 3.141592653589793) {
+                baseAng2 -= 6.283185307179586;
             }
-            var var53: Float = ang3;
-            while (var53 < -3.141592653589793) {
-                var53 += 6.283185307179586;
+            var ang4: Float = ang3;
+            while (ang4 < -3.141592653589793) {
+                ang4 += 6.283185307179586;
             }
-            while (var53 > 3.141592653589793) {
-                var53 -= 6.283185307179586;
+            while (ang4 > 3.141592653589793) {
+                ang4 -= 6.283185307179586;
             }
-            var var59: Float = var47 - var53;
-            while (var59 < -3.141592653589793) {
-                var59 += 6.283185307179586;
+            var value2: Float = baseAng2 - ang4;
+            while (value2 < -3.141592653589793) {
+                value2 += 6.283185307179586;
             }
-            while (var59 > 3.141592653589793) {
-                var59 -= 6.283185307179586;
+            while (value2 > 3.141592653589793) {
+                value2 -= 6.283185307179586;
             }
-            if (var59 < -0.1) {
+            if (value2 < -0.1) {
                 this.dr -= this.shakeRotSpd * super.get_tmod();
             }
             this.shakeRotSpd *= Math.pow(0.94, super.get_tmod());

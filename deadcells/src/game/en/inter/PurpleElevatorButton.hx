@@ -35,14 +35,14 @@ class PurpleElevatorButton extends en.Interactive {
     public override function init(): Void {
         super.init();
         for (elevator in (cast pr.Level.inlineL41(this._level.entitiesByClass, 24519) : Array<en.inter.elevator.PurpleElevator>)) {
-            var var11: Room;
+            var roomAt: Room;
             if (elevator._level == null) {
-                var11 = null;
+                roomAt = null;
             } else {
-                var var12: LevelMap = (elevator._level == null ? null : elevator._level.map);
-                var11 = var12.getRoomAt(elevator.cx, elevator.cy);
+                var levelMap: LevelMap = (elevator._level == null ? null : elevator._level.map);
+                roomAt = levelMap.getRoomAt(elevator.cx, elevator.cy);
             }
-            if (var11.rGroup == 116) {
+            if (roomAt.rGroup == 116) {
                 this.elevatorTarget = elevator;
                 break;
             }
@@ -78,37 +78,37 @@ class PurpleElevatorButton extends en.Interactive {
         this._level.fx.activateATSwitch(this, 10946356);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);
         if (this.elevatorTarget != null) {
-            var var23: Room;
+            var roomAt: Room;
             if (this._level == null) {
-                var23 = null;
+                roomAt = null;
             } else {
-                var var24: LevelMap = (this._level == null ? null : this._level.map);
-                var23 = var24.getRoomAt(this.cx, this.cy);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
-            var m: Marker = var23.getMarker("SpecialEquipment", null);
-            var var54: Room;
+            var m: Marker = roomAt.getMarker("SpecialEquipment", null);
+            var roomAt2: Room;
             if (this._level == null) {
-                var54 = null;
+                roomAt2 = null;
             } else {
-                var var56: LevelMap = (this._level == null ? null : this._level.map);
-                var54 = var56.getRoomAt(this.cx, this.cy);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
-            var nextCy: Int = var54.y + m.cy;
+            var nextCy: Int = roomAt2.y + m.cy;
             if (m.height > 1) {
                 nextCy = this.cy;
             }
             if (nextCy < this.elevatorTarget.getYTop()) {
                 this.elevatorTarget.setYTop(nextCy);
             }
-            var elevatorTarget2: en.inter.elevator.PurpleElevator = this.elevatorTarget;
-            elevatorTarget2.ty = (this.cy + 1) * 24;
-            elevatorTarget2.moveDir = ((elevatorTarget2.cy + elevatorTarget2.yr) * 24.0 < elevatorTarget2.ty ? 1 : -1);
-            if ((elevatorTarget2.cy + elevatorTarget2.yr) * 24.0 != elevatorTarget2.ty) {
-                elevatorTarget2._level.lAudio.playEventAt(elevatorTarget2.sfxElevatorStart, (elevatorTarget2.cx + elevatorTarget2.xr) * 24.0, (elevatorTarget2.cy + elevatorTarget2.yr) * 24.0, null, null, null);
-                var playEventOn2: Event;
-                playEventOn2 = elevatorTarget2._level.lAudio.playEventOn(elevatorTarget2.sfxElevatorLoop, elevatorTarget2, null, null, null);
-                playEventOn2.fadeInTime = 1.5;
-                playEventOn2.holdWhile(elevatorTarget2.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
+            var elevatorTarget: en.inter.elevator.PurpleElevator = this.elevatorTarget;
+            elevatorTarget.ty = (this.cy + 1) * 24;
+            elevatorTarget.moveDir = ((elevatorTarget.cy + elevatorTarget.yr) * 24.0 < elevatorTarget.ty ? 1 : -1);
+            if ((elevatorTarget.cy + elevatorTarget.yr) * 24.0 != elevatorTarget.ty) {
+                elevatorTarget._level.lAudio.playEventAt(elevatorTarget.sfxElevatorStart, (elevatorTarget.cx + elevatorTarget.xr) * 24.0, (elevatorTarget.cy + elevatorTarget.yr) * 24.0, null, null, null);
+                var playEventOn: Event;
+                playEventOn = elevatorTarget._level.lAudio.playEventOn(elevatorTarget.sfxElevatorLoop, elevatorTarget, null, null, null);
+                playEventOn.fadeInTime = 1.5;
+                playEventOn.holdWhile(elevatorTarget.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
             }
         }
     }

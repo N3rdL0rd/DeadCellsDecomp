@@ -24,28 +24,28 @@ class PurpleElevator extends SimpleElevator {
 
     public override function renderPlatform(): Void {
         var __dcNs: Null<Bool> = null;
-        var var2: Null<Int> = 0;
-        var var5: Null<Float> = 0.5;
-        var var6: Null<Float> = 0.6;
-        var spr2: h2d.Object = this.spr;
-        if (var6 == null) {
-            var6 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.6;
+        var spr: h2d.Object = this.spr;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var5 == null) {
-            var5 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var2 == null) {
-            var2 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "elevatorPurple", var2);
-        if (spr2 != null) {
-            spr2.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "elevatorPurple", n);
+        if (spr != null) {
+            spr.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var5, Float);
-        pivot2.centerFactorY = cast(var6, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
@@ -61,15 +61,15 @@ class PurpleElevator extends SimpleElevator {
             return;
         }
         if (this.cy != this.yTop && this.cy != this.yBottom) {
-            var var24: Int = (this.isGoingTo(this.yTop) ? this.yBottom : this.yTop);
-            this.ty = (var24 + 1) * 24;
+            var yBottom: Int = (this.isGoingTo(this.yTop) ? this.yBottom : this.yTop);
+            this.ty = (yBottom + 1) * 24;
             this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
             if ((this.cy + this.yr) * 24.0 != this.ty) {
                 this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
-                var playEventOn2: Event;
-                playEventOn2 = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
-                playEventOn2.fadeInTime = 1.5;
-                playEventOn2.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
+                var playEventOn: Event;
+                playEventOn = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
+                playEventOn.fadeInTime = 1.5;
+                playEventOn.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
             }
         } else {
             super.onActivate(by, longPress);
@@ -90,8 +90,8 @@ class PurpleElevator extends SimpleElevator {
     public override function onFocus(): Void {
         var lt: LightTip = super.createLightTip(null);
         lt.distance = Std.int(lt.get_pixelScale() * 14.0);
-        var var18: String = (this.isGoingTo(this.yTop) ? GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_DOWN", null) : GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_UP", null));
-        lt.addActivate(var18, null, null);
+        var inlineL113: String = (this.isGoingTo(this.yTop) ? GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_DOWN", null) : GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_UP", null));
+        lt.addActivate(inlineL113, null, null);
     }
 
     public function isGoingTo(cy: Int): Bool {
@@ -99,18 +99,18 @@ class PurpleElevator extends SimpleElevator {
     }
 
     public override function onArrival(aDir: Int): Void {
-        var var21: Bool;
+        var flag: Bool;
         if (aDir == 1) {
-            var var6: User = (this._level == null ? null : this._level.game.user);
-            var story2: tool.StoryManager = var6.story;
-            var var10: Null<Int> = (story2.counters.exists("purpleElevatorFirstStop") ? story2.counters.get("purpleElevatorFirstStop") : 0);
-            var21 = var10 != 1;
+            var user: User = (this._level == null ? null : this._level.game.user);
+            var story: tool.StoryManager = user.story;
+            var counter: Null<Int> = (story.counters.exists("purpleElevatorFirstStop") ? story.counters.get("purpleElevatorFirstStop") : 0);
+            flag = counter != 1;
         } else {
-            var21 = false;
+            flag = false;
         }
-        if (var21) {
-            var var23: User = (this._level == null ? null : this._level.game.user);
-            var23.story.counters.set("purpleElevatorFirstStop", 1);
+        if (flag) {
+            var user2: User = (this._level == null ? null : this._level.game.user);
+            user2.story.counters.set("purpleElevatorFirstStop", 1);
             if (super.isSnapping(this._level.game.hero)) {
                 new BrokenElevator(this);
             }
@@ -128,8 +128,8 @@ class PurpleElevator extends SimpleElevator {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.fastCheck.exists(1138753536)) {
-            var spr2: HSprite = this.spr;
-            spr2.rotation = this.cineRotation;
+            var spr: HSprite = this.spr;
+            spr.rotation = this.cineRotation;
         }
     }
 

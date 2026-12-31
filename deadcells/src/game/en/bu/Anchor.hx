@@ -55,17 +55,17 @@ class Anchor extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
+        var spr: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-                spr2.set(assetsGameElements, "AnchorWeapon");
+                spr.set(assetsGameElements, "AnchorWeapon");
         this.sprScaleX = this.sprScaleY = 1.0;
         super.setGlowColor(this.glowInnerColor, this.glowOuterColor, null, null);
-        var var102: Null<Float> = 2.0;
-        if (var102 == null) {
-            var102 = 1.0;
+        var value: Null<Float> = 2.0;
+        if (value == null) {
+            value = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(1161471, 1.2 * cast(var102, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(1161471, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public override function onTouchGround(): Void {
@@ -101,11 +101,11 @@ class Anchor extends en.Bullet {
     }
 
     public function initAnchorAmmo(a: en.bu.AnchorAmmo): Void {
-        var var38: Int = (this.dir >= 0 ? 1 : -1);
-        if (a.onDirChange != null && a.dir != var38) {
-            a.onDirChange(var38);
+        var dir: Int = (this.dir >= 0 ? 1 : -1);
+        if (a.onDirChange != null && a.dir != dir) {
+            a.onDirChange(dir);
         }
-        @:bypassAccessor a.dir = var38;
+        @:bypassAccessor a.dir = dir;
         a.cx = this.cx;
         a.cy = this.cy;
         a.xr = this.xr;
@@ -119,14 +119,14 @@ class Anchor extends en.Bullet {
                 aSpr.set(sprLib, sprGroupName, sprFrame);
         a.spr.pivot.copyFrom(this.spr.pivot);
         var aSpr2: HSprite = a.spr;
-        var var137: Float = 0.7 + Math.random() * 0.10000000000000009;
-        var pivot3: SpritePivot = aSpr2.pivot;
-        pivot3.centerFactorX = var137;
-        pivot3.centerFactorY = 0.5;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        var var144: Float = this.sprScaleX + this.sprScaleY;
-        a.sprScaleX = a.sprScaleY = var144 * 0.5;
+        var centerFactorX: Float = 0.7 + Math.random() * 0.10000000000000009;
+        var pivot: SpritePivot = aSpr2.pivot;
+        pivot.centerFactorX = centerFactorX;
+        pivot.centerFactorY = 0.5;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        var value: Float = this.sprScaleX + this.sprScaleY;
+        a.sprScaleX = a.sprScaleY = value * 0.5;
         a.ang = a.baseAng + (0.05 + Math.random() * 0.09999999999999999) * (Std.random(2) * 2 - 1);
     }
 
@@ -136,20 +136,20 @@ class Anchor extends en.Bullet {
         this.useFakePhysics = true;
         this.origin = new tool.FPoint(this.ox, this.oy);
         this.target = new tool.FPoint((cx + 0.5) * 24.0, (cy + 0.5) * 24.0);
-        var var36: Int = ((cx < Std.int(this.target.x / 24.0) ? 1 : -1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var36) {
-            this.onDirChange(var36);
+        var dir: Int = ((cx < Std.int(this.target.x / 24.0) ? 1 : -1) >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var36;
-        var origin2: tool.FPoint = this.origin;
-        var target2: tool.FPoint = this.target;
-        var x2: Float = origin2.x;
-        var y3: Float = origin2.y;
-        var x3: Float = target2.x;
-        var y2: Float = target2.y;
+        @:bypassAccessor this.dir = dir;
+        var origin: tool.FPoint = this.origin;
+        var target: tool.FPoint = this.target;
+        var x2: Float = origin.x;
+        var y3: Float = origin.y;
+        var x3: Float = target.x;
+        var y2: Float = target.y;
         var d: Float = Math.sqrt((x2 - x3) * (x2 - x3) + (y3 - y2) * (y3 - y2));
-        var var48: Float = d / 240.0;
-        this.baseSpd = spd * (var48 < 0.8 ? 0.8 : (var48 > 1.0 ? 1.0 : var48));
+        var value: Float = d / 240.0;
+        this.baseSpd = spd * (value < 0.8 ? 0.8 : (value > 1.0 ? 1.0 : value));
         this.curvePow = (d >= 96.0 ? 1.0 : (d >= 48.0 ? 0.4 : 0.1));
     }
 
@@ -167,68 +167,68 @@ class Anchor extends en.Bullet {
     public function getProgress(): Float {
         var oa: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);
         var ta: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
-        var var7: Float = oa;
-        while (var7 < -3.141592653589793) {
-            var7 += 6.283185307179586;
+        var oa2: Float = oa;
+        while (oa2 < -3.141592653589793) {
+            oa2 += 6.283185307179586;
         }
-        while (var7 > 3.141592653589793) {
-            var7 -= 6.283185307179586;
+        while (oa2 > 3.141592653589793) {
+            oa2 -= 6.283185307179586;
         }
-        var var58: Float = ta;
-        while (var58 < -3.141592653589793) {
-            var58 += 6.283185307179586;
+        var ta2: Float = ta;
+        while (ta2 < -3.141592653589793) {
+            ta2 += 6.283185307179586;
         }
-        while (var58 > 3.141592653589793) {
-            var58 -= 6.283185307179586;
+        while (ta2 > 3.141592653589793) {
+            ta2 -= 6.283185307179586;
         }
-        var var64: Float = var7 - var58;
-        while (var64 < -3.141592653589793) {
-            var64 += 6.283185307179586;
+        var value: Float = oa2 - ta2;
+        while (value < -3.141592653589793) {
+            value += 6.283185307179586;
         }
-        while (var64 > 3.141592653589793) {
-            var64 -= 6.283185307179586;
+        while (value > 3.141592653589793) {
+            value -= 6.283185307179586;
         }
-        var a: Float = (var64 < 0.0 ? -var64 : var64);
+        var a: Float = (value < 0.0 ? -value : value);
         var origin3: tool.FPoint = this.origin;
-        var var15: Null<Float> = (this.cx + this.xr) * 24.0;
-        var var16: Null<Float> = (this.cy + this.yr) * 24.0;
-        var var101: Float;
+        var value2: Null<Float> = (this.cx + this.xr) * 24.0;
+        var value3: Null<Float> = (this.cy + this.yr) * 24.0;
+        var value4: Float;
         if (null != null) {
             var x2: Float = origin3.x;
             var y2: Float = origin3.y;
-            var var87: Float = (null.cx + null.xr) * 24.0;
-            var var95: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
-            var101 = Math.sqrt((var87 - x2) * (var87 - x2) + (var95 - y2) * (var95 - y2));
+            var value5: Float = (null.cx + null.xr) * 24.0;
+            var value6: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            value4 = Math.sqrt((value5 - x2) * (value5 - x2) + (value6 - y2) * (value6 - y2));
         } else {
             var x3: Float = origin3.x;
             var y3: Float = origin3.y;
-            var var104: Float = cast(var15, Float);
-            var var105: Float = cast(var16, Float);
-            var101 = Math.sqrt((x3 - var104) * (x3 - var104) + (y3 - var105) * (y3 - var105));
+            var value7: Float = cast(value2, Float);
+            var value8: Float = cast(value3, Float);
+            value4 = Math.sqrt((x3 - value7) * (x3 - value7) + (y3 - value8) * (y3 - value8));
         }
-        var d: Float = var101 * Math.cos(a);
+        var d: Float = value4 * Math.cos(a);
         var origin2: tool.FPoint = this.origin;
         var targetX: Null<Float> = this.target.x;
         var targetY: Null<Float> = this.target.y;
-        var var140: Float;
+        var value9: Float;
         if (null != null) {
             var x4: Float = origin2.x;
             var y4: Float = origin2.y;
-            var var124: Float = (null.cx + null.xr) * 24.0;
-            var var134: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
-            var140 = Math.sqrt((var124 - x4) * (var124 - x4) + (var134 - y4) * (var134 - y4));
+            var value10: Float = (null.cx + null.xr) * 24.0;
+            var value11: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            value9 = Math.sqrt((value10 - x4) * (value10 - x4) + (value11 - y4) * (value11 - y4));
         } else {
             var x5: Float = origin2.x;
             var y5: Float = origin2.y;
-            var var143: Float = cast(targetX, Float);
-            var var144: Float = cast(targetY, Float);
-            var140 = Math.sqrt((x5 - var143) * (x5 - var143) + (y5 - var144) * (y5 - var144));
+            var targetX2: Float = cast(targetX, Float);
+            var targetY2: Float = cast(targetY, Float);
+            value9 = Math.sqrt((x5 - targetX2) * (x5 - targetX2) + (y5 - targetY2) * (y5 - targetY2));
         }
-        var var152: Float = d / var140;
-        if (var152 < 0.0) {
+        var value12: Float = d / value9;
+        if (value12 < 0.0) {
             return 0.0;
         }
-        return (var152 > 1.0 ? 1.0 : var152);
+        return (value12 > 1.0 ? 1.0 : value12);
     }
 
     public override function _isOutOfGame(): Bool {
@@ -241,75 +241,75 @@ class Anchor extends en.Bullet {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.useFakePhysics) {
-            var var103: Bool;
+            var flag: Bool;
             if (!(this.getProgress() >= 0.95)) {
-                var var5: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var var34: Int;
-                var34 = this.cy + 1;
-                if (var5.hasColl(cx2, var34)) {
-                    var var11: LevelMap = (this._level == null ? null : this._level.map);
+                var n: Int;
+                n = this.cy + 1;
+                if (levelMap.hasColl(cx2, n)) {
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
-                    var var53: Int;
-                    var53 = this.cy + 1;
-                    var var18: Bool;
-                    if (cx3 >= 0 && cx3 < var11.wid && var53 >= 0 && var53 < var11.hei) {
-                        if (var11.collisions[cx3 + var53 * var11.wid] & 8 != 0) {
-                            if (var11.hasColl(cx3, var53 + 1)) {
-                                var18 = cx3 >= 0 && cx3 < var11.wid && var53 - 1 >= 0 && var53 - 1 < var11.hei && var11.collisions[cx3 + (var53 - 1) * var11.wid] & 512 != 0;
+                    var n2: Int;
+                    n2 = this.cy + 1;
+                    var flag2: Bool;
+                    if (cx3 >= 0 && cx3 < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) {
+                        if (levelMap2.collisions[cx3 + n2 * levelMap2.wid] & 8 != 0) {
+                            if (levelMap2.hasColl(cx3, n2 + 1)) {
+                                flag2 = cx3 >= 0 && cx3 < levelMap2.wid && n2 - 1 >= 0 && n2 - 1 < levelMap2.hei && levelMap2.collisions[cx3 + (n2 - 1) * levelMap2.wid] & 512 != 0;
                             } else {
-                                var18 = true;
+                                flag2 = true;
                             }
                         } else {
-                            var18 = false;
+                            flag2 = false;
                         }
                     } else {
-                        var18 = false;
+                        flag2 = false;
                     }
-                    var103 = !var18;
+                    flag = !flag2;
                 } else {
-                    var103 = false;
+                    flag = false;
                 }
             } else {
-                var103 = true;
+                flag = true;
             }
-            var var191: Bool;
-            if (!var103) {
-                var var107: LevelMap = (this._level == null ? null : this._level.map);
-                var var111: Int;
-                var111 = this.cx + this.dir;
+            var flag3: Bool;
+            if (!flag) {
+                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                var n3: Int;
+                n3 = this.cx + this.dir;
                 var cy2: Int;
                 cy2 = this.cy;
-                if (var107.hasColl(var111, cy2)) {
-                    var var131: LevelMap = (this._level == null ? null : this._level.map);
-                    var var135: Int;
-                    var135 = this.cx + this.dir;
+                if (levelMap3.hasColl(n3, cy2)) {
+                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    var n4: Int;
+                    n4 = this.cx + this.dir;
                     var cy3: Int;
                     cy3 = this.cy;
-                    var var190: Bool;
-                    if (var135 >= 0 && var135 < var131.wid && cy3 >= 0 && cy3 < var131.hei) {
-                        if (var131.collisions[var135 + cy3 * var131.wid] & 8 != 0) {
-                            if (var131.hasColl(var135, cy3 + 1)) {
-                                var190 = var135 >= 0 && var135 < var131.wid && cy3 - 1 >= 0 && cy3 - 1 < var131.hei && var131.collisions[var135 + (cy3 - 1) * var131.wid] & 512 != 0;
+                    var flag4: Bool;
+                    if (n4 >= 0 && n4 < levelMap4.wid && cy3 >= 0 && cy3 < levelMap4.hei) {
+                        if (levelMap4.collisions[n4 + cy3 * levelMap4.wid] & 8 != 0) {
+                            if (levelMap4.hasColl(n4, cy3 + 1)) {
+                                flag4 = n4 >= 0 && n4 < levelMap4.wid && cy3 - 1 >= 0 && cy3 - 1 < levelMap4.hei && levelMap4.collisions[n4 + (cy3 - 1) * levelMap4.wid] & 512 != 0;
                             } else {
-                                var190 = true;
+                                flag4 = true;
                             }
                         } else {
-                            var190 = false;
+                            flag4 = false;
                         }
                     } else {
-                        var190 = false;
+                        flag4 = false;
                     }
-                    var191 = !var190;
+                    flag3 = !flag4;
                 } else {
-                    var191 = false;
+                    flag3 = false;
                 }
             } else {
-                var191 = true;
+                flag3 = true;
             }
-            if (var191) {
+            if (flag3) {
                 this.disableFakePhysics();
             } else {
                 var a: Float;
@@ -332,8 +332,8 @@ class Anchor extends en.Bullet {
 
     public override function onTouchValidTarget(e: Entity): Void {
         var cd2: tool.Cooldown = this.cd;
-        var var28: Int = 956301312 | (e.__uid & 2097151);
-        cd2._setF(var28, this.hitFrequency * this.cd.baseFps, false);
+        var n: Int = 956301312 | (e.__uid & 2097151);
+        cd2._setF(n, this.hitFrequency * this.cd.baseFps, false);
         if (this.hasBeenBlocked) {
             return;
         }

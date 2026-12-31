@@ -10,11 +10,11 @@ class TargetHelper {
 
     public function new(all: Array<Entity>) {
         var allLength: Int = all.length;
-        var var3: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
+        var currents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
         if (allLength > 0) {
-            var3[allLength - 1] = cast null;
+            currents[allLength - 1] = cast null;
         }
-        this.currents = var3;
+        this.currents = currents;
         var i: Int = 0;
         for (e in all) {
             this.currents[i] = { out: false, score: cast 0, e: e };
@@ -33,15 +33,15 @@ class TargetHelper {
 
     public function add(e: Entity): Void {
         var old: Array<{ var e: Entity; var out: Bool; var score: Float; }> = cast this.currents;
-        var var17: Int = old.length + 1;
-        var var5: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
-        if (var17 > 0) {
-            var5[var17 - 1] = cast null;
+        var n: Int = old.length + 1;
+        var currents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
+        if (n > 0) {
+            currents[n - 1] = cast null;
         }
-        this.currents = var5;
+        this.currents = currents;
         (cast this.currents : hl.types.ArrayBase).blit(0, cast old, 0, old.length);
-        var var28: Int = this.currents.length - 1;
-        this.currents[var28] = { e: e, out: false, score: cast 0 };
+        var n2: Int = this.currents.length - 1;
+        this.currents[n2] = { e: e, out: false, score: cast 0 };
     }
 
     public function remove(e: Entity): Void {
@@ -55,12 +55,12 @@ class TargetHelper {
         }
         if (idx != -1) {
             var old: Array<{ var e: Entity; var out: Bool; var score: Float; }> = cast this.currents;
-            var var21: Int = old.length - 1;
-            var var14: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
-            if (var21 > 0) {
-                var14[var21 - 1] = cast null;
+            var n: Int = old.length - 1;
+            var currents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
+            if (n > 0) {
+                currents[n - 1] = cast null;
             }
-            this.currents = var14;
+            this.currents = currents;
             if (idx > 0) {
                 (cast this.currents : hl.types.ArrayBase).blit(0, cast old, 0, idx);
             }
@@ -70,239 +70,239 @@ class TargetHelper {
 
     public function filterByArea(a: tool.Area): Void {
         for (t in this.currents) {
-            var var649: Bool;
+            var flag: Bool;
             if (!t.out) {
                 var tE: Entity;
                 tE = t.e;
-                var var29: Bool;
+                var flag2: Bool;
                 if (tE.life > 0 && !tE.destroyed) {
                     if (tE.useRectHitbox) {
                         if (a.isCircle) {
-                            var var16: Float;
+                            var value: Float;
                             if (a.relativeTo == null) {
-                                var16 = a.x;
+                                value = a.x;
                             } else {
                                 var aRelativeTo: Entity;
                                 aRelativeTo = a.relativeTo;
-                                var16 = (aRelativeTo.cx + aRelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value = (aRelativeTo.cx + aRelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            var var21: Bool;
-                            if (var16 >= (tE.cx + tE.xr) * 24.0 - tE.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                var var59: Float;
+                            var flag3: Bool;
+                            if (value >= (tE.cx + tE.xr) * 24.0 - tE.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var value2: Float;
                                 if (a.relativeTo == null) {
-                                    var59 = a.x;
+                                    value2 = a.x;
                                 } else {
                                     var aRelativeTo2: Entity;
                                     aRelativeTo2 = a.relativeTo;
-                                    var59 = (aRelativeTo2.cx + aRelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value2 = (aRelativeTo2.cx + aRelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                var21 = var59 < (tE.cx + tE.xr) * 24.0 + tE.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value2 < (tE.cx + tE.xr) * 24.0 + tE.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var21 = false;
+                                flag3 = false;
                             }
-                            var var23: Bool;
-                            if (var21) {
-                                var var90: Float;
+                            var flag4: Bool;
+                            if (flag3) {
+                                var value3: Float;
                                 if (a.relativeTo == null) {
-                                    var90 = a.y;
+                                    value3 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo3: Entity;
                                         aRelativeTo3 = a.relativeTo;
-                                        var90 = (aRelativeTo3.cy + aRelativeTo3.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value3 = (aRelativeTo3.cy + aRelativeTo3.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo4: Entity;
                                         aRelativeTo4 = a.relativeTo;
-                                        var90 = (aRelativeTo4.cy + aRelativeTo4.yr) * 24.0 - aRelativeTo4.hei * 0.5 + a.y;
+                                        value3 = (aRelativeTo4.cy + aRelativeTo4.yr) * 24.0 - aRelativeTo4.hei * 0.5 + a.y;
                                     }
                                 }
-                                var23 = var90 >= (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 - tE.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag4 = value3 >= (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 - tE.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var23 = false;
+                                flag4 = false;
                             }
-                            if (var23) {
-                                var var149: Float;
+                            if (flag4) {
+                                var value4: Float;
                                 if (a.relativeTo == null) {
-                                    var149 = a.y;
+                                    value4 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo5: Entity;
                                         aRelativeTo5 = a.relativeTo;
-                                        var149 = (aRelativeTo5.cy + aRelativeTo5.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value4 = (aRelativeTo5.cy + aRelativeTo5.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo6: Entity;
                                         aRelativeTo6 = a.relativeTo;
-                                        var149 = (aRelativeTo6.cy + aRelativeTo6.yr) * 24.0 - aRelativeTo6.hei * 0.5 + a.y;
+                                        value4 = (aRelativeTo6.cy + aRelativeTo6.yr) * 24.0 - aRelativeTo6.hei * 0.5 + a.y;
                                     }
                                 }
-                                var29 = var149 < (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 + tE.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value4 < (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 + tE.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var29 = false;
+                                flag2 = false;
                             }
                         } else {
-                            var var211: Float;
+                            var value5: Float;
                             if (a.relativeTo == null) {
-                                var211 = a.x;
+                                value5 = a.x;
                             } else {
                                 var aRelativeTo7: Entity;
                                 aRelativeTo7 = a.relativeTo;
-                                var211 = (aRelativeTo7.cx + aRelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value5 = (aRelativeTo7.cx + aRelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            var var262: Bool;
-                            if (var211 >= (tE.cx + tE.xr) * 24.0 - tE.radius - a.widPx * 0.5) {
-                                var var237: Float;
+                            var flag5: Bool;
+                            if (value5 >= (tE.cx + tE.xr) * 24.0 - tE.radius - a.widPx * 0.5) {
+                                var value6: Float;
                                 if (a.relativeTo == null) {
-                                    var237 = a.x;
+                                    value6 = a.x;
                                 } else {
                                     var aRelativeTo8: Entity;
                                     aRelativeTo8 = a.relativeTo;
-                                    var237 = (aRelativeTo8.cx + aRelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value6 = (aRelativeTo8.cx + aRelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                var262 = var237 < (tE.cx + tE.xr) * 24.0 + tE.radius + a.widPx * 0.5;
+                                flag5 = value6 < (tE.cx + tE.xr) * 24.0 + tE.radius + a.widPx * 0.5;
                             } else {
-                                var262 = false;
+                                flag5 = false;
                             }
-                            var var317: Bool;
-                            if (var262) {
-                                var var264: Float;
+                            var flag6: Bool;
+                            if (flag5) {
+                                var value7: Float;
                                 if (a.relativeTo == null) {
-                                    var264 = a.y;
+                                    value7 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo9: Entity;
                                         aRelativeTo9 = a.relativeTo;
-                                        var264 = (aRelativeTo9.cy + aRelativeTo9.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value7 = (aRelativeTo9.cy + aRelativeTo9.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo10: Entity;
                                         aRelativeTo10 = a.relativeTo;
-                                        var264 = (aRelativeTo10.cy + aRelativeTo10.yr) * 24.0 - aRelativeTo10.hei * 0.5 + a.y;
+                                        value7 = (aRelativeTo10.cy + aRelativeTo10.yr) * 24.0 - aRelativeTo10.hei * 0.5 + a.y;
                                     }
                                 }
-                                var317 = var264 >= (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 - tE.hei * 0.5 - a.heiPx * 0.5;
+                                flag6 = value7 >= (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 - tE.hei * 0.5 - a.heiPx * 0.5;
                             } else {
-                                var317 = false;
+                                flag6 = false;
                             }
-                            if (var317) {
-                                var var319: Float;
+                            if (flag6) {
+                                var value8: Float;
                                 if (a.relativeTo == null) {
-                                    var319 = a.y;
+                                    value8 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo11: Entity;
                                         aRelativeTo11 = a.relativeTo;
-                                        var319 = (aRelativeTo11.cy + aRelativeTo11.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value8 = (aRelativeTo11.cy + aRelativeTo11.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo12: Entity;
                                         aRelativeTo12 = a.relativeTo;
-                                        var319 = (aRelativeTo12.cy + aRelativeTo12.yr) * 24.0 - aRelativeTo12.hei * 0.5 + a.y;
+                                        value8 = (aRelativeTo12.cy + aRelativeTo12.yr) * 24.0 - aRelativeTo12.hei * 0.5 + a.y;
                                     }
                                 }
-                                var29 = var319 < (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 + tE.hei * 0.5 + a.heiPx * 0.5;
+                                flag2 = value8 < (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 + tE.hei * 0.5 + a.heiPx * 0.5;
                             } else {
-                                var29 = false;
+                                flag2 = false;
                             }
                         }
                     } else {
                         if (a.isCircle) {
-                            var var15: Float;
+                            var value9: Float;
                             if (a.relativeTo == null) {
-                                var15 = a.x;
+                                value9 = a.x;
                             } else {
                                 var aRelativeTo13: Entity;
                                 aRelativeTo13 = a.relativeTo;
-                                var15 = (aRelativeTo13.cx + aRelativeTo13.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value9 = (aRelativeTo13.cx + aRelativeTo13.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            var var392: Float;
+                            var value10: Float;
                             if (a.relativeTo == null) {
-                                var392 = a.y;
+                                value10 = a.y;
                             } else {
                                 if (a.relativeTo.affects[0].length > 0) {
                                     var aRelativeTo14: Entity;
                                     aRelativeTo14 = a.relativeTo;
-                                    var392 = (aRelativeTo14.cy + aRelativeTo14.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                    value10 = (aRelativeTo14.cy + aRelativeTo14.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                 } else {
                                     var aRelativeTo15: Entity;
                                     aRelativeTo15 = a.relativeTo;
-                                    var392 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
+                                    value10 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
                                 }
                             }
-                            var var434: Float;
-                            var434 = (tE.cx + tE.xr) * 24.0;
-                            var var444: Float;
-                            var444 = (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5;
-                            var29 = (var15 - var434) * (var15 - var434) + (var392 - var444) * (var392 - var444) <= (a.widPx / 24.0 * 24.0 * 0.5 + tE.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + tE.radius);
+                            var value11: Float;
+                            value11 = (tE.cx + tE.xr) * 24.0;
+                            var value12: Float;
+                            value12 = (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5;
+                            flag2 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (a.widPx / 24.0 * 24.0 * 0.5 + tE.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + tE.radius);
                         } else {
-                            var var472: Float;
+                            var value13: Float;
                             if (a.relativeTo == null) {
-                                var472 = a.x;
+                                value13 = a.x;
                             } else {
                                 var aRelativeTo16: Entity;
                                 aRelativeTo16 = a.relativeTo;
-                                var472 = (aRelativeTo16.cx + aRelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                value13 = (aRelativeTo16.cx + aRelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            var var530: Bool;
-                            if ((tE.cx + tE.xr) * 24.0 >= var472 - a.widPx * 0.5 - tE.radius * 0.75) {
-                                var var502: Float;
+                            var flag7: Bool;
+                            if ((tE.cx + tE.xr) * 24.0 >= value13 - a.widPx * 0.5 - tE.radius * 0.75) {
+                                var value14: Float;
                                 if (a.relativeTo == null) {
-                                    var502 = a.x;
+                                    value14 = a.x;
                                 } else {
                                     var aRelativeTo17: Entity;
                                     aRelativeTo17 = a.relativeTo;
-                                    var502 = (aRelativeTo17.cx + aRelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
+                                    value14 = (aRelativeTo17.cx + aRelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                var530 = (tE.cx + tE.xr) * 24.0 < var502 + a.widPx * 0.5 + tE.radius * 0.75;
+                                flag7 = (tE.cx + tE.xr) * 24.0 < value14 + a.widPx * 0.5 + tE.radius * 0.75;
                             } else {
-                                var530 = false;
+                                flag7 = false;
                             }
-                            var var588: Bool;
-                            if (var530) {
-                                var var533: Float;
+                            var flag8: Bool;
+                            if (flag7) {
+                                var value15: Float;
                                 if (a.relativeTo == null) {
-                                    var533 = a.y;
+                                    value15 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo18: Entity;
                                         aRelativeTo18 = a.relativeTo;
-                                        var533 = (aRelativeTo18.cy + aRelativeTo18.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value15 = (aRelativeTo18.cy + aRelativeTo18.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo19: Entity;
                                         aRelativeTo19 = a.relativeTo;
-                                        var533 = (aRelativeTo19.cy + aRelativeTo19.yr) * 24.0 - aRelativeTo19.hei * 0.5 + a.y;
+                                        value15 = (aRelativeTo19.cy + aRelativeTo19.yr) * 24.0 - aRelativeTo19.hei * 0.5 + a.y;
                                     }
                                 }
-                                var588 = (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 >= var533 - a.heiPx * 0.5 - tE.radius * 0.75;
+                                flag8 = (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 >= value15 - a.heiPx * 0.5 - tE.radius * 0.75;
                             } else {
-                                var588 = false;
+                                flag8 = false;
                             }
-                            if (var588) {
-                                var var591: Float;
+                            if (flag8) {
+                                var value16: Float;
                                 if (a.relativeTo == null) {
-                                    var591 = a.y;
+                                    value16 = a.y;
                                 } else {
                                     if (a.relativeTo.affects[0].length > 0) {
                                         var aRelativeTo20: Entity;
                                         aRelativeTo20 = a.relativeTo;
-                                        var591 = (aRelativeTo20.cy + aRelativeTo20.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
+                                        value16 = (aRelativeTo20.cy + aRelativeTo20.yr) * 24.0 - a.relativeTo.hei * 0.5 + a.y;
                                     } else {
                                         var aRelativeTo21: Entity;
                                         aRelativeTo21 = a.relativeTo;
-                                        var591 = (aRelativeTo21.cy + aRelativeTo21.yr) * 24.0 - aRelativeTo21.hei * 0.5 + a.y;
+                                        value16 = (aRelativeTo21.cy + aRelativeTo21.yr) * 24.0 - aRelativeTo21.hei * 0.5 + a.y;
                                     }
                                 }
-                                var29 = (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 < var591 + a.heiPx * 0.5 + tE.radius * 0.75;
+                                flag2 = (tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 < value16 + a.heiPx * 0.5 + tE.radius * 0.75;
                             } else {
-                                var29 = false;
+                                flag2 = false;
                             }
                         }
                     }
                 } else {
-                    var29 = false;
+                    flag2 = false;
                 }
-                var649 = !var29;
+                flag = !flag2;
             } else {
-                var649 = false;
+                flag = false;
             }
-            if (var649) {
+            if (flag) {
                 t.out = true;
             }
         }
@@ -312,23 +312,23 @@ class TargetHelper {
         var d: Float;
         for (t in this.currents) {
             if (!t.out) {
-                var var14: Entity;
-                var14 = (origin != null ? origin : this.owner);
+                var origin2: Entity;
+                origin2 = (origin != null ? origin : this.owner);
                 var tE: Entity;
                 tE = t.e;
                 if (tE == null) {
                     d = 99999.0;
                 } else {
-                    var var28: Float;
-                    var28 = var14.cx + var14.xr - (tE.cx + tE.xr);
-                    var var41: Float;
-                    var41 = var14.cy + var14.yr - 0.020833333333333332 * var14.hei - (tE.cy + tE.yr - 0.020833333333333332 * tE.hei);
-                    d = var28 * var28 + var41 * var41;
+                    var value: Float;
+                    value = origin2.cx + origin2.xr - (tE.cx + tE.xr);
+                    var value2: Float;
+                    value2 = origin2.cy + origin2.yr - 0.020833333333333332 * origin2.hei - (tE.cy + tE.yr - 0.020833333333333332 * tE.hei);
+                    d = value * value + value2 * value2;
                 }
                 if (maxDistCase * maxDistCase >= d) {
-                    var var47: Float;
-                    var47 = d / (maxDistCase * maxDistCase);
-                    t.score += cast(pow_, Float) * (1.0 - (var47 > 1.0 ? 1.0 : var47));
+                    var value3: Float;
+                    value3 = d / (maxDistCase * maxDistCase);
+                    t.score += cast(pow_, Float) * (1.0 - (value3 > 1.0 ? 1.0 : value3));
                 } else {
                     t.out = true;
                 }
@@ -341,24 +341,24 @@ class TargetHelper {
         var max: Float;
         for (t in this.currents) {
             if (!t.out) {
-                var owner2: Entity;
-                owner2 = this.owner;
+                var owner: Entity;
+                owner = this.owner;
                 var tE: Entity;
                 tE = t.e;
                 if (tE == null) {
                     d = 99999.0;
                 } else {
-                    var var29: Float;
-                    var29 = owner2.cx + owner2.xr - (tE.cx + tE.xr);
-                    var var42: Float;
-                    var42 = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (tE.cy + tE.yr - 0.020833333333333332 * tE.hei);
-                    d = var29 * var29 + var42 * var42;
+                    var value: Float;
+                    value = owner.cx + owner.xr - (tE.cx + tE.xr);
+                    var value2: Float;
+                    value2 = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (tE.cy + tE.yr - 0.020833333333333332 * tE.hei);
+                    d = value * value + value2 * value2;
                 }
                 max = maxDistCase + t.e.radius / 24.0;
                 if (max * max >= d) {
-                    var var52: Float;
-                    var52 = d / (max * max);
-                    t.score += cast(pow_, Float) * (1.0 - (var52 > 1.0 ? 1.0 : var52));
+                    var value3: Float;
+                    value3 = d / (max * max);
+                    t.score += cast(pow_, Float) * (1.0 - (value3 > 1.0 ? 1.0 : value3));
                 } else {
                     t.out = true;
                 }
@@ -370,23 +370,23 @@ class TargetHelper {
         var d: Float;
         for (t in this.currents) {
             if (!t.out) {
-                var owner2: Entity;
-                owner2 = this.owner;
+                var owner: Entity;
+                owner = this.owner;
                 var tE: Entity;
                 tE = t.e;
                 if (tE == null) {
                     d = 99999.0;
                 } else {
-                    var var28: Float;
-                    var28 = owner2.cx + owner2.xr - (tE.cx + tE.xr);
-                    var var41: Float;
-                    var41 = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (tE.cy + tE.yr - 0.020833333333333332 * tE.hei);
-                    d = var28 * var28 + var41 * var41;
+                    var value: Float;
+                    value = owner.cx + owner.xr - (tE.cx + tE.xr);
+                    var value2: Float;
+                    value2 = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (tE.cy + tE.yr - 0.020833333333333332 * tE.hei);
+                    d = value * value + value2 * value2;
                 }
                 if (maxDistCase * maxDistCase >= d) {
-                    var var47: Float;
-                    var47 = d / (maxDistCase * maxDistCase);
-                    t.score += multiplier * (1.0 - (var47 > 1.0 ? 1.0 : var47));
+                    var value3: Float;
+                    value3 = d / (maxDistCase * maxDistCase);
+                    t.score += multiplier * (1.0 - (value3 > 1.0 ? 1.0 : value3));
                 }
             }
         }
@@ -418,18 +418,18 @@ class TargetHelper {
     public function importantMob(pow_: Float): Void {
         for (t in this.currents) {
             if (!t.out && Std.is(t.e, en.Mob)) {
-                var var19: Bool;
+                var flag: Bool;
                 if (!(cast t.e : en.Mob).elite) {
                     var tE: en.Mob;
                     tE = (cast t.e : en.Mob);
                     if (tE._infos == null) {
                         tE._infos = Data.mob.byId.get(tE.type);
                     }
-                    var19 = tE._infos.genTags & 1 << 2 != 0;
+                    flag = tE._infos.genTags & 1 << 2 != 0;
                 } else {
-                    var19 = true;
+                    flag = true;
                 }
-                if (var19) {
+                if (flag) {
                     t.score += pow_;
                 }
             }
@@ -445,16 +445,16 @@ class TargetHelper {
                 if (tE == null) {
                     d = 99999.0;
                 } else {
-                    var var27: Float;
-                    var27 = e.cx + e.xr - (tE.cx + tE.xr);
-                    var var40: Float;
-                    var40 = e.cy + e.yr - 0.020833333333333332 * e.hei - (tE.cy + tE.yr - 0.020833333333333332 * tE.hei);
-                    d = var27 * var27 + var40 * var40;
+                    var value: Float;
+                    value = e.cx + e.xr - (tE.cx + tE.xr);
+                    var value2: Float;
+                    value2 = e.cy + e.yr - 0.020833333333333332 * e.hei - (tE.cy + tE.yr - 0.020833333333333332 * tE.hei);
+                    d = value * value + value2 * value2;
                 }
                 if (maxDistCase * maxDistCase >= d) {
-                    var var46: Float;
-                    var46 = d / (maxDistCase * maxDistCase);
-                    t.score += cast(pow_, Float) * (1.0 - (var46 > 1.0 ? 1.0 : var46));
+                    var value3: Float;
+                    value3 = d / (maxDistCase * maxDistCase);
+                    t.score += cast(pow_, Float) * (1.0 - (value3 > 1.0 ? 1.0 : value3));
                 } else {
                     t.score = 0.0;
                 }
@@ -491,8 +491,8 @@ class TargetHelper {
             if (!t.out) {
                 var tScore: Float;
                 tScore = t.score;
-                var var12: Null<Float> = (t.e.maxLife <= 50 ? pow_ : cast 0);
-                t.score = tScore + cast(var12, Float);
+                var value: Null<Float> = (t.e.maxLife <= 50 ? pow_ : cast 0);
+                t.score = tScore + cast(value, Float);
             }
         }
     }
@@ -500,9 +500,9 @@ class TargetHelper {
     public function wounded(pow_: Null<Float> = 1.0): Void {
         for (t in this.currents) {
             if (!t.out) {
-                var var22: Float;
-                var22 = t.e.life / t.e.maxLife;
-                t.score += cast(pow_, Float) * (1.0 - (var22 < 0.0 ? 0.0 : (var22 > 1.0 ? 1.0 : var22)));
+                var value: Float;
+                value = t.e.life / t.e.maxLife;
+                t.score += cast(pow_, Float) * (1.0 - (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)));
             }
         }
     }
@@ -512,8 +512,8 @@ class TargetHelper {
             if (!t.out) {
                 var tScore: Float;
                 tScore = t.score;
-                var var13: Null<Float> = (e == t.e ? pow_ : cast 0);
-                t.score = tScore + cast(var13, Float);
+                var value: Null<Float> = (e == t.e ? pow_ : cast 0);
+                t.score = tScore + cast(value, Float);
             }
         }
     }
@@ -521,17 +521,17 @@ class TargetHelper {
     public function canBeElite(pow_: Null<Float> = 1.0): Void {
         for (t in this.currents) {
             var tE: en.Mob;
-            var var19: Bool;
+            var canBeElite2: Bool;
             if (!t.out && Std.is(t.e, en.Mob)) {
                 tE = (cast t.e : en.Mob);
                 if (tE._infos == null) {
                     tE._infos = Data.mob.byId.get(tE.type);
                 }
-                var19 = tE._infos.canBeElite;
+                canBeElite2 = tE._infos.canBeElite;
             } else {
-                var19 = false;
+                canBeElite2 = false;
             }
-            if (var19) {
+            if (canBeElite2) {
                 t.score += cast(pow_, Float);
             }
         }
@@ -599,10 +599,10 @@ class TargetHelper {
                     continue;
                 }
             }
-            var var729: Bool;
+            var flag: Bool;
             if (otherSource != null) {
                 var tE14: Entity = t.e;
-                var var164: Bool;
+                var tr0_var361_2: Bool;
                 var tr0_var9: level.LevelMap;
                 var tr0_var129: level.LevelMap;
                 var tr0_var16: level.LevelMap;
@@ -639,7 +639,7 @@ class TargetHelper {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    var164 = otherSource.sightCheckCase(tE14.cx - 1, tE14.cy, (null : Null<Int>)) || otherSource.sightCheckCase(tE14.cx + 1, tE14.cy, (null : Null<Int>));
+                    tr0_var361_2 = otherSource.sightCheckCase(tE14.cx - 1, tE14.cy, (null : Null<Int>)) || otherSource.sightCheckCase(tE14.cx + 1, tE14.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((otherSource.cx + otherSource.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((otherSource.cy + otherSource.yr) * 24.0 - otherSource.hei * 0.5) / 24.0);
@@ -759,7 +759,7 @@ class TargetHelper {
                             tr0_var341 = true;
                         }
                         if (tr0_var341) {
-                            var164 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var344: Int = tr0_var126 - tr0_var106;
                             var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -917,7 +917,7 @@ class TargetHelper {
                                     }
                                 }
                             }
-                            var164 = tr0_var361;
+                            tr0_var361_2 = tr0_var361;
                         }
                     } else {
                         var tr0_var598: Int = tr0_var95;
@@ -926,7 +926,7 @@ class TargetHelper {
                         var tr0_var601: Int = tr0_var126;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? otherSource.isPositionEmptyWithoutOneWay : otherSource.isPositionEmpty);
                         if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                            var164 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var605: Int = tr0_var126 - tr0_var106;
                             var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -982,19 +982,19 @@ class TargetHelper {
                                     }
                                 }
                             }
-                            var164 = tr0_var626;
+                            tr0_var361_2 = tr0_var626;
                         }
                     }
                 }
-                var729 = !var164;
+                flag = !tr0_var361_2;
             } else {
-                var729 = true;
+                flag = true;
             }
-            var var1374: Bool;
-            if (var729) {
+            var flag2: Bool;
+            if (flag) {
                 var owner3: Entity = this.owner;
                 var tE15: Entity = t.e;
-                var var775: Bool;
+                var tr0_var361_3: Bool;
                 var tr0_var9: level.LevelMap;
                 var tr0_var129: level.LevelMap;
                 var tr0_var16: level.LevelMap;
@@ -1031,7 +1031,7 @@ class TargetHelper {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    var775 = owner3.sightCheckCase(tE15.cx - 1, tE15.cy, (null : Null<Int>)) || owner3.sightCheckCase(tE15.cx + 1, tE15.cy, (null : Null<Int>));
+                    tr0_var361_3 = owner3.sightCheckCase(tE15.cx - 1, tE15.cy, (null : Null<Int>)) || owner3.sightCheckCase(tE15.cx + 1, tE15.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
@@ -1151,7 +1151,7 @@ class TargetHelper {
                             tr0_var341 = true;
                         }
                         if (tr0_var341) {
-                            var775 = false;
+                            tr0_var361_3 = false;
                         } else {
                             var tr0_var344: Int = tr0_var126 - tr0_var106;
                             var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -1309,7 +1309,7 @@ class TargetHelper {
                                     }
                                 }
                             }
-                            var775 = tr0_var361;
+                            tr0_var361_3 = tr0_var361;
                         }
                     } else {
                         var tr0_var598: Int = tr0_var95;
@@ -1318,7 +1318,7 @@ class TargetHelper {
                         var tr0_var601: Int = tr0_var126;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
                         if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                            var775 = false;
+                            tr0_var361_3 = false;
                         } else {
                             var tr0_var605: Int = tr0_var126 - tr0_var106;
                             var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -1374,35 +1374,35 @@ class TargetHelper {
                                     }
                                 }
                             }
-                            var775 = tr0_var626;
+                            tr0_var361_3 = tr0_var626;
                         }
                     }
                 }
-                var1374 = !var775;
+                flag2 = !tr0_var361_3;
             } else {
-                var1374 = false;
+                flag2 = false;
             }
-            if (var1374) {
+            if (flag2) {
                 t.out = true;
             }
         }
     }
 
     public function filterInCollisions(): Void {
-        var owner2: Entity = this.owner;
-        var lMap: LevelMap = (owner2._level == null ? null : owner2._level.map);
+        var owner: Entity = this.owner;
+        var lMap: LevelMap = (owner._level == null ? null : owner._level.map);
         for (t in this.currents) {
-            var var14: Bool;
+            var hasColl: Bool;
             if (!t.out) {
                 var eCx: Int;
                 eCx = t.e.cx;
                 var eCy: Int;
                 eCy = t.e.cy;
-                var14 = lMap.hasColl(eCx, eCy);
+                hasColl = lMap.hasColl(eCx, eCy);
             } else {
-                var14 = false;
+                hasColl = false;
             }
-            if (var14) {
+            if (hasColl) {
                 t.out = true;
             }
         }
@@ -1410,29 +1410,29 @@ class TargetHelper {
 
     public function filterUntargetables(): Void {
         for (t in this.currents) {
-            var var37: Bool;
+            var flag: Bool;
             if (!t.out) {
                 if (t.e.affects[84].length <= 0) {
-                    var var34: Bool;
+                    var flag2: Bool;
                     if (t.e.life > 0) {
                         if (Std.is(t.e, en.Mob)) {
                             var tE: en.Mob;
                             tE = (cast t.e : en.Mob);
-                            var34 = tE.cd != null && tE.cd.fastCheck.exists(46137344);
+                            flag2 = tE.cd != null && tE.cd.fastCheck.exists(46137344);
                         } else {
-                            var34 = false;
+                            flag2 = false;
                         }
                     } else {
-                        var34 = true;
+                        flag2 = true;
                     }
-                    var37 = var34 || !t.e.canBeHitBy(this.owner);
+                    flag = flag2 || !t.e.canBeHitBy(this.owner);
                 } else {
-                    var37 = false;
+                    flag = false;
                 }
             } else {
-                var37 = false;
+                flag = false;
             }
-            if (var37) {
+            if (flag) {
                 t.out = true;
             }
         }
@@ -1450,35 +1450,35 @@ class TargetHelper {
 
     public function filterAng(ang: Float, idealMaxAngDist: Float, maxAngDist: Float, pow_: Null<Float> = 1.0): Void {
         for (t in this.currents) {
-            var owner2: Entity = this.owner;
+            var owner: Entity = this.owner;
             var tE: Entity = t.e;
-            var var28: Float = (tE == null ? 0.0 : Math.atan2((tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 - ((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5), (tE.cx + tE.xr) * 24.0 - (owner2.cx + owner2.xr) * 24.0));
-            var var60: Float;
-            var60 = var28;
-            while (var60 < -3.141592653589793) {
-                var60 += 6.283185307179586;
+            var value: Float = (tE == null ? 0.0 : Math.atan2((tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 - ((owner.cy + owner.yr) * 24.0 - owner.hei * 0.5), (tE.cx + tE.xr) * 24.0 - (owner.cx + owner.xr) * 24.0));
+            var value2: Float;
+            value2 = value;
+            while (value2 < -3.141592653589793) {
+                value2 += 6.283185307179586;
             }
-            while (var60 > 3.141592653589793) {
-                var60 -= 6.283185307179586;
+            while (value2 > 3.141592653589793) {
+                value2 -= 6.283185307179586;
             }
-            var var67: Float;
-            var67 = ang;
-            while (var67 < -3.141592653589793) {
-                var67 += 6.283185307179586;
+            var ang2: Float;
+            ang2 = ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (var67 > 3.141592653589793) {
-                var67 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
-            var var73: Float;
-            var73 = var60 - var67;
-            while (var73 < -3.141592653589793) {
-                var73 += 6.283185307179586;
+            var value3: Float;
+            value3 = value2 - ang2;
+            while (value3 < -3.141592653589793) {
+                value3 += 6.283185307179586;
             }
-            while (var73 > 3.141592653589793) {
-                var73 -= 6.283185307179586;
+            while (value3 > 3.141592653589793) {
+                value3 -= 6.283185307179586;
             }
             var d: Float;
-            d = (var73 < 0.0 ? -var73 : var73);
+            d = (value3 < 0.0 ? -value3 : value3);
             if (maxAngDist < d) {
                 t.out = true;
             } else {
@@ -1492,31 +1492,31 @@ class TargetHelper {
     public function filterOnlyInFront(): Void {
         for (t in this.currents) {
             if (!t.out) {
-                var var12: Bool;
+                var flag: Bool;
                 if (this.owner.dir == -1) {
                     var tE: Entity;
                     tE = t.e;
                     var owner2: Entity;
                     owner2 = this.owner;
-                    var12 = (tE.cx + tE.xr) * 24.0 > (owner2.cx + owner2.xr) * 24.0 + 24.0;
+                    flag = (tE.cx + tE.xr) * 24.0 > (owner2.cx + owner2.xr) * 24.0 + 24.0;
                 } else {
-                    var12 = false;
+                    flag = false;
                 }
-                var var16: Bool;
-                if (!var12) {
+                var flag2: Bool;
+                if (!flag) {
                     if (this.owner.dir == 1) {
                         var tE2: Entity;
                         tE2 = t.e;
                         var owner3: Entity;
                         owner3 = this.owner;
-                        var16 = (tE2.cx + tE2.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 - 24.0;
+                        flag2 = (tE2.cx + tE2.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 - 24.0;
                     } else {
-                        var16 = false;
+                        flag2 = false;
                     }
                 } else {
-                    var16 = true;
+                    flag2 = true;
                 }
-                if (var16) {
+                if (flag2) {
                     t.out = true;
                 }
             }
@@ -1526,31 +1526,31 @@ class TargetHelper {
     public function front(pow_: Null<Float> = 1.0): Void {
         for (t in this.currents) {
             if (!t.out) {
-                var var14: Bool;
+                var flag: Bool;
                 if (this.owner.dir == -1) {
                     var tE: Entity;
                     tE = t.e;
                     var owner2: Entity;
                     owner2 = this.owner;
-                    var14 = (tE.cx + tE.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 + 24.0;
+                    flag = (tE.cx + tE.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 + 24.0;
                 } else {
-                    var14 = false;
+                    flag = false;
                 }
-                var var17: Bool;
-                if (!var14) {
+                var flag2: Bool;
+                if (!flag) {
                     if (this.owner.dir == 1) {
                         var tE2: Entity;
                         tE2 = t.e;
                         var owner3: Entity;
                         owner3 = this.owner;
-                        var17 = (tE2.cx + tE2.xr) * 24.0 > (owner3.cx + owner3.xr) * 24.0 - 24.0;
+                        flag2 = (tE2.cx + tE2.xr) * 24.0 > (owner3.cx + owner3.xr) * 24.0 - 24.0;
                     } else {
-                        var17 = false;
+                        flag2 = false;
                     }
                 } else {
-                    var17 = true;
+                    flag2 = true;
                 }
-                if (var17) {
+                if (flag2) {
                     t.score += cast(pow_, Float);
                 }
             }

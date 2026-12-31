@@ -45,11 +45,11 @@ class Ice extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var228: Float;
-        var var55: Float;
-        var var471: Float;
-        var var651: Float;
-        var var653: Float;
+        var propsPower3: Float;
+        var value: Float;
+        var propsPower4: Float;
+        var value2: Float;
+        var value3: Float;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
@@ -124,7 +124,7 @@ class Ice extends en.gr.GrenadeSkill {
         }
         Bresenham.iterateDisc(cx2, cy2, Std.int(cast(item6._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float)), function(x: Int, y: Int) {
         if (((this._level == null ? null : this._level.map).hasColl(x, y + 1) ? !((this._level == null ? null : this._level.map).hasColl(x, y)) : false) && this.sightCheckCase(x, y, (null : Null<Int>))) {
-            var var63: pr.Level = this._level;
+            var level2: pr.Level = this._level;
             var arg0Item: tool.InventItem = this.item;
             if (arg0Item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -158,16 +158,16 @@ class Ice extends en.gr.GrenadeSkill {
                 };
                 arg0Item._itemData = dataItem.byId.get(itemKey);
             }
-            var63.addTickAreaAffectS(x, y, 92, cast(arg0Item._itemData.props.duration, Float), 0.0);
+            level2.addTickAreaAffectS(x, y, 92, cast(arg0Item._itemData.props.duration, Float), 0.0);
         }
     });
-        var var31: Array<Entity> = ([] : Array<Entity>);
-        for (var36 in th.currents) {
-            if (!var36.out) {
-                var31.push(var36.e);
+        var entitys: Array<Entity> = ([] : Array<Entity>);
+        for (current in th.currents) {
+            if (!current.out) {
+                entitys.push(current.e);
             }
         }
-        for (e in var31) {
+        for (e in entitys) {
             var item7: tool.InventItem = this.item;
             if (item7._itemData == null) {
                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -239,44 +239,44 @@ class Ice extends en.gr.GrenadeSkill {
             var rng: libs.Rand = null;
         var avg: Bool = false;
         if (propsPower == null) {
-            var228 = 0.0;
+            propsPower3 = 0.0;
         } else {
             switch (Type.typeof(propsPower)) {
                 case TInt, TFloat:
-                    var228 = cast(propsPower, Float);
+                    propsPower3 = cast(propsPower, Float);
                 case TBool:
-                    var228 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
+                    propsPower3 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
                     var values: Array<Float> = propsPower;
                     if (values.length == 1) {
                         if (avg || Cdb.NO_RANDOM) {
-                            var228 = values[0];
+                            propsPower3 = values[0];
                         } else {
                             var base: Float = values[0];
                             var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                            var228 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
+                            propsPower3 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
                         }
                     } else {
                         if (avg) {
-                            var228 = (values[0] + values[1]) * 0.5;
+                            propsPower3 = (values[0] + values[1]) * 0.5;
                         } else {
                             if (rng == null) {
                                 var low: Float = values[0];
                                 var high: Float = values[1];
-                                var228 = low + Math.random() * (high - low);
+                                propsPower3 = low + Math.random() * (high - low);
                             } else {
                                 var low: Float = values[0];
-                                var228 = low + rng.rand() * (values[1] - low);
+                                propsPower3 = low + rng.rand() * (values[1] - low);
                             }
                         }
                     }
                 case TClass(String):
-                    var228 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
+                    propsPower3 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                 default:
-                    var228 = 0.0;
+                    propsPower3 = 0.0;
             }
         }
-            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, var228 * ratio);
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, propsPower3 * ratio);
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
                 var item5: tool.InventItem = this.item;
@@ -351,7 +351,7 @@ class Ice extends en.gr.GrenadeSkill {
             };
             item9._itemData = dataItem7.byId.get(itemKey);
         }
-        var var442: Float = cast(item9._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
+        var value4: Float = cast(item9._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
         var item10: tool.InventItem = this.item;
         if (item10._itemData == null) {
             var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -389,86 +389,86 @@ class Ice extends en.gr.GrenadeSkill {
         var rng: libs.Rand = null;
         var avg: Bool = false;
         if (propsPower2 == null) {
-            var471 = 0.0;
+            propsPower4 = 0.0;
         } else {
             switch (Type.typeof(propsPower2)) {
                 case TInt, TFloat:
-                    var471 = cast(propsPower2, Float);
+                    propsPower4 = cast(propsPower2, Float);
                 case TBool:
-                    var471 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
+                    propsPower4 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
                     var values: Array<Float> = propsPower2;
                     if (values.length == 1) {
                         if (avg || Cdb.NO_RANDOM) {
-                            var471 = values[0];
+                            propsPower4 = values[0];
                         } else {
                             var base: Float = values[0];
                             var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
-                            var471 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
+                            propsPower4 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
                         }
                     } else {
                         if (avg) {
-                            var471 = (values[0] + values[1]) * 0.5;
+                            propsPower4 = (values[0] + values[1]) * 0.5;
                         } else {
                             if (rng == null) {
                                 var low: Float = values[0];
                                 var high: Float = values[1];
-                                var471 = low + Math.random() * (high - low);
+                                propsPower4 = low + Math.random() * (high - low);
                             } else {
                                 var low: Float = values[0];
-                                var471 = low + rng.rand() * (values[1] - low);
+                                propsPower4 = low + rng.rand() * (values[1] - low);
                             }
                         }
                     }
                 case TClass(String):
-                    var471 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
+                    propsPower4 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
                 default:
-                    var471 = 0.0;
+                    propsPower4 = 0.0;
             }
         }
-        if (!(0.0 >= var471) && this._level != null) {
+        if (!(0.0 >= propsPower4) && this._level != null) {
                         var genBit: Null<Int> = null;
             var lootBit: Null<Int> = null;
-            var var69: Null<Int> = 5;
+            var n: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visBit: Null<Int> = null;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            if ((genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (var69 != null ? infosFlagsProps.gameplayFlags & 1 << cast(var69, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags & 1 << cast(visBit, Int) != 0 : true)))))) {
-                for (var647 in this._level.listCurrentQuadElements) {
-                    if (var647 == null) {
-                        var651 = 99999.0;
+            if ((genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags & 1 << cast(visBit, Int) != 0 : true)))))) {
+                for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
+                    if (listCurrentQuadElement == null) {
+                        value2 = 99999.0;
                     } else {
-                        if (var647 == null) {
-                            var653 = 99999.0;
+                        if (listCurrentQuadElement == null) {
+                            value3 = 99999.0;
                         } else {
                             var k: Float = 0.020833333333333332;
-                            var var663: Float = ((this.cx : Float) + this.xr : Float) - ((var647.cx : Float) + var647.xr);
-                            var var676: Float = (((this.cy : Float) + this.yr : Float) - k * this.hei : Float) - (((var647.cy : Float) + var647.yr : Float) - k * var647.hei);
-                            var653 = var663 * var663 + var676 * var676;
+                            var value5: Float = ((this.cx : Float) + this.xr : Float) - ((listCurrentQuadElement.cx : Float) + listCurrentQuadElement.xr);
+                            var value6: Float = (((this.cy : Float) + this.yr : Float) - k * this.hei : Float) - (((listCurrentQuadElement.cy : Float) + listCurrentQuadElement.yr : Float) - k * listCurrentQuadElement.hei);
+                            value3 = value5 * value5 + value6 * value6;
                         }
-                        var651 = Math.sqrt(var653);
+                        value2 = Math.sqrt(value3);
                     }
-                    if (var651 < var442) {
-                        var var682: Float = var471 * super.getIntensityFromDist(var647, var442);
-                        if (var682 <= 0.0) {
+                    if (value2 < value4) {
+                        var value7: Float = propsPower4 * super.getIntensityFromDist(listCurrentQuadElement, value4);
+                        if (value7 <= 0.0) {
                             continue;
                         }
-                        var var684: Bool = true;
+                        var is2: Bool = true;
                         if (this.parent != null) {
-                            var684 = Std.is(this.parent, en.Hero);
+                            is2 = Std.is(this.parent, en.Hero);
                         }
-                        if (var684) {
-                            tool.atk.AttackUtils.createFromHeroAndHit(this.parent, var682, null, var647);
+                        if (is2) {
+                            tool.atk.AttackUtils.createFromHeroAndHit(this.parent, value7, null, listCurrentQuadElement);
                         } else {
-                            tool.atk.AttackUtils.createFromMobAndHit(this.parent, var682, null, var647);
+                            tool.atk.AttackUtils.createFromMobAndHit(this.parent, value7, null, listCurrentQuadElement);
                         }
                     }
                 }
             }
         }
-        var var693: pr.Level = this._level;
-        var var697: Float = (this.cx + this.xr) * 24.0;
-        var var709: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var level3: pr.Level = this._level;
+        var value8: Float = (this.cx + this.xr) * 24.0;
+        var value9: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item11: tool.InventItem = this.item;
         if (item11._itemData == null) {
             var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -502,10 +502,10 @@ class Ice extends en.gr.GrenadeSkill {
             };
             item11._itemData = dataItem9.byId.get(itemKey);
         }
-        FlashLight.create(var693, var697, var709, 7625956, cast(item11._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0 * 1.3, 2.5, 1.5, null);
+        FlashLight.create(level3, value8, value9, 7625956, cast(item11._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0 * 1.3, 2.5, 1.5, null);
         var fx2: Fx = this._level.fx;
-        var var762: Float = (this.cx + this.xr) * 24.0;
-        var var774: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var value10: Float = (this.cx + this.xr) * 24.0;
+        var value11: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item12: tool.InventItem = this.item;
         if (item12._itemData == null) {
             var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -539,10 +539,10 @@ class Ice extends en.gr.GrenadeSkill {
             };
             item12._itemData = dataItem10.byId.get(itemKey);
         }
-        fx2.frostNova(var762, var774, cast(item12._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0, null);
+        fx2.frostNova(value10, value11, cast(item12._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0, null);
         var fx3: Fx = this._level.fx;
-        var var823: Float = (this.cx + this.xr) * 24.0;
-        var var835: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var value12: Float = (this.cx + this.xr) * 24.0;
+        var value13: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item13: tool.InventItem = this.item;
         if (item13._itemData == null) {
             var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -576,7 +576,7 @@ class Ice extends en.gr.GrenadeSkill {
             };
             item13._itemData = dataItem11.byId.get(itemKey);
         }
-        fx3.deflagration(var823, var835, cast(item13._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0, 300543, 4871097);
+        fx3.deflagration(value12, value13, cast(item13._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0, 300543, 4871097);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
     }
 }

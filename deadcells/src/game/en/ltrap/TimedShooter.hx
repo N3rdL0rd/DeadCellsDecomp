@@ -28,25 +28,25 @@ class TimedShooter extends en.LevelTrap {
         this.end = new tool.CPoint(this.cx, this.cy);
         var limit: Int = 30;
         while (true) {
-            var var16: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var endCx: Int = this.end.cx;
             var endCy: Int = this.end.cy;
-            if (var16.hasColl(endCx, endCy)) {
+            if (levelMap.hasColl(endCx, endCy)) {
                 break;
             }
-            var var51: Int = limit;
+            var limit2: Int = limit;
             limit--;
-            if (var51 <= 0) {
+            if (limit2 <= 0) {
                 break;
             }
             var end3: tool.CPoint = this.end;
             var cx2: Int = end3.cx;
-            var var56: Float = Math.cos(this.ang);
-            end3.cx = cx2 + Std.int((var56 > 0.0 ? var56 + 0.5 : (var56 < 0.0 ? var56 - 0.5 : 0.0)));
+            var value: Float = Math.cos(this.ang);
+            end3.cx = cx2 + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
             var end2: tool.CPoint = this.end;
             var cy2: Int = end2.cy;
-            var var65: Float = Math.sin(this.ang);
-            end2.cy = cy2 + Std.int((var65 > 0.0 ? var65 + 0.5 : (var65 < 0.0 ? var65 - 0.5 : 0.0)));
+            var value2: Float = Math.sin(this.ang);
+            end2.cy = cy2 + Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
         }
     }
 
@@ -74,7 +74,7 @@ class TimedShooter extends en.LevelTrap {
         this.shoot.dynOnExecute = function(_arg: Float) {
             var b: en.bu.MagicMissile;
             var d: Float;
-            var var73: Float;
+            var value: Float;
             this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_multishot.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
             this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), this.ang, 4789228);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 6.0, null);
@@ -85,8 +85,8 @@ class TimedShooter extends en.LevelTrap {
                 b.init();
                 d = -6.0 + 12 * i / (n - 1);
                 b.offsetOrigin(Math.cos(this.ang + 1.57) * d, Math.sin(this.ang + 1.57) * d);
-                var73 = i * 0.12;
-                b.bulletDelayF = (var73 <= 0.0 ? 0.0 : 60.0 * var73);
+                value = i * 0.12;
+                b.bulletDelayF = (value <= 0.0 ? 0.0 : 60.0 * value);
                 b.maxDist = 17280.0;
                 b.hasSound = false;
             }
@@ -99,42 +99,42 @@ class TimedShooter extends en.LevelTrap {
 
     public override function _isOnScreen(): Bool {
         var viewport3: Viewport;
-        var var6: Int;
-        var var27: Float;
+        var n: Int;
+        var value: Float;
         if (pr.Game.ME.curLevel == this._level && this._level.viewport != null) {
             viewport3 = this._level.viewport;
-            var6 = 100;
-            var var26: Float = (this.cx + this.xr) * 24.0 - viewport3.x;
-            var27 = (var26 < 0.0 ? -var26 : var26);
+            n = 100;
+            var value2: Float = (this.cx + this.xr) * 24.0 - viewport3.x;
+            value = (value2 < 0.0 ? -value2 : value2);
         } else {
             return false;
         }
-        var var15: Bool;
-        if ((viewport3.wid >> 1) + var6 >= var27) {
-            var var42: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport3.y;
-            var15 = (var42 < 0.0 ? -var42 : var42) <= ((viewport3.hei >> 1) + var6 : Float);
+        var flag: Bool;
+        if ((viewport3.wid >> 1) + n >= value) {
+            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport3.y;
+            flag = (value3 < 0.0 ? -value3 : value3) <= ((viewport3.hei >> 1) + n : Float);
         } else {
-            var15 = false;
+            flag = false;
         }
         var viewport2: Viewport;
-        var var51: Int;
-        var var61: Float;
-        if (!var15) {
+        var n2: Int;
+        var value4: Float;
+        if (!flag) {
             viewport2 = this._level.viewport;
-            var51 = 100;
-            var var59: Float = (this.end.cx + 0.5) * 24.0 - viewport2.x;
-            var61 = (var59 < 0.0 ? -var59 : var59);
+            n2 = 100;
+            var value5: Float = (this.end.cx + 0.5) * 24.0 - viewport2.x;
+            value4 = (value5 < 0.0 ? -value5 : value5);
         } else {
             return true;
         }
-        var var75: Float;
-        if ((viewport2.wid >> 1) + var51 >= var61) {
-            var var74: Float = (this.end.cy + 0.5) * 24.0 - viewport2.y;
-            var75 = (var74 < 0.0 ? -var74 : var74);
+        var value6: Float;
+        if ((viewport2.wid >> 1) + n2 >= value4) {
+            var value7: Float = (this.end.cy + 0.5) * 24.0 - viewport2.y;
+            value6 = (value7 < 0.0 ? -value7 : value7);
         } else {
             return false;
         }
-        return var75 <= (viewport2.hei >> 1) + var51;
+        return value6 <= (viewport2.hei >> 1) + n2;
     }
 
     public override function postUpdate(): Void {

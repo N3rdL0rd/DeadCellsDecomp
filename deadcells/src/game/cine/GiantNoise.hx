@@ -12,10 +12,10 @@ class GiantNoise extends GameCinematic {
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/big_door_break.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/big_door_break.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;
-        curLevelLAudio.playEventAt(loadCache2, (arg0Hero.cx + arg0Hero.xr) * 24.0 + 48.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, null, null, null);
+        curLevelLAudio.playEventAt(loadCache, (arg0Hero.cx + arg0Hero.xr) * 24.0 + 48.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);
@@ -36,15 +36,15 @@ class GiantNoise extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.15;
-        var var4: Null<Float> = cast 2;
-        if (var4 == null) {
-            var4 = 0.1;
+        var value: Null<Float> = 0.15;
+        var value2: Null<Float> = cast 2;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(15031087, cast(var1, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(15031087, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.monsterDoorSmokeExplosion((h.cx + h.xr) * 24.0 + pr.Game.ME.curLevel.viewport.wid * 0.5 + 60.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5 + 30.0, 96.0, 13219221, -1);

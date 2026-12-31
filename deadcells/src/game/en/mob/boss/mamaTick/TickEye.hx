@@ -68,21 +68,21 @@ class TickEye {
             var rotation: Float = -this.tick.dir * angle + Math.PI / 2.0;
             this.sprBack.rotation = rotation;
             this.sprIris.rotation = rotation;
-            var var115: Float = (1.0 - ratio) * (0.5 + this.getCrazyOffset());
-            this.sprIris.scaleX = 0.5 + var115;
+            var value: Float = (1.0 - ratio) * (0.5 + this.getCrazyOffset());
+            this.sprIris.scaleX = 0.5 + value;
             var sprBackX: Float = this.sprBack.x;
-            var var124: Float = Math.cos(rotation) * ratio * (this.maxIrisOffset + this.getCrazyOffset());
-            this.sprIris.x = sprBackX + var124;
+            var value2: Float = Math.cos(rotation) * ratio * (this.maxIrisOffset + this.getCrazyOffset());
+            this.sprIris.x = sprBackX + value2;
             var sprBackY: Float = this.sprBack.y;
-            var var132: Float = Math.sin(rotation) * ratio * (this.maxIrisOffset + this.getCrazyOffset());
-            this.sprIris.y = sprBackY + var132;
+            var value3: Float = Math.sin(rotation) * ratio * (this.maxIrisOffset + this.getCrazyOffset());
+            this.sprIris.y = sprBackY + value3;
         } else {
             var sprBackX2: Float = this.sprBack.x;
-            var var139: Float = this.getCrazyOffset() * this.maxIrisOffset;
-            this.sprIris.x = sprBackX2 + var139;
+            var value4: Float = this.getCrazyOffset() * this.maxIrisOffset;
+            this.sprIris.x = sprBackX2 + value4;
             var sprBackY2: Float = this.sprBack.y;
-            var var146: Float = this.getCrazyOffset() * this.maxIrisOffset;
-            this.sprIris.y = sprBackY2 + var146;
+            var value5: Float = this.getCrazyOffset() * this.maxIrisOffset;
+            this.sprIris.y = sprBackY2 + value5;
         }
     }
 }

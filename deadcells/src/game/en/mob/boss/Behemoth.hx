@@ -87,17 +87,17 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setColorMap("behemoth", "default", null);
         this.spr.get_anim().registerStateAnim("behemothFall", 10, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var list: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
+        var flag: Bool;
+        var levelMap3: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -106,52 +106,52 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (get2 != null) {
                 if (this._level == null) {
-                    var26 = null;
+                    levelMap = null;
                 } else {
-                    var26 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var18 = true;
+                list = this.cy + 1;
+                if ((levelMap.hasColl(arg0Cx, list)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var51 = null;
+                            levelMap3 = null;
                         } else {
-                            var51 = this._level.map;
+                            levelMap3 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             return false;
         }
-        return !var71;
+        return !flag2;
     });
         this.spr.get_anim().registerStateAnim("behemothLand", 9, null, function(): Bool {
         var loader: LevelMap;
-        var var25: LevelMap;
+        var levelMap4: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var list: Int;
         var arg0Yr: Float;
-        var var10: LevelMap;
-        var var52: LevelMap;
+        var levelMap5: LevelMap;
+        var levelMap6: LevelMap;
         var arg0Cx2: Int;
         var arg0Cy: Int;
-        var var63: Int;
+        var collision: Int;
         if (this.cd.fastCheck.exists(65011712)) {
             if (this._level != null) {
                 if (this._level == null) {
@@ -161,40 +161,40 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 if (loader != null) {
                     if (this._level == null) {
-                        var25 = null;
+                        levelMap4 = null;
                     } else {
-                        var25 = this._level.map;
+                        levelMap4 = this._level.map;
                     }
                     arg0Cx = this.cx;
-                    var28 = this.cy + 1;
-                    if (var25.hasColl(arg0Cx, var28)) {
+                    list = this.cy + 1;
+                    if (levelMap4.hasColl(arg0Cx, list)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
-                            var10 = null;
+                            levelMap5 = null;
                         } else {
-                            var10 = this._level.map;
+                            levelMap5 = this._level.map;
                         }
-                        if (arg0Yr >= var10.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        if (arg0Yr >= levelMap5.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             return true;
                         }
                     }
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var52 = null;
+                            levelMap6 = null;
                         } else {
-                            var52 = this._level.map;
+                            levelMap6 = this._level.map;
                         }
                     } else {
                         return false;
                     }
                     arg0Cx2 = this.cx;
                     arg0Cy = this.cy;
-                    if (arg0Cx2 >= 0 && arg0Cx2 < var52.wid && arg0Cy >= 0 && arg0Cy < var52.hei) {
-                        var63 = var52.collisions[arg0Cx2 + arg0Cy * var52.wid];
+                    if (arg0Cx2 >= 0 && arg0Cx2 < levelMap6.wid && arg0Cy >= 0 && arg0Cy < levelMap6.hei) {
+                        collision = levelMap6.collisions[arg0Cx2 + arg0Cy * levelMap6.wid];
                     } else {
                         return false;
                     }
-                    return var63 & 512 != 0;
+                    return collision & 512 != 0;
                 }
             }
             return false;
@@ -204,43 +204,43 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().registerStateAnim("behemothWalkIdleA", 0, null, () -> this.walkPhase);
         this.spr.get_anim().registerStateAnim("behemothWalkIdleB", 0, null, () -> !this.walkPhase);
         var anim: AnimManager = this.spr.get_anim();
-        var var87_src = ["behemothLand"];
-        var var28: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
-        var var82: Null<Float> = 0.5;
-        if (var82 == null) {
-            var82 = 1.0;
+        var value = ["behemothLand"];
+        var list: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
+        var value2: Null<Float> = 0.5;
+        if (value2 == null) {
+            value2 = 1.0;
         }
-        for (var87 in var87_src) {
-            for (var90 in var28) {
-                anim.registerTransition(var87, var90, "behemothRise", var82, false, null);
+        for (item in value) {
+            for (item2 in list) {
+                anim.registerTransition(item, item2, "behemothRise", value2, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var119_src = ["behemothEndClimb"];
-        var var115: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
-        for (var119 in var119_src) {
-            for (var125 in var115) {
-                anim2.registerTransition(var119, var125, "behemothRise", 1.0, false, null);
+        var value3 = ["behemothEndClimb"];
+        var list2: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
+        for (item3 in value3) {
+            for (item4 in list2) {
+                anim2.registerTransition(item3, item4, "behemothRise", 1.0, false, null);
             }
         }
         var anim3: AnimManager = this.spr.get_anim();
-        var var157_src = ["behemothShout"];
-        var var153: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
-        for (var157 in var157_src) {
-            for (var163 in var153) {
-                anim3.registerTransition(var157, var163, "behemothWalkIdleB", 1.0, false, null);
+        var value4 = ["behemothShout"];
+        var list3: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
+        for (item5 in value4) {
+            for (item6 in list3) {
+                anim3.registerTransition(item5, item6, "behemothWalkIdleB", 1.0, false, null);
             }
         }
     }
 
     public function isLast(): Bool {
-        var var2: Array<en.mob.boss.Behemoth> = ([] : Array<en.mob.boss.Behemoth>);
-        for (var12 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>)) {
-            if (var12 != this) {
-                var2.push(var12);
+        var behemoths: Array<en.mob.boss.Behemoth> = ([] : Array<en.mob.boss.Behemoth>);
+        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>)) {
+            if (item != this) {
+                behemoths.push(item);
             }
         }
-        var others: Array<en.mob.boss.Behemoth> = var2;
+        var others: Array<en.mob.boss.Behemoth> = behemoths;
         for (other in others) {
             if (other.life > 0 && !other.destroyed) {
                 return false;
@@ -261,23 +261,23 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             Boot.ME.slowMo(1.5, 0.3, true, false);
         }
         var gameHero: en.Hero = this._level.game.hero;
-        var var64: Float;
+        var value: Float;
         if (gameHero == null) {
-            var64 = 99999.0;
+            value = 99999.0;
         } else {
-            var var65: Float;
+            var value2: Float;
             if (gameHero == null) {
-                var65 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var var72: Float;
-                var72 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var var85: Float;
-                var85 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                var65 = var72 * var72 + var85 * var85;
+                var value3: Float;
+                value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var value4: Float;
+                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var64 = Math.sqrt(var65);
+            value = Math.sqrt(value2);
         }
-        if (var64 <= 5.0) {
+        if (value <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             this._level.game.hero.bump(((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1))) * (1.0 + (Math.random() * 0.19999999999999996)), -(0.2 + Math.random() * 0.3), null);
         }
@@ -305,14 +305,14 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame();
             this.cd._setF(1830813696, this.spr.get_anim().getDurationF(), false);
-            var var197: Array<en.mob.boss.Behemoth> = ([] : Array<en.mob.boss.Behemoth>);
-            for (var46 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>)) {
-                if (var46 != this) {
-                    var197.push(var46);
+            var behemoths: Array<en.mob.boss.Behemoth> = ([] : Array<en.mob.boss.Behemoth>);
+            for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>)) {
+                if (item != this) {
+                    behemoths.push(item);
                 }
             }
             var other: en.mob.boss.Behemoth = null;
-            for (o in var197) {
+            for (o in behemoths) {
                 if (o.life > 0 && !o.destroyed) {
                     other = o;
                     break;
@@ -320,8 +320,8 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (other != null) {
                 other.loots = other.loots.concat(cast this.loots);
-                var loots2 = this.loots;
-                loots2.splice(0, loots2.length);
+                var loots = this.loots;
+                loots.splice(0, loots.length);
             }
         }
         super.notifyHeroOfDeath();
@@ -329,14 +329,14 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function stopOverrideMusic(): Void {
-        var var9: Bool;
+        var flag: Bool;
         if (this.bossRushModifiers.bossRushClone != null) {
             var bossRushModifiersBossRushClone: en.mob.boss.Behemoth = this.bossRushModifiers.bossRushClone;
-            var9 = bossRushModifiersBossRushClone.life > 0 && !bossRushModifiersBossRushClone.destroyed;
+            flag = bossRushModifiersBossRushClone.life > 0 && !bossRushModifiersBossRushClone.destroyed;
         } else {
-            var9 = false;
+            flag = false;
         }
-        if (var9) {
+        if (flag) {
             return;
         }
         super.stopOverrideMusic();
@@ -366,47 +366,47 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 super.giveAchievements();
                 this._level.game.hero.noDamageDuringBossBattle = null;
-                var audioTmp1 = this._level.lAudio;
-                var loaderTmp1 = hxd.Res.get_loader();
-                audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+                var audioTmp = this._level.lAudio;
+                var loaderTmp = hxd.Res.get_loader();
+                audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
             }
         }
     }
 
     public override function get_headX(): Float {
         var headX: Float = super.get_headX();
-        var var16: Int;
+        var n: Int;
         if (this.life > 0 && !this.destroyed && this.spr != null) {
             var anim: AnimManager = this.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == "behemothShout") {
-                    var16 = this.dir * 25;
+                    n = this.dir * 25;
                 } else {
-                    var16 = this.dir * 15;
+                    n = this.dir * 15;
                 }
             } else {
-                var16 = this.dir * 15;
+                n = this.dir * 15;
             }
         } else {
-            var16 = 0;
+            n = 0;
         }
-        return headX + var16;
+        return headX + n;
     }
 
     public override function get_headY(): Float {
         var headY: Float = super.get_headY();
-        var var16: Int;
+        var n: Int;
         if (this.life > 0 && !this.destroyed && this.spr != null) {
             var anim: AnimManager = this.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
-                var16 = (anim.stack[0].group == "behemothShout" ? 8 : 0);
+                n = (anim.stack[0].group == "behemothShout" ? 8 : 0);
             } else {
-                var16 = 0;
+                n = 0;
             }
         } else {
-            var16 = 0;
+            n = 0;
         }
-        return headY + var16;
+        return headY + n;
     }
 
     public override function initSkills(): Void {
@@ -492,39 +492,39 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var shockDir: Int = 0;
         var shockWaveHit: ((Float, Float) -> Void) = (inf, x) -> {
         var e: tool.Team.TeamIterator;
-        var var41: Float;
-        var var49: Float;
-        var var25: Bool;
-        var var68: Float;
+        var shockWaveHit3: Float;
+        var value: Float;
+        var flag: Bool;
+        var value2: Float;
         var get2: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var81: Bool;
+        var flag2: Bool;
         this._level.fx.behemothAttack(inf, x);
         if (this._team == null) {
             e = null;
         } else {
-            var var36: tool.Team = this._team;
-            e = var36.opponentsIterator.reset(var36);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
-            var41 = (e1.cx + e1.xr) * 24.0;
-            var49 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-            if ((var41 - inf) * (var41 - inf) + (var49 - x) * (var49 - x) <= 2304.0) {
+            shockWaveHit3 = (e1.cx + e1.xr) * 24.0;
+            value = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            if ((shockWaveHit3 - inf) * (shockWaveHit3 - inf) + (value - x) * (value - x) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e1.cd;
-                var var60: Int = 1835008000 | (this.__uid & 2097151);
-                var var63: Float = 0.5 * e1.cd.baseFps;
-                if (e1Cd.fastCheck.exists(var60)) {
-                    var25 = true;
+                var n3: Int = 1835008000 | (this.__uid & 2097151);
+                var value3: Float = 0.5 * e1.cd.baseFps;
+                if (e1Cd.fastCheck.exists(n3)) {
+                    flag = true;
                 } else {
-                    e1Cd._setF(var60, var63, false);
-                    var25 = false;
+                    e1Cd._setF(n3, value3, false);
+                    flag = false;
                 }
-                var81 = !var25;
+                flag2 = !flag;
             } else {
-                var81 = false;
+                flag2 = false;
             }
-            if (var81) {
+            if (flag2) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
                 a.addTag(7);
                 a.addTag(9);
@@ -537,35 +537,35 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk4.dynOnChargeComplete = () -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         var cx: Int;
-        var var35: LevelMap;
-        var var162: en.mob.boss.Behemoth;
+        var levelMap: LevelMap;
+        var this2: en.mob.boss.Behemoth;
         var cy2: Int;
-        var var165: Int;
-        var var36: LevelMap;
+        var n: Int;
+        var team: LevelMap;
         var cy3: Int;
-        var var38: Bool;
+        var hasColl: Bool;
         var delayer2: Delayer;
-        var var41: ((Float, Float) -> Void);
-        var var204: Float;
-        var var209: en.mob.boss.Behemoth;
-        var var210: pr.Level;
+        var shockWaveHit3: ((Float, Float) -> Void);
+        var cx2: Float;
+        var behemoth: en.mob.boss.Behemoth;
+        var level2: pr.Level;
         var map2: LevelMap;
-        var var212: en.mob.boss.Behemoth;
+        var behemoth2: en.mob.boss.Behemoth;
         var cy4: Int;
-        var var244: LevelMap;
-        var var247: en.mob.boss.Behemoth;
+        var levelMap2: LevelMap;
+        var this3: en.mob.boss.Behemoth;
         var cy5: Int;
-        var var250: Int;
-        var var270: LevelMap;
+        var n2: Int;
+        var levelMap3: LevelMap;
         var cy6: Int;
-        var var291: Bool;
+        var hasColl2: Bool;
         var delayer3: Delayer;
-        var var294: ((Float, Float) -> Void);
-        var var295: Float;
-        var var300: en.mob.boss.Behemoth;
-        var var301: pr.Level;
+        var shockWaveHit2: ((Float, Float) -> Void);
+        var cx3: Float;
+        var behemoth3: en.mob.boss.Behemoth;
+        var level3: pr.Level;
         var map3: LevelMap;
-        var var303: en.mob.boss.Behemoth;
+        var behemoth4: en.mob.boss.Behemoth;
         var cy7: Int;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1459617792, this.cd.baseFps, false);
@@ -576,62 +576,62 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (d in 0...Std.int(cast(dist, Float) + minDist)) {
             cx = this.cx + d * shockDir;
             if (this._level == null) {
-                var35 = null;
+                levelMap = null;
             } else {
-                var35 = this._level.map;
+                levelMap = this._level.map;
             }
-            var162 = this;
-            var165 = var162.cy + 1;
-            if (var35.hasColl(cx, var165)) {
+            this2 = this;
+            n = this2.cy + 1;
+            if (levelMap.hasColl(cx, n)) {
                 if (this._level == null) {
-                    var36 = null;
+                    team = null;
                 } else {
-                    var36 = this._level.map;
+                    team = this._level.map;
                 }
                 cy3 = this.cy;
-                var38 = var36.hasColl(cx, cy3);
+                hasColl = team.hasColl(cx, cy3);
             } else {
-                var38 = true;
+                hasColl = true;
             }
-            if (var38) {
+            if (hasColl) {
                 break;
             }
             delayer2 = atk4.delayer;
-            var41 = shockWaveHit;
-            var204 = cx;
-            var rtHit = var41;
-            var rtHitX:Float = (var204 + 0.5) * 24.0;
+            shockWaveHit3 = shockWaveHit;
+            cx2 = cx;
+            var rtHit = shockWaveHit3;
+            var rtHitX:Float = (cx2 + 0.5) * 24.0;
             var rtHitY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
             delayer2.addS(null, function():Void { rtHit(rtHitX,rtHitY); }, d * 0.05);
         }
         for (d in 0...Std.int(cast(dist, Float) + minDist)) {
             cx = this.cx + -d * shockDir;
             if (this._level == null) {
-                var244 = null;
+                levelMap2 = null;
             } else {
-                var244 = this._level.map;
+                levelMap2 = this._level.map;
             }
-            var247 = this;
-            var250 = var247.cy + 1;
-            if (var244.hasColl(cx, var250)) {
+            this3 = this;
+            n2 = this3.cy + 1;
+            if (levelMap2.hasColl(cx, n2)) {
                 if (this._level == null) {
-                    var270 = null;
+                    levelMap3 = null;
                 } else {
-                    var270 = this._level.map;
+                    levelMap3 = this._level.map;
                 }
                 cy6 = this.cy;
-                var291 = var270.hasColl(cx, cy6);
+                hasColl2 = levelMap3.hasColl(cx, cy6);
             } else {
-                var291 = true;
+                hasColl2 = true;
             }
-            if (var291) {
+            if (hasColl2) {
                 break;
             }
             delayer3 = atk4.delayer;
-            var294 = shockWaveHit;
-            var295 = cx;
-            var rtHit = var294;
-            var rtHitX:Float = (var295 + 0.5) * 24.0;
+            shockWaveHit2 = shockWaveHit;
+            cx3 = cx;
+            var rtHit = shockWaveHit2;
+            var rtHitX:Float = (cx3 + 0.5) * 24.0;
             var rtHitY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
             delayer3.addS(null, function():Void { rtHit(rtHitX,rtHitY); }, d * 0.05);
         }
@@ -661,9 +661,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk7.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         atk7.playReleaseSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play("behemothFall", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.5;
+        var play: AnimManager = this.spr.get_anim().play("behemothFall", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.5;
         }
         var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 0.5, cast 1, false);
         fx.a = 0.4;
@@ -702,9 +702,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.viewport.shakeS(0.0, 1.0, 3.0);
             this._level.fx.behemothScream(this.get_headX() + 20 * this.dir, this.get_headY() + 35.0, this.dir, 0.5);
             this.spr.get_anim().play("behemothShout", null, null);
-            var audioTmp2 = this._level.lAudio;
-            var loaderTmp2 = hxd.Res.get_loader();
-            audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_behemoth_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioTmp = this._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_behemoth_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(1837105152, 0.5 * this.cd.baseFps, false);
         }
@@ -727,9 +727,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onLand(f: Float): Void {
         super.onLand(f);
         if (f > 0.1) {
-            var audioTmp3 = this._level.lAudio;
-            var loaderTmp3 = hxd.Res.get_loader();
-            audioTmp3.playEventOn((cast loaderTmp3.loadCache("sfx/enm/enm_behemoth_land.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioTmp = this._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_behemoth_land.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
             this._level.viewport.shakeS(0.0, 0.75, 0.5);
         }
         if (this.onLandCb != null) {
@@ -740,32 +740,32 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
         if (k == "blazeArmor") {
-            var audioTmp4 = this._level.lAudio;
-            var loaderTmp4 = hxd.Res.get_loader();
-            audioTmp4.playEventOn((cast loaderTmp4.loadCache("sfx/enm/enm_behemoth_auraend.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioTmp = this._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_behemoth_auraend.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         }
         if (k == "screamBump") {
             for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-                var var23: Float;
+                var value: Float;
                 if (h == null) {
-                    var23 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var38: Float;
+                    var value2: Float;
                     if (h == null) {
-                        var38 = 99999.0;
+                        value2 = 99999.0;
                     } else {
-                        var var45: Float;
-                        var45 = this.cx + this.xr - (h.cx + h.xr);
-                        var var58: Float;
-                        var58 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
-                        var38 = var45 * var45 + var58 * var58;
+                        var value3: Float;
+                        value3 = this.cx + this.xr - (h.cx + h.xr);
+                        var value4: Float;
+                        value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
+                        value2 = value3 * value3 + value4 * value4;
                     }
-                    var23 = Math.sqrt(var38);
+                    value = Math.sqrt(value2);
                 }
-                if (var23 <= 5.0) {
+                if (value <= 5.0) {
                     h.setAffectS(8, 1.0);
-                    var var66: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    h.bump(var66 * (0.6 + Math.random() * 0.20000000000000007), 0.0, null);
+                    var dir: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    h.bump(dir * (0.6 + Math.random() * 0.20000000000000007), 0.0, null);
                 }
             }
         }
@@ -775,23 +775,23 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var54: Bool;
+        var flag: Bool;
         if (this.bossRushModifiers.bossRushClone != null && e == this.bossRushModifiers.bossRushClone) {
             var cd2: tool.Cooldown = this.cd;
-            var var38: Int = 1728053248 | (e.__uid & 2097151);
+            var n: Int = 1728053248 | (e.__uid & 2097151);
             var cdBaseFps: Float = this.cd.baseFps;
-            var var13: Bool;
-            if (cd2.fastCheck.exists(var38)) {
-                var13 = true;
+            var flag2: Bool;
+            if (cd2.fastCheck.exists(n)) {
+                flag2 = true;
             } else {
-                cd2._setF(var38, cdBaseFps, false);
-                var13 = false;
+                cd2._setF(n, cdBaseFps, false);
+                flag2 = false;
             }
-            var54 = !var13;
+            flag = !flag2;
         } else {
-            var54 = false;
+            flag = false;
         }
-        if (var54) {
+        if (flag) {
             var distX: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
             var distY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
             var d: Float = distX * distX + distY * distY;
@@ -808,29 +808,29 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             e.dx += cachedCoef * ratio;
             var eCd: tool.Cooldown = e.cd;
-            var var111: Int = 1709178880 | (this.__uid & 2097151);
-            eCd._setF(var111, 0.1 * e.cd.baseFps, false);
+            var n2: Int = 1709178880 | (this.__uid & 2097151);
+            eCd._setF(n2, 0.1 * e.cd.baseFps, false);
         }
         super.onTouch(e);
-        var var171: Bool;
+        var flag3: Bool;
         if (e._targetable && super.isOpponent(e) && this.isJumping) {
             var cd3: tool.Cooldown = this.cd;
-            var var144: Int = 1728053248 | (e.__uid & 2097151);
+            var n3: Int = 1728053248 | (e.__uid & 2097151);
             var cdBaseFps2: Float = this.cd.baseFps;
-            var var149: Bool;
-            if (cd3.fastCheck.exists(var144)) {
-                var149 = true;
+            var flag4: Bool;
+            if (cd3.fastCheck.exists(n3)) {
+                flag4 = true;
             } else {
-                cd3._setF(var144, cdBaseFps2, false);
-                var149 = false;
+                cd3._setF(n3, cdBaseFps2, false);
+                flag4 = false;
             }
-            var171 = !var149;
+            flag3 = !flag4;
         } else {
-            var171 = false;
+            flag3 = false;
         }
-        if (var171) {
-            var var173: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            if (var173 == this.dir && !super.moveBlocked()) {
+        if (flag3) {
+            var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            if (dir == this.dir && !super.moveBlocked()) {
                 var a: tool.atk.AttackData;
                 a = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("jump").power, null, e);
                 var f: Float;
@@ -842,85 +842,85 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onHorizontalStep(): Void {
         super.onHorizontalStep();
-        var walkPhase2: Bool = this.walkPhase;
-        this.walkPhase = !walkPhase2;
+        var walkPhase: Bool = this.walkPhase;
+        this.walkPhase = !walkPhase;
         this.spr.get_anim().play("behemothWalk" + (this.walkPhase ? "A" : "B"), null, null);
     }
 
     public function canWalkTo(target: Entity): Bool {
-        var var22: Bool;
+        var flag: Bool;
         if (this.bossRushModifiers.enabled && this.bossRushModifiers.bossRushClone != null) {
             var bossRushModifiersBossRushClone: en.mob.boss.Behemoth = this.bossRushModifiers.bossRushClone;
-            var22 = bossRushModifiersBossRushClone.life > 0 && !bossRushModifiersBossRushClone.destroyed;
+            flag = bossRushModifiersBossRushClone.life > 0 && !bossRushModifiersBossRushClone.destroyed;
         } else {
-            var22 = false;
+            flag = false;
         }
-        if (var22) {
-            var var17: Bool;
+        if (flag) {
+            var flag2: Bool;
             if (this.dir == this.bossRushModifiers.bossRushClone.dir) {
-                var var8: Float;
+                var value: Float;
                 if (target == null) {
-                    var8 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var27: Float;
+                    var value2: Float;
                     if (target == null) {
-                        var27 = 99999.0;
+                        value2 = 99999.0;
                     } else {
-                        var var34: Float;
-                        var34 = this.cx + this.xr - (target.cx + target.xr);
-                        var var47: Float;
-                        var47 = this.cy + this.yr - 0.020833333333333332 * this.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
-                        var27 = var34 * var34 + var47 * var47;
+                        var value3: Float;
+                        value3 = this.cx + this.xr - (target.cx + target.xr);
+                        var value4: Float;
+                        value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
+                        value2 = value3 * value3 + value4 * value4;
                     }
-                    var8 = Math.sqrt(var27);
+                    value = Math.sqrt(value2);
                 }
                 var bossRushModifiersBossRushClone2: en.mob.boss.Behemoth;
                 bossRushModifiersBossRushClone2 = this.bossRushModifiers.bossRushClone;
-                var var55: Float;
+                var value5: Float;
                 if (target == null) {
-                    var55 = 99999.0;
+                    value5 = 99999.0;
                 } else {
-                    var var57: Float;
+                    var value6: Float;
                     if (target == null) {
-                        var57 = 99999.0;
+                        value6 = 99999.0;
                     } else {
-                        var var67: Float;
-                        var67 = bossRushModifiersBossRushClone2.cx + bossRushModifiersBossRushClone2.xr - (target.cx + target.xr);
-                        var var81: Float;
-                        var81 = bossRushModifiersBossRushClone2.cy + bossRushModifiersBossRushClone2.yr - 0.020833333333333332 * bossRushModifiersBossRushClone2.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
-                        var57 = var67 * var67 + var81 * var81;
+                        var value7: Float;
+                        value7 = bossRushModifiersBossRushClone2.cx + bossRushModifiersBossRushClone2.xr - (target.cx + target.xr);
+                        var value8: Float;
+                        value8 = bossRushModifiersBossRushClone2.cy + bossRushModifiersBossRushClone2.yr - 0.020833333333333332 * bossRushModifiersBossRushClone2.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
+                        value6 = value7 * value7 + value8 * value8;
                     }
-                    var55 = Math.sqrt(var57);
+                    value5 = Math.sqrt(value6);
                 }
-                var17 = var8 > var55;
+                flag2 = value > value5;
             } else {
-                var17 = false;
+                flag2 = false;
             }
-            var var18: Bool;
-            if (var17) {
+            var flag3: Bool;
+            if (flag2) {
                 var bossRushModifiersBossRushClone3: en.mob.boss.Behemoth;
                 bossRushModifiersBossRushClone3 = this.bossRushModifiers.bossRushClone;
-                var var89: Float;
+                var value9: Float;
                 if (bossRushModifiersBossRushClone3 == null) {
-                    var89 = 99999.0;
+                    value9 = 99999.0;
                 } else {
-                    var var91: Float;
+                    var value10: Float;
                     if (bossRushModifiersBossRushClone3 == null) {
-                        var91 = 99999.0;
+                        value10 = 99999.0;
                     } else {
-                        var var101: Float;
-                        var101 = this.cx + this.xr - (bossRushModifiersBossRushClone3.cx + bossRushModifiersBossRushClone3.xr);
-                        var var116: Float;
-                        var116 = this.cy + this.yr - 0.020833333333333332 * this.hei - (bossRushModifiersBossRushClone3.cy + bossRushModifiersBossRushClone3.yr - 0.020833333333333332 * bossRushModifiersBossRushClone3.hei);
-                        var91 = var101 * var101 + var116 * var116;
+                        var value11: Float;
+                        value11 = this.cx + this.xr - (bossRushModifiersBossRushClone3.cx + bossRushModifiersBossRushClone3.xr);
+                        var value12: Float;
+                        value12 = this.cy + this.yr - 0.020833333333333332 * this.hei - (bossRushModifiersBossRushClone3.cy + bossRushModifiersBossRushClone3.yr - 0.020833333333333332 * bossRushModifiersBossRushClone3.hei);
+                        value10 = value11 * value11 + value12 * value12;
                     }
-                    var89 = Math.sqrt(var91);
+                    value9 = Math.sqrt(value10);
                 }
-                var18 = var89 < 5.0;
+                flag3 = value9 < 5.0;
             } else {
-                var18 = false;
+                flag3 = false;
             }
-            if (var18) {
+            if (flag3) {
                 return false;
             }
         }
@@ -950,37 +950,37 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (super.isReady()) {
-            var var21: Bool;
+            var flag: Bool;
             if (!this.cd.fastCheck.exists(1226833920) && this.isJumping) {
                 if (this._level != null) {
-                    var var7: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var7 != null) {
-                        var var53: LevelMap = (this._level == null ? null : this._level.map);
-                        if (var53.hasColl(this.cx, this.cy + 1)) {
+                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    if (levelMap != null) {
+                        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                        if (levelMap2.hasColl(this.cx, this.cy + 1)) {
                             if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                                var21 = true;
+                                flag = true;
                             } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                var var80: LevelMap = (this._level == null ? null : this._level.map);
-                                var21 = this.cx >= 0 && this.cx < var80.wid && this.cy >= 0 && this.cy < var80.hei && var80.collisions[this.cx + this.cy * var80.wid] & 512 != 0;
+                                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                                flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                             } else {
-                                var21 = false;
+                                flag = false;
                             }
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var var80: LevelMap = (this._level == null ? null : this._level.map);
-                            var21 = this.cx >= 0 && this.cx < var80.wid && this.cy >= 0 && this.cy < var80.hei && var80.collisions[this.cx + this.cy * var80.wid] & 512 != 0;
+                            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                            flag = this.cx >= 0 && this.cx < levelMap3.wid && this.cy >= 0 && this.cy < levelMap3.hei && levelMap3.collisions[this.cx + this.cy * levelMap3.wid] & 512 != 0;
                         } else {
-                            var21 = false;
+                            flag = false;
                         }
                     } else {
-                        var21 = false;
+                        flag = false;
                     }
                 } else {
-                    var21 = false;
+                    flag = false;
                 }
             } else {
-                var21 = false;
+                flag = false;
             }
-            if (var21) {
+            if (flag) {
                 this.isJumping = false;
             }
             if (this.cd.fastCheck.exists(1828716544)) {
@@ -988,240 +988,240 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this._team == null) {
                     e = null;
                 } else {
-                    var var103: tool.Team;
-                    var103 = this._team;
-                    e = var103.opponentsIterator.reset(var103);
+                    var team: tool.Team;
+                    team = this._team;
+                    e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
                     var e1: Entity;
                     e1 = e.next();
-                    var blazeArea2: tool.Area;
-                    blazeArea2 = this.blazeArea;
-                    var var110: Bool;
+                    var blazeArea: tool.Area;
+                    blazeArea = this.blazeArea;
+                    var flag2: Bool;
                     if (e1.life > 0 && !e1.destroyed) {
                         if (e1.useRectHitbox) {
-                            if (blazeArea2.isCircle) {
-                                var var113: Float;
-                                if (blazeArea2.relativeTo == null) {
-                                    var113 = blazeArea2.x;
+                            if (blazeArea.isCircle) {
+                                var value: Float;
+                                if (blazeArea.relativeTo == null) {
+                                    value = blazeArea.x;
                                 } else {
                                     var relativeTo2: Entity;
-                                    relativeTo2 = blazeArea2.relativeTo;
-                                    var113 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + blazeArea2.x * blazeArea2.relativeTo.dir;
+                                    relativeTo2 = blazeArea.relativeTo;
+                                    value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + blazeArea.x * blazeArea.relativeTo.dir;
                                 }
-                                var var35: Bool;
-                                if (var113 >= (e1.cx + e1.xr) * 24.0 - e1.radius - blazeArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                    var var141: Float;
-                                    if (blazeArea2.relativeTo == null) {
-                                        var141 = blazeArea2.x;
+                                var flag3: Bool;
+                                if (value >= (e1.cx + e1.xr) * 24.0 - e1.radius - blazeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    var value2: Float;
+                                    if (blazeArea.relativeTo == null) {
+                                        value2 = blazeArea.x;
                                     } else {
                                         var relativeTo3: Entity;
-                                        relativeTo3 = blazeArea2.relativeTo;
-                                        var141 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + blazeArea2.x * blazeArea2.relativeTo.dir;
+                                        relativeTo3 = blazeArea.relativeTo;
+                                        value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + blazeArea.x * blazeArea.relativeTo.dir;
                                     }
-                                    var35 = var141 < (e1.cx + e1.xr) * 24.0 + e1.radius + blazeArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag3 = value2 < (e1.cx + e1.xr) * 24.0 + e1.radius + blazeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
-                                    var35 = false;
+                                    flag3 = false;
                                 }
-                                var var40: Bool;
-                                if (var35) {
-                                    var var172: Float;
-                                    if (blazeArea2.relativeTo == null) {
-                                        var172 = blazeArea2.y;
+                                var flag4: Bool;
+                                if (flag3) {
+                                    var value3: Float;
+                                    if (blazeArea.relativeTo == null) {
+                                        value3 = blazeArea.y;
                                     } else {
-                                        if (blazeArea2.relativeTo.affects[0].length > 0) {
+                                        if (blazeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo4: Entity;
-                                            relativeTo4 = blazeArea2.relativeTo;
-                                            var172 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - blazeArea2.relativeTo.hei * 0.5 + blazeArea2.y;
+                                            relativeTo4 = blazeArea.relativeTo;
+                                            value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
                                             var relativeTo5: Entity;
-                                            relativeTo5 = blazeArea2.relativeTo;
-                                            var172 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + blazeArea2.y;
+                                            relativeTo5 = blazeArea.relativeTo;
+                                            value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + blazeArea.y;
                                         }
                                     }
-                                    var40 = var172 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - blazeArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag4 = value3 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - blazeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
-                                    var40 = false;
+                                    flag4 = false;
                                 }
-                                if (var40) {
-                                    var var229: Float;
-                                    if (blazeArea2.relativeTo == null) {
-                                        var229 = blazeArea2.y;
+                                if (flag4) {
+                                    var value4: Float;
+                                    if (blazeArea.relativeTo == null) {
+                                        value4 = blazeArea.y;
                                     } else {
-                                        if (blazeArea2.relativeTo.affects[0].length > 0) {
+                                        if (blazeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo6: Entity;
-                                            relativeTo6 = blazeArea2.relativeTo;
-                                            var229 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - blazeArea2.relativeTo.hei * 0.5 + blazeArea2.y;
+                                            relativeTo6 = blazeArea.relativeTo;
+                                            value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
                                             var relativeTo7: Entity;
-                                            relativeTo7 = blazeArea2.relativeTo;
-                                            var229 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + blazeArea2.y;
+                                            relativeTo7 = blazeArea.relativeTo;
+                                            value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + blazeArea.y;
                                         }
                                     }
-                                    var110 = var229 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + blazeArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag2 = value4 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + blazeArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
-                                    var110 = false;
+                                    flag2 = false;
                                 }
                             } else {
-                                var var291: Float;
-                                if (blazeArea2.relativeTo == null) {
-                                    var291 = blazeArea2.x;
+                                var value5: Float;
+                                if (blazeArea.relativeTo == null) {
+                                    value5 = blazeArea.x;
                                 } else {
                                     var relativeTo8: Entity;
-                                    relativeTo8 = blazeArea2.relativeTo;
-                                    var291 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + blazeArea2.x * blazeArea2.relativeTo.dir;
+                                    relativeTo8 = blazeArea.relativeTo;
+                                    value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + blazeArea.x * blazeArea.relativeTo.dir;
                                 }
-                                var var342: Bool;
-                                if (var291 >= (e1.cx + e1.xr) * 24.0 - e1.radius - blazeArea2.widPx * 0.5) {
-                                    var var317: Float;
-                                    if (blazeArea2.relativeTo == null) {
-                                        var317 = blazeArea2.x;
+                                var flag5: Bool;
+                                if (value5 >= (e1.cx + e1.xr) * 24.0 - e1.radius - blazeArea.widPx * 0.5) {
+                                    var value6: Float;
+                                    if (blazeArea.relativeTo == null) {
+                                        value6 = blazeArea.x;
                                     } else {
                                         var relativeTo9: Entity;
-                                        relativeTo9 = blazeArea2.relativeTo;
-                                        var317 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + blazeArea2.x * blazeArea2.relativeTo.dir;
+                                        relativeTo9 = blazeArea.relativeTo;
+                                        value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + blazeArea.x * blazeArea.relativeTo.dir;
                                     }
-                                    var342 = var317 < (e1.cx + e1.xr) * 24.0 + e1.radius + blazeArea2.widPx * 0.5;
+                                    flag5 = value6 < (e1.cx + e1.xr) * 24.0 + e1.radius + blazeArea.widPx * 0.5;
                                 } else {
-                                    var342 = false;
+                                    flag5 = false;
                                 }
-                                var var397: Bool;
-                                if (var342) {
-                                    var var344: Float;
-                                    if (blazeArea2.relativeTo == null) {
-                                        var344 = blazeArea2.y;
+                                var flag6: Bool;
+                                if (flag5) {
+                                    var value7: Float;
+                                    if (blazeArea.relativeTo == null) {
+                                        value7 = blazeArea.y;
                                     } else {
-                                        if (blazeArea2.relativeTo.affects[0].length > 0) {
+                                        if (blazeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo10: Entity;
-                                            relativeTo10 = blazeArea2.relativeTo;
-                                            var344 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - blazeArea2.relativeTo.hei * 0.5 + blazeArea2.y;
+                                            relativeTo10 = blazeArea.relativeTo;
+                                            value7 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
                                             var relativeTo11: Entity;
-                                            relativeTo11 = blazeArea2.relativeTo;
-                                            var344 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + blazeArea2.y;
+                                            relativeTo11 = blazeArea.relativeTo;
+                                            value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + blazeArea.y;
                                         }
                                     }
-                                    var397 = var344 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - blazeArea2.heiPx * 0.5;
+                                    flag6 = value7 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - blazeArea.heiPx * 0.5;
                                 } else {
-                                    var397 = false;
+                                    flag6 = false;
                                 }
-                                if (var397) {
-                                    var var399: Float;
-                                    if (blazeArea2.relativeTo == null) {
-                                        var399 = blazeArea2.y;
+                                if (flag6) {
+                                    var value8: Float;
+                                    if (blazeArea.relativeTo == null) {
+                                        value8 = blazeArea.y;
                                     } else {
-                                        if (blazeArea2.relativeTo.affects[0].length > 0) {
+                                        if (blazeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo12: Entity;
-                                            relativeTo12 = blazeArea2.relativeTo;
-                                            var399 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - blazeArea2.relativeTo.hei * 0.5 + blazeArea2.y;
+                                            relativeTo12 = blazeArea.relativeTo;
+                                            value8 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
                                             var relativeTo13: Entity;
-                                            relativeTo13 = blazeArea2.relativeTo;
-                                            var399 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + blazeArea2.y;
+                                            relativeTo13 = blazeArea.relativeTo;
+                                            value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + blazeArea.y;
                                         }
                                     }
-                                    var110 = var399 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + blazeArea2.heiPx * 0.5;
+                                    flag2 = value8 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + blazeArea.heiPx * 0.5;
                                 } else {
-                                    var110 = false;
+                                    flag2 = false;
                                 }
                             }
                         } else {
-                            if (blazeArea2.isCircle) {
-                                var var457: Float;
-                                if (blazeArea2.relativeTo == null) {
-                                    var457 = blazeArea2.x;
+                            if (blazeArea.isCircle) {
+                                var value9: Float;
+                                if (blazeArea.relativeTo == null) {
+                                    value9 = blazeArea.x;
                                 } else {
                                     var relativeTo14: Entity;
-                                    relativeTo14 = blazeArea2.relativeTo;
-                                    var457 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + blazeArea2.x * blazeArea2.relativeTo.dir;
+                                    relativeTo14 = blazeArea.relativeTo;
+                                    value9 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + blazeArea.x * blazeArea.relativeTo.dir;
                                 }
-                                var var473: Float;
-                                if (blazeArea2.relativeTo == null) {
-                                    var473 = blazeArea2.y;
+                                var value10: Float;
+                                if (blazeArea.relativeTo == null) {
+                                    value10 = blazeArea.y;
                                 } else {
-                                    if (blazeArea2.relativeTo.affects[0].length > 0) {
+                                    if (blazeArea.relativeTo.affects[0].length > 0) {
                                         var relativeTo15: Entity;
-                                        relativeTo15 = blazeArea2.relativeTo;
-                                        var473 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - blazeArea2.relativeTo.hei * 0.5 + blazeArea2.y;
+                                        relativeTo15 = blazeArea.relativeTo;
+                                        value10 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                     } else {
                                         var relativeTo16: Entity;
-                                        relativeTo16 = blazeArea2.relativeTo;
-                                        var473 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + blazeArea2.y;
+                                        relativeTo16 = blazeArea.relativeTo;
+                                        value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + blazeArea.y;
                                     }
                                 }
-                                var var515: Float;
-                                var515 = (e1.cx + e1.xr) * 24.0;
-                                var var525: Float;
-                                var525 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                var110 = (var457 - var515) * (var457 - var515) + (var473 - var525) * (var473 - var525) <= (blazeArea2.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (blazeArea2.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                var value11: Float;
+                                value11 = (e1.cx + e1.xr) * 24.0;
+                                var value12: Float;
+                                value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                                flag2 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (blazeArea.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (blazeArea.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
                             } else {
-                                var var553: Float;
-                                if (blazeArea2.relativeTo == null) {
-                                    var553 = blazeArea2.x;
+                                var value13: Float;
+                                if (blazeArea.relativeTo == null) {
+                                    value13 = blazeArea.x;
                                 } else {
                                     var relativeTo17: Entity;
-                                    relativeTo17 = blazeArea2.relativeTo;
-                                    var553 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + blazeArea2.x * blazeArea2.relativeTo.dir;
+                                    relativeTo17 = blazeArea.relativeTo;
+                                    value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + blazeArea.x * blazeArea.relativeTo.dir;
                                 }
-                                var var611: Bool;
-                                if ((e1.cx + e1.xr) * 24.0 >= var553 - blazeArea2.widPx * 0.5 - e1.radius * 0.75) {
-                                    var var583: Float;
-                                    if (blazeArea2.relativeTo == null) {
-                                        var583 = blazeArea2.x;
+                                var flag7: Bool;
+                                if ((e1.cx + e1.xr) * 24.0 >= value13 - blazeArea.widPx * 0.5 - e1.radius * 0.75) {
+                                    var value14: Float;
+                                    if (blazeArea.relativeTo == null) {
+                                        value14 = blazeArea.x;
                                     } else {
                                         var relativeTo18: Entity;
-                                        relativeTo18 = blazeArea2.relativeTo;
-                                        var583 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + blazeArea2.x * blazeArea2.relativeTo.dir;
+                                        relativeTo18 = blazeArea.relativeTo;
+                                        value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + blazeArea.x * blazeArea.relativeTo.dir;
                                     }
-                                    var611 = (e1.cx + e1.xr) * 24.0 < var583 + blazeArea2.widPx * 0.5 + e1.radius * 0.75;
+                                    flag7 = (e1.cx + e1.xr) * 24.0 < value14 + blazeArea.widPx * 0.5 + e1.radius * 0.75;
                                 } else {
-                                    var611 = false;
+                                    flag7 = false;
                                 }
-                                var var669: Bool;
-                                if (var611) {
-                                    var var614: Float;
-                                    if (blazeArea2.relativeTo == null) {
-                                        var614 = blazeArea2.y;
+                                var flag8: Bool;
+                                if (flag7) {
+                                    var value15: Float;
+                                    if (blazeArea.relativeTo == null) {
+                                        value15 = blazeArea.y;
                                     } else {
-                                        if (blazeArea2.relativeTo.affects[0].length > 0) {
+                                        if (blazeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo19: Entity;
-                                            relativeTo19 = blazeArea2.relativeTo;
-                                            var614 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - blazeArea2.relativeTo.hei * 0.5 + blazeArea2.y;
+                                            relativeTo19 = blazeArea.relativeTo;
+                                            value15 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
                                             var relativeTo20: Entity;
-                                            relativeTo20 = blazeArea2.relativeTo;
-                                            var614 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + blazeArea2.y;
+                                            relativeTo20 = blazeArea.relativeTo;
+                                            value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + blazeArea.y;
                                         }
                                     }
-                                    var669 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= var614 - blazeArea2.heiPx * 0.5 - e1.radius * 0.75;
+                                    flag8 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= value15 - blazeArea.heiPx * 0.5 - e1.radius * 0.75;
                                 } else {
-                                    var669 = false;
+                                    flag8 = false;
                                 }
-                                if (var669) {
-                                    var var672: Float;
-                                    if (blazeArea2.relativeTo == null) {
-                                        var672 = blazeArea2.y;
+                                if (flag8) {
+                                    var value16: Float;
+                                    if (blazeArea.relativeTo == null) {
+                                        value16 = blazeArea.y;
                                     } else {
-                                        if (blazeArea2.relativeTo.affects[0].length > 0) {
+                                        if (blazeArea.relativeTo.affects[0].length > 0) {
                                             var relativeTo21: Entity;
-                                            relativeTo21 = blazeArea2.relativeTo;
-                                            var672 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - blazeArea2.relativeTo.hei * 0.5 + blazeArea2.y;
+                                            relativeTo21 = blazeArea.relativeTo;
+                                            value16 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - blazeArea.relativeTo.hei * 0.5 + blazeArea.y;
                                         } else {
                                             var relativeTo22: Entity;
-                                            relativeTo22 = blazeArea2.relativeTo;
-                                            var672 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + blazeArea2.y;
+                                            relativeTo22 = blazeArea.relativeTo;
+                                            value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + blazeArea.y;
                                         }
                                     }
-                                    var110 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < var672 + blazeArea2.heiPx * 0.5 + e1.radius * 0.75;
+                                    flag2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < value16 + blazeArea.heiPx * 0.5 + e1.radius * 0.75;
                                 } else {
-                                    var110 = false;
+                                    flag2 = false;
                                 }
                             }
                         }
                     } else {
-                        var110 = false;
+                        flag2 = false;
                     }
-                    if (var110) {
+                    if (flag2) {
                         if (!this.cd._hasSetF(1839202304, 0.1 * this.cd.baseFps, false)) {
                             var a: tool.atk.AttackData;
                             a = tool.atk.AttackUtils.createFromMob(this, 2, null);
@@ -1251,12 +1251,12 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.initLife(this.maxLife * 0.8 * tool.bossRush.BossRushMode.getBossLifePrctModifier(), null);
         this.bossLevel = (pr.Game.ME.user.br_numActivated() < 5 ? 3 : 6);
         this.initSkills();
-        var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>).length;
-        if (length2 < 2) {
-            var var44: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-            var behemoth2: en.mob.boss.Behemoth = new en.mob.boss.Behemoth(this._level, this.cx + 1, this.cy, Std.int(var44), this.trueLifeTier);
-            behemoth2.init();
-            this.bossRushModifiers.bossRushClone = behemoth2;
+        var length: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>).length;
+        if (length < 2) {
+            var value: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
+            var behemoth: en.mob.boss.Behemoth = new en.mob.boss.Behemoth(this._level, this.cx + 1, this.cy, Std.int(value), this.trueLifeTier);
+            behemoth.init();
+            this.bossRushModifiers.bossRushClone = behemoth;
             this.bossRushModifiers.bossRushClone.visible = false;
             HUD.ME.initBossBar(this, [this.bossRushModifiers.bossRushClone]);
             super.setColorMap("behemoth", "bossRushHard", null);

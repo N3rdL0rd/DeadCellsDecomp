@@ -16,12 +16,12 @@ class AlucardPrison extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(npc);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var hero2: en.Hero = this.hero;
-        npc.headFlip = cast((hero2 == null ? npc.dir : ((npc.cx + npc.xr) * 24.0 > (hero2.cx + hero2.xr) * 24.0 ? -1 : 1)), Int) != npc.dir;
+        var hero: en.Hero = this.hero;
+        npc.headFlip = cast((hero == null ? npc.dir : ((npc.cx + npc.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int) != npc.dir;
         }, 0, null);
         this.cm.__add(function(): Void {
-        var hero2: en.Hero = this.hero;
-        this.heroWalkUntil(this.hero, (npc.cx + 3 * -npc.dir) * 24, cast((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
+        var hero: en.Hero = this.hero;
+        this.heroWalkUntil(this.hero, (npc.cx + 3 * -npc.dir) * 24, cast((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");

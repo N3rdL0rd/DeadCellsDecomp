@@ -11,8 +11,8 @@ class MobWalkBounce extends tool.mv.MobWalk {
     }
 
     public override function updateWalk(): Void {
-        var var6: Float = this.t.cx - this.parent.cx;
-        if ((var6 < 0.0 ? -var6 : var6) < cast(this.inf.props.distance, Float)) {
+        var value: Float = this.t.cx - this.parent.cx;
+        if ((value < 0.0 ? -value : value) < cast(this.inf.props.distance, Float)) {
             super.updateWalk();
         } else {
             if (!this.parent.cd.fastCheck.exists(1686110208) && !this.parent.cd.fastCheck.exists(-1537212416)) {
@@ -21,10 +21,10 @@ class MobWalkBounce extends tool.mv.MobWalk {
                 parentCd._setF(-1537212416, (15 + Std.random(3)), false);
                 super.onStep();
                 if (this.parent.cx < this.t.cx || this.t.cx < this.parent.cx) {
-                    var var76: Float;
-                    var76 = this.t.cx - this.parent.cx;
+                    var value2: Float;
+                    value2 = this.t.cx - this.parent.cx;
                     var dir: Int;
-                    dir = (var76 > 0.0 ? 1 : (var76 < 0.0 ? -1 : 0));
+                    dir = (value2 > 0.0 ? 1 : (value2 < 0.0 ? -1 : 0));
                     var offsetCx: Float;
                     offsetCx = cast(this.inf.props.distance, Float) * dir;
                     var targetCx: Float;

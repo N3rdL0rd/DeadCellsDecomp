@@ -48,8 +48,8 @@ class AttackData {
     public static function _create(source: Entity, baseDmg: Dynamic, tier: Null<Int>): tool.atk.AttackData {
         var a: tool.atk.AttackData = tool.atk.AttackData.POOL[tool.atk.AttackData.CURIDX];
         tool.atk.AttackData.CURIDX++;
-        var var16: Int = tool.atk.AttackData.CURIDX;
-        if (var16 >= tool.atk.AttackData.POOL.length) {
+        var curidx: Int = tool.atk.AttackData.CURIDX;
+        if (curidx >= tool.atk.AttackData.POOL.length) {
             tool.atk.AttackData.CURIDX = 0;
         }
         a.init(source, baseDmg);
@@ -75,8 +75,8 @@ class AttackData {
         this.hitResult = HitResult.Normal;
         this.dmgType = DamageType.Physical;
         this.affixes = null;
-        var var34: Int = (s != null ? Std.int((s.brutalityTier + s.survivalTier + s.tacticTier) / 3.0) : 1);
-        this.sourceTier = var34;
+        var sourceTier: Int = (s != null ? Std.int((s.brutalityTier + s.survivalTier + s.tacticTier) / 3.0) : 1);
+        this.sourceTier = sourceTier;
         this.sourceItem = null;
         this.onHit = null;
         this.volleyDmg = 0;
@@ -153,39 +153,39 @@ class AttackData {
     }
 
     public function hasNoBaseDamage(): Bool {
-        var baseDmg2: Dynamic = this.baseDmg;
-        var var3: Float;
-        if (baseDmg2 == null) {
-            var3 = 0.0;
+        var baseDmg: Dynamic = this.baseDmg;
+        var baseDmg3: Float;
+        if (baseDmg == null) {
+            baseDmg3 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(baseDmg2);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(baseDmg);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var3 = cast(baseDmg2, Float);
+                    baseDmg3 = cast(baseDmg, Float);
                 case TBool:
-                    var3 = (cast(baseDmg2, Bool) == true ? 1.0 : 0.0);
+                    baseDmg3 = (cast(baseDmg, Bool) == true ? 1.0 : 0.0);
                 case TClass(var8):
                     if (var8 != hl.types.ArrayBase) {
                         if (var8 != String) {
-                            var3 = 0.0;
+                            baseDmg3 = 0.0;
                         } else {
-                            var var17: String = (baseDmg2 == null ? null : Std.string(baseDmg2));
-                            var3 = cast(Std.parseInt("0x" + var17.substr(1, 999)), Int);
+                            var baseDmg4: String = (baseDmg == null ? null : Std.string(baseDmg));
+                            baseDmg3 = cast(Std.parseInt("0x" + baseDmg4.substr(1, 999)), Int);
                         }
                     } else {
-                        var var11: Array<Float>;
-                        var11 = baseDmg2;
-                        if (var11.length == 1) {
-                            var3 = var11[0];
+                        var baseDmg5: Array<Float>;
+                        baseDmg5 = baseDmg;
+                        if (baseDmg5.length == 1) {
+                            baseDmg3 = baseDmg5[0];
                         } else {
-                            var3 = (var11[0] + var11[1]) * 0.5;
+                            baseDmg3 = (baseDmg5[0] + baseDmg5[1]) * 0.5;
                         }
                     }
                 default:
-                    var3 = 0.0;
+                    baseDmg3 = 0.0;
             }
         }
-        return var3 <= 0.0;
+        return baseDmg3 <= 0.0;
     }
 
     public function useItemAffixes(i: tool.InventItem): Void {
@@ -213,8 +213,8 @@ class AttackData {
     }
 
     public function isSuccess(): Bool {
-        var var1: Int = Type.enumIndex(this.hitResult);
-        switch (var1) {
+        var enumIndex: Int = Type.enumIndex(this.hitResult);
+        switch (enumIndex) {
             case 0, 1, 2:
             case 3, 4:
                 return false;
@@ -257,48 +257,48 @@ class AttackData {
         if (this.lastHitTarget == null) {
             return 1;
         }
-        var var8: Entity = (this.carrier != null ? this.carrier : this.source);
-        if (var8 != null) {
-            var var10: Entity = (this.carrier != null ? this.carrier : this.source);
+        var carrier: Entity = (this.carrier != null ? this.carrier : this.source);
+        if (carrier != null) {
+            var carrier2: Entity = (this.carrier != null ? this.carrier : this.source);
             var lastHitTarget2: Entity = this.lastHitTarget;
             if (lastHitTarget2 == null) {
-                return var10.dir;
+                return carrier2.dir;
             }
-            return ((lastHitTarget2.cx + lastHitTarget2.xr) * 24.0 < (var10.cx + var10.xr) * 24.0 ? -1 : 1);
+            return ((lastHitTarget2.cx + lastHitTarget2.xr) * 24.0 < (carrier2.cx + carrier2.xr) * 24.0 ? -1 : 1);
         }
         if (this.source != null) {
-            var source2: Entity = this.source;
+            var source: Entity = this.source;
             var lastHitTarget3: Entity = this.lastHitTarget;
             if (lastHitTarget3 == null) {
-                return source2.dir;
+                return source.dir;
             }
-            return ((lastHitTarget3.cx + lastHitTarget3.xr) * 24.0 < (source2.cx + source2.xr) * 24.0 ? -1 : 1);
+            return ((lastHitTarget3.cx + lastHitTarget3.xr) * 24.0 < (source.cx + source.xr) * 24.0 ? -1 : 1);
         }
         return -this.lastHitTarget.dir;
     }
 
     public function getFromX(): Null<Float> {
-        var var6: Entity = (this.carrier != null ? this.carrier : this.source);
-        if (var6 != null) {
-            var var8: Entity = (this.carrier != null ? this.carrier : this.source);
-            return (var8.cx + var8.xr) * 24.0;
+        var carrier: Entity = (this.carrier != null ? this.carrier : this.source);
+        if (carrier != null) {
+            var carrier2: Entity = (this.carrier != null ? this.carrier : this.source);
+            return (carrier2.cx + carrier2.xr) * 24.0;
         }
         if (this.source != null) {
-            var source2: Entity = this.source;
-            return (source2.cx + source2.xr) * 24.0;
+            var source: Entity = this.source;
+            return (source.cx + source.xr) * 24.0;
         }
         return null;
     }
 
     public function getFromY(): Null<Float> {
-        var var7: Entity = (this.carrier != null ? this.carrier : this.source);
-        if (var7 != null) {
-            var var9: Entity = (this.carrier != null ? this.carrier : this.source);
-            return (var9.cy + var9.yr) * 24.0 - var9.hei * 0.5;
+        var carrier: Entity = (this.carrier != null ? this.carrier : this.source);
+        if (carrier != null) {
+            var carrier2: Entity = (this.carrier != null ? this.carrier : this.source);
+            return (carrier2.cy + carrier2.yr) * 24.0 - carrier2.hei * 0.5;
         }
         if (this.source != null) {
-            var source2: Entity = this.source;
-            return (source2.cy + source2.yr) * 24.0 - source2.hei * 0.5;
+            var source: Entity = this.source;
+            return (source.cy + source.yr) * 24.0 - source.hei * 0.5;
         }
         return null;
     }
@@ -360,12 +360,12 @@ class AttackData {
     }
 
     public function toString(): String {
-        var var2: String = (this.source == null ? null : Type.getClassName(Type.getClass(this.source)));
-        var var15: String = "Atk " + var2 + "->";
-        var var17: String = (this.lastHitTarget == null ? null : Type.getClassName(Type.getClass(this.lastHitTarget)));
-        var var20: String = var15 + var17;
-        var var22: String = (this.carrier == null ? "" : " " + Type.getClassName(Type.getClass(this.carrier)));
-        return var20 + var22 + ": " + this.finalDmg + " (" + Std.string(this.hitResult) + ", raw=" + this.rawFinalDmg + ", type=" + Std.string(this.dmgType) + ")";
+        var className: String = (this.source == null ? null : Type.getClassName(Type.getClass(this.source)));
+        var str: String = "Atk " + className + "->";
+        var className2: String = (this.lastHitTarget == null ? null : Type.getClassName(Type.getClass(this.lastHitTarget)));
+        var str2: String = str + className2;
+        var str3: String = (this.carrier == null ? "" : " " + Type.getClassName(Type.getClass(this.carrier)));
+        return str2 + str3 + ": " + this.finalDmg + " (" + Std.string(this.hitResult) + ", raw=" + this.rawFinalDmg + ", type=" + Std.string(this.dmgType) + ")";
     }
 
     public function __string(): hl.Bytes {

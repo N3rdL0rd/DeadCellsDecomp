@@ -3,36 +3,36 @@ package tool;
 
 class HeadCheckHelper {
     public static function checkUnlocked(itemKind: String): Bool {
-        var var1: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        if (var1 == null) {
+        var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        if (user == null) {
             return true;
         }
-        var var10: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        return var10.itemMeta.hasUnlockedItem(itemKind);
+        var user2: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        return user2.itemMeta.hasUnlockedItem(itemKind);
     }
 
     public static function checkItemsUnlockedHeads(array: Array<String>): Bool {
         if (tool.HeadCheckHelper.checkUnlocked("BlackHoleGreen")) {
             return false;
         }
-        var var6: User;
+        var user: User;
         if (pr.Game.ME == null) {
-            var6 = null;
+            user = null;
         } else {
-            var6 = pr.Game.ME.user;
+            user = pr.Game.ME.user;
         }
-        var unlockedItemsCount: Int = var6.itemMeta.countUnlockedItems();
+        var unlockedItemsCount: Int = user.itemMeta.countUnlockedItems();
         var requiredCount: Null<Int> = (cast Data.item.byId.get("BlackHoleGreen") : Rows.ItemRow2).props.count;
         if (unlockedItemsCount < cast(requiredCount, Int)) {
             return false;
         }
-        var var24: User;
+        var user2: User;
         if (pr.Game.ME == null) {
-            var24 = null;
+            user2 = null;
         } else {
-            var24 = pr.Game.ME.user;
+            user2 = pr.Game.ME.user;
         }
-        var24.itemMeta.unlockItem("BlackHoleGreen");
+        user2.itemMeta.unlockItem("BlackHoleGreen");
         if (array != null) {
             array.push("BlackHoleGreen");
         }
@@ -43,27 +43,27 @@ class HeadCheckHelper {
         if (tool.HeadCheckHelper.checkUnlocked("BlackHoleBlue")) {
             return false;
         }
-        var var4: Array<String> = ([] : Array<String>);
+        var list: Array<String> = ([] : Array<String>);
         var varItem: Rows.ItemRow2 = cast Data.item.byId.get("BlackHoleBlue");
-        for (var16 in (cast varItem.commonProps.linkedItems : Array<{ var item: String; }>)) {
-            var4.push(var16.item);
+        for (linkedItem in (cast varItem.commonProps.linkedItems : Array<{ var item: String; }>)) {
+            list.push(linkedItem.item);
         }
-        var allUpgradesArray: Array<String> = var4;
+        var allUpgradesArray: Array<String> = list;
         for (upgradeItem in allUpgradesArray) {
             if (Cdb.itemHasTag(Data.item.byId.get(upgradeItem), Cdb.META_KEY)) {
-                var var20: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-                if (!var20.itemMeta.hasPermanentItem(upgradeItem)) {
+                var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+                if (!user.itemMeta.hasPermanentItem(upgradeItem)) {
                     return false;
                 }
             } else {
-                var var47: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-                if (!var47.itemMeta.hasUnlockedItem(upgradeItem)) {
+                var user2: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+                if (!user2.itemMeta.hasUnlockedItem(upgradeItem)) {
                     return false;
                 }
             }
         }
-        var var55: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var55.itemMeta.unlockItem("BlackHoleBlue");
+        var user3: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        user3.itemMeta.unlockItem("BlackHoleBlue");
         if (array != null) {
             array.push("BlackHoleBlue");
         }
@@ -77,15 +77,15 @@ class HeadCheckHelper {
             return false;
         }
         var expectedFlag: Int = 63;
-        var var6: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var story2: tool.StoryManager = var6.story;
+        var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        var story: tool.StoryManager = user.story;
         var headCheckHelperGuillainHeadFlagName: String = tool.HeadCheckHelper.guillainHeadFlagName;
-        var guillainFlag: Null<Int> = (story2.counters.exists(headCheckHelperGuillainHeadFlagName) ? story2.counters.get(headCheckHelperGuillainHeadFlagName) : 0);
+        var guillainFlag: Null<Int> = (story.counters.exists(headCheckHelperGuillainHeadFlagName) ? story.counters.get(headCheckHelperGuillainHeadFlagName) : 0);
         if (guillainFlag != expectedFlag) {
             return false;
         }
-        var var25: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var25.itemMeta.unlockItem("Guillain");
+        var user2: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        user2.itemMeta.unlockItem("Guillain");
         if (array != null) {
             array.push("Guillain");
         }
@@ -96,19 +96,19 @@ class HeadCheckHelper {
         if (tool.HeadCheckHelper.checkUnlocked("Pecheur")) {
             return false;
         }
-        var var5: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var reachedBiomeCount: Int = var5.userStats.getReachedBiomeCount("BoatDock");
-        var var16: User;
+        var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        var reachedBiomeCount: Int = user.userStats.getReachedBiomeCount("BoatDock");
+        var user2: User;
         if (reachedBiomeCount > 0) {
             if (pr.Game.ME == null) {
-                var16 = null;
+                user2 = null;
             } else {
-                var16 = pr.Game.ME.user;
+                user2 = pr.Game.ME.user;
             }
         } else {
             return false;
         }
-        var16.itemMeta.unlockItem("Pecheur");
+        user2.itemMeta.unlockItem("Pecheur");
         if (array != null) {
             array.push("Pecheur");
         }
@@ -131,11 +131,11 @@ class HeadCheckHelper {
         }
         var bossOrderArrayLength: Int = tool.HeadCheckHelper.bossOrderArray.length;
         for (i in 0...bossOrderArrayLength) {
-            var var11: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-            var var33: String;
-            var33 = tool.HeadCheckHelper.bossOrderArray[i];
-            var var18: String;
-            var18 = switch (var33) {
+            var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+            var bossOrderArray: String;
+            bossOrderArray = tool.HeadCheckHelper.bossOrderArray[i];
+            var str: String;
+            str = switch (bossOrderArray) {
                 case "AmazonBrutal": "FlawlessServante";
                 case "Behemoth": "FlawlessBehemoth";
                 case "Beholder": "FlawlessBeholder";
@@ -148,23 +148,23 @@ class HeadCheckHelper {
                 case "TimeKeeper": "FlawlessAssassin";
                 default: null;
             }
-            if (!var11.itemMeta.hasRevealedItem(var18)) {
+            if (!user.itemMeta.hasRevealedItem(str)) {
                 continue;
             }
-            var var20: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-            var20.story.setBitFlag(tool.HeadCheckHelper.flawlessHeadFlagName, i, true);
+            var user2: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+            user2.story.setBitFlag(tool.HeadCheckHelper.flawlessHeadFlagName, i, true);
         }
         var expectedFlag: Float = Math.pow(2.0, tool.HeadCheckHelper.bossOrderArray.length) - 1.0;
-        var var106: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var story2: tool.StoryManager = var106.story;
+        var user3: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        var story: tool.StoryManager = user3.story;
         var headCheckHelperFlawlessHeadFlagName: String = tool.HeadCheckHelper.flawlessHeadFlagName;
-        var flag: Null<Int> = (story2.counters.exists(headCheckHelperFlawlessHeadFlagName) ? story2.counters.get(headCheckHelperFlawlessHeadFlagName) : 0);
-        var var26: Null<Float> = (flag != null ? (cast(flag, Int) : Float) : null);
-        if (var26 != expectedFlag) {
+        var flag: Null<Int> = (story.counters.exists(headCheckHelperFlawlessHeadFlagName) ? story.counters.get(headCheckHelperFlawlessHeadFlagName) : 0);
+        var flag2: Null<Float> = (flag != null ? (cast(flag, Int) : Float) : null);
+        if (flag2 != expectedFlag) {
             return false;
         }
-        var var121: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var121.itemMeta.unlockItem("Flawless");
+        var user4: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        user4.itemMeta.unlockItem("Flawless");
         if (array != null) {
             array.push("Flawless");
         }
@@ -179,8 +179,8 @@ class HeadCheckHelper {
         if (count < cast(requiredCount, Int)) {
             return false;
         }
-        var var12: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var12.itemMeta.unlockItem(item);
+        var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        user.itemMeta.unlockItem(item);
         return true;
     }
 
@@ -188,8 +188,8 @@ class HeadCheckHelper {
         if (tool.HeadCheckHelper.checkUnlocked(head)) {
             return false;
         }
-        var var3: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var3.itemMeta.unlockItem(head);
+        var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        user.itemMeta.unlockItem(head);
         return true;
     }
 
@@ -199,16 +199,16 @@ class HeadCheckHelper {
         if (tool.HeadCheckHelper.checkUnlocked("BlobbyFlameGum")) {
             return false;
         }
-        var data2: tool.GameData = pr.Game.ME.data;
+        var data: tool.GameData = pr.Game.ME.data;
         var headCheckHelperBlobbyGumHeadFlagName: String = tool.HeadCheckHelper.blobbyGumHeadFlagName;
         var nBitters: Null<Int>;
-        nBitters = data2.gameFlags.exists(headCheckHelperBlobbyGumHeadFlagName) ? data2.gameFlags.get(headCheckHelperBlobbyGumHeadFlagName) : cast 0;
+        nBitters = data.gameFlags.exists(headCheckHelperBlobbyGumHeadFlagName) ? data.gameFlags.get(headCheckHelperBlobbyGumHeadFlagName) : cast 0;
         var requiredCount: Null<Int> = (cast Data.item.byId.get("BlobbyFlameGum") : Rows.ItemRow2).props.count;
         if (cast(nBitters, Int) < cast(requiredCount, Int)) {
             return false;
         }
-        var var18: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var18.itemMeta.unlockItem("BlobbyFlameGum");
+        var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        user.itemMeta.unlockItem("BlobbyFlameGum");
         return true;
     }
 
@@ -216,23 +216,23 @@ class HeadCheckHelper {
         if (tool.HeadCheckHelper.checkUnlocked("GlitchyHead")) {
             return false;
         }
-        var var5: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var story2: tool.StoryManager = var5.story;
-        var var8: Null<Int> = (story2.counters.exists("kickedBackByBerserk") ? story2.counters.get("kickedBackByBerserk") : 0);
-        var var37: Bool;
-        if (var8 != 1) {
-            var var25: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-            var story3: tool.StoryManager = var25.story;
-            var var33: Null<Int> = (story3.counters.exists("collectorKilled") ? story3.counters.get("collectorKilled") : 0);
-            var37 = var33 != 1;
+        var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        var story2: tool.StoryManager = user.story;
+        var counter: Null<Int> = (story2.counters.exists("kickedBackByBerserk") ? story2.counters.get("kickedBackByBerserk") : 0);
+        var flag: Bool;
+        if (counter != 1) {
+            var user2: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+            var story3: tool.StoryManager = user2.story;
+            var counter2: Null<Int> = (story3.counters.exists("collectorKilled") ? story3.counters.get("collectorKilled") : 0);
+            flag = counter2 != 1;
         } else {
-            var37 = true;
+            flag = true;
         }
-        if (var37) {
+        if (flag) {
             return false;
         }
-        var var41: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var41.itemMeta.unlockItem("GlitchyHead");
+        var user3: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        user3.itemMeta.unlockItem("GlitchyHead");
         if (array != null) {
             array.push("GlitchyHead");
         }
@@ -275,23 +275,23 @@ class HeadCheckHelper {
             return false;
         }
         var requiredKills: Null<Int> = (cast Data.item.byId.get(headKind) : Rows.ItemRow2).props.count;
-        var var14: User;
+        var user: User;
         if (pr.Game.ME == null) {
-            var14 = null;
+            user = null;
         } else {
-            var14 = pr.Game.ME.user;
+            user = pr.Game.ME.user;
         }
-        var killCount: Int = var14.userStats.getKilledMobCount(boss);
+        var killCount: Int = user.userStats.getKilledMobCount(boss);
         if (killCount < cast(requiredKills, Int)) {
             return false;
         }
-        var var29: User;
+        var user2: User;
         if (pr.Game.ME == null) {
-            var29 = null;
+            user2 = null;
         } else {
-            var29 = pr.Game.ME.user;
+            user2 = pr.Game.ME.user;
         }
-        var29.itemMeta.unlockItem(headKind);
+        user2.itemMeta.unlockItem(headKind);
         if (array != null) {
             array.push(headKind);
         }
@@ -300,13 +300,13 @@ class HeadCheckHelper {
 
     public static function checkAllBosses(array: Array<String>): Bool {
         var hasNewHead: Bool = false;
-        var var3: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
-        for (var13 in (cast (cast (Data.mob.all)) : Array<Rows.MobRow>)) {
-            if (var13.group == 5) {
-                var3.push(var13);
+        var mobs: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
+        for (item in (cast (cast (Data.mob.all)) : Array<Rows.MobRow>)) {
+            if (item.group == 5) {
+                mobs.push(item);
             }
         }
-        for (boss in var3) {
+        for (boss in mobs) {
             hasNewHead = tool.HeadCheckHelper.checkBoss(boss.id, array) || hasNewHead;
         }
         return hasNewHead;
@@ -318,19 +318,19 @@ class HeadCheckHelper {
             return false;
         }
         var requiredKills: Null<Int> = (cast Data.item.byId.get(headKind) : Rows.ItemRow2).props.count;
-        var var12: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var brutalKillCount: Int = var12.userStats.getKilledMobCount("AmazonBrutal");
-        var var26: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var tacticKillCount: Int = var26.userStats.getKilledMobCount("AmazonTactic");
-        var var33: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var survivalKillCount: Int = var33.userStats.getKilledMobCount("AmazonSurvival");
-        var var17: Int = (brutalKillCount < tacticKillCount ? brutalKillCount : tacticKillCount);
-        var minKillCount: Int = (var17 < survivalKillCount ? var17 : survivalKillCount);
+        var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        var brutalKillCount: Int = user.userStats.getKilledMobCount("AmazonBrutal");
+        var user2: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        var tacticKillCount: Int = user2.userStats.getKilledMobCount("AmazonTactic");
+        var user3: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        var survivalKillCount: Int = user3.userStats.getKilledMobCount("AmazonSurvival");
+        var brutalKillCount2: Int = (brutalKillCount < tacticKillCount ? brutalKillCount : tacticKillCount);
+        var minKillCount: Int = (brutalKillCount2 < survivalKillCount ? brutalKillCount2 : survivalKillCount);
         if (minKillCount < cast(requiredKills, Int)) {
             return false;
         }
-        var var41: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var41.itemMeta.unlockItem(headKind);
+        var user4: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        user4.itemMeta.unlockItem(headKind);
         return true;
     }
 
@@ -338,12 +338,12 @@ class HeadCheckHelper {
         if (tool.HeadCheckHelper.checkUnlocked("BossCellHead")) {
             return false;
         }
-        var var4: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        if (!var4.itemMeta.hasPermanentItem("BossRune5")) {
+        var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        if (!user.itemMeta.hasPermanentItem("BossRune5")) {
             return false;
         }
-        var var16: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var16.itemMeta.unlockItem("BossCellHead");
+        var user2: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        user2.itemMeta.unlockItem("BossCellHead");
         if (array != null) {
             array.push("BossCellHead");
         }
@@ -354,12 +354,12 @@ class HeadCheckHelper {
         if (tool.HeadCheckHelper.checkUnlocked("GlitchyHead")) {
             return false;
         }
-        var var4: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        if (!var4.itemMeta.hasUnlockedItem("KingDefault")) {
+        var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        if (!user.itemMeta.hasUnlockedItem("KingDefault")) {
             return false;
         }
-        var var16: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-        var16.itemMeta.unlockItem("GlitchyHead");
+        var user2: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
+        user2.itemMeta.unlockItem("GlitchyHead");
         if (array != null) {
             array.push("GlitchyHead");
         }

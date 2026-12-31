@@ -26,11 +26,11 @@ class SpeakingFlyingSword extends Entity {
         super.setAffectS(21, 99999.0);
         super.setAffectS(18, 99999.0);
         super.setAffectS(73, 99999.0);
-        var var25: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var25) {
-            this.onDirChange(var25);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var25;
+        @:bypassAccessor this.dir = dir2;
         this.anchorPositionX = 0.0;
     }
 
@@ -50,9 +50,9 @@ class SpeakingFlyingSword extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/FlyingSword.atlas");
-        var var6: Int = Const.DP_ROOM_MAIN_BACK;
+        var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "idle", 0.5, 0.5, var6, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/FlyingSword0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "idle", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/FlyingSword0_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setGlowColor(cast((cast Data.item.byId.get("FlyingSword") : Rows.ItemRow2).props.color, Int), (cast Data.item.byId.get("FlyingSword") : Rows.ItemRow2).props.color2, null, null);
         this.spr.get_anim().play("idle", null, null).loop(null);
         this.visible = false;
@@ -72,12 +72,12 @@ class SpeakingFlyingSword extends Entity {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.cachedPositionX; }, function(_setV: Dynamic): Void { this.cachedPositionX = cast(_setV, Float); }, null, targetX, TType.TLinear, 500.0);
         this.tw.create_(function(): Dynamic { return this.cachedPositionY; }, function(_setV: Dynamic): Void { this.cachedPositionY = cast(_setV, Float); }, null, targetY, TType.TLinear, 500.0);
         _tween.onEnd = function(): Void { this.moveState = false; };
-        var play2: AnimManager = this.spr.get_anim().play("atkC", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.8;
+        var play: AnimManager = this.spr.get_anim().play("atkC", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.8;
         }
-        play2.play("idle", 1, true);
-        play2.loop(null);
+        play.play("idle", 1, true);
+        play.loop(null);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEvent((cast loader.loadCache("sfx/active/active_sword_pop.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
@@ -109,9 +109,9 @@ class SpeakingFlyingSword extends Entity {
         var ig: ItemGen = new ItemGen(Std.random(999999), false);
         var swordItem: tool.InventItem = tool.InventItem.fromItem("FlyingSword", this._level.map.lootLevel);
         var user: User = (this._level == null ? null : this._level.game.user);
-        var var28: Null<Bool> = null;
-        var var29: Null<Int> = null;
-        ig.generateStats(swordItem, user, up, legendary, colorless, var28, var29, null);
+        var flag: Null<Bool> = null;
+        var n: Null<Int> = null;
+        ig.generateStats(swordItem, user, up, legendary, colorless, flag, n, null);
         swordItem.addAffix("Colorless");
         this._level.game.hero.inventory.add(swordItem);
         this._level.game.hero.onEquipedItemsChange(true);

@@ -15,9 +15,9 @@ class Custom extends level.LevelStruct {
         super.createNode("Entrance", null, null, "start");
         if (Custom.CUSTOM_ROOM_ID != null) {
             var id: RoomNode = super.getId("start");
-            var createNode2: RoomNode = super.createNode("Corridor", null, null, null);
-            createNode2.set_parent(id);
-            super.createNode(null, Custom.CUSTOM_ROOM_ID, null, null).set_parent(createNode2);
+            var createNode: RoomNode = super.createNode("Corridor", null, null, null);
+            createNode.set_parent(id);
+            super.createNode(null, Custom.CUSTOM_ROOM_ID, null, null).set_parent(createNode);
         }
         return this.nodes.get("start");
     }

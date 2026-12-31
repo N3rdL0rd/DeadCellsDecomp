@@ -15,121 +15,121 @@ class TriggeredSpikes extends en.ltrap.Spikes {
 
     public override function goIn(instant: Bool): Void {
         super.goIn(instant);
-        var var5: Float = this.ang;
-        while (var5 < -3.141592653589793) {
-            var5 += 6.283185307179586;
+        var ang: Float = this.ang;
+        while (ang < -3.141592653589793) {
+            ang += 6.283185307179586;
         }
-        while (var5 > 3.141592653589793) {
-            var5 -= 6.283185307179586;
+        while (ang > 3.141592653589793) {
+            ang -= 6.283185307179586;
         }
-        var var29: Float = 1.57;
-        while (var29 < -3.141592653589793) {
-            var29 += 6.283185307179586;
+        var value: Float = 1.57;
+        while (value < -3.141592653589793) {
+            value += 6.283185307179586;
         }
-        while (var29 > 3.141592653589793) {
-            var29 -= 6.283185307179586;
+        while (value > 3.141592653589793) {
+            value -= 6.283185307179586;
         }
-        var var35: Float = var5 - var29;
-        while (var35 < -3.141592653589793) {
-            var35 += 6.283185307179586;
+        var value2: Float = ang - value;
+        while (value2 < -3.141592653589793) {
+            value2 += 6.283185307179586;
         }
-        while (var35 > 3.141592653589793) {
-            var35 -= 6.283185307179586;
+        while (value2 > 3.141592653589793) {
+            value2 -= 6.283185307179586;
         }
-        var var16: Bool;
-        if (!(0.2 >= (var35 < 0.0 ? -var35 : var35))) {
-            var var11: Float = this.ang;
-            while (var11 < -3.141592653589793) {
-                var11 += 6.283185307179586;
+        var flag: Bool;
+        if (!(0.2 >= (value2 < 0.0 ? -value2 : value2))) {
+            var ang2: Float = this.ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (var11 > 3.141592653589793) {
-                var11 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
-            var var50: Float = 3.14;
-            while (var50 < -3.141592653589793) {
-                var50 += 6.283185307179586;
+            var value3: Float = 3.14;
+            while (value3 < -3.141592653589793) {
+                value3 += 6.283185307179586;
             }
-            while (var50 > 3.141592653589793) {
-                var50 -= 6.283185307179586;
+            while (value3 > 3.141592653589793) {
+                value3 -= 6.283185307179586;
             }
-            var var56: Float = var11 - var50;
-            while (var56 < -3.141592653589793) {
-                var56 += 6.283185307179586;
+            var value4: Float = ang2 - value3;
+            while (value4 < -3.141592653589793) {
+                value4 += 6.283185307179586;
             }
-            while (var56 > 3.141592653589793) {
-                var56 -= 6.283185307179586;
+            while (value4 > 3.141592653589793) {
+                value4 -= 6.283185307179586;
             }
-            var16 = (var56 < 0.0 ? -var56 : var56) <= -1.57;
+            flag = (value4 < 0.0 ? -value4 : value4) <= -1.57;
         } else {
-            var16 = true;
+            flag = true;
         }
-        if (var16) {
-            var var18: LevelMap = (this._level == null ? null : this._level.map);
-            var18.removeSpot(21, this.cx, this.cy);
-            var var66: LevelMap = (this._level == null ? null : this._level.map);
-            var66.removeSpot(21, this.cx, this.cy + 1);
-            var var73: LevelMap = (this._level == null ? null : this._level.map);
-            var73.removeSpot(21, this.cx, this.cy + 2);
+        if (flag) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap.removeSpot(21, this.cx, this.cy);
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap2.removeSpot(21, this.cx, this.cy + 1);
+            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap3.removeSpot(21, this.cx, this.cy + 2);
         }
     }
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
         super.goOut(instant, ignoreOnOut);
-        var var8: Float = this.ang;
-        while (var8 < -3.141592653589793) {
-            var8 += 6.283185307179586;
+        var ang: Float = this.ang;
+        while (ang < -3.141592653589793) {
+            ang += 6.283185307179586;
         }
-        while (var8 > 3.141592653589793) {
-            var8 -= 6.283185307179586;
+        while (ang > 3.141592653589793) {
+            ang -= 6.283185307179586;
         }
-        var var31: Float = 1.57;
-        while (var31 < -3.141592653589793) {
-            var31 += 6.283185307179586;
+        var value: Float = 1.57;
+        while (value < -3.141592653589793) {
+            value += 6.283185307179586;
         }
-        while (var31 > 3.141592653589793) {
-            var31 -= 6.283185307179586;
+        while (value > 3.141592653589793) {
+            value -= 6.283185307179586;
         }
-        var var37: Float = var8 - var31;
-        while (var37 < -3.141592653589793) {
-            var37 += 6.283185307179586;
+        var value2: Float = ang - value;
+        while (value2 < -3.141592653589793) {
+            value2 += 6.283185307179586;
         }
-        while (var37 > 3.141592653589793) {
-            var37 -= 6.283185307179586;
+        while (value2 > 3.141592653589793) {
+            value2 -= 6.283185307179586;
         }
-        var var19: Bool;
-        if (!(0.2 >= (var37 < 0.0 ? -var37 : var37))) {
-            var var14: Float = this.ang;
-            while (var14 < -3.141592653589793) {
-                var14 += 6.283185307179586;
+        var flag: Bool;
+        if (!(0.2 >= (value2 < 0.0 ? -value2 : value2))) {
+            var ang2: Float = this.ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (var14 > 3.141592653589793) {
-                var14 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
-            var var52: Float = 3.14;
-            while (var52 < -3.141592653589793) {
-                var52 += 6.283185307179586;
+            var value3: Float = 3.14;
+            while (value3 < -3.141592653589793) {
+                value3 += 6.283185307179586;
             }
-            while (var52 > 3.141592653589793) {
-                var52 -= 6.283185307179586;
+            while (value3 > 3.141592653589793) {
+                value3 -= 6.283185307179586;
             }
-            var var58: Float = var14 - var52;
-            while (var58 < -3.141592653589793) {
-                var58 += 6.283185307179586;
+            var value4: Float = ang2 - value3;
+            while (value4 < -3.141592653589793) {
+                value4 += 6.283185307179586;
             }
-            while (var58 > 3.141592653589793) {
-                var58 -= 6.283185307179586;
+            while (value4 > 3.141592653589793) {
+                value4 -= 6.283185307179586;
             }
-            var19 = (var58 < 0.0 ? -var58 : var58) <= -1.57;
+            flag = (value4 < 0.0 ? -value4 : value4) <= -1.57;
         } else {
-            var19 = true;
+            flag = true;
         }
-        if (var19) {
-            var var21: LevelMap = (this._level == null ? null : this._level.map);
-            var21.addSpot(21, this.cx, this.cy);
-            var var71: LevelMap = (this._level == null ? null : this._level.map);
-            var71.addSpot(21, this.cx, this.cy + 1);
-            var var80: LevelMap = (this._level == null ? null : this._level.map);
-            var80.addSpot(21, this.cx, this.cy + 2);
+        if (flag) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap.addSpot(21, this.cx, this.cy);
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap2.addSpot(21, this.cx, this.cy + 1);
+            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap3.addSpot(21, this.cx, this.cy + 2);
         }
     }
 

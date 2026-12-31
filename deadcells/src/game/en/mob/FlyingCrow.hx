@@ -36,11 +36,11 @@ class FlyingCrow extends en.Mob {
         super.disableAllPhysics(true);
         this.initDx = dx;
         this.dx = dx;
-        var var31: Int = ((dx > 0.0 ? 1 : -1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var31) {
-            this.onDirChange(var31);
+        var dir: Int = ((dx > 0.0 ? 1 : -1) >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var31;
+        @:bypassAccessor this.dir = dir;
         this.frict = 1.0;
         this.isAlwaysUpdated = true;
         this.syncGroup = Math.random() * 30.0;
@@ -52,9 +52,9 @@ class FlyingCrow extends en.Mob {
         var outerColor: Int = 16580863;
         super.setGlowColor(innerColor, outerColor, null, null);
         var fadeOutTime: Null<Float> = null;
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/env/trap_crow_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, "crow_loop").holdWhile(this.isAlive, true, fadeOutTime, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/env/trap_crow_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, "crow_loop").holdWhile(this.isAlive, true, fadeOutTime, null);
         this.isNew = true;
         if (this.hero == null) {
             this.hero = this._level.game.hero;
@@ -70,12 +70,12 @@ class FlyingCrow extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var4: Int = Const.DP_FOREGROUND;
+        var dpForeground: Int = Const.DP_FOREGROUND;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "crow", 0.6, 0.7, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
-        var loop2: AnimManager = this.spr.get_anim().play("crow", null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = 0.4;
+        super.initSprite(assetsGameElements, "crow", 0.6, 0.7, dpForeground, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        var loop: AnimManager = this.spr.get_anim().play("crow", null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = 0.4;
         }
     }
 
@@ -106,43 +106,43 @@ class FlyingCrow extends en.Mob {
         var cd: Float;
         if (!e.cd.fastCheck.exists(1155530752)) {
             if (e.affects[11].length <= 0) {
-                var var27: Array<Float>;
-                var27 = [5.0];
+                var values: Array<Float>;
+                values = [5.0];
                 var dmg: Float;
                 var rangeRng: libs.Rand = null;
-                if (var27.length == 1) {
+                if (values.length == 1) {
                     if (Cdb.NO_RANDOM) {
-                        dmg = var27[0];
+                        dmg = values[0];
                     } else {
-                        var var99: Float;
-                        var99 = var27[0];
-                        var var106: Float;
+                        var value: Float;
+                        value = values[0];
+                        var value2: Float;
                         if (rangeRng == null) {
-                            var106 = 0.9 + Math.random() * 0.20000000000000007;
+                            value2 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
-                            var var111: Float;
-                            var111 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                            rangeRng.seed = var111;
-                            var106 = 0.9 + ((Std.int(var111) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                            var seed: Float;
+                            seed = (rangeRng.seed * 16807.0) % 2147483647.0;
+                            rangeRng.seed = seed;
+                            value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
-                        var var123: Float;
-                        var123 = var99 * var106;
-                        var var137: Float = (Type.typeof(var27[0]) == Type.ValueType.TInt ? Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) : var123);
-                        dmg = var137;
+                        var value3: Float;
+                        value3 = value * value2;
+                        var value4: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
+                        dmg = value4;
                     }
                 } else {
                     if (rangeRng == null) {
-                        var var140: Float;
-                        var140 = var27[0];
-                        var rangeUpper: Float = var27[1];
-                        dmg = var140 + Math.random() * (rangeUpper - var140);
+                        var value5: Float;
+                        value5 = values[0];
+                        var rangeUpper: Float = values[1];
+                        dmg = value5 + Math.random() * (rangeUpper - value5);
                     } else {
-                        var var156: Float;
-                        var156 = var27[0];
-                        var var164: Float;
-                        var164 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                        rangeRng.seed = var164;
-                        dmg = var156 + ((Std.int(var164) & 1073741823) : Int) % 10007 / 10007.0 * (var27[1] - var156);
+                        var value6: Float;
+                        value6 = values[0];
+                        var seed2: Float;
+                        seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                        rangeRng.seed = seed2;
+                        dmg = value6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value6);
                     }
                 }
                 cd = cast 1;
@@ -174,31 +174,31 @@ class FlyingCrow extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var hero2: en.Hero = this.hero;
-        var var3: Float;
-        if (hero2 == null) {
-            var3 = 99999.0;
+        var hero: en.Hero = this.hero;
+        var value: Float;
+        if (hero == null) {
+            value = 99999.0;
         } else {
-            var var25: Float;
-            if (hero2 == null) {
-                var25 = 99999.0;
+            var value2: Float;
+            if (hero == null) {
+                value2 = 99999.0;
             } else {
-                var var31: Float;
-                var31 = this.cx + this.xr - (hero2.cx + hero2.xr);
-                var var44: Float;
-                var44 = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero2.cy + hero2.yr - 0.020833333333333332 * hero2.hei);
-                var25 = var31 * var31 + var44 * var44;
+                var value3: Float;
+                value3 = this.cx + this.xr - (hero.cx + hero.xr);
+                var value4: Float;
+                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var3 = Math.sqrt(var25);
+            value = Math.sqrt(value2);
         }
-        if (var3 > 30.0) {
+        if (value > 30.0) {
             super.destroy();
         }
         if (this.isNew) {
             this._level.fx.attackAnnounceOutOfScreen(this, null, null, this._level.viewport);
-            var audioTmp4 = this._level.lAudio;
-            var loaderTmp4 = hxd.Res.get_loader();
-            audioTmp4.playEventOn((cast loaderTmp4.loadCache("sfx/env/trap_crow_announce.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, "crowAnnounce");
+            var audioTmp = this._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/env/trap_crow_announce.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, "crowAnnounce");
             this.isNew = false;
         }
     }
@@ -210,9 +210,9 @@ class FlyingCrow extends en.Mob {
 
     public override function onDie(): Void {
         this._level.fx.featherExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0, 6955315);
-        var audioTmp5 = this._level.lAudio;
-        var loaderTmp5 = hxd.Res.get_loader();
-        audioTmp5.playEventAt((cast loaderTmp5.loadCache("sfx/env/trap_crow_death.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/env/trap_crow_death.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         super.onDie();
     }
 

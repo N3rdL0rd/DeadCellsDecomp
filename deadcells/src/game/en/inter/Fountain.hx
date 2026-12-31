@@ -25,28 +25,28 @@ class Fountain extends en.Interactive {
 
     public function new(lvl: pr.Level, x: Int, y: Int, broken: Bool) {
         super(lvl, x, y);
-        var var9: Null<Float> = (this.get_isADlcPLevel() ? 0.6 : null);
-        super.setPosCase(x, y, var9, cast 1);
+        var value: Null<Float> = (this.get_isADlcPLevel() ? 0.6 : null);
+        super.setPosCase(x, y, value, cast 1);
         this.broken = broken;
         this.radius = 24.0;
         this.hei = 96.0;
         this.darkPow = 0.0;
-        var var15: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var15 = null;
+            roomAt = null;
         } else {
-            var var16: LevelMap = (this._level == null ? null : this._level.map);
-            var15 = var16.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        if (var15.genData != null) {
-            var var32: Room;
+        if (roomAt.genData != null) {
+            var roomAt2: Room;
             if (this._level == null) {
-                var32 = null;
+                roomAt2 = null;
             } else {
-                var var34: LevelMap = (this._level == null ? null : this._level.map);
-                var32 = var34.getRoomAt(this.cx, this.cy);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
-            if (cast(var32.genData.flaskRefill, Bool)) {
+            if (cast(roomAt2.genData.flaskRefill, Bool)) {
                 (new en.inter.ItemDrop(this._level, this.cx + (2 + Std.random(3)) * (Std.random(2) * 2 - 1), this.cy, tool.InventItem.fromItem("FlaskRefill", null), false, false)).init();
             }
         }
@@ -60,201 +60,201 @@ class Fountain extends en.Interactive {
         super.initGfx();
         super.initSprite(Assets.common, "alambic", 0.5, 1.0, Const.DP_ROOM_BACK, false, null, null);
         var assetsFx2: SpriteLib = Assets.fx;
-        var var24: Null<Int>;
+        var n: Null<Int>;
         if (this.used) {
             var assetsFx: SpriteLib = Assets.fx;
             var frame: Int = 0;
             if (frame < 0 || !assetsFx.groups.exists("fxAlambic") || (assetsFx.groups.get("fxAlambic") : LibGroup).frames.length <= frame) {
                 throw "Unknown group " + "fxAlambic";
             }
-            var24 = (assetsFx.groups.get("fxAlambic") : LibGroup).frames.length - 1;
+            n = (assetsFx.groups.get("fxAlambic") : LibGroup).frames.length - 1;
         } else {
-            var24 = 0;
+            n = 0;
         }
-        var var118: Null<Float> = 0.238;
-        var var120: Null<Float> = 1.0;
-        var rtSpriteSmooth25: Null<Bool> = null;
-        var rtSpriteParent25: h2d.Object = null;
-        if (var120 == null) {
-            var120 = 0.0;
+        var centerFactorX: Null<Float> = 0.238;
+        var centerFactorY: Null<Float> = 1.0;
+        var rtSpriteSmooth: Null<Bool> = null;
+        var rtSpriteParent: h2d.Object = null;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var118 == null) {
-            var118 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var24 == null) {
-            var24 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(assetsFx2, "fxAlambic", var24);
-        if (rtSpriteParent25 != null) {
-            rtSpriteParent25.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(assetsFx2, "fxAlambic", n);
+        if (rtSpriteParent != null) {
+            rtSpriteParent.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var118, Float);
-        pivot2.centerFactorY = cast(var120, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (rtSpriteSmooth25 != null) {
-            hSprite.smooth = rtSpriteSmooth25;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (rtSpriteSmooth != null) {
+            hSprite.smooth = rtSpriteSmooth;
         }
         this.liquidFX = hSprite;
         this._level.scroller.addChildAt(this.liquidFX, Const.DP_ROOM_BACK);
         var liquidFX2: HSprite = this.liquidFX;
-        var var141: Float = Std.int((this.cx + this.xr) * 24.0 - 38.0);
-        liquidFX2.x = var141;
+        var x: Float = Std.int((this.cx + this.xr) * 24.0 - 38.0);
+        liquidFX2.x = x;
         var liquidFX3: HSprite = this.liquidFX;
-        var var151: Float = Std.int((this.cy + this.yr) * 24.0);
-        liquidFX3.y = var151;
+        var y: Float = Std.int((this.cy + this.yr) * 24.0);
+        liquidFX3.y = y;
         this.liquidFX.blendMode = h2d.BlendMode.Add;
         this.liquidFX.get_anim().genSpeed = 0.25;
         var l: tool.EntityLight = super.createConfLight((this.used ? "FountainEmpty" : "FountainFull"));
         var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
         var w2: Float = scrollerFogColor.w;
-        var var41: Float;
+        var w2_2: Float;
         if (!(w2 < 0.0)) {
             if (w2 > 1.0) {
-                var41 = 1.0;
+                w2_2 = 1.0;
             } else {
-                var41 = w2;
+                w2_2 = w2;
             }
         } else {
-            var41 = 0.0;
+            w2_2 = 0.0;
         }
-        var var169: Int = Std.int(var41 * 255.0 + 0.499) << 24;
+        var n2: Int = Std.int(w2_2 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerFogColor.x;
-        var var45: Float;
+        var x2_2: Float;
         if (x2 < 0.0) {
-            var45 = 0.0;
+            x2_2 = 0.0;
         } else {
             if (x2 > 1.0) {
-                var45 = 1.0;
+                x2_2 = 1.0;
             } else {
-                var45 = x2;
+                x2_2 = x2;
             }
         }
-        var var175: Int = var169 | Std.int(var45 * 255.0 + 0.499) << 16;
+        var n3: Int = n2 | Std.int(x2_2 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerFogColor.y;
-        var var51: Float;
+        var y2_2: Float;
         if (y2 < 0.0) {
-            var51 = 0.0;
+            y2_2 = 0.0;
         } else {
             if (y2 > 1.0) {
-                var51 = 1.0;
+                y2_2 = 1.0;
             } else {
-                var51 = y2;
+                y2_2 = y2;
             }
         }
-        var var182: Int = var175 | Std.int(var51 * 255.0 + 0.499) << 8;
+        var n4: Int = n3 | Std.int(y2_2 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerFogColor.z;
-        var var56: Float;
+        var z2_2: Float;
         if (z2 < 0.0) {
-            var56 = 0.0;
+            z2_2 = 0.0;
         } else {
             if (z2 > 1.0) {
-                var56 = 1.0;
+                z2_2 = 1.0;
             } else {
-                var56 = z2;
+                z2_2 = z2;
             }
         }
-        var var190: Int = var182 | Std.int(var56 * 255.0 + 0.499) & 16777215;
-        var var199: Float = (var190 >> 16 & 255) / 255.0;
-        var var201: Float = (var190 >> 8 & 255) / 255.0;
-        var var203: Float = (var190 & 255) / 255.0;
-        var var204: Float;
-        if (var201 >= var199 && var203 >= var199) {
-            var204 = var199;
+        var n5: Int = n4 | Std.int(z2_2 * 255.0 + 0.499) & 16777215;
+        var value: Float = (n5 >> 16 & 255) / 255.0;
+        var value2: Float = (n5 >> 8 & 255) / 255.0;
+        var value3: Float = (n5 & 255) / 255.0;
+        var value4: Float;
+        if (value2 >= value && value3 >= value) {
+            value4 = value;
         } else {
-            if (var203 >= var201) {
-                var204 = var201;
+            if (value3 >= value2) {
+                value4 = value2;
             } else {
-                var204 = var203;
+                value4 = value3;
             }
         }
-        var var64: Float;
-        if (var199 >= var201 && var199 >= var203) {
-            var64 = var199;
+        var value5: Float;
+        if (value >= value2 && value >= value3) {
+            value5 = value;
         } else {
-            if (var201 >= var203) {
-                var64 = var201;
+            if (value2 >= value3) {
+                value5 = value2;
             } else {
-                var64 = var203;
+                value5 = value3;
             }
         }
-        var var65: Float = var64 - var204;
-        var var66: Float = 0.0;
-        var var67: Float = 0.0;
-        if (var65 != 0.0) {
-            var67 = var65 / var64;
-            var var210: Float = ((var64 - var199) / 6.0 + var65 / 2.0) / var65;
-            var var216: Float = ((var64 - var201) / 6.0 + var65 / 2.0) / var65;
-            var var222: Float = ((var64 - var203) / 6.0 + var65 / 2.0) / var65;
-            if (var199 == var64) {
-                var66 = var222 - var216;
+        var value6: Float = value5 - value4;
+        var value7: Float = 0.0;
+        var value8: Float = 0.0;
+        if (value6 != 0.0) {
+            value8 = value6 / value5;
+            var value9: Float = ((value5 - value) / 6.0 + value6 / 2.0) / value6;
+            var value10: Float = ((value5 - value2) / 6.0 + value6 / 2.0) / value6;
+            var value11: Float = ((value5 - value3) / 6.0 + value6 / 2.0) / value6;
+            if (value == value5) {
+                value7 = value11 - value10;
             } else {
-                if (var201 == var64) {
-                    var66 = 0.3333333333333333 + var210 - var222;
+                if (value2 == value5) {
+                    value7 = 0.3333333333333333 + value9 - value11;
                 } else {
-                    if (var203 == var64) {
-                        var66 = 0.6666666666666666 + var216 - var210;
+                    if (value3 == value5) {
+                        value7 = 0.6666666666666666 + value10 - value9;
                     }
                 }
             }
-            if (var66 < 0.0) {
-                var66 += 1.0;
+            if (value7 < 0.0) {
+                value7 += 1.0;
             }
-            if (var66 > 1.0) {
-                var66 -= 1.0;
+            if (value7 > 1.0) {
+                value7 -= 1.0;
             }
         }
-        var var243: Int;
-        var var244: Int;
-        var var245: Int;
-        if (var67 == 0.0) {
-            var var76: Int = Math.round(0.2 * 255.0);
-            var243 = var76;
-            var244 = var76;
-            var245 = var76;
+        var n6: Int;
+        var n7: Int;
+        var n8: Int;
+        if (value8 == 0.0) {
+            var n9: Int = Math.round(0.2 * 255.0);
+            n6 = n9;
+            n7 = n9;
+            n8 = n9;
         } else {
-            var var247: Float = var66 * 6.0;
-            var var248: Int = Math.floor(var66 * 6.0);
-            var var250: Float = 0.2 * (1.0 - var67);
-            var var252: Float = 0.2 * (1.0 - var67 * (var247 - var248));
-            var var258: Float = 0.2 * (1.0 - var67 * (1.0 - (var247 - var248)));
-            var var260: Float;
-            var var261: Float;
-            var var262: Float;
-            if (var248 == 0 || var248 == 6) {
-                var260 = 0.2;
-                var261 = var258;
-                var262 = var250;
-            } else if (var248 == 1) {
-                var260 = var252;
-                var261 = 0.2;
-                var262 = var250;
-            } else if (var248 == 2) {
-                var260 = var250;
-                var261 = 0.2;
-                var262 = var258;
-            } else if (var248 == 3) {
-                var260 = var250;
-                var261 = var252;
-                var262 = 0.2;
-            } else if (var248 == 4) {
-                var260 = var258;
-                var261 = var250;
-                var262 = 0.2;
+            var value12: Float = value7 * 6.0;
+            var n10: Int = Math.floor(value7 * 6.0);
+            var value13: Float = 0.2 * (1.0 - value8);
+            var value14: Float = 0.2 * (1.0 - value8 * (value12 - n10));
+            var value15: Float = 0.2 * (1.0 - value8 * (1.0 - (value12 - n10)));
+            var value16: Float;
+            var value17: Float;
+            var value18: Float;
+            if (n10 == 0 || n10 == 6) {
+                value16 = 0.2;
+                value17 = value15;
+                value18 = value13;
+            } else if (n10 == 1) {
+                value16 = value14;
+                value17 = 0.2;
+                value18 = value13;
+            } else if (n10 == 2) {
+                value16 = value13;
+                value17 = 0.2;
+                value18 = value15;
+            } else if (n10 == 3) {
+                value16 = value13;
+                value17 = value14;
+                value18 = 0.2;
+            } else if (n10 == 4) {
+                value16 = value15;
+                value17 = value13;
+                value18 = 0.2;
             } else {
-                var260 = 0.2;
-                var261 = var250;
-                var262 = var252;
+                value16 = 0.2;
+                value17 = value13;
+                value18 = value14;
             }
-            var245 = Math.round(var260 * 255.0);
-            var244 = Math.round(var261 * 255.0);
-            var243 = Math.round(var262 * 255.0);
+            n8 = Math.round(value16 * 255.0);
+            n7 = Math.round(value17 * 255.0);
+            n6 = Math.round(value18 * 255.0);
         }
-        this.darkCol = var245 << 16 | var244 << 8 | var243;
+        this.darkCol = n8 << 16 | n7 << 8 | n6;
         if (this.broken) {
-            var spr2: HSprite = this.spr;
-                        spr2.set(null, "alambicBroken");
+            var spr: HSprite = this.spr;
+                        spr.set(null, "alambicBroken");
             var liquidFX4: HSprite = this.liquidFX;
             if (liquidFX4 != null && liquidFX4.parent != null) {
                 liquidFX4.parent.removeChild(liquidFX4);
@@ -296,17 +296,17 @@ class Fountain extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var var8: Bool;
+        var flag: Bool;
         if (!this._level.game.hero.canUseInteractive(this)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var8 = gameHero.life < gameHero.maxLife;
+            flag = gameHero.life < gameHero.maxLife;
         } else {
-            var8 = true;
+            flag = true;
         }
-        if (!var8 && !(0.0 < this._level.game.hero._level.game.data.heroInfection)) {
-            var var42: String = GetText.inlineL113(Lang.t, "Je n'en ai pas besoin.", null);
+        if (!flag && !(0.0 < this._level.game.hero._level.game.data.heroInfection)) {
+            var inlineL113: String = GetText.inlineL113(Lang.t, "Je n'en ai pas besoin.", null);
             if (by.life > 0 && !by.destroyed) {
-                by.say(var42, null, null, null);
+                by.say(inlineL113, null, null, null);
                 if (by.lastSay != null) {
                     var byCd: tool.Cooldown;
                     byCd = by.cd;
@@ -314,8 +314,8 @@ class Fountain extends en.Interactive {
                     byCd2 = by.cd;
                     var get2: tool.Cooldown.ToolCdInst;
                     get2 = by.cd.fastCheck.get(226492416);
-                    var var48: Float = (get2 == null ? 0.0 : get2.frames);
-                    byCd._setF(226492416, var48 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -336,29 +336,29 @@ class Fountain extends en.Interactive {
     public function applyEffect(hero: en.Hero): Void {
         HUD.ME.minimap.stopTracking(this);
         hero.setInfection(0.0, true);
-        var hue2: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: 35, g: 171, b: 83 }, 0.2);
-        hero.setHeadMode(tool.HeadMode.Fire(2337619, hue2.r << 16 | hue2.g << 8 | hue2.b), 0.75, null);
+        var hue: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: 35, g: 171, b: 83 }, 0.2);
+        hero.setHeadMode(tool.HeadMode.Fire(2337619, hue.r << 16 | hue.g << 8 | hue.b), 0.75, null);
         hero.heal(hero.maxLife);
         hero.onUseInteractive(this);
     }
 
     public override function onFocus(): Void {
         super.onFocus();
-        var var31: Bool;
+        var flag: Bool;
         if (!(!this.used && !this.broken)) {
-            var31 = false;
+            flag = false;
         } else {
-            var var6: Bool;
+            var flag2: Bool;
             if (!this._level.game.hero.canUseInteractive(this)) {
                 var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
-                var6 = gameHero.life < gameHero.maxLife;
+                flag2 = gameHero.life < gameHero.maxLife;
             } else {
-                var6 = true;
+                flag2 = true;
             }
-            var31 = var6 || this._level.game.hero._level.game.data.heroInfection > 0.0;
+            flag = flag2 || this._level.game.hero._level.game.data.heroInfection > 0.0;
         }
-        if (var31) {
+        if (flag) {
             var e: LightTip = super.createLightTip(null);
             e.addActivate(GetText.inlineL113(Lang.t, "Utiliser", null), null, null);
         }

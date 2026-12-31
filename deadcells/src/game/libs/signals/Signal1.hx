@@ -11,33 +11,33 @@ class Signal1 extends BaseSignal {
         this.defaultCallbackProps = 1;
     }
 
-    public function dispatch<T>(value1: T): Void {
+    public function dispatch<T>(value: T): Void {
         if (this.requiresSort) {
             this.callbacks.sort(this.sortCallbacks);
             this.requiresSort = false;
         }
-        this.value = value1;
-        var var8: Int = 0;
-        while (var8 < this.callbacks.length) {
-            var var11: CrashlinkStructs.Rec149 = this.callbacks[var8];
-            if (var11.repeat < 0 || var11.callCount <= var11.repeat) {
-                this.toTrigger.push(var11);
+        this.value = value;
+        var n: Int = 0;
+        while (n < this.callbacks.length) {
+            var callback: CrashlinkStructs.Rec149 = this.callbacks[n];
+            if (callback.repeat < 0 || callback.callCount <= callback.repeat) {
+                this.toTrigger.push(callback);
             } else {
-                var11.remove = true;
+                callback.remove = true;
             }
-            var11.callCount++;
-            var8++;
+            callback.callCount++;
+            n++;
         }
-        var var36: Int = this.callbacks.length - 1;
-        while (var36 >= 0) {
-            if (this.callbacks[var36].remove == true) {
-                this.callbacks.splice(var36, 1);
+        var n2: Int = this.callbacks.length - 1;
+        while (n2 >= 0) {
+            if (this.callbacks[n2].remove == true) {
+                this.callbacks.splice(n2, 1);
             }
-            var36--;
+            n2--;
         }
-        for (var16 in 0...this.toTrigger.length) {
-            if (this.toTrigger[var16] != null) {
-                this.toTrigger[var16].dispatchMethod(this.toTrigger[var16].callback, this.toTrigger[var16]);
+        for (i in 0...this.toTrigger.length) {
+            if (this.toTrigger[i] != null) {
+                this.toTrigger[i].dispatchMethod(this.toTrigger[i].callback, this.toTrigger[i]);
             }
         }
         this.toTrigger = ([] : Array<CrashlinkStructs.Rec149>);

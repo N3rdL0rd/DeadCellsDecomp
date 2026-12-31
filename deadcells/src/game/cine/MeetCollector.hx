@@ -65,8 +65,8 @@ class MeetCollector extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.tw.create_(function(): Dynamic {
             return curLevelViewport.zoom;
-        }, function(var1: Dynamic): Void {
-            curLevelViewport.set_zoom(cast(var1, Float));
+        }, function(obj: Dynamic): Void {
+            curLevelViewport.set_zoom(cast(obj, Float));
         }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         pr.Game.ME.user.story.incNpcProgress(NpcId.Collector);
         new CollectorPanel(this.coll);

@@ -30,60 +30,60 @@ class AttackUtils {
     }
 
     public static function createFromCollector(source: en.mob.boss.Collector, baseDmg: Dynamic, tier: Null<Int>): tool.atk.AttackData {
-        var var3: libs.Rand = null;
-        var var4: Bool = false;
-        var var6: Float;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
+        var baseDmg2: Float;
         if (baseDmg == null) {
-            var6 = 0.0;
+            baseDmg2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(baseDmg);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(baseDmg);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var6 = cast(baseDmg, Float);
+                    baseDmg2 = cast(baseDmg, Float);
                 case TBool:
-                    var6 = (cast(baseDmg, Bool) == true ? 1.0 : 0.0);
+                    baseDmg2 = (cast(baseDmg, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var16: Array<Float>;
-                    var16 = baseDmg;
-                    if (var16.length == 1) {
-                        if (var4 || Cdb.NO_RANDOM) {
-                            var6 = var16[0];
+                    var baseDmg3: Array<Float>;
+                    baseDmg3 = baseDmg;
+                    if (baseDmg3.length == 1) {
+                        if (flag || Cdb.NO_RANDOM) {
+                            baseDmg2 = baseDmg3[0];
                         } else {
-                            var var45: Float = var16[0];
-                            var var20: Float;
-                            if (var3 == null) {
-                                var20 = 0.9 + Math.random() * 0.20000000000000007;
+                            var baseDmg4: Float = baseDmg3[0];
+                            var value: Float;
+                            if (rand == null) {
+                                value = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var55: Float = (var3.seed * 16807.0) % 2147483647.0;
-                                var3.seed = var55;
-                                var20 = 0.9 + ((Std.int(var55) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed;
+                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var67: Float = var45 * var20;
-                            var6 = (Type.typeof(var16[0]) == Type.ValueType.TInt ? Std.int((var67 > 0.0 ? var67 + 0.5 : (var67 < 0.0 ? var67 - 0.5 : 0.0))) : var67);
+                            var value2: Float = baseDmg4 * value;
+                            baseDmg2 = (Type.typeof(baseDmg3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                         }
                     } else {
-                        if (var4) {
-                            var6 = (var16[0] + var16[1]) * 0.5;
+                        if (flag) {
+                            baseDmg2 = (baseDmg3[0] + baseDmg3[1]) * 0.5;
                         } else {
-                            if (var3 == null) {
-                                var var98: Float = var16[0];
-                                var var104: Float = var16[1];
-                                var6 = var98 + Math.random() * (var104 - var98);
+                            if (rand == null) {
+                                var baseDmg5: Float = baseDmg3[0];
+                                var baseDmg6: Float = baseDmg3[1];
+                                baseDmg2 = baseDmg5 + Math.random() * (baseDmg6 - baseDmg5);
                             } else {
-                                var var114: Float = var16[0];
-                                var var122: Float = (var3.seed * 16807.0) % 2147483647.0;
-                                var3.seed = var122;
-                                var6 = var114 + ((Std.int(var122) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var114);
+                                var baseDmg7: Float = baseDmg3[0];
+                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed2;
+                                baseDmg2 = baseDmg7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (baseDmg3[1] - baseDmg7);
                             }
                         }
                     }
                 case TClass(String):
-                    var6 = cast(Std.parseInt("0x" + (baseDmg == null ? null : Std.string(baseDmg)).substr(1, 999)), Int);
+                    baseDmg2 = cast(Std.parseInt("0x" + (baseDmg == null ? null : Std.string(baseDmg)).substr(1, 999)), Int);
                 default:
-                    var6 = 0.0;
+                    baseDmg2 = 0.0;
             }
         }
-        baseDmg = Const.scaleCollectorBossDamage(var6);
+        baseDmg = Const.scaleCollectorBossDamage(baseDmg2);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(source, baseDmg, tier);
         if (source != null && source._level.game.isTraining()) {
             a.dmgMultiplier /= Const.scaleMobValueToTier(1, 26);
@@ -115,8 +115,8 @@ class AttackUtils {
         var skillInf: Rows.StrikeRow = (forcedSkillInf == null ? w.get_curSkillInf() : forcedSkillInf);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(w.owner, skillInf.power, w.owner.getRelevantTierFor(w.item));
         a.breachBonus = skillInf.breachBonus;
-        var var21: Float = (skillInf.dynamicCharge == 0 ? skillInf.lockCtrlAfter : 0.0);
-        a.targetFreezeCast = var21;
+        var lockCtrlAfter: Float = (skillInf.dynamicCharge == 0 ? skillInf.lockCtrlAfter : 0.0);
+        a.targetFreezeCast = lockCtrlAfter;
         a.setTag(14, w.item.hasTag("Ranged"));
         a.setTag(23, w.item.hasTag("DualWeaponBase") || w.item.hasTag("DualWeaponOffhand"));
         a.useItemAffixes(w.item);
@@ -237,50 +237,50 @@ class AttackUtils {
             atkSource = null;
         }
         var atkBaseDmg: Dynamic = atk.baseDmg;
-        var var7: libs.Rand = null;
-        var var8: Bool = false;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
         var dmg: Float;
         if (atkBaseDmg == null) {
             dmg = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(atkBaseDmg);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(atkBaseDmg);
+            switch (typeof) {
                 case TInt, TFloat:
                     dmg = cast(atkBaseDmg, Float);
                 case TBool:
                     dmg = (cast(atkBaseDmg, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var20: Array<Float>;
-                    var20 = atkBaseDmg;
-                    if (var20.length == 1) {
-                        if (var8 || Cdb.NO_RANDOM) {
-                            dmg = var20[0];
+                    var atkBaseDmg2: Array<Float>;
+                    atkBaseDmg2 = atkBaseDmg;
+                    if (atkBaseDmg2.length == 1) {
+                        if (flag || Cdb.NO_RANDOM) {
+                            dmg = atkBaseDmg2[0];
                         } else {
-                            var var50: Float = var20[0];
-                            var var24: Float;
-                            if (var7 == null) {
-                                var24 = 0.9 + Math.random() * 0.20000000000000007;
+                            var atkBaseDmg3: Float = atkBaseDmg2[0];
+                            var value: Float;
+                            if (rand == null) {
+                                value = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var60: Float = (var7.seed * 16807.0) % 2147483647.0;
-                                var7.seed = var60;
-                                var24 = 0.9 + ((Std.int(var60) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed;
+                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var72: Float = var50 * var24;
-                            dmg = (Type.typeof(var20[0]) == Type.ValueType.TInt ? Std.int((var72 > 0.0 ? var72 + 0.5 : (var72 < 0.0 ? var72 - 0.5 : 0.0))) : var72);
+                            var value2: Float = atkBaseDmg3 * value;
+                            dmg = (Type.typeof(atkBaseDmg2[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                         }
                     } else {
-                        if (var8) {
-                            dmg = (var20[0] + var20[1]) * 0.5;
+                        if (flag) {
+                            dmg = (atkBaseDmg2[0] + atkBaseDmg2[1]) * 0.5;
                         } else {
-                            if (var7 == null) {
-                                var var103: Float = var20[0];
-                                var var109: Float = var20[1];
-                                dmg = var103 + Math.random() * (var109 - var103);
+                            if (rand == null) {
+                                var atkBaseDmg4: Float = atkBaseDmg2[0];
+                                var atkBaseDmg5: Float = atkBaseDmg2[1];
+                                dmg = atkBaseDmg4 + Math.random() * (atkBaseDmg5 - atkBaseDmg4);
                             } else {
-                                var var119: Float = var20[0];
-                                var var127: Float = (var7.seed * 16807.0) % 2147483647.0;
-                                var7.seed = var127;
-                                dmg = var119 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * (var20[1] - var119);
+                                var atkBaseDmg6: Float = atkBaseDmg2[0];
+                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed2;
+                                dmg = atkBaseDmg6 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (atkBaseDmg2[1] - atkBaseDmg6);
                             }
                         }
                     }
@@ -307,24 +307,24 @@ class AttackUtils {
         var finalDmgCap: Float = atkTarget.computeDamageCap(atk);
         dmg *= dmgReduceMul * dmgBonusMul;
         dmgScaledAdd *= dmgBonusMul;
-        var var168: Float;
+        var critMul: Float;
         if (atk.hitResult == HitResult.Critical) {
-            var168 = atk.critMul;
+            critMul = atk.critMul;
         } else {
-            var168 = 1.0;
+            critMul = 1.0;
         }
-        var var169: Float = dmg * var168;
-        dmg = var169;
+        var rawFinalDmg: Float = dmg * critMul;
+        dmg = rawFinalDmg;
         if (atk.hitResult == HitResult.Miss || atk.hitResult == HitResult.Block) {
-            missedDmg = var169;
-            var169 = 0.0;
+            missedDmg = rawFinalDmg;
+            rawFinalDmg = 0.0;
             dmg = 0.0;
         }
-        if (var169 > 0.0 && var169 < 1.0) {
-            var169 = 1.0;
+        if (rawFinalDmg > 0.0 && rawFinalDmg < 1.0) {
+            rawFinalDmg = 1.0;
             dmg = 1.0;
         }
-        atk.rawFinalDmg = var169;
+        atk.rawFinalDmg = rawFinalDmg;
         if (!atk.isSuccess()) {
             dmgScaledAdd = 0.0;
         }
@@ -340,8 +340,8 @@ class AttackUtils {
         var damage: Float = (atk.useHeroScaling ? Const.scaleHeroValueToTier(dmg, atk.sourceTier) : Const.scaleMobValueToTier(dmg, atk.sourceTier));
         damage += atk.dmgScaledAdd;
         if (dmgCap > -1.0) {
-            var var15: Float = (dmgCap < damage ? dmgCap : damage);
-            damage = var15;
+            var dmgCap2: Float = (dmgCap < damage ? dmgCap : damage);
+            damage = dmgCap2;
         }
         return Std.int(damage);
     }
@@ -362,8 +362,8 @@ class AttackUtils {
             if (atk.onHit != null) {
                 var atkOnHit: ((Entity, Entity) -> Void);
                 atkOnHit = atk.onHit;
-                var var12: Entity = (atk.carrier != null ? atk.carrier : atk.source);
-                atkOnHit(var12, target);
+                var carrier: Entity = (atk.carrier != null ? atk.carrier : atk.source);
+                atkOnHit(carrier, target);
             }
         } else {
             atkTarget.applyMiss(atk);

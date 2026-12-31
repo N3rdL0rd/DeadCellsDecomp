@@ -70,39 +70,39 @@ class Consume {
         }
         if (dir != tool.ConsumeDir.Left && dir != tool.ConsumeDir.Right) {
             if (dir == tool.ConsumeDir.Down) {
-                var var61: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
+                var fn: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
                     if (a.y < b.y) {
                         return -1;
                     }
                     return (b.y < a.y ? 1 : 0);
                 };
-                ppts.sort(var61);
+                ppts.sort(fn);
             } else {
-                var var63: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
+                var fn2: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
                     if (b.y < a.y) {
                         return -1;
                     }
                     return (a.y < b.y ? 1 : 0);
                 };
-                ppts.sort(var63);
+                ppts.sort(fn2);
             }
         } else {
             if (dir == tool.ConsumeDir.Right) {
-                var var32: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
+                var fn3: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
                     if (a.x < b.x) {
                         return -1;
                     }
                     return (b.x < a.x ? 1 : 0);
                 };
-                ppts.sort(var32);
+                ppts.sort(fn3);
             } else {
-                var var58: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
+                var fn4: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
                     if (b.x < a.x) {
                         return -1;
                     }
                     return (a.x < b.x ? 1 : 0);
                 };
-                ppts.sort(var58);
+                ppts.sort(fn4);
             }
         }
         return ppts;
@@ -118,9 +118,9 @@ class Consume {
     public function dispose(): Void {
         this.map.dispose();
         this.parts.dispose();
-        var root2: h2d.Object = this.root;
-        if (root2 != null && root2.parent != null) {
-            root2.parent.removeChild(root2);
+        var root: h2d.Object = this.root;
+        if (root != null && root.parent != null) {
+            root.parent.removeChild(root);
         }
         this.map = null;
         this.parts = null;
@@ -132,26 +132,26 @@ class Consume {
         var pts: Array<h2d.col.Point> = Consume.genPoints(this.wid, this.hei, nparts, tool.ConsumeDir.Left, rng);
         var animDurationS: Float = (Assets.fx.groups.get("consumePart") : LibGroup).anim.length / 30.0;
         var animationSpeed: Float = 1.0 / ((totalDuration - spreadDuration) / animDurationS);
-        var parts2: ParticlePool = this.parts;
-        var busyList_DontKillEarly2: HParticleList = parts2.busyList_DontKillEarly;
-        while (!busyList_DontKillEarly2.isEmpty()) {
-            var p2: HParticle = busyList_DontKillEarly2.first().p;
+        var parts: ParticlePool = this.parts;
+        var busyList_DontKillEarly: HParticleList = parts.busyList_DontKillEarly;
+        while (!busyList_DontKillEarly.isEmpty()) {
+            var p2: HParticle = busyList_DontKillEarly.first().p;
             if (p2.onKill != null) {
                 p2.onKill();
             }
             p2.reset(null, null);
             p2.visible = false;
-            parts2.free(p2);
+            parts.free(p2);
         }
-        var busyList_Killable2: HParticleList = parts2.busyList_Killable;
-        while (!busyList_Killable2.isEmpty()) {
-            var p3: HParticle = busyList_Killable2.first().p;
+        var busyList_Killable: HParticleList = parts.busyList_Killable;
+        while (!busyList_Killable.isEmpty()) {
+            var p3: HParticle = busyList_Killable.first().p;
             if (p3.onKill != null) {
                 p3.onKill();
             }
             p3.reset(null, null);
             p3.visible = false;
-            parts2.free(p3);
+            parts.free(p3);
         }
         for (i in 0...pts.length) {
             var pt: h2d.col.Point = pts[i];
@@ -163,8 +163,8 @@ class Consume {
             p.animXr = 0.5;
             p.animYr = 0.5;
             p.set_lifeS(999.0);
-            var var108: Float = (i + 1) / pts.length;
-            p.set_delayS(var108 * spreadDuration);
+            var value: Float = (i + 1) / pts.length;
+            p.set_delayS(value * spreadDuration);
         }
     }
 }

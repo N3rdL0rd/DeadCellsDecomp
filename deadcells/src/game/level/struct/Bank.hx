@@ -54,8 +54,8 @@ class Bank extends level.LevelStruct {
         var r: RoomNode;
         this.initUniqueSpecialRooms();
         var i: Int = 0;
-        var var74: Int = Std.int(this.combatRoomCount * (0.15 + this.rng.rand() * 0.1));
-        while (i < var74) {
+        var n: Int = Std.int(this.combatRoomCount * (0.15 + this.rng.rand() * 0.1));
+        while (i < n) {
             i++;
             var outsideRoomChance2: Float = this.outsideRoomChance;
             if (this.rng.rand() < (outsideRoomChance2 < 0.0 ? 0.0 : (outsideRoomChance2 > 1.0 ? 1.0 : outsideRoomChance2))) {
@@ -69,24 +69,24 @@ class Bank extends level.LevelStruct {
         }
         var createNode2: RoomNode = super.createNode("CursedTreasure", null, null, null);
         var rng10: Rand = this.rng;
-        var var29: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var123 in this.all) {
-            if (!var123.isInZBranch() && var123.hasParent(self.getId("startFloor1"), null) && var123.rType != "Shop" && var123.rType != "Special" && var123.rType != "Teleport") {
-                var29.push(var123);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.hasParent(self.getId("startFloor1"), null) && item.rType != "Shop" && item.rType != "Special" && item.rType != "Teleport") {
+                roomNodes.push(item);
             }
         }
-        r = createNode2.branchTo(rng10.arraySplice((cast var29 : Array<Dynamic>)), null);
+        r = createNode2.branchTo(rng10.arraySplice((cast roomNodes : Array<Dynamic>)), null);
         if (this.rng.rand() < 0.5) {
             super.createTeleportBefore(r, null);
         } else {
             super.createTeleportAfter(r, null);
         }
-        var var164: Int = this.rng.random(4);
-        var var166: Int = this.firstFloorAdditionalRooms - var164;
-        this.firstFloorAdditionalRooms = (var166 < 0 ? 0 : (var166 > 3 ? 3 : var166));
+        var roll: Int = this.rng.random(4);
+        var n2: Int = this.firstFloorAdditionalRooms - roll;
+        this.firstFloorAdditionalRooms = (n2 < 0 ? 0 : (n2 > 3 ? 3 : n2));
         i = 0;
-        var var171: Int = var164 + 1;
-        while (i < var171) {
+        var n3: Int = roll + 1;
+        while (i < n3) {
             i++;
             var outsideRoomChance3: Float = this.outsideRoomChance;
             if (this.rng.rand() < (outsideRoomChance3 < 0.0 ? 0.0 : (outsideRoomChance3 > 1.0 ? 1.0 : outsideRoomChance3))) {
@@ -99,8 +99,8 @@ class Bank extends level.LevelStruct {
             }
         }
         i = 0;
-        var var225: Int = this.firstFloorAdditionalRooms + 1;
-        while (i < var225) {
+        var n4: Int = this.firstFloorAdditionalRooms + 1;
+        while (i < n4) {
             i++;
             var outsideRoomChance4: Float = this.outsideRoomChance;
             if (this.rng.rand() < (outsideRoomChance4 < 0.0 ? 0.0 : (outsideRoomChance4 > 1.0 ? 1.0 : outsideRoomChance4))) {
@@ -113,9 +113,9 @@ class Bank extends level.LevelStruct {
             }
         }
         i = 0;
-        var var302: Int = Std.int(this.combatRoomCount * (0.3 + this.rng.rand() * 0.04999999999999999));
-        var var314: Int = var302 + this.rng.random(2);
-        while (i < var314) {
+        var n5: Int = Std.int(this.combatRoomCount * (0.3 + this.rng.rand() * 0.04999999999999999));
+        var n6: Int = n5 + this.rng.random(2);
+        while (i < n6) {
             i++;
             var outsideRoomChance5: Float = this.outsideRoomChance;
             if (this.rng.rand() < (outsideRoomChance5 < 0.0 ? 0.0 : (outsideRoomChance5 > 1.0 ? 1.0 : outsideRoomChance5))) {
@@ -132,8 +132,8 @@ class Bank extends level.LevelStruct {
             super.createNode("Combat", null, 107, null).addBetween("startFloor2", "floor2End", null);
         }
         i = 0;
-        var var410: Int = Std.int(this.combatRoomCount * (0.2 + this.rng.rand() * 0.09999999999999998));
-        while (i < var410) {
+        var n7: Int = Std.int(this.combatRoomCount * (0.2 + this.rng.rand() * 0.09999999999999998));
+        while (i < n7) {
             i++;
             var outsideRoomChance6: Float = this.outsideRoomChance;
             if (this.rng.rand() < (outsideRoomChance6 < 0.0 ? 0.0 : (outsideRoomChance6 > 1.0 ? 1.0 : outsideRoomChance6))) {
@@ -148,64 +148,64 @@ class Bank extends level.LevelStruct {
         }
         var createNode3: RoomNode = super.createNode(null, "MI_Entrance", 111, "MI_start");
         var rng21: Rand = this.rng;
-        var var477: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var481 in this.all) {
-            if (!var481.isInZBranch() && var481.hasParent(self.getId("startFloor3"), null) && var481.rType != "Shop" && var481.rType != "Special" && var481.rType != "Teleport") {
-                var477.push(var481);
+        var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item2 in this.all) {
+            if (!item2.isInZBranch() && item2.hasParent(self.getId("startFloor3"), null) && item2.rType != "Shop" && item2.rType != "Special" && item2.rType != "Teleport") {
+                roomNodes2.push(item2);
             }
         }
-        this.miStart = createNode3.branchTo(rng21.arraySplice((cast var477 : Array<Dynamic>)), null);
+        this.miStart = createNode3.branchTo(rng21.arraySplice((cast roomNodes2 : Array<Dynamic>)), null);
         super.createNode("Treasure", "MI_Treasure", 111, "MI_treasure").addAfter(null, "MI_start").addFlag(RoomFlag.DarkRoom);
         super.createNode(null, "MI_Exit", 111, "MI_end").addAfter(null, "MI_treasure").addFlag(RoomFlag.DarkRoom);
         super.createTeleportBefore(this.miStart, null);
         this.buildChallengeRoom();
         i = 0;
-        var var526: Int = Std.int(this.combatRoomCount * 0.35);
-        while (i < var526) {
+        var n8: Int = Std.int(this.combatRoomCount * 0.35);
+        while (i < n8) {
             i++;
             r = super.createNode("Combat", null, 107, null).addAfter(null, "startFloor4");
             this.tryAddUniqueRoom("startFloor4", null, true);
         }
-        var var550: Int = 2 + this.rng.random(3);
-        super.createNode("Combat", null, 11, null).addBetween("startFloor" + var550, "floor" + var550 + "End", null);
+        var n9: Int = 2 + this.rng.random(3);
+        super.createNode("Combat", null, 11, null).addBetween("startFloor" + n9, "floor" + n9 + "End", null);
         var shopRand: Float = this.rng.rand();
         if (shopRand < 0.33) {
             super.createNode("ShopMimic", null, null, "shopFloor1").addBefore(null, "floor1End");
             super.createNode("Shop", null, null, "shopFloor2").branchBetween("startFloor2", "floor2End", null, "crossFloor2Shop");
             var addGenData2: RoomNode = super.createNode("Shop", null, null, "shopFloor3").addGenData({ forcedMerchantType: MerchantType.Heals });
             var rng9: Rand = this.rng;
-            var var612: Array<RoomNode> = ([] : Array<RoomNode>);
-            for (var616 in this.all) {
-                if (!var616.isInZBranch() && var616.hasParent(self.getId("startFloor4"), null) && var616.rType != "Shop" && var616.rType != "Special" && var616.rType != "Teleport") {
-                    var612.push(var616);
+            var roomNodes3: Array<RoomNode> = ([] : Array<RoomNode>);
+            for (item3 in this.all) {
+                if (!item3.isInZBranch() && item3.hasParent(self.getId("startFloor4"), null) && item3.rType != "Shop" && item3.rType != "Special" && item3.rType != "Teleport") {
+                    roomNodes3.push(item3);
                 }
             }
-            addGenData2.branchTo(rng9.arraySplice((cast var612 : Array<Dynamic>)), null);
+            addGenData2.branchTo(rng9.arraySplice((cast roomNodes3 : Array<Dynamic>)), null);
         } else {
             if (shopRand < 0.66) {
                 super.createNode("Shop", null, null, "shopFloor1").addBefore(null, "floor1End");
                 super.createNode("ShopMimic", null, null, "shopFloor2").branchBetween("startFloor2", "floor2End", null, "crossFloor2Shop");
                 var addGenData3: RoomNode = super.createNode("Shop", null, null, "shopFloor3").addGenData({ forcedMerchantType: MerchantType.Heals });
                 var rng24: Rand = this.rng;
-                var var666: Array<RoomNode> = ([] : Array<RoomNode>);
-                for (var671 in this.all) {
-                    if (!var671.isInZBranch() && var671.hasParent(self.getId("startFloor4"), null) && var671.rType != "Shop" && var671.rType != "Special" && var671.rType != "Teleport") {
-                        var666.push(var671);
+                var roomNodes4: Array<RoomNode> = ([] : Array<RoomNode>);
+                for (item4 in this.all) {
+                    if (!item4.isInZBranch() && item4.hasParent(self.getId("startFloor4"), null) && item4.rType != "Shop" && item4.rType != "Special" && item4.rType != "Teleport") {
+                        roomNodes4.push(item4);
                     }
                 }
-                addGenData3.branchTo(rng24.arraySplice((cast var666 : Array<Dynamic>)), null);
+                addGenData3.branchTo(rng24.arraySplice((cast roomNodes4 : Array<Dynamic>)), null);
             } else {
                 super.createNode("Shop", null, null, "shopFloor1").addBefore(null, "floor1End");
                 super.createNode("Shop", null, null, "shopFloor2").branchBetween("startFloor2", "floor2End", null, "crossFloor2Shop");
                 var addGenData4: RoomNode = super.createNode("ShopMimic", null, null, "shopFloor3").addGenData({ forcedMerchantType: MerchantType.Heals });
                 var rng25: Rand = this.rng;
-                var var722: Array<RoomNode> = ([] : Array<RoomNode>);
-                for (var727 in this.all) {
-                    if (!var727.isInZBranch() && var727.hasParent(self.getId("startFloor4"), null) && var727.rType != "Shop" && var727.rType != "Special" && var727.rType != "Teleport") {
-                        var722.push(var727);
+                var roomNodes5: Array<RoomNode> = ([] : Array<RoomNode>);
+                for (item5 in this.all) {
+                    if (!item5.isInZBranch() && item5.hasParent(self.getId("startFloor4"), null) && item5.rType != "Shop" && item5.rType != "Special" && item5.rType != "Teleport") {
+                        roomNodes5.push(item5);
                     }
                 }
-                addGenData4.branchTo(rng25.arraySplice((cast var722 : Array<Dynamic>)), null);
+                addGenData4.branchTo(rng25.arraySplice((cast roomNodes5 : Array<Dynamic>)), null);
             }
         }
     }
@@ -221,16 +221,16 @@ class Bank extends level.LevelStruct {
         if (this.uniqueSpecialRooms.length <= 0) {
             return;
         }
-        var uniqueRoomChance2: Float = this.uniqueRoomChance;
+        var uniqueRoomChance: Float = this.uniqueRoomChance;
         var rng2: Rand = this.rng;
-        var var28: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var28;
-        if (((Std.int(var28) & 1073741823) : Int) % 10007 / 10007.0 < (uniqueRoomChance2 < 0.0 ? 0.0 : (uniqueRoomChance2 > 1.0 ? 1.0 : uniqueRoomChance2))) {
+        var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (uniqueRoomChance < 0.0 ? 0.0 : (uniqueRoomChance > 1.0 ? 1.0 : uniqueRoomChance))) {
             var rng3: Rand = this.rng;
             var uniqueSpecialRoomsLength: Int = this.uniqueSpecialRooms.length;
-            var var44: Float = (rng3.seed * 16807.0) % 2147483647.0;
-            rng3.seed = var44;
-            var pickedRoom: String = this.uniqueSpecialRooms[((Std.int(var44) & 1073741823) : Int) % uniqueSpecialRoomsLength];
+            var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+            rng3.seed = seed2;
+            var pickedRoom: String = this.uniqueSpecialRooms[((Std.int(seed2) & 1073741823) : Int) % uniqueSpecialRoomsLength];
             if (between == null) {
                 super.createNode(null, pickedRoom, null, null).addAfter(null, afterNode);
             } else {
@@ -245,11 +245,11 @@ class Bank extends level.LevelStruct {
 
     public function buildChallengeRoom(): Void {
         var i: Int = 0;
-        var rng2: Rand = this.rng;
-        var var17: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var17;
-        var var21: Int = 7 + ((Std.int(var17) & 1073741823) : Int) % 2;
-        while (i < var21) {
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        var n: Int = 7 + ((Std.int(seed) & 1073741823) : Int) % 2;
+        while (i < n) {
             i++;
             super.createNode("Trap_1", null, 111, null).addBetween("MI_start", "MI_treasure", null).addFlag(RoomFlag.DarkRoom);
         }
@@ -257,14 +257,14 @@ class Bank extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var3: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
             var temp: level.struct.Bank = this;
-            if (!var10.isInZBranch() && var10.parent != null && var10.parent != temp.getId("start") && var10.parent != temp.getId("hub") && var10.parent != temp.getId("end") && !var10.hasParent(temp.miStart, null)) {
-                var3.push(var10);
+            if (!item.isInZBranch() && item.parent != null && item.parent != temp.getId("start") && item.parent != temp.getId("hub") && item.parent != temp.getId("end") && !item.hasParent(temp.miStart, null)) {
+                roomNodes.push(item);
             }
         }
-        var targets: Array<RoomNode> = var3;
+        var targets: Array<RoomNode> = roomNodes;
         for (r in targets) {
             if (r.calcTypeDistance("Teleport", true) > 2) {
                 super.createTeleportBefore(r, null);
@@ -274,14 +274,14 @@ class Bank extends level.LevelStruct {
 
     public override function getInsideLoreRoomSpot(): RoomNode {
         var self = this;
-        var rng2: Rand = this.rng;
-        var var3: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (self.allowLoreRoomBefore(var10) && !var10.isInZBranch() && var10.flags & 8 == 0 && var10.parent != null && var10.parent != super.getId("hub") && var10.parent.flags & 512 == 0 && var10.spawnDistance >= 3) {
-                var3.push(var10);
+        var rng: Rand = this.rng;
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (self.allowLoreRoomBefore(item) && !item.isInZBranch() && item.flags & 8 == 0 && item.parent != null && item.parent != super.getId("hub") && item.parent.flags & 512 == 0 && item.spawnDistance >= 3) {
+                roomNodes.push(item);
             }
         }
-        return rng2.arrayPick((cast var3 : Array<Dynamic>));
+        return rng.arrayPick((cast roomNodes : Array<Dynamic>));
     }
 
     public override function allowLoreRoomBefore(r: RoomNode): Bool {

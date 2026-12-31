@@ -54,18 +54,18 @@ class Chain {
         this.minSegmentCount = 0;
         this.segmentLength = 12;
         var chainMaxSegmentCount: Int = tool.Chain.maxSegmentCount;
-        var var14: Array<tool.Chain.ChainSegment> = ([] : Array<tool.Chain.ChainSegment>);
+        var chainSegments: Array<tool.Chain.ChainSegment> = ([] : Array<tool.Chain.ChainSegment>);
         if (chainMaxSegmentCount > 0) {
-            var14[chainMaxSegmentCount - 1] = cast null;
+            chainSegments[chainMaxSegmentCount - 1] = cast null;
         }
-        this.chainSegments = var14;
+        this.chainSegments = chainSegments;
         this.lib = (_lib != null ? _lib : Assets.gameElements);
         this.sprName = sprName;
-        var lib2: SpriteLib = this.lib;
-        if (lib2.pages.length > 1) {
+        var lib: SpriteLib = this.lib;
+        if (lib.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        this.chainSpriteBatch = new HSpriteBatch(lib2.pages[0], null);
+        this.chainSpriteBatch = new HSpriteBatch(lib.pages[0], null);
         this.normalShader = null;
         if (lighted) {
             (cast this.chainSpriteBatch.addShader(new DirLighted()) : DirLighted);
@@ -160,8 +160,8 @@ class Chain {
         firstSegment.attachTo(this.getStartX(), this.getStartY());
         firstSegment.angle = ang;
         firstSegment.updateEndPosition();
-        var var30: Int = this.lastSegmentIndex + 1;
-        for (i in 1...var30) {
+        var n: Int = this.lastSegmentIndex + 1;
+        for (i in 1...n) {
             var prevIndex: Int;
             prevIndex = i - 1;
             var segment: tool.Chain.ChainSegment;
@@ -185,9 +185,9 @@ class Chain {
     }
 
     public function dispose(): Void {
-        var chainSpriteBatch2: HSpriteBatch = this.chainSpriteBatch;
-        if (chainSpriteBatch2 != null && chainSpriteBatch2.parent != null) {
-            chainSpriteBatch2.parent.removeChild(chainSpriteBatch2);
+        var chainSpriteBatch: HSpriteBatch = this.chainSpriteBatch;
+        if (chainSpriteBatch != null && chainSpriteBatch.parent != null) {
+            chainSpriteBatch.parent.removeChild(chainSpriteBatch);
         }
         if (this.chainSegments != null) {
             var chainSegmentsLength: Int = this.chainSegments.length;
@@ -207,8 +207,8 @@ class Chain {
 
     public function setVisible(visible: Bool): Void {
         this.chainSpriteBatch.set_visible(visible);
-        var lastSegmentIndex2: Int = this.lastSegmentIndex;
-        for (i in 0...lastSegmentIndex2) {
+        var lastSegmentIndex: Int = this.lastSegmentIndex;
+        for (i in 0...lastSegmentIndex) {
             this.chainSegments[i].set_visible(visible);
         }
     }
@@ -220,9 +220,9 @@ class Chain {
             lastSegment.updatePhysics();
         }
         lastSegment.updateEndPosition();
-        var lastSegmentIndex2: Int = this.lastSegmentIndex;
+        var lastSegmentIndex: Int = this.lastSegmentIndex;
         var segment: tool.Chain.ChainSegment;
-        for (i in 0...lastSegmentIndex2) {
+        for (i in 0...lastSegmentIndex) {
             var index: Int;
             index = this.lastSegmentIndex - 1 - i;
             var nextIndex: Int;
@@ -261,8 +261,8 @@ class Chain {
             firstSegment.attachTo(this.getStartX(), this.getStartY());
             firstSegment.updateEndPosition();
             firstSegment.updatePhysics();
-            var var118: Int = this.lastSegmentIndex + 1;
-            for (i in 1...var118) {
+            var n: Int = this.lastSegmentIndex + 1;
+            for (i in 1...n) {
                 var prevIndex: Int;
                 prevIndex = i - 1;
                 segment = this.chainSegments[i];
@@ -275,8 +275,8 @@ class Chain {
                 segment.updatePhysics();
             }
         }
-        var var133: Int = this.lastSegmentIndex + 1;
-        for (i in 0...var133) {
+        var n2: Int = this.lastSegmentIndex + 1;
+        for (i in 0...n2) {
             this.chainSegments[i].updateSprite();
         }
     }
@@ -296,11 +296,11 @@ class Chain {
     }
 
     public function setWidth(ratio: Float): Void {
-        var var13: Int = this.lastSegmentIndex + 1;
-        for (index in 0...var13) {
-            var sprite2: HSpriteBE;
-            sprite2 = this.chainSegments[index].sprite;
-            sprite2.scaleY *= ratio;
+        var n: Int = this.lastSegmentIndex + 1;
+        for (index in 0...n) {
+            var sprite: HSpriteBE;
+            sprite = this.chainSegments[index].sprite;
+            sprite.scaleY *= ratio;
         }
     }
 }
@@ -330,22 +330,22 @@ class ChainSegment {
         this.offsetX = _offsetX;
         var managerChainSpriteBatch: HSpriteBatch = this.manager.chainSpriteBatch;
         var rnd: Int->Int = null;
-        var frame0: Int = 0;
-        if (group == null || frame0 < 0 || !lib.groups.exists(group) || (lib.groups.get(group) : LibGroup).frames.length <= frame0) {
+        var frame: Int = 0;
+        if (group == null || frame < 0 || !lib.groups.exists(group) || (lib.groups.get(group) : LibGroup).frames.length <= frame) {
             throw "Unknown group " + group;
         }
-        var var39: LibGroup = (group == null ? lib.currentGroup : lib.groups.get(group));
-        var var15: Int = (rnd == null ? Std.random : rnd)(var39.frames.length);
-        var var23: Null<Int> = var15;
-        if (var23 == null) {
-            var15 = 0;
-            var var24: Null<Int> = var15;
-            var23 = var24;
+        var currentGroup: LibGroup = (group == null ? lib.currentGroup : lib.groups.get(group));
+        var n: Int = (rnd == null ? Std.random : rnd)(currentGroup.frames.length);
+        var n2: Null<Int> = n;
+        if (n2 == null) {
+            n = 0;
+            var n3: Null<Int> = n;
+            n2 = n3;
         }
         if (managerChainSpriteBatch.tile.isDisposed() && lib.pages.length == 1) {
             managerChainSpriteBatch.tile.setTexture(lib.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(managerChainSpriteBatch, lib, group, var23);
+        var hSpriteBE: HSpriteBE = new HSpriteBE(managerChainSpriteBatch, lib, group, n2);
         var pivot2: SpritePivot = hSpriteBE.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
@@ -353,13 +353,13 @@ class ChainSegment {
         pivot2.isUndefined = false;
         hSpriteBE.updateTile();
         this.sprite = hSpriteBE;
-        var sprite2: HSpriteBE = this.sprite;
-        var pivot3: SpritePivot = sprite2.pivot;
+        var sprite: HSpriteBE = this.sprite;
+        var pivot3: SpritePivot = sprite.pivot;
         pivot3.centerFactorX = _offsetX / 20.0;
         pivot3.centerFactorY = 0.5;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        sprite2.updateTile();
+        sprite.updateTile();
         this.endX = 0.0;
         this.endY = 0.0;
         this.angle = 0.0;

@@ -33,356 +33,356 @@ class DynamicBiomeDisp extends BiomeDisp {
         var baseConf: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get(lightKind);
         var baseConfColor: Int = baseConf.color;
         var baseConfIntensity: Dynamic = baseConf.intensity;
-        var var12: Float;
+        var baseConfIntensity2: Float;
         var rangeRng: libs.Rand = null;
         var rangeDeterministic: Bool = false;
         if (baseConfIntensity == null) {
-            var12 = 0.0;
+            baseConfIntensity2 = 0.0;
         } else {
             var typeof2: Type.ValueType = Type.typeof(baseConfIntensity);
             switch (typeof2) {
                 case TInt, TFloat:
-                    var12 = cast(baseConfIntensity, Float);
+                    baseConfIntensity2 = cast(baseConfIntensity, Float);
                 case TBool:
-                    var12 = (cast(baseConfIntensity, Bool) == true ? 1.0 : 0.0);
+                    baseConfIntensity2 = (cast(baseConfIntensity, Bool) == true ? 1.0 : 0.0);
                 case TClass(var19):
                     if (var19 != hl.types.ArrayBase) {
                         if (var19 != String) {
-                            var12 = 0.0;
+                            baseConfIntensity2 = 0.0;
                         } else {
-                            var var35: String = (baseConfIntensity == null ? null : Std.string(baseConfIntensity));
-                            var12 = cast(Std.parseInt("0x" + var35.substr(1, 999)), Int);
+                            var baseConfIntensity3: String = (baseConfIntensity == null ? null : Std.string(baseConfIntensity));
+                            baseConfIntensity2 = cast(Std.parseInt("0x" + baseConfIntensity3.substr(1, 999)), Int);
                         }
                     } else {
-                        var var22: Array<Float>;
-                        var22 = baseConfIntensity;
-                        if (var22.length == 1) {
+                        var baseConfIntensity4: Array<Float>;
+                        baseConfIntensity4 = baseConfIntensity;
+                        if (baseConfIntensity4.length == 1) {
                             if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                var var75: Float;
-                                var75 = var22[0];
-                                var var27: Float;
+                                var baseConfIntensity5: Float;
+                                baseConfIntensity5 = baseConfIntensity4[0];
+                                var value: Float;
                                 if (rangeRng == null) {
-                                    var27 = 0.9 + Math.random() * 0.20000000000000007;
+                                    value = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var var85: Float;
-                                    var85 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = var85;
-                                    var27 = 0.9 + ((Std.int(var85) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var seed: Float;
+                                    seed = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = seed;
+                                    value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var var97: Float;
-                                var97 = var75 * var27;
-                                var var110: Float = (Type.typeof(var22[0]) == Type.ValueType.TInt ? Std.int((var97 > 0.0 ? var97 + 0.5 : (var97 < 0.0 ? var97 - 0.5 : 0.0))) : var97);
-                                var12 = var110;
+                                var value2: Float;
+                                value2 = baseConfIntensity5 * value;
+                                var value3: Float = (Type.typeof(baseConfIntensity4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                                baseConfIntensity2 = value3;
                             } else {
-                                var12 = var22[0];
+                                baseConfIntensity2 = baseConfIntensity4[0];
                             }
                         } else {
                             if (rangeDeterministic) {
-                                var12 = (var22[0] + var22[1]) * 0.5;
+                                baseConfIntensity2 = (baseConfIntensity4[0] + baseConfIntensity4[1]) * 0.5;
                             } else {
                                 if (rangeRng == null) {
-                                    var var128: Float;
-                                    var128 = var22[0];
-                                    var rangeUpper: Float = var22[1];
-                                    var12 = var128 + Math.random() * (rangeUpper - var128);
+                                    var baseConfIntensity6: Float;
+                                    baseConfIntensity6 = baseConfIntensity4[0];
+                                    var rangeUpper: Float = baseConfIntensity4[1];
+                                    baseConfIntensity2 = baseConfIntensity6 + Math.random() * (rangeUpper - baseConfIntensity6);
                                 } else {
-                                    var var144: Float;
-                                    var144 = var22[0];
-                                    var var152: Float;
-                                    var152 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                    rangeRng.seed = var152;
-                                    var12 = var144 + ((Std.int(var152) & 1073741823) : Int) % 10007 / 10007.0 * (var22[1] - var144);
+                                    var baseConfIntensity7: Float;
+                                    baseConfIntensity7 = baseConfIntensity4[0];
+                                    var seed2: Float;
+                                    seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = seed2;
+                                    baseConfIntensity2 = baseConfIntensity7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (baseConfIntensity4[1] - baseConfIntensity7);
                                 }
                             }
                         }
                     }
                 default:
-                    var12 = 0.0;
+                    baseConfIntensity2 = 0.0;
             }
         }
-        var var36: Null<Float> = var12;
+        var baseConfIntensity8: Null<Float> = baseConfIntensity2;
         var baseConfDecayStart: Dynamic = baseConf.decayStart;
-        var var180: Float;
+        var baseConfDecayStart2: Float;
         var rangeRng2: libs.Rand = null;
         var rangeDeterministic2: Bool = false;
         if (baseConfDecayStart == null) {
-            var180 = 0.0;
+            baseConfDecayStart2 = 0.0;
         } else {
             var typeof3: Type.ValueType = Type.typeof(baseConfDecayStart);
             switch (typeof3) {
                 case TInt, TFloat:
-                    var180 = cast(baseConfDecayStart, Float);
+                    baseConfDecayStart2 = cast(baseConfDecayStart, Float);
                 case TBool:
-                    var180 = (cast(baseConfDecayStart, Bool) == true ? 1.0 : 0.0);
+                    baseConfDecayStart2 = (cast(baseConfDecayStart, Bool) == true ? 1.0 : 0.0);
                 case TClass(var187):
                     if (var187 != hl.types.ArrayBase) {
                         if (var187 != String) {
-                            var180 = 0.0;
+                            baseConfDecayStart2 = 0.0;
                         } else {
-                            var var306: String = (baseConfDecayStart == null ? null : Std.string(baseConfDecayStart));
-                            var180 = cast(Std.parseInt("0x" + var306.substr(1, 999)), Int);
+                            var baseConfDecayStart3: String = (baseConfDecayStart == null ? null : Std.string(baseConfDecayStart));
+                            baseConfDecayStart2 = cast(Std.parseInt("0x" + baseConfDecayStart3.substr(1, 999)), Int);
                         }
                     } else {
-                        var var191: Array<Float>;
-                        var191 = baseConfDecayStart;
-                        if (var191.length == 1) {
+                        var baseConfDecayStart4: Array<Float>;
+                        baseConfDecayStart4 = baseConfDecayStart;
+                        if (baseConfDecayStart4.length == 1) {
                             if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
-                                var var204: Float;
-                                var204 = var191[0];
-                                var var213: Float;
+                                var baseConfDecayStart5: Float;
+                                baseConfDecayStart5 = baseConfDecayStart4[0];
+                                var value4: Float;
                                 if (rangeRng2 == null) {
-                                    var213 = 0.9 + Math.random() * 0.20000000000000007;
+                                    value4 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var var218: Float;
-                                    var218 = (rangeRng2.seed * 16807.0) % 2147483647.0;
-                                    rangeRng2.seed = var218;
-                                    var213 = 0.9 + ((Std.int(var218) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var seed3: Float;
+                                    seed3 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                    rangeRng2.seed = seed3;
+                                    value4 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var var230: Float;
-                                var230 = var204 * var213;
-                                var var245: Float = (Type.typeof(var191[0]) == Type.ValueType.TInt ? Std.int((var230 > 0.0 ? var230 + 0.5 : (var230 < 0.0 ? var230 - 0.5 : 0.0))) : var230);
-                                var180 = var245;
+                                var value5: Float;
+                                value5 = baseConfDecayStart5 * value4;
+                                var value6: Float = (Type.typeof(baseConfDecayStart4[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                baseConfDecayStart2 = value6;
                             } else {
-                                var180 = var191[0];
+                                baseConfDecayStart2 = baseConfDecayStart4[0];
                             }
                         } else {
                             if (rangeDeterministic2) {
-                                var180 = (var191[0] + var191[1]) * 0.5;
+                                baseConfDecayStart2 = (baseConfDecayStart4[0] + baseConfDecayStart4[1]) * 0.5;
                             } else {
                                 if (rangeRng2 == null) {
-                                    var var263: Float;
-                                    var263 = var191[0];
-                                    var rangeUpper2: Float = var191[1];
-                                    var180 = var263 + Math.random() * (rangeUpper2 - var263);
+                                    var baseConfDecayStart6: Float;
+                                    baseConfDecayStart6 = baseConfDecayStart4[0];
+                                    var rangeUpper2: Float = baseConfDecayStart4[1];
+                                    baseConfDecayStart2 = baseConfDecayStart6 + Math.random() * (rangeUpper2 - baseConfDecayStart6);
                                 } else {
-                                    var var279: Float;
-                                    var279 = var191[0];
-                                    var var287: Float;
-                                    var287 = (rangeRng2.seed * 16807.0) % 2147483647.0;
-                                    rangeRng2.seed = var287;
-                                    var180 = var279 + ((Std.int(var287) & 1073741823) : Int) % 10007 / 10007.0 * (var191[1] - var279);
+                                    var baseConfDecayStart7: Float;
+                                    baseConfDecayStart7 = baseConfDecayStart4[0];
+                                    var seed4: Float;
+                                    seed4 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                    rangeRng2.seed = seed4;
+                                    baseConfDecayStart2 = baseConfDecayStart7 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (baseConfDecayStart4[1] - baseConfDecayStart7);
                                 }
                             }
                         }
                     }
                 default:
-                    var180 = 0.0;
+                    baseConfDecayStart2 = 0.0;
             }
         }
         var baseConfDecayPower: Dynamic = baseConf.decayPower;
-        var var318: Float;
+        var baseConfDecayPower2: Float;
         var rangeRng3: libs.Rand = null;
         var rangeDeterministic3: Bool = false;
         if (baseConfDecayPower == null) {
-            var318 = 0.0;
+            baseConfDecayPower2 = 0.0;
         } else {
             var typeof4: Type.ValueType = Type.typeof(baseConfDecayPower);
             switch (typeof4) {
                 case TInt, TFloat:
-                    var318 = cast(baseConfDecayPower, Float);
+                    baseConfDecayPower2 = cast(baseConfDecayPower, Float);
                 case TBool:
-                    var318 = (cast(baseConfDecayPower, Bool) == true ? 1.0 : 0.0);
+                    baseConfDecayPower2 = (cast(baseConfDecayPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(var325):
                     if (var325 != hl.types.ArrayBase) {
                         if (var325 != String) {
-                            var318 = 0.0;
+                            baseConfDecayPower2 = 0.0;
                         } else {
-                            var var444: String = (baseConfDecayPower == null ? null : Std.string(baseConfDecayPower));
-                            var318 = cast(Std.parseInt("0x" + var444.substr(1, 999)), Int);
+                            var baseConfDecayPower3: String = (baseConfDecayPower == null ? null : Std.string(baseConfDecayPower));
+                            baseConfDecayPower2 = cast(Std.parseInt("0x" + baseConfDecayPower3.substr(1, 999)), Int);
                         }
                     } else {
-                        var var329: Array<Float>;
-                        var329 = baseConfDecayPower;
-                        if (var329.length == 1) {
+                        var baseConfDecayPower4: Array<Float>;
+                        baseConfDecayPower4 = baseConfDecayPower;
+                        if (baseConfDecayPower4.length == 1) {
                             if (!rangeDeterministic3 && !Cdb.NO_RANDOM) {
-                                var var342: Float;
-                                var342 = var329[0];
-                                var var351: Float;
+                                var baseConfDecayPower5: Float;
+                                baseConfDecayPower5 = baseConfDecayPower4[0];
+                                var value7: Float;
                                 if (rangeRng3 == null) {
-                                    var351 = 0.9 + Math.random() * 0.20000000000000007;
+                                    value7 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var var356: Float;
-                                    var356 = (rangeRng3.seed * 16807.0) % 2147483647.0;
-                                    rangeRng3.seed = var356;
-                                    var351 = 0.9 + ((Std.int(var356) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var seed5: Float;
+                                    seed5 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                    rangeRng3.seed = seed5;
+                                    value7 = 0.9 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var var368: Float;
-                                var368 = var342 * var351;
-                                var var383: Float = (Type.typeof(var329[0]) == Type.ValueType.TInt ? Std.int((var368 > 0.0 ? var368 + 0.5 : (var368 < 0.0 ? var368 - 0.5 : 0.0))) : var368);
-                                var318 = var383;
+                                var value8: Float;
+                                value8 = baseConfDecayPower5 * value7;
+                                var value9: Float = (Type.typeof(baseConfDecayPower4[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
+                                baseConfDecayPower2 = value9;
                             } else {
-                                var318 = var329[0];
+                                baseConfDecayPower2 = baseConfDecayPower4[0];
                             }
                         } else {
                             if (rangeDeterministic3) {
-                                var318 = (var329[0] + var329[1]) * 0.5;
+                                baseConfDecayPower2 = (baseConfDecayPower4[0] + baseConfDecayPower4[1]) * 0.5;
                             } else {
                                 if (rangeRng3 == null) {
-                                    var var401: Float;
-                                    var401 = var329[0];
-                                    var rangeUpper3: Float = var329[1];
-                                    var318 = var401 + Math.random() * (rangeUpper3 - var401);
+                                    var baseConfDecayPower6: Float;
+                                    baseConfDecayPower6 = baseConfDecayPower4[0];
+                                    var rangeUpper3: Float = baseConfDecayPower4[1];
+                                    baseConfDecayPower2 = baseConfDecayPower6 + Math.random() * (rangeUpper3 - baseConfDecayPower6);
                                 } else {
-                                    var var417: Float;
-                                    var417 = var329[0];
-                                    var var425: Float;
-                                    var425 = (rangeRng3.seed * 16807.0) % 2147483647.0;
-                                    rangeRng3.seed = var425;
-                                    var318 = var417 + ((Std.int(var425) & 1073741823) : Int) % 10007 / 10007.0 * (var329[1] - var417);
+                                    var baseConfDecayPower7: Float;
+                                    baseConfDecayPower7 = baseConfDecayPower4[0];
+                                    var seed6: Float;
+                                    seed6 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                    rangeRng3.seed = seed6;
+                                    baseConfDecayPower2 = baseConfDecayPower7 + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * (baseConfDecayPower4[1] - baseConfDecayPower7);
                                 }
                             }
                         }
                     }
                 default:
-                    var318 = 0.0;
+                    baseConfDecayPower2 = 0.0;
             }
         }
         var baseConfRadius: Dynamic = baseConf.radius;
-        var var456: Float;
+        var baseConfRadius2: Float;
         var rangeRng4: libs.Rand = null;
         var rangeDeterministic4: Bool = false;
         if (baseConfRadius == null) {
-            var456 = 0.0;
+            baseConfRadius2 = 0.0;
         } else {
             var typeof5: Type.ValueType = Type.typeof(baseConfRadius);
             switch (typeof5) {
                 case TInt, TFloat:
-                    var456 = cast(baseConfRadius, Float);
+                    baseConfRadius2 = cast(baseConfRadius, Float);
                 case TBool:
-                    var456 = (cast(baseConfRadius, Bool) == true ? 1.0 : 0.0);
+                    baseConfRadius2 = (cast(baseConfRadius, Bool) == true ? 1.0 : 0.0);
                 case TClass(var463):
                     if (var463 != hl.types.ArrayBase) {
                         if (var463 != String) {
-                            var456 = 0.0;
+                            baseConfRadius2 = 0.0;
                         } else {
-                            var var582: String = (baseConfRadius == null ? null : Std.string(baseConfRadius));
-                            var456 = cast(Std.parseInt("0x" + var582.substr(1, 999)), Int);
+                            var baseConfRadius3: String = (baseConfRadius == null ? null : Std.string(baseConfRadius));
+                            baseConfRadius2 = cast(Std.parseInt("0x" + baseConfRadius3.substr(1, 999)), Int);
                         }
                     } else {
-                        var var467: Array<Float>;
-                        var467 = baseConfRadius;
-                        if (var467.length == 1) {
+                        var baseConfRadius4: Array<Float>;
+                        baseConfRadius4 = baseConfRadius;
+                        if (baseConfRadius4.length == 1) {
                             if (!rangeDeterministic4 && !Cdb.NO_RANDOM) {
-                                var var480: Float;
-                                var480 = var467[0];
-                                var var489: Float;
+                                var baseConfRadiu: Float;
+                                baseConfRadiu = baseConfRadius4[0];
+                                var value10: Float;
                                 if (rangeRng4 == null) {
-                                    var489 = 0.9 + Math.random() * 0.20000000000000007;
+                                    value10 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var var494: Float;
-                                    var494 = (rangeRng4.seed * 16807.0) % 2147483647.0;
-                                    rangeRng4.seed = var494;
-                                    var489 = 0.9 + ((Std.int(var494) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var seed7: Float;
+                                    seed7 = (rangeRng4.seed * 16807.0) % 2147483647.0;
+                                    rangeRng4.seed = seed7;
+                                    value10 = 0.9 + ((Std.int(seed7) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var var506: Float;
-                                var506 = var480 * var489;
-                                var var521: Float = (Type.typeof(var467[0]) == Type.ValueType.TInt ? Std.int((var506 > 0.0 ? var506 + 0.5 : (var506 < 0.0 ? var506 - 0.5 : 0.0))) : var506);
-                                var456 = var521;
+                                var value11: Float;
+                                value11 = baseConfRadiu * value10;
+                                var value12: Float = (Type.typeof(baseConfRadius4[0]) == Type.ValueType.TInt ? Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) : value11);
+                                baseConfRadius2 = value12;
                             } else {
-                                var456 = var467[0];
+                                baseConfRadius2 = baseConfRadius4[0];
                             }
                         } else {
                             if (rangeDeterministic4) {
-                                var456 = (var467[0] + var467[1]) * 0.5;
+                                baseConfRadius2 = (baseConfRadius4[0] + baseConfRadius4[1]) * 0.5;
                             } else {
                                 if (rangeRng4 == null) {
-                                    var var539: Float;
-                                    var539 = var467[0];
-                                    var rangeUpper4: Float = var467[1];
-                                    var456 = var539 + Math.random() * (rangeUpper4 - var539);
+                                    var baseConfRadiu2: Float;
+                                    baseConfRadiu2 = baseConfRadius4[0];
+                                    var rangeUpper4: Float = baseConfRadius4[1];
+                                    baseConfRadius2 = baseConfRadiu2 + Math.random() * (rangeUpper4 - baseConfRadiu2);
                                 } else {
-                                    var var555: Float;
-                                    var555 = var467[0];
-                                    var var563: Float;
-                                    var563 = (rangeRng4.seed * 16807.0) % 2147483647.0;
-                                    rangeRng4.seed = var563;
-                                    var456 = var555 + ((Std.int(var563) & 1073741823) : Int) % 10007 / 10007.0 * (var467[1] - var555);
+                                    var baseConfRadiu3: Float;
+                                    baseConfRadiu3 = baseConfRadius4[0];
+                                    var seed8: Float;
+                                    seed8 = (rangeRng4.seed * 16807.0) % 2147483647.0;
+                                    rangeRng4.seed = seed8;
+                                    baseConfRadius2 = baseConfRadiu3 + ((Std.int(seed8) & 1073741823) : Int) % 10007 / 10007.0 * (baseConfRadius4[1] - baseConfRadiu3);
                                 }
                             }
                         }
                     }
                 default:
-                    var456 = 0.0;
+                    baseConfRadius2 = 0.0;
             }
         }
-        var var48: Null<Float> = var456;
+        var baseConfRadius5: Null<Float> = baseConfRadius2;
         var baseConfDepth: Dynamic = baseConf.depth;
-        var var594: Float;
+        var baseConfDepth2: Float;
         var rangeRng5: libs.Rand = null;
         var rangeDeterministic5: Bool = false;
         if (baseConfDepth == null) {
-            var594 = 0.0;
+            baseConfDepth2 = 0.0;
         } else {
             var typeof6: Type.ValueType = Type.typeof(baseConfDepth);
             switch (typeof6) {
                 case TInt, TFloat:
-                    var594 = cast(baseConfDepth, Float);
+                    baseConfDepth2 = cast(baseConfDepth, Float);
                 case TBool:
-                    var594 = (cast(baseConfDepth, Bool) == true ? 1.0 : 0.0);
+                    baseConfDepth2 = (cast(baseConfDepth, Bool) == true ? 1.0 : 0.0);
                 case TClass(var601):
                     if (var601 != hl.types.ArrayBase) {
                         if (var601 != String) {
-                            var594 = 0.0;
+                            baseConfDepth2 = 0.0;
                         } else {
-                            var var720: String = (baseConfDepth == null ? null : Std.string(baseConfDepth));
-                            var594 = cast(Std.parseInt("0x" + var720.substr(1, 999)), Int);
+                            var baseConfDepth3: String = (baseConfDepth == null ? null : Std.string(baseConfDepth));
+                            baseConfDepth2 = cast(Std.parseInt("0x" + baseConfDepth3.substr(1, 999)), Int);
                         }
                     } else {
-                        var var605: Array<Float>;
-                        var605 = baseConfDepth;
-                        if (var605.length == 1) {
+                        var baseConfDepth4: Array<Float>;
+                        baseConfDepth4 = baseConfDepth;
+                        if (baseConfDepth4.length == 1) {
                             if (!rangeDeterministic5 && !Cdb.NO_RANDOM) {
-                                var var618: Float;
-                                var618 = var605[0];
-                                var var627: Float;
+                                var baseConfDepth5: Float;
+                                baseConfDepth5 = baseConfDepth4[0];
+                                var value13: Float;
                                 if (rangeRng5 == null) {
-                                    var627 = 0.9 + Math.random() * 0.20000000000000007;
+                                    value13 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var var632: Float;
-                                    var632 = (rangeRng5.seed * 16807.0) % 2147483647.0;
-                                    rangeRng5.seed = var632;
-                                    var627 = 0.9 + ((Std.int(var632) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var seed9: Float;
+                                    seed9 = (rangeRng5.seed * 16807.0) % 2147483647.0;
+                                    rangeRng5.seed = seed9;
+                                    value13 = 0.9 + ((Std.int(seed9) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var var644: Float;
-                                var644 = var618 * var627;
-                                var var659: Float = (Type.typeof(var605[0]) == Type.ValueType.TInt ? Std.int((var644 > 0.0 ? var644 + 0.5 : (var644 < 0.0 ? var644 - 0.5 : 0.0))) : var644);
-                                var594 = var659;
+                                var value14: Float;
+                                value14 = baseConfDepth5 * value13;
+                                var value15: Float = (Type.typeof(baseConfDepth4[0]) == Type.ValueType.TInt ? Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) : value14);
+                                baseConfDepth2 = value15;
                             } else {
-                                var594 = var605[0];
+                                baseConfDepth2 = baseConfDepth4[0];
                             }
                         } else {
                             if (rangeDeterministic5) {
-                                var594 = (var605[0] + var605[1]) * 0.5;
+                                baseConfDepth2 = (baseConfDepth4[0] + baseConfDepth4[1]) * 0.5;
                             } else {
                                 if (rangeRng5 == null) {
-                                    var var677: Float;
-                                    var677 = var605[0];
-                                    var rangeUpper5: Float = var605[1];
-                                    var594 = var677 + Math.random() * (rangeUpper5 - var677);
+                                    var baseConfDepth6: Float;
+                                    baseConfDepth6 = baseConfDepth4[0];
+                                    var rangeUpper5: Float = baseConfDepth4[1];
+                                    baseConfDepth2 = baseConfDepth6 + Math.random() * (rangeUpper5 - baseConfDepth6);
                                 } else {
-                                    var var693: Float;
-                                    var693 = var605[0];
-                                    var var701: Float;
-                                    var701 = (rangeRng5.seed * 16807.0) % 2147483647.0;
-                                    rangeRng5.seed = var701;
-                                    var594 = var693 + ((Std.int(var701) & 1073741823) : Int) % 10007 / 10007.0 * (var605[1] - var693);
+                                    var baseConfDepth7: Float;
+                                    baseConfDepth7 = baseConfDepth4[0];
+                                    var seed10: Float;
+                                    seed10 = (rangeRng5.seed * 16807.0) % 2147483647.0;
+                                    rangeRng5.seed = seed10;
+                                    baseConfDepth2 = baseConfDepth7 + ((Std.int(seed10) & 1073741823) : Int) % 10007 / 10007.0 * (baseConfDepth4[1] - baseConfDepth7);
                                 }
                             }
                         }
                     }
                 default:
-                    var594 = 0.0;
+                    baseConfDepth2 = 0.0;
             }
         }
-        var lConf: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = { color: baseConfColor, intensity: var36, decayStart: var180, decayPower: var318, radius: var48, depth: var594 };
+        var lConf: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = { color: baseConfColor, intensity: baseConfIntensity8, decayStart: baseConfDecayStart2, decayPower: baseConfDecayPower2, radius: baseConfRadius5, depth: baseConfDepth2 };
         var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; } = Data.biome.byId.get(biomeKind);
-        var var55: Array<{ var color: Int; @:optional var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; @:optional var intensity: Dynamic; @:optional var radius: Dynamic; }> = ([] : Array<{ var color: Int; @:optional var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; @:optional var intensity: Dynamic; @:optional var radius: Dynamic; }>);
-        for (var60 in biome.lightColors) {
-            if (var60.conf == lightKind) {
-                var55.push(var60);
+        var list: Array<{ var color: Int; @:optional var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; @:optional var intensity: Dynamic; @:optional var radius: Dynamic; }> = ([] : Array<{ var color: Int; @:optional var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; @:optional var intensity: Dynamic; @:optional var radius: Dynamic; }>);
+        for (lightColor in biome.lightColors) {
+            if (lightColor.conf == lightKind) {
+                list.push(lightColor);
             }
         }
-        var biomeConf: { var color: Int; @:optional var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; @:optional var intensity: Dynamic; @:optional var radius: Dynamic; } = var55[0];
+        var biomeConf: { var color: Int; @:optional var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; @:optional var intensity: Dynamic; @:optional var radius: Dynamic; } = list[0];
         if (biomeConf != null) {
             lConf.color = biomeConf.color;
             if (biomeConf.intensity != null) {
@@ -470,14 +470,14 @@ class DynamicBiomeDisp extends BiomeDisp {
         var ratio: Float = this.getBlendRatioAt(light_.x, light_.y);
         var confColor: Int = conf.color;
         var conf2Color: Int = conf2.color;
-        var var54: Float = ((confColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var var61: Float = ((confColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var var66: Float = ((confColor & 255) : UInt) / (255 : UInt);
-        var var73: Float = ((conf2Color >>> 16 & 255) : UInt) / (255 : UInt);
-        var var80: Float = ((conf2Color >>> 8 & 255) : UInt) / (255 : UInt);
-        var var85: Float = ((conf2Color & 255) : UInt) / (255 : UInt);
-        var min2: Float = Math.min(1.0, Math.max(0.0, ratio));
-        light_.setColor(Std.int((var54 + (var73 - var54) * min2) * 255.0) << 16 | Std.int((var61 + (var80 - var61) * min2) * 255.0) << 8 | Std.int((var66 + (var85 - var66) * min2) * 255.0));
+        var value: Float = ((confColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var value2: Float = ((confColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var value3: Float = ((confColor & 255) : UInt) / (255 : UInt);
+        var value4: Float = ((conf2Color >>> 16 & 255) : UInt) / (255 : UInt);
+        var value5: Float = ((conf2Color >>> 8 & 255) : UInt) / (255 : UInt);
+        var value6: Float = ((conf2Color & 255) : UInt) / (255 : UInt);
+        var min: Float = Math.min(1.0, Math.max(0.0, ratio));
+        light_.setColor(Std.int((value + (value4 - value) * min) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min) * 255.0));
         var confIntensity: Float = cast(conf.intensity, Float);
         light_.shader.intensity = confIntensity + (cast(conf2.intensity, Float) - confIntensity) * ratio;
         var confDecayStart: Float = conf.decayStart;
@@ -487,8 +487,8 @@ class DynamicBiomeDisp extends BiomeDisp {
         var confRadius: Float = cast(conf.radius, Float);
         light_.set_range(confRadius + (cast(conf2.radius, Float) - confRadius) * ratio);
         var confDepth: Float = conf.depth;
-        var var134: Float = (conf2.depth - confDepth) * ratio;
-        light_.depth = confDepth + var134;
+        var value7: Float = (conf2.depth - confDepth) * ratio;
+        light_.depth = confDepth + value7;
         if (baseConf.disableWallShadows) {
             light_.visibilityGroup = 2;
         }
@@ -571,26 +571,26 @@ class DynamicBiomeDisp extends BiomeDisp {
         var ratio: Float = this.getViewportBlendRatio();
         var mainDustConfBigDustColor: Int = this.mainDustConf.bigDustColor;
         var otherDustConfBigDustColor: Int = this.otherDustConf.bigDustColor;
-        var var54: Float = ((mainDustConfBigDustColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var var61: Float = ((mainDustConfBigDustColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var var66: Float = ((mainDustConfBigDustColor & 255) : UInt) / (255 : UInt);
-        var var73: Float = ((otherDustConfBigDustColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var var80: Float = ((otherDustConfBigDustColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var var85: Float = ((otherDustConfBigDustColor & 255) : UInt) / (255 : UInt);
+        var value: Float = ((mainDustConfBigDustColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var value2: Float = ((mainDustConfBigDustColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var value3: Float = ((mainDustConfBigDustColor & 255) : UInt) / (255 : UInt);
+        var value4: Float = ((otherDustConfBigDustColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var value5: Float = ((otherDustConfBigDustColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var value6: Float = ((otherDustConfBigDustColor & 255) : UInt) / (255 : UInt);
         var min2: Float = Math.min(1.0, Math.max(0.0, ratio));
-        var bigDustColor: Int = Std.int((var54 + (var73 - var54) * min2) * 255.0) << 16 | Std.int((var61 + (var80 - var61) * min2) * 255.0) << 8 | Std.int((var66 + (var85 - var66) * min2) * 255.0);
+        var bigDustColor: Int = Std.int((value + (value4 - value) * min2) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min2) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min2) * 255.0);
         var mainDustConfBigDustAlpha: Float = this.mainDustConf.bigDustAlpha;
         var bigDustAlpha: Float = mainDustConfBigDustAlpha + (this.otherDustConf.bigDustAlpha - mainDustConfBigDustAlpha) * ratio;
         var mainDustConfSmallDustColor: Int = this.mainDustConf.smallDustColor;
         var otherDustConfSmallDustColor: Int = this.otherDustConf.smallDustColor;
-        var var117: Float = ((mainDustConfSmallDustColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var var124: Float = ((mainDustConfSmallDustColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var var129: Float = ((mainDustConfSmallDustColor & 255) : UInt) / (255 : UInt);
-        var var136: Float = ((otherDustConfSmallDustColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var var143: Float = ((otherDustConfSmallDustColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var var148: Float = ((otherDustConfSmallDustColor & 255) : UInt) / (255 : UInt);
+        var value7: Float = ((mainDustConfSmallDustColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var value8: Float = ((mainDustConfSmallDustColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var value9: Float = ((mainDustConfSmallDustColor & 255) : UInt) / (255 : UInt);
+        var value10: Float = ((otherDustConfSmallDustColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var value11: Float = ((otherDustConfSmallDustColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var value12: Float = ((otherDustConfSmallDustColor & 255) : UInt) / (255 : UInt);
         var min3: Float = Math.min(1.0, Math.max(0.0, ratio));
-        var smallDustColor: Int = Std.int((var117 + (var136 - var117) * min3) * 255.0) << 16 | Std.int((var124 + (var143 - var124) * min3) * 255.0) << 8 | Std.int((var129 + (var148 - var129) * min3) * 255.0);
+        var smallDustColor: Int = Std.int((value7 + (value10 - value7) * min3) * 255.0) << 16 | Std.int((value8 + (value11 - value8) * min3) * 255.0) << 8 | Std.int((value9 + (value12 - value9) * min3) * 255.0);
         var mainDustConfSmallDustAlpha: Float = this.mainDustConf.smallDustAlpha;
         var smallDustAlpha: Float = mainDustConfSmallDustAlpha + (this.otherDustConf.smallDustAlpha - mainDustConfSmallDustAlpha) * ratio;
         this.level.fx.biomeBase(bigDustColor, bigDustAlpha, smallDustColor, smallDustAlpha);
@@ -621,9 +621,9 @@ class DynamicBiomeDisp extends BiomeDisp {
             return;
         }
         if (this.camFog != null) {
-            var camFog2: h2d.Graphics = this.camFog;
-            if (camFog2 != null && camFog2.parent != null) {
-                camFog2.parent.removeChild(camFog2);
+            var camFog: h2d.Graphics = this.camFog;
+            if (camFog != null && camFog.parent != null) {
+                camFog.parent.removeChild(camFog);
             }
             this.camFogShader = null;
         }
@@ -652,62 +652,62 @@ class DynamicBiomeDisp extends BiomeDisp {
         var camFogShaderTopColor__: h3d.Vector = this.camFogShader.topColor;
         var mainCamFogConfTopColor: Int = this.mainCamFogConf.topColor;
         var otherCamFogConfTopColor: Int = this.otherCamFogConf.topColor;
-        var var34: Float = ((mainCamFogConfTopColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var var41: Float = ((mainCamFogConfTopColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var var46: Float = ((mainCamFogConfTopColor & 255) : UInt) / (255 : UInt);
-        var var53: Float = ((otherCamFogConfTopColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var var60: Float = ((otherCamFogConfTopColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var var65: Float = ((otherCamFogConfTopColor & 255) : UInt) / (255 : UInt);
+        var value: Float = ((mainCamFogConfTopColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var value2: Float = ((mainCamFogConfTopColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var value3: Float = ((mainCamFogConfTopColor & 255) : UInt) / (255 : UInt);
+        var value4: Float = ((otherCamFogConfTopColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var value5: Float = ((otherCamFogConfTopColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var value6: Float = ((otherCamFogConfTopColor & 255) : UInt) / (255 : UInt);
         var min2: Float = Math.min(1.0, Math.max(0.0, blend));
-        var var86: Int = Std.int((var34 + (var53 - var34) * min2) * 255.0) << 16 | Std.int((var41 + (var60 - var41) * min2) * 255.0) << 8 | Std.int((var46 + (var65 - var46) * min2) * 255.0);
+        var n: Int = Std.int((value + (value4 - value) * min2) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min2) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min2) * 255.0);
         var mainCamFogConfTopAlpha: Float = this.mainCamFogConf.topAlpha;
-        var var97: Int = var86 & 16777215 | Std.int((mainCamFogConfTopAlpha + (this.otherCamFogConf.topAlpha - mainCamFogConfTopAlpha) * blend) * 255.0) << 24;
-        camFogShaderTopColor__.x = (var97 >> 16 & 255) / 255.0;
-        camFogShaderTopColor__.y = (var97 >> 8 & 255) / 255.0;
-        camFogShaderTopColor__.z = (var97 & 255) / 255.0;
-        camFogShaderTopColor__.w = (var97 >>> 24) / 255.0;
+        var n2: Int = n & 16777215 | Std.int((mainCamFogConfTopAlpha + (this.otherCamFogConf.topAlpha - mainCamFogConfTopAlpha) * blend) * 255.0) << 24;
+        camFogShaderTopColor__.x = (n2 >> 16 & 255) / 255.0;
+        camFogShaderTopColor__.y = (n2 >> 8 & 255) / 255.0;
+        camFogShaderTopColor__.z = (n2 & 255) / 255.0;
+        camFogShaderTopColor__.w = (n2 >>> 24) / 255.0;
         var camFogShaderBotColor__: h3d.Vector = this.camFogShader.botColor;
         var mainCamFogConfBotColor: Int = this.mainCamFogConf.botColor;
         var otherCamFogConfBotColor: Int = this.otherCamFogConf.botColor;
-        var var135: Float = ((mainCamFogConfBotColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var var143: Float = ((mainCamFogConfBotColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var var149: Float = ((mainCamFogConfBotColor & 255) : UInt) / (255 : UInt);
-        var var157: Float = ((otherCamFogConfBotColor >>> 16 & 255) : UInt) / (255 : UInt);
-        var var165: Float = ((otherCamFogConfBotColor >>> 8 & 255) : UInt) / (255 : UInt);
-        var var171: Float = ((otherCamFogConfBotColor & 255) : UInt) / (255 : UInt);
+        var value7: Float = ((mainCamFogConfBotColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var value8: Float = ((mainCamFogConfBotColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var value9: Float = ((mainCamFogConfBotColor & 255) : UInt) / (255 : UInt);
+        var value10: Float = ((otherCamFogConfBotColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var value11: Float = ((otherCamFogConfBotColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var value12: Float = ((otherCamFogConfBotColor & 255) : UInt) / (255 : UInt);
         var min3: Float = Math.min(1.0, Math.max(0.0, blend));
-        var var200: Int = Std.int((var135 + (var157 - var135) * min3) * 255.0) << 16 | Std.int((var143 + (var165 - var143) * min3) * 255.0) << 8 | Std.int((var149 + (var171 - var149) * min3) * 255.0);
+        var n3: Int = Std.int((value7 + (value10 - value7) * min3) * 255.0) << 16 | Std.int((value8 + (value11 - value8) * min3) * 255.0) << 8 | Std.int((value9 + (value12 - value9) * min3) * 255.0);
         var mainCamFogConfBotAlpha: Float = this.mainCamFogConf.botAlpha;
-        var var215: Int = var200 & 16777215 | Std.int((mainCamFogConfBotAlpha + (this.otherCamFogConf.botAlpha - mainCamFogConfBotAlpha) * blend) * 255.0) << 24;
-        camFogShaderBotColor__.x = (var215 >> 16 & 255) / 255.0;
-        camFogShaderBotColor__.y = (var215 >> 8 & 255) / 255.0;
-        camFogShaderBotColor__.z = (var215 & 255) / 255.0;
-        camFogShaderBotColor__.w = (var215 >>> 24) / 255.0;
+        var n4: Int = n3 & 16777215 | Std.int((mainCamFogConfBotAlpha + (this.otherCamFogConf.botAlpha - mainCamFogConfBotAlpha) * blend) * 255.0) << 24;
+        camFogShaderBotColor__.x = (n4 >> 16 & 255) / 255.0;
+        camFogShaderBotColor__.y = (n4 >> 8 & 255) / 255.0;
+        camFogShaderBotColor__.z = (n4 & 255) / 255.0;
+        camFogShaderBotColor__.w = (n4 >>> 24) / 255.0;
     }
 
     public function updateAmbientLight(): Void {
         var blendRatio: Float = this.getViewportBlendRatio();
         var mainBiomeAmbient: Int = this.mainBiome.ambient;
         var otherBiomeAmbient: Int = this.otherBiome.ambient;
-        var var38: Float = ((mainBiomeAmbient >>> 16 & 255) : UInt) / (255 : UInt);
-        var var45: Float = ((mainBiomeAmbient >>> 8 & 255) : UInt) / (255 : UInt);
-        var var50: Float = ((mainBiomeAmbient & 255) : UInt) / (255 : UInt);
-        var var57: Float = ((otherBiomeAmbient >>> 16 & 255) : UInt) / (255 : UInt);
-        var var64: Float = ((otherBiomeAmbient >>> 8 & 255) : UInt) / (255 : UInt);
-        var var69: Float = ((otherBiomeAmbient & 255) : UInt) / (255 : UInt);
-        var min2: Float = Math.min(1.0, Math.max(0.0, blendRatio));
-        var ambientColorLerped: Int = Std.int((var38 + (var57 - var38) * min2) * 255.0) << 16 | Std.int((var45 + (var64 - var45) * min2) * 255.0) << 8 | Std.int((var50 + (var69 - var50) * min2) * 255.0);
+        var value: Float = ((mainBiomeAmbient >>> 16 & 255) : UInt) / (255 : UInt);
+        var value2: Float = ((mainBiomeAmbient >>> 8 & 255) : UInt) / (255 : UInt);
+        var value3: Float = ((mainBiomeAmbient & 255) : UInt) / (255 : UInt);
+        var value4: Float = ((otherBiomeAmbient >>> 16 & 255) : UInt) / (255 : UInt);
+        var value5: Float = ((otherBiomeAmbient >>> 8 & 255) : UInt) / (255 : UInt);
+        var value6: Float = ((otherBiomeAmbient & 255) : UInt) / (255 : UInt);
+        var min: Float = Math.min(1.0, Math.max(0.0, blendRatio));
+        var ambientColorLerped: Int = Std.int((value + (value4 - value) * min) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min) * 255.0);
         var mainBiomeAmbientScale: Float = cast(this.mainBiome.ambientScale, Float);
         var ambientScale: Float = mainBiomeAmbientScale + (cast(this.otherBiome.ambientScale, Float) - mainBiomeAmbientScale) * blendRatio;
-        var var96: Float = ambientScale / 255.0;
-        var var101: Float = (ambientColorLerped >> 16 & 255) * var96;
-        var var106: Float = (ambientColorLerped >> 8 & 255) * var96;
-        var var109: Float = (ambientColorLerped & 255) * var96;
-        var var110: Float = (ambientColorLerped >>> 24) * var96;
+        var value7: Float = ambientScale / 255.0;
+        var x: Float = (ambientColorLerped >> 16 & 255) * value7;
+        var y: Float = (ambientColorLerped >> 8 & 255) * value7;
+        var z: Float = (ambientColorLerped & 255) * value7;
+        var value8: Float = (ambientColorLerped >>> 24) * value7;
         var scrollerAmbientLight: h3d.Vector = this.level.scroller.ambientLight;
-        scrollerAmbientLight.x = var101;
-        scrollerAmbientLight.y = var106;
-        scrollerAmbientLight.z = var109;
+        scrollerAmbientLight.x = x;
+        scrollerAmbientLight.y = y;
+        scrollerAmbientLight.z = z;
         scrollerAmbientLight.w = ambientScale;
     }
 
@@ -715,23 +715,23 @@ class DynamicBiomeDisp extends BiomeDisp {
         var blendRatio: Float = this.getViewportBlendRatio();
         var mainBiomeCelShadow: Int = this.mainBiome.celShadow;
         var otherBiomeCelShadow: Int = this.otherBiome.celShadow;
-        var var33: Float = ((mainBiomeCelShadow >>> 16 & 255) : UInt) / (255 : UInt);
-        var var40: Float = ((mainBiomeCelShadow >>> 8 & 255) : UInt) / (255 : UInt);
-        var var45: Float = ((mainBiomeCelShadow & 255) : UInt) / (255 : UInt);
-        var var52: Float = ((otherBiomeCelShadow >>> 16 & 255) : UInt) / (255 : UInt);
-        var var59: Float = ((otherBiomeCelShadow >>> 8 & 255) : UInt) / (255 : UInt);
-        var var64: Float = ((otherBiomeCelShadow & 255) : UInt) / (255 : UInt);
-        var min2: Float = Math.min(1.0, Math.max(0.0, blendRatio));
-        var var86: Float = var33 + (var52 - var33) * min2;
-        var var87: Float = var40 + (var59 - var40) * min2;
-        var var88: Float = var45 + (var64 - var45) * min2;
-        var shadowColorBlend: Int = Std.int(var86 * 255.0) << 16 | Std.int(var87 * 255.0) << 8 | Std.int(var88 * 255.0);
+        var value: Float = ((mainBiomeCelShadow >>> 16 & 255) : UInt) / (255 : UInt);
+        var value2: Float = ((mainBiomeCelShadow >>> 8 & 255) : UInt) / (255 : UInt);
+        var value3: Float = ((mainBiomeCelShadow & 255) : UInt) / (255 : UInt);
+        var value4: Float = ((otherBiomeCelShadow >>> 16 & 255) : UInt) / (255 : UInt);
+        var value5: Float = ((otherBiomeCelShadow >>> 8 & 255) : UInt) / (255 : UInt);
+        var value6: Float = ((otherBiomeCelShadow & 255) : UInt) / (255 : UInt);
+        var min: Float = Math.min(1.0, Math.max(0.0, blendRatio));
+        var value7: Float = value + (value4 - value) * min;
+        var value8: Float = value2 + (value5 - value2) * min;
+        var value9: Float = value3 + (value6 - value3) * min;
+        var shadowColorBlend: Int = Std.int(value7 * 255.0) << 16 | Std.int(value8 * 255.0) << 8 | Std.int(value9 * 255.0);
         var scrollerShadowColor: h3d.Vector = this.level.scroller.shadowColor;
-        var var92: Int = -16777216 | shadowColorBlend;
+        var n: Int = -16777216 | shadowColorBlend;
         scrollerShadowColor.x = ((-16777216 | shadowColorBlend) >> 16 & 255) / 255.0;
-        scrollerShadowColor.y = (var92 >> 8 & 255) / 255.0;
-        scrollerShadowColor.z = (var92 & 255) / 255.0;
-        scrollerShadowColor.w = (var92 >>> 24) / 255.0;
+        scrollerShadowColor.y = (n >> 8 & 255) / 255.0;
+        scrollerShadowColor.z = (n & 255) / 255.0;
+        scrollerShadowColor.w = (n >>> 24) / 255.0;
     }
 
     public function updateAmbientFog(): Void {
@@ -740,26 +740,26 @@ class DynamicBiomeDisp extends BiomeDisp {
         this.level.scroller.fogFactor = mainBiomeFogScale + (this.otherBiome.fogScale - mainBiomeFogScale) * blendRatio;
         var mainBiomeFog: UInt = this.mainBiome.fog;
         var otherBiomeFog: UInt = this.otherBiome.fog;
-        var var43: Float = (mainBiomeFog >>> 16 & 255) / (255 : UInt);
-        var var50: Float = (mainBiomeFog >>> 8 & 255) / (255 : UInt);
-        var var55: Float = (mainBiomeFog & 255) / (255 : UInt);
-        var var62: Float = (otherBiomeFog >>> 16 & 255) / (255 : UInt);
-        var var69: Float = (otherBiomeFog >>> 8 & 255) / (255 : UInt);
-        var var74: Float = (otherBiomeFog & 255) / (255 : UInt);
-        var min2: Float = Math.min(1.0, Math.max(0.0, blendRatio));
-        var rtMix0 = (var43 + (var62 - var43) * min2);
-        var rtMix1 = (var50 + (var69 - var50) * min2);
-        var rtMix2 = (var55 + (var74 - var55) * min2);
+        var value: Float = (mainBiomeFog >>> 16 & 255) / (255 : UInt);
+        var value2: Float = (mainBiomeFog >>> 8 & 255) / (255 : UInt);
+        var value3: Float = (mainBiomeFog & 255) / (255 : UInt);
+        var value4: Float = (otherBiomeFog >>> 16 & 255) / (255 : UInt);
+        var value5: Float = (otherBiomeFog >>> 8 & 255) / (255 : UInt);
+        var value6: Float = (otherBiomeFog & 255) / (255 : UInt);
+        var min: Float = Math.min(1.0, Math.max(0.0, blendRatio));
+        var rtMix0 = (value + (value4 - value) * min);
+        var rtMix1 = (value2 + (value5 - value2) * min);
+        var rtMix2 = (value3 + (value6 - value3) * min);
         var rtScale0 = rtMix0 * 255.0;
         var rtScale1 = rtMix1 * 255.0;
         var rtScale2 = rtMix2 * 255.0;
         var fogColorBlend: Int = Std.int(rtScale0) << 16 | Std.int(rtScale1) << 8 | Std.int(rtScale2);
         var scrollerFogColor: h3d.Vector = this.level.scroller.fogColor;
-        var var99: Int = -16777216 | fogColorBlend;
-        scrollerFogColor.x = (var99 >> 16 & 255) / 255.0;
-        scrollerFogColor.y = (var99 >> 8 & 255) / 255.0;
-        scrollerFogColor.z = (var99 & 255) / 255.0;
-        scrollerFogColor.w = (var99 >>> 24) / 255.0;
+        var n: Int = -16777216 | fogColorBlend;
+        scrollerFogColor.x = (n >> 16 & 255) / 255.0;
+        scrollerFogColor.y = (n >> 8 & 255) / 255.0;
+        scrollerFogColor.z = (n & 255) / 255.0;
+        scrollerFogColor.w = (n >>> 24) / 255.0;
         var fogColor__2: h3d.Vector = RecoveredField.read(this.level.scroller.lightCombine.shader, (null : CombineLight)).fogColor;
         var scrollerFogColor2: h3d.Vector = this.level.scroller.fogColor;
         fogColor__2.x = scrollerFogColor2.x;
@@ -772,21 +772,21 @@ class DynamicBiomeDisp extends BiomeDisp {
         var blendRatio: Float = this.getViewportBlendRatio();
         var mainBiomeSmoke: Int = this.mainBiome.smoke;
         var otherBiomeSmoke: Int = this.otherBiome.smoke;
-        var var41: Float = ((mainBiomeSmoke >>> 16 & 255) : UInt) / (255 : UInt);
-        var var48: Float = ((mainBiomeSmoke >>> 8 & 255) : UInt) / (255 : UInt);
-        var var53: Float = ((mainBiomeSmoke & 255) : UInt) / (255 : UInt);
-        var var60: Float = ((otherBiomeSmoke >>> 16 & 255) : UInt) / (255 : UInt);
-        var var67: Float = ((otherBiomeSmoke >>> 8 & 255) : UInt) / (255 : UInt);
-        var var72: Float = ((otherBiomeSmoke & 255) : UInt) / (255 : UInt);
-        var min2: Float = Math.min(1.0, Math.max(0.0, blendRatio));
-        var smokeColorLerped: Int = Std.int((var41 + (var60 - var41) * min2) * 255.0) << 16 | Std.int((var48 + (var67 - var48) * min2) * 255.0) << 8 | Std.int((var53 + (var72 - var53) * min2) * 255.0);
-        var var94: Int = -16777216 | smokeColorLerped;
-        this.smokeColor = new h3d.Vector((var94 >> 16 & 255) * 0.00392156862745098, (var94 >> 8 & 255) * 0.00392156862745098, (var94 & 255) * 0.00392156862745098, (var94 >>> 24) * 0.00392156862745098);
+        var value: Float = ((mainBiomeSmoke >>> 16 & 255) : UInt) / (255 : UInt);
+        var value2: Float = ((mainBiomeSmoke >>> 8 & 255) : UInt) / (255 : UInt);
+        var value3: Float = ((mainBiomeSmoke & 255) : UInt) / (255 : UInt);
+        var value4: Float = ((otherBiomeSmoke >>> 16 & 255) : UInt) / (255 : UInt);
+        var value5: Float = ((otherBiomeSmoke >>> 8 & 255) : UInt) / (255 : UInt);
+        var value6: Float = ((otherBiomeSmoke & 255) : UInt) / (255 : UInt);
+        var min: Float = Math.min(1.0, Math.max(0.0, blendRatio));
+        var smokeColorLerped: Int = Std.int((value + (value4 - value) * min) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min) * 255.0);
+        var n: Int = -16777216 | smokeColorLerped;
+        this.smokeColor = new h3d.Vector((n >> 16 & 255) * 0.00392156862745098, (n >> 8 & 255) * 0.00392156862745098, (n & 255) * 0.00392156862745098, (n >>> 24) * 0.00392156862745098);
         var tgSmokeColor: h3d.Vector = this.tgSmoke.color;
-        var smokeColor2: h3d.Vector = this.smokeColor;
-        tgSmokeColor.x = smokeColor2.x;
-        tgSmokeColor.y = smokeColor2.y;
-        tgSmokeColor.z = smokeColor2.z;
-        tgSmokeColor.w = smokeColor2.w;
+        var smokeColor: h3d.Vector = this.smokeColor;
+        tgSmokeColor.x = smokeColor.x;
+        tgSmokeColor.y = smokeColor.y;
+        tgSmokeColor.z = smokeColor.z;
+        tgSmokeColor.w = smokeColor.w;
     }
 }

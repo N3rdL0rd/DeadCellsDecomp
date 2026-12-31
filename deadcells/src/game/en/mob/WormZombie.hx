@@ -40,37 +40,37 @@ class WormZombie extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
-        if (var18) {
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        if (flag) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
-        if (var18) {
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -92,15 +92,15 @@ class WormZombie extends en.Mob {
 
     public override function reveal(): Void {
         super.reveal();
-        var play2: AnimManager = this.spr.get_anim().play("rise", null, null);
-        var var31: Float = 0.6 + Math.random() * 0.09999999999999998;
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = var31;
+        var play: AnimManager = this.spr.get_anim().play("rise", null, null);
+        var speed: Float = 0.6 + Math.random() * 0.09999999999999998;
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = speed;
         }
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
     }
 
     public override function get_shootX(): Float {
@@ -165,49 +165,49 @@ class WormZombie extends en.Mob {
             atk1.addFrontRect(range, 3.0, inf1.props.distance, null, null);
             atk1.addAboveRect(range, 8.0, cast 2, true);
             atk1.canUse = () -> {
-        var var9: LevelMap;
+        var levelMap: LevelMap;
         var cx3: Int;
         var cy2: Int;
-        var var14: Float;
-        var var70: LevelMap;
-        var var74: Int;
-        var var76: Int;
-        var var19: Bool;
+        var value: Float;
+        var levelMap2: LevelMap;
+        var n: Int;
+        var n2: Int;
+        var dir2: Bool;
         if ((this._level != null) && ((this._level == null ? null : this._level.map) != null)) {
-            var19 = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+            dir2 = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
                 var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
                 var slopeX: Int = this.cx;
                 var slopeY: Int = this.cy;
                 slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
             });
         } else {
-            var19 = false;
+            dir2 = false;
         }
-        return var19 && this.countChildren() < cast(inf1.props.max, Int);
+        return dir2 && this.countChildren() < cast(inf1.props.max, Int);
     };
             atk1.dynOnChargeStart = () -> {
-        var loop2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
         atk1.playChargeSfx(null, null);
         return;
     };
             atk1.dynOnAttackAnim = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
         atk1.playReleaseSfx(null, null);
         return;
     };
             atk1.dynOnCharging = function(_arg: Float) {
-        var owner9442 = this.aTarget;
-        var var19: Int = (((this.cx + this.xr) * 24.0 > (owner9442.cx + owner9442.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var19) {
-            this.onDirChange(var19);
+        var owner = this.aTarget;
+        var dir2: Int = (((this.cx + this.xr) * 24.0 > (owner.cx + owner.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var19;
+        @:bypassAccessor this.dir = dir2;
     };
             atk1.dynOnExecute = (inf) -> {
         var g: en.gr.EnemyGrenadeWorm = new en.gr.EnemyGrenadeWorm(this, null);
@@ -218,12 +218,12 @@ class WormZombie extends en.Mob {
         g.triggerOnGround = true;
         g.triggerOnTouchOpponent = true;
         g.onTrigger = () -> {
-        var var32: Bool;
-        var var84: Float;
-        var var92: Float;
-        var var104: Float;
-        var var110: Float;
-        var var118: Float;
+        var flag: Bool;
+        var value2: Float;
+        var value3: Float;
+        var value4: Float;
+        var value5: Float;
+        var value6: Float;
         var dir: Int;
         var worm: en.mob.S_Worm = new en.mob.S_Worm(this._level, g.cx, g.cy, "S_Worm", Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
         worm.init();
@@ -238,20 +238,20 @@ class WormZombie extends en.Mob {
         this._level.fx.dirtExplosion((worm.cx + worm.xr) * 24.0, (worm.cy + worm.yr) * 24.0 - worm.hei * 0.5, 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
         var hero2: en.Hero = pr.Game.ME.hero;
         if (hero2 == null) {
-            var32 = false;
+            flag = false;
         } else {
             if (hero2 == null) {
-                var84 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var92 = (g.cx + g.xr) * 24.0;
-                var104 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                var110 = (hero2.cx + hero2.xr) * 24.0;
-                var118 = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
-                var84 = (var92 - var110) * (var92 - var110) + (var104 - var118) * (var104 - var118);
+                value3 = (g.cx + g.xr) * 24.0;
+                value4 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                value5 = (hero2.cx + hero2.xr) * 24.0;
+                value6 = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
+                value2 = (value3 - value5) * (value3 - value5) + (value4 - value6) * (value4 - value6);
             }
-            var32 = var84 <= (g.radius + hero2.radius) * (g.radius + hero2.radius);
+            flag = value2 <= (g.radius + hero2.radius) * (g.radius + hero2.radius);
         }
-        if (var32) {
+        if (flag) {
             var hero3: en.Hero = pr.Game.ME.hero;
             if (hero3 == null) {
                 dir = g.dir;
@@ -266,12 +266,12 @@ class WormZombie extends en.Mob {
         return;
     };
             atk1.dynNeedFacing = function(): Bool {
-        var var16: Float;
-        var var4: Float = this.aTarget.cy - this.cy;
-        if ((var4 < 0.0 ? -var4 : var4) >= 2.0) {
-            var var15: Float = this.cx - this.aTarget.cx;
-            var16 = (var15 < 0.0 ? -var15 : var15);
-            return var16 >= 2.0;
+        var value7: Float;
+        var value8: Float = this.aTarget.cy - this.cy;
+        if ((value8 < 0.0 ? -value8 : value8) >= 2.0) {
+            var value9: Float = this.cx - this.aTarget.cx;
+            value7 = (value9 < 0.0 ? -value9 : value9);
+            return value7 >= 2.0;
         }
         return false;
     };

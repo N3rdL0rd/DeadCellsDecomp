@@ -40,14 +40,14 @@ class ScoringGuy extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var random2: Int = Std.random(2);
-        var var28: String = switch (random2) {
+        var random: Int = Std.random(2);
+        var str: String = switch (random) {
             case 0: GetText.inlineL113(Lang.t, "Il parait qu'être maudit peut valoir le coup...", null);
             case 1: GetText.inlineL113(Lang.t, "J'ai cru entendre dire que les monstres sont de plus en plus belliqueux à mesure qu'on s'approche de la fin...", null);
             default: GetText.inlineL113(Lang.t, "Apparemment, des choses sont cachés dans les murs. Peut-être que ça vaut VRAIMENT le coup de les scruter.", null);
         }
         if (this.life > 0 && !this.destroyed) {
-            super.say(var28, null, null, null);
+            super.say(str, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -55,8 +55,8 @@ class ScoringGuy extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var20: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -68,8 +68,8 @@ class ScoringGuy extends en.inter.Npc {
         if (this.progress == 0) {
             var gc: GameCinematic = new GameCinematic();
             var onComplete: (Void -> Void) = function() {
-        var var2: User = (this._level == null ? null : this._level.game.user);
-        var2.global_incNpcProgress(this.npcId);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.global_incNpcProgress(this.npcId);
         this.h.spr.get_anim().stopWithStateAnims();
         this.closeAllSays();
         this._level.viewport.track(this.h, null);

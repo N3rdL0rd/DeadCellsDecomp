@@ -22,26 +22,26 @@ class FlipPF extends en.LevelTrap {
         this.xr = (width % 2 == 0 ? 0.0 : 0.5);
         this.yr = 0.5;
         this.closed = true;
-        var var12: LevelMap = (this._level == null ? null : this._level.map);
-        var12.removeSpot(14, this.xLeft, cy);
-        var var27: LevelMap = (this._level == null ? null : this._level.map);
-        var27.removeSpot(15, this.xRight, cy);
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        levelMap.removeSpot(14, this.xLeft, cy);
+        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+        levelMap2.removeSpot(15, this.xRight, cy);
         var spY: Int = cy + 1;
-        var var33: LevelMap = (this._level == null ? null : this._level.map);
-        var33.removeSpot(14, this.xLeft, spY);
-        var var38: LevelMap = (this._level == null ? null : this._level.map);
-        var38.removeSpot(15, this.xRight, spY);
+        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+        levelMap3.removeSpot(14, this.xLeft, spY);
+        var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+        levelMap4.removeSpot(15, this.xRight, spY);
         spY = cy + 2;
-        var var44: LevelMap = (this._level == null ? null : this._level.map);
-        var44.removeSpot(14, this.xLeft, spY);
-        var var49: LevelMap = (this._level == null ? null : this._level.map);
-        var49.removeSpot(15, this.xRight, spY);
-        var var56: Int = this.xRight + 1;
-        for (x in this.xLeft...var56) {
-            var var58: LevelMap = (this._level == null ? null : this._level.map);
-            var58.addSpot(25, x, cy - 1);
-            var var62: LevelMap = (this._level == null ? null : this._level.map);
-            var62.addSpot(25, x, cy);
+        var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+        levelMap5.removeSpot(14, this.xLeft, spY);
+        var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+        levelMap6.removeSpot(15, this.xRight, spY);
+        var n: Int = this.xRight + 1;
+        for (x in this.xLeft...n) {
+            var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap7.addSpot(25, x, cy - 1);
+            var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap8.addSpot(25, x, cy);
         }
         this.setCollisionState(true);
     }

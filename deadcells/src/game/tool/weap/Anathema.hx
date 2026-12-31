@@ -10,8 +10,8 @@ class Anathema extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - cast(this.itemInf.props.height, Float);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - cast(this.itemInf.props.height, Float);
     }
 
     public override function updateAmmoHud(): Void {
@@ -57,20 +57,20 @@ class Anathema extends tool.Cooldown.Weapon {
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         if (cinf.animId != null) {
-            var play2: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null);
-            play2.play("SacrificeB", 1, true);
-            var a: AnimManager = play2.stopOnLastFrame();
-            var var16: Float;
+            var play: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null);
+            play.play("SacrificeB", 1, true);
+            var a: AnimManager = play.stopOnLastFrame();
+            var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float;
                 cinfAnimSpd = cast(cinf.animSpd, Float);
-                var16 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
+                cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
-                var16 = 1.0;
+                cinfAnimSpd2 = 1.0;
             }
-            var var35: Float = var16 * super.get_curSkill().getCastSpeed();
+            var speed: Float = cinfAnimSpd2 * super.get_curSkill().getCastSpeed();
             if (!a.destroyed && a.stack.length > 0) {
-                a.stack[a.stack.length - 1].speed = var35;
+                a.stack[a.stack.length - 1].speed = speed;
             }
             if (cinf.animSpd != null && cast(cinf.animSpd, Float) < 0.0) {
                 a.reverse();

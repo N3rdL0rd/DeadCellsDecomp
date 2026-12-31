@@ -80,9 +80,9 @@ class LeaderboardPanel extends Process {
         line.set_paddingTop(Std.int(2.0 * this.get_pixelScale()));
         line.set_paddingBottom(Std.int(2.0 * this.get_pixelScale()));
         line.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        var var33: Int = Std.int(Std.int(this.get_pixelScale() * 8.0) * 0.5);
-        line.set_paddingLeft(var33);
-        line.set_paddingRight(var33);
+        var n: Int = Std.int(Std.int(this.get_pixelScale() * 8.0) * 0.5);
+        line.set_paddingLeft(n);
+        line.set_paddingRight(n);
         line.set_minWidth(line.set_maxWidth(wid));
         if (alt) {
             line.set_backgroundTile(this.altTile);
@@ -100,15 +100,15 @@ class LeaderboardPanel extends Process {
         lblName.autoCharset(null);
         var lblScore: Text = Assets.makeText(Std.string(score), color, true, line);
         var stateIcon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile(icon, 0, 0.0, 0.0, null), line);
-        var var61: Float = this.get_pixelScale() * 0.5;
-        stateIcon.scaleX = var61;
-        stateIcon.scaleY = var61;
+        var scaleX: Float = this.get_pixelScale() * 0.5;
+        stateIcon.scaleX = scaleX;
+        stateIcon.scaleY = scaleX;
         line.getProperties(stateIcon).verticalAlign = h2d.Flow.FlowAlign.Bottom;
-        var var68: Int = Std.int(this.get_pixelScale() * 2.0);
-        line.getProperties(stateIcon).paddingLeft = var68;
+        var paddingLeft: Int = Std.int(this.get_pixelScale() * 2.0);
+        line.getProperties(stateIcon).paddingLeft = paddingLeft;
         line.getProperties(lblRank).minWidth = Std.int(wid * 0.18);
-        var var81: Int = Std.int(wid * 0.67 - stateIcon.tile.width * stateIcon.scaleX);
-        line.getProperties(lblName).minWidth = var81;
+        var minWidth: Int = Std.int(wid * 0.67 - stateIcon.tile.width * stateIcon.scaleX);
+        line.getProperties(lblName).minWidth = minWidth;
         line.getProperties(lblScore).minWidth = Std.int(wid * 0.15);
         var maxNameWid: Float = cast(line.getProperties(lblName).minWidth, Int) / lblName.scaleX;
         var curNameWid: Int = lblName.get_textWidth();
@@ -238,8 +238,8 @@ class LeaderboardPanel extends Process {
             o.y = y;
         }
         super.onResize();
-        var var73: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var wid: Int = Std.int((var73 * 0.4));
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var wid: Int = Std.int((customStageWidth * 0.4));
         var wasInvisible: Bool = true;
         if (this.root != null) {
             wasInvisible = this.root.visible;
@@ -270,46 +270,46 @@ class LeaderboardPanel extends Process {
         var rightIcon: ControlIcon = new ControlIcon(cast 0, cast 0, this.daysFlow);
         rightIcon.setAction(23);
         this.daysFlow.getProperties(leftIcon).horizontalAlign = h2d.Flow.FlowAlign.Left;
-        var var128: Int = Std.int(this.get_pixelScale() * 50.0);
-        this.daysFlow.getProperties(leftIcon).paddingLeft = var128;
+        var paddingLeft: Int = Std.int(this.get_pixelScale() * 50.0);
+        this.daysFlow.getProperties(leftIcon).paddingLeft = paddingLeft;
         this.daysFlow.getProperties(this.dateCont).horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.daysFlow.getProperties(rightIcon).horizontalAlign = h2d.Flow.FlowAlign.Right;
-        var var24: Int = Std.int(this.get_pixelScale() * 50.0);
-        this.daysFlow.getProperties(rightIcon).paddingRight = var24;
+        var customStageHeight: Int = Std.int(this.get_pixelScale() * 50.0);
+        this.daysFlow.getProperties(rightIcon).paddingRight = customStageHeight;
         this.mainFlow.addSpacing(Std.int(this.get_pixelScale() * 10.0));
         var cont: h2d.Object = new h2d.Object(this.mainFlow);
-        var var153: Int = Std.int(this.get_pixelScale() * 10.0);
-        var24 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        var24 = (var24 > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var scrollerHei: Float = var24 * 0.55;
-        this.scrollerCont = UIBox.drawBoxMain(var153, Std.int(scrollerHei), 0, 0, 856613, null);
+        var n: Int = Std.int(this.get_pixelScale() * 10.0);
+        customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
+        customStageHeight = (customStageHeight > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var scrollerHei: Float = customStageHeight * 0.55;
+        this.scrollerCont = UIBox.drawBoxMain(n, Std.int(scrollerHei), 0, 0, 856613, null);
         cont.addChild(this.scrollerCont);
-        var var163: Null<Float> = 0.5;
-        var var54: Null<Float> = 0.5;
-        var zzSmooth0: Null<Bool> = null;
-        if (var54 == null) {
-            var54 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        var zzSmooth: Null<Bool> = null;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var163 == null) {
-            var163 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
         if (cont != null) {
             cont.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var163, Float);
-        pivot2.centerFactorY = cast(var54, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.scrollerHnd = hSprite;
-        var scrollerHnd2: HSprite = this.scrollerHnd;
+        var scrollerHnd: HSprite = this.scrollerHnd;
         var pixelScale: Float = this.get_pixelScale();
-        scrollerHnd2.scaleX = pixelScale;
-        scrollerHnd2.scaleY = pixelScale;
+        scrollerHnd.scaleX = pixelScale;
+        scrollerHnd.scaleY = pixelScale;
         var scrollerCont3: UIBox = this.scrollerCont;
         this.entryWid = wid - (scrollerCont3.wid + Std.int(scrollerCont3.padH * scrollerCont3.get_pixelScale()) * 2) - (Std.int(this.get_pixelScale() * 8.0) >> 1);
         var scrollerCont2: UIBox = this.scrollerCont;
@@ -317,8 +317,8 @@ class LeaderboardPanel extends Process {
         this.entryMask = new h2d.Mask(this.entryWid, entriesHei, cont);
         this.entryFlow = new h2d.Flow(this.entryMask);
         this.entryFlow.set_isVertical(true);
-        var entryMask2: h2d.Mask = this.entryMask;
-        entryMask2.x = wid - this.entryWid;
+        var entryMask: h2d.Mask = this.entryMask;
+        entryMask.x = wid - this.entryWid;
         if (!this.loading) {
             this.renderData();
         }
@@ -326,20 +326,20 @@ class LeaderboardPanel extends Process {
         this.mainFlow.reflow();
         var outerWid: Int = this.mainFlow.get_outerWidth();
         var outerHei: Int = this.mainFlow.get_outerHeight();
-        var mainFlow2: FlowBox = this.mainFlow;
-        var var224: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        mainFlow2.x = 0.0;
-        mainFlow2.y = var224 * 0.44 - (outerHei >> 1);
+        var mainFlow: FlowBox = this.mainFlow;
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        mainFlow.x = 0.0;
+        mainFlow.y = customStageHeight2 * 0.44 - (outerHei >> 1);
         var root3: h2d.Layers = this.root;
-        var var254: Float;
+        var x2: Float;
         if (this.visible) {
-            var var242: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var254 = var242 - this.mainFlow.get_outerWidth() + Std.int(this.get_pixelScale() * 8.0);
+            var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            x2 = customStageWidth2 - this.mainFlow.get_outerWidth() + Std.int(this.get_pixelScale() * 8.0);
         } else {
-            var var259: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var254 = var259;
+            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            x2 = customStageWidth3;
         }
-        root3.x = var254;
+        root3.x = x2;
         root3.y = 0.0;
         this.loadingLabel = Assets.makeText(GetText.inlineL113(Lang.t, "Chargement...", null), null, true, this.entryMask);
         setPos(this.loadingLabel, this.entryMask.width - Std.int(this.loadingLabel.get_textWidth() * this.loadingLabel.scaleX) >> 1, this.entryMask.height - Std.int(this.loadingLabel.get_textHeight() * this.loadingLabel.scaleY) >> 1);
@@ -350,23 +350,23 @@ class LeaderboardPanel extends Process {
         if (!this.isLocked) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction211: Int = 26;
-            var var153: Bool = controller2.isDown(26);
-            var var342: Bool;
-            if (!var153) {
+            var isDown: Bool = controller2.isDown(26);
+            var flag: Bool;
+            if (!isDown) {
                 var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
-                var var158: Int;
-                var158 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n: Int;
+                n = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int>;
                 cameraSticks = controller3.getCameraSticks(true);
                 var rightDeadZone2: Null<Float>;
                 rightDeadZone2 = controller3.rightDeadZone;
-                var var175: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, var158);
-                var342 = var175 > 0.0;
+                var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, n);
+                flag = axisValue > 0.0;
             } else {
-                var342 = true;
+                flag = true;
             }
-            if (var342 && !this.cd.fastCheck.exists(54525952)) {
+            if (flag && !this.cd.fastCheck.exists(54525952)) {
                 this.scrollTgt -= Std.int(this.get_pixelScale() * 16.0);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
@@ -374,23 +374,23 @@ class LeaderboardPanel extends Process {
                 this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            var var527: Bool = controller9.isDown(27);
-            var var740: Bool;
-            if (!var527) {
+            var isDown2: Bool = controller9.isDown(27);
+            var flag2: Bool;
+            if (!isDown2) {
                 var controller4: tool.Controller.ControllerAccess;
                 controller4 = this.controller;
-                var var535: Int;
-                var535 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n2: Int;
+                n2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller4.getCameraSticks(true);
                 var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller4.rightDeadZone;
-                var var554: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, var535);
-                var740 = var554 < 0.0;
+                var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, n2);
+                flag2 = axisValue2 < 0.0;
             } else {
-                var740 = true;
+                flag2 = true;
             }
-            if (var740 && !this.cd.fastCheck.exists(54525952)) {
+            if (flag2 && !this.cd.fastCheck.exists(54525952)) {
                 this.scrollTgt += Std.int(this.get_pixelScale() * 16.0);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
@@ -399,73 +399,73 @@ class LeaderboardPanel extends Process {
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction18149: Int = 27;
-            var var937: Bool = controller10.isDown(27);
-            var var1025: Bool;
-            if (!var937) {
+            var isDown3: Bool = controller10.isDown(27);
+            var flag3: Bool;
+            if (!isDown3) {
                 var controller5: tool.Controller.ControllerAccess;
                 controller5 = this.controller;
                 var rtInputAction20113: Int = 26;
-                var var1020: Bool = controller5.isDown(26);
-                var1025 = !var1020;
+                var isDown4: Bool = controller5.isDown(26);
+                flag3 = !isDown4;
             } else {
-                var1025 = false;
+                flag3 = false;
             }
-            var var1236: Bool;
-            if (var1025) {
+            var flag4: Bool;
+            if (flag3) {
                 var controller11: tool.Controller.ControllerAccess;
                 controller11 = this.controller;
-                var var1032: Int;
-                var1032 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n3: Int;
+                n3 = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks3: Array<Int>;
                 cameraSticks3 = controller11.getCameraSticks(true);
                 var rightDeadZone4: Null<Float>;
                 rightDeadZone4 = controller11.rightDeadZone;
-                var var1051: Float = controller11.axisValue(31, 29, cameraSticks3, rightDeadZone4, var1032);
-                var1236 = var1051 == 0.0;
+                var axisValue3: Float = controller11.axisValue(31, 29, cameraSticks3, rightDeadZone4, n3);
+                flag4 = axisValue3 == 0.0;
             } else {
-                var1236 = false;
+                flag4 = false;
             }
-            if (var1236) {
+            if (flag4) {
                 var cd6: Cooldown;
                 cd6 = this.cd;
-                for (var1242 in cd6.cdList) {
-                    if (var1242.k == 218103808) {
-                        var cdList2: Array<CdInst>;
-                        cdList2 = cast cd6.cdList;
-                        cd6.cdList.remove(var1242);
-                        var1242.frames = 0.0;
-                        var1242.cb = null;
+                for (item in cd6.cdList) {
+                    if (item.k == 218103808) {
+                        var cdList: Array<CdInst>;
+                        cdList = cast cd6.cdList;
+                        cd6.cdList.remove(item);
+                        item.frames = 0.0;
+                        item.cb = null;
                         var k2: Int;
-                        k2 = var1242.k;
-                        cd6.fastCheck.remove(var1242.k);
+                        k2 = item.k;
+                        cd6.fastCheck.remove(item.k);
                         break;
                     }
                 }
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction29742: Int = 20;
-            var var1332: Bool = controller12.isPressed(20);
-            if (var1332 && this.visible) {
+            var isPressed: Bool = controller12.isPressed(20);
+            if (isPressed && this.visible) {
                 this.rewindDays = 0;
                 this.refreshData();
             }
             var controller6: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction31780: Int = 21;
-            var var1417: Bool = controller6.isPressed(21);
-            if (var1417 && this.visible) {
+            var isPressed2: Bool = controller6.isPressed(21);
+            if (isPressed2 && this.visible) {
                 this.focusMine();
             }
             var controller7: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction33772: Int = 22;
-            var var1500: Bool = controller7.isPressed(22);
-            if (var1500 && this.visible) {
+            var isPressed3: Bool = controller7.isPressed(22);
+            if (isPressed3 && this.visible) {
                 this.rewindDays++;
                 this.refreshData();
             }
             var controller8: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction35801: Int = 23;
-            var var1586: Bool = controller8.isPressed(23);
-            if (var1586 && this.visible) {
+            var isPressed4: Bool = controller8.isPressed(23);
+            if (isPressed4 && this.visible) {
                 this.rewindDays--;
                 if (this.rewindDays < 0) {
                     this.rewindDays = 0;
@@ -485,31 +485,31 @@ class LeaderboardPanel extends Process {
             this.scrollTgt = scrollMax;
         }
         this.scrollPos = this.scrollPos + ((this.scrollTgt - this.scrollPos) * 0.2) * Math.min(hxd.Timer.wantedFPS / hxd.Timer.fps(), 1.0);
-        var entryFlow2: h2d.Flow = this.entryFlow;
-        entryFlow2.y = -this.scrollPos;
+        var entryFlow: h2d.Flow = this.entryFlow;
+        entryFlow.y = -this.scrollPos;
         var scrollerHnd2: HSprite = this.scrollerHnd;
         var scrollerCont2: UIBox = this.scrollerCont;
         var moved6618: Float = (scrollerCont2.wid + Std.int(scrollerCont2.padH * scrollerCont2.get_pixelScale()) * 2 >> 1);
         scrollerHnd2.x = moved6618;
         var scrollerHnd3: HSprite = this.scrollerHnd;
         var handleY: Float = scrollerHnd3.y;
-        var var1641: Float;
+        var value: Float;
         if (scrollMax == 0.0) {
-            var1641 = 0.0;
+            value = 0.0;
         } else {
             var scrollerCont3: UIBox = this.scrollerCont;
-            var1641 = ((scrollerCont3.hei + Std.int(scrollerCont3.padV * scrollerCont3.get_pixelScale()) * 2) * (this.scrollTgt / scrollMax) - this.scrollerHnd.y) * Math.pow(0.2, this.tmod);
+            value = ((scrollerCont3.hei + Std.int(scrollerCont3.padV * scrollerCont3.get_pixelScale()) * 2) * (this.scrollTgt / scrollMax) - this.scrollerHnd.y) * Math.pow(0.2, this.tmod);
         }
-        scrollerHnd3.y = handleY + var1641;
+        scrollerHnd3.y = handleY + value;
         var target: Int;
         if (this.visible) {
             target = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - this.mainFlow.get_outerWidth() + Std.int(this.get_pixelScale() * 8.0);
         } else {
             target = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()));
         }
-        var root2: h2d.Layers = this.root;
-        var moved7765: Float = (root2.x + (target - this.root.x) * 0.2 * Math.min(hxd.Timer.wantedFPS / hxd.Timer.fps(), 1.0));
-        root2.x = moved7765;
+        var root: h2d.Layers = this.root;
+        var moved7765: Float = (root.x + (target - this.root.x) * 0.2 * Math.min(hxd.Timer.wantedFPS / hxd.Timer.fps(), 1.0));
+        root.x = moved7765;
         this.loadingFadePos = this.loadingFadePos + ((this.loadingFadeTgt - this.loadingFadePos) * 0.2) * Math.min(hxd.Timer.wantedFPS / hxd.Timer.fps(), 1.0);
         this.loadingLabel.alpha = this.loadingFadePos;
         this.dateCont.alpha = this.entryFlow.alpha = 1.0 - this.loadingFadePos;

@@ -26,8 +26,8 @@ class Blacksmith extends en.inter.Npc {
     }
 
     public function openUI(): Void {
-        var var4: User = (this._level == null ? null : this._level.game.user);
-        var4.story.counters.set("sawForge", 1);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.counters.set("sawForge", 1);
         super.closeAllSays();
         new ForgeLegendary();
     }
@@ -75,253 +75,253 @@ class Blacksmith extends en.inter.Npc {
     }
 
     public function headLookAt(e: Entity, opposite: Null<Bool> = false): Void {
-        var var10: Bool;
+        var headFlip3: Bool;
         if (this.dir == 1) {
             var gameHero: en.Hero = this._level.game.hero;
-            var10 = (gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0;
+            headFlip3 = (gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0;
         } else {
             var gameHero2: en.Hero = this._level.game.hero;
-            var10 = (gameHero2.cx + gameHero2.xr) * 24.0 > (this.cx + this.xr) * 24.0;
+            headFlip3 = (gameHero2.cx + gameHero2.xr) * 24.0 > (this.cx + this.xr) * 24.0;
         }
-        this.headFlip = var10;
+        this.headFlip = headFlip3;
         if (cast(opposite, Bool)) {
-            var headFlip2: Bool = this.headFlip;
-            this.headFlip = !headFlip2;
+            var headFlip: Bool = this.headFlip;
+            this.headFlip = !headFlip;
         }
     }
 
     public override function fixedUpdate(): Void {
-        var var16: Bool;
-        var var15: LevelMap;
+        var flag: Bool;
+        var levelMap: LevelMap;
         var cx2: Int;
         var cy2: Int;
-        var var105: Bool;
-        var var110: Int;
-        var var116: Int;
-        var var125: Int;
-        var var136: Int;
-        var var137: Int;
-        var var32: Int;
-        var var33: Int;
-        var var34: Int;
-        var var139: LevelMap;
-        var var19: LevelMap;
-        var var40: Bool;
-        var var225: LevelMap;
-        var var227: Int;
-        var var230: Int;
-        var var43: Bool;
-        var var44: SpotFlags;
-        var var235: Int;
-        var var241: LevelMap;
-        var var38: LevelMap;
-        var var47: Bool;
-        var var332: LevelMap;
-        var var334: Int;
-        var var337: Int;
-        var var48: Bool;
-        var var342: SpotFlags;
-        var var346: Int;
-        var var351: Bool;
-        var var354: Int;
-        var var355: Int;
-        var var357: Int;
-        var var359: Int;
-        var var360: Bool;
-        var var361: Int;
-        var var362: Int;
-        var var363: Int;
-        var var364: Int;
-        var var366: Int;
-        var var370: Int;
-        var var52: Int;
-        var var53: Int;
-        var var371: Bool;
-        var var55: Int;
-        var var374: LevelMap;
+        var tr0_var361_2: Bool;
+        var n: Int;
+        var n2: Int;
+        var n3: Int;
+        var n4: Int;
+        var n5: Int;
+        var n6: Int;
+        var n7: Int;
+        var n8: Int;
+        var levelMap2: LevelMap;
+        var levelMap3: LevelMap;
+        var flag2: Bool;
+        var levelMap4: LevelMap;
+        var n9: Int;
+        var n10: Int;
+        var flag3: Bool;
+        var spotFlags: SpotFlags;
+        var n11: Int;
+        var levelMap5: LevelMap;
+        var levelMap6: LevelMap;
+        var flag4: Bool;
+        var levelMap7: LevelMap;
+        var n12: Int;
+        var n13: Int;
+        var flag5: Bool;
+        var spotFlags2: SpotFlags;
+        var n14: Int;
+        var flag6: Bool;
+        var n15: Int;
+        var n16: Int;
+        var n17: Int;
+        var n18: Int;
+        var flag7: Bool;
+        var n19: Int;
+        var n20: Int;
+        var n21: Int;
+        var n22: Int;
+        var n23: Int;
+        var n24: Int;
+        var n25: Int;
+        var n26: Int;
+        var flag8: Bool;
+        var n27: Int;
+        var levelMap8: LevelMap;
         var wid2: Int;
-        var var393: Bool;
+        var flag9: Bool;
         var wid3: Int;
-        var var407: LevelMap;
-        var var413: Array<Int>;
-        var var414: Int;
-        var var416: Int;
-        var var418: Int;
-        var var61: Bool;
-        var var461: LevelMap;
-        var var463: Int;
+        var levelMap9: LevelMap;
+        var list: Array<Int>;
+        var n28: Int;
+        var n29: Int;
+        var n30: Int;
+        var flag10: Bool;
+        var levelMap10: LevelMap;
+        var n31: Int;
         var wid4: Int;
-        var var466: Int;
-        var var63: Bool;
+        var n32: Int;
+        var flag11: Bool;
         var fastSpots2: Array<SpotFlags>;
-        var var471: SpotFlags;
-        var var475: Int;
-        var var481: Int;
-        var var487: Int;
-        var var490: LevelMap;
+        var spotFlags3: SpotFlags;
+        var n33: Int;
+        var n34: Int;
+        var n35: Int;
+        var levelMap11: LevelMap;
         var wid5: Int;
-        var var512: Bool;
+        var flag12: Bool;
         var wid6: Int;
-        var var526: LevelMap;
-        var var532: Array<Int>;
-        var var533: Int;
-        var var535: Int;
-        var var537: Int;
-        var var581: Bool;
-        var var583: LevelMap;
-        var var585: Int;
+        var levelMap12: LevelMap;
+        var list2: Array<Int>;
+        var n36: Int;
+        var n37: Int;
+        var n38: Int;
+        var flag13: Bool;
+        var levelMap13: LevelMap;
+        var n39: Int;
         var wid7: Int;
-        var var588: Int;
-        var var591: Bool;
+        var n40: Int;
+        var flag14: Bool;
         var fastSpots3: Array<SpotFlags>;
-        var var594: SpotFlags;
-        var var598: Int;
-        var var604: Int;
-        var var608: Int;
-        var var609: Int;
-        var var610: Int;
-        var var611: Int;
-        var var64: ((Int, Int) -> Bool);
-        var var615: Int;
-        var var616: Int;
-        var var618: Int;
-        var var620: Int;
-        var var621: Bool;
-        var var622: Int;
-        var var623: Int;
-        var var624: Int;
-        var var625: Int;
-        var var629: Int;
-        var var633: Int;
-        var var634: Int;
-        var var635: Int;
-        var var636: Bool;
-        var var639: Int;
-        var var641: Bool;
-        var var643: Int;
-        var var649: Int;
-        var var651: Bool;
-        var var653: Int;
-        var var697: LevelMap;
-        var var700: LevelMap;
+        var spotFlags4: SpotFlags;
+        var n41: Int;
+        var n42: Int;
+        var n43: Int;
+        var n44: Int;
+        var n45: Int;
+        var n46: Int;
+        var fn: ((Int, Int) -> Bool);
+        var n47: Int;
+        var n48: Int;
+        var n49: Int;
+        var n50: Int;
+        var flag15: Bool;
+        var n51: Int;
+        var n52: Int;
+        var n53: Int;
+        var n54: Int;
+        var n55: Int;
+        var n56: Int;
+        var n57: Int;
+        var n58: Int;
+        var flag16: Bool;
+        var n59: Int;
+        var flag17: Bool;
+        var n60: Int;
+        var n61: Int;
+        var flag18: Bool;
+        var n62: Int;
+        var levelMap14: LevelMap;
+        var levelMap15: LevelMap;
         var cx3: Int;
-        var var705: Int;
+        var n63: Int;
         var yr2: Float;
-        var var725: LevelMap;
-        var var737: LevelMap;
-        var var739: Int;
-        var var740: Int;
-        var var835: Bool;
-        var var815: LevelMap;
+        var levelMap16: LevelMap;
+        var levelMap17: LevelMap;
+        var n64: Int;
+        var n65: Int;
+        var flag22: Bool;
+        var levelMap18: LevelMap;
         var cx4: Int;
         var cy3: Int;
-        var var851: Bool;
-        var var860: Int;
-        var var873: Int;
-        var var882: Int;
-        var var895: Int;
-        var var896: Int;
-        var var897: Int;
-        var var898: Int;
-        var var899: Int;
-        var var901: LevelMap;
-        var var937: LevelMap;
-        var var992: Bool;
-        var var994: LevelMap;
-        var var996: Int;
-        var var999: Int;
-        var var1002: Bool;
-        var var1005: SpotFlags;
-        var var1009: Int;
-        var var1015: LevelMap;
-        var var1051: LevelMap;
-        var var1106: Bool;
-        var var1108: LevelMap;
-        var var1110: Int;
-        var var1113: Int;
-        var var70: Bool;
-        var var1118: SpotFlags;
-        var var1122: Int;
-        var var1127: Bool;
-        var var1130: Int;
-        var var1131: Int;
-        var var1133: Int;
-        var var1135: Int;
-        var var1136: Bool;
-        var var1137: Int;
-        var var1138: Int;
-        var var1139: Int;
-        var var1140: Int;
-        var var1144: Int;
-        var var1148: Int;
-        var var1149: Int;
-        var var1150: Int;
-        var var1151: Bool;
-        var var1154: Int;
-        var var1157: LevelMap;
+        var tr1_var361_2: Bool;
+        var n66: Int;
+        var n67: Int;
+        var n68: Int;
+        var n69: Int;
+        var n70: Int;
+        var n71: Int;
+        var n72: Int;
+        var n73: Int;
+        var levelMap19: LevelMap;
+        var levelMap20: LevelMap;
+        var flag23: Bool;
+        var levelMap21: LevelMap;
+        var n74: Int;
+        var n75: Int;
+        var flag24: Bool;
+        var spotFlags5: SpotFlags;
+        var n76: Int;
+        var levelMap22: LevelMap;
+        var levelMap23: LevelMap;
+        var flag25: Bool;
+        var levelMap24: LevelMap;
+        var n77: Int;
+        var n78: Int;
+        var flag19: Bool;
+        var spotFlags6: SpotFlags;
+        var n79: Int;
+        var flag26: Bool;
+        var n80: Int;
+        var n81: Int;
+        var n82: Int;
+        var n83: Int;
+        var flag27: Bool;
+        var n84: Int;
+        var n85: Int;
+        var n86: Int;
+        var n87: Int;
+        var n88: Int;
+        var n89: Int;
+        var n90: Int;
+        var n91: Int;
+        var flag28: Bool;
+        var n92: Int;
+        var levelMap25: LevelMap;
         var wid8: Int;
-        var var1179: Bool;
+        var flag29: Bool;
         var wid9: Int;
-        var var1193: LevelMap;
-        var var1199: Array<Int>;
-        var var1200: Int;
-        var var1202: Int;
-        var var1204: Int;
-        var var72: Bool;
-        var var1249: LevelMap;
-        var var1251: Int;
+        var levelMap26: LevelMap;
+        var list3: Array<Int>;
+        var n93: Int;
+        var n94: Int;
+        var n95: Int;
+        var flag20: Bool;
+        var levelMap27: LevelMap;
+        var n96: Int;
         var wid10: Int;
-        var var1254: Int;
-        var var73: Bool;
+        var n97: Int;
+        var flag21: Bool;
         var fastSpots4: Array<SpotFlags>;
-        var var1259: SpotFlags;
-        var var1263: Int;
-        var var1269: Int;
-        var var1275: Int;
-        var var1278: LevelMap;
+        var spotFlags7: SpotFlags;
+        var n98: Int;
+        var n99: Int;
+        var n100: Int;
+        var levelMap28: LevelMap;
         var wid11: Int;
-        var var1300: Bool;
+        var flag30: Bool;
         var wid12: Int;
-        var var1314: LevelMap;
-        var var1320: Array<Int>;
-        var var1321: Int;
-        var var1323: Int;
-        var var1325: Int;
-        var var1369: Bool;
-        var var1371: LevelMap;
-        var var1373: Int;
+        var levelMap29: LevelMap;
+        var list4: Array<Int>;
+        var n101: Int;
+        var n102: Int;
+        var n103: Int;
+        var flag31: Bool;
+        var levelMap30: LevelMap;
+        var n104: Int;
         var wid13: Int;
-        var var1376: Int;
-        var var1379: Bool;
+        var n105: Int;
+        var flag32: Bool;
         var fastSpots5: Array<SpotFlags>;
-        var var1382: SpotFlags;
-        var var1386: Int;
-        var var1392: Int;
-        var var1396: Int;
-        var var1397: Int;
-        var var1398: Int;
-        var var1399: Int;
-        var var1400: ((Int, Int) -> Bool);
-        var var1404: Int;
-        var var1405: Int;
-        var var1407: Int;
-        var var1409: Int;
-        var var1410: Bool;
-        var var1411: Int;
-        var var1412: Int;
-        var var1413: Int;
-        var var1414: Int;
-        var var1418: Int;
-        var var1422: Int;
-        var var1423: Int;
-        var var1424: Int;
-        var var1425: Bool;
-        var var1428: Int;
-        var var1430: Bool;
-        var var1432: Int;
-        var var1438: Int;
-        var var1440: Bool;
-        var var1442: Int;
+        var spotFlags8: SpotFlags;
+        var n106: Int;
+        var n107: Int;
+        var n108: Int;
+        var n109: Int;
+        var n110: Int;
+        var n111: Int;
+        var fn2: ((Int, Int) -> Bool);
+        var n112: Int;
+        var n113: Int;
+        var n114: Int;
+        var n115: Int;
+        var flag33: Bool;
+        var n116: Int;
+        var n117: Int;
+        var n118: Int;
+        var n119: Int;
+        var n120: Int;
+        var n121: Int;
+        var n122: Int;
+        var n123: Int;
+        var flag34: Bool;
+        var n124: Int;
+        var flag35: Bool;
+        var n125: Int;
+        var n126: Int;
+        var flag36: Bool;
+        var n127: Int;
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(1019215872) && this.progress == 0) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -361,7 +361,7 @@ class Blacksmith extends en.inter.Npc {
                 tr0_var13 = false;
             }
             if (tr0_var13) {
-                var105 = super.sightCheckCase(gameHero.cx - 1, gameHero.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero.cx + 1, gameHero.cy, (null : Null<Int>));
+                tr0_var361_2 = super.sightCheckCase(gameHero.cx - 1, gameHero.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero.cx + 1, gameHero.cy, (null : Null<Int>));
             } else {
                 var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                 var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -481,7 +481,7 @@ class Blacksmith extends en.inter.Npc {
                         tr0_var341 = true;
                     }
                     if (tr0_var341) {
-                        var105 = false;
+                        tr0_var361_2 = false;
                     } else {
                         var tr0_var344: Int = tr0_var126 - tr0_var106;
                         var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -639,7 +639,7 @@ class Blacksmith extends en.inter.Npc {
                                 }
                             }
                         }
-                        var105 = tr0_var361;
+                        tr0_var361_2 = tr0_var361;
                     }
                 } else {
                     var tr0_var598: Int = tr0_var95;
@@ -648,7 +648,7 @@ class Blacksmith extends en.inter.Npc {
                     var tr0_var601: Int = tr0_var126;
                     var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                        var105 = false;
+                        tr0_var361_2 = false;
                     } else {
                         var tr0_var605: Int = tr0_var126 - tr0_var106;
                         var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -704,60 +704,60 @@ class Blacksmith extends en.inter.Npc {
                                 }
                             }
                         }
-                        var105 = tr0_var626;
+                        tr0_var361_2 = tr0_var626;
                     }
                 }
             }
         } else {
-            var105 = false;
+            tr0_var361_2 = false;
         }
-        var var691: Bool;
-        if (var105) {
+        var flag37: Bool;
+        if (tr0_var361_2) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var var661: Float;
+            var value: Float;
             if (gameHero2 == null) {
-                var661 = 99999.0;
+                value = 99999.0;
             } else {
-                var var27: Float;
+                var value2: Float;
                 if (gameHero2 == null) {
-                    var27 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var var672: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                    var var685: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
-                    var27 = var672 * var672 + var685 * var685;
+                    var value3: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var value4: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var661 = Math.sqrt(var27);
+                value = Math.sqrt(value2);
             }
-            var691 = var661 <= 8.0;
+            flag37 = value <= 8.0;
         } else {
-            var691 = false;
+            flag37 = false;
         }
-        var var757: Bool;
-        if (var691) {
+        var flag38: Bool;
+        if (flag37) {
             var gameHero3: en.Hero = this._level.game.hero;
-            var757 = gameHero3._level != null && (gameHero3._level == null ? null : gameHero3._level.map) != null && ((gameHero3._level == null ? null : gameHero3._level.map).hasColl(gameHero3.cx, gameHero3.cy + 1) && gameHero3.yr >= (gameHero3._level == null ? null : gameHero3._level.map).getGroundYr(gameHero3.cx, gameHero3.cy, gameHero3.xr, gameHero3.yr) && gameHero3.dy == 0.0 || !gameHero3.ignoreSlopes && Math.abs(gameHero3.dy) < 0.1 && ({ var slopeMap: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map); var slopeX: Int = gameHero3.cx; var slopeY: Int = gameHero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag38 = gameHero3._level != null && (gameHero3._level == null ? null : gameHero3._level.map) != null && ((gameHero3._level == null ? null : gameHero3._level.map).hasColl(gameHero3.cx, gameHero3.cy + 1) && gameHero3.yr >= (gameHero3._level == null ? null : gameHero3._level.map).getGroundYr(gameHero3.cx, gameHero3.cy, gameHero3.xr, gameHero3.yr) && gameHero3.dy == 0.0 || !gameHero3.ignoreSlopes && Math.abs(gameHero3.dy) < 0.1 && ({ var slopeMap: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map); var slopeX: Int = gameHero3.cx; var slopeY: Int = gameHero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
-            var757 = false;
+            flag38 = false;
         }
-        if (var757 && this.cy == this._level.game.hero.cy) {
+        if (flag38 && this.cy == this._level.game.hero.cy) {
             this.onActivate(this._level.game.hero, false);
         }
-        var var803: Bool;
+        var flag39: Bool;
         if (!this._level.game.hasCinematic()) {
             var gameHero4: en.Hero = this._level.game.hero;
-            var var774: Float;
+            var value5: Float;
             if (gameHero4 == null) {
-                var774 = 99999.0;
+                value5 = 99999.0;
             } else {
-                var var784: Float = this.cx + this.xr - (gameHero4.cx + gameHero4.xr);
-                var var798: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero4.cy + gameHero4.yr - 0.020833333333333332 * gameHero4.hei);
-                var774 = var784 * var784 + var798 * var798;
+                var value6: Float = this.cx + this.xr - (gameHero4.cx + gameHero4.xr);
+                var value7: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero4.cy + gameHero4.yr - 0.020833333333333332 * gameHero4.hei);
+                value5 = value6 * value6 + value7 * value7;
             }
-            var803 = var774 <= 169.0;
+            flag39 = value5 <= 169.0;
         } else {
-            var803 = false;
+            flag39 = false;
         }
-        if (var803) {
+        if (flag39) {
             var gameHero5: en.Hero = this._level.game.hero;
             var tr1_var9: level.LevelMap;
             var tr1_var129: level.LevelMap;
@@ -795,7 +795,7 @@ class Blacksmith extends en.inter.Npc {
                 tr1_var13 = false;
             }
             if (tr1_var13) {
-                var851 = super.sightCheckCase(gameHero5.cx - 1, gameHero5.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero5.cx + 1, gameHero5.cy, (null : Null<Int>));
+                tr1_var361_2 = super.sightCheckCase(gameHero5.cx - 1, gameHero5.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero5.cx + 1, gameHero5.cy, (null : Null<Int>));
             } else {
                 var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                 var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -915,7 +915,7 @@ class Blacksmith extends en.inter.Npc {
                         tr1_var341 = true;
                     }
                     if (tr1_var341) {
-                        var851 = false;
+                        tr1_var361_2 = false;
                     } else {
                         var tr1_var344: Int = tr1_var126 - tr1_var106;
                         var tr1_var345: Int = tr1_var115 - tr1_var95;
@@ -1073,7 +1073,7 @@ class Blacksmith extends en.inter.Npc {
                                 }
                             }
                         }
-                        var851 = tr1_var361;
+                        tr1_var361_2 = tr1_var361;
                     }
                 } else {
                     var tr1_var598: Int = tr1_var95;
@@ -1082,7 +1082,7 @@ class Blacksmith extends en.inter.Npc {
                     var tr1_var601: Int = tr1_var126;
                     var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
-                        var851 = false;
+                        tr1_var361_2 = false;
                     } else {
                         var tr1_var605: Int = tr1_var126 - tr1_var106;
                         var tr1_var606: Int = tr1_var115 - tr1_var95;
@@ -1138,14 +1138,14 @@ class Blacksmith extends en.inter.Npc {
                                 }
                             }
                         }
-                        var851 = tr1_var626;
+                        tr1_var361_2 = tr1_var626;
                     }
                 }
             }
         } else {
-            var851 = false;
+            tr1_var361_2 = false;
         }
-        if (var851) {
+        if (tr1_var361_2) {
             this.headLookAt(this._level.game.hero, null);
         }
     }

@@ -28,25 +28,25 @@ class CollectorAddDoor extends en.Deco {
         super.initSprite(Assets.common, "smallDoorMetaBack", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.85, Assets.common.getNormalMapFromGroup("smallDoorMetaBack"));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var var48: Null<Int> = 0;
-        var var50: Null<Float> = 0.5;
-        var var52: Null<Float> = cast 1;
-        if (var52 == null) {
-            var52 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var50 == null) {
-            var50 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var48 == null) {
-            var48 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var48);
+        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var50, Float);
-        pivot2.centerFactorY = cast(var52, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (__dcNs != null) {
@@ -56,25 +56,25 @@ class CollectorAddDoor extends en.Deco {
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsDarkDoor, this.curLayer);
-        var var75: Null<Int> = 0;
-        var var77: Null<Float> = 0.5;
-        var var32: Null<Float> = cast 1;
-        if (var32 == null) {
-            var32 = 0.0;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = cast 1;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var77 == null) {
-            var77 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var75 == null) {
-            var75 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var75);
+        var hSprite2: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", n2);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var77, Float);
-        pivot3.centerFactorY = cast(var32, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (__dcNs != null) {
@@ -144,9 +144,9 @@ class CollectorAddDoor extends en.Deco {
         hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var hsFront3: HSprite = this.hsFront;
         hsFront3.scaleX = this.dir;
-        var hsDarkDoor2: HSprite = this.hsDarkDoor;
-        hsDarkDoor2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsDarkDoor2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + this.offY;
+        var hsDarkDoor: HSprite = this.hsDarkDoor;
+        hsDarkDoor.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        hsDarkDoor.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + this.offY;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

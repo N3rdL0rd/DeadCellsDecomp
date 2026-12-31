@@ -95,13 +95,13 @@ class Infection extends Process {
 
     public function initMobPool(): Void {
         this.mobDeck = new RandDeck(null, Std.int(cast 15));
-        var var7: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
-        for (var18 in (cast (cast (Data.mob.all)) : Array<Rows.MobRow>)) {
-            if (var18.active && var18.genTags & 1 << (9 : Int) == 0) {
-                var7.push(var18);
+        var mobs: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
+        for (item in (cast (cast (Data.mob.all)) : Array<Rows.MobRow>)) {
+            if (item.active && item.genTags & 1 << (9 : Int) == 0) {
+                mobs.push(item);
             }
         }
-        var all: Array<Rows.MobRow> = var7;
+        var all: Array<Rows.MobRow> = mobs;
         var shuffled: Array<Rows.MobRow> = cast ArrayStd.shuffle((cast all : Array<Dynamic>), null);
         for (i in 0...Std.int(cast 15)) {
             this.mobDeck.push(all[i].id);
@@ -190,8 +190,8 @@ class Infection extends Process {
         this.gracePeriodSources.push(mob);
         if (mob.cd != null) {
             var mobCd: tool.Cooldown = mob.cd;
-            var var8: Float = (overrideTime > 0.0 ? overrideTime : cast 15);
-            mobCd._setF(109051904, var8 * mob.cd.baseFps, false);
+            var overrideTime2: Float = (overrideTime > 0.0 ? overrideTime : cast 15);
+            mobCd._setF(109051904, overrideTime2 * mob.cd.baseFps, false);
         }
     }
 

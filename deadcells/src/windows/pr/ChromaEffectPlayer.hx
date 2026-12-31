@@ -31,7 +31,7 @@ class ChromaEffectPlayer extends Process {
     }
 
     public override function update(): Void {
-        var timing2: Float;
+        var timing: Float;
         if (!Main.ME.options.enableChroma) {
             return;
         }
@@ -39,8 +39,8 @@ class ChromaEffectPlayer extends Process {
         if (this.currentEffect != null) {
             var lastKeyToPlay: Int = this.currentKey;
             while (lastKeyToPlay < this.currentEffect.getKeyCount()) {
-                timing2 = this.currentEffect.getKey(lastKeyToPlay).timing;
-                if (!(timing2 < this.currentTimeInMs)) {
+                timing = this.currentEffect.getKey(lastKeyToPlay).timing;
+                if (!(timing < this.currentTimeInMs)) {
                     break;
                 }
                 lastKeyToPlay++;

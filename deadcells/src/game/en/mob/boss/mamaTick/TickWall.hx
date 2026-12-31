@@ -50,8 +50,8 @@ class TickWall extends en.inter.ForceField {
             arm.update();
             if (!playing) {
                 if (arm.isPlayingAny(["wallAppear1", "wallAppear2", "wallDisappear1", "wallDisappear2"])) {
-                                        var var16: spine.AnimationState.TrackEntry = arm.anim.state.getCurrent(0);
-                    playing = !(var16.trackTime >= var16.animationEnd - var16.animationStart);
+                                        var current: spine.AnimationState.TrackEntry = arm.anim.state.getCurrent(0);
+                    playing = !(current.trackTime >= current.animationEnd - current.animationStart);
                 } else {
                     playing = false;
                 }
@@ -73,14 +73,14 @@ class TickWall extends en.inter.ForceField {
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         this.hide();
         if (this._level.game.isScoring()) {
-            var var9: Room;
+            var roomAt: Room;
             if (this._level == null) {
-                var9 = null;
+                roomAt = null;
             } else {
-                var var10: LevelMap = (this._level == null ? null : this._level.map);
-                var9 = var10.getRoomAt(this.cx, this.cy);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
-            if (var9.rType == "ScoreDoor") {
+            if (roomAt.rType == "ScoreDoor") {
                 HUD.ME.minimap.stopTracking(this);
             }
         }
@@ -94,9 +94,9 @@ class TickWall extends en.inter.ForceField {
         super.applyCollisions();
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         if (cast(feedbacks, Bool)) {
-            var audioTmp1 = this._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_mamatick_side_charge.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioTmp = this._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_mamatick_side_charge.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         }
         this.show();
     }
@@ -113,9 +113,9 @@ class TickWall extends en.inter.ForceField {
                 armAnim = arm.anim;
                 armAnim.scaleX *= -1.0;
             }
-            var var15: String;
-            var15 = (i % 2 == 0 ? "wallAppear1" : "wallAppear2");
-            arm.anim.state.setAnimationByName(0, var15, false);
+            var str: String;
+            str = (i % 2 == 0 ? "wallAppear1" : "wallAppear2");
+            arm.anim.state.setAnimationByName(0, str, false);
             arm.anim.set_visible(true);
             arm.update();
         }
@@ -126,9 +126,9 @@ class TickWall extends en.inter.ForceField {
             if (!this.arms[i].anim.visible) {
                 continue;
             }
-            var var13: String;
-            var13 = (i % 2 == 0 ? "wallDisappear1" : "wallDisappear2");
-            this.arms[i].anim.state.setAnimationByName(0, var13, false);
+            var str: String;
+            str = (i % 2 == 0 ? "wallDisappear1" : "wallDisappear2");
+            this.arms[i].anim.state.setAnimationByName(0, str, false);
         }
     }
 

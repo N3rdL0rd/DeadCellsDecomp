@@ -28,9 +28,9 @@ class Team implements hxbit.Serializable {
         while (i < this.members.length) {
             var lvlEntities: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; };
             lvlEntities = lvl.entities;
-            var var8: Entity;
-            var8 = this.members[i];
-            if (Lambda.has(lvlEntities, var8)) {
+            var member: Entity;
+            member = this.members[i];
+            if (Lambda.has(lvlEntities, member)) {
                 i++;
             } else {
                 this.members.splice(i, 1);
@@ -162,9 +162,9 @@ class TeamMobIterator {
 
     public function next(): en.Mob {
         var member: en.Mob = this.team.opposingTeams[this.teamIdx].asMobs[this.memberIdx++];
-        var memberIdx2: Int = this.memberIdx;
-        var asMobs2: Array<en.Mob> = cast this.team.opposingTeams[this.teamIdx].asMobs;
-        if (memberIdx2 >= asMobs2.length) {
+        var memberIdx: Int = this.memberIdx;
+        var asMobs: Array<en.Mob> = cast this.team.opposingTeams[this.teamIdx].asMobs;
+        if (memberIdx >= asMobs.length) {
             this.teamIdx++;
             this.memberIdx = 0;
         }

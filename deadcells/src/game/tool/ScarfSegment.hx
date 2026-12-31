@@ -61,13 +61,13 @@ class ScarfManager {
     }
 
     public function dispose(): Void {
-        var sbFront2: HSpriteBatch = this.sbFront;
-        if (sbFront2 != null && sbFront2.parent != null) {
-            sbFront2.parent.removeChild(sbFront2);
+        var sbFront: HSpriteBatch = this.sbFront;
+        if (sbFront != null && sbFront.parent != null) {
+            sbFront.parent.removeChild(sbFront);
         }
-        var sbBack2: HSpriteBatch = this.sbBack;
-        if (sbBack2 != null && sbBack2.parent != null) {
-            sbBack2.parent.removeChild(sbBack2);
+        var sbBack: HSpriteBatch = this.sbBack;
+        if (sbBack != null && sbBack.parent != null) {
+            sbBack.parent.removeChild(sbBack);
         }
         for (s in this.scarfs) {
             s.dispose();
@@ -140,8 +140,8 @@ class Scarf {
     }
 
     public function init(): Void {
-        var var1: tool.ScarfSegment.Scarf = (this.infos.props.linkTo != null ? this.manager.scarfs[cast(this.infos.props.linkTo, Int)] : null);
-        this.linkedScarf = var1;
+        var scarf: tool.ScarfSegment.Scarf = (this.infos.props.linkTo != null ? this.manager.scarfs[cast(this.infos.props.linkTo, Int)] : null);
+        this.linkedScarf = scarf;
         var infosCount: Int = this.infos.count;
         for (i in 0...infosCount) {
             if (this.linkedScarf != null) {

@@ -34,20 +34,20 @@ class NunchuckPanIntro extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(() -> {
-        var var5: Int;
+        var dir: Int;
         var smallShroom2: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = this.smallShroom;
         var smallShroom3: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = this.smallShroom;
         if (hero == null) {
-            var5 = smallShroom3.dir;
+            dir = smallShroom3.dir;
         } else {
-            var var14: Float = smallShroom3.cx + smallShroom3.xr;
-            var5 = ((hero.cx + hero.xr) * 24.0 < var14 * 24.0 ? -1 : 1);
+            var value: Float = smallShroom3.cx + smallShroom3.xr;
+            dir = ((hero.cx + hero.xr) * 24.0 < value * 24.0 ? -1 : 1);
         }
-        var var24: Int = (var5 >= 0 ? 1 : -1);
-        if (smallShroom2.onDirChange != null && smallShroom2.dir != var24) {
-            smallShroom2.onDirChange(var24);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (smallShroom2.onDirChange != null && smallShroom2.dir != dir2) {
+            smallShroom2.onDirChange(dir2);
         }
-        @:bypassAccessor smallShroom2.dir = var24;
+        @:bypassAccessor smallShroom2.dir = dir2;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {

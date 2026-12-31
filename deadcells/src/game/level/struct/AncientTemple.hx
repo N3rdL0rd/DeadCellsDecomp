@@ -33,12 +33,12 @@ class AncientTemple extends level.LevelStruct {
         this.createExitBranch(cryptExit);
         this.createExitBranch(super.createExit("T_ClockTower", null, null, "eClock"));
         var userStory: tool.StoryManager = this.user.story;
-        var var80: Null<Int> = (userStory.counters.exists("giantKilled") ? userStory.counters.get("giantKilled") : 0);
-        if (var80 == 1) {
-            var rng2: Rand = this.rng;
-            var var86: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var86;
-            var r: RoomNode = (((Std.int(var86) & 1073741823) : Int) % 2 == 0 ? super.getId("eCrypt") : super.getId("eClock"));
+        var counter: Null<Int> = (userStory.counters.exists("giantKilled") ? userStory.counters.get("giantKilled") : 0);
+        if (counter == 1) {
+            var rng: Rand = this.rng;
+            var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+            rng.seed = seed;
+            var r: RoomNode = (((Std.int(seed) & 1073741823) : Int) % 2 == 0 ? super.getId("eCrypt") : super.getId("eClock"));
             super.createRunicZDoor(null, super.createExit("T_Cavern", null, null, null), 2, null, 0, null, null).set_parent(r);
         }
         super.createNode("Shop", null, null, "shop1").addGenData({ forcedMerchantType: MerchantType.Weapons }).branchOrAddBetween(this.rng, "start", "eCrypt", 2);
@@ -57,10 +57,10 @@ class AncientTemple extends level.LevelStruct {
 
     public function createExitBranch(end: RoomNode): Void {
         var start: RoomNode = this.rng.arraySplice((cast this.mainCombats : Array<Dynamic>));
-        var rng2: Rand = this.rng;
-        var var26: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var26;
-        if (((Std.int(var26) & 1073741823) : Int) % 100 < 60) {
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 100 < 60) {
             super.createNode(null, "AncientCells", null, null).set_parent(start);
         }
         start = super.createCross(null).addAfter(start, null);
@@ -76,9 +76,9 @@ class AncientTemple extends level.LevelStruct {
             super.createNode("MetaWallJumpKey", null, 49, null).addBefore(null, "end");
         }
         var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var28 in this.all) {
-            if (!var28.isInZBranch() && var28.spawnDistance > 2 && var28.parent != null) {
-                rooms.push(var28);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.spawnDistance > 2 && item.parent != null) {
+                rooms.push(item);
             }
         }
         super.createRunicZDoor(null, super.createNode("MultiTreasure", null, null, null), 2, null, null, null, rooms);
@@ -90,13 +90,13 @@ class AncientTemple extends level.LevelStruct {
             super.createTeleportAfter(super.getId(b), null);
         }
         super.createTeleportAfter(super.getId("start"), null);
-        var var26:Array<RoomNode> = [for (var29 in this.all) if (var29.rType == "ATInterRoom") var29];
+        var roomNodes:Array<RoomNode> = [for (item in this.all) if (item.rType == "ATInterRoom") item];
         var r:RoomNode = null;
-        for (r_it in var26) {
+        for (r_it in roomNodes) {
             r = r_it;
             super.createTeleportAfter(r, null);
         }
-        var targets:Array<RoomNode> = [for (var48 in this.all) if (!var48.isInZBranch() && var48.parent != null && var48.hasParentType("ATInterRoom")) var48];
+        var targets:Array<RoomNode> = [for (item2 in this.all) if (!item2.isInZBranch() && item2.parent != null && item2.hasParentType("ATInterRoom")) item2];
         targets.sort((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         for (r in targets) {
             if (r.calcTypeDistance("Teleport", true) >= 3) {
@@ -110,18 +110,18 @@ class AncientTemple extends level.LevelStruct {
         var i = 0;
         while (i < rooms.length) {
             var r = rooms[i++];
-            var var18: Bool;
+            var flag: Bool;
             if (r.room == "PortableDoorLore" && this.canGenerateThisLoreRoom(r)) {
-                var rng2: Rand;
-                rng2 = this.rng;
-                var var24: Float;
-                var24 = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var24;
-                var18 = ((Std.int(var24) & 1073741823) : Int) % 10007 / 10007.0 < 0.36;
+                var rng: Rand;
+                rng = this.rng;
+                var seed: Float;
+                seed = (rng.seed * 16807.0) % 2147483647.0;
+                rng.seed = seed;
+                flag = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.36;
             } else {
-                var18 = false;
+                flag = false;
             }
-            if (var18) {
+            if (flag) {
                 super.addLoreRoom(r, null);
             }
         }
@@ -134,9 +134,9 @@ class AncientTemple extends level.LevelStruct {
     public override function finalize(): Void {
         super.finalize();
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (var10.parent != null && var10.children.length > 0 && var10.spawnDistance >= 3 && var10.rType == "Teleport" && var10.hasParentType("Teleport")) {
-                targets.push(var10);
+        for (item in this.all) {
+            if (item.parent != null && item.children.length > 0 && item.spawnDistance >= 3 && item.rType == "Teleport" && item.hasParentType("Teleport")) {
+                targets.push(item);
             }
         }
         var n: RoomNode = super.createNode(null, "AncientPit", null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);

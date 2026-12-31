@@ -23,11 +23,11 @@ class BreakableGroundTriggered extends en.Interactive {
         super.setPosCase(x, y, 0.0, 0.0);
         super.disableAllPhysics();
         this.onScreenPadding = Std.int(Math.max(w, h) * 24.0);
-        var var9: Int = y + h;
-        for (cy in y...var9) {
-            var var18: Int;
-            var18 = x + w;
-            for (cx in x...var18) {
+        var n: Int = y + h;
+        for (cy in y...n) {
+            var n2: Int;
+            n2 = x + w;
+            for (cx in x...n2) {
                 var lvlMap: LevelMap;
                 lvlMap = lvl.map;
                 var wid2: Int;
@@ -37,18 +37,18 @@ class BreakableGroundTriggered extends en.Interactive {
                 cdat = cdat | 1 | 128 | 2;
                 var lvlMap2: LevelMap;
                 lvlMap2 = lvl.map;
-                var collisions2: Array<Int>;
-                collisions2 = cast lvlMap2.collisions;
+                var collisions: Array<Int>;
+                collisions = cast lvlMap2.collisions;
                 var wid3: Int;
                 wid3 = lvlMap2.wid;
-                collisions2[cx + cy * lvlMap2.wid] = cdat;
+                collisions[cx + cy * lvlMap2.wid] = cdat;
             }
         }
-        var var50: Int = x + w;
-        for (cx1 in x...var50) {
-            var var53: Int;
-            var53 = y + h + 3;
-            for (cy in y + h...var53) {
+        var n3: Int = x + w;
+        for (cx1 in x...n3) {
+            var n4: Int;
+            n4 = y + h + 3;
+            for (cy in y + h...n4) {
                 lvl.map.addSpot(21, cx1, cy);
             }
         }
@@ -57,12 +57,12 @@ class BreakableGroundTriggered extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         this.root = new h2d.Object(null);
-        var var47: Int = this.cwid * this.chei;
-        var var6: Array<HSprite> = ([] : Array<HSprite>);
-        if (var47 > 0) {
-            var6[var47 - 1] = cast null;
+        var n: Int = this.cwid * this.chei;
+        var blocks: Array<HSprite> = ([] : Array<HSprite>);
+        if (n > 0) {
+            blocks[n - 1] = cast null;
         }
-        this.blocks = var6;
+        this.blocks = blocks;
         this._level.scroller.addChildAt(this.root, Const.DP_FOREGROUND_BG);
         var root2: h2d.Object = this.root;
         root2.x = this.cx * 24;
@@ -94,21 +94,21 @@ class BreakableGroundTriggered extends en.Interactive {
                 this._level.lDisp.applyLayerConf(b, "MainFrontWalls");
                 this.blocks[y * this.cwid + x] = b;
                 if (upper) {
-                    var var44: Null<Float> = 0.0;
-                    var var45: Null<Float> = 1.0;
-                    if (var45 == null) {
-                        var45 = 0.0;
+                    var centerFactorX: Null<Float> = 0.0;
+                    var centerFactorY: Null<Float> = 1.0;
+                    if (centerFactorY == null) {
+                        centerFactorY = 0.0;
                     }
-                    if (var44 == null) {
-                        var44 = 0.0;
+                    if (centerFactorX == null) {
+                        centerFactorX = 0.0;
                     }
                     var e: HSprite = new HSprite(this._level.slib, "ground", 0, null);
                     if (b != null) {
                         b.addChild(e);
                     }
                     var ePivot: SpritePivot = e.pivot;
-                    ePivot.centerFactorX = cast(var44, Float);
-                    ePivot.centerFactorY = cast(var45, Float);
+                    ePivot.centerFactorX = cast(centerFactorX, Float);
+                    ePivot.centerFactorY = cast(centerFactorY, Float);
                     ePivot.usingFactor = true;
                     ePivot.isUndefined = false;
                     if (__dcNs != null) {
@@ -118,21 +118,21 @@ class BreakableGroundTriggered extends en.Interactive {
                     this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
                 }
                 if (lower) {
-                    var var123: Null<Float> = 0.0;
-                    var var125: Null<Float> = -1.0;
-                    if (var125 == null) {
-                        var125 = 0.0;
+                    var centerFactorX2: Null<Float> = 0.0;
+                    var centerFactorY2: Null<Float> = -1.0;
+                    if (centerFactorY2 == null) {
+                        centerFactorY2 = 0.0;
                     }
-                    if (var123 == null) {
-                        var123 = 0.0;
+                    if (centerFactorX2 == null) {
+                        centerFactorX2 = 0.0;
                     }
                     var e1: HSprite = new HSprite(this._level.slib, "ceiling", 0, null);
                     if (b != null) {
                         b.addChild(e1);
                     }
                     var e1Pivot: SpritePivot = e1.pivot;
-                    e1Pivot.centerFactorX = cast(var123, Float);
-                    e1Pivot.centerFactorY = cast(var125, Float);
+                    e1Pivot.centerFactorX = cast(centerFactorX2, Float);
+                    e1Pivot.centerFactorY = cast(centerFactorY2, Float);
                     e1Pivot.usingFactor = true;
                     e1Pivot.isUndefined = false;
                     if (__dcNs != null) {
@@ -148,11 +148,11 @@ class BreakableGroundTriggered extends en.Interactive {
     public override function onDie(): Void {
         super.onDie();
         this.visible = false;
-        var var30: Int = this.cy + this.chei;
-        for (cy in this.cy...var30) {
-            var var31: Int;
-            var31 = this.cx + this.cwid;
-            for (cx in this.cx...var31) {
+        var n: Int = this.cy + this.chei;
+        for (cy in this.cy...n) {
+            var n2: Int;
+            n2 = this.cx + this.cwid;
+            for (cx in this.cx...n2) {
                 var map2: LevelMap;
                 map2 = this._level.map;
                 var wid2: Int;
@@ -164,21 +164,21 @@ class BreakableGroundTriggered extends en.Interactive {
                 cdat = cdat1;
                 var map3: LevelMap;
                 map3 = this._level.map;
-                var collisions2: Array<Int>;
-                collisions2 = cast map3.collisions;
+                var collisions: Array<Int>;
+                collisions = cast map3.collisions;
                 var wid3: Int;
                 wid3 = map3.wid;
-                collisions2[cx + cy * map3.wid] = cdat1;
+                collisions[cx + cy * map3.wid] = cdat1;
                 var e: en.GroundPart;
                 e = new en.GroundPart(this._level, cx, cy, null, false, false);
                 e.init();
             }
         }
-        var var52: Int = this.cx + this.cwid;
-        for (cx1 in this.cx...var52) {
-            var var60: Int;
-            var60 = this.cy + this.chei + 3;
-            for (cy in this.cy + this.chei...var60) {
+        var n3: Int = this.cx + this.cwid;
+        for (cx1 in this.cx...n3) {
+            var n4: Int;
+            n4 = this.cy + this.chei + 3;
+            for (cy in this.cy + this.chei...n4) {
                 this._level.map.removeSpot(21, cx1, cy);
             }
         }
@@ -194,9 +194,9 @@ class BreakableGroundTriggered extends en.Interactive {
     }
 
     public override function disposeGfx(): Void {
-        var root2: h2d.Object = this.root;
-        if (root2 != null && root2.parent != null) {
-            root2.parent.removeChild(root2);
+        var root: h2d.Object = this.root;
+        if (root != null && root.parent != null) {
+            root.parent.removeChild(root);
         }
         super.disposeGfx();
     }

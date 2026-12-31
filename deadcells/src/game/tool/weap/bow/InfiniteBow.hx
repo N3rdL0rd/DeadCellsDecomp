@@ -18,24 +18,24 @@ class InfiniteBow extends tool.weap.BaseBow {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);
         var ang: Float = super.getBowTargetAng(cast 11, null, null);
-        var var58: Null<Float> = 1.2;
-        if (var58 == null) {
-            var58 = 1.0;
+        var value: Null<Float> = 1.2;
+        if (value == null) {
+            value = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, var58, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, value, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = (cast 11) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), (atk.hasTag(2) ? 1.5 : 0.7), null);
         b.spr.set(null, atk.hasTag(2) ? "markArrow" : "smallArrow");
-        var bSpr2: HSprite = b.spr;
-        var var137: Float = (atk.hasTag(2) ? 0.8 : 0.5);
-        bSpr2.scaleX *= var137;
-        bSpr2.scaleY *= var137;
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
+        var bSpr: HSprite = b.spr;
+        var value2: Float = (atk.hasTag(2) ? 0.8 : 0.5);
+        bSpr.scaleX *= value2;
+        bSpr.scaleY *= value2;
+        var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
-        b.createLight(glowColor2, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }

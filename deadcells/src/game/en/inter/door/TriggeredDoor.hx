@@ -28,33 +28,33 @@ class TriggeredDoor extends en.inter.Door {
         this.autoClose = false;
         this.triggerability = Triggerability.Always;
         super.set_closed(!opened);
-        var var15: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var15 = null;
+            roomAt = null;
         } else {
-            var var16: LevelMap = (this._level == null ? null : this._level.map);
-            var15 = var16.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        if (var15.rTemplate == "CemCavernExit") {
+        if (roomAt.rTemplate == "CemCavernExit") {
             var userStory: tool.StoryManager = this._level.game.user.story;
-            var var21: Null<Int> = (userStory.counters.exists("cavernDoorOpened") ? userStory.counters.get("cavernDoorOpened") : 0);
-            if (var21 == 1) {
+            var counter: Null<Int> = (userStory.counters.exists("cavernDoorOpened") ? userStory.counters.get("cavernDoorOpened") : 0);
+            if (counter == 1) {
                 super.set_closed(false);
             }
         }
-        var var45: Room;
+        var roomAt2: Room;
         if (this._level == null) {
-            var45 = null;
+            roomAt2 = null;
         } else {
-            var var47: LevelMap = (this._level == null ? null : this._level.map);
-            var45 = var47.getRoomAt(this.cx, this.cy);
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
         }
-        if (var45.rType == "Collector") {
+        if (roomAt2.rType == "Collector") {
             super.initLife(Std.int(cast 2), null);
             super.setAffectS(26, 99999.0);
             super.set_breakable(true);
-            var var63: User = (this._level == null ? null : this._level.game.user);
-            if (var63.br_numActivated() == 5) {
+            var user: User = (this._level == null ? null : this._level.game.user);
+            if (user.br_numActivated() == 5) {
                 this.broken = true;
                 super.set_closed(false);
                 this.life = 0;
@@ -65,8 +65,8 @@ class TriggeredDoor extends en.inter.Door {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         if (this._closed) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
-            if (!var3.hasMarker("NoMinimap", this.cx, this.cy)) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (!levelMap.hasMarker("NoMinimap", this.cx, this.cy)) {
                 HUD.ME.minimap.track(this, 14300965, "minimapMagicGate", null, null, null, null, null);
             }
         }
@@ -87,8 +87,8 @@ class TriggeredDoor extends en.inter.Door {
 
     public override function onDie(): Void {
         super.onDie();
-        var face2: HSprite = this.face;
-                face2.set(null, "collectorDoorBroken");
+        var face: HSprite = this.face;
+                face.set(null, "collectorDoorBroken");
         this.side.set_visible(false);
     }
 
@@ -100,19 +100,19 @@ class TriggeredDoor extends en.inter.Door {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         var msg: String;
-        var var6: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var6 = null;
+            roomAt = null;
         } else {
-            var var8: LevelMap;
+            var levelMap: LevelMap;
             if (this._level == null) {
-                var8 = null;
+                levelMap = null;
             } else {
-                var8 = this._level.map;
+                levelMap = this._level.map;
             }
-            var6 = var8.getRoomAt(this.cx, this.cy);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        msg = var6.rType;
+        msg = roomAt.rType;
         if (msg == "Collector") {
             msg = GetText.inlineL113(Lang.t, "Cette porte ne s'ouvrira pas si j'ai encore des cellules sur moi.", null);
             if (by.life > 0 && !by.destroyed) {
@@ -130,19 +130,19 @@ class TriggeredDoor extends en.inter.Door {
                 }
             }
         } else {
-            var var70: Room;
+            var roomAt2: Room;
             if (this._level == null) {
-                var70 = null;
+                roomAt2 = null;
             } else {
-                var var72: LevelMap;
+                var levelMap2: LevelMap;
                 if (this._level == null) {
-                    var72 = null;
+                    levelMap2 = null;
                 } else {
-                    var72 = this._level.map;
+                    levelMap2 = this._level.map;
                 }
-                var70 = var72.getRoomAt(this.cx, this.cy);
+                roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
-            msg = var70.rTemplate;
+            msg = roomAt2.rTemplate;
             if (msg == "PerkShop") {
                 msg = GetText.inlineL113(Lang.t, "Cette porte ne s'ouvrira pas tant que je n'aurai pas choisi des Mutations.", null);
                 if (by.life > 0 && !by.destroyed) {
@@ -160,19 +160,19 @@ class TriggeredDoor extends en.inter.Door {
                     }
                 }
             } else {
-                var var135: Room;
+                var roomAt3: Room;
                 if (this._level == null) {
-                    var135 = null;
+                    roomAt3 = null;
                 } else {
-                    var var137: LevelMap;
+                    var levelMap3: LevelMap;
                     if (this._level == null) {
-                        var137 = null;
+                        levelMap3 = null;
                     } else {
-                        var137 = this._level.map;
+                        levelMap3 = this._level.map;
                     }
-                    var135 = var137.getRoomAt(this.cx, this.cy);
+                    roomAt3 = levelMap3.getRoomAt(this.cx, this.cy);
                 }
-                msg = var135.rTemplate;
+                msg = roomAt3.rTemplate;
                 if (msg == "BossRushUpChoice") {
                     msg = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_TIER_DOOR_HINT", null);
                     if (by.life > 0 && !by.destroyed) {
@@ -222,9 +222,9 @@ class TriggeredDoor extends en.inter.Door {
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_iron1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
-            var var55: Float = by.cx + by.xr - (this.cx + this.xr);
-            var var68: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
-            if (Math.sqrt(var55 * var55 + var68 * var68) >= 6.0 && !this.cd._hasSetF(-1780482048, 99999.0 * this.cd.baseFps, false)) {
+            var value: Float = by.cx + by.xr - (this.cx + this.xr);
+            var value2: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
+            if (Math.sqrt(value * value + value2 * value2) >= 6.0 && !this.cd._hasSetF(-1780482048, 99999.0 * this.cd.baseFps, false)) {
                 var e: Pointer;
                 e = new Pointer(this, GetText.inlineL113(Lang.t, "Porte ouverte", null), 12.0, 7308211);
                 e.killOnReach = true;

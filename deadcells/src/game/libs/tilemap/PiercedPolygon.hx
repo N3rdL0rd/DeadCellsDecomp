@@ -22,8 +22,8 @@ class PiercedPolygon {
 
     public function new(shape: Polygon, holes: Array<Polygon>) {
         this.shape = shape;
-        var var3: Array<Polygon> = (holes == null ? ([] : Array<Polygon>) : holes);
-        this.holes = var3;
+        var holes2: Array<Polygon> = (holes == null ? ([] : Array<Polygon>) : holes);
+        this.holes = holes2;
     }
 
     public static function initDiagMatrices(): Void {
@@ -40,27 +40,27 @@ class PiercedPolygon {
     }
 
     public function getVertices(): Array<Vertex> {
-        var var1: Array<Vertex> = ([] : Array<Vertex>);
+        var result: Array<Vertex> = ([] : Array<Vertex>);
         var p: PiercedPolygonIterator = this.iterator();
         while (p.hasNext()) {
             var p1: Polygon = p.next();
             for (v in p1.vertices) {
-                var1.push(v);
+                result.push(v);
             }
         }
-        return var1;
+        return result;
     }
 
     public function getEdges(): Array<Segment> {
-        var var1: Array<Segment> = ([] : Array<Segment>);
+        var result: Array<Segment> = ([] : Array<Segment>);
         var p: PiercedPolygonIterator = this.iterator();
         while (p.hasNext()) {
             var p1: Polygon = p.next();
             for (e in p1.getEdges()) {
-                var1.push(e);
+                result.push(e);
             }
         }
-        return var1;
+        return result;
     }
 
     public function getDiagonals(): Array<Segment> {
@@ -70,27 +70,27 @@ class PiercedPolygon {
         var diags: Array<Segment> = new Array();
         var verts: Array<Vertex> = this.getVertices();
         var edges: Array<Segment> = this.getEdges();
-        var var6: Array<Segment> = ([] : Array<Segment>);
-        for (var14 in (edges : Array<Segment>)) {
-            if (var14.a.x == var14.b.x) {
-                var6.push(var14);
+        var segments: Array<Segment> = ([] : Array<Segment>);
+        for (edge2 in (edges : Array<Segment>)) {
+            if (edge2.a.x == edge2.b.x) {
+                segments.push(edge2);
             }
         }
-        var edges1: Array<Segment> = var6;
-        var var13: Array<Vertex> = ([] : Array<Vertex>);
-        for (var48 in (verts : Array<Vertex>)) {
-            if (PiercedPolygon.HDIAG_START_MATRIX[var48.sample]) {
-                var13.push(var48);
+        var edges1: Array<Segment> = segments;
+        var vertexes: Array<Vertex> = ([] : Array<Vertex>);
+        for (vert in (verts : Array<Vertex>)) {
+            if (PiercedPolygon.HDIAG_START_MATRIX[vert.sample]) {
+                vertexes.push(vert);
             }
         }
-        var vStarts: Array<Vertex> = var13;
-        var var60: Array<Vertex> = ([] : Array<Vertex>);
-        for (var64 in (verts : Array<Vertex>)) {
-            if (PiercedPolygon.HDIAG_END_MATRIX[var64.sample]) {
-                var60.push(var64);
+        var vStarts: Array<Vertex> = vertexes;
+        var vertexes2: Array<Vertex> = ([] : Array<Vertex>);
+        for (vert2 in (verts : Array<Vertex>)) {
+            if (PiercedPolygon.HDIAG_END_MATRIX[vert2.sample]) {
+                vertexes2.push(vert2);
             }
         }
-        var vEnds: Array<Vertex> = var60;
+        var vEnds: Array<Vertex> = vertexes2;
         edges1.sort(Segment.xMinSort);
         vStarts.sort(Vertex.xSort);
         vEnds.sort(Vertex.xSort);
@@ -131,27 +131,27 @@ class PiercedPolygon {
                 break;
             }
         }
-        var var115: Array<Segment> = ([] : Array<Segment>);
-        for (var120 in (edges : Array<Segment>)) {
-            if (var120.a.y == var120.b.y) {
-                var115.push(var120);
+        var segments2: Array<Segment> = ([] : Array<Segment>);
+        for (edge3 in (edges : Array<Segment>)) {
+            if (edge3.a.y == edge3.b.y) {
+                segments2.push(edge3);
             }
         }
-        edges1 = var115;
-        var var131: Array<Vertex> = ([] : Array<Vertex>);
-        for (var136 in (verts : Array<Vertex>)) {
-            if (PiercedPolygon.VDIAG_START_MATRIX[var136.sample]) {
-                var131.push(var136);
+        edges1 = segments2;
+        var vertexes3: Array<Vertex> = ([] : Array<Vertex>);
+        for (vert3 in (verts : Array<Vertex>)) {
+            if (PiercedPolygon.VDIAG_START_MATRIX[vert3.sample]) {
+                vertexes3.push(vert3);
             }
         }
-        vStarts = var131;
-        var var150: Array<Vertex> = ([] : Array<Vertex>);
-        for (var155 in (verts : Array<Vertex>)) {
-            if (PiercedPolygon.VDIAG_END_MATRIX[var155.sample]) {
-                var150.push(var155);
+        vStarts = vertexes3;
+        var vertexes4: Array<Vertex> = ([] : Array<Vertex>);
+        for (vert4 in (verts : Array<Vertex>)) {
+            if (PiercedPolygon.VDIAG_END_MATRIX[vert4.sample]) {
+                vertexes4.push(vert4);
             }
         }
-        vEnds = var150;
+        vEnds = vertexes4;
         edges1.sort(Segment.yMinSort);
         vStarts.sort(Vertex.ySort);
         vEnds.sort(Vertex.ySort);
@@ -197,13 +197,13 @@ class PiercedPolygon {
 
     public function getCoveringRectangles(parser: Parser, s: Selector, mode: SplitMode): Array<Rectangle> {
         var segs: Array<Segment> = this.getEdges();
-        var var6: Array<Vertex> = ([] : Array<Vertex>);
-        for (var14 in this.getVertices()) {
-            if(Vertex.CONCAVE_MATRIX[var14.sample]) {
-                var6.push(var14);
+        var vertexes: Array<Vertex> = ([] : Array<Vertex>);
+        for (vertice in this.getVertices()) {
+            if(Vertex.CONCAVE_MATRIX[vertice.sample]) {
+                vertexes.push(vertice);
             }
         }
-        var verts: Array<Vertex> = var6;
+        var verts: Array<Vertex> = vertexes;
         if (mode == SplitMode.MinRects) {
             var diags: Array<Segment> = this.getDiagonals();
             diags = Segment.getMaximumIndependentSet(diags);
@@ -220,8 +220,8 @@ class PiercedPolygon {
             hRay.y = vRay.y = v.y;
             switch ((v.sample)) {
                 case 7:
-                    var var92: Int = 1;
-                    switch (var92) {
+                    var dir: Int = 1;
+                    switch (dir) {
                         case 0:
                             hRay.dx = 0;
                             hRay.dy = -1;
@@ -237,9 +237,9 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor hRay.dir = var92;
-                    var var102: Int = 0;
-                    switch (var102) {
+                    @:bypassAccessor hRay.dir = dir;
+                    var dir2: Int = 0;
+                    switch (dir2) {
                         case 0:
                             vRay.dx = 0;
                             vRay.dy = -1;
@@ -255,10 +255,10 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor vRay.dir = var102;
+                    @:bypassAccessor vRay.dir = dir2;
                 case 11:
-                    var var112: Int = 3;
-                    switch (var112) {
+                    var dir3: Int = 3;
+                    switch (dir3) {
                         case 0:
                             hRay.dx = 0;
                             hRay.dy = -1;
@@ -274,9 +274,9 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor hRay.dir = var112;
-                    var var122: Int = 0;
-                    switch (var122) {
+                    @:bypassAccessor hRay.dir = dir3;
+                    var dir4: Int = 0;
+                    switch (dir4) {
                         case 0:
                             vRay.dx = 0;
                             vRay.dy = -1;
@@ -292,10 +292,10 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor vRay.dir = var122;
+                    @:bypassAccessor vRay.dir = dir4;
                 case 13:
-                    var var132: Int = 3;
-                    switch (var132) {
+                    var dir5: Int = 3;
+                    switch (dir5) {
                         case 0:
                             hRay.dx = 0;
                             hRay.dy = -1;
@@ -311,9 +311,9 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor hRay.dir = var132;
-                    var var142: Int = 2;
-                    switch (var142) {
+                    @:bypassAccessor hRay.dir = dir5;
+                    var dir6: Int = 2;
+                    switch (dir6) {
                         case 0:
                             vRay.dx = 0;
                             vRay.dy = -1;
@@ -329,10 +329,10 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor vRay.dir = var142;
+                    @:bypassAccessor vRay.dir = dir6;
                 case 14:
-                    var var152: Int = 1;
-                    switch (var152) {
+                    var dir7: Int = 1;
+                    switch (dir7) {
                         case 0:
                             hRay.dx = 0;
                             hRay.dy = -1;
@@ -348,9 +348,9 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor hRay.dir = var152;
-                    var var162: Int = 2;
-                    switch (var162) {
+                    @:bypassAccessor hRay.dir = dir7;
+                    var dir8: Int = 2;
+                    switch (dir8) {
                         case 0:
                             vRay.dx = 0;
                             vRay.dy = -1;
@@ -366,7 +366,7 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    @:bypassAccessor vRay.dir = var162;
+                    @:bypassAccessor vRay.dir = dir8;
                 default:
                     throw "non concave vertex";
             }
@@ -374,13 +374,13 @@ class PiercedPolygon {
                 case MinRects:
                     var hInter: RayIntersection = hRay.rayCast(segs);
                     var vInter: RayIntersection = vRay.rayCast(segs);
-                    var var32: RayIntersection;
+                    var hInter2: RayIntersection;
                     if (hInter.dist < vInter.dist) {
-                        var32 = hInter;
+                        hInter2 = hInter;
                     } else {
-                        var32 = vInter;
+                        hInter2 = vInter;
                     }
-                    inter = var32;
+                    inter = hInter2;
                 case Vertical:
                     inter = vRay.rayCast(segs);
                 case Horizontal:
@@ -397,113 +397,113 @@ class PiercedPolygon {
                     var interY2: Int = inter.y;
                     var interX: Int = inter.x;
                     var interY: Int = inter.y;
-                    var var36: Int = interX - 1;
-                    var var196: Int = interY - 1;
-                    var outside209=s.outsideVal; var var39: Int = var36 < 0 || var36 >= parser.wid ? outside209 : (var196 < 0 || var196 >= parser.hei ? outside209 : parser.grid[var196 * parser.wid + var36]);
-                    var var18:Bool;                if (s.earlyFilter != null && !s.earlyFilter(var39)) {
-                        var18 = false;
+                    var n: Int = interX - 1;
+                    var n2: Int = interY - 1;
+                    var outside209=s.outsideVal; var outside: Int = n < 0 || n >= parser.wid ? outside209 : (n2 < 0 || n2 >= parser.hei ? outside209 : parser.grid[n2 * parser.wid + n]);
+                    var flag:Bool;                if (s.earlyFilter != null && !s.earlyFilter(outside)) {
+                        flag = false;
                     } else {
-                        var39 = var39 & s.mask;
+                        outside = outside & s.mask;
                         switch (s.test) {
                             case Always:
-                                var18 = true;
+                                flag = true;
                             case Never:
-                                var18 = false;
+                                flag = false;
                             case Equal:
-                                var18 = var39 == s.ref;
+                                flag = outside == s.ref;
                             case NotEqual:
-                                var18 = var39 != s.ref;
+                                flag = outside != s.ref;
                             case Greater:
-                                var18 = var39 > s.ref;
+                                flag = outside > s.ref;
                             case GreaterEqual:
-                                var18 = var39 >= s.ref;
+                                flag = outside >= s.ref;
                             case Less:
-                                var18 = var39 < s.ref;
+                                flag = outside < s.ref;
                             case LessEqual:
-                                var18 = var39 <= s.ref;
+                                flag = outside <= s.ref;
                         }
                     }
-                    var var225: Bool;
-                    var var226: Int = (var18 ? 1 : 0);
-                    var var227: Int = interY - 1;
-                    var outside236=s.outsideVal; var var48: Int = interX < 0 || interX >= parser.wid ? outside236 : (var227 < 0 || var227 >= parser.hei ? outside236 : parser.grid[var227 * parser.wid + interX]);
-                    if (s.earlyFilter != null && !s.earlyFilter(var48)) {
-                        var225 = false;
+                    var flag2: Bool;
+                    var n3: Int = (flag ? 1 : 0);
+                    var n4: Int = interY - 1;
+                    var outside236=s.outsideVal; var outside2: Int = interX < 0 || interX >= parser.wid ? outside236 : (n4 < 0 || n4 >= parser.hei ? outside236 : parser.grid[n4 * parser.wid + interX]);
+                    if (s.earlyFilter != null && !s.earlyFilter(outside2)) {
+                        flag2 = false;
                     } else {
-                        var48 = var48 & s.mask;
+                        outside2 = outside2 & s.mask;
                         switch (s.test) {
                             case Always:
-                                var225 = true;
+                                flag2 = true;
                             case Never:
-                                var225 = false;
+                                flag2 = false;
                             case Equal:
-                                var225 = var48 == s.ref;
+                                flag2 = outside2 == s.ref;
                             case NotEqual:
-                                var225 = var48 != s.ref;
+                                flag2 = outside2 != s.ref;
                             case Greater:
-                                var225 = var48 > s.ref;
+                                flag2 = outside2 > s.ref;
                             case GreaterEqual:
-                                var225 = var48 >= s.ref;
+                                flag2 = outside2 >= s.ref;
                             case Less:
-                                var225 = var48 < s.ref;
+                                flag2 = outside2 < s.ref;
                             case LessEqual:
-                                var225 = var48 <= s.ref;
+                                flag2 = outside2 <= s.ref;
                         }
                     }
-                    var var260: Bool;
-                    var var263: Int = var226 | (var225 ? 1 : 0) << 1;
-                    var outside262=s.outsideVal; var var266: Int = interX < 0 || interX >= parser.wid ? outside262 : (interY < 0 || interY >= parser.hei ? outside262 : parser.grid[interY * parser.wid + interX]);
-                    if (s.earlyFilter != null && !s.earlyFilter(var266)) {
-                        var260 = false;
+                    var flag3: Bool;
+                    var n5: Int = n3 | (flag2 ? 1 : 0) << 1;
+                    var outside262=s.outsideVal; var outside3: Int = interX < 0 || interX >= parser.wid ? outside262 : (interY < 0 || interY >= parser.hei ? outside262 : parser.grid[interY * parser.wid + interX]);
+                    if (s.earlyFilter != null && !s.earlyFilter(outside3)) {
+                        flag3 = false;
                     } else {
-                        var266 = var266 & s.mask;
+                        outside3 = outside3 & s.mask;
                         switch (s.test) {
                             case Always:
-                                var260 = true;
+                                flag3 = true;
                             case Never:
-                                var260 = false;
+                                flag3 = false;
                             case Equal:
-                                var260 = var266 == s.ref;
+                                flag3 = outside3 == s.ref;
                             case NotEqual:
-                                var260 = var266 != s.ref;
+                                flag3 = outside3 != s.ref;
                             case Greater:
-                                var260 = var266 > s.ref;
+                                flag3 = outside3 > s.ref;
                             case GreaterEqual:
-                                var260 = var266 >= s.ref;
+                                flag3 = outside3 >= s.ref;
                             case Less:
-                                var260 = var266 < s.ref;
+                                flag3 = outside3 < s.ref;
                             case LessEqual:
-                                var260 = var266 <= s.ref;
+                                flag3 = outside3 <= s.ref;
                         }
                     }
-                    var var297: Bool;
-                    var var300: Int = var263 | (var260 ? 1 : 0) << 2;
-                    var var302: Int = interX - 1;
-                    var outside289=s.outsideVal; var var57: Int = var302 < 0 || var302 >= parser.wid ? outside289 : (interY < 0 || interY >= parser.hei ? outside289 : parser.grid[interY * parser.wid + var302]);
-                    if (s.earlyFilter != null && !s.earlyFilter(var57)) {
-                        var297 = false;
+                    var flag4: Bool;
+                    var n6: Int = n5 | (flag3 ? 1 : 0) << 2;
+                    var n7: Int = interX - 1;
+                    var outside289=s.outsideVal; var outside4: Int = n7 < 0 || n7 >= parser.wid ? outside289 : (interY < 0 || interY >= parser.hei ? outside289 : parser.grid[interY * parser.wid + n7]);
+                    if (s.earlyFilter != null && !s.earlyFilter(outside4)) {
+                        flag4 = false;
                     } else {
-                        var57 = var57 & s.mask;
+                        outside4 = outside4 & s.mask;
                         switch (s.test) {
                             case Always:
-                                var297 = true;
+                                flag4 = true;
                             case Never:
-                                var297 = false;
+                                flag4 = false;
                             case Equal:
-                                var297 = var57 == s.ref;
+                                flag4 = outside4 == s.ref;
                             case NotEqual:
-                                var297 = var57 != s.ref;
+                                flag4 = outside4 != s.ref;
                             case Greater:
-                                var297 = var57 > s.ref;
+                                flag4 = outside4 > s.ref;
                             case GreaterEqual:
-                                var297 = var57 >= s.ref;
+                                flag4 = outside4 >= s.ref;
                             case Less:
-                                var297 = var57 < s.ref;
+                                flag4 = outside4 < s.ref;
                             case LessEqual:
-                                var297 = var57 <= s.ref;
+                                flag4 = outside4 <= s.ref;
                         }
                     }
-                    toVert = new Vertex(interX2, interY2, var300 | (var297 ? 1 : 0) << 3);
+                    toVert = new Vertex(interX2, interY2, n6 | (flag4 ? 1 : 0) << 3);
                     segs.remove(inter.seg);
                     segs.push(new Segment(inter.seg.a, toVert));
                     segs.push(new Segment(toVert, inter.seg.b));

@@ -44,60 +44,60 @@ class ShopMimicManager extends Entity {
 
     public function triggerMimic(): Void {
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 65409) : Array<en.inter.ShopBooth>)) {
-            var var13: Room;
+            var roomAt: Room;
             if (e._level == null) {
-                var13 = null;
+                roomAt = null;
             } else {
-                var var14: LevelMap = (e._level == null ? null : e._level.map);
-                var13 = var14.getRoomAt(e.cx, e.cy);
+                var levelMap: LevelMap = (e._level == null ? null : e._level.map);
+                roomAt = levelMap.getRoomAt(e.cx, e.cy);
             }
-            var var15: Room;
+            var roomAt2: Room;
             if (this._level == null) {
-                var15 = null;
+                roomAt2 = null;
             } else {
-                var var51: LevelMap = (this._level == null ? null : this._level.map);
-                var15 = var51.getRoomAt(this.cx, this.cy);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
-            if (var13 == var15) {
+            if (roomAt == roomAt2) {
                 e.destroy();
             }
         }
         for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32699) : Array<en.inter.ShopReroll>)) {
-            var var66: Room;
+            var roomAt3: Room;
             if (e1._level == null) {
-                var66 = null;
+                roomAt3 = null;
             } else {
-                var var68: LevelMap = (e1._level == null ? null : e1._level.map);
-                var66 = var68.getRoomAt(e1.cx, e1.cy);
+                var levelMap3: LevelMap = (e1._level == null ? null : e1._level.map);
+                roomAt3 = levelMap3.getRoomAt(e1.cx, e1.cy);
             }
-            var var73: Room;
+            var roomAt4: Room;
             if (this._level == null) {
-                var73 = null;
+                roomAt4 = null;
             } else {
-                var var75: LevelMap = (this._level == null ? null : this._level.map);
-                var73 = var75.getRoomAt(this.cx, this.cy);
+                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt4 = levelMap4.getRoomAt(this.cx, this.cy);
             }
-            if (var66 == var73) {
+            if (roomAt3 == roomAt4) {
                 e1.destroyWithFx();
             }
         }
         var t: Float = 0.6 + 0.6 / 60.0;
         for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43886) : Array<en.inter.Merchant>)) {
-            var var91: Room;
+            var roomAt5: Room;
             if (e2._level == null) {
-                var91 = null;
+                roomAt5 = null;
             } else {
-                var var93: LevelMap = (e2._level == null ? null : e2._level.map);
-                var91 = var93.getRoomAt(e2.cx, e2.cy);
+                var levelMap5: LevelMap = (e2._level == null ? null : e2._level.map);
+                roomAt5 = levelMap5.getRoomAt(e2.cx, e2.cy);
             }
-            var var98: Room;
+            var roomAt6: Room;
             if (this._level == null) {
-                var98 = null;
+                roomAt6 = null;
             } else {
-                var var100: LevelMap = (this._level == null ? null : this._level.map);
-                var98 = var100.getRoomAt(this.cx, this.cy);
+                var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt6 = levelMap6.getRoomAt(this.cx, this.cy);
             }
-            if (var91 == var98) {
+            if (roomAt5 == roomAt6) {
                 var audioRecv = this._level.lAudio;
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
                 audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_shopmimic_transform.wav", hxd.res.Sound) : hxd.res.Sound), (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, null, null, null);
@@ -119,15 +119,15 @@ class ShopMimicManager extends Entity {
         var dmgTier: Int = this._level.map.mobDmgTier;
         var lifeTier: Int = this._level.map.mobLifeTier;
         var mapId: String = this._level.map.id;
-        var var11: User = (this._level == null ? null : this._level.game.user);
-        var extraDmg: Null<Int> = Cdb.getExtraMobTierValue(mapId, var11.br_getDifficulty());
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var extraDmg: Null<Int> = Cdb.getExtraMobTierValue(mapId, user.br_getDifficulty());
         var mapId2: String = this._level.map.id;
-        var var44: User = (this._level == null ? null : this._level.game.user);
-        var extraLife: Null<Int> = Cdb.getExtraMobTierValue(mapId2, var44.br_getDifficulty(), true);
-        var var16: Float = cast(extraDmg, Int);
-        dmgTier += Std.int((var16 > 0.0 ? var16 + 0.5 : (var16 < 0.0 ? var16 - 0.5 : 0.0)));
-        var var55: Float = cast(extraLife, Int);
-        lifeTier += Std.int((var55 > 0.0 ? var55 + 0.5 : (var55 < 0.0 ? var55 - 0.5 : 0.0)));
+        var user2: User = (this._level == null ? null : this._level.game.user);
+        var extraLife: Null<Int> = Cdb.getExtraMobTierValue(mapId2, user2.br_getDifficulty(), true);
+        var extraDmg2: Float = cast(extraDmg, Int);
+        dmgTier += Std.int((extraDmg2 > 0.0 ? extraDmg2 + 0.5 : (extraDmg2 < 0.0 ? extraDmg2 - 0.5 : 0.0)));
+        var extraLife2: Float = cast(extraLife, Int);
+        lifeTier += Std.int((extraLife2 > 0.0 ? extraLife2 + 0.5 : (extraLife2 < 0.0 ? extraLife2 - 0.5 : 0.0)));
         var shopMimic: en.mob.ShopMimic = new en.mob.ShopMimic(this._level, cx, cy, dmgTier, lifeTier, this.type, this.getBonusAttackType(this.rewards[0]), this.itemToEat);
         shopMimic.init();
         this.mob = shopMimic;
@@ -150,38 +150,38 @@ class ShopMimicManager extends Entity {
     }
 
     public function getBonusAttackType(item: tool.InventItem): en.mob.BonusAttackType {
-        var var7: String;
+        var enumParam: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
         var itemKind: tool.InventItemKind = item.kind;
         switch (itemKind) {
             case Weapon(enumParam30):
-                var7 = enumParam30;
+                enumParam = enumParam30;
             case Active(enumParam31):
-                var7 = enumParam31;
+                enumParam = enumParam31;
             case Talisman(enumParam32):
-                var7 = enumParam32;
+                enumParam = enumParam32;
             case BagItem(enumParam33):
-                var7 = enumParam33;
+                enumParam = enumParam33;
             case __D_Passive:
-                var7 = null;
+                enumParam = null;
             case Consumable(enumParam34):
-                var7 = enumParam34;
+                enumParam = enumParam34;
             case PreciousLoot(enumParam35):
-                var7 = enumParam35;
+                enumParam = enumParam35;
             case Meta(enumParam36):
-                var7 = enumParam36;
+                enumParam = enumParam36;
             case Perk(enumParam37):
-                var7 = enumParam37;
+                enumParam = enumParam37;
             case Skin(enumParam38):
-                var7 = enumParam38;
+                enumParam = enumParam38;
             case Head(enumParam39):
-                var7 = enumParam39;
+                enumParam = enumParam39;
             case Aspect(enumParam40):
-                var7 = enumParam40;
+                enumParam = enumParam40;
             case BossRushStatueUnlock(enumParam41):
-                var7 = enumParam41;
+                enumParam = enumParam41;
         }
-        var category: Int = (cast dataItem.byId.get(var7) : Rows.ItemRow2).group;
+        var category: Int = (cast dataItem.byId.get(enumParam) : Rows.ItemRow2).group;
         switch (category) {
             case 0, 1, 3:
             case 4:

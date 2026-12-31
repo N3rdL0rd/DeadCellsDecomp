@@ -42,8 +42,8 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
         this.spr.get_anim().registerStateAnim("npcCollectorIdle", 0, 0.2, null);
         super.createConfLight("Collector");
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var40: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);
-        if (var40 == 1) {
+        var counter: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);
+        if (counter == 1) {
             super.setGlitch(true);
         }
     }
@@ -59,9 +59,9 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
         if (this.progress == 0) {
             new MeetCollector(h, this);
         } else {
-            var var27: String = GetText.inlineL113(Lang.t, "Tiens, tiens. Mais qui voilà...", null);
+            var inlineL113: String = GetText.inlineL113(Lang.t, "Tiens, tiens. Mais qui voilà...", null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(var27, null, null, null);
+                super.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
@@ -69,8 +69,8 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
                     cd3 = this.cd;
                     var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
-                    var var20: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -81,8 +81,8 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(524288000) && !this._level.game.hasCinematic()) {
-            var var10: User = (this._level == null ? null : this._level.game.user);
-            if (var10.story.getNpcProgress(this.npcId) == 1) {
+            var user: User = (this._level == null ? null : this._level.game.user);
+            if (user.story.getNpcProgress(this.npcId) == 1) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(524288000);

@@ -25,19 +25,19 @@ class T_Castle extends Transition {
             exitNode.set_parent(createNode5);
         }
         var userStory: tool.StoryManager = this.user.story;
-        var var56: Null<Int> = (userStory.counters.exists("metHotK") ? userStory.counters.get("metHotK") : 0);
-        var var68: Bool;
-        if (var56 != 1) {
+        var counter: Null<Int> = (userStory.counters.exists("metHotK") ? userStory.counters.get("metHotK") : 0);
+        var flag: Bool;
+        if (counter != 1) {
             var userStory2: tool.StoryManager = this.user.story;
-            var var64: Null<Int> = (userStory2.counters.exists("kingKilled") ? userStory2.counters.get("kingKilled") : 0);
-            var68 = var64 == 1;
+            var counter2: Null<Int> = (userStory2.counters.exists("kingKilled") ? userStory2.counters.get("kingKilled") : 0);
+            flag = counter2 == 1;
         } else {
-            var68 = true;
+            flag = true;
         }
-        var metHotk: Bool = var68 || this.user.userStats.getReachedBiomeCount("Throne") > 0;
+        var metHotk: Bool = flag || this.user.userStats.getReachedBiomeCount("Throne") > 0;
         var userStory3: tool.StoryManager = this.user.story;
-        var var79: Null<Int> = (userStory3.counters.exists("killedDookuBeast") ? userStory3.counters.get("killedDookuBeast") : 0);
-        var purpleQuestDone: Bool = var79 == 1;
+        var counter3: Null<Int> = (userStory3.counters.exists("killedDookuBeast") ? userStory3.counters.get("killedDookuBeast") : 0);
+        var purpleQuestDone: Bool = counter3 == 1;
         if (metHotk || purpleQuestDone) {
             var corridor: RoomNode = super.createNode("Corridor", null, null, null).addBefore(super.getId("exit"), null);
             if (metHotk) {
@@ -50,34 +50,34 @@ class T_Castle extends Transition {
                 this.createZDoorToDookuCastle().set_parent(corridor);
             }
         }
-        var var100: Bool = tool.DLC.installMaskCacheDirty;
-        if (var100) {
-            var var101: Int = 0;
-            var var102: Int = 1;
-            for (var31 in Type.allEnums(tool.DLCId)) {
-                if (Api.isDlcInstalled(tool.DLC.getSteamId(var31))) {
-                    var101 = var101 | var102;
+        var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
+        if (installMaskCacheDirty) {
+            var installMask: Int = 0;
+            var n: Int = 1;
+            for (allEnum in Type.allEnums(tool.DLCId)) {
+                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                    installMask = installMask | n;
                 }
-                var102 = var102 << 1;
+                n = n << 1;
             }
-            tool.DLC.installMask = var101;
-            var100 = false;
+            tool.DLC.installMask = installMask;
+            installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var112: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
-        switch (var112) {
+        var theQueenAndTheSea: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
+        switch (theQueenAndTheSea) {
             case RiseOfTheGiant:
-                var100 = tool.DLC.installMask & 1 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:
-                var100 = tool.DLC.installMask & 2 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
             case FatalFalls:
-                var100 = tool.DLC.installMask & 4 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
             case TheQueenAndTheSea:
-                var100 = tool.DLC.installMask & 8 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
             case Purple:
-                var100 = tool.DLC.installMask & 16 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
-        if (var100) {
+        if (installMaskCacheDirty) {
             this.createZDoorToShipwreck().addBefore(super.getId("exit"), null);
         }
         return super.getId("start");

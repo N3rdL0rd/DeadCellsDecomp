@@ -30,8 +30,8 @@ class Morpher extends en.Mob {
     }
 
     public function willMorph(): Bool {
-        var phase2: Int = this.phase;
-        switch (phase2) {
+        var phase: Int = this.phase;
+        switch (phase) {
             case 0:
                 return false;
             case 1, 2, 3:
@@ -50,19 +50,19 @@ class Morpher extends en.Mob {
         this.spr.get_anim().registerStateAnim("explodeLoad", 20, cast 1, () -> this.phase == 2);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
-        if (var18) {
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        if (flag) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
@@ -70,18 +70,18 @@ class Morpher extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
-        if (var18) {
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -132,10 +132,10 @@ class Morpher extends en.Mob {
         this.phase = 3;
         this.setLocksAround(cast 10);
         var cd2: tool.Cooldown = this.cd;
-        var var34: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
+        var frames: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(664797184);
-        if (get2 == null || !(var34 < get2.frames) || !false) {
-            if (var34 <= 0.0 && get2 != null) {
+        if (get2 == null || !(frames < get2.frames) || !false) {
+            if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
                     get2.frames = 0.0;
@@ -143,9 +143,9 @@ class Morpher extends en.Mob {
                 }
             } else {
                 if (get2 != null) {
-                    get2.frames = var34;
+                    get2.frames = frames;
                 } else {
-                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(664797184, var34);
+                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(664797184, frames);
                     cd2.fastCheck.set(664797184, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -159,30 +159,30 @@ class Morpher extends en.Mob {
         s.setTimers(0.0, 0.85 * cast(durationS, Float) / this.shootCount, null);
         var baseAng: Float = Math.random() * 6.28;
         s.dynOnExecute = (inf) -> {
-        var var57: Rows.MobSkillRow;
-        var props2: Rows.MobSkillRowProps;
+        var inf5: Rows.MobSkillRow;
+        var props: Rows.MobSkillRowProps;
         var n: Null<Int> = inf2.props.count;
         for (i in 0...cast(n, Int)) {
-            var power3: Dynamic = inf2.power;
-            var brutalityTier2: Int = this.brutalityTier;
-            var var28: en.mob.Morpher = this;
-            var var29: Int = brutalityTier2 + var28.survivalTier;
-            var var30: en.mob.Morpher = this;
-            var var33: Float = (var29 + var30.tacticTier) / 3.0;
-            var var34: Int = Std.int(var33);
-            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power3, var34);
-            var var56: Float = baseAng + 6.28 * i / cast(n, Int) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
-            var57 = inf2;
-            props2 = var57.props;
-            var propsSpeed: Null<Float> = var57.props.speed;
-            var var62: Float = 0.9 + Math.random() * 0.20000000000000007;
-            var b: en.bu.MagicBall = new en.bu.MagicBall(this, atk, var56, cast(propsSpeed, Float) * var62, 10771309);
+            var power: Dynamic = inf2.power;
+            var brutalityTier: Int = this.brutalityTier;
+            var this2: en.mob.Morpher = this;
+            var n2: Int = brutalityTier + this2.survivalTier;
+            var this3: en.mob.Morpher = this;
+            var value: Float = (n2 + this3.tacticTier) / 3.0;
+            var frames: Int = Std.int(value);
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, frames);
+            var value2: Float = baseAng + 6.28 * i / cast(n, Int) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
+            inf5 = inf2;
+            props = inf5.props;
+            var propsSpeed: Null<Float> = inf5.props.speed;
+            var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
+            var b: en.bu.MagicBall = new en.bu.MagicBall(this, atk, value2, cast(propsSpeed, Float) * value3, 10771309);
             b.init();
             b.maxDist = (cast 11) * 1.5 * 24.0;
             b.ignoreWalls = true;
         }
-        var var73: en.mob.Morpher = this;
-        var73.shootCount--;
+        var this4: en.mob.Morpher = this;
+        this4.shootCount--;
         baseAng += (0.3 + Math.random() * 0.2);
         return;
     };
@@ -191,20 +191,20 @@ class Morpher extends en.Mob {
         s = super.createOldSkill(inf3.id, null);
         s.setTimers(0.0, 0.8 * cast(durationS, Float) / cast(inf3.props.count, Int), null);
         s.dynOnExecute = (inf) -> {
-        var var19: Float = 0.4 + Math.random() * 0.7999999999999999;
-        var g: en.gr.MorpherPop = new en.gr.MorpherPop(this, var19);
+        var value4: Float = 0.4 + Math.random() * 0.7999999999999999;
+        var g: en.gr.MorpherPop = new en.gr.MorpherPop(this, value4);
         g.init();
         g.throwFree(Math.random() * 0.7 * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.39999999999999997));
         var h: en.Hero = this._level.game.hero;
         g.onTrigger = () -> {
         this._level.fx.gibExplosion((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5);
-        var var43: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-        var e: en.Mob = en.Mob.create(inf3.props.mob, h._level, g.cx, g.cy, Std.int(var43));
+        var value5: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
+        var e: en.Mob = en.Mob.create(inf3.props.mob, h._level, g.cx, g.cy, Std.int(value5));
         e.setNemesisTarget(h);
         return;
         };
-        var var35: en.mob.Morpher = this;
-        var35.mobACount--;
+        var this5: en.mob.Morpher = this;
+        this5.mobACount--;
         return;
     };
         var inf4: Rows.MobSkillRow = super.getOldSkillInfos("mobB");
@@ -212,20 +212,20 @@ class Morpher extends en.Mob {
         s = super.createOldSkill(inf4.id, null);
         s.setTimers(0.0, 0.8 * cast(durationS, Float) / cast(inf4.props.count, Int), null);
         s.dynOnExecute = (inf) -> {
-        var var19: Float = 0.4 + Math.random() * 0.7999999999999999;
-        var g: en.gr.MorpherPop = new en.gr.MorpherPop(this, var19);
+        var value4: Float = 0.4 + Math.random() * 0.7999999999999999;
+        var g: en.gr.MorpherPop = new en.gr.MorpherPop(this, value4);
         g.init();
         g.throwFree(Math.random() * 0.7 * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.39999999999999997));
         var h: en.Hero = this._level.game.hero;
         g.onTrigger = () -> {
         this._level.fx.gibExplosion((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5);
-        var var43: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-        var e: en.Mob = en.Mob.create(inf4.props.mob, h._level, g.cx, g.cy, Std.int(var43));
+        var value5: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
+        var e: en.Mob = en.Mob.create(inf4.props.mob, h._level, g.cx, g.cy, Std.int(value5));
         e.setNemesisTarget(h);
         return;
         };
-        var var35: en.mob.Morpher = this;
-        var35.mobBCount--;
+        var this5: en.mob.Morpher = this;
+        this5.mobBCount--;
         return;
     };
         super.getOldSkill("morph").active = false;
@@ -241,27 +241,27 @@ class Morpher extends en.Mob {
     public override function behaviourAi(): Void {
         var h: en.Hero = this._level.game.hero;
         if (h != null && h.life > 0 && !h.destroyed && this.willMorph()) {
-            var var8: Float;
+            var value: Float;
             if (h == null) {
-                var8 = 99999.0;
+                value = 99999.0;
             } else {
-                var var20: Float;
+                var value2: Float;
                 if (h == null) {
-                    var20 = 99999.0;
+                    value2 = 99999.0;
                 } else {
-                    var var27: Float;
-                    var27 = this.cx + this.xr - (h.cx + h.xr);
-                    var var40: Float;
-                    var40 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
-                    var20 = var27 * var27 + var40 * var40;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (h.cx + h.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var8 = Math.sqrt(var20);
+                value = Math.sqrt(value2);
             }
-            if (var8 <= 10.0 && super.get_pf() != null) {
+            if (value <= 10.0 && super.get_pf() != null) {
                 var pf: Platform;
                 pf = super.get_pf();
-                var var47: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                var tx: Int = (-var47 == -1 ? pf.left : pf.left + pf.wid - 1);
+                var dir: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var tx: Int = (-dir == -1 ? pf.left : pf.left + pf.wid - 1);
                 if (this.cx == tx && this.cy == this.cy) {
                     super.lookAtDelayed(h);
                 } else {
@@ -284,14 +284,14 @@ class Morpher extends en.Mob {
                     } else {
                         var eCd2: tool.Cooldown;
                         eCd2 = e.cd;
-                        var var38: Float;
-                        var38 = Math.ffloor(sec * e.cd.baseFps * 1000.0) / 1000.0;
+                        var frames: Float;
+                        frames = Math.ffloor(sec * e.cd.baseFps * 1000.0) / 1000.0;
                         var get3: tool.Cooldown.ToolCdInst;
                         get3 = eCd2.fastCheck.get(662700032);
-                        if (get3 != null && var38 < get3.frames && false) {
+                        if (get3 != null && frames < get3.frames && false) {
                             continue;
                         }
-                        if (var38 <= 0.0 && get3 != null) {
+                        if (frames <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 eCd2.cdList.remove(get3);
                                 get3.frames = 0.0;
@@ -299,10 +299,10 @@ class Morpher extends en.Mob {
                             }
                         } else {
                             if (get3 != null) {
-                                get3.frames = var38;
+                                get3.frames = frames;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst;
-                                cdInst = new tool.Cooldown.ToolCdInst(662700032, var38);
+                                cdInst = new tool.Cooldown.ToolCdInst(662700032, frames);
                                 eCd2.fastCheck.set(662700032, cdInst);
                                 eCd2.cdList.push(cdInst);
                             }
@@ -319,61 +319,61 @@ class Morpher extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var33: LevelMap;
-        var var212: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var cx2: Int;
-        var var217: Int;
+        var n: Int;
         var yr2: Float;
-        var var35: LevelMap;
-        var var242: LevelMap;
-        var var244: Int;
-        var var245: Int;
-        var var308: LevelMap;
-        var var311: LevelMap;
+        var levelMap3: LevelMap;
+        var levelMap4: LevelMap;
+        var n2: Int;
+        var n3: Int;
+        var levelMap5: LevelMap;
+        var levelMap6: LevelMap;
         var cx3: Int;
-        var var316: Int;
+        var n4: Int;
         var yr3: Float;
-        var var336: LevelMap;
-        var var350: LevelMap;
-        var var352: Int;
-        var var353: Int;
+        var levelMap7: LevelMap;
+        var levelMap8: LevelMap;
+        var n5: Int;
+        var n6: Int;
         super.fixedUpdate();
-        var var17: Bool;
+        var flag: Bool;
         if (!this.willMorph() && super.getOldSkill("morph").active) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var8: Float;
-            var var9: Float;
+            var value: Float;
+            var value2: Float;
             if (gameHero == null) {
-                var8 = 99999.0;
+                value = 99999.0;
             } else {
                 if (gameHero == null) {
-                    var9 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var ctlHalf = 0.020833333333333332;
-                    var var11: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var var65: Float = this.cy + this.yr - ctlHalf * this.hei - (gameHero.cy + gameHero.yr - ctlHalf * gameHero.hei);
-                    var9 = var11 * var11 + var65 * var65;
+                    var value3: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var value4: Float = this.cy + this.yr - ctlHalf * this.hei - (gameHero.cy + gameHero.yr - ctlHalf * gameHero.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var8 = Math.sqrt(var9);
+                value = Math.sqrt(value2);
             }
-            var17 = var8 <= 15.0;
+            flag = value <= 15.0;
         } else {
-            var17 = false;
+            flag = false;
         }
-        var var20: Bool;
-        if (var17) {
-            var viewport2: Viewport = this._level.viewport;
-            var var76: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
-            if ((var76 < 0.0 ? -var76 : var76) <= (viewport2.wid >> 1) + -5) {
-                var var9: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
-                var20 = (var9 < 0.0 ? -var9 : var9) <= ((viewport2.hei >> 1) + -5 : Float);
+        var flag2: Bool;
+        if (flag) {
+            var viewport: Viewport = this._level.viewport;
+            var value5: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+            if ((value5 < 0.0 ? -value5 : value5) <= (viewport.wid >> 1) + -5) {
+                var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+                flag2 = (value2 < 0.0 ? -value2 : value2) <= ((viewport.hei >> 1) + -5 : Float);
             } else {
-                var20 = false;
+                flag2 = false;
             }
         } else {
-            var20 = false;
+            flag2 = false;
         }
-        if (var20 && !this.cd.fastCheck.exists(662700032)) {
+        if (flag2 && !this.cd.fastCheck.exists(662700032)) {
             var ctlCD = this.cd;
             var ctlRate = this.cd;
             ctlCD._setF(696254464, (0.5 + Math.random() * 0.5) * ctlRate.baseFps, false);
@@ -383,47 +383,47 @@ class Morpher extends en.Mob {
             ctlCD._setF(662700032, (7.0 + Math.random()) * ctlRate.baseFps, false);
             super.lookAt(this._level.game.hero);
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35982) : Array<en.mob.Morpher>)) {
-                var var32: Bool;
+                var flag3: Bool;
                 if (e != this) {
-                    var var155: Float;
-                var var9: Float;
+                    var value6: Float;
+                var value2: Float;
                     if (e == null) {
-                        var155 = 99999.0;
+                        value6 = 99999.0;
                     } else {
                         if (e == null) {
-                            var9 = 99999.0;
+                            value2 = 99999.0;
                         } else {
                             var ctlHalf = 0.020833333333333332;
-                            var var11: Float = this.cx + this.xr - (e.cx + e.xr);
-                            var var178: Float = this.cy + this.yr - ctlHalf * this.hei - (e.cy + e.yr - ctlHalf * e.hei);
-                            var9 = var11 * var11 + var178 * var178;
+                            var value3: Float = this.cx + this.xr - (e.cx + e.xr);
+                            var value7: Float = this.cy + this.yr - ctlHalf * this.hei - (e.cy + e.yr - ctlHalf * e.hei);
+                            value2 = value3 * value3 + value7 * value7;
                         }
-                        var155 = Math.sqrt(var9);
+                        value6 = Math.sqrt(value2);
                     }
-                    var32 = var155 <= 20.0;
+                    flag3 = value6 <= 20.0;
                 } else {
-                    var32 = false;
+                    flag3 = false;
                 }
-                if (var32) {
+                if (flag3) {
                     var ctlCD = e.cd;
                     var ctlRate = e.cd;
                     ctlCD._setF(662700032, (9.0 + Math.random()) * ctlRate.baseFps, false);
                 }
             }
         }
-        var var260: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (var260 && this.cd.fastCheck.exists(696254464) && !this.cd._hasSetF(698351616, 99999.0 * this.cd.baseFps, false)) {
+        var flag4: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (flag4 && this.cd.fastCheck.exists(696254464) && !this.cd._hasSetF(698351616, 99999.0 * this.cd.baseFps, false)) {
             this._level.fx.warnSpecialSkill(this);
             super.lockAiS(0.6);
             this.move.stop();
         }
-        var var370: Bool;
+        var flag5: Bool;
         if (this.phase == 1 && !this.cd.fastCheck.exists(696254464)) {
-            var370 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag5 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
-            var370 = false;
+            flag5 = false;
         }
-        if (var370 && !super.hasSkillCharging() && !super.isUnconscious()) {
+        if (flag5 && !super.hasSkillCharging() && !super.isUnconscious()) {
             super.getOldSkill("morph").prepare(null);
         }
         if (this.phase == 3) {

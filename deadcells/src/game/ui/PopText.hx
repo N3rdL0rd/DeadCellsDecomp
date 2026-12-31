@@ -30,16 +30,16 @@ class PopText extends Process {
         var tw2: Tweenie = this.tw;
         var textX: Float = this.text.x;
         var pixelScale: Float = this.get_pixelScale();
-        var var26: Float = if (textIdx == 0) 0.0 else if (textIdx == 1) -15.0 else 15.0;
-        var toX: Float = textX + Std.int(pixelScale * var26);
+        var value: Float = if (textIdx == 0) 0.0 else if (textIdx == 1) -15.0 else 15.0;
+        var toX: Float = textX + Std.int(pixelScale * value);
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.text.x; }, function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
         arg0Text.x = cast(_setV, Float);
     }, null, toX, 200.0);
         var tw3: Tweenie = this.tw;
         var textY: Float = this.text.y;
-        var var72: Float = (25 + Std.random(11)) * this.get_pixelScale();
-        var toY: Float = textY - Std.int(var72);
+        var value2: Float = (25 + Std.random(11)) * this.get_pixelScale();
+        var toY: Float = textY - Std.int(value2);
 
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.text.y; }, function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
@@ -67,10 +67,10 @@ class PopText extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var root2: h2d.Layers = this.root;
+        var root: h2d.Layers = this.root;
         var toGlobalX2: Float = this.tracked._level.toGlobalX(this.isTracked ? this.tracked.get_headX() : this.startIGX);
         var toGlobalY2: Float = this.tracked._level.toGlobalY(this.isTracked ? this.tracked.get_headY() : this.startIGY);
-        root2.x = toGlobalX2;
-        root2.y = toGlobalY2;
+        root.x = toGlobalX2;
+        root.y = toGlobalY2;
     }
 }

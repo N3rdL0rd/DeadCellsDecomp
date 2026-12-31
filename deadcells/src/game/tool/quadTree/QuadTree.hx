@@ -25,72 +25,72 @@ class QuadTree {
     public function initBoundaries(boundary: tool.quadTree.QtRectangle, capacity: Int, minimumSquareSize: Int, _debugGraphic: h2d.Graphics): Void {
         this.boundary = boundary;
         var debug: Bool = false;
-        var var39: Float = Math.random() * 100.0;
-        var var10: Null<Float> = cast 1;
-        var var11: Null<Float> = cast 1;
-        if (var11 == null) {
-            var11 = 1.0;
+        var value: Float = Math.random() * 100.0;
+        var value2: Null<Float> = cast 1;
+        var value3: Null<Float> = cast 1;
+        if (value3 == null) {
+            value3 = 1.0;
         }
-        if (var10 == null) {
-            var10 = 1.0;
+        if (value2 == null) {
+            value2 = 1.0;
         }
-        var var46: Null<Float> = var10;
-        var var13: Null<Float> = var11;
-        if (var11 == null) {
-            var13 = 1.0;
+        var value4: Null<Float> = value2;
+        var value5: Null<Float> = value3;
+        if (value3 == null) {
+            value5 = 1.0;
         }
-        if (var10 == null) {
-            var46 = 1.0;
+        if (value2 == null) {
+            value4 = 1.0;
         }
-        var var17: { var h: Float; var l: Float; var s: Float; } = cast { h: var39 / 100.0, s: var46, l: var13 };
-        var var23: Int;
-        var var55: Int;
-        var var56: Int;
-        var var57: Int;
-        if (var17.s == 0.0) {
-            var23 = Math.round(var17.l * 255.0);
-            var55 = var23;
-            var56 = var23;
-            var57 = var23;
+        var info: { var h: Float; var l: Float; var s: Float; } = cast { h: value / 100.0, s: value4, l: value5 };
+        var n: Int;
+        var n2: Int;
+        var n3: Int;
+        var n4: Int;
+        if (info.s == 0.0) {
+            n = Math.round(info.l * 255.0);
+            n2 = n;
+            n3 = n;
+            n4 = n;
         } else {
-            var var21: Float = var17.h * 6.0;
-            var23 = Math.floor(var21);
-            var var61: Float = var17.l * (1.0 - var17.s);
-            var var66: Float = var17.l * (1.0 - var17.s * (var21 - var23));
-            var var74: Float = var17.l * (1.0 - var17.s * (1.0 - (var21 - var23)));
-            var var77: Float;
-            var var78: Float;
-            var var79: Float;
-            if (var23 == 0 || var23 == 6) {
-                var77 = var17.l;
-                var78 = var74;
-                var79 = var61;
-            } else if (var23 == 1) {
-                var77 = var66;
-                var78 = var17.l;
-                var79 = var61;
-            } else if (var23 == 2) {
-                var77 = var61;
-                var78 = var17.l;
-                var79 = var74;
-            } else if (var23 == 3) {
-                var77 = var61;
-                var78 = var66;
-                var79 = var17.l;
-            } else if (var23 == 4) {
-                var77 = var74;
-                var78 = var61;
-                var79 = var17.l;
+            var value6: Float = info.h * 6.0;
+            n = Math.floor(value6);
+            var value7: Float = info.l * (1.0 - info.s);
+            var value8: Float = info.l * (1.0 - info.s * (value6 - n));
+            var value9: Float = info.l * (1.0 - info.s * (1.0 - (value6 - n)));
+            var value10: Float;
+            var value11: Float;
+            var value12: Float;
+            if (n == 0 || n == 6) {
+                value10 = info.l;
+                value11 = value9;
+                value12 = value7;
+            } else if (n == 1) {
+                value10 = value8;
+                value11 = info.l;
+                value12 = value7;
+            } else if (n == 2) {
+                value10 = value7;
+                value11 = info.l;
+                value12 = value9;
+            } else if (n == 3) {
+                value10 = value7;
+                value11 = value8;
+                value12 = info.l;
+            } else if (n == 4) {
+                value10 = value9;
+                value11 = value7;
+                value12 = info.l;
             } else {
-                var77 = var17.l;
-                var78 = var61;
-                var79 = var66;
+                value10 = info.l;
+                value11 = value7;
+                value12 = value8;
             }
-            var57 = Math.round(var77 * 255.0);
-            var56 = Math.round(var78 * 255.0);
-            var55 = Math.round(var79 * 255.0);
+            n4 = Math.round(value10 * 255.0);
+            n3 = Math.round(value11 * 255.0);
+            n2 = Math.round(value12 * 255.0);
         }
-        this.colorQuad = var57 << 16 | var56 << 8 | var55;
+        this.colorQuad = n4 << 16 | n3 << 8 | n2;
         if (debug) {
             this.debugGraphic = _debugGraphic;
             this.debugGraphic.lineStyle(cast 2, this.colorQuad);
@@ -109,17 +109,17 @@ class QuadTree {
         var y: Int = this.boundary.y;
         var w: Int = this.boundary.w;
         var h: Int = this.boundary.h;
-        var var33: Float = w / 2.0;
-        var ne: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(Math.ceil(x + var33), y, Math.floor(w / 2.0), Math.ceil(h / 2.0));
+        var value: Float = w / 2.0;
+        var ne: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(Math.ceil(x + value), y, Math.floor(w / 2.0), Math.ceil(h / 2.0));
         this.northEast = new tool.quadTree.QuadTree(ne, this.capacity, this.minimumSquareSize, this.debugGraphic);
         var nw: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(x, y, Math.ceil(w / 2.0), Math.ceil(h / 2.0));
         this.northWest = new tool.quadTree.QuadTree(nw, this.capacity, this.minimumSquareSize, this.debugGraphic);
-        var var59: Int = Math.ceil(x + w / 2.0);
-        var var63: Float = h / 2.0;
-        var se: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(var59, Math.ceil(y + var63), Math.floor(w / 2.0), Math.floor(h / 2.0));
+        var n: Int = Math.ceil(x + w / 2.0);
+        var value2: Float = h / 2.0;
+        var se: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(n, Math.ceil(y + value2), Math.floor(w / 2.0), Math.floor(h / 2.0));
         this.southEast = new tool.quadTree.QuadTree(se, this.capacity, this.minimumSquareSize, this.debugGraphic);
-        var var81: Float = h / 2.0;
-        var sw: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(x, Math.ceil(y + var81), Math.ceil(w / 2.0), Math.floor(h / 2.0));
+        var value3: Float = h / 2.0;
+        var sw: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(x, Math.ceil(y + value3), Math.ceil(w / 2.0), Math.floor(h / 2.0));
         this.southWest = new tool.quadTree.QuadTree(sw, this.capacity, this.minimumSquareSize, this.debugGraphic);
         var pointsLength: Int = this.points.length;
         for (i in 0...pointsLength) {
@@ -128,10 +128,10 @@ class QuadTree {
             this.southEast.insert(this.points[i].cx, this.points[i].cy, this.entities[i]);
             this.southWest.insert(this.points[i].cx, this.points[i].cy, this.entities[i]);
         }
-        var points2: Array<tool.quadTree.QtPoint> = cast this.points;
-        points2.splice(0, points2.length);
-        var entities2: Array<Entity> = cast this.entities;
-        entities2.splice(0, entities2.length);
+        var points: Array<tool.quadTree.QtPoint> = cast this.points;
+        points.splice(0, points.length);
+        var entities: Array<Entity> = cast this.entities;
+        entities.splice(0, entities.length);
         this.divided = true;
     }
 

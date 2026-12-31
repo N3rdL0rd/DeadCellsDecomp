@@ -22,17 +22,17 @@ class PrisonStart extends level.LevelStruct {
             super.createNode(null, "PrisonTube1", null, "start");
         } else {
             var userStory2: tool.StoryManager = this.user.story;
-            var var54: Null<Int> = (userStory2.counters.exists("kingKilled") ? userStory2.counters.get("kingKilled") : 0);
-            var var67: Bool;
-            if (var54 != 1) {
+            var counter: Null<Int> = (userStory2.counters.exists("kingKilled") ? userStory2.counters.get("kingKilled") : 0);
+            var flag: Bool;
+            if (counter != 1) {
                 var userStory: tool.StoryManager;
                 userStory = this.user.story;
-                var var63: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);
-                var67 = var63 == 1;
+                var counter2: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);
+                flag = counter2 == 1;
             } else {
-                var67 = true;
+                flag = true;
             }
-            if (var67) {
+            if (flag) {
                 super.createNode(null, "PrisonTube2NoSkel", null, "tube");
             } else {
                 super.createNode(null, "PrisonTube2", null, "tube");
@@ -42,9 +42,9 @@ class PrisonStart extends level.LevelStruct {
             this.buildPrisonHUBZDoor();
         }
         var id2: RoomNode = super.getId("start");
-        var createCross2: RoomNode = super.createCross("exitCross");
-        createCross2.set_parent(id2);
-        super.createExit("T_Courtyard", "PrisonStartExit", null, "eCourt").set_parent(createCross2);
+        var createCross: RoomNode = super.createCross("exitCross");
+        createCross.set_parent(id2);
+        super.createExit("T_Courtyard", "PrisonStartExit", null, "eCourt").set_parent(createCross);
         var ladderGateNode: RoomNode;
         if (this.user.itemMeta.hasPermanentItem("WallJumpKey") && !this.user.itemMeta.hasPermanentItem("LadderKey")) {
             ladderGateNode = super.createNode(null, "LadderGate1", null, "gSewer");
@@ -53,82 +53,82 @@ class PrisonStart extends level.LevelStruct {
         }
         ladderGateNode.set_parent(super.getId("exitCross"));
         super.createExit("T_SewerShort", null, null, "eSewer").set_parent(ladderGateNode);
-        var var119: Bool = tool.DLC.installMaskCacheDirty;
-        if (var119) {
-            var var120: Int = 0;
-            var var121: Int = 1;
-            for (var30 in Type.allEnums(tool.DLCId)) {
-                if (Api.isDlcInstalled(tool.DLC.getSteamId(var30))) {
-                    var120 = var120 | var121;
+        var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
+        if (installMaskCacheDirty) {
+            var installMask: Int = 0;
+            var n: Int = 1;
+            for (allEnum in Type.allEnums(tool.DLCId)) {
+                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                    installMask = installMask | n;
                 }
-                var121 = var121 << 1;
+                n = n << 1;
             }
-            tool.DLC.installMask = var120;
-            var119 = false;
+            tool.DLC.installMask = installMask;
+            installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var131: tool.DLCId = tool.DLCId.Purple;
-        switch (var131) {
+        var purple: tool.DLCId = tool.DLCId.Purple;
+        switch (purple) {
             case RiseOfTheGiant:
-                var119 = tool.DLC.installMask & 1 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:
-                var119 = tool.DLC.installMask & 2 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
             case FatalFalls:
-                var119 = tool.DLC.installMask & 4 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
             case TheQueenAndTheSea:
-                var119 = tool.DLC.installMask & 8 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
             case Purple:
-                var119 = tool.DLC.installMask & 16 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
-        if (var119 && cast(this.user.story.getNpcProgress(NpcId.Knight), Int) > 1) {
+        if (installMaskCacheDirty && cast(this.user.story.getNpcProgress(NpcId.Knight), Int) > 1) {
             var id3: RoomNode = super.getId("exitCross");
             var createNode2: RoomNode = super.createNode(null, "PurpleCorridor", null, "PCorridor");
             createNode2.set_parent(id3);
             super.createExit("T_PurpleGarden", null, null, "ePurpleGarden").set_parent(createNode2);
         }
-        var branchOrAddBetween2: RoomNode = super.createCross("exitCrossGreenhouse").branchOrAddBetween(this.rng, "exitCross", (["eCourt"] : Array<String>), null);
+        var branchOrAddBetween: RoomNode = super.createCross("exitCrossGreenhouse").branchOrAddBetween(this.rng, "exitCross", (["eCourt"] : Array<String>), null);
         var createNode3: RoomNode = super.createNode("TeleportGate", null, null, "gGreenhouse");
-        createNode3.set_parent(branchOrAddBetween2);
+        createNode3.set_parent(branchOrAddBetween);
         super.createExit("T_Greenhouse", null, null, "eGreenhouse").set_parent(createNode3);
         var rng2: Rand = this.rng;
-        var var206: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var206;
-        if (((Std.int(var206) & 1073741823) : Int) % 10007 / 10007.0 < 0.05) {
+        var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.05) {
             super.createNode("MultiTreasure", null, null, null).branchOrAddBetween(this.rng, "start", (["eCourt", "gSewer"] : Array<String>), 2);
         } else {
             super.createNode("Treasure", null, null, null).branchOrAddBetween(this.rng, "start", (["eCourt", "gSewer"] : Array<String>), 2);
         }
         super.createNode("Shop", null, null, null).branchOrAddBetween(this.rng, "exitCross", (["eCourt"] : Array<String>), null);
         var rng3: Rand = this.rng;
-        var var270: Float = (rng3.seed * 16807.0) % 2147483647.0;
-        rng3.seed = var270;
-        if (((Std.int(var270) & 1073741823) : Int) % 10007 / 10007.0 < 0.7) {
+        var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+        rng3.seed = seed2;
+        if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.7) {
             super.createNode("BuyableTreasure", null, null, null).branchOrAddBetween(this.rng, "exitCross", (["eCourt"] : Array<String>), null);
         }
         var rng4: Rand = this.rng;
-        var var298: Float = (rng4.seed * 16807.0) % 2147483647.0;
-        rng4.seed = var298;
-        if (((Std.int(var298) & 1073741823) : Int) % 10007 / 10007.0 < 0.2) {
+        var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
+        rng4.seed = seed3;
+        if (((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.2) {
             super.createNode("BuyableTreasure", null, null, null).branchOrAddBetween(this.rng, "start", (["eCourt"] : Array<String>), null);
         }
         var rng5: Rand = this.rng;
-        var var326: Float = (rng5.seed * 16807.0) % 2147483647.0;
-        rng5.seed = var326;
-        if (((Std.int(var326) & 1073741823) : Int) % 10007 / 10007.0 < 0.05) {
+        var seed4: Float = (rng5.seed * 16807.0) % 2147483647.0;
+        rng5.seed = seed4;
+        if (((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 < 0.05) {
             super.createNode("Treasure", null, null, null).branchOrAddBetween(this.rng, "start", (["eCourt", "eSewer"] : Array<String>), 3);
         }
         var rng6: Rand = this.rng;
-        var var357: Float = (rng6.seed * 16807.0) % 2147483647.0;
-        rng6.seed = var357;
-        var var377: Bool;
-        if (((Std.int(var357) & 1073741823) : Int) % 10007 / 10007.0 < 0.35) {
+        var seed5: Float = (rng6.seed * 16807.0) % 2147483647.0;
+        rng6.seed = seed5;
+        var flag2: Bool;
+        if (((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 < 0.35) {
             var userStory3: tool.StoryManager = this.user.story;
-            var var373: Null<Int> = (userStory3.counters.exists("newGame") ? userStory3.counters.get("newGame") : 0);
-            var377 = cast(var373, Int) >= 2;
+            var counter3: Null<Int> = (userStory3.counters.exists("newGame") ? userStory3.counters.get("newGame") : 0);
+            flag2 = cast(counter3, Int) >= 2;
         } else {
-            var377 = false;
+            flag2 = false;
         }
-        if (var377) {
+        if (flag2) {
             super.createNode("BuyableTreasure", null, null, null).branchOrAddBetween(this.rng, "start", (["eCourt", "eSewer"] : Array<String>), 3);
         }
         for (node in super.createCursedChestNodes(0.01)) {
@@ -137,8 +137,8 @@ class PrisonStart extends level.LevelStruct {
         }
         super.createNode(null, "GardenerCorridor", null, null).addBefore(null, "eGreenhouse");
         var userStory4: tool.StoryManager = this.user.story;
-        var var424: Null<Int> = (userStory4.counters.exists("greenhouseReached") ? userStory4.counters.get("greenhouseReached") : 0);
-        super.createNode(null, (var424 == 1 ? "GreenhouseEntranceOpen" : "GreenhouseEntrance"), null, "ghEntrance").addBefore(null, "eGreenhouse");
+        var counter4: Null<Int> = (userStory4.counters.exists("greenhouseReached") ? userStory4.counters.get("greenhouseReached") : 0);
+        super.createNode(null, (counter4 == 1 ? "GreenhouseEntranceOpen" : "GreenhouseEntrance"), null, "ghEntrance").addBefore(null, "eGreenhouse");
         if (this.nodes.exists("tube")) {
             return super.getId("tube");
         }
@@ -160,8 +160,8 @@ class PrisonStart extends level.LevelStruct {
         skinningDoor.addGenData({ zDoorType: ZDoorType.Conditional }).addZChild(d, null);
         var trainingDoor: RoomNode = createNodePrisonHUB(null, "PZTraining", null, null).addAfter(skinningDoor, null);
         var userStory: tool.StoryManager = this.user.story;
-        var var63: Null<Int> = (userStory.counters.exists("BRUnlockPopUp") ? userStory.counters.get("BRUnlockPopUp") : 0);
-        if (var63 == 1 || pr.Game.ME != null && cast(pr.Game.ME.getBiomeVisitCount("Throne"), Int) > 0 || cast(pr.Game.ME.getBiomeVisitCount("QueenArena"), Int) > 0) {
+        var counter: Null<Int> = (userStory.counters.exists("BRUnlockPopUp") ? userStory.counters.get("BRUnlockPopUp") : 0);
+        if (counter == 1 || pr.Game.ME != null && cast(pr.Game.ME.getBiomeVisitCount("Throne"), Int) > 0 || cast(pr.Game.ME.getBiomeVisitCount("QueenArena"), Int) > 0) {
             var bossRushDoor: RoomNode = createNodePrisonHUB(null, "PZBossRush", null, null).addAfter(trainingDoor, null);
             var bossRushEntrance: RoomNode = createNodePrisonHUB(null, "BossRushEntrance", null, null).addGenData({ zDoorType: ZDoorType.Conditional, specificBiome: "BossRushZone" });
             var node: RoomNode = createNodePrisonHUB(null, "BossRushStatue", null, null).addAfter(bossRushEntrance, null);
@@ -177,18 +177,18 @@ class PrisonStart extends level.LevelStruct {
     public override function buildSecondaryRooms(): Void {
         super.addRooms("Combat", null, 15, 1, "start", "exitCross", null);
         var rng2: Rand = this.rng;
-        var var25: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var25;
-        if (((Std.int(var25) & 1073741823) : Int) % 10007 / 10007.0 < 0.4) {
+        var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.4) {
             super.addRooms("Combat", null, 7, 1, "exitCross", (["eCourt", "gSewer"] : Array<String>), null);
         } else {
             super.addRooms("Combat", null, 15, 1, "start", "exitCross", null);
         }
         super.addRooms("Combat", null, 15, 1, "start", "eCourt", null);
         var rng3: Rand = this.rng;
-        var var69: Float = (rng3.seed * 16807.0) % 2147483647.0;
-        rng3.seed = var69;
-        if (((Std.int(var69) & 1073741823) : Int) % 10007 / 10007.0 < 0.6) {
+        var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+        rng3.seed = seed2;
+        if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.6) {
             super.addRooms("Combat", null, 6, 1, "exitCross", (["eCourt", "gSewer"] : Array<String>), null);
         }
         super.addRooms("Combat", null, 15, 1, "exitCross", (["eCourt"] : Array<String>), null);
@@ -201,16 +201,16 @@ class PrisonStart extends level.LevelStruct {
 
     public override function buildTriggeredDoors(cRooms: Array<RoomNode>): Void {
         super.buildTriggeredDoors(cRooms);
-        var var8: Bool;
+        var flag: Bool;
         if (cRooms.length > 0) {
-            var rng2: Rand = this.rng;
-            var var14: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var14;
-            var8 = ((Std.int(var14) & 1073741823) : Int) % 100 < 40;
+            var rng: Rand = this.rng;
+            var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+            rng.seed = seed;
+            flag = ((Std.int(seed) & 1073741823) : Int) % 100 < 40;
         } else {
-            var8 = false;
+            flag = false;
         }
-        if (var8) {
+        if (flag) {
             (this.rng.arrayPick((cast cRooms : Array<Dynamic>)) : RoomNode).group = 4;
         }
     }
@@ -218,13 +218,13 @@ class PrisonStart extends level.LevelStruct {
     public override function addTeleports(): Void {
         var structure = this;
         super.addTeleports();
-        var var3: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (var10.parent != null && !var10.isInZBranch() && !var10.isParentOf(structure.getId("start"), true)) {
-                var3.push(var10);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (item.parent != null && !item.isInZBranch() && !item.isParentOf(structure.getId("start"), true)) {
+                roomNodes.push(item);
             }
         }
-        var targets: Array<RoomNode> = var3;
+        var targets: Array<RoomNode> = roomNodes;
         for (r in targets) {
             if (r.calcTypeDistance("Teleport", true) > 1) {
                 super.createTeleportBefore(r, null);
@@ -247,41 +247,41 @@ class PrisonStart extends level.LevelStruct {
                 }
             }
         }
-        var var12: Bool = tool.DLC.installMaskCacheDirty;
-        if (var12) {
-            var var70: Int = 0;
-            var var71: Int = 1;
-            for (var23 in Type.allEnums(tool.DLCId)) {
-                if (Api.isDlcInstalled(tool.DLC.getSteamId(var23))) {
-                    var70 = var70 | var71;
+        var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
+        if (installMaskCacheDirty) {
+            var installMask: Int = 0;
+            var n: Int = 1;
+            for (allEnum in Type.allEnums(tool.DLCId)) {
+                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                    installMask = installMask | n;
                 }
-                var71 = var71 << 1;
+                n = n << 1;
             }
-            tool.DLC.installMask = var70;
-            var12 = false;
+            tool.DLC.installMask = installMask;
+            installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var82: tool.DLCId = tool.DLCId.Purple;
-        switch (var82) {
+        var purple: tool.DLCId = tool.DLCId.Purple;
+        switch (purple) {
             case RiseOfTheGiant:
-                var12 = tool.DLC.installMask & 1 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:
-                var12 = tool.DLC.installMask & 2 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
             case FatalFalls:
-                var12 = tool.DLC.installMask & 4 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
             case TheQueenAndTheSea:
-                var12 = tool.DLC.installMask & 8 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
             case Purple:
-                var12 = tool.DLC.installMask & 16 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
-        var var129: Bool;
-        if (var12 && cast(this.user.story.getNpcProgress(NpcId.Knight), Int) > 1) {
+        var flag: Bool;
+        if (installMaskCacheDirty && cast(this.user.story.getNpcProgress(NpcId.Knight), Int) > 1) {
             var userStory2: tool.StoryManager = this.user.story;
-            var129 = (userStory2.counters.exists("killedDookuBeast") ? cast(userStory2.counters.get("killedDookuBeast"), Null<Int>) : 0) != 1;
+            flag = (userStory2.counters.exists("killedDookuBeast") ? cast(userStory2.counters.get("killedDookuBeast"), Null<Int>) : 0) != 1;
         } else {
-            var129 = false;
+            flag = false;
         }
-        if (var129) {
+        if (flag) {
             if (cast(this.user.story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
                 super.getId("start").npcs.push(NpcId.AlucardNpc);
             }
@@ -302,9 +302,9 @@ class PrisonStart extends level.LevelStruct {
         }
         if (this.user.itemMeta.hasUnlockedItem("PokebombUnlock") && (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked("PokebombUnlock"))) {
             var minRoom: String = (this.nodes.exists("monster") ? "monster" : "start");
-            var branchBetween2: RoomNode = super.createNode(null, "SpecializedShopEntrance", null, null).addGenData({ forcePauseTimer: true }).branchBetween(minRoom, (["eCourt", "eSewer"] : Array<String>), 1, null);
+            var branchBetween: RoomNode = super.createNode(null, "SpecializedShopEntrance", null, null).addGenData({ forcePauseTimer: true }).branchBetween(minRoom, (["eCourt", "eSewer"] : Array<String>), 1, null);
             var addGenData2: RoomNode = super.createNode(null, "SpecializedShopPoke", null, null).addGenData({ forcePauseTimer: true });
-            addGenData2.set_parent(branchBetween2);
+            addGenData2.set_parent(branchBetween);
             var addGenData3: RoomNode = super.createNode(null, "SpecializedShopMap", null, null).addGenData({ forcePauseTimer: true });
             addGenData3.set_parent(addGenData2);
             var r: RoomNode = addGenData3;

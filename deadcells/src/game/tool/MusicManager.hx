@@ -17,7 +17,7 @@ class MusicManager {
             var idx = i;
             i++;
             var pack = packs[idx];
-            var var14: Bool;
+            var flag: Bool;
             if (pack.folderName == musicFolder) {
                 var packDlc: String;
                 packDlc = pack.dlc;
@@ -25,40 +25,40 @@ class MusicManager {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
                     if (tool.DLC.installMaskCacheDirty) {
-                        var var24: Int;
-                        var24 = 0;
-                        var var25: Int;
-                        var25 = 1;
-                        for (var20 in Type.allEnums(tool.DLCId)) {
-                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var20))) {
-                                var24 = var24 | var25;
+                        var installMask: Int;
+                        installMask = 0;
+                        var n: Int;
+                        n = 1;
+                        for (allEnum in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                                installMask = installMask | n;
                             }
-                            var25 = var25 << 1;
+                            n = n << 1;
                         }
-                        tool.DLC.installMask = var24;
+                        tool.DLC.installMask = installMask;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId) {
                         case RiseOfTheGiant:
-                            var14 = tool.DLC.installMask & 1 != 0;
+                            flag = tool.DLC.installMask & 1 != 0;
                         case BadSeed:
-                            var14 = tool.DLC.installMask & 2 != 0;
+                            flag = tool.DLC.installMask & 2 != 0;
                         case FatalFalls:
-                            var14 = tool.DLC.installMask & 4 != 0;
+                            flag = tool.DLC.installMask & 4 != 0;
                         case TheQueenAndTheSea:
-                            var14 = tool.DLC.installMask & 8 != 0;
+                            flag = tool.DLC.installMask & 8 != 0;
                         case Purple:
-                            var14 = tool.DLC.installMask & 16 != 0;
+                            flag = tool.DLC.installMask & 16 != 0;
                         default:
-                            var14 = false;
+                            flag = false;
                     }
                 } else {
-                    var14 = true;
+                    flag = true;
                 }
             } else {
-                var14 = false;
+                flag = false;
             }
-            if (var14) {
+            if (flag) {
                 return true;
             }
         }
@@ -73,11 +73,11 @@ class MusicManager {
     }
 
     public static function getAllMusicFolders(): Array<String> {
-        var var0: Array<String> = ([] : Array<String>);
-        for (var10 in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }>)) {
-            var0.push(var10.folderName);
+        var result: Array<String> = ([] : Array<String>);
+        for (item in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }>)) {
+            result.push(item.folderName);
         }
-        return var0;
+        return result;
     }
 
     public static function getMusicFilePath(musicName: String, folder: String): String {

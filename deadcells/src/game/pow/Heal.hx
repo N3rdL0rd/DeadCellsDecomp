@@ -29,41 +29,41 @@ class Heal extends Power {
 
     public override function onEnd(): Void {
         super.onEnd();
-        var owner2: Entity = this.owner;
-        owner2.customStatuses.remove("affectHeal");
-        owner2.refreshIcons();
+        var owner: Entity = this.owner;
+        owner.customStatuses.remove("affectHeal");
+        owner.refreshIcons();
         this.onFinish();
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var var22: Float = this.tick * this.cd.baseFps;
-        var var9: Bool;
+        var value: Float = this.tick * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(1463812096)) {
-            var9 = true;
+            flag = true;
         } else {
-            cd2._setF(1463812096, var22, false);
-            var9 = false;
+            cd2._setF(1463812096, value, false);
+            flag = false;
         }
-        if (!var9) {
-            var var43: Float = this.hps * this.tick;
-            var var16: Int;
-            if (var43 > 0.0) {
-                var var47: Int;
-                var47 = Std.int(var43 + 0.5);
-                var16 = (var47 < var43 ? var47 + 1 : var47);
+        if (!flag) {
+            var value2: Float = this.hps * this.tick;
+            var n: Int;
+            if (value2 > 0.0) {
+                var n2: Int;
+                n2 = Std.int(value2 + 0.5);
+                n = (n2 < value2 ? n2 + 1 : n2);
             } else {
-                if (var43 < 0.0) {
-                    var var52: Int;
-                    var52 = Std.int(var43 - 0.5);
-                    var16 = (var52 < var43 ? var52 + 1 : var52);
+                if (value2 < 0.0) {
+                    var n3: Int;
+                    n3 = Std.int(value2 - 0.5);
+                    n = (n3 < value2 ? n3 + 1 : n3);
                 } else {
-                    var16 = 0;
+                    n = 0;
                 }
             }
-            var remain2: Int = this.remain;
-            var v: Int = (var16 < remain2 ? var16 : remain2);
+            var remain: Int = this.remain;
+            var v: Int = (n < remain ? n : remain);
             this.owner.heal(v);
             this.remain -= v;
             if (this.remain <= 0 && !this.destroyed) {

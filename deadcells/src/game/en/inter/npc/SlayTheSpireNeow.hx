@@ -51,9 +51,9 @@ class SlayTheSpireNeow extends en.inter.Npc {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBody", 0.0, 1.0, Const.DP_ROOM_MAIN, null, null, null);
         this.mouth = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleMouth");
-        var mouth2: HSprite = this.mouth;
-        mouth2.x = (this.cx + this.xr) * 24.0 + 216.0;
-        mouth2.y = (this.cy + this.yr) * 24.0 + (cast -24) - 1.0;
+        var mouth: HSprite = this.mouth;
+        mouth.x = (this.cx + this.xr) * 24.0 + 216.0;
+        mouth.y = (this.cy + this.yr) * 24.0 + (cast -24) - 1.0;
         var mouthPivot: SpritePivot = this.mouth.pivot;
         mouthPivot.centerFactorX = 0.0;
         mouthPivot.centerFactorY = 1.0;
@@ -62,9 +62,9 @@ class SlayTheSpireNeow extends en.inter.Npc {
         (cast this.mouth.addShader(new DirLighted()) : DirLighted);
         this._level.scroller.addChildAt(this.mouth, Const.DP_ROOM_MAIN);
         this.back = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBack");
-        var back2: HSprite = this.back;
-        back2.x = (this.cx + this.xr) * 24.0;
-        back2.y = (this.cy + this.yr) * 24.0 + (cast -264);
+        var back: HSprite = this.back;
+        back.x = (this.cx + this.xr) * 24.0;
+        back.y = (this.cy + this.yr) * 24.0 + (cast -264);
         this.back.get_anim().registerStateAnim("whaleBack", 0, 0.05, () -> true);
         var backPivot: SpritePivot = this.back.pivot;
         backPivot.centerFactorX = 0.0;
@@ -128,43 +128,43 @@ class SlayTheSpireNeow extends en.inter.Npc {
 
     public function blinkEye(): Void {
         var i: Int = Std.random(3);
-        var play2: AnimManager = this.eyes[i].get_anim().play(this.eyes[i].groupName, null, null);
-        var var31: Float = 0.18 + Math.random() * 0.07;
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = var31;
+        var play: AnimManager = this.eyes[i].get_anim().play(this.eyes[i].groupName, null, null);
+        var speed: Float = 0.18 + Math.random() * 0.07;
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = speed;
         }
-        play2.onEnd(function() { this.eyes[i].get_anim().setFrame(0); });
+        play.onEnd(function() { this.eyes[i].get_anim().setFrame(0); });
         this.delayer.addS("blinkEye", this.blinkEye, 0.3 + Math.random() * 0.7);
     }
 
     public function breath(): Void {
         for (n in this.noses) {
-            var play2: AnimManager;
-            play2 = n.get_anim().play(n.groupName, null, null);
-            var var26: Float;
-            var26 = 0.04 + Math.random() * 0.010000000000000002;
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = var26;
+            var play: AnimManager;
+            play = n.get_anim().play(n.groupName, null, null);
+            var speed: Float;
+            speed = 0.04 + Math.random() * 0.010000000000000002;
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = speed;
             }
-            play2.onEnd(function() { n.get_anim().setFrame(0); });
+            play.onEnd(function() { n.get_anim().setFrame(0); });
         }
         this.delayer.addS("breath", this.breath, 1.5 + Math.random() * 1.5);
     }
 
     public override function checkCanGreet(): Void {
-        var var12: Bool;
+        var flag: Bool;
         if (!this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var30: Float = (gameHero.cx + gameHero.xr) * 24.0;
+            var value: Float = (gameHero.cx + gameHero.xr) * 24.0;
             var gameHero2: en.Hero = this._level.game.hero;
-            var var40: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+            var value2: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
             var interactX: Float = this.get_interactX();
             var interactY: Float = this.get_interactY();
-            var12 = Math.sqrt((var30 - interactX) * (var30 - interactX) + (var40 - interactY) * (var40 - interactY)) <= this.greetDistance * 24;
+            flag = Math.sqrt((value - interactX) * (value - interactX) + (value2 - interactY) * (value2 - interactY)) <= this.greetDistance * 24;
         } else {
-            var12 = false;
+            flag = false;
         }
-        if (var12 && super.canGreet(this._level.game.hero) && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
+        if (flag && super.canGreet(this._level.game.hero) && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
             this.onGreet(this._level.game.hero);
         }
     }
@@ -211,22 +211,22 @@ class SlayTheSpireNeow extends en.inter.Npc {
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(function() {
-        var var7: Int = (hero.dir * -1 >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != var7) {
-            hero.onDirChange(var7);
+        var dir: Int = (hero.dir * -1 >= 0 ? 1 : -1);
+        if (hero.onDirChange != null && hero.dir != dir) {
+            hero.onDirChange(dir);
         }
-        @:bypassAccessor hero.dir = var7;
+        @:bypassAccessor hero.dir = dir;
     }, 0, null);
         gc.cm.__add(function() {
             hero.spr.get_anim().play("what", null, null).onEnd(function() { gc.cm.signal("anim"); });
         }, 0, null);
         gc.cm.__add(function() {}, 0, "anim");
         gc.cm.__add(function() {
-        var var7: Int = (hero.dir * -1 >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != var7) {
-            hero.onDirChange(var7);
+        var dir: Int = (hero.dir * -1 >= 0 ? 1 : -1);
+        if (hero.onDirChange != null && hero.dir != dir) {
+            hero.onDirChange(dir);
         }
-        @:bypassAccessor hero.dir = var7;
+        @:bypassAccessor hero.dir = dir;
     }, 0, null);
         gc.cm.__add(function() {}, 1000, null);
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
@@ -254,9 +254,9 @@ class SlayTheSpireNeow extends en.inter.Npc {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].playDuration = 30.0;
         }
-        var var44: Float = 0.18 + Math.random() * 0.07;
+        var speed: Float = 0.18 + Math.random() * 0.07;
         if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = var44;
+            anim.stack[anim.stack.length - 1].speed = speed;
         }
         anim.onEnd(function() { this.mouth.get_anim().setFrame(0); });
         if (this.speechSfx == null) {

@@ -41,12 +41,12 @@ class RoomTemplate {
         this.wid = tmx.width;
         this.hei = tmx.height;
         this.flip = cast(flip, Bool);
-        var var116: Int = this.wid * this.hei;
-        var var119: Array<ColType> = ([] : Array<ColType>);
-        if (var116 > 0) {
-            var119[var116 - 1] = cast(null,ColType);
+        var n: Int = this.wid * this.hei;
+        var cols: Array<ColType> = ([] : Array<ColType>);
+        if (n > 0) {
+            cols[n - 1] = cast(null,ColType);
         }
-        this.cols = var119;
+        this.cols = cols;
         this.name = dat.id + (cast(flip, Bool) ? " <=>" : "");
         if (cast(flipLink, Bool)) {
             this.name = this.name + " (LF)";
@@ -116,12 +116,12 @@ class RoomTemplate {
                 lnkData[y1*this.wid+x]=cell;
             }
         }
-        var var386: Int = this.wid * this.hei;
-        var var390: Array<Bool> = [];
-        if (var386 > 0) {
-            var390[var386-1]=cast(null,Bool);
+        var n2: Int = this.wid * this.hei;
+        var list: Array<Bool> = [];
+        if (n2 > 0) {
+            list[n2-1]=cast(null,Bool);
         }
-        var tmpGrid: Array<Bool> = var390;
+        var tmpGrid: Array<Bool> = list;
         for (i in 0...tmpGrid.length) {
             tmpGrid[i]=false;
         }
@@ -167,16 +167,16 @@ class RoomTemplate {
         this.addVLinks(6, 0, lnkData, tmpGrid);
         if (cast(flipLink, Bool)) {
             for (lnk in this.links) {
-                var var57: RoomLinkType = lnk.type;
-                switch (var57) {
+                var type2: RoomLinkType = lnk.type;
+                switch (type2) {
                     case Enter:
-                        var57 = RoomLinkType.Exit;
+                        type2 = RoomLinkType.Exit;
                     case Exit:
-                        var57 = RoomLinkType.Enter;
+                        type2 = RoomLinkType.Enter;
                     case EnterOrExit:
-                        var57 = RoomLinkType.EnterOrExit;
+                        type2 = RoomLinkType.EnterOrExit;
                 }
-                lnk.type = var57;
+                lnk.type = type2;
             }
         }
         this.markers = ([] : Array<Marker>);
@@ -209,29 +209,29 @@ class RoomTemplate {
                 if(mWidth!=tmxMarker.width/24.0 || mHeight!=tmxMarker.height/24.0){
                     throw "marker has non-integer dimensions";
                 }
-                var var3610=cast(flip,Bool)?this.wid-mWidth-mCx:mCx;
+                var value=cast(flip,Bool)?this.wid-mWidth-mCx:mCx;
                 var xr:Null<Float>=mXr==0.0?defaultXr:((cast(flip,Bool)?1.0-mXr:mXr):Float);var yr:Null<Float>=mYr==0.0?defaultYr:mYr;
                 var dir=tmxMarker.getInt("dir",1);if(cast(flip,Bool))dir=-dir;
-                var m = new Marker(markerId, var3610, mCy, mWidth, mHeight, cast(xr, Float), cast(yr, Float), dir, tmxMarker.getString("customId"), CdbKindsByName.getItemKind(tmxMarker.getString("item")), CdbKindsByName.getLightConfKind(tmxMarker.getString("light")), CdbKindsByName.getMobKind(tmxMarker.getString("mob")), CdbKindsByName.getLevelKind(tmxMarker.getString("level")), CdbKindsByName.getLayerKind(tmxMarker.getString("layer")), tmxMarker.getString("offset"), tmxMarker.getString("playMode"), tmxMarker.getString("playSpeed"), tmxMarker.getString("blendMode"), tmxMarker.getString("color"), tmxMarker.getString("color2"), tmxMarker.getBool("ignoreTwitch", false), tmxMarker.getString("rotation"));
+                var m = new Marker(markerId, value, mCy, mWidth, mHeight, cast(xr, Float), cast(yr, Float), dir, tmxMarker.getString("customId"), CdbKindsByName.getItemKind(tmxMarker.getString("item")), CdbKindsByName.getLightConfKind(tmxMarker.getString("light")), CdbKindsByName.getMobKind(tmxMarker.getString("mob")), CdbKindsByName.getLevelKind(tmxMarker.getString("level")), CdbKindsByName.getLayerKind(tmxMarker.getString("layer")), tmxMarker.getString("offset"), tmxMarker.getString("playMode"), tmxMarker.getString("playSpeed"), tmxMarker.getString("blendMode"), tmxMarker.getString("color"), tmxMarker.getString("color2"), tmxMarker.getBool("ignoreTwitch", false), tmxMarker.getString("rotation"));
                 if (markerId == "VineLadderUp") {
                     var y = mCy - 1;
                     while (true) {
-                        if (this.cols[var3610 + y * this.wid] == ColType.Invisible || y < 0) {
+                        if (this.cols[value + y * this.wid] == ColType.Invisible || y < 0) {
                             break;
                         }
                         y--;
                         if (y < 0) {
                             throw "out of bounds : it must have an invisible collision above Vine Ladder";
                         }
-                        if (this.cols[var3610 + y * this.wid] != ColType.Empty) {
-                            if (this.cols[var3610 + y * this.wid] != ColType.Invisible) {
+                        if (this.cols[value + y * this.wid] != ColType.Empty) {
+                            if (this.cols[value + y * this.wid] != ColType.Invisible) {
                                 throw "Invisible collision missing above";
                             }
                         }
                     }
                 }
                 if (markerId == "VineLadderDown") {
-                    if (this.cols[var3610 + (mCy + 1) * this.wid] == ColType.Plain) {
+                    if (this.cols[value + (mCy + 1) * this.wid] == ColType.Plain) {
                         throw "Invisible collision missing underneath";
                     }
                 }
@@ -387,7 +387,7 @@ class RoomTemplate {
 
     public function addHLinks(ti: Int, dir: Int, grid: Array<Int>, tmpGrid: Array<Bool>): Void {
         var pcol: ColType;
-        var var24: RoomLinkType;
+        var exit: RoomLinkType;
         var groups: Array<Array<tool.CPoint>> = this.getGroups(ti, grid, tmpGrid);
         for (g in groups) {
             var lnk: RoomTemplateLink = new RoomTemplateLink();
@@ -417,22 +417,22 @@ class RoomTemplate {
                     switch (dir) {
                         case -1:
                             if (p.cx == 0) {
-                                var24 = RoomLinkType.Exit;
+                                exit = RoomLinkType.Exit;
                             } else {
-                                var24 = RoomLinkType.Enter;
+                                exit = RoomLinkType.Enter;
                             }
                         case 0:
-                            var24 = RoomLinkType.EnterOrExit;
+                            exit = RoomLinkType.EnterOrExit;
                         case 1:
                             if (p.cx == 0) {
-                                var24 = RoomLinkType.Enter;
+                                exit = RoomLinkType.Enter;
                             } else {
-                                var24 = RoomLinkType.Exit;
+                                exit = RoomLinkType.Exit;
                             }
                         default:
-                            var24 = null;
+                            exit = null;
                     }
-                    lnk.type = var24;
+                    lnk.type = exit;
                 }
             }
             if (lnk.type == null) {
@@ -444,7 +444,7 @@ class RoomTemplate {
     }
 
     public function addVLinks(ti: Int, dir: Int, grid: Array<Int>, tmpGrid: Array<Bool>): Void {
-        var var25: RoomLinkType;
+        var exit: RoomLinkType;
         var groups: Array<Array<tool.CPoint>> = this.getGroups(ti, grid, tmpGrid);
         for (g in groups) {
             var lnk: RoomTemplateLink = new RoomTemplateLink();
@@ -475,22 +475,22 @@ class RoomTemplate {
                         switch (dir) {
                             case -1:
                                 if (p.cy == 0) {
-                                    var25 = RoomLinkType.Exit;
+                                    exit = RoomLinkType.Exit;
                                 } else {
-                                    var25 = RoomLinkType.Enter;
+                                    exit = RoomLinkType.Enter;
                                 }
                             case 0:
-                                var25 = RoomLinkType.EnterOrExit;
+                                exit = RoomLinkType.EnterOrExit;
                             case 1:
                                 if (p.cy == 0) {
-                                    var25 = RoomLinkType.Enter;
+                                    exit = RoomLinkType.Enter;
                                 } else {
-                                    var25 = RoomLinkType.Exit;
+                                    exit = RoomLinkType.Exit;
                                 }
                             default:
-                                var25 = null;
+                                exit = null;
                         }
-                        lnk.type = var25;
+                        lnk.type = exit;
                     }
                 }
             }
@@ -515,11 +515,11 @@ class RoomTemplate {
     public function getGroups(ti: Int, grid: Array<Int>, tmpGrid: Array<Bool>): Array<Array<tool.CPoint>> {
         var groups: Array<Array<tool.CPoint>> = [];
         var t = this;
-        var hei2: Int = this.hei;
-        for (y in 0...hei2) {
-            var wid2: Int;
-            wid2 = this.wid;
-            for (x in 0...wid2) {
+        var hei: Int = this.hei;
+        for (y in 0...hei) {
+            var wid: Int;
+            wid = this.wid;
+            for (x in 0...wid) {
                 var i: Int;
                 i = x + y * this.wid;
                 if (!tmpGrid[i]) {
@@ -533,11 +533,11 @@ class RoomTemplate {
                     gp = 0;
                     group.push(new tool.CPoint(x, y));
                     while (gp < group.length) {
-                        var var43: Int;
-                        var43 = gp;
+                        var gp2: Int;
+                        gp2 = gp;
                         gp++;
                         var p: tool.CPoint;
-                        p = group[var43];
+                        p = group[gp2];
                         var pCx: Int;
                         pCx = p.cx;
                         var pCy: Int;
@@ -546,9 +546,9 @@ class RoomTemplate {
                             if (!tmpGrid[pCx - 1 + pCy * t.wid]) {
                                 if (grid[pCx - 1 + pCy * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx - 1, pCy));
-                                    var var73: Int;
-                                    var73 = pCx - 1 + pCy * t.wid;
-                                    tmpGrid[var73] = true;
+                                    var n: Int;
+                                    n = pCx - 1 + pCy * t.wid;
+                                    tmpGrid[n] = true;
                                 }
                             }
                         }
@@ -556,9 +556,9 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + 1 + pCy * t.wid]) {
                                 if (grid[pCx + 1 + pCy * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx + 1, pCy));
-                                    var var108: Int;
-                                    var108 = pCx + 1 + pCy * t.wid;
-                                    tmpGrid[var108] = true;
+                                    var n2: Int;
+                                    n2 = pCx + 1 + pCy * t.wid;
+                                    tmpGrid[n2] = true;
                                 }
                             }
                         }
@@ -566,9 +566,9 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + (pCy - 1) * t.wid]) {
                                 if (grid[pCx + (pCy - 1) * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx, pCy - 1));
-                                    var var141: Int;
-                                    var141 = pCx + (pCy - 1) * t.wid;
-                                    tmpGrid[var141] = true;
+                                    var n3: Int;
+                                    n3 = pCx + (pCy - 1) * t.wid;
+                                    tmpGrid[n3] = true;
                                 }
                             }
                         }
@@ -576,9 +576,9 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + (pCy + 1) * t.wid]) {
                                 if (grid[pCx + (pCy + 1) * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx, pCy + 1));
-                                    var var176: Int;
-                                    var176 = pCx + (pCy + 1) * t.wid;
-                                    tmpGrid[var176] = true;
+                                    var n4: Int;
+                                    n4 = pCx + (pCy + 1) * t.wid;
+                                    tmpGrid[n4] = true;
                                 }
                             }
                         }
@@ -595,9 +595,9 @@ class RoomTemplate {
         var exits: Int = 0;
         var both: Int = 0;
         for (l in this.links) {
-            var var8: Int;
-            var8 = Type.enumIndex(l.type);
-            switch (var8) {
+            var enumIndex: Int;
+            enumIndex = Type.enumIndex(l.type);
+            switch (enumIndex) {
                 case 0:
                     enters++;
                 case 1:
@@ -652,17 +652,17 @@ class RoomTemplate {
             }
             var u: Int = mask & -mask;
             var v: Int = mask + u;
-            var var77: Int = Std.int(((v ^ mask) : Int) / u);
-            mask = v + (var77 >> 2);
+            var n: Int = Std.int(((v ^ mask) : Int) / u);
+            mask = v + (n >> 2);
         }
         return combos;
     }
 
     public function getVariant(rnd: Rand): Array<RndBlock> {
         var ncombos: Int = 1 << this.rndBlocks.length;
-        var var21: Float = (rnd.seed * 16807.0) % 2147483647.0;
-        rnd.seed = var21;
-        var mask: Int = ((Std.int(var21) & 1073741823) : Int) % ncombos;
+        var seed: Float = (rnd.seed * 16807.0) % 2147483647.0;
+        rnd.seed = seed;
+        var mask: Int = ((Std.int(seed) & 1073741823) : Int) % ncombos;
         var blocks: Array<RndBlock> = ([] : Array<RndBlock>);
         var rndBlocksLength: Int = this.rndBlocks.length;
         for (i in 0...rndBlocksLength) {

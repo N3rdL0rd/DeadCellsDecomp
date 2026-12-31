@@ -25,10 +25,10 @@ class BrBlueprint extends en.loot.Blueprint {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var var7: User = (this._level == null ? null : this._level.game.user);
-        var bossRushData: tool.bossRush.BossRushData = var7.userStats.bossRushData;
-        var itemId2: String = this.itemId;
-        switch (itemId2) {
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var bossRushData: tool.bossRush.BossRushData = user.userStats.bossRushData;
+        var itemId: String = this.itemId;
+        switch (itemId) {
             case "BRS_Basement":
                 bossRushData.basementUnlock[this.partRarity].unlock = true;
             case "BRS_Cap":

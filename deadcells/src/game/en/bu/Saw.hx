@@ -27,29 +27,29 @@ class Saw extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "saw");
+        var spr: HSprite = this.spr;
+                spr.set(null, "saw");
         this.rot = this.spr.rotation;
-        var var30: Null<Float> = this.lightPow;
-        if (var30 == null) {
-            var30 = 1.0;
+        var lightPow: Null<Float> = this.lightPow;
+        if (lightPow == null) {
+            lightPow = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(9237234, 1.2 * cast(var30, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(9237234, 1.2 * cast(lightPow, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public override function onStep(): Void {
         super.onStep();
-        var var25: Bool;
+        var flag: Bool;
         if (this.ignoreWalls) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var25 = !(var3.hasColl(cx2, cy2));
+            flag = !(levelMap.hasColl(cx2, cy2));
         } else {
-            var25 = false;
+            flag = false;
         }
-        if (var25) {
+        if (flag) {
             this.ignoreWalls = false;
         }
     }
@@ -62,8 +62,8 @@ class Saw extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.rot += 0.15 * this.dir * super.get_tmod();
-        var spr2: HSprite = this.spr;
-        spr2.rotation = this.rot;
+        var spr: HSprite = this.spr;
+        spr.rotation = this.rot;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

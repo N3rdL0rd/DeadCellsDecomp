@@ -304,13 +304,13 @@ class BossRushStatueSelector extends GridSelector {
 
     public override function setMainFlowPos(): Void {
         this.mainFlow.reflow();
-        var mainFlow2: h2d.Flow = this.mainFlow;
-        var var15: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var20: Float = var15 / 3.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var var25: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var34: Float = var25 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
-        mainFlow2.x = var20;
-        mainFlow2.y = var34;
+        var mainFlow: h2d.Flow = this.mainFlow;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var x: Float = customStageWidth / 3.0 - this.mainFlow.get_outerWidth() / 2.0;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var y: Float = customStageHeight / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
+        mainFlow.x = x;
+        mainFlow.y = y;
     }
 
     public override function close(): Void {

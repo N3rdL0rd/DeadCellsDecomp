@@ -36,7 +36,7 @@ class EnterRoomMedusa extends GameCinematic {
         }
         if (medusa._infos.props.combatMusic != null) {
             this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me: Audio = Audio.ME;
         if (medusa._infos == null) {
             medusa._infos = Data.mob.byId.get(medusa.type);
         }
@@ -44,18 +44,18 @@ class EnterRoomMedusa extends GameCinematic {
         if (medusa._infos == null) {
             medusa._infos = Data.mob.byId.get(medusa.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(medusa._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(get2, tool.MusicManager.get(medusa._infos.props.combatMusicIntro, null), null);
     }, 0, null);
         }
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function() {
-        var viewport2: Viewport = medusa._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
+        var viewport: Viewport = medusa._level.viewport;
+        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
+        (viewport).set_zoom(cast(me, Float));
+        }, null, 1.3, null, 300.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(medusa, false);
@@ -84,12 +84,12 @@ class EnterRoomMedusa extends GameCinematic {
         medusa.setNemesisTarget(hero);
     }, 0, null);
         this.cm.__add(function() {
-        var viewport2: Viewport = medusa._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
+        var viewport: Viewport = medusa._level.viewport;
+        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
-        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
+        (viewport).set_zoom(cast(me, Float));
+        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         medusa.unlockAi();

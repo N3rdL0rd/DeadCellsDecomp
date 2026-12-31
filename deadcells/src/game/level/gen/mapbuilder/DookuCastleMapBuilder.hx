@@ -102,19 +102,19 @@ class DookuCastleMapBuilder extends MapBuilder {
 
     public function pickExtensionRoom(widToFill: Int): RoomTemplate {
         var possibleRooms: Array<RoomTemplate>;
-        var rnd2: Rand;
-        var var23: Int;
-        var var26: Float;
+        var rnd: Rand;
+        var n: Int;
+        var seed: Float;
         for (wid in this.roomSizes) {
             if (widToFill % wid == widToFill) {
                 continue;
             }
             possibleRooms = (cast this.extensionPossibleRooms : haxe.ds.IntMap<Array<RoomTemplate>>).get(wid);
-            rnd2 = this.rnd;
-            var23 = possibleRooms.length - 1;
-            var26 = (rnd2.seed * 16807.0) % 2147483647.0;
-            rnd2.seed = var26;
-            return possibleRooms[((Std.int(var26) & 1073741823) : Int) % ((var23 + 1) : Int)];
+            rnd = this.rnd;
+            n = possibleRooms.length - 1;
+            seed = (rnd.seed * 16807.0) % 2147483647.0;
+            rnd.seed = seed;
+            return possibleRooms[((Std.int(seed) & 1073741823) : Int) % ((n + 1) : Int)];
         }
         return (cast this.extensionPossibleRooms : haxe.ds.IntMap<Array<RoomTemplate>>).get(1)[0];
     }
@@ -122,13 +122,13 @@ class DookuCastleMapBuilder extends MapBuilder {
     public function buildBigRoomExtensionTransitions(dat: LevelMap): LevelMap {
         var b: { var height: Int; var startX: Int; var startY: Int; var width: Int; } = this.getBigRoomExtensionBounds();
         var cx: Int = b.startX - 1;
-        var var11: Int = b.height - 1;
-        for (ty in 1...var11) {
+        var n: Int = b.height - 1;
+        for (ty in 1...n) {
             dat.setCell(cx, b.startY + ty, ColType.Empty);
         }
         cx = b.startX + b.width;
-        var var18: Int = b.height - 1;
-        for (ty in 1...var18) {
+        var n2: Int = b.height - 1;
+        for (ty in 1...n2) {
             dat.setCell(cx, b.startY + ty, ColType.Empty);
         }
         return dat;

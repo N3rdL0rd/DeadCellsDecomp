@@ -20,14 +20,14 @@ class SimpleElevator extends en.inter.Elevator {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var var21: Int = (this.cy == this.yTop ? this.yBottom : this.yTop);
-        this.ty = (var21 + 1) * 24;
+        var yBottom: Int = (this.cy == this.yTop ? this.yBottom : this.yTop);
+        this.ty = (yBottom + 1) * 24;
         this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
         if ((this.cy + this.yr) * 24.0 != this.ty) {
             this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
-            var playEventOn2: Event = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
-            playEventOn2.fadeInTime = 1.5;
-            playEventOn2.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
+            var playEventOn: Event = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
+            playEventOn.fadeInTime = 1.5;
+            playEventOn.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
         }
     }
 
@@ -37,9 +37,9 @@ class SimpleElevator extends en.inter.Elevator {
         this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
         if ((this.cy + this.yr) * 24.0 != this.ty) {
             this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
-            var playEventOn2: Event = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
-            playEventOn2.fadeInTime = 1.5;
-            playEventOn2.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
+            var playEventOn: Event = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
+            playEventOn.fadeInTime = 1.5;
+            playEventOn.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
         }
     }
 

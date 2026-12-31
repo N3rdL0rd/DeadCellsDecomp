@@ -40,10 +40,10 @@ class HealFlask extends tool.mainSkills.Heal {
         super.onStart();
         this.setFlaskGlow();
         var aspd: Float = 0.8;
-        var play2: AnimManager = this.hero.spr.get_anim().play("drink", null, null);
-        var var9: Float = aspd * super.getHealingSpeedMul();
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = var9;
+        var play: AnimManager = this.hero.spr.get_anim().play("drink", null, null);
+        var speed: Float = aspd * super.getHealingSpeedMul();
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = speed;
         }
         this.hero.setAffectS(16, this.duration);
     }
@@ -91,16 +91,16 @@ class HealFlask extends tool.mainSkills.Heal {
         var hero2: en.Hero = this.hero;
         FlashLight.create(this.hero._level, (hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5, cast(c, Int), 288.0, cast 2, 0.5, null);
         var hero4: en.Hero = this.hero;
-        var var218: Int = cast(c, Int);
-        var hue2: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: var218 >> 16 & 255, g: var218 >> 8 & 255, b: var218 & 255 }, 0.2);
-        hero4.setHeadMode(tool.HeadMode.Fire(cast(c, Int), hue2.r << 16 | hue2.g << 8 | hue2.b), 0.75, null);
+        var n: Int = cast(c, Int);
+        var hue: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255 }, 0.2);
+        hero4.setHeadMode(tool.HeadMode.Fire(cast(c, Int), hue.r << 16 | hue.g << 8 | hue.b), 0.75, null);
         this.hero._level.fx.multiFlashBangS(cast(c, Int), 0.15, 0.1, 0.6);
         this.hero._level.fx.flaskHeal(this.hero, cast(c, Int));
         var userUserStats: UserStats = this.hero._level.game.user.userStats;
         userUserStats.healUsed++;
         var hero5: en.Hero = this.hero;
-        var var257: User = (hero5._level == null ? null : hero5._level.game.user);
-        if (var257.tutorial.complete("heal") && hero5.tutoTip != null) {
+        var user: User = (hero5._level == null ? null : hero5._level.game.user);
+        if (user.tutorial.complete("heal") && hero5.tutoTip != null) {
             hero5.tutoTip.hide();
         }
         this.hero.lockControlsS(0.8 / super.getHealingSpeedMul());
@@ -120,11 +120,11 @@ class HealFlask extends tool.mainSkills.Heal {
         var hero2: en.Hero = this.hero;
         this.hero._level.fx.chargeCancel((hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5);
         this.hero.lockControlsS(0.5);
-        var playCustomSequence2: AnimManager = this.hero.spr.get_anim().playCustomSequence("drink", f, 14, null);
-        if (!playCustomSequence2.destroyed && playCustomSequence2.stack.length > 0) {
-            playCustomSequence2.stack[playCustomSequence2.stack.length - 1].speed = 2.0;
+        var playCustomSequence: AnimManager = this.hero.spr.get_anim().playCustomSequence("drink", f, 14, null);
+        if (!playCustomSequence.destroyed && playCustomSequence.stack.length > 0) {
+            playCustomSequence.stack[playCustomSequence.stack.length - 1].speed = 2.0;
         }
-        playCustomSequence2.playCustomSequence("drink", 14, 0, true);
+        playCustomSequence.playCustomSequence("drink", 14, 0, true);
         if (!this.cd._hasSetF(1254096896, 3.0 * this.cd.baseFps, false)) {
             this.hero.popText(GetText.inlineL113(Lang.t, "Maintenir pour se soigner", null), 16757504);
         }
@@ -162,8 +162,8 @@ class HealFlask extends tool.mainSkills.Heal {
 
     public override function canUse(): Bool {
         if (super.canUse() && !this.hero.cd.fastCheck.exists(671088640) && !this.hero.inventory.hasItem("P_Health")) {
-            var hero2: en.Hero = this.hero;
-            if (hero2.life >= hero2.maxLife && !this.hero.inventory.hasItem("P_CorruptedHealing") && (!(0.0 < this.hero._level.game.data.heroInfection) || this.hero._level.game.data.cgData != null && this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
+            var hero: en.Hero = this.hero;
+            if (hero.life >= hero.maxLife && !this.hero.inventory.hasItem("P_CorruptedHealing") && (!(0.0 < this.hero._level.game.data.heroInfection) || this.hero._level.game.data.cgData != null && this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
                 return this.hero.inventory.hasEquipedTag("RefillOnFlaskUse");
             }
             return true;
@@ -176,14 +176,14 @@ class HealFlask extends tool.mainSkills.Heal {
         if (!this.isEnabled()) {
             return;
         }
-        var var7: Bool;
+        var flag: Bool;
         if (super.get_healings() < super.get_maxHealings()) {
             var hero2: en.Hero = this.hero;
-            var7 = hero2.life < hero2.maxLife;
+            flag = hero2.life < hero2.maxLife;
         } else {
-            var7 = false;
+            flag = false;
         }
-        if (var7) {
+        if (flag) {
             this.hero._level.game.log.text(GetText.inlineL113(Lang.t, "Fiole de soin remplie et PV restaurés", null), 16777215, null, null);
         } else {
             var hero3: en.Hero = this.hero;

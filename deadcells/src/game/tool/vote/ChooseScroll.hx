@@ -62,116 +62,116 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
         var s: Int = super.getVoteCount("surv");
         var k: String = (t < b && s < b ? "BrutalityUp" : (b < t && s < t ? "TacticUp" : (b < s && t < s ? "SurvivalUp" : (b == t && (s < b || !this.surv) ? "BTUp" : (b == s && (t < b || !this.tact) ? "BSUp" : (t == s && (b < t || !this.brut) ? "TSUp" : "AnyUp"))))));
         var i: tool.InventItem = tool.InventItem.fromItem(k, null);
-        var log2: LogManager = pr.Game.ME.log;
+        var log: LogManager = pr.Game.ME.log;
         var langT: GetText = Lang.t;
-        var var23: String;
-        var var24: String;
-        var var25: String;
+        var str: String;
+        var str2: String;
+        var str3: String;
         var iKind: tool.InventItemKind = i.kind;
         switch (iKind) {
             case Weapon(_):
                 var onlyName: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var24 = (" " : LocaleString).add(i.getNameSuffix());
+                    str2 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var24 = "";
+                    str2 = "";
                 }
-                var23 = (onlyName : LocaleString).add(var24);
+                str = (onlyName : LocaleString).add(str2);
             case Active(_):
                 var onlyName2: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName2 : LocaleString).add(var25);
+                str = (onlyName2 : LocaleString).add(str3);
             case Talisman(_):
                 var onlyName3: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName3 : LocaleString).add(var25);
+                str = (onlyName3 : LocaleString).add(str3);
             case BagItem(_):
                 var onlyName4: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName4 : LocaleString).add(var25);
+                str = (onlyName4 : LocaleString).add(str3);
             case __D_Passive:
-                var23 = "";
+                str = "";
             case Consumable(_):
                 var onlyName5: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName5 : LocaleString).add(var25);
+                str = (onlyName5 : LocaleString).add(str3);
             case PreciousLoot(_):
                 var onlyName6: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName6 : LocaleString).add(var25);
+                str = (onlyName6 : LocaleString).add(str3);
             case Meta(_):
                 var onlyName7: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName7 : LocaleString).add(var25);
+                str = (onlyName7 : LocaleString).add(str3);
             case Perk(_):
                 var onlyName8: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName8 : LocaleString).add(var25);
+                str = (onlyName8 : LocaleString).add(str3);
             case Skin(_):
                 var onlyName9: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName9 : LocaleString).add(var25);
+                str = (onlyName9 : LocaleString).add(str3);
             case Head(_):
                 var onlyName10: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName10 : LocaleString).add(var25);
+                str = (onlyName10 : LocaleString).add(str3);
             case Aspect(_):
                 var onlyName11: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName11 : LocaleString).add(var25);
+                str = (onlyName11 : LocaleString).add(str3);
             case BossRushStatueUnlock(_):
                 var onlyName12: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
-                    var25 = (" " : LocaleString).add(i.getNameSuffix());
+                    str3 = (" " : LocaleString).add(i.getNameSuffix());
                 } else {
-                    var25 = "";
+                    str3 = "";
                 }
-                var23 = (onlyName12 : LocaleString).add(var25);
+                str = (onlyName12 : LocaleString).add(str3);
         }
-        var var173: Int = Std.int(100.0 * super.getVotePct("brut"));
-        var var7: Int = Std.int(100.0 * super.getVotePct("tact"));
-        var var181: String = GetText.inlineL113(langT, "Vos spectateurs ont choisi : ::item:: (::b::% brutalité, ::t::% tactique et ::s::% survie)", { _item: var23, _b: var173, _t: var7, _s: Std.int(100.0 * super.getVotePct("surv")) });
-        log2.twitch(var181, null, 11388623, switch (i.kind) {
+        var n: Int = Std.int(100.0 * super.getVotePct("brut"));
+        var n2: Int = Std.int(100.0 * super.getVotePct("tact"));
+        var inlineL113: String = GetText.inlineL113(langT, "Vos spectateurs ont choisi : ::item:: (::b::% brutalité, ::t::% tactique et ::s::% survie)", { _item: str, _b: n, _t: n2, _s: Std.int(100.0 * super.getVotePct("surv")) });
+        log.twitch(inlineL113, null, 11388623, switch (i.kind) {
             case Weapon(id): Assets.getItem(id);
             case Active(id): Assets.getItem(id);
             case Talisman(id): Assets.getItem(id);
@@ -186,84 +186,84 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
             case Aspect(id): Assets.getItem(id);
             case BossRushStatueUnlock(id): Assets.getItem(id);
         });
-        var var207: String;
+        var str4: String;
         var iKind3: tool.InventItemKind = i.kind;
         switch (iKind3) {
             case Weapon(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case Active(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case Talisman(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case BagItem(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case __D_Passive:
-                var207 = null;
+                str4 = null;
             case Consumable(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case PreciousLoot(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case Meta(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case Perk(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case Skin(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case Head(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case Aspect(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
             case BossRushStatueUnlock(v):
-                var25 = v;
-                var207 = v;
+                str3 = v;
+                str4 = v;
         }
         var c: Int;
         var e: en.inter.ItemDrop;
-        if (var207 == null) {
+        if (str4 == null) {
             var iKind4: tool.InventItemKind = i.kind;
             switch (iKind4) {
                 case Weapon(v):
-                    var25 = v;
+                    str3 = v;
                 case Active(v):
-                    var25 = v;
+                    str3 = v;
                 case Talisman(v):
-                    var25 = v;
+                    str3 = v;
                 case BagItem(v):
-                    var25 = v;
+                    str3 = v;
                 case __D_Passive:
-                    var25 = null;
+                    str3 = null;
                 case Consumable(v):
-                    var25 = v;
+                    str3 = v;
                 case PreciousLoot(v):
-                    var25 = v;
+                    str3 = v;
                 case Meta(v):
-                    var25 = v;
+                    str3 = v;
                 case Perk(v):
-                    var25 = v;
+                    str3 = v;
                 case Skin(v):
-                    var25 = v;
+                    str3 = v;
                 case Head(v):
-                    var25 = v;
+                    str3 = v;
                 case Aspect(v):
-                    var25 = v;
+                    str3 = v;
                 case BossRushStatueUnlock(v):
-                    var25 = v;
+                    str3 = v;
             }
-            if (var25 == null) {
+            if (str3 == null) {
                 c = 16757504;
             } else {
-                c = switch (var25) {
+                c = switch (str3) {
                     case "BrutalityUp": Main.ME.options.getTierColor("Brutality");
                     case "SurvivalUp": Main.ME.options.getTierColor("Survival");
                     case "TacticUp": Main.ME.options.getTierColor("Tactic");
@@ -275,43 +275,43 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
             e.cancelVelocities();
             e.bump(0.0, -0.4, null);
         } else {
-            switch (var207) {
+            switch (str4) {
                 case "BrutalityUp", "SurvivalUp", "TacticUp":
                     pr.Game.ME.hero.applyItemPickEffect(pr.Game.ME.hero, i);
                 default:
                     var iKind5: tool.InventItemKind = i.kind;
                     switch (iKind5) {
                         case Weapon(v):
-                            var25 = v;
+                            str3 = v;
                         case Active(v):
-                            var25 = v;
+                            str3 = v;
                         case Talisman(v):
-                            var25 = v;
+                            str3 = v;
                         case BagItem(v):
-                            var25 = v;
+                            str3 = v;
                         case __D_Passive:
-                            var25 = null;
+                            str3 = null;
                         case Consumable(v):
-                            var25 = v;
+                            str3 = v;
                         case PreciousLoot(v):
-                            var25 = v;
+                            str3 = v;
                         case Meta(v):
-                            var25 = v;
+                            str3 = v;
                         case Perk(v):
-                            var25 = v;
+                            str3 = v;
                         case Skin(v):
-                            var25 = v;
+                            str3 = v;
                         case Head(v):
-                            var25 = v;
+                            str3 = v;
                         case Aspect(v):
-                            var25 = v;
+                            str3 = v;
                         case BossRushStatueUnlock(v):
-                            var25 = v;
+                            str3 = v;
                     }
-                    if (var25 == null) {
+                    if (str3 == null) {
                         c = 16757504;
                     } else {
-                        c = switch (var25) {
+                        c = switch (str3) {
                             case "BrutalityUp": Main.ME.options.getTierColor("Brutality");
                             case "SurvivalUp": Main.ME.options.getTierColor("Survival");
                             case "TacticUp": Main.ME.options.getTierColor("Tactic");

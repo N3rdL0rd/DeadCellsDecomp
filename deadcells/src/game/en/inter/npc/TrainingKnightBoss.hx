@@ -71,9 +71,9 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                 var sentenceIndex: Int = Std.random(3);
                 switch (sentenceIndex) {
                     case 0:
-                        var var113 = GetText.inlineL113(Lang.t, "Once more unto the breach, I see? || TutoKnight boss room emote", null);
+                        var inlineL113 = GetText.inlineL113(Lang.t, "Once more unto the breach, I see? || TutoKnight boss room emote", null);
                         if (this.life > 0 && !this.destroyed) {
-                            super.say(var113, null, null, null);
+                            super.say(inlineL113, null, null, null);
                             if (this.lastSay != null) {
                                 var cd2: tool.Cooldown;
                                 cd2 = this.cd;
@@ -81,16 +81,16 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 cd3 = this.cd;
                                 var get2: tool.Cooldown.ToolCdInst;
                                 get2 = this.cd.fastCheck.get(226492416);
-                                var var25: Float = (get2 == null ? 0.0 : get2.frames);
-                                cd2._setF(226492416, var25 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);
                             }
                         }
                     case 1:
-                        var var151 = GetText.inlineL113(Lang.t, "Good training!", null);
+                        var inlineL113_2 = GetText.inlineL113(Lang.t, "Good training!", null);
                         if (this.life > 0 && !this.destroyed) {
-                            super.say(var151, null, null, null);
+                            super.say(inlineL113_2, null, null, null);
                             if (this.lastSay != null) {
                                 var cd4: tool.Cooldown;
                                 cd4 = this.cd;
@@ -98,16 +98,16 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 cd5 = this.cd;
                                 var get4: tool.Cooldown.ToolCdInst;
                                 get4 = this.cd.fastCheck.get(226492416);
-                                var var166: Float = (get4 == null ? 0.0 : get4.frames);
-                                cd4._setF(226492416, var166 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                                var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                                cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);
                             }
                         }
                     case 2:
-                        var var207 = GetText.inlineL113(Lang.t, "And once again, don't fear death.", null);
+                        var inlineL113_3 = GetText.inlineL113(Lang.t, "And once again, don't fear death.", null);
                         if (this.life > 0 && !this.destroyed) {
-                            super.say(var207, null, null, null);
+                            super.say(inlineL113_3, null, null, null);
                             if (this.lastSay != null) {
                                 var cd6: tool.Cooldown;
                                 cd6 = this.cd;
@@ -115,8 +115,8 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 cd7 = this.cd;
                                 var get6: tool.Cooldown.ToolCdInst;
                                 get6 = this.cd.fastCheck.get(226492416);
-                                var var222: Float = (get6 == null ? 0.0 : get6.frames);
-                                cd6._setF(226492416, var222 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                                var frames3: Float = (get6 == null ? 0.0 : get6.frames);
+                                cd6._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);
                             }

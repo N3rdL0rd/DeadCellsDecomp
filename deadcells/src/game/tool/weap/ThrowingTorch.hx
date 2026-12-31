@@ -9,8 +9,8 @@ class ThrowingTorch extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function onExecute(): Bool {
@@ -22,13 +22,13 @@ class ThrowingTorch extends tool.Cooldown.Weapon {
         b.init();
         b.shootFromWeapon(this);
         b.tail = en.BulletTail.Line(cast(c, Int), 0.4, null);
-        var var40: Null<Float> = cast 2;
-        if (var40 == null) {
-            var40 = 1.0;
+        var value: Null<Float> = cast 2;
+        if (value == null) {
+            value = 1.0;
         }
         b.removeAllLights(true);
-        var var45: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(cast(c, Int), 1.2 * cast(var40, Float), 5.0 * var45, 0.35);
+        var value2: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(cast(c, Int), 1.2 * cast(value, Float), 5.0 * value2, 0.35);
         b.onBulletHit = (this_, e) -> {
         if (e.isSuccess() && b.fireActive) {
             var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, this_, this);

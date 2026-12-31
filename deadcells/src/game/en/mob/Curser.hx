@@ -37,95 +37,95 @@ class Curser extends en.Mob {
     super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Curser0_n.png", hxd.res.Image) : hxd.res.Image)));
     this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Curser_tracks.json", hxd.res.Resource); }));
     this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var var2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap3: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var71: Bool;
+        var flag: Bool;
+        var levelMap4: LevelMap;
+        var flag2: Bool;
         if (this._level != null) {
-            var2 = (this._level == null ? null : this._level.map);
-            if (var2 != null) {
-                var26 = (this._level == null ? null : this._level.map);
-                if (var26.hasColl(this.cx, this.cy + 1)) {
+            levelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                levelMap2 = (this._level == null ? null : this._level.map);
+                if (levelMap2.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    var8 = (this._level == null ? null : this._level.map);
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
+                    levelMap3 = (this._level == null ? null : this._level.map);
+                    groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var51 = (this._level == null ? null : this._level.map);
-                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                            levelMap4 = (this._level == null ? null : this._level.map);
+                            flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
-                            var18 = false;
+                            flag = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var51 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                        levelMap4 = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
+        if (!flag) {
+            flag2 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             return false;
         }
-        return !var71;
+        return !flag2;
     });
     this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
     this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var var2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap3: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
+        var flag: Bool;
+        var levelMap4: LevelMap;
         if (this._level != null) {
-            var2 = (this._level == null ? null : this._level.map);
-            if (var2 != null) {
-                var26 = (this._level == null ? null : this._level.map);
-                if (var26.hasColl(this.cx, this.cy + 1)) {
+            levelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                levelMap2 = (this._level == null ? null : this._level.map);
+                if (levelMap2.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    var8 = (this._level == null ? null : this._level.map);
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
+                    levelMap3 = (this._level == null ? null : this._level.map);
+                    groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
+                        flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var51 = (this._level == null ? null : this._level.map);
-                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                            levelMap4 = (this._level == null ? null : this._level.map);
+                            flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                         } else {
-                            var18 = false;
+                            flag = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        var51 = (this._level == null ? null : this._level.map);
-                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
+                        levelMap4 = (this._level == null ? null : this._level.map);
+                        flag = this.cx >= 0 && this.cx < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei && levelMap4.collisions[this.cx + this.cy * levelMap4.wid] & 512 != 0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var18 = false;
+                flag = false;
             }
         } else {
-            var18 = false;
+            flag = false;
         }
-        if (var18) {
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -140,24 +140,24 @@ class Curser extends en.Mob {
         super.initSkills();
         var projectileAtk: tool.skill.MobSkill = (cast super.getSkill("projectile") : tool.skill.MobSkill);
         var projectileSkill: tool.skill.SkillProjectile = projectileAtk.getProjectile("curse");
-        projectileSkill.spawnCustomBullet = function(__lam0: tool.atk.AttackData, __lam1: Float): en.Bullet {
-                var var3: String = projectileSkill.sprite;
-                if (var3 == null) {
-                    var3 = "smallArrow";
+        projectileSkill.spawnCustomBullet = function(attackData: tool.atk.AttackData, __lam1: Float): en.Bullet {
+                var sprite: String = projectileSkill.sprite;
+                if (sprite == null) {
+                    sprite = "smallArrow";
                 }
-                var bullet: en.bu.HomingBullet = new en.bu.HomingBullet(this, this.aTarget, __lam0, __lam1, projectileSkill.speed, var3, cast(projectileAtk.infos.props.duration, Float));
+                var bullet: en.bu.HomingBullet = new en.bu.HomingBullet(this, this.aTarget, attackData, __lam1, projectileSkill.speed, sprite, cast(projectileAtk.infos.props.duration, Float));
                 bullet.init();
                 var bmp: Null<Float> = projectileAtk.infos.props.bump;
                 bullet.bump(cast(bmp, Float) * Math.cos(__lam1), cast(bmp, Float) * Math.sin(__lam1), null);
-                var loop2: AnimManager = bullet.spr.get_anim().play(projectileSkill.sprite, null, null).loop(null);
-                if (!loop2.destroyed && loop2.stack.length > 0) {
-                    loop2.stack[loop2.stack.length - 1].speed = 0.5;
+                var loop: AnimManager = bullet.spr.get_anim().play(projectileSkill.sprite, null, null).loop(null);
+                if (!loop.destroyed && loop.stack.length > 0) {
+                    loop.stack[loop.stack.length - 1].speed = 0.5;
                 }
-                bullet.beforeHit = function(__lam0: Entity, __lam1: tool.atk.AttackData) {
-                if (__lam1 != null && Std.is(__lam0, en.Hero)) {
-                    tool.atk.AttackUtils.hit(__lam1, __lam0);
+                bullet.beforeHit = function(attackData: Entity, __lam1: tool.atk.AttackData) {
+                if (__lam1 != null && Std.is(attackData, en.Hero)) {
+                    tool.atk.AttackUtils.hit(__lam1, attackData);
                     if (__lam1.hitResult != HitResult.Miss && __lam1.hitResult != HitResult.Block) {
-                        (cast __lam0 : en.Hero).curse(cast(projectileAtk.infos.props.count, Int), null, true);
+                        (cast attackData : en.Hero).curse(cast(projectileAtk.infos.props.count, Int), null, true);
                     }
                 }
             };
@@ -166,81 +166,81 @@ class Curser extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var var2: Room;
+        var roomAt: Room;
         if (this._level == null) {
-            var2 = null;
+            roomAt = null;
         } else {
-            var var4: LevelMap = (this._level == null ? null : this._level.map);
-            var2 = var4.getRoomAt(this.cx, this.cy);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        var var84: Bool;
-        if (var2 != null) {
-            var var30: Room;
+        var flag: Bool;
+        if (roomAt != null) {
+            var roomAt2: Room;
             if (e._level == null) {
-                var30 = null;
+                roomAt2 = null;
             } else {
-                var var32: LevelMap = (e._level == null ? null : e._level.map);
-                var30 = var32.getRoomAt(e.cx, e.cy);
+                var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
+                roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
             }
-            if (var30 != null) {
-                var var38: Int;
+            if (roomAt2 != null) {
+                var n: Int;
                 if (this._level == null) {
-                    var38 = -1;
+                    n = -1;
                 } else {
-                    var var40: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var48: Int = (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei ? var40.cellToRoom[cx2 + cy2 * var40.wid] : -1);
-                    var38 = var48;
+                    var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
+                    n = cellToRoom;
                 }
-                var var53: Int;
+                var n2: Int;
                 if (e._level == null) {
-                    var53 = -1;
+                    n2 = -1;
                 } else {
-                    var var55: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    var var67: Int = (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei ? var55.cellToRoom[eCx + eCy * var55.wid] : -1);
-                    var53 = var67;
+                    var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
+                    n2 = cellToRoom2;
                 }
-                var84 = var38 == var53 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                flag = n == n2 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
             } else {
-                var84 = false;
+                flag = false;
             }
         } else {
-            var84 = false;
+            flag = false;
         }
-        var var16: Float;
-        if (var84) {
+        var value: Float;
+        if (flag) {
             if (e == null) {
-                var16 = 99999.0;
+                value = 99999.0;
             } else {
-                var var85: Float;
+                var value2: Float;
                 if (e == null) {
-                    var85 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var92: Float;
-                    var92 = this.cx + this.xr - (e.cx + e.xr);
-                    var var105: Float;
-                    var105 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    var85 = var92 * var92 + var105 * var105;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (e.cx + e.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var16 = Math.sqrt(var85);
+                value = Math.sqrt(value2);
             }
 
-        var var123: Float;
+        var value5: Float;
         if (this.affects[33].length > 0) {
-            var var118: Float = this.cy - e.cy;
-            var123 = ((var118 < 0.0 ? -var118 : var118) <= 3.0 ? 0.75 : 0.4);
+            var value6: Float = this.cy - e.cy;
+            value5 = ((value6 < 0.0 ? -value6 : value6) <= 3.0 ? 0.75 : 0.4);
         } else {
-            var123 = 1.0;
+            value5 = 1.0;
         }
-        return var16 <= (cast 15) * var123;
+        return value <= (cast 15) * value5;
         } else {
             return false;
         }

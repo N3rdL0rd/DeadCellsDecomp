@@ -88,18 +88,18 @@ class SkillFx extends tool.skill.SkillEvent {
     }
 
     public override function trigger(overrideDir: Null<Int>): Void {
-        var var2: Int = (overrideDir != null ? cast(overrideDir, Int) : this.skill.owner.dir);
-        @:bypassAccessor this.dir = var2;
+        var overrideDir2: Int = (overrideDir != null ? cast(overrideDir, Int) : this.skill.owner.dir);
+        @:bypassAccessor this.dir = overrideDir2;
         this.playFx();
     }
 
     public override function update(): Void {
         if (this.particle != null) {
-            var particle2: HParticle = this.particle;
+            var particle: HParticle = this.particle;
             var x2: Float = this.get_x();
             var y2: Float = this.get_y();
-            particle2.x = x2;
-            particle2.y = y2;
+            particle.x = x2;
+            particle.y = y2;
             if (this.loopWhileTrigger && !this.loopCond()) {
                 this.particle.kill();
                 this.canTrigger = true;

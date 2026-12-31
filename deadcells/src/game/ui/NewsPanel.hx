@@ -48,9 +48,9 @@ class NewsPanel extends Process {
 
     public function clean(): Void {
         if (this.root != null) {
-            var root2: h2d.Layers = this.root;
-            if (root2 != null && root2.parent != null) {
-                root2.parent.removeChild(root2);
+            var root: h2d.Layers = this.root;
+            if (root != null && root.parent != null) {
+                root.parent.removeChild(root);
             }
         }
         this.root = null;
@@ -103,8 +103,8 @@ class NewsPanel extends Process {
             this.text.set_textColor(14540253);
         }
         if (this.bmp != null) {
-            var bmp2: h2d.Bitmap = this.bmp;
-            bmp2.adjustColor({ gain: { color: 16755054, alpha: 0.1 }, saturation: -0.1 });
+            var bmp: h2d.Bitmap = this.bmp;
+            bmp.adjustColor({ gain: { color: 16755054, alpha: 0.1 }, saturation: -0.1 });
         }
         this.onResize();
     }
@@ -146,10 +146,10 @@ class NewsPanel extends Process {
         this.flow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         if (this.bmp != null) {
             var s: Float = Math.min(160.0 / this.bmp.tile.width, 90.0 / this.bmp.tile.height);
-            var bmp2: h2d.Bitmap = this.bmp;
-            var var68: Float = s * this.get_pixelScale();
-            bmp2.scaleX = var68;
-            bmp2.scaleY = var68;
+            var bmp: h2d.Bitmap = this.bmp;
+            var scaleX: Float = s * this.get_pixelScale();
+            bmp.scaleX = scaleX;
+            bmp.scaleY = scaleX;
         }
         if (this.title != null) {
             this.title.onResize();
@@ -169,80 +169,80 @@ class NewsPanel extends Process {
         this.bg = UIBox.drawBoxMain(this.flow.get_outerWidth(), this.flow.get_outerHeight(), null, null, null, true);
         this.root.addChildAt(this.bg, 0);
         var outerWidth: Int = this.flow.get_outerWidth();
-        var var31: Int = Std.int(this.get_pixelScale() * 35.0);
-        this.inter = new h2d.Interactive(outerWidth, var31, this.bg, null);
+        var n: Int = Std.int(this.get_pixelScale() * 35.0);
+        this.inter = new h2d.Interactive(outerWidth, n, this.bg, null);
         this.inter.onMove = (_arg) -> this.onMove();
         this.inter.onClick = function(e: hxd.Event) {
-        var var17: Bool;
+        var flag: Bool;
         if (this.controller != null) {
             var arg0Controller: tool.Controller.ControllerAccess = this.controller;
-            var17 = !(arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer);
+            flag = !(arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer);
         } else {
-            var17 = false;
+            flag = false;
         }
-        if (var17) {
+        if (flag) {
             this.openNews();
         }
     };
         var root2: h2d.Layers = this.root;
-        var var123: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var outerWidth2: Int = this.flow.get_outerWidth();
-        var var130: Float = this.get_pixelScale() * 6.0;
-        var var131: Float = var123 - outerWidth2 - var130;
-        root2.x = var131;
+        var value: Float = this.get_pixelScale() * 6.0;
+        var x: Float = customStageWidth - outerWidth2 - value;
+        root2.x = x;
         var root3: h2d.Layers = this.root;
-        var var137: Float = this.get_pixelScale() * 10.0;
-        root3.y = var137;
+        var y: Float = this.get_pixelScale() * 10.0;
+        root3.y = y;
     }
 
     public override function update(): Void {
-        var parent2: tool.Controller;
-        var var84: Bool;
+        var parent: tool.Controller;
+        var flag: Bool;
         super.update();
         if (!this.focused) {
             return;
         }
         if (this.controller != null) {
-            var controller2: tool.Controller.ControllerAccess = this.controller;
+            var controller: tool.Controller.ControllerAccess = this.controller;
             var rtAction:Int = 14;
-            if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                parent2 = controller2.parent;
-                if (!parent2.padIsPressed(parent2.get_bindings().padA[rtAction]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtAction]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtAction])) {
-                    var var50: Int = parent2.get_bindings().primary[rtAction];
-                    var var58: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var50 < 0) {
-                        var58 = false;
+            if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer)) {
+                parent = controller.parent;
+                if (!parent.padIsPressed(parent.get_bindings().padA[rtAction]) && !parent.padIsPressed(parent.get_bindings().padB[rtAction]) && !parent.padIsPressed(parent.get_bindings().padC[rtAction])) {
+                    var primary: Int = parent.get_bindings().primary[rtAction];
+                    var isPressed: Bool;
+                    if (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
+                        isPressed = false;
                     } else {
-                        var58 = hxd.Key.isPressed(var50);
+                        isPressed = hxd.Key.isPressed(primary);
                     }
-                    var var17: Bool;
-                    if (!var58) {
-                        var var62: Int = parent2.get_bindings().secondary[rtAction];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var62 < 0) {
-                            var17 = false;
+                    var isPressed2: Bool;
+                    if (!isPressed) {
+                        var secondary: Int = parent.get_bindings().secondary[rtAction];
+                        if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
+                            isPressed2 = false;
                         } else {
-                            var17 = hxd.Key.isPressed(var62);
+                            isPressed2 = hxd.Key.isPressed(secondary);
                         }
                     } else {
-                        var17 = true;
+                        isPressed2 = true;
                     }
-                    if (!var17) {
-                        var var74: Int = parent2.get_bindings().third[rtAction];
-                        var var19: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0 || var74 < 0 ? false : hxd.Key.isPressed(var74);
-                        var84 = var19;
+                    if (!isPressed2) {
+                        var third: Int = parent.get_bindings().third[rtAction];
+                        var isPressed3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third);
+                        flag = isPressed3;
                     } else {
-                        var84 = true;
+                        flag = true;
                     }
                 } else {
-                    var84 = true;
+                    flag = true;
                 }
             } else {
-                var84 = false;
+                flag = false;
             }
         } else {
-            var84 = false;
+            flag = false;
         }
-        if (var84) {
+        if (flag) {
             this.openNews();
         }
     }
@@ -255,37 +255,37 @@ class NewsPanel extends Process {
         this.timeFocused += 1000.0 * this.tmod / super.getDefaultFrameRate();
         var ratio:Float = Math.cos(this.timeFocused / 500.0);
         ratio = 0.5 + ratio * 0.5;
-        var title2:Text = this.title;
-        var var59:Float = (16777215 >>> 16 & 255) / 255;
-        var var67:Float = (16777215 >>> 8 & 255) / 255;
-        var var73:Float = (16777215 & 255) / 255;
-        var var81:Float = (16776960 >>> 16 & 255) / 255;
-        var var89:Float = (16776960 >>> 8 & 255) / 255;
-        var var95:Float = (16776960 & 255) / 255;
+        var title:Text = this.title;
+        var value:Float = (16777215 >>> 16 & 255) / 255;
+        var value2:Float = (16777215 >>> 8 & 255) / 255;
+        var value3:Float = (16777215 & 255) / 255;
+        var value4:Float = (16776960 >>> 16 & 255) / 255;
+        var value5:Float = (16776960 >>> 8 & 255) / 255;
+        var value6:Float = (16776960 & 255) / 255;
         var min2:Float = Math.min(1.0, Math.max(0.0, ratio));
-        title2.set_textColor(Std.int((var59 + (var81 - var59) * min2) * 255.0) << 16 | Std.int((var67 + (var89 - var67) * min2) * 255.0) << 8 | Std.int((var73 + (var95 - var73) * min2) * 255.0));
+        title.set_textColor(Std.int((value + (value4 - value) * min2) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min2) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min2) * 255.0));
         if (this.text != null) {
-            var text2:Text = this.text;
-            var var126:Float = (15658734 >>> 16 & 255) / 255;
-            var var134:Float = (15658734 >>> 8 & 255) / 255;
-            var var140:Float = (15658734 & 255) / 255;
-            var var148:Float = (14540253 >>> 16 & 255) / 255;
-            var var156:Float = (14540253 >>> 8 & 255) / 255;
-            var var162:Float = (14540253 & 255) / 255;
+            var text:Text = this.text;
+            var value7:Float = (15658734 >>> 16 & 255) / 255;
+            var value8:Float = (15658734 >>> 8 & 255) / 255;
+            var value9:Float = (15658734 & 255) / 255;
+            var value10:Float = (14540253 >>> 16 & 255) / 255;
+            var value11:Float = (14540253 >>> 8 & 255) / 255;
+            var value12:Float = (14540253 & 255) / 255;
             var min3:Float = Math.min(1.0, Math.max(0.0, ratio));
-            text2.set_textColor(Std.int((var126 + (var148 - var126) * min3) * 255.0) << 16 | Std.int((var134 + (var156 - var134) * min3) * 255.0) << 8 | Std.int((var140 + (var162 - var140) * min3) * 255.0));
+            text.set_textColor(Std.int((value7 + (value10 - value7) * min3) * 255.0) << 16 | Std.int((value8 + (value11 - value8) * min3) * 255.0) << 8 | Std.int((value9 + (value12 - value9) * min3) * 255.0));
         }
         if (this.bmp != null) {
-            var var194:Float = (16755054 >>> 16 & 255) / 255;
-            var var203:Float = (16755054 >>> 8 & 255) / 255;
-            var var210:Float = (16755054 & 255) / 255;
-            var var219:Float = (16777215 >>> 16 & 255) / 255;
-            var var228:Float = (16777215 >>> 8 & 255) / 255;
-            var var235:Float = (16777215 & 255) / 255;
+            var value13:Float = (16755054 >>> 16 & 255) / 255;
+            var value14:Float = (16755054 >>> 8 & 255) / 255;
+            var value15:Float = (16755054 & 255) / 255;
+            var value16:Float = (16777215 >>> 16 & 255) / 255;
+            var value17:Float = (16777215 >>> 8 & 255) / 255;
+            var value18:Float = (16777215 & 255) / 255;
             var min4:Float = Math.min(1.0, Math.max(0.0, ratio));
-            var col:Int = Std.int((var194 + (var219 - var194) * min4) * 255.0) << 16 | Std.int((var203 + (var228 - var203) * min4) * 255.0) << 8 | Std.int((var210 + (var235 - var210) * min4) * 255.0);
-            var bmp2:h2d.Bitmap = this.bmp;
-            bmp2.adjustColor({ gain: { color: col, alpha: 0.1 + 0.1 * ratio }, saturation: -0.1 - 0.1 * ratio });
+            var col:Int = Std.int((value13 + (value16 - value13) * min4) * 255.0) << 16 | Std.int((value14 + (value17 - value14) * min4) * 255.0) << 8 | Std.int((value15 + (value18 - value15) * min4) * 255.0);
+            var bmp:h2d.Bitmap = this.bmp;
+            bmp.adjustColor({ gain: { color: col, alpha: 0.1 + 0.1 * ratio }, saturation: -0.1 - 0.1 * ratio });
         }
     }
 

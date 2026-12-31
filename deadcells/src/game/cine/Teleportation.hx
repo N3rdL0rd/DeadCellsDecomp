@@ -34,19 +34,19 @@ class Teleportation extends GameCinematic {
             curLevelViewport2.updateSizes();
         } else {
             var tw3: Tweenie = curLevelViewport2.tw;
-            tw3.create_(function(): Dynamic { return curLevelViewport2.zoom; }, function(var1: Dynamic): Void { curLevelViewport2.set_zoom(cast(var1, Float)); }, null, 1.1, null, ds * 1000.0).update(curLevelViewport2.updateSizes);
+            tw3.create_(function(): Dynamic { return curLevelViewport2.zoom; }, function(chromaticAberration: Dynamic): Void { curLevelViewport2.set_zoom(cast(chromaticAberration, Float)); }, null, 1.1, null, ds * 1000.0).update(curLevelViewport2.updateSizes);
         }
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(var1: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(var1, Float); }, cast 0, 4.0, null, (ds + 0.4) * 1000.0);
-        var audioTmp1 = Audio.ME;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playUIEvent((cast loaderTmp1.loadCache("sfx/inter/portal_use1.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); }, cast 0, 4.0, null, (ds + 0.4) * 1000.0);
+        var audioTmp = Audio.ME;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/inter/portal_use1.wav", hxd.res.Sound) : hxd.res.Sound), null);
         var cd3: Cooldown = this.cd;
         cd3._setCd(792723456, df, false, () -> {
             hero.visible = false;
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             var tw2: Tweenie = curLevelViewport.tw;
-            tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.7, null, 400.0).update(curLevelViewport.updateSizes);
+            tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(chromaticAberration: Dynamic): Void { curLevelViewport.set_zoom(cast(chromaticAberration, Float)); }, null, 1.7, null, 400.0).update(curLevelViewport.updateSizes);
             pr.Game.ME.curLevel.fx.teleportLightBeam((from.cx + from.xr) * 24.0, 200, 0.4);
             pr.Game.ME.curLevel.fx.customMask(16776658, 1.0, 0.2, 0.2, 0.2, false);
             this.cd._setCd(796917760, 0.2 * this.cd.baseFps, false, this.move);
@@ -58,37 +58,37 @@ class Teleportation extends GameCinematic {
         this.hero.onTeleportation();
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
         var cd2: Cooldown = this.cd;
-        var var39: Float = 0.35 * this.cd.baseFps;
-        var end2: (Void -> Void) = this.end;
-        var var43: Float = Math.ffloor(var39 * 1000.0) / 1000.0;
-        var var21: CdInst = cd2._getCdObject(805306368);
-        if (var21 != null && var43 < var21.frames && false) {
+        var value: Float = 0.35 * this.cd.baseFps;
+        var end: (Void -> Void) = this.end;
+        var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
+        var getCdObject: CdInst = cd2._getCdObject(805306368);
+        if (getCdObject != null && frames < getCdObject.frames && false) {
         } else {
-            if (var43 <= 0.0) {
-                if (var21 != null) {
-                    cd2.cdList.remove(var21);
-                    var21.frames = 0.0;
-                    var21.cb = null;
-                    cd2.fastCheck.remove(var21.k);
+            if (frames <= 0.0) {
+                if (getCdObject != null) {
+                    cd2.cdList.remove(getCdObject);
+                    getCdObject.frames = 0.0;
+                    getCdObject.cb = null;
+                    cd2.fastCheck.remove(getCdObject.k);
                 }
             } else {
                 cd2.fastCheck.set(805306368, true);
-                if (var21 != null) {
-                    var21.frames = var43;
+                if (getCdObject != null) {
+                    getCdObject.frames = frames;
                 } else {
-                    cd2.cdList.push(new CdInst(805306368, var43));
+                    cd2.cdList.push(new CdInst(805306368, frames));
                 }
             }
-            if (end2 != null) {
-                if (var43 <= 0.0) {
-                    end2();
+            if (end != null) {
+                if (frames <= 0.0) {
+                    end();
                 } else {
-                    var var61: CdInst;
-                    var61 = cd2._getCdObject(805306368);
-                    if (var61 == null) {
+                    var getCdObject2: CdInst;
+                    getCdObject2 = cd2._getCdObject(805306368);
+                    if (getCdObject2 == null) {
                         throw 'cannot bind onComplete(${805306368}): cooldown ${805306368} isn\'t running';
                     }
-                    var61.cb = end2;
+                    getCdObject2.cb = end;
                 }
             }
         }
@@ -100,52 +100,52 @@ class Teleportation extends GameCinematic {
     }
 
     public function end(): Void {
-        var var73: CdInst;
-        var audioTmp2 = Audio.ME;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/inter/portal_use2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var getCdObject: CdInst;
+        var audioTmp = Audio.ME;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/inter/portal_use2.wav", hxd.res.Sound) : hxd.res.Sound), null);
         this.hero.visible = true;
         if (Std.is(this.to, en.inter.Teleport)) {
             pr.Game.ME.curLevel.fx.teleporterEnd((cast this.to : en.inter.Teleport), 53492);
         }
         var cd2: Cooldown = this.cd;
-        var var51: Float = 0.2 * this.cd.baseFps;
-        var destroy2: (Void -> Void) = this.destroy;
-        var var55: Float = Math.ffloor(var51 * 1000.0) / 1000.0;
-        var var27: CdInst = cd2._getCdObject(268435456);
-        if (var27 != null && var55 < var27.frames && false) {
+        var value: Float = 0.2 * this.cd.baseFps;
+        var destroy: (Void -> Void) = this.destroy;
+        var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
+        var getCdObject2: CdInst = cd2._getCdObject(268435456);
+        if (getCdObject2 != null && frames < getCdObject2.frames && false) {
         } else {
-            if (var55 <= 0.0) {
-                if (var27 != null) {
-                    cd2.cdList.remove(var27);
-                    var27.frames = 0.0;
-                    var27.cb = null;
-                    cd2.fastCheck.remove(var27.k);
+            if (frames <= 0.0) {
+                if (getCdObject2 != null) {
+                    cd2.cdList.remove(getCdObject2);
+                    getCdObject2.frames = 0.0;
+                    getCdObject2.cb = null;
+                    cd2.fastCheck.remove(getCdObject2.k);
                 }
             } else {
                 cd2.fastCheck.set(268435456, true);
-                if (var27 != null) {
-                    var27.frames = var55;
+                if (getCdObject2 != null) {
+                    getCdObject2.frames = frames;
                 } else {
-                    cd2.cdList.push(new CdInst(268435456, var55));
+                    cd2.cdList.push(new CdInst(268435456, frames));
                 }
             }
-            if (destroy2 != null) {
-                if (var55 <= 0.0) {
-                    destroy2();
+            if (destroy != null) {
+                if (frames <= 0.0) {
+                    destroy();
                 } else {
-                    var73 = cd2._getCdObject(268435456);
-                    if (var73 == null) {
+                    getCdObject = cd2._getCdObject(268435456);
+                    if (getCdObject == null) {
                         throw 'cannot bind onComplete(${268435456}): cooldown ${268435456} isn\'t running';
                     }
-                    var73.cb = destroy2;
+                    getCdObject.cb = destroy;
                 }
             }
         }
         pr.Game.ME.curLevel.viewport.zoomFromTo(1.7, 1.0, 0.6, TType.TEaseOut);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        curLevelTw.terminate_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(var1: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(var1, Float); }, false);
-        var _tween: Tween = Tweenie.inlineL357(pr.Game.ME.curLevel.tw, function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(var1: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(var1, Float); }, cast 4, 0.0, 600.0);
+        curLevelTw.terminate_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); }, false);
+        var _tween: Tween = Tweenie.inlineL357(pr.Game.ME.curLevel.tw, function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); }, cast 4, 0.0, 600.0);
         HUD.ME.show(null);
     }
 

@@ -5,8 +5,8 @@ class TraceOutput implements tool.log.ILogOutput {
     public var minSeverity: tool.log.Severity;
 
     public function new(data: { var minSeverity: String; }) {
-        var createEnum2: Dynamic = Type.createEnum(tool.log.Severity, data.minSeverity, null);
-        this.minSeverity = createEnum2;
+        var createEnum: Dynamic = Type.createEnum(tool.log.Severity, data.minSeverity, null);
+        this.minSeverity = createEnum;
     }
 
     public function receiveLog(logEntry: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void {

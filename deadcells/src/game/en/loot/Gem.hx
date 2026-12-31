@@ -50,13 +50,13 @@ class Gem extends en.Loot {
         this.frict = 0.92 + Math.random() * 0.039999999999999925;
     }
 
-    public override function initGfx(): Void { super.initGfx(); super.initSprite(Assets.gameElements, "gem", null, null, null, null, null, null); super.setDepth(Const.DP_FOREGROUND); var spr2: HSprite = this.spr; var var16: ((Int) -> Int) = null; if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) { var lib4: SpriteLib = null; var groupName2: String = spr2.groupName; var var57: ((Int) -> Int) = (var16 == null ? Std.random : var16); var lib2: SpriteLib = spr2.lib; var a: Int = 0; var b: Int = 0; if (groupName2 == null || a < b || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) { throw "Unknown group " + groupName2; } var var53: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2)); var var58: Int = (var57 == null ? Std.random : var57)(var53.frames.length); spr2.set(lib4, groupName2, var58); } var spr3: HSprite = this.spr; var var134: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1); spr3.rotation = var134; }
+    public override function initGfx(): Void { super.initGfx(); super.initSprite(Assets.gameElements, "gem", null, null, null, null, null, null); super.setDepth(Const.DP_FOREGROUND); var spr2: HSprite = this.spr; var fn: ((Int) -> Int) = null; if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) { var lib4: SpriteLib = null; var groupName: String = spr2.groupName; var fn2: ((Int) -> Int) = (fn == null ? Std.random : fn); var lib2: SpriteLib = spr2.lib; var a: Int = 0; var b: Int = 0; if (groupName == null || a < b || !lib2.groups.exists(groupName) || (lib2.groups.get(groupName) : LibGroup).frames.length <= 0) { throw "Unknown group " + groupName; } var currentGroup: LibGroup = (groupName == null ? lib2.currentGroup : lib2.groups.get(groupName)); var n: Int = (fn2 == null ? Std.random : fn2)(currentGroup.frames.length); spr2.set(lib4, groupName, n); } var spr3: HSprite = this.spr; var rotation: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1); spr3.rotation = rotation; }
 
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var var10: hxd.res.Sound = (Std.random(2) == 0 ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_gold_1.wav", hxd.res.Sound); }) : hxd.res.Sound) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_gold_2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        lAudio2.playEventAt(var10, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var lAudio: LevelAudio = this._level.lAudio;
+        var dropGold: hxd.res.Sound = (Std.random(2) == 0 ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_gold_1.wav", hxd.res.Sound); }) : hxd.res.Sound) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_gold_2.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        lAudio.playEventAt(dropGold, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function postUpdate(): Void {

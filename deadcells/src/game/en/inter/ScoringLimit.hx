@@ -18,12 +18,12 @@ class ScoringLimit extends en.Interactive {
         this.cHei = 1;
         this.cWid = 1;
         while (true) {
-            var var10: LevelMap = (this._level == null ? null : this._level.map);
-            var var20: Int;
-            var20 = this.cx + this.cWid;
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var n: Int;
+            n = this.cx + this.cWid;
             var cy2: Int;
             cy2 = this.cy;
-            if (var10.hasColl(var20, cy2)) {
+            if (levelMap.hasColl(n, cy2)) {
                 break;
             }
             this.cWid++;
@@ -36,8 +36,8 @@ class ScoringLimit extends en.Interactive {
         super.initGfx();
         this.arSpr = ([] : Array<HSprite>);
         var i: Int = 0;
-        var cWid2: Int = this.cWid;
-        while (i < cWid2) {
+        var cWid: Int = this.cWid;
+        while (i < cWid) {
             i++;
             var sp: HSprite = new HSprite(Assets.common, "startDailyRun", 0, null);
             if (null != null) {
@@ -68,18 +68,18 @@ class ScoringLimit extends en.Interactive {
         super.postUpdate();
         var arSprLength: Int = this.arSpr.length;
         for (i in 0...arSprLength) {
-            var var8: HSprite;
-            var8 = this.arSpr[i];
-            var var11: Float;
-            var11 = (this.cx + i) * 24;
-            var ftime2: Float;
-            ftime2 = pr.Game.ME.ftime;
-            var var15: Float;
-            var15 = this.cy * 24;
-            var var31: Float;
-            var31 = Math.cos((Std.int(ftime2) + i * 10) / 20.0);
-            var8.x = var11;
-            var8.y = var15 + var31 * 5.0;
+            var arSpr: HSprite;
+            arSpr = this.arSpr[i];
+            var x: Float;
+            x = (this.cx + i) * 24;
+            var ftime: Float;
+            ftime = pr.Game.ME.ftime;
+            var value: Float;
+            value = this.cy * 24;
+            var value2: Float;
+            value2 = Math.cos((Std.int(ftime) + i * 10) / 20.0);
+            arSpr.x = x;
+            arSpr.y = value + value2 * 5.0;
         }
     }
 

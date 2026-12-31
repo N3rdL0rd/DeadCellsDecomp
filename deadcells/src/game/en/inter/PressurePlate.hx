@@ -26,27 +26,27 @@ class PressurePlate extends en.Interactive {
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var var3: Null<Int> = 0;
-        var var5: Null<Float> = 0.5;
-        var var6: Null<Float> = cast 0;
-        if (var6 == null) {
-            var6 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var5 == null) {
-            var5 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var3 == null) {
-            var3 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "pressurePlateBottom", var3);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "pressurePlateBottom", n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var5, Float);
-        pivot2.centerFactorY = cast(var6, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
@@ -68,9 +68,9 @@ class PressurePlate extends en.Interactive {
 
     public override function dispose(): Void {
         super.dispose();
-        var cogs2: HSprite = this.cogs;
-        if (cogs2 != null && cogs2.parent != null) {
-            cogs2.parent.removeChild(cogs2);
+        var cogs: HSprite = this.cogs;
+        if (cogs != null && cogs.parent != null) {
+            cogs.parent.removeChild(cogs);
         }
         this.lastTriggerer = null;
     }
@@ -81,28 +81,28 @@ class PressurePlate extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var cogs2: HSprite = this.cogs;
-        cogs2.x = (this.cx + this.xr) * 24.0;
-        cogs2.y = (this.cy + this.yr) * 24.0 - 1.0;
-        var spr2: HSprite = this.spr;
-        spr2.y += (this.active ? -1 : 4);
+        var cogs: HSprite = this.cogs;
+        cogs.x = (this.cx + this.xr) * 24.0;
+        cogs.y = (this.cy + this.yr) * 24.0 - 1.0;
+        var spr: HSprite = this.spr;
+        spr.y += (this.active ? -1 : 4);
         if (this.active && this.spr.get_colorMatrix() != null) {
             this.spr.set_colorMatrix(null);
         }
         if (!this.active && this.spr.get_colorMatrix() == null) {
-            var var8: Null<Float> = 0.6;
-            var var9: Null<Float> = null;
-            if (var8 == null) {
-                var8 = 1.0;
+            var value: Null<Float> = 0.6;
+            var value2: Null<Float> = null;
+            if (value == null) {
+                value = 1.0;
             }
             if (null == null) {
-                var9 = 1.0 - cast(var8, Float);
+                value2 = 1.0 - cast(value, Float);
             }
-            var var68: Float = cast(var8, Float) * (cast 0) / 255.0;
-            var var72: Float = cast(var8, Float) * (cast 0) / 255.0;
-            var var76: Float = cast(var8, Float) * (cast 0) / 255.0;
-            var var16: Array<Float> = [cast(var9, Float) + var68, var72, var76, 0.0, var68, cast(var9, Float) + var72, var76, 0.0, var68, var72, cast(var9, Float) + var76, 0.0, 0.0, 0.0, 0.0, 1.0];
-            this.spr.set_colorMatrix(h3d.Matrix.L(var16));
+            var value3: Float = cast(value, Float) * (cast 0) / 255.0;
+            var value4: Float = cast(value, Float) * (cast 0) / 255.0;
+            var value5: Float = cast(value, Float) * (cast 0) / 255.0;
+            var values: Array<Float> = [cast(value2, Float) + value3, value4, value5, 0.0, value3, cast(value2, Float) + value4, value5, 0.0, value3, value4, cast(value2, Float) + value5, 0.0, 0.0, 0.0, 0.0, 1.0];
+            this.spr.set_colorMatrix(h3d.Matrix.L(values));
         }
         if (this.active && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false) && !this.multiUse) {
             this._level.fx.pressurePlate((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 16762368);
@@ -142,43 +142,43 @@ class PressurePlate extends en.Interactive {
 
     public function execute(by: Entity): Void {
         var self = this;
-        var var4: Array<Entity> = ([] : Array<Entity>);
-        for (var15 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
-            var var52: Int;
-            if (var15._level == null) {
-                var52 = -1;
+        var entitys: Array<Entity> = ([] : Array<Entity>);
+        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
+            var n: Int;
+            if (item._level == null) {
+                n = -1;
             } else {
-                var var16: LevelMap = (var15._level == null ? null : var15._level.map);
-                var cx2: Int = var15.cx;
-                var cy2: Int = var15.cy;
-                var var61: Int = (cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei ? var16.cellToRoom[cx2 + cy2 * var16.wid] : -1);
-                var52 = var61;
+                var levelMap: LevelMap = (item._level == null ? null : item._level.map);
+                var cx2: Int = item.cx;
+                var cy2: Int = item.cy;
+                var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
+                n = cellToRoom;
             }
-            var var66: Int;
+            var n2: Int;
             if (self._level == null) {
-                var66 = -1;
+                n2 = -1;
             } else {
-                var var68: LevelMap = (self._level == null ? null : self._level.map);
+                var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
                 var cx3: Int = self.cx;
                 var cy3: Int = self.cy;
-                var var80: Int = (cx3 >= 0 && cx3 < var68.wid && cy3 >= 0 && cy3 < var68.hei ? var68.cellToRoom[cx3 + cy3 * var68.wid] : -1);
-                var66 = var80;
+                var cellToRoom2: Int = (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei ? levelMap2.cellToRoom[cx3 + cy3 * levelMap2.wid] : -1);
+                n2 = cellToRoom2;
             }
-            if (var52 == var66 && (Std.is(var15, en.Interactive) && (cast var15 : en.Interactive).triggerability != Triggerability.Never || Std.is(var15, en.ltrap.TriggeredPF) || Std.is(var15, en.ltrap.TriggeredSpikes))) {
-                var4.push(var15);
+            if (n == n2 && (Std.is(item, en.Interactive) && (cast item : en.Interactive).triggerability != Triggerability.Never || Std.is(item, en.ltrap.TriggeredPF) || Std.is(item, en.ltrap.TriggeredSpikes))) {
+                entitys.push(item);
             }
         }
-        var targets: Array<Entity> = var4;
+        var targets: Array<Entity> = entitys;
         var triggeredSomething: Bool = false;
         if (this.triggerId == null) {
-            var dh: tool.DecisionHelper<Entity> = new tool.DecisionHelper<Entity>((cast var4 : Array<Entity>));
+            var dh: tool.DecisionHelper<Entity> = new tool.DecisionHelper<Entity>((cast entitys : Array<Entity>));
             dh.score(function(element1) {
-                var var36: Float = self.cx - element1.cx;
-                return -(var36 < 0.0 ? -var36 : var36);
+                var value: Float = self.cx - element1.cx;
+                return -(value < 0.0 ? -value : value);
             });
             dh.score(function(element2) {
-                var var128: Float = self.cy - element2.cy;
-                return -(var128 < 0.0 ? -var128 : var128) * 0.05;
+                var value2: Float = self.cy - element2.cy;
+                return -(value2 < 0.0 ? -value2 : value2) * 0.05;
             });
             dh.remove(function(element3) {
                 return Std.is(element3, en.ltrap.TriggeredSpikes);
@@ -203,15 +203,15 @@ class PressurePlate extends en.Interactive {
             return false;
         }
         if (Std.is(e, en.Interactive)) {
-            var var9: en.Interactive = (cast e : en.Interactive);
-            var var10: Int = Type.enumIndex(var9.triggerability);
-            switch (var10) {
+            var interactive: en.Interactive = (cast e : en.Interactive);
+            var enumIndex: Int = Type.enumIndex(interactive.triggerability);
+            switch (enumIndex) {
                 case 0:
                 case 1:
-                    var9.triggerability = Triggerability.Never;
-                    var9.onDistantTrigger(this, by);
+                    interactive.triggerability = Triggerability.Never;
+                    interactive.onDistantTrigger(this, by);
                 case 2:
-                    var9.onDistantTrigger(this, by);
+                    interactive.onDistantTrigger(this, by);
             }
             return true;
         }
@@ -225,33 +225,33 @@ class PressurePlate extends en.Interactive {
                 return true;
             }
             var all: Array<en.ltrap.TriggeredPF> = ([] : Array<en.ltrap.TriggeredPF>);
-            for (var14 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4391) : Array<en.ltrap.TriggeredPF>)) {
-                var var48: Int;
-                if (var14._level == null) {
-                    var48 = -1;
+            for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4391) : Array<en.ltrap.TriggeredPF>)) {
+                var n: Int;
+                if (item._level == null) {
+                    n = -1;
                 } else {
-                    var var23: LevelMap = (var14._level == null ? null : var14._level.map);
+                    var levelMap: LevelMap = (item._level == null ? null : item._level.map);
                     var cx2: Int;
-                    cx2 = var14.cx;
+                    cx2 = item.cx;
                     var cy2: Int;
-                    cy2 = var14.cy;
-                    var var57: Int = (cx2 >= 0 && cx2 < var23.wid && cy2 >= 0 && cy2 < var23.hei ? var23.cellToRoom[cx2 + cy2 * var23.wid] : -1);
-                    var48 = var57;
+                    cy2 = item.cy;
+                    var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
+                    n = cellToRoom;
                 }
-                var var62: Int;
+                var n2: Int;
                 if (pe._level == null) {
-                    var62 = -1;
+                    n2 = -1;
                 } else {
-                    var var64: LevelMap = (pe._level == null ? null : pe._level.map);
+                    var levelMap2: LevelMap = (pe._level == null ? null : pe._level.map);
                     var peCx: Int;
                     peCx = pe.cx;
                     var peCy: Int;
                     peCy = pe.cy;
-                    var var76: Int = (peCx >= 0 && peCx < var64.wid && peCy >= 0 && peCy < var64.hei ? var64.cellToRoom[peCx + peCy * var64.wid] : -1);
-                    var62 = var76;
+                    var cellToRoom2: Int = (peCx >= 0 && peCx < levelMap2.wid && peCy >= 0 && peCy < levelMap2.hei ? levelMap2.cellToRoom[peCx + peCy * levelMap2.wid] : -1);
+                    n2 = cellToRoom2;
                 }
-                if (var48 == var62 && var14.cy == pe.cy) {
-                    all.push(var14);
+                if (n == n2 && item.cy == pe.cy) {
+                    all.push(item);
                 }
             }
             toggleAt = function(x: Int): Bool {
@@ -280,33 +280,33 @@ class PressurePlate extends en.Interactive {
                 return true;
             }
             var all1: Array<en.ltrap.TriggeredSpikes> = ([] : Array<en.ltrap.TriggeredSpikes>);
-            for (var34 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38199) : Array<en.ltrap.TriggeredSpikes>)) {
-                var var109: Int;
-                if (var34._level == null) {
-                    var109 = -1;
+            for (item2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38199) : Array<en.ltrap.TriggeredSpikes>)) {
+                var n3: Int;
+                if (item2._level == null) {
+                    n3 = -1;
                 } else {
-                    var var111: LevelMap = (var34._level == null ? null : var34._level.map);
+                    var levelMap3: LevelMap = (item2._level == null ? null : item2._level.map);
                     var cx3: Int;
-                    cx3 = var34.cx;
+                    cx3 = item2.cx;
                     var cy3: Int;
-                    cy3 = var34.cy;
-                    var var124: Int = (cx3 >= 0 && cx3 < var111.wid && cy3 >= 0 && cy3 < var111.hei ? var111.cellToRoom[cx3 + cy3 * var111.wid] : -1);
-                    var109 = var124;
+                    cy3 = item2.cy;
+                    var cellToRoom3: Int = (cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei ? levelMap3.cellToRoom[cx3 + cy3 * levelMap3.wid] : -1);
+                    n3 = cellToRoom3;
                 }
-                var var130: Int;
+                var n4: Int;
                 if (pe1._level == null) {
-                    var130 = -1;
+                    n4 = -1;
                 } else {
-                    var var132: LevelMap = (pe1._level == null ? null : pe1._level.map);
+                    var levelMap4: LevelMap = (pe1._level == null ? null : pe1._level.map);
                     var pe1Cx: Int;
                     pe1Cx = pe1.cx;
                     var pe1Cy: Int;
                     pe1Cy = pe1.cy;
-                    var var145: Int = (pe1Cx >= 0 && pe1Cx < var132.wid && pe1Cy >= 0 && pe1Cy < var132.hei ? var132.cellToRoom[pe1Cx + pe1Cy * var132.wid] : -1);
-                    var130 = var145;
+                    var cellToRoom4: Int = (pe1Cx >= 0 && pe1Cx < levelMap4.wid && pe1Cy >= 0 && pe1Cy < levelMap4.hei ? levelMap4.cellToRoom[pe1Cx + pe1Cy * levelMap4.wid] : -1);
+                    n4 = cellToRoom4;
                 }
-                if (var109 == var130 && var34.cy == pe1.cy) {
-                    all1.push(var34);
+                if (n3 == n4 && item2.cy == pe1.cy) {
+                    all1.push(item2);
                 }
             }
             toggleAt = function(x: Int): Bool {
@@ -336,14 +336,14 @@ class PressurePlate extends en.Interactive {
         if (!this.cd.fastCheck.exists(1069547520)) {
             var onIt: Entity = null;
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-                var var28 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                var var33: Bool;
-                if (var28) {
+                var value = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag: Bool;
+                if (value) {
                     var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                    var33 = (delta < 0.0 ? -delta : delta) <= 18.0;
-                } else var33 = false;
-                var var178: Bool;
-                if (var33 && e.cy == this.cy) {
+                    flag = (delta < 0.0 ? -delta : delta) <= 18.0;
+                } else flag = false;
+                var tr0_var361_2: Bool;
+                if (flag && e.cy == this.cy) {
                     var is2: Bool;
                     var tr0_rtFlag0:Bool = false;
                     var tr0_rtLimit0:Null<Int> = null;
@@ -363,7 +363,7 @@ class PressurePlate extends en.Interactive {
                         tr0_var13 = false;
                     }
                     if (tr0_var13) {
-                        var178 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                        tr0_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -489,7 +489,7 @@ class PressurePlate extends en.Interactive {
                                 tr0_var341 = true;
                             }
                             if (tr0_var341) {
-                                var178 = false;
+                                tr0_var361_2 = false;
                             } else {
                                 var tr0_var344: Int = tr0_var126 - tr0_var106;
                                 var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -654,7 +654,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                     }
                                 }
-                                var178 = tr0_var361;
+                                tr0_var361_2 = tr0_var361;
                             }
                         } else {
                             var tr0_var598: Int = tr0_var95;
@@ -663,7 +663,7 @@ class PressurePlate extends en.Interactive {
                             var tr0_var601: Int = tr0_var126;
                             var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                                var178 = false;
+                                tr0_var361_2 = false;
                             } else {
                                 var tr0_var605: Int = tr0_var126 - tr0_var106;
                                 var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -720,27 +720,27 @@ class PressurePlate extends en.Interactive {
                                         }
                                     }
                                 }
-                                var178 = tr0_var626;
+                                tr0_var361_2 = tr0_var626;
                             }
                         }
                     }
                 } else {
-                    var178 = false;
+                    tr0_var361_2 = false;
                 }
-                if (var178) {
+                if (tr0_var361_2) {
                     onIt = e;
                     break;
                 }
             }
             for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
-                var var802 = e1._level != null && (e1._level == null ? null : e1._level.map) != null && ((e1._level == null ? null : e1._level.map).hasColl(e1.cx, e1.cy + 1) && e1.yr >= (e1._level == null ? null : e1._level.map).getGroundYr(e1.cx, e1.cy, e1.xr, e1.yr) && e1.dy == 0.0 || !e1.ignoreSlopes && Math.abs(e1.dy) < 0.1 && ({ var slopeMap: LevelMap = (e1._level == null ? null : e1._level.map); var slopeX: Int = e1.cx; var slopeY: Int = e1.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                var var813: Bool;
-                if (var802) {
+                var value2 = e1._level != null && (e1._level == null ? null : e1._level.map) != null && ((e1._level == null ? null : e1._level.map).hasColl(e1.cx, e1.cy + 1) && e1.yr >= (e1._level == null ? null : e1._level.map).getGroundYr(e1.cx, e1.cy, e1.xr, e1.yr) && e1.dy == 0.0 || !e1.ignoreSlopes && Math.abs(e1.dy) < 0.1 && ({ var slopeMap: LevelMap = (e1._level == null ? null : e1._level.map); var slopeX: Int = e1.cx; var slopeY: Int = e1.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag2: Bool;
+                if (value2) {
                     var delta = (e1.cx + e1.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                    var813 = (delta < 0.0 ? -delta : delta) <= 18.0;
-                } else var813 = false;
-                var var860: Bool;
-                if (var813 && e1.cy == this.cy) {
+                    flag2 = (delta < 0.0 ? -delta : delta) <= 18.0;
+                } else flag2 = false;
+                var tr1_var361_2: Bool;
+                if (flag2 && e1.cy == this.cy) {
                     var is3: Bool;
                     var tr1_rtFlag0:Bool = false;
                     var tr1_rtLimit0:Null<Int> = null;
@@ -760,7 +760,7 @@ class PressurePlate extends en.Interactive {
                         tr1_var13 = false;
                     }
                     if (tr1_var13) {
-                        var860 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                        tr1_var361_2 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                     } else {
                         var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -886,7 +886,7 @@ class PressurePlate extends en.Interactive {
                                 tr1_var341 = true;
                             }
                             if (tr1_var341) {
-                                var860 = false;
+                                tr1_var361_2 = false;
                             } else {
                                 var tr1_var344: Int = tr1_var126 - tr1_var106;
                                 var tr1_var345: Int = tr1_var115 - tr1_var95;
@@ -1051,7 +1051,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                     }
                                 }
-                                var860 = tr1_var361;
+                                tr1_var361_2 = tr1_var361;
                             }
                         } else {
                             var tr1_var598: Int = tr1_var95;
@@ -1060,7 +1060,7 @@ class PressurePlate extends en.Interactive {
                             var tr1_var601: Int = tr1_var126;
                             var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
-                                var860 = false;
+                                tr1_var361_2 = false;
                             } else {
                                 var tr1_var605: Int = tr1_var126 - tr1_var106;
                                 var tr1_var606: Int = tr1_var115 - tr1_var95;
@@ -1117,27 +1117,27 @@ class PressurePlate extends en.Interactive {
                                         }
                                     }
                                 }
-                                var860 = tr1_var626;
+                                tr1_var361_2 = tr1_var626;
                             }
                         }
                     }
                 } else {
-                    var860 = false;
+                    tr1_var361_2 = false;
                 }
-                if (var860) {
+                if (tr1_var361_2) {
                     onIt = e1;
                     break;
                 }
             }
             for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 40423) : Array<pow.PolloPower>)) {
-                var var1524 = e2._level != null && (e2._level == null ? null : e2._level.map) != null && ((e2._level == null ? null : e2._level.map).hasColl(e2.cx, e2.cy + 1) && e2.yr >= (e2._level == null ? null : e2._level.map).getGroundYr(e2.cx, e2.cy, e2.xr, e2.yr) && e2.dy == 0.0 || !e2.ignoreSlopes && Math.abs(e2.dy) < 0.1 && ({ var slopeMap: LevelMap = (e2._level == null ? null : e2._level.map); var slopeX: Int = e2.cx; var slopeY: Int = e2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                var var1541: Bool;
-                if (var1524) {
+                var value3 = e2._level != null && (e2._level == null ? null : e2._level.map) != null && ((e2._level == null ? null : e2._level.map).hasColl(e2.cx, e2.cy + 1) && e2.yr >= (e2._level == null ? null : e2._level.map).getGroundYr(e2.cx, e2.cy, e2.xr, e2.yr) && e2.dy == 0.0 || !e2.ignoreSlopes && Math.abs(e2.dy) < 0.1 && ({ var slopeMap: LevelMap = (e2._level == null ? null : e2._level.map); var slopeX: Int = e2.cx; var slopeY: Int = e2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var flag3: Bool;
+                if (value3) {
                     var delta = (e2.cx + e2.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                    var1541 = (delta < 0.0 ? -delta : delta) <= 18.0;
-                } else var1541 = false;
-                var var1588: Bool;
-                if (var1541 && e2.cy == this.cy) {
+                    flag3 = (delta < 0.0 ? -delta : delta) <= 18.0;
+                } else flag3 = false;
+                var tr2_var361_2: Bool;
+                if (flag3 && e2.cy == this.cy) {
                     var is4: Bool;
                     var tr2_rtFlag0:Bool = false;
                     var tr2_rtLimit0:Null<Int> = null;
@@ -1157,7 +1157,7 @@ class PressurePlate extends en.Interactive {
                         tr2_var13 = false;
                     }
                     if (tr2_var13) {
-                        var1588 = super.sightCheckCase(e2.cx - 1, e2.cy, (null : Null<Int>)) || super.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
+                        tr2_var361_2 = super.sightCheckCase(e2.cx - 1, e2.cy, (null : Null<Int>)) || super.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                     } else {
                         var tr2_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var tr2_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -1283,7 +1283,7 @@ class PressurePlate extends en.Interactive {
                                 tr2_var341 = true;
                             }
                             if (tr2_var341) {
-                                var1588 = false;
+                                tr2_var361_2 = false;
                             } else {
                                 var tr2_var344: Int = tr2_var126 - tr2_var106;
                                 var tr2_var345: Int = tr2_var115 - tr2_var95;
@@ -1448,7 +1448,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                     }
                                 }
-                                var1588 = tr2_var361;
+                                tr2_var361_2 = tr2_var361;
                             }
                         } else {
                             var tr2_var598: Int = tr2_var95;
@@ -1457,7 +1457,7 @@ class PressurePlate extends en.Interactive {
                             var tr2_var601: Int = tr2_var126;
                             var tr2_var61: ((Int, Int) -> Bool) = (tr2_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (!(tr2_var61(tr2_var95, tr2_var106) && tr2_var61(tr2_var115, tr2_var126))) {
-                                var1588 = false;
+                                tr2_var361_2 = false;
                             } else {
                                 var tr2_var605: Int = tr2_var126 - tr2_var106;
                                 var tr2_var606: Int = tr2_var115 - tr2_var95;
@@ -1514,14 +1514,14 @@ class PressurePlate extends en.Interactive {
                                         }
                                     }
                                 }
-                                var1588 = tr2_var626;
+                                tr2_var361_2 = tr2_var626;
                             }
                         }
                     }
                 } else {
-                    var1588 = false;
+                    tr2_var361_2 = false;
                 }
-                if (var1588) {
+                if (tr2_var361_2) {
                     onIt = e2;
                     break;
                 }

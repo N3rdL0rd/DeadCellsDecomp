@@ -68,8 +68,8 @@ class Door extends en.Interactive {
     }
 
     public function applyPermanentlyOpen(): Void {
-        var var2: LevelMap = (this._level == null ? null : this._level.map);
-        var2.removeSpot(3, this.cx, this.cy);
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        levelMap.removeSpot(3, this.cx, this.cy);
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
     }
 
@@ -132,67 +132,67 @@ class Door extends en.Interactive {
             this.darkColorsApplied = true;
             var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
             var w2: Float = scrollerFogColor.w;
-            var var16: Float = clamp(w2);
-            var var110: Int = Std.int(var16 * 255.0 + 0.499) << 24;
+            var clamp2: Float = clamp(w2);
+            var n: Int = Std.int(clamp2 * 255.0 + 0.499) << 24;
             var x2: Float = scrollerFogColor.x;
-            var var20: Float = clamp(x2);
-            var var116: Int = var110 | Std.int(var20 * 255.0 + 0.499) << 16;
+            var clamp3: Float = clamp(x2);
+            var n2: Int = n | Std.int(clamp3 * 255.0 + 0.499) << 16;
             var y2: Float = scrollerFogColor.y;
-            var var26: Float = clamp(y2);
-            var var123: Int = var116 | Std.int(var26 * 255.0 + 0.499) << 8;
+            var clamp4: Float = clamp(y2);
+            var n3: Int = n2 | Std.int(clamp4 * 255.0 + 0.499) << 8;
             var z2: Float = scrollerFogColor.z;
-            var var31: Float = clamp(z2);
-            var var131: Int = var123 | Std.int(var31 * 255.0 + 0.499) & 16777215;
-            var var140: Float = (var131 >> 16 & 255) / 255.0;
-            var var142: Float = (var131 >> 8 & 255) / 255.0;
-            var var144: Float = (var131 & 255) / 255.0;
-            var var145: Float;
-            if (var142 >= var140 && var144 >= var140) {
-                var145 = var140;
+            var clamp5: Float = clamp(z2);
+            var n4: Int = n3 | Std.int(clamp5 * 255.0 + 0.499) & 16777215;
+            var value: Float = (n4 >> 16 & 255) / 255.0;
+            var value2: Float = (n4 >> 8 & 255) / 255.0;
+            var value3: Float = (n4 & 255) / 255.0;
+            var value4: Float;
+            if (value2 >= value && value3 >= value) {
+                value4 = value;
             } else {
-                if (var144 >= var142) {
-                    var145 = var142;
+                if (value3 >= value2) {
+                    value4 = value2;
                 } else {
-                    var145 = var144;
+                    value4 = value3;
                 }
             }
-            var var39: Float;
-            if (var140 >= var142 && var140 >= var144) {
-                var39 = var140;
+            var value5: Float;
+            if (value >= value2 && value >= value3) {
+                value5 = value;
             } else {
-                if (var142 >= var144) {
-                    var39 = var142;
+                if (value2 >= value3) {
+                    value5 = value2;
                 } else {
-                    var39 = var144;
+                    value5 = value3;
                 }
             }
-            var var40: Float = var39 - var145;
-            var var41: Float = 0.0;
-            var var42: Float = 0.0;
-            if (var40 != 0.0) {
-                var42 = var40 / var39;
-                var var151: Float;
-                var151 = ((var39 - var140) / 6.0 + var40 / 2.0) / var40;
-                var var157: Float;
-                var157 = ((var39 - var142) / 6.0 + var40 / 2.0) / var40;
-                var var163: Float;
-                var163 = ((var39 - var144) / 6.0 + var40 / 2.0) / var40;
-                if (var140 == var39) {
-                    var41 = var163 - var157;
+            var value6: Float = value5 - value4;
+            var value7: Float = 0.0;
+            var value8: Float = 0.0;
+            if (value6 != 0.0) {
+                value8 = value6 / value5;
+                var value9: Float;
+                value9 = ((value5 - value) / 6.0 + value6 / 2.0) / value6;
+                var value10: Float;
+                value10 = ((value5 - value2) / 6.0 + value6 / 2.0) / value6;
+                var value11: Float;
+                value11 = ((value5 - value3) / 6.0 + value6 / 2.0) / value6;
+                if (value == value5) {
+                    value7 = value11 - value10;
                 } else {
-                    if (var142 == var39) {
-                        var41 = 0.3333333333333333 + var151 - var163;
+                    if (value2 == value5) {
+                        value7 = 0.3333333333333333 + value9 - value11;
                     } else {
-                        if (var144 == var39) {
-                            var41 = 0.6666666666666666 + var157 - var151;
+                        if (value3 == value5) {
+                            value7 = 0.6666666666666666 + value10 - value9;
                         }
                     }
                 }
-                if (var41 < 0.0) {
-                    var41 += 1.0;
+                if (value7 < 0.0) {
+                    value7 += 1.0;
                 }
-                if (var41 > 1.0) {
-                    var41 -= 1.0;
+                if (value7 > 1.0) {
+                    value7 -= 1.0;
                 }
             }
             var v: Float = 0.1;
@@ -202,14 +202,14 @@ class Door extends en.Interactive {
             var rf: Float = 0.0;
             var gf: Float = 0.0;
             var bf: Float = 0.0;
-            if (var42 == 0.0) {
+            if (value8 == 0.0) {
                 r = g = b = Math.round(v * 255.0);
             } else {
-                var h6: Float = var41 * 6.0;
-                var sector: Int = Math.floor(var41 * 6.0);
-                var p: Float = v * (1.0 - var42);
-                var q: Float = v * (1.0 - var42 * (h6 - sector));
-                var t: Float = v * (1.0 - var42 * (1.0 - (h6 - sector)));
+                var h6: Float = value7 * 6.0;
+                var sector: Int = Math.floor(value7 * 6.0);
+                var p: Float = v * (1.0 - value8);
+                var q: Float = v * (1.0 - value8 * (h6 - sector));
+                var t: Float = v * (1.0 - value8 * (1.0 - (h6 - sector)));
                 if (sector == 0 || sector == 6) {
                     rf = v;
                     gf = t;
@@ -240,45 +240,45 @@ class Door extends en.Interactive {
                 b = Math.round(bf * 255.0);
             }
             var dark: Int = r << 16 | g << 8 | b;
-            var var61: Null<Float> = 0.7;
-            var var62: Null<Float> = null;
-            if (var61 == null) {
-                var61 = 1.0;
+            var value12: Null<Float> = 0.7;
+            var value13: Null<Float> = null;
+            if (value12 == null) {
+                value12 = 1.0;
             }
             if (null == null) {
-                var62 = 1.0 - cast(var61, Float);
+                value13 = 1.0 - cast(value12, Float);
             }
-            var var239: Float = cast(var61, Float) * (dark >>> 16 & 255) / 255.0;
-            var var244: Float = cast(var61, Float) * (dark >>> 8 & 255) / 255.0;
-            var var249: Float = cast(var61, Float) * (dark & 255) / 255.0;
-            var var66: Array<Float> = [cast(var62, Float) + var239, var244, var249, 0.0, var239, cast(var62, Float) + var244, var249, 0.0, var239, var244, cast(var62, Float) + var249, 0.0, 0.0, 0.0, 0.0, 1.0];
-            this.face.set_colorMatrix(h3d.Matrix.L(var66));
-            var var316: Null<Float> = 0.5;
-            var var71: Null<Float> = null;
-            if (var316 == null) {
-                var316 = 1.0;
-            }
-            if (null == null) {
-                var71 = 1.0 - cast(var316, Float);
-            }
-            var var334: Float = cast(var316, Float) * (dark >>> 16 & 255) / 255.0;
-            var var339: Float = cast(var316, Float) * (dark >>> 8 & 255) / 255.0;
-            var var344: Float = cast(var316, Float) * (dark & 255) / 255.0;
-            var var70: Array<Float> = [cast(var71, Float) + var334, var339, var344, 0.0, var334, cast(var71, Float) + var339, var344, 0.0, var334, var339, cast(var71, Float) + var344, 0.0, 0.0, 0.0, 0.0, 1.0];
-            this.hinge.set_colorMatrix(h3d.Matrix.L(var70));
-            var var413: Null<Float> = 0.7;
-            var var77: Null<Float> = null;
-            if (var413 == null) {
-                var413 = 1.0;
+            var value14: Float = cast(value12, Float) * (dark >>> 16 & 255) / 255.0;
+            var value15: Float = cast(value12, Float) * (dark >>> 8 & 255) / 255.0;
+            var value16: Float = cast(value12, Float) * (dark & 255) / 255.0;
+            var values: Array<Float> = [cast(value13, Float) + value14, value15, value16, 0.0, value14, cast(value13, Float) + value15, value16, 0.0, value14, value15, cast(value13, Float) + value16, 0.0, 0.0, 0.0, 0.0, 1.0];
+            this.face.set_colorMatrix(h3d.Matrix.L(values));
+            var value17: Null<Float> = 0.5;
+            var value18: Null<Float> = null;
+            if (value17 == null) {
+                value17 = 1.0;
             }
             if (null == null) {
-                var77 = 1.0 - cast(var413, Float);
+                value18 = 1.0 - cast(value17, Float);
             }
-            var var431: Float = cast(var413, Float) * (dark >>> 16 & 255) / 255.0;
-            var var436: Float = cast(var413, Float) * (dark >>> 8 & 255) / 255.0;
-            var var440: Float = cast(var413, Float) * (dark & 255) / 255.0;
-            var var76: Array<Float> = [cast(var77, Float) + var431, var436, var440, 0.0, var431, cast(var77, Float) + var436, var440, 0.0, var431, var436, cast(var77, Float) + var440, 0.0, 0.0, 0.0, 0.0, 1.0];
-            this.side.set_colorMatrix(h3d.Matrix.L(var76));
+            var value19: Float = cast(value17, Float) * (dark >>> 16 & 255) / 255.0;
+            var value20: Float = cast(value17, Float) * (dark >>> 8 & 255) / 255.0;
+            var value21: Float = cast(value17, Float) * (dark & 255) / 255.0;
+            var values2: Array<Float> = [cast(value18, Float) + value19, value20, value21, 0.0, value19, cast(value18, Float) + value20, value21, 0.0, value19, value20, cast(value18, Float) + value21, 0.0, 0.0, 0.0, 0.0, 1.0];
+            this.hinge.set_colorMatrix(h3d.Matrix.L(values2));
+            var value22: Null<Float> = 0.7;
+            var value23: Null<Float> = null;
+            if (value22 == null) {
+                value22 = 1.0;
+            }
+            if (null == null) {
+                value23 = 1.0 - cast(value22, Float);
+            }
+            var value24: Float = cast(value22, Float) * (dark >>> 16 & 255) / 255.0;
+            var value25: Float = cast(value22, Float) * (dark >>> 8 & 255) / 255.0;
+            var value26: Float = cast(value22, Float) * (dark & 255) / 255.0;
+            var values3: Array<Float> = [cast(value23, Float) + value24, value25, value26, 0.0, value24, cast(value23, Float) + value25, value26, 0.0, value24, value25, cast(value23, Float) + value26, 0.0, 0.0, 0.0, 0.0, 1.0];
+            this.side.set_colorMatrix(h3d.Matrix.L(values3));
         }
     }
 
@@ -311,27 +311,27 @@ class Door extends en.Interactive {
         facePivot.isUndefined = false;
         this._level.scroller.addChildAt(this.face, Const.DP_ROOM_BACK);
         if (gradientId == null) {
-            var var115: Null<Int> = 0;
-            var var117: Null<Float> = cast 0;
-            var var119: Null<Float> = cast 1;
+            var n: Null<Int> = 0;
+            var centerFactorX: Null<Float> = cast 0;
+            var centerFactorY: Null<Float> = cast 1;
             var rtSpriteSmooth32: Null<Bool> = null;
             var rtSpriteParent32: h2d.Object = null;
-            if (var119 == null) {
-                var119 = 0.0;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var117 == null) {
-                var117 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var115 == null) {
-                var115 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "whiteGradient", var115);
+            var hSprite: HSprite = new HSprite(Assets.gameElements, "whiteGradient", n);
             if (rtSpriteParent32 != null) {
                 rtSpriteParent32.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var117, Float);
-            pivot2.centerFactorY = cast(var119, Float);
+            pivot2.centerFactorX = cast(centerFactorX, Float);
+            pivot2.centerFactorY = cast(centerFactorY, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             if (rtSpriteSmooth32 != null) {
@@ -340,27 +340,27 @@ class Door extends en.Interactive {
             this.gradient = hSprite;
         } else {
             var levelAtlas: SpriteLib = this.getLevelAtlas(gradientId);
-            var var137: Null<Int> = 0;
-            var var139: Null<Float> = cast 0;
-            var var141: Null<Float> = cast 1;
+            var n2: Null<Int> = 0;
+            var centerFactorX2: Null<Float> = cast 0;
+            var centerFactorY2: Null<Float> = cast 1;
             var rtSpriteSmooth59: Null<Bool> = null;
             var rtSpriteParent59: h2d.Object = null;
-            if (var141 == null) {
-                var141 = 0.0;
+            if (centerFactorY2 == null) {
+                centerFactorY2 = 0.0;
             }
-            if (var139 == null) {
-                var139 = 0.0;
+            if (centerFactorX2 == null) {
+                centerFactorX2 = 0.0;
             }
-            if (var137 == null) {
-                var137 = 0;
+            if (n2 == null) {
+                n2 = 0;
             }
-            var hSprite2: HSprite = new HSprite(levelAtlas, gradientId, var137);
+            var hSprite2: HSprite = new HSprite(levelAtlas, gradientId, n2);
             if (rtSpriteParent59 != null) {
                 rtSpriteParent59.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
-            pivot3.centerFactorX = cast(var139, Float);
-            pivot3.centerFactorY = cast(var141, Float);
+            pivot3.centerFactorX = cast(centerFactorX2, Float);
+            pivot3.centerFactorY = cast(centerFactorY2, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
             if (rtSpriteSmooth59 != null) {
@@ -369,170 +369,170 @@ class Door extends en.Interactive {
             this.gradient = hSprite2;
         }
         {
-            var gradient2: HSprite = this.gradient;
+            var gradient: HSprite = this.gradient;
             var scrollerAmbientLight: h3d.Vector = this._level.lDisp.level.scroller.ambientLight;
             var w2: Float = scrollerAmbientLight.w;
-            var var38: Float;
+            var rtChannelMin: Float;
             var rtChannelMin3568: Float = 0.0;
             var rtChannelMax3568: Float = 1.0;
             if (w2 < rtChannelMin3568) {
-                var38 = rtChannelMin3568;
+                rtChannelMin = rtChannelMin3568;
             } else {
                 if (w2 > rtChannelMax3568) {
-                    var38 = rtChannelMax3568;
+                    rtChannelMin = rtChannelMax3568;
                 } else {
-                    var38 = w2;
+                    rtChannelMin = w2;
                 }
             }
-            var var165: Int = Std.int(var38 * 255.0 + 0.499) << 24;
+            var n3: Int = Std.int(rtChannelMin * 255.0 + 0.499) << 24;
             var x2: Float = scrollerAmbientLight.x;
-            var var44: Float;
+            var rtChannelMin2: Float;
             var rtChannelMin3902: Float = 0.0;
             var rtChannelMax3902: Float = 1.0;
             if (x2 < rtChannelMin3902) {
-                var44 = rtChannelMin3902;
+                rtChannelMin2 = rtChannelMin3902;
             } else {
                 if (x2 > rtChannelMax3902) {
-                    var44 = rtChannelMax3902;
+                    rtChannelMin2 = rtChannelMax3902;
                 } else {
-                    var44 = x2;
+                    rtChannelMin2 = x2;
                 }
             }
-            var var41: Int = var165 | Std.int(var44 * 255.0 + 0.499) << 16;
+            var n4: Int = n3 | Std.int(rtChannelMin2 * 255.0 + 0.499) << 16;
             var y2: Float = scrollerAmbientLight.y;
-            var var50: Float;
+            var rtChannelMin3: Float;
             var rtChannelMin4244: Float = 0.0;
             var rtChannelMax4244: Float = 1.0;
             if (y2 < rtChannelMin4244) {
-                var50 = rtChannelMin4244;
+                rtChannelMin3 = rtChannelMin4244;
             } else {
                 if (y2 > rtChannelMax4244) {
-                    var50 = rtChannelMax4244;
+                    rtChannelMin3 = rtChannelMax4244;
                 } else {
-                    var50 = y2;
+                    rtChannelMin3 = y2;
                 }
             }
-            var var177: Int = var41 | Std.int(var50 * 255.0 + 0.499) << 8;
+            var n5: Int = n4 | Std.int(rtChannelMin3 * 255.0 + 0.499) << 8;
             var z2: Float = scrollerAmbientLight.z;
-            var var55: Float;
+            var rtChannelMin4: Float;
             var rtChannelMin4585: Float = 0.0;
             var rtChannelMax4585: Float = 1.0;
             if (z2 < rtChannelMin4585) {
-                var55 = rtChannelMin4585;
+                rtChannelMin4 = rtChannelMin4585;
             } else {
                 if (z2 > rtChannelMax4585) {
-                    var55 = rtChannelMax4585;
+                    rtChannelMin4 = rtChannelMax4585;
                 } else {
-                    var55 = z2;
+                    rtChannelMin4 = z2;
                 }
             }
-            var var185: Int = var177 | Std.int(var55 * 255.0 + 0.499) & 16777215;
-            var var194: Float = (var185 >> 16 & 255) / 255.0;
-            var var196: Float = (var185 >> 8 & 255) / 255.0;
-            var var198: Float = (var185 & 255) / 255.0;
-            var var199: Float;
-            if (var196 >= var194 && var198 >= var194) {
-                var199 = var194;
+            var n6: Int = n5 | Std.int(rtChannelMin4 * 255.0 + 0.499) & 16777215;
+            var value: Float = (n6 >> 16 & 255) / 255.0;
+            var value2: Float = (n6 >> 8 & 255) / 255.0;
+            var value3: Float = (n6 & 255) / 255.0;
+            var value4: Float;
+            if (value2 >= value && value3 >= value) {
+                value4 = value;
             } else {
-                if (var198 >= var196) {
-                    var199 = var196;
+                if (value3 >= value2) {
+                    value4 = value2;
                 } else {
-                    var199 = var198;
+                    value4 = value3;
                 }
             }
-            var var63: Float;
-            if (var194 >= var196 && var194 >= var198) {
-                var63 = var194;
+            var value5: Float;
+            if (value >= value2 && value >= value3) {
+                value5 = value;
             } else {
-                if (var196 >= var198) {
-                    var63 = var196;
+                if (value2 >= value3) {
+                    value5 = value2;
                 } else {
-                    var63 = var198;
+                    value5 = value3;
                 }
             }
-            var var64: Float = var63 - var199;
-            var var65: Float = 0.0;
-            var var66: Float = 0.0;
-            if (var64 != 0.0) {
-                var66 = var64 / var63;
-                var var205: Float = ((var63 - var194) / 6.0 + var64 / 2.0) / var64;
-                var var211: Float = ((var63 - var196) / 6.0 + var64 / 2.0) / var64;
-                var var217: Float = ((var63 - var198) / 6.0 + var64 / 2.0) / var64;
-                if (var194 == var63) {
-                    var65 = var217 - var211;
+            var value6: Float = value5 - value4;
+            var value7: Float = 0.0;
+            var value8: Float = 0.0;
+            if (value6 != 0.0) {
+                value8 = value6 / value5;
+                var value9: Float = ((value5 - value) / 6.0 + value6 / 2.0) / value6;
+                var value10: Float = ((value5 - value2) / 6.0 + value6 / 2.0) / value6;
+                var value11: Float = ((value5 - value3) / 6.0 + value6 / 2.0) / value6;
+                if (value == value5) {
+                    value7 = value11 - value10;
                 } else {
-                    if (var196 == var63) {
-                        var65 = 0.3333333333333333 + var205 - var217;
+                    if (value2 == value5) {
+                        value7 = 0.3333333333333333 + value9 - value11;
                     } else {
-                        if (var198 == var63) {
-                            var65 = 0.6666666666666666 + var211 - var205;
+                        if (value3 == value5) {
+                            value7 = 0.6666666666666666 + value10 - value9;
                         }
                     }
                 }
-                if (var65 < 0.0) {
-                    var65 += 1.0;
+                if (value7 < 0.0) {
+                    value7 += 1.0;
                 }
-                if (var65 > 1.0) {
-                    var65 -= 1.0;
+                if (value7 > 1.0) {
+                    value7 -= 1.0;
                 }
             }
             var v: Float = 0.1;
-            var var238: Int;
-            var var239: Int;
-            var var240: Int;
-            if (var66 == 0.0) {
-                var var75: Int = Math.round(v * 255.0);
-                var238 = var75;
-                var239 = var75;
-                var240 = var75;
+            var n7: Int;
+            var n8: Int;
+            var n9: Int;
+            if (value8 == 0.0) {
+                var n10: Int = Math.round(v * 255.0);
+                n7 = n10;
+                n8 = n10;
+                n9 = n10;
             } else {
-                var var242: Float = var65 * 6.0;
-                var var243: Int = Math.floor(var65 * 6.0);
-                var var245: Float = v * (1.0 - var66);
-                var var247: Float = v * (1.0 - var66 * (var242 - var243));
-                var var253: Float = v * (1.0 - var66 * (1.0 - (var242 - var243)));
-                var var255: Float;
-                var var256: Float;
-                var var257: Float;
-                if (var243 == 0 || var243 == 6) {
-                    var255 = v;
-                    var256 = var253;
-                    var257 = var245;
-                } else if (var243 == 1) {
-                    var255 = var247;
-                    var256 = v;
-                    var257 = var245;
-                } else if (var243 == 2) {
-                    var255 = var245;
-                    var256 = v;
-                    var257 = var253;
-                } else if (var243 == 3) {
-                    var255 = var245;
-                    var256 = var247;
-                    var257 = v;
-                } else if (var243 == 4) {
-                    var255 = var253;
-                    var256 = var245;
-                    var257 = v;
+                var value12: Float = value7 * 6.0;
+                var n11: Int = Math.floor(value7 * 6.0);
+                var value13: Float = v * (1.0 - value8);
+                var value14: Float = v * (1.0 - value8 * (value12 - n11));
+                var value15: Float = v * (1.0 - value8 * (1.0 - (value12 - n11)));
+                var value16: Float;
+                var value17: Float;
+                var value18: Float;
+                if (n11 == 0 || n11 == 6) {
+                    value16 = v;
+                    value17 = value15;
+                    value18 = value13;
+                } else if (n11 == 1) {
+                    value16 = value14;
+                    value17 = v;
+                    value18 = value13;
+                } else if (n11 == 2) {
+                    value16 = value13;
+                    value17 = v;
+                    value18 = value15;
+                } else if (n11 == 3) {
+                    value16 = value13;
+                    value17 = value14;
+                    value18 = v;
+                } else if (n11 == 4) {
+                    value16 = value15;
+                    value17 = value13;
+                    value18 = v;
                 } else {
-                    var255 = v;
-                    var256 = var245;
-                    var257 = var247;
+                    value16 = v;
+                    value17 = value13;
+                    value18 = value14;
                 }
-                var240 = Math.round(var255 * 255.0);
-                var239 = Math.round(var256 * 255.0);
-                var238 = Math.round(var257 * 255.0);
+                n9 = Math.round(value16 * 255.0);
+                n8 = Math.round(value17 * 255.0);
+                n7 = Math.round(value18 * 255.0);
             }
-            var color2: h3d.Vector = gradient2.color;
-            var var271: Null<Float> = 1.0;
-            if (var271 == null) {
-                var271 = 1.0;
+            var color: h3d.Vector = gradient.color;
+            var value19: Null<Float> = 1.0;
+            if (value19 == null) {
+                value19 = 1.0;
             }
-            var var285: Int = Std.int(cast(var271, Float) * 255.0) << 24 | (var240 << 16 | var239 << 8 | var238);
-            color2.x = (var285 >> 16 & 255) / 255.0;
-            color2.y = (var285 >> 8 & 255) / 255.0;
-            color2.z = (var285 & 255) / 255.0;
-            color2.w = (var285 >>> 24) / 255.0;
+            var n12: Int = Std.int(cast(value19, Float) * 255.0) << 24 | (n9 << 16 | n8 << 8 | n7);
+            color.x = (n12 >> 16 & 255) / 255.0;
+            color.y = (n12 >> 8 & 255) / 255.0;
+            color.z = (n12 & 255) / 255.0;
+            color.w = (n12 >>> 24) / 255.0;
         }
         this._level.scroller.addChildAt(this.gradient, Const.DP_ROOM_BACK);
         this.closedSideId = sideId;
@@ -544,68 +544,68 @@ class Door extends en.Interactive {
         sidePivot.isUndefined = false;
         this._level.scroller.addChildAt(this.side, Const.DP_ROOM_BACK);
         this.sideWid = (sideWid == null ? {
-            var side2: HSprite = this.side;
-            var var88: h2d.col.IPoint;
-            if (!side2.destroyed && side2.lib != null && side2.groupName != null && side2.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = side2.frameData;
-                side2.rawTile.setPosition(frameData2.x, frameData2.y);
-                side2.rawTile.setSize(frameData2.wid, frameData2.hei);
+            var side: HSprite = this.side;
+            var iPoint: h2d.col.IPoint;
+            if (!side.destroyed && side.lib != null && side.groupName != null && side.frameData != null) {
+                var frameData: FrameData;
+                frameData = side.frameData;
+                side.rawTile.setPosition(frameData.x, frameData.y);
+                side.rawTile.setSize(frameData.wid, frameData.hei);
                 var realX2: Float;
-                realX2 = frameData2.realX;
+                realX2 = frameData.realX;
                 var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
-                var88 = new h2d.col.IPoint();
-                if (side2.pivot.isUsingCoord()) {
-                    var88.x = -Std.int(side2.pivot.coordX + realX2);
-                    var88.y = -Std.int(side2.pivot.coordY + realY2);
-                } else if (side2.pivot.isUsingFactor()) {
-                    var88.x = -Std.int(realWid2 * side2.pivot.centerFactorX + realX2);
-                    var88.y = -Std.int(realHei2 * side2.pivot.centerFactorY + realY2);
+                realY2 = frameData.realY;
+                var realWid: Float;
+                realWid = frameData.realWid;
+                var realHei: Float;
+                realHei = frameData.realHei;
+                iPoint = new h2d.col.IPoint();
+                if (side.pivot.isUsingCoord()) {
+                    iPoint.x = -Std.int(side.pivot.coordX + realX2);
+                    iPoint.y = -Std.int(side.pivot.coordY + realY2);
+                } else if (side.pivot.isUsingFactor()) {
+                    iPoint.x = -Std.int(realWid * side.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * side.pivot.centerFactorY + realY2);
                 }
             } else {
                 var rawTileWidth: Float;
-                rawTileWidth = side2.rawTile.width;
+                rawTileWidth = side.rawTile.width;
                 var rawTileHeight: Float;
-                rawTileHeight = side2.rawTile.height;
-                var88 = new h2d.col.IPoint();
-                if (side2.pivot.isUsingCoord()) {
-                    var88.x = -Std.int(side2.pivot.coordX);
-                    var88.y = -Std.int(side2.pivot.coordY);
-                } else if (side2.pivot.isUsingFactor()) {
-                    var88.x = -Std.int(rawTileWidth * side2.pivot.centerFactorX);
-                    var88.y = -Std.int(rawTileHeight * side2.pivot.centerFactorY);
+                rawTileHeight = side.rawTile.height;
+                iPoint = new h2d.col.IPoint();
+                if (side.pivot.isUsingCoord()) {
+                    iPoint.x = -Std.int(side.pivot.coordX);
+                    iPoint.y = -Std.int(side.pivot.coordY);
+                } else if (side.pivot.isUsingFactor()) {
+                    iPoint.x = -Std.int(rawTileWidth * side.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * side.pivot.centerFactorY);
                 }
             }
-            side2.rawTile.dx = var88.x;
-            side2.rawTile.dy = var88.y;
-            side2.rawTile.width;
+            side.rawTile.dx = iPoint.x;
+            side.rawTile.dy = iPoint.y;
+            side.rawTile.width;
         } : cast(sideWid, Int));
-        var var412: Null<Int> = 0;
-        var var414: Null<Float> = cast 0;
-        var var416: Null<Float> = cast 1;
+        var n13: Null<Int> = 0;
+        var centerFactorX3: Null<Float> = cast 0;
+        var centerFactorY3: Null<Float> = cast 1;
         var rtSpriteSmooth302: Null<Bool> = null;
         var rtSpriteParent302: h2d.Object = null;
-        if (var416 == null) {
-            var416 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var414 == null) {
-            var414 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
-        if (var412 == null) {
-            var412 = 0;
+        if (n13 == null) {
+            n13 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.common, "doorOcclusion", var412);
+        var hSprite3: HSprite = new HSprite(Assets.common, "doorOcclusion", n13);
         if (rtSpriteParent302 != null) {
             rtSpriteParent302.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var414, Float);
-        pivot4.centerFactorY = cast(var416, Float);
+        pivot4.centerFactorX = cast(centerFactorX3, Float);
+        pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (rtSpriteSmooth302 != null) {
@@ -618,25 +618,25 @@ class Door extends en.Interactive {
 
     public override function dispose(): Void {
         super.dispose();
-        var face2: HSprite = this.face;
-        if (face2 != null && face2.parent != null) {
-            face2.parent.removeChild(face2);
+        var face: HSprite = this.face;
+        if (face != null && face.parent != null) {
+            face.parent.removeChild(face);
         }
-        var side2: HSprite = this.side;
-        if (side2 != null && side2.parent != null) {
-            side2.parent.removeChild(side2);
+        var side: HSprite = this.side;
+        if (side != null && side.parent != null) {
+            side.parent.removeChild(side);
         }
-        var gradient2: HSprite = this.gradient;
-        if (gradient2 != null && gradient2.parent != null) {
-            gradient2.parent.removeChild(gradient2);
+        var gradient: HSprite = this.gradient;
+        if (gradient != null && gradient.parent != null) {
+            gradient.parent.removeChild(gradient);
         }
-        var occlusion2: HSprite = this.occlusion;
-        if (occlusion2 != null && occlusion2.parent != null) {
-            occlusion2.parent.removeChild(occlusion2);
+        var occlusion: HSprite = this.occlusion;
+        if (occlusion != null && occlusion.parent != null) {
+            occlusion.parent.removeChild(occlusion);
         }
-        var hinge2: HSprite = this.hinge;
-        if (hinge2 != null && hinge2.parent != null) {
-            hinge2.parent.removeChild(hinge2);
+        var hinge: HSprite = this.hinge;
+        if (hinge != null && hinge.parent != null) {
+            hinge.parent.removeChild(hinge);
         }
     }
 
@@ -645,11 +645,11 @@ class Door extends en.Interactive {
             return;
         }
         this.set_closed(false);
-        var var40: Int = (openDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var40) {
-            this.onDirChange(var40);
+        var dir: Int = (openDir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var40;
+        @:bypassAccessor this.dir = dir;
         this.openFactor = cast(finalRatio, Float);
         if (cast(finalRatio, Float) < 1.0) {
             this.tw.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, this.openFactor + 0.09, TType.TLinear, (durationMs != null ? (cast(durationMs, Int) : Float) : null)).chainMs(this.openFactor, TType.TEaseOut, cast(durationMs, Int) * 1.5);
@@ -666,14 +666,14 @@ class Door extends en.Interactive {
             this.fxOpenFactor = cast(value, Float);
         }, null, this.openFactor, TType.TLinear, (delayMs : Float));
         this.set_closed(true);
-        var var21: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 30318);
-        this.bumpOutOfTheDoor(var21);
-        var var28: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 60929);
-        this.bumpOutOfTheDoor(var28);
-        var var33: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
-        this.bumpOutOfTheDoor(var33);
-        var var38: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 27931);
-        this.bumpOutOfTheDoor(var38);
+        var inlineL41: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 30318);
+        this.bumpOutOfTheDoor(inlineL41);
+        var inlineL41_2: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 60929);
+        this.bumpOutOfTheDoor(inlineL41_2);
+        var inlineL41_3: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
+        this.bumpOutOfTheDoor(inlineL41_3);
+        var inlineL41_4: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 27931);
+        this.bumpOutOfTheDoor(inlineL41_4);
     }
 
     public function bumpOutOfTheDoor(all: Array<Entity>): Void {
@@ -688,32 +688,32 @@ class Door extends en.Interactive {
     }
 
     public function openWithAKick(by: en.Hero): Void {
-        var var58: Int = (((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var58) {
-            this.onDirChange(var58);
+        var dir: Int = (((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var58;
+        @:bypassAccessor this.dir = dir;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
         by.lockControlsS(0.3);
-        var play2: AnimManager = by.spr.get_anim().play("rollStart", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.5;
+        var play: AnimManager = by.spr.get_anim().play("rollStart", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.5;
         }
-        play2.play("rollEnd", 1, true);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.75;
+        play.play("rollEnd", 1, true);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.75;
         }
         by.bump(this.dir * 0.4, 0.0, null);
-        var var26: Null<Float> = 0.04;
-        var var27: Null<Float> = 0.5;
-        if (var27 == null) {
-            var27 = 0.1;
+        var value: Null<Float> = 0.04;
+        var value2: Null<Float> = 0.5;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var26 == null) {
-            var26 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(16777215, cast(var26, Float), 0.04, cast(var27, Float), cast(var27, Float) * 1.5, null);
+        this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 14332798, null);
         this.set_closed(false);
         this._level.viewport.bumpDir(this.dir, null);
@@ -727,22 +727,22 @@ class Door extends en.Interactive {
     }
 
     public function openFast(dir: Int, finalFactor: Null<Float> = 0.7): Void {
-        var var5: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var5) {
-            this.onDirChange(var5);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var5;
+        @:bypassAccessor this.dir = dir2;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
-        var var18: Null<Float> = 0.04;
-        var var19: Null<Float> = 0.5;
-        if (var19 == null) {
-            var19 = 0.1;
+        var value: Null<Float> = 0.04;
+        var value2: Null<Float> = 0.5;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var18 == null) {
-            var18 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(16777215, cast(var18, Float), 0.04, cast(var19, Float), cast(var19, Float) * 1.5, null);
+        this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, dir, 14332798, null);
         this.set_closed(false);
         this._level.viewport.bumpDir(dir, null);
@@ -755,15 +755,15 @@ class Door extends en.Interactive {
     }
 
     public function closeFast(cb: (Void -> Void)): Void {
-        var var4: Null<Float> = 0.04;
-        var var5: Null<Float> = 0.5;
-        if (var5 == null) {
-            var5 = 0.1;
+        var value: Null<Float> = 0.04;
+        var value2: Null<Float> = 0.5;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var4 == null) {
-            var4 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(16777215, cast(var4, Float), 0.04, cast(var5, Float), cast(var5, Float) * 1.5, null);
+        this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         this.set_closed(true);
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
         this.openFactor = 0.0;
@@ -789,22 +789,22 @@ class Door extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var31: Entity;
-        var var3: Int;
+        var carrier: Entity;
+        var dir: Int;
         var trueSource: Entity;
         super.onDamage(a);
         if (a.carrier != null) {
-            var31 = (a.carrier != null ? a.carrier : a.source);
-            var3 = var31.dir;
+            carrier = (a.carrier != null ? a.carrier : a.source);
+            dir = carrier.dir;
         } else {
-            var3 = a.dirSourceToTarget();
+            dir = a.dirSourceToTarget();
         }
-        this.lastHitDir = var3;
-        var var32: Int = (var3 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var32) {
-            this.onDirChange(var32);
+        this.lastHitDir = dir;
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var32;
+        @:bypassAccessor this.dir = dir2;
         if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
             a.source.bdx *= 0.5;
             a.source.bump(-a.dirSourceToTarget() * 0.04, 0.0, null);
@@ -813,13 +813,13 @@ class Door extends en.Interactive {
         this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 25, this.lastHitDir);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
-        var var96: Entity;
+        var carrier2: Entity;
         if (a.carrier != null) {
-            var96 = a.carrier;
+            carrier2 = a.carrier;
         } else {
-            var96 = a.source;
+            carrier2 = a.source;
         }
-        if (var96 != null && Std.is(a.carrier != null ? a.carrier : a.source, en.Bullet)) {
+        if (carrier2 != null && Std.is(a.carrier != null ? a.carrier : a.source, en.Bullet)) {
             trueSource = (cast (a.carrier != null ? a.carrier : a.source) : en.Bullet).parent;
         } else {
             trueSource = a.source;
@@ -828,13 +828,13 @@ class Door extends en.Interactive {
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
-        var dirSourceToTarget2: Int = a.dirSourceToTarget();
-        this.lastHitDir = dirSourceToTarget2;
-        dirSourceToTarget2 = (dirSourceToTarget2 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dirSourceToTarget2) {
-            this.onDirChange(dirSourceToTarget2);
+        var dirSourceToTarget: Int = a.dirSourceToTarget();
+        this.lastHitDir = dirSourceToTarget;
+        dirSourceToTarget = (dirSourceToTarget >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dirSourceToTarget) {
+            this.onDirChange(dirSourceToTarget);
         }
-        @:bypassAccessor this.dir = dirSourceToTarget2;
+        @:bypassAccessor this.dir = dirSourceToTarget;
         if (this.life > 0) {
             var tw2: Tweenie = this.tw;
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
@@ -879,45 +879,45 @@ class Door extends en.Interactive {
         _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
         this.applyPermanentlyOpen();
         if (Main.ME.options.assistMode.modeAuto && pr.Game.ME.hero != null) {
-            var var79: Int = (pr.Game.ME.hero.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var79) {
-                this.onDirChange(var79);
+            var dir: Int = (pr.Game.ME.hero.dir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var79;
-            this.lastHitDir = var79;
+            @:bypassAccessor this.dir = dir;
+            this.lastHitDir = dir;
         }
         this.doorExplosionFx();
-        var var42: Bool;
+        var flag: Bool;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            var var86: Int;
+            var dir2: Int;
             if (e == null) {
-                var86 = this.dir;
+                dir2 = this.dir;
             } else {
-                var86= ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0 ? -1 : 1);
+                dir2= ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0 ? -1 : 1);
             }
-            var var41: Bool;
-            if (var86 == this.lastHitDir) {
-                var var100: Float;
+            var flag2: Bool;
+            if (dir2 == this.lastHitDir) {
+                var value: Float;
                 if (e == null) {
-                    var100 = 99999.0;
+                    value = 99999.0;
                 } else {
                     var halfHeight = 0.020833333333333332;
-                    var var108 = this.cx + this.xr - (e.cx + e.xr);
-                    var var121 = this.cy + this.yr - halfHeight * this.hei - (e.cy + e.yr - halfHeight * e.hei);
-                    var100 = var108 * var108 + var121 * var121;
+                    var value2 = this.cx + this.xr - (e.cx + e.xr);
+                    var value3 = this.cy + this.yr - halfHeight * this.hei - (e.cy + e.yr - halfHeight * e.hei);
+                    value = value2 * value2 + value3 * value3;
                 }
-                var41 = var100 <= 49.0;
+                flag2 = value <= 49.0;
             } else {
-                var41 = false;
+                flag2 = false;
             }
-            if (var41) {
-                var var129:Float = this.cy - e.cy;
-                var distY = (var129 < 0.0 ? -var129 : var129);
-                var42 = distY <= 2.0;
+            if (flag2) {
+                var value4:Float = this.cy - e.cy;
+                var distY = (value4 < 0.0 ? -value4 : value4);
+                flag = distY <= 2.0;
             } else {
-                var42 = false;
+                flag = false;
             }
-            if (var42 && e.canBeHitBy(this) && e._team == this._level.teamMob) {
+            if (flag && e.canBeHitBy(this) && e._team == this._level.teamMob) {
                 e.bump(this.lastHitDir * 0.4, 0.0, null);
                 e.setAffectS(8, 3.0);
                 e.cd._setF(574619648,3.0*e.cd.baseFps,false);
@@ -938,47 +938,47 @@ class Door extends en.Interactive {
             var all: Array<Entity> = this._level.entities;
             g.onAboutToExplode = () -> fx.warnCircle((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 0.3, null);
             g.onTrigger = () -> {
-                var var108: Float;
-                var var110: Float;
-                var var121: en.gr.EnemyGrenade;
-                var var129: Float;
-                var var24: Bool;
-                var var178: Bool;
-                var var42: Int;
-                var var74: Array<Float>;
-                var var773: Float;
+                var value2: Float;
+                var value5: Float;
+                var value3: en.gr.EnemyGrenade;
+                var value4: Float;
+                var flag3: Bool;
+                var tr0_var361_2: Bool;
+                var flag: Int;
+                var values: Array<Float>;
+                var value6: Float;
                 var a: tool.atk.AttackData;
-                var var874: Array<Float>;
-                var var886: Float;
-                var var977: en.inter.Door;
+                var values2: Array<Float>;
+                var value7: Float;
+                var this2: en.inter.Door;
                 var gameHero: en.Hero;
-                var var983: en.inter.Door;
-                var var984: Dynamic;
-                var var985: Int;
+                var this3: en.inter.Door;
+                var value8: Dynamic;
+                var brutalityTier3: Int;
                 fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 16711680, 8401798);
-                var var101: Int = 0;
-                while(var101<all.length){
-                    var e=all[var101];
-                    var101++;
+                var n: Int = 0;
+                while(n<all.length){
+                    var e=all[n];
+                    n++;
                     if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
                         if (e == null) {
-                            var108 = 99999.0;
+                            value2 = 99999.0;
                         } else {
                             if (e == null) {
-                                var110 = 99999.0;
+                                value5 = 99999.0;
                             } else {
                                 var mul = 0.020833333333333332;
                                 var dx = g.cx+g.xr-(e.cx+e.xr);
                                 var dy = g.cy+g.yr-mul*g.hei-(e.cy+e.yr-mul*e.hei);
-                                var110 = dx*dx+dy*dy;
+                                value5 = dx*dx+dy*dy;
                             }
-                            var108 = Math.sqrt(var110);
+                            value2 = Math.sqrt(value5);
                         }
-                        var24 = var108 <= r;
+                        flag3 = value2 <= r;
                     } else {
-                        var24 = false;
+                        flag3 = false;
                     }
-                    if (var24 && (Std.is(e, en.Hero) || Std.is(e, en.Mob))) {
+                    if (flag3 && (Std.is(e, en.Hero) || Std.is(e, en.Mob))) {
                         var tr0_var9: level.LevelMap;
                         var tr0_var129: level.LevelMap;
                         var tr0_var16: level.LevelMap;
@@ -1015,7 +1015,7 @@ class Door extends en.Interactive {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            var178 = g.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || g.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                            tr0_var361_2 = g.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || g.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((g.cx + g.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((g.cy + g.yr) * 24.0 - g.hei * 0.5) / 24.0);
@@ -1135,7 +1135,7 @@ class Door extends en.Interactive {
                                     tr0_var341 = true;
                                 }
                                 if (tr0_var341) {
-                                    var178 = false;
+                                    tr0_var361_2 = false;
                                 } else {
                                     var tr0_var344: Int = tr0_var126 - tr0_var106;
                                     var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -1293,7 +1293,7 @@ class Door extends en.Interactive {
                                             }
                                         }
                                     }
-                                    var178 = tr0_var361;
+                                    tr0_var361_2 = tr0_var361;
                                 }
                             } else {
                                 var tr0_var598: Int = tr0_var95;
@@ -1302,7 +1302,7 @@ class Door extends en.Interactive {
                                 var tr0_var601: Int = tr0_var126;
                                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? g.isPositionEmptyWithoutOneWay : g.isPositionEmpty);
                                 if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                                    var178 = false;
+                                    tr0_var361_2 = false;
                                 } else {
                                     var tr0_var605: Int = tr0_var126 - tr0_var106;
                                     var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -1358,110 +1358,110 @@ class Door extends en.Interactive {
                                             }
                                         }
                                     }
-                                    var178 = tr0_var626;
+                                    tr0_var361_2 = tr0_var626;
                                 }
                             }
                         }
                     } else {
-                        var178 = false;
+                        tr0_var361_2 = false;
                     }
-                    if (var178) {
+                    if (tr0_var361_2) {
                         if (e._team == this._level.teamHero) {
-                            var74 = [10.0];
+                            values = [10.0];
                             var randomSource:libs.Rand=null;
-                            if (var74.length == 1) {
+                            if (values.length == 1) {
                                 if (Cdb.NO_RANDOM) {
-                                    var773 = var74[0];
+                                    value6 = values[0];
                                 } else {
-                                    var var776: Float = var74[0];
-                                    var var785: Float;
+                                    var value9: Float = values[0];
+                                    var value10: Float;
                                     if (randomSource == null) {
-                                        var785 = 0.9 + Math.random() * 0.20000000000000007;
+                                        value10 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var var790: Float = (randomSource.seed * 16807.0) % 2147483647.0;
-                                        randomSource.seed = var790;
-                                        var785 = 0.9 + ((Std.int(var790) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var seed: Float = (randomSource.seed * 16807.0) % 2147483647.0;
+                                        randomSource.seed = seed;
+                                        value10 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var var803: Float = var776 * var785;
-                                    var var817: Float;
-                                    if (Type.typeof(var74[0]) == Type.ValueType.TInt) {
-                                        var817 = Std.int((var803 > 0.0 ? var803 + 0.5 : (var803 < 0.0 ? var803 - 0.5 : 0.0)));
+                                    var value11: Float = value9 * value10;
+                                    var value12: Float;
+                                    if (Type.typeof(values[0]) == Type.ValueType.TInt) {
+                                        value12 = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0)));
                                     } else {
-                                        var817 = var803;
+                                        value12 = value11;
                                     }
-                                    var773 = var817;
+                                    value6 = value12;
                                 }
                             } else {
                                 if (randomSource == null) {
-                                    var var820: Float = var74[0];
-                                    var upper=var74[1];
-                                    var773 = var820 + Math.random() * (upper - var820);
+                                    var value13: Float = values[0];
+                                    var upper=values[1];
+                                    value6 = value13 + Math.random() * (upper - value13);
                                 } else {
-                                    var var836: Float = var74[0];
-                                    var var844: Float = (randomSource.seed * 16807.0) % 2147483647.0;
-                                    randomSource.seed = var844;
-                                    var773 = var836 + ((Std.int(var844) & 1073741823) : Int) % 10007 / 10007.0 * (var74[1] - var836);
+                                    var value14: Float = values[0];
+                                    var seed2: Float = (randomSource.seed * 16807.0) % 2147483647.0;
+                                    randomSource.seed = seed2;
+                                    value6 = value14 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value14);
                                 }
                             }
-                            a = tool.atk.AttackUtils.createFromMob(this, var773, null);
+                            a = tool.atk.AttackUtils.createFromMob(this, value6, null);
                             a.addTag(9);
                             tool.atk.AttackUtils.hit(a, e);
                         } else {
-                            var874 = [135.0];
+                            values2 = [135.0];
                             var randomSource:libs.Rand=null;
-                            if (var874.length == 1) {
+                            if (values2.length == 1) {
                                 if (Cdb.NO_RANDOM) {
-                                    var886 = var874[0];
+                                    value7 = values2[0];
                                 } else {
-                                    var var889: Float = var874[0];
-                                    var var898: Float;
+                                    var value15: Float = values2[0];
+                                    var value16: Float;
                                     if (randomSource == null) {
-                                        var898 = 0.9 + Math.random() * 0.20000000000000007;
+                                        value16 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var var903: Float = (randomSource.seed * 16807.0) % 2147483647.0;
-                                        randomSource.seed = var903;
-                                        var898 = 0.9 + ((Std.int(var903) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var seed3: Float = (randomSource.seed * 16807.0) % 2147483647.0;
+                                        randomSource.seed = seed3;
+                                        value16 = 0.9 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var var916: Float = var889 * var898;
-                                    var var932: Float;
-                                    if (Type.typeof(var874[0]) == Type.ValueType.TInt) {
-                                        var932 = Std.int((var916 > 0.0 ? var916 + 0.5 : (var916 < 0.0 ? var916 - 0.5 : 0.0)));
+                                    var value17: Float = value15 * value16;
+                                    var value18: Float;
+                                    if (Type.typeof(values2[0]) == Type.ValueType.TInt) {
+                                        value18 = Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0)));
                                     } else {
-                                        var932 = var916;
+                                        value18 = value17;
                                     }
-                                    var886 = var932;
+                                    value7 = value18;
                                 }
                             } else {
                                 if (randomSource == null) {
-                                    var var935: Float = var874[0];
-                                    var upper=var874[1];
-                                    var886 = var935 + Math.random() * (upper - var935);
+                                    var value19: Float = values2[0];
+                                    var upper=values2[1];
+                                    value7 = value19 + Math.random() * (upper - value19);
                                 } else {
-                                    var var951: Float = var874[0];
-                                    var var959: Float = (randomSource.seed * 16807.0) % 2147483647.0;
-                                    randomSource.seed = var959;
-                                    var886 = var951 + ((Std.int(var959) & 1073741823) : Int) % 10007 / 10007.0 * (var874[1] - var951);
+                                    var value20: Float = values2[0];
+                                    var seed4: Float = (randomSource.seed * 16807.0) % 2147483647.0;
+                                    randomSource.seed = seed4;
+                                    value7 = value20 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (values2[1] - value20);
                                 }
                             }
-                            var977 = this;
-                            gameHero = var977._level.game.hero;
-                            var brutalityTier2: Int = gameHero.brutalityTier;
-                            var survivalTier2: Int = gameHero.survivalTier;
-                            var tacticTier2: Int = gameHero.tacticTier;
-                            var var982: Int;
-                            if (tacticTier2 < survivalTier2) {
-                                var982 = survivalTier2;
+                            this2 = this;
+                            gameHero = this2._level.game.hero;
+                            var brutalityTier: Int = gameHero.brutalityTier;
+                            var survivalTier: Int = gameHero.survivalTier;
+                            var tacticTier: Int = gameHero.tacticTier;
+                            var survivalTier3: Int;
+                            if (tacticTier < survivalTier) {
+                                survivalTier3 = survivalTier;
                             } else {
-                                var982 = tacticTier2;
+                                survivalTier3 = tacticTier;
                             }
-                            var983 = this;
-                            var984 = var886;
-                            if (var982 < brutalityTier2) {
-                                var985 = brutalityTier2;
+                            this3 = this;
+                            value8 = value7;
+                            if (survivalTier3 < brutalityTier) {
+                                brutalityTier3 = brutalityTier;
                             } else {
-                                var985 = var982;
+                                brutalityTier3 = survivalTier3;
                             }
-                            a = tool.atk.AttackUtils.createFromHero(var983, var984, var985);
+                            a = tool.atk.AttackUtils.createFromHero(this3, value8, brutalityTier3);
                             a.addTag(7);
                             tool.atk.AttackUtils.hit(a, e);
                         }
@@ -1492,19 +1492,19 @@ class Door extends en.Interactive {
         super.fixedUpdate();
         if (this._closed && !this.broken && this._breakable) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
-                var var18: Bool;
+                var flag: Bool;
                 if (e.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= e.cy) {
                     if (e.dir == ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1)) {
-                        var var56: Float;
-                        var56 = e.cx - this.cx;
-                        var18 = (var56 < 0.0 ? -var56 : var56) <= 1.0;
+                        var value: Float;
+                        value = e.cx - this.cx;
+                        flag = (value < 0.0 ? -value : value) <= 1.0;
                     } else {
-                        var18 = false;
+                        flag = false;
                     }
                 } else {
-                    var18 = false;
+                    flag = false;
                 }
-                if (var18 && !this.cd._hasSetF(1008730112, this.cd.baseFps, false)) {
+                if (flag && !this.cd._hasSetF(1008730112, this.cd.baseFps, false)) {
                     tool.atk.AttackUtils.createFromHeroAndHit(e, 1, Std.int((e.brutalityTier + e.survivalTier + e.tacticTier) / 3.0), this);
                 }
             }
@@ -1512,32 +1512,32 @@ class Door extends en.Interactive {
                 if (h.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= h.cy) {
                     if (h.canBreakDoors()) {
                         if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
-                            var var134: Float;
-                            var134 = h.cx - this.cx;
-                            if ((var134 < 0.0 ? -var134 : var134) <= 1.0 && !this.cd._hasSetF(1010827264, this.cd.baseFps, false)) {
+                            var value2: Float;
+                            value2 = h.cx - this.cx;
+                            if ((value2 < 0.0 ? -value2 : value2) <= 1.0 && !this.cd._hasSetF(1010827264, this.cd.baseFps, false)) {
                                 tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                             }
                         }
                     }
-                    var var196: Float;
-                    var196 = (this.cx + this.xr) * 24.0 - (h.cx + h.xr) * 24.0;
-                    var var228: Bool;
-                    if ((var196 < 0.0 ? -var196 : var196) <= 31.200000000000003) {
+                    var value3: Float;
+                    value3 = (this.cx + this.xr) * 24.0 - (h.cx + h.xr) * 24.0;
+                    var flag2: Bool;
+                    if ((value3 < 0.0 ? -value3 : value3) <= 31.200000000000003) {
                         if (h.affects[96].length > 0) {
                             if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
-                                var var224: Float;
-                                var224 = h.dx + h.bdx;
-                                var228 = (var224 < 0.0 ? -var224 : var224) >= 0.1;
+                                var value4: Float;
+                                value4 = h.dx + h.bdx;
+                                flag2 = (value4 < 0.0 ? -value4 : value4) >= 0.1;
                             } else {
-                                var228 = false;
+                                flag2 = false;
                             }
                         } else {
-                            var228 = false;
+                            flag2 = false;
                         }
                     } else {
-                        var228 = false;
+                        flag2 = false;
                     }
-                    if (var228) {
+                    if (flag2) {
                         tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                     }
                 }
@@ -1565,17 +1565,17 @@ class Door extends en.Interactive {
         var hinge3: HSprite = this.hinge;
         hinge3.y = ((this.cy + this.yr) * 24.0);
         var spr2: HSprite = this.spr;
-        var var69: Float = spr2.x - Std.int(this.dir * this.sideWid * 0.5);
-        spr2.x = var69;
+        var x: Float = spr2.x - Std.int(this.dir * this.sideWid * 0.5);
+        spr2.x = x;
         if (this.cd.fastCheck.exists(413138944) && !this.broken) {
             var spr3: HSprite = this.spr;
-            var var86: Float = spr3.x + Math.cos(3.14 * pr.Game.ME.ftime * 0.9 * this.cd._getRatio(413138944));
-            spr3.x = var86;
+            var x2: Float = spr3.x + Math.cos(3.14 * pr.Game.ME.ftime * 0.9 * this.cd._getRatio(413138944));
+            spr3.x = x2;
         }
         var face3: HSprite = this.face;
         var hei2: Float = this.hei;
         var face2: HSprite = this.face;
-        var var21: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!face2.destroyed && face2.lib != null && face2.groupName != null && face2.frameData != null) {
             var frameData2: FrameData = face2.frameData;
             face2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -1584,41 +1584,41 @@ class Door extends en.Interactive {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var21 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var owner1505 = face2.pivot;
             if (!owner1505.isUndefined && !owner1505.usingFactor) {
-                var21.x = -Std.int(face2.pivot.coordX + realX2);
-                var21.y = -Std.int(face2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(face2.pivot.coordX + realX2);
+                iPoint.y = -Std.int(face2.pivot.coordY + realY2);
             } else {
                 var pv1 = face2.pivot;
                 if (!pv1.isUndefined && pv1.usingFactor) {
-                    var21.x = -Std.int(realWid2 * face2.pivot.centerFactorX + realX2);
-                    var21.y = -Std.int(realHei2 * face2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid2 * face2.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei2 * face2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = face2.rawTile.width;
             var rawTileHeight: Float = face2.rawTile.height;
-            var21 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var pv2 = face2.pivot;
             if (!pv2.isUndefined && !pv2.usingFactor) {
-                var21.x = -Std.int(face2.pivot.coordX);
-                var21.y = -Std.int(face2.pivot.coordY);
+                iPoint.x = -Std.int(face2.pivot.coordX);
+                iPoint.y = -Std.int(face2.pivot.coordY);
             } else {
                 var pv3 = face2.pivot;
                 if (!pv3.isUndefined && pv3.usingFactor) {
-                    var21.x = -Std.int(rawTileWidth * face2.pivot.centerFactorX);
-                    var21.y = -Std.int(rawTileHeight * face2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * face2.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * face2.pivot.centerFactorY);
                 }
             }
         }
-        face2.rawTile.dx = var21.x;
-        face2.rawTile.dy = var21.y;
+        face2.rawTile.dx = iPoint.x;
+        face2.rawTile.dy = iPoint.y;
         face3.scaleY = hei2 / face2.rawTile.height;
         var side2: HSprite = this.side;
         var hei3: Float = this.hei;
         var side3: HSprite = this.side;
-        var var184: h2d.col.IPoint;
+        var iPoint2: h2d.col.IPoint;
         if (!side3.destroyed && side3.lib != null && side3.groupName != null && side3.frameData != null) {
             var frameData3: FrameData = side3.frameData;
             side3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -1627,36 +1627,36 @@ class Door extends en.Interactive {
             var realY3: Float = frameData3.realY;
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
-            var184 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             var owner3570 = side3.pivot;
             if (!owner3570.isUndefined && !owner3570.usingFactor) {
-                var184.x = -Std.int(side3.pivot.coordX + realX3);
-                var184.y = -Std.int(side3.pivot.coordY + realY3);
+                iPoint2.x = -Std.int(side3.pivot.coordX + realX3);
+                iPoint2.y = -Std.int(side3.pivot.coordY + realY3);
             } else {
                 var pv4 = side3.pivot;
                 if (!pv4.isUndefined && pv4.usingFactor) {
-                    var184.x = -Std.int(realWid3 * side3.pivot.centerFactorX + realX3);
-                    var184.y = -Std.int(realHei3 * side3.pivot.centerFactorY + realY3);
+                    iPoint2.x = -Std.int(realWid3 * side3.pivot.centerFactorX + realX3);
+                    iPoint2.y = -Std.int(realHei3 * side3.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawTileWidth2: Float = side3.rawTile.width;
             var rawTileHeight2: Float = side3.rawTile.height;
-            var184 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             var pv5 = side3.pivot;
             if (!pv5.isUndefined && !pv5.usingFactor) {
-                var184.x = -Std.int(side3.pivot.coordX);
-                var184.y = -Std.int(side3.pivot.coordY);
+                iPoint2.x = -Std.int(side3.pivot.coordX);
+                iPoint2.y = -Std.int(side3.pivot.coordY);
             } else {
                 var pv6 = side3.pivot;
                 if (!pv6.isUndefined && pv6.usingFactor) {
-                    var184.x = -Std.int(rawTileWidth2 * side3.pivot.centerFactorX);
-                    var184.y = -Std.int(rawTileHeight2 * side3.pivot.centerFactorY);
+                    iPoint2.x = -Std.int(rawTileWidth2 * side3.pivot.centerFactorX);
+                    iPoint2.y = -Std.int(rawTileHeight2 * side3.pivot.centerFactorY);
                 }
             }
         }
-        side3.rawTile.dx = var184.x;
-        side3.rawTile.dy = var184.y;
+        side3.rawTile.dx = iPoint2.x;
+        side3.rawTile.dy = iPoint2.y;
         side2.scaleY = hei3 / side3.rawTile.height;
         var face4: HSprite = this.face;
         face4.x = this.spr.x;
@@ -1667,7 +1667,7 @@ class Door extends en.Interactive {
         var side4: HSprite = this.side;
         var faceX: Float = this.face.x;
         var face7: HSprite = this.face;
-        var var290: h2d.col.IPoint;
+        var iPoint3: h2d.col.IPoint;
         if (!face7.destroyed && face7.lib != null && face7.groupName != null && face7.frameData != null) {
             var frameData4: FrameData = face7.frameData;
             face7.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -1676,36 +1676,36 @@ class Door extends en.Interactive {
             var realY4: Float = frameData4.realY;
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
-            var290 = new h2d.col.IPoint();
+            iPoint3 = new h2d.col.IPoint();
             var owner5986 = face7.pivot;
             if (!owner5986.isUndefined && !owner5986.usingFactor) {
-                var290.x = -Std.int(face7.pivot.coordX + realX4);
-                var290.y = -Std.int(face7.pivot.coordY + realY4);
+                iPoint3.x = -Std.int(face7.pivot.coordX + realX4);
+                iPoint3.y = -Std.int(face7.pivot.coordY + realY4);
             } else {
                 var pv7 = face7.pivot;
                 if (!pv7.isUndefined && pv7.usingFactor) {
-                    var290.x = -Std.int(realWid4 * face7.pivot.centerFactorX + realX4);
-                    var290.y = -Std.int(realHei4 * face7.pivot.centerFactorY + realY4);
+                    iPoint3.x = -Std.int(realWid4 * face7.pivot.centerFactorX + realX4);
+                    iPoint3.y = -Std.int(realHei4 * face7.pivot.centerFactorY + realY4);
                 }
             }
         } else {
             var rawTileWidth3: Float = face7.rawTile.width;
             var rawTileHeight3: Float = face7.rawTile.height;
-            var290 = new h2d.col.IPoint();
+            iPoint3 = new h2d.col.IPoint();
             var pv8 = face7.pivot;
             if (!pv8.isUndefined && !pv8.usingFactor) {
-                var290.x = -Std.int(face7.pivot.coordX);
-                var290.y = -Std.int(face7.pivot.coordY);
+                iPoint3.x = -Std.int(face7.pivot.coordX);
+                iPoint3.y = -Std.int(face7.pivot.coordY);
             } else {
                 var pv9 = face7.pivot;
                 if (!pv9.isUndefined && pv9.usingFactor) {
-                    var290.x = -Std.int(rawTileWidth3 * face7.pivot.centerFactorX);
-                    var290.y = -Std.int(rawTileHeight3 * face7.pivot.centerFactorY);
+                    iPoint3.x = -Std.int(rawTileWidth3 * face7.pivot.centerFactorX);
+                    iPoint3.y = -Std.int(rawTileHeight3 * face7.pivot.centerFactorY);
                 }
             }
         }
-        face7.rawTile.dx = var290.x;
-        face7.rawTile.dy = var290.y;
+        face7.rawTile.dx = iPoint3.x;
+        face7.rawTile.dy = iPoint3.y;
         side4.x = faceX + face7.rawTile.width * this.face.scaleX + this.sideWid * 0.5 * this.side.scaleX;
         var side5: HSprite = this.side;
         side5.y = this.face.y;
@@ -1728,7 +1728,7 @@ class Door extends en.Interactive {
         gradient2.y = this.face.y;
         var gradient3: HSprite = this.gradient;
         var face8: HSprite = this.face;
-        var var581: h2d.col.IPoint;
+        var iPoint4: h2d.col.IPoint;
         if (!face8.destroyed && face8.lib != null && face8.groupName != null && face8.frameData != null) {
             var frameData5: FrameData = face8.frameData;
             face8.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -1737,39 +1737,39 @@ class Door extends en.Interactive {
             var realY5: Float = frameData5.realY;
             var realWid5: Float = frameData5.realWid;
             var realHei5: Float = frameData5.realHei;
-            var581 = new h2d.col.IPoint();
+            iPoint4 = new h2d.col.IPoint();
             var owner9554 = face8.pivot;
             if (!owner9554.isUndefined && !owner9554.usingFactor) {
-                var581.x = -Std.int(face8.pivot.coordX + realX5);
-                var581.y = -Std.int(face8.pivot.coordY + realY5);
+                iPoint4.x = -Std.int(face8.pivot.coordX + realX5);
+                iPoint4.y = -Std.int(face8.pivot.coordY + realY5);
             } else {
                 var pv10 = face8.pivot;
                 if (!pv10.isUndefined && pv10.usingFactor) {
-                    var581.x = -Std.int(realWid5 * face8.pivot.centerFactorX + realX5);
-                    var581.y = -Std.int(realHei5 * face8.pivot.centerFactorY + realY5);
+                    iPoint4.x = -Std.int(realWid5 * face8.pivot.centerFactorX + realX5);
+                    iPoint4.y = -Std.int(realHei5 * face8.pivot.centerFactorY + realY5);
                 }
             }
         } else {
             var rawTileWidth4: Float = face8.rawTile.width;
             var rawTileHeight4: Float = face8.rawTile.height;
-            var581 = new h2d.col.IPoint();
+            iPoint4 = new h2d.col.IPoint();
             var pv11 = face8.pivot;
             if (!pv11.isUndefined && !pv11.usingFactor) {
-                var581.x = -Std.int(face8.pivot.coordX);
-                var581.y = -Std.int(face8.pivot.coordY);
+                iPoint4.x = -Std.int(face8.pivot.coordX);
+                iPoint4.y = -Std.int(face8.pivot.coordY);
             } else {
                 var pv12 = face8.pivot;
                 if (!pv12.isUndefined && pv12.usingFactor) {
-                    var581.x = -Std.int(rawTileWidth4 * face8.pivot.centerFactorX);
-                    var581.y = -Std.int(rawTileHeight4 * face8.pivot.centerFactorY);
+                    iPoint4.x = -Std.int(rawTileWidth4 * face8.pivot.centerFactorX);
+                    iPoint4.y = -Std.int(rawTileHeight4 * face8.pivot.centerFactorY);
                 }
             }
         }
-        face8.rawTile.dx = var581.x;
-        face8.rawTile.dy = var581.y;
-        var var653: Float = face8.rawTile.width * this.face.scaleX;
+        face8.rawTile.dx = iPoint4.x;
+        face8.rawTile.dy = iPoint4.y;
+        var value: Float = face8.rawTile.width * this.face.scaleX;
         var gradient4: HSprite = this.gradient;
-        var var672: h2d.col.IPoint;
+        var iPoint5: h2d.col.IPoint;
         if (!gradient4.destroyed && gradient4.lib != null && gradient4.groupName != null && gradient4.frameData != null) {
             var frameData6: FrameData = gradient4.frameData;
             gradient4.rawTile.setPosition(frameData6.x, frameData6.y);
@@ -1778,40 +1778,40 @@ class Door extends en.Interactive {
             var realY6: Float = frameData6.realY;
             var realWid6: Float = frameData6.realWid;
             var realHei6: Float = frameData6.realHei;
-            var672 = new h2d.col.IPoint();
+            iPoint5 = new h2d.col.IPoint();
             var owner11577 = gradient4.pivot;
             if (!owner11577.isUndefined && !owner11577.usingFactor) {
-                var672.x = -Std.int(gradient4.pivot.coordX + realX6);
-                var672.y = -Std.int(gradient4.pivot.coordY + realY6);
+                iPoint5.x = -Std.int(gradient4.pivot.coordX + realX6);
+                iPoint5.y = -Std.int(gradient4.pivot.coordY + realY6);
             } else {
                 var pv13 = gradient4.pivot;
                 if (!pv13.isUndefined && pv13.usingFactor) {
-                    var672.x = -Std.int(realWid6 * gradient4.pivot.centerFactorX + realX6);
-                    var672.y = -Std.int(realHei6 * gradient4.pivot.centerFactorY + realY6);
+                    iPoint5.x = -Std.int(realWid6 * gradient4.pivot.centerFactorX + realX6);
+                    iPoint5.y = -Std.int(realHei6 * gradient4.pivot.centerFactorY + realY6);
                 }
             }
         } else {
             var rawTileWidth5: Float = gradient4.rawTile.width;
             var rawTileHeight5: Float = gradient4.rawTile.height;
-            var672 = new h2d.col.IPoint();
+            iPoint5 = new h2d.col.IPoint();
             var pv14 = gradient4.pivot;
             if (!pv14.isUndefined && !pv14.usingFactor) {
-                var672.x = -Std.int(gradient4.pivot.coordX);
-                var672.y = -Std.int(gradient4.pivot.coordY);
+                iPoint5.x = -Std.int(gradient4.pivot.coordX);
+                iPoint5.y = -Std.int(gradient4.pivot.coordY);
             } else {
                 var pv15 = gradient4.pivot;
                 if (!pv15.isUndefined && pv15.usingFactor) {
-                    var672.x = -Std.int(rawTileWidth5 * gradient4.pivot.centerFactorX);
-                    var672.y = -Std.int(rawTileHeight5 * gradient4.pivot.centerFactorY);
+                    iPoint5.x = -Std.int(rawTileWidth5 * gradient4.pivot.centerFactorX);
+                    iPoint5.y = -Std.int(rawTileHeight5 * gradient4.pivot.centerFactorY);
                 }
             }
         }
-        gradient4.rawTile.dx = var672.x;
-        gradient4.rawTile.dy = var672.y;
-        gradient3.scaleX = var653 / gradient4.rawTile.width;
+        gradient4.rawTile.dx = iPoint5.x;
+        gradient4.rawTile.dy = iPoint5.y;
+        gradient3.scaleX = value / gradient4.rawTile.width;
         var gradient5: HSprite = this.gradient;
         var face9: HSprite = this.face;
-        var var763: h2d.col.IPoint;
+        var iPoint6: h2d.col.IPoint;
         if (!face9.destroyed && face9.lib != null && face9.groupName != null && face9.frameData != null) {
             var frameData7: FrameData = face9.frameData;
             face9.rawTile.setPosition(frameData7.x, frameData7.y);
@@ -1820,39 +1820,39 @@ class Door extends en.Interactive {
             var realY7: Float = frameData7.realY;
             var realWid7: Float = frameData7.realWid;
             var realHei7: Float = frameData7.realHei;
-            var763 = new h2d.col.IPoint();
+            iPoint6 = new h2d.col.IPoint();
             var owner13721 = face9.pivot;
             if (!owner13721.isUndefined && !owner13721.usingFactor) {
-                var763.x = -Std.int(face9.pivot.coordX + realX7);
-                var763.y = -Std.int(face9.pivot.coordY + realY7);
+                iPoint6.x = -Std.int(face9.pivot.coordX + realX7);
+                iPoint6.y = -Std.int(face9.pivot.coordY + realY7);
             } else {
                 var pv16 = face9.pivot;
                 if (!pv16.isUndefined && pv16.usingFactor) {
-                    var763.x = -Std.int(realWid7 * face9.pivot.centerFactorX + realX7);
-                    var763.y = -Std.int(realHei7 * face9.pivot.centerFactorY + realY7);
+                    iPoint6.x = -Std.int(realWid7 * face9.pivot.centerFactorX + realX7);
+                    iPoint6.y = -Std.int(realHei7 * face9.pivot.centerFactorY + realY7);
                 }
             }
         } else {
             var rawTileWidth6: Float = face9.rawTile.width;
             var rawTileHeight6: Float = face9.rawTile.height;
-            var763 = new h2d.col.IPoint();
+            iPoint6 = new h2d.col.IPoint();
             var pv17 = face9.pivot;
             if (!pv17.isUndefined && !pv17.usingFactor) {
-                var763.x = -Std.int(face9.pivot.coordX);
-                var763.y = -Std.int(face9.pivot.coordY);
+                iPoint6.x = -Std.int(face9.pivot.coordX);
+                iPoint6.y = -Std.int(face9.pivot.coordY);
             } else {
                 var pv18 = face9.pivot;
                 if (!pv18.isUndefined && pv18.usingFactor) {
-                    var763.x = -Std.int(rawTileWidth6 * face9.pivot.centerFactorX);
-                    var763.y = -Std.int(rawTileHeight6 * face9.pivot.centerFactorY);
+                    iPoint6.x = -Std.int(rawTileWidth6 * face9.pivot.centerFactorX);
+                    iPoint6.y = -Std.int(rawTileHeight6 * face9.pivot.centerFactorY);
                 }
             }
         }
-        face9.rawTile.dx = var763.x;
-        face9.rawTile.dy = var763.y;
-        var var835: Float = face9.rawTile.height * this.face.scaleY;
+        face9.rawTile.dx = iPoint6.x;
+        face9.rawTile.dy = iPoint6.y;
+        var value2: Float = face9.rawTile.height * this.face.scaleY;
         var gradient6: HSprite = this.gradient;
-        var var854: h2d.col.IPoint;
+        var iPoint7: h2d.col.IPoint;
         if (!gradient6.destroyed && gradient6.lib != null && gradient6.groupName != null && gradient6.frameData != null) {
             var frameData8: FrameData = gradient6.frameData;
             gradient6.rawTile.setPosition(frameData8.x, frameData8.y);
@@ -1861,37 +1861,37 @@ class Door extends en.Interactive {
             var realY8: Float = frameData8.realY;
             var realWid8: Float = frameData8.realWid;
             var realHei8: Float = frameData8.realHei;
-            var854 = new h2d.col.IPoint();
+            iPoint7 = new h2d.col.IPoint();
             var owner15748 = gradient6.pivot;
             if (!owner15748.isUndefined && !owner15748.usingFactor) {
-                var854.x = -Std.int(gradient6.pivot.coordX + realX8);
-                var854.y = -Std.int(gradient6.pivot.coordY + realY8);
+                iPoint7.x = -Std.int(gradient6.pivot.coordX + realX8);
+                iPoint7.y = -Std.int(gradient6.pivot.coordY + realY8);
             } else {
                 var pv19 = gradient6.pivot;
                 if (!pv19.isUndefined && pv19.usingFactor) {
-                    var854.x = -Std.int(realWid8 * gradient6.pivot.centerFactorX + realX8);
-                    var854.y = -Std.int(realHei8 * gradient6.pivot.centerFactorY + realY8);
+                    iPoint7.x = -Std.int(realWid8 * gradient6.pivot.centerFactorX + realX8);
+                    iPoint7.y = -Std.int(realHei8 * gradient6.pivot.centerFactorY + realY8);
                 }
             }
         } else {
             var rawTileWidth7: Float = gradient6.rawTile.width;
             var rawTileHeight7: Float = gradient6.rawTile.height;
-            var854 = new h2d.col.IPoint();
+            iPoint7 = new h2d.col.IPoint();
             var pv20 = gradient6.pivot;
             if (!pv20.isUndefined && !pv20.usingFactor) {
-                var854.x = -Std.int(gradient6.pivot.coordX);
-                var854.y = -Std.int(gradient6.pivot.coordY);
+                iPoint7.x = -Std.int(gradient6.pivot.coordX);
+                iPoint7.y = -Std.int(gradient6.pivot.coordY);
             } else {
                 var pv21 = gradient6.pivot;
                 if (!pv21.isUndefined && pv21.usingFactor) {
-                    var854.x = -Std.int(rawTileWidth7 * gradient6.pivot.centerFactorX);
-                    var854.y = -Std.int(rawTileHeight7 * gradient6.pivot.centerFactorY);
+                    iPoint7.x = -Std.int(rawTileWidth7 * gradient6.pivot.centerFactorX);
+                    iPoint7.y = -Std.int(rawTileHeight7 * gradient6.pivot.centerFactorY);
                 }
             }
         }
-        gradient6.rawTile.dx = var854.x;
-        gradient6.rawTile.dy = var854.y;
-        gradient5.scaleY = var835 / gradient6.rawTile.height;
+        gradient6.rawTile.dx = iPoint7.x;
+        gradient6.rawTile.dy = iPoint7.y;
+        gradient5.scaleY = value2 / gradient6.rawTile.height;
         if (this.occlusion != null && !this.occlusion.destroyed) {
             var occlusion2: HSprite = this.occlusion;
             occlusion2.scaleY = this.hei / 24.0;
@@ -1899,7 +1899,7 @@ class Door extends en.Interactive {
             var sideX: Float = this.side.x;
             var sideScaleX: Float = this.side.scaleX;
             var side10: HSprite = this.side;
-            var var957: h2d.col.IPoint;
+            var iPoint8: h2d.col.IPoint;
             if (!side10.destroyed && side10.lib != null && side10.groupName != null && side10.frameData != null) {
                 var frameData9: FrameData;
                 frameData9 = side10.frameData;
@@ -1913,16 +1913,16 @@ class Door extends en.Interactive {
                 realWid9 = frameData9.realWid;
                 var realHei9: Float;
                 realHei9 = frameData9.realHei;
-                var957 = new h2d.col.IPoint();
+                iPoint8 = new h2d.col.IPoint();
                 var owner18393 = side10.pivot;
                 if (!owner18393.isUndefined && !owner18393.usingFactor) {
-                    var957.x = -Std.int(side10.pivot.coordX + realX9);
-                    var957.y = -Std.int(side10.pivot.coordY + realY9);
+                    iPoint8.x = -Std.int(side10.pivot.coordX + realX9);
+                    iPoint8.y = -Std.int(side10.pivot.coordY + realY9);
                 } else {
                     var pv22 = side10.pivot;
                     if (!pv22.isUndefined && pv22.usingFactor) {
-                        var957.x = -Std.int(realWid9 * side10.pivot.centerFactorX + realX9);
-                        var957.y = -Std.int(realHei9 * side10.pivot.centerFactorY + realY9);
+                        iPoint8.x = -Std.int(realWid9 * side10.pivot.centerFactorX + realX9);
+                        iPoint8.y = -Std.int(realHei9 * side10.pivot.centerFactorY + realY9);
                     }
                 }
             } else {
@@ -1930,21 +1930,21 @@ class Door extends en.Interactive {
                 rawTileWidth8 = side10.rawTile.width;
                 var rawTileHeight8: Float;
                 rawTileHeight8 = side10.rawTile.height;
-                var957 = new h2d.col.IPoint();
+                iPoint8 = new h2d.col.IPoint();
                 var pv23 = side10.pivot;
                 if (!pv23.isUndefined && !pv23.usingFactor) {
-                    var957.x = -Std.int(side10.pivot.coordX);
-                    var957.y = -Std.int(side10.pivot.coordY);
+                    iPoint8.x = -Std.int(side10.pivot.coordX);
+                    iPoint8.y = -Std.int(side10.pivot.coordY);
                 } else {
                     var pv24 = side10.pivot;
                     if (!pv24.isUndefined && pv24.usingFactor) {
-                        var957.x = -Std.int(rawTileWidth8 * side10.pivot.centerFactorX);
-                        var957.y = -Std.int(rawTileHeight8 * side10.pivot.centerFactorY);
+                        iPoint8.x = -Std.int(rawTileWidth8 * side10.pivot.centerFactorX);
+                        iPoint8.y = -Std.int(rawTileHeight8 * side10.pivot.centerFactorY);
                     }
                 }
             }
-            side10.rawTile.dx = var957.x;
-            side10.rawTile.dy = var957.y;
+            side10.rawTile.dx = iPoint8.x;
+            side10.rawTile.dy = iPoint8.y;
             occlusion3.x = sideX + sideScaleX * side10.rawTile.width;
             var occlusion4: HSprite = this.occlusion;
             occlusion4.y = this.spr.y;
@@ -1980,113 +1980,113 @@ class Door extends en.Interactive {
     }
 
     public function applyCollisions(): Void {
-        var var8: LevelMap;
+        var levelMap: LevelMap;
         var c: Int;
         var c1: Int;
-        var var11: LevelMap;
-        var var16: Bool;
-        var var19: SpotFlags;
-        var var71: Int;
-        var var76: Bool;
+        var levelMap2: LevelMap;
+        var flag: Bool;
+        var fastSpot: SpotFlags;
+        var n: Int;
+        var flag2: Bool;
         var map3: LevelMap;
-        var var110: Int;
-        var var113: Bool;
-        var var116: SpotFlags;
-        var var120: Int;
-        var var159: Bool;
-        var var162: SpotFlags;
-        var var166: Int;
-        var var171: Bool;
+        var n2: Int;
+        var flag3: Bool;
+        var fastSpot2: SpotFlags;
+        var n3: Int;
+        var flag4: Bool;
+        var fastSpot3: SpotFlags;
+        var n4: Int;
+        var flag5: Bool;
         var map5: LevelMap;
-        var var206: Int;
-        var var209: Bool;
-        var var212: SpotFlags;
-        var var216: Int;
-        var var5: Int = Std.int(this.hei / 24.0);
-        for (d in 0...var5) {
+        var n5: Int;
+        var flag6: Bool;
+        var fastSpot4: SpotFlags;
+        var n6: Int;
+        var n7: Int = Std.int(this.hei / 24.0);
+        for (d in 0...n7) {
             if (this._level == null) {
-                var8 = null;
+                levelMap = null;
             } else {
-                var8 = this._level.map;
+                levelMap = this._level.map;
             }
-            c = var8.collisions[this.cx + (this.cy - d) * var8.wid];
+            c = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
             c1 = c & -3;
             c1 = (this._closed ? c1 | 1 : c1 & -2);
             c1 = c1 & -5;
             c1 = c1 | 32;
             c = c1;
             if (this._level == null) {
-                var11 = null;
+                levelMap2 = null;
             } else {
-                var11 = this._level.map;
+                levelMap2 = this._level.map;
             }
-            var11.collisions[this.cx + (this.cy - d) * var11.wid] = c1;
+            levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c1;
         }
         if (this._closed) {
             var map2: LevelMap = this._level.map;
-            var var66: Int = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map2.wid;
-            if (var66 >= map2.fastSpots.length) {
-                var16 = false;
+            var n8: Int = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map2.wid;
+            if (n8 >= map2.fastSpots.length) {
+                flag = false;
             } else {
-                var19 = map2.fastSpots[var66];
+                fastSpot = map2.fastSpots[n8];
                 var spotK: Int = 19;
-                if (var19 != null && (spotK > 31 ? var19.high : var19.low) & 1 << spotK != 0) { var16 = true; } else { var16 = false; }
+                if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
             }
-            var76 = !var16;
+            flag2 = !flag;
         } else {
-            var76 = false;
+            flag2 = false;
         }
-        if (var76) {
+        if (flag2) {
             this._level.map.addSpot(19, this.cx + 1, this.cy - Std.int(this.hei / 24.0) + 1);
         } else {
             if (!this._closed) {
                 map3 = this._level.map;
-                var110 = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map3.wid;
-                if (var110 >= map3.fastSpots.length) {
-                    var113 = false;
+                n2 = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map3.wid;
+                if (n2 >= map3.fastSpots.length) {
+                    flag3 = false;
                 } else {
-                    var116 = map3.fastSpots[var110];
+                    fastSpot2 = map3.fastSpots[n2];
                     var spotK2: Int = 19;
-                    if (var116 != null && (spotK2 > 31 ? var116.high : var116.low) & 1 << spotK2 != 0) { var113 = true; } else { var113 = false; }
+                    if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag3 = true; } else { flag3 = false; }
                 }
             } else {
-                var113 = false;
+                flag3 = false;
             }
-            if (var113) {
+            if (flag3) {
                 this._level.map.removeSpot(19, this.cx + 1, this.cy - Std.int(this.hei / 24.0) + 1);
             }
         }
         if (this._closed) {
             var map4: LevelMap = this._level.map;
-            var var156: Int = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map4.wid;
-            if (var156 >= map4.fastSpots.length) {
-                var159 = false;
+            var n9: Int = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map4.wid;
+            if (n9 >= map4.fastSpots.length) {
+                flag4 = false;
             } else {
-                var162 = map4.fastSpots[var156];
+                fastSpot3 = map4.fastSpots[n9];
                 var spotK3: Int = 20;
-                if (var162 != null && (spotK3 > 31 ? var162.high : var162.low) & 1 << spotK3 != 0) { var159 = true; } else { var159 = false; }
+                if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag4 = true; } else { flag4 = false; }
             }
-            var171 = !var159;
+            flag5 = !flag4;
         } else {
-            var171 = false;
+            flag5 = false;
         }
-        if (var171) {
+        if (flag5) {
             this._level.map.addSpot(20, this.cx - 1, this.cy - Std.int(this.hei / 24.0) + 1);
         } else {
             if (!this._closed) {
                 map5 = this._level.map;
-                var206 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map5.wid;
-                if (var206 >= map5.fastSpots.length) {
-                    var209 = false;
+                n5 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map5.wid;
+                if (n5 >= map5.fastSpots.length) {
+                    flag6 = false;
                 } else {
-                    var212 = map5.fastSpots[var206];
+                    fastSpot4 = map5.fastSpots[n5];
                     var spotK4: Int = 20;
-                    if (var212 != null && (spotK4 > 31 ? var212.high : var212.low) & 1 << spotK4 != 0) { var209 = true; } else { var209 = false; }
+                    if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag6 = true; } else { flag6 = false; }
                 }
             } else {
-                var209 = false;
+                flag6 = false;
             }
-            if (var209) {
+            if (flag6) {
                 this._level.map.removeSpot(20, this.cx - 1, this.cy - Std.int(this.hei / 24.0) + 1);
             }
         }

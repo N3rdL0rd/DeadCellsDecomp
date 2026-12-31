@@ -32,15 +32,15 @@ class ArenaEntrance extends LoreManager {
             cabinetClose.x = cabinetSpr.x;
             cabinetClose.y = cabinetSpr.y;
             this.level.scroller.addChildAt(cabinetClose, Const.DP_ROOM_WALLS);
-            var var24: Null<Float> = 0.15;
-            var var25: Null<Float> = 0.3;
-            if (var25 == null) {
-                var25 = 0.1;
+            var value: Null<Float> = 0.15;
+            var value2: Null<Float> = 0.3;
+            if (value2 == null) {
+                value2 = 0.1;
             }
-            if (var24 == null) {
-                var24 = 0.35;
+            if (value == null) {
+                value = 0.35;
             }
-            this.get_fx().customMask(16777215, cast(var24, Float), 0.04, cast(var25, Float), cast(var25, Float) * 1.5, null);
+            this.get_fx().customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
             if (cabinetSpr != null && cabinetSpr.parent != null) {
                 cabinetSpr.parent.removeChild(cabinetSpr);
             }
@@ -62,15 +62,15 @@ class ArenaEntrance extends LoreManager {
             sprOff.x = spr.x;
             sprOff.y = spr.y;
             this.level.scroller.addChildAt(sprOff, Const.DP_ROOM_BACK_DECO);
-            var var72: Null<Float> = 0.15;
-            var var74: Null<Float> = 0.3;
-            if (var74 == null) {
-                var74 = 0.1;
+            var value3: Null<Float> = 0.15;
+            var value4: Null<Float> = 0.3;
+            if (value4 == null) {
+                value4 = 0.1;
             }
-            if (var72 == null) {
-                var72 = 0.35;
+            if (value3 == null) {
+                value3 = 0.35;
             }
-            this.get_fx().customMask(16777215, cast(var72, Float), 0.04, cast(var74, Float), cast(var74, Float) * 1.5, null);
+            this.get_fx().customMask(16777215, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
             if (spr != null && spr.parent != null) {
                 spr.parent.removeChild(spr);
             }

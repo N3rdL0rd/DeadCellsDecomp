@@ -43,27 +43,27 @@ class Bridge extends BiomeDisp {
         super(p, map, null);
         var levelMap: LevelMap = this.level.map;
         var bounds: h2d.col.Bounds = new h2d.col.Bounds();
-        var var8: Bool = true;
-        for (var13 in levelMap.rooms) {
-            for (var17 in (cast var13.markers : Array<Marker>)) {
-                if (var17.kind == "ReflectWater") {
-                    var var45: Int;
-                    var45 = var13.x + var17.cx;
-                    var var47: Int;
-                    var47 = var13.y + var17.cy;
-                    if (var8 || var45 < bounds.xMin) {
-                        bounds.xMin = var45;
+        var flag: Bool = true;
+        for (room in levelMap.rooms) {
+            for (marker in (cast room.markers : Array<Marker>)) {
+                if (marker.kind == "ReflectWater") {
+                    var xMin: Int;
+                    xMin = room.x + marker.cx;
+                    var yMin: Int;
+                    yMin = room.y + marker.cy;
+                    if (flag || xMin < bounds.xMin) {
+                        bounds.xMin = xMin;
                     }
-                    if (var8 || var47 < bounds.yMin) {
-                        bounds.yMin = var47;
+                    if (flag || yMin < bounds.yMin) {
+                        bounds.yMin = yMin;
                     }
-                    if (var8 || bounds.xMax < var45 + var17.width) {
-                        bounds.xMax = var45 + var17.width;
+                    if (flag || bounds.xMax < xMin + marker.width) {
+                        bounds.xMax = xMin + marker.width;
                     }
-                    if (var8 || bounds.yMax < var47 + var17.height) {
-                        bounds.yMax = var47 + var17.height;
+                    if (flag || bounds.yMax < yMin + marker.height) {
+                        bounds.yMax = yMin + marker.height;
                     }
-                    var8 = false;
+                    flag = false;
                 }
             }
         }
@@ -129,33 +129,33 @@ class Bridge extends BiomeDisp {
         this.gradientWater = new h2d.Bitmap(this.level.slib.getTile("gradientWater", 0, 0.5, 0.0), p);
         this.gradientWater.blendMode = h2d.BlendMode.Add;
         var levelFx: Fx = this.level.fx;
-        var var90: Null<Float> = null;
-        var var91: Null<Float> = null;
-        var var39: Null<Float> = null;
+        var x3: Null<Float> = null;
+        var y5: Null<Float> = null;
+        var tickS: Null<Float> = null;
         var e: libs.heaps.Emitter = new libs.heaps.Emitter("waterWave", 60);
-        if (var90 != null) {
-            e.x = cast(var90, Float);
+        if (x3 != null) {
+            e.x = cast(x3, Float);
         }
-        if (var91 != null) {
-            e.y = cast(var91, Float);
+        if (y5 != null) {
+            e.y = cast(y5, Float);
         }
-        if (var39 != null) {
-            e.tickS = cast(var39, Float);
+        if (tickS != null) {
+            e.tickS = cast(tickS, Float);
         }
         e.padding = 100;
         levelFx.emitters.push(e);
         e.activeCond = () -> {
-        var viewport2: Viewport = levelFx.viewport;
+        var viewport: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
+        var padding: Int = e.padding;
+        if (!(viewport.x + (viewport.wid >> 1) + padding < x2)) {
+            var value: Float = viewport.x - (viewport.wid >> 1) - padding;
             var wid2: Float = e.wid;
-            if (!(x2 + wid2 < var25)) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
+            if (!(x2 + wid2 < value)) {
+                if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
                     var levelFx2: Float;
-                    levelFx2 = viewport2.y - (viewport2.hei >> 1) - padding2;
+                    levelFx2 = viewport.y - (viewport.hei >> 1) - padding;
                     var hei2: Float;
                     hei2 = e.hei;
                     if (!(y2 + hei2 < levelFx2)) {
@@ -168,86 +168,86 @@ class Bridge extends BiomeDisp {
         return false;
     };
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
-        var var41: Null<Float> = lmapBounds3.xMax - lmapBounds3.xMin;
-        var var48: Null<Float> = this.frontY - this.horizonY;
+        var wid: Null<Float> = lmapBounds3.xMax - lmapBounds3.xMin;
+        var hei: Null<Float> = this.frontY - this.horizonY;
         e.x = 0.0;
         e.y = this.horizonY;
-        if (var41 != null) {
-            e.wid = cast(var41, Float);
+        if (wid != null) {
+            e.wid = cast(wid, Float);
         }
-        if (var48 != null) {
-            e.hei = cast(var48, Float);
+        if (hei != null) {
+            e.hei = cast(hei, Float);
         }
-        if (var48 == null && var41 != null) {
-            e.hei = cast(var41, Float);
+        if (hei == null && wid != null) {
+            e.hei = cast(wid, Float);
         }
         e.tickS = 0.25;
         e.onUpdate = () -> {
         var i: Int = 0;
         while (i < 8) {
             i++;
-            var var6: level.disp.Bridge = this;
-            var level2: pr.Level = var6.level;
-            var levelViewport: Viewport = var6.level.viewport;
+            var this2: level.disp.Bridge = this;
+            var level2: pr.Level = this2.level;
+            var levelViewport: Viewport = this2.level.viewport;
             var wid2: Int = levelViewport.wid;
-            var var23: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
-            var var24: level.disp.Bridge = this;
-            var level3: pr.Level = var24.level;
-            var levelViewport2: Viewport = var24.level.viewport;
+            var value2: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
+            var this3: level.disp.Bridge = this;
+            var level3: pr.Level = this3.level;
+            var levelViewport2: Viewport = this3.level.viewport;
             var realX2: Float = levelViewport2.realX;
             var wid3: Int = levelViewport2.wid;
             var wid4: Float = levelViewport2.wid;
-            var var34: Float = Math.random() * (realX2 + wid4 * 0.5 + 100.0 - var23);
-            var x: Float = var23 + var34;
+            var value3: Float = Math.random() * (realX2 + wid4 * 0.5 + 100.0 - value2);
+            var x: Float = value2 + value3;
             var y2: Float = e.y;
             var y3: Float = e.y;
             var levelFx: libs.heaps.Emitter = e;
             var hei2: Float = levelFx.hei;
-            var var39: Float = y3 + levelFx.hei;
-            var var42: Float = Math.random() * (var39 - 1.0 - y2);
-            var y: Float = y2 + var42;
-            var var43: libs.heaps.Emitter = e;
-            var y4: Float = var43.y;
-            var var45: Float = y - var43.y;
-            var var46: libs.heaps.Emitter = e;
-            var hei3: Float = var46.hei;
-            var z: Float = var45 / var46.hei;
-            var var48: level.disp.Bridge = this;
-            var level4: pr.Level = var48.level;
-            var48.level.fx.waterWave(this.sbWaterFx, x, y, z);
+            var tickS: Float = y3 + levelFx.hei;
+            var value4: Float = Math.random() * (tickS - 1.0 - y2);
+            var y: Float = y2 + value4;
+            var emitter: libs.heaps.Emitter = e;
+            var y4: Float = emitter.y;
+            var value5: Float = y - emitter.y;
+            var emitter2: libs.heaps.Emitter = e;
+            var hei3: Float = emitter2.hei;
+            var z: Float = value5 / emitter2.hei;
+            var hei: level.disp.Bridge = this;
+            var level4: pr.Level = hei.level;
+            hei.level.fx.waterWave(this.sbWaterFx, x, y, z);
         }
     };
         var levelFx2: Fx = this.level.fx;
-        var var112: Null<Float> = null;
-        var var113: Null<Float> = null;
-        var var50: Null<Float> = null;
+        var x4: Null<Float> = null;
+        var y6: Null<Float> = null;
+        var tickS2: Null<Float> = null;
         var e1: libs.heaps.Emitter = new libs.heaps.Emitter("waterHalo", 60);
-        if (var112 != null) {
-            e1.x = cast(var112, Float);
+        if (x4 != null) {
+            e1.x = cast(x4, Float);
         }
-        if (var113 != null) {
-            e1.y = cast(var113, Float);
+        if (y6 != null) {
+            e1.y = cast(y6, Float);
         }
-        if (var50 != null) {
-            e1.tickS = cast(var50, Float);
+        if (tickS2 != null) {
+            e1.tickS = cast(tickS2, Float);
         }
         e1.padding = 100;
         levelFx2.emitters.push(e1);
         e1.activeCond = () -> {
-        var viewport2: Viewport = levelFx2.viewport;
+        var viewport: Viewport = levelFx2.viewport;
         var x2: Float = e1.x;
         var y2: Float = e1.y;
-        var padding2: Int = e1.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
+        var padding: Int = e1.padding;
+        if (!(viewport.x + (viewport.wid >> 1) + padding < x2)) {
+            var value: Float = viewport.x - (viewport.wid >> 1) - padding;
             var wid2: Float = e1.wid;
-            if (!(x2 + wid2 < var25)) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var var44_: Float;
-                    var44_ = viewport2.y - (viewport2.hei >> 1) - padding2;
+            if (!(x2 + wid2 < value)) {
+                if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
+                    var value6: Float;
+                    value6 = viewport.y - (viewport.hei >> 1) - padding;
                     var hei2: Float;
                     hei2 = e1.hei;
-                    if (!(y2 + hei2 < var44_)) {
+                    if (!(y2 + hei2 < value6)) {
                         return true;
                     }
                 }
@@ -257,26 +257,26 @@ class Bridge extends BiomeDisp {
         return false;
     };
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
-        var var53: Null<Float> = lmapBounds4.xMax - lmapBounds4.xMin;
-        var var54: Null<Float> = this.frontY - this.horizonY;
+        var wid5: Null<Float> = lmapBounds4.xMax - lmapBounds4.xMin;
+        var hei4: Null<Float> = this.frontY - this.horizonY;
         e1.x = 0.0;
         e1.y = this.horizonY;
-        if (var53 != null) {
-            e1.wid = cast(var53, Float);
+        if (wid5 != null) {
+            e1.wid = cast(wid5, Float);
         }
-        if (var54 != null) {
-            e1.hei = cast(var54, Float);
+        if (hei4 != null) {
+            e1.hei = cast(hei4, Float);
         }
-        if (var54 == null && var53 != null) {
-            e1.hei = cast(var53, Float);
+        if (hei4 == null && wid5 != null) {
+            e1.hei = cast(wid5, Float);
         }
         e1.tickS = 0.25;
         e1.onUpdate = () -> {
         var levelViewport: Viewport = _capturedThis.level.viewport;
-        var var22: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
+        var value7: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
         var levelViewport2: Viewport = _capturedThis.level.viewport;
-        var var31: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
-        var x: Float = var22 + Math.random() * (var31 - var22);
+        var value8: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
+        var x: Float = value7 + Math.random() * (value8 - value7);
         var y2: Float = e1.y;
         var levelFx: Float = e1.y + e1.hei;
         var y: Float = y2 + Math.random() * (levelFx - 1.0 - y2);
@@ -315,48 +315,48 @@ class Bridge extends BiomeDisp {
                 super.addTile(this.groupBackWalls, "bridgeRampR", pf.cx + (count - 1) * 3, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
             }
             for (x in 0...Math.round((pf.wid - 10) / 10.0)) {
-                var rng2: Rand = this.rng;
-                var var152: Float = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var152;
-                super.addCauldronBrasero((pf.cx + 8 + x * 10) * 24, (pf.cy + 1) * 24, ((Std.int(var152) & 1073741823) : Int) % 3 > 0, null);
+                var rng: Rand = this.rng;
+                var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                rng.seed = seed;
+                super.addCauldronBrasero((pf.cx + 8 + x * 10) * 24, (pf.cy + 1) * 24, ((Std.int(seed) & 1073741823) : Int) % 3 > 0, null);
             }
         }
-        var var160: Float = 1e+20;
-        var var161: Float = 1e+20;
-        var var162: Float = -1e+20;
-        var var43: Float = -1e+20;
-        var var44: Bool = true;
+        var value: Float = 1e+20;
+        var value2: Float = 1e+20;
+        var value3: Float = -1e+20;
+        var value4: Float = -1e+20;
+        var flag: Bool = true;
         var roomIndex: Int = 0;
         var rooms = this.level.map.rooms;
         while (roomIndex < rooms.length) {
-            var var46 = rooms[roomIndex];
+            var room = rooms[roomIndex];
             ++roomIndex;
-            for (var48 in (cast var46.markers : Array<Marker>)) {
-                if (var48.kind == "CustomDeco" && var48.customId == "bridge") {
-                    var var181: Int = var46.x + var48.cx;
-                    var var184: Int = var46.y + var48.cy;
-                    if (var44 || var181 < var160) {
-                        var160 = var181;
+            for (marker in (cast room.markers : Array<Marker>)) {
+                if (marker.kind == "CustomDeco" && marker.customId == "bridge") {
+                    var n: Int = room.x + marker.cx;
+                    var n2: Int = room.y + marker.cy;
+                    if (flag || n < value) {
+                        value = n;
                     }
-                    if (var44 || var184 < var161) {
-                        var161 = var184;
+                    if (flag || n2 < value2) {
+                        value2 = n2;
                     }
-                    if (var44 || var162 < var181 + var48.width) {
-                        var162 = var181 + var48.width;
+                    if (flag || value3 < n + marker.width) {
+                        value3 = n + marker.width;
                     }
-                    if (var44 || var43 < var184 + var48.height) {
-                        var43 = var184 + var48.height;
+                    if (flag || value4 < n2 + marker.height) {
+                        value4 = n2 + marker.height;
                     }
-                    var44 = false;
+                    flag = false;
                 }
             }
         }
-        var cy: Int = Std.int(var161);
-        for (x in 0...Math.ceil((var162 - var160) / 6.0)) {
-            var cx: Int = Std.int(var160 + x * 6);
+        var cy: Int = Std.int(value2);
+        for (x in 0...Math.ceil((value3 - value) / 6.0)) {
+            var cx: Int = Std.int(value + x * 6);
             super.addTile(this.groupGameplayProps, "bridgeTile", cx, cy, cast 0, cast 0, cast 0, cast 0, null, null, null, null, null, null);
-            var var227: Float = (cx + 3) * 24;
-            super.addDecoLight(var227, (var161 + 1.0) * 24.0, "BridgeArch");
+            var value5: Float = (cx + 3) * 24;
+            super.addDecoLight(value5, (value2 + 1.0) * 24.0, "BridgeArch");
             var levelFx: Fx = this.level.fx;
             var ex: Null<Float> = null;
             var ey: Null<Float> = null;
@@ -373,26 +373,26 @@ class Bridge extends BiomeDisp {
             }
             e.padding = 100;
             levelFx.emitters.push(e);
-            var var59: (Void -> Bool) = () -> {
-        var viewport2: Viewport = levelFx.viewport;
+            var activeCond: (Void -> Bool) = () -> {
+        var viewport: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) {
+        var padding: Int = e.padding;
+        if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e.wid) {
             return false;
         }
-        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) {
+        if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e.hei) {
             return false;
         }
         return true;
     };
-            e.activeCond = var59;
+            e.activeCond = activeCond;
             e.x = (cx - 1.5) * 24.0;
-            e.y = (var161 + 3.0) * 24.0 + 2.0;
+            e.y = (value2 + 3.0) * 24.0 + 2.0;
             e.setSize(72.0, 5.0);
             e.tickS = 0.25;
-            var var61: (Void -> Void) = () -> this.level.fx.waterShore(this.sbWaterFx, e);
-            e.onUpdate = var61;
+            var waterShore: (Void -> Void) = () -> this.level.fx.waterShore(this.sbWaterFx, e);
+            e.onUpdate = waterShore;
             var levelSlib: SpriteLib = this.level.slib;
             var sbCaustics2: HSpriteBatch = this.sbCaustics;
             var isDisposed2: Bool = sbCaustics2.tile.isDisposed();
@@ -407,7 +407,7 @@ class Bridge extends BiomeDisp {
             causticPivot.isUndefined = false;
             caustic.updateTile();
             caustic.x = cx * 24;
-            caustic.y = var161 * 24.0;
+            caustic.y = value2 * 24.0;
             if (caustic._animManager == null) {
                 caustic._animManager = new AnimManager(caustic);
                 if (caustic.batch != null) {
@@ -417,10 +417,10 @@ class Bridge extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
-            var var277: AnimManager = caustic._animManager;
-            var var291: Float = 0.8 + this.rng.rand() * 0.19999999999999996;
-            if (!var277.destroyed && var277.stack.length > 0) {
-                var277.stack[var277.stack.length - 1].speed = var291;
+            var animManager: AnimManager = caustic._animManager;
+            var speed: Float = 0.8 + this.rng.rand() * 0.19999999999999996;
+            if (!animManager.destroyed && animManager.stack.length > 0) {
+                animManager.stack[animManager.stack.length - 1].speed = speed;
             }
             if (caustic._animManager == null) {
                 caustic._animManager = new AnimManager(caustic);
@@ -431,13 +431,13 @@ class Bridge extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
-            var play2: AnimManager = caustic._animManager.play("fxCaustic", null, null);
-            play2.loop(null);
+            var play: AnimManager = caustic._animManager.play("fxCaustic", null, null);
+            play.loop(null);
             var levelSlib2: SpriteLib = this.level.slib;
             var sbCaustics3: HSpriteBatch = this.sbCaustics;
-            var var318: Null<Float> = 0.5;
-            if (var318 == null) {
-                var318 = 0.0;
+            var centerFactorX: Null<Float> = 0.5;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
             var isDisposed3: Bool = sbCaustics3.tile.isDisposed();
             if (isDisposed3 && levelSlib2.pages.length == 1) {
@@ -445,13 +445,13 @@ class Bridge extends BiomeDisp {
             }
             caustic = new HSpriteBE(sbCaustics3, levelSlib2, "fxPillarCaustic", 0);
             var causticPivot2: SpritePivot = caustic.pivot;
-            causticPivot2.centerFactorX = cast(var318, Float);
+            causticPivot2.centerFactorX = cast(centerFactorX, Float);
             causticPivot2.centerFactorY = 0.0;
             causticPivot2.usingFactor = true;
             causticPivot2.isUndefined = false;
             caustic.updateTile();
             caustic.x = cx * 24;
-            caustic.y = var161 * 24.0;
+            caustic.y = value2 * 24.0;
             if (caustic._animManager == null) {
                 caustic._animManager = new AnimManager(caustic);
                 if (caustic.batch != null) {
@@ -461,11 +461,11 @@ class Bridge extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
-            var var351: AnimManager = caustic._animManager;
-            var var369: Float;
-            var369 = 0.8 + this.rng.rand() * 0.19999999999999996;
-            if (!var351.destroyed && var351.stack.length > 0) {
-                var351.stack[var351.stack.length - 1].speed = var369;
+            var animManager2: AnimManager = caustic._animManager;
+            var speed2: Float;
+            speed2 = 0.8 + this.rng.rand() * 0.19999999999999996;
+            if (!animManager2.destroyed && animManager2.stack.length > 0) {
+                animManager2.stack[animManager2.stack.length - 1].speed = speed2;
             }
             if (caustic._animManager == null) {
                 caustic._animManager = new AnimManager(caustic);
@@ -511,9 +511,9 @@ class Bridge extends BiomeDisp {
     public override function postUpdate(): Void {
         super.postUpdate();
         for (b in this.boats) {
-            var var26: Float;
-            var26 = Math.cos(this.ftime * b.r + b.s);
-            b.e.scaleX = 1.0 + 0.12 * var26;
+            var value: Float;
+            value = Math.cos(this.ftime * b.r + b.s);
+            b.e.scaleX = 1.0 + 0.12 * value;
         }
         var vp: Viewport = this.level.viewport;
         var min: Int = this.level.map.viewportRect.xMin * 24 + 100;
@@ -522,13 +522,13 @@ class Bridge extends BiomeDisp {
             this.moonGlow.alpha = 1.0;
         } else {
             if (vp.realX + vp.wid * 0.5 >= max) {
-                var var73: Float;
-                var73 = 1.0 - (vp.realX + vp.wid * 0.5 - max) / 100.0;
-                this.moonGlow.alpha = 0.1 + 0.9 * (var73 < 0.0 ? 0.0 : (var73 > 1.0 ? 1.0 : var73));
+                var value2: Float;
+                value2 = 1.0 - (vp.realX + vp.wid * 0.5 - max) / 100.0;
+                this.moonGlow.alpha = 0.1 + 0.9 * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2));
             } else {
-                var var95: Float;
-                var95 = (vp.realX - vp.wid * 0.5 - this.level.map.viewportRect.xMin * 24) / 100.0;
-                this.moonGlow.alpha = 0.1 + 0.9 * (var95 < 0.0 ? 0.0 : (var95 > 1.0 ? 1.0 : var95));
+                var value3: Float;
+                value3 = (vp.realX - vp.wid * 0.5 - this.level.map.viewportRect.xMin * 24) / 100.0;
+                this.moonGlow.alpha = 0.1 + 0.9 * (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
             }
         }
         this.gradientWater.alpha = this.moonGlow.alpha;
@@ -590,35 +590,35 @@ class Bridge extends BiomeDisp {
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
         p.x = (lmapBounds3.xMax - lmapBounds3.xMin) * 0.5;
         p.y = moonY;
-        var var70: Null<Int> = 0;
-        var var234: Null<Float> = 0.5;
-        var var235: Null<Float> = 0.5;
+        var n2: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var rtSmooth: Null<Bool> = null;
-        if (var235 == null) {
-            var235 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var234 == null) {
-            var234 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var70 == null) {
-            var70 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxMoonHalo", var70);
+        var hSprite: HSprite = new HSprite(Assets.fx, "fxMoonHalo", n2);
         if (p != null) {
             p.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var234, Float);
-        pivot2.centerFactorY = cast(var235, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (rtSmooth != null) {
             hSprite.smooth = rtSmooth;
         }
         this.moonGlow = hSprite;
-        var moonGlow2: HSprite = this.moonGlow;
-        moonGlow2.scaleX = 1.0;
-        moonGlow2.scaleY = 1.0;
+        var moonGlow: HSprite = this.moonGlow;
+        moonGlow.scaleX = 1.0;
+        moonGlow.scaleY = 1.0;
         this.moonGlow.blendMode = h2d.BlendMode.Add;
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
@@ -654,7 +654,7 @@ class Bridge extends BiomeDisp {
                 l = p1.createLayer(1, scrollX[f], 1.0);
                 e = l.alloc(atlas.getTile("boat", f, 0.45, 1.0, null));
                 e.setPosition(vpX + vpW * x[f], this.horizonY + y[f]);
-                var boats2 = this.boats;
+                var boats = this.boats;
                 var rngA = this.rng;
                 var rtA = (rngA.seed * 16807.0) % 2147483647.0;
                 rngA.seed = rtA;
@@ -662,7 +662,7 @@ class Bridge extends BiomeDisp {
                 var rngB = this.rng;
                 var rtB = (rngB.seed * 16807.0) % 2147483647.0;
                 rngB.seed = rtB;
-                boats2.push({e: e, s: rtS, r: 0.004 + ((Std.int(rtB) & 1073741823) : Int) % 10007 / 10007.0 * 0.002});
+                boats.push({e: e, s: rtS, r: 0.004 + ((Std.int(rtB) & 1073741823) : Int) % 10007 / 10007.0 * 0.002});
             }
         }
         l = p1.createLayer(1, 0.8, 1.0);
@@ -764,36 +764,36 @@ class Bridge extends BiomeDisp {
             pos.push(boundsWid(this.lmap.bounds) * (i / n) + this.rng.range(0.0, boundsWid(this.lmap.bounds) * 0.6 / n, true));
         }
         var rng7: Rand = this.rng;
-        var var108: Float = n * 0.35;
-        var var111: Float = (rng7.seed * 16807.0) % 2147483647.0;
-        rng7.seed = var111;
-        var b: Array<Float> = (cast pos.splice(Math.round(var108 + ((Std.int(var111) & 1073741823) : Int) % 10007 / 10007.0 * (n * 0.65 - var108)) - 1, 3) : Array<Float>);
+        var value: Float = n * 0.35;
+        var seed: Float = (rng7.seed * 16807.0) % 2147483647.0;
+        rng7.seed = seed;
+        var b: Array<Float> = (cast pos.splice(Math.round(value + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * (n * 0.65 - value)) - 1, 3) : Array<Float>);
         var p: Parallax;
         for (i in 0...pos.length) {
             var t: h2d.Tile = this.level.slib.getTile("waterRock", i % frames, 0.5, 1.0, null);
             var rng3: Rand = this.rng;
-            var var125: Float = (rng3.seed * 16807.0) % 2147483647.0;
-            rng3.seed = var125;
-            if (((Std.int(var125) & 1073741823) : Int) % 2 == 0) {
+            var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
+            rng3.seed = seed2;
+            if (((Std.int(seed2) & 1073741823) : Int) % 2 == 0) {
                 t.flipX();
             }
             var rng4: Rand = this.rng;
-            var var35: Float = rng4.seed;
-            var35 = rng4.seed * 16807.0;
-            var35 %= 2147483647.0;
-            rng4.seed = var35;
-            var sx: Float = 0.8 + ((Std.int(var35) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999;
+            var seed3: Float = rng4.seed;
+            seed3 = rng4.seed * 16807.0;
+            seed3 %= 2147483647.0;
+            rng4.seed = seed3;
+            var sx: Float = 0.8 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999;
             var rng5: Rand = this.rng;
-            var var144: Float = (rng5.seed * 16807.0) % 2147483647.0;
-            rng5.seed = var144;
-            var sy: Float = 0.6 + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * 0.4;
+            var seed4: Float = (rng5.seed * 16807.0) % 2147483647.0;
+            rng5.seed = seed4;
+            var sy: Float = 0.6 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * 0.4;
             var min: Int = 1 + Math.ceil(t.height * sy / 24.0);
             var rng6: Rand = this.rng;
-            var water2: h2d.col.Bounds = this.water;
-            var var167: Int = Std.int(water2.yMax - water2.yMin - 4.0);
-            var var171: Float = (rng6.seed * 16807.0) % 2147483647.0;
-            rng6.seed = var171;
-            var y: Int = min + ((Std.int(var171) & 1073741823) : Int) % ((var167 - min + 1) : Int);
+            var water: h2d.col.Bounds = this.water;
+            var n2: Int = Std.int(water.yMax - water.yMin - 4.0);
+            var seed5: Float = (rng6.seed * 16807.0) % 2147483647.0;
+            rng6.seed = seed5;
+            var y: Int = min + ((Std.int(seed5) & 1073741823) : Int) % ((n2 - min + 1) : Int);
             p = super.createParallax(Const.DP_FOREGROUND, 1.0 + y * 0.08, cast 1);
             p.x = pos[i];
             p.y = this.horizonY + y * 24 + 3.0;
@@ -805,8 +805,8 @@ class Bridge extends BiomeDisp {
             var reflected: Reflected = new Reflected(this.horizonY + y * 24);
             var bmpAddShader: hxsl.Shader = bmp.addShader(reflected);
             (cast bmpAddShader : Reflected);
-            var var211: Float = p.x - bmp.tile.width * 0.5;
-            this.addWaterShore(var211, p.y, bmp.tile.width, p.scrollX);
+            var value2: Float = p.x - bmp.tile.width * 0.5;
+            this.addWaterShore(value2, p.y, bmp.tile.width, p.scrollX);
         }
         var y1: Float = this.horizonY + 72.0;
         p = super.createParallax(Const.DP_FOREGROUND, 1.24, cast 1);

@@ -48,21 +48,21 @@ class CarmillaMask extends en.Interactive {
             return;
         }
         var loreAtlas: SpriteLib = this._level.lDisp.level.slib;
-        var var47: Bool;
+        var flag: Bool;
         if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
             var frame: Int = 0;
             if (!(frame >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
-                var47 = false;
+                flag = false;
             } else {
                 var get2: LibGroup;
                 get2 = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
-                var47 = get2.frames.length > frame && get2.frames[frame] != null;
+                flag = get2.frames.length > frame && get2.frames[frame] != null;
             }
         } else {
-            var47 = false;
+            flag = false;
         }
         var blood: HSprite;
-        if (var47) {
+        if (flag) {
             var rtSpriteSmooth21: Null<Bool> = null;
             var spr2: h2d.Object = this.spr;
             blood = new HSprite(loreAtlas, "carmillaPixelAnim_noblood", 0, null);
@@ -102,9 +102,9 @@ class CarmillaMask extends en.Interactive {
         gc.cm.__add(function(): Void { h.spr.get_anim().play("idleInteract", null, null).play("interact", 99999, true); }, 0, null);
         gc.cm.__add(function() {}, 850, null);
         gc.cm.__add(function() {
-        var play2: AnimManager = blood.get_anim().play(blood.groupName, 1, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.2;
+        var play: AnimManager = blood.get_anim().play(blood.groupName, 1, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.2;
         }
     }, 0, null);
         gc.cm.__add(function() {
@@ -118,10 +118,10 @@ class CarmillaMask extends en.Interactive {
             blood.get_anim().stack[0].onEnd = () -> this.startBloodLoop(loreAtlas);
         }, 0, null);
         gc.cm.__add(function(): Void {
-            var var1: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var var20: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            blood.x = var1;
-            blood.y = var20;
+            var x: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var y: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            blood.x = x;
+            blood.y = y;
         }, 0, null);
         gc.cm.__add(function(): Void {
             this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
@@ -130,14 +130,14 @@ class CarmillaMask extends en.Interactive {
         gc.cm.__add(function() {}, 300, null);
         gc.cm.__add(function(): Void { this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/purpleDLC_bloodFountain_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null); }, 0, null);
         gc.cm.__add(function(): Void {
-            var play2: AnimManager = h.spr.get_anim().play("idleHoulala", null, null);
-            var var15: Null<Int> = 2;
-            if (var15 == null) {
-                var15 = 1;
+            var play: AnimManager = h.spr.get_anim().play("idleHoulala", null, null);
+            var n: Null<Int> = 2;
+            if (n == null) {
+                n = 1;
             }
-            play2.play("houlala", var15, true);
-            play2.play("houlalaIdle", 1, true);
-            play2.onEnd(() -> gc.cm.signal("anim"));
+            play.play("houlala", n, true);
+            play.play("houlalaIdle", 1, true);
+            play.onEnd(() -> gc.cm.signal("anim"));
         }, 0, null);
         gc.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
         gc.cm.__add(() -> {
@@ -173,21 +173,21 @@ class CarmillaMask extends en.Interactive {
         super.initSprite(loreAtlas, "carmillaMask", 0.5, cast 1, Const.DP_ROOM_BACK_DECO, true, null, loreAtlas.getNormalMapFromGroup("carmillaMask"));
         this._level.lDisp.applyLayerConf(this.spr, "MainBackProps");
         if (this.activated) {
-            var var51: Bool;
+            var flag: Bool;
             if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
                 var zero: Int = 0;
                 if (!(zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
-                    var51 = false;
+                    flag = false;
                 } else {
                     var get2: LibGroup;
                     get2 = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
-                    var51 = zero < get2.frames.length && get2.frames[zero] != null;
+                    flag = zero < get2.frames.length && get2.frames[zero] != null;
                 }
             } else {
-                var51 = false;
+                flag = false;
             }
             var blood: HSprite;
-            if (var51) {
+            if (flag) {
                 var spr2: h2d.Object;
                 spr2 = this.spr;
                 var smooth: Null<Bool> = null;
@@ -238,21 +238,21 @@ class CarmillaMask extends en.Interactive {
     }
 
     public function startBloodLoop(loreAtlas: SpriteLib): Void {
-        var var38: Bool;
+        var flag: Bool;
         if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
             var zero: Int = 0;
             if (!(zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
-                var38 = false;
+                flag = false;
             } else {
                 var get2: LibGroup;
                 get2 = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
-                var38 = zero < get2.frames.length && get2.frames[zero] != null;
+                flag = zero < get2.frames.length && get2.frames[zero] != null;
             }
         } else {
-            var38 = false;
+            flag = false;
         }
         var blood: HSprite;
-        if (var38) {
+        if (flag) {
             var spr2: h2d.Object = this.spr;
             var smooth: Null<Bool> = null;
             blood = new HSprite(loreAtlas, "carmillaPixelAnimLoop_noblood", 0, null);

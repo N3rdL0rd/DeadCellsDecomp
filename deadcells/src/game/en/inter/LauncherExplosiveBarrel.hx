@@ -21,60 +21,60 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
     public override function init(): Void {
         super.init();
         var attackDataBaseDmg: Dynamic = this.attackData.baseDmg;
-        var var4: libs.Rand = null;
-        var var5: Bool = false;
-        var var7: Float;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
+        var attackDataBaseDmg2: Float;
         if (attackDataBaseDmg == null) {
-            var7 = 0.0;
+            attackDataBaseDmg2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(attackDataBaseDmg);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(attackDataBaseDmg);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var7 = cast(attackDataBaseDmg, Float);
+                    attackDataBaseDmg2 = cast(attackDataBaseDmg, Float);
                 case TBool:
-                    var7 = (cast(attackDataBaseDmg, Bool) == true ? 1.0 : 0.0);
+                    attackDataBaseDmg2 = (cast(attackDataBaseDmg, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var17: Array<Float>;
-                    var17 = attackDataBaseDmg;
-                    if (var17.length == 1) {
-                        if (var5 || Cdb.NO_RANDOM) {
-                            var7 = var17[0];
+                    var attackDataBaseDmg3: Array<Float>;
+                    attackDataBaseDmg3 = attackDataBaseDmg;
+                    if (attackDataBaseDmg3.length == 1) {
+                        if (flag || Cdb.NO_RANDOM) {
+                            attackDataBaseDmg2 = attackDataBaseDmg3[0];
                         } else {
-                            var var43: Float = var17[0];
-                            var var21: Float;
-                            if (var4 == null) {
-                                var21 = 0.9 + Math.random() * 0.20000000000000007;
+                            var attackDataBaseDmg4: Float = attackDataBaseDmg3[0];
+                            var value: Float;
+                            if (rand == null) {
+                                value = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var53: Float = (var4.seed * 16807.0) % 2147483647.0;
-                                var4.seed = var53;
-                                var21 = 0.9 + ((Std.int(var53) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed;
+                                value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var65: Float = var43 * var21;
-                            var7 = (Type.typeof(var17[0]) == Type.ValueType.TInt ? Std.int((var65 > 0.0 ? var65 + 0.5 : (var65 < 0.0 ? var65 - 0.5 : 0.0))) : var65);
+                            var value2: Float = attackDataBaseDmg4 * value;
+                            attackDataBaseDmg2 = (Type.typeof(attackDataBaseDmg3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
                         }
                     } else {
-                        if (var5) {
-                            var7 = (var17[0] + var17[1]) * 0.5;
+                        if (flag) {
+                            attackDataBaseDmg2 = (attackDataBaseDmg3[0] + attackDataBaseDmg3[1]) * 0.5;
                         } else {
-                            if (var4 == null) {
-                                var var96: Float = var17[0];
-                                var var102: Float = var17[1];
-                                var7 = var96 + Math.random() * (var102 - var96);
+                            if (rand == null) {
+                                var attackDataBaseDmg5: Float = attackDataBaseDmg3[0];
+                                var attackDataBaseDmg6: Float = attackDataBaseDmg3[1];
+                                attackDataBaseDmg2 = attackDataBaseDmg5 + Math.random() * (attackDataBaseDmg6 - attackDataBaseDmg5);
                             } else {
-                                var var112: Float = var17[0];
-                                var var120: Float = (var4.seed * 16807.0) % 2147483647.0;
-                                var4.seed = var120;
-                                var7 = var112 + ((Std.int(var120) & 1073741823) : Int) % 10007 / 10007.0 * (var17[1] - var112);
+                                var attackDataBaseDmg7: Float = attackDataBaseDmg3[0];
+                                var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = seed2;
+                                attackDataBaseDmg2 = attackDataBaseDmg7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (attackDataBaseDmg3[1] - attackDataBaseDmg7);
                             }
                         }
                     }
                 case TClass(String):
-                    var7 = cast(Std.parseInt("0x" + (attackDataBaseDmg == null ? null : Std.string(attackDataBaseDmg)).substr(1, 999)), Int);
+                    attackDataBaseDmg2 = cast(Std.parseInt("0x" + (attackDataBaseDmg == null ? null : Std.string(attackDataBaseDmg)).substr(1, 999)), Int);
                 default:
-                    var7 = 0.0;
+                    attackDataBaseDmg2 = 0.0;
             }
         }
-        this.mobDamage = var7;
+        this.mobDamage = attackDataBaseDmg2;
     }
 
     public override function onTouchWall(wDir: Int): Void {
@@ -96,66 +96,66 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
             var attackDataBaseDmg: Dynamic = this.attackData.baseDmg;
             var rand: libs.Rand = null;
             var flag = false;
-            var var8: Float;
+            var attackDataBaseDmg2: Float;
             if (attackDataBaseDmg == null) {
-                var8 = 0.0;
+                attackDataBaseDmg2 = 0.0;
             } else {
-                var typeof2: Type.ValueType = Type.typeof(attackDataBaseDmg);
-                switch (typeof2) {
+                var typeof: Type.ValueType = Type.typeof(attackDataBaseDmg);
+                switch (typeof) {
                     case TInt, TFloat:
-                        var8 = cast(attackDataBaseDmg, Float);
+                        attackDataBaseDmg2 = cast(attackDataBaseDmg, Float);
                     case TBool:
-                        var8 = (cast(attackDataBaseDmg, Bool) == true ? 1.0 : 0.0);
+                        attackDataBaseDmg2 = (cast(attackDataBaseDmg, Bool) == true ? 1.0 : 0.0);
                     case TClass(var15):
                         if (var15 != hl.types.ArrayBase) {
                             if (var15 != String) {
-                                var8 = 0.0;
+                                attackDataBaseDmg2 = 0.0;
                             } else {
-                                var var30: String = (attackDataBaseDmg == null ? null : Std.string(attackDataBaseDmg));
-                                var8 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
+                                var attackDataBaseDmg3: String = (attackDataBaseDmg == null ? null : Std.string(attackDataBaseDmg));
+                                attackDataBaseDmg2 = cast(Std.parseInt("0x" + attackDataBaseDmg3.substr(1, 999)), Int);
                             }
                         } else {
-                            var var18: Array<Float>;
-                            var18 = attackDataBaseDmg;
-                            if (var18.length == 1) {
+                            var attackDataBaseDmg4: Array<Float>;
+                            attackDataBaseDmg4 = attackDataBaseDmg;
+                            if (attackDataBaseDmg4.length == 1) {
                                 if (flag || Cdb.NO_RANDOM) {
-                                    var8 = var18[0];
+                                    attackDataBaseDmg2 = attackDataBaseDmg4[0];
                                 } else {
-                                    var var44: Float = var18[0];
-                                    var var22: Float;
+                                    var attackDataBaseDmg5: Float = attackDataBaseDmg4[0];
+                                    var value: Float;
                                     if (rand == null) {
-                                        var22 = 0.9 + Math.random() * 0.20000000000000007;
+                                        value = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var var54: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = var54;
-                                        var22 = 0.9 + ((Std.int(var54) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                        rand.seed = seed;
+                                        value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var var66: Float = var44 * var22;
-                                    var var79: Float = (Type.typeof(var18[0]) == Type.ValueType.TInt ? Std.int((var66 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0))) : var66);
-                                    var8 = var79;
+                                    var value2: Float = attackDataBaseDmg5 * value;
+                                    var value3: Float = (Type.typeof(attackDataBaseDmg4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                                    attackDataBaseDmg2 = value3;
                                 }
                             } else {
                                 if (flag) {
-                                    var8 = (var18[0] + var18[1]) * 0.5;
+                                    attackDataBaseDmg2 = (attackDataBaseDmg4[0] + attackDataBaseDmg4[1]) * 0.5;
                                 } else {
                                     if (rand == null) {
-                                        var var97: Float = var18[0];
-                                        var var98: Float = var18[1];
-                                        var8 = var97 + Math.random() * (var98 - var97);
+                                        var attackDataBaseDmg6: Float = attackDataBaseDmg4[0];
+                                        var attackDataBaseDmg7: Float = attackDataBaseDmg4[1];
+                                        attackDataBaseDmg2 = attackDataBaseDmg6 + Math.random() * (attackDataBaseDmg7 - attackDataBaseDmg6);
                                     } else {
-                                        var var113: Float = var18[0];
-                                        var var121: Float = (rand.seed * 16807.0) % 2147483647.0;
-                                        rand.seed = var121;
-                                        var8 = var113 + ((Std.int(var121) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var113);
+                                        var attackDataBaseDmg8: Float = attackDataBaseDmg4[0];
+                                        var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                        rand.seed = seed2;
+                                        attackDataBaseDmg2 = attackDataBaseDmg8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (attackDataBaseDmg4[1] - attackDataBaseDmg8);
                                     }
                                 }
                             }
                         }
                     default:
-                        var8 = 0.0;
+                        attackDataBaseDmg2 = 0.0;
                 }
             }
-            this.mobDamage = var8;
+            this.mobDamage = attackDataBaseDmg2;
             this.shouldCrit = true;
         }
     }

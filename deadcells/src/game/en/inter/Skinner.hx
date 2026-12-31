@@ -31,9 +31,9 @@ class Skinner extends en.Interactive {
     }
 
     public function onCloseUI(): Void {
-        var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        var viewport: Viewport = this._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
         this._level.viewport.closeFocus();
         this._level.viewport.track(this._level.game.hero, null);
         var gc: GameCinematic = new GameCinematic();
@@ -55,15 +55,15 @@ class Skinner extends en.Interactive {
         HUD.ME.hide(null);
         by.lockControlsS(1.0);
         var viewport: Viewport = this._level.viewport;
-        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(var1: Dynamic): Void { viewport.set_zoom(cast(var1, Float)); }, null, 1.25, null, 200.0).update(viewport.updateSizes);
+        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(realX: Dynamic): Void { viewport.set_zoom(cast(realX, Float)); }, null, 1.25, null, 200.0).update(viewport.updateSizes);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0);
         var viewport2: Viewport = this._level.viewport;
-        var var69: Float = (this.cx + this.xr) * 24.0;
-        var var81: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0;
-        viewport2.tw.create_(function(): Dynamic { return viewport2.realX; }, function(var1: Dynamic): Void { viewport2.realX = cast(var1, Float); }, null, var69, null, 500.0);
-        viewport2.tw.create_(function(): Dynamic { return viewport2.realY; }, function(var1: Dynamic): Void { viewport2.realY = cast(var1, Float); }, null, var81, null, 500.0);
+        var value: Float = (this.cx + this.xr) * 24.0;
+        var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0;
+        viewport2.tw.create_(function(): Dynamic { return viewport2.realX; }, function(realX: Dynamic): Void { viewport2.realX = cast(realX, Float); }, null, value, null, 500.0);
+        viewport2.tw.create_(function(): Dynamic { return viewport2.realY; }, function(realX: Dynamic): Void { viewport2.realY = cast(realX, Float); }, null, value2, null, 500.0);
         viewport2.cd._setCd(155189248, 0.5 * viewport2.cd.baseFps, false, null);
-        viewport2.goTo(var69, var81, true);
+        viewport2.goTo(value, value2, true);
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, (null : (Void -> Void))), 0, null);

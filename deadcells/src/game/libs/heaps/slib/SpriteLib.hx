@@ -13,8 +13,8 @@ class FrameData {
     public var realHei: Int;
     public var tile: h2d.Tile;
 
-    public function new(var1: Int, var2: Int, var3: Int, var4: Int, var5: Int, var6: Int, var7: Int, var8: Int, var9: Int, var10: h2d.Tile) {
-        this.page = var1;
+    public function new(page: Int, var2: Int, var3: Int, var4: Int, var5: Int, var6: Int, var7: Int, var8: Int, var9: Int, var10: h2d.Tile) {
+        this.page = page;
         this.x = var2;
         this.y = var3;
         this.wid = var4;
@@ -35,8 +35,8 @@ class LibGroup {
     public var frames: Array<libs.heaps.slib.SpriteLib.FrameData>;
     public var anim: Array<Int>;
 
-    public function new(var1: String, var2: Int, var3: Int, var4: Int, var5: Array<libs.heaps.slib.SpriteLib.FrameData>, var6: Array<Int>) {
-        this.id = var1;
+    public function new(id: String, var2: Int, var3: Int, var4: Int, var5: Array<libs.heaps.slib.SpriteLib.FrameData>, var6: Array<Int>) {
+        this.id = id;
         this.page = var2;
         this.maxWid = var3;
         this.maxHei = var4;

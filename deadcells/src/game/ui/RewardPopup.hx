@@ -38,10 +38,10 @@ class RewardPopup extends Process {
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
         this.controller = Boot.ME.controller.createAccess("RewardPopup", true);
         var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object = null;
+        var zzParent: h2d.Object = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
+        if (zzParent != null) {
+            zzParent.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
@@ -53,15 +53,15 @@ class RewardPopup extends Process {
         }
         this.blackBG = hSprite;
         var blackBGColor: h3d.Vector = this.blackBG.color;
-        var var33: Null<Float> = 1.0;
-        if (var33 == null) {
-            var33 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var35: Int = Std.int(cast(var33, Float) * 255.0) << 24 | 0;
-        blackBGColor.x = (var35 >> 16 & 255) / 255.0;
-        blackBGColor.y = (var35 >> 8 & 255) / 255.0;
-        blackBGColor.z = (var35 & 255) / 255.0;
-        blackBGColor.w = (var35 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+        blackBGColor.x = (n >> 16 & 255) / 255.0;
+        blackBGColor.y = (n >> 8 & 255) / 255.0;
+        blackBGColor.z = (n & 255) / 255.0;
+        blackBGColor.w = (n >>> 24) / 255.0;
         this.root.addChildAt(this.blackBG, 0);
         this.blackBG.alpha = 0.5;
         this.wrapper = new h2d.Object(this.root);
@@ -124,34 +124,34 @@ class RewardPopup extends Process {
         var textItem: Text = Assets.makeText(Lang.t.get(item.name, null), null, true, fText);
         var textDesc: Text = Assets.makeText(ii.getGameplayDesc(null), null, false, fText);
         fText.onBeforeReflow = () -> {
-        var var17: Int = Std.int(this.box.wid * 0.85);
-        var var20: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 2);
-        var var24: Int = var17 - Std.int(var20 * icon.get_pixelScale());
+        var n2: Int = Std.int(this.box.wid * 0.85);
+        var value2: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 2);
+        var n3: Int = n2 - Std.int(value2 * icon.get_pixelScale());
         var fItemHorizontalSpacing: Int = this.fItem.horizontalSpacing;
-        var itemWid: Float = var24 - fItemHorizontalSpacing;
+        var itemWid: Float = n3 - fItemHorizontalSpacing;
         textItem.maxWidthWanted = itemWid;
         textItem.onResize();
-        var var35: Int = Std.int(this.box.wid * 0.85);
-        var var42: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 2);
-        var var48: Int = var35 - Std.int(var42 * icon.get_pixelScale());
+        var n: Int = Std.int(this.box.wid * 0.85);
+        var value3: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 2);
+        var n4: Int = n - Std.int(value3 * icon.get_pixelScale());
         var fItemHorizontalSpacing2: Int = this.fItem.horizontalSpacing;
-        var descWid: Float = var48 - fItemHorizontalSpacing2;
+        var descWid: Float = n4 - fItemHorizontalSpacing2;
         textDesc.maxWidthWanted = descWid;
         textDesc.onResize();
-        var var61: Int = Std.int(this.get_pixelScale() * 3.0);
-        fText.set_verticalSpacing(var61);
+        var n5: Int = Std.int(this.get_pixelScale() * 3.0);
+        fText.set_verticalSpacing(n5);
         return;
     };
         this.fItem.onBeforeReflow = () -> {
                 this.fItem.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
         icon.onResize();
         fText.reflow();
-        var fItem2: h2d.Flow = this.fItem;
+        var fItem: h2d.Flow = this.fItem;
         var outerHeight: Int = fText.get_outerHeight();
-        var var11: Int = Skill.ICONBG_SIZE;
-        var var13: Int = (icon.mainBg == null ? 0 : 2);
-var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
-        fItem2.set_verticalAlign(Std.int(iconHei) < outerHeight ? h2d.Flow.FlowAlign.Top : h2d.Flow.FlowAlign.Middle);
+        var iconbgSize: Int = Skill.ICONBG_SIZE;
+        var n6: Int = (icon.mainBg == null ? 0 : 2);
+var iconHei: Float = (iconbgSize + n6) * icon.get_pixelScale();
+        fItem.set_verticalAlign(Std.int(iconHei) < outerHeight ? h2d.Flow.FlowAlign.Top : h2d.Flow.FlowAlign.Middle);
         return;
     };
         if (item.group == 13) {
@@ -190,50 +190,50 @@ var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
         this.onResize();
         this.delayer.addS(null, () -> {
         var x2: Float = this.root.globalToLocal(icon.localToGlobal(null)).x;
-        var var7: Int = Skill.ICONBG_SIZE;
-        var var9: Int = (icon.mainBg == null ? 0 : 2);
-        var var14: Float = x2 + (Std.int((var7 + var9) * icon.get_pixelScale()) >> 1);
+        var iconbgSize2: Int = Skill.ICONBG_SIZE;
+        var n7: Int = (icon.mainBg == null ? 0 : 2);
+        var value4: Float = x2 + (Std.int((iconbgSize2 + n7) * icon.get_pixelScale()) >> 1);
         var y2: Float = this.root.globalToLocal(icon.localToGlobal(null)).y;
-        var var65: Int = Skill.ICONBG_SIZE;
-        var var68: Int = (icon.mainBg == null ? 0 : 12);
-        var var18: Float = y2 + (Std.int((var65 + var68) * icon.get_pixelScale()) >> 1);
-        var var76: Int = 0;
-        var var79: Int = 50 + Std.random(11);
-        while (var76 < var79) {
-            var76++;
+        var iconbgSize3: Int = Skill.ICONBG_SIZE;
+        var n8: Int = (icon.mainBg == null ? 0 : 12);
+        var value5: Float = y2 + (Std.int((iconbgSize3 + n8) * icon.get_pixelScale()) >> 1);
+        var n9: Int = 0;
+        var n10: Int = 50 + Std.random(11);
+        while (n9 < n10) {
+            n9++;
             var tileRandom: h2d.Tile = Assets.fx.getTileRandom("fxDotLarge", (null : Int->Int), null);
-            var var80: RewardPopup = this;
-            var pixelScale2: Float = var80.get_pixelScale();
+            var this2: RewardPopup = this;
+            var pixelScale2: Float = this2.get_pixelScale();
             var amp_pixelScale2: Float = pixelScale2 * 10.0;
-            var var84: Float = Math.random() * amp_pixelScale2;
-            var var90: Float = var14 + var84 * (Std.random(2) * 2 - 1);
-            var var91: RewardPopup = this;
-            var pixelScale4: Float = var91.get_pixelScale();
+            var value6: Float = Math.random() * amp_pixelScale2;
+            var value7: Float = value4 + value6 * (Std.random(2) * 2 - 1);
+            var this3: RewardPopup = this;
+            var pixelScale4: Float = this3.get_pixelScale();
             var amp_pixelScale4: Float = pixelScale4 * 10.0;
-            var var96: Float = Math.random() * amp_pixelScale4;
-            var var35: Float = Std.random(2) * 2 - 1;
-                                    var py: Float = var18 + var96 * var35;
-            var alloc2: HParticle = this.fxPool.alloc(this.fxSb, new tool.FxTileCache.FxTile(null, tileRandom), var90, py, false, null, null);
-            var var111: Float = 2.0 + Math.random() * 4.0;
-            var var113: Float = var18 - alloc2.y;
-            var var115: Float = Math.atan2(var113, var14 - alloc2.x);
-            var var116: Float = Math.cos(var115);
-            alloc2.dx = -var116 * var111;
-            var var119: Float = Math.sin(var115);
-            alloc2.dy = -var119 * var111;
+            var value8: Float = Math.random() * amp_pixelScale4;
+            var n: Float = Std.random(2) * 2 - 1;
+                                    var py: Float = value5 + value8 * n;
+            var alloc2: HParticle = this.fxPool.alloc(this.fxSb, new tool.FxTileCache.FxTile(null, tileRandom), value7, py, false, null, null);
+            var value9: Float = 2.0 + Math.random() * 4.0;
+            var value10: Float = value5 - alloc2.y;
+            var value11: Float = Math.atan2(value10, value4 - alloc2.x);
+            var value12: Float = Math.cos(value11);
+            alloc2.dx = -value12 * value9;
+            var value13: Float = Math.sin(value11);
+            alloc2.dy = -value13 * value9;
             alloc2.setFadeS(0.3 + Math.random() * 0.10000000000000003, 0.0, 0.2 + Math.random() * 0.09999999999999998);
             alloc2.frictX = alloc2.frictY = 0.97 + Math.random() * 0.020000000000000018;
             alloc2.set_lifeS(0.4 + Math.random() * 0.4);
-            var var143: RewardPopup = this;
-            var pixelScale6: Float = var143.get_pixelScale();
-            var var150: Float = 1.0 + Math.random() * 3.0;
-            alloc2.scaleX = alloc2.scaleY = pixelScale6 * var150;
+            var this4: RewardPopup = this;
+            var pixelScale6: Float = this4.get_pixelScale();
+            var value14: Float = 1.0 + Math.random() * 3.0;
+            alloc2.scaleX = alloc2.scaleY = pixelScale6 * value14;
             alloc2.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
             alloc2.colorAnimS(12701214, 13391904, 0.3 + Math.random() * 0.3);
             alloc2.gy = Math.random() * 0.2;
         }
         var tileRandom2: h2d.Tile = Assets.fx.getTileRandom("circleReward", (null : Int->Int), null);
-        var alloc3: HParticle = this.fxPool.alloc(this.fxSb, new tool.FxTileCache.FxTile(null, tileRandom2), var14, var18, false, null, null);
+        var alloc3: HParticle = this.fxPool.alloc(this.fxSb, new tool.FxTileCache.FxTile(null, tileRandom2), value4, value5, false, null, null);
         alloc3.a = 0.5;
         alloc3.ds = 0.15;
         alloc3.dsFrict = 0.96;
@@ -246,93 +246,93 @@ var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var var41: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        blackBG2.scaleX = var41;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        blackBG2.scaleX = customStageWidth;
         var blackBG3: HSprite = this.blackBG;
-        var var47: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        blackBG3.scaleY = var47;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        blackBG3.scaleY = customStageHeight;
         var box2: UIBox = this.box;
-        var var55: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var58: Float = var55 * 0.4;
-        var var59: Int = Std.int(var58);
-        var var63: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        box2.onResize(var59, Std.int(var63 * 0.4));
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var value: Float = customStageWidth2 * 0.4;
+        var value2: Int = Std.int(value);
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        box2.onResize(value2, Std.int(customStageHeight2 * 0.4));
         this.title.onResize();
         var title3: Text = this.title;
         var boxWid: Int = this.box.wid;
         var title2: Text = this.title;
-        var var18: Int = Std.int(title2.get_textWidth() * title2.scaleX);
-        title3.x = boxWid - var18 >> 1;
+        var n: Int = Std.int(title2.get_textWidth() * title2.scaleX);
+        title3.x = boxWid - n >> 1;
         title3.y = 0.0;
         var topLine2: HSprite = this.topLine;
         var boxWid2: Int = this.box.wid;
-        var var87: Int = Std.int(this.get_pixelScale() * 6.0);
-        topLine2.scaleX = boxWid2 - var87;
+        var n2: Int = Std.int(this.get_pixelScale() * 6.0);
+        topLine2.scaleX = boxWid2 - n2;
         var topLine3: HSprite = this.topLine;
         var pixelScale: Int = Std.int(this.get_pixelScale());
         topLine3.scaleY = pixelScale;
         var topLine4: HSprite = this.topLine;
-        var var103: Float = Std.int(this.get_pixelScale() * 3.0);
+        var x: Float = Std.int(this.get_pixelScale() * 3.0);
         var titleY: Float = this.title.y;
         var title4: Text = this.title;
-        var var115: Float = titleY + Std.int(title4.get_textHeight() * title4.scaleY) + Std.int(this.get_pixelScale() * 3.0);
-        topLine4.x = var103;
-        topLine4.y = var115;
+        var y: Float = titleY + Std.int(title4.get_textHeight() * title4.scaleY) + Std.int(this.get_pixelScale() * 3.0);
+        topLine4.x = x;
+        topLine4.y = y;
         this.fItem.reflow();
         if (this.item.group != 13 && this.item.id != "BankUnlock") {
             var fItem3: h2d.Flow = this.fItem;
-            var var187: Float = this.box.wid - this.fItem.get_outerWidth() >> 1;
-            var var192: Int = this.box.hei - this.fItem.get_outerHeight();
-            fItem3.x = var187;
-            fItem3.y = var192 >> 1;
+            var x2: Float = this.box.wid - this.fItem.get_outerWidth() >> 1;
+            var n3: Int = this.box.hei - this.fItem.get_outerHeight();
+            fItem3.x = x2;
+            fItem3.y = n3 >> 1;
         } else {
             var fItem2: h2d.Flow = this.fItem;
-            var var128: Float = this.box.wid - this.fItem.get_outerWidth() >> 1;
-            var var134: Int = Std.int(this.box.hei * 0.33);
-            var var138: Int = this.fItem.get_outerHeight() >> 1;
-            fItem2.x = var128;
-            fItem2.y = var134 - var138;
+            var x3: Float = this.box.wid - this.fItem.get_outerWidth() >> 1;
+            var n4: Int = Std.int(this.box.hei * 0.33);
+            var n5: Int = this.fItem.get_outerHeight() >> 1;
+            fItem2.x = x3;
+            fItem2.y = n4 - n5;
             var skinText3: Text = this.skinText;
             skinText3.maxWidthWanted = Std.int(this.box.wid * 0.85);
             skinText3.onResize();
             var skinText4: Text = this.skinText;
             var boxWid3: Int = this.box.wid;
             var skinText5: Text = this.skinText;
-            var var163: Float = boxWid3 - Std.int(skinText5.get_textWidth() * skinText5.scaleX) >> 1;
-            var var169: Int = Std.int(this.box.hei * 0.66);
+            var x4: Float = boxWid3 - Std.int(skinText5.get_textWidth() * skinText5.scaleX) >> 1;
+            var n6: Int = Std.int(this.box.hei * 0.66);
             var skinText2: Text = this.skinText;
-            var var174: Int = Std.int(skinText2.get_textHeight() * skinText2.scaleY) >> 1;
-            skinText4.x = var163;
-            skinText4.y = var169 - var174;
+            var n7: Int = Std.int(skinText2.get_textHeight() * skinText2.scaleY) >> 1;
+            skinText4.x = x4;
+            skinText4.y = n6 - n7;
         }
         this.clYes.reflow();
-        var clYes2: ControlLabel = this.clYes;
-        var var205: Float = this.box.wid - this.clYes.get_outerWidth() >> 1;
+        var clYes: ControlLabel = this.clYes;
+        var x5: Float = this.box.wid - this.clYes.get_outerWidth() >> 1;
         var boxHei: Int = this.box.hei;
         var outerHeight: Int = this.clYes.get_outerHeight();
-        clYes2.x = var205;
-        clYes2.y = boxHei - outerHeight;
+        clYes.x = x5;
+        clYes.y = boxHei - outerHeight;
         var botLine2: HSprite = this.botLine;
         var boxWid4: Int = this.box.wid;
-        var var221: Int = Std.int(this.get_pixelScale() * 6.0);
-        botLine2.scaleX = boxWid4 - var221;
+        var n8: Int = Std.int(this.get_pixelScale() * 6.0);
+        botLine2.scaleX = boxWid4 - n8;
         var botLine3: HSprite = this.botLine;
         var pixelScale2: Int = Std.int(this.get_pixelScale());
         botLine3.scaleY = pixelScale2;
         var botLine4: HSprite = this.botLine;
-        var var237: Float = Std.int(this.get_pixelScale() * 3.0);
-        var var246: Float = this.clYes.y - Std.int(this.get_pixelScale() * 4.0);
-        botLine4.x = var237;
-        botLine4.y = var246;
-        var wrapper2: h2d.Object = this.wrapper;
-        var var253: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var x6: Float = Std.int(this.get_pixelScale() * 3.0);
+        var y2: Float = this.clYes.y - Std.int(this.get_pixelScale() * 4.0);
+        botLine4.x = x6;
+        botLine4.y = y2;
+        var wrapper: h2d.Object = this.wrapper;
+        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var box4: UIBox = this.box;
-        var var268: Float = var253 - (box4.wid + Std.int(box4.padH * box4.get_pixelScale()) * 2) >> 1;
-        var var273: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var x7: Float = customStageWidth3 - (box4.wid + Std.int(box4.padH * box4.get_pixelScale()) * 2) >> 1;
+        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var box3: UIBox = this.box;
-        var var285: Int = var273 - (box3.hei + Std.int(box3.padV * box3.get_pixelScale()) * 2) >> 1;
-        wrapper2.x = var268;
-        wrapper2.y = var285;
+        var y3: Int = customStageHeight3 - (box3.hei + Std.int(box3.padV * box3.get_pixelScale()) * 2) >> 1;
+        wrapper.x = x7;
+        wrapper.y = y3;
     }
 
     public override function onDispose(): Void {
@@ -342,13 +342,13 @@ var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
             blackBG2.parent.removeChild(blackBG2);
         }
         this.wrapper.removeChildren();
-        var wrapper2: h2d.Object = this.wrapper;
-        if (wrapper2 != null && wrapper2.parent != null) {
-            wrapper2.parent.removeChild(wrapper2);
+        var wrapper: h2d.Object = this.wrapper;
+        if (wrapper != null && wrapper.parent != null) {
+            wrapper.parent.removeChild(wrapper);
         }
-        var clYes2: ControlLabel = this.clYes;
-        if (clYes2 != null && clYes2.parent != null) {
-            clYes2.parent.removeChild(clYes2);
+        var clYes: ControlLabel = this.clYes;
+        if (clYes != null && clYes.parent != null) {
+            clYes.parent.removeChild(clYes);
         }
         this.controller.dispose();
         this.controller = null;
@@ -359,47 +359,47 @@ var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
     public override function update(): Void {
         super.update();
         this.fxPool.update(this.tmod * 0.5, null);
-        var controller2: tool.Controller.ControllerAccess = this.controller;
+        var controller: tool.Controller.ControllerAccess = this.controller;
         var rtAction:Int = 14;
-            var var88: Bool;
-        if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-            var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[rtAction]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtAction]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtAction])) {
-                var var54: Int;
-                var54 = parent2.get_bindings().primary[rtAction];
-                var var62: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var54 < 0) {
-                    var62 = false;
+            var flag: Bool;
+        if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer)) {
+            var parent: tool.Controller = controller.parent;
+            if (!parent.padIsPressed(parent.get_bindings().padA[rtAction]) && !parent.padIsPressed(parent.get_bindings().padB[rtAction]) && !parent.padIsPressed(parent.get_bindings().padC[rtAction])) {
+                var primary: Int;
+                primary = parent.get_bindings().primary[rtAction];
+                var isPressed: Bool;
+                if (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0) {
+                    isPressed = false;
                 } else {
-                    var62 = hxd.Key.isPressed(var54);
+                    isPressed = hxd.Key.isPressed(primary);
                 }
-                var var19: Bool;
-                if (!var62) {
-                    var var66: Int;
-                    var66 = parent2.get_bindings().secondary[rtAction];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var66 < 0) {
-                        var19 = false;
+                var isPressed2: Bool;
+                if (!isPressed) {
+                    var secondary: Int;
+                    secondary = parent.get_bindings().secondary[rtAction];
+                    if (parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
+                        isPressed2 = false;
                     } else {
-                        var19 = hxd.Key.isPressed(var66);
+                        isPressed2 = hxd.Key.isPressed(secondary);
                     }
                 } else {
-                    var19 = true;
+                    isPressed2 = true;
                 }
-                if (!var19) {
-                    var var78: Int;
-                    var78 = parent2.get_bindings().third[rtAction];
-                    var var21: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0 || var78 < 0 ? false : hxd.Key.isPressed(var78);
-                    var88 = var21;
+                if (!isPressed2) {
+                    var third: Int;
+                    third = parent.get_bindings().third[rtAction];
+                    var isPressed3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third);
+                    flag = isPressed3;
                 } else {
-                    var88 = true;
+                    flag = true;
                 }
             } else {
-                var88 = true;
+                flag = true;
             }
         } else {
-            var88 = false;
+            flag = false;
         }
-        if (var88) {
+        if (flag) {
             this.onValidate();
             this.destroyed = true;
         }

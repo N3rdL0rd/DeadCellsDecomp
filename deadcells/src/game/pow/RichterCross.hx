@@ -5,51 +5,51 @@ class RichterCross extends Power {
     public var throwHeight: Float;
 
     public function new(o: Entity, i: tool.InventItem) {
-        var var6;
+        var itemData;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var12: String;
+        var kind: tool.InventItemKind;
+        var enumParam: String;
         super(o, i);
         if (this.item == null) {
-            var6 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 dataItem = Data.item;
-                kind2 = item3.kind;
-                switch (kind2) {
+                kind = item.kind;
+                switch (kind) {
                     case Weapon(enumParam67):
-                        var12 = enumParam67;
+                        enumParam = enumParam67;
                     case Active(enumParam68):
-                        var12 = enumParam68;
+                        enumParam = enumParam68;
                     case Talisman(enumParam69):
-                        var12 = enumParam69;
+                        enumParam = enumParam69;
                     case BagItem(enumParam70):
-                        var12 = enumParam70;
+                        enumParam = enumParam70;
                     case __D_Passive:
-                        var12 = null;
+                        enumParam = null;
                     case Consumable(enumParam71):
-                        var12 = enumParam71;
+                        enumParam = enumParam71;
                     case PreciousLoot(enumParam72):
-                        var12 = enumParam72;
+                        enumParam = enumParam72;
                     case Meta(enumParam73):
-                        var12 = enumParam73;
+                        enumParam = enumParam73;
                     case Perk(enumParam74):
-                        var12 = enumParam74;
+                        enumParam = enumParam74;
                     case Skin(enumParam75):
-                        var12 = enumParam75;
+                        enumParam = enumParam75;
                     case Head(enumParam76):
-                        var12 = enumParam76;
+                        enumParam = enumParam76;
                     case Aspect(enumParam77):
-                        var12 = enumParam77;
+                        enumParam = enumParam77;
                     case BossRushStatueUnlock(enumParam78):
-                        var12 = enumParam78;
+                        enumParam = enumParam78;
                 }
-                item3._itemData = dataItem.byId.get(var12);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var6 = item3._itemData;
+            itemData = item._itemData;
         }
-        this.throwHeight = cast(var6.props.height, Float);
+        this.throwHeight = cast(itemData.props.height, Float);
         this.owner.spr.get_anim().play("throw", null, null);
         var d: Float = this.owner.spr.get_anim().getDurationS(60.0);
         (cast this.owner : en.Hero).lockControlsS(d);
@@ -65,7 +65,7 @@ class RichterCross extends Power {
     }
 
     public function get_shootY(): Float {
-        var owner2: Entity = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - this.throwHeight;
+        var owner: Entity = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - this.throwHeight;
     }
 }

@@ -15,11 +15,11 @@ class KnivesCircle extends Power {
             (cast this.owner : en.Hero).airControl();
         }
         var hitLimit: haxe.ds.IntMap<Int> = new haxe.ds.IntMap<Int>();
-        var var19: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         if (this.item == null) {
-            var19 = null;
+            itemData = null;
         } else {
-            var var24: String;
+            var enumParam: String;
             var item6: tool.InventItem = this.item;
             if (item6._itemData == null) {
                 var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -28,45 +28,45 @@ class KnivesCircle extends Power {
                 kind4 = item6.kind;
                 switch (kind4) {
                     case Weapon(enumParam253):
-                        var24 = enumParam253;
+                        enumParam = enumParam253;
                     case Active(enumParam254):
-                        var24 = enumParam254;
+                        enumParam = enumParam254;
                     case Talisman(enumParam255):
-                        var24 = enumParam255;
+                        enumParam = enumParam255;
                     case BagItem(enumParam256):
-                        var24 = enumParam256;
+                        enumParam = enumParam256;
                     case __D_Passive:
-                        var24 = null;
+                        enumParam = null;
                     case Consumable(enumParam257):
-                        var24 = enumParam257;
+                        enumParam = enumParam257;
                     case PreciousLoot(enumParam258):
-                        var24 = enumParam258;
+                        enumParam = enumParam258;
                     case Meta(enumParam259):
-                        var24 = enumParam259;
+                        enumParam = enumParam259;
                     case Perk(enumParam260):
-                        var24 = enumParam260;
+                        enumParam = enumParam260;
                     case Skin(enumParam261):
-                        var24 = enumParam261;
+                        enumParam = enumParam261;
                     case Head(enumParam262):
-                        var24 = enumParam262;
+                        enumParam = enumParam262;
                     case Aspect(enumParam263):
-                        var24 = enumParam263;
+                        enumParam = enumParam263;
                     case BossRushStatueUnlock(enumParam264):
-                        var24 = enumParam264;
+                        enumParam = enumParam264;
                 }
-                item6._itemData = dataItem3.byId.get(var24);
+                item6._itemData = dataItem3.byId.get(enumParam);
             }
-            var19 = (cast item6._itemData);
+            itemData = (cast item6._itemData);
         }
-        var n: Null<Int> = var19.props.count;
+        var n: Null<Int> = itemData.props.count;
         for (i1 in 0...n) {
             var ang: Float;
             ang = 6.28 * i1 / cast(n, Int);
-            var var34: Rows.ItemRow2;
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var34 = null;
+                itemData2 = null;
             } else {
-                var var24: String;
+                var enumParam: String;
                 var item7: tool.InventItem;
                 item7 = this.item;
                 if (item7._itemData == null) {
@@ -76,62 +76,62 @@ class KnivesCircle extends Power {
                     kind5 = item7.kind;
                     switch (kind5) {
                         case Weapon(enumParam265):
-                            var24 = enumParam265;
+                            enumParam = enumParam265;
                         case Active(enumParam266):
-                            var24 = enumParam266;
+                            enumParam = enumParam266;
                         case Talisman(enumParam267):
-                            var24 = enumParam267;
+                            enumParam = enumParam267;
                         case BagItem(enumParam268):
-                            var24 = enumParam268;
+                            enumParam = enumParam268;
                         case __D_Passive:
-                            var24 = null;
+                            enumParam = null;
                         case Consumable(enumParam269):
-                            var24 = enumParam269;
+                            enumParam = enumParam269;
                         case PreciousLoot(enumParam270):
-                            var24 = enumParam270;
+                            enumParam = enumParam270;
                         case Meta(enumParam271):
-                            var24 = enumParam271;
+                            enumParam = enumParam271;
                         case Perk(enumParam272):
-                            var24 = enumParam272;
+                            enumParam = enumParam272;
                         case Skin(enumParam273):
-                            var24 = enumParam273;
+                            enumParam = enumParam273;
                         case Head(enumParam274):
-                            var24 = enumParam274;
+                            enumParam = enumParam274;
                         case Aspect(enumParam275):
-                            var24 = enumParam275;
+                            enumParam = enumParam275;
                         case BossRushStatueUnlock(enumParam276):
-                            var24 = enumParam276;
+                            enumParam = enumParam276;
                     }
-                    item7._itemData = dataItem4.byId.get(var24);
+                    item7._itemData = dataItem4.byId.get(enumParam);
                 }
-                var34 = (cast item7._itemData);
+                itemData2 = (cast item7._itemData);
             }
             var a: tool.atk.AttackData;
-            a = tool.atk.AttackUtils.createFromHero(owner, var34.props.power, owner.getRelevantTierFor(this.item));
+            a = tool.atk.AttackUtils.createFromHero(owner, itemData2.props.power, owner.getRelevantTierFor(this.item));
             a.useItemAffixes(this.item);
-            var var36: Null<Float>;
-            var36 = 0.8;
-            if (var36 == null) {
-                var36 = 1.0;
+            var value: Null<Float>;
+            value = 0.8;
+            if (value == null) {
+                value = 1.0;
             }
             var b: en.Bullet;
-            b = new en.Bullet(owner, a, ang, var36, "smallArrow");
+            b = new en.Bullet(owner, a, ang, value, "smallArrow");
             b.init();
             b.maxDist = (cast 11) * 0.8 * 24.0;
             b.canStickInWall = true;
             b.tail = en.BulletTail.Line(16711680, 0.3, null);
             b.spr.set(null, "kunai");
-            var var215: Null<Float>;
-            var215 = 0.7;
-            if (var215 == null) {
-                var215 = 1.0;
+            var value2: Null<Float>;
+            value2 = 0.7;
+            if (value2 == null) {
+                value2 = 1.0;
             }
             b.removeAllLights(true);
-            b.createLight(16719904, 1.2 * cast(var215, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.createLight(16719904, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             b.canHit = (e) -> !hitLimit.exists(e.__uid) || cast(hitLimit.get(e.__uid), Int) < 3;
             b.onBulletHit = (this_, e) -> {
-        var var16: Rows.ItemRow2;
-        var var21: String;
+        var itemData3: Rows.ItemRow2;
+        var enumParam2: String;
         if (e.isSuccess()) {
             if (hitLimit.exists(this_.__uid)) {
                 hitLimit.set(this_.__uid, cast(hitLimit.get(this_.__uid), Int) + 1);
@@ -140,9 +140,9 @@ class KnivesCircle extends Power {
             }
             var owner2: en.Hero = (cast this.owner : en.Hero);
             var item3: tool.InventItem = this.item;
-            var var26: Rows.ItemRow2;
+            var itemData4: Rows.ItemRow2;
             if (this.item == null) {
-                var16 = null;
+                itemData3 = null;
             } else {
                 var item4: tool.InventItem = this.item;
                 if (item4._itemData == null) {
@@ -150,39 +150,39 @@ class KnivesCircle extends Power {
                     var kind2: tool.InventItemKind = item4.kind;
                     switch (kind2) {
                         case Weapon(enumParam92):
-                            var21 = enumParam92;
+                            enumParam2 = enumParam92;
                         case Active(enumParam93):
-                            var21 = enumParam93;
+                            enumParam2 = enumParam93;
                         case Talisman(enumParam94):
-                            var21 = enumParam94;
+                            enumParam2 = enumParam94;
                         case BagItem(enumParam95):
-                            var21 = enumParam95;
+                            enumParam2 = enumParam95;
                         case __D_Passive:
-                            var21 = null;
+                            enumParam2 = null;
                         case Consumable(enumParam96):
-                            var21 = enumParam96;
+                            enumParam2 = enumParam96;
                         case PreciousLoot(enumParam97):
-                            var21 = enumParam97;
+                            enumParam2 = enumParam97;
                         case Meta(enumParam98):
-                            var21 = enumParam98;
+                            enumParam2 = enumParam98;
                         case Perk(enumParam99):
-                            var21 = enumParam99;
+                            enumParam2 = enumParam99;
                         case Skin(enumParam100):
-                            var21 = enumParam100;
+                            enumParam2 = enumParam100;
                         case Head(enumParam101):
-                            var21 = enumParam101;
+                            enumParam2 = enumParam101;
                         case Aspect(enumParam102):
-                            var21 = enumParam102;
+                            enumParam2 = enumParam102;
                         case BossRushStatueUnlock(enumParam103):
-                            var21 = enumParam103;
+                            enumParam2 = enumParam103;
                     }
-                    item4._itemData = dataItem.byId.get(var21);
+                    item4._itemData = dataItem.byId.get(enumParam2);
                 }
-                var16 = (cast item4._itemData);
+                itemData3 = (cast item4._itemData);
             }
-            var dotDmg: Float = owner2.getDoTValue(item3, var16.props.dps, this_, null);
+            var dotDmg: Float = owner2.getDoTValue(item3, itemData3.props.dps, this_, null);
             if (this.item == null) {
-                var26 = null;
+                itemData4 = null;
             } else {
                 var item5: tool.InventItem = this.item;
                 if (item5._itemData == null) {
@@ -190,45 +190,45 @@ class KnivesCircle extends Power {
                     var kind3: tool.InventItemKind = item5.kind;
                     switch (kind3) {
                         case Weapon(enumParam104):
-                            var21 = enumParam104;
+                            enumParam2 = enumParam104;
                         case Active(enumParam105):
-                            var21 = enumParam105;
+                            enumParam2 = enumParam105;
                         case Talisman(enumParam106):
-                            var21 = enumParam106;
+                            enumParam2 = enumParam106;
                         case BagItem(enumParam107):
-                            var21 = enumParam107;
+                            enumParam2 = enumParam107;
                         case __D_Passive:
-                            var21 = null;
+                            enumParam2 = null;
                         case Consumable(enumParam108):
-                            var21 = enumParam108;
+                            enumParam2 = enumParam108;
                         case PreciousLoot(enumParam109):
-                            var21 = enumParam109;
+                            enumParam2 = enumParam109;
                         case Meta(enumParam110):
-                            var21 = enumParam110;
+                            enumParam2 = enumParam110;
                         case Perk(enumParam111):
-                            var21 = enumParam111;
+                            enumParam2 = enumParam111;
                         case Skin(enumParam112):
-                            var21 = enumParam112;
+                            enumParam2 = enumParam112;
                         case Head(enumParam113):
-                            var21 = enumParam113;
+                            enumParam2 = enumParam113;
                         case Aspect(enumParam114):
-                            var21 = enumParam114;
+                            enumParam2 = enumParam114;
                         case BossRushStatueUnlock(enumParam115):
-                            var21 = enumParam115;
+                            enumParam2 = enumParam115;
                     }
-                    item5._itemData = dataItem2.byId.get(var21);
+                    item5._itemData = dataItem2.byId.get(enumParam2);
                 }
-                var26 = (cast item5._itemData);
+                itemData4 = (cast item5._itemData);
             }
-            this_.setAffectS(89, cast(var26.props.duration, Float), dotDmg, null);
+            this_.setAffectS(89, cast(itemData4.props.duration, Float), dotDmg, null);
         }
         return;
     };
             this.owner._level.fx.shoot(owner.get_shootX(), owner.get_shootY(), ang, b.getTailColor());
         }
         FlashLight.create(owner._level, owner.get_shootX(), owner.get_shootY(), 16711680, 48.0, 0.8, null, null);
-        var audioTmp1 = this.owner._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_knives.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = this.owner._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_knives.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 }

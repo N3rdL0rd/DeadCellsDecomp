@@ -30,32 +30,32 @@ class Bible extends tool.Cooldown.Weapon {
         var bumpForce: Null<Float> = super.get_curSkillInf().props.bump;
         if (bumpForce != null) {
             var owner2: en.Hero = this.owner;
-            var var48: Float = cast(bumpForce, Float) * this.owner.dir;
+            var value: Float = cast(bumpForce, Float) * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var51: Int;
-                var51 = (var48 > 0.0 ? 1 : -1);
-                var var59: Float;
-                var59 = 0.5 + (owner2.dx + owner2.bdx + (var48 < 0.0 ? -var48 : var48)) * 5.0;
-                var var61: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var61 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var65: Float;
-                    var65 = owner2.cx + owner2.xr;
-                    var var67: Int;
-                    if (var51 == -1) {
-                        var67 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var67 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var74: Float;
-                    var74 = var65 - var67;
-                    var61 = (var74 < 0.0 ? -var74 : var74);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var59 < var61) {
-                    (cast owner2 : Entity).bump(var48, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -91,8 +91,8 @@ class Bible extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var258: tool.Team = owner3._team;
-            e = var258.opponentsIterator.reset(var258);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;

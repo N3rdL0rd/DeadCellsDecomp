@@ -28,43 +28,43 @@ class Parallax extends h2d.Object {
         var y0: Float = this.y / (bounds3.yMax - bounds3.yMin) * this.vhei + this.view.y - this.vhei * 0.5;
         var y1: Float = this.y;
         if (this.limitBounds == null) {
-            var var12: Int = Math.round((x1 - x0) * this.scrollX + x0);
+            var x: Int = Math.round((x1 - x0) * this.scrollX + x0);
             this.posChanged = true;
-            @:bypassAccessor this.x = var12;
-            var var45: Int = Math.round((y1 - y0) * this.scrollY + y0);
+            @:bypassAccessor this.x = x;
+            var y: Int = Math.round((y1 - y0) * this.scrollY + y0);
             this.posChanged = true;
-            @:bypassAccessor this.y = var45;
+            @:bypassAccessor this.y = y;
         } else {
-            var var53: Float = Math.round((x1 - x0) * this.scrollX + x0);
+            var value: Float = Math.round((x1 - x0) * this.scrollX + x0);
             var limitBoundsXMin: Float = this.limitBounds.xMin;
             var limitBoundsXMax: Float = this.limitBounds.xMax;
             this.posChanged = true;
-            var var16: Float;
-            if (var53 < limitBoundsXMin) {
-                var16 = limitBoundsXMin;
+            var limitBoundsXMin2: Float;
+            if (value < limitBoundsXMin) {
+                limitBoundsXMin2 = limitBoundsXMin;
             } else {
-                if (limitBoundsXMax < var53) {
-                    var16 = limitBoundsXMax;
+                if (limitBoundsXMax < value) {
+                    limitBoundsXMin2 = limitBoundsXMax;
                 } else {
-                    var16 = var53;
+                    limitBoundsXMin2 = value;
                 }
             }
-            @:bypassAccessor this.x = var16;
-            var var63: Float = Math.round((y1 - y0) * this.scrollY + y0);
+            @:bypassAccessor this.x = limitBoundsXMin2;
+            var value2: Float = Math.round((y1 - y0) * this.scrollY + y0);
             var limitBoundsYMin: Float = this.limitBounds.yMin;
             var limitBoundsYMax: Float = this.limitBounds.yMax;
             this.posChanged = true;
-            var var69: Float;
-            if (var63 < limitBoundsYMin) {
-                var69 = limitBoundsYMin;
+            var limitBoundsYMin2: Float;
+            if (value2 < limitBoundsYMin) {
+                limitBoundsYMin2 = limitBoundsYMin;
             } else {
-                if (limitBoundsYMax < var63) {
-                    var69 = limitBoundsYMax;
+                if (limitBoundsYMax < value2) {
+                    limitBoundsYMin2 = limitBoundsYMax;
                 } else {
-                    var69 = var63;
+                    limitBoundsYMin2 = value2;
                 }
             }
-            @:bypassAccessor this.y = var69;
+            @:bypassAccessor this.y = limitBoundsYMin2;
         }
         super.calcAbsPos();
         this.posChanged = true;

@@ -27,9 +27,9 @@ class ParallaxBatch extends HSpriteBatch {
         l.scrollX = cast(scrollX, Float);
         l.scrollY = cast(scrollY, Float);
         this.layers.push(l);
-        var layers2: Array<ParallaxLayer> = cast this.layers;
-        var var10: ((Dynamic, Dynamic) -> Int) = (ParallaxBatch.sortLayers == null ? null : ParallaxBatch.sortLayers);
-        layers2.sort(var10);
+        var layers: Array<ParallaxLayer> = cast this.layers;
+        var sortLayers: ((Dynamic, Dynamic) -> Int) = (ParallaxBatch.sortLayers == null ? null : ParallaxBatch.sortLayers);
+        layers.sort(sortLayers);
         return l;
     }
 
@@ -190,8 +190,8 @@ class ParallaxLayer {
             to = bounds.xMax;
         }
         var parentBounds: h2d.col.Bounds = this.parent.bounds;
-        var var44: Float = this.parent.vwid / (parentBounds.xMax - parentBounds.xMin);
-        var scale: Float = (1.0 - var44) * this.scrollX + var44;
+        var value: Float = this.parent.vwid / (parentBounds.xMax - parentBounds.xMin);
+        var scale: Float = (1.0 - value) * this.scrollX + value;
         var totalWid: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var targetWid: Float = totalWid * cast(density, Float);
         var curWid: Int = 0;
@@ -204,8 +204,8 @@ class ParallaxLayer {
         ideck.shuffle();
         var ti: Null<Int>;
         while (true) {
-            var var54: Float = curWid;
-            if (!(var54 < targetWid)) {
+            var curWid2: Float = curWid;
+            if (!(curWid2 < targetWid)) {
                 break;
             }
             ti = ideck.pop();
@@ -225,11 +225,11 @@ class ParallaxLayer {
             if (onAdd != null) {
                 onAdd(e, cast(ti, Int));
             }
-            var var78: Float;
-            var78 = cast(curX, Float);
+            var curX2: Float;
+            curX2 = cast(curX, Float);
             var eT: h2d.Tile;
             eT = e.t;
-            curX = var78 + (e.t.width + space) * dx / scale;
+            curX = curX2 + (e.t.width + space) * dx / scale;
         }
     }
 
@@ -245,8 +245,8 @@ class ParallaxLayer {
             to = bounds.yMax;
         }
         var parentBounds: h2d.col.Bounds = this.parent.bounds;
-        var var44: Float = this.parent.vhei / (parentBounds.yMax - parentBounds.yMin);
-        var scale: Float = (1.0 - var44) * this.scrollY + var44;
+        var value: Float = this.parent.vhei / (parentBounds.yMax - parentBounds.yMin);
+        var scale: Float = (1.0 - value) * this.scrollY + value;
         var totalHei: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var targetHei: Float = totalHei * cast(density, Float);
         var curHei: Int = 0;
@@ -259,8 +259,8 @@ class ParallaxLayer {
         ideck.shuffle();
         var ti: Null<Int>;
         while (true) {
-            var var54: Float = curHei;
-            if (!(var54 < targetHei)) {
+            var curHei2: Float = curHei;
+            if (!(curHei2 < targetHei)) {
                 break;
             }
             ti = ideck.pop();
@@ -280,11 +280,11 @@ class ParallaxLayer {
             if (onAdd != null) {
                 onAdd(e, cast(ti, Int));
             }
-            var var78: Float;
-            var78 = cast(curY, Float);
+            var curY2: Float;
+            curY2 = cast(curY, Float);
             var eT: h2d.Tile;
             eT = e.t;
-            curY = var78 + (e.t.height + space) * dy / scale;
+            curY = curY2 + (e.t.height + space) * dy / scale;
         }
     }
 
@@ -300,8 +300,8 @@ class ParallaxLayer {
             to = bounds.xMax;
         }
         var parentBounds: h2d.col.Bounds = this.parent.bounds;
-        var var38: Float = this.parent.vwid / (parentBounds.xMax - parentBounds.xMin);
-        var scale: Float = (1.0 - var38) * this.scrollX + var38;
+        var value: Float = this.parent.vwid / (parentBounds.xMax - parentBounds.xMin);
+        var scale: Float = (1.0 - value) * this.scrollX + value;
         var totalWid: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var ideck: RandDeck = new RandDeck(rnd);
         var tilesLength: Int = tiles.length;
@@ -312,22 +312,22 @@ class ParallaxLayer {
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
         while (true) {
-            var var26: Bool = (dx > 0 ? cast(curX, Float) < cast(to, Float) : cast(curX, Float) > cast(to, Float));
-            if (!var26) {
+            var flag: Bool = (dx > 0 ? cast(curX, Float) < cast(to, Float) : cast(curX, Float) > cast(to, Float));
+            if (!flag) {
                 break;
             }
             var ti: Null<Int> = ideck.pop();
             var e: ParallaxElement = this.alloc(tiles[cast(ti, Int)]);
             e.setPosition(cast(curX, Float), y);
             var space: Int = rnd(maxSpace - minSpace) + minSpace;
-            var var58: Float = cast(curX, Float);
-            curX = var58 + (tiles[cast(ti, Int)].width + space) * dx / scale;
+            var curX2: Float = cast(curX, Float);
+            curX = curX2 + (tiles[cast(ti, Int)].width + space) * dx / scale;
         }
     }
 
     public function update(): Void {
-        var first2: h2d.SpriteBatch.BatchElement = this.first;
-        var e: ParallaxElement = Std.downcast(first2, ParallaxElement);
+        var first: h2d.SpriteBatch.BatchElement = this.first;
+        var e: ParallaxElement = Std.downcast(first, ParallaxElement);
         var pvx: Float = this.parent.view.x;
         var pvy: Float = this.parent.view.y;
         var sx: Float = this.scrollX;
@@ -336,19 +336,19 @@ class ParallaxLayer {
         var oy: Float = this.offsetY;
         while (e != null) {
             var x1: Float = e.px;
-            var ePx0: Float = e.px0;
+            var ePx: Float = e.px0;
             var x0: Float = e.px0 + pvx;
             var y1: Float = e.py;
-            var ePy0: Float = e.py0;
+            var ePy: Float = e.py0;
             var y0: Float = e.py0 + pvy;
             e.x = Math.round(x0 + sx * (x1 - x0) + ox);
             e.y = Math.round(y0 + sy * (y1 - y0) + oy);
             var parentView: Viewport = this.parent.view;
             var eCullX: Float = e.cullX;
-            var var41: Float = e.x + e.cullX;
+            var value: Float = e.x + e.cullX;
             var eCullY: Float = e.cullY;
-            var var44: Float = e.y + e.cullY;
-            e.visible = !(parentView.x + (parentView.wid >> 1) + (cast 100) < var41) && !(var41 + e.cullW < parentView.x - (parentView.wid >> 1) - (cast 100)) && !(parentView.y + (parentView.hei >> 1) + (cast 100) < var44) && !(var44 + e.cullH < parentView.y - (parentView.hei >> 1) - (cast 100));
+            var value2: Float = e.y + e.cullY;
+            e.visible = !(parentView.x + (parentView.wid >> 1) + (cast 100) < value) && !(value + e.cullW < parentView.x - (parentView.wid >> 1) - (cast 100)) && !(parentView.y + (parentView.hei >> 1) + (cast 100) < value2) && !(value2 + e.cullH < parentView.y - (parentView.hei >> 1) - (cast 100));
             var eNext: h2d.SpriteBatch.BatchElement = e.next;
             e = Std.downcast(eNext, ParallaxElement);
         }

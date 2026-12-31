@@ -26,11 +26,11 @@ class SlicePart extends Entity {
         this.baseSpr = e.spr;
         this.baseEn = e;
         super(lvl, 0, 0);
-        var var33: Int = (e.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var33) {
-            this.onDirChange(var33);
+        var dir: Int = (e.dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var33;
+        @:bypassAccessor this.dir = dir;
         super.setPosPixel(x, y);
         super.setAffectS(21, 99999.0);
         super.setAffectS(18, 99999.0);
@@ -41,8 +41,8 @@ class SlicePart extends Entity {
         this.radius = 3.5999999999999996;
         this.hei = this.radius * 2.0;
         this.inverted = inverted;
-        var var48: Int = (depth != null ? cast(depth, Int) : Const.DP_ROOM_MAIN);
-        this.baseDepth = var48;
+        var depth2: Int = (depth != null ? cast(depth, Int) : Const.DP_ROOM_MAIN);
+        this.baseDepth = depth2;
         this.isUnderSliceLine = sliceFunc;
         var aliveDuration: Float = 5.0 + Math.random() * 3.0;
         var cd2: tool.Cooldown = this.cd;
@@ -55,9 +55,9 @@ class SlicePart extends Entity {
     }
 
     public override function get_targetSprPosY(): Float {
-        var var5: Float = this.cy + this.yr;
-        var var8: Float = (this.inverted ? 0.0 : this.hei);
-        return var5 * 24.0 + var8;
+        var value: Float = this.cy + this.yr;
+        var hei: Float = (this.inverted ? 0.0 : this.hei);
+        return value * 24.0 + hei;
     }
 
     public override function initGfx(): Void {
@@ -65,8 +65,8 @@ class SlicePart extends Entity {
         super.initSprite(this.baseSpr.lib, this.baseSpr.groupName, this.baseSpr.pivot.centerFactorX, this.baseSpr.pivot.centerFactorY, this.baseDepth, null, null, null);
         var sprLib3: SpriteLib = this.spr.lib;
         var sprGroupName: String = this.spr.groupName;
-        var var14: LibGroup = (sprGroupName == null ? sprLib3.currentGroup : sprLib3.groups.get(sprGroupName));
-        var sprFrameData: FrameData = (var14 == null ? null : var14.frames[0]);
+        var currentGroup: LibGroup = (sprGroupName == null ? sprLib3.currentGroup : sprLib3.groups.get(sprGroupName));
+        var sprFrameData: FrameData = (currentGroup == null ? null : currentGroup.frames[0]);
         var t: h3d.mat.Texture = this.generateSliceMask();
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         t.set_filter(h3d.mat.Data.Filter.Nearest);
@@ -80,9 +80,9 @@ class SlicePart extends Entity {
         if (sprLib2.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        var var70: Float = sprLib2.pages[0].height / sprFrameData.hei;
+        var y: Float = sprLib2.pages[0].height / sprFrameData.hei;
         alphaMapUvScale__.x = sprLib.pages[0].width / sprFrameData.wid;
-        alphaMapUvScale__.y = var70;
+        alphaMapUvScale__.y = y;
         alphaMapUvScale__.z = 0.0;
         alphaMapUvScale__.w = 1.0;
         var modulX: Float = Math.max(sprFrameData.wid, sprFrameData.x) % Math.min(sprFrameData.wid, sprFrameData.x);
@@ -94,11 +94,11 @@ class SlicePart extends Entity {
         alphaMapUvScale__.w = 1.0;
         (cast this.spr.addShader(this.alphaMap) : h3d.shader.AlphaMap);
         if (this.baseSpr.shaders != null) {
-            var var119: hxsl.ShaderList = this.baseSpr.shaders;
+            var shaders: hxsl.ShaderList = this.baseSpr.shaders;
             var end: hxsl.ShaderList = null;
-            while (var119 != end) {
-                var s: hxsl.Shader = var119.s;
-                var119 = var119.next;
+            while (shaders != end) {
+                var s: hxsl.Shader = shaders.s;
+                shaders = shaders.next;
                 if (!Std.is(s, Outline)) {
                     this.spr.addShader(s);
                 }
@@ -115,17 +115,17 @@ class SlicePart extends Entity {
             this.isUnderSliceLine = (y, x) -> y >= x;
         }
         var wid: Int = en.SlicePart.SLICE_MASK_WID;
-        var var18: Int = 0;
-        while (var18 < wid) {
-            var x: Int = var18;
-            var18++;
-            var var9: Int = 0;
+        var n: Int = 0;
+        while (n < wid) {
+            var x: Int = n;
+            n++;
+            var n2: Int = 0;
             var hei: Int = en.SlicePart.SLICE_MASK_HEI;
-            while (var9 < hei) {
-                var y: Int = var9;
-                var9++;
-                var var24: Bool = (this.inverted ? !this.isUnderSliceLine(y, x) : this.isUnderSliceLine(y, x));
-                if (var24) {
+            while (n2 < hei) {
+                var y: Int = n2;
+                n2++;
+                var isUnderSliceLine: Bool = (this.inverted ? !this.isUnderSliceLine(y, x) : this.isUnderSliceLine(y, x));
+                if (isUnderSliceLine) {
                     p.setPixel(x, y, en.SlicePart.VISIBLE_COLOR);
                 } else {
                     p.setPixel(x, y, en.SlicePart.HIDE_COLOR);
@@ -137,53 +137,53 @@ class SlicePart extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var19: Bool;
+        var flag: Bool;
         if (this._level != null) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
-            if (var3 != null) {
-                var var30: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (levelMap != null) {
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var var32: Int;
-                var32 = this.cy + 1;
-                var var55: LevelMap;
-                var var57: Int;
-                var var58: Int;
-                if ((cx2 >= 0 && cx2 < var30.wid && var32 >= 0 && var32 < var30.hei ? var30.collisions[cx2 + var32 * var30.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                    var19 = true;
+                var n: Int;
+                n = this.cy + 1;
+                var levelMap3: LevelMap;
+                var cx: Int;
+                var cy: Int;
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var55 = null;
+                            levelMap3 = null;
                         } else {
-                            var55 = this._level.map;
+                            levelMap3 = this._level.map;
                         }
-                        var57 = this.cx;
-                        var58 = this.cy;
-                        var19 = var57 >= 0 && var57 < var55.wid && var58 >= 0 && var58 < var55.hei && var55.collisions[var57 + var58 * var55.wid] & 512 != 0;
+                        cx = this.cx;
+                        cy = this.cy;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var19 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var19 = false;
+                flag = false;
             }
         } else {
-            var19 = false;
+            flag = false;
         }
-        if (!var19 && !this.cd.fastCheck.exists(1331691520)) {
+        if (!flag && !this.cd.fastCheck.exists(1331691520)) {
             var spr2: HSprite = this.spr;
-            var var80: Float = spr2.rotation + this.dx * 0.05 * super.get_tmod();
-            spr2.rotation = var80;
+            var rotation: Float = spr2.rotation + this.dx * 0.05 * super.get_tmod();
+            spr2.rotation = rotation;
             var spr3: HSprite = this.spr;
-            var var83: Float = this.spr.rotation;
-            while (var83 < -3.141592653589793) {
-                var83 += 6.283185307179586;
+            var rotation2: Float = this.spr.rotation;
+            while (rotation2 < -3.141592653589793) {
+                rotation2 += 6.283185307179586;
             }
-            while (var83 > 3.141592653589793) {
-                var83 -= 6.283185307179586;
+            while (rotation2 > 3.141592653589793) {
+                rotation2 -= 6.283185307179586;
             }
-            spr3.rotation = var83;
+            spr3.rotation = rotation2;
         }
         if (!this.cd.fastCheck.exists(132120576)) {
             var rtMotionSelf = this;

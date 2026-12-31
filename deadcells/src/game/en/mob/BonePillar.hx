@@ -56,26 +56,26 @@ class BonePillar extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast 15, 10.0, null, null, true);
         atk.dynOnChargeStart = () -> {
-        var aTarget2: Entity = this.aTarget;
-        this.atkDir = (aTarget2 == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0) ? -1 : 1));
+        var aTarget: Entity = this.aTarget;
+        this.atkDir = (aTarget == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0) ? -1 : 1));
         var animStr: String;
         if (this.atkDir == this.dir) {
             animStr = inf.chargeAnim;
         } else {
             animStr = StringTools.replace(inf.chargeAnim, "Right", "Left");
         }
-        var play2: libs.heaps.slib.AnimManager = this.spr.get_anim().play(animStr, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+        var play: libs.heaps.slib.AnimManager = this.spr.get_anim().play(animStr, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
         var animStr: String = (this.atkDir == this.dir ? inf.execAnim : StringTools.replace(inf.execAnim, "Right", "Left"));
-        var play2: libs.heaps.slib.AnimManager = this.spr.get_anim().play(animStr, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+        var play: libs.heaps.slib.AnimManager = this.spr.get_anim().play(animStr, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         atk.playReleaseSfx(null, null);
         return;
@@ -103,23 +103,23 @@ class BonePillar extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var d: Float = cast 15;
-        var var4: Float;
+        var value: Float;
         if (e == null) {
-            var4 = 99999.0;
+            value = 99999.0;
         } else {
-            var var13: Float;
+            var value2: Float;
             if (e == null) {
-                var13 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var var20: Float;
-                var20 = this.cx + this.xr - (e.cx + e.xr);
-                var var33: Float;
-                var33 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                var13 = var20 * var20 + var33 * var33;
+                var value3: Float;
+                value3 = this.cx + this.xr - (e.cx + e.xr);
+                var value4: Float;
+                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var4 = Math.sqrt(var13);
+            value = Math.sqrt(value2);
         }
-        return var4 <= d;
+        return value <= d;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

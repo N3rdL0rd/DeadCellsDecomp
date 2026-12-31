@@ -10,8 +10,8 @@ class IllegalLevel extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var createNode2: RoomNode = super.createNode(null, "BasicEntrance_R", null, "start");
-        super.createNode(null, "IllegalRoom", null, null).set_parent(createNode2);
+        var createNode: RoomNode = super.createNode(null, "BasicEntrance_R", null, "start");
+        super.createNode(null, "IllegalRoom", null, null).set_parent(createNode);
         return super.getId("start");
     }
 

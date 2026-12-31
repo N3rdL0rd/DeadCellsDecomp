@@ -24,14 +24,14 @@ class GreenhouseMapBuilder extends MapBuilder {
                 var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
         var idx: Int;
-        var var205: Bool;
+        var flag: Bool;
         var lnkVert: Bool;
         var dir: Direction;
         var lnkDoorX: Int;
         var lnkDoorY: Int;
         var peerNodeId: Int;
-        var var231: Int;
-        var var391: ColType;
+        var enumIndex: Int;
+        var plain: ColType;
         var cellValue: ColType;
         var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId3: haxe.ds.StringMap<Dynamic>;
@@ -109,13 +109,13 @@ class GreenhouseMapBuilder extends MapBuilder {
                     continue;
                 }
             }
-            var205 = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
+            flag = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
             lnkVert = lnk.vert;
             switch (t) {
                 case Enter:
-                    dir = (lnkVert ? (var205 ? Direction.Down : Direction.Up) : (var205 ? Direction.Right : Direction.Left));
+                    dir = (lnkVert ? (flag ? Direction.Down : Direction.Up) : (flag ? Direction.Right : Direction.Left));
                 case Exit:
-                    dir = (lnkVert ? (var205 ? Direction.Up : Direction.Down) : (var205 ? Direction.Left : Direction.Right));
+                    dir = (lnkVert ? (flag ? Direction.Up : Direction.Down) : (flag ? Direction.Left : Direction.Right));
                 default:
                     dir = null;
             }
@@ -129,15 +129,15 @@ class GreenhouseMapBuilder extends MapBuilder {
         }
         var blocks: Array<RndBlock> = rn.template.getVariant(this.rnd);
         for (b in blocks) {
-            var231 = Type.enumIndex(b.type);
-            switch ((var231 : SwitchCases.ScarfBlendModeCase)) {
+            enumIndex = Type.enumIndex(b.type);
+            switch ((enumIndex : SwitchCases.ScarfBlendModeCase)) {
                 case 0:
-                    var391 = ColType.Plain;
+                    plain = ColType.Plain;
                 case 1:
-                    var391 = ColType.Empty;
+                    plain = ColType.Empty;
             }
             for (p in b.cells) {
-                dat.setCell(rn.x + p.cx, rn.y + p.cy, var391);
+                dat.setCell(rn.x + p.cx, rn.y + p.cy, plain);
                 for (m in rd.markers.copy()) {
                     if (!(cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
@@ -161,21 +161,21 @@ class GreenhouseMapBuilder extends MapBuilder {
                 oxmax = ox + otherRoomNode.template.wid;
                 var oymax: Int;
                 oymax = oy + otherRoomNode.template.hei;
-                                var var85: Bool = switch (link.dir) {
+                                var flag: Bool = switch (link.dir) {
                     case Up: room.x == ox && room.y + 1 == oymax;
                     case Down: room.x == ox && room.y + room.hei == oy + 1;
                     case Right: room.x + room.wid == ox + 1 && room.y == oy;
                     case Left: room.x + 1 == oxmax && room.y == oy;
                 };
-                if (var85) {
-                    var var201: LinkDirection = switch (link.dir) {
+                if (flag) {
+                    var linkDirection: LinkDirection = switch (link.dir) {
                         case Up: LinkDirection.Down;
                         case Down: LinkDirection.Up;
                         case Right: LinkDirection.Left;
                         case Left: LinkDirection.Right;
                     };
                     for (otherLink in (cast otherRoomNode.template.links : Array<RoomTemplateLink>)) {
-                        if (otherLink.dir == var201 && (otherLink.doorX == link.doorX && otherLink.doorY == room.hei - 1 - link.doorY || otherLink.doorY == link.doorY && otherLink.doorX == room.wid - 1 - link.doorX)) {
+                        if (otherLink.dir == linkDirection && (otherLink.doorX == link.doorX && otherLink.doorY == room.hei - 1 - link.doorY || otherLink.doorY == link.doorY && otherLink.doorX == room.wid - 1 - link.doorX)) {
                             return true;
                         }
                     }

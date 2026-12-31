@@ -179,17 +179,17 @@ class SpeedrunData implements hxbit.Serializable {
     public function getRunSumOfBest(): Float {
         var sum: Float = 0.0;
         if (pr.Game.ME != null && pr.Game.ME.data != null) {
-            var var6: Array<{ var id: String; var t: Float; }> = ([] : Array<{ var id: String; var t: Float; }>);
-            for (var13 in pr.Game.ME.data.gameTimePerLevel) {
+            var list: Array<{ var id: String; var t: Float; }> = ([] : Array<{ var id: String; var t: Float; }>);
+            for (item in pr.Game.ME.data.gameTimePerLevel) {
                 var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataLevel = Data.level;
-                var byId2: haxe.ds.StringMap<Dynamic>;
-                byId2 = dataLevel.byId;
-                if ((cast dataLevel.byId.get(var13.id) : Rows.LevelRow2).group == 0) {
-                    var6.push(var13);
+                var byId: haxe.ds.StringMap<Dynamic>;
+                byId = dataLevel.byId;
+                if ((cast dataLevel.byId.get(item.id) : Rows.LevelRow2).group == 0) {
+                    list.push(item);
                 }
             }
-            for (l in var6) {
+            for (l in list) {
                 var v: Null<Float>;
                 v = this.getLevelBestTime(l.id);
                 if (v != null) {

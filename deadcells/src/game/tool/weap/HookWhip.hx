@@ -12,13 +12,13 @@ class HookWhip extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         var anyHit: Bool = false;
-        var owner2: en.Hero = this.owner;
+        var owner: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
-        if (owner2._team == null) {
+        if (owner._team == null) {
             e = null;
         } else {
-            var var18: tool.Team = owner2._team;
-            e = var18.opponentsIterator.reset(var18);
+            var team: tool.Team = owner._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -56,107 +56,107 @@ class HookWhip extends tool.Cooldown.Weapon {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var owner2: en.Hero = this.owner;
-        var var10: Int;
+        var dir: Int;
         if (e == null) {
-            var10 = owner2.dir;
+            dir = owner2.dir;
         } else {
-            var10 = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
+            dir = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
         }
         var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-        var bumpX: Float = var10 * propsBump;
+        var bumpX: Float = dir * propsBump;
         atk.setTag(7, !super.isLastCycle());
         atk.setTag(2, super.isLastCycle());
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
             var t: Float = cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(41, 1, 2, null);
             e.setAffectS(9, t);
-            var var29: Bool;
+            var flag: Bool;
             if (Std.is(e, en.Mob)) {
-                var var22: en.Mob;
-                var22 = (cast e : en.Mob);
-                if (var22._infos == null) {
-                    var22._infos = Data.mob.byId.get(var22.type);
+                var mob: en.Mob;
+                mob = (cast e : en.Mob);
+                if (mob._infos == null) {
+                    mob._infos = Data.mob.byId.get(mob.type);
                 }
-                var29 = var22._infos.genTags & 1 << 2 == 0;
+                flag = mob._infos.genTags & 1 << 2 == 0;
             } else {
-                var29 = false;
+                flag = false;
             }
-            if (var29 && !Std.is(e, en.mob.AmazonBase)) {
+            if (flag && !Std.is(e, en.mob.AmazonBase)) {
                 (cast e : en.Mob).lockAiS(t);
             }
         } else {
             bumpX *= 0.5;
         }
         var owner3: en.Hero = this.owner;
-        var var139: Bool;
+        var flag2: Bool;
         if (owner3._level != null) {
-            var var33: LevelMap;
+            var levelMap: LevelMap;
             if (owner3._level == null) {
-                var33 = null;
+                levelMap = null;
             } else {
-                var33 = owner3._level.map;
+                levelMap = owner3._level.map;
             }
-            if (var33 != null) {
-                var var90: LevelMap;
+            if (levelMap != null) {
+                var levelMap2: LevelMap;
                 if (owner3._level == null) {
-                    var90 = null;
+                    levelMap2 = null;
                 } else {
-                    var90 = owner3._level.map;
+                    levelMap2 = owner3._level.map;
                 }
                 var cx2: Int;
                 cx2 = owner3.cx;
-                var var95: Int;
-                var95 = owner3.cy + 1;
-                var var121: LevelMap;
-                var var123: Int;
-                var var124: Int;
-                if ((var90.hasColl(cx2, var95)) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
-                    var139 = true;
+                var n: Int;
+                n = owner3.cy + 1;
+                var levelMap3: LevelMap;
+                var cx: Int;
+                var cy: Int;
+                if ((levelMap2.hasColl(cx2, n)) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                    flag2 = true;
                 } else {
                     if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
                         if (owner3._level == null) {
-                            var121 = null;
+                            levelMap3 = null;
                         } else {
-                            var121 = owner3._level.map;
+                            levelMap3 = owner3._level.map;
                         }
-                        var123 = owner3.cx;
-                        var124 = owner3.cy;
-                        var139 = var123 >= 0 && var123 < var121.wid && var124 >= 0 && var124 < var121.hei && var121.collisions[var123 + var124 * var121.wid] & 512 != 0;
+                        cx = owner3.cx;
+                        cy = owner3.cy;
+                        flag2 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
-                        var139 = false;
+                        flag2 = false;
                     }
                 }
             } else {
-                var139 = false;
+                flag2 = false;
             }
         } else {
-            var139 = false;
+            flag2 = false;
         }
-        var var50: Bool;
-        if (var139) {
+        var flag3: Bool;
+        if (flag2) {
             var owner4: en.Hero = this.owner;
-            var var141: Float;
+            var value: Float;
             if (e == null) {
-                var141 = 99999.0;
+                value = 99999.0;
             } else {
-                var var142: Float;
+                var value2: Float;
                 if (e == null) {
-                    var142 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var149: Float;
-                    var149 = owner4.cx + owner4.xr - (e.cx + e.xr);
-                    var var162: Float;
-                    var162 = owner4.cy + owner4.yr - roundtripScale * owner4.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    var142 = var149 * var149 + var162 * var162;
+                    var value3: Float;
+                    value3 = owner4.cx + owner4.xr - (e.cx + e.xr);
+                    var value4: Float;
+                    value4 = owner4.cy + owner4.yr - roundtripScale * owner4.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                var141 = Math.sqrt(var142);
+                value = Math.sqrt(value2);
             }
-            var50 = var141 > cast(super.get_curSkillInf().props.limit, Float);
+            flag3 = value > cast(super.get_curSkillInf().props.limit, Float);
         } else {
-            var50 = true;
+            flag3 = true;
         }
-        if ((var50 || super.isLastCycle()) && !Std.is(e, en.inter.ExplosiveBarrel)) {
+        if ((flag3 || super.isLastCycle()) && !Std.is(e, en.inter.ExplosiveBarrel)) {
             e.bump(bumpX, 0.0, null);
         }
     }

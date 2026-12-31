@@ -23,27 +23,27 @@ class BeheadedHead extends tool.HeroHead {
         super.init(level_, parent, fromUI);
         var dealWithIt: Bool = false;
         if (dealWithIt) {
-            var var11: Null<Int> = 0;
-            var var13: Null<Float> = 0.5;
-            var var14: Null<Float> = 0.5;
-            if (var14 == null) {
-                var14 = 0.0;
+            var n: Null<Int> = 0;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = 0.5;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var13 == null) {
-                var13 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var11 == null) {
-                var11 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "glasses", var11);
+            var hSprite: HSprite = new HSprite(Assets.gameElements, "glasses", n);
             if (parent != null) {
                 parent.addChild(hSprite);
             }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var13, Float);
-            pivot2.centerFactorY = cast(var14, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
+            var pivot: SpritePivot = hSprite.pivot;
+            pivot.centerFactorX = cast(centerFactorX, Float);
+            pivot.centerFactorY = cast(centerFactorY, Float);
+            pivot.usingFactor = true;
+            pivot.isUndefined = false;
             if (__dcNs != null) {
                 hSprite.smooth = __dcNs;
             }
@@ -59,28 +59,28 @@ class BeheadedHead extends tool.HeroHead {
         super.initHead(level_, layer);
         var dealWithIt: Bool = false;
         if (dealWithIt) {
-            var var7: Null<Int> = 0;
-            var var9: Null<Float> = 0.5;
-            var var10: Null<Float> = 0.5;
-            var parent2: h2d.Object = this.parent;
-            if (var10 == null) {
-                var10 = 0.0;
+            var n: Null<Int> = 0;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = 0.5;
+            var parent: h2d.Object = this.parent;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var9 == null) {
-                var9 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var7 == null) {
-                var7 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "glasses", var7);
-            if (parent2 != null) {
-                parent2.addChild(hSprite);
+            var hSprite: HSprite = new HSprite(Assets.gameElements, "glasses", n);
+            if (parent != null) {
+                parent.addChild(hSprite);
             }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var9, Float);
-            pivot2.centerFactorY = cast(var10, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
+            var pivot: SpritePivot = hSprite.pivot;
+            pivot.centerFactorX = cast(centerFactorX, Float);
+            pivot.centerFactorY = cast(centerFactorY, Float);
+            pivot.usingFactor = true;
+            pivot.isUndefined = false;
             if (__dcNs != null) {
                 hSprite.smooth = __dcNs;
             }
@@ -105,20 +105,20 @@ class BeheadedHead extends tool.HeroHead {
         }
         if (this.eye != null) {
             if (!this.customHead && homuncSkill != null) {
-                var eye2: HSprite;
-                eye2 = this.eye;
-                var var49: Bool;
-                var49 = !homuncSkill.isEnabled() || homuncSkill.canUse();
-                var color2: h3d.Vector;
-                color2 = eye2.color;
-                var var16: Null<Float>;
-                var16 = 1.0;
-                var var56: Int;
-                var56 = Std.int(cast(var16, Float) * 255.0) << 24 | (var49 ? 16760576 : 16711680);
-                color2.x = (var56 >> 16 & 255) / 255.0;
-                color2.y = (var56 >> 8 & 255) / 255.0;
-                color2.z = (var56 & 255) / 255.0;
-                color2.w = (var56 >>> 24) / 255.0;
+                var eye: HSprite;
+                eye = this.eye;
+                var flag: Bool;
+                flag = !homuncSkill.isEnabled() || homuncSkill.canUse();
+                var color: h3d.Vector;
+                color = eye.color;
+                var value: Null<Float>;
+                value = 1.0;
+                var n: Int;
+                n = Std.int(cast(value, Float) * 255.0) << 24 | (flag ? 16760576 : 16711680);
+                color.x = (n >> 16 & 255) / 255.0;
+                color.y = (n >> 8 & 255) / 255.0;
+                color.z = (n & 255) / 255.0;
+                color.w = (n >>> 24) / 255.0;
             }
             if (this.eye.visible && !this.cd.fastCheck.exists(1558183936) && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
                 var cd2: tool.Cooldown;
@@ -129,54 +129,54 @@ class BeheadedHead extends tool.HeroHead {
         }
     }
 
-    public override function mainFireFx(color1: Int, color0: Int): Void {
-        var var9: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+    public override function mainFireFx(color: Int, color0: Int): Void {
+        var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
-            var9 = null;
+            customHeadInfoCache = null;
         } else {
             if (this._customHeadInfoCache == null) {
                 this._customHeadInfoCache = Main.ME.user.getHeroHeadSkinInfos();
             }
             if (this.forcedCustomHead == null) {
-                var9 = this._customHeadInfoCache;
+                customHeadInfoCache = this._customHeadInfoCache;
             } else {
-                var9 = this.forcedCustomHead;
+                customHeadInfoCache = this.forcedCustomHead;
             }
         }
-        var var11: Bool;
-        if (var9 != null) {
-            var var10: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var flag: Bool;
+        if (customHeadInfoCache != null) {
+            var customHeadInfoCache2: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
-                var10 = null;
+                customHeadInfoCache2 = null;
             } else {
                 if (this._customHeadInfoCache == null) {
                     this._customHeadInfoCache = Main.ME.user.getHeroHeadSkinInfos();
                 }
                 if (this.forcedCustomHead == null) {
-                    var10 = this._customHeadInfoCache;
+                    customHeadInfoCache2 = this._customHeadInfoCache;
                 } else {
-                    var10 = this.forcedCustomHead;
+                    customHeadInfoCache2 = this.forcedCustomHead;
                 }
             }
-            var11 = var10.item != "BaseFlame";
+            flag = customHeadInfoCache2.item != "BaseFlame";
         } else {
-            var11 = false;
+            flag = false;
         }
-        if (var11) {
+        if (flag) {
             super.customHeadFx();
             return;
         }
         var homuncSkill: tool.mainSkills.Homunculus = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
         var cd2: tool.Cooldown = this.cd;
-        var var130: Float = 0.2 * this.cd.baseFps;
-        var var25: Bool;
+        var value: Float = 0.2 * this.cd.baseFps;
+        var flag2: Bool;
         if (cd2.fastCheck.exists(1027604480)) {
-            var25 = true;
+            flag2 = true;
         } else {
-            cd2._setF(1027604480, var130, false);
-            var25 = false;
+            cd2._setF(1027604480, value, false);
+            flag2 = false;
         }
-        if (!var25) {
+        if (!flag2) {
             FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), color0, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -222,15 +222,15 @@ class BeheadedHead extends tool.HeroHead {
         var rpOwner = this;
         var p: HParticle = rpOwner.pool.alloc(rpOwner.headAddSb, fxDirt, (rpOwner.forcedPos != null ? 1 : rpOwner.hero.dir * (Assets.checkBackFrames(rpOwner.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
         var rtChannelWeight124: Float = 1.0;
-        var var185: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var190: Float = var185 + (((color1 >>> 16) : UInt) - var185) * rtChannelWeight124;
-        p.r = Std.int((var190 > 0.0 ? var190 + 0.5 : (var190 < 0.0 ? var190 - 0.5 : 0.0))) / 255.0;
-        var var204: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var211: Float = var204 + (((color1 >>> 8 & 255) : UInt) - var204) * rtChannelWeight124;
-        p.g = Std.int((var211 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0))) / 255.0;
-        var var223: Float = (((16777215 : UInt) & 255) : UInt);
-        var var228: Float = var223 + (((color1 & 255) : UInt) - var223) * rtChannelWeight124;
-        p.b = Std.int((var228 > 0.0 ? var228 + 0.5 : (var228 < 0.0 ? var228 - 0.5 : 0.0))) / 255.0;
+        var value2: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value3: Float = value2 + (((color >>> 16) : UInt) - value2) * rtChannelWeight124;
+        p.r = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / 255.0;
+        var value4: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value5: Float = value4 + (((color >>> 8 & 255) : UInt) - value4) * rtChannelWeight124;
+        p.g = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
+        var value6: Float = (((16777215 : UInt) & 255) : UInt);
+        var value7: Float = value6 + (((color & 255) : UInt) - value6) * rtChannelWeight124;
+        p.b = Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
         p.rotation = rnd(0.0, 6.28);
@@ -243,15 +243,15 @@ class BeheadedHead extends tool.HeroHead {
         p.set_lifeS(rnd(0.5, 1.0));
         p = rpOwner.pool.alloc(rpOwner.headAddSb, fxDirt, (rpOwner.forcedPos != null ? 1 : rpOwner.hero.dir * (Assets.checkBackFrames(rpOwner.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
         var rtChannelWeight160: Float = 1.0;
-        var var295: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var301: Float = var295 + (((color1 >>> 16) : UInt) - var295) * rtChannelWeight160;
-        p.r = Std.int((var301 > 0.0 ? var301 + 0.5 : (var301 < 0.0 ? var301 - 0.5 : 0.0))) / 255.0;
-        var var316: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var324: Float = var316 + (((color1 >>> 8 & 255) : UInt) - var316) * rtChannelWeight160;
-        p.g = Std.int((var324 > 0.0 ? var324 + 0.5 : (var324 < 0.0 ? var324 - 0.5 : 0.0))) / 255.0;
-        var var337: Float = (((16777215 : UInt) & 255) : UInt);
-        var var343: Float = var337 + (((color1 & 255) : UInt) - var337) * rtChannelWeight160;
-        p.b = Std.int((var343 > 0.0 ? var343 + 0.5 : (var343 < 0.0 ? var343 - 0.5 : 0.0))) / 255.0;
+        var value8: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value9: Float = value8 + (((color >>> 16) : UInt) - value8) * rtChannelWeight160;
+        p.r = Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) / 255.0;
+        var value10: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value11: Float = value10 + (((color >>> 8 & 255) : UInt) - value10) * rtChannelWeight160;
+        p.g = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
+        var value12: Float = (((16777215 : UInt) & 255) : UInt);
+        var value13: Float = value12 + (((color & 255) : UInt) - value12) * rtChannelWeight160;
+        p.b = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
         p.rotation = rnd(0.0, 6.28);
@@ -264,15 +264,15 @@ class BeheadedHead extends tool.HeroHead {
         p.set_lifeS(rnd(0.5, 1.0));
         p = rpOwner.pool.alloc(rpOwner.headAddSb, fxDirt, (rpOwner.forcedPos != null ? 1 : rpOwner.hero.dir * (Assets.checkBackFrames(rpOwner.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
         var rtChannelWeight196: Float = 1.0;
-        var var411: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var417: Float = var411 + (((color1 >>> 16) : UInt) - var411) * rtChannelWeight196;
-        p.r = Std.int((var417 > 0.0 ? var417 + 0.5 : (var417 < 0.0 ? var417 - 0.5 : 0.0))) / 255.0;
-        var var432: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var440: Float = var432 + (((color1 >>> 8 & 255) : UInt) - var432) * rtChannelWeight196;
-        p.g = Std.int((var440 > 0.0 ? var440 + 0.5 : (var440 < 0.0 ? var440 - 0.5 : 0.0))) / 255.0;
-        var var453: Float = (((16777215 : UInt) & 255) : UInt);
-        var var459: Float = var453 + (((color1 & 255) : UInt) - var453) * rtChannelWeight196;
-        p.b = Std.int((var459 > 0.0 ? var459 + 0.5 : (var459 < 0.0 ? var459 - 0.5 : 0.0))) / 255.0;
+        var value14: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value15: Float = value14 + (((color >>> 16) : UInt) - value14) * rtChannelWeight196;
+        p.r = Std.int((value15 > 0.0 ? value15 + 0.5 : (value15 < 0.0 ? value15 - 0.5 : 0.0))) / 255.0;
+        var value16: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value17: Float = value16 + (((color >>> 8 & 255) : UInt) - value16) * rtChannelWeight196;
+        p.g = Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0))) / 255.0;
+        var value18: Float = (((16777215 : UInt) & 255) : UInt);
+        var value19: Float = value18 + (((color & 255) : UInt) - value18) * rtChannelWeight196;
+        p.b = Std.int((value19 > 0.0 ? value19 + 0.5 : (value19 < 0.0 ? value19 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
         p.rotation = rnd(0.0, 6.28);
@@ -285,22 +285,22 @@ class BeheadedHead extends tool.HeroHead {
         p.set_lifeS(rnd(0.5, 1.0));
         p = rpOwner.pool.alloc(rpOwner.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
         var rtChannelWeight220: Float = 1.0;
-        var var518: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var524: Float = var518 + (((color0 >>> 16) : UInt) - var518) * rtChannelWeight220;
-        p.r = Std.int((var524 > 0.0 ? var524 + 0.5 : (var524 < 0.0 ? var524 - 0.5 : 0.0))) / 255.0;
-        var var539: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var547: Float = var539 + (((color0 >>> 8 & 255) : UInt) - var539) * rtChannelWeight220;
-        p.g = Std.int((var547 > 0.0 ? var547 + 0.5 : (var547 < 0.0 ? var547 - 0.5 : 0.0))) / 255.0;
-        var var560: Float = (((16777215 : UInt) & 255) : UInt);
-        var var566: Float = var560 + (((color0 & 255) : UInt) - var560) * rtChannelWeight220;
-        p.b = Std.int((var566 > 0.0 ? var566 + 0.5 : (var566 < 0.0 ? var566 - 0.5 : 0.0))) / 255.0;
+        var value20: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value21: Float = value20 + (((color0 >>> 16) : UInt) - value20) * rtChannelWeight220;
+        p.r = Std.int((value21 > 0.0 ? value21 + 0.5 : (value21 < 0.0 ? value21 - 0.5 : 0.0))) / 255.0;
+        var value22: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value23: Float = value22 + (((color0 >>> 8 & 255) : UInt) - value22) * rtChannelWeight220;
+        p.g = Std.int((value23 > 0.0 ? value23 + 0.5 : (value23 < 0.0 ? value23 - 0.5 : 0.0))) / 255.0;
+        var value24: Float = (((16777215 : UInt) & 255) : UInt);
+        var value25: Float = value24 + (((color0 & 255) : UInt) - value24) * rtChannelWeight220;
+        p.b = Std.int((value25 > 0.0 ? value25 + 0.5 : (value25 < 0.0 ? value25 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
-        var var585: Int = irnd(1, 2);
-        p.scaleX = p.scaleY = var585;
-        var var590: Float = rnd(0.0, 0.4);
-        var var597: Float = Math.atan2(0.0 - p.y, 0.0 - p.x);
-        p.dx = -Math.cos(var597) * var590;
-        p.dy = -Math.sin(var597) * var590;
+        var irnd2: Int = irnd(1, 2);
+        p.scaleX = p.scaleY = irnd2;
+        var rnd2: Float = rnd(0.0, 0.4);
+        var value26: Float = Math.atan2(0.0 - p.y, 0.0 - p.x);
+        p.dx = -Math.cos(value26) * rnd2;
+        p.dy = -Math.sin(value26) * rnd2;
         p.gx = rnd(0.0, 0.1);
         p.gy = -rnd(0.2, 0.26);
         p.frictX = p.frictY = 0.9;
@@ -311,22 +311,22 @@ class BeheadedHead extends tool.HeroHead {
         p.onUpdate = rpOwner._headPartUpdate;
         p = rpOwner.pool.alloc(rpOwner.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
         var rtChannelWeight251: Float = 1.0;
-        var var647: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var var653: Float = var647 + (((color0 >>> 16) : UInt) - var647) * rtChannelWeight251;
-        p.r = Std.int((var653 > 0.0 ? var653 + 0.5 : (var653 < 0.0 ? var653 - 0.5 : 0.0))) / 255.0;
-        var var668: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var var676: Float = var668 + (((color0 >>> 8 & 255) : UInt) - var668) * rtChannelWeight251;
-        p.g = Std.int((var676 > 0.0 ? var676 + 0.5 : (var676 < 0.0 ? var676 - 0.5 : 0.0))) / 255.0;
-        var var689: Float = (((16777215 : UInt) & 255) : UInt);
-        var var695: Float = var689 + (((color0 & 255) : UInt) - var689) * rtChannelWeight251;
-        p.b = Std.int((var695 > 0.0 ? var695 + 0.5 : (var695 < 0.0 ? var695 - 0.5 : 0.0))) / 255.0;
+        var value27: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var value28: Float = value27 + (((color0 >>> 16) : UInt) - value27) * rtChannelWeight251;
+        p.r = Std.int((value28 > 0.0 ? value28 + 0.5 : (value28 < 0.0 ? value28 - 0.5 : 0.0))) / 255.0;
+        var value29: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var value30: Float = value29 + (((color0 >>> 8 & 255) : UInt) - value29) * rtChannelWeight251;
+        p.g = Std.int((value30 > 0.0 ? value30 + 0.5 : (value30 < 0.0 ? value30 - 0.5 : 0.0))) / 255.0;
+        var value31: Float = (((16777215 : UInt) & 255) : UInt);
+        var value32: Float = value31 + (((color0 & 255) : UInt) - value31) * rtChannelWeight251;
+        p.b = Std.int((value32 > 0.0 ? value32 + 0.5 : (value32 < 0.0 ? value32 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
-        var var714: Int = irnd(1, 2);
-        p.scaleX = p.scaleY = var714;
-        var var719: Float = rnd(0.0, 0.4);
-        var var726: Float = Math.atan2(0.0 - p.y, 0.0 - p.x);
-        p.dx = -Math.cos(var726) * var719;
-        p.dy = -Math.sin(var726) * var719;
+        var irnd3: Int = irnd(1, 2);
+        p.scaleX = p.scaleY = irnd3;
+        var rnd3: Float = rnd(0.0, 0.4);
+        var value33: Float = Math.atan2(0.0 - p.y, 0.0 - p.x);
+        p.dx = -Math.cos(value33) * rnd3;
+        p.dy = -Math.sin(value33) * rnd3;
         p.gx = rnd(0.0, 0.1);
         p.gy = -rnd(0.2, 0.26);
         p.frictX = p.frictY = 0.9;
@@ -364,7 +364,7 @@ class BeheadedHead extends tool.HeroHead {
             deg = MLib.toDeg;
             cos = Math.cos;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
-            var var71: tool.FxTileCache.FxTile = assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)];
+            var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)];
             var eyeColor: Int = 13049661;
             clamp = MLib.fclamp;
             ceil = MLib.ceil;
@@ -376,42 +376,42 @@ class BeheadedHead extends tool.HeroHead {
             PI = 3.141592653589793;
             GRID = 24;
             var heroHead: tool.heroHeads.BeheadedHead = this;
-            fxDotWhite = var71;
+            fxDotWhite = fxDotWhite2;
 
             var i: Int = 0;
             while (i < 3) {
                 i++;
                 p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 1.7, true) + heroHead.eyeDir * 4.0, 1.0 + rnd(0.0, 1.7, true), (null : { var __alloc: Int; }), null);
                 var rtChannelWeight341: Float = 1.0;
-                var var794: Float = (((16777215 : UInt) >>> 16) : UInt);
-                var var799: Float = (((eyeColor >>> 16) : UInt) - var794) * rtChannelWeight341;
-                var var800: Float = var794 + var799;
-                p.r = Std.int((var800 > 0.0 ? var800 + 0.5 : (var800 < 0.0 ? var800 - 0.5 : 0.0))) / 255.0;
-                var var815: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                var var823: Float = var815 + (((eyeColor >>> 8 & 255) : UInt) - var815) * rtChannelWeight341;
-                p.g = Std.int((var823 > 0.0 ? var823 + 0.5 : (var823 < 0.0 ? var823 - 0.5 : 0.0))) / 255.0;
-                var var836: Float = (((16777215 : UInt) & 255) : UInt);
-                var var841: Float = (((eyeColor & 255) : UInt) - var836) * rtChannelWeight341;
-                var var842: Float = var836 + var841;
-                p.b = Std.int((var842 > 0.0 ? var842 + 0.5 : (var842 < 0.0 ? var842 - 0.5 : 0.0))) / 255.0;
-                var var855: Float = rnd(0.3, 0.5);
+                var value34: Float = (((16777215 : UInt) >>> 16) : UInt);
+                var value35: Float = (((eyeColor >>> 16) : UInt) - value34) * rtChannelWeight341;
+                var value36: Float = value34 + value35;
+                p.r = Std.int((value36 > 0.0 ? value36 + 0.5 : (value36 < 0.0 ? value36 - 0.5 : 0.0))) / 255.0;
+                var value37: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                var value38: Float = value37 + (((eyeColor >>> 8 & 255) : UInt) - value37) * rtChannelWeight341;
+                p.g = Std.int((value38 > 0.0 ? value38 + 0.5 : (value38 < 0.0 ? value38 - 0.5 : 0.0))) / 255.0;
+                var value39: Float = (((16777215 : UInt) & 255) : UInt);
+                var value40: Float = (((eyeColor & 255) : UInt) - value39) * rtChannelWeight341;
+                var value41: Float = value39 + value40;
+                p.b = Std.int((value41 > 0.0 ? value41 + 0.5 : (value41 < 0.0 ? value41 - 0.5 : 0.0))) / 255.0;
+                var rnd4: Float = rnd(0.3, 0.5);
                 var heroSpr: HSprite = heroHead.hero.spr;
 
-                p.setFadeS(var855 * heroSpr.alpha, 0.1, 0.5);
+                p.setFadeS(rnd4 * heroSpr.alpha, 0.1, 0.5);
                 p.scaleX = p.scaleY = rnd(1.0, 2.0);
                 p.gy = -rnd(0.02, 0.08);
-                var var874: Float = rnd(0.0, 0.1, true);
-                p.dr = var874;
+                var rnd5: Float = rnd(0.0, 0.1, true);
+                p.dr = rnd5;
                 p.frictX = p.frictY = 0.9;
                 p.rotation = rnd(0.0, 6.28);
                 p.scaleMul = 0.97;
                 p.set_lifeS(rnd(0.2, 0.5));
                 if (this.isMoving) {
-                    var var888: Float = p.maxAlpha * 0.75;
-                    if (var888 < p.a) {
-                        p.a = var888;
+                    var a: Float = p.maxAlpha * 0.75;
+                    if (a < p.a) {
+                        p.a = a;
                     }
-                    p.maxAlpha = var888;
+                    p.maxAlpha = a;
                     p.gy = 0.0;
                     p.mulLife(0.5);
                 }

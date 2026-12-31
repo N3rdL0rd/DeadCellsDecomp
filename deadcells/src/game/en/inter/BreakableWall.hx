@@ -40,13 +40,13 @@ class BreakableWall extends en.Interactive {
         this.setAffectS(25, 99999.0);
         this.setAffectS(76, 99999.0);
         var halfWid: Int = Std.int(this.cwid / 2.0);
-        var chei2: Int = this.chei;
-        for (dy in 0...chei2) {
+        var chei: Int = this.chei;
+        for (dy in 0...chei) {
             lvl.map.addSpot(20, this.cx - halfWid - 1, this.cy - this.chei + dy);
             lvl.map.addSpot(19, this.cx + halfWid, this.cy - this.chei + dy);
-            var cwid2: Int;
-            cwid2 = this.cwid;
-            for (dx in 0...cwid2) {
+            var cwid: Int;
+            cwid = this.cwid;
+            for (dx in 0...cwid) {
                 x = Std.int(this.cx + dx - this.cwid / 2.0);
                 y = this.cy - this.chei + dy;
                 var lvlMap2: LevelMap;
@@ -59,11 +59,11 @@ class BreakableWall extends en.Interactive {
                 cdat = cdat | 128;
                 var lvlMap: LevelMap;
                 lvlMap = lvl.map;
-                var collisions2: Array<Int>;
-                collisions2 = cast lvlMap.collisions;
+                var collisions: Array<Int>;
+                collisions = cast lvlMap.collisions;
                 var wid3: Int;
                 wid3 = lvlMap.wid;
-                collisions2[x + y * lvlMap.wid] = cdat;
+                collisions[x + y * lvlMap.wid] = cdat;
             }
         }
     }
@@ -79,39 +79,39 @@ class BreakableWall extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         this.root = new h2d.Object(null);
-        var var65: Int = this.cwid * this.chei;
-        var var6: Array<HSprite> = ([] : Array<HSprite>);
-        if (var65 > 0) {
-            var6[var65 - 1] = cast null;
+        var n: Int = this.cwid * this.chei;
+        var blocks: Array<HSprite> = ([] : Array<HSprite>);
+        if (n > 0) {
+            blocks[n - 1] = cast null;
         }
-        this.blocks = var6;
+        this.blocks = blocks;
         this._level.scroller.addChildAt(this.root, Const.DP_FOREGROUND_BG);
         var mobInfo: Rows.MobRow = Data.mob.byId.get("ExplosiveBarrel");
         this.canGlowInner1 = cast(mobInfo.glowInnerColor, Int);
         this.canGlowInner2 = cast(mobInfo.flesh1, Int);
-        var var72: Null<Int> = 0;
-        var var23: Null<Float> = 0.5;
-        var var24: Null<Float> = 0.5;
+        var n2: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var rtSpriteSmooth25: Null<Bool> = null;
-        var rtSpriteParent25: h2d.Object = null;
-        if (var24 == null) {
-            var24 = 0.0;
+        var rtSpriteParent: h2d.Object = null;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var23 == null) {
-            var23 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var72 == null) {
-            var72 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "breakableWallPipe", var72);
-        if (rtSpriteParent25 != null) {
-            rtSpriteParent25.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(this._level.slib, "breakableWallPipe", n2);
+        if (rtSpriteParent != null) {
+            rtSpriteParent.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var23, Float);
-        pivot2.centerFactorY = cast(var24, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (rtSpriteSmooth25 != null) {
             hSprite.smooth = rtSpriteSmooth25;
         }
@@ -132,21 +132,21 @@ class BreakableWall extends en.Interactive {
                 isSide = x == 0 || x == this.cwid - 1;
                 var tile: HSprite;
                 if (isSide) {
-                    var slib2: SpriteLib;
-                    slib2 = this._level.slib;
-                    var rtSpriteRandom62: ((Int) -> Int) = null;
+                    var slib: SpriteLib;
+                    slib = this._level.slib;
+                    var rtSpriteRandom: ((Int) -> Int) = null;
                     var root3: h2d.Object;
                     root3 = this.root;
-                    var rtSpriteZero62: Int = 0;
-                    if (rtSpriteZero62 < 0 || !slib2.groups.exists("stoneWall") || (slib2.groups.get("stoneWall") : LibGroup).frames.length <= rtSpriteZero62) {
+                    var rtSpriteZero: Int = 0;
+                    if (rtSpriteZero < 0 || !slib.groups.exists("stoneWall") || (slib.groups.get("stoneWall") : LibGroup).frames.length <= rtSpriteZero) {
                         throw "Unknown group " + "stoneWall";
                     }
-                    var var148: Null<Int> = (rtSpriteRandom62 == null ? Std.random : rtSpriteRandom62)((slib2.groups.get("stoneWall") : LibGroup).frames.length);
+                    var n3: Null<Int> = (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((slib.groups.get("stoneWall") : LibGroup).frames.length);
                     var rtSpriteSmooth75: Null<Bool> = null;
-                    if (var148 == null) {
-                        var148 = 0;
+                    if (n3 == null) {
+                        n3 = 0;
                     }
-                    tile = new HSprite(slib2, "stoneWall", var148);
+                    tile = new HSprite(slib, "stoneWall", n3);
                     if (root3 != null) {
                         root3.addChild(tile);
                     }
@@ -197,13 +197,13 @@ class BreakableWall extends en.Interactive {
     }
 
     public override function disposeGfx(): Void {
-        var root2: h2d.Object = this.root;
-        if (root2 != null && root2.parent != null) {
-            root2.parent.removeChild(root2);
+        var root: h2d.Object = this.root;
+        if (root != null && root.parent != null) {
+            root.parent.removeChild(root);
         }
-        var canister2: HSprite = this.canister;
-        if (canister2 != null && canister2.parent != null) {
-            canister2.parent.removeChild(canister2);
+        var canister: HSprite = this.canister;
+        if (canister != null && canister.parent != null) {
+            canister.parent.removeChild(canister);
         }
         super.disposeGfx();
     }
@@ -213,27 +213,27 @@ class BreakableWall extends en.Interactive {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
-        var var3: Int;
+        var dir: Int;
         if (a.carrier != null) {
-            var var6: Entity = (a.carrier != null ? a.carrier : a.source);
-            var3 = var6.dir;
+            var carrier: Entity = (a.carrier != null ? a.carrier : a.source);
+            dir = carrier.dir;
         } else {
-            var3 = a.dirSourceToTarget();
+            dir = a.dirSourceToTarget();
         }
-        this.lastHitDir = var3;
+        this.lastHitDir = dir;
     }
 
     public override function onDie(): Void {
         super.onDie();
         this.visible = false;
         var halfWid: Int = Std.int(this.cwid / 2.0);
-        var chei2: Int = this.chei;
-        for (dy in 0...chei2) {
+        var chei: Int = this.chei;
+        for (dy in 0...chei) {
             this._level.map.removeSpot(20, this.cx - halfWid - 1, this.cy - this.chei + dy);
             this._level.map.removeSpot(19, this.cx + halfWid, this.cy - this.chei + dy);
-            var cwid2: Int;
-            cwid2 = this.cwid;
-            for (dx in 0...cwid2) {
+            var cwid: Int;
+            cwid = this.cwid;
+            for (dx in 0...cwid) {
                 var x: Int;
                 x = Std.int(this.cx + dx - this.cwid / 2.0);
                 var y: Int;
@@ -249,13 +249,13 @@ class BreakableWall extends en.Interactive {
                 cdat = cdat & -3;
                 var map2: LevelMap;
                 map2 = this._level.map;
-                var collisions2: Array<Int>;
-                collisions2 = cast map2.collisions;
+                var collisions: Array<Int>;
+                collisions = cast map2.collisions;
                 var wid3: Int;
                 wid3 = map2.wid;
-                var var75: Int;
-                var75 = x + y * map2.wid;
-                collisions2[var75] = cdat;
+                var n: Int;
+                n = x + y * map2.wid;
+                collisions[n] = cdat;
                 var e: en.GroundPart;
                 e = new en.GroundPart(this._level, x, y, null, false, false);
                 e.init();
@@ -283,16 +283,16 @@ class BreakableWall extends en.Interactive {
             for (i in 0...this.blocks.length) {
                 var x: Float;
                 x = (this.cx + this.xr) * 24.0 - this.cwid * 24 * 0.5 + (i % (this.cwid : Int) + 0.5) * 24.0 - this.root.x;
-                var var12: HSprite;
-                var12 = this.blocks[i];
-                var random2: Float;
-                random2 = Math.random();
-                var12.x = x + random2 * this.shake;
+                var block: HSprite;
+                block = this.blocks[i];
+                var random: Float;
+                random = Math.random();
+                block.x = x + random * this.shake;
             }
         }
-        var canister2: HSprite = this.canister;
-        canister2.x = (this.cx + this.xr) * 24.0;
-        canister2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var canister: HSprite = this.canister;
+        canister.x = (this.cx + this.xr) * 24.0;
+        canister.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         this.glowRatio += 0.02;
         if (this.glowRatio >= Math.PI) {
             this.glowRatio = 0.0;
@@ -302,17 +302,17 @@ class BreakableWall extends en.Interactive {
             var colorDataKey: Null<Int> = colorData.key;
             var canGlowInner22: Int = this.canGlowInner2;
             var canGlowInner12: Int = this.canGlowInner1;
-            var var122: Float = Math.sin(this.glowRatio);
-            var var124: Float = ((canGlowInner22 >>> 16 : UInt));
-            var var130: Float = var124 + ((((canGlowInner12 >>> 16 : UInt))) - var124) * var122;
-            var var135: Float = ((canGlowInner22 >>> 8 & 255 : UInt));
-            var var142: Float = var135 + ((((canGlowInner12 >>> 8 & 255 : UInt))) - var135) * var122;
-            var var145: Float = (canGlowInner22 & 255 : UInt);
-            var var31: Float = var145 + (((canGlowInner12 & 255 : UInt)) - var145) * var122;
-            var var151: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var var35: { var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; } = { key: colorDataKey, inner: Std.int((var130 > 0.0 ? var130 + 0.5 : (var130 < 0.0 ? var130 - 0.5 : 0.0))) << 16 | Std.int((var142 > 0.0 ? var142 + 0.5 : (var142 < 0.0 ? var142 - 0.5 : 0.0))) << 8 | Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))), outer: colorData.outer };
-            var151[0] = cast var35;
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var151);
+            var value: Float = Math.sin(this.glowRatio);
+            var value2: Float = ((canGlowInner22 >>> 16 : UInt));
+            var value3: Float = value2 + ((((canGlowInner12 >>> 16 : UInt))) - value2) * value;
+            var value4: Float = ((canGlowInner22 >>> 8 & 255 : UInt));
+            var value5: Float = value4 + ((((canGlowInner12 >>> 8 & 255 : UInt))) - value4) * value;
+            var value6: Float = (canGlowInner22 & 255 : UInt);
+            var value7: Float = value6 + (((canGlowInner12 & 255 : UInt)) - value6) * value;
+            var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            var info: { var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; } = { key: colorDataKey, inner: Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))), outer: colorData.outer };
+            nativeArray[0] = cast info;
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
             this.canGlow.setGlowDatas(colorsData);
         }
     }

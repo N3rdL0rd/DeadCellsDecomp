@@ -39,10 +39,10 @@ class ScrollingParallax extends Process {
     }
 
     public function generateParallaxes(repeatCount: Int): Void {
-        var var4: Int = repeatCount + 1;
-        for (i in 1...var4) {
-            var dir2: ScrollingDir;
-            dir2 = this.dir;
+        var n: Int = repeatCount + 1;
+        for (i in 1...n) {
+            var dir: ScrollingDir;
+            dir = this.dir;
             var p: Parallax;
             p = this.lDisp.generateParallax(this.lastParallax.inf);
             p.y = this.lastParallax.p.y - this.parralaxHeight * i;
@@ -50,8 +50,8 @@ class ScrollingParallax extends Process {
             lastParallaxInf2 = this.lastParallax.inf;
             var lastParallaxInf: Rows.LevelParallaxRow;
             lastParallaxInf = this.lastParallax.inf;
-            var props2: Rows.LevelParallaxRowProps;
-            props2 = lastParallaxInf.props;
+            var props: Rows.LevelParallaxRowProps;
+            props = lastParallaxInf.props;
             var newPar: ScrollingParallaxData;
             newPar = new ScrollingParallaxData(p, lastParallaxInf2, cast(lastParallaxInf.props.scrollY, Float));
             this.scrollingParallaxes.push(newPar);
@@ -61,7 +61,7 @@ class ScrollingParallax extends Process {
     public function rePosParallax(scrollingObj: ScrollingParallaxData): Void {
         var bounds: h2d.col.Bounds = this.lDisp.getParallaxBounds(scrollingObj.inf);
         var positionBounds: h2d.col.Bounds = (bounds != null ? bounds : this.lvl.map.bounds);
-        var dir2: ScrollingDir = this.dir;
+        var dir: ScrollingDir = this.dir;
         var scrollingObjP: Parallax = scrollingObj.p;
         scrollingObjP.x = (positionBounds.xMax - positionBounds.xMin) * scrollingObj.inf.position.levelX + cast(scrollingObj.inf.position.offsetX, Int);
         scrollingObjP.y = this.lastParallax.p.y + this.parralaxHeight;
@@ -73,8 +73,8 @@ class ScrollingParallax extends Process {
             return;
         }
         for (toScroll in this.scrollingParallaxes) {
-            var dir2: ScrollingDir;
-            dir2 = this.dir;
+            var dir: ScrollingDir;
+            dir = this.dir;
             if (toScroll.p.y < this.replaceYLimit) {
                 this.rePosParallax(toScroll);
             }

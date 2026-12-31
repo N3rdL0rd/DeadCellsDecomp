@@ -45,9 +45,9 @@ class Librarian extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Librarian.atlas");
-        var var6: Int = Const.DP_FOREGROUND;
+        var dpForeground: Int = Const.DP_FOREGROUND;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, var6, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Librarian0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Librarian0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
@@ -66,9 +66,9 @@ class Librarian extends en.Mob {
             fxLaserBeamPivot.centerFactorY = 0.5;
             fxLaserBeamPivot.usingFactor = true;
             fxLaserBeamPivot.isUndefined = false;
-            var loop2: AnimManager = this.fxLaserBeam.get_anim().play("fxLaserLoad", null, null).loop(null);
-            if (!loop2.destroyed && loop2.stack.length > 0) {
-                loop2.stack[loop2.stack.length - 1].speed = 0.5;
+            var loop: AnimManager = this.fxLaserBeam.get_anim().play("fxLaserLoad", null, null).loop(null);
+            if (!loop.destroyed && loop.stack.length > 0) {
+                loop.stack[loop.stack.length - 1].speed = 0.5;
             }
             this._level.scroller.addChildAt(this.fxLaserBeam, this.curLayer);
         }
@@ -91,45 +91,45 @@ class Librarian extends en.Mob {
         this.fxPentacle = this._level.fx.librarianPentacle(this.sbFx, this);
         this.laserBeamSkill.playChargeSfx(null, null);
         announced = false;
-        var var23: en.mob.Librarian = this;
-        var23.curLaser--;
+        var this2: en.mob.Librarian = this;
+        this2.curLaser--;
         return;
     };
         this.laserBeamSkill.dynOnCharging = (this_) -> {
-        var var33: Float;
-        var var11: Bool;
-        var var19: Bool;
+        var framesToSec: Float;
+        var flag: Bool;
+        var flag2: Bool;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var var75: Float;
+        var value: Float;
         var relativeTo2: Entity;
-        var var89: Float;
+        var value2: Float;
         var relativeTo3: Entity;
         var relativeTo4: Entity;
-        var var6: Bool = announced;
-        if (!var6) {
+        var announced2: Bool = announced;
+        if (!announced2) {
             var laserBeamSkill2: OldSkill = this.laserBeamSkill;
             if (laserBeamSkill2.chargeF > 0.0) {
-                var33 = laserBeamSkill2.framesToSec(laserBeamSkill2.chargeF);
+                framesToSec = laserBeamSkill2.framesToSec(laserBeamSkill2.chargeF);
             } else {
-                var33 = 0.0;
+                framesToSec = 0.0;
             }
-            var11 = var33 <= 0.32;
+            flag = framesToSec <= 0.32;
         } else {
-            var11 = false;
+            flag = false;
         }
-        if (var11) {
+        if (flag) {
             announced = true;
             this._level.fx.attackAnnounce(this);
         }
         var cd2: tool.Cooldown = this.cd;
-        var var47: Float = 0.01 * this.cd.baseFps;
+        var value3: Float = 0.01 * this.cd.baseFps;
         if (cd2.fastCheck.exists(2080374784)) {
-            var19 = true;
+            flag2 = true;
         } else {
-            var var52: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
+            var frames: Float = Math.ffloor(value3 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(2080374784);
-            if (get2 == null || !(var52 < get2.frames) || !false) {
-                if (var52 <= 0.0 && get2 != null) {
+            if (get2 == null || !(frames < get2.frames) || !false) {
+                if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -137,41 +137,41 @@ class Librarian extends en.Mob {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var52;
+                        get2.frames = frames;
                     } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(2080374784, var52);
+                        cdInst = new tool.Cooldown.ToolCdInst(2080374784, frames);
                         cd2.fastCheck.set(2080374784, cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
             }
-            var19 = false;
+            flag2 = false;
         }
-        if (!var19) {
+        if (!flag2) {
             var fx2: Fx = this._level.fx;
             var laserBeamArea2: tool.Area = this.laserBeamArea;
             if (laserBeamArea2.relativeTo == null) {
-                var75 = laserBeamArea2.x;
+                value = laserBeamArea2.x;
             } else {
                 relativeTo2 = laserBeamArea2.relativeTo;
-                var75 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
             }
             var laserBeamArea3: tool.Area = this.laserBeamArea;
             if (laserBeamArea3.relativeTo == null) {
-                var89 = laserBeamArea3.y;
+                value2 = laserBeamArea3.y;
             } else {
                 if (laserBeamArea3.relativeTo.affects[0].length > 0) {
                     relativeTo3 = laserBeamArea3.relativeTo;
-                    var89 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - laserBeamArea3.relativeTo.hei * 0.5 + laserBeamArea3.y;
+                    value2 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - laserBeamArea3.relativeTo.hei * 0.5 + laserBeamArea3.y;
                 } else {
                     relativeTo4 = laserBeamArea3.relativeTo;
-                    var89 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + laserBeamArea3.y;
+                    value2 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + laserBeamArea3.y;
                 }
             }
-            var var126: Float = var89 - laserBeamArea3.heiPx * 0.5;
-            var var132: Float = (this.cx + this.xr) * 24.0;
-            var var138: Int = this.getGround() * 24;
-            fx2.collectorChargeLaserBeam(this, var75, var126, var132, var138, 14477078, 16733440);
+            var value4: Float = value2 - laserBeamArea3.heiPx * 0.5;
+            var value5: Float = (this.cx + this.xr) * 24.0;
+            var n: Int = this.getGround() * 24;
+            fx2.collectorChargeLaserBeam(this, value, value4, value5, n, 14477078, 16733440);
         }
         return;
     };
@@ -184,47 +184,47 @@ class Librarian extends en.Mob {
         var cdInst: tool.Cooldown.ToolCdInst;
         var o: tool.Team.TeamIterator;
 
-        var var93: Float;
+        var value6: Float;
         var relativeTo2: Entity;
-        var var122: Float;
+        var value7: Float;
         var relativeTo3: Entity;
 
-        var var153: Float;
+        var value8: Float;
         var relativeTo4: Entity;
         var relativeTo5: Entity;
 
-        var var212: Float;
+        var value9: Float;
         var relativeTo6: Entity;
         var relativeTo7: Entity;
 
-        var var274: Float;
+        var value10: Float;
         var relativeTo8: Entity;
-        var var300: Float;
+        var value11: Float;
         var relativeTo9: Entity;
 
-        var var327: Float;
+        var value12: Float;
         var relativeTo10: Entity;
         var relativeTo11: Entity;
 
-        var var382: Float;
+        var value13: Float;
         var relativeTo12: Entity;
         var relativeTo13: Entity;
-        var var440: Float;
+        var value14: Float;
         var relativeTo14: Entity;
-        var var456: Float;
+        var value15: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
 
-        var var536: Float;
+        var value16: Float;
         var relativeTo17: Entity;
-        var var566: Float;
+        var value17: Float;
         var relativeTo18: Entity;
 
-        var var597: Float;
+        var value18: Float;
         var relativeTo19: Entity;
         var relativeTo20: Entity;
 
-        var var655: Float;
+        var value19: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
         if (this.fxPentacle != null) {
@@ -239,198 +239,198 @@ class Librarian extends en.Mob {
         if (this._team == null) {
             o = null;
         } else {
-            var var82: tool.Team = this._team;
-            o = var82.opponentsIterator.reset(var82);
+            var team: tool.Team = this._team;
+            o = team.opponentsIterator.reset(team);
         }
         while (o.hasNext()) {
             var o1 = o.next();
             var laserBeamArea2: tool.Area = this.laserBeamArea;
-            var var90: Bool;
-            if (o1.life <= 0 || o1.destroyed) { var90 = false; } else {
+            var flag3: Bool;
+            if (o1.life <= 0 || o1.destroyed) { flag3 = false; } else {
                 if (o1.useRectHitbox) {
                     if (laserBeamArea2.isCircle) {
                         if (laserBeamArea2.relativeTo == null) {
-                            var93 = laserBeamArea2.x;
+                            value6 = laserBeamArea2.x;
                         } else {
                             relativeTo2 = laserBeamArea2.relativeTo;
-                            var93 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                            value6 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
-                        var var43: Bool;
-                        if (var93 >= (o1.cx + o1.xr) * 24.0 - o1.radius - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        var flag4: Bool;
+                        if (value6 >= (o1.cx + o1.xr) * 24.0 - o1.radius - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             if (laserBeamArea2.relativeTo == null) {
-                                var122 = laserBeamArea2.x;
+                                value7 = laserBeamArea2.x;
                             } else {
                                 relativeTo3 = laserBeamArea2.relativeTo;
-                                var122 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                                value7 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            var43 = var122 < (o1.cx + o1.xr) * 24.0 + o1.radius + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag4 = value7 < (o1.cx + o1.xr) * 24.0 + o1.radius + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var43 = false;
+                            flag4 = false;
                         }
-                        var var46: Bool;
-                        if (var43) {
+                        var flag5: Bool;
+                        if (flag4) {
                             if (laserBeamArea2.relativeTo == null) {
-                                var153 = laserBeamArea2.y;
+                                value8 = laserBeamArea2.y;
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo4 = laserBeamArea2.relativeTo;
-                                    var153 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value8 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo5 = laserBeamArea2.relativeTo;
-                                    var153 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + laserBeamArea2.y;
+                                    value8 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            var46 = var153 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag5 = value8 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var46 = false;
+                            flag5 = false;
                         }
-                        if (var46) {
+                        if (flag5) {
                             if (laserBeamArea2.relativeTo == null) {
-                                var212 = laserBeamArea2.y;
+                                value9 = laserBeamArea2.y;
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo6 = laserBeamArea2.relativeTo;
-                                    var212 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value9 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo7 = laserBeamArea2.relativeTo;
-                                    var212 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea2.y;
+                                    value9 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            var90 = var212 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value9 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var90 = false;
+                            flag3 = false;
                         }
                     } else {
                         if (laserBeamArea2.relativeTo == null) {
-                            var274 = laserBeamArea2.x;
+                            value10 = laserBeamArea2.x;
                         } else {
                             relativeTo8 = laserBeamArea2.relativeTo;
-                            var274 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                            value10 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
-                        var var325: Bool;
-                        if (var274 >= (o1.cx + o1.xr) * 24.0 - o1.radius - laserBeamArea2.widPx * 0.5) {
+                        var flag6: Bool;
+                        if (value10 >= (o1.cx + o1.xr) * 24.0 - o1.radius - laserBeamArea2.widPx * 0.5) {
                             if (laserBeamArea2.relativeTo == null) {
-                                var300 = laserBeamArea2.x;
+                                value11 = laserBeamArea2.x;
                             } else {
                                 relativeTo9 = laserBeamArea2.relativeTo;
-                                var300 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                                value11 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            var325 = var300 < (o1.cx + o1.xr) * 24.0 + o1.radius + laserBeamArea2.widPx * 0.5;
+                            flag6 = value11 < (o1.cx + o1.xr) * 24.0 + o1.radius + laserBeamArea2.widPx * 0.5;
                         } else {
-                            var325 = false;
+                            flag6 = false;
                         }
-                        var var380: Bool;
-                        if (var325) {
+                        var flag7: Bool;
+                        if (flag6) {
                             if (laserBeamArea2.relativeTo == null) {
-                                var327 = laserBeamArea2.y;
+                                value12 = laserBeamArea2.y;
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo10 = laserBeamArea2.relativeTo;
-                                    var327 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value12 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo11 = laserBeamArea2.relativeTo;
-                                    var327 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + laserBeamArea2.y;
+                                    value12 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            var380 = var327 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - laserBeamArea2.heiPx * 0.5;
+                            flag7 = value12 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - laserBeamArea2.heiPx * 0.5;
                         } else {
-                            var380 = false;
+                            flag7 = false;
                         }
-                        if (var380) {
+                        if (flag7) {
                             if (laserBeamArea2.relativeTo == null) {
-                                var382 = laserBeamArea2.y;
+                                value13 = laserBeamArea2.y;
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo12 = laserBeamArea2.relativeTo;
-                                    var382 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value13 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo13 = laserBeamArea2.relativeTo;
-                                    var382 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + laserBeamArea2.y;
+                                    value13 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            var90 = var382 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + laserBeamArea2.heiPx * 0.5;
+                            flag3 = value13 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + laserBeamArea2.heiPx * 0.5;
                         } else {
-                            var90 = false;
+                            flag3 = false;
                         }
                     }
                 } else {
                     if (laserBeamArea2.isCircle) {
                         if (laserBeamArea2.relativeTo == null) {
-                            var440 = laserBeamArea2.x;
+                            value14 = laserBeamArea2.x;
                         } else {
                             relativeTo14 = laserBeamArea2.relativeTo;
-                            var440 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                            value14 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         if (laserBeamArea2.relativeTo == null) {
-                            var456 = laserBeamArea2.y;
+                            value15 = laserBeamArea2.y;
                         } else {
                             if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                 relativeTo15 = laserBeamArea2.relativeTo;
-                                var456 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                value15 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                             } else {
                                 relativeTo16 = laserBeamArea2.relativeTo;
-                                var456 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + laserBeamArea2.y;
+                                value15 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + laserBeamArea2.y;
                             }
                         }
-                        var var498 = (o1.cx + o1.xr) * 24.0;
-                        var var508 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        var90 = (var440 - var498) * (var440 - var498) + (var456 - var508) * (var456 - var508) <= (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var value20 = (o1.cx + o1.xr) * 24.0;
+                        var value21 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
+                        flag3 = (value14 - value20) * (value14 - value20) + (value15 - value21) * (value15 - value21) <= (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
                     } else {
                         if (laserBeamArea2.relativeTo == null) {
-                            var536 = laserBeamArea2.x;
+                            value16 = laserBeamArea2.x;
                         } else {
                             relativeTo17 = laserBeamArea2.relativeTo;
-                            var536 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                            value16 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
-                        var var594: Bool;
-                        if ((o1.cx + o1.xr) * 24.0 >= var536 - laserBeamArea2.widPx * 0.5 - o1.radius * 0.75) {
+                        var flag8: Bool;
+                        if ((o1.cx + o1.xr) * 24.0 >= value16 - laserBeamArea2.widPx * 0.5 - o1.radius * 0.75) {
                             if (laserBeamArea2.relativeTo == null) {
-                                var566 = laserBeamArea2.x;
+                                value17 = laserBeamArea2.x;
                             } else {
                                 relativeTo18 = laserBeamArea2.relativeTo;
-                                var566 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                                value17 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            var594 = (o1.cx + o1.xr) * 24.0 < var566 + laserBeamArea2.widPx * 0.5 + o1.radius * 0.75;
+                            flag8 = (o1.cx + o1.xr) * 24.0 < value17 + laserBeamArea2.widPx * 0.5 + o1.radius * 0.75;
                         } else {
-                            var594 = false;
+                            flag8 = false;
                         }
-                        var var652: Bool;
-                        if (var594) {
+                        var flag9: Bool;
+                        if (flag8) {
                             if (laserBeamArea2.relativeTo == null) {
-                                var597 = laserBeamArea2.y;
+                                value18 = laserBeamArea2.y;
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo19 = laserBeamArea2.relativeTo;
-                                    var597 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value18 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo20 = laserBeamArea2.relativeTo;
-                                    var597 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + laserBeamArea2.y;
+                                    value18 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            var652 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var597 - laserBeamArea2.heiPx * 0.5 - o1.radius * 0.75;
+                            flag9 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value18 - laserBeamArea2.heiPx * 0.5 - o1.radius * 0.75;
                         } else {
-                            var652 = false;
+                            flag9 = false;
                         }
-                        if (var652) {
+                        if (flag9) {
                             if (laserBeamArea2.relativeTo == null) {
-                                var655 = laserBeamArea2.y;
+                                value19 = laserBeamArea2.y;
                             } else {
                                 if (laserBeamArea2.relativeTo.affects[0].length > 0) {
                                     relativeTo21 = laserBeamArea2.relativeTo;
-                                    var655 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
+                                    value19 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - laserBeamArea2.relativeTo.hei * 0.5 + laserBeamArea2.y;
                                 } else {
                                     relativeTo22 = laserBeamArea2.relativeTo;
-                                    var655 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + laserBeamArea2.y;
+                                    value19 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            var90 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var655 + laserBeamArea2.heiPx * 0.5 + o1.radius * 0.75;
+                            flag3 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value19 + laserBeamArea2.heiPx * 0.5 + o1.radius * 0.75;
                         } else {
-                            var90 = false;
+                            flag3 = false;
                         }
                     }
                 }
             }
-            if (var90) {
+            if (flag3) {
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 ad.addTag(14);
                 ad.addTag(7);
@@ -442,8 +442,8 @@ class Librarian extends en.Mob {
             }
         }
         var laserBeamSkill2: OldSkill = this.laserBeamSkill;
-        var var731: Float = 0.9 + Math.random() * 0.6;
-        laserBeamSkill2.coolDownF *= var731;
+        var value22: Float = 0.9 + Math.random() * 0.6;
+        laserBeamSkill2.coolDownF *= value22;
         this.cancelVelocities();
         return;
     };
@@ -468,143 +468,143 @@ class Librarian extends en.Mob {
     public function getGround(): Int {
         var cy: Int = this.cy;
         while (true) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
-            if (!(var3.hasColl(cx2, cy))) {
+            if (!(levelMap.hasColl(cx2, cy))) {
                 break;
             }
-            var var8: LevelMap = (this._level == null ? null : this._level.map);
-            if (cy >= var8.hei) {
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            if (cy >= levelMap2.hei) {
                 break;
             }
             cy++;
         }
-        var var29: LevelMap = (this._level == null ? null : this._level.map);
-        return var29.getGroundY(this.cx, cy) + 1;
+        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+        return levelMap3.getGroundY(this.cx, cy) + 1;
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var var3: Float;
-        var var63: Float;
-        var var69: Float;
-        var var82: Float;
-        var var19: Bool;
-        var var16: LevelMap;
+        var value: Float;
+        var value2: Float;
+        var value3: Float;
+        var value4: Float;
+        var flag: Bool;
+        var levelMap: LevelMap;
         var eCx: Int;
         var eCy: Int;
-        var var115: Bool;
-        var var124: Int;
-        var var137: Int;
-        var var146: Int;
-        var var159: Int;
-        var var160: Int;
-        var var29: Int;
-        var var30: Int;
-        var var31: Int;
-        var var162: LevelMap;
-        var var22: LevelMap;
-        var var37: Bool;
-        var var248: LevelMap;
-        var var250: Int;
-        var var253: Int;
-        var var40: Bool;
-        var var41: SpotFlags;
-        var var258: Int;
-        var var264: LevelMap;
-        var var35: LevelMap;
-        var var44: Bool;
-        var var355: LevelMap;
-        var var357: Int;
-        var var360: Int;
-        var var45: Bool;
-        var var365: SpotFlags;
-        var var369: Int;
-        var var374: Bool;
-        var var377: Int;
-        var var378: Int;
-        var var380: Int;
-        var var382: Int;
-        var var383: Bool;
-        var var384: Int;
-        var var385: Int;
-        var var386: Int;
-        var var387: Int;
-        var var389: Int;
-        var var393: Int;
-        var var49: Int;
-        var var50: Int;
-        var var394: Bool;
-        var var52: Int;
-        var var397: LevelMap;
+        var tr0_var361_2: Bool;
+        var n: Int;
+        var n2: Int;
+        var n3: Int;
+        var n4: Int;
+        var n5: Int;
+        var n6: Int;
+        var n7: Int;
+        var n8: Int;
+        var levelMap2: LevelMap;
+        var levelMap3: LevelMap;
+        var flag2: Bool;
+        var levelMap4: LevelMap;
+        var n9: Int;
+        var n10: Int;
+        var flag3: Bool;
+        var spotFlags: SpotFlags;
+        var n11: Int;
+        var levelMap5: LevelMap;
+        var levelMap6: LevelMap;
+        var flag4: Bool;
+        var levelMap7: LevelMap;
+        var n12: Int;
+        var n13: Int;
+        var flag5: Bool;
+        var spotFlags2: SpotFlags;
+        var n14: Int;
+        var flag6: Bool;
+        var n15: Int;
+        var n16: Int;
+        var n17: Int;
+        var n18: Int;
+        var flag7: Bool;
+        var n19: Int;
+        var n20: Int;
+        var n21: Int;
+        var n22: Int;
+        var n23: Int;
+        var n24: Int;
+        var n25: Int;
+        var n26: Int;
+        var flag8: Bool;
+        var n27: Int;
+        var levelMap8: LevelMap;
         var wid2: Int;
-        var var416: Bool;
+        var flag9: Bool;
         var wid3: Int;
-        var var430: LevelMap;
-        var var58: Bool;
-        var var484: LevelMap;
-        var var486: Int;
+        var levelMap9: LevelMap;
+        var flag10: Bool;
+        var levelMap10: LevelMap;
+        var n28: Int;
         var wid4: Int;
-        var var489: Int;
-        var var60: Bool;
-        var var494: SpotFlags;
-        var var498: Int;
-        var var504: Int;
-        var var510: Int;
-        var var513: LevelMap;
+        var n29: Int;
+        var flag11: Bool;
+        var spotFlags3: SpotFlags;
+        var n30: Int;
+        var n31: Int;
+        var n32: Int;
+        var levelMap11: LevelMap;
         var wid5: Int;
-        var var535: Bool;
+        var flag12: Bool;
         var wid6: Int;
-        var var549: LevelMap;
-        var var604: Bool;
-        var var606: LevelMap;
-        var var608: Int;
+        var levelMap12: LevelMap;
+        var flag13: Bool;
+        var levelMap13: LevelMap;
+        var n33: Int;
         var wid7: Int;
-        var var611: Int;
-        var var614: Bool;
-        var var617: SpotFlags;
-        var var621: Int;
-        var var627: Int;
-        var var631: Int;
-        var var632: Int;
-        var var633: Int;
-        var var634: Int;
-        var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool);
-        var var638: Int;
-        var var639: Int;
-        var var641: Int;
-        var var643: Int;
-        var var644: Bool;
-        var var645: Int;
-        var var646: Int;
-        var var647: Int;
-        var var648: Int;
-        var var652: Int;
-        var var656: Int;
-        var var657: Int;
-        var var658: Int;
-        var var659: Bool;
-        var var662: Int;
-        var var666: Int;
-        var var672: Int;
-        var var676: Int;
-        var var682: LevelMap;
-        var var703: Bool;
-        var viewport2: Viewport;
-        var var714: Float;
-        var var734: Float;
+        var n34: Int;
+        var flag14: Bool;
+        var spotFlags4: SpotFlags;
+        var n35: Int;
+        var n36: Int;
+        var n37: Int;
+        var n38: Int;
+        var n39: Int;
+        var n40: Int;
+        var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
+        var n41: Int;
+        var n42: Int;
+        var n43: Int;
+        var n44: Int;
+        var flag15: Bool;
+        var n45: Int;
+        var n46: Int;
+        var n47: Int;
+        var n48: Int;
+        var n49: Int;
+        var n50: Int;
+        var n51: Int;
+        var n52: Int;
+        var flag16: Bool;
+        var n53: Int;
+        var n54: Int;
+        var n55: Int;
+        var n56: Int;
+        var levelMap14: LevelMap;
+        var flag17: Bool;
+        var viewport: Viewport;
+        var value5: Float;
+        var value6: Float;
         if (e == null) {
-            var3 = 99999.0;
+            value = 99999.0;
         } else {
             if (e == null) {
-                var63 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var69 = this.cx + this.xr - (e.cx + e.xr);
-                var82 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                var63 = var69 * var69 + var82 * var82;
+                value3 = this.cx + this.xr - (e.cx + e.xr);
+                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var3 = Math.sqrt(var63);
+            value = Math.sqrt(value2);
         }
-        if ((cast 7) >= var3) {
+        if ((cast 7) >= value) {
             var tr0_var9: level.LevelMap;
             var tr0_var129: level.LevelMap;
             var tr0_var16: level.LevelMap;
@@ -641,7 +641,7 @@ class Librarian extends en.Mob {
                 tr0_var13 = false;
             }
             if (tr0_var13) {
-                var115 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                tr0_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
                 var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                 var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -761,7 +761,7 @@ class Librarian extends en.Mob {
                         tr0_var341 = true;
                     }
                     if (tr0_var341) {
-                        var115 = false;
+                        tr0_var361_2 = false;
                     } else {
                         var tr0_var344: Int = tr0_var126 - tr0_var106;
                         var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -919,7 +919,7 @@ class Librarian extends en.Mob {
                                 }
                             }
                         }
-                        var115 = tr0_var361;
+                        tr0_var361_2 = tr0_var361;
                     }
                 } else {
                     var tr0_var598: Int = tr0_var95;
@@ -928,7 +928,7 @@ class Librarian extends en.Mob {
                     var tr0_var601: Int = tr0_var126;
                     var tr0_var61: ((Int, Int) -> Bool) = (true ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                        var115 = false;
+                        tr0_var361_2 = false;
                     } else {
                         var tr0_var605: Int = tr0_var126 - tr0_var106;
                         var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -984,39 +984,39 @@ class Librarian extends en.Mob {
                                 }
                             }
                         }
-                        var115 = tr0_var626;
+                        tr0_var361_2 = tr0_var626;
                     }
                 }
             }
         } else {
-            var115 = false;
+            tr0_var361_2 = false;
         }
-        if (var115) {
+        if (tr0_var361_2) {
             if (this._level == null) {
-                var682 = null;
+                levelMap14 = null;
             } else {
-                var682 = this._level.map;
+                levelMap14 = this._level.map;
             }
             var eCx2: Int = e.cx;
             var eCy2: Int = e.cy;
-            var703 = !(var682.hasColl(eCx2, eCy2));
+            flag17 = !(levelMap14.hasColl(eCx2, eCy2));
         } else {
-            var703 = false;
+            flag17 = false;
         }
-        if (var703) {
-            viewport2 = this._level.viewport;
-            var var712: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
-            var714 = (var712 < 0.0 ? -var712 : var712);
-        } else {
-            return false;
-        }
-        if ((viewport2.wid >> 1) + -50 >= var714) {
-            var var732: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
-            var734 = (var732 < 0.0 ? -var732 : var732);
+        if (flag17) {
+            viewport = this._level.viewport;
+            var value7: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+            value5 = (value7 < 0.0 ? -value7 : value7);
         } else {
             return false;
         }
-        return var734 <= (viewport2.hei >> 1) + -50;
+        if ((viewport.wid >> 1) + -50 >= value5) {
+            var value8: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            value6 = (value8 < 0.0 ? -value8 : value8);
+        } else {
+            return false;
+        }
+        return value6 <= (viewport.hei >> 1) + -50;
     }
 
     public function onTargetReached(): Void {
@@ -1046,32 +1046,32 @@ class Librarian extends en.Mob {
                 }
             }
         } else {
-            var var21: Bool;
+            var flag: Bool;
             if (!this.isUsingLasers && !(this.laserBeamSkill.coolDownF > 0.0) && this.aTarget != null) {
                 if (this.aTarget.inSanctuaryRoom(null)) {
-                    var var18: Room;
+                    var roomAt: Room;
                     if (this._level == null) {
-                        var18 = null;
+                        roomAt = null;
                     } else {
-                        var var20: LevelMap = (this._level == null ? null : this._level.map);
-                        var18 = var20.getRoomAt(this.cx, this.cy);
+                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                        roomAt = levelMap.getRoomAt(this.cx, this.cy);
                     }
                     var aTarget3: Entity = this.aTarget;
-                    var var22: Room;
+                    var roomAt2: Room;
                     if (aTarget3._level == null) {
-                        var22 = null;
+                        roomAt2 = null;
                     } else {
-                        var var84: LevelMap = (aTarget3._level == null ? null : aTarget3._level.map);
-                        var22 = var84.getRoomAt(aTarget3.cx, aTarget3.cy);
+                        var levelMap2: LevelMap = (aTarget3._level == null ? null : aTarget3._level.map);
+                        roomAt2 = levelMap2.getRoomAt(aTarget3.cx, aTarget3.cy);
                     }
-                    var21 = var22 == var18;
+                    flag = roomAt2 == roomAt;
                 } else {
-                    var21 = true;
+                    flag = true;
                 }
             } else {
-                var21 = false;
+                flag = false;
             }
-            if (var21 && this.aTarget.canBeDetected()) {
+            if (flag && this.aTarget.canBeDetected()) {
                 this.isUsingLasers = true;
                 this.curLaser = cast(super.getOldSkillInfos("laserBeam").props.count, Int);
                 this.spr.get_anim().play("idleLoadAtk", null, null).play("loadAtk", 99999, true);
@@ -1079,62 +1079,62 @@ class Librarian extends en.Mob {
             }
             if (this.aTarget == null) {
                 if (this.flyOverPf == null) {
-                    var var108: Int;
+                    var n: Int;
                     if (this._level == null) {
-                        var108 = -1;
+                        n = -1;
                     } else {
-                        var var110: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                         var cx2: Int = this.cx;
                         var cy2: Int = this.cy;
-                        var var118: Int = (cx2 >= 0 && cx2 < var110.wid && cy2 >= 0 && cy2 < var110.hei ? var110.cellToRoom[cx2 + cy2 * var110.wid] : -1);
-                        var108 = var118;
+                        var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
+                        n = cellToRoom;
                     }
-                    var dh: tool.DecisionHelper<Platform> = new tool.DecisionHelper<Platform>((cast this._level.map.getRoomPlatforms(var108, false) : Array<Platform>));
+                    var dh: tool.DecisionHelper<Platform> = new tool.DecisionHelper<Platform>((cast this._level.map.getRoomPlatforms(n, false) : Array<Platform>));
                     dh.score(function(element1) {
-                        var var148: Float = Std.int(element1.left + element1.wid * 0.5);
-                        var var151: Float = this.cx + this.xr;
-                        var var157: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                        var var159: Float = var148 + 0.5;
-                        var var162: Float = element1.walkY + 0.5;
-                        return -Math.sqrt((var151 - var159) * (var151 - var159) + (var157 - var162) * (var157 - var162));
+                        var value: Float = Std.int(element1.left + element1.wid * 0.5);
+                        var value2: Float = this.cx + this.xr;
+                        var value3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                        var value4: Float = value + 0.5;
+                        var value5: Float = element1.walkY + 0.5;
+                        return -Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
                     });
                     dh.score(function(element2) return element2.wid);
                     dh.score(function(element3) {
-                        var var213: Int = this.cy - element3.walkY;
-                        return -((var213 < 0 ? -var213 : var213) + (this.cy >= element3.walkY ? 5 : 0));
+                        var n2: Int = this.cy - element3.walkY;
+                        return -((n2 < 0 ? -n2 : n2) + (this.cy >= element3.walkY ? 5 : 0));
                     });
                     this.flyOverPf = dh.getBest();
                 }
                 if (this.flyOverPf != null) {
                     var dest2: tool.FPoint = this.dest;
-                    var var237: Int;
+                    var left: Int;
                     if (this.dir == 1) {
-                        var flyOverPf2: Platform = this.flyOverPf;
-                        var237 = flyOverPf2.left + flyOverPf2.wid - 1;
+                        var flyOverPf: Platform = this.flyOverPf;
+                        left = flyOverPf.left + flyOverPf.wid - 1;
                     } else {
-                        var237 = this.flyOverPf.left;
+                        left = this.flyOverPf.left;
                     }
-                    dest2.x = var237 * 24;
+                    dest2.x = left * 24;
                     dest2.y = (this.flyOverPf.walkY - 2) * 24;
                 }
             } else {
                 this.flyOverPf = null;
                 super.lookAt(this.aTarget);
                 var laserBeamSkill4: OldSkill = this.laserBeamSkill;
-                var framesToSec2: Float = laserBeamSkill4.framesToSec(laserBeamSkill4.coolDownF);
+                var framesToSec: Float = laserBeamSkill4.framesToSec(laserBeamSkill4.coolDownF);
                 var laserBeamSkill2: OldSkill = this.laserBeamSkill;
-                var r: Float = framesToSec2 / (laserBeamSkill2.framesToSec(laserBeamSkill2.coolDownMaxF) * 4.0) * 6.28 - 1.57;
+                var r: Float = framesToSec / (laserBeamSkill2.framesToSec(laserBeamSkill2.coolDownMaxF) * 4.0) * 6.28 - 1.57;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
                 var range: Float = (cast(this._infos.props.range, Float) + Math.random() * (Std.random(2) * 2 - 1)) * 24.0;
                 var dest3: tool.FPoint = this.dest;
                 var aTarget4: Entity = this.aTarget;
-                var var289: Float = (aTarget4.cx + aTarget4.xr) * 24.0 + range * Math.cos(r);
+                var x: Float = (aTarget4.cx + aTarget4.xr) * 24.0 + range * Math.cos(r);
                 var aTarget2: Entity = this.aTarget;
-                var var298: Float = (aTarget2.cy + aTarget2.yr) * 24.0 + range * Math.sin(r);
-                dest3.x = var289;
-                dest3.y = var298;
+                var y: Float = (aTarget2.cy + aTarget2.yr) * 24.0 + range * Math.sin(r);
+                dest3.x = x;
+                dest3.y = y;
             }
             if (this.aTarget != null || this.flyOverPf != null) {
                 this.move.gotoPixel(this.dest.x, this.dest.y);
@@ -1151,9 +1151,9 @@ class Librarian extends en.Mob {
                 super.removeAllAffects(5);
                 this.spr.get_anim().stopWithStateAnims();
                 this.laserBeamSkill.startCooldown(null);
-                var laserBeamSkill2: OldSkill;
-                laserBeamSkill2 = this.laserBeamSkill;
-                laserBeamSkill2.coolDownF *= 4.0;
+                var laserBeamSkill: OldSkill;
+                laserBeamSkill = this.laserBeamSkill;
+                laserBeamSkill.coolDownF *= 4.0;
                 if (this.fxPentacle != null) {
                     this.fxPentacle.kill();
                     this.fxPentacle = null;
@@ -1166,18 +1166,18 @@ class Librarian extends en.Mob {
                         super.lookAt(this.aTarget);
                         var aTarget2: Entity;
                         aTarget2 = this.aTarget;
-                        var var58: Float = (aTarget2.spr != null ? aTarget2.spr.x : (aTarget2.cx + aTarget2.xr) * 24.0);
-                        var var66: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                        var var73: Float;
-                        var73 = (var58 - var66) / 300.0;
+                        var value: Float = (aTarget2.spr != null ? aTarget2.spr.x : (aTarget2.cx + aTarget2.xr) * 24.0);
+                        var value2: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                        var value3: Float;
+                        value3 = (value - value2) / 300.0;
                         var aTargetDx: Float;
                         aTargetDx = this.aTarget.dx;
-                        this.dx = var73 + aTargetDx;
-                        var var79: Int;
-                        var79 = this.aTarget.cy + 1;
-                        var var84: Float;
-                        var84 = cast(super.getOldSkillInfos("laserBeam").props.height, Float) + 1.0;
-                        this.dy = ((var79 - var84) * 24.0 + this.hei * 0.5 - (this.cy + this.yr) * 24.0) / 100.0;
+                        this.dx = value3 + aTargetDx;
+                        var n: Int;
+                        n = this.aTarget.cy + 1;
+                        var value4: Float;
+                        value4 = cast(super.getOldSkillInfos("laserBeam").props.height, Float) + 1.0;
+                        this.dy = ((n - value4) * 24.0 + this.hei * 0.5 - (this.cy + this.yr) * 24.0) / 100.0;
                     } else {
                         super.cancelVelocities();
                     }
@@ -1195,33 +1195,33 @@ class Librarian extends en.Mob {
                 if (aTarget3 == null) {
                     dist = 99999.0;
                 } else {
-                    var var109: Float;
-                    var109 = (this.cx + this.xr) * 24.0;
-                    var var117: Float;
-                    var117 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var123: Float;
-                    var123 = (aTarget3.cx + aTarget3.xr) * 24.0;
-                    var var131: Float;
-                    var131 = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
-                    dist = Math.sqrt((var109 - var123) * (var109 - var123) + (var117 - var131) * (var117 - var131));
+                    var value5: Float;
+                    value5 = (this.cx + this.xr) * 24.0;
+                    var value6: Float;
+                    value6 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var value7: Float;
+                    value7 = (aTarget3.cx + aTarget3.xr) * 24.0;
+                    var value8: Float;
+                    value8 = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
+                    dist = Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
                 }
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
                 var range: Float;
                 range = (cast(this._infos.props.range, Float) + 1.0) * 24.0;
-                var var168: Float;
+                var speed: Float;
                 if (range < dist) {
-                    var min2: Float;
-                    min2 = Math.min((dist - range) / (range * 3.0), 1.0);
+                    var min: Float;
+                    min = Math.min((dist - range) / (range * 3.0), 1.0);
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
-                    var168 = 1.0 + min2 * cast(this._infos.props.maxSpeed, Float);
+                    speed = 1.0 + min * cast(this._infos.props.maxSpeed, Float);
                 } else {
-                    var168 = 1.0;
+                    speed = 1.0;
                 }
-                super.get_mvFly().speed = var168;
+                super.get_mvFly().speed = speed;
                 var mvFly: tool.mv.MvFly;
                 mvFly = super.get_mvFly();
                 mvFly.speed *= super.getMoveSpeedMul();
@@ -1237,95 +1237,95 @@ class Librarian extends en.Mob {
             fxLaserBeam2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var fxLaserBeam3: HSprite = this.fxLaserBeam;
             var alpha2: Float = fxLaserBeam3.alpha;
-            var var58: Int = (this.spr.groupName == "laserLoad" ? 1 : 0);
+            var n: Int = (this.spr.groupName == "laserLoad" ? 1 : 0);
             var fxLaserBeamAlpha: Float = this.fxLaserBeam.alpha;
-            fxLaserBeam3.alpha = alpha2 + (var58 - fxLaserBeamAlpha) / 10.0;
+            fxLaserBeam3.alpha = alpha2 + (n - fxLaserBeamAlpha) / 10.0;
             if (this.cd.fastCheck.exists(23068672) && !this.cd._hasSetF(2082471936, 0.03 * this.cd.baseFps, false)) {
                 var laserBeamArea2: tool.Area;
                 laserBeamArea2 = this.laserBeamArea;
-                var var96: Float;
+                var value: Float;
                 if (laserBeamArea2.relativeTo == null) {
-                    var96 = laserBeamArea2.x;
+                    value = laserBeamArea2.x;
                 } else {
                     var relativeTo2: Entity;
                     relativeTo2 = laserBeamArea2.relativeTo;
-                    var96 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
+                    value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                 }
                 var laserBeamArea3: tool.Area;
                 laserBeamArea3 = this.laserBeamArea;
-                var var111: Float;
+                var value2: Float;
                 if (laserBeamArea3.relativeTo == null) {
-                    var111 = laserBeamArea3.y;
+                    value2 = laserBeamArea3.y;
                 } else {
                     if (laserBeamArea3.relativeTo.affects[0].length > 0) {
                         var relativeTo3: Entity;
                         relativeTo3 = laserBeamArea3.relativeTo;
-                        var111 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - laserBeamArea3.relativeTo.hei * 0.5 + laserBeamArea3.y;
+                        value2 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - laserBeamArea3.relativeTo.hei * 0.5 + laserBeamArea3.y;
                     } else {
                         var relativeTo4: Entity;
                         relativeTo4 = laserBeamArea3.relativeTo;
-                        var111 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + laserBeamArea3.y;
+                        value2 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + laserBeamArea3.y;
                     }
                 }
-                this._level.fx.collectorPreparingLaserBeam(var96, var111 - laserBeamArea3.heiPx * 0.5, 14477078, 16733440, this);
+                this._level.fx.collectorPreparingLaserBeam(value, value2 - laserBeamArea3.heiPx * 0.5, 14477078, 16733440, this);
                 var laserBeamArea4: tool.Area;
                 laserBeamArea4 = this.laserBeamArea;
-                var var152: Float;
+                var value3: Float;
                 if (laserBeamArea4.relativeTo == null) {
-                    var152 = laserBeamArea4.x;
+                    value3 = laserBeamArea4.x;
                 } else {
                     var relativeTo5: Entity;
                     relativeTo5 = laserBeamArea4.relativeTo;
-                    var152 = (relativeTo5.cx + relativeTo5.xr) * 24.0 + laserBeamArea4.x * laserBeamArea4.relativeTo.dir;
+                    value3 = (relativeTo5.cx + relativeTo5.xr) * 24.0 + laserBeamArea4.x * laserBeamArea4.relativeTo.dir;
                 }
                 var laserBeamArea5: tool.Area;
                 laserBeamArea5 = this.laserBeamArea;
-                var var168: Float;
+                var value4: Float;
                 if (laserBeamArea5.relativeTo == null) {
-                    var168 = laserBeamArea5.y;
+                    value4 = laserBeamArea5.y;
                 } else {
                     if (laserBeamArea5.relativeTo.affects[0].length > 0) {
                         var relativeTo6: Entity;
                         relativeTo6 = laserBeamArea5.relativeTo;
-                        var168 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - laserBeamArea5.relativeTo.hei * 0.5 + laserBeamArea5.y;
+                        value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - laserBeamArea5.relativeTo.hei * 0.5 + laserBeamArea5.y;
                     } else {
                         var relativeTo7: Entity;
                         relativeTo7 = laserBeamArea5.relativeTo;
-                        var168 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea5.y;
+                        value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea5.y;
                     }
                 }
-                this._level.fx.collectorLaserBeam(this, var152, var168 - laserBeamArea5.heiPx * 0.5, (this.cx + this.xr) * 24.0, this.getGround() * 24, 14477078, 16733440);
+                this._level.fx.collectorLaserBeam(this, value3, value4 - laserBeamArea5.heiPx * 0.5, (this.cx + this.xr) * 24.0, this.getGround() * 24, 14477078, 16733440);
             }
             var anim: AnimManager = this.spr.get_anim();
-            var var37: AnimManager;
-            var var247: Bool;
+            var anim3: AnimManager;
+            var flag: Bool;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group != "atk") {
-                    var37 = this.spr.get_anim();
-                    var247 = !(!var37.destroyed && var37.stack.length > 0 && var37.stack[0].group == "idleLoadAtk");
+                    anim3 = this.spr.get_anim();
+                    flag = !(!anim3.destroyed && anim3.stack.length > 0 && anim3.stack[0].group == "idleLoadAtk");
                 } else {
-                    var247 = false;
+                    flag = false;
                 }
             } else {
-                var37 = this.spr.get_anim();
-                var247 = !(!var37.destroyed && var37.stack.length > 0 && var37.stack[0].group == "idleLoadAtk");
+                anim3 = this.spr.get_anim();
+                flag = !(!anim3.destroyed && anim3.stack.length > 0 && anim3.stack[0].group == "idleLoadAtk");
             }
-            var var262: Bool;
-            if (var247) {
+            var flag2: Bool;
+            if (flag) {
                 var anim2: AnimManager;
                 anim2 = this.spr.get_anim();
-                var262 = !(!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "loadAtk");
+                flag2 = !(!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "loadAtk");
             } else {
-                var262 = false;
+                flag2 = false;
             }
-            if (var262) {
+            if (flag2) {
                 this.spr.get_anim().play("loadAtk", null, null).loop(null);
             }
         } else {
             var fxLaserBeam4: HSprite = this.fxLaserBeam;
             var alpha3: Float = fxLaserBeam4.alpha;
-            var var274: Float = 0.0 - this.fxLaserBeam.alpha;
-            fxLaserBeam4.alpha = alpha3 + var274 / 10.0;
+            var value5: Float = 0.0 - this.fxLaserBeam.alpha;
+            fxLaserBeam4.alpha = alpha3 + value5 / 10.0;
         }
     }
 

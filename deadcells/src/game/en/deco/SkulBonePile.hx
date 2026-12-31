@@ -39,8 +39,8 @@ class SkulBonePile extends en.Deco {
 
     public function crumble(): Void {
         this.crumbled = true;
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "update26_loreroomSkul_B");
+        var spr: HSprite = this.spr;
+                spr.set(null, "update26_loreroomSkul_B");
     }
 
     public override function shouldSave(): Bool {

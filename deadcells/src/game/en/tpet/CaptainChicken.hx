@@ -63,8 +63,8 @@ class CaptainChicken extends en.TwitchPet {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
-            var var16: Float = (get2 == null ? 0.0 : get2.frames);
-            cd2._setF(226492416, (var16 / this.cd.baseFps + 2.0) * cd3.baseFps, false);
+            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            cd2._setF(226492416, (frames / this.cd.baseFps + 2.0) * cd3.baseFps, false);
             this.lastSay.tf.set_textColor(9883358);
         }
     }
@@ -88,29 +88,29 @@ class CaptainChicken extends en.TwitchPet {
                         if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             grounded = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var var51: LevelMap;
+                            var levelMap: LevelMap;
                             if (this._level == null) {
-                                var51 = null;
+                                levelMap = null;
                             } else {
-                                var51 = this._level.map;
+                                levelMap = this._level.map;
                             }
-                            var var53: Int = this.cx;
-                            var var54: Int = this.cy;
-                            grounded = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var cx: Int = this.cx;
+                            var cy: Int = this.cy;
+                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                         } else {
                             grounded = false;
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var var51: LevelMap;
+                            var levelMap: LevelMap;
                             if (this._level == null) {
-                                var51 = null;
+                                levelMap = null;
                             } else {
-                                var51 = this._level.map;
+                                levelMap = this._level.map;
                             }
-                            var var53: Int = this.cx;
-                            var var54: Int = this.cy;
-                            grounded = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var cx: Int = this.cx;
+                            var cy: Int = this.cy;
+                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                         } else {
                             grounded = false;
                         }
@@ -131,29 +131,29 @@ class CaptainChicken extends en.TwitchPet {
                         if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             grounded = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var var51: LevelMap;
+                            var levelMap: LevelMap;
                             if (this._level == null) {
-                                var51 = null;
+                                levelMap = null;
                             } else {
-                                var51 = this._level.map;
+                                levelMap = this._level.map;
                             }
-                            var var53: Int = this.cx;
-                            var var54: Int = this.cy;
-                            grounded = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var cx: Int = this.cx;
+                            var cy: Int = this.cy;
+                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                         } else {
                             grounded = false;
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var var51: LevelMap;
+                            var levelMap: LevelMap;
                             if (this._level == null) {
-                                var51 = null;
+                                levelMap = null;
                             } else {
-                                var51 = this._level.map;
+                                levelMap = this._level.map;
                             }
-                            var var53: Int = this.cx;
-                            var var54: Int = this.cy;
-                            grounded = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var cx: Int = this.cx;
+                            var cy: Int = this.cy;
+                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                         } else {
                             grounded = false;
                         }
@@ -174,29 +174,29 @@ class CaptainChicken extends en.TwitchPet {
                         if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             grounded = true;
                         } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var var51: LevelMap;
+                            var levelMap: LevelMap;
                             if (this._level == null) {
-                                var51 = null;
+                                levelMap = null;
                             } else {
-                                var51 = this._level.map;
+                                levelMap = this._level.map;
                             }
-                            var var53: Int = this.cx;
-                            var var54: Int = this.cy;
-                            grounded = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var cx: Int = this.cx;
+                            var cy: Int = this.cy;
+                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                         } else {
                             grounded = false;
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            var var51: LevelMap;
+                            var levelMap: LevelMap;
                             if (this._level == null) {
-                                var51 = null;
+                                levelMap = null;
                             } else {
-                                var51 = this._level.map;
+                                levelMap = this._level.map;
                             }
-                            var var53: Int = this.cx;
-                            var var54: Int = this.cy;
-                            grounded = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var cx: Int = this.cx;
+                            var cy: Int = this.cy;
+                            grounded = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                         } else {
                             grounded = false;
                         }
@@ -227,14 +227,14 @@ class CaptainChicken extends en.TwitchPet {
 
     public override function dispose(): Void {
         super.dispose();
-        var var14: Bool;
+        var flag: Bool;
         if (this._level.game != null && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
-            var14 = gameHero.life > 0 && !gameHero.destroyed;
+            flag = gameHero.life > 0 && !gameHero.destroyed;
         } else {
-            var14 = false;
+            flag = false;
         }
-        if (var14) {
+        if (flag) {
             this._level.game.hero.mainSkillsManager.updateHealingTimers();
         }
     }
@@ -259,7 +259,7 @@ class CaptainChicken extends en.TwitchPet {
         }
     }
 
-    public function getBeneathPf(): Platform { var var18: Bool; var var74: LevelMap; var cx3: Int; var var78: LevelMap; var groundY: Int; var pf: Platform; if (this._level != null) { if ((this._level == null ? null : this._level.map) != null) { if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) { if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) { var18 = true; } else { if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var var53: LevelMap = this._level == null ? null : this._level.map; var var55: Int = this.cx; var var56: Int = this.cy; var18 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0; } else { var18 = false; } } } else { if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var var53: LevelMap = this._level == null ? null : this._level.map; var var55: Int = this.cx; var var56: Int = this.cy; var18 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0; } else { var18 = false; } } } else { var18 = false; } } else { var18 = false; } if (var18) { return super.get_pf(); } if (super.distToGroundCase() <= 3.0) { if (this._level == null) { var74 = null; } else { var74 = this._level.map; } } else { return null; } cx3 = this.cx; if (this._level == null) { var78 = null; } else { var78 = this._level.map; } groundY = var78.getGroundY(this.cx, this.cy); pf = var74.platformGrid[cx3 + groundY * var74.wid]; return cast(pf, Platform); }
+    public function getBeneathPf(): Platform { var flag: Bool; var levelMap: LevelMap; var cx3: Int; var levelMap2: LevelMap; var groundY: Int; var pf: Platform; if (this._level != null) { if ((this._level == null ? null : this._level.map) != null) { if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) { if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) { flag = true; } else { if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap3: LevelMap = this._level == null ? null : this._level.map; var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0; } else { flag = false; } } } else { if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) { var levelMap3: LevelMap = this._level == null ? null : this._level.map; var cx: Int = this.cx; var cy: Int = this.cy; flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0; } else { flag = false; } } } else { flag = false; } } else { flag = false; } if (flag) { return super.get_pf(); } if (super.distToGroundCase() <= 3.0) { if (this._level == null) { levelMap = null; } else { levelMap = this._level.map; } } else { return null; } cx3 = this.cx; if (this._level == null) { levelMap2 = null; } else { levelMap2 = this._level.map; } groundY = levelMap2.getGroundY(this.cx, this.cy); pf = levelMap.platformGrid[cx3 + groundY * levelMap.wid]; return cast(pf, Platform); }
 
     public function delayedDir(d: Int): Void {
         if (this.dir == d || d == this.delayedDirVal || d == 0) {
@@ -273,24 +273,24 @@ class CaptainChicken extends en.TwitchPet {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "delayedDir") {
-            var var8: Int = (this.delayedDirVal >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var8) {
-                this.onDirChange(var8);
+            var dir: Int = (this.delayedDirVal >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            @:bypassAccessor this.dir = var8;
+            @:bypassAccessor this.dir = dir;
             this.delayedDirVal = 0;
         }
     }
 
     public override function depop(): Void {
         super.depop();
-        var parent2 = this.parent;
+        var parent = this.parent;
         var x = (this.cx + this.xr) * 24.0;
         this._level.fx.frostExplosion(
             x,
             (this.cy + this.yr) * 24.0 - this.hei * 0.5,
-            -(if (parent2 == null) this.dir else {
-                (parent2.cx + parent2.xr) * 24.0 < x ? -1 : 1;
+            -(if (parent == null) this.dir else {
+                (parent.cx + parent.xr) * 24.0 < x ? -1 : 1;
             }),
             24.0,
             this.color
@@ -330,13 +330,13 @@ class CaptainChicken extends en.TwitchPet {
     public override function fixedUpdate(): Void {
         this.hasGravity = !this.cd.fastCheck.exists(838860800) && !this.cd.fastCheck.exists(1220542464);
         super.fixedUpdate();
-        var var21: Bool;
+        var flag: Bool;
         if (!this.cd.fastCheck.exists(838860800)) {
-            var21 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
-            var21 = false;
+            flag = false;
         }
-        if (var21 && !this.cd.fastCheck.exists(1222639616)) {
+        if (flag && !this.cd.fastCheck.exists(1222639616)) {
             var rpCd1 = this.cd; var rpCd2 = this.cd; rpCd1._setF(1216348160, (0.8+Math.random()*0.3999999999999999)*rpCd2.baseFps,false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
@@ -347,31 +347,31 @@ class CaptainChicken extends en.TwitchPet {
             if (this.cd.fastCheck.exists(838860800)) {
                 var bpf: Platform = this.getBeneathPf();
                 var parent2: Entity = this.parent;
-                var var236: Float;
+                var value: Float;
                 if (parent2 == null) {
-                    var236 = 99999.0;
+                    value = 99999.0;
                 } else {
                     var rpDist:Float;
                     if (parent2 == null) {
                         rpDist = 99999.0;
                     } else {
                         var rpHalf = 0.020833333333333332;
-                        var var245: Float = this.cx + this.xr - (parent2.cx + parent2.xr);
-                        var var258: Float = this.cy + this.yr - rpHalf * this.hei - (parent2.cy + parent2.yr - rpHalf * parent2.hei);
-                        rpDist = var245 * var245 + var258 * var258;
+                        var value2: Float = this.cx + this.xr - (parent2.cx + parent2.xr);
+                        var value3: Float = this.cy + this.yr - rpHalf * this.hei - (parent2.cy + parent2.yr - rpHalf * parent2.hei);
+                        rpDist = value2 * value2 + value3 * value3;
                     }
-                    var236 = Math.sqrt(rpDist);
+                    value = Math.sqrt(rpDist);
                 }
-                var var285: Bool;
-                if (var236 <= 7.0 && bpf != null && bpf == this.parent.get_pf()) {
-                    var var265: LevelMap = (this._level == null ? null : this._level.map);
+                var flag2: Bool;
+                if (value <= 7.0 && bpf != null && bpf == this.parent.get_pf()) {
+                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int = this.cx;
                     var cy2: Int = this.cy;
-                    var285 = !(var265.hasColl(cx3, cy2));
+                    flag2 = !(levelMap.hasColl(cx3, cy2));
                 } else {
-                    var285 = false;
+                    flag2 = false;
                 }
-                if (var285) {
+                if (flag2) {
                     this.stopFlight();
                 } else {
                     if (!this.cd._hasSetF(694157312, 0.3 * this.cd.baseFps, false)) {
@@ -383,16 +383,16 @@ class CaptainChicken extends en.TwitchPet {
                             super.bump(0.0, 0.09 * (0.9 + Math.random() * 0.20000000000000007), null);
                         }
                         var parent4: Entity = this.parent;
-                        var var365: Float = (parent4.cx + parent4.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
+                        var value4: Float = (parent4.cx + parent4.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
                         var parent3: Entity = this.parent;
-                        this.goto(var365, (parent3.cy + parent3.yr) * 24.0 - 48.0);
+                        this.goto(value4, (parent3.cy + parent3.yr) * 24.0 - 48.0);
                     }
                 }
-                var             var20 = (this.cx + this.xr) * 24.0;
-                var var382: Float = (this.cy + this.yr) * 24.0;
+                var             value5 = (this.cx + this.xr) * 24.0;
+                var value6: Float = (this.cy + this.yr) * 24.0;
                 var tx2: Float = this.tx;
                 var ty2: Float = this.ty;
-                var d: Float = Math.sqrt((var20 - tx2) * (var20 - tx2) + (var382 - ty2) * (var382 - ty2));
+                var d: Float = Math.sqrt((value5 - tx2) * (value5 - tx2) + (value6 - ty2) * (value6 - ty2));
                 if (d > 5.0) {
                     var spd: Float = 0.1 * (d > 144.0 ? 1.5 : 1.0);
                     var a1: Float = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
@@ -409,45 +409,45 @@ class CaptainChicken extends en.TwitchPet {
                 if (this.getBeneathPf() != this.parent.get_pf()) {
                     this.startFlight();
                 }
-                var var494: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (var494) {
-                    var var502: Float = this.tx - (this.cx + this.xr) * 24.0;
-                    if ((var502 < 0.0 ? -var502 : var502) > 66.0) {
+                var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                if (flag3) {
+                    var value7: Float = this.tx - (this.cx + this.xr) * 24.0;
+                    if ((value7 < 0.0 ? -value7 : value7) > 66.0) {
                         super.bump(0.4 * (0.9 + Math.random() * 0.20000000000000007) * (this.tx > (this.cx+this.xr)*24.0 ? 1 : -1), -(0.1 + Math.random() * 0.19999999999999998), null);
                     } else {
                         this.dx *= 0.6;
                     }
                 }
             }
-            var var535: Int;
+            var dir: Int;
             var target: Entity;
             if (this.target != null) {
                 var target2: Entity = this.target;
                 if (target2 == null) {
-                    var535 = this.dir;
+                    dir = this.dir;
                 } else {
-                    var535 = (this.cx + this.xr) * 24.0 > (target2.cx + target2.xr) * 24.0 ? -1 : 1;
+                    dir = (this.cx + this.xr) * 24.0 > (target2.cx + target2.xr) * 24.0 ? -1 : 1;
                 }
             } else {
-                var535 = (this.tx > (this.cx + this.xr) * 24.0 + 5.0 ? 1 : (this.tx < (this.cx + this.xr) * 24.0 - 5.0 ? -1 : 0));
+                dir = (this.tx > (this.cx + this.xr) * 24.0 + 5.0 ? 1 : (this.tx < (this.cx + this.xr) * 24.0 - 5.0 ? -1 : 0));
             }
-            this.delayedDir(var535);
-            var var616: Bool;
+            this.delayedDir(dir);
+            var flag4: Bool;
             if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning) && !this.cd._hasSetF(1224736768, 0.2 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(689963008) && this._level.game.hero != null) {
                 var gameHero3: en.Hero = this._level.game.hero;
-                var616 = gameHero3.life > 0 && !gameHero3.destroyed;
+                flag4 = gameHero3.life > 0 && !gameHero3.destroyed;
             } else {
-                var616 = false;
+                flag4 = false;
             }
-            if (var616) {
+            if (flag4) {
                 target = null;
                 var gameHero4: en.Hero = this._level.game.hero;
                 var e: tool.Team.TeamIterator;
                 if (gameHero4._team == null) {
                     e = null;
                 } else {
-                    var var620: tool.Team = gameHero4._team;
-                    e = var620.opponentsIterator.reset(var620);
+                    var team: tool.Team = gameHero4._team;
+                    e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
                     var e1: Entity = e.next();
@@ -455,31 +455,31 @@ class CaptainChicken extends en.TwitchPet {
                     if (!is3 && !Std.is(e1, en.inter.door.BasicDoor)) {
                         continue;
                     }
-                    var var59: Bool;
+                    var flag5: Bool;
                     if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
-                        var var631: Float;
+                        var value8: Float;
                         if (e1 == null) {
-                            var631 = 99999.0;
+                            value8 = 99999.0;
                         } else {
-                            var var633: Float;
+                            var value9: Float;
                             if (e1 == null) {
-                                var633 = 99999.0;
+                                value9 = 99999.0;
                             } else {
                                 var rpHalf194 = 0.020833333333333332;
                                 var dx194 = this.cx + this.xr - (e1.cx + e1.xr);
                                 var dy194 = this.cy + this.yr - rpHalf194 * this.hei - (e1.cy + e1.yr - rpHalf194 * e1.hei);
-                                var633 = dx194 * dx194 + dy194 * dy194;
+                                value9 = dx194 * dx194 + dy194 * dy194;
                             }
-                            var631 = Math.sqrt(var633);
+                            value8 = Math.sqrt(value9);
                         }
-                        var59 = var631 <= (cast 7);
+                        flag5 = value8 <= (cast 7);
                     } else {
-                        var59 = false;
+                        flag5 = false;
                     }
-                    var var703: Bool;
-                    if (var59) {
-                        var var665: pr.Level = this._level;
-                        var gameHero: en.Hero = var665.game.hero;
+                    var tr0_var361_2: Bool;
+                    if (flag5) {
+                        var level2: pr.Level = this._level;
+                        var gameHero: en.Hero = level2.game.hero;
                         var tr0_rtFlag0:Bool = false;
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = gameHero;
@@ -498,7 +498,7 @@ class CaptainChicken extends en.TwitchPet {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            var703 = gameHero.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || gameHero.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                            tr0_var361_2 = gameHero.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || gameHero.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((gameHero.cx + gameHero.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5) / 24.0);
@@ -624,7 +624,7 @@ class CaptainChicken extends en.TwitchPet {
                                     tr0_var341 = true;
                                 }
                                 if (tr0_var341) {
-                                    var703 = false;
+                                    tr0_var361_2 = false;
                                 } else {
                                     var tr0_var344: Int = tr0_var126 - tr0_var106;
                                     var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -789,7 +789,7 @@ class CaptainChicken extends en.TwitchPet {
                                             }
                                         }
                                     }
-                                    var703 = tr0_var361;
+                                    tr0_var361_2 = tr0_var361;
                                 }
                             } else {
                                 var tr0_var598: Int = tr0_var95;
@@ -798,7 +798,7 @@ class CaptainChicken extends en.TwitchPet {
                                 var tr0_var601: Int = tr0_var126;
                                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? gameHero.isPositionEmptyWithoutOneWay : gameHero.isPositionEmpty);
                                 if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                                    var703 = false;
+                                    tr0_var361_2 = false;
                                 } else {
                                     var tr0_var605: Int = tr0_var126 - tr0_var106;
                                     var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -855,119 +855,119 @@ class CaptainChicken extends en.TwitchPet {
                                             }
                                         }
                                     }
-                                    var703 = tr0_var626;
+                                    tr0_var361_2 = tr0_var626;
                                 }
                             }
                         }
                     } else {
-                        var703 = false;
+                        tr0_var361_2 = false;
                     }
-                    var var1344: Bool;
-                    if (var703) {
+                    var flag6: Bool;
+                    if (tr0_var361_2) {
                         if (target != null) {
-                            var var1273: pr.Level = this._level;
-                            var gameHero5: en.Hero = var1273.game.hero;
-                            var var1277: Float;
+                            var level3: pr.Level = this._level;
+                            var gameHero5: en.Hero = level3.game.hero;
+                            var value10: Float;
                             if (e1 == null) {
-                                var1277 = 99999.0;
+                                value10 = 99999.0;
                             } else {
-                                var var1279: Float;
+                                var value11: Float;
                                 if (e1 == null) {
-                                    var1279 = 99999.0;
+                                    value11 = 99999.0;
                                 } else {
                                     var rpHalf783 = 0.020833333333333332;
                                     var dx783 = gameHero5.cx + gameHero5.xr - (e1.cx + e1.xr);
                                     var dy783 = gameHero5.cy + gameHero5.yr - rpHalf783 * gameHero5.hei - (e1.cy + e1.yr - rpHalf783 * e1.hei);
-                                    var1279 = dx783 * dx783 + dy783 * dy783;
+                                    value11 = dx783 * dx783 + dy783 * dy783;
                                 }
-                                var1277 = Math.sqrt(var1279);
+                                value10 = Math.sqrt(value11);
                             }
-                            var var1309: pr.Level = this._level;
-                            var gameHero2: en.Hero = var1309.game.hero;
-                            var var1312: Float;
+                            var level4: pr.Level = this._level;
+                            var gameHero2: en.Hero = level4.game.hero;
+                            var value12: Float;
                             if (target == null) {
-                                var1312 = 99999.0;
+                                value12 = 99999.0;
                             } else {
-                                var var1314: Float;
+                                var value13: Float;
                                 if (target == null) {
-                                    var1314 = 99999.0;
+                                    value13 = 99999.0;
                                 } else {
                                     var rpHalf817 = 0.020833333333333332;
                                     var dx817 = gameHero2.cx + gameHero2.xr - (target.cx + target.xr);
                                     var dy817 = gameHero2.cy + gameHero2.yr - rpHalf817 * gameHero2.hei - (target.cy + target.yr - rpHalf817 * target.hei);
-                                    var1314 = dx817 * dx817 + dy817 * dy817;
+                                    value13 = dx817 * dx817 + dy817 * dy817;
                                 }
-                                var1312 = Math.sqrt(var1314);
+                                value12 = Math.sqrt(value13);
                             }
-                            var1344 = var1277 < var1312;
+                            flag6 = value10 < value12;
                         } else {
-                            var1344 = true;
+                            flag6 = true;
                         }
                     } else {
-                        var1344 = false;
+                        flag6 = false;
                     }
-                    if (var1344) {
+                    if (flag6) {
                         target = e1;
                     }
                 }
                 if (target != null) {
                     var cd7: tool.Cooldown = this.cd;
                     cd7._unsetK(1216348160);
-                    var var98: Array<Float> = [100.0];
+                    var values: Array<Float> = [100.0];
                     var rpRand:libs.Rand = null;
                     var dps: Float;
-                    if (var98.length == 1) {
+                    if (values.length == 1) {
                         if (Cdb.NO_RANDOM) {
-                            dps = var98[0];
+                            dps = values[0];
                         } else {
-                            var var1375: Float = var98[0];
-                            var var1384: Float;
+                            var value14: Float = values[0];
+                            var value15: Float;
                             if (rpRand == null) {
-                                var1384 = 0.9 + Math.random() * 0.20000000000000007;
+                                value15 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var1389: Float = (rpRand.seed * 16807.0) % 2147483647.0;
-                                rpRand.seed = var1389;
-                                var1384 = 0.9 + ((Std.int(var1389) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed: Float = (rpRand.seed * 16807.0) % 2147483647.0;
+                                rpRand.seed = seed;
+                                value15 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var1402: Float = var1375 * var1384;
-                            var var1416: Float;
-                            if (Type.typeof(var98[0]) == Type.ValueType.TInt) {
-                                var1416 = Std.int((var1402 > 0.0 ? var1402 + 0.5 : (var1402 < 0.0 ? var1402 - 0.5 : 0.0)));
+                            var value16: Float = value14 * value15;
+                            var value17: Float;
+                            if (Type.typeof(values[0]) == Type.ValueType.TInt) {
+                                value17 = Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0)));
                             } else {
-                                var1416 = var1402;
+                                value17 = value16;
                             }
-                            dps = var1416;
+                            dps = value17;
                         }
                     } else {
                         if (rpRand == null) {
-                            var var1419: Float = var98[0];
-                            var high = var98[1]; dps = var1419 + Math.random() * (high-var1419);
+                            var value18: Float = values[0];
+                            var high = values[1]; dps = value18 + Math.random() * (high-value18);
                         } else {
-                            var var1435: Float = var98[0];
-                            var var1443: Float = (rpRand.seed * 16807.0) % 2147483647.0;
-                            rpRand.seed = var1443;
-                            dps = var1435 + ((Std.int(var1443) & 1073741823) : Int) % 10007 / 10007.0 * (var98[1] - var1435);
+                            var value19: Float = values[0];
+                            var seed2: Float = (rpRand.seed * 16807.0) % 2147483647.0;
+                            rpRand.seed = seed2;
+                            dps = value19 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value19);
                         }
                     }
                     var tick: Float = 0.7;
-                    var var1461: Dynamic = dps;
+                    var dps2: Dynamic = dps;
                     var trR1_var2: libs.Rand = null;
                     var trR1_var3: Bool = false;
-                    var var1464: Float;
-                    if (var1461 == null) {
-                        var1464 = 0.0;
+                    var dps3: Float;
+                    if (dps2 == null) {
+                        dps3 = 0.0;
                     } else {
-                        var trR1_typeof2: Type.ValueType = Type.typeof(var1461);
+                        var trR1_typeof2: Type.ValueType = Type.typeof(dps2);
                         switch (trR1_typeof2) {
                             case TInt, TFloat:
-                                var1464 = cast(var1461, Float);
+                                dps3 = cast(dps2, Float);
                             case TBool:
-                                var1464 = (cast(var1461, Bool) == true ? 1.0 : 0.0);
+                                dps3 = (cast(dps2, Bool) == true ? 1.0 : 0.0);
                             case TClass(Array):
-                                var trR1_var15: Array<Float> = var1461;
+                                var trR1_var15: Array<Float> = dps2;
                                 if (trR1_var15.length == 1) {
                                     if (trR1_var3 || Cdb.NO_RANDOM) {
-                                        var1464 = trR1_var15[0];
+                                        dps3 = trR1_var15[0];
                                     } else {
                                         var trR1_var41: Float = trR1_var15[0];
                                         var trR1_var19: Float;
@@ -979,48 +979,48 @@ class CaptainChicken extends en.TwitchPet {
                                             trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var trR1_var63: Float = trR1_var41 * trR1_var19;
-                                        var1464 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
+                                        dps3 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
                                     }
                                 } else {
                                     if (trR1_var3) {
-                                        var1464 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
+                                        dps3 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
                                     } else {
                                         if (trR1_var2 == null) {
                                             var trR1_var94: Float = trR1_var15[0];
                                             var trR1_var100: Float = trR1_var15[1];
-                                            var1464 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
+                                            dps3 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
                                         } else {
                                             var trR1_var110: Float = trR1_var15[0];
                                             var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
                                             trR1_var2.seed = trR1_var118;
-                                            var1464 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
+                                            dps3 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
                                         }
                                     }
                                 }
                             case TClass(String):
-                                var1464 = cast(Std.parseInt("0x" + (var1461 == null ? null : Std.string(var1461)).substr(1, 999)), Int);
+                                dps3 = cast(Std.parseInt("0x" + (dps2 == null ? null : Std.string(dps2)).substr(1, 999)), Int);
                             default:
-                                var1464 = 0.0;
+                                dps3 = 0.0;
                         }
                     }
                     var gameHero6: en.Hero = this._level.game.hero;
-                    var brutalityTier2: Int = gameHero6.brutalityTier;
-                    var survivalTier2: Int = gameHero6.survivalTier;
-                    var tacticTier2: Int = gameHero6.tacticTier;
-                    var var1600: Int;
-                    if (tacticTier2 < survivalTier2) {
-                        var1600 = survivalTier2;
+                    var brutalityTier: Int = gameHero6.brutalityTier;
+                    var survivalTier: Int = gameHero6.survivalTier;
+                    var tacticTier: Int = gameHero6.tacticTier;
+                    var survivalTier3: Int;
+                    if (tacticTier < survivalTier) {
+                        survivalTier3 = survivalTier;
                     } else {
-                        var1600 = tacticTier2;
+                        survivalTier3 = tacticTier;
                     }
-                    var var1602: Dynamic = var1464 * tick;
-                    var var1603: Int;
-                    if (var1600 < brutalityTier2) {
-                        var1603 = brutalityTier2;
+                    var obj: Dynamic = dps3 * tick;
+                    var brutalityTier3: Int;
+                    if (survivalTier3 < brutalityTier) {
+                        brutalityTier3 = brutalityTier;
                     } else {
-                        var1603 = var1600;
+                        brutalityTier3 = survivalTier3;
                     }
-                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, var1602, var1603);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, obj, brutalityTier3);
                     a.addTag(7);
                     a.dmgType = DamageType.Electricity;
                     tool.atk.AttackUtils.hit(a, target);

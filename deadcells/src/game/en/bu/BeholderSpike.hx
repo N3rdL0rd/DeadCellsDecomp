@@ -26,31 +26,31 @@ class BeholderSpike extends en.Bullet {
         this.spr.blendMode = h2d.BlendMode.Add;
         this.spr.get_anim().genSpeed = 2.0;
         var sprColor: h3d.Vector = this.spr.color;
-        var var39: Null<Float> = 1.0;
-        if (var39 == null) {
-            var39 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var46: Int = Std.int(cast(var39, Float) * 255.0) << 24 | 1826069;
-        sprColor.x = (var46 >> 16 & 255) / 255.0;
-        sprColor.y = (var46 >> 8 & 255) / 255.0;
-        sprColor.z = (var46 & 255) / 255.0;
-        sprColor.w = (var46 >>> 24) / 255.0;
-        var var72: Null<Float> = cast 1;
-        if (var72 == null) {
-            var72 = 1.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 1826069;
+        sprColor.x = (n >> 16 & 255) / 255.0;
+        sprColor.y = (n >> 8 & 255) / 255.0;
+        sprColor.z = (n & 255) / 255.0;
+        sprColor.w = (n >>> 24) / 255.0;
+        var value2: Null<Float> = cast 1;
+        if (value2 == null) {
+            value2 = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(1826069, 1.2 * cast(var72, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(1826069, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         super.disableOutline();
         this.tail = en.BulletTail.Dots(1826069);
     }
 
     public override function onStep(): Void {
         super.onStep();
-        var var2: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        if (var2.hasCollEq(cx2, cy2, 225, 1)) {
+        if (levelMap.hasCollEq(cx2, cy2, 225, 1)) {
             this.onHitWall();
         }
     }

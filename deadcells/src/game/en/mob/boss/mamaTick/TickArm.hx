@@ -46,9 +46,9 @@ class TickArm implements hxbit.Serializable implements spine.AnimationState.Anim
     }
 
     public function setGlowColors(inner: Int, outer: Int): Void {
-        var var4: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var4[0] = { inner: inner, outer: cast outer };
-        var colorsData: std.Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var4);
+        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        nativeArray[0] = { inner: inner, outer: cast outer };
+        var colorsData: std.Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.glowShader.setGlowDatas(colorsData);
     }
 
@@ -94,8 +94,8 @@ class TickArm implements hxbit.Serializable implements spine.AnimationState.Anim
             var px: Float = this.rx + this.mama.dir * 24 * 3.16;
             var py: Float = this.mama.lastWaterY + this.ry + 132.0;
             var fx2: Fx = this.mama._level.fx;
-            var lDisp2: LevelDisp = this.mama._level.lDisp;
-            var p: HParticle = fx2.playMamaAnim(Std.downcast(lDisp2, SwampHeart).mTickVfxNormal, "fxMamaTickAtk4", px, py, this.mama.dir, 0.7, 1.0);
+            var lDisp: LevelDisp = this.mama._level.lDisp;
+            var p: HParticle = fx2.playMamaAnim(Std.downcast(lDisp, SwampHeart).mTickVfxNormal, "fxMamaTickAtk4", px, py, this.mama.dir, 0.7, 1.0);
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
             pT.dy = -Std.int(pT.height);

@@ -33,50 +33,50 @@ class HorizontalTurret extends en.active.Turret {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "horizontalTurret", 0.5, 0.5, null, null, null, null);
-        var var34: Null<Int> = 0;
-        var var36: Null<Float> = 0.5;
-        var var38: Null<Float> = 0.5;
-        if (var38 == null) {
-            var38 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var36 == null) {
-            var36 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var34 == null) {
-            var34 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "turretBow", var34);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "turretBow", n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var36, Float);
-        pivot2.centerFactorY = cast(var38, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
         this.bow0 = hSprite;
-        var var50: Null<Int> = 0;
-        var var52: Null<Float> = 0.5;
-        var var23: Null<Float> = 0.5;
-        if (var23 == null) {
-            var23 = 0.0;
+        var n2: Null<Int> = 0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var52 == null) {
-            var52 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
-        if (var50 == null) {
-            var50 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "turretBow", var50);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "turretBow", n2);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var52, Float);
-        pivot3.centerFactorY = cast(var23, Float);
+        pivot3.centerFactorX = cast(centerFactorX2, Float);
+        pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (__dcNs != null) {
@@ -125,8 +125,8 @@ class HorizontalTurret extends en.active.Turret {
     public override function initStats(): Void {
         super.initStats();
         this.rangeCase = Std.int(Std.int(cast 11) * 1.5);
-        var var15: Int = this.rangeCase + 1;
-        for (x in -this.rangeCase...var15) {
+        var n: Int = this.rangeCase + 1;
+        for (x in -this.rangeCase...n) {
             super.addActiveCell(x, -1);
             if ((x < 0 ? -x : x) >= 3) {
                 super.addActiveCell(x, -2);
@@ -195,81 +195,81 @@ class HorizontalTurret extends en.active.Turret {
     }
 
     public override function shoot(e: Entity): Void {
-        var var12: String;
+        var enumParam: String;
         super.shoot(e);
         this.subShoot(e, 1.0);
-        var delayer2: Delayer = this.delayer;
-        var var6: Rows.ItemRow2;
+        var delayer: Delayer = this.delayer;
+        var itemData: Rows.ItemRow2;
         if (this.item == null) {
-            var6 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                switch (kind2) {
+                var kind: tool.InventItemKind;
+                kind = item.kind;
+                switch (kind) {
                     case Weapon(enumParam51):
-                        var12 = enumParam51;
+                        enumParam = enumParam51;
                     case Active(enumParam52):
-                        var12 = enumParam52;
+                        enumParam = enumParam52;
                     case Talisman(enumParam53):
-                        var12 = enumParam53;
+                        enumParam = enumParam53;
                     case BagItem(enumParam54):
-                        var12 = enumParam54;
+                        enumParam = enumParam54;
                     case __D_Passive:
-                        var12 = null;
+                        enumParam = null;
                     case Consumable(enumParam55):
-                        var12 = enumParam55;
+                        enumParam = enumParam55;
                     case PreciousLoot(enumParam56):
-                        var12 = enumParam56;
+                        enumParam = enumParam56;
                     case Meta(enumParam57):
-                        var12 = enumParam57;
+                        enumParam = enumParam57;
                     case Perk(enumParam58):
-                        var12 = enumParam58;
+                        enumParam = enumParam58;
                     case Skin(enumParam59):
-                        var12 = enumParam59;
+                        enumParam = enumParam59;
                     case Head(enumParam60):
-                        var12 = enumParam60;
+                        enumParam = enumParam60;
                     case Aspect(enumParam61):
-                        var12 = enumParam61;
+                        enumParam = enumParam61;
                     case BossRushStatueUnlock(enumParam62):
-                        var12 = enumParam62;
+                        enumParam = enumParam62;
                 }
-                item3._itemData = dataItem.byId.get(var12);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var6 = (cast item3._itemData);
+            itemData = (cast item._itemData);
         }
-        delayer2.addS(null, () -> {
-        var var14: Bool;
-        var life2: Int = this.life;
-        if (life2 > 0 && !this.destroyed) {
-            var parent2: Entity = this.parent;
-            var14 = !(parent2.life > 0 && !parent2.destroyed);
+        delayer.addS(null, () -> {
+        var flag: Bool;
+        var life: Int = this.life;
+        if (life > 0 && !this.destroyed) {
+            var parent: Entity = this.parent;
+            flag = !(parent.life > 0 && !parent.destroyed);
         } else {
-            var14 = true;
+            flag = true;
         }
-        if (var14) {
+        if (flag) {
             return;
         }
-        var pickTurretTarget2: Entity = this.pickTurretTarget(e);
-        this.subShoot(pickTurretTarget2, -2.0);
+        var pickTurretTarget: Entity = this.pickTurretTarget(e);
+        this.subShoot(pickTurretTarget, -2.0);
         return;
-    }, cast(var6.props.duration2, Float));
+    }, cast(itemData.props.duration2, Float));
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_turret_shot.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5, null, null);
     }
 
     public function subShoot(e: Entity, offY: Float): Void {
-        var var126: Float;
-        var var239: String;
-        var var148: Float;
-        var var178: Float;
-        var var46: Rows.ItemRow2;
-        var var274: Float;
-        var var317: Float;
+        var propsDps2: Float;
+        var str: String;
+        var value: Float;
+        var value2: Float;
+        var itemData: Rows.ItemRow2;
+        var value3: Float;
+        var value4: Float;
         if (e == null) {
             return;
         }
@@ -290,136 +290,136 @@ class HorizontalTurret extends en.active.Turret {
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(413138944, 0.2 * this.cd.baseFps, false);
-        var var20: Rows.ItemRow2;
+        var itemData2: Rows.ItemRow2;
         if (this.item == null) {
-            var20 = null;
+            itemData2 = null;
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var var25: String;
+                var enumParam: String;
                 var kind2: tool.InventItemKind = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam341):
-                        var25 = enumParam341;
+                        enumParam = enumParam341;
                     case Active(enumParam342):
-                        var25 = enumParam342;
+                        enumParam = enumParam342;
                     case Talisman(enumParam343):
-                        var25 = enumParam343;
+                        enumParam = enumParam343;
                     case BagItem(enumParam344):
-                        var25 = enumParam344;
+                        enumParam = enumParam344;
                     case __D_Passive:
-                        var25 = null;
+                        enumParam = null;
                     case Consumable(enumParam345):
-                        var25 = enumParam345;
+                        enumParam = enumParam345;
                     case PreciousLoot(enumParam346):
-                        var25 = enumParam346;
+                        enumParam = enumParam346;
                     case Meta(enumParam347):
-                        var25 = enumParam347;
+                        enumParam = enumParam347;
                     case Perk(enumParam348):
-                        var25 = enumParam348;
+                        enumParam = enumParam348;
                     case Skin(enumParam349):
-                        var25 = enumParam349;
+                        enumParam = enumParam349;
                     case Head(enumParam350):
-                        var25 = enumParam350;
+                        enumParam = enumParam350;
                     case Aspect(enumParam351):
-                        var25 = enumParam351;
+                        enumParam = enumParam351;
                     case BossRushStatueUnlock(enumParam352):
-                        var25 = enumParam352;
+                        enumParam = enumParam352;
                 }
-                item3._itemData = dataItem.byId.get(var25);
+                item3._itemData = dataItem.byId.get(enumParam);
             }
-            var20 = (cast item3._itemData);
+            itemData2 = (cast item3._itemData);
         }
-        var propsDps: Dynamic = var20.props.dps;
-        var var28: libs.Rand = null;
-        var var124: Bool = false;
+        var propsDps: Dynamic = itemData2.props.dps;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
         if (propsDps == null) {
-            var126 = 0.0;
+            propsDps2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(propsDps);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(propsDps);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var126 = cast(propsDps, Float);
+                    propsDps2 = cast(propsDps, Float);
                 case TBool:
-                    var126 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
+                    propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var37: Array<Float> = propsDps;
-                        if (var37.length == 1) {
-                            if (var124 || Cdb.NO_RANDOM) {
-                                var126 = var37[0];
+                    var propsDps3: Array<Float> = propsDps;
+                        if (propsDps3.length == 1) {
+                            if (flag || Cdb.NO_RANDOM) {
+                                propsDps2 = propsDps3[0];
                             } else {
-                                var var142: Float = var37[0];
-                                if (var28 == null) {
-                                    var148 = 0.9 + Math.random() * 0.20000000000000007;
+                                var propsDp: Float = propsDps3[0];
+                                if (rand == null) {
+                                    value = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var148 = 0.9 + var28.rand() * 0.20000000000000007;
+                                    value = 0.9 + rand.rand() * 0.20000000000000007;
                                 }
-                                var var165: Float = var142 * var148;
-                                var178 = (Type.typeof(var37[0]) == Type.ValueType.TInt ? Std.int((var165 > 0.0 ? var165 + 0.5 : (var165 < 0.0 ? var165 - 0.5 : 0.0))) : var165);
-                                var126 = var178;
+                                var value5: Float = propsDp * value;
+                                value2 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                propsDps2 = value2;
                             }
                         } else {
-                            if (var124) {
-                                var126 = (var37[0] + var37[1]) * 0.5;
+                            if (flag) {
+                                propsDps2 = (propsDps3[0] + propsDps3[1]) * 0.5;
                             } else {
-                                if (var28 == null) {
-                                    var var196: Float = var37[0];
-                                    var var202: Float = var37[1];
-                                    var126 = var196 + Math.random() * (var202 - var196);
+                                if (rand == null) {
+                                    var propsDp2: Float = propsDps3[0];
+                                    var propsDp3: Float = propsDps3[1];
+                                    propsDps2 = propsDp2 + Math.random() * (propsDp3 - propsDp2);
                                 } else {
-                                    var var212: Float = var37[0];
-                                    var126 = var212 + var28.rand() * (var37[1] - var212);
+                                    var propsDp4: Float = propsDps3[0];
+                                    propsDps2 = propsDp4 + rand.rand() * (propsDps3[1] - propsDp4);
                                 }
                             }
                         }
                 case TClass(String):
-                    var126 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
+                    propsDps2 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
                 default:
-                    var126 = 0.0;
+                    propsDps2 = 0.0;
             }
         }
         if (this.item == null) {
-            var46 = null;
+            itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
                 var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var var25: String;
+                var enumParam: String;
                 var kind3: tool.InventItemKind = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam353):
-                        var25 = enumParam353;
+                        enumParam = enumParam353;
                     case Active(enumParam354):
-                        var25 = enumParam354;
+                        enumParam = enumParam354;
                     case Talisman(enumParam355):
-                        var25 = enumParam355;
+                        enumParam = enumParam355;
                     case BagItem(enumParam356):
-                        var25 = enumParam356;
+                        enumParam = enumParam356;
                     case __D_Passive:
-                        var25 = null;
+                        enumParam = null;
                     case Consumable(enumParam357):
-                        var25 = enumParam357;
+                        enumParam = enumParam357;
                     case PreciousLoot(enumParam358):
-                        var25 = enumParam358;
+                        enumParam = enumParam358;
                     case Meta(enumParam359):
-                        var25 = enumParam359;
+                        enumParam = enumParam359;
                     case Perk(enumParam360):
-                        var25 = enumParam360;
+                        enumParam = enumParam360;
                     case Skin(enumParam361):
-                        var25 = enumParam361;
+                        enumParam = enumParam361;
                     case Head(enumParam362):
-                        var25 = enumParam362;
+                        enumParam = enumParam362;
                     case Aspect(enumParam363):
-                        var25 = enumParam363;
+                        enumParam = enumParam363;
                     case BossRushStatueUnlock(enumParam364):
-                        var25 = enumParam364;
+                        enumParam = enumParam364;
                 }
-                item4._itemData = dataItem2.byId.get(var25);
+                item4._itemData = dataItem2.byId.get(enumParam);
             }
-            var46 = (cast item4._itemData);
+            itemData = (cast item4._itemData);
         }
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, var126 * cast(var46.props.effectCD, Float));
+        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
         atk.breachBonus = -1.0;
         var b: en.Bullet = new en.Bullet(this, atk, (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), 1.0, "smallArrow");
         b.init();
@@ -434,36 +434,36 @@ class HorizontalTurret extends en.active.Turret {
     public override function postUpdate(): Void {
         super.postUpdate();
         var d: Float = (this.cd.fastCheck.exists(413138944) ? -(Math.random() * 2.0) : 0.0);
-        var spr2: HSprite = this.spr;
-        spr2.y += d;
+        var spr: HSprite = this.spr;
+        spr.y += d;
         var bow02: HSprite = this.bow0;
-        var var20: Float = this.get_shootX() - 10.0;
-        var var22: Float = this.get_shootY() + d;
-        bow02.x = var20;
-        bow02.y = var22;
+        var x: Float = this.get_shootX() - 10.0;
+        var y: Float = this.get_shootY() + d;
+        bow02.x = x;
+        bow02.y = y;
         var bow03: HSprite = this.bow0;
         bow03.rotation = 3.14;
         var bow04: HSprite = this.bow0;
         bow04.scaleX += ((1.0 - this.bow0.scaleX) * 0.6);
         var bow05: HSprite = this.bow0;
         var scaleY2: Float = bow05.scaleY;
-        var var43: Float = (this.get_leftBow() ? (1.0 - this.bow0.scaleY) * 0.5 : (0.0 - this.bow0.scaleY) * 0.35);
-        bow05.scaleY = scaleY2 + var43;
+        var value: Float = (this.get_leftBow() ? (1.0 - this.bow0.scaleY) * 0.5 : (0.0 - this.bow0.scaleY) * 0.35);
+        bow05.scaleY = scaleY2 + value;
         var bow12: HSprite = this.bow1;
-        var var54: Float = this.get_shootX() + 10.0;
-        var var56: Float = this.get_shootY() + d;
-        bow12.x = var54;
-        bow12.y = var56;
+        var x2: Float = this.get_shootX() + 10.0;
+        var y2: Float = this.get_shootY() + d;
+        bow12.x = x2;
+        bow12.y = y2;
         var bow13: HSprite = this.bow1;
         bow13.scaleX += ((1.0 - this.bow1.scaleX) * 0.5);
         var bow14: HSprite = this.bow1;
         var scaleY3: Float = bow14.scaleY;
-        var var72: Int = (this.get_rightBow() ? 1 : 0);
-        bow14.scaleY = scaleY3 + (var72 - this.bow1.scaleY) * 0.5;
+        var n: Int = (this.get_rightBow() ? 1 : 0);
+        bow14.scaleY = scaleY3 + (n - this.bow1.scaleY) * 0.5;
         var bow15: HSprite = this.bow1;
         var scaleY4: Float = bow15.scaleY;
-        var var88: Float = (this.get_rightBow() ? (1.0 - this.bow1.scaleY) * 0.5 : (0.0 - this.bow1.scaleY) * 0.35);
-        bow15.scaleY = scaleY4 + var88;
+        var value2: Float = (this.get_rightBow() ? (1.0 - this.bow1.scaleY) * 0.5 : (0.0 - this.bow1.scaleY) * 0.35);
+        bow15.scaleY = scaleY4 + value2;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

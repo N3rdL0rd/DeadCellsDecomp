@@ -104,20 +104,20 @@ class LifeBar extends h2d.Object {
         var assetsUi2: SpriteLib = Assets.ui;
         var sb7: HSpriteBatch = this.sb;
         var startEndName2: String = this.getStartEndName();
-        var var35: Null<Int> = 0;
-        var var26: Null<Float> = cast 1;
-        if (var26 == null) {
-            var26 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = cast 1;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var35 == null) {
-            var35 = 0;
+        if (n == null) {
+            n = 0;
         }
         if (sb7.tile.isDisposed() && assetsUi2.pages.length == 1) {
             sb7.tile.setTexture(assetsUi2.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(sb7, assetsUi2, startEndName2, var35);
+        var hSpriteBE: HSpriteBE = new HSpriteBE(sb7, assetsUi2, startEndName2, n);
         var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = cast(var26, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
@@ -216,14 +216,14 @@ class LifeBar extends h2d.Object {
         pivot9.isUndefined = false;
         hSpriteBE8.updateTile();
         this.beHealGrad = hSpriteBE8;
-        var beHealGrad2: HSpriteBE = this.beHealGrad;
-        var rtChannelWeight146: Float = 1.0;
-        var var74: Float = (((16777215 : UInt) >>> 16) : UInt);
-        beHealGrad2.r = libs.MLib.round(var74 + ((((16776960 : UInt) >>> 16) : UInt) - var74) * rtChannelWeight146) / 255.0;
-        var var274: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        beHealGrad2.g = libs.MLib.round(var274 + ((((16776960 : UInt) >>> 8 & 255) : UInt) - var274) * rtChannelWeight146) / 255.0;
-        var var294: Float = (((16777215 : UInt) & 255) : UInt);
-        beHealGrad2.b = libs.MLib.round(var294 + ((((16776960 : UInt) & 255) : UInt) - var294) * rtChannelWeight146) / 255.0;
+        var beHealGrad: HSpriteBE = this.beHealGrad;
+        var rtChannelWeight: Float = 1.0;
+        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
+        beHealGrad.r = libs.MLib.round(value + ((((16776960 : UInt) >>> 16) : UInt) - value) * rtChannelWeight) / 255.0;
+        var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        beHealGrad.g = libs.MLib.round(value2 + ((((16776960 : UInt) >>> 8 & 255) : UInt) - value2) * rtChannelWeight) / 255.0;
+        var value3: Float = (((16777215 : UInt) & 255) : UInt);
+        beHealGrad.b = libs.MLib.round(value3 + ((((16776960 : UInt) & 255) : UInt) - value3) * rtChannelWeight) / 255.0;
         this.fInfection = new h2d.Flow(this);
         this.buffFlow = new h2d.Flow(this);
         this.buffFlow.set_visible(false);
@@ -238,23 +238,23 @@ class LifeBar extends h2d.Object {
         }
         if (this.curState.life != 100.0) {
             var oldStateLife: Float = this.oldState.life;
-            var var342: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife;
+            var value4: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife;
             this.curState.life = 100.0;
             this.updateContent();
             if (!this.isInit) {
                 var oldStateLife2: Float;
                 oldStateLife2 = this.oldState.life;
-                if (var342 < (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2) {
+                if (value4 < (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2) {
                     var oldStateLife3: Float;
                     oldStateLife3 = this.oldState.life;
-                    this.onHeal(var342, (this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3);
+                    this.onHeal(value4, (this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3);
                 }
                 var oldStateLife4: Float;
                 oldStateLife4 = this.oldState.life;
-                if ((this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 < var342) {
+                if ((this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 < value4) {
                     var oldStateLife5: Float;
                     oldStateLife5 = this.oldState.life;
-                    this.onDamage(var342, (this.curState.life - oldStateLife5) * this.stateFade + oldStateLife5);
+                    this.onDamage(value4, (this.curState.life - oldStateLife5) * this.stateFade + oldStateLife5);
                 }
             }
         }
@@ -272,181 +272,181 @@ class LifeBar extends h2d.Object {
         var boxName: String = this.getBoxName();
         this.border.tile = assetsUi.getTile(boxName);
         {
-            var beLeft2: HSpriteBE = this.beLeft;
+            var beLeft: HSpriteBE = this.beLeft;
             var zzLib0: SpriteLib = null;
             var startEndName: String = this.getStartEndName();
             var f0: Int = cast 0;
-            var var16: Bool = false;
-            if (zzLib0 != null && zzLib0 != beLeft2.lib) {
-                var16 = true;
+            var flag: Bool = false;
+            if (zzLib0 != null && zzLib0 != beLeft.lib) {
+                flag = true;
                 if (startEndName == null) {
-                    beLeft2.groupName = null;
-                    beLeft2.group = null;
-                    beLeft2.frameData = null;
+                    beLeft.groupName = null;
+                    beLeft.group = null;
+                    beLeft.frameData = null;
                 }
-                if (beLeft2.allocated && beLeft2.lib != null) {
-                    beLeft2.lib.removeChild(beLeft2);
+                if (beLeft.allocated && beLeft.lib != null) {
+                    beLeft.lib.removeChild(beLeft);
                 }
-                beLeft2.lib = zzLib0;
-                if (beLeft2.allocated) {
-                    beLeft2.lib.addChild(beLeft2);
+                beLeft.lib = zzLib0;
+                if (beLeft.allocated) {
+                    beLeft.lib.addChild(beLeft);
                 }
-                if (beLeft2.pivot.isUndefined) {
+                if (beLeft.pivot.isUndefined) {
                     var pivot2: SpritePivot;
-                    pivot2 = beLeft2.pivot;
-                    pivot2.centerFactorX = beLeft2.lib.defaultCenterX;
-                    pivot2.centerFactorY = beLeft2.lib.defaultCenterY;
+                    pivot2 = beLeft.pivot;
+                    pivot2.centerFactorX = beLeft.lib.defaultCenterX;
+                    pivot2.centerFactorY = beLeft.lib.defaultCenterY;
                     pivot2.usingFactor = true;
                     pivot2.isUndefined = false;
-                    beLeft2.updateTile();
+                    beLeft.updateTile();
                 }
             }
-            if (startEndName != null && startEndName != beLeft2.groupName) {
-                var16 = true;
-                beLeft2.groupName = startEndName;
+            if (startEndName != null && startEndName != beLeft.groupName) {
+                flag = true;
+                beLeft.groupName = startEndName;
             }
-            if (f0 != beLeft2.frame) {
-                var16 = true;
-                beLeft2.frame = f0;
+            if (f0 != beLeft.frame) {
+                flag = true;
+                beLeft.frame = f0;
             }
-            if (!beLeft2.destroyed && beLeft2.groupName != null && var16) {
-                var lib3: SpriteLib = beLeft2.lib;
-                var groupName2: String = beLeft2.groupName;
-                var var56: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                beLeft2.group = var56;
-                var lib2: SpriteLib = beLeft2.lib;
-                var groupName3: String = beLeft2.groupName;
-                var var58: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var61: FrameData = (var58 == null ? null : var58.frames[f0]);
-                beLeft2.frameData = var61;
-                if (beLeft2.frameData == null) {
-                    throw 'Unknown frame: ${beLeft2.groupName}(${f0})';
+            if (!beLeft.destroyed && beLeft.groupName != null && flag) {
+                var lib3: SpriteLib = beLeft.lib;
+                var groupName2: String = beLeft.groupName;
+                var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                beLeft.group = currentGroup;
+                var lib2: SpriteLib = beLeft.lib;
+                var groupName3: String = beLeft.groupName;
+                var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[f0]);
+                beLeft.frameData = frame;
+                if (beLeft.frameData == null) {
+                    throw 'Unknown frame: ${beLeft.groupName}(${f0})';
                 }
-                beLeft2.updateTile();
-                if (beLeft2.onFrameChange != null) {
-                    beLeft2.onFrameChange();
+                beLeft.updateTile();
+                if (beLeft.onFrameChange != null) {
+                    beLeft.onFrameChange();
                 }
             }
         }
         {
-            var beRight2: HSpriteBE = this.beRight;
+            var beRight: HSpriteBE = this.beRight;
             var zzLib1: SpriteLib = null;
             var startEndName2: String = this.getStartEndName();
             var f1: Int = cast 0;
-            var var78: Bool = false;
-            if (zzLib1 != null && zzLib1 != beRight2.lib) {
-                var78 = true;
+            var flag2: Bool = false;
+            if (zzLib1 != null && zzLib1 != beRight.lib) {
+                flag2 = true;
                 if (startEndName2 == null) {
-                    beRight2.groupName = null;
-                    beRight2.group = null;
-                    beRight2.frameData = null;
+                    beRight.groupName = null;
+                    beRight.group = null;
+                    beRight.frameData = null;
                 }
-                if (beRight2.allocated && beRight2.lib != null) {
-                    beRight2.lib.removeChild(beRight2);
+                if (beRight.allocated && beRight.lib != null) {
+                    beRight.lib.removeChild(beRight);
                 }
-                beRight2.lib = zzLib1;
-                if (beRight2.allocated) {
-                    beRight2.lib.addChild(beRight2);
+                beRight.lib = zzLib1;
+                if (beRight.allocated) {
+                    beRight.lib.addChild(beRight);
                 }
-                if (beRight2.pivot.isUndefined) {
+                if (beRight.pivot.isUndefined) {
                     var pivot3: SpritePivot;
-                    pivot3 = beRight2.pivot;
-                    pivot3.centerFactorX = beRight2.lib.defaultCenterX;
-                    pivot3.centerFactorY = beRight2.lib.defaultCenterY;
+                    pivot3 = beRight.pivot;
+                    pivot3.centerFactorX = beRight.lib.defaultCenterX;
+                    pivot3.centerFactorY = beRight.lib.defaultCenterY;
                     pivot3.usingFactor = true;
                     pivot3.isUndefined = false;
-                    beRight2.updateTile();
+                    beRight.updateTile();
                 }
             }
-            if (startEndName2 != null && startEndName2 != beRight2.groupName) {
-                var78 = true;
-                beRight2.groupName = startEndName2;
+            if (startEndName2 != null && startEndName2 != beRight.groupName) {
+                flag2 = true;
+                beRight.groupName = startEndName2;
             }
-            if (f1 != beRight2.frame) {
-                var78 = true;
-                beRight2.frame = f1;
+            if (f1 != beRight.frame) {
+                flag2 = true;
+                beRight.frame = f1;
             }
-            if (!beRight2.destroyed && beRight2.groupName != null && var78) {
-                var lib4: SpriteLib = beRight2.lib;
-                var groupName4: String = beRight2.groupName;
-                var var108: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-                beRight2.group = var108;
-                var lib5: SpriteLib = beRight2.lib;
-                var groupName5: String = beRight2.groupName;
-                var var113: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                var var116: FrameData = (var113 == null ? null : var113.frames[f1]);
-                beRight2.frameData = var116;
-                if (beRight2.frameData == null) {
-                    throw 'Unknown frame: ${beRight2.groupName}(${f1})';
+            if (!beRight.destroyed && beRight.groupName != null && flag2) {
+                var lib4: SpriteLib = beRight.lib;
+                var groupName4: String = beRight.groupName;
+                var currentGroup3: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
+                beRight.group = currentGroup3;
+                var lib5: SpriteLib = beRight.lib;
+                var groupName5: String = beRight.groupName;
+                var currentGroup4: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                var frame2: FrameData = (currentGroup4 == null ? null : currentGroup4.frames[f1]);
+                beRight.frameData = frame2;
+                if (beRight.frameData == null) {
+                    throw 'Unknown frame: ${beRight.groupName}(${f1})';
                 }
-                beRight2.updateTile();
-                if (beRight2.onFrameChange != null) {
-                    beRight2.onFrameChange();
+                beRight.updateTile();
+                if (beRight.onFrameChange != null) {
+                    beRight.onFrameChange();
                 }
             }
         }
         {
-            var beFull2: HSpriteBE = this.beFull;
+            var beFull: HSpriteBE = this.beFull;
             var zzLib2: SpriteLib = null;
             var fullName: String = this.getFullName();
             var f2: Int = cast 0;
-            var var139: Bool = false;
-            if (zzLib2 != null && zzLib2 != beFull2.lib) {
-                var139 = true;
+            var flag3: Bool = false;
+            if (zzLib2 != null && zzLib2 != beFull.lib) {
+                flag3 = true;
                 if (fullName == null) {
-                    beFull2.groupName = null;
-                    beFull2.group = null;
-                    beFull2.frameData = null;
+                    beFull.groupName = null;
+                    beFull.group = null;
+                    beFull.frameData = null;
                 }
-                if (beFull2.allocated && beFull2.lib != null) {
-                    beFull2.lib.removeChild(beFull2);
+                if (beFull.allocated && beFull.lib != null) {
+                    beFull.lib.removeChild(beFull);
                 }
-                beFull2.lib = zzLib2;
-                if (beFull2.allocated) {
-                    beFull2.lib.addChild(beFull2);
+                beFull.lib = zzLib2;
+                if (beFull.allocated) {
+                    beFull.lib.addChild(beFull);
                 }
-                if (beFull2.pivot.isUndefined) {
+                if (beFull.pivot.isUndefined) {
                     var pivot4: SpritePivot;
-                    pivot4 = beFull2.pivot;
-                    pivot4.centerFactorX = beFull2.lib.defaultCenterX;
-                    pivot4.centerFactorY = beFull2.lib.defaultCenterY;
+                    pivot4 = beFull.pivot;
+                    pivot4.centerFactorX = beFull.lib.defaultCenterX;
+                    pivot4.centerFactorY = beFull.lib.defaultCenterY;
                     pivot4.usingFactor = true;
                     pivot4.isUndefined = false;
-                    beFull2.updateTile();
+                    beFull.updateTile();
                 }
             }
-            if (fullName != null && fullName != beFull2.groupName) {
-                var139 = true;
-                beFull2.groupName = fullName;
+            if (fullName != null && fullName != beFull.groupName) {
+                flag3 = true;
+                beFull.groupName = fullName;
             }
-            if (f2 != beFull2.frame) {
-                var139 = true;
-                beFull2.frame = f2;
+            if (f2 != beFull.frame) {
+                flag3 = true;
+                beFull.frame = f2;
             }
-            if (!beFull2.destroyed && beFull2.groupName != null && var139) {
-                var lib6: SpriteLib = beFull2.lib;
-                var groupName6: String = beFull2.groupName;
-                var var169: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
-                beFull2.group = var169;
-                var lib7: SpriteLib = beFull2.lib;
-                var groupName7: String = beFull2.groupName;
-                var var174: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
-                var var177: FrameData = (var174 == null ? null : var174.frames[f2]);
-                beFull2.frameData = var177;
-                if (beFull2.frameData == null) {
-                    throw 'Unknown frame: ${beFull2.groupName}(${f2})';
+            if (!beFull.destroyed && beFull.groupName != null && flag3) {
+                var lib6: SpriteLib = beFull.lib;
+                var groupName6: String = beFull.groupName;
+                var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
+                beFull.group = currentGroup5;
+                var lib7: SpriteLib = beFull.lib;
+                var groupName7: String = beFull.groupName;
+                var currentGroup6: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                var frame3: FrameData = (currentGroup6 == null ? null : currentGroup6.frames[f2]);
+                beFull.frameData = frame3;
+                if (beFull.frameData == null) {
+                    throw 'Unknown frame: ${beFull.groupName}(${f2})';
                 }
-                beFull2.updateTile();
-                if (beFull2.onFrameChange != null) {
-                    beFull2.onFrameChange();
+                beFull.updateTile();
+                if (beFull.onFrameChange != null) {
+                    beFull.onFrameChange();
                 }
             }
         }
     }
 
     public function getBoxName(): String {
-        var var1: Int = Type.enumIndex(this.colorMode);
-        switch (var1) {
+        var enumIndex: Int = Type.enumIndex(this.colorMode);
+        switch (enumIndex) {
             case 0:
                 return "boxLife";
             case 1, 2:
@@ -457,8 +457,8 @@ class LifeBar extends h2d.Object {
     }
 
     public function getStartEndName(): String {
-        var var1: Int = Type.enumIndex(this.colorMode);
-        switch (var1) {
+        var enumIndex: Int = Type.enumIndex(this.colorMode);
+        switch (enumIndex) {
             case 0:
                 return "lifeStartEnd";
             case 1:
@@ -471,8 +471,8 @@ class LifeBar extends h2d.Object {
     }
 
     public function getFullName(): String {
-        var var1: Int = Type.enumIndex(this.colorMode);
-        switch (var1) {
+        var enumIndex: Int = Type.enumIndex(this.colorMode);
+        switch (enumIndex) {
             case 0:
                 return "lifeFull";
             case 1:
@@ -510,31 +510,31 @@ class LifeBar extends h2d.Object {
         if (max == null) {
             max = life;
         }
-        var var5: Float = cast(max, Float);
-        if (this.curState.maxLife != var5) {
-            this.curState.maxLife = var5;
+        var maxLife: Float = cast(max, Float);
+        if (this.curState.maxLife != maxLife) {
+            this.curState.maxLife = maxLife;
             this.updateContent();
         }
-        var var17: Float = cast(life, Float);
-        if (this.curState.life != var17) {
+        var life2: Float = cast(life, Float);
+        if (this.curState.life != life2) {
             var oldStateLife: Float = this.oldState.life;
-            var var25: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife;
-            this.curState.life = var17;
+            var value: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife;
+            this.curState.life = life2;
             this.updateContent();
             if (!this.isInit) {
                 var oldStateLife2: Float;
                 oldStateLife2 = this.oldState.life;
-                if (var25 < (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2) {
+                if (value < (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2) {
                     var oldStateLife3: Float;
                     oldStateLife3 = this.oldState.life;
-                    this.onHeal(var25, (this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3);
+                    this.onHeal(value, (this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3);
                 }
                 var oldStateLife4: Float;
                 oldStateLife4 = this.oldState.life;
-                if ((this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 < var25) {
+                if ((this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 < value) {
                     var oldStateLife5: Float;
                     oldStateLife5 = this.oldState.life;
-                    this.onDamage(var25, (this.curState.life - oldStateLife5) * this.stateFade + oldStateLife5);
+                    this.onDamage(value, (this.curState.life - oldStateLife5) * this.stateFade + oldStateLife5);
                 }
             }
         }
@@ -545,21 +545,21 @@ class LifeBar extends h2d.Object {
         }
         if (this.curState.bonusLife != 0.0) {
             var oldStateBonusLife: Float = this.oldState.bonusLife;
-            var var70: Float = (this.curState.bonusLife - oldStateBonusLife) * this.stateFade + oldStateBonusLife;
+            var value2: Float = (this.curState.bonusLife - oldStateBonusLife) * this.stateFade + oldStateBonusLife;
             this.curState.bonusLife = 0.0;
             this.updateContent();
-            var var15: Bool;
+            var flag: Bool;
             if (!this.isInit) {
                 var oldStateBonusLife2: Float;
                 oldStateBonusLife2 = this.oldState.bonusLife;
-                var15 = (this.curState.bonusLife - oldStateBonusLife2) * this.stateFade + oldStateBonusLife2 < var70;
+                flag = (this.curState.bonusLife - oldStateBonusLife2) * this.stateFade + oldStateBonusLife2 < value2;
             } else {
-                var15 = false;
+                flag = false;
             }
-            if (var15) {
+            if (flag) {
                 var oldStateBonusLife3: Float;
                 oldStateBonusLife3 = this.oldState.bonusLife;
-                this.onDamageBonus(var70, (this.curState.bonusLife - oldStateBonusLife3) * this.stateFade + oldStateBonusLife3);
+                this.onDamageBonus(value2, (this.curState.bonusLife - oldStateBonusLife3) * this.stateFade + oldStateBonusLife3);
             }
         }
         this.healTrail = cast(max, Float);
@@ -569,8 +569,8 @@ class LifeBar extends h2d.Object {
     public function onHeal(oldLife: Float, newLife: Float): Void {
         this.lastHealTime = 0.0;
         var oldStateLife: Float = this.oldState.life;
-        var healTrail2: Float = this.healTrail;
-        if (healTrail2 >= (this.curState.life - oldStateLife) * this.stateFade + oldStateLife) {
+        var healTrail: Float = this.healTrail;
+        if (healTrail >= (this.curState.life - oldStateLife) * this.stateFade + oldStateLife) {
             this.healTrail = oldLife;
         }
         if (this.visible) {
@@ -582,14 +582,14 @@ class LifeBar extends h2d.Object {
             p.animXr = 0.5;
             p.animYr = 0.5;
             var oldStateOuterHei: Float = this.oldState.outerHei;
-            var var77: Float = (Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale())) * 1.5;
+            var value: Float = (Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale())) * 1.5;
             var tHeight: Int = p.t.height;
-            p.scaleX = p.scaleY = var77 / tHeight;
+            p.scaleX = p.scaleY = value / tHeight;
             var ptX: Float = pt.x;
             var oldStateOuterHei2: Float = this.oldState.outerHei;
-            var var103: Float = pt.y + (Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale())) * 0.5;
+            var y: Float = pt.y + (Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale())) * 0.5;
             p.x = ptX;
-            p.y = var103;
+            p.y = y;
             p.set_lifeF(0.0);
             p.setFadeS(1.0, 0.0, 0.25);
             p.rotation = Math.PI / 2.0;
@@ -603,9 +603,9 @@ class LifeBar extends h2d.Object {
             var oldStateOuterHei: Float = this.oldState.outerHei;
             p.scaleY = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale());
             var oldStateOuterWid: Float = this.oldState.outerWid;
-            var var85: Float = (oldLife - newLife) * (Std.int((this.curState.outerWid - oldStateOuterWid) * this.stateFade + oldStateOuterWid) - 2 * Std.int(3.0 * this.get_pixelScale()));
+            var value: Float = (oldLife - newLife) * (Std.int((this.curState.outerWid - oldStateOuterWid) * this.stateFade + oldStateOuterWid) - 2 * Std.int(3.0 * this.get_pixelScale()));
             var oldStateMaxLife: Float = this.oldState.maxLife;
-            p.scaleX = var85 / ((this.curState.maxLife - oldStateMaxLife) * this.stateFade + oldStateMaxLife);
+            p.scaleX = value / ((this.curState.maxLife - oldStateMaxLife) * this.stateFade + oldStateMaxLife);
             p.x = pt.x;
             p.y = pt.y;
             p.gy = 0.1;
@@ -618,14 +618,14 @@ class LifeBar extends h2d.Object {
             p.animXr = 0.5;
             p.animYr = 0.5;
             var oldStateOuterHei2: Float = this.oldState.outerHei;
-            var var146: Float = (Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale())) * 1.5;
+            var value2: Float = (Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale())) * 1.5;
             var tHeight: Int = p.t.height;
-            p.scaleX = p.scaleY = var146 / tHeight;
+            p.scaleX = p.scaleY = value2 / tHeight;
             var ptX: Float = pt.x;
             var oldStateOuterHei3: Float = this.oldState.outerHei;
-            var var172: Float = pt.y + (Std.int((this.curState.outerHei - oldStateOuterHei3) * this.stateFade + oldStateOuterHei3) - 2 * Std.int(2.0 * this.get_pixelScale())) * 0.5;
+            var y: Float = pt.y + (Std.int((this.curState.outerHei - oldStateOuterHei3) * this.stateFade + oldStateOuterHei3) - 2 * Std.int(2.0 * this.get_pixelScale())) * 0.5;
             p.x = ptX;
-            p.y = var172;
+            p.y = y;
             p.set_lifeF(0.0);
             p.setFadeS(1.0, 0.0, 0.25);
             p.rotation = Math.PI / 2.0;
@@ -638,10 +638,10 @@ class LifeBar extends h2d.Object {
             var oldStateLife: Float = this.oldState.life;
             var oldStateRecover: Float = this.oldState.recover;
             var oldStateBonusLife: Float = this.oldState.bonusLife;
-            var var79: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife + ((this.curState.recover - oldStateRecover) * this.stateFade + oldStateRecover) + ((this.curState.bonusLife - oldStateBonusLife) * this.stateFade + oldStateBonusLife);
+            var value: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife + ((this.curState.recover - oldStateRecover) * this.stateFade + oldStateRecover) + ((this.curState.bonusLife - oldStateBonusLife) * this.stateFade + oldStateBonusLife);
             var oldStateMaxLife: Float = this.oldState.maxLife;
-            var var86: Float = (this.curState.maxLife - oldStateMaxLife) * this.stateFade + oldStateMaxLife;
-            var displayedMaxLife: Float = (var86 < var79 ? var79 : var86);
+            var value2: Float = (this.curState.maxLife - oldStateMaxLife) * this.stateFade + oldStateMaxLife;
+            var displayedMaxLife: Float = (value2 < value ? value : value2);
             var p: HParticle = HUD.ME.createPart(Assets.fx.getTile("fxPixelWhite"), null, null, null);
             var oldStateOuterHei: Float = this.oldState.outerHei;
             p.scaleY = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale());
@@ -659,14 +659,14 @@ class LifeBar extends h2d.Object {
             p.animXr = 0.5;
             p.animYr = 0.5;
             var oldStateOuterHei2: Float = this.oldState.outerHei;
-            var var172: Float = (Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale())) * 1.5;
+            var value3: Float = (Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale())) * 1.5;
             var tHeight: Int = p.t.height;
-            p.scaleX = p.scaleY = var172 / tHeight;
+            p.scaleX = p.scaleY = value3 / tHeight;
             var ptX: Float = pt.x;
             var oldStateOuterHei3: Float = this.oldState.outerHei;
-            var var198: Float = pt.y + (Std.int((this.curState.outerHei - oldStateOuterHei3) * this.stateFade + oldStateOuterHei3) - 2 * Std.int(2.0 * this.get_pixelScale())) * 0.5;
+            var y: Float = pt.y + (Std.int((this.curState.outerHei - oldStateOuterHei3) * this.stateFade + oldStateOuterHei3) - 2 * Std.int(2.0 * this.get_pixelScale())) * 0.5;
             p.x = ptX;
-            p.y = var198;
+            p.y = y;
             p.set_lifeF(0.0);
             p.setFadeS(1.0, 0.0, 0.25);
             p.rotation = Math.PI / 2.0;
@@ -710,15 +710,15 @@ class LifeBar extends h2d.Object {
                     beBackground = hSpriteBE;
                     var rtChannelWeight53: Float = 1.0;
                     {
-                    var var80: Float = (((16777215 : UInt) >>> 16) : UInt);
-                    var var40: Float = var80 + ((((3487029 : UInt) >>> 16) : UInt) - var80) * rtChannelWeight53;
-                    beBackground.r = Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) / 255.0;
-                    var var91: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                    var var96: Float = var91 + ((((3487029 : UInt) >>> 8 & 255) : UInt) - var91) * rtChannelWeight53;
-                    beBackground.g = Std.int((var96 > 0.0 ? var96 + 0.5 : (var96 < 0.0 ? var96 - 0.5 : 0.0))) / 255.0;
-                    var var106: Float = (((16777215 : UInt) & 255) : UInt);
-                    var var112: Float = var106 + ((((3487029 : UInt) & 255) : UInt) - var106) * rtChannelWeight53;
-                    beBackground.b = Std.int((var112 > 0.0 ? var112 + 0.5 : (var112 < 0.0 ? var112 - 0.5 : 0.0))) / 255.0;
+                    var value: Float = (((16777215 : UInt) >>> 16) : UInt);
+                    var value2: Float = value + ((((3487029 : UInt) >>> 16) : UInt) - value) * rtChannelWeight53;
+                    beBackground.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
+                    var outerWid: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                    var value3: Float = outerWid + ((((3487029 : UInt) >>> 8 & 255) : UInt) - outerWid) * rtChannelWeight53;
+                    beBackground.g = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / 255.0;
+                    var value4: Float = (((16777215 : UInt) & 255) : UInt);
+                    var value5: Float = value4 + ((((3487029 : UInt) & 255) : UInt) - value4) * rtChannelWeight53;
+                    beBackground.b = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
                     }
                     var assetsUi3: SpriteLib = Assets.ui;
                     if (hSpriteBatch.tile.isDisposed() && assetsUi3.pages.length == 1) {
@@ -734,64 +734,64 @@ class LifeBar extends h2d.Object {
                     beActiveStep = hSpriteBE2;
                     var rtChannelWeight74: Float = 1.0;
                     {
-                    var var140: Float = (((16777215 : UInt) >>> 16) : UInt);
-                    var var145: Float = var140 + ((((16744448 : UInt) >>> 16) : UInt) - var140) * rtChannelWeight74;
-                    beActiveStep.r = Std.int((var145 > 0.0 ? var145 + 0.5 : (var145 < 0.0 ? var145 - 0.5 : 0.0))) / 255.0;
-                    var var159: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                    var var168: Float = var159 + ((((16744448 : UInt) >>> 8 & 255) : UInt) - var159) * rtChannelWeight74;
-                    beActiveStep.g = Std.int((var168 > 0.0 ? var168 + 0.5 : (var168 < 0.0 ? var168 - 0.5 : 0.0))) / 255.0;
-                    var var180: Float = (((16777215 : UInt) & 255) : UInt);
-                    var var187: Float = var180 + ((((16744448 : UInt) & 255) : UInt) - var180) * rtChannelWeight74;
-                    beActiveStep.b = Std.int((var187 > 0.0 ? var187 + 0.5 : (var187 < 0.0 ? var187 - 0.5 : 0.0))) / 255.0;
+                    var value6: Float = (((16777215 : UInt) >>> 16) : UInt);
+                    var value7: Float = value6 + ((((16744448 : UInt) >>> 16) : UInt) - value6) * rtChannelWeight74;
+                    beActiveStep.r = Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) / 255.0;
+                    var value8: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                    var value9: Float = value8 + ((((16744448 : UInt) >>> 8 & 255) : UInt) - value8) * rtChannelWeight74;
+                    beActiveStep.g = Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) / 255.0;
+                    var value10: Float = (((16777215 : UInt) & 255) : UInt);
+                    var value11: Float = value10 + ((((16744448 : UInt) & 255) : UInt) - value10) * rtChannelWeight74;
+                    beActiveStep.b = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
                     }
                     this.fInfection.addChild(hSpriteBatch);
                 } else {
-                    var zzSmooth0: Null<Bool> = null;
-                    var fInfection2: h2d.Object = this.fInfection;
+                    var zzSmooth: Null<Bool> = null;
+                    var fInfection: h2d.Object = this.fInfection;
                     var step: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-                    if (fInfection2 != null) {
-                        fInfection2.addChild(step);
+                    if (fInfection != null) {
+                        fInfection.addChild(step);
                     }
                     var stepPivot: SpritePivot = step.pivot;
                     stepPivot.centerFactorX = 0.0;
                     stepPivot.centerFactorY = 0.0;
                     stepPivot.usingFactor = true;
                     stepPivot.isUndefined = false;
-                    if (zzSmooth0 != null) {
-                        step.smooth = zzSmooth0;
+                    if (zzSmooth != null) {
+                        step.smooth = zzSmooth;
                     }
                     var stepColor: h3d.Vector = step.color;
-                    var var55: Null<Float> = 1.0;
-                    if (var55 == null) {
-                        var55 = 1.0;
+                    var value12: Null<Float> = 1.0;
+                    if (value12 == null) {
+                        value12 = 1.0;
                     }
-                    var var217: Int = Std.int(cast(var55, Float) * 255.0) << 24 | (i < fullStep ? 16744448 : 3487029);
-                    stepColor.x = (var217 >> 16 & 255) / 255.0;
-                    stepColor.y = (var217 >> 8 & 255) / 255.0;
-                    stepColor.z = (var217 & 255) / 255.0;
-                    stepColor.w = (var217 >>> 24) / 255.0;
+                    var n2: Int = Std.int(cast(value12, Float) * 255.0) << 24 | (i < fullStep ? 16744448 : 3487029);
+                    stepColor.x = (n2 >> 16 & 255) / 255.0;
+                    stepColor.y = (n2 >> 8 & 255) / 255.0;
+                    stepColor.z = (n2 & 255) / 255.0;
+                    stepColor.w = (n2 >>> 24) / 255.0;
                     steps.push(step);
                 }
             }
         }
         this.fInfection.onBeforeReflow = function(): Void {
-            var var31: Float;
+            var outerWid2: Float;
             var w: Float;
             var h: Int;
-            var var56: Int;
-            var var18: Int;
+            var n3: Int;
+            var n: Int;
             var s: HSprite;
-            var var66: HSpriteBE;
-            var var70: Int;
-            var var81: HSpriteBE;
-            var var85: Int;
-            var var91: Float;
-            var var99: Float;
-            var var106: h2d.Flow;
-            var var108: Null<Int>;
+            var sprite: HSpriteBE;
+            var n4: Int;
+            var sprite2: HSpriteBE;
+            var n5: Int;
+            var outerWid: Float;
+            var value13: Float;
+            var value4: h2d.Flow;
+            var n6: Null<Int>;
             if (infectionValue > 0.0 || isAlwaysShown) {
-                    var31 = this.oldState.outerWid;
-                    w = (Std.int((this.curState.outerWid - var31) * this.stateFade + var31) - 2 * Std.int(3.0 * this.get_pixelScale())) / tierCount - Std.int(this.get_pixelScale());
+                    outerWid2 = this.oldState.outerWid;
+                    w = (Std.int((this.curState.outerWid - outerWid2) * this.stateFade + outerWid2) - 2 * Std.int(3.0 * this.get_pixelScale())) / tierCount - Std.int(this.get_pixelScale());
                     h = Std.int(this.get_pixelScale() * 3.0);
                     for (s in steps) {
                         s.scaleX = w;
@@ -803,9 +803,9 @@ class LifeBar extends h2d.Object {
                         beActiveStep.scaleX = w * activeStepRatio / beActiveStep.frameData.wid;
                         beActiveStep.scaleY = h / beActiveStep.frameData.hei;
                     }
-                    var91 = this.oldState.outerWid;
-                    var99 = (this.curState.outerWid - var91) * this.stateFade + var91;
-                    this.fInfection.set_minWidth(this.fInfection.set_maxWidth(Std.int(var99)));
+                    outerWid = this.oldState.outerWid;
+                    value13 = (this.curState.outerWid - outerWid) * this.stateFade + outerWid;
+                    this.fInfection.set_minWidth(this.fInfection.set_maxWidth(Std.int(value13)));
                     this.fInfection.set_minHeight(isAlwaysShown ? h : null);
                     this.fInfection.set_horizontalSpacing(Std.int(this.get_pixelScale()));
                 }
@@ -823,63 +823,63 @@ class LifeBar extends h2d.Object {
         var pixelScale6: Float = this.get_pixelScale();
         border5.scaleX = pixelScale6;
         border5.scaleY = pixelScale6;
-        var buffFlow2: h2d.Flow = this.buffFlow;
+        var buffFlow: h2d.Flow = this.buffFlow;
         var pixelScale7: Float = this.get_pixelScale();
-        buffFlow2.scaleX = pixelScale7;
-        buffFlow2.scaleY = pixelScale7;
+        buffFlow.scaleX = pixelScale7;
+        buffFlow.scaleY = pixelScale7;
         var bg4: h2d.ScaleGrid = this.bg;
         var oldStateOuterWid: Float = this.oldState.outerWid;
-        var var73: Int = Std.int((this.curState.outerWid - oldStateOuterWid) * this.stateFade + oldStateOuterWid);
-        var pixelScale2: Float = var73 / this.get_pixelScale();
+        var n: Int = Std.int((this.curState.outerWid - oldStateOuterWid) * this.stateFade + oldStateOuterWid);
+        var pixelScale2: Float = n / this.get_pixelScale();
         bg4.set_width(Std.int(pixelScale2));
         var bg3: h2d.ScaleGrid = this.bg;
         var oldStateOuterHei2: Float = this.oldState.outerHei;
-        var var87: Int = Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2);
+        var n2: Int = Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2);
         var outerHeight: Int = this.fInfection.get_outerHeight();
-        var pixelScale3: Float = (var87 + outerHeight) / this.get_pixelScale();
+        var pixelScale3: Float = (n2 + outerHeight) / this.get_pixelScale();
         bg3.set_height(Std.int(pixelScale3));
         var border2: h2d.ScaleGrid = this.border;
         var oldStateOuterWid2: Float = this.oldState.outerWid;
-        var var108: Int = Std.int((this.curState.outerWid - oldStateOuterWid2) * this.stateFade + oldStateOuterWid2) - 2 * Std.int(3.0 * this.get_pixelScale());
-        var pixelScale4: Float = var108 / this.get_pixelScale() + 2.0;
+        var n3: Int = Std.int((this.curState.outerWid - oldStateOuterWid2) * this.stateFade + oldStateOuterWid2) - 2 * Std.int(3.0 * this.get_pixelScale());
+        var pixelScale4: Float = n3 / this.get_pixelScale() + 2.0;
         border2.set_width(Std.int(pixelScale4));
         var border3: h2d.ScaleGrid = this.border;
         var oldStateOuterHei3: Float = this.oldState.outerHei;
-        var var130: Int = Std.int((this.curState.outerHei - oldStateOuterHei3) * this.stateFade + oldStateOuterHei3) - 2 * Std.int(2.0 * this.get_pixelScale());
-        var pixelScale5: Float = var130 / this.get_pixelScale();
+        var n4: Int = Std.int((this.curState.outerHei - oldStateOuterHei3) * this.stateFade + oldStateOuterHei3) - 2 * Std.int(2.0 * this.get_pixelScale());
+        var pixelScale5: Float = n4 / this.get_pixelScale();
         border3.set_height(Std.int(pixelScale5));
         this.fInfection.reflow();
         var sb2: HSpriteBatch = this.sb;
-        var var141: Float = Std.int(3.0 * this.get_pixelScale());
+        var x: Float = Std.int(3.0 * this.get_pixelScale());
         var oldStateOuterHei: Float = this.oldState.outerHei;
-        var var152: Int = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) + this.fInfection.get_outerHeight();
+        var n5: Int = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) + this.fInfection.get_outerHeight();
         var oldStateOuterHei4: Float = this.oldState.outerHei;
-        var var166: Int = var152 - (Std.int((this.curState.outerHei - oldStateOuterHei4) * this.stateFade + oldStateOuterHei4) - 2 * Std.int(2.0 * this.get_pixelScale()));
-        var var175: Int = (this.fInfection.get_outerHeight() > 0 ? this.fInfection.get_outerHeight() + Std.int(this.get_pixelScale()) : 0);
-        var var185: Int = (this.fInfection.get_outerHeight() > 0 ? this.fInfection.get_outerHeight() + Std.int(this.get_pixelScale()) : 0);
-        sb2.x = var141;
-        sb2.y = (var166 - var175 >> 1) + var185;
-        var sbAdd2: HSpriteBatch = this.sbAdd;
-        sbAdd2.x = this.sb.x;
-        sbAdd2.y = this.sb.y;
+        var n6: Int = n5 - (Std.int((this.curState.outerHei - oldStateOuterHei4) * this.stateFade + oldStateOuterHei4) - 2 * Std.int(2.0 * this.get_pixelScale()));
+        var n7: Int = (this.fInfection.get_outerHeight() > 0 ? this.fInfection.get_outerHeight() + Std.int(this.get_pixelScale()) : 0);
+        var n8: Int = (this.fInfection.get_outerHeight() > 0 ? this.fInfection.get_outerHeight() + Std.int(this.get_pixelScale()) : 0);
+        sb2.x = x;
+        sb2.y = (n6 - n7 >> 1) + n8;
+        var sbAdd: HSpriteBatch = this.sbAdd;
+        sbAdd.x = this.sb.x;
+        sbAdd.y = this.sb.y;
         var border4: h2d.ScaleGrid = this.border;
-        var var206: Float = this.sb.x - Std.int(this.get_pixelScale());
-        border4.x = var206;
+        var x2: Float = this.sb.x - Std.int(this.get_pixelScale());
+        border4.x = x2;
         border4.y = this.sb.y;
         var oldStateOuterHei5: Float = this.oldState.outerHei;
         var sliceScale: Float = (Std.int((this.curState.outerHei - oldStateOuterHei5) * this.stateFade + oldStateOuterHei5) - 2 * Std.int(2.0 * this.get_pixelScale())) / this.beFull.t.height;
-        var beRight2: HSpriteBE = this.beRight;
-        var beLeft2: HSpriteBE = this.beLeft;
-        var beFull2: HSpriteBE = this.beFull;
-        var beRecover2: HSpriteBE = this.beRecover;
-        var beBonus2: HSpriteBE = this.beBonus;
-        beRight2.scaleY = beLeft2.scaleY = beFull2.scaleY = beRecover2.scaleY = beBonus2.scaleY = this.beBonusRight.scaleY = sliceScale;
+        var beRight: HSpriteBE = this.beRight;
+        var beLeft: HSpriteBE = this.beLeft;
+        var beFull: HSpriteBE = this.beFull;
+        var beRecover: HSpriteBE = this.beRecover;
+        var beBonus: HSpriteBE = this.beBonus;
+        beRight.scaleY = beLeft.scaleY = beFull.scaleY = beRecover.scaleY = beBonus.scaleY = this.beBonusRight.scaleY = sliceScale;
         var oldStateOuterHei6: Float = this.oldState.outerHei;
-        var var252: Int = Std.int((this.curState.outerHei - oldStateOuterHei6) * this.stateFade + oldStateOuterHei6) - 2 * Std.int(2.0 * this.get_pixelScale());
-        this.beHealZone.scaleY = var252 / this.beHealZone.t.height;
+        var n9: Int = Std.int((this.curState.outerHei - oldStateOuterHei6) * this.stateFade + oldStateOuterHei6) - 2 * Std.int(2.0 * this.get_pixelScale());
+        this.beHealZone.scaleY = n9 / this.beHealZone.t.height;
         var oldStateOuterHei7: Float = this.oldState.outerHei;
-        var var275: Int = Std.int((this.curState.outerHei - oldStateOuterHei7) * this.stateFade + oldStateOuterHei7) - 2 * Std.int(2.0 * this.get_pixelScale());
-        this.beHealGrad.scaleY = var275 / this.beHealGrad.t.height;
+        var n10: Int = Std.int((this.curState.outerHei - oldStateOuterHei7) * this.stateFade + oldStateOuterHei7) - 2 * Std.int(2.0 * this.get_pixelScale());
+        this.beHealGrad.scaleY = n10 / this.beHealGrad.t.height;
         this.updateContent();
     }
 
@@ -890,46 +890,46 @@ class LifeBar extends h2d.Object {
         var oldStateLife2: Float = this.oldState.life;
         var oldStateRecover: Float = this.oldState.recover;
         var oldStateBonusLife: Float = this.oldState.bonusLife;
-        var var92: Float = (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2 + ((this.curState.recover - oldStateRecover) * this.stateFade + oldStateRecover) + ((this.curState.bonusLife - oldStateBonusLife) * this.stateFade + oldStateBonusLife);
+        var value: Float = (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2 + ((this.curState.recover - oldStateRecover) * this.stateFade + oldStateRecover) + ((this.curState.bonusLife - oldStateBonusLife) * this.stateFade + oldStateBonusLife);
         var oldStateMaxLife2: Float = this.oldState.maxLife;
-        var var99: Float = (this.curState.maxLife - oldStateMaxLife2) * this.stateFade + oldStateMaxLife2;
-        var displayedMaxLife: Float = (var99 < var92 ? var92 : var99);
+        var value2: Float = (this.curState.maxLife - oldStateMaxLife2) * this.stateFade + oldStateMaxLife2;
+        var displayedMaxLife: Float = (value2 < value ? value : value2);
         var oldStateLife: Float = this.oldState.life;
-        var var107: Float;
+        var scaleX: Float;
         if ((this.curState.life - oldStateLife) * this.stateFade + oldStateLife <= 1.0) {
-            var107 = 0.0;
+            scaleX = 0.0;
         } else {
             var oldStateLife3: Float = this.oldState.life;
-            var var114: Float = ((this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3) / displayedMaxLife;
+            var value3: Float = ((this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3) / displayedMaxLife;
             var oldStateOuterWid: Float = this.oldState.outerWid;
-            var107 = var114 * (Std.int((this.curState.outerWid - oldStateOuterWid) * this.stateFade + oldStateOuterWid) - 2 * Std.int(3.0 * this.get_pixelScale()));
+            scaleX = value3 * (Std.int((this.curState.outerWid - oldStateOuterWid) * this.stateFade + oldStateOuterWid) - 2 * Std.int(3.0 * this.get_pixelScale()));
         }
-        this.beFull.scaleX = var107;
+        this.beFull.scaleX = scaleX;
         var oldStateRecover2: Float = this.oldState.recover;
-        var var137: Float = ((this.curState.recover - oldStateRecover2) * this.stateFade + oldStateRecover2) / displayedMaxLife;
+        var value4: Float = ((this.curState.recover - oldStateRecover2) * this.stateFade + oldStateRecover2) / displayedMaxLife;
         var oldStateOuterWid2: Float = this.oldState.outerWid;
-        var var156: Int = Std.int((this.curState.outerWid - oldStateOuterWid2) * this.stateFade + oldStateOuterWid2) - 2 * Std.int(3.0 * this.get_pixelScale());
-        this.beRecover.scaleX = var137 * var156;
+        var n: Int = Std.int((this.curState.outerWid - oldStateOuterWid2) * this.stateFade + oldStateOuterWid2) - 2 * Std.int(3.0 * this.get_pixelScale());
+        this.beRecover.scaleX = value4 * n;
         var oldStateBonusLife3: Float = this.oldState.bonusLife;
-        var var167: Float = ((this.curState.bonusLife - oldStateBonusLife3) * this.stateFade + oldStateBonusLife3) / displayedMaxLife;
+        var value5: Float = ((this.curState.bonusLife - oldStateBonusLife3) * this.stateFade + oldStateBonusLife3) / displayedMaxLife;
         var oldStateOuterWid3: Float = this.oldState.outerWid;
-        var var181: Int = Std.int((this.curState.outerWid - oldStateOuterWid3) * this.stateFade + oldStateOuterWid3) - 2 * Std.int(3.0 * this.get_pixelScale());
-        this.beBonus.scaleX = var167 * var181;
+        var n2: Int = Std.int((this.curState.outerWid - oldStateOuterWid3) * this.stateFade + oldStateOuterWid3) - 2 * Std.int(3.0 * this.get_pixelScale());
+        this.beBonus.scaleX = value5 * n2;
         this.beRecover.x = this.beFull.scaleX;
         this.beBonus.x = this.beFull.scaleX + this.beRecover.scaleX;
         this.beBonusRight.x = this.beBonus.x + this.beBonus.scaleX;
         var oldStateBonusLife4: Float = this.oldState.bonusLife;
-        var var36: Bool;
+        var visible: Bool;
         if ((this.curState.bonusLife - oldStateBonusLife4) * this.stateFade + oldStateBonusLife4 > 0.0) {
             var oldStateLife4: Float = this.oldState.life;
             var oldStateRecover3: Float = this.oldState.recover;
             var oldStateBonusLife2: Float = this.oldState.bonusLife;
             var oldStateMaxLife: Float = this.oldState.maxLife;
-            var36 = (this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 + ((this.curState.recover - oldStateRecover3) * this.stateFade + oldStateRecover3) + ((this.curState.bonusLife - oldStateBonusLife2) * this.stateFade + oldStateBonusLife2) >= (this.curState.maxLife - oldStateMaxLife) * this.stateFade + oldStateMaxLife;
+            visible = (this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 + ((this.curState.recover - oldStateRecover3) * this.stateFade + oldStateRecover3) + ((this.curState.bonusLife - oldStateBonusLife2) * this.stateFade + oldStateBonusLife2) >= (this.curState.maxLife - oldStateMaxLife) * this.stateFade + oldStateMaxLife;
         } else {
-            var36 = false;
+            visible = false;
         }
-        this.beBonusRight.visible = var36;
+        this.beBonusRight.visible = visible;
         var oldStateOuterWid4: Float = this.oldState.outerWid;
         var wid: Int = Std.int((this.curState.outerWid - oldStateOuterWid4) * this.stateFade + oldStateOuterWid4) - 2 * Std.int(3.0 * this.get_pixelScale());
         if (this.iconTacticLimit != null) {
@@ -938,20 +938,20 @@ class LifeBar extends h2d.Object {
             iconTacticLimit2.scaleX = pixelScale;
             var iconTacticLimit3: HSprite = this.iconTacticLimit;
             var oldStateOuterHei: Float = this.oldState.outerHei;
-            var var273: Float = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale());
-            iconTacticLimit3.scaleY = var273;
+            var scaleY: Float = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale());
+            iconTacticLimit3.scaleY = scaleY;
             var iconTacticLimit4: HSprite = this.iconTacticLimit;
-            var var281: Int = Std.int(3.0 * this.get_pixelScale());
+            var n3: Int = Std.int(3.0 * this.get_pixelScale());
             var oldStateOuterWid5: Float = this.oldState.outerWid;
-            var var298: Int = Std.int((this.curState.outerWid - oldStateOuterWid5) * this.stateFade + oldStateOuterWid5) - 2 * Std.int(3.0 * this.get_pixelScale());
+            var n4: Int = Std.int((this.curState.outerWid - oldStateOuterWid5) * this.stateFade + oldStateOuterWid5) - 2 * Std.int(3.0 * this.get_pixelScale());
             var oldStateOuterWid6: Float = this.oldState.outerWid;
             var totalvar314: Int = Std.int((this.curState.outerWid - oldStateOuterWid6) * this.stateFade + oldStateOuterWid6);
             var padvar314: Float = 3.0 * this.get_pixelScale();
-            var var316: Float = var281 + (var298 - (totalvar314 - 2 * Std.int(padvar314)) / 2.0);
-            iconTacticLimit4.x = var316;
+            var x: Float = n3 + (n4 - (totalvar314 - 2 * Std.int(padvar314)) / 2.0);
+            iconTacticLimit4.x = x;
             var iconTacticLimit5: HSprite = this.iconTacticLimit;
-            var var323: Float = Std.int(2.0 * this.get_pixelScale());
-            iconTacticLimit5.y = var323;
+            var y: Float = Std.int(2.0 * this.get_pixelScale());
+            iconTacticLimit5.y = y;
         }
         if (this.iconSurvivalLimit != null) {
             var iconSurvivalLimit2: HSprite = this.iconSurvivalLimit;
@@ -959,20 +959,20 @@ class LifeBar extends h2d.Object {
             iconSurvivalLimit2.scaleX = pixelScale2;
             var iconSurvivalLimit3: HSprite = this.iconSurvivalLimit;
             var oldStateOuterHei2: Float = this.oldState.outerHei;
-            var var350: Float = Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale());
-            iconSurvivalLimit3.scaleY = var350;
+            var scaleY2: Float = Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale());
+            iconSurvivalLimit3.scaleY = scaleY2;
             var iconSurvivalLimit4: HSprite = this.iconSurvivalLimit;
-            var var358: Int = Std.int(3.0 * this.get_pixelScale());
+            var n5: Int = Std.int(3.0 * this.get_pixelScale());
             var oldStateOuterWid7: Float = this.oldState.outerWid;
-            var var377: Int = Std.int((this.curState.outerWid - oldStateOuterWid7) * this.stateFade + oldStateOuterWid7) - 2 * Std.int(3.0 * this.get_pixelScale());
+            var n6: Int = Std.int((this.curState.outerWid - oldStateOuterWid7) * this.stateFade + oldStateOuterWid7) - 2 * Std.int(3.0 * this.get_pixelScale());
             var oldStateOuterWid8: Float = this.oldState.outerWid;
             var totalvar401: Int = Std.int((this.curState.outerWid - oldStateOuterWid8) * this.stateFade + oldStateOuterWid8);
             var padvar401: Float = 3.0 * this.get_pixelScale();
-            var var403: Float = var358 + (var377 - (totalvar401 - 2 * Std.int(padvar401)) / 3.0);
-            iconSurvivalLimit4.x = var403;
+            var x2: Float = n5 + (n6 - (totalvar401 - 2 * Std.int(padvar401)) / 3.0);
+            iconSurvivalLimit4.x = x2;
             var iconSurvivalLimit5: HSprite = this.iconSurvivalLimit;
-            var var410: Float = Std.int(2.0 * this.get_pixelScale());
-            iconSurvivalLimit5.y = var410;
+            var y2: Float = Std.int(2.0 * this.get_pixelScale());
+            iconSurvivalLimit5.y = y2;
         }
         this.beRight.x = this.beFull.x + this.beFull.scaleX;
         var oldStateLife5: Float = this.oldState.life;
@@ -982,22 +982,22 @@ class LifeBar extends h2d.Object {
             this.label.get_pixelScale = this.get_pixelScale;
             this.label.onResize();
             var oldStateLife6: Float = this.oldState.life;
-            var var447: Float = (this.curState.life - oldStateLife6) * this.stateFade + oldStateLife6;
-            this.label.set_text(Std.int((var447 > 0.0 ? var447 + 0.5 : (var447 < 0.0 ? var447 - 0.5 : 0.0))) + "");
+            var value6: Float = (this.curState.life - oldStateLife6) * this.stateFade + oldStateLife6;
+            this.label.set_text(Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) + "");
             var oldStateBonusLife5: Float = this.oldState.bonusLife;
             if ((this.curState.bonusLife - oldStateBonusLife5) * this.stateFade + oldStateBonusLife5 > 0.0) {
                 var label2: Text;
                 label2 = this.label;
                 var oldStateBonusLife6: Float;
                 oldStateBonusLife6 = this.oldState.bonusLife;
-                var var474: Float;
-                var474 = (this.curState.bonusLife - oldStateBonusLife6) * this.stateFade + oldStateBonusLife6;
-                label2.set_text(label2.text + (" (+" + Std.int((var474 > 0.0 ? var474 + 0.5 : (var474 < 0.0 ? var474 - 0.5 : 0.0))) + ")"));
+                var value7: Float;
+                value7 = (this.curState.bonusLife - oldStateBonusLife6) * this.stateFade + oldStateBonusLife6;
+                label2.set_text(label2.text + (" (+" + Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) + ")"));
             }
             var label3: Text = this.label;
             var oldStateMaxLife4: Float = this.oldState.maxLife;
-            var var498: Float = (this.curState.maxLife - oldStateMaxLife4) * this.stateFade + oldStateMaxLife4;
-            label3.set_text(label3.text + (" / " + Std.int((var498 > 0.0 ? var498 + 0.5 : (var498 < 0.0 ? var498 - 0.5 : 0.0)))));
+            var value8: Float = (this.curState.maxLife - oldStateMaxLife4) * this.stateFade + oldStateMaxLife4;
+            label3.set_text(label3.text + (" / " + Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0)))));
             if (Main.ME.options.showLifeAsPct) {
                 var label4: Text;
                 label4 = this.label;
@@ -1005,18 +1005,18 @@ class LifeBar extends h2d.Object {
                 oldStateLife7 = this.oldState.life;
                 var oldStateMaxLife5: Float;
                 oldStateMaxLife5 = this.oldState.maxLife;
-                var var533: Float;
-                var533 = ((this.curState.life - oldStateLife7) * this.stateFade + oldStateLife7) / ((this.curState.maxLife - oldStateMaxLife5) * this.stateFade + oldStateMaxLife5) * 100.0;
-                label4.set_text(label4.text + (" (" + Std.int((var533 > 0.0 ? var533 + 0.5 : (var533 < 0.0 ? var533 - 0.5 : 0.0))) + "%)"));
+                var value9: Float;
+                value9 = ((this.curState.life - oldStateLife7) * this.stateFade + oldStateLife7) / ((this.curState.maxLife - oldStateMaxLife5) * this.stateFade + oldStateMaxLife5) * 100.0;
+                label4.set_text(label4.text + (" (" + Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) + "%)"));
             }
             var label5: Text = this.label;
             var oldStateOuterWid9: Float = this.oldState.outerWid;
-            var var580: Float = (Std.int((this.curState.outerWid - oldStateOuterWid9) * this.stateFade + oldStateOuterWid9) - 2 * Std.int(3.0 * this.get_pixelScale()) - this.label.get_textWidth() * this.label.scaleX) * 0.5 + this.sb.x;
-            label5.x = var580;
+            var x3: Float = (Std.int((this.curState.outerWid - oldStateOuterWid9) * this.stateFade + oldStateOuterWid9) - 2 * Std.int(3.0 * this.get_pixelScale()) - this.label.get_textWidth() * this.label.scaleX) * 0.5 + this.sb.x;
+            label5.x = x3;
             var label6: Text = this.label;
             var oldStateOuterHei3: Float = this.oldState.outerHei;
-            var var614: Float = (Std.int((this.curState.outerHei - oldStateOuterHei3) * this.stateFade + oldStateOuterHei3) - 2 * Std.int(2.0 * this.get_pixelScale()) - this.label.get_textHeight() * this.label.scaleY) * 0.5 + this.sb.y;
-            label6.y = var614;
+            var y3: Float = (Std.int((this.curState.outerHei - oldStateOuterHei3) * this.stateFade + oldStateOuterHei3) - 2 * Std.int(2.0 * this.get_pixelScale()) - this.label.get_textHeight() * this.label.scaleY) * 0.5 + this.sb.y;
+            label6.y = y3;
         }
         this.fInfection.reflow();
 #if deadcells_windows
@@ -1055,17 +1055,17 @@ class LifeBar extends h2d.Object {
     }
 
     public function postUpdate(): Void {
-        var var11: Bool;
+        var flag: Bool;
         if (this.lowLife) {
             var cd2: Cooldown = HUD.ME.cd;
-            var var41: Float = 0.5 * HUD.ME.cd.baseFps;
+            var value: Float = 0.5 * HUD.ME.cd.baseFps;
             if (cd2.fastCheck.exists(721420288)) {
-                var11 = true;
+                flag = true;
             } else {
-                cd2._setCd(721420288, var41, false, null);
-                var11 = false;
+                cd2._setCd(721420288, value, false, null);
+                flag = false;
             }
-            if (!var11) {
+            if (!flag) {
                 var _tween: Tween = Tweenie.inlineL357(HUD.ME.tw, function(): Dynamic { return this.beFull.a; }, function(_setV: Dynamic): Void { this.beFull.a = cast(_setV, Float); }, 1, 0.0, 500.0);
                 var _tween2: Tween = Tweenie.inlineL357(HUD.ME.tw, function(): Dynamic { return this.beLeft.a; }, function(_setV: Dynamic): Void { this.beLeft.a = cast(_setV, Float); }, 1, 0.0, 500.0);
                 var _tween3: Tween = Tweenie.inlineL357(HUD.ME.tw, function(): Dynamic { return this.beRight.a; }, function(_setV: Dynamic): Void { this.beRight.a = cast(_setV, Float); }, 1, 0.0, 500.0);
@@ -1108,17 +1108,17 @@ class LifeBar extends h2d.Object {
         var oldStateLife: Float = this.oldState.life;
         if (this.healTrail < (this.curState.life - oldStateLife) * this.stateFade + oldStateLife) {
             this.beHealZone.visible = true;
-            var var45: Float = this.beFull.x + this.get_pixelScale();
+            var value: Float = this.beFull.x + this.get_pixelScale();
             var oldStateOuterWid: Float = this.oldState.outerWid;
-            var var59: Float = this.healTrail * (Std.int((this.curState.outerWid - oldStateOuterWid) * this.stateFade + oldStateOuterWid) - 2 * Std.int(3.0 * this.get_pixelScale()));
+            var value2: Float = this.healTrail * (Std.int((this.curState.outerWid - oldStateOuterWid) * this.stateFade + oldStateOuterWid) - 2 * Std.int(3.0 * this.get_pixelScale()));
             var oldStateMaxLife: Float = this.oldState.maxLife;
-            this.beHealZone.x = var45 + var59 / ((this.curState.maxLife - oldStateMaxLife) * this.stateFade + oldStateMaxLife);
+            this.beHealZone.x = value + value2 / ((this.curState.maxLife - oldStateMaxLife) * this.stateFade + oldStateMaxLife);
             var oldStateLife2: Float = this.oldState.life;
-            var var76: Float = (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2 - this.healTrail;
+            var value3: Float = (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2 - this.healTrail;
             var oldStateOuterWid2: Float = this.oldState.outerWid;
-            var var93: Float = var76 * (Std.int((this.curState.outerWid - oldStateOuterWid2) * this.stateFade + oldStateOuterWid2) - 2 * Std.int(3.0 * this.get_pixelScale()));
+            var value4: Float = value3 * (Std.int((this.curState.outerWid - oldStateOuterWid2) * this.stateFade + oldStateOuterWid2) - 2 * Std.int(3.0 * this.get_pixelScale()));
             var oldStateMaxLife2: Float = this.oldState.maxLife;
-            this.beHealZone.scaleX = var93 / ((this.curState.maxLife - oldStateMaxLife2) * this.stateFade + oldStateMaxLife2);
+            this.beHealZone.scaleX = value4 / ((this.curState.maxLife - oldStateMaxLife2) * this.stateFade + oldStateMaxLife2);
             var oldStateMaxLife3: Float = this.oldState.maxLife;
             this.healTrail += ctx.elapsedTime * ((this.curState.maxLife - oldStateMaxLife3) * this.stateFade + oldStateMaxLife3) / 4.0;
         } else {
@@ -1143,17 +1143,17 @@ class LifeBar extends h2d.Object {
             this.beHealGrad.visible = false;
         }
         if (this.buffFlow.visible) {
-            var buffFlow2: h2d.Flow = this.buffFlow;
+            var buffFlow: h2d.Flow = this.buffFlow;
             var oldStateOuterWid4: Float = this.oldState.outerWid;
-            var var188: Float = Std.int((this.curState.outerWid - oldStateOuterWid4) * this.stateFade + oldStateOuterWid4) - this.buffFlow.get_outerWidth() * this.buffFlow.scaleX - 4.0 * this.get_pixelScale();
-            var var206: Float = this.buffFlow.get_outerHeight() * this.buffFlow.scaleY * -0.5 + 1.5 * this.get_pixelScale() * Math.cos(ctx.time * 8.0);
-            buffFlow2.x = var188;
-            buffFlow2.y = var206;
+            var x: Float = Std.int((this.curState.outerWid - oldStateOuterWid4) * this.stateFade + oldStateOuterWid4) - this.buffFlow.get_outerWidth() * this.buffFlow.scaleX - 4.0 * this.get_pixelScale();
+            var y: Float = this.buffFlow.get_outerHeight() * this.buffFlow.scaleY * -0.5 + 1.5 * this.get_pixelScale() * Math.cos(ctx.time * 8.0);
+            buffFlow.x = x;
+            buffFlow.y = y;
         }
-        var fInfection2: h2d.Flow = this.fInfection;
+        var fInfection: h2d.Flow = this.fInfection;
         var sbX: Float = this.sb.x;
-        var var221: Float = this.sb.y - this.fInfection.get_outerHeight() - Std.int(this.get_pixelScale());
-        fInfection2.x = sbX;
-        fInfection2.y = var221;
+        var y2: Float = this.sb.y - this.fInfection.get_outerHeight() - Std.int(this.get_pixelScale());
+        fInfection.x = sbX;
+        fInfection.y = y2;
     }
 }

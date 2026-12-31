@@ -30,9 +30,9 @@ class BossRushZone extends BiomeDisp {
         tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
         var c: Int = 16777215;
         this.gears = ([] : Array<{ var delay: Float; var hbe: HSpriteBE; }>);
-        var var21: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
-        var21[0] = cast { tile: "smallDoor", space: 3 };
-        this.smallDoorTiles = cast hl.types.ArrayObj.alloc(var21);
+        var nativeArray: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
+        nativeArray[0] = cast { tile: "smallDoor", space: 3 };
+        this.smallDoorTiles = cast hl.types.ArrayObj.alloc(nativeArray);
         this.fxTorch = "fxTorchTurquoise";
         this.fxCauldron = "fxTorchTurquoise";
         this.fxBrasero = "fxTorchTurquoise";
@@ -76,69 +76,69 @@ class BossRushZone extends BiomeDisp {
         }
         var canGear: Bool = true;
         for (x in z.xmin...z.xmax) {
-            var var12: Bool;
+            var flag: Bool;
             if (z.hasCeiling) {
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
-                var var56: Int;
-                var56 = z.ymin - 1;
-                var var63: Int = (x >= 0 && x < lmap2.wid && var56 >= 0 && var56 < lmap2.hei ? lmap2.decoGrid[x + var56 * lmap2.wid] : 0);
-                var12 = var63 & 128 != 0;
+                var n: Int;
+                n = z.ymin - 1;
+                var decoGrid: Int = (x >= 0 && x < lmap2.wid && n >= 0 && n < lmap2.hei ? lmap2.decoGrid[x + n * lmap2.wid] : 0);
+                flag = decoGrid & 128 != 0;
             } else {
-                var12 = true;
+                flag = true;
             }
-            var var19: Bool;
-            if (!var12) {
+            var flag2: Bool;
+            if (!flag) {
                 var lmap4: LevelMap;
                 lmap4 = this.lmap;
                 var spotK: Int = 17;
-                var var74: Int;
-                var74 = x + z.ymin * lmap4.wid;
-                if (var74 >= lmap4.fastSpots.length) {
-                    var19 = false;
+                var n2: Int;
+                n2 = x + z.ymin * lmap4.wid;
+                if (n2 >= lmap4.fastSpots.length) {
+                    flag2 = false;
                 } else {
-                    var var20: SpotFlags;
-                    var20 = lmap4.fastSpots[var74];
-                    var19 = var20 != null && (spotK > 31 ? var20.high : var20.low) & 1 << spotK != 0;
+                    var fastSpot: SpotFlags;
+                    fastSpot = lmap4.fastSpots[n2];
+                    flag2 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
             } else {
-                var19 = true;
+                flag2 = true;
             }
-            if (!var19 && (z.ymax - z.ymin != 1 || !z.hasGround)) {
+            if (!flag2 && (z.ymax - z.ymin != 1 || !z.hasGround)) {
                 continue;
             }
             canGear = false;
         }
-        var var99: Bool;
+        var flag3: Bool;
         if (canGear) {
             var rng2: Rand = this.rng;
-            var var92: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var92;
-            var99 = ((Std.int(var92) & 1073741823) : Int) % 100 < 75;
+            var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+            rng2.seed = seed;
+            flag3 = ((Std.int(seed) & 1073741823) : Int) % 100 < 75;
         } else {
-            var99 = false;
+            flag3 = false;
         }
-        if (var99) {
-            var can3: Bool = true;
+        if (flag3) {
+            var can: Bool = true;
             for (x in z.xmin...z.xmax) {
                 var lmap5: LevelMap;
                 lmap5 = this.lmap;
-                var var105: Int;
-                var105 = z.ymin - 1;
-                var var115: Int = (x >= 0 && x < lmap5.wid && var105 >= 0 && var105 < lmap5.hei ? lmap5.decoGrid[x + var105 * lmap5.wid] : 0);
-                var var27: Bool;
-                if (var115 & 64 != 0) {
+                var n3: Int;
+                n3 = z.ymin - 1;
+                var decoGrid2: Int = (x >= 0 && x < lmap5.wid && n3 >= 0 && n3 < lmap5.hei ? lmap5.decoGrid[x + n3 * lmap5.wid] : 0);
+                var flag4: Bool;
+                if (decoGrid2 & 64 != 0) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
-                    var var124: Int;
-                    var124 = z.ymin - 2;
-                    var var133: Int = (x >= 0 && x < lmap3.wid && var124 >= 0 && var124 < lmap3.hei ? lmap3.decoGrid[x + var124 * lmap3.wid] : 0);
-                    var27 = var133 & 64 == 0;
+                    var n4: Int;
+                    n4 = z.ymin - 2;
+                    var decoGrid3: Int = (x >= 0 && x < lmap3.wid && n4 >= 0 && n4 < lmap3.hei ? lmap3.decoGrid[x + n4 * lmap3.wid] : 0);
+                    flag4 = decoGrid3 & 64 == 0;
                 } else {
-                    var27 = true;
+                    flag4 = true;
                 }
-                if (var27) {
-                    can3 = false;
+                if (flag4) {
+                    can = false;
                 }
             }
             var px: Float = 0.0;
@@ -146,55 +146,55 @@ class BossRushZone extends BiomeDisp {
             if (z.xmax - z.xmin >= 2) {
                 ids.push("engrenageMedium");
             }
-            if (z.xmax - z.xmin >= 3 && can3) {
+            if (z.xmax - z.xmin >= 3 && can) {
                 ids.push("engrenageBig");
             }
             var id: String = this.rng.arrayPick((cast ids : Array<Dynamic>));
             var rng4: Rand;
-            var var178: Float;
-            var var181: Float;
-            var var185: Float;
+            var value: Float;
+            var value2: Float;
+            var seed2: Float;
             var rng5: Rand;
-            var var199: Float;
-            var var203: Float;
-            var var208: Float;
+            var value3: Float;
+            var value4: Float;
+            var seed3: Float;
             switch (id) {
                 case "engrenageBig":
                     rng4 = this.rng;
-                    var178 = z.xmin + 1.5;
-                    var181 = z.xmax - 1.5;
-                    var185 = (rng4.seed * 16807.0) % 2147483647.0;
-                    rng4.seed = var185;
-                    px = var178 + ((Std.int(var185) & 1073741823) : Int) % 10007 / 10007.0 * (var181 - var178);
+                    value = z.xmin + 1.5;
+                    value2 = z.xmax - 1.5;
+                    seed2 = (rng4.seed * 16807.0) % 2147483647.0;
+                    rng4.seed = seed2;
+                    px = value + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (value2 - value);
                 case "engrenageMedium":
                     rng5 = this.rng;
-                    var199 = z.xmin + 1;
-                    var203 = z.xmax - 1;
-                    var208 = (rng5.seed * 16807.0) % 2147483647.0;
-                    rng5.seed = var208;
-                    px = var199 + ((Std.int(var208) & 1073741823) : Int) % 10007 / 10007.0 * (var203 - var199);
+                    value3 = z.xmin + 1;
+                    value4 = z.xmax - 1;
+                    seed3 = (rng5.seed * 16807.0) % 2147483647.0;
+                    rng5.seed = seed3;
+                    px = value3 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * (value4 - value3);
                 case "engrenageSmall":
                     if (z.xmax - z.xmin == 1) {
                         px = (z.xmax + z.xmin) * 0.5;
                     } else {
                         var rng6: Rand;
                         rng6 = this.rng;
-                        var var234: Float;
-                        var234 = z.xmin + 0.5;
-                        var var238: Float;
-                        var238 = z.xmax - 0.5;
-                        var var243: Float;
-                        var243 = (rng6.seed * 16807.0) % 2147483647.0;
-                        rng6.seed = var243;
-                        px = var234 + ((Std.int(var243) & 1073741823) : Int) % 10007 / 10007.0 * (var238 - var234);
+                        var value5: Float;
+                        value5 = z.xmin + 0.5;
+                        var value6: Float;
+                        value6 = z.xmax - 0.5;
+                        var seed4: Float;
+                        seed4 = (rng6.seed * 16807.0) % 2147483647.0;
+                        rng6.seed = seed4;
+                        px = value5 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (value6 - value5);
                     }
             }
             var levelSlib: SpriteLib = this.level.slib;
-            var sbLevelPropsFront2: HSpriteBatch = this.sbLevelPropsFront;
-            if (sbLevelPropsFront2.tile.isDisposed() && levelSlib.pages.length == 1) {
-                sbLevelPropsFront2.tile.setTexture(levelSlib.pages[0].innerTex);
+            var sbLevelPropsFront: HSpriteBatch = this.sbLevelPropsFront;
+            if (sbLevelPropsFront.tile.isDisposed() && levelSlib.pages.length == 1) {
+                sbLevelPropsFront.tile.setTexture(levelSlib.pages[0].innerTex);
             }
-            var hbe: HSpriteBE = new HSpriteBE(sbLevelPropsFront2, levelSlib, id, 0);
+            var hbe: HSpriteBE = new HSpriteBE(sbLevelPropsFront, levelSlib, id, 0);
             var hbePivot: SpritePivot = hbe.pivot;
             hbePivot.centerFactorX = 0.0;
             hbePivot.centerFactorY = 0.0;
@@ -220,22 +220,22 @@ class BossRushZone extends BiomeDisp {
             hbe.x = px * 24.0;
             hbe.y = z.ymin * 24;
             var rng7: Rand = this.rng;
-            var var291: Float = (rng7.seed * 16807.0) % 2147483647.0;
-            rng7.seed = var291;
-            this.gears.push({ hbe: hbe, delay: ((Std.int(var291) & 1073741823) : Int) % 10007 / 10007.0 });
+            var seed5: Float = (rng7.seed * 16807.0) % 2147483647.0;
+            rng7.seed = seed5;
+            this.gears.push({ hbe: hbe, delay: ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 });
         }
         var rng8: Rand = this.rng;
-        var var307: Float = (rng8.seed * 16807.0) % 2147483647.0;
-        rng8.seed = var307;
-        if (((Std.int(var307) & 1073741823) : Int) % 100 < 25 && z.flags & 16 == 0 && z.hasGround && z.xmax - z.xmin >= 3 && z.ymax - z.ymin >= 4) {
+        var seed6: Float = (rng8.seed * 16807.0) % 2147483647.0;
+        rng8.seed = seed6;
+        if (((Std.int(seed6) & 1073741823) : Int) % 100 < 25 && z.flags & 16 == 0 && z.hasGround && z.xmax - z.xmin >= 3 && z.ymax - z.ymin >= 4) {
             this.addSmallDoors(z);
         }
         z.updateFlags(this.lmap);
         if (z.hasGround && z.xmax - z.xmin >= 5 && z.ymax - z.ymin >= 5 && z.flags & 16 == 0 && z.flags & 262144 == 0) {
             var rng3: Rand = this.rng;
-            var var348: Float = (rng3.seed * 16807.0) % 2147483647.0;
-            rng3.seed = var348;
-            if (((Std.int(var348) & 1073741823) : Int) % 100 < 65) {
+            var seed7: Float = (rng3.seed * 16807.0) % 2147483647.0;
+            rng3.seed = seed7;
+            if (((Std.int(seed7) & 1073741823) : Int) % 100 < 65) {
                 this.addAlcoves(z);
             } else {
                 this.addSmallArch(z);
@@ -253,14 +253,14 @@ class BossRushZone extends BiomeDisp {
         var margin: Float = ((z.xmax - z.xmin) * 24 - ndoors * tile.width) / (ndoors + 1);
         var floorY: Int = z.ymax * 24;
         for (i in 0...ndoors) {
-            var rng2: Rand;
-            rng2 = this.rng;
-            var seed2: Float;
-            seed2 = rng2.seed;
-            var var64: Float;
-            var64 = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var64;
-            if (((Std.int(var64) & 1073741823) : Int) % 100 < 50) {
+            var rng: Rand;
+            rng = this.rng;
+            var seed: Float;
+            seed = rng.seed;
+            var seed3: Float;
+            seed3 = (rng.seed * 16807.0) % 2147483647.0;
+            rng.seed = seed3;
+            if (((Std.int(seed3) & 1073741823) : Int) % 100 < 50) {
                 continue;
             }
             var cx: Float;
@@ -269,23 +269,23 @@ class BossRushZone extends BiomeDisp {
             doorX = Std.int(z.xmin * 24 + cx);
             this.groupBackWallProps.add(doorX, floorY, tile);
         }
-        var lmap2: LevelMap = this.lmap;
-        var var34: DecoFlag = DecoFlag.WallUsed;
+        var lmap: LevelMap = this.lmap;
+        var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var var87: Int = z.xmax - z.xmin;
-        var var90: Int = z.ymax - z.ymin;
-        for (var91 in 0...var90) {
-            for (var37 in 0...var87) {
-                var var93: Int;
-                var93 = zXmin + var37 + (zYmin + var91) * lmap2.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                var var96: Int;
-                var96 = 1 << Type.enumIndex(var34);
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var93];
-                decoGrid2[var93] = varrmw0 | var96;
+        var n: Int = z.xmax - z.xmin;
+        var n2: Int = z.ymax - z.ymin;
+        for (i2 in 0...n2) {
+            for (i3 in 0...n) {
+                var n3: Int;
+                n3 = zXmin + i3 + (zYmin + i2) * lmap.wid;
+                var decoGrid: Array<Int>;
+                decoGrid = lmap.decoGrid;
+                var n4: Int;
+                n4 = 1 << Type.enumIndex(wallUsed);
+                var varrmw: Int;
+                varrmw = decoGrid[n3];
+                decoGrid[n3] = varrmw | n4;
             }
         }
     }
@@ -308,8 +308,8 @@ class BossRushZone extends BiomeDisp {
             if (zero < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= zero) {
                 throw "Unknown group " + "alcove";
             }
-            var var37: ((Int) -> Int) = (rngRandom == null ? Std.random : rngRandom);
-            var frame: Int = var37((levelSlib.groups.get("alcove") : LibGroup).frames.length);
+            var rngRandom2: ((Int) -> Int) = (rngRandom == null ? Std.random : rngRandom);
+            var frame: Int = rngRandom2((levelSlib.groups.get("alcove") : LibGroup).frames.length);
             tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
             var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             this.groupBackWallProps.add(px, floorY, tile);
@@ -322,36 +322,36 @@ class BossRushZone extends BiomeDisp {
                 this.addWallLight(r, lightX, lightY);
             }
             if (nalcoves == 1) {
-                var var141: Int = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
-                var rng2: Rand = this.rng;
-                var var147: Float = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var147;
-                lightX = px + var141 * (((Std.int(var147) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
+                var n: Int = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
+                var rng: Rand = this.rng;
+                var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                rng.seed = seed;
+                lightX = px + n * (((Std.int(seed) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
                 this.addWallLight(r, lightX, lightY);
             }
         }
-        var lmap2: LevelMap = this.lmap;
-        var var54: DecoFlag = DecoFlag.WallUsed;
+        var lmap: LevelMap = this.lmap;
+        var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var var158: Int = z.xmax - z.xmin;
-        var var162: Int = z.ymax - z.ymin;
-        for (var163 in 0...var162) {
-            for (var166 in 0...var158) {
-                var var170: Int = zXmin + var166 + (zYmin + var163) * lmap2.wid;
-                var decoGrid2: Array<Int> = lmap2.decoGrid;
-                var var173: Int = 1 << Type.enumIndex(var54);
-                var varrmw0: Int = decoGrid2[var170];
-                decoGrid2[var170] = varrmw0 | var173;
+        var n2: Int = z.xmax - z.xmin;
+        var n3: Int = z.ymax - z.ymin;
+        for (i2 in 0...n3) {
+            for (i3 in 0...n2) {
+                var n4: Int = zXmin + i3 + (zYmin + i2) * lmap.wid;
+                var decoGrid: Array<Int> = lmap.decoGrid;
+                var n5: Int = 1 << Type.enumIndex(wallUsed);
+                var varrmw: Int = decoGrid[n4];
+                decoGrid[n4] = varrmw | n5;
             }
         }
     }
 
     public function addSmallArch(z: DecoZone): Void {
-        var lmap2: LevelMap;
-        var wid2: Int;
-        var var32: Int;
-        var decoGrid2: Array<Int>;
+        var lmap: LevelMap;
+        var wid: Int;
+        var n: Int;
+        var decoGrid: Array<Int>;
         var cx: Int = Std.int((z.xmax + z.xmin) * 0.5);
         var cy1: Int = Std.int(z.ymax - 1);
         super.addTile(this.groupBackWallProps, "archeSmall", cx, cy1, 0.5, 1.0, 0.5, 1.0, null, null, null, null, null, null);
@@ -361,13 +361,13 @@ class BossRushZone extends BiomeDisp {
         var ymax: Int = cy1 + 1;
         for (cy in ymin...ymax) {
             for (cx in xmin...xmax) {
-                lmap2 = this.lmap;
-                wid2 = lmap2.wid;
-                var32 = cx + cy * wid2;
-                decoGrid2 = lmap2.decoGrid;
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var32];
-                decoGrid2[var32] = varrmw0 | 16;
+                lmap = this.lmap;
+                wid = lmap.wid;
+                n = cx + cy * wid;
+                decoGrid = lmap.decoGrid;
+                var varrmw: Int;
+                varrmw = decoGrid[n];
+                decoGrid[n] = varrmw | 16;
             }
         }
         var bg2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/archeSmallBg_0.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.75, cast 1, (null:Null<Float>), null);
@@ -381,8 +381,8 @@ class BossRushZone extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 72;
         if (z.xmax - z.xmin == 7) {
-            var rng2: Rand = this.rng;
-            var lightX = if (((Std.int(rng2.seed = (rng2.seed * 16807.0) % 2147483647.0) & 1073741823) : Int) % 2 > 0) {
+            var rng: Rand = this.rng;
+            var lightX = if (((Std.int(rng.seed = (rng.seed * 16807.0) % 2147483647.0) & 1073741823) : Int) % 2 > 0) {
                 (cx + 1) * 24 + tile.width * 0.5;
             } else {
                 cx * 24 - tile.width * 0.5;
@@ -413,18 +413,18 @@ class BossRushZone extends BiomeDisp {
         for (i in 0...gearsLength) {
             var g: { var delay: Float; var hbe: HSpriteBE; } = this.gears[i];
             var cd2: Cooldown = this.cd;
-            var var47: Int = 411041792 | (i & 4194303);
-            var var48: Float = g.delay * this.cd.baseFps;
-            var fastCheck2: haxe.ds.IntMap<Dynamic> = cd2.fastCheck;
-            var var18: Bool;
-            if (cd2.fastCheck.exists(var47)) {
-                var18 = true;
+            var n: Int = 411041792 | (i & 4194303);
+            var value: Float = g.delay * this.cd.baseFps;
+            var fastCheck: haxe.ds.IntMap<Dynamic> = cd2.fastCheck;
+            var flag: Bool;
+            if (cd2.fastCheck.exists(n)) {
+                flag = true;
             } else {
-                cd2._setCd(var47, var48, false, null);
-                var18 = false;
+                cd2._setCd(n, value, false, null);
+                flag = false;
             }
-            var var90: Bool;
-            if (!var18) {
+            var flag2: Bool;
+            if (!flag) {
                 var gHbe: HSpriteBE = g.hbe;
                 if (gHbe._animManager == null) {
                     gHbe._animManager = new AnimManager(gHbe);
@@ -435,12 +435,12 @@ class BossRushZone extends BiomeDisp {
                         gHbe.onAnimManAlloc(gHbe._animManager);
                     }
                 }
-                var var85: AnimManager = gHbe._animManager;
-                var90 = !(!var85.destroyed && var85.stack.length > 0);
+                var animManager: AnimManager = gHbe._animManager;
+                flag2 = !(!animManager.destroyed && animManager.stack.length > 0);
             } else {
-                var90 = false;
+                flag2 = false;
             }
-            if (var90) {
+            if (flag2) {
                 var tw2: Tweenie = this.tw;
                 var _tween: Tween = tw2.create_(function(): Dynamic { return g.hbe.rotation; }, function(_setV: Dynamic): Void { g.hbe.rotation = cast(_setV, Float); }, null, g.hbe.rotation + 0.10466666666666667, TType.TElasticEnd, 200.0);
             }

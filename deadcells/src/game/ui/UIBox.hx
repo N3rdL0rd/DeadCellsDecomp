@@ -60,24 +60,24 @@ class UIBox extends h2d.Layers {
             default:
                 throw "You forget to set BorderW & BorderH in UIBox for " + idTile;
         }
-        var var118: Float = this.borderW * 2;
-        var var126: Int;
-        if (Std.int(this.get_pixelScale() * var118) < wid) {
-            var126 = Std.int((wid > 0.0 ? wid + 0.5 : (wid < 0.0 ? wid - 0.5 : 0.0)));
+        var value: Float = this.borderW * 2;
+        var wid2: Int;
+        if (Std.int(this.get_pixelScale() * value) < wid) {
+            wid2 = Std.int((wid > 0.0 ? wid + 0.5 : (wid < 0.0 ? wid - 0.5 : 0.0)));
         } else {
-            var var129: Float = this.borderW * 2;
-            var126 = Std.int(this.get_pixelScale() * var129);
+            var value2: Float = this.borderW * 2;
+            wid2 = Std.int(this.get_pixelScale() * value2);
         }
-        this.wid = var126;
-        var var136: Float = this.borderH * 2;
-        var var145: Int;
-        if (Std.int(this.get_pixelScale() * var136) < hei) {
-            var145 = Std.int((hei > 0.0 ? hei + 0.5 : (hei < 0.0 ? hei - 0.5 : 0.0)));
+        this.wid = wid2;
+        var value3: Float = this.borderH * 2;
+        var hei2: Int;
+        if (Std.int(this.get_pixelScale() * value3) < hei) {
+            hei2 = Std.int((hei > 0.0 ? hei + 0.5 : (hei < 0.0 ? hei - 0.5 : 0.0)));
         } else {
-            var var148: Float = this.borderH * 2;
-            var145 = Std.int(this.get_pixelScale() * var148);
+            var value4: Float = this.borderH * 2;
+            hei2 = Std.int(this.get_pixelScale() * value4);
         }
-        this.hei = var145;
+        this.hei = hei2;
         this.sg = new h2d.ScaleGrid(Assets.ui.getTile(idTile), this.borderW, this.borderH, null);
         this.sg.set_width(Std.int(this.wid / this.get_pixelScale() + 2 * padH));
         this.sg.set_height(Std.int(this.hei / this.get_pixelScale() + 2 * padV));
@@ -202,19 +202,19 @@ class UIBox extends h2d.Layers {
 
     public function adjust(): Void {
         this.isAdjusted = true;
-        var var12: Float = -Std.int(this.padH * this.get_pixelScale());
-        var var16: Int = Std.int(this.padV * this.get_pixelScale());
-        this.x = var12;
-        this.y = -var16;
+        var x: Float = -Std.int(this.padH * this.get_pixelScale());
+        var n: Int = Std.int(this.padV * this.get_pixelScale());
+        this.x = x;
+        this.y = -n;
     }
 
     public function colorizeSG(col: Int): Void {
         var sgColor: h3d.Vector = this.sg.color;
-        var var11: Int = Std.int(255.0) << 24 | col;
-        sgColor.x = (var11 >> 16 & 255) / 255.0;
-        sgColor.y = (var11 >> 8 & 255) / 255.0;
-        sgColor.z = (var11 & 255) / 255.0;
-        sgColor.w = (var11 >>> 24) / 255.0;
+        var n: Int = Std.int(255.0) << 24 | col;
+        sgColor.x = (n >> 16 & 255) / 255.0;
+        sgColor.y = (n >> 8 & 255) / 255.0;
+        sgColor.z = (n & 255) / 255.0;
+        sgColor.w = (n >>> 24) / 255.0;
     }
 
     public function setBG(colBG: Int, alpha: Float = 0.8): Void {
@@ -239,61 +239,61 @@ class UIBox extends h2d.Layers {
         var w: Int = this.sg.width - 4;
         var h: Int = this.sg.height - 4;
         var gUIColor: Int = Cdb.getGUIColor("co_colorBGDark");
-        var var42: Float = (gUIColor >> 16 & 255) / 255.0;
-        var var44: Float = (gUIColor >> 8 & 255) / 255.0;
-        var var46: Float = (gUIColor & 255) / 255.0;
+        var value: Float = (gUIColor >> 16 & 255) / 255.0;
+        var value2: Float = (gUIColor >> 8 & 255) / 255.0;
+        var value3: Float = (gUIColor & 255) / 255.0;
         var gUIColor2: Int = Cdb.getGUIColor("co_colorBGLight");
-        var var56: Float = (gUIColor2 >> 16 & 255) / 255.0;
-        var var58: Float = (gUIColor2 >> 8 & 255) / 255.0;
-        var var60: Float = (gUIColor2 & 255) / 255.0;
+        var value4: Float = (gUIColor2 >> 16 & 255) / 255.0;
+        var value5: Float = (gUIColor2 >> 8 & 255) / 255.0;
+        var value6: Float = (gUIColor2 & 255) / 255.0;
         if (this.bgDuo == null) {
             this.bgDuo = new h2d.Graphics(null);
-            var bgDuo2: h2d.Graphics = this.bgDuo;
-            bgDuo2.x = 2.0;
-            bgDuo2.y = 2.0;
+            var bgDuo: h2d.Graphics = this.bgDuo;
+            bgDuo.x = 2.0;
+            bgDuo.y = 2.0;
             super.addChildAt(this.bgDuo, 0);
         }
         this.bgDuo.clear();
         this.bgDuo.beginFill(0);
-        this.bgDuo.addVertex(0.0, 0.0, var56, var58, var60, 1.0);
-        this.bgDuo.addVertex(w * 0.1, 0.0, var42, var44, var46, 1.0);
-        this.bgDuo.addVertex(w, 0.0, var42, var44, var46, 1.0);
-        this.bgDuo.addVertex(w, h * 0.9, var42, var44, var46, 1.0);
-        this.bgDuo.addVertex(w, h, var56, var58, var60, 1.0);
-        this.bgDuo.addVertex(w * 0.9, h, var42, var44, var46, 1.0);
-        this.bgDuo.addVertex(0.0, h, var42, var44, var46, 1.0);
-        this.bgDuo.addVertex(0.0, h * 0.1, var42, var44, var46, 1.0);
+        this.bgDuo.addVertex(0.0, 0.0, value4, value5, value6, 1.0);
+        this.bgDuo.addVertex(w * 0.1, 0.0, value, value2, value3, 1.0);
+        this.bgDuo.addVertex(w, 0.0, value, value2, value3, 1.0);
+        this.bgDuo.addVertex(w, h * 0.9, value, value2, value3, 1.0);
+        this.bgDuo.addVertex(w, h, value4, value5, value6, 1.0);
+        this.bgDuo.addVertex(w * 0.9, h, value, value2, value3, 1.0);
+        this.bgDuo.addVertex(0.0, h, value, value2, value3, 1.0);
+        this.bgDuo.addVertex(0.0, h * 0.1, value, value2, value3, 1.0);
         this.bgDuo.endFill();
     }
 
     public function addLogoDC(): Void {
         this.maskLogo = new h2d.Mask(this.sg.width, this.sg.height, null);
         super.addChildAt(this.maskLogo, 1);
-        var var7: Null<Int> = 0;
-        var var9: Null<Float> = cast 1;
-        var var10: Null<Float> = cast 1;
-        var zzSmooth0: Null<Bool> = null;
-        var maskLogo2: h2d.Object = this.maskLogo;
-        if (var10 == null) {
-            var10 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = cast 1;
+        var centerFactorY: Null<Float> = cast 1;
+        var zzSmooth: Null<Bool> = null;
+        var maskLogo: h2d.Object = this.maskLogo;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var9 == null) {
-            var9 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var7 == null) {
-            var7 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "logoDeadCellsSmall", var7);
-        if (maskLogo2 != null) {
-            maskLogo2.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(Assets.ui, "logoDeadCellsSmall", n);
+        if (maskLogo != null) {
+            maskLogo.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var9, Float);
-        pivot2.centerFactorY = cast(var10, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.logoDC = hSprite;
         var logoDC2: HSprite = this.logoDC;
@@ -307,24 +307,24 @@ class UIBox extends h2d.Layers {
                 return;
             }
         }
-        var var40: Float = this.borderW * 2;
-        var var48: Int;
-        if (Std.int(this.get_pixelScale() * var40) < newWid) {
-            var48 = Std.int((newWid > 0.0 ? newWid + 0.5 : (newWid < 0.0 ? newWid - 0.5 : 0.0)));
+        var value: Float = this.borderW * 2;
+        var wid: Int;
+        if (Std.int(this.get_pixelScale() * value) < newWid) {
+            wid = Std.int((newWid > 0.0 ? newWid + 0.5 : (newWid < 0.0 ? newWid - 0.5 : 0.0)));
         } else {
-            var var51: Float = this.borderW * 2;
-            var48 = Std.int(this.get_pixelScale() * var51);
+            var value2: Float = this.borderW * 2;
+            wid = Std.int(this.get_pixelScale() * value2);
         }
-        this.wid = var48;
-        var var58: Float = this.borderH * 2;
-        var var67: Int;
-        if (Std.int(this.get_pixelScale() * var58) < newHei) {
-            var67 = Std.int((newHei > 0.0 ? newHei + 0.5 : (newHei < 0.0 ? newHei - 0.5 : 0.0)));
+        this.wid = wid;
+        var value3: Float = this.borderH * 2;
+        var hei: Int;
+        if (Std.int(this.get_pixelScale() * value3) < newHei) {
+            hei = Std.int((newHei > 0.0 ? newHei + 0.5 : (newHei < 0.0 ? newHei - 0.5 : 0.0)));
         } else {
-            var var70: Float = this.borderH * 2;
-            var67 = Std.int(this.get_pixelScale() * var70);
+            var value4: Float = this.borderH * 2;
+            hei = Std.int(this.get_pixelScale() * value4);
         }
-        this.hei = var67;
+        this.hei = hei;
         this.sg.set_width(Std.int(this.wid / this.get_pixelScale() + 2 * this.padH));
         this.sg.set_height(Std.int(this.hei / this.get_pixelScale() + 2 * this.padV));
         if (this.secondarySg != null) {
@@ -360,9 +360,9 @@ class UIBox extends h2d.Layers {
             }
         }
         if (this.secondarySg != null) {
-            var secondarySg2: h2d.ScaleGrid = this.secondarySg;
-            if (secondarySg2 != null && secondarySg2.parent != null) {
-                secondarySg2.parent.removeChild(secondarySg2);
+            var secondarySg: h2d.ScaleGrid = this.secondarySg;
+            if (secondarySg != null && secondarySg.parent != null) {
+                secondarySg.parent.removeChild(secondarySg);
             }
         }
         if (this.bg != null) {

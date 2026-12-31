@@ -53,36 +53,36 @@ class GodAxeBullet extends en.Bullet {
         this.spr.set(null, "godAxe");
         this.rot = this.spr.rotation;
         super.setGlowColor(this.glowColIn, this.glowColOut, null, null);
-        var var123: Array<HSprite> = ([] : Array<HSprite>);
-        var123[1] = cast null;
-        this.retinas = var123;
+        var retinas: Array<HSprite> = ([] : Array<HSprite>);
+        retinas[1] = cast null;
+        this.retinas = retinas;
         for (i in 0...this.retinas.length) {
-            var var129: Null<Int>;
-            var129 = 0;
-            var var131: Null<Float>;
-            var131 = 0.5;
-            var var133: Null<Float>;
-            var133 = 0.5;
-            if (var133 == null) {
-                var133 = 0.0;
+            var n: Null<Int>;
+            n = 0;
+            var centerFactorX: Null<Float>;
+            centerFactorX = 0.5;
+            var centerFactorY: Null<Float>;
+            centerFactorY = 0.5;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var131 == null) {
-                var131 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
-            if (var129 == null) {
-                var129 = 0;
+            if (n == null) {
+                n = 0;
             }
             var parent: Dynamic = null;
             var smooth: Null<Bool> = null;
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "godAxeBlur", var129);
+            e = new HSprite(Assets.gameElements, "godAxeBlur", n);
             if (parent != null) {
                 parent.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
-            ePivot.centerFactorX = cast(var131, Float);
-            ePivot.centerFactorY = cast(var133, Float);
+            ePivot.centerFactorX = cast(centerFactorX, Float);
+            ePivot.centerFactorY = cast(centerFactorY, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
             if (smooth != null) {
@@ -115,19 +115,19 @@ class GodAxeBullet extends en.Bullet {
         super.initAmmo(a);
         var inf: Rows.ItemRow2 = Data.item.byId.get("GodAxe");
         var onlyEnt: Entity = null;
-        var var42: Bool;
+        var flag: Bool;
         if (a.snappedEnt != null) {
             var aSnappedEnt2: Entity = a.snappedEnt;
-            var42 = aSnappedEnt2.life > 0 && !aSnappedEnt2.destroyed;
+            flag = aSnappedEnt2.life > 0 && !aSnappedEnt2.destroyed;
         } else {
-            var42 = false;
+            flag = false;
         }
-        var var16: Float = (var42 && (onlyEnt == null || a.snappedEnt == onlyEnt) ? a.snappedEnt.getDiminishingFactor(15, 3, cast(inf.props.uses, Int), null) : 1.0);
-        var rootFactor: Float = var16;
+        var diminishingFactor: Float = (flag && (onlyEnt == null || a.snappedEnt == onlyEnt) ? a.snappedEnt.getDiminishingFactor(15, 3, cast(inf.props.uses, Int), null) : 1.0);
+        var rootFactor: Float = diminishingFactor;
         a.sprScaleX = this.sprScaleX;
-        var dir2: Float = this.dir;
+        var dir: Float = this.dir;
         var sprScaleY2: Float = this.sprScaleY;
-        a.sprScaleY = dir2 * sprScaleY2;
+        a.sprScaleY = dir * sprScaleY2;
         a.baseAng += this.dir * 0.25;
         a.setGlowColor(this.glowColIn, this.glowColOut, null, null);
         var sprPivot: SpritePivot = a.spr.pivot;
@@ -136,35 +136,35 @@ class GodAxeBullet extends en.Bullet {
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
         var lockEnt: Entity = null;
-        var var69: Bool;
+        var flag2: Bool;
         if (a.snappedEnt != null) {
             var aSnappedEnt3: Entity = a.snappedEnt;
-            var69 = aSnappedEnt3.life > 0 && !aSnappedEnt3.destroyed;
+            flag2 = aSnappedEnt3.life > 0 && !aSnappedEnt3.destroyed;
         } else {
-            var69 = false;
+            flag2 = false;
         }
         var aCd2: tool.Cooldown;
-        if (var69 && (lockEnt == null || a.snappedEnt == lockEnt)) {
-            var var75: Bool;
+        if (flag2 && (lockEnt == null || a.snappedEnt == lockEnt)) {
+            var flag3: Bool;
             if (a.snappedEnt != null) {
                 var aSnappedEnt4: Entity;
                 aSnappedEnt4 = a.snappedEnt;
-                var75 = aSnappedEnt4.life > 0 && !aSnappedEnt4.destroyed;
+                flag3 = aSnappedEnt4.life > 0 && !aSnappedEnt4.destroyed;
             } else {
-                var75 = false;
+                flag3 = false;
             }
-            var var93: Bool;
-            if (var75 && Std.is(a.snappedEnt, en.Mob)) {
+            var flag4: Bool;
+            if (flag3 && Std.is(a.snappedEnt, en.Mob)) {
                 var aSnappedEnt: en.Mob;
                 aSnappedEnt = (cast a.snappedEnt : en.Mob);
                 if (aSnappedEnt._infos == null) {
                     aSnappedEnt._infos = Data.mob.byId.get(aSnappedEnt.type);
                 }
-                var93 = aSnappedEnt._infos.genTags & 1 << (2 : Int) != 0 || (cast a.snappedEnt : en.Mob).elite;
+                flag4 = aSnappedEnt._infos.genTags & 1 << (2 : Int) != 0 || (cast a.snappedEnt : en.Mob).elite;
             } else {
-                var93 = false;
+                flag4 = false;
             }
-            if (var93) {
+            if (flag4) {
                 aCd2 = a.cd;
                 aCd2._setF(958398464, cast(inf.props.limit, Float) * a.cd.baseFps, false);
             }
@@ -173,24 +173,24 @@ class GodAxeBullet extends en.Bullet {
             a.unlock();
         }
         a.doCustomFx = function() {
-        var var12: Bool;
+        var flag5: Bool;
         if (!a.magneting && !a._level.game.hasCinematic()) {
             var fx2: Fx = a._level.fx;
             var aCd: tool.Cooldown = a.cd;
             var sprScaleY2: Float = 0.33 * a.cd.baseFps;
             if (aCd.fastCheck.exists(1514143744)) {
-                var12 = true;
+                flag5 = true;
             } else {
                 aCd._setF(1514143744, sprScaleY2, false);
-                var12 = false;
+                flag5 = false;
             }
-            fx2.axeShine(a, 16746547, !var12);
+            fx2.axeShine(a, 16746547, !flag5);
         }
     };
         a.beforeFallFromEntity = () -> {
         if (a.snappedEnt != null && this.weapon != null) {
-            var weapon2: tool.weap.GodAxeWeapon = this.weapon;
-            if (!weapon2.destroyed) {
+            var weapon: tool.weap.GodAxeWeapon = this.weapon;
+            if (!weapon.destroyed) {
                 this.weapon.recallDamage(a.snappedEnt);
             }
         }
@@ -200,13 +200,13 @@ class GodAxeBullet extends en.Bullet {
         var tickEnt: Entity = null;
         var aCd2: Bool;
         if (a.snappedEnt != null) {
-            var snappedEnt2: Entity = a.snappedEnt;
-            aCd2 = snappedEnt2.life > 0 && !snappedEnt2.destroyed;
+            var snappedEnt: Entity = a.snappedEnt;
+            aCd2 = snappedEnt.life > 0 && !snappedEnt.destroyed;
         } else {
             aCd2 = false;
         }
-        var var58: Bool = aCd2 && (tickEnt == null || a.snappedEnt == tickEnt) && !a.cd._hasSetF(1516240896, cast(inf.props.tick, Float) * a.cd.baseFps, false);
-        if (var58) {
+        var flag6: Bool = aCd2 && (tickEnt == null || a.snappedEnt == tickEnt) && !a.cd._hasSetF(1516240896, cast(inf.props.tick, Float) * a.cd.baseFps, false);
+        if (flag6) {
             a.snappedEnt._level.fx.roots(a.snappedEnt, cast(inf.props.aoeDuration, Float), cast(inf.props.color, Int), false);
             a.snappedEnt.setAffectS(15, cast(inf.props.aoeDuration, Float) * rootFactor);
         }
@@ -221,19 +221,19 @@ class GodAxeBullet extends en.Bullet {
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
-            var var30: HSprite;
-            var30 = this.retinas[i];
-            var30.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var30.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var var49: HSprite;
-            var49 = this.retinas[i];
-            var49.rotation = this.rot - 2.2 * (i + 1) / this.retinas.length * this.rotDir;
-            var var69: HSprite;
-            var69 = this.retinas[i];
-            var69.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
-            var var83: HSprite;
-            var83 = this.retinas[i];
-            var83.scaleY = (this.sprScaleX + this.sprScaleY) * 0.5;
+            var retina: HSprite;
+            retina = this.retinas[i];
+            retina.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            retina.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            var retina2: HSprite;
+            retina2 = this.retinas[i];
+            retina2.rotation = this.rot - 2.2 * (i + 1) / this.retinas.length * this.rotDir;
+            var retina3: HSprite;
+            retina3 = this.retinas[i];
+            retina3.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
+            var retina4: HSprite;
+            retina4 = this.retinas[i];
+            retina4.scaleY = (this.sprScaleX + this.sprScaleY) * 0.5;
         }
         var spr3: HSprite = this.spr;
         spr3.rotation = this.rot;

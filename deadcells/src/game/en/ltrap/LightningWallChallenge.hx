@@ -29,32 +29,32 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         this.retractable = retractable;
         this.useOnChallenge = useOnChallenge;
         this.onRotSet = function(lastRot: Int) {
-        var var3: Room;
-        var var5: LevelMap;
-        var var12: Room;
-        var var14: LevelMap;
+        var roomAt: Room;
+        var levelMap: LevelMap;
+        var roomAt2: Room;
+        var levelMap2: LevelMap;
         if (this._level == null) {
-            var3 = null;
+            roomAt = null;
         } else {
             if (this._level == null) {
-                var5 = null;
+                levelMap = null;
             } else {
-                var5 = this._level.map;
+                levelMap = this._level.map;
             }
-            var3 = var5.getRoomAt(this.cx, this.cy);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
-        if (var3 != null) {
+        if (roomAt != null) {
             if (this._level == null) {
-                var12 = null;
+                roomAt2 = null;
             } else {
                 if (this._level == null) {
-                    var14 = null;
+                    levelMap2 = null;
                 } else {
-                    var14 = this._level.map;
+                    levelMap2 = this._level.map;
                 }
-                var12 = var14.getRoomAt(this.cx, this.cy);
+                roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
-            if (var12.flags.toInt() & 4 != 0) {
+            if (roomAt2.flags.toInt() & 4 != 0) {
                 switch (lastRot) {
                     case 1:
                         this.rot = 3;
@@ -77,63 +77,63 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         super.initGfx();
         var dirX: Int;
         if (this.rot == 1 || this.rot == 3) {
-            var var73: Float = (this.cx - super.getEndX() / 24.0) * -1.0;
-            dirX = (var73 > 0.0 ? 1 : (var73 < 0.0 ? -1 : 0));
+            var value: Float = (this.cx - super.getEndX() / 24.0) * -1.0;
+            dirX = (value > 0.0 ? 1 : (value < 0.0 ? -1 : 0));
         } else {
             dirX = 0;
         }
         var dirY: Int;
         if (this.rot == 0 || this.rot == 2) {
-            var var88: Float = (this.cy - super.getEndY() / 24.0) * -1.0;
-            dirY = (var88 > 0.0 ? 1 : (var88 < 0.0 ? -1 : 0));
+            var value2: Float = (this.cy - super.getEndY() / 24.0) * -1.0;
+            dirY = (value2 > 0.0 ? 1 : (value2 < 0.0 ? -1 : 0));
         } else {
             dirY = 0;
         }
-        var var95: Float = this.cx + (dirX < 0 ? 1 : 0);
-        var var100: Float = this.cy + (dirY < 0 ? 1 : 0);
-        var var102: Float = super.getEndX() / 24.0;
-        var var104: Float = super.getEndY() / 24.0;
-        var chainDistance: Float = Math.sqrt((var95 - var102) * (var95 - var102) + (var100 - var104) * (var100 - var104));
-        var var113: Float = chainDistance / (Assets.gameElements.getTile("chainBank").width / 24.0);
-        var var120: Int;
-        if (var113 > 0.0) {
-            var var117: Int = Std.int(var113 + 0.5);
-            var120 = (var117 < var113 ? var117 + 1 : var117);
+        var value3: Float = this.cx + (dirX < 0 ? 1 : 0);
+        var value4: Float = this.cy + (dirY < 0 ? 1 : 0);
+        var value5: Float = super.getEndX() / 24.0;
+        var value6: Float = super.getEndY() / 24.0;
+        var chainDistance: Float = Math.sqrt((value3 - value5) * (value3 - value5) + (value4 - value6) * (value4 - value6));
+        var value7: Float = chainDistance / (Assets.gameElements.getTile("chainBank").width / 24.0);
+        var n: Int;
+        if (value7 > 0.0) {
+            var n2: Int = Std.int(value7 + 0.5);
+            n = (n2 < value7 ? n2 + 1 : n2);
         } else {
-            if (var113 < 0.0) {
-                var var124: Int;
-                var124 = Std.int(var113 - 0.5);
-                var120 = (var124 < var113 ? var124 + 1 : var124);
+            if (value7 < 0.0) {
+                var n3: Int;
+                n3 = Std.int(value7 - 0.5);
+                n = (n3 < value7 ? n3 + 1 : n3);
             } else {
-                var120 = 0;
+                n = 0;
             }
         }
-        var var24: Array<HSprite> = ([] : Array<HSprite>);
-        if (var120 > 0) {
-            var24[var120 - 1] = cast null;
+        var chains: Array<HSprite> = ([] : Array<HSprite>);
+        if (n > 0) {
+            chains[n - 1] = cast null;
         }
-        this.chains = var24;
+        this.chains = chains;
         for (i in 0...this.chains.length) {
             var assetsGameElements: SpriteLib;
             assetsGameElements = Assets.gameElements;
-            var rtSpriteRandom44: ((Int) -> Int) = null;
-            var rtSpriteParent64: h2d.Object = null;
-            var rtSpriteZero44: Int = 0;
-            if (rtSpriteZero44 < 0 || !assetsGameElements.groups.exists("chainBank") || (assetsGameElements.groups.get("chainBank") : LibGroup).frames.length <= rtSpriteZero44) {
+            var rtSpriteRandom: ((Int) -> Int) = null;
+            var rtSpriteParent: h2d.Object = null;
+            var rtSpriteZero: Int = 0;
+            if (rtSpriteZero < 0 || !assetsGameElements.groups.exists("chainBank") || (assetsGameElements.groups.get("chainBank") : LibGroup).frames.length <= rtSpriteZero) {
                 throw "Unknown group " + "chainBank";
             }
-            var var40: ((Int) -> Int);
-            var40 = (rtSpriteRandom44 == null ? Std.random : rtSpriteRandom44);
-            var var41: Null<Int>;
-            var41 = var40((assetsGameElements.groups.get("chainBank") : LibGroup).frames.length);
-            var rtSpriteSmooth64: Null<Bool> = null;
-            if (var41 == null) {
-                var41 = 0;
+            var rtSpriteRandom2: ((Int) -> Int);
+            rtSpriteRandom2 = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
+            var n4: Null<Int>;
+            n4 = rtSpriteRandom2((assetsGameElements.groups.get("chainBank") : LibGroup).frames.length);
+            var rtSpriteSmooth: Null<Bool> = null;
+            if (n4 == null) {
+                n4 = 0;
             }
             var e: HSprite;
-            e = new HSprite(assetsGameElements, "chainBank", var41);
-            if (rtSpriteParent64 != null) {
-                rtSpriteParent64.addChild(e);
+            e = new HSprite(assetsGameElements, "chainBank", n4);
+            if (rtSpriteParent != null) {
+                rtSpriteParent.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -141,18 +141,18 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             ePivot.centerFactorY = 0.0;
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (rtSpriteSmooth64 != null) {
-                e.smooth = rtSpriteSmooth64;
+            if (rtSpriteSmooth != null) {
+                e.smooth = rtSpriteSmooth;
             }
             var px: Float = (this.cx + (this.rot == 0 || this.rot == 2 ? 1 : 0)) * 24 + Assets.gameElements.getTile("chainBank").width * i * dirX;
             var py: Float = this.cy * 24 + Assets.gameElements.getTile("chainBank").width * i * dirY;
             e.x = px;
             e.y = py;
             e.alpha = this.baseAlpha;
-            var loop2: AnimManager;
-            loop2 = e.get_anim().play("chainBank", null, null).loop(null);
-            if (!loop2.destroyed && loop2.stack.length > 0) {
-                loop2.stack[loop2.stack.length - 1].speed = 0.25;
+            var loop: AnimManager;
+            loop = e.get_anim().play("chainBank", null, null).loop(null);
+            if (!loop.destroyed && loop.stack.length > 0) {
+                loop.stack[loop.stack.length - 1].speed = 0.25;
             }
             e.rotation = (this.rot == 0 || this.rot == 2 ? Math.PI / 2.0 : 0.0);
             var glow: GlowKey;
@@ -172,10 +172,10 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
         if (this.cd.fastCheck.exists(983564288)) {
             if (!this.cd._hasSetF(985661440, 0.03 * this.cd.baseFps, false)) {
-                var var16: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                var16 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                var16[0] = cast { inner: this.previewBaseColor };
-                colorsData = cast hl.types.ArrayObj.alloc(var16);
+                var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
+                nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                nativeArray[0] = cast { inner: this.previewBaseColor };
+                colorsData = cast hl.types.ArrayObj.alloc(nativeArray);
                 for (glow in this.glowShaders) {
                     glow.setGlowDatas(colorsData);
                 }
@@ -190,22 +190,22 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 previousGlowData = glow.getGlowData(0);
                 var previousGlowDataInner: Int;
                 previousGlowDataInner = previousGlowData.inner;
-                var var79: Float;
-                var79 = (previousGlowDataInner >>> 16 : UInt);
-                var var87: Float;
-                var87 = var79 + (((16004662 >>> 16 : UInt) : Float) - var79) * 0.05;
-                var var92: Float;
-                var92 = ((previousGlowDataInner >>> 8 & 255) : UInt);
-                var var100: Float;
-                var100 = var92 + (((16004662 >>> 8 & 255 : UInt) : Float) - var92) * 0.05;
-                var var103: Float;
-                var103 = ((previousGlowDataInner & 255) : UInt);
-                var var109: Float;
-                var109 = var103 + (((16004662 & 255 : UInt) : Float) - var103) * 0.05;
-                var var112: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                var112 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                var112[0] = cast { inner: Std.int((var87 > 0.0 ? var87 + 0.5 : (var87 < 0.0 ? var87 - 0.5 : 0.0))) << 16 | Std.int((var100 > 0.0 ? var100 + 0.5 : (var100 < 0.0 ? var100 - 0.5 : 0.0))) << 8 | Std.int((var109 > 0.0 ? var109 + 0.5 : (var109 < 0.0 ? var109 - 0.5 : 0.0))) };
-                colorsData = cast hl.types.ArrayObj.alloc(var112);
+                var value: Float;
+                value = (previousGlowDataInner >>> 16 : UInt);
+                var value2: Float;
+                value2 = value + (((16004662 >>> 16 : UInt) : Float) - value) * 0.05;
+                var value3: Float;
+                value3 = ((previousGlowDataInner >>> 8 & 255) : UInt);
+                var value4: Float;
+                value4 = value3 + (((16004662 >>> 8 & 255 : UInt) : Float) - value3) * 0.05;
+                var value5: Float;
+                value5 = ((previousGlowDataInner & 255) : UInt);
+                var value6: Float;
+                value6 = value5 + (((16004662 & 255 : UInt) : Float) - value5) * 0.05;
+                var nativeArray2: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
+                nativeArray2 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                nativeArray2[0] = cast { inner: Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) << 16 | Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) };
+                colorsData = cast hl.types.ArrayObj.alloc(nativeArray2);
                 glow.setGlowDatas(colorsData);
             }
             for (c in this.chains) {
@@ -217,8 +217,8 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     public override function updateLightning(): Void {
         if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetF(954204160, 0.03 * this.cd.baseFps, false) && this.canBeActive()) {
             this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, super.getEndX(), super.getEndY(), 0.0, 0.0, this.cd.fastCheck.exists(952107008) ? 16776960 : this.lightningMainColor, this.cd.fastCheck.exists(952107008) ? 16721408 : this.lightningSecColor, true, true);
-            var var25: LevelMap = (this._level == null ? null : this._level.map);
-            if (var25.hasColl(Std.int(super.getEndX() / 24.0), Std.int(super.getEndY() / 24.0))) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (levelMap.hasColl(Std.int(super.getEndX() / 24.0), Std.int(super.getEndY() / 24.0))) {
                 this._level.fx.lightningWallEnd(super.getEndX(), super.getEndY(), super.getWallAng(), 7169732);
             }
         }
@@ -241,8 +241,8 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             this.cd._setS(983564288, this.previewTime, false);
         }
         if (k == "cycle") {
-            var alive2: Bool = this.alive;
-            this.alive = !alive2;
+            var alive: Bool = this.alive;
+            this.alive = !alive;
             if (!this.alive) {
                 this.cd._setS(989855744, (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) - this.previewTime), false);
                 for (c in this.chains) {
@@ -252,9 +252,9 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 super.initSfx();
             }
             this.cd._setS(788529152, cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float), false);
-            var var128: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var128[0] = cast { inner: this.retractableBaseColor };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var128);
+            var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            nativeArray[0] = cast { inner: this.retractableBaseColor };
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
             for (glow in this.glowShaders) {
                 glow.setGlowDatas(colorsData);
             }
@@ -264,16 +264,16 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 c.get_anim().setFrame(Std.random(5));
                 var cd5: tool.Cooldown;
                 cd5 = this.cd;
-                var var154: Float;
-                var154 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-                var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                fastCheck2 = cd5.fastCheck;
+                var frames: Float;
+                frames = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
+                var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
+                fastCheck = cd5.fastCheck;
                 var get5: tool.Cooldown.ToolCdInst;
                 get5 = cd5.fastCheck.get(979369984);
-                if (get5 != null && var154 < get5.frames && false) {
+                if (get5 != null && frames < get5.frames && false) {
                     continue;
                 }
-                if (var154 <= 0.0 && get5 != null) {
+                if (frames <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd5.cdList.remove(get5);
                         get5.frames = 0.0;
@@ -281,12 +281,12 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                     }
                 } else {
                     if (get5 != null) {
-                        get5.frames = var154;
+                        get5.frames = frames;
                     } else {
-                        var cdInst4: tool.Cooldown.ToolCdInst;
-                        cdInst4 = new tool.Cooldown.ToolCdInst(979369984, var154);
-                        cd5.fastCheck.set(979369984, cdInst4);
-                        cd5.cdList.push(cdInst4);
+                        var cdInst: tool.Cooldown.ToolCdInst;
+                        cdInst = new tool.Cooldown.ToolCdInst(979369984, frames);
+                        cd5.fastCheck.set(979369984, cdInst);
+                        cd5.cdList.push(cdInst);
                     }
                 }
             }
@@ -308,12 +308,12 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         var x: Int = this.cx;
         var y: Int = this.cy;
         while (true) {
-            var var5: LevelMap = (this._level == null ? null : this._level.map);
-            if (var5.hasColl(x, y)) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            if (levelMap.hasColl(x, y)) {
                 break;
             }
-            var rot2: Int = this.rot;
-            switch (rot2) {
+            var rot: Int = this.rot;
+            switch (rot) {
                 case 0:
                     y--;
                 case 1:
@@ -325,8 +325,8 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             }
             this.len++;
         }
-        var len2: Int = this.len;
-        this.len = (len2 < 99999 ? len2 : 99999);
+        var len: Int = this.len;
+        this.len = (len < 99999 ? len : 99999);
     }
 
     public override function onOutOfGameChange(): Void {

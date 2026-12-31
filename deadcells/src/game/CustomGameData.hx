@@ -73,29 +73,29 @@ class CustomGameData implements hxbit.Serializable {
     }
 
     public static function load(forceNew: Bool = false, slot: Null<Int>): CustomGameData {
-        var var40: String;
-        var var10: Bool;
-        var var61: String;
-        var var17: Dynamic;
-        var var13: Dynamic;
+        var str: String;
+        var exists: Bool;
+        var str2: String;
+        var field: Dynamic;
+        var numMaxPotions: Dynamic;
         var cgdata: CustomGameData = new CustomGameData();
         var d: Dynamic;
         if (!forceNew) {
-            var var5: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
+            var curSlot: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
             if (slot == null) {
-                var40 = "customGameData_" + ((var5 == null ? null : Std.string(var5))) + ".json";
+                str = "customGameData_" + ((curSlot == null ? null : Std.string(curSlot))) + ".json";
             } else {
-                var40 = (("customGameData_" + ((var5 == null ? null : Std.string(var5))) + "_customPreset_") + ((slot == null ? null : Std.string(slot)))) + ".json";
+                str = (("customGameData_" + ((curSlot == null ? null : Std.string(curSlot))) + "_customPreset_") + ((slot == null ? null : Std.string(slot)))) + ".json";
             }
-            var10 = tool.File.exists(var40);
+            exists = tool.File.exists(str);
         } else {
-            var10 = false;
+            exists = false;
         }
-        if (var10) {
+        if (exists) {
             try {
-                var var53: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
-                d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(slot == null ? "customGameData_" + ((var53 == null ? null : Std.string(var53))) + ".json" : (("customGameData_" + ((var53 == null ? null : Std.string(var53))) + "_customPreset_") + ((slot == null ? null : Std.string(slot)))) + ".json").toString())).doParse());
-            } catch (var13:Dynamic) {
+                var curSlot2: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
+                d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(slot == null ? "customGameData_" + ((curSlot2 == null ? null : Std.string(curSlot2))) + ".json" : (("customGameData_" + ((curSlot2 == null ? null : Std.string(curSlot2))) + "_customPreset_") + ((slot == null ? null : Std.string(slot)))) + ".json").toString())).doParse());
+            } catch (numMaxPotions:Dynamic) {
                 d = null;
             }
             if (d != null) {
@@ -105,9 +105,9 @@ class CustomGameData implements hxbit.Serializable {
                     }
                     if (Reflect.hasField(cgdata, f)) {
                         try {
-                            var17 = Reflect.field(d, f);
-                            Reflect.setField(cgdata, f, var17);
-                        } catch (var17:Dynamic) {
+                            field = Reflect.field(d, f);
+                            Reflect.setField(cgdata, f, field);
+                        } catch (field:Dynamic) {
                         }
                     }
                 }
@@ -115,116 +115,116 @@ class CustomGameData implements hxbit.Serializable {
         } else {
             cgdata.save(slot);
         }
-        var13 = cgdata.numMaxPotions;
-        if (var13 == null) {
+        numMaxPotions = cgdata.numMaxPotions;
+        if (numMaxPotions == null) {
             cgdata.numMaxPotions = -1;
         }
-        var13 = cgdata.numSaveMoney;
-        if (var13 == null) {
+        numMaxPotions = cgdata.numSaveMoney;
+        if (numMaxPotions == null) {
             cgdata.numSaveMoney = -1;
         }
-        var13 = cgdata.numRecycling;
-        if (var13 == null) {
+        numMaxPotions = cgdata.numRecycling;
+        if (numMaxPotions == null) {
             cgdata.numRecycling = -1;
         }
-        var13 = cgdata.numForgeRefine;
-        if (var13 == null) {
+        numMaxPotions = cgdata.numForgeRefine;
+        if (numMaxPotions == null) {
             cgdata.numForgeRefine = -1;
         }
-        var13 = cgdata.unlimitedAmmo;
-        if (var13 == null) {
+        numMaxPotions = cgdata.unlimitedAmmo;
+        if (numMaxPotions == null) {
             cgdata.unlimitedAmmo = false;
         }
-        var13 = cgdata.legendariesDisabled;
-        if (var13 == null) {
+        numMaxPotions = cgdata.legendariesDisabled;
+        if (numMaxPotions == null) {
             cgdata.legendariesDisabled = false;
         }
-        var13 = cgdata.cursedChestNumCurse;
-        if (var13 == null) {
+        numMaxPotions = cgdata.cursedChestNumCurse;
+        if (numMaxPotions == null) {
             cgdata.cursedChestNumCurse = -1;
         }
-        var13 = cgdata.numBossCells;
-        if (var13 == null) {
+        numMaxPotions = cgdata.numBossCells;
+        if (numMaxPotions == null) {
             cgdata.numBossCells = -1;
         }
-        var13 = cgdata.startingMoney;
-        if (var13 == null) {
+        numMaxPotions = cgdata.startingMoney;
+        if (numMaxPotions == null) {
             cgdata.startingMoney = -1;
         }
-        var13 = cgdata.forgeUndergroundDisabled;
-        if (var13 == null) {
+        numMaxPotions = cgdata.forgeUndergroundDisabled;
+        if (numMaxPotions == null) {
             cgdata.forgeUndergroundDisabled = false;
         }
-        var13 = cgdata.perkDisabled;
-        if (var13 == null) {
+        numMaxPotions = cgdata.perkDisabled;
+        if (numMaxPotions == null) {
             cgdata.perkDisabled = false;
         }
-        var13 = cgdata.chargedObjectDisabled;
-        if (var13 == null) {
+        numMaxPotions = cgdata.chargedObjectDisabled;
+        if (numMaxPotions == null) {
             cgdata.chargedObjectDisabled = false;
         }
-        var13 = cgdata.freeObjectDisabled;
-        if (var13 == null) {
+        numMaxPotions = cgdata.freeObjectDisabled;
+        if (numMaxPotions == null) {
             cgdata.freeObjectDisabled = false;
         }
-        var13 = cgdata.oneShotProtectionDisabled;
-        if (var13 == null) {
+        numMaxPotions = cgdata.oneShotProtectionDisabled;
+        if (numMaxPotions == null) {
             cgdata.oneShotProtectionDisabled = false;
         }
-        var13 = cgdata.affixesDisabled;
-        if (var13 == null) {
+        numMaxPotions = cgdata.affixesDisabled;
+        if (numMaxPotions == null) {
             cgdata.affixesDisabled = false;
         }
-        var13 = cgdata.unlockFountain;
-        if (var13 == null) {
+        numMaxPotions = cgdata.unlockFountain;
+        if (numMaxPotions == null) {
             cgdata.unlockFountain = false;
         }
-        var13 = cgdata.mutationLimit;
-        if (var13 == null) {
+        numMaxPotions = cgdata.mutationLimit;
+        if (numMaxPotions == null) {
             cgdata.mutationLimit = -1;
         }
-        var13 = cgdata.colorless;
-        if (var13 == null) {
+        numMaxPotions = cgdata.colorless;
+        if (numMaxPotions == null) {
             cgdata.colorless = false;
         }
-        var13 = cgdata.legendary;
-        if (var13 == null) {
+        numMaxPotions = cgdata.legendary;
+        if (numMaxPotions == null) {
             cgdata.legendary = false;
         }
-        var13 = cgdata.authorizeDoublons;
-        if (var13 == null) {
+        numMaxPotions = cgdata.authorizeDoublons;
+        if (numMaxPotions == null) {
             cgdata.authorizeDoublons = false;
         }
-        var13 = cgdata.oldShopCategories;
-        if (var13 == null) {
+        numMaxPotions = cgdata.oldShopCategories;
+        if (numMaxPotions == null) {
             cgdata.oldShopCategories = false;
         }
-        var13 = cgdata.timerPermanent;
-        if (var13 == null) {
+        numMaxPotions = cgdata.timerPermanent;
+        if (numMaxPotions == null) {
             cgdata.timerPermanent = 0;
         }
-        var13 = cgdata.curseHitOnePercent;
-        if (var13 == null) {
+        numMaxPotions = cgdata.curseHitOnePercent;
+        if (numMaxPotions == null) {
             cgdata.curseHitOnePercent = false;
         }
-        var13 = cgdata.carriedInfection;
-        if (var13 == null) {
+        numMaxPotions = cgdata.carriedInfection;
+        if (numMaxPotions == null) {
             cgdata.carriedInfection = 0;
         }
-        var13 = cgdata.hasInfection;
-        if (var13 == null) {
+        numMaxPotions = cgdata.hasInfection;
+        if (numMaxPotions == null) {
             cgdata.hasInfection = true;
         }
-        var13 = cgdata.hasInfectionForEasyDifficulties;
-        if (var13 == null) {
+        numMaxPotions = cgdata.hasInfectionForEasyDifficulties;
+        if (numMaxPotions == null) {
             cgdata.hasInfectionForEasyDifficulties = false;
         }
-        var13 = cgdata.potionHealInfectionDisabled;
-        if (var13 == null) {
+        numMaxPotions = cgdata.potionHealInfectionDisabled;
+        if (numMaxPotions == null) {
             cgdata.potionHealInfectionDisabled = false;
         }
-        var13 = cgdata.prctOfInfectedFood;
-        if (var13 == null) {
+        numMaxPotions = cgdata.prctOfInfectedFood;
+        if (numMaxPotions == null) {
             cgdata.prctOfInfectedFood = -1.0;
         }
         if (cgdata.prctForge == null) {
@@ -239,12 +239,12 @@ class CustomGameData implements hxbit.Serializable {
                 }
             }
         }
-        var13 = cgdata.randomSkin;
-        if (var13 == null) {
+        numMaxPotions = cgdata.randomSkin;
+        if (numMaxPotions == null) {
             cgdata.randomSkin = false;
         }
-        var13 = cgdata.randomSkinEveryLevel;
-        if (var13 == null) {
+        numMaxPotions = cgdata.randomSkinEveryLevel;
+        if (numMaxPotions == null) {
             cgdata.randomSkinEveryLevel = false;
         }
         if (cgdata.skinsLocked == null) {
@@ -259,12 +259,12 @@ class CustomGameData implements hxbit.Serializable {
         if (cgdata.gpEnabled == null) {
             cgdata.gpEnabled = [];
         }
-        var13 = cgdata.preset;
-        if (var13 == null) {
+        numMaxPotions = cgdata.preset;
+        if (numMaxPotions == null) {
             cgdata.preset = -1;
         }
-        var13 = cgdata.fixedSeed;
-        if (var13 == null) {
+        numMaxPotions = cgdata.fixedSeed;
+        if (numMaxPotions == null) {
             cgdata.fixedSeed = -1;
         }
         if (cgdata.forcedLeftWeapon == null || (Data.item.byId.get(cgdata.forcedLeftWeapon.id) : Data.Item) == null) {
@@ -279,20 +279,20 @@ class CustomGameData implements hxbit.Serializable {
         if (cgdata.forcedRightSkill == null || (Data.item.byId.get(cgdata.forcedRightSkill.id) : Data.Item) == null) {
             cgdata.forcedRightSkill = null;
         }
-        var13 = cgdata.useCustomBindings;
-        if (var13 == null) {
+        numMaxPotions = cgdata.useCustomBindings;
+        if (numMaxPotions == null) {
             cgdata.useCustomBindings = false;
         }
-        var13 = cgdata.hasLockedTooManyItems;
-        if (var13 == null) {
+        numMaxPotions = cgdata.hasLockedTooManyItems;
+        if (numMaxPotions == null) {
             cgdata.hasLockedTooManyItems = false;
         }
-        var13 = cgdata.randomHead;
-        if (var13 == null) {
+        numMaxPotions = cgdata.randomHead;
+        if (numMaxPotions == null) {
             cgdata.randomHead = false;
         }
-        var13 = cgdata.randomHeadEveryLevel;
-        if (var13 == null) {
+        numMaxPotions = cgdata.randomHeadEveryLevel;
+        if (numMaxPotions == null) {
             cgdata.randomHeadEveryLevel = false;
         }
         if (cgdata.headsLocked == null) {
@@ -351,12 +351,12 @@ class CustomGameData implements hxbit.Serializable {
             this.fixedSeed = -1;
         }
         for (i1 in 0...this.prctForge.length) {
-            var var10: Float = this.prctForge[i1];
-            if (user.itemMeta.f_getMaxLootRatio(i1 + 1) < var10) {
+            var prctForge: Float = this.prctForge[i1];
+            if (user.itemMeta.f_getMaxLootRatio(i1 + 1) < prctForge) {
                 this.prctForge[i1] = user.itemMeta.f_getMaxLootRatio(i1 + 1);
             }
-            var var77: Float = this.prctForge[i1];
-            if (user.itemMeta.f_getIngameLootRatio(i1 + 1) < var77) {
+            var prctForge2: Float = this.prctForge[i1];
+            if (user.itemMeta.f_getIngameLootRatio(i1 + 1) < prctForge2) {
                 this.prctForge[i1] = user.itemMeta.f_getIngameLootRatio(i1 + 1);
             }
             if (this.prctForge[i1] < 0.0) {
@@ -406,31 +406,31 @@ class CustomGameData implements hxbit.Serializable {
 
     public function weaponIsValid(user: User, weapon: { var forgeLevel: Int; var id: String; }, otherWeapon: { var forgeLevel: Int; var id: String; }): Bool {
     var isDual: ((Rows.ItemRow2) -> Bool) = function(i) {
-        var var1: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
-        for (var8 in i.tags) {
-            if (var8.tag == "DualWeaponBase" || var8.tag == "DualWeaponOffhand") {
-                var1.push(var8);
+        var list: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
+        for (tag2 in i.tags) {
+            if (tag2.tag == "DualWeaponBase" || tag2.tag == "DualWeaponOffhand") {
+                list.push(tag2);
             }
         }
-        return var1.length > 0;
+        return list.length > 0;
     };
     var isMain: ((Rows.ItemRow2) -> Bool) = function(i) {
-        var var1: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
-        for (var8 in i.tags) {
-            if (var8.tag == "DualWeaponBase") {
-                var1.push(var8);
+        var list: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
+        for (tag2 in i.tags) {
+            if (tag2.tag == "DualWeaponBase") {
+                list.push(tag2);
             }
         }
-        return var1.length > 0;
+        return list.length > 0;
     };
     var isOffHand: ((Rows.ItemRow2) -> Bool) = function(i) {
-        var var1: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
-        for (var8 in i.tags) {
-            if (var8.tag == "DualWeaponOffhand") {
-                var1.push(var8);
+        var list: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
+        for (tag2 in i.tags) {
+            if (tag2.tag == "DualWeaponOffhand") {
+                list.push(tag2);
             }
         }
-        return var1.length > 0;
+        return list.length > 0;
     };
     if (weapon == null || (cast Data.item.byId.get(weapon.id) : Rows.ItemRow2) == null || !user.itemMeta.hasUnlockedItem(weapon.id)) {
         return false;
@@ -485,9 +485,9 @@ class CustomGameData implements hxbit.Serializable {
             }
         }
         var lockedItemsAndSkills: Array<String> = ([] : Array<String>);
-        for (var56 in this.itemsLocked) {
-            if (unlockedItemKinds.indexOf(var56, null) >= 0) {
-                lockedItemsAndSkills.push(var56);
+        for (item in this.itemsLocked) {
+            if (unlockedItemKinds.indexOf(item, null) >= 0) {
+                lockedItemsAndSkills.push(item);
             }
         }
         var unlockedItemKindsLength: Int = unlockedItemKinds.length;
@@ -536,8 +536,8 @@ class CustomGameData implements hxbit.Serializable {
     }
 
     public function setPreset(id: CGPreset): Void {
-        var var2: Int = (id == null ? -1 : Type.enumIndex(id));
-        this.preset = var2;
+        var enumIndex: Int = (id == null ? -1 : Type.enumIndex(id));
+        this.preset = enumIndex;
     }
 
     public function getPreset(): CGPreset {

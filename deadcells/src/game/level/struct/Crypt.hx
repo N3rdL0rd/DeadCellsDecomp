@@ -14,11 +14,11 @@ class Crypt extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var createNode2: RoomNode = super.createNode("Entrance", null, 44, "start");
-        super.createExit("T_TopClockTower", null, null, "exit").set_parent(createNode2);
+        var createNode: RoomNode = super.createNode("Entrance", null, 44, "start");
+        super.createExit("T_TopClockTower", null, null, "exit").set_parent(createNode);
         var userStory: tool.StoryManager = this.user.story;
-        var var50: Null<Int> = (userStory.counters.exists("giantKilled") ? userStory.counters.get("giantKilled") : 0);
-        if (var50 == 1) {
+        var counter: Null<Int> = (userStory.counters.exists("giantKilled") ? userStory.counters.get("giantKilled") : 0);
+        if (counter == 1) {
             var id: RoomNode = super.getId("exit");
             super.createRunicZDoor(null, super.createExit("T_Giant", null, null, null), 2, null, 0, null, null).set_parent(id);
         }
@@ -27,8 +27,8 @@ class Crypt extends level.LevelStruct {
         super.createNode("MultiTreasure", null, null, null).branchBetween("start", "exit", null, null).addToList(null, cast this.branches);
         var shopTypes: Array<MerchantType> = [MerchantType.Weapons, MerchantType.Actives];
         super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", this.branches, null, null).addToList(null, cast this.branches);
-        var branchBetween2: RoomNode = super.createNode("WallJumpGate", null, null, null).branchBetween("start", "exit", null, null);
-        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).set_parent(branchBetween2);
+        var branchBetween: RoomNode = super.createNode("WallJumpGate", null, null, null).branchBetween("start", "exit", null, null);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).set_parent(branchBetween);
         var exit: RoomNode = super.getId("exit");
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
         dh.remove(function(element1) return element1.isInZBranch() || element1.parent == null || element1.children.length == 0 || !element1.isParentOf(exit, null));
@@ -53,13 +53,13 @@ class Crypt extends level.LevelStruct {
         }
         var out: Array<RoomNode> = ([] : Array<RoomNode>);
         var targets: Array<RoomNode> = super.listBetween(start, ends, minSpawnDist);
-        var var18: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var21 in targets) {
-            if (var21 != self.getId("midDoor")) {
-                var18.push(var21);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (target in targets) {
+            if (target != self.getId("midDoor")) {
+                roomNodes.push(target);
             }
         }
-        targets = var18;
+        targets = roomNodes;
         Lib.shuffleArray((cast targets : Array<Dynamic>), this.rng.random);
         for (i in 0...num) {
             out.push(super.createNode(type, templateId, group, null).addBefore(targets[i % (targets.length : Int)], null));
@@ -70,9 +70,9 @@ class Crypt extends level.LevelStruct {
     public override function buildSecondaryRooms(): Void {
         var exit: RoomNode = super.getId("exit");
         var rng2: Rand = this.rng;
-        var var42: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var42;
-        if (((Std.int(var42) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
+        var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed;
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
             this.addRoomsForCrypt("Combat", null, 9, 1, "start", this.branches, null);
         } else {
             this.addRoomsForCrypt("Combat", null, 8, 1, "start", this.branches, null);
@@ -81,30 +81,30 @@ class Crypt extends level.LevelStruct {
         super.createNode("Combat", null, null, null).addBefore(null, "key1");
         super.createNode("Combat", null, null, null).addBefore(null, "key2");
         var branchRooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var88 in this.all) {
-            if (!var88.isInZBranch() && var88 != exit && !var88.isParentOf(exit, null)) {
-                branchRooms.push(var88);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item != exit && !item.isParentOf(exit, null)) {
+                branchRooms.push(item);
             }
         }
         super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branchRooms : Array<Dynamic>)), null);
         this.addRoomsForCrypt("Combat", null, 44, 2, "start", "exit", null);
         this.addRoomsForCrypt("Combat", null, 11, 1, "start", "exit", null);
         var rng4: Rand = this.rng;
-        var var122: Float = (rng4.seed * 16807.0) % 2147483647.0;
-        rng4.seed = var122;
-        if (((Std.int(var122) & 1073741823) : Int) % 10007 / 10007.0 < 0.33) {
+        var seed2: Float = (rng4.seed * 16807.0) % 2147483647.0;
+        rng4.seed = seed2;
+        if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.33) {
             this.addRoomsForCrypt("Combat", null, 12, 1, "start", "exit", null);
         }
         var rng3: Rand = this.rng;
-        var var144: Float = (rng3.seed * 16807.0) % 2147483647.0;
-        rng3.seed = var144;
-        if (((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 < 0.1) {
+        var seed3: Float = (rng3.seed * 16807.0) % 2147483647.0;
+        rng3.seed = seed3;
+        if (((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.1) {
             this.addRoomsForCrypt("Combat", null, 11, 1, "start", "exit", null);
         }
         var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var168 in this.all) {
-            if (!var168.isInZBranch() && var168.spawnDistance > 2 && var168.parent != null) {
-                rooms.push(var168);
+        for (item2 in this.all) {
+            if (!item2.isInZBranch() && item2.spawnDistance > 2 && item2.parent != null) {
+                rooms.push(item2);
             }
         }
         super.createRunicZDoor(null, super.createNode("MultiTreasure", null, null, null), 2, null, 0, null, rooms);
@@ -115,9 +115,9 @@ class Crypt extends level.LevelStruct {
         }
         if (!this.user.itemMeta.hasRevealedItem("P_EasierCurse")) {
             var sRooms: Array<RoomNode> = ([] : Array<RoomNode>);
-            for (var226 in this.all) {
-                if (!var226.isInZBranch() && var226.parent != null && var226.spawnDistance >= 4) {
-                    sRooms.push(var226);
+            for (item3 in this.all) {
+                if (!item3.isInZBranch() && item3.parent != null && item3.spawnDistance >= 4) {
+                    sRooms.push(item3);
                 }
             }
             var sn: RoomNode = super.createNode(null, "RoseKeyConverter", null, null).addBefore(this.rng.arrayPick((cast sRooms : Array<Dynamic>)), null);
@@ -125,43 +125,43 @@ class Crypt extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var3: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var11 in this.all) {
-            if (!var11.isInZBranch() && var11.children.length == 0) {
-                var3.push(var11);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.children.length == 0) {
+                roomNodes.push(item);
             }
         }
         var r: RoomNode = null;
-        for (r_it in var3) {
+        for (r_it in roomNodes) {
             r = r_it;
             if (r.calcTypeDistance("Teleport", false) > 1) {
                 super.createTeleportBefore(r, null);
             }
         }
-        var var37: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var42 in this.all) {
-            if (!var42.isInZBranch() && var42.rType == "Corridor") {
-                var37.push(var42);
+        var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item2 in this.all) {
+            if (!item2.isInZBranch() && item2.rType == "Corridor") {
+                roomNodes2.push(item2);
             }
         }
         var r2: RoomNode = null;
-        for (r_it2 in var37) {
+        for (r_it2 in roomNodes2) {
             r2 = r_it2;
             if (r2.calcTypeDistance("Teleport", false) > 1) {
                 r2.rType = "Teleport";
             }
         }
-        var var61: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var66 in this.all) {
-            if (!var66.isInZBranch() && var66.parent != null) {
-                var61.push(var66);
+        var roomNodes3: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item3 in this.all) {
+            if (!item3.isInZBranch() && item3.parent != null) {
+                roomNodes3.push(item3);
             }
         }
-        var rooms: Array<RoomNode> = var61;
-        var var19: ((RoomNode, RoomNode) -> Int) = (function(a: RoomNode, b: RoomNode): Int {
+        var rooms: Array<RoomNode> = roomNodes3;
+        var fn: ((RoomNode, RoomNode) -> Int) = (function(a: RoomNode, b: RoomNode): Int {
             return Reflect.compare(a.spawnDistance, b.spawnDistance);
         });
-        rooms.sort(var19);
+        rooms.sort(fn);
         for (r3 in rooms) {
             if (r3.calcTypeDistance("Teleport", true) <= 2) {
                 continue;
@@ -172,13 +172,13 @@ class Crypt extends level.LevelStruct {
 
     public override function finalize(): Void {
         super.finalize();
-        var var2: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (!var10.isInZBranch() && var10.parent != null && var10.children.length > 0 && var10.rType != "TimedDoor" && !var10.hasParentType("TimedDoor")) {
-                var2.push(var10);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch() && item.parent != null && item.children.length > 0 && item.rType != "TimedDoor" && !item.hasParentType("TimedDoor")) {
+                roomNodes.push(item);
             }
         }
-        var rooms: Array<RoomNode> = var2;
+        var rooms: Array<RoomNode> = roomNodes;
         var i: Int = 0;
         while (i < 5) {
             i++;

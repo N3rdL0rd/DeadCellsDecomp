@@ -14,32 +14,32 @@ class MachetePistol extends tool.Cooldown.Weapon {
             this.owner._level.viewport.bumpDir(-this.owner.dir, 1.25);
             this.owner._level.viewport.shakeS(0.5, 0.8, 0.4);
             var owner2: en.Hero = this.owner;
-            var var40: Float = 0.1 * -this.owner.dir;
+            var value: Float = 0.1 * -this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var44: Int;
-                var44 = (var40 > 0.0 ? 1 : -1);
-                var var52: Float;
-                var52 = 0.5 + (owner2.dx + owner2.bdx + (var40 < 0.0 ? -var40 : var40)) * 5.0;
-                var var54: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var54 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var58: Float;
-                    var58 = owner2.cx + owner2.xr;
-                    var var60: Int;
-                    if (var44 == -1) {
-                        var60 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var60 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var67: Float;
-                    var67 = var58 - var60;
-                    var54 = (var67 < 0.0 ? -var67 : var67);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var52 < var54) {
-                    (cast owner2 : Entity).bump(var40, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         } else {
@@ -51,8 +51,8 @@ class MachetePistol extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var80: tool.Team = owner3._team;
-            e = var80.opponentsIterator.reset(var80);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -94,8 +94,8 @@ class MachetePistol extends tool.Cooldown.Weapon {
         }
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && super.isLastCycle()) {
-            var var37: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
-            e.bump(var37, -0.2, null);
+            var value: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
+            e.bump(value, -0.2, null);
             var duration = super.get_curSkillInf().props.duration2;
             e.setAffectS(8, cast(duration, Float));
             var fireDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps2, e, null);

@@ -37,8 +37,8 @@ class Maria extends en.inter.Npc {
     }
 
     public override function init(): Void {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        this.progress = cast(var3.story.getNpcProgress(NpcId.Maria), Int);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        this.progress = cast(user.story.getNpcProgress(NpcId.Maria), Int);
         super.init();
         this.rseed = new Rand(this._level.game.data.gameSeed);
     }
@@ -75,15 +75,15 @@ class Maria extends en.inter.Npc {
     }
 
     public function talk(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 5;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_AFTER_CINE_1", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_AFTER_CINE_1", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -91,16 +91,16 @@ class Maria extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_AFTER_CINE_2", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_AFTER_CINE_2", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -108,16 +108,16 @@ class Maria extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_AFTER_CINE_3", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_AFTER_CINE_3", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -125,16 +125,16 @@ class Maria extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 3:
-                var var240: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_AFTER_CINE_4", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_AFTER_CINE_4", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var240, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
@@ -142,16 +142,16 @@ class Maria extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        var frames4: Float = (get10 == null ? 0.0 : get10.frames);
+                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_AFTER_CINE_5", null);
+                var inlineL113_5: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_AFTER_CINE_5", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -159,8 +159,8 @@ class Maria extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames5: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -169,18 +169,18 @@ class Maria extends en.inter.Npc {
     }
 
     public function onEndCine(): Void {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        var3.story.incNpcProgress(NpcId.Maria);
-        var var24: User = (this._level == null ? null : this._level.game.user);
-        this.progress = cast(var24.story.getNpcProgress(NpcId.Maria), Int);
-        var var30: User = (this._level == null ? null : this._level.game.user);
-        var hasRevealedItem2: Bool = var30.itemMeta.hasRevealedItem("Maria");
-        if (!hasRevealedItem2) {
-            var var34: User = (this._level == null ? null : this._level.game.user);
-            var hasUnlockedItem2: Bool = var34.itemMeta.hasUnlockedItem("Maria");
-            if (!hasUnlockedItem2) {
-                var var41: User = (this._level == null ? null : this._level.game.user);
-                var41.itemMeta.revealItem("Maria", true);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.incNpcProgress(NpcId.Maria);
+        var user2: User = (this._level == null ? null : this._level.game.user);
+        this.progress = cast(user2.story.getNpcProgress(NpcId.Maria), Int);
+        var user3: User = (this._level == null ? null : this._level.game.user);
+        var hasRevealedItem: Bool = user3.itemMeta.hasRevealedItem("Maria");
+        if (!hasRevealedItem) {
+            var user4: User = (this._level == null ? null : this._level.game.user);
+            var hasUnlockedItem: Bool = user4.itemMeta.hasUnlockedItem("Maria");
+            if (!hasUnlockedItem) {
+                var user5: User = (this._level == null ? null : this._level.game.user);
+                user5.itemMeta.revealItem("Maria", true);
                 this._level.game.log.blueprint("Maria", "Always", true, false);
             }
         }
@@ -193,9 +193,9 @@ class Maria extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        var var26: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_GREET_1", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_GREET_1", null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(var26, null, null, null);
+            super.say(inlineL113, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -203,8 +203,8 @@ class Maria extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var19: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -214,8 +214,8 @@ class Maria extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
-        var var6: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        this.headFlip = var6 != this.dir;
+        var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        this.headFlip = dir != this.dir;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

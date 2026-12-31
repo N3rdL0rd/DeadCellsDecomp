@@ -15,8 +15,8 @@ class Shooter extends en.LevelTrap {
 
     public function new(lvl: pr.Level, x: Int, y: Int, shootAng: Float, coolDown: Null<Float>) {
         super(lvl, x, y);
-        var var10: Float = (coolDown == null ? cast 1 : cast(coolDown, Float));
-        this.coolDown = var10;
+        var coolDown2: Float = (coolDown == null ? cast 1 : cast(coolDown, Float));
+        this.coolDown = coolDown2;
         this.shootAng = shootAng;
         super.set_team(this._level.teamMob);
         this.xr = this.yr = 0.5;
@@ -24,11 +24,11 @@ class Shooter extends en.LevelTrap {
         var sx: Float = this.cx;
         var sy: Float = this.cy;
         while (true) {
-            var var14: LevelMap = (this._level == null ? null : this._level.map);
-            var var32: Int = Std.int(sx + Math.cos(shootAng));
-            var var9: Int = Std.int(sy + Math.sin(shootAng));
-            var var13: Bool = var14.hasColl(var32, var9);
-            if (var13) {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var n: Int = Std.int(sx + Math.cos(shootAng));
+            var n2: Int = Std.int(sy + Math.sin(shootAng));
+            var hasColl: Bool = levelMap.hasColl(n, n2);
+            if (hasColl) {
                 break;
             }
             sx += Math.cos(shootAng);
@@ -40,8 +40,8 @@ class Shooter extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "sawRotor", 0.5, 0.5, Const.DP_FOREGROUND + 1, null, null, null);
-        var spr2: HSprite = this.spr;
-        spr2.rotation = this.shootAng;
+        var spr: HSprite = this.spr;
+        spr.rotation = this.shootAng;
     }
 
     public override function init(): Void {
@@ -55,46 +55,46 @@ class Shooter extends en.LevelTrap {
             return;
         }
         this.sk.startCooldown(null);
-        var var16: Array<Float> = [15.0];
+        var values: Array<Float> = [15.0];
         var rand: libs.Rand = null;
-        var var76: Float;
-        if (var16.length == 1) {
+        var value: Float;
+        if (values.length == 1) {
             if (Cdb.NO_RANDOM) {
-                var76 = var16[0];
+                value = values[0];
             } else {
-                var var79: Float;
-                var79 = var16[0];
-                var var85: Float;
+                var value2: Float;
+                value2 = values[0];
+                var value3: Float;
                 if (rand == null) {
-                    var85 = 0.9 + Math.random() * 0.20000000000000007;
+                    value3 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
-                    var var90: Float;
-                    var90 = (rand.seed * 16807.0) % 2147483647.0;
-                    rand.seed = var90;
-                    var85 = 0.9 + ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                    var seed: Float;
+                    seed = (rand.seed * 16807.0) % 2147483647.0;
+                    rand.seed = seed;
+                    value3 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
-                var var102: Float;
-                var102 = var79 * var85;
-                var var116: Float = (Type.typeof(var16[0]) == Type.ValueType.TInt ? Std.int((var102 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0))) : var102);
-                var76 = var116;
+                var value4: Float;
+                value4 = value2 * value3;
+                var value5: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) : value4);
+                value = value5;
             }
         } else {
             if (rand == null) {
-                var var119: Float;
-                var119 = var16[0];
-                var var120: Float;
-                var120 = var16[1];
-                var76 = var119 + Math.random() * (var120 - var119);
+                var value6: Float;
+                value6 = values[0];
+                var value7: Float;
+                value7 = values[1];
+                value = value6 + Math.random() * (value7 - value6);
             } else {
-                var var135: Float;
-                var135 = var16[0];
-                var var143: Float;
-                var143 = (rand.seed * 16807.0) % 2147483647.0;
-                rand.seed = var143;
-                var76 = var135 + ((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var135);
+                var value8: Float;
+                value8 = values[0];
+                var seed2: Float;
+                seed2 = (rand.seed * 16807.0) % 2147483647.0;
+                rand.seed = seed2;
+                value = value8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value8);
             }
         }
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var76, null);
+        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, value, null);
         atk.addTag(19);
         (new en.bu.Saw(this, atk, this.shootAng, 0.5)).init();
         var audioRecv = this._level.lAudio;
@@ -112,11 +112,11 @@ class Shooter extends en.LevelTrap {
             if (this._level.viewport != null) {
                 if (this.cPointCheck.cx > this.cx) {
                     var viewport2: Viewport = this._level.viewport;
-                    var var24: Float = (this.cx + this.xr) * 24.0;
-                    var var34: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
+                    var value: Float = (this.cx + this.xr) * 24.0;
+                    var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
                     var padding2: Int = 100;
-                    if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < var24) && !(var24 + ((this.cPointCheck.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0) < viewport2.x - (viewport2.wid >> 1) - padding2)) {
-                        if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < var34) && !(var34 + 24.0 < viewport2.y - (viewport2.hei >> 1) - padding2)) {
+                    if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < value) && !(value + ((this.cPointCheck.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0) < viewport2.x - (viewport2.wid >> 1) - padding2)) {
+                        if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < value2) && !(value2 + 24.0 < viewport2.y - (viewport2.hei >> 1) - padding2)) {
                             return true;
                         }
                         return false;
@@ -124,11 +124,11 @@ class Shooter extends en.LevelTrap {
                     return false;
                 } else {
                     var viewport3: Viewport = this._level.viewport;
-                    var var91: Float = (this.cPointCheck.cx + 0.5) * 24.0;
-                    var var103: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
+                    var value3: Float = (this.cPointCheck.cx + 0.5) * 24.0;
+                    var value4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
                     var padding3: Int = 100;
-                    if (!(viewport3.x + (viewport3.wid >> 1) + padding3 < var91) && !(var91 + ((this.cx + this.xr) * 24.0 - (this.cPointCheck.cx + 0.5) * 24.0) < viewport3.x - (viewport3.wid >> 1) - padding3)) {
-                        if (!(viewport3.y + (viewport3.hei >> 1) + padding3 < var103) && !(var103 + 24.0 < viewport3.y - (viewport3.hei >> 1) - padding3)) {
+                    if (!(viewport3.x + (viewport3.wid >> 1) + padding3 < value3) && !(value3 + ((this.cx + this.xr) * 24.0 - (this.cPointCheck.cx + 0.5) * 24.0) < viewport3.x - (viewport3.wid >> 1) - padding3)) {
+                        if (!(viewport3.y + (viewport3.hei >> 1) + padding3 < value4) && !(value4 + 24.0 < viewport3.y - (viewport3.hei >> 1) - padding3)) {
                             return true;
                         }
                         return false;

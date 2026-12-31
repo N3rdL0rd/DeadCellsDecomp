@@ -84,43 +84,43 @@ class ParallaxGroup extends h2d.TileGroup {
             }
         }
         if (this.limitBounds == null) {
-            var var80: Float = Math.round((x1 - x0) * newScrollX + x0) + newOffsetX;
+            var x: Float = Math.round((x1 - x0) * newScrollX + x0) + newOffsetX;
             this.posChanged = true;
-            @:bypassAccessor this.x = var80;
-            var var86: Float = Math.round((y1 - y0) * newScrollY + y0) + newOffsetY;
+            @:bypassAccessor this.x = x;
+            var y: Float = Math.round((y1 - y0) * newScrollY + y0) + newOffsetY;
             this.posChanged = true;
-            @:bypassAccessor this.y = var86;
+            @:bypassAccessor this.y = y;
         } else {
-            var var93: Float = Math.round((x1 - x0) * newScrollX + x0) + newOffsetX;
+            var value: Float = Math.round((x1 - x0) * newScrollX + x0) + newOffsetX;
             var limitBoundsXMin: Float = this.limitBounds.xMin;
             var limitBoundsXMax: Float = this.limitBounds.xMax;
             this.posChanged = true;
-            var var99: Float;
-            if (var93 < limitBoundsXMin) {
-                var99 = limitBoundsXMin;
+            var limitBoundsXMin2: Float;
+            if (value < limitBoundsXMin) {
+                limitBoundsXMin2 = limitBoundsXMin;
             } else {
-                if (limitBoundsXMax < var93) {
-                    var99 = limitBoundsXMax;
+                if (limitBoundsXMax < value) {
+                    limitBoundsXMin2 = limitBoundsXMax;
                 } else {
-                    var99 = var93;
+                    limitBoundsXMin2 = value;
                 }
             }
-            @:bypassAccessor this.x = var99;
-            var var105: Float = Math.round((y1 - y0) * newScrollY + y0) + newOffsetY;
+            @:bypassAccessor this.x = limitBoundsXMin2;
+            var value2: Float = Math.round((y1 - y0) * newScrollY + y0) + newOffsetY;
             var limitBoundsYMin: Float = this.limitBounds.yMin;
             var limitBoundsYMax: Float = this.limitBounds.yMax;
             this.posChanged = true;
-            var var111: Float;
-            if (var105 < limitBoundsYMin) {
-                var111 = limitBoundsYMin;
+            var limitBoundsYMin2: Float;
+            if (value2 < limitBoundsYMin) {
+                limitBoundsYMin2 = limitBoundsYMin;
             } else {
-                if (limitBoundsYMax < var105) {
-                    var111 = limitBoundsYMax;
+                if (limitBoundsYMax < value2) {
+                    limitBoundsYMin2 = limitBoundsYMax;
                 } else {
-                    var111 = var105;
+                    limitBoundsYMin2 = value2;
                 }
             }
-            @:bypassAccessor this.y = var111;
+            @:bypassAccessor this.y = limitBoundsYMin2;
         }
         super.calcAbsPos();
         this.posChanged = true;
@@ -132,12 +132,12 @@ class ParallaxGroup extends h2d.TileGroup {
 
     public function parallaxAdd(x: Float, y: Float, t: h2d.Tile): Void {
         var bounds2: h2d.col.Bounds = this.bounds;
-        var var18: Float = this.vwid / (bounds2.xMax - bounds2.xMin);
-        var var10: Int = Math.round(x * ((1.0 - var18) * this.scrollX + var18));
+        var value: Float = this.vwid / (bounds2.xMax - bounds2.xMin);
+        var n: Int = Math.round(x * ((1.0 - value) * this.scrollX + value));
         var bounds3: h2d.col.Bounds = this.bounds;
-        var var28: Float = this.vhei / (bounds3.yMax - bounds3.yMin);
-        var var12: Int = Math.round(y * ((1.0 - var28) * this.scrollY + var28));
-        this.content.add(var10, var12, this.curColor.x, this.curColor.y, this.curColor.z, this.curColor.w, t);
+        var value2: Float = this.vhei / (bounds3.yMax - bounds3.yMin);
+        var n2: Int = Math.round(y * ((1.0 - value2) * this.scrollY + value2));
+        this.content.add(n, n2, this.curColor.x, this.curColor.y, this.curColor.z, this.curColor.w, t);
     }
 
     public function parallaxAddScaleTo(x: Float, y: Float, t: h2d.Tile, w: Int, h: Int): Void {
@@ -150,12 +150,12 @@ class ParallaxGroup extends h2d.TileGroup {
         var sx: Float = (sxWorld - sxView) * this.scrollX + sxView;
         var sy: Float = (syWorld - syView) * this.scrollY + syView;
         var bounds4: h2d.col.Bounds = this.bounds;
-        var var50: Float = this.vwid / (bounds4.xMax - bounds4.xMin);
-        var var56: Int = Math.round(x * ((1.0 - var50) * this.scrollX + var50));
+        var value: Float = this.vwid / (bounds4.xMax - bounds4.xMin);
+        var n: Int = Math.round(x * ((1.0 - value) * this.scrollX + value));
         var bounds5: h2d.col.Bounds = this.bounds;
-        var var61: Float = this.vhei / (bounds5.yMax - bounds5.yMin);
-        var var22: Int = Math.round(y * ((1.0 - var61) * this.scrollY + var61));
-        this.content.addTransform(var56, var22, sx, sy, 0.0, this.curColor, t);
+        var value2: Float = this.vhei / (bounds5.yMax - bounds5.yMin);
+        var n2: Int = Math.round(y * ((1.0 - value2) * this.scrollY + value2));
+        this.content.addTransform(n, n2, sx, sy, 0.0, this.curColor, t);
     }
 
     public function hfill(tiles: Array<h2d.Tile>, y: Float, from: Null<Float>, to: Null<Float>, density: Null<Float> = 1.0, rnd: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), scroll: Float = 0.0): Void {
@@ -169,9 +169,9 @@ class ParallaxGroup extends h2d.TileGroup {
         if (to == null) {
             to = this.bounds.xMax;
         }
-        var bounds2: h2d.col.Bounds = this.bounds;
-        var var44: Float = this.vwid / (bounds2.xMax - bounds2.xMin);
-        var scale: Float = (1.0 - var44) * this.scrollX + var44;
+        var bounds: h2d.col.Bounds = this.bounds;
+        var value: Float = this.vwid / (bounds.xMax - bounds.xMin);
+        var scale: Float = (1.0 - value) * this.scrollX + value;
         var totalWid: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var targetWid: Float = totalWid * cast(density, Float);
         var curWid: Int = 0;
@@ -183,12 +183,12 @@ class ParallaxGroup extends h2d.TileGroup {
         ideck.shuffle();
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
-        var addParallax: ((Int, Float) -> Null<Float>) = function(__lam0: Int, __lam1: Float): Null<Float> {
-            this.parallaxAdd(cast(curX, Float), y, tiles[__lam0]);
+        var addParallax: ((Int, Float) -> Null<Float>) = function(n: Int, __lam1: Float): Null<Float> {
+            this.parallaxAdd(cast(curX, Float), y, tiles[n]);
             if (onAdd != null) {
-                onAdd(cast(curX, Float), y, __lam0);
+                onAdd(cast(curX, Float), y, n);
             }
-            return curX += (tiles[__lam0].width + __lam1) * dx / scale;
+            return curX += (tiles[n].width + __lam1) * dx / scale;
         };
         var ti: Null<Int>;
         while (true) {
@@ -233,9 +233,9 @@ class ParallaxGroup extends h2d.TileGroup {
         if (to == null) {
             to = this.bounds.yMax;
         }
-        var bounds2: h2d.col.Bounds = this.bounds;
-        var var52: Float = this.vhei / (bounds2.yMax - bounds2.yMin);
-        var scale: Float = (1.0 - var52) * this.scrollY + var52;
+        var bounds: h2d.col.Bounds = this.bounds;
+        var value: Float = this.vhei / (bounds.yMax - bounds.yMin);
+        var scale: Float = (1.0 - value) * this.scrollY + value;
         var totalHei: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var targetHei: Float = totalHei * cast(density, Float);
         var curHei: Int = 0;
@@ -247,15 +247,15 @@ class ParallaxGroup extends h2d.TileGroup {
         ideck.shuffle();
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Null<Float> = from;
-        var addParallax: ((Int, Float) -> Null<Float>) = function(__lam0: Int, __lam1: Float): Null<Float> {
-            var bounds2: h2d.col.Bounds = this.bounds;
-            var var27: Float = this.vwid / (bounds2.xMax - bounds2.xMin);
-            x += xOffset / ((1.0 - var27) * this.scrollX + var27);
-            this.parallaxAdd(x, cast(curY, Float), tiles[__lam0]);
+        var addParallax: ((Int, Float) -> Null<Float>) = function(n: Int, __lam1: Float): Null<Float> {
+            var bounds: h2d.col.Bounds = this.bounds;
+            var value2: Float = this.vwid / (bounds.xMax - bounds.xMin);
+            x += xOffset / ((1.0 - value2) * this.scrollX + value2);
+            this.parallaxAdd(x, cast(curY, Float), tiles[n]);
             if (onAdd != null) {
-                onAdd(x, cast(curY, Float), __lam0);
+                onAdd(x, cast(curY, Float), n);
             }
-            return curY += (tiles[__lam0].height + __lam1) * dy / scale;
+            return curY += (tiles[n].height + __lam1) * dy / scale;
         };
         var ti: Null<Int>;
         while (true) {
@@ -300,9 +300,9 @@ class ParallaxGroup extends h2d.TileGroup {
         if (to == null) {
             to = this.bounds.xMax;
         }
-        var bounds2: h2d.col.Bounds = this.bounds;
-        var var53: Float = this.vwid / (bounds2.xMax - bounds2.xMin);
-        var scale: Float = (1.0 - var53) * this.scrollX + var53;
+        var bounds: h2d.col.Bounds = this.bounds;
+        var value: Float = this.vwid / (bounds.xMax - bounds.xMin);
+        var scale: Float = (1.0 - value) * this.scrollX + value;
         var totalWid: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var curWid: Float = 0.0;
         var ideck: RandDeck = new RandDeck(rnd);
@@ -314,9 +314,9 @@ class ParallaxGroup extends h2d.TileGroup {
         var randomAdditionalTileIndex: Int = -1;
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
-        var addParallax: ((Int, Int, Int) -> Float) = function(__lam0: Int, __lam1: Int, __lam2: Int): Float {
+        var addParallax: ((Int, Int, Int) -> Float) = function(n: Int, __lam1: Int, __lam2: Int): Float {
             var tile: h2d.Tile;
-            if (__lam0 == randomAdditionalTileIndex) {
+            if (n == randomAdditionalTileIndex) {
                 tile = randomAdditionalTile;
             } else {
                 tile = tiles[__lam1];
@@ -373,9 +373,9 @@ class ParallaxGroup extends h2d.TileGroup {
         if (to == null) {
             to = this.bounds.xMax;
         }
-        var bounds2: h2d.col.Bounds = this.bounds;
-        var var46: Float = this.vhei / (bounds2.yMax - bounds2.yMin);
-        var scale: Float = (1.0 - var46) * this.scrollY + var46;
+        var bounds: h2d.col.Bounds = this.bounds;
+        var value: Float = this.vhei / (bounds.yMax - bounds.yMin);
+        var scale: Float = (1.0 - value) * this.scrollY + value;
         var totalHeight: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var curHeight: Int = 0;
         var ideck: RandDeck = new RandDeck(rnd);
@@ -386,13 +386,13 @@ class ParallaxGroup extends h2d.TileGroup {
         var addedParallaxes: Array<{ var space: Int; var ti: Int; }> = ([] : Array<{ var space: Int; var ti: Int; }>);
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Null<Float> = from;
-        var addParallax: ((Int, Int) -> Int) = function(__lam0: Int, __lam1: Int): Int {
-            this.parallaxAdd(x, cast(curY, Float), tiles[__lam0]);
+        var addParallax: ((Int, Int) -> Int) = function(n: Int, __lam1: Int): Int {
+            this.parallaxAdd(x, cast(curY, Float), tiles[n]);
             if (onAdd != null) {
-                onAdd(x, cast(curY, Float), __lam0);
+                onAdd(x, cast(curY, Float), n);
             }
-            curY += (tiles[__lam0].height + __lam1) * dy / scale;
-            return curHeight += tiles[__lam0].height + __lam1;
+            curY += (tiles[n].height + __lam1) * dy / scale;
+            return curHeight += tiles[n].height + __lam1;
         };
         while (true) {
             if (!(curHeight < totalHeight)) {

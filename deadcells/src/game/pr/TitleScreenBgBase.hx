@@ -49,26 +49,26 @@ class TitleScreenBgBase extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var pool2: ParticlePool = this.pool;
-        var busyList_DontKillEarly2: HParticleList = pool2.busyList_DontKillEarly;
-        while (!busyList_DontKillEarly2.isEmpty()) {
-            var p2: HParticle = busyList_DontKillEarly2.first().p;
+        var pool: ParticlePool = this.pool;
+        var busyList_DontKillEarly: HParticleList = pool.busyList_DontKillEarly;
+        while (!busyList_DontKillEarly.isEmpty()) {
+            var p2: HParticle = busyList_DontKillEarly.first().p;
             if (p2.onKill != null) {
                 p2.onKill();
             }
             p2.reset(null, null);
             p2.visible = false;
-            pool2.free(p2);
+            pool.free(p2);
         }
-        var busyList_Killable2: HParticleList = pool2.busyList_Killable;
-        while (!busyList_Killable2.isEmpty()) {
-            var p3: HParticle = busyList_Killable2.first().p;
+        var busyList_Killable: HParticleList = pool.busyList_Killable;
+        while (!busyList_Killable.isEmpty()) {
+            var p3: HParticle = busyList_Killable.first().p;
             if (p3.onKill != null) {
                 p3.onKill();
             }
             p3.reset(null, null);
             p3.visible = false;
-            pool2.free(p3);
+            pool.free(p3);
         }
         this.addFx();
         this.addFx();
@@ -129,16 +129,16 @@ class TitleScreenBgBase extends Process {
 
     public function reset(): Void {
         if (this.fxSbAdd != null) {
-            var fxSbAdd2: HSpriteBatch = this.fxSbAdd;
-            if (fxSbAdd2 != null && fxSbAdd2.parent != null) {
-                fxSbAdd2.parent.removeChild(fxSbAdd2);
+            var fxSbAdd: HSpriteBatch = this.fxSbAdd;
+            if (fxSbAdd != null && fxSbAdd.parent != null) {
+                fxSbAdd.parent.removeChild(fxSbAdd);
             }
             this.fxSbAdd = null;
         }
         if (this.fxSbNormal != null) {
-            var fxSbNormal2: HSpriteBatch = this.fxSbNormal;
-            if (fxSbNormal2 != null && fxSbNormal2.parent != null) {
-                fxSbNormal2.parent.removeChild(fxSbNormal2);
+            var fxSbNormal: HSpriteBatch = this.fxSbNormal;
+            if (fxSbNormal != null && fxSbNormal.parent != null) {
+                fxSbNormal.parent.removeChild(fxSbNormal);
             }
             this.fxSbNormal = null;
         }
@@ -164,16 +164,16 @@ class TitleScreenBgBase extends Process {
         super.postUpdate();
         if (this.pool != null) {
             var cd2: Cooldown = this.cd;
-            var var24: Float = 0.06 * this.cd.baseFps;
-            var var10: Bool;
+            var value: Float = 0.06 * this.cd.baseFps;
+            var flag: Bool;
             if (cd2.fastCheck.exists(209715200)) {
-                var10 = true;
+                flag = true;
             } else {
-                var var27: Float;
-                cd2._setCd(209715200, var24, false, null);
-                var10 = false;
+                var value2: Float;
+                cd2._setCd(209715200, value, false, null);
+                flag = false;
             }
-            if (!var10) {
+            if (!flag) {
                 this.addFx();
             }
             this.pool.update(this.tmod * 0.5, null);

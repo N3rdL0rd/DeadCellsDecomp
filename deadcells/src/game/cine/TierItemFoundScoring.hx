@@ -13,92 +13,92 @@ class TierItemFoundScoring extends GameCinematic {
     public var icon: Icon;
 
     public function new(hero: en.Hero, e: Entity, item: tool.InventItem, iconX: Float, iconY: Float, onComplete: ((Bool) -> Void)) {
-        var var13: String;
-        var var12: String;
+        var enumParam: String;
+        var str: String;
         var c: Int;
         super();
         hero.cancelVelocities();
         var itemKind: tool.InventItemKind = item.kind;
         switch (itemKind) {
             case Weapon(var11):
-                var13 = var11;
-                var12 = var11;
+                enumParam = var11;
+                str = var11;
             case Active(var46):
-                var13 = var46;
-                var12 = var46;
+                enumParam = var46;
+                str = var46;
             case Talisman(var47):
-                var13 = var47;
-                var12 = var47;
+                enumParam = var47;
+                str = var47;
             case BagItem(var48):
-                var13 = var48;
-                var12 = var48;
+                enumParam = var48;
+                str = var48;
             case __D_Passive:
-                var12 = null;
+                str = null;
             case Consumable(var50):
-                var13 = var50;
-                var12 = var50;
+                enumParam = var50;
+                str = var50;
             case PreciousLoot(var51):
-                var13 = var51;
-                var12 = var51;
-            case Meta(var52):
-                var13 = var52;
-                var12 = var52;
+                enumParam = var51;
+                str = var51;
+            case Meta(value):
+                enumParam = value;
+                str = value;
             case Perk(var53):
-                var13 = var53;
-                var12 = var53;
+                enumParam = var53;
+                str = var53;
             case Skin(var54):
-                var13 = var54;
-                var12 = var54;
+                enumParam = var54;
+                str = var54;
             case Head(var55):
-                var13 = var55;
-                var12 = var55;
+                enumParam = var55;
+                str = var55;
             case Aspect(var56):
-                var13 = var56;
-                var12 = var56;
+                enumParam = var56;
+                str = var56;
             case BossRushStatueUnlock(var57):
-                var13 = var57;
-                var12 = var57;
+                enumParam = var57;
+                str = var57;
         }
-        this.icon = Icon.createItemIcon(var12, null);
+        this.icon = Icon.createItemIcon(str, null);
         var ih: Int = this.icon.tile.height;
         this.icon.setCenterRatio(0.5, 0.5);
         pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_FOREGROUND);
-        var icon2: Icon = this.icon;
-        icon2.x = iconX;
-        icon2.y = iconY - ih * 0.5;
+        var icon: Icon = this.icon;
+        icon.x = iconX;
+        icon.y = iconY - ih * 0.5;
         var itemKind2: tool.InventItemKind = item.kind;
         switch (itemKind2) {
             case Weapon(enumParam285):
-                var13 = enumParam285;
+                enumParam = enumParam285;
             case Active(enumParam286):
-                var13 = enumParam286;
+                enumParam = enumParam286;
             case Talisman(enumParam287):
-                var13 = enumParam287;
+                enumParam = enumParam287;
             case BagItem(enumParam288):
-                var13 = enumParam288;
+                enumParam = enumParam288;
             case __D_Passive:
-                var13 = null;
+                enumParam = null;
             case Consumable(enumParam289):
-                var13 = enumParam289;
+                enumParam = enumParam289;
             case PreciousLoot(enumParam290):
-                var13 = enumParam290;
+                enumParam = enumParam290;
             case Meta(enumParam291):
-                var13 = enumParam291;
+                enumParam = enumParam291;
             case Perk(enumParam292):
-                var13 = enumParam292;
+                enumParam = enumParam292;
             case Skin(enumParam293):
-                var13 = enumParam293;
+                enumParam = enumParam293;
             case Head(enumParam294):
-                var13 = enumParam294;
+                enumParam = enumParam294;
             case Aspect(enumParam295):
-                var13 = enumParam295;
+                enumParam = enumParam295;
             case BossRushStatueUnlock(enumParam296):
-                var13 = enumParam296;
+                enumParam = enumParam296;
         }
-        if (var13 == null) {
+        if (enumParam == null) {
             c = 4477883;
         } else {
-            c = switch (var13) {
+            c = switch (enumParam) {
                 case "BrutalityUp": 14492213;
                 case "SurvivalUp": 7971619;
                 case "TacticUp": 11763255;
@@ -117,33 +117,33 @@ class TierItemFoundScoring extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 0, "walk");
             this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("throw", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 2.0;
+        var play: AnimManager = hero.spr.get_anim().play("throw", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 2.0;
         }
     }, 0, null);
             this.cm.__add(function() {
-        var var28: Float;
-        var var34: Int;
-        var var16: Float = hero.dir * 0.1;
+        var value2: Float;
+        var left: Int;
+        var value3: Float = hero.dir * 0.1;
         if (hero.life > 0 && !hero.destroyed) {
-            var var18: Int = (var16 > 0.0 ? 1 : -1);
-            var var26: Float = 0.5 + (hero.dx + hero.bdx + (var16 < 0.0 ? -var16 : var16)) * 5.0;
+            var n: Int = (value3 > 0.0 ? 1 : -1);
+            var value4: Float = 0.5 + (hero.dx + hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
             if (hero.get_pf() == null) {
-                var28 = 0.0;
+                value2 = 0.0;
             } else {
-                var var32: Float = hero.cx + hero.xr;
-                if (var18 == -1) {
-                    var34 = hero.get_pf().left;
+                var value5: Float = hero.cx + hero.xr;
+                if (n == -1) {
+                    left = hero.get_pf().left;
                 } else {
                     var pf: Platform = hero.get_pf();
-                    var34 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var41: Float = var32 - var34;
-                var28 = (var41 < 0.0 ? -var41 : var41);
+                var value6: Float = value5 - left;
+                value2 = (value6 < 0.0 ? -value6 : value6);
             }
-            if (var26 < var28) {
-                hero.bump(var16, 0.0, true);
+            if (value4 < value2) {
+                hero.bump(value3, 0.0, true);
             }
         }
     }, 0, null);
@@ -162,24 +162,24 @@ class TierItemFoundScoring extends GameCinematic {
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
-        var icon2: Icon = this.icon;
-        icon2.x = cast(this_, Float);
+        var icon: Icon = this.icon;
+        icon.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 60.0);
         }, 0, null);
             this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
-        var icon2: Icon = this.icon;
-        icon2.y = cast(ih_cap, Float);
+        var icon: Icon = this.icon;
+        icon.y = cast(ih_cap, Float);
     }, null, (hero.cy + hero.yr) * 24.0 - 10.0 - ih * 0.5, TType.TEaseIn, 60.0);
         }, 0, null);
             this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.rotation; }, function(this_: Dynamic) {
-        var icon2: Icon = this.icon;
-        icon2.rotation = cast(this_, Float);
+        var icon: Icon = this.icon;
+        icon.rotation = cast(this_, Float);
     }, hero.dir * 0.6, hero.dir * 0.3, TType.TEaseIn, 150.0);
         }, 0, null);
             this.cm.__add(function(): Void {
@@ -202,33 +202,33 @@ class TierItemFoundScoring extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 0, "walk");
             this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("rise", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.5;
+        var play: AnimManager = hero.spr.get_anim().play("rise", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.5;
         }
     }, 0, null);
             this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
-        var icon2: Icon = this.icon;
-        icon2.x = cast(this_, Float);
+        var icon: Icon = this.icon;
+        icon.x = cast(this_, Float);
     }, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 250.0);
         }, 0, null);
             this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
-        var icon2: Icon = this.icon;
-        icon2.y = cast(ih_cap, Float);
+        var icon: Icon = this.icon;
+        icon.y = cast(ih_cap, Float);
     }, (hero.cy + hero.yr) * 24.0 + 9.0 - ih * 0.5, (hero.cy + hero.yr) * 24.0 - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
         }, 0, null);
             this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.rotation; }, function(this_: Dynamic) {
-        var icon2: Icon = this.icon;
-        icon2.rotation = cast(this_, Float);
+        var icon: Icon = this.icon;
+        icon.rotation = cast(this_, Float);
     }, hero.dir * 0.6, hero.dir * 0.3, TType.TEaseIn, 250.0);
         }, 0, null);
             this.cm.__add(function(): Void {
@@ -248,54 +248,54 @@ class TierItemFoundScoring extends GameCinematic {
         }, 100, null);
         }
         this.cm.__add(function() {
-        var var28: Float;
-        var var34: Int;
-        var var16: Float = hero.dir * 0.1;
+        var value2: Float;
+        var left: Int;
+        var value3: Float = hero.dir * 0.1;
         if (hero.life > 0 && !hero.destroyed) {
-            var var18: Int = (var16 > 0.0 ? 1 : -1);
-            var var26: Float = 0.5 + (hero.dx + hero.bdx + (var16 < 0.0 ? -var16 : var16)) * 5.0;
+            var n: Int = (value3 > 0.0 ? 1 : -1);
+            var value4: Float = 0.5 + (hero.dx + hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
             if (hero.get_pf() == null) {
-                var28 = 0.0;
+                value2 = 0.0;
             } else {
-                var var32: Float = hero.cx + hero.xr;
-                if (var18 == -1) {
-                    var34 = hero.get_pf().left;
+                var value5: Float = hero.cx + hero.xr;
+                if (n == -1) {
+                    left = hero.get_pf().left;
                 } else {
                     var pf: Platform = hero.get_pf();
-                    var34 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var41: Float = var32 - var34;
-                var28 = (var41 < 0.0 ? -var41 : var41);
+                var value6: Float = value5 - left;
+                value2 = (value6 < 0.0 ? -value6 : value6);
             }
-            if (var26 < var28) {
-                hero.bump(var16, 0.0, true);
+            if (value4 < value2) {
+                hero.bump(value3, 0.0, true);
             }
         }
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function() {
-        var var35: Float;
-        var var44: Int;
-        var var18: Float = -hero.dir * 0.05;
-        var life2: Int = hero.life;
-        if (life2 > 0 && !hero.destroyed) {
-            var var22: Int = (var18 > 0.0 ? 1 : -1);
-            var var32: Float = 0.5 + (hero.dx + hero.bdx + (var18 < 0.0 ? -var18 : var18)) * 5.0;
+        var value7: Float;
+        var left2: Int;
+        var n: Float = -hero.dir * 0.05;
+        var life: Int = hero.life;
+        if (life > 0 && !hero.destroyed) {
+            var n2: Int = (n > 0.0 ? 1 : -1);
+            var value5: Float = 0.5 + (hero.dx + hero.bdx + (n < 0.0 ? -n : n)) * 5.0;
             if (hero.get_pf() == null) {
-                var35 = 0.0;
+                value7 = 0.0;
             } else {
-                var var41: Float = hero.cx + hero.xr;
-                if (var22 == -1) {
-                    var44 = hero.get_pf().left;
+                var value6: Float = hero.cx + hero.xr;
+                if (n2 == -1) {
+                    left2 = hero.get_pf().left;
                 } else {
                     var pf: Platform = hero.get_pf();
-                    var44 = pf.left + pf.wid - 1 + 1;
+                    left2 = pf.left + pf.wid - 1 + 1;
                 }
-                var var52: Float = var41 - var44;
-                var35 = (var52 < 0.0 ? -var52 : var52);
+                var value: Float = value6 - left2;
+                value7 = (value < 0.0 ? -value : value);
             }
-            if (var32 < var35) {
-                hero.bump(var18, 0.0, true);
+            if (value5 < value7) {
+                hero.bump(n, 0.0, true);
             }
         }
     }, 100, null);
@@ -304,16 +304,16 @@ class TierItemFoundScoring extends GameCinematic {
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
-        var icon2: Icon = this.icon;
-        icon2.x = cast(this_, Float);
+        var icon: Icon = this.icon;
+        icon.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0, TType.TEaseIn, 100.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
-        var icon2: Icon = this.icon;
-        icon2.y = cast(ih_cap, Float);
+        var icon: Icon = this.icon;
+        icon.y = cast(ih_cap, Float);
     }, null, (hero.cy + hero.yr) * 24.0 - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 100.0);
         }, 0, null);
         this.cm.__add(function() {
@@ -325,11 +325,11 @@ class TierItemFoundScoring extends GameCinematic {
         }, null, 0.0, TType.TEaseOut, 100.0);
     }, 0, null);
         this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 4.0;
+        var play: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 4.0;
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 150, null);
@@ -368,12 +368,12 @@ class TierItemFoundScoring extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 25, null);
         this.cm.__add(() -> {
-        var play2: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 2.0;
+        var play: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 2.0;
         }
-        var var21: (Void -> Void) = this.cm.signal.bind("anim");
-        play2.reverse().onEnd(var21);
+        var bind: (Void -> Void) = this.cm.signal.bind("anim");
+        play.reverse().onEnd(bind);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -385,9 +385,9 @@ class TierItemFoundScoring extends GameCinematic {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var icon2: Icon = this.icon;
-        if (icon2 != null && icon2.parent != null) {
-            icon2.parent.removeChild(icon2);
+        var icon: Icon = this.icon;
+        if (icon != null && icon.parent != null) {
+            icon.parent.removeChild(icon);
         }
         this.icon = null;
     }

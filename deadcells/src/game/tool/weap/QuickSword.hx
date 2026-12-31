@@ -23,37 +23,37 @@ class QuickSword extends tool.Cooldown.Weapon {
             this.chainHits = 0;
         }
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
-        var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
-        if (props2.bump != null) {
+        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        if (props.bump != null) {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            var var43: Float = ownerDir * propsBump;
+            var value: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var46: Int;
-                var46 = (var43 > 0.0 ? 1 : -1);
-                var var54: Float;
-                var54 = 0.5 + (owner2.dx + owner2.bdx + (var43 < 0.0 ? -var43 : var43)) * 5.0;
-                var var56: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var56 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var60: Float;
-                    var60 = owner2.cx + owner2.xr;
-                    var var62: Int;
-                    if (var46 == -1) {
-                        var62 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var62 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var69: Float;
-                    var69 = var60 - var62;
-                    var56 = (var69 < 0.0 ? -var69 : var69);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var54 < var56) {
-                    (cast owner2 : Entity).bump(var43, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -63,8 +63,8 @@ class QuickSword extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var74: tool.Team = owner3._team;
-            e = var74.opponentsIterator.reset(var74);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -80,8 +80,8 @@ class QuickSword extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var var29: Float = this.chainHits / cast(this.itemInf.props.count, Int);
-        atk.dmgMultiplier += cast(this.itemInf.props.prct, Float) * (var29 < 0.0 ? 0.0 : (var29 > 1.0 ? 1.0 : var29));
+        var value: Float = this.chainHits / cast(this.itemInf.props.count, Int);
+        atk.dmgMultiplier += cast(this.itemInf.props.prct, Float) * (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
         atk.setTag(2, super.get_curSkillInf().canCrit && this.chainHits > cast(this.itemInf.props.count, Int));
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {

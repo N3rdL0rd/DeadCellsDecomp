@@ -34,9 +34,9 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
         atk.canUse = function(): Bool {
         var tx: Float = this.get_tx();
         var ty: Float = this.get_ty();
-        var var12: Float = (this.cx + this.xr) * 24.0;
-        var var20: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        return Math.sqrt((var12 - tx) * (var12 - tx) + (var20 - ty) * (var20 - ty)) <= 36.0;
+        var value: Float = (this.cx + this.xr) * 24.0;
+        var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return Math.sqrt((value - tx) * (value - tx) + (value2 - ty) * (value2 - ty)) <= 36.0;
     };
         atk.dynOnChargeStart = () -> {
         this.move.stop();
@@ -50,7 +50,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
             this.colorBlink(16769588, cast 1, 0.1);
         }
     };
-        atk.dynOnExecute = function(__lam0: Float): Void {
+        atk.dynOnExecute = function(value3: Float): Void {
         atk.playReleaseSfx(null, null);
         this._level.viewport.shakeS(1.0, 1.0, 0.5);
         en.mob.BatKamikazeTemplate.explode(this, inf);
@@ -73,8 +73,8 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
             var totalDropped: Int = 0;
             var dropNumber: Int = 25;
             var i: Int = 0;
-            var var14: Int = dropNumber - 1;
-            while (i < var14) {
+            var n: Int = dropNumber - 1;
+            while (i < n) {
                 i++;
                 var droppedAmount: Int;
                 droppedAmount = Math.floor(cast(goldAmount, Int) / dropNumber);

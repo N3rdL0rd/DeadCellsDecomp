@@ -43,11 +43,11 @@ class EnterDualBehemoth extends GameCinematic {
             var name: String = langT.get(boss5._infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var var76: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var84: Int = Std.int(var76 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-            nameBossTxt.x = var84;
-            var var90: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            nameBossTxt.y = var90 * 0.18;
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+            nameBossTxt.x = x;
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            nameBossTxt.y = customStageHeight * 0.18;
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             var skipCine: Bool = false;
@@ -64,7 +64,7 @@ class EnterDualBehemoth extends GameCinematic {
             }
             if (boss4._infos.props.combatMusic != null) {
                 this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me: Audio = Audio.ME;
         var arg0Boss: en.mob.boss.Behemoth = this.boss;
         if (arg0Boss._infos == null) {
             arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
@@ -74,7 +74,7 @@ class EnterDualBehemoth extends GameCinematic {
         if (arg0Boss2._infos == null) {
             arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {
@@ -86,27 +86,27 @@ class EnterDualBehemoth extends GameCinematic {
     }, 0, null);
                 }
                 this.cm.__add(() -> {
-        var var4: Room;
-        var var7: LevelMap;
+        var roomAt: Room;
+        var fn: LevelMap;
         var boss2: en.mob.boss.Behemoth = this.boss;
         if (boss2._level == null) {
-            var4 = null;
+            roomAt = null;
         } else {
             if (boss2._level == null) {
-                var7 = null;
+                fn = null;
             } else {
-                var7 = boss2._level.map;
+                fn = boss2._level.map;
             }
-            var4 = var7.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
         }
-        var var22: Float = this.boss.battleZone.width / 2.0;
-        var var30: Int = var4.x + this.boss.battleZone.cx + Std.int(var22);
-        hero.setPosCase(var30, hero.cy, null, null);
+        var value: Float = this.boss.battleZone.width / 2.0;
+        var n: Int = roomAt.x + this.boss.battleZone.cx + Std.int(value);
+        hero.setPosCase(n, hero.cy, null, null);
         return;
     }, 0, null);
                 this.cm.__add(function() {
-        var var5: Room;
-        var var8: LevelMap;
+        var fn4: Room;
+        var fn2: LevelMap;
         var arg0Boss: en.mob.boss.Behemoth = this.boss;
         var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
         arg0SecondBoss.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + this.boss.battleZone.cx + 1, this.secondBoss.cy, null, null);
@@ -116,27 +116,27 @@ class EnterDualBehemoth extends GameCinematic {
     }, 0, null);
             } else {
                 this.cm.__add(function(): Void {
-        var var44: CdInst;
+        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(159383552, 8.0 * curLevelViewport.cd.baseFps, false, null);
         }, 0, null);
                 this.cm.__add(() -> {
-        var var4: Room;
-        var var7: LevelMap;
+        var roomAt: Room;
+        var fn: LevelMap;
         var boss2: en.mob.boss.Behemoth = this.boss;
         if (boss2._level == null) {
-            var4 = null;
+            roomAt = null;
         } else {
             if (boss2._level == null) {
-                var7 = null;
+                fn = null;
             } else {
-                var7 = boss2._level.map;
+                fn = boss2._level.map;
             }
-            var4 = var7.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
         }
-        this.heroWalkUntil(hero, (var4.x + this.boss.battleZone.cx + this.boss.battleZone.width / 3.0) * 24.0, 1, (null : (Void -> Void)));
+        this.heroWalkUntil(hero, (roomAt.x + this.boss.battleZone.cx + this.boss.battleZone.width / 3.0) * 24.0, 1, (null : (Void -> Void)));
         return;
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -152,18 +152,18 @@ class EnterDualBehemoth extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(hero, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var var10: ((Float) -> Void);
+        var fn5: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); };
-        var10 = var9;
-        tw2.create_(var8, var10, null, 0.8, null, 300.0).update(curLevelViewport.updateSizes);
+        var fn: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
+        var fn2: (Void -> Float) = (fn == null ? null : () -> cast(fn(), Float));
+        var fn3: ((Dynamic) -> Void) = function(me: Dynamic): Void { curLevelViewport.set_zoom(cast(me, Float)); };
+        fn5 = fn3;
+        tw2.create_(fn2, fn5, null, 0.8, null, 300.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function() {
-        var var5: Room;
-        var var8: LevelMap;
+        var fn4: Room;
+        var fn2: LevelMap;
         var arg0Boss: en.mob.boss.Behemoth = this.boss;
         var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
         arg0SecondBoss.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + this.boss.battleZone.cx + 1, this.secondBoss.cy - 9, null, null);
@@ -208,14 +208,14 @@ class EnterDualBehemoth extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function(): Void {
-        var var10: ((Float) -> Void);
+        var fn5: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); };
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        var fn: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
+        var fn2: (Void -> Float) = (fn == null ? null : () -> cast(fn(), Float));
+        var fn3: ((Dynamic) -> Void) = function(me: Dynamic): Void { curLevelViewport.set_zoom(cast(me, Float)); };
+        fn5 = fn3;
+        tw2.create_(fn2, fn5, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.secondBoss.spr.get_anim().play("behemothRise", null, null).play("behemothWalkIdleB", 1, true);
@@ -228,13 +228,13 @@ class EnterDualBehemoth extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1000, null);
                 this.cm.__add(function(): Void {
-        var var7: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); };
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+        var roomAt: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
+        var fn4: (Void -> Float) = (roomAt == null ? null : () -> cast(roomAt(), Float));
+        var fn6: ((Dynamic) -> Void) = function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); };
+        fn = fn6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, fn4, fn, null, 1.0, 400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 500, null);
@@ -259,14 +259,14 @@ class EnterDualBehemoth extends GameCinematic {
                 }
                 this.cm.__add(function(): Void {
         }, 2000, null);
-                var var286: Int;
-                var286 = 0;
-                while (var286 < forceFields.length) {
-                    var var50: en.inter.ForceField;
-                    var50 = forceFields[var286];
-                    var286++;
+                var n2: Int;
+                n2 = 0;
+                while (n2 < forceFields.length) {
+                    var forceField: en.inter.ForceField;
+                    forceField = forceFields[n2];
+                    n2++;
                     this.cm.__add(function(): Void {
-        var50.close(null);
+        forceField.close(null);
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
@@ -276,13 +276,13 @@ class EnterDualBehemoth extends GameCinematic {
         hero.lookAt(this.boss);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var var7: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
-        var var4: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
+        var roomAt: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
+        var fn4: (Void -> Float) = (roomAt == null ? null : () -> cast(roomAt(), Float));
+        var fn6: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
+        fn = fn6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, fn4, fn, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
         }, 0, null);
             this.cm.__add(function(): Void {

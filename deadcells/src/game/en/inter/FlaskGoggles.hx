@@ -70,90 +70,90 @@ class FlaskGoggles extends en.Interactive {
         super.postUpdate();
         if (this.isActivated) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var var159: Bool = controller2.isPressed(16);
-            if (var159) {
+            var isPressed: Bool = controller2.isPressed(16);
+            if (isPressed) {
                 this.leaveGoggles();
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            var var164: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = controller3.getMovementSticks(null);
-            var var180: Float = controller3.axisValue(11, 13, movementSticks, controller3.leftDeadZone, var164);
-            var var346: Float = Math.abs(var180);
+            var axisValue: Float = controller3.axisValue(11, 13, movementSticks, controller3.leftDeadZone, n);
+            var axisValue2: Float = Math.abs(axisValue);
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var var351: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+            var n2: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks: Array<Int> = controller4.getCameraSticks(null);
-            var var368: Float = controller4.axisValue(30, 32, cameraSticks, controller4.rightDeadZone, var351);
+            var axisValue3: Float = controller4.axisValue(30, 32, cameraSticks, controller4.rightDeadZone, n2);
             var finalTx: Float;
-            if (Math.abs(var368) < var346) {
+            if (Math.abs(axisValue3) < axisValue2) {
                 var controller5: tool.Controller.ControllerAccess;
                 controller5 = this.controller;
-                var var555: Int;
-                var555 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var n3: Int;
+                n3 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks2: Array<Int>;
                 movementSticks2 = controller5.getMovementSticks(null);
-                var var572: Float = controller5.axisValue(11, 13, movementSticks2, controller5.leftDeadZone, var555);
-                finalTx = var572;
+                var axisValue4: Float = controller5.axisValue(11, 13, movementSticks2, controller5.leftDeadZone, n3);
+                finalTx = axisValue4;
             } else {
                 var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
-                var var760: Int;
-                var760 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n4: Int;
+                n4 = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller8.getCameraSticks(null);
-                var var778: Float = controller8.axisValue(30, 32, cameraSticks2, controller8.rightDeadZone, var760);
-                finalTx = var778;
+                var axisValue5: Float = controller8.axisValue(30, 32, cameraSticks2, controller8.rightDeadZone, n4);
+                finalTx = axisValue5;
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            var var970: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var n5: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks3: Array<Int> = controller9.getMovementSticks(true);
-            var var989: Float = controller9.axisValue(12, 10, movementSticks3, controller9.leftDeadZone, var970);
-            var var1177: Float = Math.abs(var989);
+            var axisValue6: Float = controller9.axisValue(12, 10, movementSticks3, controller9.leftDeadZone, n5);
+            var axisValue7: Float = Math.abs(axisValue6);
             var controller6: tool.Controller.ControllerAccess = this.controller;
-            var var1182: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+            var n6: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks3: Array<Int> = controller6.getCameraSticks(true);
-            var var1200: Float = controller6.axisValue(31, 29, cameraSticks3, controller6.rightDeadZone, var1182);
+            var axisValue8: Float = controller6.axisValue(31, 29, cameraSticks3, controller6.rightDeadZone, n6);
             var finalTy: Float;
-            if (Math.abs(var1200) < var1177) {
+            if (Math.abs(axisValue8) < axisValue7) {
                 var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;
-                var var1387: Int;
-                var1387 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var n7: Int;
+                n7 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks4: Array<Int>;
                 movementSticks4 = controller7.getMovementSticks(true);
-                var var1405: Float = controller7.axisValue(12, 10, movementSticks4, controller7.leftDeadZone, var1387);
-                finalTy = var1405;
+                var axisValue9: Float = controller7.axisValue(12, 10, movementSticks4, controller7.leftDeadZone, n7);
+                finalTy = axisValue9;
             } else {
                 var controller10: tool.Controller.ControllerAccess;
                 controller10 = this.controller;
-                var var1593: Int;
-                var1593 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n8: Int;
+                n8 = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks4: Array<Int>;
                 cameraSticks4 = controller10.getCameraSticks(true);
-                var var1612: Float = controller10.axisValue(31, 29, cameraSticks4, controller10.rightDeadZone, var1593);
-                finalTy = var1612;
+                var axisValue10: Float = controller10.axisValue(31, 29, cameraSticks4, controller10.rightDeadZone, n8);
+                finalTy = axisValue10;
             }
             finalTx *= this.camSpeed;
             finalTy *= this.camSpeed;
             var camBounds2: tool.Area = this.camBounds;
-            var var1803: Float;
+            var value: Float;
             if (camBounds2.relativeTo == null) {
-                var1803 = camBounds2.x;
+                value = camBounds2.x;
             } else {
                 var relativeTo2: Entity;
                 relativeTo2 = camBounds2.relativeTo;
-                var1803 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + camBounds2.x * camBounds2.relativeTo.dir;
+                value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + camBounds2.x * camBounds2.relativeTo.dir;
             }
-            var leftLimit: Float = var1803 - camBounds2.widPx * 0.5 + this._level.viewport.wid / 2.0 - (cast(this.paddings.get(Direction.Left), Int) : Int) * 24;
+            var leftLimit: Float = value - camBounds2.widPx * 0.5 + this._level.viewport.wid / 2.0 - (cast(this.paddings.get(Direction.Left), Int) : Int) * 24;
             var camBounds3: tool.Area = this.camBounds;
-            var var1829: Float;
+            var value2: Float;
             if (camBounds3.relativeTo == null) {
-                var1829 = camBounds3.x;
+                value2 = camBounds3.x;
             } else {
                 var relativeTo3: Entity;
                 relativeTo3 = camBounds3.relativeTo;
-                var1829 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + camBounds3.x * camBounds3.relativeTo.dir;
+                value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + camBounds3.x * camBounds3.relativeTo.dir;
             }
-            var rightLimit: Float = var1829 + camBounds3.widPx * 0.5 - this._level.viewport.wid / 2.0 + (cast(this.paddings.get(Direction.Right), Int) : Int) * 24;
+            var rightLimit: Float = value2 + camBounds3.widPx * 0.5 - this._level.viewport.wid / 2.0 + (cast(this.paddings.get(Direction.Right), Int) : Int) * 24;
             if (leftLimit < rightLimit) {
                 if (this._level.viewport.x + finalTx < leftLimit || rightLimit < this._level.viewport.x + finalTx) {
                     this._level.viewport.tx = libs.MLib.fclamp(this._level.viewport.tx, leftLimit, rightLimit);
@@ -162,37 +162,37 @@ class FlaskGoggles extends en.Interactive {
                 }
             }
             var camBounds4: tool.Area = this.camBounds;
-            var var1880: Float;
+            var value3: Float;
             if (camBounds4.relativeTo == null) {
-                var1880 = camBounds4.y;
+                value3 = camBounds4.y;
             } else {
                 if (camBounds4.relativeTo.affects[0].length > 0) {
                     var relativeTo4: Entity;
                     relativeTo4 = camBounds4.relativeTo;
-                    var1880 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - camBounds4.relativeTo.hei * 0.5 + camBounds4.y;
+                    value3 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - camBounds4.relativeTo.hei * 0.5 + camBounds4.y;
                 } else {
                     var relativeTo5: Entity;
                     relativeTo5 = camBounds4.relativeTo;
-                    var1880 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + camBounds4.y;
+                    value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + camBounds4.y;
                 }
             }
-            var topLimit: Float = var1880 - camBounds4.heiPx * 0.5 + this._level.viewport.hei / 2.0 - (cast(this.paddings.get(Direction.Up), Int) : Int) * 24;
+            var topLimit: Float = value3 - camBounds4.heiPx * 0.5 + this._level.viewport.hei / 2.0 - (cast(this.paddings.get(Direction.Up), Int) : Int) * 24;
             var camBounds5: tool.Area = this.camBounds;
-            var var1933: Float;
+            var value4: Float;
             if (camBounds5.relativeTo == null) {
-                var1933 = camBounds5.y;
+                value4 = camBounds5.y;
             } else {
                 if (camBounds5.relativeTo.affects[0].length > 0) {
                     var relativeTo6: Entity;
                     relativeTo6 = camBounds5.relativeTo;
-                    var1933 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - camBounds5.relativeTo.hei * 0.5 + camBounds5.y;
+                    value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - camBounds5.relativeTo.hei * 0.5 + camBounds5.y;
                 } else {
                     var relativeTo7: Entity;
                     relativeTo7 = camBounds5.relativeTo;
-                    var1933 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + camBounds5.y;
+                    value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + camBounds5.y;
                 }
             }
-            var botLimit: Float = var1933 + camBounds5.heiPx * 0.5 - this._level.viewport.hei / 2.0 + (cast(this.paddings.get(Direction.Down), Int) : Int) * 24;
+            var botLimit: Float = value4 + camBounds5.heiPx * 0.5 - this._level.viewport.hei / 2.0 + (cast(this.paddings.get(Direction.Down), Int) : Int) * 24;
             if (topLimit < botLimit) {
                 if (botLimit < this._level.viewport.y - finalTy || this._level.viewport.y - finalTy < topLimit) {
                     this._level.viewport.ty = libs.MLib.fclamp(this._level.viewport.ty, topLimit, botLimit);
@@ -250,56 +250,56 @@ class FlaskGoggles extends en.Interactive {
         this._level.game.hero.toggleFullInvincibility(true);
         this._level.viewport.stopTracking();
         var camBounds2: tool.Area = this.camBounds;
-        var var55: Float;
+        var value: Float;
         if (camBounds2.relativeTo == null) {
-            var55 = camBounds2.x;
+            value = camBounds2.x;
         } else {
             var relativeTo2: Entity = camBounds2.relativeTo;
-            var55 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + camBounds2.x * camBounds2.relativeTo.dir;
+            value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + camBounds2.x * camBounds2.relativeTo.dir;
         }
         var camBounds3: tool.Area = this.camBounds;
-        var var67: Float;
+        var value2: Float;
         if (camBounds3.relativeTo == null) {
-            var67 = camBounds3.y;
+            value2 = camBounds3.y;
         } else {
             if (camBounds3.relativeTo.affects[0].length > 0) {
                 var relativeTo3: Entity;
                 relativeTo3 = camBounds3.relativeTo;
-                var67 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - camBounds3.relativeTo.hei * 0.5 + camBounds3.y;
+                value2 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - camBounds3.relativeTo.hei * 0.5 + camBounds3.y;
             } else {
                 var relativeTo4: Entity;
                 relativeTo4 = camBounds3.relativeTo;
-                var67 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + camBounds3.y;
+                value2 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + camBounds3.y;
             }
         }
-        this._level.viewport.goTo(var55, var67 + 36.0, null);
+        this._level.viewport.goTo(value, value2 + 36.0, null);
         var camBounds4: tool.Area = this.camBounds;
-        var var106: Float;
+        var value3: Float;
         if (camBounds4.relativeTo == null) {
-            var106 = camBounds4.x;
+            value3 = camBounds4.x;
         } else {
             var relativeTo5: Entity = camBounds4.relativeTo;
-            var106 = (relativeTo5.cx + relativeTo5.xr) * 24.0 + camBounds4.x * camBounds4.relativeTo.dir;
+            value3 = (relativeTo5.cx + relativeTo5.xr) * 24.0 + camBounds4.x * camBounds4.relativeTo.dir;
         }
         var camBounds5: tool.Area = this.camBounds;
-        var var121: Float;
+        var value4: Float;
         if (camBounds5.relativeTo == null) {
-            var121 = camBounds5.y;
+            value4 = camBounds5.y;
         } else {
             if (camBounds5.relativeTo.affects[0].length > 0) {
                 var relativeTo6: Entity;
                 relativeTo6 = camBounds5.relativeTo;
-                var121 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - camBounds5.relativeTo.hei * 0.5 + camBounds5.y;
+                value4 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - camBounds5.relativeTo.hei * 0.5 + camBounds5.y;
             } else {
                 var relativeTo7: Entity;
                 relativeTo7 = camBounds5.relativeTo;
-                var121 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + camBounds5.y;
+                value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + camBounds5.y;
             }
         }
-        this._level.viewport.showFocus(var106, var121 + 36.0, 0.5);
-        var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.4, null, 200.0).update(viewport2.updateSizes);
+        this._level.viewport.showFocus(value3, value4 + 36.0, 0.5);
+        var viewport: Viewport = this._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.4, null, 200.0).update(viewport.updateSizes);
         this.ui = new FlaskGogglesUI();
     }
 
@@ -311,9 +311,9 @@ class FlaskGoggles extends en.Interactive {
         this._level.game.hero.toggleFullInvincibility(false);
         this._level.viewport.track(this._level.game.hero, null);
         this._level.viewport.closeFocus();
-        var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        var viewport: Viewport = this._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
         if (this.ui != null) {
             this.ui.destroyed = true;
         }

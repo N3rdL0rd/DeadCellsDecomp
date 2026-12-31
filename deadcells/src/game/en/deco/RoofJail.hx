@@ -20,20 +20,20 @@ class RoofJail extends en.deco.Pendulum {
     public override function initGfx(): Void {
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
-        var slib2: SpriteLib = this._level.slib;
+        var slib: SpriteLib = this._level.slib;
         var rtChooser:Int->Int = null;
         var rtParent:Null<h2d.Object> = null;
         var rtFirst = 0;
-        if (rtFirst < 0 || !slib2.groups.exists("jail") || (slib2.groups.get("jail") : LibGroup).frames.length <= rtFirst) {
+        if (rtFirst < 0 || !slib.groups.exists("jail") || (slib.groups.get("jail") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "jail";
         }
-        var var17: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
-        var var18: Null<Int> = var17((slib2.groups.get("jail") : LibGroup).frames.length);
+        var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
+        var n: Null<Int> = rtChooser2((slib.groups.get("jail") : LibGroup).frames.length);
         var rtSmooth:Null<Bool> = null;
-        if (var18 == null) {
-            var18 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var dc: HSprite = new HSprite(slib2, "jail", var18);
+        var dc: HSprite = new HSprite(slib, "jail", n);
         if (rtParent != null) {
             rtParent.addChild(dc);
         }
@@ -71,26 +71,26 @@ class RoofJail extends en.deco.Pendulum {
 
     public override function postUpdate(): Void {
         var gameHero: en.Hero = this._level.game.hero;
-        var var5: Float;
+        var value: Float;
         if (gameHero == null) {
-            var5 = 99999.0;
+            value = 99999.0;
         } else {
-            var var24: Float;
+            var value2: Float;
             if (gameHero == null) {
-                var24 = 99999.0;
+                value2 = 99999.0;
             } else {
-                var var30: Float;
-                var30 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var var43: Float;
-                var43 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                var24 = var30 * var30 + var43 * var43;
+                var value3: Float;
+                value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var value4: Float;
+                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                value2 = value3 * value3 + value4 * value4;
             }
-            var5 = Math.sqrt(var24);
+            value = Math.sqrt(value2);
         }
-        if (var5 < 2.5 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
+        if (value < 2.5 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var var78: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            this.initTingle(var78, true);
+            var dir: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            this.initTingle(dir, true);
         }
         super.postUpdate();
     }

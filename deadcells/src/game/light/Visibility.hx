@@ -136,37 +136,37 @@ class Visibility {
                 continue;
             }
             var center5=this.center;
-            var var60=center5.x-w.x;
-            var var62=center5.y-w.y;
+            var x3=center5.x-w.x;
+            var y3=center5.y-w.y;
             var wDx: Float = w.dx;
-            var var63: Float = var60 * wDx;
+            var value: Float = x3 * wDx;
             var wDy: Float = w.dy;
-            var var65: Float = var63 + var62 * wDy;
-            var var69: Float;
-            if (var65 < 0.0) {
-                var69 = var60 * var60 + var62 * var62;
+            var value2: Float = value + y3 * wDy;
+            var value3: Float;
+            if (value2 < 0.0) {
+                value3 = x3 * x3 + y3 * y3;
             } else {
-                if (w.lenSq < var65) {
+                if (w.lenSq < value2) {
                     var wDx2: Float = w.dx;
-                    var var74: Float = center5.x - (w.x + wDx2);
+                    var value4: Float = center5.x - (w.x + wDx2);
                     var wDy2: Float = w.dy;
-                    var var78: Float = center5.y - (w.y + wDy2);
-                    var69 = var74 * var74 + var78 * var78;
+                    var value5: Float = center5.y - (w.y + wDy2);
+                    value3 = value4 * value4 + value5 * value5;
                 } else {
                     var wInvLenSq: Float = w.invLenSq;
-                    var var83: Float = var65 * wInvLenSq;
+                    var value6: Float = value2 * wInvLenSq;
                     var wDx3: Float = w.dx;
-                    var var87: Float = w.x + var83 * wDx3;
+                    var value7: Float = w.x + value6 * wDx3;
                     var x2: Float = center5.x;
-                    var var89: Float = var87 - x2;
+                    var value8: Float = value7 - x2;
                     var wDy3: Float = w.dy;
-                    var var92: Float = w.y + var83 * wDy3;
+                    var value9: Float = w.y + value6 * wDy3;
                     var y2: Float = center5.y;
-                    var var94: Float = var92 - y2;
-                    var69 = var89 * var89 + var94 * var94;
+                    var value10: Float = value9 - y2;
+                    value3 = value8 * value8 + value10 * value10;
                 }
             }
-            if(var69>=rangeSq) continue; if(!w.updateEdges(this.center,range)){
+            if(value3>=rangeSq) continue; if(!w.updateEdges(this.center,range)){
                 continue;
             }
             var wE2: Edge = w.e2;
@@ -1140,8 +1140,8 @@ class Visibility {
             startAngle -= Math.PI * 2.0;
         }
         var angleLen: Float = endAngle - startAngle;
-        var var12: Int = Math.ceil(this.range * angleLen / 24.0);
-        var npoints: Int = (var12 > 2 ? var12 : 2);
+        var n: Int = Math.ceil(this.range * angleLen / 24.0);
+        var npoints: Int = (n > 2 ? n : 2);
         if (npoints <= 2) {
             return false;
         }
@@ -1155,16 +1155,16 @@ class Visibility {
             var tmpPoint23: IPoint = this.tmpPoint2;
             var center2: IPoint = this.center;
             var centerX: Float = center2.x;
-            var var22: Float = Math.cos(a);
+            var value: Float = Math.cos(a);
             var range2: Float = this.range;
-            var var54: Float = centerX + var22 * range2;
+            var x: Float = centerX + value * range2;
             var center4: IPoint = this.center;
             var centerY: Float = center4.y;
-            var var57: Float = Math.sin(a);
+            var value2: Float = Math.sin(a);
             var range3: Float = this.range;
-            var var59: Float = centerY + var57 * range3;
-            @:bypassAccessor tmpPoint23.x = var54;
-            @:bypassAccessor tmpPoint23.y = var59;
+            var y: Float = centerY + value2 * range3;
+            @:bypassAccessor tmpPoint23.x = x;
+            @:bypassAccessor tmpPoint23.y = y;
             var tmpPoint24: IPoint = this.tmpPoint2;
             tmpPoint24.index = -1;
             var center5: IPoint = this.center;
@@ -1674,8 +1674,8 @@ class Visibility {
                     amax = angle;
                     e.nextWall = next.wall;
                 }
-                var var70: Bool = e.begin || next.begin;
-                e.begin = var70;
+                var flag: Bool = e.begin || next.begin;
+                e.begin = flag;
                 var nextNext: Edge = next.next;
                 next = next.next;
                 overlaps = true;
@@ -1690,12 +1690,12 @@ class Visibility {
                         other = e.wall.e1;
                     }
                     angle = Visibility.getAngleBetween(ldx, ldy, e.x - other.x, e.y - other.y);
-                    var min2: Float;
-                    min2 = Math.min(amin, angle);
-                    amin = min2;
-                    var max2: Float;
-                    max2 = Math.max(amax, angle);
-                    amax = max2;
+                    var min: Float;
+                    min = Math.min(amin, angle);
+                    amin = min;
+                    var max: Float;
+                    max = Math.max(amax, angle);
+                    amax = max;
                     if (amin < Math.PI && Math.PI < amax) {
                         e.hasProj = false;
                     }
@@ -1730,23 +1730,23 @@ class Visibility {
                     w = w.next;
                 } else {
                     var tmpRay3: h2d.col.Ray = this.tmpRay;
-                    var tmpPoint2: IPoint = this.tmpPoint;
-                    var var11: h2d.col.Point = tmpPoint2;
+                    var tmpPoint: IPoint = this.tmpPoint;
+                    var tmpPoint3: h2d.col.Point = tmpPoint;
                     var inter: h2d.col.Point;
                     if ((tmpRay3.dx * (w.y - tmpRay3.y) - tmpRay3.dy * (w.x - tmpRay3.x)) * (tmpRay3.dx * (w.y + w.dy - tmpRay3.y) - tmpRay3.dy * (w.x + w.dx - tmpRay3.x)) > 0.0) {
                         inter = null;
                     } else {
-                        var var87: Float;
-                        var87 = (tmpRay3.dx * (w.y - tmpRay3.y) - tmpRay3.dy * (w.x - tmpRay3.x)) / (tmpRay3.dy * w.dx - tmpRay3.dx * w.dy);
-                        if (!(!(var87 < 0.0) && !(1.0 < var87))) {
+                        var value: Float;
+                        value = (tmpRay3.dx * (w.y - tmpRay3.y) - tmpRay3.dy * (w.x - tmpRay3.x)) / (tmpRay3.dy * w.dx - tmpRay3.dx * w.dy);
+                        if (!(!(value < 0.0) && !(1.0 < value))) {
                             inter = null;
                         } else {
-                            if (tmpPoint2 == null) {
-                                var11 = new h2d.col.Point();
+                            if (tmpPoint == null) {
+                                tmpPoint3 = new h2d.col.Point();
                             }
-                            var11.x = w.x + var87 * w.dx;
-                            var11.y = w.y + var87 * w.dy;
-                            inter = var11;
+                            tmpPoint3.x = w.x + value * w.dx;
+                            tmpPoint3.y = w.y + value * w.dy;
+                            inter = tmpPoint3;
                         }
                     }
                     if (!(inter != null && !((inter.x - this.tmpRay.x) * this.tmpRay.dx < 0.0) && !((inter.y - this.tmpRay.y) * this.tmpRay.dy < 0.0))) {
@@ -1754,12 +1754,12 @@ class Visibility {
                     } else {
                         var center3: IPoint;
                         center3 = this.center;
-                        var var119: Float;
-                        var119 = inter.x - center3.x;
-                        var var122: Float;
-                        var122 = inter.y - center3.y;
+                        var value2: Float;
+                        value2 = inter.x - center3.x;
+                        var value3: Float;
+                        value3 = inter.y - center3.y;
                         var interDsq: Float;
-                        interDsq = var119 * var119 + var122 * var122;
+                        interDsq = value2 * value2 + value3 * value3;
                         if (interDsq < e.distSq) {
                             skip = true;
                             break;
@@ -1907,18 +1907,18 @@ class Wall extends h2d.col.Segment {
         var x: Float = p1.x;
         var y: Float = p1.y;
         p1.onCircle = p2.onCircle = false;
-        var var53: Float = p1.x - center.x;
-        var var55: Float = p1.y - center.y;
+        var value: Float = p1.x - center.x;
+        var value2: Float = p1.y - center.y;
         var t: Float;
-        if (rsqr < var53 * var53 + var55 * var55) {
+        if (rsqr < value * value + value2 * value2) {
             t = (-B - sqrtDet) / (2.0 * A);
             p1.x = x + t * dx;
             p1.y = y + t * dy;
             p1.onCircle = true;
         }
-        var var68: Float = p2.x - center.x;
-        var var71: Float = p2.y - center.y;
-        if (rsqr < var68 * var68 + var71 * var71) {
+        var value3: Float = p2.x - center.x;
+        var value4: Float = p2.y - center.y;
+        if (rsqr < value3 * value3 + value4 * value4) {
             t = (-B + sqrtDet) / (2.0 * A);
             p2.x = x + t * dx;
             p2.y = y + t * dy;
@@ -1947,13 +1947,13 @@ class Wall extends h2d.col.Segment {
         this.e1.angle = Math.atan2(this.e1.y - center.y, this.e1.x - center.x);
         this.e2.angle = Math.atan2(this.e2.y - center.y, this.e2.x - center.x);
         var e13: Edge = this.e1;
-        var var48: Float = e13.x - center.x;
-        var var51: Float = e13.y - center.y;
-        this.e1.distSq = var48 * var48 + var51 * var51;
+        var value: Float = e13.x - center.x;
+        var value2: Float = e13.y - center.y;
+        this.e1.distSq = value * value + value2 * value2;
         var e23: Edge = this.e2;
-        var var58: Float = e23.x - center.x;
-        var var60: Float = e23.y - center.y;
-        this.e2.distSq = var58 * var58 + var60 * var60;
+        var value3: Float = e23.x - center.x;
+        var value4: Float = e23.y - center.y;
+        this.e2.distSq = value3 * value3 + value4 * value4;
         var dAngle: Float = this.e2.angle - this.e1.angle;
         if (-Math.PI >= dAngle) {
             dAngle += 2.0 * Math.PI;

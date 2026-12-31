@@ -17,13 +17,13 @@ class RichterVampireKiller extends tool.Cooldown.Weapon {
         if (crouchArea != null && ui.Console.ME.flags.exists("area")) {
             this.owner._level.fx.debugArea(crouchArea, 16755200);
         }
-        var owner2: en.Hero = this.owner;
+        var owner: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
-        if (owner2._team == null) {
+        if (owner._team == null) {
             e = null;
         } else {
-            var var49: tool.Team = owner2._team;
-            e = var49.opponentsIterator.reset(var49);
+            var team: tool.Team = owner._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -49,17 +49,17 @@ class RichterVampireKiller extends tool.Cooldown.Weapon {
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         if (this.owner.affects[0].length > 0) {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.props.altAnim, null, null).stopOnLastFrame();
-            var var19: Float;
+            var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float;
                 cinfAnimSpd = cast(cinf.animSpd, Float);
-                var19 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
+                cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
-                var19 = 1.0;
+                cinfAnimSpd2 = 1.0;
             }
-            var var34: Float = var19 * super.get_curSkill().getCastSpeed();
+            var speed: Float = cinfAnimSpd2 * super.get_curSkill().getCastSpeed();
             if (!a.destroyed && a.stack.length > 0) {
-                a.stack[a.stack.length - 1].speed = var34;
+                a.stack[a.stack.length - 1].speed = speed;
             }
         } else {
             super.dynOnAttackAnim(s, cinf);

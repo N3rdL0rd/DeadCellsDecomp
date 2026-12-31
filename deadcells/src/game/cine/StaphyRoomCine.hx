@@ -144,11 +144,11 @@ class StaphyRoomCine extends GameCinematic {
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         var arg0Hero: en.Hero = this.hero;
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        var var20: Int = (((arg0LilStaphy2 == null ? arg0Hero.dir : ((arg0Hero.cx + arg0Hero.xr) * 24.0 > (arg0LilStaphy2.cx + arg0LilStaphy2.xr) * 24.0 ? -1 : 1))) >= 0 ? 1 : -1);
-        if (arg0LilStaphy.onDirChange != null && arg0LilStaphy.dir != var20) {
-            arg0LilStaphy.onDirChange(var20);
+        var dir: Int = (((arg0LilStaphy2 == null ? arg0Hero.dir : ((arg0Hero.cx + arg0Hero.xr) * 24.0 > (arg0LilStaphy2.cx + arg0LilStaphy2.xr) * 24.0 ? -1 : 1))) >= 0 ? 1 : -1);
+        if (arg0LilStaphy.onDirChange != null && arg0LilStaphy.dir != dir) {
+            arg0LilStaphy.onDirChange(dir);
         }
-        @:bypassAccessor arg0LilStaphy.dir = var20;
+        @:bypassAccessor arg0LilStaphy.dir = dir;
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
@@ -156,41 +156,41 @@ class StaphyRoomCine extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1200, null);
         this.cm.__add(function() {
-        var play2: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
+        var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
         if (arg0LilStaphy2._infos == null) {
             arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
         }
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
         }
-        play2.play("staphy_1_idleA", 99999, true);
+        play.play("staphy_1_idleA", 99999, true);
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         if (arg0LilStaphy._infos == null) {
             arg0LilStaphy._infos = Data.mob.byId.get(arg0LilStaphy.type);
         }
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
         }
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function() {
-        var play2: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
+        var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
         if (arg0LilStaphy2._infos == null) {
             arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
         }
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
         }
-        play2.play("staphy_1_idleA", 99999, true);
+        play.play("staphy_1_idleA", 99999, true);
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         if (arg0LilStaphy._infos == null) {
             arg0LilStaphy._infos = Data.mob.byId.get(arg0LilStaphy.type);
         }
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
         }
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -208,21 +208,21 @@ class StaphyRoomCine extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function() {
-        var play2: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
+        var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
         if (arg0LilStaphy2._infos == null) {
             arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
         }
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
         }
-        play2.play("staphy_1_idleA", 99999, true);
+        play.play("staphy_1_idleA", 99999, true);
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         if (arg0LilStaphy._infos == null) {
             arg0LilStaphy._infos = Data.mob.byId.get(arg0LilStaphy.type);
         }
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
         }
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -242,9 +242,9 @@ class StaphyRoomCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(() -> {
         var lilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        var moved10875: Float = ((lilStaphy2.cx + lilStaphy2.xr) * 24.0 + 20 * this.lilStaphy.dir);
+        var moved: Float = ((lilStaphy2.cx + lilStaphy2.xr) * 24.0 + 20 * this.lilStaphy.dir);
         var lilStaphy3: en.mob.S_LilStaphy = this.lilStaphy;
-        heart.x = moved10875;
+        heart.x = moved;
         heart.y = (lilStaphy3.cy + lilStaphy3.yr) * 24.0 - lilStaphy3.hei * 0.5 - 20.0;
         return;
     }, 0, null);
@@ -335,8 +335,8 @@ class StaphyRoomCine extends GameCinematic {
         ig.finalizeLegendary(staphyItem);
         pr.Game.ME.hero.inventory.add(staphyItem);
         pr.Game.ME.hero.onEquipedItemsChange(true);
-        var audioTmp5 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp5 = hxd.Res.get_loader();
-        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 }

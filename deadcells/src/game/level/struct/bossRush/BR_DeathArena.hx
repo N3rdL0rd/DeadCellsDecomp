@@ -12,8 +12,8 @@ class BR_DeathArena extends BR_Struct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var addFlag2: RoomNode = super.createNode(null, "BR_DAEntrance", null, "start").addFlag(RoomFlag.Outside);
-        super.createNode(null, "BR_DAMiddle", null, "boss").addFlag(RoomFlag.Outside).set_parent(addFlag2);
+        var addFlag: RoomNode = super.createNode(null, "BR_DAEntrance", null, "start").addFlag(RoomFlag.Outside);
+        super.createNode(null, "BR_DAMiddle", null, "boss").addFlag(RoomFlag.Outside).set_parent(addFlag);
         super.createExitAfter("BR_DAExit", this.nodes.get("boss"), null).addFlag(RoomFlag.Outside);
         return super.getId("start");
     }

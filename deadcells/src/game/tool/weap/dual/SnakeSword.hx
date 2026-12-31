@@ -35,42 +35,42 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSwordBase {
 
     public override function onExecute(): Bool {
         var owner2: en.Hero = this.owner;
-        var var25: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
+        var value: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
-            var var27: Int = (var25 > 0.0 ? 1 : -1);
-            var var35: Float = 0.5 + (owner2.dx + owner2.bdx + (var25 < 0.0 ? -var25 : var25)) * 5.0;
-            var var37: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner2.get_pf() == null) {
-                var37 = 0.0;
+                value3 = 0.0;
             } else {
-                var var41: Float;
-                var41 = owner2.cx + owner2.xr;
-                var var43: Int;
-                if (var27 == -1) {
-                    var43 = owner2.get_pf().left;
+                var value4: Float;
+                value4 = owner2.cx + owner2.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = owner2.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner2.get_pf();
-                    var43 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var50: Float;
-                var50 = var41 - var43;
-                var37 = (var50 < 0.0 ? -var50 : var50);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var35 < var37) {
-                (cast owner2 : Entity).bump(var25, 0.0, true);
+            if (value2 < value3) {
+                (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         var owner3: en.Hero = this.owner;
-        var var60: Float = (owner3.cx + owner3.xr) * 24.0;
+        var value6: Float = (owner3.cx + owner3.xr) * 24.0;
         var ownerDir: Float = this.owner.dir;
-        var var21: tool.Area;
+        var area: tool.Area;
         if (this.areas != null) {
-            var21 = this.areas[super.get_cycle()];
+            area = this.areas[super.get_cycle()];
         } else {
-            var21 = null;
+            area = null;
         }
-        var hitX: Float = var60 + ownerDir * var21.widPx;
+        var hitX: Float = value6 + ownerDir * area.widPx;
         var owner4: en.Hero = this.owner;
         var hitY: Float = (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5;
         return super.onExecute();
@@ -114,42 +114,42 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSwordBase {
 
     public override function onExecute(): Bool {
         var owner2: en.Hero = this.owner;
-        var var25: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
+        var value: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
-            var var27: Int = (var25 > 0.0 ? 1 : -1);
-            var var35: Float = 0.5 + (owner2.dx + owner2.bdx + (var25 < 0.0 ? -var25 : var25)) * 5.0;
-            var var37: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner2.get_pf() == null) {
-                var37 = 0.0;
+                value3 = 0.0;
             } else {
-                var var41: Float;
-                var41 = owner2.cx + owner2.xr;
-                var var43: Int;
-                if (var27 == -1) {
-                    var43 = owner2.get_pf().left;
+                var value4: Float;
+                value4 = owner2.cx + owner2.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = owner2.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner2.get_pf();
-                    var43 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var50: Float;
-                var50 = var41 - var43;
-                var37 = (var50 < 0.0 ? -var50 : var50);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var35 < var37) {
-                (cast owner2 : Entity).bump(var25, 0.0, true);
+            if (value2 < value3) {
+                (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         var owner3: en.Hero = this.owner;
-        var var60: Float = (owner3.cx + owner3.xr) * 24.0;
+        var value6: Float = (owner3.cx + owner3.xr) * 24.0;
         var ownerDir: Float = this.owner.dir;
-        var var21: tool.Area;
+        var area: tool.Area;
         if (this.areas != null) {
-            var21 = this.areas[super.get_cycle()];
+            area = this.areas[super.get_cycle()];
         } else {
-            var21 = null;
+            area = null;
         }
-        var hitX: Float = var60 + ownerDir * var21.widPx;
+        var hitX: Float = value6 + ownerDir * area.widPx;
         var owner4: en.Hero = this.owner;
         var hitY: Float = (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5;
         return super.onExecute();
@@ -193,52 +193,52 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
     public function getOtherWeapon(): tool.Cooldown.Weapon {
         var wp: tool.Cooldown.Weapon = null;
         var item3: tool.InventItem = this.item;
-        var var11: String;
+        var searchWp2: String;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
-            var var10: String;
+            var str: String;
             switch (kind2) {
                 case Weapon(var9):
-                    var11 = var9;
-                    var10 = var9;
+                    searchWp2 = var9;
+                    str = var9;
                 case Active(var23):
-                    var11 = var23;
-                    var10 = var23;
+                    searchWp2 = var23;
+                    str = var23;
                 case Talisman(var24):
-                    var11 = var24;
-                    var10 = var24;
+                    searchWp2 = var24;
+                    str = var24;
                 case BagItem(var25):
-                    var11 = var25;
-                    var10 = var25;
+                    searchWp2 = var25;
+                    str = var25;
                 case __D_Passive:
-                    var10 = null;
+                    str = null;
                 case Consumable(var27):
-                    var11 = var27;
-                    var10 = var27;
+                    searchWp2 = var27;
+                    str = var27;
                 case PreciousLoot(var28):
-                    var11 = var28;
-                    var10 = var28;
+                    searchWp2 = var28;
+                    str = var28;
                 case Meta(var29):
-                    var11 = var29;
-                    var10 = var29;
+                    searchWp2 = var29;
+                    str = var29;
                 case Perk(var30):
-                    var11 = var30;
-                    var10 = var30;
+                    searchWp2 = var30;
+                    str = var30;
                 case Skin(var31):
-                    var11 = var31;
-                    var10 = var31;
+                    searchWp2 = var31;
+                    str = var31;
                 case Head(var32):
-                    var11 = var32;
-                    var10 = var32;
+                    searchWp2 = var32;
+                    str = var32;
                 case Aspect(var33):
-                    var11 = var33;
-                    var10 = var33;
+                    searchWp2 = var33;
+                    str = var33;
                 case BossRushStatueUnlock(var34):
-                    var11 = var34;
-                    var10 = var34;
+                    searchWp2 = var34;
+                    str = var34;
             }
-            item3._itemData = dataItem.byId.get(var10);
+            item3._itemData = dataItem.byId.get(str);
         }
         var searchWp: String = item3._itemData.commonProps.item;
         var weapon: tool.Cooldown.Weapon = null;
@@ -247,7 +247,7 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
             if (weapon != null) {
                 var wInfosItem: String;
                 wInfosItem = weapon.wInfos.item;
-                var11 = searchWp;
+                searchWp2 = searchWp;
                 if (wInfosItem == searchWp) {
                     wp = weapon;
                     break;
@@ -263,33 +263,33 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
                 kind3 = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam75):
-                        var11 = enumParam75;
+                        searchWp2 = enumParam75;
                     case Active(enumParam76):
-                        var11 = enumParam76;
+                        searchWp2 = enumParam76;
                     case Talisman(enumParam77):
-                        var11 = enumParam77;
+                        searchWp2 = enumParam77;
                     case BagItem(enumParam78):
-                        var11 = enumParam78;
+                        searchWp2 = enumParam78;
                     case __D_Passive:
-                        var11 = null;
+                        searchWp2 = null;
                     case Consumable(enumParam79):
-                        var11 = enumParam79;
+                        searchWp2 = enumParam79;
                     case PreciousLoot(enumParam80):
-                        var11 = enumParam80;
+                        searchWp2 = enumParam80;
                     case Meta(enumParam81):
-                        var11 = enumParam81;
+                        searchWp2 = enumParam81;
                     case Perk(enumParam82):
-                        var11 = enumParam82;
+                        searchWp2 = enumParam82;
                     case Skin(enumParam83):
-                        var11 = enumParam83;
+                        searchWp2 = enumParam83;
                     case Head(enumParam84):
-                        var11 = enumParam84;
+                        searchWp2 = enumParam84;
                     case Aspect(enumParam85):
-                        var11 = enumParam85;
+                        searchWp2 = enumParam85;
                     case BossRushStatueUnlock(enumParam86):
-                        var11 = enumParam86;
+                        searchWp2 = enumParam86;
                 }
-                item4._itemData = dataItem2.byId.get(var11);
+                item4._itemData = dataItem2.byId.get(searchWp2);
             }
             searchWp = item4._itemData.props.item2;
             for (weapon in this.owner.weaponsManager.mainWeapons) {
@@ -324,13 +324,13 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
             anyHit = false;
             this.owner._level.viewport.shakeS(0.45, 0.7, 0.3);
             this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
-            var owner2: en.Hero = this.owner;
-            if (owner2._team == null) {
+            var owner: en.Hero = this.owner;
+            if (owner._team == null) {
                 e = null;
             } else {
-                var var31: tool.Team;
-                var31 = owner2._team;
-                e = var31.opponentsIterator.reset(var31);
+                var team: tool.Team;
+                team = owner._team;
+                e = team.opponentsIterator.reset(team);
             }
         } else {
             this.swapWeapon();

@@ -19,16 +19,16 @@ class BossCellFound extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "walk");
         this.cm.__add(function(): Void {
-        var audioTmp1 = Audio.ME;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playJingle((cast loaderTmp1.loadCache("sfx/inter/pick_bosscells.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0);
+        var audioTmp = Audio.ME;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playJingle((cast loaderTmp.loadCache("sfx/inter/pick_bosscells.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0);
     }, 0, null);
         this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("what", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.5;
+        var play: AnimManager = hero.spr.get_anim().play("what", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.5;
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 200, null);
@@ -125,15 +125,15 @@ class BossCellFound extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 100, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.35;
-        var var3: Null<Float> = 0.8;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value: Null<Float> = 0.35;
+        var value2: Null<Float> = 0.8;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16024595, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16024595, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemPick((c.cx + c.xr) * 24.0, (c.cy + c.yr) * 24.0 - c.hei * 0.5, 15876629);

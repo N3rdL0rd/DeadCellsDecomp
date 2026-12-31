@@ -32,33 +32,33 @@ class CastleTorture extends Castle {
                     landmarkY = r.y + m.cy;
                 }
             }
-            var var74: Int = r.x + r.wid;
-            for (x in r.x...var74) {
-                var var75: Int;
-                var75 = r.y + r.hei;
-                for (y in r.y...var75) {
+            var n: Int = r.x + r.wid;
+            for (x in r.x...n) {
+                var n2: Int;
+                n2 = r.y + r.hei;
+                for (y in r.y...n2) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var81: Int = (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0);
-                    var var29: Bool;
-                    if (var81 & 4194304 != 0) {
+                    var decoGrid: Int = (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0);
+                    var flag: Bool;
+                    if (decoGrid & 4194304 != 0) {
                         var lmap3: LevelMap;
                         lmap3 = this.lmap;
-                        var var96: Int = (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei ? lmap3.decoGrid[x + y * lmap3.wid] : 0);
-                        var29 = var96 & 4096 == 0;
+                        var decoGrid2: Int = (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei ? lmap3.decoGrid[x + y * lmap3.wid] : 0);
+                        flag = decoGrid2 & 4096 == 0;
                     } else {
-                        var29 = false;
+                        flag = false;
                     }
-                    var var30: Bool;
-                    if (var29) {
+                    var flag2: Bool;
+                    if (flag) {
                         var lmap4: LevelMap;
                         lmap4 = this.lmap;
-                        var var113: Int = (x >= 0 && x < lmap4.wid && y >= 0 && y < lmap4.hei ? lmap4.decoGrid[x + y * lmap4.wid] : 0);
-                        var30 = var113 & 2 == 0;
+                        var decoGrid3: Int = (x >= 0 && x < lmap4.wid && y >= 0 && y < lmap4.hei ? lmap4.decoGrid[x + y * lmap4.wid] : 0);
+                        flag2 = decoGrid3 & 2 == 0;
                     } else {
-                        var30 = false;
+                        flag2 = false;
                     }
-                    if (var30) {
+                    if (flag2) {
                         var px: Int;
                         px = x * 24;
                         var py: Int;
@@ -69,41 +69,41 @@ class CastleTorture extends Castle {
                         pMaxHei = cMaxHei * 24;
                         var lmap5: LevelMap;
                         lmap5 = this.lmap;
-                        var var125: Int;
-                        var125 = y + (cMaxHei >> 1);
-                        var var134: Int = (x >= 0 && x < lmap5.wid && y + (cMaxHei >> 1) >= 0 && y + (cMaxHei >> 1) < lmap5.hei ? lmap5.decoGrid[x + var125 * lmap5.wid] : 0);
-                        if (var134 & 2 != 0 || cMaxHei < 5) {
+                        var n3: Int;
+                        n3 = y + (cMaxHei >> 1);
+                        var decoGrid4: Int = (x >= 0 && x < lmap5.wid && y + (cMaxHei >> 1) >= 0 && y + (cMaxHei >> 1) < lmap5.hei ? lmap5.decoGrid[x + n3 * lmap5.wid] : 0);
+                        if (decoGrid4 & 2 != 0 || cMaxHei < 5) {
                             continue;
                         }
                         var rng2: Rand;
                         rng2 = this.rng;
-                        var var144: Float;
-                        var144 = (rng2.seed * 16807.0) % 2147483647.0;
-                        rng2.seed = var144;
+                        var seed: Float;
+                        seed = (rng2.seed * 16807.0) % 2147483647.0;
+                        rng2.seed = seed;
                         var count: Int;
-                        count = 1 + ((Std.int(var144) & 1073741823) : Int) % (((y >= landmarkRoomMinY && landmarkRoomMaxY >= y && x >= landmarkRoomMinX && landmarkRoomMaxX >= x ? 3 : 1) - 1 + 1) : Int);
+                        count = 1 + ((Std.int(seed) & 1073741823) : Int) % (((y >= landmarkRoomMinY && landmarkRoomMaxY >= y && x >= landmarkRoomMinX && landmarkRoomMaxX >= x ? 3 : 1) - 1 + 1) : Int);
                         var i: Int;
                         i = 0;
                         while (i < count) {
                             i++;
                             var rng3: Rand;
                             rng3 = this.rng;
-                            var var156: Float;
-                            var156 = pMaxHei * 0.25;
+                            var value: Float;
+                            value = pMaxHei * 0.25;
                             var seed2: Float;
                             seed2 = rng3.seed;
-                            var var160: Float;
-                            var160 = (rng3.seed * 16807.0) % 2147483647.0;
-                            rng3.seed = var160;
-                            hei = Std.int(var156 + ((Std.int(var160) & 1073741823) : Int) % 10007 / 10007.0 * (pMaxHei * 0.75 - var156));
+                            var seed4: Float;
+                            seed4 = (rng3.seed * 16807.0) % 2147483647.0;
+                            rng3.seed = seed4;
+                            hei = Std.int(value + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (pMaxHei * 0.75 - value));
                             var rng4: Rand;
                             rng4 = this.rng;
                             var seed3: Float;
                             seed3 = rng4.seed;
-                            var var174: Float;
-                            var174 = (rng4.seed * 16807.0) % 2147483647.0;
-                            rng4.seed = var174;
-                            (new en.deco.DeadCorpse(this.level, px + (-12.0 + ((Std.int(var174) & 1073741823) : Int) % 10007 / 10007.0 * 24.0), py + hei)).init();
+                            var seed5: Float;
+                            seed5 = (rng4.seed * 16807.0) % 2147483647.0;
+                            rng4.seed = seed5;
+                            (new en.deco.DeadCorpse(this.level, px + (-12.0 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 24.0), py + hei)).init();
                         }
                     }
                 }

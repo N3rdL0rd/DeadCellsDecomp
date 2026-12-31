@@ -37,13 +37,13 @@ class KeyframesCinematic extends GameCinematic {
         this.zoomPt = { xr: 0.5, yr: 0.5 };
         this.kfs = ([] : Array<h2d.KeyFrames>);
         for (file in seq) {
-            var load2: hxd.res.Any;
+            var load: hxd.res.Any;
             var kf: HKeyFrames;
-            load2 = hxd.Res.load(path + file + ".kf.json");
-            var entry2: hxd.fs.FileEntry;
-            entry2 = load2.entry;
+            load = hxd.Res.load(path + file + ".kf.json");
+            var entry: hxd.fs.FileEntry;
+            entry = load.entry;
             var str: String;
-            str = load2.entry.getBytes().toString();
+            str = load.entry.getBytes().toString();
             var data: hxd.fmt.kframes.Data.KeyframesFile;
             data = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(str)).doParse());
             kf = new HKeyFrames(data, path, this.zoomWrapper);
@@ -138,12 +138,12 @@ class KeyframesCinematic extends GameCinematic {
     public override function onResize(): Void {
         super.onResize();
         var scale: Float = Main.ME.pixelScale / 3.0;
-        var var36: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var41: Float = (var36 - 1920.0 * scale) * 0.5;
-        var x: Int = Std.int(var41);
-        var var45: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var51: Float = (var45 - 1080.0 * scale) * 0.5;
-        var y: Int = Std.int(var51);
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var value: Float = (customStageWidth - 1920.0 * scale) * 0.5;
+        var x: Int = Std.int(value);
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var value2: Float = (customStageHeight - 1080.0 * scale) * 0.5;
+        var y: Int = Std.int(value2);
         var xMax: Int = x + Std.int(scale * 1920.0);
         var yMax: Int = y + Std.int(scale * 1080.0);
         if (this.mask != null) {
@@ -175,15 +175,15 @@ class KeyframesCinematic extends GameCinematic {
         }
         if (this.zoomWrapper != null) {
             var zoomWrapper2: h2d.Object = this.zoomWrapper;
-            var var140: Float = x + 1920.0 * scale * this.zoomPt.xr + Math.cos(this.ftime * 1.1) * this.shake * Main.ME.pixelScale;
-            zoomWrapper2.x = var140;
+            var x2: Float = x + 1920.0 * scale * this.zoomPt.xr + Math.cos(this.ftime * 1.1) * this.shake * Main.ME.pixelScale;
+            zoomWrapper2.x = x2;
             var zoomWrapper3: h2d.Object = this.zoomWrapper;
-            var var161: Float = y + 1080.0 * scale * this.zoomPt.yr + Math.sin(0.5 + this.ftime * 0.9) * this.shake * Main.ME.pixelScale;
-            zoomWrapper3.y = var161;
+            var y2: Float = y + 1080.0 * scale * this.zoomPt.yr + Math.sin(0.5 + this.ftime * 0.9) * this.shake * Main.ME.pixelScale;
+            zoomWrapper3.y = y2;
             var zoomWrapper4: h2d.Object = this.zoomWrapper;
-            var var165: Float = this.zoom * scale;
-            zoomWrapper4.scaleX = var165;
-            zoomWrapper4.scaleY = var165;
+            var scaleX: Float = this.zoom * scale;
+            zoomWrapper4.scaleX = scaleX;
+            zoomWrapper4.scaleY = scaleX;
         }
         if (this.kfs != null) {
             for (kf in this.kfs) {
@@ -192,14 +192,14 @@ class KeyframesCinematic extends GameCinematic {
             }
         }
         if (this.fxSbAdd != null) {
-            var fxSbAdd2: h2d.SpriteBatch = this.fxSbAdd;
+            var fxSbAdd: h2d.SpriteBatch = this.fxSbAdd;
             var pixelScale2: Float = Main.ME.pixelScale;
-            fxSbAdd2.scaleX = pixelScale2;
-            fxSbAdd2.scaleY = pixelScale2;
-            var fxSbNormal2: h2d.SpriteBatch = this.fxSbNormal;
+            fxSbAdd.scaleX = pixelScale2;
+            fxSbAdd.scaleY = pixelScale2;
+            var fxSbNormal: h2d.SpriteBatch = this.fxSbNormal;
             var pixelScale3: Float = Main.ME.pixelScale;
-            fxSbNormal2.scaleX = pixelScale3;
-            fxSbNormal2.scaleY = pixelScale3;
+            fxSbNormal.scaleX = pixelScale3;
+            fxSbNormal.scaleY = pixelScale3;
         }
     }
 

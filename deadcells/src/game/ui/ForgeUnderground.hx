@@ -53,22 +53,22 @@ class ForgeUnderground extends Process {
         if (pr.Game.ME == null) {
             throw "A game is needed for this UI!";
         }
-        var var13: Bool;
+        var fn: Bool;
         if (pr.Game.ME.hero != null) {
-            var hero2: en.Hero = pr.Game.ME.hero;
-            var13 = !(hero2.life > 0 && !hero2.destroyed);
+            var hero: en.Hero = pr.Game.ME.hero;
+            fn = !(hero.life > 0 && !hero.destroyed);
         } else {
-            var13 = true;
+            fn = true;
         }
-        if (var13) {
+        if (fn) {
             throw "A hero is needed for this UI!";
         }
         Main.ME.user.story.counters.set("sawForge", 1);
         pr.Game.ME.modalPause(false);
         pr.Game.ME.hud.hide(null);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
-        var controller2: tool.Controller = Boot.ME.controller;
-        this.controller = controller2.createAccess("forge", true);
+        var controller: tool.Controller = Boot.ME.controller;
+        this.controller = controller.createAccess("forge", true);
         this.choices = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
         this.currentIdx = 0;
         var cd2: Cooldown = this.cd;
@@ -79,19 +79,19 @@ class ForgeUnderground extends Process {
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "FORGE MINEURE", null), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
-        var zzSmooth0: Null<Bool> = null;
+        var zzSmooth: Null<Bool> = null;
         var fb2: h2d.Object = this.fb;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fb2 != null) {
             fb2.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.line = hSprite;
         var rpGuiKey = "co_alphaLine";
@@ -103,19 +103,19 @@ class ForgeUnderground extends Process {
         this.subText = Assets.makeText(null, null, true, this.fb);
         this.cursor = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         super.createControlLabel([cast { acts: [14], label: Lang.t.get("Valider", null), cond: function(): Bool {
-        var var11: Bool;
+        var flag: Bool;
         if (this.choices.length != 0) {
-            var var13: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
-            for (var8 in this.choices) {
-                if (!var8.isDisabled) {
-                    var13.push(var8);
+            var fn: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            for (choice in this.choices) {
+                if (!choice.isDisabled) {
+                    fn.push(choice);
                 }
             }
-            var11 = var13.length == 0;
+            flag = fn.length == 0;
         } else {
-            var11 = true;
+            flag = true;
         }
-        return !var11;
+        return !flag;
     } },
             cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }]);
         this.fCount = new h2d.Flow(null);
@@ -130,9 +130,9 @@ class ForgeUnderground extends Process {
         this.fBars.onBeforeReflow = function(): Void { this.fBars.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)); };
         this.count.setValue(pr.Game.ME.data.money, false);
         this.subText.set_text(GetText.inlineL113(Lang.t, "Reforgez un objet équipé pour tenter d'obtenir de meilleurs {modificateurs@AF} ou pour augmenter sa puissance.", null));
-        var count2: Count = this.count;
+        var count: Count = this.count;
         var get2: Int = cast(Text.COLORS.get("GO"), Int);
-        count2.text.set_textColor(get2);
+        count.text.set_textColor(get2);
         this.initUndergroundForge();
         if (this.choices[this.currentIdx] != null) {
             if (this.choices[this.currentIdx].onSelect != null) {
@@ -141,27 +141,27 @@ class ForgeUnderground extends Process {
         }
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.currentIdx = 0;
-        var var91: Bool;
+        var flag2: Bool;
         if (this.choices.length != 0) {
-            var var288: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
-            for (var292 in this.choices) {
-                if (!var292.isDisabled) {
-                    var288.push(var292);
+            var fn2: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            for (choice2 in this.choices) {
+                if (!choice2.isDisabled) {
+                    fn2.push(choice2);
                 }
             }
-            var91 = var288.length == 0;
+            flag2 = fn2.length == 0;
         } else {
-            var91 = true;
+            flag2 = true;
         }
-        if (!var91) {
+        if (!flag2) {
             while (this.currentIdx < this.choices.length && this.choices[this.currentIdx].isDisabled) {
                 this.currentIdx++;
             }
         }
         this.onResize();
         var fb3: FlowBox = this.fb;
-        var var314: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb3.y -= var314;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        fb3.y -= customStageHeight;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
 
@@ -182,35 +182,35 @@ class ForgeUnderground extends Process {
     public function initUndergroundForge(): Void {
         this.choiceMask = new h2d.Mask(0, 0, this.fBars);
         this.interactive = new h2d.Interactive(0.0, 0.0, this.choiceMask, null);
-        var var101: pr.Game;
+        var me: pr.Game;
         this.interactive.onWheel = function(e: hxd.Event) {
         var arg0ChoicesFlow: h2d.Flow;
-        var var55: Float;
+        var y: Float;
         var arg0ChoicesFlow2: h2d.Flow;
-        var var67: Float;
+        var y2: Float;
         var arg0ChoicesFlow3: h2d.Flow;
         var arg0ChoicesFlow4: h2d.Flow;
         var outerHeight2: Int;
         var choiceMaskHeight: Int;
-        var var101: (Void -> Float);
-        var var24: ((Float) -> Void);
+        var me: (Void -> Float);
+        var fn: ((Float) -> Void);
         var outerHeight: Int = this.choicesFlow.get_outerHeight();
         if (this.choiceMask.height < outerHeight) {
             var arg0SliderScroller2: HSprite = this.sliderScroller;
             var boxScrollerY: Float = this.boxScroller.y;
             var arg0BoxScroller: UIBox = this.boxScroller;
-            var var13: Float = arg0BoxScroller.hei + Std.int(arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale()) * 2;
-            var var41: Float = this.choicesFlow.y / (this.choicesFlow.get_outerHeight() - this.choiceMask.height);
-            arg0SliderScroller2.y = boxScrollerY + var13 * -var41;
+            var value: Float = arg0BoxScroller.hei + Std.int(arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale()) * 2;
+            var value2: Float = this.choicesFlow.y / (this.choicesFlow.get_outerHeight() - this.choiceMask.height);
+            arg0SliderScroller2.y = boxScrollerY + value * -value2;
             if (e.wheelDelta > 0.0) {
                 arg0ChoicesFlow = this.choicesFlow;
-                var55 = arg0ChoicesFlow.y - Std.int(this.get_pixelScale() * 20.0);
-                arg0ChoicesFlow.y = var55;
+                y = arg0ChoicesFlow.y - Std.int(this.get_pixelScale() * 20.0);
+                arg0ChoicesFlow.y = y;
             } else {
                 if (e.wheelDelta < 1.0) {
                     arg0ChoicesFlow2 = this.choicesFlow;
-                    var67 = arg0ChoicesFlow2.y + Std.int(this.get_pixelScale() * 20.0);
-                    arg0ChoicesFlow2.y = var67;
+                    y2 = arg0ChoicesFlow2.y + Std.int(this.get_pixelScale() * 20.0);
+                    arg0ChoicesFlow2.y = y2;
                 }
             }
             var choicesFlowY: Float = this.choicesFlow.y;
@@ -228,37 +228,37 @@ class ForgeUnderground extends Process {
             var arg0Tw: Tweenie = this.tw;
             var boxScrollerY2: Float = this.boxScroller.y;
             var arg0BoxScroller2: UIBox = this.boxScroller;
-            var hei2: Int = arg0BoxScroller2.hei;
-            var var100: Float = arg0BoxScroller2.padV * arg0BoxScroller2.get_pixelScale();
+            var hei: Int = arg0BoxScroller2.hei;
+            var value3: Float = arg0BoxScroller2.padV * arg0BoxScroller2.get_pixelScale();
             var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-        }, null, boxScrollerY2 + (hei2 + Std.int(var100) * 2) * -(this.choicesFlow.y / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), null, 200.0);
+        }, null, boxScrollerY2 + (hei + Std.int(value3) * 2) * -(this.choicesFlow.y / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), null, 200.0);
         }
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.choiceMask.addChild(this.boxScroller);
-        var var17: Null<Float> = 0.5;
-        var var18: Null<Float> = 0.5;
-        var zzSmooth1: Null<Bool> = null;
-        var choiceMask2: h2d.Object = this.choiceMask;
-        if (var18 == null) {
-            var18 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        var zzSmooth: Null<Bool> = null;
+        var choiceMask: h2d.Object = this.choiceMask;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var17 == null) {
-            var17 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
-        if (choiceMask2 != null) {
-            choiceMask2.addChild(hSprite);
+        if (choiceMask != null) {
+            choiceMask.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var17, Float);
-        pivot2.centerFactorY = cast(var18, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite.smooth = zzSmooth1;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.sliderScroller = hSprite;
         this.choicesFlow = new h2d.Flow(this.choiceMask);
@@ -266,21 +266,21 @@ class ForgeUnderground extends Process {
         this.lines = ([] : Array<HSprite>);
         var fs: Array<h2d.Flow> = ([] : Array<h2d.Flow>);
         for (i in 0...pr.Game.ME.hero.inventory.nbWeapons) {
-            var var81: pr.Game = pr.Game.ME;
-            var hero2: en.Hero = var81.hero;
+            var me2: pr.Game = pr.Game.ME;
+            var hero2: en.Hero = me2.hero;
             fs.push(this.addItem(hero2.inventory.getEquippedWeaponOn(i), this.choicesFlow));
         }
         fs.push(this.addItem(pr.Game.ME.hero.inventory.getBackpackWeapon(), this.choicesFlow));
         for (i in 0...pr.Game.ME.hero.inventory.nbActives) {
-            var101 = pr.Game.ME;
-            var hero3: en.Hero = var101.hero;
+            me = pr.Game.ME;
+            var hero3: en.Hero = me.hero;
             fs.push(this.addItem(hero3.inventory.getActiveOn(i), this.choicesFlow));
         }
         this.choicesFlow.addChild(this.cursor);
         this.choicesFlow.getProperties(this.cursor).set_isAbsolute(true);
         this.choicesFlow.onBeforeReflow = () -> {
         var f: h2d.Flow;
-        var var47: ForgeUnderground;
+        var this2: ForgeUnderground;
         var pixelScale: (Void -> Float);
         for (f in fs) {
             if (f != null) {
@@ -289,70 +289,70 @@ class ForgeUnderground extends Process {
         }
         this.choicesFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         for (l in this.lines) {
-            var47 = this;
-            var fb2: FlowBox = var47.fb;
+            this2 = this;
+            var fb2: FlowBox = this2.fb;
             var fbMinWidth: Int = cast(fb2.minWidth, Int) >> 1;
-            var var25: h2d.col.IPoint;
+            var iPoint: h2d.col.IPoint;
             if (!l.destroyed && l.lib != null && l.groupName != null && l.frameData != null) {
                 var lFrameData: FrameData = l.frameData;
                 l.rawTile.setPosition(lFrameData.x, lFrameData.y);
                 l.rawTile.setSize(lFrameData.wid, lFrameData.hei);
                 var realX2: Float = lFrameData.realX;
                 var realY2: Float = lFrameData.realY;
-                var realWid2: Float = lFrameData.realWid;
-                var realHei2: Float = lFrameData.realHei;
-                var25 = new h2d.col.IPoint();
+                var realWid: Float = lFrameData.realWid;
+                var realHei: Float = lFrameData.realHei;
+                iPoint = new h2d.col.IPoint();
                 var rpPivot = l.pivot;
                 if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                    var25.x = -Std.int(l.pivot.coordX + realX2);
-                    var25.y = -Std.int(l.pivot.coordY + realY2);
+                    iPoint.x = -Std.int(l.pivot.coordX + realX2);
+                    iPoint.y = -Std.int(l.pivot.coordY + realY2);
                 } else {
                     var rpPivot2 = l.pivot;
                     if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
-                        var25.x = -Std.int(realWid2 * l.pivot.centerFactorX + realX2);
-                        var25.y = -Std.int(realHei2 * l.pivot.centerFactorY + realY2);
+                        iPoint.x = -Std.int(realWid * l.pivot.centerFactorX + realX2);
+                        iPoint.y = -Std.int(realHei * l.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
                 var rawTileWidth: Float = l.rawTile.width;
                 var rawTileHeight: Float = l.rawTile.height;
-                var25 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var rpPivot3 = l.pivot;
                 if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
-                    var25.x = -Std.int(l.pivot.coordX);
-                    var25.y = -Std.int(l.pivot.coordY);
+                    iPoint.x = -Std.int(l.pivot.coordX);
+                    iPoint.y = -Std.int(l.pivot.coordY);
                 } else {
                     var rpPivot4 = l.pivot;
                     if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
-                        var25.x = -Std.int(rawTileWidth * l.pivot.centerFactorX);
-                        var25.y = -Std.int(rawTileHeight * l.pivot.centerFactorY);
+                        iPoint.x = -Std.int(rawTileWidth * l.pivot.centerFactorX);
+                        iPoint.y = -Std.int(rawTileHeight * l.pivot.centerFactorY);
                     }
                 }
             }
-            l.rawTile.dx = var25.x;
-            l.rawTile.dy = var25.y;
+            l.rawTile.dx = iPoint.x;
+            l.rawTile.dy = iPoint.y;
             l.scaleX = fbMinWidth / l.rawTile.width;
-            var var124: ForgeUnderground = this;
-            pixelScale = var124.get_pixelScale;
-            var pixelScale2: Float = var124.get_pixelScale();
+            var this3: ForgeUnderground = this;
+            pixelScale = this3.get_pixelScale;
+            var pixelScale2: Float = this3.get_pixelScale();
             l.scaleY = pixelScale2;
         }
         return;
     };
         this.choicesFlow.onAfterReflow = function() {
-        var var12: Bool;
+        var flag: Bool;
         if (this.choices.length != 0) {
-            var var16: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
-            for (var9 in this.choices) {
-                if (!var9.isDisabled) {
-                    var16.push(var9);
+            var fn2: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            for (choice in this.choices) {
+                if (!choice.isDisabled) {
+                    fn2.push(choice);
                 }
             }
-            var12 = var16.length == 0;
+            flag = fn2.length == 0;
         } else {
-            var12 = true;
+            flag = true;
         }
-        if (var12) {
+        if (flag) {
             return;
         }
         while (this.choices[this.currentIdx].isDisabled) {
@@ -360,19 +360,19 @@ class ForgeUnderground extends Process {
             this.select(true, false);
         }
     };
-        var var49: Bool;
+        var flag2: Bool;
         if (this.choices.length != 0) {
-            var var120: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
-            for (var47 in this.choices) {
-                if (!var47.isDisabled) {
-                    var120.push(var47);
+            var fn3: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            for (this2 in this.choices) {
+                if (!this2.isDisabled) {
+                    fn3.push(this2);
                 }
             }
-            var49 = var120.length == 0;
+            flag2 = fn3.length == 0;
         } else {
-            var49 = true;
+            flag2 = true;
         }
-        if (var49) {
+        if (flag2) {
             this.emptyText = Assets.makeText(GetText.inlineL113(Lang.t, "Pas d'améliorations possible avec votre équipement actuel", null), null, true, null);
             this.emptyText.set_textAlign(h2d.Text.Align.Center);
             this.choiceMask.addChild(this.emptyText);
@@ -384,19 +384,19 @@ class ForgeUnderground extends Process {
             return null;
         }
         if (this.choices.length > 0) {
-            var zzSmooth2: Null<Bool> = null;
-            var choicesFlow2: h2d.Object = this.choicesFlow;
+            var zzSmooth: Null<Bool> = null;
+            var choicesFlow: h2d.Object = this.choicesFlow;
             var l: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-            if (choicesFlow2 != null) {
-                choicesFlow2.addChild(l);
+            if (choicesFlow != null) {
+                choicesFlow.addChild(l);
             }
             var lPivot: SpritePivot = l.pivot;
             lPivot.centerFactorX = 0.0;
             lPivot.centerFactorY = 0.0;
             lPivot.usingFactor = true;
             lPivot.isUndefined = false;
-            if (zzSmooth2 != null) {
-                l.smooth = zzSmooth2;
+            if (zzSmooth != null) {
+                l.smooth = zzSmooth;
             }
             var layoutKey: String = "co_alphaLine";
             var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -418,7 +418,7 @@ class ForgeUnderground extends Process {
         var rerollText: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Reforger les {modificateurs@AF}", null), null, true, rerollFlow);
         var rerollGold: Text = Assets.makeText(null, null, true, rerollFlow);
         rerollFlow.getProperties(rerollGold).horizontalAlign = h2d.Flow.FlowAlign.Right;
-        var var44: (Void -> Bool) = function(): Bool {
+        var fn: (Void -> Bool) = function(): Bool {
         var cost: Int = i.getForgeRerollCost();
         if (i.getAdjustedItemLevel() <= 1) {
             return false;
@@ -428,7 +428,7 @@ class ForgeUnderground extends Process {
         }
         return false;
     };
-        var var45: (Void -> Bool) = () -> {
+        var pickBuy: (Void -> Bool) = () -> {
         var cost: Int = i.getForgeRerollCost();
         this.reforge(i, null);
         rerollFlow.reflow();
@@ -438,9 +438,9 @@ class ForgeUnderground extends Process {
         this.setItemDesc(i);
         return true;
     };
-        var var47: (Void -> Void);
-        var47 = var45;
-        var choiceReroll: { var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); } = this.registerChoice(rerollFlow, var44, var47, () -> this.setItemDesc(i));
+        var pickBuy2: (Void -> Void);
+        pickBuy2 = pickBuy;
+        var choiceReroll: { var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); } = this.registerChoice(rerollFlow, fn, pickBuy2, () -> this.setItemDesc(i));
         rerollFlow.set_enableInteractive(true);
         rerollFlow.interactive.set_cursor(hxd.Cursor.Button);
         rerollFlow.interactive.propagateEvents = true;
@@ -450,37 +450,37 @@ class ForgeUnderground extends Process {
         this.onValidate();
         return;
     };
-        rerollFlow.interactive.onMove = function(__lam0: hxd.Event): Void {
-            var currentIdx2: Int = this.currentIdx;
-            if (currentIdx2 != this.choices.indexOf(choiceReroll, null)) {
+        rerollFlow.interactive.onMove = function(event: hxd.Event): Void {
+            var currentIdx: Int = this.currentIdx;
+            if (currentIdx != this.choices.indexOf(choiceReroll, null)) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             }
             this.currentIdx = this.choices.indexOf(choiceReroll, null);
             this.select(true, false);
         };
         rerollFlow.onBeforeReflow = () -> {
-        var var25: String;
-        var var71: Int;
+        var untranslated: String;
+        var color2: Int;
         var cost: Int = i.getForgeRerollCost();
         var adjustedItemLevel: Int = i.getAdjustedItemLevel();
         choiceReroll.isDisabled = adjustedItemLevel <= 1;
         rerollFlow.set_visible(!choiceReroll.isDisabled);
         var notEnoughMoney: Bool = pr.Game.ME.data.money < cost;
-        var var43: Int = Std.int(cast(this.fb.minWidth, Int) * 0.45);
-        var maxWidth: Null<Int> = rerollFlow.set_maxWidth(var43);
+        var n2: Int = Std.int(cast(this.fb.minWidth, Int) * 0.45);
+        var maxWidth: Null<Int> = rerollFlow.set_maxWidth(n2);
         rerollFlow.set_minWidth(maxWidth);
         rerollFlow.alpha = (notEnoughMoney ? 0.5 : 1.0);
         icon.onResize();
-        var var53: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 12);
-        var var56: Int = Std.int(icon.get_pixelScale() * var53);
-        rerollFlow.set_minHeight(var56);
+        var value: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 12);
+        var n3: Int = Std.int(icon.get_pixelScale() * value);
+        rerollFlow.set_minHeight(n3);
         rerollText.onResize();
         rerollText.set_textColor((notEnoughMoney ? 8355711 : 16777215));
-        var25 = (cost == 0 ? "" : Lang.t.untranslated(cost + "{iconCoin@img}"));
-        rerollGold.set_text(var25);
+        untranslated = (cost == 0 ? "" : Lang.t.untranslated(cost + "{iconCoin@img}"));
+        rerollGold.set_text(untranslated);
         rerollGold.onResize();
-        var71 = (notEnoughMoney ? cast(Text.COLORS.get("LO"), Int) : cast(Text.COLORS.get("GO"), Int));
-        rerollGold.set_textColor(var71);
+        color2 = (notEnoughMoney ? cast(Text.COLORS.get("LO"), Int) : cast(Text.COLORS.get("GO"), Int));
+        rerollGold.set_textColor(color2);
         return;
     };
         var refineFlow: FlowBox = FlowBox.createBoxMain(choiceFlow, 6, 7, 0);
@@ -489,8 +489,8 @@ class ForgeUnderground extends Process {
         var refineText: Text = Assets.makeText(null, null, true, refineFlow);
         var refineGold: Text = Assets.makeText(null, null, true, refineFlow);
         refineFlow.getProperties(refineGold).horizontalAlign = h2d.Flow.FlowAlign.Right;
-        var var113: (Void -> Bool) = function(): Bool {
-        var var21: Bool;
+        var fn2: (Void -> Bool) = function(): Bool {
+        var affixe: Bool;
         var cost: Int = i.getForgeRefineCost();
         if (!i.canBeForged()) {
             return false;
@@ -499,27 +499,27 @@ class ForgeUnderground extends Process {
             return false;
         }
         if (pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.numForgeRefine >= 0) {
-            var var33: Int = 0;
+            var n4: Int = 0;
             for (lPivot in 0...i.affixes.length) {
                 if (i.affixes[lPivot] == "ForgeRefined") {
-                    var33++;
+                    n4++;
                 }
             }
-            var21 = var33 >= pr.Game.ME.data.cgData.numForgeRefine + 1;
+            affixe = n4 >= pr.Game.ME.data.cgData.numForgeRefine + 1;
         } else {
-            var21 = false;
+            affixe = false;
         }
-        if (var21) {
+        if (affixe) {
             return false;
         }
-        var var44: String = "ForgeRefined";
-        var var45: Int = 0;
-        for (var49 in 0...i.affixes.length) {
-            if (i.affixes[var49] == "ForgeRefined") {
-                var45++;
+        var fn: String = "ForgeRefined";
+        var pickBuy: Int = 0;
+        for (i2 in 0...i.affixes.length) {
+            if (i.affixes[i2] == "ForgeRefined") {
+                pickBuy++;
             }
         }
-        if (var45 >= Main.ME.user.itemMeta.getForgeMaxRefineCount() && (pr.Game.ME.data.cgData == null || pr.Game.ME.data.cgData.numForgeRefine == -1)) {
+        if (pickBuy >= Main.ME.user.itemMeta.getForgeMaxRefineCount() && (pr.Game.ME.data.cgData == null || pr.Game.ME.data.cgData.numForgeRefine == -1)) {
             return false;
         }
         if (i.hasAffix("Legendary")) {
@@ -530,7 +530,7 @@ class ForgeUnderground extends Process {
         }
         return false;
     };
-        var var115: (Void -> Bool) = () -> {
+        var pickBuy3: (Void -> Bool) = () -> {
         var cost: Int = i.getForgeRefineCost();
         this.reforge(i, 1);
         i.removeAllAffixes("Rerolled");
@@ -542,9 +542,9 @@ class ForgeUnderground extends Process {
         this.setItemDesc(i);
         return true;
     };
-        var var116: (Void -> Void);
-        var116 = var115;
-        var choiceRefine: { var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); } = this.registerChoice(refineFlow, var113, var116, () -> this.setItemDesc(i));
+        var pickBuy4: (Void -> Void);
+        pickBuy4 = pickBuy3;
+        var choiceRefine: { var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); } = this.registerChoice(refineFlow, fn2, pickBuy4, () -> this.setItemDesc(i));
         refineFlow.set_enableInteractive(true);
         refineFlow.interactive.set_cursor(hxd.Cursor.Button);
         refineFlow.interactive.propagateEvents = true;
@@ -554,88 +554,88 @@ class ForgeUnderground extends Process {
         this.onValidate();
         return;
     };
-        refineFlow.interactive.onMove = function(__lam0: hxd.Event): Void {
-            var currentIdx2: Int = this.currentIdx;
-            if (currentIdx2 != this.choices.indexOf(choiceRefine, null)) {
+        refineFlow.interactive.onMove = function(event: hxd.Event): Void {
+            var currentIdx: Int = this.currentIdx;
+            if (currentIdx != this.choices.indexOf(choiceRefine, null)) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             }
             this.currentIdx = this.choices.indexOf(choiceRefine, null);
             this.select(true, false);
         };
         refineFlow.onBeforeReflow = () -> {
-        var choicesFlow2: Int;
+        var choicesFlow: Int;
         var affixesLength: Int;
-        var var21: String;
-        var var25: Bool;
-        var var82: String;
-        var var26: Bool;
-        var var148: String;
-        var var160: Int;
+        var affixe: String;
+        var untranslated: Bool;
+        var affixe2: String;
+        var isDisabled2: Bool;
+        var untranslated2: String;
+        var color3: Int;
         var cost: Int = i.getForgeRefineCost();
         if (i.getUpgradeLevel() < Main.ME.user.itemMeta.f_getMaxUpgradeLevel() && !i.hasAffix("Legendary")) {
             if (pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.numForgeRefine >= 0) {
-                choicesFlow2 = 0;
+                choicesFlow = 0;
                 affixesLength = i.affixes.length;
-                for (var18 in 0...affixesLength) {
-                    var21 = i.affixes[var18];
-                    if (var21 == "ForgeRefined") {
-                        choicesFlow2++;
+                for (i3 in 0...affixesLength) {
+                    affixe = i.affixes[i3];
+                    if (affixe == "ForgeRefined") {
+                        choicesFlow++;
                     }
                 }
-                var25 = choicesFlow2 >= pr.Game.ME.data.cgData.numForgeRefine + 1;
+                untranslated = choicesFlow >= pr.Game.ME.data.cgData.numForgeRefine + 1;
             } else {
-                var25 = false;
+                untranslated = false;
             }
         } else {
-            var25 = true;
+            untranslated = true;
         }
-        if (!var25) {
-            var var73: Int = 0;
-            for (var78 in 0...i.affixes.length) {
-                var82 = i.affixes[var78];
-                if (var82 == "ForgeRefined") {
-                    var73++;
+        if (!untranslated) {
+            var n5: Int = 0;
+            for (i4 in 0...i.affixes.length) {
+                affixe2 = i.affixes[i4];
+                if (affixe2 == "ForgeRefined") {
+                    n5++;
                 }
             }
-            var26 = var73 >= Main.ME.user.itemMeta.getForgeMaxRefineCount() && (pr.Game.ME.data.cgData == null || pr.Game.ME.data.cgData.numForgeRefine == -1);
+            isDisabled2 = n5 >= Main.ME.user.itemMeta.getForgeMaxRefineCount() && (pr.Game.ME.data.cgData == null || pr.Game.ME.data.cgData.numForgeRefine == -1);
         } else {
-            var26 = true;
+            isDisabled2 = true;
         }
-        choiceRefine.isDisabled = var26;
+        choiceRefine.isDisabled = isDisabled2;
         refineFlow.set_visible(!choiceRefine.isDisabled);
         var notEnoughMoney: Bool = pr.Game.ME.data.money < cost;
-        var var111: Int = Std.int(cast(this.fb.minWidth, Int) * 0.45);
-        var maxWidth: Null<Int> = refineFlow.set_maxWidth(var111);
+        var n6: Int = Std.int(cast(this.fb.minWidth, Int) * 0.45);
+        var maxWidth: Null<Int> = refineFlow.set_maxWidth(n6);
         refineFlow.set_minWidth(maxWidth);
         refineFlow.alpha = (notEnoughMoney ? 0.5 : 1.0);
         icon.onResize();
-        var var122: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 12);
-        var var125: Int = Std.int(icon.get_pixelScale() * var122);
-        refineFlow.set_minHeight(var125);
-        var var132: Int = Std.int(this.get_pixelScale() * 2.0);
-        refineFlow.getProperties(refineText).paddingTop = -var132;
-        var var140: String = GetText.inlineL113(Lang.t, "Augmenter en qualité \"::q::\"", { _q: Lang.getRawItemUpgradeSuffix(i.getUpgradeLevel() + 1, false) });
-        refineText.set_text(var140);
+        var value2: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 12);
+        var n7: Int = Std.int(icon.get_pixelScale() * value2);
+        refineFlow.set_minHeight(n7);
+        var n8: Int = Std.int(this.get_pixelScale() * 2.0);
+        refineFlow.getProperties(refineText).paddingTop = -n8;
+        var inlineL113: String = GetText.inlineL113(Lang.t, "Augmenter en qualité \"::q::\"", { _q: Lang.getRawItemUpgradeSuffix(i.getUpgradeLevel() + 1, false) });
+        refineText.set_text(inlineL113);
         refineText.onResize();
         refineText.set_textColor((notEnoughMoney ? 8355711 : 16777215));
-        var148 = (cost == 0 ? "" : Lang.t.untranslated(cost + "{iconCoin@img}"));
-        refineGold.set_text(var148);
+        untranslated2 = (cost == 0 ? "" : Lang.t.untranslated(cost + "{iconCoin@img}"));
+        refineGold.set_text(untranslated2);
         refineGold.onResize();
-        var160 = (notEnoughMoney ? cast(Text.COLORS.get("LO"), Int) : cast(Text.COLORS.get("GO"), Int));
-        refineGold.set_textColor(var160);
+        color3 = (notEnoughMoney ? cast(Text.COLORS.get("LO"), Int) : cast(Text.COLORS.get("GO"), Int));
+        refineGold.set_textColor(color3);
         return;
     };
         choiceFlow.onBeforeReflow = () -> {
         rerollFlow.reflow();
         refineFlow.reflow();
-        var var7: Int = Std.int(this.get_pixelScale() * 3.0);
-        choiceFlow.set_verticalSpacing(var7);
+        var n: Int = Std.int(this.get_pixelScale() * 3.0);
+        choiceFlow.set_verticalSpacing(n);
         return;
     };
         itemFlow.onBeforeReflow = () -> {
         choiceFlow.reflow();
-        var var7: Int = Std.int(this.get_pixelScale() * 3.0);
-        itemFlow.set_horizontalSpacing(var7);
+        var n: Int = Std.int(this.get_pixelScale() * 3.0);
+        itemFlow.set_horizontalSpacing(n);
         icon.onResize();
         return;
     };
@@ -665,10 +665,10 @@ class ForgeUnderground extends Process {
             var retries: Int = 50;
             while (true) {
                 ig.generateStats(i, Main.ME.user, up + cast(bonusUpLevel, Int), legendary, colorless, keptAffixes);
-                var var54: Int;
-                var54 = retries;
+                var retries2: Int;
+                retries2 = retries;
                 retries--;
-                if (var54 > 0 && i.getAffixSimilarityRatio(original) >= 0.7) {
+                if (retries2 > 0 && i.getAffixSimilarityRatio(original) >= 0.7) {
                     continue;
                 }
                 break;
@@ -680,22 +680,22 @@ class ForgeUnderground extends Process {
         } else {
             var aff: Int = i.getMiscAffixCount();
             i.addAffix("QualityUp");
-            var var66: Int = i.getMiscAffixCount() - aff;
-            if (var66 > 0) {
-                var var10: Array<String>;
-                var10 = ([] : Array<String>);
-                for (var75 in i.affixes) {
+            var n: Int = i.getMiscAffixCount() - aff;
+            if (n > 0) {
+                var list: Array<String>;
+                list = ([] : Array<String>);
+                for (affixe in i.affixes) {
                     var dataAffix2: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataAffix2 = Data.affix;
                     var byId3: haxe.ds.StringMap<Dynamic>;
                     byId3 = dataAffix2.byId;
-                    if ((cast dataAffix2.byId.get(var75) : Rows.AffixRow).group == 3) {
-                        var10.push(var75);
+                    if ((cast dataAffix2.byId.get(affixe) : Rows.AffixRow).group == 3) {
+                        list.push(affixe);
                     }
                 }
                 var containAvancedAffix: Bool;
-                containAvancedAffix = var10.length > 0;
-                ig.tryAddAffixes(i, var66, i.hasAffix("Legendary"), false, containAvancedAffix);
+                containAvancedAffix = list.length > 0;
+                ig.tryAddAffixes(i, n, i.hasAffix("Legendary"), false, containAvancedAffix);
             }
         }
         pr.Game.ME.hero.onEquipedItemsChange(true);
@@ -724,32 +724,32 @@ class ForgeUnderground extends Process {
 
     public function select(instant: Bool, scroll: Bool = true): Void {
         var cursor2: h2d.ScaleGrid = this.cursor;
-        var var17: Bool;
+        var flag: Bool;
         if (this.choices.length != 0) {
-            var var65: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
-            for (var14 in this.choices) {
-                if (!var14.isDisabled) {
-                    var65.push(var14);
+            var fn: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            for (choice in this.choices) {
+                if (!choice.isDisabled) {
+                    fn.push(choice);
                 }
             }
-            var17 = var65.length == 0;
+            flag = fn.length == 0;
         } else {
-            var17 = true;
+            flag = true;
         }
-        cursor2.set_visible(!var17);
-        var var19: Bool;
+        cursor2.set_visible(!flag);
+        var flag2: Bool;
         if (this.choices.length != 0) {
-            var var80: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
-            for (var85 in this.choices) {
-                if (!var85.isDisabled) {
-                    var80.push(var85);
+            var fn2: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }> = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+            for (choice2 in this.choices) {
+                if (!choice2.isDisabled) {
+                    fn2.push(choice2);
                 }
             }
-            var19 = var80.length == 0;
+            flag2 = fn2.length == 0;
         } else {
-            var19 = true;
+            flag2 = true;
         }
-        if (var19) {
+        if (flag2) {
             return;
         }
         if (this.currentIdx < 0) {
@@ -761,24 +761,24 @@ class ForgeUnderground extends Process {
         this.tw.completeAll();
         if (this.choices[this.currentIdx] != null) {
             var pt: h2d.col.Point = this.cursor.parent.globalToLocal(this.choices[this.currentIdx].f.localToGlobal(null));
-            var var24: h2d.Tile = (this.choices[this.currentIdx].canBeUsed() ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
-            this.cursor.tile = var24;
+            var tile: h2d.Tile = (this.choices[this.currentIdx].canBeUsed() ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
+            this.cursor.tile = tile;
             var cursor4: h2d.ScaleGrid = this.cursor;
-            var var133: Float = pt.x - Std.int(this.get_pixelScale() * 3.0);
-            var var138: Float = pt.y - Std.int(this.get_pixelScale() * 3.0);
-            cursor4.x = var133;
-            cursor4.y = var138;
+            var x: Float = pt.x - Std.int(this.get_pixelScale() * 3.0);
+            var y: Float = pt.y - Std.int(this.get_pixelScale() * 3.0);
+            cursor4.x = x;
+            cursor4.y = y;
             var cursor5: h2d.ScaleGrid = this.cursor;
             var fBox: UIBox = this.choices[this.currentIdx].f.box;
-            var var157: Int = fBox.wid + Std.int(fBox.padH * fBox.get_pixelScale()) * 2;
-            var var162: Int = Std.int(this.get_pixelScale() * 6.0);
-            var pixelScale: Float = (var157 + var162) / this.get_pixelScale();
+            var n: Int = fBox.wid + Std.int(fBox.padH * fBox.get_pixelScale()) * 2;
+            var n2: Int = Std.int(this.get_pixelScale() * 6.0);
+            var pixelScale: Float = (n + n2) / this.get_pixelScale();
             cursor5.set_width(Std.int(pixelScale));
             var cursor3: h2d.ScaleGrid = this.cursor;
             var fBox2: UIBox = this.choices[this.currentIdx].f.box;
-            var var184: Int = fBox2.hei + Std.int(fBox2.padV * fBox2.get_pixelScale()) * 2;
-            var var189: Int = Std.int(this.get_pixelScale() * 6.0);
-            var pixelScale2: Float = (var184 + var189) / this.get_pixelScale();
+            var n3: Int = fBox2.hei + Std.int(fBox2.padV * fBox2.get_pixelScale()) * 2;
+            var n4: Int = Std.int(this.get_pixelScale() * 6.0);
+            var pixelScale2: Float = (n3 + n4) / this.get_pixelScale();
             cursor3.set_height(Std.int(pixelScale2));
             this.choices[this.currentIdx].onSelect();
             var newY: Float = this.choicesFlow.y;
@@ -786,8 +786,8 @@ class ForgeUnderground extends Process {
             var _tween: Tween;
             if (scroll) {
                 var fBox3: UIBox = this.choices[this.currentIdx].f.box;
-                var var234: Float = newY + ptY + (fBox3.hei + Std.int(fBox3.padV * fBox3.get_pixelScale()) * 2);
-                if (this.choiceMask.height * 0.75 < var234 && -(this.choicesFlow.get_outerHeight() - this.choiceMask.height) < newY) {
+                var value: Float = newY + ptY + (fBox3.hei + Std.int(fBox3.padV * fBox3.get_pixelScale()) * 2);
+                if (this.choiceMask.height * 0.75 < value && -(this.choicesFlow.get_outerHeight() - this.choiceMask.height) < newY) {
                     var fBox4: UIBox = this.choices[this.currentIdx].f.box;
                     newY = -(ptY + (fBox4.hei + Std.int(fBox4.padV * fBox4.get_pixelScale()) * 2) - this.choiceMask.height * 0.75);
                 } else {
@@ -802,8 +802,8 @@ class ForgeUnderground extends Process {
                     newY = 0.0;
                 }
                 if (instant) {
-                    var choicesFlow2: h2d.Flow = this.choicesFlow;
-                    choicesFlow2.y = newY;
+                    var choicesFlow: h2d.Flow = this.choicesFlow;
+                    choicesFlow.y = newY;
                 } else {
                     var tw2: Tweenie = this.tw;
                     var layoutKey: String = "ts_speedCursor";
@@ -818,8 +818,8 @@ class ForgeUnderground extends Process {
                 }
             } else {
                 var fBox5: UIBox = this.choices[this.currentIdx].f.box;
-                var var333: Float = newY + ptY + (fBox5.hei + Std.int(fBox5.padV * fBox5.get_pixelScale()) * 2);
-                if (this.choiceMask.height < var333 && -(this.choicesFlow.get_outerHeight() - this.choiceMask.height) < newY) {
+                var value2: Float = newY + ptY + (fBox5.hei + Std.int(fBox5.padV * fBox5.get_pixelScale()) * 2);
+                if (this.choiceMask.height < value2 && -(this.choicesFlow.get_outerHeight() - this.choiceMask.height) < newY) {
                     var fBox6: UIBox = this.choices[this.currentIdx].f.box;
                     var targetY: Float = -(ptY + (fBox6.hei + Std.int(fBox6.padV * fBox6.get_pixelScale()) * 2) - this.choiceMask.height);
                     newY = targetY;
@@ -852,13 +852,13 @@ class ForgeUnderground extends Process {
             }
             var tw5: Tweenie = this.tw;
             var boxScrollerY: Float = this.boxScroller.y;
-            var boxScroller2: UIBox = this.boxScroller;
-            var hei2: Int = boxScroller2.hei;
-            var var422: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
+            var boxScroller: UIBox = this.boxScroller;
+            var hei: Int = boxScroller.hei;
+            var value3: Float = boxScroller.padV * boxScroller.get_pixelScale();
             _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY + (hei2 + Std.int(var422) * 2) * -(newY / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), 200.0);
+    }, null, boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), 200.0);
         }
     }
 
@@ -908,47 +908,47 @@ class ForgeUnderground extends Process {
         this.count.onResize();
         this.fCount.reflow();
         {
-            var fCount2: h2d.Flow = this.fCount;
-            var var85: Float = this.fControlLabel.x + this.fControlLabel.get_outerWidth() - this.fCount.get_outerWidth();
-            var var94: Float = this.fControlLabel.y - this.fCount.get_outerHeight() - Std.int(this.get_pixelScale() * 10.0);
-            fCount2.posChanged = true;
-            @:bypassAccessor fCount2.x = var85;
-            fCount2.posChanged = true;
-            @:bypassAccessor fCount2.y = var94;
+            var fCount: h2d.Flow = this.fCount;
+            var x: Float = this.fControlLabel.x + this.fControlLabel.get_outerWidth() - this.fCount.get_outerWidth();
+            var y: Float = this.fControlLabel.y - this.fCount.get_outerHeight() - Std.int(this.get_pixelScale() * 10.0);
+            fCount.posChanged = true;
+            @:bypassAccessor fCount.x = x;
+            fCount.posChanged = true;
+            @:bypassAccessor fCount.y = y;
         }
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var var98: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var rtGui737 = "co_windowWid";
         var v02: Null<Float> = (cast Data.gui.byId.get(rtGui737) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + rtGui737;
         }
-        fb2.set_minWidth(fb3.set_maxWidth(Std.int(var98 * (cast(v02, Float) * 0.01))));
+        fb2.set_minWidth(fb3.set_maxWidth(Std.int(customStageWidth * (cast(v02, Float) * 0.01))));
         for (c in this.choices) {
             c.f.reflow();
         }
         this.choicesFlow.reflow();
-        var var115: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var rtGui1391 = "co_windowWid";
         var v03: Null<Float> = (cast Data.gui.byId.get(rtGui1391) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + rtGui1391;
         }
-        var var129: Int = Std.int(var115 * (cast(v03, Float) * 0.01));
+        var width: Int = Std.int(customStageWidth2 * (cast(v03, Float) * 0.01));
         var interactive2: h2d.Interactive = this.interactive;
-        interactive2.width = this.choiceMask.width = var129;
-        var var141: Int = (this.choicesFlow.get_outerHeight() < Std.int(this.get_pixelScale() * 147.0) ? Std.int(this.get_pixelScale() * 147.0) : Std.int(this.get_pixelScale() * 200.0));
+        interactive2.width = this.choiceMask.width = width;
+        var height: Int = (this.choicesFlow.get_outerHeight() < Std.int(this.get_pixelScale() * 147.0) ? Std.int(this.get_pixelScale() * 147.0) : Std.int(this.get_pixelScale() * 200.0));
         var interactive3: h2d.Interactive = this.interactive;
-        interactive3.height = this.choiceMask.height = var141;
+        interactive3.height = this.choiceMask.height = height;
         this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), this.choiceMask.height * 0.9);
         {
             {
                 var boxScroller2: UIBox = this.boxScroller;
                 var boxScroller3: UIBox = this.boxScroller;
-                var var167: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 0.5;
+                var x2: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 0.5;
                 boxScroller2.posChanged = true;
-                @:bypassAccessor boxScroller2.x = var167;
+                @:bypassAccessor boxScroller2.x = x2;
                 boxScroller2.posChanged = true;
                 @:bypassAccessor boxScroller2.y = this.choiceMask.height * 0.05;
             }
@@ -964,25 +964,25 @@ class ForgeUnderground extends Process {
                 var sliderScroller3: HSprite = this.sliderScroller;
                 var boxScrollerX: Float = this.boxScroller.x;
                 var boxScroller4: UIBox = this.boxScroller;
-                var var194: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+                var x3: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
                 sliderScroller3.posChanged = true;
-                @:bypassAccessor sliderScroller3.x = var194;
+                @:bypassAccessor sliderScroller3.x = x3;
                 sliderScroller3.posChanged = true;
-                var var47: Float = this.boxScroller.y;
-                @:bypassAccessor sliderScroller3.y = var47;
+                var y2: Float = this.boxScroller.y;
+                @:bypassAccessor sliderScroller3.y = y2;
                 this.boxScroller.set_visible(this.sliderScroller.set_visible(this.choicesFlow.get_outerHeight() > this.choiceMask.height));
             }
-            var var47:Float;
-        var choicesFlow2: h2d.Flow = this.choicesFlow;
+            var y2:Float;
+        var choicesFlow: h2d.Flow = this.choicesFlow;
             var outerHeight: Int = this.choicesFlow.get_outerHeight();
             if (this.choiceMask.height < outerHeight) {
                 var boxScroller5: UIBox = this.boxScroller;
-                var47 = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(this.get_pixelScale() * 10.0);
+                y2 = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(this.get_pixelScale() * 10.0);
             } else {
-                var47 = 0.0;
+                y2 = 0.0;
             }
-            choicesFlow2.posChanged = true;
-            @:bypassAccessor choicesFlow2.x = var47;
+            choicesFlow.posChanged = true;
+            @:bypassAccessor choicesFlow.x = y2;
         }
         if (this.emptyText != null) {
             var emptyText3: Text = this.emptyText;
@@ -993,66 +993,66 @@ class ForgeUnderground extends Process {
             var emptyText4: Text = this.emptyText;
             var choiceMaskHeight: Int = this.choiceMask.height;
             var emptyText2: Text = this.emptyText;
-            var var245: Int = Std.int(emptyText2.get_textHeight() * emptyText2.scaleY);
-            var ctlY:Float = choiceMaskHeight - var245 >> 1;
+            var n: Int = Std.int(emptyText2.get_textHeight() * emptyText2.scaleY);
+            var ctlY:Float = choiceMaskHeight - n >> 1;
             emptyText4.posChanged = true;
             @:bypassAccessor emptyText4.y = ctlY;
         }
         this.title.onResize();
-        var var256: Int = Std.int(this.get_pixelScale() * 5.0);
-        this.fb.getProperties(this.title).paddingBottom = var256;
+        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        this.fb.getProperties(this.title).paddingBottom = paddingBottom;
         this.subText.onResize();
-        var var264: Int = Std.int(this.get_pixelScale() * 10.0);
+        var paddingBottom2: Int = Std.int(this.get_pixelScale() * 10.0);
         var properties: h2d.Flow.FlowProperties = this.fb.getProperties(this.subText);
-        properties.paddingTop = this.fb.getProperties(this.subText).paddingBottom = var264;
+        properties.paddingTop = this.fb.getProperties(this.subText).paddingBottom = paddingBottom2;
         {
             var line3: HSprite = this.line;
             var fbMinWidth: Null<Int> = this.fb.minWidth;
 
             var ctlGap = this.get_pixelScale() * 12.0;
-            var var278: Int = cast(fbMinWidth, Int) - Std.int(ctlGap);
+            var n2: Int = cast(fbMinWidth, Int) - Std.int(ctlGap);
             var line2: HSprite = this.line;
-            var var61: h2d.col.IPoint;
+            var iPoint: h2d.col.IPoint;
             if (!line2.destroyed && line2.lib != null && line2.groupName != null && line2.frameData != null) {
-                var frameData2: FrameData = line2.frameData;
-                line2.rawTile.setPosition(frameData2.x, frameData2.y);
-                line2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var var47Line: Float = frameData2.realX;
-                var realY2: Float = frameData2.realY;
-                var realWid2: Float = frameData2.realWid;
-                var realHei2: Float = frameData2.realHei;
-                var61 = new h2d.col.IPoint();
+                var frameData: FrameData = line2.frameData;
+                line2.rawTile.setPosition(frameData.x, frameData.y);
+                line2.rawTile.setSize(frameData.wid, frameData.hei);
+                var realX: Float = frameData.realX;
+                var realY2: Float = frameData.realY;
+                var realWid: Float = frameData.realWid;
+                var realHei: Float = frameData.realHei;
+                iPoint = new h2d.col.IPoint();
                 var ctlPivot = line2.pivot;
                 if (!ctlPivot.isUndefined && !ctlPivot.usingFactor) {
-                    @:bypassAccessor var61.x = -Std.int(line2.pivot.coordX + var47Line);
-                    @:bypassAccessor var61.y = -Std.int(line2.pivot.coordY + realY2);
+                    @:bypassAccessor iPoint.x = -Std.int(line2.pivot.coordX + realX);
+                    @:bypassAccessor iPoint.y = -Std.int(line2.pivot.coordY + realY2);
                 } else {
                     var ctlPivot = line2.pivot;
                     if (!ctlPivot.isUndefined && ctlPivot.usingFactor) {
-                        @:bypassAccessor var61.x = -Std.int(realWid2 * line2.pivot.centerFactorX + var47Line);
-                        @:bypassAccessor var61.y = -Std.int(realHei2 * line2.pivot.centerFactorY + realY2);
+                        @:bypassAccessor iPoint.x = -Std.int(realWid * line2.pivot.centerFactorX + realX);
+                        @:bypassAccessor iPoint.y = -Std.int(realHei * line2.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
-                var var47Line: Float = line2.rawTile.width;
+                var realX: Float = line2.rawTile.width;
                 var rawTileHeight: Float = line2.rawTile.height;
-                var61 = new h2d.col.IPoint();
+                iPoint = new h2d.col.IPoint();
                 var ctlPivot = line2.pivot;
                 if (!ctlPivot.isUndefined && !ctlPivot.usingFactor) {
-                    @:bypassAccessor var61.x = -Std.int(line2.pivot.coordX);
-                    @:bypassAccessor var61.y = -Std.int(line2.pivot.coordY);
+                    @:bypassAccessor iPoint.x = -Std.int(line2.pivot.coordX);
+                    @:bypassAccessor iPoint.y = -Std.int(line2.pivot.coordY);
                 } else {
                     var ctlPivot = line2.pivot;
                     if (!ctlPivot.isUndefined && ctlPivot.usingFactor) {
-                        @:bypassAccessor var61.x = -Std.int(var47Line * line2.pivot.centerFactorX);
-                        @:bypassAccessor var61.y = -Std.int(rawTileHeight * line2.pivot.centerFactorY);
+                        @:bypassAccessor iPoint.x = -Std.int(realX * line2.pivot.centerFactorX);
+                        @:bypassAccessor iPoint.y = -Std.int(rawTileHeight * line2.pivot.centerFactorY);
                     }
                 }
             }
-            line2.rawTile.dx = var61.x;
-            line2.rawTile.dy = var61.y;
+            line2.rawTile.dx = iPoint.x;
+            line2.rawTile.dy = iPoint.y;
             line3.posChanged = true;
-            @:bypassAccessor line3.scaleX = var278 / line2.rawTile.width;
+            @:bypassAccessor line3.scaleX = n2 / line2.rawTile.width;
             }
         {
             var line4: HSprite = this.line;
@@ -1064,33 +1064,33 @@ class ForgeUnderground extends Process {
         this.fb.reflow();
         {
             var fb4: FlowBox = this.fb;
-            var var368: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var47:Float = var368 - this.fb.get_outerWidth() >> 1;
-            var var382: Float = Std.int(this.fCount.y - this.fb.get_outerHeight()) >> 1;
+            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var y2:Float = customStageWidth3 - this.fb.get_outerWidth() >> 1;
+            var y3: Float = Std.int(this.fCount.y - this.fb.get_outerHeight()) >> 1;
             fb4.posChanged = true;
-            @:bypassAccessor fb4.x = var47;
+            @:bypassAccessor fb4.x = y2;
             fb4.posChanged = true;
-            @:bypassAccessor fb4.y = var382;
+            @:bypassAccessor fb4.y = y3;
         }
         if (this.itemDesc != null) {
             this.itemDesc.onResize(cast -1, this.choiceMask.height);
             var itemDesc2: NewItemDesc = this.itemDesc;
             var fbBox: UIBox = this.fb.box;
-            var var404: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2 - this.itemDesc.wid;
+            var n3: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2 - this.itemDesc.wid;
             var fbPaddingRight: Int = this.fb.paddingRight;
-            var ctlX:Float = var404 - fbPaddingRight;
+            var ctlX:Float = n3 - fbPaddingRight;
             itemDesc2.posChanged = true;
             @:bypassAccessor itemDesc2.x = ctlX;
             var itemDesc3: NewItemDesc = this.itemDesc;
             itemDesc3.posChanged = true;
             @:bypassAccessor itemDesc3.y = this.fBars.y;
         }
-        var cursor2: h2d.ScaleGrid = this.cursor;
+        var cursor: h2d.ScaleGrid = this.cursor;
         var pixelScale4: Float = this.get_pixelScale();
-        cursor2.posChanged = true;
-        @:bypassAccessor cursor2.scaleX = pixelScale4;
-        cursor2.posChanged = true;
-        @:bypassAccessor cursor2.scaleY = pixelScale4;
+        cursor.posChanged = true;
+        @:bypassAccessor cursor.scaleX = pixelScale4;
+        cursor.posChanged = true;
+        @:bypassAccessor cursor.scaleY = pixelScale4;
         this.select(true);
     }
 
@@ -1108,47 +1108,47 @@ class ForgeUnderground extends Process {
     public override function update(): Void {
         super.update();
         if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
-            var var15: Bool;
+            var flag: Bool;
             if (this.choices.length != 0) {
-                var var104: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>;
-                var104 = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
-                for (var13 in this.choices) {
-                    if (!var13.isDisabled) {
-                        var104.push(var13);
+                var fn: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>;
+                fn = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
+                for (choice in this.choices) {
+                    if (!choice.isDisabled) {
+                        fn.push(choice);
                     }
                 }
-                var15 = var104.length == 0;
+                flag = fn.length == 0;
             } else {
-                var15 = true;
+                flag = true;
             }
-            if (!var15) {
-                var var207: Bool;
+            if (!flag) {
+                var isPressedDir: Bool;
                 if (!this.currentIsLast()) {
                     var controller5: tool.Controller.ControllerAccess;
                     controller5 = this.controller;
                     var rtInputAction1100: Int = 12;
-                    var var200: Bool = controller5.isDownDir(12);
-                    var207 = var200 && !this.cd.fastCheck.exists(54525952);
+                    var isDownDir: Bool = controller5.isDownDir(12);
+                    isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
                 } else {
                     var controller6: tool.Controller.ControllerAccess;
                     controller6 = this.controller;
                     var rtInputAction3499: Int = 12;
-                    var207 = controller6.isPressedDir(12);
+                    isPressedDir = controller6.isPressedDir(12);
                 }
-                if (var207) {
+                if (isPressedDir) {
                     if (!Math.isNaN(this.cBaseX)) {
                         var cd2: Cooldown;
                         cd2 = this.cd;
-                        for (var34 in cd2.cdList) {
-                            if (var34.k == 75497472) {
+                        for (item in cd2.cdList) {
+                            if (item.k == 75497472) {
                                 var cdList2: Array<CdInst>;
                                 cdList2 = cast cd2.cdList;
-                                cd2.cdList.remove(var34);
-                                var34.frames = 0.0;
-                                var34.cb = null;
+                                cd2.cdList.remove(item);
+                                item.frames = 0.0;
+                                item.cb = null;
                                 var k2: Int;
-                                k2 = var34.k;
-                                cd2.fastCheck.remove(var34.k);
+                                k2 = item.k;
+                                cd2.fastCheck.remove(item.k);
                                 break;
                             }
                         }
@@ -1174,33 +1174,33 @@ class ForgeUnderground extends Process {
                     cdRecv1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
                     this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
                 }
-                var var553: Bool;
+                var isPressedDir2: Bool;
                 if (!this.currentIsFirst()) {
                     var controller7: tool.Controller.ControllerAccess;
                     controller7 = this.controller;
                     var rtInputAction7953: Int = 10;
-                    var var546: Bool = controller7.isDownDir(10);
-                    var553 = var546 && !this.cd.fastCheck.exists(54525952);
+                    var isDownDir2: Bool = controller7.isDownDir(10);
+                    isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
                 } else {
                     var controller8: tool.Controller.ControllerAccess;
                     controller8 = this.controller;
                     var rtInputAction10357: Int = 10;
-                    var553 = controller8.isPressedDir(10);
+                    isPressedDir2 = controller8.isPressedDir(10);
                 }
-                if (var553) {
+                if (isPressedDir2) {
                     if (!Math.isNaN(this.cBaseX)) {
                         var cd5: Cooldown;
                         cd5 = this.cd;
-                        for (var661 in cd5.cdList) {
-                            if (var661.k == 75497472) {
+                        for (item2 in cd5.cdList) {
+                            if (item2.k == 75497472) {
                                 var cdList3: Array<CdInst>;
                                 cdList3 = cast cd5.cdList;
-                                cd5.cdList.remove(var661);
-                                var661.frames = 0.0;
-                                var661.cb = null;
+                                cd5.cdList.remove(item2);
+                                item2.frames = 0.0;
+                                item2.cb = null;
                                 var k3: Int;
-                                k3 = var661.k;
-                                cd5.fastCheck.remove(var661.k);
+                                k3 = item2.k;
+                                cd5.fastCheck.remove(item2.k);
                                 break;
                             }
                         }
@@ -1229,66 +1229,66 @@ class ForgeUnderground extends Process {
                 var controller9: tool.Controller.ControllerAccess;
                 controller9 = this.controller;
                 var rtInputAction14677: Int = 12;
-                var var910: Bool = controller9.isDownDir(12);
-                var var1012: Bool;
-                if (!var910) {
+                var isDownDir3: Bool = controller9.isDownDir(12);
+                var flag2: Bool;
+                if (!isDownDir3) {
                     var controller2: tool.Controller.ControllerAccess;
                     controller2 = this.controller;
                     var rtInputAction16953: Int = 10;
-                    var var1009: Bool = controller2.isDownDir(10);
-                    var1012 = !var1009;
+                    var isDownDir4: Bool = controller2.isDownDir(10);
+                    flag2 = !isDownDir4;
                 } else {
-                    var1012 = false;
+                    flag2 = false;
                 }
-                if (var1012) {
+                if (flag2) {
                     var cd8: Cooldown;
                     cd8 = this.cd;
-                    for (var1019 in cd8.cdList) {
-                        if (var1019.k == 218103808) {
+                    for (item3 in cd8.cdList) {
+                        if (item3.k == 218103808) {
                             var cdList4: Array<CdInst>;
                             cdList4 = cast cd8.cdList;
-                            cd8.cdList.remove(var1019);
-                            var1019.frames = 0.0;
-                            var1019.cb = null;
+                            cd8.cdList.remove(item3);
+                            item3.frames = 0.0;
+                            item3.cb = null;
                             var k4: Int;
-                            k4 = var1019.k;
-                            cd8.fastCheck.remove(var1019.k);
+                            k4 = item3.k;
+                            cd8.fastCheck.remove(item3.k);
                             break;
                         }
                     }
                 }
-                var var1116: Bool;
+                var isPressed: Bool;
                 if (this.choices[this.currentIdx] != null) {
                     var controller10: tool.Controller.ControllerAccess;
                     controller10 = this.controller;
                     var rtInputAction20196: Int = 14;
-                    var1116 = controller10.isPressed(14);
+                    isPressed = controller10.isPressed(14);
                 } else {
-                    var1116 = false;
+                    isPressed = false;
                 }
-                if (var1116) {
+                if (isPressed) {
                     this.onValidate();
                 }
                 var controller11: tool.Controller.ControllerAccess;
                 controller11 = this.controller;
                 var rtInputAction22545: Int = 27;
-                var var1200: Bool = controller11.isDown(27);
-                var var1391: Bool;
-                if (!var1200) {
+                var isDown: Bool = controller11.isDown(27);
+                var flag3: Bool;
+                if (!isDown) {
                     var controller3: tool.Controller.ControllerAccess;
                     controller3 = this.controller;
-                    var var1205: Int;
-                    var1205 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                    var n: Int;
+                    n = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks: Array<Int>;
                     cameraSticks = controller3.getCameraSticks(true);
                     var rightDeadZone2: Null<Float>;
                     rightDeadZone2 = controller3.rightDeadZone;
-                    var var1223: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, var1205);
-                    var1391 = var1223 < 0.0;
+                    var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, n);
+                    flag3 = axisValue < 0.0;
                 } else {
-                    var1391 = true;
+                    flag3 = true;
                 }
-                if (var1391) {
+                if (flag3) {
                     var itemDesc2: NewItemDesc;
                     itemDesc2 = this.itemDesc;
                     if (((itemDesc2.scrollableMask == null ? false : itemDesc2.scrollableContentHeight > itemDesc2.scrollableMask.height))) {
@@ -1311,23 +1311,23 @@ class ForgeUnderground extends Process {
                 var controller12: tool.Controller.ControllerAccess;
                 controller12 = this.controller;
                 var rtInputAction33382: Int = 26;
-                var var1505: Bool = controller12.isDown(26);
-                var var1718: Bool;
-                if (!var1505) {
+                var isDown2: Bool = controller12.isDown(26);
+                var flag4: Bool;
+                if (!isDown2) {
                     var controller4: tool.Controller.ControllerAccess;
                     controller4 = this.controller;
-                    var var1513: Int;
-                    var1513 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                    var n2: Int;
+                    n2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks2: Array<Int>;
                     cameraSticks2 = controller4.getCameraSticks(true);
                     var rightDeadZone3: Null<Float>;
                     rightDeadZone3 = controller4.rightDeadZone;
-                    var var1532: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, var1513);
-                    var1718 = var1532 > 0.0;
+                    var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, n2);
+                    flag4 = axisValue2 > 0.0;
                 } else {
-                    var1718 = true;
+                    flag4 = true;
                 }
-                if (var1718) {
+                if (flag4) {
                     var itemDesc3: NewItemDesc;
                     itemDesc3 = this.itemDesc;
                     if (((itemDesc3.scrollableMask == null ? false : itemDesc3.scrollableContentHeight > itemDesc3.scrollableMask.height))) {
@@ -1350,17 +1350,17 @@ class ForgeUnderground extends Process {
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction44229: Int = 16;
-            var var1835: Bool = controller13.isPressed(16);
-            if (var1835) {
+            var isPressed2: Bool = controller13.isPressed(16);
+            if (isPressed2) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
 
-                this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(var1: Dynamic): Void { this.fCount.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
+                this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(alpha: Dynamic): Void { this.fCount.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
 
-                this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
+                this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
 
-                this.tw.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
+                this.tw.create_(function(): Dynamic { return this.fb.y; }, function(alpha: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(var1, Float);
+        arg0Fb.y = cast(alpha, Float);
     }, null, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
@@ -1380,15 +1380,15 @@ class ForgeUnderground extends Process {
         super.postUpdate();
         if (this.cd.fastCheck.exists(75497472)) {
             var f2: FlowBox = this.choices[this.currentIdx].f;
-            var var29: Float = this.cBaseX + Math.cos(this.ftime / 1.25) * 10.0;
-            f2.x = var29;
+            var x: Float = this.cBaseX + Math.cos(this.ftime / 1.25) * 10.0;
+            f2.x = x;
         }
-        var var33: Float = this.ftime * 0.1;
+        var value: Float = this.ftime * 0.1;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }
-        var var39: Float = 0.2 * Math.cos(var33 * cast(v02, Float));
-        this.cursor.alpha = 0.8 + var39;
+        var value2: Float = 0.2 * Math.cos(value * cast(v02, Float));
+        this.cursor.alpha = 0.8 + value2;
     }
 }

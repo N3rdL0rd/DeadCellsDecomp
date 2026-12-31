@@ -11,19 +11,19 @@ class ItemPool {
 
     public function new(a: Array<Rows.ItemRow2>, rseed: Rand) {
         this.rseed = rseed;
-        var var3: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
-        for (var11 in a) {
-            var3.push(tool.InventItem.fromItem(var11.id, null));
+        var inventItems: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
+        for (item in a) {
+            inventItems.push(tool.InventItem.fromItem(item.id, null));
         }
-        this.all = var3.copy();
+        this.all = inventItems.copy();
         this.cursor = 0;
         this.shuffle();
     }
 
     public function next(): tool.InventItem {
         var i: tool.InventItem = this.all[this.cursor++];
-        var cursor2: Int = this.cursor;
-        if (cursor2 >= this.all.length) {
+        var cursor: Int = this.cursor;
+        if (cursor >= this.all.length) {
             this.cursor = 0;
             this.shuffle();
         }
@@ -45,9 +45,9 @@ class ItemPool {
         var tries: Int = this.all.length * 2;
         while (tries > 0) {
             var i: tool.InventItem = this.next();
-            var var7: Bool;
-            var7 = cond(i);
-            if (var7) {
+            var cond2: Bool;
+            cond2 = cond(i);
+            if (cond2) {
                 return i.clone(false, null);
             }
             tries--;
@@ -70,10 +70,10 @@ class ItemPool {
         var tries: Int = 10;
         while (true) {
             Lib.shuffleVector((cast this.all : Array<Dynamic>), this.rseed.random);
-            var var18: Int;
-            var18 = tries;
+            var tries2: Int;
+            tries2 = tries;
             tries--;
-            if (var18 <= 0) {
+            if (tries2 <= 0) {
                 break;
             }
             if (this.all[0] != last) {

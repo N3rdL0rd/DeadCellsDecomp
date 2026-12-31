@@ -10,8 +10,8 @@ class VerticalPit extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var createNode2: RoomNode = super.createNode("Entrance", null, null, "start");
-        super.createExit("T_Giant", null, null, "end").set_parent(createNode2);
+        var createNode: RoomNode = super.createNode("Entrance", null, null, "start");
+        super.createExit("T_Giant", null, null, "end").set_parent(createNode);
         return this.nodes.get("start");
     }
 

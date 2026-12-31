@@ -42,12 +42,12 @@ class BossDoor extends en.inter.Door {
         this.locked = true;
         if (this.get_isADlcPLevel()) {
             this.bgFx = new HSprite(super.getLevelAtlas("prisonBossDoorSideFx"), "prisonBossDoorSideFx");
-            var bgFx2: HSprite = this.bgFx;
-            bgFx2.x = (this.cx + this.xr) * 24.0;
-            bgFx2.y = (this.cy + this.yr) * 24.0;
-            var loop2: AnimManager = this.bgFx.get_anim().play("prisonBossDoorSideFx", null, null).loop(null);
-            if (!loop2.destroyed && loop2.stack.length > 0) {
-                loop2.stack[loop2.stack.length - 1].speed = 0.2;
+            var bgFx: HSprite = this.bgFx;
+            bgFx.x = (this.cx + this.xr) * 24.0;
+            bgFx.y = (this.cy + this.yr) * 24.0;
+            var loop: AnimManager = this.bgFx.get_anim().play("prisonBossDoorSideFx", null, null).loop(null);
+            if (!loop.destroyed && loop.stack.length > 0) {
+                loop.stack[loop.stack.length - 1].speed = 0.2;
             }
             var bgFxPivot: SpritePivot = this.bgFx.pivot;
             bgFxPivot.centerFactorX = 0.5;
@@ -62,9 +62,9 @@ class BossDoor extends en.inter.Door {
         super.open(dir, null, null);
         this.locked = false;
         if (this.bgFx != null) {
-            var bgFx2: HSprite = this.bgFx;
-            if (bgFx2 != null && bgFx2.parent != null) {
-                bgFx2.parent.removeChild(bgFx2);
+            var bgFx: HSprite = this.bgFx;
+            if (bgFx != null && bgFx.parent != null) {
+                bgFx.parent.removeChild(bgFx);
             }
             this.bgFx = null;
         }
@@ -73,9 +73,9 @@ class BossDoor extends en.inter.Door {
     public override function dispose(): Void {
         super.dispose();
         if (this.bgFx != null) {
-            var bgFx2: HSprite = this.bgFx;
-            if (bgFx2 != null && bgFx2.parent != null) {
-                bgFx2.parent.removeChild(bgFx2);
+            var bgFx: HSprite = this.bgFx;
+            if (bgFx != null && bgFx.parent != null) {
+                bgFx.parent.removeChild(bgFx);
             }
         }
     }

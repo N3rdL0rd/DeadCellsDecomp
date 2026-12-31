@@ -22,12 +22,12 @@ class VampireKiller extends tool.Cooldown.Weapon {
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.6);
         if (super.get_cycle() == 2) {
             this.owner._level.viewport.shakeS(0.5, 1.1, 0.2);
-            var map2: LevelMap = this.owner._level.map;
+            var map: LevelMap = this.owner._level.map;
             var owner4: en.Hero = this.owner;
-            var var68: Int = Std.int((owner4.cx + owner4.xr) * 24.0 / 24.0 + this.owner.dir * 4);
+            var n: Int = Std.int((owner4.cx + owner4.xr) * 24.0 / 24.0 + this.owner.dir * 4);
             var owner5: en.Hero = this.owner;
-            var var78: Int = Std.int((owner5.cy + owner5.yr) * 24.0 / 24.0);
-            var outOfBounds: Bool = var68 < 0 || var68 >= map2.wid || var78 < 0 || var78 >= map2.hei || map2.collisions[var68 + var78 * map2.wid] & 1 != 0;
+            var n2: Int = Std.int((owner5.cy + owner5.yr) * 24.0 / 24.0);
+            var outOfBounds: Bool = n < 0 || n >= map.wid || n2 < 0 || n2 >= map.hei || map.collisions[n + n2 * map.wid] & 1 != 0;
             if (outOfBounds) {
                 var owner2: en.Hero;
                 owner2 = this.owner;
@@ -37,30 +37,30 @@ class VampireKiller extends tool.Cooldown.Weapon {
             }
         }
         var owner6: en.Hero = this.owner;
-        var var119: Float = this.owner.dir * cast(super.get_curSkillInf().props.bump, Float);
+        var value: Float = this.owner.dir * cast(super.get_curSkillInf().props.bump, Float);
         if (owner6.life > 0 && !owner6.destroyed) {
-            var var124: Int = (var119 > 0.0 ? 1 : -1);
-            var var134: Float = 0.5 + (owner6.dx + owner6.bdx + (var119 < 0.0 ? -var119 : var119)) * 5.0;
-            var var136: Float;
+            var n3: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner6.dx + owner6.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner6.get_pf() == null) {
-                var136 = 0.0;
+                value3 = 0.0;
             } else {
-                var var140: Float;
-                var140 = owner6.cx + owner6.xr;
-                var var143: Int;
-                if (var124 == -1) {
-                    var143 = owner6.get_pf().left;
+                var value4: Float;
+                value4 = owner6.cx + owner6.xr;
+                var left: Int;
+                if (n3 == -1) {
+                    left = owner6.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner6.get_pf();
-                    var143 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var151: Float;
-                var151 = var140 - var143;
-                var136 = (var151 < 0.0 ? -var151 : var151);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var134 < var136) {
-                (cast owner6 : Entity).bump(var119, 0.0, true);
+            if (value2 < value3) {
+                (cast owner6 : Entity).bump(value, 0.0, true);
             }
         }
         this.owner.tryToPlayAtkSound();
@@ -70,8 +70,8 @@ class VampireKiller extends tool.Cooldown.Weapon {
         if (owner7._team == null) {
             e = null;
         } else {
-            var var158: tool.Team = owner7._team;
-            e = var158.opponentsIterator.reset(var158);
+            var team: tool.Team = owner7._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -87,33 +87,33 @@ class VampireKiller extends tool.Cooldown.Weapon {
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         super.dynOnAttackAnim(s, cinf);
         if (super.get_cycle() == 2) {
-            var owner2: en.Hero = this.owner;
-            var var21: Float = this.owner.dir * 0.2;
-            if (owner2.life > 0 && !owner2.destroyed) {
-                var var24: Int;
-                var24 = (var21 > 0.0 ? 1 : -1);
-                var var32: Float;
-                var32 = 0.5 + (owner2.dx + owner2.bdx + (var21 < 0.0 ? -var21 : var21)) * 5.0;
-                var var34: Float;
-                if (owner2.get_pf() == null) {
-                    var34 = 0.0;
+            var owner: en.Hero = this.owner;
+            var value: Float = this.owner.dir * 0.2;
+            if (owner.life > 0 && !owner.destroyed) {
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner.dx + owner.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
+                if (owner.get_pf() == null) {
+                    value3 = 0.0;
                 } else {
-                    var var38: Float;
-                    var38 = owner2.cx + owner2.xr;
-                    var var40: Int;
-                    if (var24 == -1) {
-                        var40 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner.cx + owner.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner.get_pf().left;
                     } else {
                         var pf: Platform;
-                        pf = owner2.get_pf();
-                        var40 = pf.left + pf.wid - 1 + 1;
+                        pf = owner.get_pf();
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var47: Float;
-                    var47 = var38 - var40;
-                    var34 = (var47 < 0.0 ? -var47 : var47);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var32 < var34) {
-                    (cast owner2 : Entity).bump(var21, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -126,8 +126,8 @@ class VampireKiller extends tool.Cooldown.Weapon {
         atk.setTag(2, e.affects[88].length > 0);
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
-            var var30: Float = atk.dirSourceToTarget() * 0.1 * e.getDiminishingFactor(54, 3, 6, null);
-            e.bump(var30, 0.0, null);
+            var value: Float = atk.dirSourceToTarget() * 0.1 * e.getDiminishingFactor(54, 3, 6, null);
+            e.bump(value, 0.0, null);
         }
     }
 

@@ -15,7 +15,7 @@ class HKeyFrames extends h2d.KeyFrames {
         for (animGroup in file.animation_groups) {
             var spr: h2d.Object;
             spr = new h2d.Object(this);
-            var var10 = {
+            var value = {
                 id: (cast((animGroup : Dynamic).group_id, Int)),
                 name: ((animGroup : Dynamic).group_name : String),
                 from: 0,
@@ -30,13 +30,13 @@ class HKeyFrames extends h2d.KeyFrames {
                 switch (animation.key_values.length) {
                     case 0:
                     case 1:
-                        super.apply(var10, animation);
+                        super.apply(value, animation);
                     default:
-                        super.apply(var10, animation);
-                        var10.animations.push(animation);
+                        super.apply(value, animation);
+                        value.animations.push(animation);
                 }
             }
-            this.layers.push(var10);
+            this.layers.push(value);
         }
     }
 

@@ -32,17 +32,17 @@ class RandomWeaponSpawner extends Entity {
             en.inter.RandomWeaponSpawner.lootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
         }
         this.allowSameItemKind = true;
-        var var62: Int = en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT;
-        var var31: Array<Float> = ([] : Array<Float>);
-        if (var62 > 0) {
-            var31[var62 - 1] = cast(null, Float);
+        var qualityLevelCount: Int = en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT;
+        var qualityProbabilities: Array<Float> = ([] : Array<Float>);
+        if (qualityLevelCount > 0) {
+            qualityProbabilities[qualityLevelCount - 1] = cast(null, Float);
         }
-        this.qualityProbabilities = var31;
-        var var71: Int = 0;
+        this.qualityProbabilities = qualityProbabilities;
+        var n: Int = 0;
         var qc: Int = en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT;
-        while (var71 < qc) {
-            var i: Int = var71;
-            var71++;
+        while (n < qc) {
+            var i: Int = n;
+            n++;
             this.qualityProbabilities[i] = 0.0;
         }
     }
@@ -86,8 +86,8 @@ class RandomWeaponSpawner extends Entity {
         decisionHelper.remove(function(element1) return !this.isUnique(element1));
         decisionHelper.score(function(element2) {
             element2;
-            var owner773 = this.rseed;
-            return owner773.rand();
+            var owner = this.rseed;
+            return owner.rand();
         });
         var itemToSpawn: tool.InventItem = decisionHelper.getBest();
         if (itemToSpawn != null) {
@@ -123,10 +123,10 @@ class RandomWeaponSpawner extends Entity {
         var newQual: Int = item.getUpgradeLevel();
         for (i in 0...en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT) {
             var prob: Float = this.qualityProbabilities[i];
-            var rseed2: Rand = this.rseed;
-            var seed2: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-            rseed2.seed = seed2;
-            var randValue: Float = ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0;
+            var rseed: Rand = this.rseed;
+            var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+            rseed.seed = seed;
+            var randValue: Float = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
             if (prob >= randValue) {
                 newQual++;
             }
@@ -150,13 +150,13 @@ class RandomWeaponSpawner extends Entity {
     public function getPossibleWeapons(): Dynamic {
         var allWeapons: Array<Rows.ItemRow2> = (cast (Data.item.all));
         if (pr.Game.ME.isBossRush()) {
-            var var8: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
-            for (var15 in allWeapons) {
-                if (!pr.Game.ME.bossRush.isItemDisabled(var15.id)) {
-                    var8.push(var15);
+            var items: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
+            for (allWeapon in allWeapons) {
+                if (!pr.Game.ME.bossRush.isItemDisabled(allWeapon.id)) {
+                    items.push(allWeapon);
                 }
             }
-            allWeapons = var8;
+            allWeapons = items;
         }
         return allWeapons;
     }

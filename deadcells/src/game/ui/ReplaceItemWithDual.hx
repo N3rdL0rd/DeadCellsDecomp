@@ -50,10 +50,10 @@ class ReplaceItemWithDual extends Process {
     public var closing: Bool;
 
     public function new(source: Entity, firstItem: tool.InventItem, secondItem: tool.InventItem, cb: ((Bool) -> Void)) {
-        var var46: String;
-        var var48: tool.InventItem;
-        var var55: tool.InventItem;
-        var var516: Int;
+        var enumParam: String;
+        var equippedWeaponOn: tool.InventItem;
+        var equippedWeaponOn2: tool.InventItem;
+        var customStageHeight: Int;
 
         this.showUIonDispose = true;
         super(Main.ME);
@@ -95,81 +95,81 @@ class ReplaceItemWithDual extends Process {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             switch (item3.kind) {
                 case Weapon(enumParam537):
-                    var46 = enumParam537;
+                    enumParam = enumParam537;
                 case Active(enumParam538):
-                    var46 = enumParam538;
+                    enumParam = enumParam538;
                 case Talisman(enumParam539):
-                    var46 = enumParam539;
+                    enumParam = enumParam539;
                 case BagItem(enumParam540):
-                    var46 = enumParam540;
+                    enumParam = enumParam540;
                 case __D_Passive:
-                    var46 = null;
+                    enumParam = null;
                 case Consumable(enumParam541):
-                    var46 = enumParam541;
+                    enumParam = enumParam541;
                 case PreciousLoot(enumParam542):
-                    var46 = enumParam542;
+                    enumParam = enumParam542;
                 case Meta(enumParam543):
-                    var46 = enumParam543;
+                    enumParam = enumParam543;
                 case Perk(enumParam544):
-                    var46 = enumParam544;
+                    enumParam = enumParam544;
                 case Skin(enumParam545):
-                    var46 = enumParam545;
+                    enumParam = enumParam545;
                 case Head(enumParam546):
-                    var46 = enumParam546;
+                    enumParam = enumParam546;
                 case Aspect(enumParam547):
-                    var46 = enumParam547;
+                    enumParam = enumParam547;
                 case BossRushStatueUnlock(enumParam548):
-                    var46 = enumParam548;
+                    enumParam = enumParam548;
             }
-            item3._itemData = dataItem.byId.get(var46);
+            item3._itemData = dataItem.byId.get(enumParam);
         }
-        var var172: Rows.ItemRow2 = (cast item3._itemData);
-        if (var172.group == 4 || var172.group == 5 || var172.group == 6) {
-            var48 = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);
+        var itemData: Rows.ItemRow2 = (cast item3._itemData);
+        if (itemData.group == 4 || itemData.group == 5 || itemData.group == 6) {
+            equippedWeaponOn = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);
         } else {
-            var48 = pr.Game.ME.hero.inventory.getActiveOn(1);
+            equippedWeaponOn = pr.Game.ME.hero.inventory.getActiveOn(1);
         }
-        this.iiLeft = var48;
+        this.iiLeft = equippedWeaponOn;
         var item4: tool.InventItem = this.item;
         if (item4._itemData == null) {
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             switch (item4.kind) {
                 case Weapon(enumParam549):
-                    var46 = enumParam549;
+                    enumParam = enumParam549;
                 case Active(enumParam550):
-                    var46 = enumParam550;
+                    enumParam = enumParam550;
                 case Talisman(enumParam551):
-                    var46 = enumParam551;
+                    enumParam = enumParam551;
                 case BagItem(enumParam552):
-                    var46 = enumParam552;
+                    enumParam = enumParam552;
                 case __D_Passive:
-                    var46 = null;
+                    enumParam = null;
                 case Consumable(enumParam553):
-                    var46 = enumParam553;
+                    enumParam = enumParam553;
                 case PreciousLoot(enumParam554):
-                    var46 = enumParam554;
+                    enumParam = enumParam554;
                 case Meta(enumParam555):
-                    var46 = enumParam555;
+                    enumParam = enumParam555;
                 case Perk(enumParam556):
-                    var46 = enumParam556;
+                    enumParam = enumParam556;
                 case Skin(enumParam557):
-                    var46 = enumParam557;
+                    enumParam = enumParam557;
                 case Head(enumParam558):
-                    var46 = enumParam558;
+                    enumParam = enumParam558;
                 case Aspect(enumParam559):
-                    var46 = enumParam559;
+                    enumParam = enumParam559;
                 case BossRushStatueUnlock(enumParam560):
-                    var46 = enumParam560;
+                    enumParam = enumParam560;
             }
-            item4._itemData = dataItem2.byId.get(var46);
+            item4._itemData = dataItem2.byId.get(enumParam);
         }
-        var var199: Rows.ItemRow2 = (cast item4._itemData);
-        if (var199.group == 4 || var199.group == 5 || var199.group == 6) {
-            var55 = pr.Game.ME.hero.inventory.getEquippedWeaponOn(1);
+        var itemData2: Rows.ItemRow2 = (cast item4._itemData);
+        if (itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) {
+            equippedWeaponOn2 = pr.Game.ME.hero.inventory.getEquippedWeaponOn(1);
         } else {
-            var55 = pr.Game.ME.hero.inventory.getActiveOn(0);
+            equippedWeaponOn2 = pr.Game.ME.hero.inventory.getActiveOn(0);
         }
-        this.iiRight = var55;
+        this.iiRight = equippedWeaponOn2;
         this.niDesc = new NewItemDesc(this, this.item, this.wrapper, true);
         this.niBisDesc = new NewItemDesc(this, this.iiBis, this.wrapper, true);
         this.liDesc = new NewItemDesc(this, this.iiLeft, this.wrapper);
@@ -203,46 +203,46 @@ class ReplaceItemWithDual extends Process {
             }
         }
     };
-        var var45: Null<Float> = 0.5;
-        var var67: Null<Float> = 0.5;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var zzSmooth1: Null<Bool> = null;
         var wrapper3: h2d.Object = this.wrapper;
-        if (var67 == null) {
-            var67 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var45 == null) {
-            var45 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite7: HSprite = new HSprite(Assets.ui, "redCross", 0);
         if (wrapper3 != null) {
             wrapper3.addChild(hSprite7);
         }
         var pivot3: SpritePivot = hSprite7.pivot;
-        pivot3.centerFactorX = cast(var45, Float);
-        pivot3.centerFactorY = cast(var67, Float);
+        pivot3.centerFactorX = cast(centerFactorX, Float);
+        pivot3.centerFactorY = cast(centerFactorY, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (zzSmooth1 != null) {
             hSprite7.smooth = zzSmooth1;
         }
         this.redCross = hSprite7;
-        var var262: Null<Float> = 0.5;
-        var var73: Null<Float> = 0.5;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
         var zzSmooth2: Null<Bool> = null;
         var wrapper4: h2d.Object = this.wrapper;
-        if (var73 == null) {
-            var73 = 0.0;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var262 == null) {
-            var262 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "redCross", 0);
         if (wrapper4 != null) {
             wrapper4.addChild(hSprite2);
         }
         var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(var262, Float);
-        pivot4.centerFactorY = cast(var73, Float);
+        pivot4.centerFactorX = cast(centerFactorX2, Float);
+        pivot4.centerFactorY = cast(centerFactorY2, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (zzSmooth2 != null) {
@@ -251,92 +251,92 @@ class ReplaceItemWithDual extends Process {
         this.redCrossBis = hSprite2;
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.wrapper.addChild(this.selection);
-        var var287: Null<Float> = 0.5;
-        var var83: Null<Float> = 0.5;
+        var centerFactorX3: Null<Float> = 0.5;
+        var centerFactorY3: Null<Float> = 0.5;
         var zzSmooth3: Null<Bool> = null;
         var wrapper5: h2d.Object = this.wrapper;
-        if (var83 == null) {
-            var83 = 0.0;
+        if (centerFactorY3 == null) {
+            centerFactorY3 = 0.0;
         }
-        if (var287 == null) {
-            var287 = 0.0;
+        if (centerFactorX3 == null) {
+            centerFactorX3 = 0.0;
         }
         var hSprite3: HSprite = new HSprite(Assets.ui, "arrowDown", 0);
         if (wrapper5 != null) {
             wrapper5.addChild(hSprite3);
         }
         var pivot5: SpritePivot = hSprite3.pivot;
-        pivot5.centerFactorX = cast(var287, Float);
-        pivot5.centerFactorY = cast(var83, Float);
+        pivot5.centerFactorX = cast(centerFactorX3, Float);
+        pivot5.centerFactorY = cast(centerFactorY3, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
         if (zzSmooth3 != null) {
             hSprite3.smooth = zzSmooth3;
         }
         this.arrowDown = hSprite3;
-        var var303: Null<Float> = 0.5;
-        var var88: Null<Float> = 0.5;
+        var centerFactorX4: Null<Float> = 0.5;
+        var centerFactorY4: Null<Float> = 0.5;
         var zzSmooth4: Null<Bool> = null;
         var wrapper6: h2d.Object = this.wrapper;
-        if (var88 == null) {
-            var88 = 0.0;
+        if (centerFactorY4 == null) {
+            centerFactorY4 = 0.0;
         }
-        if (var303 == null) {
-            var303 = 0.0;
+        if (centerFactorX4 == null) {
+            centerFactorX4 = 0.0;
         }
         var hSprite4: HSprite = new HSprite(Assets.ui, "arrowDownEmpty", 0);
         if (wrapper6 != null) {
             wrapper6.addChild(hSprite4);
         }
         var pivot6: SpritePivot = hSprite4.pivot;
-        pivot6.centerFactorX = cast(var303, Float);
-        pivot6.centerFactorY = cast(var88, Float);
+        pivot6.centerFactorX = cast(centerFactorX4, Float);
+        pivot6.centerFactorY = cast(centerFactorY4, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
         if (zzSmooth4 != null) {
             hSprite4.smooth = zzSmooth4;
         }
         this.arrowDownBis = hSprite4;
-        var var319: Null<Float> = 0.5;
-        var var93: Null<Float> = 0.5;
+        var centerFactorX5: Null<Float> = 0.5;
+        var centerFactorY5: Null<Float> = 0.5;
         var zzSmooth5: Null<Bool> = null;
         var wrapper7: h2d.Object = this.wrapper;
-        if (var93 == null) {
-            var93 = 0.0;
+        if (centerFactorY5 == null) {
+            centerFactorY5 = 0.0;
         }
-        if (var319 == null) {
-            var319 = 0.0;
+        if (centerFactorX5 == null) {
+            centerFactorX5 = 0.0;
         }
         var hSprite5: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
         if (wrapper7 != null) {
             wrapper7.addChild(hSprite5);
         }
         var pivot7: SpritePivot = hSprite5.pivot;
-        pivot7.centerFactorX = cast(var319, Float);
-        pivot7.centerFactorY = cast(var93, Float);
+        pivot7.centerFactorX = cast(centerFactorX5, Float);
+        pivot7.centerFactorY = cast(centerFactorY5, Float);
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
         if (zzSmooth5 != null) {
             hSprite5.smooth = zzSmooth5;
         }
         this.arrowLeft = hSprite5;
-        var var335: Null<Float> = 0.5;
-        var var99: Null<Float> = 0.5;
+        var centerFactorX6: Null<Float> = 0.5;
+        var centerFactorY6: Null<Float> = 0.5;
         var zzSmooth6: Null<Bool> = null;
         var wrapper8: h2d.Object = this.wrapper;
-        if (var99 == null) {
-            var99 = 0.0;
+        if (centerFactorY6 == null) {
+            centerFactorY6 = 0.0;
         }
-        if (var335 == null) {
-            var335 = 0.0;
+        if (centerFactorX6 == null) {
+            centerFactorX6 = 0.0;
         }
         var hSprite6: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
         if (wrapper8 != null) {
             wrapper8.addChild(hSprite6);
         }
         var pivot8: SpritePivot = hSprite6.pivot;
-        pivot8.centerFactorX = cast(var335, Float);
-        pivot8.centerFactorY = cast(var99, Float);
+        pivot8.centerFactorX = cast(centerFactorX6, Float);
+        pivot8.centerFactorY = cast(centerFactorY6, Float);
         pivot8.usingFactor = true;
         pivot8.isUndefined = false;
         if (zzSmooth6 != null) {
@@ -348,21 +348,21 @@ class ReplaceItemWithDual extends Process {
         var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack");
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
         backpackTile.dy = -Std.int(0.0 * backpackTile.height);
-        var var115: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
-        var var8: Bool;
+        var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
+        var flag: Bool;
         var item3: Bool;
         var arg0LiDesc: NewItemDesc = this.liDesc;
         if (!((arg0LiDesc.scrollableMask == null ? false : arg0LiDesc.scrollableContentHeight > arg0LiDesc.scrollableMask.height))) {
             var arg0RiDesc: NewItemDesc = this.riDesc;
             if (arg0RiDesc.scrollableMask == null) {
-                var8 = false;
+                flag = false;
             } else {
-                var8 = arg0RiDesc.scrollableContentHeight > arg0RiDesc.scrollableMask.height;
+                flag = arg0RiDesc.scrollableContentHeight > arg0RiDesc.scrollableMask.height;
             }
         } else {
-            var8 = true;
+            flag = true;
         }
-        if (!var8) {
+        if (!flag) {
             var arg0NiDesc: NewItemDesc = this.niDesc;
             if (arg0NiDesc.scrollableMask == null) {
                 item3 = false;
@@ -381,53 +381,53 @@ class ReplaceItemWithDual extends Process {
         }
         return true;
     } };
-        var var121: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); } = { acts: [11], label: Lang.t.get("Garder en réserve", null), cond: () -> pr.Game.ME.hero.inventory.canPutInBackpack(this.item) && this.curDesc == this.liDesc, onAdd: (cLbl) -> cLbl.addCustomIconAt(1, backpackTile) };
-        var var123: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); } = { acts: [13], label: Lang.t.get("Garder en réserve", null), cond: () -> pr.Game.ME.hero.inventory.canPutInBackpack(this.item) && this.curDesc == this.riDesc, onAdd: (cLbl) -> cLbl.addCustomIconAt(0, backpackTile) };
+        var info2: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); } = { acts: [11], label: Lang.t.get("Garder en réserve", null), cond: () -> pr.Game.ME.hero.inventory.canPutInBackpack(this.item) && this.curDesc == this.liDesc, onAdd: (cLbl) -> cLbl.addCustomIconAt(1, backpackTile) };
+        var info3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); } = { acts: [13], label: Lang.t.get("Garder en réserve", null), cond: () -> pr.Game.ME.hero.inventory.canPutInBackpack(this.item) && this.curDesc == this.riDesc, onAdd: (cLbl) -> cLbl.addCustomIconAt(0, backpackTile) };
         var item5: tool.InventItem = this.item;
         if (item5._itemData == null) {
             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             switch (item5.kind) {
                 case Weapon(enumParam561):
-                    var46 = enumParam561;
+                    enumParam = enumParam561;
                 case Active(enumParam562):
-                    var46 = enumParam562;
+                    enumParam = enumParam562;
                 case Talisman(enumParam563):
-                    var46 = enumParam563;
+                    enumParam = enumParam563;
                 case BagItem(enumParam564):
-                    var46 = enumParam564;
+                    enumParam = enumParam564;
                 case __D_Passive:
-                    var46 = null;
+                    enumParam = null;
                 case Consumable(enumParam565):
-                    var46 = enumParam565;
+                    enumParam = enumParam565;
                 case PreciousLoot(enumParam566):
-                    var46 = enumParam566;
+                    enumParam = enumParam566;
                 case Meta(enumParam567):
-                    var46 = enumParam567;
+                    enumParam = enumParam567;
                 case Perk(enumParam568):
-                    var46 = enumParam568;
+                    enumParam = enumParam568;
                 case Skin(enumParam569):
-                    var46 = enumParam569;
+                    enumParam = enumParam569;
                 case Head(enumParam570):
-                    var46 = enumParam570;
+                    enumParam = enumParam570;
                 case Aspect(enumParam571):
-                    var46 = enumParam571;
+                    enumParam = enumParam571;
                 case BossRushStatueUnlock(enumParam572):
-                    var46 = enumParam572;
+                    enumParam = enumParam572;
             }
-            item5._itemData = dataItem3.byId.get(var46);
+            item5._itemData = dataItem3.byId.get(enumParam);
         }
-        var var444: Rows.ItemRow2 = (cast item5._itemData);
+        var itemData3: Rows.ItemRow2 = (cast item5._itemData);
 
-        super.createControlLabel(cast ([(cast var115 : { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }), var121, var123, { acts: [(var444.group != 4 && var444.group != 5 && var444.group != 6 ? 21 : 20)], label: Lang.t.get("Inverser", null), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        super.createControlLabel(cast ([(cast info : { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }), info2, info3, { acts: [(itemData3.group != 4 && itemData3.group != 5 && itemData3.group != 6 ? 21 : 20)], label: Lang.t.get("Inverser", null), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.curDesc = null;
         this.onResize();
         var fb2: FlowBox = this.fb;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var516 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
+            customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            var516 = hxd.Window.getInstance().get_height();
+            customStageHeight = hxd.Window.getInstance().get_height();
         }
-        fb2.y -= var516;
+        fb2.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
@@ -440,14 +440,14 @@ class ReplaceItemWithDual extends Process {
     }
 
     public function onValidate(): Void {
-        var var19: String;
-        var var143: Rows.ItemRow2;
+        var enumParam: String;
+        var itemData: Rows.ItemRow2;
         var curDescIi: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var180: Rows.ItemRow2;
+        var kind: tool.InventItemKind;
+        var itemData2: Rows.ItemRow2;
 
-        var var223: Int;
+        var n: Int;
         var cd2: Cooldown = this.cd;
         cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         this.select(this.curDesc, true);
@@ -457,26 +457,26 @@ class ReplaceItemWithDual extends Process {
             (new en.inter.ItemDrop(this.source._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, i, false, false)).init();
         }
         var offDesc: NewItemDesc = (this.curDesc == this.riDesc ? this.liDesc : this.riDesc);
-        var var38: Bool;
+        var flag: Bool;
         if (offDesc.ii != null) {
             var rtItems = pr.Game.ME.hero.inventory.items;
             var offDescIi: tool.InventItem = offDesc.ii;
-            var var119: Int = -1;
-            var var120: Int = -1;
-            for (var30 in rtItems) {
-                var120++;
-                if (var30 == offDescIi) {
-                    var119 = var120;
+            var n2: Int = -1;
+            var n3: Int = -1;
+            for (rtItem in rtItems) {
+                n3++;
+                if (rtItem == offDescIi) {
+                    n2 = n3;
                     break;
                 }
             }
-            var38 = var119 >= 0;
+            flag = n2 >= 0;
         } else {
-            var38 = false;
+            flag = false;
         }
-        if (var38) {
-            var var154: Bool;
-            var var191: Bool;
+        if (flag) {
+            var flag2: Bool;
+            var flag3: Bool;
             var ioff: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(offDesc.ii);
             if (ioff != null) {
                 if (ioff._itemData == null) {
@@ -486,84 +486,84 @@ class ReplaceItemWithDual extends Process {
                     ioffKind = ioff.kind;
                     switch (ioffKind) {
                         case Weapon(enumParam244):
-                            var19 = enumParam244;
+                            enumParam = enumParam244;
                         case Active(enumParam245):
-                            var19 = enumParam245;
+                            enumParam = enumParam245;
                         case Talisman(enumParam246):
-                            var19 = enumParam246;
+                            enumParam = enumParam246;
                         case BagItem(enumParam247):
-                            var19 = enumParam247;
+                            enumParam = enumParam247;
                         case __D_Passive:
-                            var19 = null;
+                            enumParam = null;
                         case Consumable(enumParam248):
-                            var19 = enumParam248;
+                            enumParam = enumParam248;
                         case PreciousLoot(enumParam249):
-                            var19 = enumParam249;
+                            enumParam = enumParam249;
                         case Meta(enumParam250):
-                            var19 = enumParam250;
+                            enumParam = enumParam250;
                         case Perk(enumParam251):
-                            var19 = enumParam251;
+                            enumParam = enumParam251;
                         case Skin(enumParam252):
-                            var19 = enumParam252;
+                            enumParam = enumParam252;
                         case Head(enumParam253):
-                            var19 = enumParam253;
+                            enumParam = enumParam253;
                         case Aspect(enumParam254):
-                            var19 = enumParam254;
+                            enumParam = enumParam254;
                         case BossRushStatueUnlock(enumParam255):
-                            var19 = enumParam255;
+                            enumParam = enumParam255;
                     }
-                    ioff._itemData = dataItem.byId.get(var19);
+                    ioff._itemData = dataItem.byId.get(enumParam);
                 }
-                var143 = (cast ioff._itemData);
-                var154 = !((var143.group == 4 || var143.group == 5 || var143.group == 6) && (ioff.hasTag("DualWeaponBase") || ioff.hasTag("DualWeaponOffhand")));
+                itemData = (cast ioff._itemData);
+                flag2 = !((itemData.group == 4 || itemData.group == 5 || itemData.group == 6) && (ioff.hasTag("DualWeaponBase") || ioff.hasTag("DualWeaponOffhand")));
             } else {
-                var154 = false;
+                flag2 = false;
             }
-            if (var154) {
+            if (flag2) {
                 if (this.curDesc.ii != null) {
                     curDescIi = this.curDesc.ii;
                     if (curDescIi._itemData == null) {
                         dataItem2 = Data.item;
-                        kind2 = curDescIi.kind;
-                        switch (kind2) {
+                        kind = curDescIi.kind;
+                        switch (kind) {
                             case Weapon(enumParam256):
-                                var19 = enumParam256;
+                                enumParam = enumParam256;
                             case Active(enumParam257):
-                                var19 = enumParam257;
+                                enumParam = enumParam257;
                             case Talisman(enumParam258):
-                                var19 = enumParam258;
+                                enumParam = enumParam258;
                             case BagItem(enumParam259):
-                                var19 = enumParam259;
+                                enumParam = enumParam259;
                             case __D_Passive:
-                                var19 = null;
+                                enumParam = null;
                             case Consumable(enumParam260):
-                                var19 = enumParam260;
+                                enumParam = enumParam260;
                             case PreciousLoot(enumParam261):
-                                var19 = enumParam261;
+                                enumParam = enumParam261;
                             case Meta(enumParam262):
-                                var19 = enumParam262;
+                                enumParam = enumParam262;
                             case Perk(enumParam263):
-                                var19 = enumParam263;
+                                enumParam = enumParam263;
                             case Skin(enumParam264):
-                                var19 = enumParam264;
+                                enumParam = enumParam264;
                             case Head(enumParam265):
-                                var19 = enumParam265;
+                                enumParam = enumParam265;
                             case Aspect(enumParam266):
-                                var19 = enumParam266;
+                                enumParam = enumParam266;
                             case BossRushStatueUnlock(enumParam267):
-                                var19 = enumParam267;
+                                enumParam = enumParam267;
                         }
-                        curDescIi._itemData = dataItem2.byId.get(var19);
+                        curDescIi._itemData = dataItem2.byId.get(enumParam);
                     }
-                    var180 = (cast curDescIi._itemData);
-                    var191 = !((var180.group == 4 || var180.group == 5 || var180.group == 6) && (curDescIi.hasTag("DualWeaponBase") || curDescIi.hasTag("DualWeaponOffhand")));
+                    itemData2 = (cast curDescIi._itemData);
+                    flag3 = !((itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) && (curDescIi.hasTag("DualWeaponBase") || curDescIi.hasTag("DualWeaponOffhand")));
                 } else {
-                    var191 = true;
+                    flag3 = true;
                 }
             } else {
-                var191 = false;
+                flag3 = false;
             }
-            if (var191) {
+            if (flag3) {
                 (new en.inter.ItemDrop(this.source._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, ioff, false, false)).init();
             }
         }
@@ -592,10 +592,10 @@ class ReplaceItemWithDual extends Process {
 
     public function onSwap(): Void {
         var layoutKey: String;
-        var var19: String;
+        var enumParam: String;
         var itemLeft: tool.InventItem;
         var itemRight: tool.InventItem;
-        var var184: NewItemDesc;
+        var liDesc: NewItemDesc;
         var cd2: Cooldown = this.cd;
         cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         var leftIsSelected: Bool = this.curDesc == this.liDesc;
@@ -620,36 +620,36 @@ class ReplaceItemWithDual extends Process {
             var kind2: tool.InventItemKind = item3.kind;
             switch (kind2) {
                 case Weapon(enumParam231):
-                    var19 = enumParam231;
+                    enumParam = enumParam231;
                 case Active(enumParam232):
-                    var19 = enumParam232;
+                    enumParam = enumParam232;
                 case Talisman(enumParam233):
-                    var19 = enumParam233;
+                    enumParam = enumParam233;
                 case BagItem(enumParam234):
-                    var19 = enumParam234;
+                    enumParam = enumParam234;
                 case __D_Passive:
-                    var19 = null;
+                    enumParam = null;
                 case Consumable(enumParam235):
-                    var19 = enumParam235;
+                    enumParam = enumParam235;
                 case PreciousLoot(enumParam236):
-                    var19 = enumParam236;
+                    enumParam = enumParam236;
                 case Meta(enumParam237):
-                    var19 = enumParam237;
+                    enumParam = enumParam237;
                 case Perk(enumParam238):
-                    var19 = enumParam238;
+                    enumParam = enumParam238;
                 case Skin(enumParam239):
-                    var19 = enumParam239;
+                    enumParam = enumParam239;
                 case Head(enumParam240):
-                    var19 = enumParam240;
+                    enumParam = enumParam240;
                 case Aspect(enumParam241):
-                    var19 = enumParam241;
+                    enumParam = enumParam241;
                 case BossRushStatueUnlock(enumParam242):
-                    var19 = enumParam242;
+                    enumParam = enumParam242;
             }
-            item3._itemData = dataItem.byId.get(var19);
+            item3._itemData = dataItem.byId.get(enumParam);
         }
-        var var126: Rows.ItemRow2 = (cast item3._itemData);
-        if (var126.group != 4 && var126.group != 5 && var126.group != 6) {
+        var itemData: Rows.ItemRow2 = (cast item3._itemData);
+        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
             itemLeft = pr.Game.ME.hero.inventory.getActiveOn(1);
         } else {
             itemLeft = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);
@@ -660,36 +660,36 @@ class ReplaceItemWithDual extends Process {
             var kind3: tool.InventItemKind = item4.kind;
             switch (kind3) {
                 case Weapon(enumParam243):
-                    var19 = enumParam243;
+                    enumParam = enumParam243;
                 case Active(enumParam244):
-                    var19 = enumParam244;
+                    enumParam = enumParam244;
                 case Talisman(enumParam245):
-                    var19 = enumParam245;
+                    enumParam = enumParam245;
                 case BagItem(enumParam246):
-                    var19 = enumParam246;
+                    enumParam = enumParam246;
                 case __D_Passive:
-                    var19 = null;
+                    enumParam = null;
                 case Consumable(enumParam247):
-                    var19 = enumParam247;
+                    enumParam = enumParam247;
                 case PreciousLoot(enumParam248):
-                    var19 = enumParam248;
+                    enumParam = enumParam248;
                 case Meta(enumParam249):
-                    var19 = enumParam249;
+                    enumParam = enumParam249;
                 case Perk(enumParam250):
-                    var19 = enumParam250;
+                    enumParam = enumParam250;
                 case Skin(enumParam251):
-                    var19 = enumParam251;
+                    enumParam = enumParam251;
                 case Head(enumParam252):
-                    var19 = enumParam252;
+                    enumParam = enumParam252;
                 case Aspect(enumParam253):
-                    var19 = enumParam253;
+                    enumParam = enumParam253;
                 case BossRushStatueUnlock(enumParam254):
-                    var19 = enumParam254;
+                    enumParam = enumParam254;
             }
-            item4._itemData = dataItem2.byId.get(var19);
+            item4._itemData = dataItem2.byId.get(enumParam);
         }
-        var var158: Rows.ItemRow2 = (cast item4._itemData);
-        if (var158.group != 4 && var158.group != 5 && var158.group != 6) {
+        var itemData2: Rows.ItemRow2 = (cast item4._itemData);
+        if (itemData2.group != 4 && itemData2.group != 5 && itemData2.group != 6) {
             itemRight = pr.Game.ME.hero.inventory.getActiveOn(0);
         } else {
             itemRight = pr.Game.ME.hero.inventory.getEquippedWeaponOn(1);
@@ -704,27 +704,27 @@ class ReplaceItemWithDual extends Process {
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_switch_weapon.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         if (this.curDesc != null) {
             if (leftIsSelected) {
-                var184 = this.liDesc;
+                liDesc = this.liDesc;
             } else {
-                var184 = this.riDesc;
+                liDesc = this.riDesc;
             }
-            this.curDesc = var184;
+            this.curDesc = liDesc;
             var tw4: Tweenie = this.tw;
-            var var187: Float = (this.liDesc == this.curDesc ? 0.5 : 1.0);
+            var value: Float = (this.liDesc == this.curDesc ? 0.5 : 1.0);
             layoutKey = "ts_speedCursor";
             var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, var187, cast(v02, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, value, cast(v02, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
-            var var207: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
+            var value2: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
             layoutKey = "ts_speedCursor";
             var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, var207, cast(v03, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, value2, cast(v03, Float) * 1000.0);
         }
     }
 
@@ -742,20 +742,20 @@ class ReplaceItemWithDual extends Process {
             nextSelX = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).x;
             nextSelY = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).y;
             var selection3: h2d.ScaleGrid = this.selection;
-            var var68: Float = nextSelX - Std.int(this.get_pixelScale() * 4.0);
-            var var73: Float = nextSelY - Std.int(this.get_pixelScale() * 4.0);
-            selection3.x = var68;
-            selection3.y = var73;
+            var x: Float = nextSelX - Std.int(this.get_pixelScale() * 4.0);
+            var y: Float = nextSelY - Std.int(this.get_pixelScale() * 4.0);
+            selection3.x = x;
+            selection3.y = y;
             var selection4: h2d.ScaleGrid = this.selection;
             var niDescWid: Int = this.niDesc.wid;
-            var var32: Int = Std.int(this.get_pixelScale() * 7.0);
+            var n: Int = Std.int(this.get_pixelScale() * 7.0);
             var pixelScale: Float = this.get_pixelScale();
-            selection4.set_width(Std.int((niDescWid + var32) / pixelScale));
+            selection4.set_width(Std.int((niDescWid + n) / pixelScale));
             var selection2: h2d.ScaleGrid = this.selection;
             var niDescHei: Int = this.niDesc.hei;
-            var var33: Int = Std.int(this.get_pixelScale() * 7.0);
+            var n2: Int = Std.int(this.get_pixelScale() * 7.0);
             var pixelScale2: Float = this.get_pixelScale();
-            selection2.set_height(Std.int((niDescHei + var33) / pixelScale2));
+            selection2.set_height(Std.int((niDescHei + n2) / pixelScale2));
             this.redCross.set_visible(false);
             this.redCrossBis.set_visible(false);
             this.arrowDown.set_visible(false);
@@ -774,26 +774,26 @@ class ReplaceItemWithDual extends Process {
         nextSelX = this.selection.parent.globalToLocal(this.curDesc.localToGlobal(null)).x;
         nextSelY = this.selection.parent.globalToLocal(this.curDesc.localToGlobal(null)).y;
         var selection5: h2d.ScaleGrid = this.selection;
-        var var156: Float = nextSelX - Std.int(this.get_pixelScale() * 4.0);
-        var var163: Float = nextSelY - Std.int(this.get_pixelScale() * 4.0);
-        selection5.x = var156;
-        selection5.y = var163;
+        var x2: Float = nextSelX - Std.int(this.get_pixelScale() * 4.0);
+        var y2: Float = nextSelY - Std.int(this.get_pixelScale() * 4.0);
+        selection5.x = x2;
+        selection5.y = y2;
         var selection6: h2d.ScaleGrid = this.selection;
         var curDescWid: Int = this.curDesc.wid;
-        var var173: Int = Std.int(this.get_pixelScale() * 7.0);
+        var n3: Int = Std.int(this.get_pixelScale() * 7.0);
         var pixelScale3: Float = this.get_pixelScale();
-        selection6.set_width(Std.int((curDescWid + var173) / pixelScale3));
+        selection6.set_width(Std.int((curDescWid + n3) / pixelScale3));
         var selection7: h2d.ScaleGrid = this.selection;
         var curDescHei: Int = this.curDesc.hei;
-        var var188: Int = Std.int(this.get_pixelScale() * 7.0);
+        var n4: Int = Std.int(this.get_pixelScale() * 7.0);
         var pixelScale4: Float = this.get_pixelScale();
-        selection7.set_height(Std.int((curDescHei + var188) / pixelScale4));
+        selection7.set_height(Std.int((curDescHei + n4) / pixelScale4));
         var offDesc: NewItemDesc = (this.curDesc == this.liDesc ? this.riDesc : this.liDesc);
         if (instant) {
-            var niDesc2: NewItemDesc = this.niDesc;
-            niDesc2.x = this.curDesc.x;
-            var niBisDesc2: NewItemDesc = this.niBisDesc;
-            niBisDesc2.x = offDesc.x;
+            var niDesc: NewItemDesc = this.niDesc;
+            niDesc.x = this.curDesc.x;
+            var niBisDesc: NewItemDesc = this.niBisDesc;
+            niBisDesc.x = offDesc.x;
             this.riDesc.alpha = this.liDesc.alpha = 0.5;
             if (this.riDesc != this.curDesc) {
                 this.riDesc.alpha = 1.0;
@@ -827,30 +827,30 @@ class ReplaceItemWithDual extends Process {
         arg0NiBisDesc.x = cast(_setV, Float);
     }, null, offDescX, cast(v03, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
-            var var247: Float = (this.liDesc == this.curDesc ? 0.5 : 1.0);
+            var value: Float = (this.liDesc == this.curDesc ? 0.5 : 1.0);
             layoutKey = "ts_speedCursor";
             var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, var247, cast(v04, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, value, cast(v04, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
-            var var271: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
+            var value2: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
             layoutKey = "ts_speedCursor";
             var v05: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v05 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, var271, cast(v05, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, value2, cast(v05, Float) * 1000.0);
         }
-        var redCross2: HSprite = this.redCross;
-        redCross2.x = this.curDesc.x + (this.curDesc.wid >> 1);
-        redCross2.y = this.curDesc.y + (this.curDesc.hei >> 1);
-        var redCrossBis2: HSprite = this.redCrossBis;
-        redCrossBis2.x = offDesc.x + (offDesc.wid >> 1);
-        redCrossBis2.y = offDesc.y + (offDesc.hei >> 1);
+        var redCross: HSprite = this.redCross;
+        redCross.x = this.curDesc.x + (this.curDesc.wid >> 1);
+        redCross.y = this.curDesc.y + (this.curDesc.hei >> 1);
+        var redCrossBis: HSprite = this.redCrossBis;
+        redCrossBis.x = offDesc.x + (offDesc.wid >> 1);
+        redCrossBis.y = offDesc.y + (offDesc.hei >> 1);
         this.showArrow();
     }
 
@@ -861,16 +861,16 @@ class ReplaceItemWithDual extends Process {
         var cd2: Cooldown = this.cd;
         cd2._setCd(197132288, ReplaceItemWithDual.tArrow * this.cd.baseFps, false, null);
         var m: Int = 15;
-        var arrowDown2: HSprite = this.arrowDown;
-        arrowDown2.x = this.curDesc.x + this.curDesc.wid * 0.5;
+        var arrowDown: HSprite = this.arrowDown;
+        arrowDown.x = this.curDesc.x + this.curDesc.wid * 0.5;
         this.tw.create_(function(): Dynamic { return this.arrowDown.y; }, function(_setV: Dynamic) {
         var arg0ArrowDown: HSprite = this.arrowDown;
         arg0ArrowDown.y = cast(_setV, Float);
     }, (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m), (this.fb.get_innerHeight() >> 1) + Std.int(this.get_pixelScale() * m), TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
         this.tw.create_(function(): Dynamic { return this.arrowDown.alpha; }, function(_setV: Dynamic): Void { this.arrowDown.alpha = cast(_setV, Float); }, 0, 1.0, TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
         var offDesc: NewItemDesc = (this.curDesc == this.liDesc ? this.riDesc : this.liDesc);
-        var arrowDownBis2: HSprite = this.arrowDownBis;
-        arrowDownBis2.x = offDesc.x + offDesc.wid * 0.5;
+        var arrowDownBis: HSprite = this.arrowDownBis;
+        arrowDownBis.x = offDesc.x + offDesc.wid * 0.5;
         this.tw.create_(function(): Dynamic { return this.arrowDownBis.y; }, function(_setV: Dynamic) {
         var arg0ArrowDownBis: HSprite = this.arrowDownBis;
         arg0ArrowDownBis.y = cast(_setV, Float);
@@ -881,26 +881,26 @@ class ReplaceItemWithDual extends Process {
     public function noValidationFeedback(): Void {
         var self = this;
         var cd2: Cooldown = this.cd;
-        var var26: Float = 0.5 * this.cd.baseFps;
-        var var10: Bool;
+        var value: Float = 0.5 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(201326592)) {
-            var10 = true;
+            flag = true;
         } else {
-            cd2._setCd(201326592, var26, false, null);
-            var10 = false;
+            cd2._setCd(201326592, value, false, null);
+            flag = false;
         }
-        if (var10) {
+        if (flag) {
             return;
         }
         for (i in 0...3) {
             this.delayer.addS(null, function() {
-        var var2: Null<Float> = 0.5;
-        var var4: Null<Float> = 0.5;
-        if (var4 == null) {
-            var4 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var2 == null) {
-            var2 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var circleLeft: HSprite = new HSprite(Assets.fx, "fxHalo", 0);
         var zzParent0: h2d.Object = null;
@@ -908,8 +908,8 @@ class ReplaceItemWithDual extends Process {
             zzParent0.addChild(circleLeft);
         }
         var circleLeftPivot: SpritePivot = circleLeft.pivot;
-        circleLeftPivot.centerFactorX = cast(var2, Float);
-        circleLeftPivot.centerFactorY = cast(var4, Float);
+        circleLeftPivot.centerFactorX = cast(centerFactorX, Float);
+        circleLeftPivot.centerFactorY = cast(centerFactorY, Float);
         circleLeftPivot.usingFactor = true;
         circleLeftPivot.isUndefined = false;
         var zzSmooth7: Null<Bool> = null;
@@ -924,13 +924,13 @@ class ReplaceItemWithDual extends Process {
         var arrowLeftY: Float = self.arrowLeft.y;
         circleLeft.x = arrowLeftX;
         circleLeft.y = arrowLeftY;
-        var var52: Null<Float> = 0.5;
-        var var24: Null<Float> = 0.5;
-        if (var24 == null) {
-            var24 = 0.0;
+        var centerFactorX2: Null<Float> = 0.5;
+        var centerFactorY2: Null<Float> = 0.5;
+        if (centerFactorY2 == null) {
+            centerFactorY2 = 0.0;
         }
-        if (var52 == null) {
-            var52 = 0.0;
+        if (centerFactorX2 == null) {
+            centerFactorX2 = 0.0;
         }
         var circleRight: HSprite = new HSprite(Assets.fx, "fxHalo", 0);
         var zzParent1: h2d.Object = null;
@@ -938,8 +938,8 @@ class ReplaceItemWithDual extends Process {
             zzParent1.addChild(circleRight);
         }
         var circleRightPivot: SpritePivot = circleRight.pivot;
-        circleRightPivot.centerFactorX = cast(var52, Float);
-        circleRightPivot.centerFactorY = cast(var24, Float);
+        circleRightPivot.centerFactorX = cast(centerFactorX2, Float);
+        circleRightPivot.centerFactorY = cast(centerFactorY2, Float);
         circleRightPivot.usingFactor = true;
         circleRightPivot.isUndefined = false;
         var zzSmooth8: Null<Bool> = null;
@@ -954,33 +954,33 @@ class ReplaceItemWithDual extends Process {
         var arrowRightY: Float = self.arrowRight.y;
         circleRight.x = arrowRightX;
         circleRight.y = arrowRightY;
-        self.createChildProcess(function(__lam0: Pkg_libs_Process): Void {
-            var var2: HSprite = circleLeft;
-            var2.alpha -= 0.075 * self.tmod;
-            var var11: HSprite = circleRight;
-            var11.alpha -= 0.075 * self.tmod;
-            var var18: HSprite = circleLeft;
-            var var24: Float = var18.scaleX + 0.1 * self.tmod;
-            var18.scaleX = var24;
-            var var25: HSprite = circleLeft;
-            var var31: Float = var25.scaleY + 0.1 * self.tmod;
-            var25.scaleY = var31;
-            var var33: HSprite = circleRight;
-            var var39: Float = var33.scaleX + 0.1 * self.tmod;
-            var33.scaleX = var39;
-            var var41: HSprite = circleRight;
-            var var47: Float = var41.scaleY + 0.1 * self.tmod;
-            var41.scaleY = var47;
+        self.createChildProcess(function(process: Pkg_libs_Process): Void {
+            var centerFactorX: HSprite = circleLeft;
+            centerFactorX.alpha -= 0.075 * self.tmod;
+            var circleRight2: HSprite = circleRight;
+            circleRight2.alpha -= 0.075 * self.tmod;
+            var circleLeft2: HSprite = circleLeft;
+            var centerFactorY2: Float = circleLeft2.scaleX + 0.1 * self.tmod;
+            circleLeft2.scaleX = centerFactorY2;
+            var circleLeft3: HSprite = circleLeft;
+            var scaleY: Float = circleLeft3.scaleY + 0.1 * self.tmod;
+            circleLeft3.scaleY = scaleY;
+            var circleRight3: HSprite = circleRight;
+            var scaleX: Float = circleRight3.scaleX + 0.1 * self.tmod;
+            circleRight3.scaleX = scaleX;
+            var circleRight4: HSprite = circleRight;
+            var scaleY2: Float = circleRight4.scaleY + 0.1 * self.tmod;
+            circleRight4.scaleY = scaleY2;
             var alpha2: Float = circleLeft.alpha;
             if (!(0.0 >= alpha2)) {
                 var alpha3: Float = circleRight.alpha;
                 if (alpha3 <= 0.0) {
-                    __lam0.destroyed = true;
+                    process.destroyed = true;
                 }
             } else {
-                __lam0.destroyed = true;
+                process.destroyed = true;
             }
-        }, function(__lam0: Pkg_libs_Process): Void {
+        }, function(process: Pkg_libs_Process): Void {
             if (circleLeft != null && circleLeft.parent != null) {
                 circleLeft.parent.removeChild(circleLeft);
             }
@@ -1023,58 +1023,58 @@ class ReplaceItemWithDual extends Process {
         line4.scaleY = pixelScale;
         var line5: HSprite = this.line;
         var line3: HSprite = this.line;
-        var var29: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!line3.destroyed && line3.lib != null && line3.groupName != null && line3.frameData != null) {
-            var frameData2: FrameData = line3.frameData;
-            line3.rawTile.setPosition(frameData2.x, frameData2.y);
-            line3.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var29 = new h2d.col.IPoint();
+            var frameData: FrameData = line3.frameData;
+            line3.rawTile.setPosition(frameData.x, frameData.y);
+            line3.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
             if (line3.pivot.isUsingCoord()) {
-                var29.x = -Std.int(line3.pivot.coordX + realX2);
-                var29.y = -Std.int(line3.pivot.coordY + realY2);
+                iPoint.x = -Std.int(line3.pivot.coordX + realX2);
+                iPoint.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
                 if (line3.pivot.isUsingFactor()) {
-                    var29.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
-                    var29.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * line3.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * line3.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = line3.rawTile.width;
             var rawTileHeight: Float = line3.rawTile.height;
-            var29 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (line3.pivot.isUsingCoord()) {
-                var29.x = -Std.int(line3.pivot.coordX);
-                var29.y = -Std.int(line3.pivot.coordY);
+                iPoint.x = -Std.int(line3.pivot.coordX);
+                iPoint.y = -Std.int(line3.pivot.coordY);
             } else {
                 if (line3.pivot.isUsingFactor()) {
-                    var29.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
-                    var29.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
                 }
             }
         }
-        line3.rawTile.dx = var29.x;
-        line3.rawTile.dy = var29.y;
+        line3.rawTile.dx = iPoint.x;
+        line3.rawTile.dy = iPoint.y;
                 setPos(line5, 0.0, Std.int(hei - line3.rawTile.height * this.line.scaleY) >> 1);
-        var redCross2: HSprite = this.redCross;
+        var redCross: HSprite = this.redCross;
         var pixelScale2: Float = this.get_pixelScale();
-        redCross2.scaleX = pixelScale2;
-        redCross2.scaleY = pixelScale2;
-        var redCrossBis2: HSprite = this.redCrossBis;
+        redCross.scaleX = pixelScale2;
+        redCross.scaleY = pixelScale2;
+        var redCrossBis: HSprite = this.redCrossBis;
         var pixelScale3: Float = this.get_pixelScale();
-        redCrossBis2.scaleX = pixelScale3;
-        redCrossBis2.scaleY = pixelScale3;
-        var arrowDown2: HSprite = this.arrowDown;
+        redCrossBis.scaleX = pixelScale3;
+        redCrossBis.scaleY = pixelScale3;
+        var arrowDown: HSprite = this.arrowDown;
         var pixelScale4: Float = this.get_pixelScale();
-        arrowDown2.scaleX = pixelScale4;
-        arrowDown2.scaleY = pixelScale4;
-        var arrowDownBis2: HSprite = this.arrowDownBis;
+        arrowDown.scaleX = pixelScale4;
+        arrowDown.scaleY = pixelScale4;
+        var arrowDownBis: HSprite = this.arrowDownBis;
         var pixelScale5: Float = this.get_pixelScale();
-        arrowDownBis2.scaleX = pixelScale5;
-        arrowDownBis2.scaleY = pixelScale5;
+        arrowDownBis.scaleX = pixelScale5;
+        arrowDownBis.scaleY = pixelScale5;
         var arrowLeft2: HSprite = this.arrowLeft;
         var pixelScale6: Float = this.get_pixelScale();
         arrowLeft2.scaleX = pixelScale6;
@@ -1085,111 +1085,111 @@ class ReplaceItemWithDual extends Process {
         arrowRight2.scaleY = pixelScale7;
         var arrowRight3: HSprite = this.arrowRight;
         arrowRight3.scaleX *= -1.0;
-        var liDesc2: NewItemDesc = this.liDesc;
-        var var203: Float = (wid >> 1) - this.liDesc.wid - Std.int(this.get_pixelScale() * 2.0);
-        var var210: Int = Std.int(this.get_pixelScale() * 3.0);
-        liDesc2.x = var203;
-        liDesc2.y = (hei >> 1) + var210;
-        var riDesc2: NewItemDesc = this.riDesc;
-        var var222: Int = Std.int(this.get_pixelScale() * 2.0);
-        riDesc2.x = (wid >> 1) + var222;
-        riDesc2.y = this.liDesc.y;
-        var niDesc2: NewItemDesc = this.niDesc;
-        var var234: Float = wid - this.niDesc.wid >> 1;
-        var var239: Int = (hei >> 1) - this.niDesc.hei;
-        var var244: Int = Std.int(this.get_pixelScale() * 3.0);
-        niDesc2.x = var234;
-        niDesc2.y = var239 - var244;
-        var niBisDesc2: NewItemDesc = this.niBisDesc;
-        var var255: Float = wid - this.niDesc.wid >> 1;
-        var var260: Int = (hei >> 1) - this.niDesc.hei;
-        var var265: Int = Std.int(this.get_pixelScale() * 3.0);
-        niBisDesc2.x = var255;
-        niBisDesc2.y = var260 - var265;
+        var liDesc: NewItemDesc = this.liDesc;
+        var x2: Float = (wid >> 1) - this.liDesc.wid - Std.int(this.get_pixelScale() * 2.0);
+        var n: Int = Std.int(this.get_pixelScale() * 3.0);
+        liDesc.x = x2;
+        liDesc.y = (hei >> 1) + n;
+        var riDesc: NewItemDesc = this.riDesc;
+        var n2: Int = Std.int(this.get_pixelScale() * 2.0);
+        riDesc.x = (wid >> 1) + n2;
+        riDesc.y = this.liDesc.y;
+        var niDesc: NewItemDesc = this.niDesc;
+        var x3: Float = wid - this.niDesc.wid >> 1;
+        var n3: Int = (hei >> 1) - this.niDesc.hei;
+        var n4: Int = Std.int(this.get_pixelScale() * 3.0);
+        niDesc.x = x3;
+        niDesc.y = n3 - n4;
+        var niBisDesc: NewItemDesc = this.niBisDesc;
+        var x4: Float = wid - this.niDesc.wid >> 1;
+        var n5: Int = (hei >> 1) - this.niDesc.hei;
+        var n6: Int = Std.int(this.get_pixelScale() * 3.0);
+        niBisDesc.x = x4;
+        niBisDesc.y = n5 - n6;
         this.niBisDesc.set_visible(false);
         var arrowLeft3: HSprite = this.arrowLeft;
-        var var293: Float = this.niDesc.x - Std.int(this.get_pixelScale() * 30.0) + Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
-        arrowLeft3.x = var293;
+        var x5: Float = this.niDesc.x - Std.int(this.get_pixelScale() * 30.0) + Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
+        arrowLeft3.x = x5;
         arrowLeft3.y = this.niDesc.y + (this.niDesc.hei >> 1);
         var arrowRight4: HSprite = this.arrowRight;
-        var var329: Float = this.niDesc.x + this.niDesc.wid + Std.int(this.get_pixelScale() * 30.0) - Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
-        arrowRight4.x = var329;
+        var x6: Float = this.niDesc.x + this.niDesc.wid + Std.int(this.get_pixelScale() * 30.0) - Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
+        arrowRight4.x = x6;
         arrowRight4.y = this.niDesc.y + (this.niDesc.hei >> 1);
-        var liInter2: h2d.Interactive = this.liInter;
-        liInter2.x = this.liDesc.x;
-        liInter2.y = this.liDesc.y;
+        var liInter: h2d.Interactive = this.liInter;
+        liInter.x = this.liDesc.x;
+        liInter.y = this.liDesc.y;
         this.liInter.width = this.liDesc.wid;
         this.liInter.height = this.liDesc.hei;
-        var riInter2: h2d.Interactive = this.riInter;
-        riInter2.x = this.riDesc.x;
-        riInter2.y = this.riDesc.y;
+        var riInter: h2d.Interactive = this.riInter;
+        riInter.x = this.riDesc.x;
+        riInter.y = this.riDesc.y;
         this.riInter.width = this.riDesc.wid;
         this.riInter.height = this.riDesc.hei;
-        var selection2: h2d.ScaleGrid = this.selection;
+        var selection: h2d.ScaleGrid = this.selection;
         var pixelScale8: Float = this.get_pixelScale();
-        selection2.scaleX = pixelScale8;
-        selection2.scaleY = pixelScale8;
+        selection.scaleX = pixelScale8;
+        selection.scaleY = pixelScale8;
         this.select(this.curDesc, true);
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var var385: Float = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - wid) >> 1;
-        var var392: Int = Std.int(this.fControlLabel.y - hei) >> 1;
-        fb2.x = var385;
-        fb2.y = var392;
+        var x7: Float = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - wid) >> 1;
+        var y2: Int = Std.int(this.fControlLabel.y - hei) >> 1;
+        fb2.x = x7;
+        fb2.y = y2;
     }
 
     public override function update(): Void {
-        var var1769: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         var parent5: tool.Controller;
-        var var1816: Int;
-        var var1826: Bool;
-        var var1830: Int;
-        var var1840: Bool;
-        var var1844: Int;
-        var var103: Bool;
+        var n: Int;
+        var flag: Bool;
+        var n2: Int;
+        var flag2: Bool;
+        var n3: Int;
+        var flag3: Bool;
         var parent6: tool.Controller;
-        var var1898: Int;
-        var var1908: Bool;
-        var var1912: Int;
-        var var1922: Bool;
-        var var1926: Int;
-        var var105: Bool;
-        var var1951: (Void -> Dynamic);
-        var var1952: (Void -> Float);
-        var var1953: ((Dynamic) -> Void);
-        var var1954: ((Float) -> Void);
-        var var1963: (Void -> Dynamic);
-        var var1964: (Void -> Float);
-        var var1965: ((Dynamic) -> Void);
-        var var1966: ((Float) -> Void);
+        var n4: Int;
+        var flag4: Bool;
+        var n5: Int;
+        var flag5: Bool;
+        var n6: Int;
+        var flag6: Bool;
+        var fn: (Void -> Dynamic);
+        var fn2: (Void -> Float);
+        var fn3: ((Dynamic) -> Void);
+        var fn4: ((Float) -> Void);
+        var fn5: (Void -> Dynamic);
+        var fn6: (Void -> Float);
+        var fn7: ((Dynamic) -> Void);
+        var fn8: ((Float) -> Void);
         super.update();
         if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
             var controller7: tool.Controller.ControllerAccess = this.controller;
-            var var171: Bool = controller7.isDown(27);
-            var var251: Bool;
-            if (!var171) {
+            var isDown: Bool = controller7.isDown(27);
+            var isDown2: Bool;
+            if (!isDown) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                var251 = controller2.isDown(12);
+                isDown2 = controller2.isDown(12);
             } else {
-                var251 = true;
+                isDown2 = true;
             }
-            var var442: Bool;
-            if (!var251) {
+            var flag7: Bool;
+            if (!isDown2) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var var258: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n7: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller8.getCameraSticks(true);
                 var rightDeadZone2: Null<Float> = controller8.rightDeadZone;
-                var var274: Float = controller8.axisValue(31, 29, cameraSticks, rightDeadZone2, var258);
-                var442 = var274 < 0.0;
+                var axisValue: Float = controller8.axisValue(31, 29, cameraSticks, rightDeadZone2, n7);
+                flag7 = axisValue < 0.0;
             } else {
-                var442 = true;
+                flag7 = true;
             }
-            if (var442) {
+            if (flag7) {
                 var niDesc2: NewItemDesc = this.niDesc;
                 if ((((niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent2: h2d.Layers = niDesc2.scrollableContent;
-                    var var454: Float = scrollableContent2.y - Std.int(niDesc2.get_pixelScale() * 5.0);
-                    scrollableContent2.y = var454;
+                    var y: Float = scrollableContent2.y - Std.int(niDesc2.get_pixelScale() * 5.0);
+                    scrollableContent2.y = y;
                     var scrollableContentY: Float = niDesc2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
                         var scrollableContent3: h2d.Layers = niDesc2.scrollableContent;
@@ -1203,8 +1203,8 @@ class ReplaceItemWithDual extends Process {
                 var niBisDesc2: NewItemDesc = this.niBisDesc;
                 if ((((niBisDesc2.scrollableMask == null ? false : niBisDesc2.scrollableContentHeight > niBisDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent5: h2d.Layers = niBisDesc2.scrollableContent;
-                    var var490: Float = scrollableContent5.y - Std.int(niBisDesc2.get_pixelScale() * 5.0);
-                    scrollableContent5.y = var490;
+                    var y2: Float = scrollableContent5.y - Std.int(niBisDesc2.get_pixelScale() * 5.0);
+                    scrollableContent5.y = y2;
                     var scrollableContentY2: Float = niBisDesc2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
                         var scrollableContent6: h2d.Layers = niBisDesc2.scrollableContent;
@@ -1218,8 +1218,8 @@ class ReplaceItemWithDual extends Process {
                 var liDesc2: NewItemDesc = this.liDesc;
                 if ((((liDesc2.scrollableMask == null ? false : liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent8: h2d.Layers = liDesc2.scrollableContent;
-                    var var526: Float = scrollableContent8.y - Std.int(liDesc2.get_pixelScale() * 5.0);
-                    scrollableContent8.y = var526;
+                    var y3: Float = scrollableContent8.y - Std.int(liDesc2.get_pixelScale() * 5.0);
+                    scrollableContent8.y = y3;
                     var scrollableContentY3: Float = liDesc2.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
                         var scrollableContent9: h2d.Layers = liDesc2.scrollableContent;
@@ -1233,8 +1233,8 @@ class ReplaceItemWithDual extends Process {
                 var riDesc2: NewItemDesc = this.riDesc;
                 if ((((riDesc2.scrollableMask == null ? false : riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent11: h2d.Layers = riDesc2.scrollableContent;
-                    var var562: Float = scrollableContent11.y - Std.int(riDesc2.get_pixelScale() * 5.0);
-                    scrollableContent11.y = var562;
+                    var y4: Float = scrollableContent11.y - Std.int(riDesc2.get_pixelScale() * 5.0);
+                    scrollableContent11.y = y4;
                     var scrollableContentY4: Float = riDesc2.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
                         var scrollableContent12: h2d.Layers = riDesc2.scrollableContent;
@@ -1247,31 +1247,31 @@ class ReplaceItemWithDual extends Process {
                 }
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            var var663: Bool = controller9.isDown(26);
-            var var745: Bool;
-            if (!var663) {
+            var isDown3: Bool = controller9.isDown(26);
+            var isDown4: Bool;
+            if (!isDown3) {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
-                var745 = controller3.isDown(10);
+                isDown4 = controller3.isDown(10);
             } else {
-                var745 = true;
+                isDown4 = true;
             }
-            var var958: Bool;
-            if (!var745) {
+            var flag8: Bool;
+            if (!isDown4) {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
-                var var755: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var n8: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller10.getCameraSticks(true);
                 var rightDeadZone3: Null<Float> = controller10.rightDeadZone;
-                var var773: Float = controller10.axisValue(31, 29, cameraSticks2, rightDeadZone3, var755);
-                var958 = var773 > 0.0;
+                var axisValue2: Float = controller10.axisValue(31, 29, cameraSticks2, rightDeadZone3, n8);
+                flag8 = axisValue2 > 0.0;
             } else {
-                var958 = true;
+                flag8 = true;
             }
-            if (var958) {
+            if (flag8) {
                 var niDesc3: NewItemDesc = this.niDesc;
                 if ((((niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent14: h2d.Layers = niDesc3.scrollableContent;
-                    var var973: Float = scrollableContent14.y + Std.int(niDesc3.get_pixelScale() * 5.0);
-                    scrollableContent14.y = var973;
+                    var y5: Float = scrollableContent14.y + Std.int(niDesc3.get_pixelScale() * 5.0);
+                    scrollableContent14.y = y5;
                     var scrollableContentY5: Float = niDesc3.scrollableContent.y;
                     if (scrollableContentY5 > 0.0) {
                         var scrollableContent15: h2d.Layers = niDesc3.scrollableContent;
@@ -1285,8 +1285,8 @@ class ReplaceItemWithDual extends Process {
                 var niBisDesc3: NewItemDesc = this.niBisDesc;
                 if ((((niBisDesc3.scrollableMask == null ? false : niBisDesc3.scrollableContentHeight > niBisDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent17: h2d.Layers = niBisDesc3.scrollableContent;
-                    var var1009: Float = scrollableContent17.y + Std.int(niBisDesc3.get_pixelScale() * 5.0);
-                    scrollableContent17.y = var1009;
+                    var y6: Float = scrollableContent17.y + Std.int(niBisDesc3.get_pixelScale() * 5.0);
+                    scrollableContent17.y = y6;
                     var scrollableContentY6: Float = niBisDesc3.scrollableContent.y;
                     if (scrollableContentY6 > 0.0) {
                         var scrollableContent18: h2d.Layers = niBisDesc3.scrollableContent;
@@ -1300,8 +1300,8 @@ class ReplaceItemWithDual extends Process {
                 var liDesc3: NewItemDesc = this.liDesc;
                 if ((((liDesc3.scrollableMask == null ? false : liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent20: h2d.Layers = liDesc3.scrollableContent;
-                    var var1045: Float = scrollableContent20.y + Std.int(liDesc3.get_pixelScale() * 5.0);
-                    scrollableContent20.y = var1045;
+                    var y7: Float = scrollableContent20.y + Std.int(liDesc3.get_pixelScale() * 5.0);
+                    scrollableContent20.y = y7;
                     var scrollableContentY7: Float = liDesc3.scrollableContent.y;
                     if (scrollableContentY7 > 0.0) {
                         var scrollableContent21: h2d.Layers = liDesc3.scrollableContent;
@@ -1315,8 +1315,8 @@ class ReplaceItemWithDual extends Process {
                 var riDesc3: NewItemDesc = this.riDesc;
                 if ((((riDesc3.scrollableMask == null ? false : riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent23: h2d.Layers = riDesc3.scrollableContent;
-                    var var1081: Float = scrollableContent23.y + Std.int(riDesc3.get_pixelScale() * 5.0);
-                    scrollableContent23.y = var1081;
+                    var y8: Float = scrollableContent23.y + Std.int(riDesc3.get_pixelScale() * 5.0);
+                    scrollableContent23.y = y8;
                     var scrollableContentY8: Float = riDesc3.scrollableContent.y;
                     if (scrollableContentY8 > 0.0) {
                         var scrollableContent24: h2d.Layers = riDesc3.scrollableContent;
@@ -1329,40 +1329,40 @@ class ReplaceItemWithDual extends Process {
                 }
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var var1202: Bool = controller11.isPressedDir(11);
-            var var1302: Bool;
-            if (!var1202) {
+            var isPressedDir: Bool = controller11.isPressedDir(11);
+            var isPressedDir2: Bool;
+            if (!isPressedDir) {
                 var controller4: tool.Controller.ControllerAccess = this.controller;
-                var1302 = controller4.isPressedDir(13);
+                isPressedDir2 = controller4.isPressedDir(13);
             } else {
-                var1302 = true;
+                isPressedDir2 = true;
             }
-            if (var1302) {
+            if (isPressedDir2) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                var var70: Bool;
+                var flag9: Bool;
                 if (this.curDesc == null) {
                     var controller12: tool.Controller.ControllerAccess = this.controller;
-                    var var1406: NewItemDesc = (((controller12.isPressedDir(11)) : Bool) ? this.liDesc : this.riDesc);
-                    this.select(var1406, false);
+                    var liDesc: NewItemDesc = (((controller12.isPressedDir(11)) : Bool) ? this.liDesc : this.riDesc);
+                    this.select(liDesc, false);
                 } else {
-                    var var1504: Bool;
+                    var isPressedDir3: Bool;
                     if (this.curDesc == this.liDesc) {
                         var controller13: tool.Controller.ControllerAccess = this.controller;
-                        var1504 = controller13.isPressedDir(13);
+                        isPressedDir3 = controller13.isPressedDir(13);
                     } else {
-                        var1504 = false;
+                        isPressedDir3 = false;
                     }
-                    if (var1504) {
+                    if (isPressedDir3) {
                         this.select(this.riDesc, false);
                     } else {
-                        var var1608: Bool;
+                        var isPressedDir4: Bool;
                         if (this.curDesc == this.riDesc) {
                             var controller14: tool.Controller.ControllerAccess = this.controller;
-                            var1608 = controller14.isPressedDir(11);
+                            isPressedDir4 = controller14.isPressedDir(11);
                         } else {
-                            var1608 = false;
+                            isPressedDir4 = false;
                         }
-                        if (var1608) {
+                        if (isPressedDir4) {
                             this.select(this.liDesc, false);
                         } else {
                             if (pr.Game.ME.hero.inventory.canPutInBackpack(this.item)) {
@@ -1370,11 +1370,11 @@ class ReplaceItemWithDual extends Process {
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;
                                 var tw2: Tweenie = this.tw;
-                                tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
+                                tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
                                 var tw3: Tweenie = this.tw;
-                                tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
+                                tw3.create_(function(): Dynamic { return this.fb.y; }, function(alpha: Dynamic) {
                                     var arg0Fb: FlowBox = this.fb;
-                                    arg0Fb.y = cast(var1, Float);
+                                    arg0Fb.y = cast(alpha, Float);
                                 }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                                 if (pr.Game.ME != null) {
                                     pr.Game.ME.resume();
@@ -1393,8 +1393,8 @@ class ReplaceItemWithDual extends Process {
                 }
             } else {
                 var controller15: tool.Controller.ControllerAccess = this.controller;
-                var var1748: Bool = controller15.isPressed(14);
-                if (var1748) {
+                var isPressed: Bool = controller15.isPressed(14);
+                if (isPressed) {
                     if (this.curDesc != null) {
                         this.onValidate();
                     } else {
@@ -1402,44 +1402,44 @@ class ReplaceItemWithDual extends Process {
                     }
                 } else {
                     var controller5: tool.Controller.ControllerAccess = this.controller;
-                    var item3: tool.InventItem = this.item;
-                    if (item3._itemData == null) {
+                    var item: tool.InventItem = this.item;
+                    if (item._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind2: tool.InventItemKind = item3.kind;
-                        var var10: String;
-                        switch (kind2) {
+                        var kind: tool.InventItemKind = item.kind;
+                        var enumParam: String;
+                        switch (kind) {
                             case Weapon(enumParam1998):
-                                var10 = enumParam1998;
+                                enumParam = enumParam1998;
                             case Active(enumParam1999):
-                                var10 = enumParam1999;
+                                enumParam = enumParam1999;
                             case Talisman(enumParam2000):
-                                var10 = enumParam2000;
+                                enumParam = enumParam2000;
                             case BagItem(enumParam2001):
-                                var10 = enumParam2001;
+                                enumParam = enumParam2001;
                             case __D_Passive:
-                                var10 = null;
+                                enumParam = null;
                             case Consumable(enumParam2002):
-                                var10 = enumParam2002;
+                                enumParam = enumParam2002;
                             case PreciousLoot(enumParam2003):
-                                var10 = enumParam2003;
+                                enumParam = enumParam2003;
                             case Meta(enumParam2004):
-                                var10 = enumParam2004;
+                                enumParam = enumParam2004;
                             case Perk(enumParam2005):
-                                var10 = enumParam2005;
+                                enumParam = enumParam2005;
                             case Skin(enumParam2006):
-                                var10 = enumParam2006;
+                                enumParam = enumParam2006;
                             case Head(enumParam2007):
-                                var10 = enumParam2007;
+                                enumParam = enumParam2007;
                             case Aspect(enumParam2008):
-                                var10 = enumParam2008;
+                                enumParam = enumParam2008;
                             case BossRushStatueUnlock(enumParam2009):
-                                var10 = enumParam2009;
+                                enumParam = enumParam2009;
                         }
-                        item3._itemData = dataItem.byId.get(var10);
+                        item._itemData = dataItem.byId.get(enumParam);
                     }
-                    var1769 = (cast item3._itemData);
-                    var var1776: Int = (var1769.group != 4 && var1769.group != 5 && var1769.group != 6 ? 21 : 20);
-                    if (((controller5.isPressed(var1776)) : Bool)) {
+                    itemData = (cast item._itemData);
+                    var n9: Int = (itemData.group != 4 && itemData.group != 5 && itemData.group != 6 ? 21 : 20);
+                    if (((controller5.isPressed(n9)) : Bool)) {
                         this.onSwap();
                     } else {
                         var controller6: tool.Controller.ControllerAccess = this.controller;
@@ -1448,11 +1448,11 @@ class ReplaceItemWithDual extends Process {
                             SynergyUIHandler.resetIncludedAndExcluded();
                             this.closing = true;
                             var tw4: Tweenie = this.tw;
-                            tw4.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
+                            tw4.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
                             var tw5: Tweenie = this.tw;
-                            tw5.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
+                            tw5.create_(function(): Dynamic { return this.fb.y; }, function(alpha: Dynamic) {
                                 var arg0Fb: FlowBox = this.fb;
-                                arg0Fb.y = cast(var1, Float);
+                                arg0Fb.y = cast(alpha, Float);
                             }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                             if (pr.Game.ME != null) {
                                 pr.Game.ME.resume();
@@ -1474,20 +1474,20 @@ class ReplaceItemWithDual extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var27: Float = this.ftime * 0.1;
+        var value: Float = this.ftime * 0.1;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }
-        var var31: Float = 0.2 * Math.cos(var27 * cast(v02, Float));
-        this.selection.alpha = 0.8 + var31;
-        var arrowLeft2: HSprite = this.arrowLeft;
-        var var45: Float = this.niDesc.x - Std.int(this.get_pixelScale() * 50.0) + Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
-        arrowLeft2.x = var45;
-        arrowLeft2.y = this.niDesc.y + (this.niDesc.hei >> 1);
-        var arrowRight2: HSprite = this.arrowRight;
-        var var79: Float = this.niDesc.x + this.niDesc.wid + Std.int(this.get_pixelScale() * 50.0) - Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
-        arrowRight2.x = var79;
-        arrowRight2.y = this.niDesc.y + (this.niDesc.hei >> 1);
+        var value2: Float = 0.2 * Math.cos(value * cast(v02, Float));
+        this.selection.alpha = 0.8 + value2;
+        var arrowLeft: HSprite = this.arrowLeft;
+        var x: Float = this.niDesc.x - Std.int(this.get_pixelScale() * 50.0) + Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
+        arrowLeft.x = x;
+        arrowLeft.y = this.niDesc.y + (this.niDesc.hei >> 1);
+        var arrowRight: HSprite = this.arrowRight;
+        var x2: Float = this.niDesc.x + this.niDesc.wid + Std.int(this.get_pixelScale() * 50.0) - Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
+        arrowRight.x = x2;
+        arrowRight.y = this.niDesc.y + (this.niDesc.hei >> 1);
     }
 }

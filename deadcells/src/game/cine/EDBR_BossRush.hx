@@ -28,25 +28,25 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
         if (boss != null) {
             this.cm.__beginNewQueue();
             this.cm.__add(() -> {
-        var var1: Room;
-        var var4: LevelMap;
+        var me: Room;
+        var levelMap: LevelMap;
         if (boss._level == null) {
-            var1 = null;
+            me = null;
         } else {
             if (boss._level == null) {
-                var4 = null;
+                levelMap = null;
             } else {
-                var4 = boss._level.map;
+                levelMap = boss._level.map;
             }
-            var1 = var4.getRoomAt(boss.cx, boss.cy);
+            me = levelMap.getRoomAt(boss.cx, boss.cy);
         }
-        this.heroWalkUntil(h, (var1.x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
+        this.heroWalkUntil(h, (me.x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
         return;
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 1000, null);
             this.cm.__add(function(): Void {
-        var var43: CdInst;
+        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(226492416, 3.0 * curLevelViewport.cd.baseFps, false, null);
@@ -57,11 +57,11 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 0, "start");
             this.cm.__add(function(): Void {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroDrinking", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
+        var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroDrinking", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = fakeDooku.animSpd;
         }
-        play2.onEnd(() -> this.cm.signal("next"));
+        play.onEnd(() -> this.cm.signal("next"));
         }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -78,20 +78,20 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 0, "next");
             this.cm.__add(function(): Void {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroMadLoop", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
+        var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroMadLoop", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = fakeDooku.animSpd;
         }
-        play2.onEnd(() -> this.cm.signal("next1"));
+        play.onEnd(() -> this.cm.signal("next1"));
         }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "next1");
             this.cm.__add(function(): Void {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroGetup", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
+        var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroGetup", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = fakeDooku.animSpd;
         }
-        play2.onEnd(() -> this.cm.signal("next2"));
+        play.onEnd(() -> this.cm.signal("next2"));
         }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp3 = pr.Game.ME.curLevel.lAudio;
@@ -101,11 +101,11 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 0, "next2");
             this.cm.__add(function(): Void {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroStandingLoop", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
+        var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroStandingLoop", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = fakeDooku.animSpd;
         }
-        play2.onEnd(() -> this.cm.signal("next3"));
+        play.onEnd(() -> this.cm.signal("next3"));
         }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "next3");
@@ -120,7 +120,7 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
             }
             if (boss._infos.props.combatMusic != null) {
                 this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me: Audio = Audio.ME;
         if (boss._infos == null) {
             boss._infos = Data.mob.byId.get(boss.type);
         }
@@ -128,15 +128,15 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
         if (boss._infos == null) {
             boss._infos = Data.mob.byId.get(boss.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(get2, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function() {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd + 0.1;
+        var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = fakeDooku.animSpd + 0.1;
         }
-        play2.onEnd(() -> fakeDooku.destroy());
+        play.onEnd(() -> fakeDooku.destroy());
     }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp4 = pr.Game.ME.curLevel.lAudio;

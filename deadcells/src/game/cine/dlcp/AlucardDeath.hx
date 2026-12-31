@@ -18,17 +18,17 @@ class AlucardDeath extends GameCinematic {
         var basePosY: Float = npc.spr.y;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_death_arena_alucard.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/rtc_death_arena_alucard.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
     }, 0, null);
         this.cm.__add(() -> {
-        var hero2: en.Hero = this.hero;
-        var var17: AlucardDeath = this;
-        var17.heroWalkUntil(this.hero, ((npc.cx + 3 * npc.dir) * 24), ((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
+        var hero: en.Hero = this.hero;
+        var this2: AlucardDeath = this;
+        this2.heroWalkUntil(this.hero, ((npc.cx + 3 * npc.dir) * 24), ((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -43,63 +43,63 @@ class AlucardDeath extends GameCinematic {
         npc.spr.get_anim().play("alucardBatFly", null, null).loop(null);
     }, 0, null);
         this.cm.__add(() -> {
-        var var4: Int;
-        var hero2: en.Hero = this.hero;
-        if (hero2 == null) {
-            var4 = npc.dir;
+        var dir: Int;
+        var hero: en.Hero = this.hero;
+        if (hero == null) {
+            dir = npc.dir;
         } else {
-            var var14: Float = npc.cx + npc.xr;
-            var4 = ((hero2.cx + hero2.xr) * 24.0 < var14 * 24.0 ? -1 : 1);
+            var value: Float = npc.cx + npc.xr;
+            dir = ((hero.cx + hero.xr) * 24.0 < value * 24.0 ? -1 : 1);
         }
-        var var22: Int = (var4 >= 0 ? 1 : -1);
-        if (npc.onDirChange != null && npc.dir != var22) {
-            npc.onDirChange(var22);
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (npc.onDirChange != null && npc.dir != dir2) {
+            npc.onDirChange(dir2);
         }
-        @:bypassAccessor npc.dir = var22;
+        @:bypassAccessor npc.dir = dir2;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.spr.x; }, function(basePosX_cap: Dynamic) {
-        var spr2: HSprite = npc.spr;
-        spr2.x = cast(basePosX_cap, Float);
+        var spr: HSprite = npc.spr;
+        spr.x = cast(basePosX_cap, Float);
     }, basePosX, (npc.cx + npc.xr) * 24.0, TType.TBurnIn, cast 2000);
         }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.spr.y; }, function(basePosY_cap: Dynamic) {
-        var spr2: HSprite = npc.spr;
-        spr2.y = cast(basePosY_cap, Float);
+        var spr: HSprite = npc.spr;
+        spr.y = cast(basePosY_cap, Float);
     }, basePosY, (npc.cy + npc.yr) * 24.0, TType.TBurnIn, cast 2000);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 2000, null);
         this.cm.__add(function(): Void {
-        var reverse2: AnimManager = npc.spr.get_anim().play("alucardMorphBat", null, null).reverse();
-        if (!reverse2.destroyed && reverse2.stack.length > 0) {
-            reverse2.stack[reverse2.stack.length - 1].speed = 0.4;
+        var reverse: AnimManager = npc.spr.get_anim().play("alucardMorphBat", null, null).reverse();
+        if (!reverse.destroyed && reverse.stack.length > 0) {
+            reverse.stack[reverse.stack.length - 1].speed = 0.4;
         }
-        reverse2.onEnd(() -> this.cm.signal("next"));
+        reverse.onEnd(() -> this.cm.signal("next"));
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "next");
         this.cm.__add(function(): Void {
-        var play2: AnimManager = npc.spr.get_anim().play("alucardCoffinTPStart", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.4;
+        var play: AnimManager = npc.spr.get_anim().play("alucardCoffinTPStart", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.4;
         }
-        play2.onEnd(() -> this.cm.signal("next1"));
+        play.onEnd(() -> this.cm.signal("next1"));
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "next1");
         this.cm.__add(function(): Void {
-        var play2: AnimManager = npc.spr.get_anim().play("alucardCoffinTP", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.4;
+        var play: AnimManager = npc.spr.get_anim().play("alucardCoffinTP", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.4;
         }
-        play2.onEnd(() -> this.cm.signal("next2"));
+        play.onEnd(() -> this.cm.signal("next2"));
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.1);

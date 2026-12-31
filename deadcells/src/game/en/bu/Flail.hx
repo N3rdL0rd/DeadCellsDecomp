@@ -37,42 +37,42 @@ class Flail extends Entity {
             this.spr.get_anim().play("orbLauncherBlueFx", null, null).loop(null);
         }
         super.set_easeSpritePos(true);
-        var var52: Null<Float> = 0.5;
-        var var54: Null<Float> = 0.5;
-        if (var54 == null) {
-            var54 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var52 == null) {
-            var52 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "fxGlowWhite", 0, null);
         if (null != null) {
             null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var52, Float);
-        pivot2.centerFactorY = cast(var54, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (null != null) {
             hSprite.smooth = null;
         }
         this.glow = hSprite;
-        var var24: Int = (this._team == this._level.teamHero ? 1145548 : 15481361);
-        var var72: Null<Float> = 0.1;
-        if (var72 == null) {
-            var72 = 1.0;
+        var n: Int = (this._team == this._level.teamHero ? 1145548 : 15481361);
+        var value: Null<Float> = 0.1;
+        if (value == null) {
+            value = 1.0;
         }
         var glowColor: h3d.Vector = this.glow.color;
-        var var74: Null<Float> = var72;
-        if (var72 == null) {
-            var74 = 1.0;
+        var value2: Null<Float> = value;
+        if (value == null) {
+            value2 = 1.0;
         }
-        var var79: Int = Std.int(cast(var74, Float) * 255.0) << 24 | var24;
-        glowColor.x = (var79 >> 16 & 255) / 255.0;
-        glowColor.y = (var79 >> 8 & 255) / 255.0;
-        glowColor.z = (var79 & 255) / 255.0;
-        glowColor.w = (var79 >>> 24) / 255.0;
+        var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | n;
+        glowColor.x = (n2 >> 16 & 255) / 255.0;
+        glowColor.y = (n2 >> 8 & 255) / 255.0;
+        glowColor.z = (n2 & 255) / 255.0;
+        glowColor.w = (n2 >>> 24) / 255.0;
         this.glow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.glow, this.curLayer);
         this.tLight = super.createConfLight((this._team == this._level.teamHero ? "OrbLauncherOrbBlue" : "OrbLauncherOrbOrange"));
@@ -80,11 +80,11 @@ class Flail extends Entity {
 
     public function launch(): Void {
         this.isLaunched = true;
-        var var13: Int = (this.owner.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var13) {
-            this.onDirChange(var13);
+        var dir: Int = (this.owner.dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var13;
+        @:bypassAccessor this.dir = dir;
         this.hitPower = 1.25;
         this.dx = this.baseDx * this.dir * this.hitPower;
         var owner3: en.mob.OrbLauncher = this.owner;
@@ -97,11 +97,11 @@ class Flail extends Entity {
     }
 
     public function hitByHero(from: Entity): Void {
-        var var21: Int = (-this.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var21) {
-            this.onDirChange(var21);
+        var dir: Int = (-this.dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var21;
+        @:bypassAccessor this.dir = dir;
         this.hitPower = 1.25;
         this.dx = this.baseDx * this.hitPower * this.dir;
         super.set_team(this._level.teamHero);
@@ -120,88 +120,88 @@ class Flail extends Entity {
             if (Std.is(e, en.Mob)) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                var var47: Int;
-                var47 = -1600126976 | (e.__uid & 2097151);
-                var var48: Float;
+                var n: Int;
+                n = -1600126976 | (e.__uid & 2097151);
+                var value: Float;
                 var checkedCd470 = this.cd;
-                var48 = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps;
-                var var19: Bool;
-                if (cd2.fastCheck.exists(var47)) {
-                    var19 = true;
+                value = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps;
+                var flag: Bool;
+                if (cd2.fastCheck.exists(n)) {
+                    flag = true;
                 } else {
-                    cd2._setF(var47, var48, false);
-                    var19 = false;
+                    cd2._setF(n, value, false);
+                    flag = false;
                 }
-                if (!var19) {
+                if (!flag) {
                     var owner3: en.mob.OrbLauncher;
                     owner3 = this.owner;
-                    var var25: Array<Float>;
-                    var25 = [80.0];
-                    var var82: Float;
+                    var values: Array<Float>;
+                    values = [80.0];
+                    var value2: Float;
                     var rangeRng: libs.Rand = null;
-                    if (var25.length == 1) {
+                    if (values.length == 1) {
                         if (Cdb.NO_RANDOM) {
-                            var82 = var25[0];
+                            value2 = values[0];
                         } else {
-                            var var85: Float;
-                            var85 = var25[0];
-                            var var91: Float;
+                            var value3: Float;
+                            value3 = values[0];
+                            var value4: Float;
                             if (rangeRng == null) {
-                                var91 = 0.9 + Math.random() * 0.20000000000000007;
+                                value4 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var var96: Float;
-                                var96 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                                rangeRng.seed = var96;
-                                var91 = 0.9 + ((Std.int(var96) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                var seed: Float;
+                                seed = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                rangeRng.seed = seed;
+                                value4 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var var108: Float;
-                            var108 = var85 * var91;
-                            var var122: Float = (Type.typeof(var25[0]) == Type.ValueType.TInt ? Std.int((var108 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0))) : var108);
-                            var82 = var122;
+                            var value5: Float;
+                            value5 = value3 * value4;
+                            var value6: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                            value2 = value6;
                         }
                     } else {
                         if (rangeRng == null) {
-                            var var125: Float;
-                            var125 = var25[0];
-                            var rangeUpper: Float = var25[1];
-                            var82 = var125 + Math.random() * (rangeUpper - var125);
+                            var value7: Float;
+                            value7 = values[0];
+                            var rangeUpper: Float = values[1];
+                            value2 = value7 + Math.random() * (rangeUpper - value7);
                         } else {
-                            var var141: Float;
-                            var141 = var25[0];
-                            var var149: Float;
-                            var149 = (rangeRng.seed * 16807.0) % 2147483647.0;
-                            rangeRng.seed = var149;
-                            var82 = var141 + ((Std.int(var149) & 1073741823) : Int) % 10007 / 10007.0 * (var25[1] - var141);
+                            var value8: Float;
+                            value8 = values[0];
+                            var seed2: Float;
+                            seed2 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                            rangeRng.seed = seed2;
+                            value2 = value8 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (values[1] - value8);
                         }
                     }
                     var owner2: en.mob.OrbLauncher;
                     owner2 = this.owner;
-                    ad = tool.atk.AttackUtils.createFromHero(owner3, var82 / 2.0, Std.int((owner2.brutalityTier + owner2.survivalTier + owner2.tacticTier) / 3.0));
+                    ad = tool.atk.AttackUtils.createFromHero(owner3, value2 / 2.0, Std.int((owner2.brutalityTier + owner2.survivalTier + owner2.tacticTier) / 3.0));
                     ad.carrier = this;
                     tool.atk.AttackUtils.hit(ad, e);
                 }
             } else {
-                var var226: Bool;
+                var flag2: Bool;
                 if (Std.is(e, en.Hero)) {
-                    var var181: Float;
+                    var value9: Float;
                     if (e == null) {
-                        var181 = 99999.0;
+                        value9 = 99999.0;
                     } else {
-                        var var187: Float;
-                        var187 = (this.cx + this.xr) * 24.0;
-                        var var197: Float;
-                        var197 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var var203: Float;
-                        var203 = (e.cx + e.xr) * 24.0;
-                        var var213: Float;
-                        var213 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                        var181 = Math.sqrt((var187 - var203) * (var187 - var203) + (var197 - var213) * (var197 - var213));
+                        var value10: Float;
+                        value10 = (this.cx + this.xr) * 24.0;
+                        var value11: Float;
+                        value11 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var value12: Float;
+                        value12 = (e.cx + e.xr) * 24.0;
+                        var value13: Float;
+                        value13 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        value9 = Math.sqrt((value10 - value12) * (value10 - value12) + (value11 - value13) * (value11 - value13));
                     }
-                    var226 = var181 <= this.radiusForHero + e.radius;
+                    flag2 = value9 <= this.radiusForHero + e.radius;
                 } else {
-                    var226 = false;
+                    flag2 = false;
                 }
-                if (var226) {
+                if (flag2) {
                     var owner4: en.mob.OrbLauncher;
                     owner4 = this.owner;
                     var power2: Dynamic;
@@ -219,27 +219,27 @@ class Flail extends Entity {
                         this.hitByHero(e);
                     }
                 } else {
-                    var var286: Bool;
+                    var flag3: Bool;
                     if (!Std.is(e, en.Hero)) {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var var253: Int;
-                        var253 = -1600126976 | (e.__uid & 2097151);
-                        var var262: Float;
+                        var n2: Int;
+                        n2 = -1600126976 | (e.__uid & 2097151);
+                        var value14: Float;
                         var checkedCd5660 = this.cd;
-                        var262 = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps;
-                        var var41: Bool;
-                        if (cd3.fastCheck.exists(var253)) {
-                            var41 = true;
+                        value14 = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps;
+                        var flag4: Bool;
+                        if (cd3.fastCheck.exists(n2)) {
+                            flag4 = true;
                         } else {
-                            cd3._setF(var253, var262, false);
-                            var41 = false;
+                            cd3._setF(n2, value14, false);
+                            flag4 = false;
                         }
-                        var286 = !var41;
+                        flag3 = !flag4;
                     } else {
-                        var286 = false;
+                        flag3 = false;
                     }
-                    if (var286) {
+                    if (flag3) {
                         var owner6: en.mob.OrbLauncher;
                         owner6 = this.owner;
                         var power3: Dynamic;
@@ -270,9 +270,9 @@ class Flail extends Entity {
             this.tLight.dispose();
         }
         if (this.glow != null) {
-            var glow2: HSprite = this.glow;
-            if (glow2 != null && glow2.parent != null) {
-                glow2.parent.removeChild(glow2);
+            var glow: HSprite = this.glow;
+            if (glow != null && glow.parent != null) {
+                glow.parent.removeChild(glow);
             }
         }
     }
@@ -283,10 +283,10 @@ class Flail extends Entity {
             var owner2: en.mob.OrbLauncher = this.owner;
             super.setPosPixel((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5 + 5.0);
         } else {
-            var var13: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var hitWall: Bool = var13.hasColl(cx2, cy2);
+            var hitWall: Bool = levelMap.hasColl(cx2, cy2);
             if (hitWall) {
                 super.kill();
             }
@@ -303,22 +303,22 @@ class Flail extends Entity {
         glow2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         glow2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         if (this.isLaunched && !this.cd._hasSetF(1769996288, 0.1 * (this._team == this._level.teamHero ? 2 : 1) * this.cd.baseFps, false)) {
-            var color2:Int = (this._team == this._level.teamHero ? 1145548 : 15481361);
-            tool.OnionSkin.fromEntity(this, null, color2, 0.2, 0.5);
+            var color:Int = (this._team == this._level.teamHero ? 1145548 : 15481361);
+            tool.OnionSkin.fromEntity(this, null, color, 0.2, 0.5);
         }
         if (!this.owner.destroyed && !this.isLaunched && this.owner.flail == this) {
             var ownerLaunchAtk: tool.skill.OldMobSkill = this.owner.launchAtk;
-            var spr2: HSprite = this.spr;
-            var var81: Float;
+            var spr: HSprite = this.spr;
+            var scaleX: Float;
             if (ownerLaunchAtk.chargeF <= 0.01) {
-                var81 = 1.0;
+                scaleX = 1.0;
             } else {
-                var var85: Float;
-                var85 = 1.0 - ownerLaunchAtk.chargeF / (ownerLaunchAtk.chargeMaxF * ownerLaunchAtk.chargeMul);
-                var81 = (var85 < 0.0 ? 0.0 : (var85 > 1.0 ? 1.0 : var85));
+                var value: Float;
+                value = 1.0 - ownerLaunchAtk.chargeF / (ownerLaunchAtk.chargeMaxF * ownerLaunchAtk.chargeMul);
+                scaleX = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             }
-            spr2.scaleX = var81;
-            spr2.scaleY = var81;
+            spr.scaleX = scaleX;
+            spr.scaleY = scaleX;
         }
         if (this.isLaunched && !this.cd._hasSetF(-1598029824, 0.01 * this.cd.baseFps, false)) {
             var ang: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);

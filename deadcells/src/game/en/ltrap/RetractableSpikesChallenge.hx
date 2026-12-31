@@ -20,9 +20,9 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var var3: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var3[0] = cast { inner: 6619114 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var3);
+        var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        nativeArray[0] = cast { inner: 6619114 };
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.spr.addShader(glowShader) : GlowKey);
     }
@@ -44,22 +44,22 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var49: Bool;
+        var flag: Bool;
         if (!this.cd.fastCheck.exists(165675008) && this.inGround) {
-            var49 = false;
+            flag = false;
         } else {
             var cd2: tool.Cooldown = this.cd;
-            var var27: Float = 0.03 * this.cd.baseFps;
-            var var9: Bool;
+            var value: Float = 0.03 * this.cd.baseFps;
+            var flag2: Bool;
             if (cd2.fastCheck.exists(954204160)) {
-                var9 = true;
+                flag2 = true;
             } else {
-                cd2._setF(954204160, var27, false);
-                var9 = false;
+                cd2._setF(954204160, value, false);
+                flag2 = false;
             }
-            var49 = !var9;
+            flag = !flag2;
         }
-        if (var49) {
+        if (flag) {
             this._level.fx.lightningWall((this.cx + this.xr) * 24.0 - 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, 0.0, (this.cd.fastCheck.exists(952107008) ? 16776960 : 54015), (this.cd.fastCheck.exists(952107008) ? 16721408 : 10114219), true, true);
         }
     }

@@ -77,61 +77,61 @@ class Tooltip extends Window {
 
     public function addPointer(): Void {
         if (this.pointer != null) {
-            var pointer2: HSprite = this.pointer;
-            if (pointer2 != null && pointer2.parent != null) {
-                pointer2.parent.removeChild(pointer2);
+            var pointer: HSprite = this.pointer;
+            if (pointer != null && pointer.parent != null) {
+                pointer.parent.removeChild(pointer);
             }
         }
-        var var6: Null<Int> = 0;
-        var var8: Null<Float> = 0.5;
-        var var9: Null<Float> = cast 1;
-        var win2: Wrapper = this.win;
-        var zzSmooth0: Null<Bool> = null;
-        if (var9 == null) {
-            var9 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
+        var win: Wrapper = this.win;
+        var zzSmooth: Null<Bool> = null;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var8 == null) {
-            var8 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var6 == null) {
-            var6 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiTipPointer", var6);
-        if (win2 != null) {
-            win2.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiTipPointer", n);
+        if (win != null) {
+            win.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var8, Float);
-        pivot2.centerFactorY = cast(var9, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.pointer = hSprite;
         if (this.bgColor != null) {
-            var bgColor2: Int = cast(this.bgColor, Int);
+            var bgColor: Int = cast(this.bgColor, Int);
             var pointerColor: h3d.Vector = this.pointer.color;
-            var var43: Null<Float> = 1.0;
-            if (var43 == null) {
-                var43 = 1.0;
+            var value: Null<Float> = 1.0;
+            if (value == null) {
+                value = 1.0;
             }
-            var var48: Int = Std.int(cast(var43, Float) * 255.0) << 24 | bgColor2;
-            pointerColor.x = (var48 >> 16 & 255) / 255.0;
-            pointerColor.y = (var48 >> 8 & 255) / 255.0;
-            pointerColor.z = (var48 & 255) / 255.0;
-            pointerColor.w = (var48 >>> 24) / 255.0;
+            var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | bgColor;
+            pointerColor.x = (n2 >> 16 & 255) / 255.0;
+            pointerColor.y = (n2 >> 8 & 255) / 255.0;
+            pointerColor.z = (n2 & 255) / 255.0;
+            pointerColor.w = (n2 >>> 24) / 255.0;
         }
         this.invalidated = true;
     }
 
     public function newItem(i: tool.InventItem, buyValue: Null<Int>, sellValue: Null<Int>): Void {
         this.itemDesc = new NewItemDesc(this, i, Std.int(this.uMaxWid * this.get_pixelScale()), this.flow, true, true);
-        var itemDesc2: NewItemDesc = this.itemDesc;
-        itemDesc2.isIngame = true;
-        itemDesc2.buyValue = buyValue;
-        itemDesc2.sellValue = sellValue;
-        itemDesc2.onResize(itemDesc2.wid);
+        var itemDesc: NewItemDesc = this.itemDesc;
+        itemDesc.isIngame = true;
+        itemDesc.buyValue = buyValue;
+        itemDesc.sellValue = sellValue;
+        itemDesc.onResize(itemDesc.wid);
         this.disableBG = true;
         this.postUpdate();
         while (this.win.y + this.itemDesc.hei > this.getTrackedY() && this.itemDesc.wid < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int) * 0.4) {
@@ -143,9 +143,9 @@ class Tooltip extends Window {
     public override function clear(): Void {
         SynergyUIHandler.resetIncludedAndExcluded();
         if (this.itemDesc != null) {
-            var itemDesc2: NewItemDesc = this.itemDesc;
-            if (itemDesc2 != null && itemDesc2.parent != null) {
-                itemDesc2.parent.removeChild(itemDesc2);
+            var itemDesc: NewItemDesc = this.itemDesc;
+            if (itemDesc != null && itemDesc.parent != null) {
+                itemDesc.parent.removeChild(itemDesc);
             }
         }
         this.itemDesc = null;
@@ -154,10 +154,10 @@ class Tooltip extends Window {
 
     public override function render(): Void {
         if (this.pointer != null) {
-            var pointer2: HSprite = this.pointer;
-            var var22: Float = this.get_pixelScale() * 0.5;
-            pointer2.scaleX = var22;
-            pointer2.scaleY = var22;
+            var pointer: HSprite = this.pointer;
+            var scaleX: Float = this.get_pixelScale() * 0.5;
+            pointer.scaleX = scaleX;
+            pointer.scaleY = scaleX;
         }
         super.render();
         if (this.itemDesc != null) {
@@ -175,8 +175,8 @@ class Tooltip extends Window {
             return 0.0;
         }
         var tx: Float = this.trackedEnt.get_globalSprX();
-        var var3: Int = Type.enumIndex(this.pos);
-        switch (var3) {
+        var enumIndex: Int = Type.enumIndex(this.pos);
+        switch (enumIndex) {
             case 2, 3:
         }
         return tx;
@@ -186,10 +186,10 @@ class Tooltip extends Window {
         if (this.trackedEnt == null) {
             return 0.0;
         }
-        var trackedEnt2: Entity = this.trackedEnt;
-        var ty: Float = (trackedEnt2.cy + trackedEnt2.yr) * 24.0 * trackedEnt2._level.scroller.scaleY + trackedEnt2._level.scroller.y;
-        var var21: Int = Type.enumIndex(this.pos);
-        switch (var21) {
+        var trackedEnt: Entity = this.trackedEnt;
+        var ty: Float = (trackedEnt.cy + trackedEnt.yr) * 24.0 * trackedEnt._level.scroller.scaleY + trackedEnt._level.scroller.y;
+        var enumIndex: Int = Type.enumIndex(this.pos);
+        switch (enumIndex) {
             case 2:
                 ty -= (this.trackedEnt.hei + 10.0) * this.trackedEnt._level.scroller.scaleY;
             case 3:
@@ -217,18 +217,18 @@ class Tooltip extends Window {
             var tx: Float = this.getTrackedX();
             var ty: Float = this.getTrackedY();
             var p: Float = (this.pointer == null ? 0.0 : 30.0 * this.pointer.scaleX);
-            var var31: Float = this.x - wid * 0.5 + p;
-            if (tx < var31) {
+            var value: Float = this.x - wid * 0.5 + p;
+            if (tx < value) {
                 this.x += tx - (this.x - wid * 0.5 + p);
             }
-            var var43: Float = this.x + wid * 0.5 - p;
-            if (var43 < tx) {
+            var value2: Float = this.x + wid * 0.5 - p;
+            if (value2 < tx) {
                 this.x += tx - (this.x + wid * 0.5 - p);
             }
             this.y = ty;
         }
-        var var15: Int = Type.enumIndex(this.pos);
-        switch (var15) {
+        var enumIndex: Int = Type.enumIndex(this.pos);
+        switch (enumIndex) {
             case 2:
                 var win2: Wrapper = this.win;
                 win2.x = this.x - wid * 0.5;
@@ -248,42 +248,42 @@ class Tooltip extends Window {
         var clampOffY: Float = 0.0;
         if (this.clampInScreen) {
             var winX2: Float = this.win.x;
-            var var87: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var90: Float = var87 * 0.01;
-            if (winX2 < var90) {
-                var var95: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                clampOffX = var95 * 0.01 - this.win.x;
+            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value3: Float = customStageWidth * 0.01;
+            if (winX2 < value3) {
+                var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                clampOffX = customStageWidth2 * 0.01 - this.win.x;
             }
             var winY2: Float = this.win.y;
-            var var109: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var113: Float = var109 * 0.01;
-            if (winY2 < var113) {
-                var var118: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                clampOffY = var118 * 0.01 - this.win.y;
+            var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var value4: Float = customStageHeight * 0.01;
+            if (winY2 < value4) {
+                var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+                clampOffY = customStageHeight2 * 0.01 - this.win.y;
             }
-            var var128: Float = this.win.x + wid;
-            var var133: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var135: Float = var133;
-            var var140: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var144: Float = var140 * 0.01;
-            if (var135 - var144 < var128) {
-                var var150: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                var var152: Float;
-                var152 = var150;
-                var var157: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                clampOffX = var152 - var157 * 0.01 - (this.win.x + wid);
+            var value5: Float = this.win.x + wid;
+            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth4: Float = customStageWidth3;
+            var customStageWidth5: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value6: Float = customStageWidth5 * 0.01;
+            if (customStageWidth4 - value6 < value5) {
+                var customStageWidth6: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                var customStageWidth7: Float;
+                customStageWidth7 = customStageWidth6;
+                var customStageWidth8: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                clampOffX = customStageWidth7 - customStageWidth8 * 0.01 - (this.win.x + wid);
             }
-            var var169: Float = this.win.y + hei;
-            var var174: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var176: Float = var174;
-            var var181: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var185: Float = var181 * 0.01;
-            if (var176 - var185 < var169) {
-                var var191: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                var var193: Float;
-                var193 = var191;
-                var var198: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                clampOffY = var193 - var198 * 0.01 - (this.win.y + hei);
+            var value7: Float = this.win.y + hei;
+            var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight4: Float = customStageHeight3;
+            var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var value8: Float = customStageHeight5 * 0.01;
+            if (customStageHeight4 - value8 < value7) {
+                var customStageHeight6: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+                var customStageHeight7: Float;
+                customStageHeight7 = customStageHeight6;
+                var customStageHeight8: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+                clampOffY = customStageHeight7 - customStageHeight8 * 0.01 - (this.win.y + hei);
             }
             var win6: Wrapper = this.win;
             win6.x += clampOffX;
@@ -293,37 +293,37 @@ class Tooltip extends Window {
         if (this.pointer != null) {
             var pointer2: HSprite = this.pointer;
             pointer2.scaleY = this.pointer.scaleX;
-            var var221: Int = Type.enumIndex(this.pos);
+            var enumIndex2: Int = Type.enumIndex(this.pos);
             var pointer3: HSprite;
-            var var225: Int;
+            var x: Int;
             var pointer4: HSprite;
             var pointer5: HSprite;
-            var var237: Int;
-            switch (var221) {
+            var x2: Int;
+            switch (enumIndex2) {
                 case 2:
                     pointer3 = this.pointer;
-                    var225 = Std.int(wid * 0.5);
-                    pointer3.x = var225;
+                    x = Std.int(wid * 0.5);
+                    pointer3.x = x;
                     pointer3.y = hei;
                     pointer4 = this.pointer;
                     pointer4.scaleY *= -1.0;
                 case 3:
                     pointer5 = this.pointer;
-                    var237 = Std.int(wid * 0.5);
-                    pointer5.x = var237;
+                    x2 = Std.int(wid * 0.5);
+                    pointer5.x = x2;
                     pointer5.y = 0.0;
             }
             if (this.trackedEnt != null) {
                 var pointer6: HSprite;
                 pointer6 = this.pointer;
-                var var248: Float;
-                var248 = pointer6.x + (this.getTrackedX() - this.x);
-                pointer6.x = var248;
+                var x3: Float;
+                x3 = pointer6.x + (this.getTrackedX() - this.x);
+                pointer6.x = x3;
                 var pointer7: HSprite;
                 pointer7 = this.pointer;
-                var var255: Float;
-                var255 = pointer7.y + (this.getTrackedY() - this.y);
-                pointer7.y = var255;
+                var y: Float;
+                y = pointer7.y + (this.getTrackedY() - this.y);
+                pointer7.y = y;
             }
         }
         this.root.set_visible(this.visible && !ui.Console.ME.flags.exists(ui.Console.HIDE_UI));

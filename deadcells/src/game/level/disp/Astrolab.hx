@@ -110,7 +110,7 @@ class Astrolab extends BiomeDisp {
         this.renderBackground();
     }
 
-    public override function decorateRoom(r: Room): Void { var self: Astrolab = this; super.decorateRoom(r); for (m in r.getMarkersOfType("CustomDeco")) { var mcx: Int = r.x + m.cx; var mcy: Int = r.y + m.cy; switch (m.customId) { case "alcoveBig": { var t: h2d.Tile = this.level.slib.getTile("alcoveBig", 0, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap2: LevelMap = this.lmap; var var11: DecoFlag = DecoFlag.BgWallHole; var var12: Int = xmin + 1; var var28: Int = ymin + 1; var var30: Int = xmax - xmin - 2; var var32: Int = ymax - ymin - 1; for (var33 in 0...var32) { for (var20 in 0...var30) { var var35: Int = var12 + var20 + (var28 + var33) * lmap2.wid; var decoGrid2: Array<Int> = lmap2.decoGrid; var var38: Int = 1 << Type.enumIndex(var11); var varrmw0: Int = decoGrid2[var35]; decoGrid2[var35] = varrmw0 | var38; } } }, null, null); } case "astrolabEntrance": { var t: h2d.Tile = this.level.slib.getTile("alcovesmall", 3, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap2: LevelMap = this.lmap; var var11: DecoFlag = DecoFlag.BgWallHole; var var12: Int = xmax - xmin; var var14: Int = ymax - ymin; for (var15 in 0...var14) { for (var18 in 0...var12) { var var27: Int = xmin + var18 + (ymin + var15) * lmap2.wid; var decoGrid2: Array<Int> = lmap2.decoGrid; var var30: Int = 1 << Type.enumIndex(var11); var varrmw0: Int = decoGrid2[var27]; decoGrid2[var27] = varrmw0 | var30; } } }, null, null); } case "bridgeArch": { var var35: Null<Float> = 0.0; var var36: Null<Float> = 1.0; var ns: Null<Bool> = null; var np: Null<h2d.Object> = null; if (var36 == null) { var36 = 0.0; } if (var35 == null) { var35 = 0.0; } var e: HSprite = new HSprite(self.level.slib, "bridgeArch", 0, null); if (np != null) { np.addChild(e); } var ePivot: SpritePivot = e.pivot; ePivot.centerFactorX = cast(var35, Float); ePivot.centerFactorY = cast(var36, Float); ePivot.usingFactor = true; ePivot.isUndefined = false; if (ns != null) { e.smooth = ns; } e.blendMode = h2d.BlendMode.None; e.x = mcx * 24; e.y = (mcy + 1) * 24; self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG); self.sprites.push(e); e.scaleX = m.dir; (cast e.getShader(NormalMap) : NormalMap).scale.x = e.scaleX; } } } this.fxTorch = "fxTorchYellow"; }
+    public override function decorateRoom(r: Room): Void { var self: Astrolab = this; super.decorateRoom(r); for (m in r.getMarkersOfType("CustomDeco")) { var mcx: Int = r.x + m.cx; var mcy: Int = r.y + m.cy; switch (m.customId) { case "alcoveBig": { var t: h2d.Tile = this.level.slib.getTile("alcoveBig", 0, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap: LevelMap = this.lmap; var bgWallHole: DecoFlag = DecoFlag.BgWallHole; var n: Int = xmin + 1; var n2: Int = ymin + 1; var n3: Int = xmax - xmin - 2; var n4: Int = ymax - ymin - 1; for (i in 0...n4) { for (i2 in 0...n3) { var centerFactorX: Int = n + i2 + (n2 + i) * lmap.wid; var decoGrid: Array<Int> = lmap.decoGrid; var n5: Int = 1 << Type.enumIndex(bgWallHole); var varrmw: Int = decoGrid[centerFactorX]; decoGrid[centerFactorX] = varrmw | n5; } } }, null, null); } case "astrolabEntrance": { var t: h2d.Tile = this.level.slib.getTile("alcovesmall", 3, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap: LevelMap = this.lmap; var bgWallHole: DecoFlag = DecoFlag.BgWallHole; var n: Int = xmax - xmin; var n6: Int = ymax - ymin; for (i3 in 0...n6) { for (i4 in 0...n) { var n7: Int = xmin + i4 + (ymin + i3) * lmap.wid; var decoGrid: Array<Int> = lmap.decoGrid; var n3: Int = 1 << Type.enumIndex(bgWallHole); var varrmw: Int = decoGrid[n7]; decoGrid[n7] = varrmw | n3; } } }, null, null); } case "bridgeArch": { var centerFactorX: Null<Float> = 0.0; var centerFactorY: Null<Float> = 1.0; var ns: Null<Bool> = null; var np: Null<h2d.Object> = null; if (centerFactorY == null) { centerFactorY = 0.0; } if (centerFactorX == null) { centerFactorX = 0.0; } var e: HSprite = new HSprite(self.level.slib, "bridgeArch", 0, null); if (np != null) { np.addChild(e); } var ePivot: SpritePivot = e.pivot; ePivot.centerFactorX = cast(centerFactorX, Float); ePivot.centerFactorY = cast(centerFactorY, Float); ePivot.usingFactor = true; ePivot.isUndefined = false; if (ns != null) { e.smooth = ns; } e.blendMode = h2d.BlendMode.None; e.x = mcx * 24; e.y = (mcy + 1) * 24; self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG); self.sprites.push(e); e.scaleX = m.dir; (cast e.getShader(NormalMap) : NormalMap).scale.x = e.scaleX; } } } this.fxTorch = "fxTorchYellow"; }
 
     public override function canStampOn(df: Int): Bool {
         return super.canStampOn(df) && df & 2 == 0;
@@ -123,16 +123,16 @@ class Astrolab extends BiomeDisp {
         for (r in rects) {
             var onGround: Bool;
             onGround = true;
-            var var65: Int;
-            var65 = r.x + r.wid;
+            var n: Int;
+            n = r.x + r.wid;
             var cx: Int;
-            for (cx in r.x...var65) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var var67: Int;
-                var67 = r.y + r.hei;
-                var var74: Int = (cx >= 0 && cx < lmap2.wid && var67 >= 0 && var67 < lmap2.hei ? lmap2.decoGrid[cx + var67 * lmap2.wid] : 0);
-                if (var74 & 64 == 0) {
+            for (cx in r.x...n) {
+                var lmap: LevelMap;
+                lmap = this.lmap;
+                var n2: Int;
+                n2 = r.y + r.hei;
+                var decoGrid3: Int = (cx >= 0 && cx < lmap.wid && n2 >= 0 && n2 < lmap.hei ? lmap.decoGrid[cx + n2 * lmap.wid] : 0);
+                if (decoGrid3 & 64 == 0) {
                     onGround = false;
                     break;
                 }
@@ -149,44 +149,44 @@ class Astrolab extends BiomeDisp {
                     cx = r.x + windowWid * i + (windowWid >> 1) - 4;
                     cy = r.y + r.hei - 1;
                     t = super.addTile(this.groupBackWallProps, "alcoveBig", cx, cy, 0.0, 1.0, 0.0, 1.0, 262144, 2359312, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
-        var var35: Int;
-        var decoGrid2: Array<Int>;
-        var var38: Int;
+        var n3: Int;
+        var decoGrid: Array<Int>;
+        var n4: Int;
         var arg0Lmap: LevelMap = this.lmap;
-        var var11: DecoFlag = DecoFlag.BgWallHole;
-        var var12: Int = xmin + 1;
-        var var28: Int = ymin + 1;
-        var var30: Int = xmax - xmin - 2;
-        var var32: Int = ymax - ymin - 1;
-        for (var33 in 0...var32) {
-            for (var20 in 0...var30) {
-                var35 = var12 + var20 + (var28 + var33) * arg0Lmap.wid;
-                decoGrid2 = arg0Lmap.decoGrid;
-                var38 = 1 << Type.enumIndex(var11);
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var35];
-                decoGrid2[var35] = varrmw0 | var38;
+        var bgWallHole: DecoFlag = DecoFlag.BgWallHole;
+        var n5: Int = xmin + 1;
+        var n6: Int = ymin + 1;
+        var n7: Int = xmax - xmin - 2;
+        var n8: Int = ymax - ymin - 1;
+        for (i2 in 0...n8) {
+            for (i3 in 0...n7) {
+                n3 = n5 + i3 + (n6 + i2) * arg0Lmap.wid;
+                decoGrid = arg0Lmap.decoGrid;
+                n4 = 1 << Type.enumIndex(bgWallHole);
+                var varrmw: Int;
+                varrmw = decoGrid[n3];
+                decoGrid[n3] = varrmw | n4;
             }
         }
     }, null, null, null);
-                    var var47: Bool;
+                    var flag: Bool;
                     if (t != null) {
                         var rng2: Rand;
                         rng2 = this.rng;
-                        var var112: Float;
-                        var112 = (rng2.seed * 16807.0) % 2147483647.0;
-                        rng2.seed = var112;
-                        var47 = ((Std.int(var112) & 1073741823) : Int) % 100 < 66;
+                        var seed: Float;
+                        seed = (rng2.seed * 16807.0) % 2147483647.0;
+                        rng2.seed = seed;
+                        flag = ((Std.int(seed) & 1073741823) : Int) % 100 < 66;
                     } else {
-                        var47 = false;
+                        flag = false;
                     }
-                    if (var47) {
+                    if (flag) {
                         var rng3: Rand;
                         rng3 = this.rng;
-                        var var123: Float;
-                        var123 = (rng3.seed * 16807.0) % 2147483647.0;
-                        rng3.seed = var123;
-                        left = ((Std.int(var123) & 1073741823) : Int) % 100 < 50;
+                        var seed2: Float;
+                        seed2 = (rng3.seed * 16807.0) % 2147483647.0;
+                        rng3.seed = seed2;
+                        left = ((Std.int(seed2) & 1073741823) : Int) % 100 < 50;
                         t = super.addTile(this.groupBackWallProps, "telescope" + (left ? "Left" : ""), cx + (left ? 2 : 7), cy, 0.5, 1.0, 0.5, 1.0, 524288, 16384, null, null, null, null);
                     }
                 }
@@ -198,43 +198,43 @@ class Astrolab extends BiomeDisp {
                         cx = r.x + windowWid * i + (windowWid >> 1) - 5;
                         cy = r.y + r.hei - 1;
                         t = super.addTile(this.groupBackWallProps, "alcoveMedium", cx, cy, 0.0, 1.0, 0.0, 1.0, 262144, 2359296, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
-        var var31: Int;
-        var decoGrid2: Array<Int>;
-        var var34: Int;
+        var n9: Int;
+        var decoGrid: Array<Int>;
+        var n10: Int;
         var arg0Lmap: LevelMap = this.lmap;
-        var var11: DecoFlag = DecoFlag.BgWallHole;
-        var var12: Int = xmin + 1;
-        var var28: Int = xmax - xmin - 2;
-        var var15: Int = ymax - ymin;
-        for (var16 in 0...var15) {
-            for (var19 in 0...var28) {
-                var31 = var12 + var19 + (ymin + var16) * arg0Lmap.wid;
-                decoGrid2 = arg0Lmap.decoGrid;
-                var34 = 1 << Type.enumIndex(var11);
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var31];
-                decoGrid2[var31] = varrmw0 | var34;
+        var bgWallHole: DecoFlag = DecoFlag.BgWallHole;
+        var n5: Int = xmin + 1;
+        var n6: Int = xmax - xmin - 2;
+        var n11: Int = ymax - ymin;
+        for (i4 in 0...n11) {
+            for (i5 in 0...n6) {
+                n9 = n5 + i5 + (ymin + i4) * arg0Lmap.wid;
+                decoGrid = arg0Lmap.decoGrid;
+                n10 = 1 << Type.enumIndex(bgWallHole);
+                var varrmw: Int;
+                varrmw = decoGrid[n9];
+                decoGrid[n9] = varrmw | n10;
             }
         }
     }, null, null, null);
-                        var var207: Bool;
+                        var flag2: Bool;
                         if (t != null) {
                             var rng4: Rand;
                             rng4 = this.rng;
-                            var var200: Float;
-                            var200 = (rng4.seed * 16807.0) % 2147483647.0;
-                            rng4.seed = var200;
-                            var207 = ((Std.int(var200) & 1073741823) : Int) % 100 < 66;
+                            var seed3: Float;
+                            seed3 = (rng4.seed * 16807.0) % 2147483647.0;
+                            rng4.seed = seed3;
+                            flag2 = ((Std.int(seed3) & 1073741823) : Int) % 100 < 66;
                         } else {
-                            var207 = false;
+                            flag2 = false;
                         }
-                        if (var207) {
+                        if (flag2) {
                             var rng5: Rand;
                             rng5 = this.rng;
-                            var var213: Float;
-                            var213 = (rng5.seed * 16807.0) % 2147483647.0;
-                            rng5.seed = var213;
-                            left = ((Std.int(var213) & 1073741823) : Int) % 100 < 50;
+                            var seed4: Float;
+                            seed4 = (rng5.seed * 16807.0) % 2147483647.0;
+                            rng5.seed = seed4;
+                            left = ((Std.int(seed4) & 1073741823) : Int) % 100 < 50;
                             t = super.addTile(this.groupBackWallProps, "telescope" + (left ? "Left" : ""), cx + (left ? 2 : 7), cy, 0.5, 1.0, 0.5, 1.0, 524288, 16384, null, null, null, null);
                         }
                     }
@@ -247,21 +247,21 @@ class Astrolab extends BiomeDisp {
                             cx = r.x + (r.wid - 5 >> 1);
                             cy = r.y + 1 + i * windowHei;
                             super.addTile(this.groupBackWallProps, "alcovesmall", cx, cy, 0.0, 0.0, 0.0, 0.0, 262144, 2359296, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
-        var var27: Int;
-        var decoGrid2: Array<Int>;
-        var var30: Int;
+        var n12: Int;
+        var decoGrid: Array<Int>;
+        var n7: Int;
         var arg0Lmap: LevelMap = this.lmap;
-        var var11: DecoFlag = DecoFlag.BgWallHole;
-        var var12: Int = xmax - xmin;
-        var var14: Int = ymax - ymin;
-        for (var15 in 0...var14) {
-            for (var18 in 0...var12) {
-                var27 = xmin + var18 + (ymin + var15) * arg0Lmap.wid;
-                decoGrid2 = arg0Lmap.decoGrid;
-                var30 = 1 << Type.enumIndex(var11);
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var27];
-                decoGrid2[var27] = varrmw0 | var30;
+        var bgWallHole: DecoFlag = DecoFlag.BgWallHole;
+        var n5: Int = xmax - xmin;
+        var n13: Int = ymax - ymin;
+        for (n11 in 0...n13) {
+            for (i6 in 0...n5) {
+                n12 = xmin + i6 + (ymin + n11) * arg0Lmap.wid;
+                decoGrid = arg0Lmap.decoGrid;
+                n7 = 1 << Type.enumIndex(bgWallHole);
+                var varrmw: Int;
+                varrmw = decoGrid[n12];
+                decoGrid[n12] = varrmw | n7;
             }
         }
     }, null, null, null);
@@ -281,9 +281,9 @@ class Astrolab extends BiomeDisp {
                 flip = false;
                 var t1: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
                 t1 = null;
-                var var321: Int;
-                var321 = Type.enumIndex(c.type);
-                switch (var321) {
+                var enumIndex: Int;
+                enumIndex = Type.enumIndex(c.type);
+                switch (enumIndex) {
                     case 0:
                         t1 = (topDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
                     case 1:
@@ -328,12 +328,12 @@ class Astrolab extends BiomeDisp {
                         this.addBigPoster(z);
                     } else {
                         if (z.xmax - z.xmin >= 3 && z.ymax - z.ymin >= 5) {
-                            var rng2: Rand;
-                            rng2 = this.rng;
-                            var var61: Float;
-                            var61 = (rng2.seed * 16807.0) % 2147483647.0;
-                            rng2.seed = var61;
-                            if (((Std.int(var61) & 1073741823) : Int) % 100 > 50) {
+                            var rng: Rand;
+                            rng = this.rng;
+                            var seed: Float;
+                            seed = (rng.seed * 16807.0) % 2147483647.0;
+                            rng.seed = seed;
+                            if (((Std.int(seed) & 1073741823) : Int) % 100 > 50) {
                                 this.addMedPoster(z);
                             } else {
                                 this.addSmallShelf(z);
@@ -366,9 +366,9 @@ class Astrolab extends BiomeDisp {
                 hdir = 0;
                 var vdir: Int;
                 vdir = 0;
-                var var25: Int;
-                var25 = Type.enumIndex(c.type);
-                switch (var25) {
+                var enumIndex: Int;
+                enumIndex = Type.enumIndex(c.type);
+                switch (enumIndex) {
                     case 0:
                         hdir = -1;
                         vdir = 1;
@@ -428,33 +428,33 @@ class Astrolab extends BiomeDisp {
                                 }
                                 var lmap3: LevelMap;
                                 lmap3 = this.lmap;
-                                var var177: Int;
-                                var177 = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
-                                var var70: Bool;
-                                if (var177 & 64 == 0) {
+                                var decoGrid3: Int;
+                                decoGrid3 = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
+                                var flag: Bool;
+                                if (decoGrid3 & 64 == 0) {
                                     var lmap2: LevelMap;
                                     lmap2 = this.lmap;
-                                    var var192: Int;
-                                    var192 = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                                    var70 = var192 & 2 != 0;
+                                    var decoGrid4: Int;
+                                    decoGrid4 = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
+                                    flag = decoGrid4 & 2 != 0;
                                 } else {
-                                    var70 = true;
+                                    flag = true;
                                 }
-                                var var72: Bool;
-                                if (!var70) {
+                                var flag2: Bool;
+                                if (!flag) {
                                     if (ct.tileName == "convexTop_small") {
                                         var lmap4: LevelMap;
                                         lmap4 = this.lmap;
-                                        var var210: Int;
-                                        var210 = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
-                                        var72 = var210 & 536870912 != 0;
+                                        var decoGrid5: Int;
+                                        decoGrid5 = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
+                                        flag2 = decoGrid5 & 536870912 != 0;
                                     } else {
-                                        var72 = false;
+                                        flag2 = false;
                                     }
                                 } else {
-                                    var72 = true;
+                                    flag2 = true;
                                 }
-                                if (var72) {
+                                if (flag2) {
                                     valid = false;
                                     break;
                                 }
@@ -473,13 +473,13 @@ class Astrolab extends BiomeDisp {
                                 }
                                 var lmap5: LevelMap;
                                 lmap5 = this.lmap;
-                                var var225: Int;
-                                var225 = cx + cy * lmap5.wid;
-                                var decoGrid2: Array<Int>;
-                                decoGrid2 = lmap5.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid2[var225];
-                                decoGrid2[var225] = varrmw0 | 2;
+                                var n: Int;
+                                n = cx + cy * lmap5.wid;
+                                var decoGrid: Array<Int>;
+                                decoGrid = lmap5.decoGrid;
+                                var varrmw: Int;
+                                varrmw = decoGrid[n];
+                                decoGrid[n] = varrmw | 2;
                             }
                         }
                         super.addPixelTile(this.groupBackStructures, t, px, py + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
@@ -511,14 +511,14 @@ class Astrolab extends BiomeDisp {
                 super.addTorch(lx, ly, this.level.slib.getTileRandom("torchBack", 0.5, 0.33, this.rng.random, null), false);
             }
             if (n == 1) {
-                var var106: Int;
-                var106 = Std.int(((z.xmax - z.xmin) * 24 - dx) * 0.25 + dx * 0.45);
-                var rng2: Rand;
-                rng2 = this.rng;
-                var var112: Float;
-                var112 = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var112;
-                lx = px + var106 * (((Std.int(var112) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
+                var n2: Int;
+                n2 = Std.int(((z.xmax - z.xmin) * 24 - dx) * 0.25 + dx * 0.45);
+                var rng: Rand;
+                rng = this.rng;
+                var seed: Float;
+                seed = (rng.seed * 16807.0) % 2147483647.0;
+                rng.seed = seed;
+                lx = px + n2 * (((Std.int(seed) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
                 super.addTorch(lx, ly, this.level.slib.getTileRandom("torchBack", 0.5, 0.33, this.rng.random, null));
             }
         }
@@ -529,11 +529,11 @@ class Astrolab extends BiomeDisp {
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Int = z.ymax * 24;
         super.addPixelTile(this.groupBackWallProps, tile, px, py, 786432, null, null, null, null, null);
-        var var56: Int = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
-        var rng2: Rand = this.rng;
-        var var62: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var62;
-        var lx: Float = px + var56 * (((Std.int(var62) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
+        var n: Int = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        var lx: Float = px + n * (((Std.int(seed) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
         var ly: Int = py - 72;
         super.addTorch(lx, ly, this.level.slib.getTileRandom("torchBack", 0.5, 0.33, this.rng.random, null));
     }
@@ -564,11 +564,11 @@ class Astrolab extends BiomeDisp {
         var py: Int = (z.ymax - 3) * 24;
         var p: h2d.col.Point = new h2d.col.Point(px, py);
         for (op in this.torchPoints) {
-            var var36: Float;
-            var36 = op.x - p.x;
-            var var38: Float;
-            var38 = op.y - p.y;
-            if (Math.sqrt(var36 * var36 + var38 * var38) < 192.0) {
+            var value: Float;
+            value = op.x - p.x;
+            var value2: Float;
+            value2 = op.y - p.y;
+            if (Math.sqrt(value * value + value2 * value2) < 192.0) {
                 return;
             }
         }
@@ -579,10 +579,10 @@ class Astrolab extends BiomeDisp {
     public function addCandlePendulum(z: DecoZone): Void {
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Float = (z.ymax + z.ymin) * 0.5 * 24.0;
-        var rng2: Rand = this.rng;
-        var var27: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var27;
-        (new en.deco.CandlePendulum(this.level, px + (-12.0 + ((Std.int(var27) & 1073741823) : Int) % 10007 / 10007.0 * 24.0), py)).init();
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        (new en.deco.CandlePendulum(this.level, px + (-12.0 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 24.0), py)).init();
     }
 
     public function renderBackground(): Void {
@@ -592,14 +592,14 @@ class Astrolab extends BiomeDisp {
             var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.02, 0.02);
             var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("skyGradient", 0, cast 0, cast 0, null), p);
             {
-                var var22: Float = p.vwid;
+                var vwid: Float = p.vwid;
                 var pBounds: h2d.col.Bounds = p.bounds;
-                sky.scaleX = ((pBounds.xMax - pBounds.xMin - var22) * p.scrollX + var22) / sky.tile.width;
+                sky.scaleX = ((pBounds.xMax - pBounds.xMin - vwid) * p.scrollX + vwid) / sky.tile.width;
             }
             {
-                var var22 = p.vhei;
+                var vwid = p.vhei;
                 var pBounds2: h2d.col.Bounds = p.bounds;
-                sky.scaleY = ((pBounds2.yMax - pBounds2.yMin - var22) * p.scrollY + var22) / sky.tile.height;
+                sky.scaleY = ((pBounds2.yMax - pBounds2.yMin - vwid) * p.scrollY + vwid) / sky.tile.height;
             }
             sky.blendMode = h2d.BlendMode.None;
             {
@@ -615,27 +615,27 @@ class Astrolab extends BiomeDisp {
                 }
                 var hSpriteBatch: HSpriteBatch = new HSpriteBatch(atlas.pages[0], p);
                 hSpriteBatch.blendMode = h2d.BlendMode.Alpha;
-                var var38: Null<Int> = 0;
-                var var115: Null<Float> = 0.5;
-                var var117: Null<Float> = 0.5;
-                if (var117 == null) {
-                    var117 = 0.0;
+                var n: Null<Int> = 0;
+                var centerFactorX: Null<Float> = 0.5;
+                var centerFactorY: Null<Float> = 0.5;
+                if (centerFactorY == null) {
+                    centerFactorY = 0.0;
                 }
-                if (var115 == null) {
-                    var115 = 0.0;
+                if (centerFactorX == null) {
+                    centerFactorX = 0.0;
                 }
-                if (var38 == null) {
-                    var38 = 0;
+                if (n == null) {
+                    n = 0;
                 }
                 if (hSpriteBatch.tile.isDisposed() && atlas.pages.length == 1) {
                     hSpriteBatch.tile.setTexture(atlas.pages[0].innerTex);
                 }
-                var hSpriteBE: HSpriteBE = new HSpriteBE(hSpriteBatch, atlas, "galaxie", var38);
-                var pivot2: SpritePivot = hSpriteBE.pivot;
-                pivot2.centerFactorX = cast(var115, Float);
-                pivot2.centerFactorY = cast(var117, Float);
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
+                var hSpriteBE: HSpriteBE = new HSpriteBE(hSpriteBatch, atlas, "galaxie", n);
+                var pivot: SpritePivot = hSpriteBE.pivot;
+                pivot.centerFactorX = cast(centerFactorX, Float);
+                pivot.centerFactorY = cast(centerFactorY, Float);
+                pivot.usingFactor = true;
+                pivot.isUndefined = false;
                 hSpriteBE.updateTile();
                 var viewport: Viewport = this.level.viewport;
                 var viewportWid: Float = viewport.wid;
@@ -646,88 +646,88 @@ class Astrolab extends BiomeDisp {
                 var hei: Float = (lmapBounds4.yMax - lmapBounds4.yMin - viewportHei) * sy + viewportHei;
                 var nstars: Int = Std.int(wid * hei / 576.0);
                 for (i in 0...nstars) {
-                    var var145: Null<Int> = 0;
-                    var var147: Null<Float> = cast 0;
-                    var var149: Null<Float> = cast 0;
-                    if (var149 == null) {
-                        var149 = 0.0;
+                    var n2: Null<Int> = 0;
+                    var centerFactorX2: Null<Float> = cast 0;
+                    var centerFactorY2: Null<Float> = cast 0;
+                    if (centerFactorY2 == null) {
+                        centerFactorY2 = 0.0;
                     }
-                    if (var147 == null) {
-                        var147 = 0.0;
+                    if (centerFactorX2 == null) {
+                        centerFactorX2 = 0.0;
                     }
-                    if (var145 == null) {
-                        var145 = 0;
+                    if (n2 == null) {
+                        n2 = 0;
                     }
                     if (hSpriteBatch.tile.isDisposed() && atlas.pages.length == 1) {
                         hSpriteBatch.tile.setTexture(atlas.pages[0].innerTex);
                     }
-                    var e: HSpriteBE = new HSpriteBE(hSpriteBatch, atlas, "bg/star", var145);
+                    var e: HSpriteBE = new HSpriteBE(hSpriteBatch, atlas, "bg/star", n2);
                     var ePivot: SpritePivot = e.pivot;
-                    ePivot.centerFactorX = cast(var147, Float);
-                    ePivot.centerFactorY = cast(var149, Float);
+                    ePivot.centerFactorX = cast(centerFactorX2, Float);
+                    ePivot.centerFactorY = cast(centerFactorY2, Float);
                     ePivot.usingFactor = true;
                     ePivot.isUndefined = false;
                     e.updateTile();
                     var rng2: Rand = this.rng;
                     var seed2: Float = rng2.seed;
-                    var var176: Float = (seed2 * 16807.0) % 2147483647.0;
-                    rng2.seed = var176;
-                    var var182: Float = ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0;
-                    var var185: Int = Type.enumIndex(Type.typeof(6405550));
-                    var var229: Int = switch (var185) {
+                    var seed: Float = (seed2 * 16807.0) % 2147483647.0;
+                    rng2.seed = seed;
+                    var value: Float = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
+                    var enumIndex: Int = Type.enumIndex(Type.typeof(6405550));
+                    var n3: Int = switch (enumIndex) {
                         case 1:
                             var rpFirst:UInt = cast(6405550, UInt);
                             var rpLast:UInt = cast(14155417, UInt);
-                            var var189: Float = rpFirst >>> 16;
-                            var var62: Float = var189 + ((rpLast >>> 16) - var189) * var182;
-                            var var198: Float = rpFirst >>> 8 & 255;
-                            var var64: Float = var198 + ((rpLast >>> 8 & 255) - var198) * var182;
-                            var var207: Float = rpFirst & 255;
-                            var var66: Float = var207 + ((rpLast & 255) - var207) * var182;
-                            var var217: Int = Std.int((var62 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0))) << 16;
-                            var var69: Int = Std.int((var64 > 0.0 ? var64 + 0.5 : (var64 < 0.0 ? var64 - 0.5 : 0.0))) << 8;
-                            var var223: Int = var217 | var69;
-                            var223 | Std.int((var66 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0)));
+                            var value2: Float = rpFirst >>> 16;
+                            var value3: Float = value2 + ((rpLast >>> 16) - value2) * value;
+                            var value4: Float = rpFirst >>> 8 & 255;
+                            var value5: Float = value4 + ((rpLast >>> 8 & 255) - value4) * value;
+                            var value6: Float = rpFirst & 255;
+                            var value7: Float = value6 + ((rpLast & 255) - value6) * value;
+                            var n4: Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16;
+                            var n5: Int = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8;
+                            var n6: Int = n4 | n5;
+                            n6 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
                         case 4:
-                            var var71: { var b: Int; var g: Int; var r: Int; } = cast 6405550;
-                            var var72: { var b: Int; var g: Int; var r: Int; } = cast 14155417;
-                            var var233: Float = (var182 < 0.0 ? 0.0 : (var182 > 1.0 ? 1.0 : var182));
-                            var var235: Float = var233;
-                            var var244: Int = Std.int(var71.r + (var72.r - var71.r) * var233);
-                            var var253: Int = Std.int(var71.g + (var72.g - var71.g) * var233);
-                            cast({ r: var244, g: var253, b: Std.int(var71.b + (var72.b - var71.b) * var233) }, Int);
+                            var info: { var b: Int; var g: Int; var r: Int; } = cast 6405550;
+                            var info2: { var b: Int; var g: Int; var r: Int; } = cast 14155417;
+                            var value8: Float = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
+                            var value9: Float = value8;
+                            var n7: Int = Std.int(info.r + (info2.r - info.r) * value8);
+                            var n8: Int = Std.int(info.g + (info2.g - info.g) * value8);
+                            cast({ r: n7, g: n8, b: Std.int(info.b + (info2.b - info.b) * value8) }, Int);
                         default:
                             throw "error";
                     };
-                    var rtChannelWeight115: Float = 1.0;
-                    var var266: Float = (((16777215 : UInt) >>> 16) : UInt);
-                    var var271: Float = (((var229 >>> 16) : UInt) - var266) * rtChannelWeight115;
-                    var var272: Float = var266 + var271;
-                    e.r = Std.int((var272 > 0.0 ? var272 + 0.5 : (var272 < 0.0 ? var272 - 0.5 : 0.0))) / 255.0;
-                    var var287: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                    var var295: Float = var287 + (((var229 >>> 8 & 255) : UInt) - var287) * rtChannelWeight115;
-                    e.g = Std.int((var295 > 0.0 ? var295 + 0.5 : (var295 < 0.0 ? var295 - 0.5 : 0.0))) / 255.0;
-                    var var308: Float = (((16777215 : UInt) & 255) : UInt);
-                    var var313: Float = (((var229 & 255) : UInt) - var308) * rtChannelWeight115;
-                    var var314: Float = var308 + var313;
-                    e.b = Std.int((var314 > 0.0 ? var314 + 0.5 : (var314 < 0.0 ? var314 - 0.5 : 0.0))) / 255.0;
+                    var rtChannelWeight: Float = 1.0;
+                    var value10: Float = (((16777215 : UInt) >>> 16) : UInt);
+                    var value11: Float = (((n3 >>> 16) : UInt) - value10) * rtChannelWeight;
+                    var value12: Float = value10 + value11;
+                    e.r = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
+                    var value13: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                    var value14: Float = value13 + (((n3 >>> 8 & 255) : UInt) - value13) * rtChannelWeight;
+                    e.g = Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) / 255.0;
+                    var value15: Float = (((16777215 : UInt) & 255) : UInt);
+                    var value16: Float = (((n3 & 255) : UInt) - value15) * rtChannelWeight;
+                    var value17: Float = value15 + value16;
+                    e.b = Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0))) / 255.0;
                     var rng4: Rand = this.rng;
                     var seed3: Float = rng4.seed;
-                    var var328: Float = (seed3 * 16807.0) % 2147483647.0;
-                    rng4.seed = var328;
-                    var var342: Float = Std.int(((Std.int(var328) & 1073741823) : Int) % 10007 / 10007.0 * wid - wid * 0.5);
+                    var seed7: Float = (seed3 * 16807.0) % 2147483647.0;
+                    rng4.seed = seed7;
+                    var x: Float = Std.int(((Std.int(seed7) & 1073741823) : Int) % 10007 / 10007.0 * wid - wid * 0.5);
                     var rng3: Rand = this.rng;
                     var seed4: Float = rng3.seed;
-                    var var347: Float = (seed4 * 16807.0) % 2147483647.0;
-                    rng3.seed = var347;
-                    var var361: Float = Std.int(((Std.int(var347) & 1073741823) : Int) % 10007 / 10007.0 * hei - hei * 0.5);
-                    e.x = var342;
-                    e.y = var361;
+                    var seed9: Float = (seed4 * 16807.0) % 2147483647.0;
+                    rng3.seed = seed9;
+                    var y: Float = Std.int(((Std.int(seed9) & 1073741823) : Int) % 10007 / 10007.0 * hei - hei * 0.5);
+                    e.x = x;
+                    e.y = y;
                     var rng5: Rand = this.rng;
                     var seed5: Float = rng5.seed;
-                    var var367: Float = (seed5 * 16807.0) % 2147483647.0;
-                    rng5.seed = var367;
-                    e.a = 0.5 + ((Std.int(var367) & 1073741823) : Int) % 10007 / 10007.0 * 0.5;
+                    var seed10: Float = (seed5 * 16807.0) % 2147483647.0;
+                    rng5.seed = seed10;
+                    e.a = 0.5 + ((Std.int(seed10) & 1073741823) : Int) % 10007 / 10007.0 * 0.5;
                 }
             }
             p = super.createParallax(Const.DP_BACKGROUND, 0.04, 0.04);
@@ -752,40 +752,40 @@ class Astrolab extends BiomeDisp {
         var p1: ParallaxBatch = super.createParallaxBatch(atlas.pages[0], Const.DP_BACKGROUND);
         var nlayers: Int = 12;
         var onSkyCloudAdd: (({ var py: Float; }, Int) -> Void) = function(e, i: Int) {
-        var var40: Int;
+        var n9: Int;
         var ePy: Float = e.py;
         var arg0Rng: Rand = this.rng;
-        var var7: Null<Bool> = true;
-        if (var7 == null) {
-            var7 = false;
+        var flag: Null<Bool> = true;
+        if (flag == null) {
+            flag = false;
         }
-        var var20: Float = (arg0Rng.seed * 16807.0) % 2147483647.0;
-        arg0Rng.seed = var20;
-        var lmapBounds: Float = ((Std.int(var20) & 1073741823) : Int) % 10007 / 10007.0 * 192.0;
-        if (cast(var7, Bool)) {
-            var var32: Float = (arg0Rng.seed * 16807.0) % 2147483647.0;
-            arg0Rng.seed = var32;
-            var40 = ((Std.int(var32) & 1073741823) : Int) % 2 * 2 - 1;
+        var seed6: Float = (arg0Rng.seed * 16807.0) % 2147483647.0;
+        arg0Rng.seed = seed6;
+        var lmapBounds: Float = ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * 192.0;
+        if (cast(flag, Bool)) {
+            var seed8: Float = (arg0Rng.seed * 16807.0) % 2147483647.0;
+            arg0Rng.seed = seed8;
+            n9 = ((Std.int(seed8) & 1073741823) : Int) % 2 * 2 - 1;
         } else {
-            var40 = 1;
+            n9 = 1;
         }
-        e.py = ePy + lmapBounds * var40;
+        e.py = ePy + lmapBounds * n9;
     };
         var dy: Int = 96;
         for (i in 0...nlayers) {
-            var var435: Float;
-            var435 = -0.3 * (i / (nlayers - 1)) + 0.5;
+            var value18: Float;
+            value18 = -0.3 * (i / (nlayers - 1)) + 0.5;
             var scrollY = -0.30000000000000004 * (i / (nlayers - 1)) + 0.4;
             var l: ParallaxLayer;
-            l = p1.createLayer(nlayers - i, var435, scrollY);
-            var var445: Array<h2d.Tile>;
-            var445 = ([] : Array<h2d.Tile>);
-            for (var449 in (atlas.groups.get("cloud") : LibGroup).anim) {
-                var445.push(atlas.getTile("bg/" + "cloud", var449, 0.0, 0.5, null));
+            l = p1.createLayer(nlayers - i, value18, scrollY);
+            var tiles: Array<h2d.Tile>;
+            tiles = ([] : Array<h2d.Tile>);
+            for (item in (atlas.groups.get("cloud") : LibGroup).anim) {
+                tiles.push(atlas.getTile("bg/" + "cloud", item, 0.0, 0.5, null));
             }
             var lmapBounds9: h2d.col.Bounds;
             lmapBounds9 = this.lmap.bounds;
-            l.hfill(var445, (lmapBounds9.yMax - lmapBounds9.yMin) * 0.75 - dy / scrollY, null, null, 0.7, this.rng.random, onSkyCloudAdd);
+            l.hfill(tiles, (lmapBounds9.yMax - lmapBounds9.yMin) * 0.75 - dy / scrollY, null, null, 0.7, this.rng.random, onSkyCloudAdd);
         }
     }
 
@@ -824,49 +824,49 @@ class Astrolab extends BiomeDisp {
             p2.animYr = 0.5;
             p2.alphaFlicker = 0.8;
             p2.a = 0.1;
-            var random2: Float = Math.random();
-            var var147: Int = Type.enumIndex(Type.typeof(64767));
+            var random: Float = Math.random();
+            var enumIndex: Int = Type.enumIndex(Type.typeof(64767));
             var c: Int;
-            switch (var147) {
+            switch (enumIndex) {
                 case 1:
-                    var var150: Float = 64767 >>> 16;
-                    var var155: Float = var150 + ((16774656 >>> 16) - var150) * random2;
-                    var var160: Float = 64767 >>> 8 & 255;
-                    var var37: Float = var160 + ((16774656 >>> 8 & 255) - var160) * random2;
-                    var var169: Float = 64767 & 255;
-                    var var39: Float = var169 + ((16774656 & 255) - var169) * random2;
-                    c = Std.int((var155 > 0.0 ? var155 + 0.5 : (var155 < 0.0 ? var155 - 0.5 : 0.0))) << 16 | Std.int((var37 > 0.0 ? var37 + 0.5 : (var37 < 0.0 ? var37 - 0.5 : 0.0))) << 8 | Std.int((var39 > 0.0 ? var39 + 0.5 : (var39 < 0.0 ? var39 - 0.5 : 0.0)));
+                    var value: Float = 64767 >>> 16;
+                    var value2: Float = value + ((16774656 >>> 16) - value) * random;
+                    var value3: Float = 64767 >>> 8 & 255;
+                    var value4: Float = value3 + ((16774656 >>> 8 & 255) - value3) * random;
+                    var value5: Float = 64767 & 255;
+                    var value6: Float = value5 + ((16774656 & 255) - value5) * random;
+                    c = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) << 16 | Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
                 case 4:
-                    var var44: { var b: Int; var g: Int; var r: Int; } = cast 64767;
-                    var var45: { var b: Int; var g: Int; var r: Int; } = cast 16774656;
-                    var var197: Float = (random2 < 0.0 ? 0.0 : (random2 > 1.0 ? 1.0 : random2));
-                    var var199: Float = var197;
-                    var var208: Int = Std.int(var44.r + (var45.r - var44.r) * var197);
-                    var var217: Int = Std.int(var44.g + (var45.g - var44.g) * var197);
-                    c = cast({ r: var208, g: var217, b: Std.int(var44.b + (var45.b - var44.b) * var197) }, Int);
+                    var info: { var b: Int; var g: Int; var r: Int; } = cast 64767;
+                    var info2: { var b: Int; var g: Int; var r: Int; } = cast 16774656;
+                    var random3: Float = (random < 0.0 ? 0.0 : (random > 1.0 ? 1.0 : random));
+                    var random4: Float = random3;
+                    var n: Int = Std.int(info.r + (info2.r - info.r) * random3);
+                    var n2: Int = Std.int(info.g + (info2.g - info.g) * random3);
+                    c = cast({ r: n, g: n2, b: Std.int(info.b + (info2.b - info.b) * random3) }, Int);
                 default:
                     throw "error";
             }
             var rtChannelWeight58: Float = 1.0;
-            var var231: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var var237: Float = var231 + (((c >>> 16) : UInt) - var231) * rtChannelWeight58;
-            p.r = Std.int((var237 > 0.0 ? var237 + 0.5 : (var237 < 0.0 ? var237 - 0.5 : 0.0))) / 255.0;
-            var var252: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var var260: Float = var252 + (((c >>> 8 & 255) : UInt) - var252) * rtChannelWeight58;
-            p.g = Std.int((var260 > 0.0 ? var260 + 0.5 : (var260 < 0.0 ? var260 - 0.5 : 0.0))) / 255.0;
-            var var273: Float = (((16777215 : UInt) & 255) : UInt);
-            var var279: Float = var273 + (((c & 255) : UInt) - var273) * rtChannelWeight58;
-            p.b = Std.int((var279 > 0.0 ? var279 + 0.5 : (var279 < 0.0 ? var279 - 0.5 : 0.0))) / 255.0;
+            var value7: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value8: Float = value7 + (((c >>> 16) : UInt) - value7) * rtChannelWeight58;
+            p.r = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
+            var value9: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var value10: Float = value9 + (((c >>> 8 & 255) : UInt) - value9) * rtChannelWeight58;
+            p.g = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) / 255.0;
+            var value11: Float = (((16777215 : UInt) & 255) : UInt);
+            var value12: Float = value11 + (((c & 255) : UInt) - value11) * rtChannelWeight58;
+            p.b = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
             var rtChannelWeight67: Float = 1.0;
-            var var292: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var var298: Float = var292 + (((c >>> 16) : UInt) - var292) * rtChannelWeight67;
-            p2.r = Std.int((var298 > 0.0 ? var298 + 0.5 : (var298 < 0.0 ? var298 - 0.5 : 0.0))) / 255.0;
-            var var313: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var var321: Float = var313 + (((c >>> 8 & 255) : UInt) - var313) * rtChannelWeight67;
-            p2.g = Std.int((var321 > 0.0 ? var321 + 0.5 : (var321 < 0.0 ? var321 - 0.5 : 0.0))) / 255.0;
-            var var334: Float = (((16777215 : UInt) & 255) : UInt);
-            var var340: Float = var334 + (((c & 255) : UInt) - var334) * rtChannelWeight67;
-            p2.b = Std.int((var340 > 0.0 ? var340 + 0.5 : (var340 < 0.0 ? var340 - 0.5 : 0.0))) / 255.0;
+            var value13: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value14: Float = value13 + (((c >>> 16) : UInt) - value13) * rtChannelWeight67;
+            p2.r = Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) / 255.0;
+            var value15: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var value16: Float = value15 + (((c >>> 8 & 255) : UInt) - value15) * rtChannelWeight67;
+            p2.g = Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0))) / 255.0;
+            var value17: Float = (((16777215 : UInt) & 255) : UInt);
+            var value18: Float = value17 + (((c & 255) : UInt) - value17) * rtChannelWeight67;
+            p2.b = Std.int((value18 > 0.0 ? value18 + 0.5 : (value18 < 0.0 ? value18 - 0.5 : 0.0))) / 255.0;
             this.starAccu -= 16.0;
         }
         this.bgPool.update(this.tmod * 0.5, null);

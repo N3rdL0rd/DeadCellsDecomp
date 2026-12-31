@@ -22,13 +22,13 @@ class BossRushNPC extends en.inter.Npc {
         super(lvl, NpcId.BossRushNPC);
         this.onScreenPadding = 144;
         super.autoPlace(r, "bossRushNPC", null);
-        var var11: User = (this._level == null ? null : this._level.game.user);
-        this.progress = cast(var11.story.getNpcProgress(NpcId.BossRushNPC), Int);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        this.progress = cast(user.story.getNpcProgress(NpcId.BossRushNPC), Int);
         if (this.progress == 0 && !pr.Game.ME.isBossRush() || this.progress == 1 && pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.currentStage == 0) {
             var cd2: tool.Cooldown = this.cd;
-            var var43: Float = 99999.0 * this.cd.baseFps;
+            var value: Float = 99999.0 * this.cd.baseFps;
             if (!cd2.fastCheck.exists(520093696)) {
-                cd2._setF(520093696, var43, false);
+                cd2._setF(520093696, value, false);
             }
         }
     }
@@ -90,8 +90,8 @@ class BossRushNPC extends en.inter.Npc {
     }
 
     public function checkForCine(hero: en.Hero): Void {
-        var var4: User = (this._level == null ? null : this._level.game.user);
-        this.progress = cast(var4.story.getNpcProgress(NpcId.BossRushNPC), Int);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        this.progress = cast(user.story.getNpcProgress(NpcId.BossRushNPC), Int);
         if (this.progress == 0 && !pr.Game.ME.isBossRush()) {
             new BrNpcFirstMet(this, hero);
         }
@@ -99,44 +99,44 @@ class BossRushNPC extends en.inter.Npc {
             new BrNpcFirstRun(this, hero);
         }
         if (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush != null && pr.Game.ME.bossRush.isOver()) {
-            var play2: AnimManager = this.spr.get_anim().play("mentorVictory", null, null);
-            if (!play2.destroyed && play2.stack.length > 0) {
-                play2.stack[play2.stack.length - 1].speed = 0.35;
+            var play: AnimManager = this.spr.get_anim().play("mentorVictory", null, null);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = 0.35;
             }
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEventAt((cast loader.loadCache("sfx/inter/mentor_sword_anim.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             this.talkBossRushFinish();
             var cd2: tool.Cooldown = this.cd;
-            var var89: Float = 99999.0 * this.cd.baseFps;
+            var value: Float = 99999.0 * this.cd.baseFps;
             if (!cd2.fastCheck.exists(520093696)) {
-                cd2._setF(520093696, var89, false);
+                cd2._setF(520093696, value, false);
             }
         }
     }
 
     public function onEndCine(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = 99999.0 * this.cd.baseFps;
+        var value: Float = 99999.0 * this.cd.baseFps;
         if (!cd2.fastCheck.exists(520093696)) {
-            cd2._setF(520093696, var21, false);
+            cd2._setF(520093696, value, false);
         }
-        var var16: User = (this._level == null ? null : this._level.game.user);
-        var16.story.incNpcProgress(NpcId.BossRushNPC);
-        var var42: User = (this._level == null ? null : this._level.game.user);
-        this.progress = cast(var42.story.getNpcProgress(NpcId.BossRushNPC), Int);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        user.story.incNpcProgress(NpcId.BossRushNPC);
+        var user2: User = (this._level == null ? null : this._level.game.user);
+        this.progress = cast(user2.story.getNpcProgress(NpcId.BossRushNPC), Int);
     }
 
     public function talkEnterBossRush(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 5;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_1 || Dialog in prison start", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_1 || Dialog in prison start", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -144,16 +144,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_2 || Dialog in prison start", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_2 || Dialog in prison start", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -161,16 +161,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_3 || Dialog in prison start", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_3 || Dialog in prison start", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -178,16 +178,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 3:
-                var var240: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_4 || Dialog in prison start", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_4 || Dialog in prison start", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var240, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
@@ -195,16 +195,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        var frames4: Float = (get10 == null ? 0.0 : get10.frames);
+                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_5 || Dialog in prison start", null);
+                var inlineL113_5: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_5 || Dialog in prison start", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -212,8 +212,8 @@ class BossRushNPC extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames5: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -222,15 +222,15 @@ class BossRushNPC extends en.inter.Npc {
     }
 
     public function talkBossRushBegin(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 5;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_1 || Dialog when beginning boss rush", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_1 || Dialog when beginning boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -238,16 +238,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_2 || Dialog when beginning boss rush", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_2 || Dialog when beginning boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -255,16 +255,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_3 || Dialog when beginning boss rush", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_3 || Dialog when beginning boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -272,16 +272,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 3:
-                var var240: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_4 || Dialog when beginning boss rush", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_4 || Dialog when beginning boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var240, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
@@ -289,16 +289,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        var frames4: Float = (get10 == null ? 0.0 : get10.frames);
+                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_5 || Dialog when beginning boss rush", null);
+                var inlineL113_5: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_5 || Dialog when beginning boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -306,8 +306,8 @@ class BossRushNPC extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames5: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -316,15 +316,15 @@ class BossRushNPC extends en.inter.Npc {
     }
 
     public function talkBossRushContinue(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 5;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_1 || Dialog between bosses", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_1 || Dialog between bosses", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -332,16 +332,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_2 || Dialog between bosses", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_2 || Dialog between bosses", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -349,16 +349,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_3 || Dialog between bosses", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_3 || Dialog between bosses", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -366,16 +366,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 3:
-                var var240: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_4 || Dialog between bosses", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_4 || Dialog between bosses", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var240, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
@@ -383,16 +383,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        var frames4: Float = (get10 == null ? 0.0 : get10.frames);
+                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_5 || Dialog between bosses", null);
+                var inlineL113_5: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_5 || Dialog between bosses", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -400,8 +400,8 @@ class BossRushNPC extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames5: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -410,15 +410,15 @@ class BossRushNPC extends en.inter.Npc {
     }
 
     public function talkBossRushFinish(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 5;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_1 || Dialog after completing boss rush", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_1 || Dialog after completing boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -426,16 +426,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_2 || Dialog after completing boss rush", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_2 || Dialog after completing boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -443,16 +443,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_3 || Dialog after completing boss rush", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_3 || Dialog after completing boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -460,16 +460,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 3:
-                var var240: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_4 || Dialog after completing boss rush", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_4 || Dialog after completing boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var240, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
@@ -477,16 +477,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        var frames4: Float = (get10 == null ? 0.0 : get10.frames);
+                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_5 || Dialog after completing boss rush", null);
+                var inlineL113_5: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_5 || Dialog after completing boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -494,8 +494,8 @@ class BossRushNPC extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames5: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -504,15 +504,15 @@ class BossRushNPC extends en.inter.Npc {
     }
 
     public function talkBossRushDied(): Void {
-        var rseed2: Rand = this.rseed;
-        var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var30;
-        var randVal: Int = ((Std.int(var30) & 1073741823) : Int) % 5;
+        var rseed: Rand = this.rseed;
+        var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
+        rseed.seed = seed;
+        var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var var72: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_1 || Dialog after dying in boss rush", null);
+                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_1 || Dialog after dying in boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var72, null, null, null);
+                    super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -520,16 +520,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 1:
-                var var128: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_2 || Dialog after dying in boss rush", null);
+                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_2 || Dialog after dying in boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var128, null, null, null);
+                    super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -537,16 +537,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 2:
-                var var184: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_3 || Dialog after dying in boss rush", null);
+                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_3 || Dialog after dying in boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var184, null, null, null);
+                    super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -554,16 +554,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             case 3:
-                var var240: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_4 || Dialog after dying in boss rush", null);
+                var inlineL113_4: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_4 || Dialog after dying in boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var240, null, null, null);
+                    super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
@@ -571,16 +571,16 @@ class BossRushNPC extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        var frames4: Float = (get10 == null ? 0.0 : get10.frames);
+                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             default:
-                var var33: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_5 || Dialog after dying in boss rush", null);
+                var inlineL113_5: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_5 || Dialog after dying in boss rush", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var33, null, null, null);
+                    super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -588,8 +588,8 @@ class BossRushNPC extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var frames5: Float = (get2 == null ? 0.0 : get2.frames);
+                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -625,470 +625,470 @@ class BossRushNPC extends en.inter.Npc {
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var76: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var var14: Bool;
-            if (var76 != this.dir) {
-                var var91: Float;
-                var91 = this._level.game.hero.cx - this.cx;
-                var14 = (var91 < 0.0 ? -var91 : var91) >= 2.0;
+            var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var flag: Bool;
+            if (dir != this.dir) {
+                var value: Float;
+                value = this._level.game.hero.cx - this.cx;
+                flag = (value < 0.0 ? -value : value) >= 2.0;
             } else {
-                var14 = false;
+                flag = false;
             }
-            this.setHeadFlip(var14);
+            this.setHeadFlip(flag);
         }
         var h: en.Hero = this._level.game.hero;
         var gameHero2: en.Hero = this._level.game.hero;
-        var var98: Float;
+        var value2: Float;
         if (gameHero2 == null) {
-            var98 = 99999.0;
+            value2 = 99999.0;
         } else {
-            var var99: Float;
+            var value3: Float;
             if (gameHero2 == null) {
-                var99 = 99999.0;
+                value3 = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var var105: Float;
-                var105 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                var var118: Float;
-                var118 = this.cy + this.yr - roundtripScale * this.hei - (gameHero2.cy + gameHero2.yr - roundtripScale * gameHero2.hei);
-                var99 = var105 * var105 + var118 * var118;
+                var value4: Float;
+                value4 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                var value5: Float;
+                value5 = this.cy + this.yr - roundtripScale * this.hei - (gameHero2.cy + gameHero2.yr - roundtripScale * gameHero2.hei);
+                value3 = value4 * value4 + value5 * value5;
             }
-            var98 = Math.sqrt(var99);
+            value2 = Math.sqrt(value3);
         }
-        var var152: Bool;
-        if (var98 <= 10.0) {
-            var var122:Bool = false;
-            var var21:Null<Int> = null;
+        var flag2: Bool;
+        if (value2 <= 10.0) {
+            var flag3:Bool = false;
+            var n:Null<Int> = null;
             var roundtripReceiver:Entity = this;
-            var var25: Bool;
+            var hasColl: Bool;
             if (Std.is(h, en.inter.Door) || Std.is(h, en.active.EtheralDoorSocle)) {
-                var var24: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var hCx: Int;
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
-                var25 = var24.hasColl(hCx, hCy);
+                hasColl = levelMap.hasColl(hCx, hCy);
             } else {
-                var25 = false;
+                hasColl = false;
             }
-            if (var25) {
-                var152 = super.sightCheckCase(h.cx - 1, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
+            if (hasColl) {
+                flag2 = super.sightCheckCase(h.cx - 1, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
             } else {
-                var var158: Int;
-                var158 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var var166: Int;
-                var166 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var var175: Int;
-                var175 = Std.int((h.cx + h.xr) * 24.0 / 24.0);
-                var var188: Int;
-                var188 = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
-                if (var21 != null) {
-                    var var189: Int;
-                    var189 = var158;
-                    var var35: Int;
-                    var35 = var166;
-                    var var36: Int;
-                    var36 = var175;
-                    var var37: Int;
-                    var37 = var188;
-                    var var191: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                    var var28: LevelMap;
-                    var var43: Bool;
-                    if (!(var158 >= 0 && var158 < var191.wid && var166 >= 0 && var166 < var191.hei) || var191.hasColl(var158, var166) && var191.collisions[var158 + var166 * var191.wid] & 4 == 0) {
-                        if (var122) {
+                var n2: Int;
+                n2 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var n3: Int;
+                n3 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var n4: Int;
+                n4 = Std.int((h.cx + h.xr) * 24.0 / 24.0);
+                var n5: Int;
+                n5 = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
+                if (n != null) {
+                    var n6: Int;
+                    n6 = n2;
+                    var n7: Int;
+                    n7 = n3;
+                    var n8: Int;
+                    n8 = n4;
+                    var n9: Int;
+                    n9 = n5;
+                    var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var levelMap3: LevelMap;
+                    var flag4: Bool;
+                    if (!(n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || levelMap2.hasColl(n2, n3) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+                        if (flag3) {
                             if ((this : Entity)._level == null) {
-                                var28 = null;
+                                levelMap3 = null;
                             } else {
-                                var28 = (this : Entity)._level.map;
+                                levelMap3 = (this : Entity)._level.map;
                             }
-                            if (var158 >= 0 && var158 < var28.wid && var166 >= 0 && var166 < var28.hei) {
-                                if (var28.collisions[var158 + var166 * var28.wid] & 8 != 0) {
-                                    if (var28.hasColl(var158, var166 + 1)) {
-                                        var roundtripIndex = var166 - 1;
-                                        var43 = var158 >= 0 && var158 < var28.wid && roundtripIndex >= 0 && roundtripIndex < var28.hei && var28.collisions[var158 + (roundtripIndex) * var28.wid] & 512 != 0;
+                            if (n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
+                                if (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(n2, n3 + 1)) {
+                                        var roundtripIndex = n3 - 1;
+                                        flag4 = n2 >= 0 && n2 < levelMap3.wid && roundtripIndex >= 0 && roundtripIndex < levelMap3.hei && levelMap3.collisions[n2 + (roundtripIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
-                                        var43 = true;
+                                        flag4 = true;
                                     }
                                 } else {
-                                    var43 = false;
+                                    flag4 = false;
                                 }
                             } else {
-                                var43 = false;
+                                flag4 = false;
                             }
                         } else {
-                            var43 = false;
+                            flag4 = false;
                         }
                     } else {
-                        var43 = true;
+                        flag4 = true;
                     }
-                    var var46: Bool;
-                    if (!var43) {
-                        var var277: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var var279: Int;
-                        var279 = cast(var21, Int);
-                        var var282: Int;
-                        var282 = var158 + var166 * var277.wid;
-                        if (var282 >= var277.fastSpots.length) {
-                            var46 = false;
+                    var flag5: Bool;
+                    if (!flag4) {
+                        var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var n10: Int;
+                        n10 = cast(n, Int);
+                        var n11: Int;
+                        n11 = n2 + n3 * levelMap4.wid;
+                        if (n11 >= levelMap4.fastSpots.length) {
+                            flag5 = false;
                         } else {
-                            var var47: SpotFlags;
-                            var47 = var277.fastSpots[var282];
-                            if (var47 != null && (var279 > 31 ? var47.high : var47.low) & 1 << var279 != 0) { var46 = true; } else { var46 = false; }
+                            var fastSpot: SpotFlags;
+                            fastSpot = levelMap4.fastSpots[n11];
+                            if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag5 = true; } else { flag5 = false; }
                         }
                     } else {
-                        var46 = true;
+                        flag5 = true;
                     }
-                    var var403: Bool;
-                    if (var46) {
-                        var var293: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                        var var41: LevelMap;
-                        var var50: Bool;
-                        if (!(var175 >= 0 && var175 < var293.wid && var188 >= 0 && var188 < var293.hei) || var293.hasColl(var175, var188) && var293.collisions[var175 + var188 * var293.wid] & 4 == 0) {
-                            if (var122) {
+                    var flag6: Bool;
+                    if (flag5) {
+                        var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var levelMap6: LevelMap;
+                        var flag7: Bool;
+                        if (!(n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || levelMap5.hasColl(n4, n5) && levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                            if (flag3) {
                                 if ((this : Entity)._level == null) {
-                                    var41 = null;
+                                    levelMap6 = null;
                                 } else {
-                                    var41 = (this : Entity)._level.map;
+                                    levelMap6 = (this : Entity)._level.map;
                                 }
-                                if (var175 >= 0 && var175 < var41.wid && var188 >= 0 && var188 < var41.hei) {
-                                    if (var41.collisions[var175 + var188 * var41.wid] & 8 != 0) {
-                                        if (var41.hasColl(var175, var188 + 1)) {
-                                            var roundtripIndex = var188 - 1;
-                                            var50 = var175 >= 0 && var175 < var41.wid && roundtripIndex >= 0 && roundtripIndex < var41.hei && var41.collisions[var175 + (roundtripIndex) * var41.wid] & 512 != 0;
+                                if (n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
+                                    if (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(n4, n5 + 1)) {
+                                            var roundtripIndex = n5 - 1;
+                                            flag7 = n4 >= 0 && n4 < levelMap6.wid && roundtripIndex >= 0 && roundtripIndex < levelMap6.hei && levelMap6.collisions[n4 + (roundtripIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
-                                            var50 = true;
+                                            flag7 = true;
                                         }
                                     } else {
-                                        var50 = false;
+                                        flag7 = false;
                                     }
                                 } else {
-                                    var50 = false;
+                                    flag7 = false;
                                 }
                             } else {
-                                var50 = false;
+                                flag7 = false;
                             }
                         } else {
-                            var50 = true;
+                            flag7 = true;
                         }
-                        var var51: Bool;
-                        if (!var50) {
-                            var var384: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            var var386: Int;
-                            var386 = cast(var21, Int);
-                            var var389: Int;
-                            var389 = var175 + var188 * var384.wid;
-                            if (var389 >= var384.fastSpots.length) {
-                                var51 = false;
+                        var flag8: Bool;
+                        if (!flag7) {
+                            var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                            var n12: Int;
+                            n12 = cast(n, Int);
+                            var n13: Int;
+                            n13 = n4 + n5 * levelMap7.wid;
+                            if (n13 >= levelMap7.fastSpots.length) {
+                                flag8 = false;
                             } else {
-                                var var394: SpotFlags;
-                                var394 = var384.fastSpots[var389];
-                                if (var394 != null && (var386 > 31 ? var394.high : var394.low) & 1 << var386 != 0) { var51 = true; } else { var51 = false; }
+                                var fastSpot2: SpotFlags;
+                                fastSpot2 = levelMap7.fastSpots[n13];
+                                if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag8 = true; } else { flag8 = false; }
                             }
                         } else {
-                            var51 = true;
+                            flag8 = true;
                         }
-                        var403 = !var51;
+                        flag6 = !flag8;
                     } else {
-                        var403 = true;
+                        flag6 = true;
                     }
-                    if (var403) {
-                        var152 = false;
+                    if (flag6) {
+                        flag2 = false;
                     } else {
-                        var var406: Int;
-                        var406 = var188 - var166;
-                        var var407: Int;
-                        var407 = var175 - var158;
-                        var var409: Int;
-                        var409 = (var406 < 0 ? -var406 : var406);
-                        var var411: Int;
-                        var411 = (var407 < 0 ? -var407 : var407);
-                        var var412: Bool;
-                        var412 = var409 > var411;
-                        if (var412) {
-                            var189 = var166;
-                            var35 = var158;
-                            var36 = var188;
-                            var37 = var175;
+                        var n14: Int;
+                        n14 = n5 - n3;
+                        var n15: Int;
+                        n15 = n4 - n2;
+                        var n16: Int;
+                        n16 = (n14 < 0 ? -n14 : n14);
+                        var n17: Int;
+                        n17 = (n15 < 0 ? -n15 : n15);
+                        var flag9: Bool;
+                        flag9 = n16 > n17;
+                        if (flag9) {
+                            n6 = n3;
+                            n7 = n2;
+                            n8 = n5;
+                            n9 = n4;
                         }
-                        if (var36 < var189) {
-                            var var413: Int;
-                            var413 = var189;
-                            var189 = var36;
-                            var36 = var413;
-                            var var414: Int;
-                            var414 = var35;
-                            var35 = var37;
-                            var37 = var414;
+                        if (n8 < n6) {
+                            var n18: Int;
+                            n18 = n6;
+                            n6 = n8;
+                            n8 = n18;
+                            var n19: Int;
+                            n19 = n7;
+                            n7 = n9;
+                            n9 = n19;
                         }
-                        var var415: Int;
-                        var415 = var36 - var189;
-                        var var416: Int;
-                        var416 = var37 - var35;
-                        var var418: Int;
-                        var var418T: Int = (var416 < 0 ? -var416 : var416);
-                        var418 = Math.floor(var418T);
-                        var var422: Int;
-                        var422 = Math.floor(var415 / 2.0);
-                        var var55: Int;
-                        var55 = var35;
-                        var var56: Int;
-                        var56 = (var35 < var37 ? 1 : -1);
-                        var var423: Bool;
-                        var423 = true;
-                        if (var412) {
-                            for (var424 in var189...(var36 + 1)) {
-                                var var426: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
-                                var var459: LevelMap;
-                                var var64: Bool;
-                                if (!(var55 >= 0 && var55 < var426.wid && var424 >= 0 && var424 < var426.hei) || (var55 >= 0 && var55 < var426.wid && var424 >= 0 && var424 < var426.hei ? var426.collisions[var55 + var424 * var426.wid] & 1 != 0 : true) && var426.collisions[var55 + var424 * var426.wid] & 4 == 0) {
-                                    if (var122) {
+                        var n20: Int;
+                        n20 = n8 - n6;
+                        var n21: Int;
+                        n21 = n9 - n7;
+                        var n22: Int;
+                        var n23: Int = (n21 < 0 ? -n21 : n21);
+                        n22 = Math.floor(n23);
+                        var n24: Int;
+                        n24 = Math.floor(n20 / 2.0);
+                        var n25: Int;
+                        n25 = n7;
+                        var n26: Int;
+                        n26 = (n7 < n9 ? 1 : -1);
+                        var flag10: Bool;
+                        flag10 = true;
+                        if (flag9) {
+                            for (i in n6...(n8 + 1)) {
+                                var levelMap8: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap9: LevelMap;
+                                var flag11: Bool;
+                                if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
+                                    if (flag3) {
                                         if (roundtripReceiver._level == null) {
-                                            var459 = null;
+                                            levelMap9 = null;
                                         } else {
-                                            var459 = roundtripReceiver._level.map;
+                                            levelMap9 = roundtripReceiver._level.map;
                                         }
-                                        if (var55 >= 0 && var55 < var459.wid && var424 >= 0 && var424 < var459.hei) {
-                                            if (var459.collisions[var55 + var424 * var459.wid] & 8 != 0) {
-                                                if (var459.hasColl(var55, var424 + 1)) {
-                                                    var roundtripIndex = var424 - 1;
-                                                    var64 = var55 >= 0 && var55 < var459.wid && roundtripIndex >= 0 && roundtripIndex < var459.hei && var459.collisions[var55 + (roundtripIndex) * var459.wid] & 512 != 0;
+                                        if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                            if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
+                                                if (levelMap9.hasColl(n25, i + 1)) {
+                                                    var roundtripIndex = i - 1;
+                                                    flag11 = n25 >= 0 && n25 < levelMap9.wid && roundtripIndex >= 0 && roundtripIndex < levelMap9.hei && levelMap9.collisions[n25 + (roundtripIndex) * levelMap9.wid] & 512 != 0;
                                                 } else {
-                                                    var64 = true;
+                                                    flag11 = true;
                                                 }
                                             } else {
-                                                var64 = false;
+                                                flag11 = false;
                                             }
                                         } else {
-                                            var64 = false;
+                                            flag11 = false;
                                         }
                                     } else {
-                                        var64 = false;
+                                        flag11 = false;
                                     }
                                 } else {
-                                    var64 = true;
+                                    flag11 = true;
                                 }
-                                var var66: Bool;
-                                if (!var64) {
-                                    var var513: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
-                                    var var515: Int;
-                                    var515 = cast(var21, Int);
-                                    var var518: Int;
-                                    var518 = var55 + var424 * var513.wid;
-                                    if (var518 >= var513.fastSpots.length) {
-                                        var66 = false;
+                                var flag12: Bool;
+                                if (!flag11) {
+                                    var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var n27: Int;
+                                    n27 = cast(n, Int);
+                                    var n28: Int;
+                                    n28 = n25 + i * levelMap10.wid;
+                                    if (n28 >= levelMap10.fastSpots.length) {
+                                        flag12 = false;
                                     } else {
-                                        var var523: SpotFlags;
-                                        var523 = var513.fastSpots[var518];
-                                        if (var523 != null && (var515 > 31 ? var523.high : var523.low) & 1 << var515 != 0) { var66 = true; } else { var66 = false; }
+                                        var fastSpot3: SpotFlags;
+                                        fastSpot3 = levelMap10.fastSpots[n28];
+                                        if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag12 = true; } else { flag12 = false; }
                                     }
                                 } else {
-                                    var66 = true;
+                                    flag12 = true;
                                 }
-                                if (!var66) {
-                                    var423 = false;
+                                if (!flag12) {
+                                    flag10 = false;
                                     break;
                                 }
-                                var var533: Int;
-                                var533 = var422 - var418;
-                                var422 = var533;
-                                if (var533 < 0) {
-                                    var55 += var56;
-                                    var422 += var415;
+                                var n29: Int;
+                                n29 = n24 - n22;
+                                n24 = n29;
+                                if (n29 < 0) {
+                                    n25 += n26;
+                                    n24 += n20;
                                 }
                             }
                         } else {
-                            for (var540 in var189...(var36 + 1)) {
-                                var var542: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
-                                var var578: LevelMap;
-                                var var633: Bool;
-                                if (!(var540 >= 0 && var540 < var542.wid && var55 >= 0 && var55 < var542.hei) || (var540 >= 0 && var540 < var542.wid && var55 >= 0 && var55 < var542.hei ? var542.collisions[var540 + var55 * var542.wid] & 1 != 0 : true) && var542.collisions[var540 + var55 * var542.wid] & 4 == 0) {
-                                    if (var122) {
+                            for (i2 in n6...(n8 + 1)) {
+                                var levelMap11: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                var levelMap12: LevelMap;
+                                var flag13: Bool;
+                                if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
+                                    if (flag3) {
                                         if (roundtripReceiver._level == null) {
-                                            var578 = null;
+                                            levelMap12 = null;
                                         } else {
-                                            var578 = roundtripReceiver._level.map;
+                                            levelMap12 = roundtripReceiver._level.map;
                                         }
-                                        if (var540 >= 0 && var540 < var578.wid && var55 >= 0 && var55 < var578.hei) {
-                                            if (var578.collisions[var540 + var55 * var578.wid] & 8 != 0) {
-                                                if (var578.hasColl(var540, var55 + 1)) {
-                                                    var roundtripIndex = var55 - 1;
-                                                    var633 = var540 >= 0 && var540 < var578.wid && roundtripIndex >= 0 && roundtripIndex < var578.hei && var578.collisions[var540 + (roundtripIndex) * var578.wid] & 512 != 0;
+                                        if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
+                                            if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
+                                                if (levelMap12.hasColl(i2, n25 + 1)) {
+                                                    var roundtripIndex = n25 - 1;
+                                                    flag13 = i2 >= 0 && i2 < levelMap12.wid && roundtripIndex >= 0 && roundtripIndex < levelMap12.hei && levelMap12.collisions[i2 + (roundtripIndex) * levelMap12.wid] & 512 != 0;
                                                 } else {
-                                                    var633 = true;
+                                                    flag13 = true;
                                                 }
                                             } else {
-                                                var633 = false;
+                                                flag13 = false;
                                             }
                                         } else {
-                                            var633 = false;
+                                            flag13 = false;
                                         }
                                     } else {
-                                        var633 = false;
+                                        flag13 = false;
                                     }
                                 } else {
-                                    var633 = true;
+                                    flag13 = true;
                                 }
-                                var var643: Bool;
-                                if (!var633) {
-                                    var var635: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
-                                    var var637: Int;
-                                    var637 = cast(var21, Int);
-                                    var var640: Int;
-                                    var640 = var540 + var55 * var635.wid;
-                                    if (var640 >= var635.fastSpots.length) {
-                                        var643 = false;
+                                var flag14: Bool;
+                                if (!flag13) {
+                                    var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
+                                    var n30: Int;
+                                    n30 = cast(n, Int);
+                                    var n31: Int;
+                                    n31 = i2 + n25 * levelMap13.wid;
+                                    if (n31 >= levelMap13.fastSpots.length) {
+                                        flag14 = false;
                                     } else {
-                                        var var646: SpotFlags;
-                                        var646 = var635.fastSpots[var640];
-                                        if (var646 != null && (var637 > 31 ? var646.high : var646.low) & 1 << var637 != 0) { var643 = true; } else { var643 = false; }
+                                        var fastSpot4: SpotFlags;
+                                        fastSpot4 = levelMap13.fastSpots[n31];
+                                        if (fastSpot4 != null && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0) { flag14 = true; } else { flag14 = false; }
                                     }
                                 } else {
-                                    var643 = true;
+                                    flag14 = true;
                                 }
-                                if (!var643) {
-                                    var423 = false;
+                                if (!flag14) {
+                                    flag10 = false;
                                     break;
                                 }
-                                var var656: Int;
-                                var656 = var422 - var418;
-                                var422 = var656;
-                                if (var656 < 0) {
-                                    var55 += var56;
-                                    var422 += var415;
+                                var n32: Int;
+                                n32 = n24 - n22;
+                                n24 = n32;
+                                if (n32 < 0) {
+                                    n25 += n26;
+                                    n24 += n20;
                                 }
                             }
                         }
-                        var152 = var423;
+                        flag2 = flag10;
                     }
                 } else {
-                    var var660: Int;
-                    var660 = var158;
-                    var var661: Int;
-                    var661 = var166;
-                    var var662: Int;
-                    var662 = var175;
-                    var var663: Int;
-                    var663 = var188;
-                    var var67: ((Int, Int) -> Bool) = (var122 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(var67(var158, var166) && var67(var175, var188))) {
-                        var152 = false;
+                    var n33: Int;
+                    n33 = n2;
+                    var n34: Int;
+                    n34 = n3;
+                    var n35: Int;
+                    n35 = n4;
+                    var n36: Int;
+                    n36 = n5;
+                    var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag3 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                    if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+                        flag2 = false;
                     } else {
-                        var var667: Int;
-                        var667 = var188 - var166;
-                        var var668: Int;
-                        var668 = var175 - var158;
-                        var var670: Int;
-                        var670 = (var667 < 0 ? -var667 : var667);
-                        var var672: Int;
-                        var672 = (var668 < 0 ? -var668 : var668);
-                        var var673: Bool;
-                        var673 = var670 > var672;
-                        if (var673) {
-                            var660 = var166;
-                            var661 = var158;
-                            var662 = var188;
-                            var663 = var175;
+                        var n37: Int;
+                        n37 = n5 - n3;
+                        var n38: Int;
+                        n38 = n4 - n2;
+                        var n39: Int;
+                        n39 = (n37 < 0 ? -n37 : n37);
+                        var n40: Int;
+                        n40 = (n38 < 0 ? -n38 : n38);
+                        var flag15: Bool;
+                        flag15 = n39 > n40;
+                        if (flag15) {
+                            n33 = n3;
+                            n34 = n2;
+                            n35 = n5;
+                            n36 = n4;
                         }
-                        if (var662 < var660) {
-                            var var674: Int;
-                            var674 = var660;
-                            var660 = var662;
-                            var662 = var674;
-                            var var675: Int;
-                            var675 = var661;
-                            var661 = var663;
-                            var663 = var675;
+                        if (n35 < n33) {
+                            var n41: Int;
+                            n41 = n33;
+                            n33 = n35;
+                            n35 = n41;
+                            var n42: Int;
+                            n42 = n34;
+                            n34 = n36;
+                            n36 = n42;
                         }
-                        var var676: Int;
-                        var676 = var662 - var660;
-                        var var677: Int;
-                        var677 = var663 - var661;
-                        var var681: Int;
-                        var var681T: Int = (var677 < 0 ? -var677 : var677);
-                        var681 = Math.floor(var681T);
-                        var var685: Int;
-                        var685 = Math.floor(var676 / 2.0);
-                        var var686: Int;
-                        var686 = var661;
-                        var var687: Int;
-                        var687 = (var661 < var663 ? 1 : -1);
-                        var var688: Bool;
-                        var688 = true;
-                        if (var673) {
-                            for (var692 in var660...(var662 + 1)) {
-                                if (!var67(var686, var692)) {
-                                    var688 = false;
+                        var n43: Int;
+                        n43 = n35 - n33;
+                        var n44: Int;
+                        n44 = n36 - n34;
+                        var n45: Int;
+                        var n46: Int = (n44 < 0 ? -n44 : n44);
+                        n45 = Math.floor(n46);
+                        var n47: Int;
+                        n47 = Math.floor(n43 / 2.0);
+                        var n48: Int;
+                        n48 = n34;
+                        var n49: Int;
+                        n49 = (n34 < n36 ? 1 : -1);
+                        var flag16: Bool;
+                        flag16 = true;
+                        if (flag15) {
+                            for (i3 in n33...(n35 + 1)) {
+                                if (!isPositionEmptyWithoutOneWay(n48, i3)) {
+                                    flag16 = false;
                                     break;
                                 }
-                                var var695: Int;
-                                var695 = var685 - var681;
-                                var685 = var695;
-                                if (var695 < 0) {
-                                    var686 += var687;
-                                    var685 += var676;
+                                var n50: Int;
+                                n50 = n47 - n45;
+                                n47 = n50;
+                                if (n50 < 0) {
+                                    n48 += n49;
+                                    n47 += n43;
                                 }
                             }
                         } else {
-                            for (var702 in var660...(var662 + 1)) {
-                                if (!var67(var702, var686)) {
-                                    var688 = false;
+                            for (i4 in n33...(n35 + 1)) {
+                                if (!isPositionEmptyWithoutOneWay(i4, n48)) {
+                                    flag16 = false;
                                     break;
                                 }
-                                var var705: Int;
-                                var705 = var685 - var681;
-                                var685 = var705;
-                                if (var705 < 0) {
-                                    var686 += var687;
-                                    var685 += var676;
+                                var n51: Int;
+                                n51 = n47 - n45;
+                                n47 = n51;
+                                if (n51 < 0) {
+                                    n48 += n49;
+                                    n47 += n43;
                                 }
                             }
                         }
-                        var152 = var688;
+                        flag2 = flag16;
                     }
                 }
             }
         } else {
-            var152 = false;
+            flag2 = false;
         }
-        var var772: Bool;
-        if (var152) {
+        var flag17: Bool;
+        if (flag2) {
             if (h._level != null) {
-                var var712: LevelMap = (h._level == null ? null : h._level.map);
-                if (var712 != null) {
-                    var var715: LevelMap = (h._level == null ? null : h._level.map);
+                var levelMap14: LevelMap = (h._level == null ? null : h._level.map);
+                if (levelMap14 != null) {
+                    var levelMap15: LevelMap = (h._level == null ? null : h._level.map);
                     var hCx2: Int;
                     hCx2 = h.cx;
-                    var var720: Int;
-                    var720 = h.cy + 1;
-                    var var752: LevelMap;
-                    var var754: Int;
-                    var var755: Int;
-                    if ((var715.hasColl(hCx2, var720)) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
-                        var772 = true;
+                    var n52: Int;
+                    n52 = h.cy + 1;
+                    var levelMap16: LevelMap;
+                    var cx: Int;
+                    var cy: Int;
+                    if ((levelMap15.hasColl(hCx2, n52)) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
+                        flag17 = true;
                     } else {
                         if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
                             if (h._level == null) {
-                                var752 = null;
+                                levelMap16 = null;
                             } else {
-                                var752 = h._level.map;
+                                levelMap16 = h._level.map;
                             }
-                            var754 = h.cx;
-                            var755 = h.cy;
-                            var772 = var754 >= 0 && var754 < var752.wid && var755 >= 0 && var755 < var752.hei && var752.collisions[var754 + var755 * var752.wid] & 512 != 0;
+                            cx = h.cx;
+                            cy = h.cy;
+                            flag17 = cx >= 0 && cx < levelMap16.wid && cy >= 0 && cy < levelMap16.hei && levelMap16.collisions[cx + cy * levelMap16.wid] & 512 != 0;
                         } else {
-                            var772 = false;
+                            flag17 = false;
                         }
                     }
                 } else {
-                    var772 = false;
+                    flag17 = false;
                 }
             } else {
-                var772 = false;
+                flag17 = false;
             }
         } else {
-            var772 = false;
+            flag17 = false;
         }
-        if (var772 && !this._level.game.hasCinematic() && !this.cd._hasSetF(1015021568, 99999.0 * this.cd.baseFps, false)) {
+        if (flag17 && !this._level.game.hasCinematic() && !this.cd._hasSetF(1015021568, 99999.0 * this.cd.baseFps, false)) {
             this.checkForCine(h);
         }
     }

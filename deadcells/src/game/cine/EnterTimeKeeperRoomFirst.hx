@@ -60,7 +60,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             }
         }
         this.cm.__add(function() {
-        var var40: CdInst;
+        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd._setCd(511705088, 0.4 * this.cd.baseFps, false, null);
     }, 0, null);
@@ -131,20 +131,20 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.boss.closeSay();
     }, 0, null);
         this.cm.__add(function() {
-        var reverse2: AnimManager = this.boss.spr.get_anim().play("castIdle", null, null).reverse();
-        reverse2.play("cast", 1, true);
-        reverse2.loop(null);
+        var reverse: AnimManager = this.boss.spr.get_anim().play("castIdle", null, null).reverse();
+        reverse.play("cast", 1, true);
+        reverse.loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.75;
-        var var3: Null<Float> = 0.5;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value: Null<Float> = 0.75;
+        var value2: Null<Float> = 0.5;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp3 = pr.Game.ME.curLevel.lAudio;
@@ -164,8 +164,8 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(() -> {
         var portal2: en.inter.Portal = new en.inter.Portal(this.hero._level, this.hero.cx - 2, this.hero.cy, null, false);
         portal2.init();
-        var var11: Array<en.inter.Portal> = portal;
-        var11[0] = portal2;
+        var portal3: Array<en.inter.Portal> = portal;
+        portal3[0] = portal2;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -192,7 +192,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "anim");
         this.cm.__add(function() {
-        var var38: CdInst;
+        var cdInst2: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd._setCd(515899392, this.cd.baseFps, false, null);
     }, 0, null);
@@ -212,23 +212,23 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 200, null);
         this.cm.__add(function() {
-        var play2: AnimManager = this.hero.spr.get_anim().play("lethalHit", null, null);
-        play2.play("lethalFall", 1, true);
-        play2.loop(null);
+        var play: AnimManager = this.hero.spr.get_anim().play("lethalHit", null, null);
+        play.play("lethalFall", 1, true);
+        play.loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
     }, 0, null);
         this.cm.__add(() -> {
-        var var26: Float = (portal[0].cx + portal[0].xr) * 24.0 / 24.0;
+        var value3: Float = (portal[0].cx + portal[0].xr) * 24.0 / 24.0;
         var heroCx: Int = this.hero.cx;
         var heroXr: Float = this.hero.xr;
-        var var37: Float = Math.abs((var26 - (heroCx + heroXr - 0.5)) / 18.0);
-        timeToFly = var37;
+        var value4: Float = Math.abs((value3 - (heroCx + heroXr - 0.5)) / 18.0);
+        timeToFly = value4;
         return;
     }, 0, null);
         this.cm.__add(() -> {
-        var var47: CdInst;
+        var cdInst3: CdInst;
         var cd2: Cooldown = this.cd;
         cd2._setCd(520093696, timeToFly * this.cd.baseFps, false, null);
         return;
@@ -244,7 +244,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.hero.hasGravity = false;
     }, 0, null);
         this.cm.__add(function() {
-        var var40: CdInst;
+        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd._setCd(503316480, 0.5 * this.cd.baseFps, false, null);
     }, 0, null);

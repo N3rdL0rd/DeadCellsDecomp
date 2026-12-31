@@ -18,12 +18,12 @@ class CursedLevel extends level.LevelStruct {
         createNode5.set_parent(createNode3);
         var node: RoomNode = createNode5;
         var combatCount: Int = 9;
-        var rng2: Rand = this.rng;
-        var var44: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var44;
-        var shopIndex: Int = 3 + ((Std.int(var44) & 1073741823) : Int) % 4;
-        var var49: Int = combatCount + 1;
-        for (i in 0...var49) {
+        var rng: Rand = this.rng;
+        var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed;
+        var shopIndex: Int = 3 + ((Std.int(seed) & 1073741823) : Int) % 4;
+        var n: Int = combatCount + 1;
+        for (i in 0...n) {
             if (i == shopIndex) {
                 var createNode4: RoomNode;
                 createNode4 = super.createNode("Teleport", null, null, null);
@@ -41,10 +41,10 @@ class CursedLevel extends level.LevelStruct {
         node.set_parent(createNode7);
         var exit: String = this.getExitLevelKind();
         var zExit: String = this.getZExitLevelKind();
-        var createRunicZDoor2: RoomNode = super.createRunicZDoor(null, super.createExit(zExit, null, null, null), 1, null, 0, null, null);
-        createRunicZDoor2.set_parent(node);
+        var createRunicZDoor: RoomNode = super.createRunicZDoor(null, super.createExit(zExit, null, null, null), 1, null, 0, null, null);
+        createRunicZDoor.set_parent(node);
         var exit1: RoomNode = super.createExit(exit, null, null, "exit");
-        exit1.set_parent(createRunicZDoor2);
+        exit1.set_parent(createRunicZDoor);
         this.finalizeCursedLevel();
         return this.nodes.get("entrance");
     }

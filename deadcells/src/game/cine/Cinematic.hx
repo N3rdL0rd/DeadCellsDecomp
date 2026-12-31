@@ -44,16 +44,16 @@ class EnterGiantRoom extends GameCinematic {
             this.nameBossTxt = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(this.nameBossTxt, Const.ROOT_DP_CTX_UI);
             var nameBossTxt4: Text = this.nameBossTxt;
-            var var83: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var nameBossTxt3: Text = this.nameBossTxt;
-            var var91: Int = Std.int(var83 - Std.int(nameBossTxt3.get_textWidth() * nameBossTxt3.scaleX)) >> 1;
-            nameBossTxt4.x = var91;
+            var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt3.get_textWidth() * nameBossTxt3.scaleX)) >> 1;
+            nameBossTxt4.x = x;
             var nameBossTxt5: Text = this.nameBossTxt;
-            var var98: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            nameBossTxt5.y = var98 * 0.18;
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            nameBossTxt5.y = customStageHeight * 0.18;
             this.nameBossTxt.alpha = 0.0;
             this.nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
-            var var50: en.inter.door.BossDoor;
+            var bossDoor: en.inter.door.BossDoor;
             if (!game.isTraining() && !game.isBossRush()) {
                 this.cm.__beginNewQueue();
                 this.cm.__add(function(): Void {
@@ -66,22 +66,22 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.rightHand.forceClosed = true;
     }, 0, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "leftHeadSide", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var var10: ((Float) -> Void);
+        var fn4: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); };
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.3, null, 300.0).update(curLevelViewport.updateSizes);
+        var fn5: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
+        var fn: (Void -> Float) = (fn5 == null ? null : () -> cast(fn5(), Float));
+        var fn2: ((Dynamic) -> Void) = function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); };
+        fn4 = fn2;
+        tw2.create_(fn, fn4, null, 1.3, null, 300.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.heroWalkUntil(hero, this.boss.combatZoneCXMid * 24, null, (null : (Void -> Void)));
@@ -198,11 +198,11 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var boss3: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = function(): Dynamic { return this.nameBossTxt.alpha; };
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); };
-        boss3 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, boss3, null, 1.0, 400.0);
+        var fn6: (Void -> Dynamic) = function(): Dynamic { return this.nameBossTxt.alpha; };
+        var fn7: (Void -> Float) = (fn6 == null ? null : () -> cast(fn6(), Float));
+        var fn3: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); };
+        boss3 = fn3;
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, fn7, boss3, null, 1.0, 400.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 500, null);
@@ -216,16 +216,16 @@ class EnterGiantRoom extends GameCinematic {
         }
     }, 0, null);
                 this.cm.__add(function() {
-        var var10: ((Float) -> Void);
-        var viewport2: Viewport = this.boss._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var7: (Void -> Dynamic) = function(): Dynamic { return viewport2.zoom; };
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
+        var fn4: ((Float) -> Void);
+        var viewport: Viewport = this.boss._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        var fn5: (Void -> Dynamic) = function(): Dynamic { return viewport.zoom; };
+        var fn: (Void -> Float) = (fn5 == null ? null : () -> cast(fn5(), Float));
+        var fn2: ((Dynamic) -> Void) = function(value: Dynamic): Void {
+        (viewport).set_zoom(cast(value, Float));
         };
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        fn4 = fn2;
+        tw2.create_(fn, fn4, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -237,13 +237,13 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function(): Void {
-        var var7: ((Float) -> Void);
+        var fn5: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
-        var var4: (Void -> Dynamic) = function(): Dynamic { return this.nameBossTxt.alpha; };
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic): Void { this.nameBossTxt.alpha = cast(this_, Float); };
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
+        var fn7: (Void -> Dynamic) = function(): Dynamic { return this.nameBossTxt.alpha; };
+        var fn3: (Void -> Float) = (fn7 == null ? null : () -> cast(fn7(), Float));
+        var fn8: ((Dynamic) -> Void) = function(this_: Dynamic): Void { this.nameBossTxt.alpha = cast(this_, Float); };
+        fn5 = fn8;
+        var _tween: Tween = Tweenie.inlineL357(tw2, fn3, fn5, null, 0.0, 600.0);
         _tween.end(this.nameBossTxt.remove);
         }, 0, null);
                 this.cm.__add(function(): Void {
@@ -259,9 +259,9 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sniff", 0, false);
@@ -274,9 +274,9 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 100, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "leftHeadSide", 0, false);
@@ -284,9 +284,9 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 100, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sniff", 0, false);
@@ -299,9 +299,9 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 100, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "leftHeadSide", 0, false);
@@ -338,9 +338,9 @@ class EnterGiantRoom extends GameCinematic {
         hero.spr.get_anim().play("what", null, null);
     }, 0, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "smile", 0, false);
@@ -353,11 +353,11 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var boss3: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = function(): Dynamic { return this.boss.laughRate; };
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.boss.laughRate = cast(_setV, Float); };
-        boss3 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, boss3, null, Math.PI * 2.0 * 6.0, TType.TEaseOut, 2000.0);
+        var fn6: (Void -> Dynamic) = function(): Dynamic { return this.boss.laughRate; };
+        var fn7: (Void -> Float) = (fn6 == null ? null : () -> cast(fn6(), Float));
+        var fn3: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.boss.laughRate = cast(_setV, Float); };
+        boss3 = fn3;
+        var _tween: Tween = arg0Tw.create_(fn7, boss3, null, Math.PI * 2.0 * 6.0, TType.TEaseOut, 2000.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2500, null);
@@ -372,9 +372,9 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 100, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "suspicious", 0, false);
@@ -396,9 +396,9 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.setHeadOffset(0.0, 0.0, null, null);
     }, 0, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "leftHeadSide", 0, false);
@@ -436,9 +436,9 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 2000, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sad", 0, false);
@@ -486,23 +486,23 @@ class EnterGiantRoom extends GameCinematic {
         audioTmp7.playEvent((cast loaderTmp7.loadCache("sfx/cine/rtc_giant_vox_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "angry", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var var1: Null<Float> = 0.5;
-        var var3: Null<Float> = 0.2;
-        if (var3 == null) {
-            var3 = 0.1;
+        var value: Null<Float> = 0.5;
+        var fn6: Null<Float> = 0.2;
+        if (fn6 == null) {
+            fn6 = 0.1;
         }
-        if (var1 == null) {
-            var1 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(fn6, Float), cast(fn6, Float) * 1.5, null);
         }, 0, null);
                 this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_loop", null), tool.MusicManager.get("giant_intro", null), null);
@@ -548,22 +548,22 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.rightHand.forceClosed = true;
     }, 0, null);
                 this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
+        var pivot: SpritePivot;
+        var libGroup: LibGroup;
+        var bossDoor: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "leftHeadSide", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var var10: ((Float) -> Void);
+        var fn4: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); };
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.3, null, 300.0).update(curLevelViewport.updateSizes);
+        var fn5: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
+        var fn: (Void -> Float) = (fn5 == null ? null : () -> cast(fn5(), Float));
+        var fn2: ((Dynamic) -> Void) = function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); };
+        fn4 = fn2;
+        tw2.create_(fn, fn4, null, 1.3, null, 300.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.heroWalkUntil(hero, this.boss.combatZoneCXMid * 24, null, (null : (Void -> Void)));
@@ -584,13 +584,13 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.leftHand.cineStomp();
     }, 0, null);
                 if (bossDoors.length > 0) {
-                    var var710: Int;
-                    var710 = 0;
-                    while (var710 < bossDoors.length) {
-                        var50 = bossDoors[var710];
-                        var710++;
+                    var n: Int;
+                    n = 0;
+                    while (n < bossDoors.length) {
+                        bossDoor = bossDoors[n];
+                        n++;
                         this.cm.__add(function(): Void {
-        var50.closeAndLock(function(): Void {
+        bossDoor.closeAndLock(function(): Void {
         });
     }, 0, null);
                     }
@@ -684,11 +684,11 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var boss3: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = function(): Dynamic { return this.nameBossTxt.alpha; };
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); };
-        boss3 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, boss3, null, 1.0, 400.0);
+        var fn6: (Void -> Dynamic) = function(): Dynamic { return this.nameBossTxt.alpha; };
+        var fn7: (Void -> Float) = (fn6 == null ? null : () -> cast(fn6(), Float));
+        var fn3: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); };
+        boss3 = fn3;
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, fn7, boss3, null, 1.0, 400.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 500, null);
@@ -702,39 +702,39 @@ class EnterGiantRoom extends GameCinematic {
         }
     }, 0, null);
                 this.cm.__add(function() {
-        var var10: ((Float) -> Void);
-        var viewport2: Viewport = this.boss._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var7: (Void -> Dynamic) = function(): Dynamic { return viewport2.zoom; };
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
-        (viewport2).set_zoom(cast(var1, Float));
+        var fn4: ((Float) -> Void);
+        var viewport: Viewport = this.boss._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        var fn5: (Void -> Dynamic) = function(): Dynamic { return viewport.zoom; };
+        var fn: (Void -> Float) = (fn5 == null ? null : () -> cast(fn5(), Float));
+        var fn2: ((Dynamic) -> Void) = function(value: Dynamic): Void {
+        (viewport).set_zoom(cast(value, Float));
         };
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        fn4 = fn2;
+        tw2.create_(fn, fn4, null, 1.0, null, 500.0).update(viewport.updateSizes);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
-                var var861: Int;
-                var861 = 0;
-                while (var861 < forceFields.length) {
-                    var var51: en.inter.ForceField;
-                    var51 = forceFields[var861];
-                    var861++;
+                var n2: Int;
+                n2 = 0;
+                while (n2 < forceFields.length) {
+                    var forceField: en.inter.ForceField;
+                    forceField = forceFields[n2];
+                    n2++;
                     this.cm.__add(function(): Void {
-        var51.close(null);
+        forceField.close(null);
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function(): Void {
-        var var7: ((Float) -> Void);
+        var fn5: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
-        var var4: (Void -> Dynamic) = function(): Dynamic { return this.nameBossTxt.alpha; };
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic): Void { this.nameBossTxt.alpha = cast(this_, Float); };
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
+        var fn7: (Void -> Dynamic) = function(): Dynamic { return this.nameBossTxt.alpha; };
+        var fn3: (Void -> Float) = (fn7 == null ? null : () -> cast(fn7(), Float));
+        var fn8: ((Dynamic) -> Void) = function(this_: Dynamic): Void { this.nameBossTxt.alpha = cast(this_, Float); };
+        fn5 = fn8;
+        var _tween: Tween = Tweenie.inlineL357(tw2, fn3, fn5, null, 0.0, 600.0);
         _tween.end(this.nameBossTxt.remove);
         }, 0, null);
                 this.cm.__add(function(): Void {
@@ -776,22 +776,22 @@ class EnterGiantRoom extends GameCinematic {
         this.onSkip = () -> {
         var length3: Int;
         var e: en.inter.door.BossDoor;
-        var var36: (Void -> Float);
-        var var38: ((Float) -> Void);
+        var fn9: (Void -> Float);
+        var fn10: ((Float) -> Void);
         pr.Game.ME.curLevel.viewport.track(hero, false);
         this.boss.setHeadOffset(0.0, 0.0, null, null);
         this.closeAllSays();
         HUD.ME.show(null);
         var length2: Int = bossDoors.length;
         if (length2 > 0) {
-            var var48: Int = 0;
+            var n3: Int = 0;
             while (true) {
                 length3 = bossDoors.length;
-                if (var48 >= length3) {
+                if (n3 >= length3) {
                     break;
                 }
-                e = bossDoors[var48];
-                var48++;
+                e = bossDoors[n3];
+                n3++;
                 e.closeAndLock(function(): Void {
         });
             }
@@ -811,25 +811,25 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.rightHand.setPosPixel(this.boss.rightHand.get_idleX(), this.boss.rightHand.get_idleY());
         this.boss.setLeftFloorState(false);
         this.boss.setRightFloorState(false);
-        var viewport2: Viewport = this.boss._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var35: (Void -> Dynamic) = function(): Dynamic { return viewport2.zoom; };
-        if (var35 == null) {
-            var36 = null;
+        var viewport: Viewport = this.boss._level.viewport;
+        var tw2: Tweenie = viewport.tw;
+        var fn11: (Void -> Dynamic) = function(): Dynamic { return viewport.zoom; };
+        if (fn11 == null) {
+            fn9 = null;
         } else {
-            var36 = function(): Float {
-        return cast((var35)(), Float);
+            fn9 = function(): Float {
+        return cast((fn11)(), Float);
         };
         }
-        var var37: ((Dynamic) -> Void) = function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); };
-        if (var37 == null) {
-            var38 = null;
+        var fn12: ((Dynamic) -> Void) = function(value: Dynamic): Void { viewport.set_zoom(cast(value, Float)); };
+        if (fn12 == null) {
+            fn10 = null;
         } else {
-            var38 = function(var1: Float): Void {
-        (var37)(var1);
+            fn10 = function(value: Float): Void {
+        (fn12)(value);
         };
         }
-        tw2.create_(var36, var38, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(fn9, fn10, null, 1.0, null, 500.0).update(viewport.updateSizes);
         this.boss.unlockAi();
         this.boss.setReady();
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_loop", null), tool.MusicManager.get("giant_intro", null), null);
@@ -850,9 +850,9 @@ class UseChallengeZDoor extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 0, "");
             this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("kickChest", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.5;
+        var play: AnimManager = hero.spr.get_anim().play("kickChest", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.5;
         }
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -941,9 +941,9 @@ class UseChallengeZDoor extends GameCinematic {
         hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
     }, 0, null);
             this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("walkOut", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.5;
+        var play: AnimManager = hero.spr.get_anim().play("walkOut", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.5;
         }
     }, 0, null);
             this.cm.__add(function(): Void {

@@ -28,32 +28,32 @@ class TimeKeeperShuriken extends en.Bullet {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "shuriken", 0.5, 0.5, null, null, null, null);
-        var var26: Null<Float> = 0.5;
-        var var28: Null<Float> = 0.5;
-        if (var28 == null) {
-            var28 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var26 == null) {
-            var26 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "fxGlowYellow", 0, null);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var26, Float);
-        pivot2.centerFactorY = cast(var28, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
         this.glow = hSprite;
         this.glow.blendMode = h2d.BlendMode.Add;
         this.glow.alpha = 0.1;
-        var glow2: HSprite = this.glow;
-        glow2.scaleX = 0.75;
-        glow2.scaleY = 0.75;
+        var glow: HSprite = this.glow;
+        glow.scaleX = 0.75;
+        glow.scaleY = 0.75;
         this._level.scroller.addChildAt(this.glow, this.curLayer);
     }
 
@@ -66,30 +66,30 @@ class TimeKeeperShuriken extends en.Bullet {
 
     public override function dispose(): Void {
         super.dispose();
-        var glow2: HSprite = this.glow;
-        if (glow2 != null && glow2.parent != null) {
-            glow2.parent.removeChild(glow2);
+        var glow: HSprite = this.glow;
+        if (glow != null && glow.parent != null) {
+            glow.parent.removeChild(glow);
         }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         this.angRotation += 0.3 * super.get_tmod() * this.dir;
-        var spr2: HSprite = this.spr;
-        spr2.rotation = this.angRotation;
-        var glow2: HSprite = this.glow;
-        glow2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        glow2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var spr: HSprite = this.spr;
+        spr.rotation = this.angRotation;
+        var glow: HSprite = this.glow;
+        glow.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        glow.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var cd2: tool.Cooldown = this.cd;
-        var var79: Float = 0.03 * this.cd.baseFps;
-        var var13: Bool;
+        var value: Float = 0.03 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(1769996288)) {
-            var13 = true;
+            flag = true;
         } else {
-            cd2._setF(1769996288, var79, false);
-            var13 = false;
+            cd2._setF(1769996288, value, false);
+            flag = false;
         }
-        if (!var13 && this.spr.alpha > 0.0) {
+        if (!flag && this.spr.alpha > 0.0) {
             var sp: HSprite = null;
             for (o in this.be.onions) {
                 if (o.alpha <= 0.0) {
@@ -110,14 +110,14 @@ class TimeKeeperShuriken extends en.Bullet {
                 if (be3._infos == null) {
                     be3._infos = Data.mob.byId.get(be3.type);
                 }
-                var glowInnerColor2: Null<Int>;
-                glowInnerColor2 = be3._infos.glowInnerColor;
+                var glowInnerColor: Null<Int>;
+                glowInnerColor = be3._infos.glowInnerColor;
                 var be2: en.mob.boss.TimeKeeper;
                 be2 = this.be;
                 if (be2._infos == null) {
                     be2._infos = Data.mob.byId.get(be2.type);
                 }
-                super.setGlowColor(cast(glowInnerColor2, Int), be2._infos.glowOuterColor, null, sp);
+                super.setGlowColor(cast(glowInnerColor, Int), be2._infos.glowOuterColor, null, sp);
                 this._level.scroller.addChildAt(sp, Const.DP_ROOM_BACK - 1);
                 this.be.onions.push(sp);
             }

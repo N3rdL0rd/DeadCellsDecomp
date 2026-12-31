@@ -48,8 +48,8 @@ class ArmoryButton extends en.Interactive {
 
     public function deactivate(): Void {
         this.isActivated = true;
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "switchCopper_off");
+        var spr: HSprite = this.spr;
+                spr.set(null, "switchCopper_off");
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -60,24 +60,24 @@ class ArmoryButton extends en.Interactive {
         this.isActivated = true;
         this._level.fx.activateATSwitch(this, 10946356);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "switchCopper_off");
+        var spr: HSprite = this.spr;
+                spr.set(null, "switchCopper_off");
         if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) == null) {
             return;
         }
         for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 21201) : Array<en.inter.ItemDrop>)) {
             if ((item._level == null ? null : (item._level == null ? null : item._level.map).getRoomAt(item.cx, item.cy)) == (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy))) {
-                var var165: Float;
-                var165 = item.cx + item.xr - (this.cx + this.xr);
-                if ((var165 < 0.0 ? -var165 : var165) < 3.0) {
+                var value: Float;
+                value = item.cx + item.xr - (this.cx + this.xr);
+                if ((value < 0.0 ? -value : value) < 3.0) {
                     item.inArmory = false;
                     item.hasGravity = true;
                     item.deinterlaceBumpStrength = 0.5;
                 } else {
                     var itemDelayer: Delayer;
                     itemDelayer = item.delayer;
-                    var var173: (Void -> Void);
-                    var173 = function() {
+                    var fn: (Void -> Void);
+                    fn = function() {
         var from: Float = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
         var to: Float = from - 192.0;
         var t: Float = 0.0;
@@ -88,7 +88,7 @@ class ArmoryButton extends en.Interactive {
         _tween.onUpdate = () -> item.setPosPixel((item.cx + item.xr) * 24.0, from + (to - from) * t);
         _tween.onEnd = () -> item.destroy();
     };
-                    itemDelayer.addS(null, var173, 0.1 * (item.cy - (19 + (item._level == null ? null : (item._level == null ? null : item._level.map).getRoomAt(item.cx, item.cy)).y)));
+                    itemDelayer.addS(null, fn, 0.1 * (item.cy - (19 + (item._level == null ? null : (item._level == null ? null : item._level.map).getRoomAt(item.cx, item.cy)).y)));
                 }
             }
         }

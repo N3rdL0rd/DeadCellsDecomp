@@ -103,9 +103,9 @@ class Viewport extends Process implements hxbit.Serializable {
             this.debugMarks = null;
         }
         if (this.bmpFocus != null) {
-            var bmpFocus2: HSprite = this.bmpFocus;
-            if (bmpFocus2 != null && bmpFocus2.parent != null) {
-                bmpFocus2.parent.removeChild(bmpFocus2);
+            var bmpFocus: HSprite = this.bmpFocus;
+            if (bmpFocus != null && bmpFocus.parent != null) {
+                bmpFocus.parent.removeChild(bmpFocus);
             }
         }
         this.tracked = null;
@@ -118,7 +118,7 @@ class Viewport extends Process implements hxbit.Serializable {
         this.updateSizes();
         if (this.bmpFocus != null) {
             var bmpFocus3: HSprite = this.bmpFocus;
-            var var29: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var bmpFocus2: HSprite = this.bmpFocus;
             var offset: h2d.col.IPoint;
             if (!bmpFocus2.destroyed && bmpFocus2.lib != null && bmpFocus2.groupName != null && bmpFocus2.frameData != null) {
@@ -159,9 +159,9 @@ class Viewport extends Process implements hxbit.Serializable {
             }
             bmpFocus2.rawTile.dx = offset.x;
             bmpFocus2.rawTile.dy = offset.y;
-            bmpFocus3.scaleX = var29 / bmpFocus2.rawTile.width;
+            bmpFocus3.scaleX = customStageWidth / bmpFocus2.rawTile.width;
             var bmpFocus4: HSprite = this.bmpFocus;
-            var var108: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bmpFocus5: HSprite = this.bmpFocus;
             if (!bmpFocus5.destroyed && bmpFocus5.lib != null && bmpFocus5.groupName != null && bmpFocus5.frameData != null) {
                 var frameData3: FrameData = bmpFocus5.frameData;
@@ -201,7 +201,7 @@ class Viewport extends Process implements hxbit.Serializable {
             }
             bmpFocus5.rawTile.dx = offset.x;
             bmpFocus5.rawTile.dy = offset.y;
-            bmpFocus4.scaleY = var108 / bmpFocus5.rawTile.height;
+            bmpFocus4.scaleY = customStageHeight / bmpFocus5.rawTile.height;
         }
     }
 
@@ -215,21 +215,21 @@ class Viewport extends Process implements hxbit.Serializable {
         if (cast(immediate, Bool)) {
             var tracked2: Entity = this.tracked;
             var tracked3: Entity = this.tracked;
-            var var75: Float = tracked2.cx + tracked2.xr;
-            this.x = this.tx = var75 * 24.0;
-            var var81: Float = tracked3.cy + tracked3.yr;
-            var var86: Float = tracked3.hei * 0.5;
-            this.y = this.ty = var81 * 24.0 - var86;
+            var value: Float = tracked2.cx + tracked2.xr;
+            this.x = this.tx = value * 24.0;
+            var value2: Float = tracked3.cy + tracked3.yr;
+            var value3: Float = tracked3.hei * 0.5;
+            this.y = this.ty = value2 * 24.0 - value3;
             this.dx = this.dy = 0.0;
             this.updateRealPos();
             this.oldRealX = this.realX;
             this.oldRealY = this.realY;
-            var poi2: tool.FPoint = this.poi;
-            poi2.x = -1.0;
-            poi2.y = -1.0;
-            var combat2: tool.FPoint = this.combat;
-            combat2.x = -1.0;
-            combat2.y = -1.0;
+            var poi: tool.FPoint = this.poi;
+            poi.x = -1.0;
+            poi.y = -1.0;
+            var combat: tool.FPoint = this.combat;
+            combat.x = -1.0;
+            combat.y = -1.0;
             this.horizontal = 0.0;
             this.vertical = 0.0;
         }
@@ -245,11 +245,11 @@ class Viewport extends Process implements hxbit.Serializable {
         }
         var tracked3: Entity = this.tracked;
         var tracked2: Entity = this.tracked;
-        var var9: Float = tracked3.cx + tracked3.xr;
-        this.x = this.tx = var9 * 24.0;
-        var var15: Float = tracked2.cy + tracked2.yr;
-        var var19: Float = tracked2.hei * 0.5;
-        this.y = this.ty = var15 * 24.0 - var19;
+        var value: Float = tracked3.cx + tracked3.xr;
+        this.x = this.tx = value * 24.0;
+        var value2: Float = tracked2.cy + tracked2.yr;
+        var value3: Float = tracked2.hei * 0.5;
+        this.y = this.ty = value2 * 24.0 - value3;
         this.dx = this.dy = 0.0;
         this.updateRealPos();
         this.oldRealX = this.realX;
@@ -353,38 +353,38 @@ class Viewport extends Process implements hxbit.Serializable {
     }
 
     public function updateSizes(): Void {
-        var var16: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var18: Float = var16 / (Main.ME.pixelScale * this.zoom);
-        var var24: Int;
-        if (var18 > 0.0) {
-            var var22: Int = Std.int(var18 + 0.5);
-            var24 = (var22 < var18 ? var22 + 1 : var22);
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var value: Float = customStageWidth / (Main.ME.pixelScale * this.zoom);
+        var wid: Int;
+        if (value > 0.0) {
+            var n: Int = Std.int(value + 0.5);
+            wid = (n < value ? n + 1 : n);
         } else {
-            if (var18 < 0.0) {
-                var var28: Int;
-                var28 = Std.int(var18 - 0.5);
-                var24 = (var28 < var18 ? var28 + 1 : var28);
+            if (value < 0.0) {
+                var n2: Int;
+                n2 = Std.int(value - 0.5);
+                wid = (n2 < value ? n2 + 1 : n2);
             } else {
-                var24 = 0;
+                wid = 0;
             }
         }
-        this.wid = var24;
-        var var37: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var44: Float = var37 / (Main.ME.pixelScale * this.zoom);
-        var var51: Int;
-        if (var44 > 0.0) {
-            var var48: Int = Std.int(var44 + 0.5);
-            var51 = (var48 < var44 ? var48 + 1 : var48);
+        this.wid = wid;
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var value2: Float = customStageHeight / (Main.ME.pixelScale * this.zoom);
+        var hei: Int;
+        if (value2 > 0.0) {
+            var n3: Int = Std.int(value2 + 0.5);
+            hei = (n3 < value2 ? n3 + 1 : n3);
         } else {
-            if (var44 < 0.0) {
-                var var55: Int;
-                var55 = Std.int(var44 - 0.5);
-                var51 = (var55 < var44 ? var55 + 1 : var55);
+            if (value2 < 0.0) {
+                var n4: Int;
+                n4 = Std.int(value2 - 0.5);
+                hei = (n4 < value2 ? n4 + 1 : n4);
             } else {
-                var51 = 0;
+                hei = 0;
             }
         }
-        this.hei = var51;
+        this.hei = hei;
     }
 
     public function getOffsetX(): Float {
@@ -414,12 +414,12 @@ class Viewport extends Process implements hxbit.Serializable {
             this.updateRealPos();
             this.oldRealX = this.realX;
             this.oldRealY = this.realY;
-            var poi2: tool.FPoint = this.poi;
-            poi2.x = -1.0;
-            poi2.y = -1.0;
-            var combat2: tool.FPoint = this.combat;
-            combat2.x = -1.0;
-            combat2.y = -1.0;
+            var poi: tool.FPoint = this.poi;
+            poi.x = -1.0;
+            poi.y = -1.0;
+            var combat: tool.FPoint = this.combat;
+            combat.x = -1.0;
+            combat.y = -1.0;
             this.horizontal = 0.0;
             this.vertical = 0.0;
         }
@@ -434,27 +434,27 @@ class Viewport extends Process implements hxbit.Serializable {
 
     public function showFocus(x: Float, y: Float, alpha: Float = 1.0): Void {
         if (this.bmpFocus == null) {
-            var rtSpriteSmooth2: Null<Bool> = null;
-            var rtSpriteParent2: h2d.Object = null;
+            var rtSpriteSmooth: Null<Bool> = null;
+            var rtSpriteParent: h2d.Object = null;
             var hSprite: HSprite = new HSprite(Assets.gameElements, "focus", 0);
-            if (rtSpriteParent2 != null) {
-                rtSpriteParent2.addChild(hSprite);
+            if (rtSpriteParent != null) {
+                rtSpriteParent.addChild(hSprite);
             }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = 0.0;
-            pivot2.centerFactorY = 0.0;
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
-            if (rtSpriteSmooth2 != null) {
-                hSprite.smooth = rtSpriteSmooth2;
+            var pivot: SpritePivot = hSprite.pivot;
+            pivot.centerFactorX = 0.0;
+            pivot.centerFactorY = 0.0;
+            pivot.usingFactor = true;
+            pivot.isUndefined = false;
+            if (rtSpriteSmooth != null) {
+                hSprite.smooth = rtSpriteSmooth;
             }
             this.bmpFocus = hSprite;
         }
         {
         var bmpFocus3: HSprite = this.bmpFocus;
-        var var20: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var bmpFocus2: HSprite = this.bmpFocus;
-        var var30: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!bmpFocus2.destroyed && bmpFocus2.lib != null && bmpFocus2.groupName != null && bmpFocus2.frameData != null) {
             var frameData2: FrameData = bmpFocus2.frameData;
             bmpFocus2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -463,40 +463,40 @@ class Viewport extends Process implements hxbit.Serializable {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var30 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (bmpFocus2.pivot.isUsingCoord()) {
-                var30.x = -Std.int(bmpFocus2.pivot.coordX + realX2);
-                var30.y = -Std.int(bmpFocus2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(bmpFocus2.pivot.coordX + realX2);
+                iPoint.y = -Std.int(bmpFocus2.pivot.coordY + realY2);
             } else {
                 if (bmpFocus2.pivot.isUsingFactor()) {
-                    var30.x = -Std.int(realWid2 * bmpFocus2.pivot.centerFactorX + realX2);
-                    var30.y = -Std.int(realHei2 * bmpFocus2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid2 * bmpFocus2.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei2 * bmpFocus2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = bmpFocus2.rawTile.width;
             var rawTileHeight: Float = bmpFocus2.rawTile.height;
-            var30 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (bmpFocus2.pivot.isUsingCoord()) {
-                var30.x = -Std.int(bmpFocus2.pivot.coordX);
-                var30.y = -Std.int(bmpFocus2.pivot.coordY);
+                iPoint.x = -Std.int(bmpFocus2.pivot.coordX);
+                iPoint.y = -Std.int(bmpFocus2.pivot.coordY);
             } else {
                 if (bmpFocus2.pivot.isUsingFactor()) {
-                    var30.x = -Std.int(rawTileWidth * bmpFocus2.pivot.centerFactorX);
-                    var30.y = -Std.int(rawTileHeight * bmpFocus2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * bmpFocus2.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * bmpFocus2.pivot.centerFactorY);
                 }
             }
         }
-        bmpFocus2.rawTile.dx = var30.x;
-        bmpFocus2.rawTile.dy = var30.y;
-        bmpFocus3.scaleX = var20 / bmpFocus2.rawTile.width;
+        bmpFocus2.rawTile.dx = iPoint.x;
+        bmpFocus2.rawTile.dy = iPoint.y;
+        bmpFocus3.scaleX = customStageWidth / bmpFocus2.rawTile.width;
         var bmpFocus4: HSprite = this.bmpFocus;
         }
         {
         var bmpFocus4: HSprite = this.bmpFocus;
-        var var21: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bmpFocus5: HSprite = this.bmpFocus;
-        var var170: h2d.col.IPoint;
+        var iPoint2: h2d.col.IPoint;
         if (!bmpFocus5.destroyed && bmpFocus5.lib != null && bmpFocus5.groupName != null && bmpFocus5.frameData != null) {
             var frameData3: FrameData = bmpFocus5.frameData;
             bmpFocus5.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -505,33 +505,33 @@ class Viewport extends Process implements hxbit.Serializable {
             var realY3: Float = frameData3.realY;
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
-            var170 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             if (bmpFocus5.pivot.isUsingCoord()) {
-                var170.x = -Std.int(bmpFocus5.pivot.coordX + realX3);
-                var170.y = -Std.int(bmpFocus5.pivot.coordY + realY3);
+                iPoint2.x = -Std.int(bmpFocus5.pivot.coordX + realX3);
+                iPoint2.y = -Std.int(bmpFocus5.pivot.coordY + realY3);
             } else {
                 if (bmpFocus5.pivot.isUsingFactor()) {
-                    var170.x = -Std.int(realWid3 * bmpFocus5.pivot.centerFactorX + realX3);
-                    var170.y = -Std.int(realHei3 * bmpFocus5.pivot.centerFactorY + realY3);
+                    iPoint2.x = -Std.int(realWid3 * bmpFocus5.pivot.centerFactorX + realX3);
+                    iPoint2.y = -Std.int(realHei3 * bmpFocus5.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawTileWidth2: Float = bmpFocus5.rawTile.width;
             var rawTileHeight2: Float = bmpFocus5.rawTile.height;
-            var170 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             if (bmpFocus5.pivot.isUsingCoord()) {
-                var170.x = -Std.int(bmpFocus5.pivot.coordX);
-                var170.y = -Std.int(bmpFocus5.pivot.coordY);
+                iPoint2.x = -Std.int(bmpFocus5.pivot.coordX);
+                iPoint2.y = -Std.int(bmpFocus5.pivot.coordY);
             } else {
                 if (bmpFocus5.pivot.isUsingFactor()) {
-                    var170.x = -Std.int(rawTileWidth2 * bmpFocus5.pivot.centerFactorX);
-                    var170.y = -Std.int(rawTileHeight2 * bmpFocus5.pivot.centerFactorY);
+                    iPoint2.x = -Std.int(rawTileWidth2 * bmpFocus5.pivot.centerFactorX);
+                    iPoint2.y = -Std.int(rawTileHeight2 * bmpFocus5.pivot.centerFactorY);
                 }
             }
         }
-        bmpFocus5.rawTile.dx = var170.x;
-        bmpFocus5.rawTile.dy = var170.y;
-        bmpFocus4.scaleY = var21 / bmpFocus5.rawTile.height;
+        bmpFocus5.rawTile.dx = iPoint2.x;
+        bmpFocus5.rawTile.dy = iPoint2.y;
+        bmpFocus4.scaleY = customStageHeight / bmpFocus5.rawTile.height;
         }
         pr.Game.ME.root.addChildAt(this.bmpFocus, Const.ROOT_DP_CTX_UI);
         this.goTo(x, y, null);
@@ -554,17 +554,17 @@ class Viewport extends Process implements hxbit.Serializable {
 
     public override function update(): Void {
         super.update();
-        var var163: Float;
+        var customSlowSpeed: Float;
         if (this.cd.fastCheck.exists(159383552)) {
             if (this.customSlowSpeed > 0.0) {
-                var163 = this.customSlowSpeed;
+                customSlowSpeed = this.customSlowSpeed;
             } else {
-                var163 = 0.33;
+                customSlowSpeed = 0.33;
             }
         } else {
-            var163 = (this.cd.fastCheck.exists(226492416) ? 4.5 : 1.0);
+            customSlowSpeed = (this.cd.fastCheck.exists(226492416) ? 4.5 : 1.0);
         }
-        var speedMul: Float = var163 * Main.ME.options.playerCameraSpeed;
+        var speedMul: Float = customSlowSpeed * Main.ME.options.playerCameraSpeed;
         if (this.cd.fastCheck.exists(155189248)) {
             return;
         }
@@ -574,28 +574,28 @@ class Viewport extends Process implements hxbit.Serializable {
         var x: Float;
         var y: Float;
         if (this.tracked != null && !ui.Console.ME.flags.exists(ui.Console.VP)) {
-            var var188: Float;
+            var tx: Float;
             if(this.tracked.spr==null||this.tracked.spr.x==0.0){
                 var tracked3: Entity;
                 tracked3 = this.tracked;
-                var188 = (tracked3.cx + tracked3.xr) * 24.0;
+                tx = (tracked3.cx + tracked3.xr) * 24.0;
             } else {
-                var188 = this.tracked.spr.x;
+                tx = this.tracked.spr.x;
             }
-            this.tx = var188;
-            var var205: Float;
+            this.tx = tx;
+            var ty: Float;
             if(this.tracked.spr==null||this.tracked.spr.y==0.0){
                 var tracked4: Entity;
                 tracked4 = this.tracked;
-                var205 = (tracked4.cy + tracked4.yr) * 24.0 - tracked4.hei * 0.5;
+                ty = (tracked4.cy + tracked4.yr) * 24.0 - tracked4.hei * 0.5;
             } else {
                 var tracked5: Entity;
                 tracked5 = this.tracked;
                 var tracked2: Entity;
                 tracked2 = this.tracked;
-                var205 = this.tracked.spr.y + ((tracked5.cy + tracked5.yr) * 24.0 - tracked5.hei * 0.5 - (tracked2.cy + tracked2.yr) * 24.0);
+                ty = this.tracked.spr.y + ((tracked5.cy + tracked5.yr) * 24.0 - tracked5.hei * 0.5 - (tracked2.cy + tracked2.yr) * 24.0);
             }
-            this.ty = var205;
+            this.ty = ty;
             var targetDampRate: Float = 8.0 * Main.ME.options.playerCameraSpeed;
             var poiDampRate: Float = 8.0 * Main.ME.options.poiCameraSpeed;
             var game: pr.Game = this.tracked._level.game;
@@ -605,23 +605,23 @@ class Viewport extends Process implements hxbit.Serializable {
                 if (!Std.is(this.tracked, en.Hero)) {
                     this.horizontal = 0.0;
                 } else {
-                    var var29: Bool;
+                    var flag: Bool;
                     if (this.tracked.dx == 0.0) {
                         var tracked6: Entity;
                         tracked6 = this.tracked;
-                        var29 = tracked6.collisionMode == CollisionMode.Ladder || tracked6.collisionMode == CollisionMode.WallGrab;
+                        flag = tracked6.collisionMode == CollisionMode.Ladder || tracked6.collisionMode == CollisionMode.WallGrab;
                     } else {
-                        var29 = true;
+                        flag = true;
                     }
-                    if (var29) {
+                    if (flag) {
                         var tracked7: Entity;
                         tracked7 = this.tracked;
-                        var var252: Float = tracked7.dx + tracked7.bdx;
+                        var value: Float = tracked7.dx + tracked7.bdx;
                         var r: Float;
-                        r = targetDampRate * ((var252 < 0.0 ? -var252 : var252) >= 0.35 ? 3.0 : 0.6);
-                        var horizontal2: Float;
-                        horizontal2 = this.horizontal;
-                        this.horizontal = Viewport.damp(horizontal2, this.tracked.dir * 100, r, this.tmod);
+                        r = targetDampRate * ((value < 0.0 ? -value : value) >= 0.35 ? 3.0 : 0.6);
+                        var horizontal: Float;
+                        horizontal = this.horizontal;
+                        this.horizontal = Viewport.damp(horizontal, this.tracked.dir * 100, r, this.tmod);
                     }
                 }
             }
@@ -631,9 +631,9 @@ class Viewport extends Process implements hxbit.Serializable {
                 speedMul *= 3.0;
             } else {
                 if (this.tracked.affects[45].length > 0) {
-                    var vertical2: Float;
-                    vertical2 = this.vertical;
-                    this.vertical = Viewport.damp(vertical2, -300.0 * this.tracked.getHighestAffectDurationS(45), targetDampRate * 2.0, this.tmod);
+                    var vertical: Float;
+                    vertical = this.vertical;
+                    this.vertical = Viewport.damp(vertical, -300.0 * this.tracked.getHighestAffectDurationS(45), targetDampRate * 2.0, this.tmod);
                     speedMul *= 3.0;
                 } else {
                     if (this.cd != null && this.cd.fastCheck.exists(562036736) || game != null && game.hasCinematic()) {
@@ -642,16 +642,16 @@ class Viewport extends Process implements hxbit.Serializable {
                         var tracked8: Entity;
                         tracked8 = this.tracked;
                         if(tracked8.collisionMode==CollisionMode.Ladder||tracked8.collisionMode==CollisionMode.WallGrab){
-                            var var318: Bool;
+                            var flag2: Bool;
                             if (this.tracked.collisionMode == CollisionMode.WallGrab) {
                                 var tracked9: Entity;
                                 tracked9 = this.tracked;
-                                var318 = tracked9.dy + tracked9.bdy < -0.1;
+                                flag2 = tracked9.dy + tracked9.bdy < -0.1;
                             } else {
-                                var318 = false;
+                                flag2 = false;
                             }
                             var offset: Int;
-                            offset = (var318 ? 120 : 80);
+                            offset = (flag2 ? 120 : 80);
                             var trackedY100=this.tracked;                        if ((trackedY100.dy+trackedY100.bdy) < 0.0) {
                                 this.vertical = Viewport.damp(this.vertical, -offset, targetDampRate, this.tmod);
                             }
@@ -659,15 +659,15 @@ class Viewport extends Process implements hxbit.Serializable {
                                 this.vertical = Viewport.damp(this.vertical, offset, targetDampRate, this.tmod);
                             }
                         } else {
-                            var var337: Bool;
+                            var flag3: Bool;
                             if (Std.is(this.tracked, en.hero.Richter)) {
                                 var tracked10: Entity;
                                 tracked10 = this.tracked;
-                                var337 = tracked10.dy + tracked10.bdy > 0.5;
+                                flag3 = tracked10.dy + tracked10.bdy > 0.5;
                             } else {
-                                var337 = false;
+                                flag3 = false;
                             }
-                            if (var337) {
+                            if (flag3) {
                                 this.vertical = Viewport.damp(this.vertical, 100.0, targetDampRate, this.tmod);
                                 speedMul *= 1.5;
                             } else {
@@ -676,98 +676,98 @@ class Viewport extends Process implements hxbit.Serializable {
                                     }}
                                 var tracked11: Entity;
                                 tracked11 = this.tracked;
-                                var var50: Bool;
+                                var flag4: Bool;
                                 if (tracked11._level != null) {
-                                    var var41: LevelMap;
+                                    var levelMap: LevelMap;
                                     if (tracked11._level == null) {
-                                        var41 = null;
+                                        levelMap = null;
                                     } else {
-                                        var41 = tracked11._level.map;
+                                        levelMap = tracked11._level.map;
                                     }
-                                    if (var41 != null) {
-                                        var var361: LevelMap;
+                                    if (levelMap != null) {
+                                        var levelMap2: LevelMap;
                                         if (tracked11._level == null) {
-                                            var361 = null;
+                                            levelMap2 = null;
                                         } else {
-                                            var361 = tracked11._level.map;
+                                            levelMap2 = tracked11._level.map;
                                         }
                                         var cx2: Int;
                                         cx2 = tracked11.cx;
-                                        var var365: Int = tracked11.cy + 1;
-                                        var var392: LevelMap;
-                                        var var394: Int;
-                                        var var395: Int;
-                                        if(!(var361.hasColl(cx2,var365) && tracked11.yr>=(tracked11._level==null?null:tracked11._level.map).getGroundYr(tracked11.cx,tracked11.cy,tracked11.xr,tracked11.yr) && tracked11.dy==0.0)){
+                                        var n: Int = tracked11.cy + 1;
+                                        var levelMap3: LevelMap;
+                                        var cx: Int;
+                                        var cy: Int;
+                                        if(!(levelMap2.hasColl(cx2,n) && tracked11.yr>=(tracked11._level==null?null:tracked11._level.map).getGroundYr(tracked11.cx,tracked11.cy,tracked11.xr,tracked11.yr) && tracked11.dy==0.0)){
                                             if (!tracked11.ignoreSlopes && Math.abs(tracked11.dy) < 0.1) {
                                                 if (tracked11._level == null) {
-                                                    var392 = null;
+                                                    levelMap3 = null;
                                                 } else {
-                                                    var392 = tracked11._level.map;
+                                                    levelMap3 = tracked11._level.map;
                                                 }
-                                                var394 = tracked11.cx;
-                                                var395 = tracked11.cy;
-                                                var50 = var394 >= 0 && var394 < var392.wid && var395 >= 0 && var395 < var392.hei && var392.collisions[var394 + var395 * var392.wid] & 512 != 0;
+                                                cx = tracked11.cx;
+                                                cy = tracked11.cy;
+                                                flag4 = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                                             } else {
-                                                var50 = false;
+                                                flag4 = false;
                                             }
-                                        }else var50=true;
+                                        }else flag4=true;
                                     } else {
-                                        var50 = false;
+                                        flag4 = false;
                                     }
                                 } else {
-                                    var50 = false;
+                                    flag4 = false;
                                 }
-                                if (var50) {
+                                if (flag4) {
                                     var verticalTarget: Float;
                                     verticalTarget = -5.0;
-                                    var flag165_0:Null<Int>=null;var flag165_1:Null<Int>=null;                                var var56: Null<Int>;
-                                    var56 = 1;var flag165_2:Null<Int>=null;var flag165_3:Null<Int>=null;
+                                    var flag165_0:Null<Int>=null;var flag165_1:Null<Int>=null;                                var n2: Null<Int>;
+                                    n2 = 1;var flag165_2:Null<Int>=null;var flag165_3:Null<Int>=null;
                                     var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                                     infosFlagsProps = this.level.map.infos.flagsProps;
-                                    var var419: Bool;
+                                    var flag5: Bool;
                                     if (flag165_0 != null) {
-                                        var419 = infosFlagsProps.genFlags & 1 << cast(flag165_0, Int) != 0;
+                                        flag5 = infosFlagsProps.genFlags & 1 << cast(flag165_0, Int) != 0;
                                     } else {
                                         if (flag165_1 != null) {
-                                            var419 = infosFlagsProps.lootFlags & 1 << cast(flag165_1, Int) != 0;
+                                            flag5 = infosFlagsProps.lootFlags & 1 << cast(flag165_1, Int) != 0;
                                         } else {
-                                            if (var56 != null) {
-                                                var419 = infosFlagsProps.gameplayFlags & 1 << cast(var56, Int) != 0;
+                                            if (n2 != null) {
+                                                flag5 = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
                                             } else {
                                                 if (flag165_2 != null) {
-                                                    var419 = infosFlagsProps.metaFlags & 1 << cast(flag165_2, Int) != 0;
+                                                    flag5 = infosFlagsProps.metaFlags & 1 << cast(flag165_2, Int) != 0;
                                                 } else {
-                                                    if(flag165_3!=null)var419=infosFlagsProps.visualFlags & 1 << cast(flag165_3, Int) != 0;else var419=true;
+                                                    if(flag165_3!=null)flag5=infosFlagsProps.visualFlags & 1 << cast(flag165_3, Int) != 0;else flag5=true;
                                                 }
                                             }
                                         }
                                     }
-                                    if (var419) {
+                                    if (flag5) {
                                         verticalTarget += 30.0;
                                     }
-                                    var flag190_0:Null<Int>=null;var flag190_1:Null<Int>=null;                                var var64: Null<Int>;
-                                    var64 = 2;var flag190_2:Null<Int>=null;var flag190_3:Null<Int>=null;
+                                    var flag190_0:Null<Int>=null;var flag190_1:Null<Int>=null;                                var n3: Null<Int>;
+                                    n3 = 2;var flag190_2:Null<Int>=null;var flag190_3:Null<Int>=null;
                                     var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                                     infosFlagsProps2 = this.level.map.infos.flagsProps;
-                                    var var455: Bool;
+                                    var flag6: Bool;
                                     if (flag190_0 != null) {
-                                        var455 = infosFlagsProps2.genFlags & 1 << cast(flag190_0, Int) != 0;
+                                        flag6 = infosFlagsProps2.genFlags & 1 << cast(flag190_0, Int) != 0;
                                     } else {
                                         if (flag190_1 != null) {
-                                            var455 = infosFlagsProps2.lootFlags & 1 << cast(flag190_1, Int) != 0;
+                                            flag6 = infosFlagsProps2.lootFlags & 1 << cast(flag190_1, Int) != 0;
                                         } else {
-                                            if (var64 != null) {
-                                                var455 = infosFlagsProps2.gameplayFlags & 1 << cast(var64, Int) != 0;
+                                            if (n3 != null) {
+                                                flag6 = infosFlagsProps2.gameplayFlags & 1 << cast(n3, Int) != 0;
                                             } else {
                                                 if (flag190_2 != null) {
-                                                    var455 = infosFlagsProps2.metaFlags & 1 << cast(flag190_2, Int) != 0;
+                                                    flag6 = infosFlagsProps2.metaFlags & 1 << cast(flag190_2, Int) != 0;
                                                 } else {
-                                                    if(flag190_3!=null)var455=infosFlagsProps2.visualFlags & 1 << cast(flag190_3, Int) != 0;else var455=true;
+                                                    if(flag190_3!=null)flag6=infosFlagsProps2.visualFlags & 1 << cast(flag190_3, Int) != 0;else flag6=true;
                                                 }
                                             }
                                         }
                                     }
-                                    if (var455) {
+                                    if (flag6) {
                                         verticalTarget -= 30.0;
                                     }
                                     if (this.tracked.cd.fastCheck.exists(941621248)) {
@@ -775,14 +775,14 @@ class Viewport extends Process implements hxbit.Serializable {
                                             if (e.isSnapping(this.tracked)) {
                                                 var q: Float;
                                                 if (e.dy < 0.0) {
-                                                    var var503: Float = e.dy * -1.0;
-                                                    q = (var503 < 0.0 ? 0.0 : (var503 > 1.0 ? 1.0 : var503));
+                                                    var value2: Float = e.dy * -1.0;
+                                                    q = (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2));
                                                     verticalTarget -= 80.0 * q;
                                                 } else {
                                                     if (e.dy > 0.0) {
-                                                        var eDy2: Float;
-                                                        eDy2 = e.dy;
-                                                        q = (eDy2 < 0.0 ? 0.0 : (eDy2 > 1.0 ? 1.0 : eDy2));
+                                                        var eDy: Float;
+                                                        eDy = e.dy;
+                                                        q = (eDy < 0.0 ? 0.0 : (eDy > 1.0 ? 1.0 : eDy));
                                                         verticalTarget += 80.0 * q;
                                                     }
                                                 }
@@ -824,65 +824,65 @@ class Viewport extends Process implements hxbit.Serializable {
                         newPoiX = newPoi.x;
                         var e1Cx2: Float;
                         e1Cx2 = e1.cx;
-                        var var570: Float = e1Cx2 + e1.xr;
-                        newPoi.x = newPoiX + (var570 * 24.0 + (cast e1 : en.mob.Boss).offsetCamX);
+                        var value3: Float = e1Cx2 + e1.xr;
+                        newPoi.x = newPoiX + (value3 * 24.0 + (cast e1 : en.mob.Boss).offsetCamX);
                         var newPoiY: Float;
                         newPoiY = newPoi.y;
                         var e1Cy2: Float;
                         e1Cy2 = e1.cy;
-                        var var584: Float = (e1Cy2 + e1.yr) * 24.0;
-                        var var587: Float = var584 - e1.hei * 0.5;
-                        var var588: en.mob.Boss;
-                        var588 = (cast e1 : en.mob.Boss);
-                        newPoi.y = newPoiY + (var587 + var588.offsetCamY);
+                        var value4: Float = (e1Cy2 + e1.yr) * 24.0;
+                        var value5: Float = value4 - e1.hei * 0.5;
+                        var e1_2: en.mob.Boss;
+                        e1_2 = (cast e1 : en.mob.Boss);
+                        newPoi.y = newPoiY + (value5 + e1_2.offsetCamY);
                         nPois++;
                     } else {
                         if (Std.is(e1, en.mob.boss.Queen) && (cast e1 : en.mob.boss.Queen).isReady()) {
                             var tracked13: Entity;
                             tracked13 = this.tracked;
-                            var var597: Float;
+                            var value6: Float;
                             if (e1 == null) {
-                                var597 = 99999.0;
+                                value6 = 99999.0;
                             } else {
-                                var var599: Float;
+                                var value7: Float;
                                 if (e1 == null) {
-                                    var599 = 99999.0;
+                                    value7 = 99999.0;
                                 } else {
                                     var halfCell=0.020833333333333332;
                                     var cx4: Float;
                                     cx4 = tracked13.cx;
-                                    var var603: Float = cx4 + tracked13.xr;
+                                    var value8: Float = cx4 + tracked13.xr;
                                     var e1Cx4: Float;
                                     e1Cx4 = e1.cx;
-                                    var var607: Float = var603 - (e1Cx4 + e1.xr);
+                                    var value9: Float = value8 - (e1Cx4 + e1.xr);
                                     var cy3: Float;
                                     cy3 = tracked13.cy;
-                                    var var611: Float = cy3 + tracked13.yr;
-                                    var var613: Float = var611 - halfCell * tracked13.hei;
+                                    var value10: Float = cy3 + tracked13.yr;
+                                    var value11: Float = value10 - halfCell * tracked13.hei;
                                     var e1Cy4: Float;
                                     e1Cy4 = e1.cy;
-                                    var var617: Float = e1Cy4 + e1.yr;
-                                    var var619: Float = var617 - halfCell * e1.hei;
-                                    var deltaY=var613 - var619;var599=var607*var607+deltaY*deltaY;
+                                    var value12: Float = e1Cy4 + e1.yr;
+                                    var value13: Float = value12 - halfCell * e1.hei;
+                                    var deltaY=value11 - value13;value7=value9*value9+deltaY*deltaY;
                                 }
-                                var597 = Math.sqrt(var599);
+                                value6 = Math.sqrt(value7);
                             }
-                            var var628: Float = (var597 - 25.0) / -15.0;
+                            var value14: Float = (value6 - 25.0) / -15.0;
                             var distRatio: Float;
-                            distRatio = (var628 < 0.0 ? 0.0 : (var628 > 1.0 ? 1.0 : var628));
+                            distRatio = (value14 < 0.0 ? 0.0 : (value14 > 1.0 ? 1.0 : value14));
                             var e1Cx6: Float;
                             e1Cx6 = e1.cx;
-                            var var636: Float = (e1Cx6 + e1.xr) * 24.0;
-                            var var637: en.mob.Boss;
-                            var637 = (cast e1 : en.mob.Boss);
-                            x = var636 + var637.offsetCamX;
+                            var value15: Float = (e1Cx6 + e1.xr) * 24.0;
+                            var e1_3: en.mob.Boss;
+                            e1_3 = (cast e1 : en.mob.Boss);
+                            x = value15 + e1_3.offsetCamX;
                             var e1Cy6: Float;
                             e1Cy6 = e1.cy;
-                            var var645: Float = (e1Cy6 + e1.yr) * 24.0;
-                            var var649: Float = var645 - e1.hei * 0.5;
-                            var var650: en.mob.Boss;
-                            var650 = (cast e1 : en.mob.Boss);
-                            y = var649 + var650.offsetCamY;
+                            var value16: Float = (e1Cy6 + e1.yr) * 24.0;
+                            var value17: Float = value16 - e1.hei * 0.5;
+                            var e1_4: en.mob.Boss;
+                            e1_4 = (cast e1 : en.mob.Boss);
+                            y = value17 + e1_4.offsetCamY;
                             var tx2: Float;
                             tx2 = this.tx;
                             newPoi.x += tx2 + (x - tx2) * distRatio;
@@ -901,61 +901,61 @@ class Viewport extends Process implements hxbit.Serializable {
                                 newPoiY3 = newPoi.y;
                                 var e1Cy8: Float;
                                 e1Cy8 = e1.cy;
-                                var var678: Float = e1Cy8 + e1.yr;
-                                newPoi.y = newPoiY3 + (var678 * 24.0 - e1.hei * 0.5);
+                                var value18: Float = e1Cy8 + e1.yr;
+                                newPoi.y = newPoiY3 + (value18 * 24.0 - e1.hei * 0.5);
                                 nPois++;
                             } else {
                                 var gameHero: en.Hero;
                                 gameHero = game.hero;
-                                var var87: Room;
+                                var roomAt: Room;
                                 if (gameHero._level == null) {
-                                    var87 = null;
+                                    roomAt = null;
                                 } else {
-                                    var var688: LevelMap;
+                                    var levelMap4: LevelMap;
                                     if (gameHero._level == null) {
-                                        var688 = null;
+                                        levelMap4 = null;
                                     } else {
-                                        var688 = gameHero._level.map;
+                                        levelMap4 = gameHero._level.map;
                                     }
-                                    var87 = var688.getRoomAt(gameHero.cx, gameHero.cy);
+                                    roomAt = levelMap4.getRoomAt(gameHero.cx, gameHero.cy);
                                 }
-                                var var701: Bool;
-                                if (var87 != null && Std.is(e1, en.mob.AmazonBase)) {
+                                var flag7: Bool;
+                                if (roomAt != null && Std.is(e1, en.mob.AmazonBase)) {
                                     var gameHero2: en.Hero;
                                     gameHero2 = game.hero;
-                                    var var694: Room;
+                                    var roomAt2: Room;
                                     if (gameHero2._level == null) {
-                                        var694 = null;
+                                        roomAt2 = null;
                                     } else {
-                                        var var696: LevelMap;
+                                        var levelMap5: LevelMap;
                                         if (gameHero2._level == null) {
-                                            var696 = null;
+                                            levelMap5 = null;
                                         } else {
-                                            var696 = gameHero2._level.map;
+                                            levelMap5 = gameHero2._level.map;
                                         }
-                                        var694 = var696.getRoomAt(gameHero2.cx, gameHero2.cy);
+                                        roomAt2 = levelMap5.getRoomAt(gameHero2.cx, gameHero2.cy);
                                     }
-                                    var701 = var694.rType == "Boss";
+                                    flag7 = roomAt2.rType == "Boss";
                                 } else {
-                                    var701 = false;
+                                    flag7 = false;
                                 }
-                                if (var701) {
+                                if (flag7) {
                                     var gameHero5: en.Hero;
                                     gameHero5 = game.hero;
-                                    var var704: Room;
+                                    var roomAt3: Room;
                                     if (gameHero5._level == null) {
-                                        var704 = null;
+                                        roomAt3 = null;
                                     } else {
-                                        var var706: LevelMap;
+                                        var levelMap6: LevelMap;
                                         if (gameHero5._level == null) {
-                                            var706 = null;
+                                            levelMap6 = null;
                                         } else {
-                                            var706 = gameHero5._level.map;
+                                            levelMap6 = gameHero5._level.map;
                                         }
-                                        var704 = var706.getRoomAt(gameHero5.cx, gameHero5.cy);
+                                        roomAt3 = levelMap6.getRoomAt(gameHero5.cx, gameHero5.cy);
                                     }
                                     var m: tool.CRect;
-                                    m = var704.getMarkerRect("CustomEntity", "dashMode");
+                                    m = roomAt3.getMarkerRect("CustomEntity", "dashMode");
                                     var heroCx: Int;
                                     heroCx = game.hero.cx;
                                     var heroCy: Int;
@@ -963,14 +963,14 @@ class Viewport extends Process implements hxbit.Serializable {
                                     if (heroCx >= m.cx && m.cx + m.wid - 1 >= heroCx && heroCy >= m.cy && m.cy + m.hei - 1 >= heroCy) {
                                         var newPoiX4: Float;
                                         newPoiX4 = newPoi.x;
-                                        var mCx2: Float;
-                                        mCx2 = m.cx;
-                                        newPoi.x = newPoiX4 + (mCx2 + m.wid / 2.0) * 24.0;
+                                        var mCx: Float;
+                                        mCx = m.cx;
+                                        newPoi.x = newPoiX4 + (mCx + m.wid / 2.0) * 24.0;
                                         var newPoiY4: Float;
                                         newPoiY4 = newPoi.y;
-                                        var mCy2: Float;
-                                        mCy2 = m.cy;
-                                        newPoi.y = newPoiY4 + (mCy2 + m.hei / 2.0) * 24.0;
+                                        var mCy: Float;
+                                        mCy = m.cy;
+                                        newPoi.y = newPoiY4 + (mCy + m.hei / 2.0) * 24.0;
                                         nPois++;
                                     } else {
                                         var gameHero7: en.Hero;
@@ -986,8 +986,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                         newPoiY5 = newPoi.y;
                                         var cy5: Float;
                                         cy5 = gameHero4.cy;
-                                        var var764: Float = (cy5 + gameHero4.yr) * 24.0;
-                                        newPoi.y = newPoiY5 + (var764 - gameHero4.hei * 0.5 - 150.0);
+                                        var value19: Float = (cy5 + gameHero4.yr) * 24.0;
+                                        newPoi.y = newPoiY5 + (value19 - gameHero4.hei * 0.5 - 150.0);
                                         nPois++;
                                     }
                                 } else {
@@ -1001,9 +1001,9 @@ class Viewport extends Process implements hxbit.Serializable {
                                         newPoi.x = newPoiX6 + (cx8 + gameHero8.xr) * 24.0;
                                         var newPoiY6: Float;
                                         newPoiY6 = newPoi.y;
-                                        var var783: en.mob.boss.DookuBeast;
-                                        var783 = (cast e1 : en.mob.boss.DookuBeast);
-                                        newPoi.y = newPoiY6 + var783.cameraYFocusMagmaBall;
+                                        var e1_5: en.mob.boss.DookuBeast;
+                                        e1_5 = (cast e1 : en.mob.boss.DookuBeast);
+                                        newPoi.y = newPoiY6 + e1_5.cameraYFocusMagmaBall;
                                         nPois++;
                                     }
                                 }
@@ -1012,92 +1012,92 @@ class Viewport extends Process implements hxbit.Serializable {
                     }
                     var tracked14: Entity;
                     tracked14 = this.tracked;
-                    var var789: Int;
+                    var n4: Int;
                     if (tracked14._level == null) {
-                        var789 = -1;
+                        n4 = -1;
                     } else {
-                        var var791: LevelMap;
+                        var levelMap7: LevelMap;
                         if (tracked14._level == null) {
-                            var791 = null;
+                            levelMap7 = null;
                         } else {
-                            var791 = tracked14._level.map;
+                            levelMap7 = tracked14._level.map;
                         }
                         var cx9: Int;
                         cx9 = tracked14.cx;
                         var cy6: Int;
                         cy6 = tracked14.cy;
-                        var var803: Int;
-                        if (cx9 >= 0 && cx9 < var791.wid && cy6 >= 0 && cy6 < var791.hei) {
-                            var803 = var791.cellToRoom[cx9 + cy6 * var791.wid];
+                        var cellToRoom: Int;
+                        if (cx9 >= 0 && cx9 < levelMap7.wid && cy6 >= 0 && cy6 < levelMap7.hei) {
+                            cellToRoom = levelMap7.cellToRoom[cx9 + cy6 * levelMap7.wid];
                         } else {
-                            var803 = -1;
+                            cellToRoom = -1;
                         }
-                        var789 = var803;
+                        n4 = cellToRoom;
                     }
-                    var var809: Int;
+                    var n5: Int;
                     if (e1._level == null) {
-                        var809 = -1;
+                        n5 = -1;
                     } else {
-                        var var811: LevelMap;
+                        var levelMap8: LevelMap;
                         if (e1._level == null) {
-                            var811 = null;
+                            levelMap8 = null;
                         } else {
-                            var811 = e1._level.map;
+                            levelMap8 = e1._level.map;
                         }
                         var e1Cx9: Int;
                         e1Cx9 = e1.cx;
                         var e1Cy9: Int;
                         e1Cy9 = e1.cy;
-                        var var823: Int;
-                        if (e1Cx9 >= 0 && e1Cx9 < var811.wid && e1Cy9 >= 0 && e1Cy9 < var811.hei) {
-                            var823 = var811.cellToRoom[e1Cx9 + e1Cy9 * var811.wid];
+                        var cellToRoom2: Int;
+                        if (e1Cx9 >= 0 && e1Cx9 < levelMap8.wid && e1Cy9 >= 0 && e1Cy9 < levelMap8.hei) {
+                            cellToRoom2 = levelMap8.cellToRoom[e1Cx9 + e1Cy9 * levelMap8.wid];
                         } else {
-                            var823 = -1;
+                            cellToRoom2 = -1;
                         }
-                        var809 = var823;
+                        n5 = cellToRoom2;
                     }
-                    if (var789 != var809) {
+                    if (n4 != n5) {
                         continue;
                     }
                     var is3: Bool;
                     is3 = Std.is(this.tracked, en.Hero);
-                    var var866: Bool;
+                    var flag8: Bool;
                     if (is3 && Std.is(e1, en.mob.boss.GardenerBoss)) {
                         var tracked16: Entity;
                         tracked16 = this.tracked;
-                        var var833: Float;
+                        var value20: Float;
                         if (e1 == null) {
-                            var833 = 99999.0;
+                            value20 = 99999.0;
                         } else {
-                            var var835: Float;
+                            var value21: Float;
                             if (e1 == null) {
-                                var835 = 99999.0;
+                                value21 = 99999.0;
                             } else {
                                 var halfCell=0.020833333333333332;
                                 var cx11: Float;
                                 cx11 = tracked16.cx;
-                                var var840: Float = cx11 + tracked16.xr;
+                                var value22: Float = cx11 + tracked16.xr;
                                 var e1Cx11: Float;
                                 e1Cx11 = e1.cx;
-                                var var845: Float = var840 - (e1Cx11 + e1.xr);
+                                var value23: Float = value22 - (e1Cx11 + e1.xr);
                                 var cy8: Float;
                                 cy8 = tracked16.cy;
-                                var var849: Float = cy8 + tracked16.yr;
-                                var var852: Float = var849 - halfCell * tracked16.hei;
+                                var value24: Float = cy8 + tracked16.yr;
+                                var value25: Float = value24 - halfCell * tracked16.hei;
                                 var e1Cy11: Float;
                                 e1Cy11 = e1.cy;
-                                var var856: Float = e1Cy11 + e1.yr;
-                                var var859: Float = var856 - halfCell * e1.hei;
-                                var deltaY=var852 - var859;var835=var845*var845+deltaY*deltaY;
+                                var value26: Float = e1Cy11 + e1.yr;
+                                var value27: Float = value26 - halfCell * e1.hei;
+                                var deltaY=value25 - value27;value21=value23*value23+deltaY*deltaY;
                             }
-                            var833 = Math.sqrt(var835);
+                            value20 = Math.sqrt(value21);
                         }
-                        var866 = var833 <= 20.0;
+                        flag8 = value20 <= 20.0;
                     } else {
-                        var866 = false;
+                        flag8 = false;
                     }
-                    var var907: Bool;
-                    if (var866) {
+                    var tr0_var361_2: Bool;
+                    if (flag8) {
                         var tracked17: Entity;
                         tracked17 = this.tracked;
                         var tr0_var9: level.LevelMap;
@@ -1136,7 +1136,7 @@ class Viewport extends Process implements hxbit.Serializable {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            var907 = tracked17.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked17.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                            tr0_var361_2 = tracked17.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked17.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((tracked17.cx + tracked17.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((tracked17.cy + tracked17.yr) * 24.0 - tracked17.hei * 0.5) / 24.0);
@@ -1256,7 +1256,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                     tr0_var341 = true;
                                 }
                                 if (tr0_var341) {
-                                    var907 = false;
+                                    tr0_var361_2 = false;
                                 } else {
                                     var tr0_var344: Int = tr0_var126 - tr0_var106;
                                     var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -1414,7 +1414,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                             }
                                         }
                                     }
-                                    var907 = tr0_var361;
+                                    tr0_var361_2 = tr0_var361;
                                 }
                             } else {
                                 var tr0_var598: Int = tr0_var95;
@@ -1423,7 +1423,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                 var tr0_var601: Int = tr0_var126;
                                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? tracked17.isPositionEmptyWithoutOneWay : tracked17.isPositionEmpty);
                                 if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                                    var907 = false;
+                                    tr0_var361_2 = false;
                                 } else {
                                     var tr0_var605: Int = tr0_var126 - tr0_var106;
                                     var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -1479,71 +1479,71 @@ class Viewport extends Process implements hxbit.Serializable {
                                             }
                                         }
                                     }
-                                    var907 = tr0_var626;
+                                    tr0_var361_2 = tr0_var626;
                                 }
                             }
                         }
                     } else {
-                        var907 = false;
+                        tr0_var361_2 = false;
                     }
-                    if (var907) {
+                    if (tr0_var361_2) {
                         var newPoiX7: Float;
                         newPoiX7 = newPoi.x;
                         var e1Cx17: Float;
                         e1Cx17 = e1.cx;
-                        var var1480: Float = e1Cx17 + e1.xr;
-                        newPoi.x = newPoiX7 + (var1480 * 24.0 + (cast e1 : en.mob.Boss).offsetCamX);
+                        var value28: Float = e1Cx17 + e1.xr;
+                        newPoi.x = newPoiX7 + (value28 * 24.0 + (cast e1 : en.mob.Boss).offsetCamX);
                         var newPoiY7: Float;
                         newPoiY7 = newPoi.y;
                         var e1Cy17: Float;
                         e1Cy17 = e1.cy;
-                        var var1494: Float = (e1Cy17 + e1.yr) * 24.0;
-                        var var1498: Float = var1494 - e1.hei * 0.5;
-                        var var1499: en.mob.Boss;
-                        var1499 = (cast e1 : en.mob.Boss);
-                        var var1502: Float = var1498 + var1499.offsetCamY;
-                        newPoi.y = newPoiY7 + (var1502 + 150.0 + (cast e1 : en.mob.boss.GardenerBoss).extraOffsetY);
+                        var value29: Float = (e1Cy17 + e1.yr) * 24.0;
+                        var value30: Float = value29 - e1.hei * 0.5;
+                        var e1_6: en.mob.Boss;
+                        e1_6 = (cast e1 : en.mob.Boss);
+                        var value31: Float = value30 + e1_6.offsetCamY;
+                        newPoi.y = newPoiY7 + (value31 + 150.0 + (cast e1 : en.mob.boss.GardenerBoss).extraOffsetY);
                         nPois++;
                     } else {
                         var is5: Bool;
                         is5 = Std.is(e1, en.inter.TreasureChest);
-                        var var1546: Bool;
+                        var flag9: Bool;
                         if (is5 && !(cast e1 : en.inter.TreasureChest).isOpen) {
                             var tracked18: Entity;
                             tracked18 = this.tracked;
-                            var var1513: Float;
+                            var value32: Float;
                             if (e1 == null) {
-                                var1513 = 99999.0;
+                                value32 = 99999.0;
                             } else {
-                                var var1515: Float;
+                                var value33: Float;
                                 if (e1 == null) {
-                                    var1515 = 99999.0;
+                                    value33 = 99999.0;
                                 } else {
                                     var halfCell=0.020833333333333332;
                                     var cx15: Float;
                                     cx15 = tracked18.cx;
-                                    var var1520: Float = cx15 + tracked18.xr;
+                                    var value34: Float = cx15 + tracked18.xr;
                                     var e1Cx19: Float;
                                     e1Cx19 = e1.cx;
-                                    var var1525: Float = var1520 - (e1Cx19 + e1.xr);
+                                    var value35: Float = value34 - (e1Cx19 + e1.xr);
                                     var cy12: Float;
                                     cy12 = tracked18.cy;
-                                    var var1529: Float = cy12 + tracked18.yr;
-                                    var var1532: Float = var1529 - halfCell * tracked18.hei;
+                                    var value36: Float = cy12 + tracked18.yr;
+                                    var value37: Float = value36 - halfCell * tracked18.hei;
                                     var e1Cy19: Float;
                                     e1Cy19 = e1.cy;
-                                    var var1536: Float = e1Cy19 + e1.yr;
-                                    var var1539: Float = var1536 - halfCell * e1.hei;
-                                    var deltaY=var1532 - var1539;var1515=var1525*var1525+deltaY*deltaY;
+                                    var value38: Float = e1Cy19 + e1.yr;
+                                    var value39: Float = value38 - halfCell * e1.hei;
+                                    var deltaY=value37 - value39;value33=value35*value35+deltaY*deltaY;
                                 }
-                                var1513 = Math.sqrt(var1515);
+                                value32 = Math.sqrt(value33);
                             }
-                            var1546 = var1513 <= 10.0;
+                            flag9 = value32 <= 10.0;
                         } else {
-                            var1546 = false;
+                            flag9 = false;
                         }
-                        var var1592: Bool;
-                        if (var1546) {
+                        var tr1_var361_2: Bool;
+                        if (flag9) {
                             var tracked19: Entity;
                             tracked19 = this.tracked;
                             var tr1_var9: level.LevelMap;
@@ -1582,7 +1582,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                 tr1_var13 = false;
                             }
                             if (tr1_var13) {
-                                var1592 = tracked19.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked19.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                                tr1_var361_2 = tracked19.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked19.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                             } else {
                                 var tr1_var95: Int = Std.int((tracked19.cx + tracked19.xr) * 24.0 / 24.0);
                                 var tr1_var106: Int = Std.int(((tracked19.cy + tracked19.yr) * 24.0 - tracked19.hei * 0.5) / 24.0);
@@ -1702,7 +1702,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                         tr1_var341 = true;
                                     }
                                     if (tr1_var341) {
-                                        var1592 = false;
+                                        tr1_var361_2 = false;
                                     } else {
                                         var tr1_var344: Int = tr1_var126 - tr1_var106;
                                         var tr1_var345: Int = tr1_var115 - tr1_var95;
@@ -1860,7 +1860,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 }
                                             }
                                         }
-                                        var1592 = tr1_var361;
+                                        tr1_var361_2 = tr1_var361;
                                     }
                                 } else {
                                     var tr1_var598: Int = tr1_var95;
@@ -1869,7 +1869,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                     var tr1_var601: Int = tr1_var126;
                                     var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? tracked19.isPositionEmptyWithoutOneWay : tracked19.isPositionEmpty);
                                     if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
-                                        var1592 = false;
+                                        tr1_var361_2 = false;
                                     } else {
                                         var tr1_var605: Int = tr1_var126 - tr1_var106;
                                         var tr1_var606: Int = tr1_var115 - tr1_var95;
@@ -1925,14 +1925,14 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 }
                                             }
                                         }
-                                        var1592 = tr1_var626;
+                                        tr1_var361_2 = tr1_var626;
                                     }
                                 }
                             }
                         } else {
-                            var1592 = false;
+                            tr1_var361_2 = false;
                         }
-                        if (var1592) {
+                        if (tr1_var361_2) {
                             var newPoiX8: Float;
                             newPoiX8 = newPoi.x;
                             var e1Cx25: Float;
@@ -1942,49 +1942,49 @@ class Viewport extends Process implements hxbit.Serializable {
                             newPoiY8 = newPoi.y;
                             var e1Cy25: Float;
                             e1Cy25 = e1.cy;
-                            var var2204: Float = (e1Cy25 + e1.yr) * 24.0;
-                            newPoi.y = newPoiY8 + (var2204 - e1.hei * 0.5 - 100.0);
+                            var value40: Float = (e1Cy25 + e1.yr) * 24.0;
+                            newPoi.y = newPoiY8 + (value40 - e1.hei * 0.5 - 100.0);
                             nPois++;
                         } else {
                             var is7: Bool;
                             is7 = Std.is(e1, en.inter.CursedChest);
-                            var var2249: Bool;
+                            var flag10: Bool;
                             if (is7 && !(cast e1 : en.inter.CursedChest).isOpen) {
                                 var tracked20: Entity;
                                 tracked20 = this.tracked;
-                                var var2216: Float;
+                                var value41: Float;
                                 if (e1 == null) {
-                                    var2216 = 99999.0;
+                                    value41 = 99999.0;
                                 } else {
-                                    var var2218: Float;
+                                    var value42: Float;
                                     if (e1 == null) {
-                                        var2218 = 99999.0;
+                                        value42 = 99999.0;
                                     } else {
                                         var halfCell=0.020833333333333332;
                                         var cx19: Float;
                                         cx19 = tracked20.cx;
-                                        var var2223: Float = cx19 + tracked20.xr;
+                                        var value43: Float = cx19 + tracked20.xr;
                                         var e1Cx27: Float;
                                         e1Cx27 = e1.cx;
-                                        var var2228: Float = var2223 - (e1Cx27 + e1.xr);
+                                        var value44: Float = value43 - (e1Cx27 + e1.xr);
                                         var cy16: Float;
                                         cy16 = tracked20.cy;
-                                        var var2232: Float = cy16 + tracked20.yr;
-                                        var var2235: Float = var2232 - halfCell * tracked20.hei;
+                                        var value45: Float = cy16 + tracked20.yr;
+                                        var value46: Float = value45 - halfCell * tracked20.hei;
                                         var e1Cy27: Float;
                                         e1Cy27 = e1.cy;
-                                        var var2239: Float = e1Cy27 + e1.yr;
-                                        var var2242: Float = var2239 - halfCell * e1.hei;
-                                        var deltaY=var2235 - var2242;var2218=var2228*var2228+deltaY*deltaY;
+                                        var value47: Float = e1Cy27 + e1.yr;
+                                        var value48: Float = value47 - halfCell * e1.hei;
+                                        var deltaY=value46 - value48;value42=value44*value44+deltaY*deltaY;
                                     }
-                                    var2216 = Math.sqrt(var2218);
+                                    value41 = Math.sqrt(value42);
                                 }
-                                var2249 = var2216 <= 10.0;
+                                flag10 = value41 <= 10.0;
                             } else {
-                                var2249 = false;
+                                flag10 = false;
                             }
-                            var var2295: Bool;
-                            if (var2249) {
+                            var tr2_var361_2: Bool;
+                            if (flag10) {
                                 var tracked21: Entity;
                                 tracked21 = this.tracked;
                                 var tr2_var9: level.LevelMap;
@@ -2023,7 +2023,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                     tr2_var13 = false;
                                 }
                                 if (tr2_var13) {
-                                    var2295 = tracked21.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked21.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                                    tr2_var361_2 = tracked21.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked21.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                                 } else {
                                     var tr2_var95: Int = Std.int((tracked21.cx + tracked21.xr) * 24.0 / 24.0);
                                     var tr2_var106: Int = Std.int(((tracked21.cy + tracked21.yr) * 24.0 - tracked21.hei * 0.5) / 24.0);
@@ -2143,7 +2143,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                             tr2_var341 = true;
                                         }
                                         if (tr2_var341) {
-                                            var2295 = false;
+                                            tr2_var361_2 = false;
                                         } else {
                                             var tr2_var344: Int = tr2_var126 - tr2_var106;
                                             var tr2_var345: Int = tr2_var115 - tr2_var95;
@@ -2301,7 +2301,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     }
                                                 }
                                             }
-                                            var2295 = tr2_var361;
+                                            tr2_var361_2 = tr2_var361;
                                         }
                                     } else {
                                         var tr2_var598: Int = tr2_var95;
@@ -2310,7 +2310,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                         var tr2_var601: Int = tr2_var126;
                                         var tr2_var61: ((Int, Int) -> Bool) = (tr2_rtFlag0 ? tracked21.isPositionEmptyWithoutOneWay : tracked21.isPositionEmpty);
                                         if (!(tr2_var61(tr2_var95, tr2_var106) && tr2_var61(tr2_var115, tr2_var126))) {
-                                            var2295 = false;
+                                            tr2_var361_2 = false;
                                         } else {
                                             var tr2_var605: Int = tr2_var126 - tr2_var106;
                                             var tr2_var606: Int = tr2_var115 - tr2_var95;
@@ -2366,14 +2366,14 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     }
                                                 }
                                             }
-                                            var2295 = tr2_var626;
+                                            tr2_var361_2 = tr2_var626;
                                         }
                                     }
                                 }
                             } else {
-                                var2295 = false;
+                                tr2_var361_2 = false;
                             }
-                            if (var2295) {
+                            if (tr2_var361_2) {
                                 var newPoiX9: Float;
                                 newPoiX9 = newPoi.x;
                                 var e1Cx33: Float;
@@ -2383,49 +2383,49 @@ class Viewport extends Process implements hxbit.Serializable {
                                 newPoiY9 = newPoi.y;
                                 var e1Cy33: Float;
                                 e1Cy33 = e1.cy;
-                                var var2907: Float = (e1Cy33 + e1.yr) * 24.0;
-                                newPoi.y = newPoiY9 + (var2907 - e1.hei * 0.5 - 100.0);
+                                var value49: Float = (e1Cy33 + e1.yr) * 24.0;
+                                newPoi.y = newPoiY9 + (value49 - e1.hei * 0.5 - 100.0);
                                 nPois++;
                             } else {
                                 var is9: Bool;
                                 is9 = Std.is(e1, en.inter.ShopBooth);
-                                var var2951: Bool;
+                                var flag11: Bool;
                                 if (is9) {
                                     var tracked22: Entity;
                                     tracked22 = this.tracked;
-                                    var var2918: Float;
+                                    var value50: Float;
                                     if (e1 == null) {
-                                        var2918 = 99999.0;
+                                        value50 = 99999.0;
                                     } else {
-                                        var var2920: Float;
+                                        var value51: Float;
                                         if (e1 == null) {
-                                            var2920 = 99999.0;
+                                            value51 = 99999.0;
                                         } else {
                                             var halfCell=0.020833333333333332;
                                             var cx23: Float;
                                             cx23 = tracked22.cx;
-                                            var var2925: Float = cx23 + tracked22.xr;
+                                            var value52: Float = cx23 + tracked22.xr;
                                             var e1Cx35: Float;
                                             e1Cx35 = e1.cx;
-                                            var var2930: Float = var2925 - (e1Cx35 + e1.xr);
+                                            var value53: Float = value52 - (e1Cx35 + e1.xr);
                                             var cy20: Float;
                                             cy20 = tracked22.cy;
-                                            var var2934: Float = cy20 + tracked22.yr;
-                                            var var2937: Float = var2934 - halfCell * tracked22.hei;
+                                            var value54: Float = cy20 + tracked22.yr;
+                                            var value55: Float = value54 - halfCell * tracked22.hei;
                                             var e1Cy35: Float;
                                             e1Cy35 = e1.cy;
-                                            var var2941: Float = e1Cy35 + e1.yr;
-                                            var var2944: Float = var2941 - halfCell * e1.hei;
-                                            var deltaY=var2937 - var2944;var2920=var2930*var2930+deltaY*deltaY;
+                                            var value56: Float = e1Cy35 + e1.yr;
+                                            var value57: Float = value56 - halfCell * e1.hei;
+                                            var deltaY=value55 - value57;value51=value53*value53+deltaY*deltaY;
                                         }
-                                        var2918 = Math.sqrt(var2920);
+                                        value50 = Math.sqrt(value51);
                                     }
-                                    var2951 = var2918 <= 10.0;
+                                    flag11 = value50 <= 10.0;
                                 } else {
-                                    var2951 = false;
+                                    flag11 = false;
                                 }
-                                var var2997: Bool;
-                                if (var2951) {
+                                var tr3_var361_2: Bool;
+                                if (flag11) {
                                     var tracked23: Entity;
                                     tracked23 = this.tracked;
                                     var tr3_var9: level.LevelMap;
@@ -2464,7 +2464,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                         tr3_var13 = false;
                                     }
                                     if (tr3_var13) {
-                                        var2997 = tracked23.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked23.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                                        tr3_var361_2 = tracked23.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked23.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                                     } else {
                                         var tr3_var95: Int = Std.int((tracked23.cx + tracked23.xr) * 24.0 / 24.0);
                                         var tr3_var106: Int = Std.int(((tracked23.cy + tracked23.yr) * 24.0 - tracked23.hei * 0.5) / 24.0);
@@ -2584,7 +2584,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 tr3_var341 = true;
                                             }
                                             if (tr3_var341) {
-                                                var2997 = false;
+                                                tr3_var361_2 = false;
                                             } else {
                                                 var tr3_var344: Int = tr3_var126 - tr3_var106;
                                                 var tr3_var345: Int = tr3_var115 - tr3_var95;
@@ -2742,7 +2742,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         }
                                                     }
                                                 }
-                                                var2997 = tr3_var361;
+                                                tr3_var361_2 = tr3_var361;
                                             }
                                         } else {
                                             var tr3_var598: Int = tr3_var95;
@@ -2751,7 +2751,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                             var tr3_var601: Int = tr3_var126;
                                             var tr3_var61: ((Int, Int) -> Bool) = (tr3_rtFlag0 ? tracked23.isPositionEmptyWithoutOneWay : tracked23.isPositionEmpty);
                                             if (!(tr3_var61(tr3_var95, tr3_var106) && tr3_var61(tr3_var115, tr3_var126))) {
-                                                var2997 = false;
+                                                tr3_var361_2 = false;
                                             } else {
                                                 var tr3_var605: Int = tr3_var126 - tr3_var106;
                                                 var tr3_var606: Int = tr3_var115 - tr3_var95;
@@ -2807,14 +2807,14 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         }
                                                     }
                                                 }
-                                                var2997 = tr3_var626;
+                                                tr3_var361_2 = tr3_var626;
                                             }
                                         }
                                     }
                                 } else {
-                                    var2997 = false;
+                                    tr3_var361_2 = false;
                                 }
-                                if (var2997) {
+                                if (tr3_var361_2) {
                                     var newPoiX10: Float;
                                     newPoiX10 = newPoi.x;
                                     var e1Cx41: Float;
@@ -2824,48 +2824,48 @@ class Viewport extends Process implements hxbit.Serializable {
                                     newPoiY10 = newPoi.y;
                                     var e1Cy41: Float;
                                     e1Cy41 = e1.cy;
-                                    var var3609: Float = (e1Cy41 + e1.yr) * 24.0;
-                                    newPoi.y = newPoiY10 + (var3609 - e1.hei * 0.5 - 125.0);
+                                    var value58: Float = (e1Cy41 + e1.yr) * 24.0;
+                                    newPoi.y = newPoiY10 + (value58 - e1.hei * 0.5 - 125.0);
                                     nPois++;
                                 } else {
                                     var is11: Bool;
                                     is11 = Std.is(this.tracked, en.Hero);
-                                    var var3656: Bool;
+                                    var flag12: Bool;
                                     if (is11 && Std.is(e1, en.inter.npc.Collector)) {
                                         var tracked25: Entity;
                                         tracked25 = this.tracked;
-                                        var var3623: Float;
+                                        var value59: Float;
                                         if (e1 == null) {
-                                            var3623 = 99999.0;
+                                            value59 = 99999.0;
                                         } else {
-                                            var var3625: Float;
+                                            var value60: Float;
                                             if (e1 == null) {
-                                                var3625 = 99999.0;
+                                                value60 = 99999.0;
                                             } else {
                                                 var halfCell=0.020833333333333332;
                                                 var cx27: Float;
                                                 cx27 = tracked25.cx;
-                                                var var3630: Float = cx27 + tracked25.xr;
+                                                var value61: Float = cx27 + tracked25.xr;
                                                 var e1Cx43: Float;
                                                 e1Cx43 = e1.cx;
-                                                var var3635: Float = var3630 - (e1Cx43 + e1.xr);
+                                                var value62: Float = value61 - (e1Cx43 + e1.xr);
                                                 var cy24: Float;
                                                 cy24 = tracked25.cy;
-                                                var var3639: Float = cy24 + tracked25.yr;
-                                                var var3642: Float = var3639 - halfCell * tracked25.hei;
+                                                var value63: Float = cy24 + tracked25.yr;
+                                                var value64: Float = value63 - halfCell * tracked25.hei;
                                                 var e1Cy43: Float;
                                                 e1Cy43 = e1.cy;
-                                                var var3646: Float = e1Cy43 + e1.yr;
-                                                var var3649: Float = var3646 - halfCell * e1.hei;
-                                                var deltaY=var3642 - var3649;var3625=var3635*var3635+deltaY*deltaY;
+                                                var value65: Float = e1Cy43 + e1.yr;
+                                                var value66: Float = value65 - halfCell * e1.hei;
+                                                var deltaY=value64 - value66;value60=value62*value62+deltaY*deltaY;
                                             }
-                                            var3623 = Math.sqrt(var3625);
+                                            value59 = Math.sqrt(value60);
                                         }
-                                        var3656 = var3623 <= 10.0;
+                                        flag12 = value59 <= 10.0;
                                     } else {
-                                        var3656 = false;
+                                        flag12 = false;
                                     }
-                                    if (var3656) {
+                                    if (flag12) {
                                         var newPoiX11: Float;
                                         newPoiX11 = newPoi.x;
                                         var e1Cx45: Float;
@@ -2875,48 +2875,48 @@ class Viewport extends Process implements hxbit.Serializable {
                                         newPoiY11 = newPoi.y;
                                         var e1Cy45: Float;
                                         e1Cy45 = e1.cy;
-                                        var var3671: Float = (e1Cy45 + e1.yr) * 24.0;
-                                        newPoi.y = newPoiY11 + (var3671 - e1.hei * 0.5 - 100.0);
+                                        var value67: Float = (e1Cy45 + e1.yr) * 24.0;
+                                        newPoi.y = newPoiY11 + (value67 - e1.hei * 0.5 - 100.0);
                                         nPois++;
                                     } else {
                                         var is12: Bool;
                                         is12 = Std.is(e1, en.inter.npc.Blacksmith);
-                                        var var3715: Bool;
+                                        var flag13: Bool;
                                         if (is12) {
                                             var tracked26: Entity;
                                             tracked26 = this.tracked;
-                                            var var3682: Float;
+                                            var value68: Float;
                                             if (e1 == null) {
-                                                var3682 = 99999.0;
+                                                value68 = 99999.0;
                                             } else {
-                                                var var3684: Float;
+                                                var value69: Float;
                                                 if (e1 == null) {
-                                                    var3684 = 99999.0;
+                                                    value69 = 99999.0;
                                                 } else {
                                                     var halfCell=0.020833333333333332;
                                                     var cx29: Float;
                                                     cx29 = tracked26.cx;
-                                                    var var3689: Float = cx29 + tracked26.xr;
+                                                    var value70: Float = cx29 + tracked26.xr;
                                                     var e1Cx47: Float;
                                                     e1Cx47 = e1.cx;
-                                                    var var3694: Float = var3689 - (e1Cx47 + e1.xr);
+                                                    var value71: Float = value70 - (e1Cx47 + e1.xr);
                                                     var cy26: Float;
                                                     cy26 = tracked26.cy;
-                                                    var var3698: Float = cy26 + tracked26.yr;
-                                                    var var3701: Float = var3698 - halfCell * tracked26.hei;
+                                                    var value72: Float = cy26 + tracked26.yr;
+                                                    var value73: Float = value72 - halfCell * tracked26.hei;
                                                     var e1Cy47: Float;
                                                     e1Cy47 = e1.cy;
-                                                    var var3705: Float = e1Cy47 + e1.yr;
-                                                    var var3708: Float = var3705 - halfCell * e1.hei;
-                                                    var deltaY=var3701 - var3708;var3684=var3694*var3694+deltaY*deltaY;
+                                                    var value74: Float = e1Cy47 + e1.yr;
+                                                    var value75: Float = value74 - halfCell * e1.hei;
+                                                    var deltaY=value73 - value75;value69=value71*value71+deltaY*deltaY;
                                                 }
-                                                var3682 = Math.sqrt(var3684);
+                                                value68 = Math.sqrt(value69);
                                             }
-                                            var3715 = var3682 <= 10.0;
+                                            flag13 = value68 <= 10.0;
                                         } else {
-                                            var3715 = false;
+                                            flag13 = false;
                                         }
-                                        if (var3715) {
+                                        if (flag13) {
                                             var newPoiX12: Float;
                                             newPoiX12 = newPoi.x;
                                             var e1Cx49: Float;
@@ -2926,25 +2926,25 @@ class Viewport extends Process implements hxbit.Serializable {
                                             newPoiY12 = newPoi.y;
                                             var e1Cy49: Float;
                                             e1Cy49 = e1.cy;
-                                            var var3730: Float = (e1Cy49 + e1.yr) * 24.0;
-                                            newPoi.y = newPoiY12 + (var3730 - e1.hei * 0.5 - 125.0);
+                                            var value76: Float = (e1Cy49 + e1.yr) * 24.0;
+                                            newPoi.y = newPoiY12 + (value76 - e1.hei * 0.5 - 125.0);
                                             nPois++;
                                         } else {
                                             var is13: Bool;
                                             is13 = Std.is(e1, en.FocusEntity);
-                                            var var3747: Bool;
+                                            var flag14: Bool;
                                             if (is13) {
                                                 var trackedCx: Int;
                                                 trackedCx = this.tracked.cx;
-                                                var var3743: Float = trackedCx - (e1.cx : Int);
-                                                var3747 = (var3743 < 0.0 ? -var3743 : var3743) <= 10.0;
+                                                var value77: Float = trackedCx - (e1.cx : Int);
+                                                flag14 = (value77 < 0.0 ? -value77 : value77) <= 10.0;
                                             } else {
-                                                var3747 = false;
+                                                flag14 = false;
                                             }
-                                            if (var3747) {
+                                            if (flag14) {
                                                 var focusEntity: en.FocusEntity;
                                                 focusEntity = (cast e1 : en.FocusEntity);
-                                                var var3795: Bool;
+                                                var tr4_var361_2: Bool;
                                                 if (focusEntity.isActive) {
                                                     if (!focusEntity.focusThroughCollision) {
                                                         var tracked28: Entity;
@@ -2985,7 +2985,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                             tr4_var13 = false;
                                                         }
                                                         if (tr4_var13) {
-                                                            var3795 = tracked28.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked28.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                                                            tr4_var361_2 = tracked28.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked28.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                                                         } else {
                                                             var tr4_var95: Int = Std.int((tracked28.cx + tracked28.xr) * 24.0 / 24.0);
                                                             var tr4_var106: Int = Std.int(((tracked28.cy + tracked28.yr) * 24.0 - tracked28.hei * 0.5) / 24.0);
@@ -3105,7 +3105,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                     tr4_var341 = true;
                                                                 }
                                                                 if (tr4_var341) {
-                                                                    var3795 = false;
+                                                                    tr4_var361_2 = false;
                                                                 } else {
                                                                     var tr4_var344: Int = tr4_var126 - tr4_var106;
                                                                     var tr4_var345: Int = tr4_var115 - tr4_var95;
@@ -3263,7 +3263,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                             }
                                                                         }
                                                                     }
-                                                                    var3795 = tr4_var361;
+                                                                    tr4_var361_2 = tr4_var361;
                                                                 }
                                                             } else {
                                                                 var tr4_var598: Int = tr4_var95;
@@ -3272,7 +3272,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                 var tr4_var601: Int = tr4_var126;
                                                                 var tr4_var61: ((Int, Int) -> Bool) = (tr4_rtFlag0 ? tracked28.isPositionEmptyWithoutOneWay : tracked28.isPositionEmpty);
                                                                 if (!(tr4_var61(tr4_var95, tr4_var106) && tr4_var61(tr4_var115, tr4_var126))) {
-                                                                    var3795 = false;
+                                                                    tr4_var361_2 = false;
                                                                 } else {
                                                                     var tr4_var605: Int = tr4_var126 - tr4_var106;
                                                                     var tr4_var606: Int = tr4_var115 - tr4_var95;
@@ -3328,17 +3328,17 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                             }
                                                                         }
                                                                     }
-                                                                    var3795 = tr4_var626;
+                                                                    tr4_var361_2 = tr4_var626;
                                                                 }
                                                             }
                                                         }
                                                     } else {
-                                                        var3795 = true;
+                                                        tr4_var361_2 = true;
                                                     }
                                                 } else {
-                                                    var3795 = false;
+                                                    tr4_var361_2 = false;
                                                 }
-                                                if (var3795) {
+                                                if (tr4_var361_2) {
                                                     var newPoiX13: Float;
                                                     newPoiX13 = newPoi.x;
                                                     var e1Cx56: Float;
@@ -3348,8 +3348,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     newPoiY13 = newPoi.y;
                                                     var e1Cy55: Float;
                                                     e1Cy55 = e1.cy;
-                                                    var var4404: Float = e1Cy55 + e1.yr;
-                                                    newPoi.y = newPoiY13 + (var4404 * 24.0 - e1.hei * 0.5);
+                                                    var value78: Float = e1Cy55 + e1.yr;
+                                                    newPoi.y = newPoiY13 + (value78 * 24.0 - e1.hei * 0.5);
                                                     nPois++;
                                                 }
                                             }
@@ -3389,15 +3389,15 @@ class Viewport extends Process implements hxbit.Serializable {
                 maxDist = 140;
                 var combat3: tool.FPoint;
                 combat3 = this.combat;
-                var targetEntity:Entity=null;            var var4495: Float;
+                var targetEntity:Entity=null;            var value79: Float;
                 if (targetEntity != null) {
                     var x2: Float;
                     x2 = combat3.x;
                     var y2: Float;
                     y2 = combat3.y;
-                    var var4478: Float = (targetEntity.cx + targetEntity.xr) * 24.0;
-                    var var4488: Float = (targetEntity.cy + targetEntity.yr) * 24.0 - targetEntity.hei * 0.5;
-                    var4495 = (var4478 - x2) * (var4478 - x2) + (var4488 - y2) * (var4488 - y2);
+                    var value80: Float = (targetEntity.cx + targetEntity.xr) * 24.0;
+                    var value81: Float = (targetEntity.cy + targetEntity.yr) * 24.0 - targetEntity.hei * 0.5;
+                    value79 = (value80 - x2) * (value80 - x2) + (value81 - y2) * (value81 - y2);
                 } else {
                     var x3: Float;
                     x3 = combat3.x;
@@ -3407,19 +3407,19 @@ class Viewport extends Process implements hxbit.Serializable {
                     tx3 = this.tx;
                     var ty3: Float;
                     ty3 = this.ty;
-                    var4495 = (x3 - tx3) * (x3 - tx3) + (y3 - ty3) * (y3 - ty3);
+                    value79 = (x3 - tx3) * (x3 - tx3) + (y3 - ty3) * (y3 - ty3);
                 }
-                if (var4495 >= maxDist * maxDist) {
+                if (value79 >= maxDist * maxDist) {
                     var a: Float;
                     a = Math.atan2(this.combat.y - this.ty, this.combat.x - this.tx);
                     var combatX2: Float;
                     combatX2 = this.combat.x;
-                    var var4522: Float = this.tx + Math.cos(a) * maxDist;
-                    this.combat.x = Viewport.damp(combatX2, var4522, poiDampRate, this.tmod);
+                    var value82: Float = this.tx + Math.cos(a) * maxDist;
+                    this.combat.x = Viewport.damp(combatX2, value82, poiDampRate, this.tmod);
                     var combatY: Float;
                     combatY = this.combat.y;
-                    var var4532: Float = this.ty + Math.sin(a) * maxDist;
-                    this.combat.y = Viewport.damp(combatY, var4532, poiDampRate, this.tmod);
+                    var value83: Float = this.ty + Math.sin(a) * maxDist;
+                    this.combat.y = Viewport.damp(combatY, value83, poiDampRate, this.tmod);
                 }
             } else {
                 var combat4: tool.FPoint;
@@ -3429,10 +3429,10 @@ class Viewport extends Process implements hxbit.Serializable {
                 combat5 = this.combat;
                 combat5.y = Viewport.damp(this.combat.y, this.ty, poiDampRate, this.tmod);
             }
-            var var4553: Float = 0.4 * Main.ME.options.cameraCombatInfluence;
-            var txInfluence: Float = 1.0 - var4553;
-            this.tx = this.tx * txInfluence + this.combat.x * var4553;
-            this.ty = this.ty * txInfluence + this.combat.y * var4553;
+            var value84: Float = 0.4 * Main.ME.options.cameraCombatInfluence;
+            var txInfluence: Float = 1.0 - value84;
+            this.tx = this.tx * txInfluence + this.combat.x * value84;
+            this.ty = this.ty * txInfluence + this.combat.y * value84;
         }
         var vpRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = this.level.map.viewportRect;
         var dynVpRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = this.level.map.dynamicViewportRect;
@@ -3462,121 +3462,121 @@ class Viewport extends Process implements hxbit.Serializable {
             this.tx = cxmin + cwid * 0.5;
         } else {
             var tx4: Float = this.tx;
-            var var4613: Float = cxmin + this.wid * 0.5 - this.padding;
-            var var4622: Float = cxmax - this.wid * 0.5 + this.padding;
-            var var4623: Float;
-            if (tx4 < var4613) {
-                var4623 = var4613;
+            var value85: Float = cxmin + this.wid * 0.5 - this.padding;
+            var value86: Float = cxmax - this.wid * 0.5 + this.padding;
+            var value87: Float;
+            if (tx4 < value85) {
+                value87 = value85;
             } else {
-                if (var4622 < tx4) {
-                    var4623 = var4622;
+                if (value86 < tx4) {
+                    value87 = value86;
                 } else {
-                    var4623 = tx4;
+                    value87 = tx4;
                 }
             }
-            this.tx = var4623;
+            this.tx = value87;
         }
         if (chei < this.hei) {
             this.ty = cymin + chei * 0.5;
         } else {
             var ty4: Float = this.ty;
-            var var4639: Float = cymin + this.hei * 0.5 - this.padding;
-            var var4648: Float = cymax - this.hei * 0.5 + this.padding;
-            var var4649: Float;
-            if (ty4 < var4639) {
-                var4649 = var4639;
+            var value88: Float = cymin + this.hei * 0.5 - this.padding;
+            var value89: Float = cymax - this.hei * 0.5 + this.padding;
+            var value90: Float;
+            if (ty4 < value88) {
+                value90 = value88;
             } else {
-                if (var4648 < ty4) {
-                    var4649 = var4648;
+                if (value89 < ty4) {
+                    value90 = value89;
                 } else {
-                    var4649 = ty4;
+                    value90 = ty4;
                 }
             }
-            this.ty = var4649;
+            this.ty = value90;
         }
-        var var4667: Bool;
+        var flag15: Bool;
         if (this.level.boss != null && this.tracked != null && this.level.boss.combatStarted() && this.level.boss.battleZone != null) {
             var levelBoss: en.mob.Boss = this.level.boss;
-            var var4661: Room;
+            var roomAt4: Room;
             if (levelBoss._level == null) {
-                var4661 = null;
+                roomAt4 = null;
             } else {
-                var var4663: LevelMap;
+                var levelMap9: LevelMap;
                 if (levelBoss._level == null) {
-                    var4663 = null;
+                    levelMap9 = null;
                 } else {
-                    var4663 = levelBoss._level.map;
+                    levelMap9 = levelBoss._level.map;
                 }
-                var4661 = var4663.getRoomAt(levelBoss.cx, levelBoss.cy);
+                roomAt4 = levelMap9.getRoomAt(levelBoss.cx, levelBoss.cy);
             }
-            var4667 = var4661 != null;
+            flag15 = roomAt4 != null;
         } else {
-            var4667 = false;
+            flag15 = false;
         }
-        if (var4667 && !this.level.game.hasCinematic()) {
+        if (flag15 && !this.level.game.hasCinematic()) {
             var levelBoss2: en.mob.Boss = this.level.boss;
             var tx5: Float = this.tx;
-            var var4674: Room;
+            var roomAt5: Room;
             if (levelBoss2._level == null) {
-                var4674 = null;
+                roomAt5 = null;
             } else {
-                var var4676: LevelMap;
+                var levelMap10: LevelMap;
                 if (levelBoss2._level == null) {
-                    var4676 = null;
+                    levelMap10 = null;
                 } else {
-                    var4676 = levelBoss2._level.map;
+                    levelMap10 = levelBoss2._level.map;
                 }
-                var4674 = var4676.getRoomAt(levelBoss2.cx, levelBoss2.cy);
+                roomAt5 = levelMap10.getRoomAt(levelBoss2.cx, levelBoss2.cy);
             }
-            if (tx5 < (var4674.x + this.level.boss.battleZone.cx) * 24 + this.wid * 0.5 - 100.0) {
+            if (tx5 < (roomAt5.x + this.level.boss.battleZone.cx) * 24 + this.wid * 0.5 - 100.0) {
                 var levelBoss3: en.mob.Boss;
                 levelBoss3 = this.level.boss;
-                var var4698: Room;
+                var roomAt6: Room;
                 if (levelBoss3._level == null) {
-                    var4698 = null;
+                    roomAt6 = null;
                 } else {
-                    var var4700: LevelMap;
+                    var levelMap11: LevelMap;
                     if (levelBoss3._level == null) {
-                        var4700 = null;
+                        levelMap11 = null;
                     } else {
-                        var4700 = levelBoss3._level.map;
+                        levelMap11 = levelBoss3._level.map;
                     }
-                    var4698 = var4700.getRoomAt(levelBoss3.cx, levelBoss3.cy);
+                    roomAt6 = levelMap11.getRoomAt(levelBoss3.cx, levelBoss3.cy);
                 }
-                this.tx = (var4698.x + this.level.boss.battleZone.cx) * 24 + this.wid * 0.5 - 100.0;
+                this.tx = (roomAt6.x + this.level.boss.battleZone.cx) * 24 + this.wid * 0.5 - 100.0;
             } else {
                 var levelBoss4: en.mob.Boss;
                 levelBoss4 = this.level.boss;
                 var tx6: Float;
                 tx6 = this.tx;
-                var var4723: Room;
+                var roomAt7: Room;
                 if (levelBoss4._level == null) {
-                    var4723 = null;
+                    roomAt7 = null;
                 } else {
-                    var var4725: LevelMap;
+                    var levelMap12: LevelMap;
                     if (levelBoss4._level == null) {
-                        var4725 = null;
+                        levelMap12 = null;
                     } else {
-                        var4725 = levelBoss4._level.map;
+                        levelMap12 = levelBoss4._level.map;
                     }
-                    var4723 = var4725.getRoomAt(levelBoss4.cx, levelBoss4.cy);
+                    roomAt7 = levelMap12.getRoomAt(levelBoss4.cx, levelBoss4.cy);
                 }
-                if ((var4723.x + this.level.boss.battleZone.cx + this.level.boss.battleZone.width) * 24 - this.wid * 0.5 + 100.0 < tx6) {
+                if ((roomAt7.x + this.level.boss.battleZone.cx + this.level.boss.battleZone.width) * 24 - this.wid * 0.5 + 100.0 < tx6) {
                     var levelBoss5: en.mob.Boss;
                     levelBoss5 = this.level.boss;
-                    var var4753: Room;
+                    var roomAt8: Room;
                     if (levelBoss5._level == null) {
-                        var4753 = null;
+                        roomAt8 = null;
                     } else {
-                        var var4755: LevelMap;
+                        var levelMap13: LevelMap;
                         if (levelBoss5._level == null) {
-                            var4755 = null;
+                            levelMap13 = null;
                         } else {
-                            var4755 = levelBoss5._level.map;
+                            levelMap13 = levelBoss5._level.map;
                         }
-                        var4753 = var4755.getRoomAt(levelBoss5.cx, levelBoss5.cy);
+                        roomAt8 = levelMap13.getRoomAt(levelBoss5.cx, levelBoss5.cy);
                     }
-                    this.tx = (var4753.x + this.level.boss.battleZone.cx + this.level.boss.battleZone.width) * 24 - this.wid * 0.5 + 100.0;
+                    this.tx = (roomAt8.x + this.level.boss.battleZone.cx + this.level.boss.battleZone.width) * 24 - this.wid * 0.5 + 100.0;
                 }
             }
         }
@@ -3609,62 +3609,62 @@ class Viewport extends Process implements hxbit.Serializable {
         var cwid: Int = cxmax - cxmin;
         var chei: Int = cymax - cymin;
         var x2: Float = this.x;
-        var var35: Float = cxmin + this.wid * 0.5;
-        var var40: Float = cxmax - this.wid * 0.5;
-        var var41: Float;
-        if (x2 < var35) {
-            var41 = var35;
+        var value: Float = cxmin + this.wid * 0.5;
+        var value2: Float = cxmax - this.wid * 0.5;
+        var value3: Float;
+        if (x2 < value) {
+            value3 = value;
         } else {
-            if (var40 < x2) {
-                var41 = var40;
+            if (value2 < x2) {
+                value3 = value2;
             } else {
-                var41 = x2;
+                value3 = x2;
             }
         }
-        this.x = var41;
+        this.x = value3;
         var y2: Float = this.y;
-        var var46: Float = cymin + this.hei * 0.5;
-        var var51: Float = cymax - this.hei * 0.5;
-        var var52: Float;
-        if (y2 < var46) {
-            var52 = var46;
+        var value4: Float = cymin + this.hei * 0.5;
+        var value5: Float = cymax - this.hei * 0.5;
+        var value6: Float;
+        if (y2 < value4) {
+            value6 = value4;
         } else {
-            if (var51 < y2) {
-                var52 = var51;
+            if (value5 < y2) {
+                value6 = value5;
             } else {
-                var52 = y2;
+                value6 = y2;
             }
         }
-        this.y = var52;
+        this.y = value6;
         this.realX = this.x + this.getOffsetX() / (Main.ME.pixelScale * this.zoom);
         this.realY = this.y + this.getOffsetY() / (Main.ME.pixelScale * this.zoom);
         var realX2: Float = this.realX;
-        var var73: Float = cxmin + this.wid * 0.5;
-        var var78: Float = cxmax - this.wid * 0.5;
-        var var79: Float;
-        if (realX2 < var73) {
-            var79 = var73;
+        var value7: Float = cxmin + this.wid * 0.5;
+        var value8: Float = cxmax - this.wid * 0.5;
+        var value9: Float;
+        if (realX2 < value7) {
+            value9 = value7;
         } else {
-            if (var78 < realX2) {
-                var79 = var78;
+            if (value8 < realX2) {
+                value9 = value8;
             } else {
-                var79 = realX2;
+                value9 = realX2;
             }
         }
-        this.realX = var79;
+        this.realX = value9;
         var realY2: Float = this.realY;
-        var var84: Float = cymin + this.hei * 0.5;
-        var var89: Float = cymax - this.hei * 0.5;
-        var var90: Float;
-        if (realY2 < var84) {
-            var90 = var84;
+        var value10: Float = cymin + this.hei * 0.5;
+        var value11: Float = cymax - this.hei * 0.5;
+        var value12: Float;
+        if (realY2 < value10) {
+            value12 = value10;
         } else {
-            if (var89 < realY2) {
-                var90 = var89;
+            if (value11 < realY2) {
+                value12 = value11;
             } else {
-                var90 = realY2;
+                value12 = realY2;
             }
         }
-        this.realY = var90;
+        this.realY = value12;
     }
 }

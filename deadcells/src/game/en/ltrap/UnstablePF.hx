@@ -99,8 +99,8 @@ class UnstablePF extends en.LevelTrap {
     }
 
     public function openGfx(): Void {
-        var var2: Int = Type.enumIndex(this.mode);
-        switch (var2) {
+        var enumIndex: Int = Type.enumIndex(this.mode);
+        switch (enumIndex) {
             case 0:
                 this.spr.get_anim().play(this.tDown, null, null);
                 var audioRecv2 = this._level.lAudio;
@@ -144,80 +144,80 @@ class UnstablePF extends en.LevelTrap {
     }
 
     public function setCollisionState(closed: Bool): Void {
-        var var2: LevelMap = (this._level == null ? null : this._level.map);
-        var c: Int = var2.collisions[this.cx + this.cy * var2.wid];
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var c: Int = levelMap.collisions[this.cx + this.cy * levelMap.wid];
         c = c | 4;
         c = c | 32;
         c = c | 8;
         c = (closed ? c | 2 : c & -3);
         c = (closed ? c | 1 : c & -2);
-        var var6: LevelMap = (this._level == null ? null : this._level.map);
-        var6.collisions[this.cx + this.cy * var6.wid] = c;
+        var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+        levelMap2.collisions[this.cx + this.cy * levelMap2.wid] = c;
         if (this.leftEdge || this.rightEdge) {
             if (this.leftEdge) {
-                var var43: LevelMap = (this._level == null ? null : this._level.map);
-                var43.addSpot(15, this.cx - 1, this.cy);
+                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                levelMap3.addSpot(15, this.cx - 1, this.cy);
                 if (closed) {
-                    var var51: LevelMap = (this._level == null ? null : this._level.map);
-                    var51.removeSpot(21, this.cx - 1, this.cy);
+                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap4.removeSpot(21, this.cx - 1, this.cy);
                 } else {
-                    var var59: LevelMap = (this._level == null ? null : this._level.map);
-                    var59.addSpot(21, this.cx - 1, this.cy);
+                    var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap5.addSpot(21, this.cx - 1, this.cy);
                 }
             }
             if (this.rightEdge) {
-                var var70: LevelMap = (this._level == null ? null : this._level.map);
-                var70.addSpot(14, this.cx + 1, this.cy);
+                var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+                levelMap6.addSpot(14, this.cx + 1, this.cy);
                 if (closed) {
-                    var var80: LevelMap = (this._level == null ? null : this._level.map);
-                    var80.removeSpot(21, this.cx + 1, this.cy);
+                    var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap7.removeSpot(21, this.cx + 1, this.cy);
                 } else {
-                    var var88: LevelMap = (this._level == null ? null : this._level.map);
-                    var88.addSpot(21, this.cx + 1, this.cy);
+                    var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap8.addSpot(21, this.cx + 1, this.cy);
                 }
             }
             if (this.leftEdge) {
-                var var99: LevelMap = (this._level == null ? null : this._level.map);
-                var99.addSpot(15, this.cx - 1, this.cy + 1);
+                var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
+                levelMap9.addSpot(15, this.cx - 1, this.cy + 1);
                 if (closed) {
-                    var var111: LevelMap = (this._level == null ? null : this._level.map);
-                    var111.removeSpot(21, this.cx - 1, this.cy + 1);
+                    var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap10.removeSpot(21, this.cx - 1, this.cy + 1);
                 } else {
-                    var var120: LevelMap = (this._level == null ? null : this._level.map);
-                    var120.addSpot(21, this.cx - 1, this.cy + 1);
+                    var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap11.addSpot(21, this.cx - 1, this.cy + 1);
                 }
             }
             if (this.rightEdge) {
-                var var133: LevelMap = (this._level == null ? null : this._level.map);
-                var133.addSpot(14, this.cx + 1, this.cy + 1);
+                var levelMap12: LevelMap = (this._level == null ? null : this._level.map);
+                levelMap12.addSpot(14, this.cx + 1, this.cy + 1);
                 if (closed) {
-                    var var145: LevelMap = (this._level == null ? null : this._level.map);
-                    var145.removeSpot(21, this.cx + 1, this.cy + 1);
+                    var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap13.removeSpot(21, this.cx + 1, this.cy + 1);
                 } else {
-                    var var155: LevelMap = (this._level == null ? null : this._level.map);
-                    var155.addSpot(21, this.cx + 1, this.cy + 1);
+                    var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap14.addSpot(21, this.cx + 1, this.cy + 1);
                 }
             }
             if (this.leftEdge) {
-                var var168: LevelMap = (this._level == null ? null : this._level.map);
-                var168.addSpot(15, this.cx - 1, this.cy + 2);
+                var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
+                levelMap15.addSpot(15, this.cx - 1, this.cy + 2);
                 if (closed) {
-                    var var180: LevelMap = (this._level == null ? null : this._level.map);
-                    var180.removeSpot(21, this.cx - 1, this.cy + 2);
+                    var levelMap16: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap16.removeSpot(21, this.cx - 1, this.cy + 2);
                 } else {
-                    var var190: LevelMap = (this._level == null ? null : this._level.map);
-                    var190.addSpot(21, this.cx - 1, this.cy + 2);
+                    var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap17.addSpot(21, this.cx - 1, this.cy + 2);
                 }
             }
             if (this.rightEdge) {
-                var var203: LevelMap = (this._level == null ? null : this._level.map);
-                var203.addSpot(14, this.cx + 1, this.cy + 2);
+                var levelMap18: LevelMap = (this._level == null ? null : this._level.map);
+                levelMap18.addSpot(14, this.cx + 1, this.cy + 2);
                 if (closed) {
-                    var var215: LevelMap = (this._level == null ? null : this._level.map);
-                    var215.removeSpot(21, this.cx + 1, this.cy + 2);
+                    var levelMap19: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap19.removeSpot(21, this.cx + 1, this.cy + 2);
                 } else {
-                    var var225: LevelMap = (this._level == null ? null : this._level.map);
-                    var225.addSpot(21, this.cx + 1, this.cy + 2);
+                    var levelMap20: LevelMap = (this._level == null ? null : this._level.map);
+                    levelMap20.addSpot(21, this.cx + 1, this.cy + 2);
                 }
             }
         }
@@ -269,21 +269,21 @@ class UnstablePF extends en.LevelTrap {
         spr2.y -= 24.0 + this.sprOffsetY;
         if (this.cd.fastCheck.exists(935329792)) {
             var spr3: HSprite = this.spr;
-            var var25: Float = spr3.y + Std.random(2) * (Std.random(2) * 2 - 1);
-            spr3.y = var25;
+            var y: Float = spr3.y + Std.random(2) * (Std.random(2) * 2 - 1);
+            spr3.y = y;
         }
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var6: Bool;
+        var flag: Bool;
         if (this.ready) {
-            var hero2: en.Hero = pr.Game.ME.hero;
-            var6 = hero2.cx == this.cx && hero2.cy == this.cy - 1;
+            var hero: en.Hero = pr.Game.ME.hero;
+            flag = hero.cx == this.cx && hero.cy == this.cy - 1;
         } else {
-            var6 = false;
+            flag = false;
         }
-        if (var6 && pr.Game.ME.hero.yr >= 0.6) {
+        if (flag && pr.Game.ME.hero.yr >= 0.6) {
             this.open();
         }
     }

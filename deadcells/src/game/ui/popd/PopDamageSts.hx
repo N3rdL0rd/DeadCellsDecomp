@@ -22,8 +22,8 @@ class PopDamageSts extends PopDamage {
         var tw2:Tweenie = e._level.tw;
         var _tween:Tween = tw2.create_(function(): Dynamic { return lerpC.lerpPos; }, function(_setV:Dynamic):Void { lerpC.lerpPos = cast(_setV, Float); }, cast 0, 1.0, null, 400.0);
         this.dy = 2.9 + Math.random() * 0.6000000000000001;
-        var dirSourceToTarget2:Int = ad.dirSourceToTarget();
-        this.dx = dirSourceToTarget2 * (1.1 + Math.random() * 1.1);
+        var dirSourceToTarget:Int = ad.dirSourceToTarget();
+        this.dx = dirSourceToTarget * (1.1 + Math.random() * 1.1);
     }
 
     public static function create(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: { var chars: String; var font: String; }): PopDamageSts {
@@ -35,27 +35,27 @@ class PopDamageSts extends PopDamage {
 
     public override function doMovement(e: Entity, ad: tool.atk.AttackData): Void {
         var tw2: Tweenie = this.tw;
-        var dirSourceToTarget2: Int = ad.dirSourceToTarget();
-        var var8: Float = 35 + Std.random(16);
-        var var29: Int = dirSourceToTarget2 * Std.int(this.get_pixelScale() * var8);
-        var random2: Int = Std.random(5);
-        var var35: Int = Std.random(2) * 2 - 1;
-        var drift: Float = random2 * var35;
+        var dirSourceToTarget: Int = ad.dirSourceToTarget();
+        var value2: Float = 35 + Std.random(16);
+        var n: Int = dirSourceToTarget * Std.int(this.get_pixelScale() * value2);
+        var random: Int = Std.random(5);
+        var n2: Int = Std.random(2) * 2 - 1;
+        var drift: Float = random * n2;
         var scaledDrift = this.get_pixelScale() * drift;
         tw2.create_(function(): Dynamic { return this.flow.x; }, function(value: Dynamic): Void {
             var flow = this.flow;
             flow.x = cast(value, Float);
-        }, null, var29 + Std.int(scaledDrift), TType.TEaseOut, (120 : Float));
+        }, null, n + Std.int(scaledDrift), TType.TEaseOut, (120 : Float));
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         this.dy -= this.dyFallOffSpeed * this.tmod;
         var flow2: h2d.Flow = this.flow;
-        var var7: Float = flow2.x + Std.int(this.dx * this.get_pixelScale()) * this.tmod;
-        flow2.x = var7;
+        var x: Float = flow2.x + Std.int(this.dx * this.get_pixelScale()) * this.tmod;
+        flow2.x = x;
         var flow3: h2d.Flow = this.flow;
-        var var29: Float = flow3.y - Std.int(this.dy * this.get_pixelScale()) * this.tmod;
-        flow3.y = var29;
+        var y: Float = flow3.y - Std.int(this.dy * this.get_pixelScale()) * this.tmod;
+        flow3.y = y;
     }
 }

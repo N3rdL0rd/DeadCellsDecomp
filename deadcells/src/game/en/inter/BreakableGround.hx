@@ -30,11 +30,11 @@ class BreakableGround extends en.Interactive {
         super.setPosCase(x, y, 0.0, 0.0);
         super.disableAllPhysics();
         this.onScreenPadding = Std.int(Math.max(w, h) * 24.0);
-        var var10: Int = y + h;
-        for (cy in y...var10) {
-            var var18: Int;
-            var18 = x + w;
-            for (cx in x...var18) {
+        var n: Int = y + h;
+        for (cy in y...n) {
+            var n2: Int;
+            n2 = x + w;
+            for (cx in x...n2) {
                 var lvlMap: LevelMap;
                 lvlMap = lvl.map;
                 var wid2: Int;
@@ -44,18 +44,18 @@ class BreakableGround extends en.Interactive {
                 cdat = cdat | 1 | 128 | 2;
                 var lvlMap2: LevelMap;
                 lvlMap2 = lvl.map;
-                var collisions2: Array<Int>;
-                collisions2 = cast lvlMap2.collisions;
+                var collisions: Array<Int>;
+                collisions = cast lvlMap2.collisions;
                 var wid3: Int;
                 wid3 = lvlMap2.wid;
-                collisions2[cx + cy * lvlMap2.wid] = cdat;
+                collisions[cx + cy * lvlMap2.wid] = cdat;
             }
         }
-        var var51: Int = x + w;
-        for (cx1 in x...var51) {
-            var var54: Int;
-            var54 = y + h + 3;
-            for (cy in y + h...var54) {
+        var n3: Int = x + w;
+        for (cx1 in x...n3) {
+            var n4: Int;
+            n4 = y + h + 3;
+            for (cy in y + h...n4) {
                 lvl.map.addSpot(21, cx1, cy);
             }
         }
@@ -65,34 +65,34 @@ class BreakableGround extends en.Interactive {
         super.initGfx();
         this.shakes = new haxe.ds.IntMap<Float>();
         this.root = new h2d.Object(null);
-        var var62: Int = this.cwid * this.chei;
-        var var7: Array<HSprite> = ([] : Array<HSprite>);
-        if (var62 > 0) {
-            var7[var62 - 1] = cast null;
+        var n: Int = this.cwid * this.chei;
+        var blocks: Array<HSprite> = ([] : Array<HSprite>);
+        if (n > 0) {
+            blocks[n - 1] = cast null;
         }
-        this.blocks = var7;
+        this.blocks = blocks;
         this._level.scroller.addChildAt(this.root, Const.DP_FOREGROUND_BG);
-        var var17: Null<Int> = 0;
-        var var19: Null<Float> = 0.5;
-        var var20: Null<Float> = 0.5;
+        var n2: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
         var smooth1: Null<Bool> = null;
         var parent1: h2d.Object = null;
-        if (var20 == null) {
-            var20 = 0.0;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var19 == null) {
-            var19 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var17 == null) {
-            var17 = 0;
+        if (n2 == null) {
+            n2 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "stompRune", var17, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "stompRune", n2, null);
         if (parent1 != null) {
             parent1.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var19, Float);
-        pivot2.centerFactorY = cast(var20, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (smooth1 != null) {
@@ -131,22 +131,22 @@ class BreakableGround extends en.Interactive {
                 this._level.lDisp.applyLayerConf(b, "MainFrontWalls");
                 this.blocks[y * this.cwid + x] = b;
                 if (upper) {
-                    var var124: Null<Float> = 0.0;
-                    var var56: Null<Float> = 1.0;
+                    var centerFactorX2: Null<Float> = 0.0;
+                    var centerFactorY2: Null<Float> = 1.0;
                     var smoothE: Null<Bool> = null;
-                    if (var56 == null) {
-                        var56 = 0.0;
+                    if (centerFactorY2 == null) {
+                        centerFactorY2 = 0.0;
                     }
-                    if (var124 == null) {
-                        var124 = 0.0;
+                    if (centerFactorX2 == null) {
+                        centerFactorX2 = 0.0;
                     }
                     var e: HSprite = new HSprite(this._level.slib, "ground", 0, null);
                     if (b != null) {
                         b.addChild(e);
                     }
                     var ePivot: SpritePivot = e.pivot;
-                    ePivot.centerFactorX = cast(var124, Float);
-                    ePivot.centerFactorY = cast(var56, Float);
+                    ePivot.centerFactorX = cast(centerFactorX2, Float);
+                    ePivot.centerFactorY = cast(centerFactorY2, Float);
                     ePivot.usingFactor = true;
                     ePivot.isUndefined = false;
                     if (smoothE != null) {
@@ -156,22 +156,22 @@ class BreakableGround extends en.Interactive {
                     this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
                 }
                 if (lower) {
-                    var var146: Null<Float> = 0.0;
-                    var var148: Null<Float> = -1.0;
+                    var centerFactorX3: Null<Float> = 0.0;
+                    var centerFactorY3: Null<Float> = -1.0;
                     var smoothE1: Null<Bool> = null;
-                    if (var148 == null) {
-                        var148 = 0.0;
+                    if (centerFactorY3 == null) {
+                        centerFactorY3 = 0.0;
                     }
-                    if (var146 == null) {
-                        var146 = 0.0;
+                    if (centerFactorX3 == null) {
+                        centerFactorX3 = 0.0;
                     }
                     var e1: HSprite = new HSprite(this._level.slib, "ceiling", 0, null);
                     if (b != null) {
                         b.addChild(e1);
                     }
                     var e1Pivot: SpritePivot = e1.pivot;
-                    e1Pivot.centerFactorX = cast(var146, Float);
-                    e1Pivot.centerFactorY = cast(var148, Float);
+                    e1Pivot.centerFactorX = cast(centerFactorX3, Float);
+                    e1Pivot.centerFactorY = cast(centerFactorY3, Float);
                     e1Pivot.usingFactor = true;
                     e1Pivot.isUndefined = false;
                     if (smoothE1 != null) {
@@ -182,27 +182,27 @@ class BreakableGround extends en.Interactive {
                 }
             }
         }
-        var var170: Null<Int> = 0;
-        var var172: Null<Float> = 0.5;
-        var var174: Null<Float> = 0.5;
+        var n3: Null<Int> = 0;
+        var centerFactorX4: Null<Float> = 0.5;
+        var centerFactorY4: Null<Float> = 0.5;
         var smooth2: Null<Bool> = null;
         var parent2: h2d.Object = null;
-        if (var174 == null) {
-            var174 = 0.0;
+        if (centerFactorY4 == null) {
+            centerFactorY4 = 0.0;
         }
-        if (var172 == null) {
-            var172 = 0.0;
+        if (centerFactorX4 == null) {
+            centerFactorX4 = 0.0;
         }
-        if (var170 == null) {
-            var170 = 0;
+        if (n3 == null) {
+            n3 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "wallSecret", var170, null);
+        var hSprite2: HSprite = new HSprite(Assets.common, "wallSecret", n3, null);
         if (parent2 != null) {
             parent2.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var172, Float);
-        pivot3.centerFactorY = cast(var174, Float);
+        pivot3.centerFactorX = cast(centerFactorX4, Float);
+        pivot3.centerFactorY = cast(centerFactorY4, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (smooth2 != null) {
@@ -210,9 +210,9 @@ class BreakableGround extends en.Interactive {
         }
         this.outlineDummy = hSprite2;
         this.outlineDummy.alpha = 0.0;
-        var outlineDummy2: HSprite = this.outlineDummy;
-        outlineDummy2.x = (this.cx + this.cwid * 0.5) * 24.0;
-        outlineDummy2.y = (this.cy + 0.5) * 24.0;
+        var outlineDummy: HSprite = this.outlineDummy;
+        outlineDummy.x = (this.cx + this.cwid * 0.5) * 24.0;
+        outlineDummy.y = (this.cy + 0.5) * 24.0;
         this._level.scroller.addChildAt(this.outlineDummy, Const.DP_FOREGROUND);
         this.outlineColor = Main.ME.options.outlineSecretsColor;
         if (Main.ME.options.outlineSecrets) {
@@ -222,47 +222,47 @@ class BreakableGround extends en.Interactive {
 
     public override function enableOutline(): Void {
         this.disableOutline();
-        var outlineDummy2: HSprite = this.outlineDummy;
-        var var15: h2d.col.IPoint;
-        if (!outlineDummy2.destroyed && outlineDummy2.lib != null && outlineDummy2.groupName != null && outlineDummy2.frameData != null) {
-            var frameData2: FrameData = outlineDummy2.frameData;
-            outlineDummy2.rawTile.setPosition(frameData2.x, frameData2.y);
-            outlineDummy2.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var15 = new h2d.col.IPoint();
-            var pv: libs.heaps.slib.SpritePivot = outlineDummy2.pivot;
+        var outlineDummy: HSprite = this.outlineDummy;
+        var iPoint: h2d.col.IPoint;
+        if (!outlineDummy.destroyed && outlineDummy.lib != null && outlineDummy.groupName != null && outlineDummy.frameData != null) {
+            var frameData: FrameData = outlineDummy.frameData;
+            outlineDummy.rawTile.setPosition(frameData.x, frameData.y);
+            outlineDummy.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
+            var pv: libs.heaps.slib.SpritePivot = outlineDummy.pivot;
             if (!pv.isUndefined && !pv.usingFactor) {
-                var15.x = -Std.int(outlineDummy2.pivot.coordX + realX2);
-                var15.y = -Std.int(outlineDummy2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(outlineDummy.pivot.coordX + realX2);
+                iPoint.y = -Std.int(outlineDummy.pivot.coordY + realY2);
             } else {
-                var pv2: libs.heaps.slib.SpritePivot = outlineDummy2.pivot;
+                var pv2: libs.heaps.slib.SpritePivot = outlineDummy.pivot;
                 if (!pv2.isUndefined && pv2.usingFactor) {
-                    var15.x = -Std.int(realWid2 * outlineDummy2.pivot.centerFactorX + realX2);
-                    var15.y = -Std.int(realHei2 * outlineDummy2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * outlineDummy.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * outlineDummy.pivot.centerFactorY + realY2);
                 }
             }
         } else {
-            var rawTileWidth: Float = outlineDummy2.rawTile.width;
-            var rawTileHeight: Float = outlineDummy2.rawTile.height;
-            var15 = new h2d.col.IPoint();
-            var pv3: libs.heaps.slib.SpritePivot = outlineDummy2.pivot;
+            var rawTileWidth: Float = outlineDummy.rawTile.width;
+            var rawTileHeight: Float = outlineDummy.rawTile.height;
+            iPoint = new h2d.col.IPoint();
+            var pv3: libs.heaps.slib.SpritePivot = outlineDummy.pivot;
             if (!pv3.isUndefined && !pv3.usingFactor) {
-                var15.x = -Std.int(outlineDummy2.pivot.coordX);
-                var15.y = -Std.int(outlineDummy2.pivot.coordY);
+                iPoint.x = -Std.int(outlineDummy.pivot.coordX);
+                iPoint.y = -Std.int(outlineDummy.pivot.coordY);
             } else {
-                var pv4: libs.heaps.slib.SpritePivot = outlineDummy2.pivot;
+                var pv4: libs.heaps.slib.SpritePivot = outlineDummy.pivot;
                 if (!pv4.isUndefined && pv4.usingFactor) {
-                    var15.x = -Std.int(rawTileWidth * outlineDummy2.pivot.centerFactorX);
-                    var15.y = -Std.int(rawTileHeight * outlineDummy2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * outlineDummy.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * outlineDummy.pivot.centerFactorY);
                 }
             }
         }
-        outlineDummy2.rawTile.dx = var15.x;
-        outlineDummy2.rawTile.dy = var15.y;
-        var curTex: h3d.mat.Texture = outlineDummy2.rawTile.innerTex;
+        outlineDummy.rawTile.dx = iPoint.x;
+        outlineDummy.rawTile.dy = iPoint.y;
+        var curTex: h3d.mat.Texture = outlineDummy.rawTile.innerTex;
         this.outlineShader = new Outline(curTex, this.outlineColor);
         this.outlineShader.threshold = 0.2;
         (cast this.outlineDummy.addShader(this.outlineShader) : Outline);
@@ -278,24 +278,24 @@ class BreakableGround extends en.Interactive {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         HUD.ME.minimap.stopTracking(this);
-        var var7: User = (this._level == null ? null : this._level.game.user);
-        if (var7.itemMeta.hasPermanentItem("BreakableGroundKey")) {
-            var var11: Room;
+        var user: User = (this._level == null ? null : this._level.game.user);
+        if (user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
+            var roomAt: Room;
             if (this._level == null) {
-                var11 = null;
+                roomAt = null;
             } else {
-                var var12: LevelMap = (this._level == null ? null : this._level.map);
-                var11 = var12.getRoomAt(this.cx, this.cy);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
-            if (var11 != null) {
-                var var26: Room;
+            if (roomAt != null) {
+                var roomAt2: Room;
                 if (this._level == null) {
-                    var26 = null;
+                    roomAt2 = null;
                 } else {
-                    var var28: LevelMap = (this._level == null ? null : this._level.map);
-                    var26 = var28.getRoomAt(this.cx, this.cy);
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
                 }
-                if (var26.rType == "BreakableGroundGate") {
+                if (roomAt2.rType == "BreakableGroundGate") {
                     HUD.ME.minimap.track(this, 13421772, "minimapBreakableGround", null, null, null, null, null);
                 }
             }
@@ -307,11 +307,11 @@ class BreakableGround extends en.Interactive {
         this.visible = false;
         var nx: Int = 2;
         var ny: Int = 1;
-        var var42: Int = this.cy + this.chei;
-        for (cy in this.cy...var42) {
-            var var43: Int;
-            var43 = this.cx + this.cwid;
-            for (cx in this.cx...var43) {
+        var n: Int = this.cy + this.chei;
+        for (cy in this.cy...n) {
+            var n2: Int;
+            n2 = this.cx + this.cwid;
+            for (cx in this.cx...n2) {
                 var map2: LevelMap;
                 map2 = this._level.map;
                 var wid2: Int;
@@ -323,11 +323,11 @@ class BreakableGround extends en.Interactive {
                 cdat = cdat1;
                 var map3: LevelMap;
                 map3 = this._level.map;
-                var collisions2: Array<Int>;
-                collisions2 = cast map3.collisions;
+                var collisions: Array<Int>;
+                collisions = cast map3.collisions;
                 var wid3: Int;
                 wid3 = map3.wid;
-                collisions2[cx + cy * map3.wid] = cdat1;
+                collisions[cx + cy * map3.wid] = cdat1;
                 var divX: Int;
                 divX = (nx - 1 > 1 ? nx - 1 : 1);
                 var divY: Int;
@@ -346,11 +346,11 @@ class BreakableGround extends en.Interactive {
                 }
             }
         }
-        var var79: Int = this.cx + this.cwid;
-        for (cx1 in this.cx...var79) {
-            var var87: Int;
-            var87 = this.cy + this.chei + 3;
-            for (cy in this.cy + this.chei...var87) {
+        var n3: Int = this.cx + this.cwid;
+        for (cx1 in this.cx...n3) {
+            var n4: Int;
+            n4 = this.cy + this.chei + 3;
+            for (cy in this.cy + this.chei...n4) {
                 this._level.map.removeSpot(21, cx1, cy);
             }
         }
@@ -366,17 +366,17 @@ class BreakableGround extends en.Interactive {
     }
 
     public override function disposeGfx(): Void {
-        var root2: h2d.Object = this.root;
-        if (root2 != null && root2.parent != null) {
-            root2.parent.removeChild(root2);
+        var root: h2d.Object = this.root;
+        if (root != null && root.parent != null) {
+            root.parent.removeChild(root);
         }
-        var rune2: HSprite = this.rune;
-        if (rune2 != null && rune2.parent != null) {
-            rune2.parent.removeChild(rune2);
+        var rune: HSprite = this.rune;
+        if (rune != null && rune.parent != null) {
+            rune.parent.removeChild(rune);
         }
-        var outlineDummy2: HSprite = this.outlineDummy;
-        if (outlineDummy2 != null && outlineDummy2.parent != null) {
-            outlineDummy2.parent.removeChild(outlineDummy2);
+        var outlineDummy: HSprite = this.outlineDummy;
+        if (outlineDummy != null && outlineDummy.parent != null) {
+            outlineDummy.parent.removeChild(outlineDummy);
         }
         super.disposeGfx();
     }
@@ -384,80 +384,80 @@ class BreakableGround extends en.Interactive {
     public function refuse(): Void {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(394264576, 1.5 * this.cd.baseFps, false);
-        var cwid2: Int = this.cwid;
-        for (x in 0...cwid2) {
+        var cwid: Int = this.cwid;
+        for (x in 0...cwid) {
             this.shakes.set(x, 0.5 + Math.random() * 0.5);
         }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var4: User;
+        var user: User;
         if (this._level == null) {
-            var4 = null;
+            user = null;
         } else {
-            var4 = this._level.game.user;
+            user = this._level.game.user;
         }
-        var hasRune: Bool = var4.itemMeta.hasPermanentItem("BreakableGroundKey");
+        var hasRune: Bool = user.itemMeta.hasPermanentItem("BreakableGroundKey");
         var e: en.Hero;
         for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
             e = e_it;
-            var var30: Bool;
+            var flag: Bool;
             if (e._level != null) {
-                var var16: LevelMap;
+                var levelMap: LevelMap;
                 if (e._level == null) {
-                    var16 = null;
+                    levelMap = null;
                 } else {
-                    var16 = e._level.map;
+                    levelMap = e._level.map;
                 }
-                if (var16 != null) {
-                    var var63: LevelMap;
+                if (levelMap != null) {
+                    var levelMap2: LevelMap;
                     if (e._level == null) {
-                        var63 = null;
+                        levelMap2 = null;
                     } else {
-                        var63 = e._level.map;
+                        levelMap2 = e._level.map;
                     }
                     var eCx: Int;
                     eCx = e.cx;
-                    var var67: Int;
-                    var67 = e.cy + 1;
-                    var var90: LevelMap;
-                    var var92: Int;
-                    var var93: Int;
-                    if ((eCx >= 0 && eCx < var63.wid && var67 >= 0 && var67 < var63.hei ? var63.collisions[eCx + var67 * var63.wid] & 1 != 0 : true) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-                        var30 = true;
+                    var n: Int;
+                    n = e.cy + 1;
+                    var levelMap3: LevelMap;
+                    var cx: Int;
+                    var cy: Int;
+                    if ((eCx >= 0 && eCx < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[eCx + n * levelMap2.wid] & 1 != 0 : true) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                        flag = true;
                     } else {
                         if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
                             if (e._level == null) {
-                                var90 = null;
+                                levelMap3 = null;
                             } else {
-                                var90 = e._level.map;
+                                levelMap3 = e._level.map;
                             }
-                            var92 = e.cx;
-                            var93 = e.cy;
-                            var30 = var92 >= 0 && var92 < var90.wid && var93 >= 0 && var93 < var90.hei && var90.collisions[var92 + var93 * var90.wid] & 512 != 0;
+                            cx = e.cx;
+                            cy = e.cy;
+                            flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                         } else {
-                            var30 = false;
+                            flag = false;
                         }
                     }
                 } else {
-                    var30 = false;
+                    flag = false;
                 }
             } else {
-                var30 = false;
+                flag = false;
             }
-            if (var30 && e.cy == this.cy - 1 && e.cx >= this.cx && e.cx < this.cx + this.cwid && e.dx + e.bdx != 0.0) {
+            if (flag && e.cy == this.cy - 1 && e.cx >= this.cx && e.cx < this.cx + this.cwid && e.dx + e.bdx != 0.0) {
                 this.shakes.set(e.cx - this.cx, (hasRune ? 1.0 : 0.4));
             }
         }
-        var cwid2: Int = this.cwid;
-        for (x in 0...cwid2) {
+        var cwid: Int = this.cwid;
+        for (x in 0...cwid) {
             if (this.shakes.exists(x)) {
-                var var34: HSprite;
-                var34 = this.blocks[x];
-                var var140: Float;
-                var140 = Math.random() * cast(this.shakes.get(x), Float);
-                var34.y = var140;
+                var block: HSprite;
+                block = this.blocks[x];
+                var y: Float;
+                y = Math.random() * cast(this.shakes.get(x), Float);
+                block.y = y;
             }
         }
         var rune2: HSprite = this.rune;
@@ -466,113 +466,113 @@ class BreakableGround extends en.Interactive {
         if (this.cd.fastCheck.exists(394264576)) {
             var r: Float = this.cd._getRatio(394264576);
             var rune3: HSprite = this.rune;
-            var var177: Float = rune3.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * r;
-            rune3.x = var177;
+            var x2: Float = rune3.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * r;
+            rune3.x = x2;
             var rune4: HSprite = this.rune;
-            var var193: Float = rune4.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * r;
-            rune4.y = var193;
+            var y2: Float = rune4.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * r;
+            rune4.y = y2;
             this.rune.alpha = 0.7;
             var runeColor: h3d.Vector = this.rune.color;
-            var var199: Null<Float> = 1.0;
-            if (var199 == null) {
-                var199 = 1.0;
+            var value: Null<Float> = 1.0;
+            if (value == null) {
+                value = 1.0;
             }
-            var var208: Int = Std.int(cast(var199, Float) * 255.0) << 24 | 16711680;
-            runeColor.x = (var208 >> 16 & 255) / 255.0;
-            runeColor.y = (var208 >> 8 & 255) / 255.0;
-            runeColor.z = (var208 & 255) / 255.0;
-            runeColor.w = (var208 >>> 24) / 255.0;
+            var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 16711680;
+            runeColor.x = (n2 >> 16 & 255) / 255.0;
+            runeColor.y = (n2 >> 8 & 255) / 255.0;
+            runeColor.z = (n2 & 255) / 255.0;
+            runeColor.w = (n2 >>> 24) / 255.0;
         }
         if (!this.cd.fastCheck.exists(394264576) && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var max: Int = 9;
             this.int = 0.0;
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-                var var281: Float;
+                var value2: Float;
                 if (e == null) {
-                    var281 = 99999.0;
+                    value2 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var290: Float;
-                    var290 = this.cx + this.xr - (e.cx + e.xr);
-                    var var303: Float;
-                    var303 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    var281 = var290 * var290 + var303 * var303;
+                    var value3: Float;
+                    value3 = this.cx + this.xr - (e.cx + e.xr);
+                    var value4: Float;
+                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    value2 = value3 * value3 + value4 * value4;
                 }
-                if (max * max >= var281) {
+                if (max * max >= value2) {
                     var int2: Float;
                     int2 = this.int;
-                    var var311: Float;
+                    var value5: Float;
                     if (e == null) {
-                        var311 = 99999.0;
+                        value5 = 99999.0;
                     } else {
-                        var var313: Float;
+                        var value6: Float;
                         if (e == null) {
-                            var313 = 99999.0;
+                            value6 = 99999.0;
                         } else {
                             var roundtripScale:Float = 0.020833333333333332;
-                            var var322: Float;
-                            var322 = this.cx + this.xr - (e.cx + e.xr);
-                            var var335: Float;
-                            var335 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                            var313 = var322 * var322 + var335 * var335;
+                            var value7: Float;
+                            value7 = this.cx + this.xr - (e.cx + e.xr);
+                            var value8: Float;
+                            value8 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                            value6 = value7 * value7 + value8 * value8;
                         }
-                        var311 = Math.sqrt(var313);
+                        value5 = Math.sqrt(value6);
                     }
-                    var var343: Float;
-                    var343 = 1.0 - var311 / max;
-                    var var344: Float;
-                    if (var343 < int2) {
-                        var344 = int2;
+                    var value9: Float;
+                    value9 = 1.0 - value5 / max;
+                    var int: Float;
+                    if (value9 < int2) {
+                        int = int2;
                     } else {
-                        var344 = var343;
+                        int = value9;
                     }
-                    this.int = var344;
+                    this.int = int;
                 }
             }
-            var var357: Float = this.int * ((hasRune ? 0.6 : 0.25) + 0.1 * Math.cos(pr.Game.ME.ftime * 0.12 * this.int));
-            this.rune.alpha = (var357 < 0.0 ? 0.0 : (var357 > 1.0 ? 1.0 : var357));
+            var value10: Float = this.int * ((hasRune ? 0.6 : 0.25) + 0.1 * Math.cos(pr.Game.ME.ftime * 0.12 * this.int));
+            this.rune.alpha = (value10 < 0.0 ? 0.0 : (value10 > 1.0 ? 1.0 : value10));
             var int3: Float = this.int;
-            var var367: Float = 16711680 >>> 16;
-            var var374: Float = var367 + ((16754176 >>> 16) - var367) * int3;
-            var var380: Float = 16711680 >>> 8 & 255;
-            var var389: Float = var380 + ((16754176 >>> 8 & 255) - var380) * int3;
-            var var393: Float = 16711680 & 255;
-            var var400: Float = var393 + ((16754176 & 255) - var393) * int3;
-            var var424: Int = Std.int((var374 > 0.0 ? var374 + 0.5 : (var374 < 0.0 ? var374 - 0.5 : 0.0))) << 16 | Std.int((var389 > 0.0 ? var389 + 0.5 : (var389 < 0.0 ? var389 - 0.5 : 0.0))) << 8 | Std.int((var400 > 0.0 ? var400 + 0.5 : (var400 < 0.0 ? var400 - 0.5 : 0.0)));
+            var value11: Float = 16711680 >>> 16;
+            var value12: Float = value11 + ((16754176 >>> 16) - value11) * int3;
+            var value13: Float = 16711680 >>> 8 & 255;
+            var value14: Float = value13 + ((16754176 >>> 8 & 255) - value13) * int3;
+            var value15: Float = 16711680 & 255;
+            var value16: Float = value15 + ((16754176 & 255) - value15) * int3;
+            var n3: Int = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) << 16 | Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) << 8 | Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0)));
             var runeColor2: h3d.Vector = this.rune.color;
-            var var427: Null<Float> = 1.0;
-            if (var427 == null) {
-                var427 = 1.0;
+            var value17: Null<Float> = 1.0;
+            if (value17 == null) {
+                value17 = 1.0;
             }
-            var var436: Int = Std.int(cast(var427, Float) * 255.0) << 24 | var424;
-            runeColor2.x = (var436 >> 16 & 255) / 255.0;
-            runeColor2.y = (var436 >> 8 & 255) / 255.0;
-            runeColor2.z = (var436 & 255) / 255.0;
-            runeColor2.w = (var436 >>> 24) / 255.0;
+            var n4: Int = Std.int(cast(value17, Float) * 255.0) << 24 | n3;
+            runeColor2.x = (n4 >> 16 & 255) / 255.0;
+            runeColor2.y = (n4 >> 8 & 255) / 255.0;
+            runeColor2.z = (n4 & 255) / 255.0;
+            runeColor2.w = (n4 >>> 24) / 255.0;
             if (this.outlineShader != null) {
                 this.outlineShader.color.w = this.int;
             }
         }
         if (this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var472: Float;
+            var value18: Float;
             if (gameHero == null) {
-                var472 = 99999.0;
+                value18 = 99999.0;
             } else {
-                var var474: Float;
+                var value19: Float;
                 if (gameHero == null) {
-                    var474 = 99999.0;
+                    value19 = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var var484: Float;
-                    var484 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var var499: Float;
-                    var499 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
-                    var474 = var484 * var484 + var499 * var499;
+                    var value20: Float;
+                    value20 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var value21: Float;
+                    value21 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                    value19 = value20 * value20 + value21 * value21;
                 }
-                var472 = Math.sqrt(var474);
+                value18 = Math.sqrt(value19);
             }
-            if (var472 <= 4.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
+            if (value18 <= 4.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
                 this._level.fx.secretHint(this.rune.x, this.rune.y, 16754176, 1.0);
             }
         }
@@ -580,8 +580,8 @@ class BreakableGround extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var cwid2: Int = this.cwid;
-        for (x in 0...cwid2) {
+        var cwid: Int = this.cwid;
+        for (x in 0...cwid) {
             if (this.shakes.exists(x)) {
                 this.shakes.set(x, cast(this.shakes.get(x), Float) * 0.97);
             }

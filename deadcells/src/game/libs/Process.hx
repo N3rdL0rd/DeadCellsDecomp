@@ -45,12 +45,12 @@ class Process {
             if (!p.paused && !p.destroyed) {
                 p.postUpdate();
                 if (!p.destroyed) {
-                    for (var13 in p.children) {
-                        if (!var13.paused && !var13.destroyed) {
-                            var13.postUpdate();
-                            if (!var13.destroyed) {
-                                for (var16 in (cast var13.children : Array<Process>)) {
-                                    Process._postUpdate(var16);
+                    for (item in p.children) {
+                        if (!item.paused && !item.destroyed) {
+                            item.postUpdate();
+                            if (!item.destroyed) {
+                                for (item2 in (cast item.children : Array<Process>)) {
+                                    Process._postUpdate(item2);
                                 }
                             }
                         }
@@ -65,11 +65,11 @@ class Process {
         for (p in Process.ROOTS) {
             if (!p.destroyed) {
                 p.onResize();
-                for (var11 in p.children) {
-                    if (!var11.destroyed) {
-                        var11.onResize();
-                        for (var14 in (cast var11.children : Array<Process>)) {
-                            Process._resize(var14);
+                for (item in p.children) {
+                    if (!item.destroyed) {
+                        item.onResize();
+                        for (item2 in (cast item.children : Array<Process>)) {
+                            Process._resize(item2);
                         }
                     }
                 }
@@ -90,10 +90,10 @@ class Process {
         if (p.paused || p.destroyed) {
             return;
         }
-        var var7: Float = tmod * p.speedMod;
-        tmod = var7;
+        var tmod2: Float = tmod * p.speedMod;
+        tmod = tmod2;
         p.rendering = cast(rendering, Bool);
-        p.tmod = var7;
+        p.tmod = tmod2;
         p.ftime += tmod;
         p.delayer.update(tmod);
         p.cd.update(tmod);

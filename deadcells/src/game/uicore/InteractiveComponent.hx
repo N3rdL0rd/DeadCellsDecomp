@@ -75,9 +75,9 @@ class InteractiveComponent {
 
     public function registerCallback(action: Int, cb: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void)): Void {
         var signal: Signal1 = this.getActionSignal(action);
-        var var6: String;
+        var str: String;
         if (signal == null) {
-            var6 = switch (action) {
+            str = switch (action) {
                 case 0: "JUMP";
                 case 1: "DODGE";
                 case 2: "MAIN_WEAPON";
@@ -123,7 +123,7 @@ class InteractiveComponent {
             signal.add(cb, null, null, null);
             return;
         }
-        tool.log.LogUtils.logError("No signal for action " + var6, cast { fileName: "src/uicore/InteractiveComponent.hx", lineNumber: 92, className: "uicore.InteractiveComponent", methodName: "registerCallback" });
+        tool.log.LogUtils.logError("No signal for action " + str, cast { fileName: "src/uicore/InteractiveComponent.hx", lineNumber: 92, className: "uicore.InteractiveComponent", methodName: "registerCallback" });
     }
 
     public function handleAction(action: Int, actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }): Void {

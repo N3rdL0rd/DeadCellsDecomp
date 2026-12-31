@@ -14,10 +14,10 @@ class SewerShort extends level.LevelStruct {
 
     public override function buildMainRooms(): RoomNode {
         this.exits = ([] : Array<RoomNode>);
-        var createNode2: RoomNode = super.createNode(null, "SewerShortEntrance", null, "start");
-        var createCross2: RoomNode = super.createCross("exitCross");
-        createCross2.set_parent(createNode2);
-        super.createExit("T_Roof", null, null, "eRoof").addToList(cast this.exits, null).set_parent(createCross2);
+        var createNode: RoomNode = super.createNode(null, "SewerShortEntrance", null, "start");
+        var createCross: RoomNode = super.createCross("exitCross");
+        createCross.set_parent(createNode);
+        super.createExit("T_Roof", null, null, "eRoof").addToList(cast this.exits, null).set_parent(createCross);
         var id: RoomNode = super.getId("exitCross");
         super.createExit("T_SewerDepths", null, null, "eDepths").addToList(cast this.exits, null).set_parent(id);
         super.createNode("BreakableGroundGate", null, null, "gDepths").addBefore(null, "eDepths");
@@ -31,68 +31,68 @@ class SewerShort extends level.LevelStruct {
         var e: RoomNode = super.createExit("T_PrisonCorrupt", null, null, null).branchBetween("exitCross", "eRoof", null, null).addToList(cast this.exits, null);
         super.createNode("WallJumpGate", null, null, null).addBefore(e, null);
         var story: tool.StoryManager = pr.Game.ME.user.story;
-        var var23: Bool = tool.DLC.installMaskCacheDirty;
-        if (var23) {
-            var var157: Int = 0;
-            var var158: Int = 1;
-            for (var29 in Type.allEnums(tool.DLCId)) {
-                if (Api.isDlcInstalled(tool.DLC.getSteamId(var29))) {
-                    var157 = var157 | var158;
+        var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
+        if (installMaskCacheDirty) {
+            var installMask: Int = 0;
+            var n: Int = 1;
+            for (allEnum in Type.allEnums(tool.DLCId)) {
+                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                    installMask = installMask | n;
                 }
-                var158 = var158 << 1;
+                n = n << 1;
             }
-            tool.DLC.installMask = var157;
-            var23 = false;
+            tool.DLC.installMask = installMask;
+            installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var171: tool.DLCId = tool.DLCId.Purple;
-        switch (var171) {
+        var purple: tool.DLCId = tool.DLCId.Purple;
+        switch (purple) {
             case RiseOfTheGiant:
-                var23 = tool.DLC.installMask & 1 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:
-                var23 = tool.DLC.installMask & 2 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
             case FatalFalls:
-                var23 = tool.DLC.installMask & 4 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
             case TheQueenAndTheSea:
-                var23 = tool.DLC.installMask & 8 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
             case Purple:
-                var23 = tool.DLC.installMask & 16 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
-        if (var23 && cast(story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
+        if (installMaskCacheDirty && cast(story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
             super.createExit("T_DookuCastle", null, null, null).branchBetween("exitCross", "gDepths", null, null).addToList(cast this.exits, null);
         }
         return this.nodes.get("start");
     }
 
     public override function buildEssentialLoreRooms(): Void {
-        var var2: Bool = tool.DLC.installMaskCacheDirty;
-        if (var2) {
-            var var4: Int = 0;
-            var var5: Int = 1;
-            for (var12 in Type.allEnums(tool.DLCId)) {
-                if (Api.isDlcInstalled(tool.DLC.getSteamId(var12))) {
-                    var4 = var4 | var5;
+        var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
+        if (installMaskCacheDirty) {
+            var installMask: Int = 0;
+            var n: Int = 1;
+            for (allEnum in Type.allEnums(tool.DLCId)) {
+                if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                    installMask = installMask | n;
                 }
-                var5 = var5 << 1;
+                n = n << 1;
             }
-            tool.DLC.installMask = var4;
-            var2 = false;
+            tool.DLC.installMask = installMask;
+            installMaskCacheDirty = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var34: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
-        switch (var34) {
+        var theQueenAndTheSea: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
+        switch (theQueenAndTheSea) {
             case RiseOfTheGiant:
-                var2 = tool.DLC.installMask & 1 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
             case BadSeed:
-                var2 = tool.DLC.installMask & 2 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 2 != 0;
             case FatalFalls:
-                var2 = tool.DLC.installMask & 4 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 4 != 0;
             case TheQueenAndTheSea:
-                var2 = tool.DLC.installMask & 8 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 8 != 0;
             case Purple:
-                var2 = tool.DLC.installMask & 16 != 0;
+                installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
-        if (var2 && this.user.story.getNpcProgress(NpcId.Fisherfish) == 1) {
+        if (installMaskCacheDirty && this.user.story.getNpcProgress(NpcId.Fisherfish) == 1) {
             var rooms = (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>);
             var i: Int = 0;
             while (i < rooms.length) {
@@ -111,8 +111,8 @@ class SewerShort extends level.LevelStruct {
 
     public override function buildSecondaryRooms(): Void {
         var exitIds: Array<String> = ([] : Array<String>);
-        for (var10 in this.exits) {
-            exitIds.push(var10.uid);
+        for (exit2 in this.exits) {
+            exitIds.push(exit2.uid);
         }
         super.addRooms("Combat", null, 19, 2, "start", "exitCross", null);
         super.addRooms("Combat", null, 21, 1, "start", "exitCross", null);
@@ -126,46 +126,46 @@ class SewerShort extends level.LevelStruct {
         if (!this.user.itemMeta.hasPermanentItem("TeleportKey")) {
             var exit: RoomNode = super.getId("eRoof");
             rooms = ([] : Array<RoomNode>);
-            for (var13 in this.all) {
-                if (var13.isParentOf(exit, null) && var13.spawnDistance > 2) {
-                    rooms.push(var13);
+            for (item in this.all) {
+                if (item.isParentOf(exit, null) && item.spawnDistance > 2) {
+                    rooms.push(item);
                 }
             }
             var n: RoomNode = super.createNode(null, "TeleportGateKey", null, null).branchBetween((this.rng.arrayPick((cast rooms : Array<Dynamic>)) : RoomNode).uid, "eRoof", null, null).addNpc(NpcId.SewerCreature);
         }
         rooms = ([] : Array<RoomNode>);
-        for (var126 in this.all) {
-            if (!var126.isInZBranch() && var126.spawnDistance > 2 && var126.parent != null) {
-                rooms.push(var126);
+        for (item2 in this.all) {
+            if (!item2.isInZBranch() && item2.spawnDistance > 2 && item2.parent != null) {
+                rooms.push(item2);
             }
         }
         super.createRunicZDoor(null, super.createNode("Treasure", null, null, null), 1, null, null, 21, rooms);
     }
 
     public override function addTeleports(): Void {
-        var var1: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (!var10.isInZBranch()) {
-                var1.push(var10);
+        var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (item in this.all) {
+            if (!item.isInZBranch()) {
+                roomNodes.push(item);
             }
         }
-        var rooms: Array<RoomNode> = var1;
+        var rooms: Array<RoomNode> = roomNodes;
         for (e in rooms) {
             if (e.rType == "Corridor" && e.children.length > 1 && e.calcTypeDistance("Teleport", true) > 1) {
                 e.rType = "Teleport";
             }
         }
-        var var41: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var44 in rooms) {
-            if (var44.rType == "CellTreasure") {
-                var41.push(var44);
+        var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (room in rooms) {
+            if (room.rType == "CellTreasure") {
+                roomNodes2.push(room);
             }
         }
-        for (r in var41) {
+        for (r in roomNodes2) {
             super.createTeleportAfter(r, null);
         }
-        var var20 = (a: RoomNode, b: RoomNode) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
-        rooms.sort(var20);
+        var compare = (a: RoomNode, b: RoomNode) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
+        rooms.sort(compare);
         for (n in rooms) {
             if (n.parent == null || n.spawnDistance <= 1 || n.hasParentType("TimedDoor")) {
                 continue;

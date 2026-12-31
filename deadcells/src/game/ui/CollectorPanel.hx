@@ -81,18 +81,18 @@ class CollectorPanel extends Process {
         }
         this.title = Assets.makeMedievalText(titleText, null, this.mainFlow, null);
         var mainFlow2: FlowBox = this.mainFlow;
-        var zzSmooth0: Null<Bool> = null;
+        var zzSmooth: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (mainFlow2 != null) {
             mainFlow2.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.separator = hSprite;
         var layoutKey: String = "co_alphaLine";
@@ -132,13 +132,13 @@ class CollectorPanel extends Process {
             throw "Cannot access tile when there is multiple pages";
         }
         this.fxPool = new ParticlePool(assetsFx.pages[0], 2048, 30);
-        var var77: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var var218: String = (this.filterEntries ? Lang.t.get("Afficher objets débloqués", null) : Lang.t.get("Masquer objets débloqués", null));
+        var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
+        var str: String = (this.filterEntries ? Lang.t.get("Afficher objets débloqués", null) : Lang.t.get("Masquer objets débloqués", null));
         var get2: String = Lang.t.get("Retour", null);
-        super.createControlLabel(cast ([cast var77, { acts: [21], label: var218, cond: (null : (Void -> Bool)) }, { acts: [16], label: get2, cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        super.createControlLabel(cast ([cast info, { acts: [21], label: str, cond: (null : (Void -> Bool)) }, { acts: [16], label: get2, cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         var mainFlow3: FlowBox = this.mainFlow;
-        var var260: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        mainFlow3.y -= var260;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        mainFlow3.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
 
@@ -208,8 +208,8 @@ class CollectorPanel extends Process {
 
     public function baseFilter(data: tool.ItemMetaManager.ItemProgress): Bool {
         if (!data.hasTag("Deprecated") && !data.hasTag("NoCollectorPanel")) {
-            var group2: Int = (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group;
-            if (group2 == 9 && (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).cellCost > 0 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 6 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 5 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 4 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 3 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 1 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 0 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 12) {
+            var group: Int = (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group;
+            if (group == 9 && (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).cellCost > 0 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 6 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 5 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 4 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 3 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 1 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 0 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 12) {
                 return true;
             }
             return (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 13 && (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).cellCost > 0;
@@ -254,993 +254,993 @@ class CollectorPanel extends Process {
     }
 
     public function makeDesc(data: tool.ItemMetaManager.ItemProgress, flow: h2d.Flow): (Void -> Void) {
-        var var40: Bool;
+        var n2: Bool;
         var i: tool.InventItem = tool.InventItem.fromItem(data.itemId, null);
         var fTitle: h2d.Flow = new h2d.Flow(flow);
         if (i._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iKind: tool.InventItemKind = i.kind;
-            var var15: String;
+            var enumParam: String;
             switch (iKind) {
                 case Weapon(enumParam940):
-                    var15 = enumParam940;
+                    enumParam = enumParam940;
                 case Active(enumParam941):
-                    var15 = enumParam941;
+                    enumParam = enumParam941;
                 case Talisman(enumParam942):
-                    var15 = enumParam942;
+                    enumParam = enumParam942;
                 case BagItem(enumParam943):
-                    var15 = enumParam943;
+                    enumParam = enumParam943;
                 case __D_Passive:
-                    var15 = null;
+                    enumParam = null;
                 case Consumable(enumParam944):
-                    var15 = enumParam944;
+                    enumParam = enumParam944;
                 case PreciousLoot(enumParam945):
-                    var15 = enumParam945;
+                    enumParam = enumParam945;
                 case Meta(enumParam946):
-                    var15 = enumParam946;
+                    enumParam = enumParam946;
                 case Perk(enumParam947):
-                    var15 = enumParam947;
+                    enumParam = enumParam947;
                 case Skin(enumParam948):
-                    var15 = enumParam948;
+                    enumParam = enumParam948;
                 case Head(enumParam949):
-                    var15 = enumParam949;
+                    enumParam = enumParam949;
                 case Aspect(enumParam950):
-                    var15 = enumParam950;
+                    enumParam = enumParam950;
                 case BossRushStatueUnlock(enumParam951):
-                    var15 = enumParam951;
+                    enumParam = enumParam951;
             }
-            i._itemData = dataItem.byId.get(var15);
+            i._itemData = dataItem.byId.get(enumParam);
         }
         var group2: Int = i._itemData.group;
-        var var107: String;
+        var str: String;
         if (group2 == 9) {
-            var107 = Lang.t.get("Amélioration {permanente@PE}", null);
+            str = Lang.t.get("Amélioration {permanente@PE}", null);
         } else {
             var rpTier0 = "Brutality";
             if (i._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var iKind: tool.InventItemKind = i.kind;
-                var var15: String;
+                var enumParam: String;
                 switch (iKind) {
                     case Weapon(enumParam940):
-                        var15 = enumParam940;
+                        enumParam = enumParam940;
                     case Active(enumParam941):
-                        var15 = enumParam941;
+                        enumParam = enumParam941;
                     case Talisman(enumParam942):
-                        var15 = enumParam942;
+                        enumParam = enumParam942;
                     case BagItem(enumParam943):
-                        var15 = enumParam943;
+                        enumParam = enumParam943;
                     case __D_Passive:
-                        var15 = null;
+                        enumParam = null;
                     case Consumable(enumParam944):
-                        var15 = enumParam944;
+                        enumParam = enumParam944;
                     case PreciousLoot(enumParam945):
-                        var15 = enumParam945;
+                        enumParam = enumParam945;
                     case Meta(enumParam946):
-                        var15 = enumParam946;
+                        enumParam = enumParam946;
                     case Perk(enumParam947):
-                        var15 = enumParam947;
+                        enumParam = enumParam947;
                     case Skin(enumParam948):
-                        var15 = enumParam948;
+                        enumParam = enumParam948;
                     case Head(enumParam949):
-                        var15 = enumParam949;
+                        enumParam = enumParam949;
                     case Aspect(enumParam950):
-                        var15 = enumParam950;
+                        enumParam = enumParam950;
                     case BossRushStatueUnlock(enumParam951):
-                        var15 = enumParam951;
+                        enumParam = enumParam951;
                 }
-                i._itemData = dataItem.byId.get(var15);
+                i._itemData = dataItem.byId.get(enumParam);
             }
-            var var25: Bool;
+            var flag: Bool;
             if (i._itemData.tier1 != rpTier0) {
                 if (i._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var iKind: tool.InventItemKind = i.kind;
-                    var var15: String;
+                    var enumParam: String;
                     switch (iKind) {
                         case Weapon(enumParam940):
-                            var15 = enumParam940;
+                            enumParam = enumParam940;
                         case Active(enumParam941):
-                            var15 = enumParam941;
+                            enumParam = enumParam941;
                         case Talisman(enumParam942):
-                            var15 = enumParam942;
+                            enumParam = enumParam942;
                         case BagItem(enumParam943):
-                            var15 = enumParam943;
+                            enumParam = enumParam943;
                         case __D_Passive:
-                            var15 = null;
+                            enumParam = null;
                         case Consumable(enumParam944):
-                            var15 = enumParam944;
+                            enumParam = enumParam944;
                         case PreciousLoot(enumParam945):
-                            var15 = enumParam945;
+                            enumParam = enumParam945;
                         case Meta(enumParam946):
-                            var15 = enumParam946;
+                            enumParam = enumParam946;
                         case Perk(enumParam947):
-                            var15 = enumParam947;
+                            enumParam = enumParam947;
                         case Skin(enumParam948):
-                            var15 = enumParam948;
+                            enumParam = enumParam948;
                         case Head(enumParam949):
-                            var15 = enumParam949;
+                            enumParam = enumParam949;
                         case Aspect(enumParam950):
-                            var15 = enumParam950;
+                            enumParam = enumParam950;
                         case BossRushStatueUnlock(enumParam951):
-                            var15 = enumParam951;
+                            enumParam = enumParam951;
                     }
-                    i._itemData = dataItem.byId.get(var15);
+                    i._itemData = dataItem.byId.get(enumParam);
                 }
-                var25 = i._itemData.tier2 == rpTier0;
+                flag = i._itemData.tier2 == rpTier0;
             } else {
-                var25 = true;
+                flag = true;
             }
-            var var198: Bool;
-            if (var25) {
+            var flag2: Bool;
+            if (flag) {
                 if (i._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var iKind: tool.InventItemKind = i.kind;
-                    var var15: String;
+                    var enumParam: String;
                     switch (iKind) {
                         case Weapon(enumParam940):
-                            var15 = enumParam940;
+                            enumParam = enumParam940;
                         case Active(enumParam941):
-                            var15 = enumParam941;
+                            enumParam = enumParam941;
                         case Talisman(enumParam942):
-                            var15 = enumParam942;
+                            enumParam = enumParam942;
                         case BagItem(enumParam943):
-                            var15 = enumParam943;
+                            enumParam = enumParam943;
                         case __D_Passive:
-                            var15 = null;
+                            enumParam = null;
                         case Consumable(enumParam944):
-                            var15 = enumParam944;
+                            enumParam = enumParam944;
                         case PreciousLoot(enumParam945):
-                            var15 = enumParam945;
+                            enumParam = enumParam945;
                         case Meta(enumParam946):
-                            var15 = enumParam946;
+                            enumParam = enumParam946;
                         case Perk(enumParam947):
-                            var15 = enumParam947;
+                            enumParam = enumParam947;
                         case Skin(enumParam948):
-                            var15 = enumParam948;
+                            enumParam = enumParam948;
                         case Head(enumParam949):
-                            var15 = enumParam949;
+                            enumParam = enumParam949;
                         case Aspect(enumParam950):
-                            var15 = enumParam950;
+                            enumParam = enumParam950;
                         case BossRushStatueUnlock(enumParam951):
-                            var15 = enumParam951;
+                            enumParam = enumParam951;
                     }
-                    i._itemData = dataItem.byId.get(var15);
+                    i._itemData = dataItem.byId.get(enumParam);
                 }
-                var var26: Bool;
+                var flag3: Bool;
                 if (i._itemData.tier1 != null) {
                     if (i._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var iKind: tool.InventItemKind = i.kind;
-                        var var15: String;
+                        var enumParam: String;
                         switch (iKind) {
                             case Weapon(enumParam940):
-                                var15 = enumParam940;
+                                enumParam = enumParam940;
                             case Active(enumParam941):
-                                var15 = enumParam941;
+                                enumParam = enumParam941;
                             case Talisman(enumParam942):
-                                var15 = enumParam942;
+                                enumParam = enumParam942;
                             case BagItem(enumParam943):
-                                var15 = enumParam943;
+                                enumParam = enumParam943;
                             case __D_Passive:
-                                var15 = null;
+                                enumParam = null;
                             case Consumable(enumParam944):
-                                var15 = enumParam944;
+                                enumParam = enumParam944;
                             case PreciousLoot(enumParam945):
-                                var15 = enumParam945;
+                                enumParam = enumParam945;
                             case Meta(enumParam946):
-                                var15 = enumParam946;
+                                enumParam = enumParam946;
                             case Perk(enumParam947):
-                                var15 = enumParam947;
+                                enumParam = enumParam947;
                             case Skin(enumParam948):
-                                var15 = enumParam948;
+                                enumParam = enumParam948;
                             case Head(enumParam949):
-                                var15 = enumParam949;
+                                enumParam = enumParam949;
                             case Aspect(enumParam950):
-                                var15 = enumParam950;
+                                enumParam = enumParam950;
                             case BossRushStatueUnlock(enumParam951):
-                                var15 = enumParam951;
+                                enumParam = enumParam951;
                         }
-                        i._itemData = dataItem.byId.get(var15);
+                        i._itemData = dataItem.byId.get(enumParam);
                     }
-                    var26 = i._itemData.tier2 != null;
+                    flag3 = i._itemData.tier2 != null;
                 } else {
-                    var26 = false;
+                    flag3 = false;
                 }
-                var198 = !var26;
+                flag2 = !flag3;
             } else {
-                var198 = false;
+                flag2 = false;
             }
-            if (var198) {
-                var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR}", null)));
+            if (flag2) {
+                str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR}", null)));
             } else {
                 var rpTier1 = "Tactic";
                 if (i._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var iKind: tool.InventItemKind = i.kind;
-                    var var15: String;
+                    var enumParam: String;
                     switch (iKind) {
                         case Weapon(enumParam940):
-                            var15 = enumParam940;
+                            enumParam = enumParam940;
                         case Active(enumParam941):
-                            var15 = enumParam941;
+                            enumParam = enumParam941;
                         case Talisman(enumParam942):
-                            var15 = enumParam942;
+                            enumParam = enumParam942;
                         case BagItem(enumParam943):
-                            var15 = enumParam943;
+                            enumParam = enumParam943;
                         case __D_Passive:
-                            var15 = null;
+                            enumParam = null;
                         case Consumable(enumParam944):
-                            var15 = enumParam944;
+                            enumParam = enumParam944;
                         case PreciousLoot(enumParam945):
-                            var15 = enumParam945;
+                            enumParam = enumParam945;
                         case Meta(enumParam946):
-                            var15 = enumParam946;
+                            enumParam = enumParam946;
                         case Perk(enumParam947):
-                            var15 = enumParam947;
+                            enumParam = enumParam947;
                         case Skin(enumParam948):
-                            var15 = enumParam948;
+                            enumParam = enumParam948;
                         case Head(enumParam949):
-                            var15 = enumParam949;
+                            enumParam = enumParam949;
                         case Aspect(enumParam950):
-                            var15 = enumParam950;
+                            enumParam = enumParam950;
                         case BossRushStatueUnlock(enumParam951):
-                            var15 = enumParam951;
+                            enumParam = enumParam951;
                     }
-                    i._itemData = dataItem.byId.get(var15);
+                    i._itemData = dataItem.byId.get(enumParam);
                 }
-                var var260: Bool;
+                var flag4: Bool;
                 if (i._itemData.tier1 != rpTier1) {
                     if (i._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var iKind: tool.InventItemKind = i.kind;
-                        var var15: String;
+                        var enumParam: String;
                         switch (iKind) {
                             case Weapon(enumParam940):
-                                var15 = enumParam940;
+                                enumParam = enumParam940;
                             case Active(enumParam941):
-                                var15 = enumParam941;
+                                enumParam = enumParam941;
                             case Talisman(enumParam942):
-                                var15 = enumParam942;
+                                enumParam = enumParam942;
                             case BagItem(enumParam943):
-                                var15 = enumParam943;
+                                enumParam = enumParam943;
                             case __D_Passive:
-                                var15 = null;
+                                enumParam = null;
                             case Consumable(enumParam944):
-                                var15 = enumParam944;
+                                enumParam = enumParam944;
                             case PreciousLoot(enumParam945):
-                                var15 = enumParam945;
+                                enumParam = enumParam945;
                             case Meta(enumParam946):
-                                var15 = enumParam946;
+                                enumParam = enumParam946;
                             case Perk(enumParam947):
-                                var15 = enumParam947;
+                                enumParam = enumParam947;
                             case Skin(enumParam948):
-                                var15 = enumParam948;
+                                enumParam = enumParam948;
                             case Head(enumParam949):
-                                var15 = enumParam949;
+                                enumParam = enumParam949;
                             case Aspect(enumParam950):
-                                var15 = enumParam950;
+                                enumParam = enumParam950;
                             case BossRushStatueUnlock(enumParam951):
-                                var15 = enumParam951;
+                                enumParam = enumParam951;
                         }
-                        i._itemData = dataItem.byId.get(var15);
+                        i._itemData = dataItem.byId.get(enumParam);
                     }
-                    var260 = i._itemData.tier2 == rpTier1;
+                    flag4 = i._itemData.tier2 == rpTier1;
                 } else {
-                    var260 = true;
+                    flag4 = true;
                 }
-                var var306: Bool;
-                if (var260) {
+                var flag5: Bool;
+                if (flag4) {
                     if (i._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var iKind: tool.InventItemKind = i.kind;
-                        var var15: String;
+                        var enumParam: String;
                         switch (iKind) {
                             case Weapon(enumParam940):
-                                var15 = enumParam940;
+                                enumParam = enumParam940;
                             case Active(enumParam941):
-                                var15 = enumParam941;
+                                enumParam = enumParam941;
                             case Talisman(enumParam942):
-                                var15 = enumParam942;
+                                enumParam = enumParam942;
                             case BagItem(enumParam943):
-                                var15 = enumParam943;
+                                enumParam = enumParam943;
                             case __D_Passive:
-                                var15 = null;
+                                enumParam = null;
                             case Consumable(enumParam944):
-                                var15 = enumParam944;
+                                enumParam = enumParam944;
                             case PreciousLoot(enumParam945):
-                                var15 = enumParam945;
+                                enumParam = enumParam945;
                             case Meta(enumParam946):
-                                var15 = enumParam946;
+                                enumParam = enumParam946;
                             case Perk(enumParam947):
-                                var15 = enumParam947;
+                                enumParam = enumParam947;
                             case Skin(enumParam948):
-                                var15 = enumParam948;
+                                enumParam = enumParam948;
                             case Head(enumParam949):
-                                var15 = enumParam949;
+                                enumParam = enumParam949;
                             case Aspect(enumParam950):
-                                var15 = enumParam950;
+                                enumParam = enumParam950;
                             case BossRushStatueUnlock(enumParam951):
-                                var15 = enumParam951;
+                                enumParam = enumParam951;
                         }
-                        i._itemData = dataItem.byId.get(var15);
+                        i._itemData = dataItem.byId.get(enumParam);
                     }
-                    var var30: Bool;
+                    var flag6: Bool;
                     if (i._itemData.tier1 != null) {
                         if (i._itemData == null) {
                             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var iKind: tool.InventItemKind = i.kind;
-                            var var15: String;
+                            var enumParam: String;
                             switch (iKind) {
                                 case Weapon(enumParam940):
-                                    var15 = enumParam940;
+                                    enumParam = enumParam940;
                                 case Active(enumParam941):
-                                    var15 = enumParam941;
+                                    enumParam = enumParam941;
                                 case Talisman(enumParam942):
-                                    var15 = enumParam942;
+                                    enumParam = enumParam942;
                                 case BagItem(enumParam943):
-                                    var15 = enumParam943;
+                                    enumParam = enumParam943;
                                 case __D_Passive:
-                                    var15 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam944):
-                                    var15 = enumParam944;
+                                    enumParam = enumParam944;
                                 case PreciousLoot(enumParam945):
-                                    var15 = enumParam945;
+                                    enumParam = enumParam945;
                                 case Meta(enumParam946):
-                                    var15 = enumParam946;
+                                    enumParam = enumParam946;
                                 case Perk(enumParam947):
-                                    var15 = enumParam947;
+                                    enumParam = enumParam947;
                                 case Skin(enumParam948):
-                                    var15 = enumParam948;
+                                    enumParam = enumParam948;
                                 case Head(enumParam949):
-                                    var15 = enumParam949;
+                                    enumParam = enumParam949;
                                 case Aspect(enumParam950):
-                                    var15 = enumParam950;
+                                    enumParam = enumParam950;
                                 case BossRushStatueUnlock(enumParam951):
-                                    var15 = enumParam951;
+                                    enumParam = enumParam951;
                             }
-                            i._itemData = dataItem.byId.get(var15);
+                            i._itemData = dataItem.byId.get(enumParam);
                         }
-                        var30 = i._itemData.tier2 != null;
+                        flag6 = i._itemData.tier2 != null;
                     } else {
-                        var30 = false;
+                        flag6 = false;
                     }
-                    var306 = !var30;
+                    flag5 = !flag6;
                 } else {
-                    var306 = false;
+                    flag5 = false;
                 }
-                if (var306) {
-                    var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Tactique@TA}", null)));
+                if (flag5) {
+                    str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Tactique@TA}", null)));
                 } else {
                     var rpTier2 = "Survival";
                     if (i._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var iKind: tool.InventItemKind = i.kind;
-                        var var15: String;
+                        var enumParam: String;
                         switch (iKind) {
                             case Weapon(enumParam940):
-                                var15 = enumParam940;
+                                enumParam = enumParam940;
                             case Active(enumParam941):
-                                var15 = enumParam941;
+                                enumParam = enumParam941;
                             case Talisman(enumParam942):
-                                var15 = enumParam942;
+                                enumParam = enumParam942;
                             case BagItem(enumParam943):
-                                var15 = enumParam943;
+                                enumParam = enumParam943;
                             case __D_Passive:
-                                var15 = null;
+                                enumParam = null;
                             case Consumable(enumParam944):
-                                var15 = enumParam944;
+                                enumParam = enumParam944;
                             case PreciousLoot(enumParam945):
-                                var15 = enumParam945;
+                                enumParam = enumParam945;
                             case Meta(enumParam946):
-                                var15 = enumParam946;
+                                enumParam = enumParam946;
                             case Perk(enumParam947):
-                                var15 = enumParam947;
+                                enumParam = enumParam947;
                             case Skin(enumParam948):
-                                var15 = enumParam948;
+                                enumParam = enumParam948;
                             case Head(enumParam949):
-                                var15 = enumParam949;
+                                enumParam = enumParam949;
                             case Aspect(enumParam950):
-                                var15 = enumParam950;
+                                enumParam = enumParam950;
                             case BossRushStatueUnlock(enumParam951):
-                                var15 = enumParam951;
+                                enumParam = enumParam951;
                         }
-                        i._itemData = dataItem.byId.get(var15);
+                        i._itemData = dataItem.byId.get(enumParam);
                     }
-                    var var369: Bool;
+                    var flag7: Bool;
                     if (i._itemData.tier1 != rpTier2) {
                         if (i._itemData == null) {
                             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var iKind: tool.InventItemKind = i.kind;
-                            var var15: String;
+                            var enumParam: String;
                             switch (iKind) {
                                 case Weapon(enumParam940):
-                                    var15 = enumParam940;
+                                    enumParam = enumParam940;
                                 case Active(enumParam941):
-                                    var15 = enumParam941;
+                                    enumParam = enumParam941;
                                 case Talisman(enumParam942):
-                                    var15 = enumParam942;
+                                    enumParam = enumParam942;
                                 case BagItem(enumParam943):
-                                    var15 = enumParam943;
+                                    enumParam = enumParam943;
                                 case __D_Passive:
-                                    var15 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam944):
-                                    var15 = enumParam944;
+                                    enumParam = enumParam944;
                                 case PreciousLoot(enumParam945):
-                                    var15 = enumParam945;
+                                    enumParam = enumParam945;
                                 case Meta(enumParam946):
-                                    var15 = enumParam946;
+                                    enumParam = enumParam946;
                                 case Perk(enumParam947):
-                                    var15 = enumParam947;
+                                    enumParam = enumParam947;
                                 case Skin(enumParam948):
-                                    var15 = enumParam948;
+                                    enumParam = enumParam948;
                                 case Head(enumParam949):
-                                    var15 = enumParam949;
+                                    enumParam = enumParam949;
                                 case Aspect(enumParam950):
-                                    var15 = enumParam950;
+                                    enumParam = enumParam950;
                                 case BossRushStatueUnlock(enumParam951):
-                                    var15 = enumParam951;
+                                    enumParam = enumParam951;
                             }
-                            i._itemData = dataItem.byId.get(var15);
+                            i._itemData = dataItem.byId.get(enumParam);
                         }
-                        var369 = i._itemData.tier2 == rpTier2;
+                        flag7 = i._itemData.tier2 == rpTier2;
                     } else {
-                        var369 = true;
+                        flag7 = true;
                     }
-                    var var415: Bool;
-                    if (var369) {
+                    var flag8: Bool;
+                    if (flag7) {
                         if (i._itemData == null) {
                             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var iKind: tool.InventItemKind = i.kind;
-                            var var15: String;
+                            var enumParam: String;
                             switch (iKind) {
                                 case Weapon(enumParam940):
-                                    var15 = enumParam940;
+                                    enumParam = enumParam940;
                                 case Active(enumParam941):
-                                    var15 = enumParam941;
+                                    enumParam = enumParam941;
                                 case Talisman(enumParam942):
-                                    var15 = enumParam942;
+                                    enumParam = enumParam942;
                                 case BagItem(enumParam943):
-                                    var15 = enumParam943;
+                                    enumParam = enumParam943;
                                 case __D_Passive:
-                                    var15 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam944):
-                                    var15 = enumParam944;
+                                    enumParam = enumParam944;
                                 case PreciousLoot(enumParam945):
-                                    var15 = enumParam945;
+                                    enumParam = enumParam945;
                                 case Meta(enumParam946):
-                                    var15 = enumParam946;
+                                    enumParam = enumParam946;
                                 case Perk(enumParam947):
-                                    var15 = enumParam947;
+                                    enumParam = enumParam947;
                                 case Skin(enumParam948):
-                                    var15 = enumParam948;
+                                    enumParam = enumParam948;
                                 case Head(enumParam949):
-                                    var15 = enumParam949;
+                                    enumParam = enumParam949;
                                 case Aspect(enumParam950):
-                                    var15 = enumParam950;
+                                    enumParam = enumParam950;
                                 case BossRushStatueUnlock(enumParam951):
-                                    var15 = enumParam951;
+                                    enumParam = enumParam951;
                             }
-                            i._itemData = dataItem.byId.get(var15);
+                            i._itemData = dataItem.byId.get(enumParam);
                         }
-                        var var33: Bool;
+                        var flag10: Bool;
                         if (i._itemData.tier1 != null) {
                             if (i._itemData == null) {
                                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 var iKind: tool.InventItemKind = i.kind;
-                                var var15: String;
+                                var enumParam: String;
                                 switch (iKind) {
                                     case Weapon(enumParam940):
-                                        var15 = enumParam940;
+                                        enumParam = enumParam940;
                                     case Active(enumParam941):
-                                        var15 = enumParam941;
+                                        enumParam = enumParam941;
                                     case Talisman(enumParam942):
-                                        var15 = enumParam942;
+                                        enumParam = enumParam942;
                                     case BagItem(enumParam943):
-                                        var15 = enumParam943;
+                                        enumParam = enumParam943;
                                     case __D_Passive:
-                                        var15 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam944):
-                                        var15 = enumParam944;
+                                        enumParam = enumParam944;
                                     case PreciousLoot(enumParam945):
-                                        var15 = enumParam945;
+                                        enumParam = enumParam945;
                                     case Meta(enumParam946):
-                                        var15 = enumParam946;
+                                        enumParam = enumParam946;
                                     case Perk(enumParam947):
-                                        var15 = enumParam947;
+                                        enumParam = enumParam947;
                                     case Skin(enumParam948):
-                                        var15 = enumParam948;
+                                        enumParam = enumParam948;
                                     case Head(enumParam949):
-                                        var15 = enumParam949;
+                                        enumParam = enumParam949;
                                     case Aspect(enumParam950):
-                                        var15 = enumParam950;
+                                        enumParam = enumParam950;
                                     case BossRushStatueUnlock(enumParam951):
-                                        var15 = enumParam951;
+                                        enumParam = enumParam951;
                                 }
-                                i._itemData = dataItem.byId.get(var15);
+                                i._itemData = dataItem.byId.get(enumParam);
                             }
-                            var33 = i._itemData.tier2 != null;
+                            flag10 = i._itemData.tier2 != null;
                         } else {
-                            var33 = false;
+                            flag10 = false;
                         }
-                        var415 = !var33;
+                        flag8 = !flag10;
                     } else {
-                        var415 = false;
+                        flag8 = false;
                     }
-                    if (var415) {
-                        var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Survie@SU}", null)));
+                    if (flag8) {
+                        str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Survie@SU}", null)));
                     } else {
                         var rpTier3 = "Brutality";
                         if (i._itemData == null) {
                             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var iKind: tool.InventItemKind = i.kind;
-                            var var15: String;
+                            var enumParam: String;
                             switch (iKind) {
                                 case Weapon(enumParam940):
-                                    var15 = enumParam940;
+                                    enumParam = enumParam940;
                                 case Active(enumParam941):
-                                    var15 = enumParam941;
+                                    enumParam = enumParam941;
                                 case Talisman(enumParam942):
-                                    var15 = enumParam942;
+                                    enumParam = enumParam942;
                                 case BagItem(enumParam943):
-                                    var15 = enumParam943;
+                                    enumParam = enumParam943;
                                 case __D_Passive:
-                                    var15 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam944):
-                                    var15 = enumParam944;
+                                    enumParam = enumParam944;
                                 case PreciousLoot(enumParam945):
-                                    var15 = enumParam945;
+                                    enumParam = enumParam945;
                                 case Meta(enumParam946):
-                                    var15 = enumParam946;
+                                    enumParam = enumParam946;
                                 case Perk(enumParam947):
-                                    var15 = enumParam947;
+                                    enumParam = enumParam947;
                                 case Skin(enumParam948):
-                                    var15 = enumParam948;
+                                    enumParam = enumParam948;
                                 case Head(enumParam949):
-                                    var15 = enumParam949;
+                                    enumParam = enumParam949;
                                 case Aspect(enumParam950):
-                                    var15 = enumParam950;
+                                    enumParam = enumParam950;
                                 case BossRushStatueUnlock(enumParam951):
-                                    var15 = enumParam951;
+                                    enumParam = enumParam951;
                             }
-                            i._itemData = dataItem.byId.get(var15);
+                            i._itemData = dataItem.byId.get(enumParam);
                         }
-                        var var478: Bool;
+                        var flag11: Bool;
                         if (i._itemData.tier1 != rpTier3) {
                             if (i._itemData == null) {
                                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 var iKind: tool.InventItemKind = i.kind;
-                                var var15: String;
+                                var enumParam: String;
                                 switch (iKind) {
                                     case Weapon(enumParam940):
-                                        var15 = enumParam940;
+                                        enumParam = enumParam940;
                                     case Active(enumParam941):
-                                        var15 = enumParam941;
+                                        enumParam = enumParam941;
                                     case Talisman(enumParam942):
-                                        var15 = enumParam942;
+                                        enumParam = enumParam942;
                                     case BagItem(enumParam943):
-                                        var15 = enumParam943;
+                                        enumParam = enumParam943;
                                     case __D_Passive:
-                                        var15 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam944):
-                                        var15 = enumParam944;
+                                        enumParam = enumParam944;
                                     case PreciousLoot(enumParam945):
-                                        var15 = enumParam945;
+                                        enumParam = enumParam945;
                                     case Meta(enumParam946):
-                                        var15 = enumParam946;
+                                        enumParam = enumParam946;
                                     case Perk(enumParam947):
-                                        var15 = enumParam947;
+                                        enumParam = enumParam947;
                                     case Skin(enumParam948):
-                                        var15 = enumParam948;
+                                        enumParam = enumParam948;
                                     case Head(enumParam949):
-                                        var15 = enumParam949;
+                                        enumParam = enumParam949;
                                     case Aspect(enumParam950):
-                                        var15 = enumParam950;
+                                        enumParam = enumParam950;
                                     case BossRushStatueUnlock(enumParam951):
-                                        var15 = enumParam951;
+                                        enumParam = enumParam951;
                                 }
-                                i._itemData = dataItem.byId.get(var15);
+                                i._itemData = dataItem.byId.get(enumParam);
                             }
-                            var478 = i._itemData.tier2 == rpTier3;
+                            flag11 = i._itemData.tier2 == rpTier3;
                         } else {
-                            var478 = true;
+                            flag11 = true;
                         }
-                        var var37: Bool;
-                        if (var478) {
+                        var flag12: Bool;
+                        if (flag11) {
                             var rpTier4 = "Tactic";
                             if (i._itemData == null) {
                                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 var iKind: tool.InventItemKind = i.kind;
-                                var var15: String;
+                                var enumParam: String;
                                 switch (iKind) {
                                     case Weapon(enumParam940):
-                                        var15 = enumParam940;
+                                        enumParam = enumParam940;
                                     case Active(enumParam941):
-                                        var15 = enumParam941;
+                                        enumParam = enumParam941;
                                     case Talisman(enumParam942):
-                                        var15 = enumParam942;
+                                        enumParam = enumParam942;
                                     case BagItem(enumParam943):
-                                        var15 = enumParam943;
+                                        enumParam = enumParam943;
                                     case __D_Passive:
-                                        var15 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam944):
-                                        var15 = enumParam944;
+                                        enumParam = enumParam944;
                                     case PreciousLoot(enumParam945):
-                                        var15 = enumParam945;
+                                        enumParam = enumParam945;
                                     case Meta(enumParam946):
-                                        var15 = enumParam946;
+                                        enumParam = enumParam946;
                                     case Perk(enumParam947):
-                                        var15 = enumParam947;
+                                        enumParam = enumParam947;
                                     case Skin(enumParam948):
-                                        var15 = enumParam948;
+                                        enumParam = enumParam948;
                                     case Head(enumParam949):
-                                        var15 = enumParam949;
+                                        enumParam = enumParam949;
                                     case Aspect(enumParam950):
-                                        var15 = enumParam950;
+                                        enumParam = enumParam950;
                                     case BossRushStatueUnlock(enumParam951):
-                                        var15 = enumParam951;
+                                        enumParam = enumParam951;
                                 }
-                                i._itemData = dataItem.byId.get(var15);
+                                i._itemData = dataItem.byId.get(enumParam);
                             }
                             if (i._itemData.tier1 != rpTier4) {
                                 if (i._itemData == null) {
                                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                     var iKind: tool.InventItemKind = i.kind;
-                                    var var15: String;
+                                    var enumParam: String;
                                     switch (iKind) {
                                         case Weapon(enumParam940):
-                                            var15 = enumParam940;
+                                            enumParam = enumParam940;
                                         case Active(enumParam941):
-                                            var15 = enumParam941;
+                                            enumParam = enumParam941;
                                         case Talisman(enumParam942):
-                                            var15 = enumParam942;
+                                            enumParam = enumParam942;
                                         case BagItem(enumParam943):
-                                            var15 = enumParam943;
+                                            enumParam = enumParam943;
                                         case __D_Passive:
-                                            var15 = null;
+                                            enumParam = null;
                                         case Consumable(enumParam944):
-                                            var15 = enumParam944;
+                                            enumParam = enumParam944;
                                         case PreciousLoot(enumParam945):
-                                            var15 = enumParam945;
+                                            enumParam = enumParam945;
                                         case Meta(enumParam946):
-                                            var15 = enumParam946;
+                                            enumParam = enumParam946;
                                         case Perk(enumParam947):
-                                            var15 = enumParam947;
+                                            enumParam = enumParam947;
                                         case Skin(enumParam948):
-                                            var15 = enumParam948;
+                                            enumParam = enumParam948;
                                         case Head(enumParam949):
-                                            var15 = enumParam949;
+                                            enumParam = enumParam949;
                                         case Aspect(enumParam950):
-                                            var15 = enumParam950;
+                                            enumParam = enumParam950;
                                         case BossRushStatueUnlock(enumParam951):
-                                            var15 = enumParam951;
+                                            enumParam = enumParam951;
                                     }
-                                    i._itemData = dataItem.byId.get(var15);
+                                    i._itemData = dataItem.byId.get(enumParam);
                                 }
-                                var37 = i._itemData.tier2 == rpTier4;
+                                flag12 = i._itemData.tier2 == rpTier4;
                             } else {
-                                var37 = true;
+                                flag12 = true;
                             }
                         } else {
-                            var37 = false;
+                            flag12 = false;
                         }
-                        if (var37) {
-                            var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR} / {Tactique@TA}", null)));
+                        if (flag12) {
+                            str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR} / {Tactique@TA}", null)));
                         } else {
                             var rpTier5 = "Brutality";
                             if (i._itemData == null) {
                                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 var iKind: tool.InventItemKind = i.kind;
-                                var var15: String;
+                                var enumParam: String;
                                 switch (iKind) {
                                     case Weapon(enumParam940):
-                                        var15 = enumParam940;
+                                        enumParam = enumParam940;
                                     case Active(enumParam941):
-                                        var15 = enumParam941;
+                                        enumParam = enumParam941;
                                     case Talisman(enumParam942):
-                                        var15 = enumParam942;
+                                        enumParam = enumParam942;
                                     case BagItem(enumParam943):
-                                        var15 = enumParam943;
+                                        enumParam = enumParam943;
                                     case __D_Passive:
-                                        var15 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam944):
-                                        var15 = enumParam944;
+                                        enumParam = enumParam944;
                                     case PreciousLoot(enumParam945):
-                                        var15 = enumParam945;
+                                        enumParam = enumParam945;
                                     case Meta(enumParam946):
-                                        var15 = enumParam946;
+                                        enumParam = enumParam946;
                                     case Perk(enumParam947):
-                                        var15 = enumParam947;
+                                        enumParam = enumParam947;
                                     case Skin(enumParam948):
-                                        var15 = enumParam948;
+                                        enumParam = enumParam948;
                                     case Head(enumParam949):
-                                        var15 = enumParam949;
+                                        enumParam = enumParam949;
                                     case Aspect(enumParam950):
-                                        var15 = enumParam950;
+                                        enumParam = enumParam950;
                                     case BossRushStatueUnlock(enumParam951):
-                                        var15 = enumParam951;
+                                        enumParam = enumParam951;
                                 }
-                                i._itemData = dataItem.byId.get(var15);
+                                i._itemData = dataItem.byId.get(enumParam);
                             }
-                            var var38: Bool;
+                            var flag13: Bool;
                             if (i._itemData.tier1 != rpTier5) {
                                 if (i._itemData == null) {
                                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                     var iKind: tool.InventItemKind = i.kind;
-                                    var var15: String;
+                                    var enumParam: String;
                                     switch (iKind) {
                                         case Weapon(enumParam940):
-                                            var15 = enumParam940;
+                                            enumParam = enumParam940;
                                         case Active(enumParam941):
-                                            var15 = enumParam941;
+                                            enumParam = enumParam941;
                                         case Talisman(enumParam942):
-                                            var15 = enumParam942;
+                                            enumParam = enumParam942;
                                         case BagItem(enumParam943):
-                                            var15 = enumParam943;
+                                            enumParam = enumParam943;
                                         case __D_Passive:
-                                            var15 = null;
+                                            enumParam = null;
                                         case Consumable(enumParam944):
-                                            var15 = enumParam944;
+                                            enumParam = enumParam944;
                                         case PreciousLoot(enumParam945):
-                                            var15 = enumParam945;
+                                            enumParam = enumParam945;
                                         case Meta(enumParam946):
-                                            var15 = enumParam946;
+                                            enumParam = enumParam946;
                                         case Perk(enumParam947):
-                                            var15 = enumParam947;
+                                            enumParam = enumParam947;
                                         case Skin(enumParam948):
-                                            var15 = enumParam948;
+                                            enumParam = enumParam948;
                                         case Head(enumParam949):
-                                            var15 = enumParam949;
+                                            enumParam = enumParam949;
                                         case Aspect(enumParam950):
-                                            var15 = enumParam950;
+                                            enumParam = enumParam950;
                                         case BossRushStatueUnlock(enumParam951):
-                                            var15 = enumParam951;
+                                            enumParam = enumParam951;
                                     }
-                                    i._itemData = dataItem.byId.get(var15);
+                                    i._itemData = dataItem.byId.get(enumParam);
                                 }
-                                var38 = i._itemData.tier2 == rpTier5;
+                                flag13 = i._itemData.tier2 == rpTier5;
                             } else {
-                                var38 = true;
+                                flag13 = true;
                             }
-                            if (var38) {
+                            if (flag13) {
                                 var rpTier6 = "Survival";
                                 if (i._itemData == null) {
                                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                     var iKind: tool.InventItemKind = i.kind;
-                                    var var15: String;
+                                    var enumParam: String;
                                     switch (iKind) {
                                         case Weapon(enumParam940):
-                                            var15 = enumParam940;
+                                            enumParam = enumParam940;
                                         case Active(enumParam941):
-                                            var15 = enumParam941;
+                                            enumParam = enumParam941;
                                         case Talisman(enumParam942):
-                                            var15 = enumParam942;
+                                            enumParam = enumParam942;
                                         case BagItem(enumParam943):
-                                            var15 = enumParam943;
+                                            enumParam = enumParam943;
                                         case __D_Passive:
-                                            var15 = null;
+                                            enumParam = null;
                                         case Consumable(enumParam944):
-                                            var15 = enumParam944;
+                                            enumParam = enumParam944;
                                         case PreciousLoot(enumParam945):
-                                            var15 = enumParam945;
+                                            enumParam = enumParam945;
                                         case Meta(enumParam946):
-                                            var15 = enumParam946;
+                                            enumParam = enumParam946;
                                         case Perk(enumParam947):
-                                            var15 = enumParam947;
+                                            enumParam = enumParam947;
                                         case Skin(enumParam948):
-                                            var15 = enumParam948;
+                                            enumParam = enumParam948;
                                         case Head(enumParam949):
-                                            var15 = enumParam949;
+                                            enumParam = enumParam949;
                                         case Aspect(enumParam950):
-                                            var15 = enumParam950;
+                                            enumParam = enumParam950;
                                         case BossRushStatueUnlock(enumParam951):
-                                            var15 = enumParam951;
+                                            enumParam = enumParam951;
                                     }
-                                    i._itemData = dataItem.byId.get(var15);
+                                    i._itemData = dataItem.byId.get(enumParam);
                                 }
                                 if (i._itemData.tier1 != rpTier6) {
                                     if (i._itemData == null) {
                                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                         var iKind: tool.InventItemKind = i.kind;
-                                        var var15: String;
+                                        var enumParam: String;
                                         switch (iKind) {
                                             case Weapon(enumParam940):
-                                                var15 = enumParam940;
+                                                enumParam = enumParam940;
                                             case Active(enumParam941):
-                                                var15 = enumParam941;
+                                                enumParam = enumParam941;
                                             case Talisman(enumParam942):
-                                                var15 = enumParam942;
+                                                enumParam = enumParam942;
                                             case BagItem(enumParam943):
-                                                var15 = enumParam943;
+                                                enumParam = enumParam943;
                                             case __D_Passive:
-                                                var15 = null;
+                                                enumParam = null;
                                             case Consumable(enumParam944):
-                                                var15 = enumParam944;
+                                                enumParam = enumParam944;
                                             case PreciousLoot(enumParam945):
-                                                var15 = enumParam945;
+                                                enumParam = enumParam945;
                                             case Meta(enumParam946):
-                                                var15 = enumParam946;
+                                                enumParam = enumParam946;
                                             case Perk(enumParam947):
-                                                var15 = enumParam947;
+                                                enumParam = enumParam947;
                                             case Skin(enumParam948):
-                                                var15 = enumParam948;
+                                                enumParam = enumParam948;
                                             case Head(enumParam949):
-                                                var15 = enumParam949;
+                                                enumParam = enumParam949;
                                             case Aspect(enumParam950):
-                                                var15 = enumParam950;
+                                                enumParam = enumParam950;
                                             case BossRushStatueUnlock(enumParam951):
-                                                var15 = enumParam951;
+                                                enumParam = enumParam951;
                                         }
-                                        i._itemData = dataItem.byId.get(var15);
+                                        i._itemData = dataItem.byId.get(enumParam);
                                     }
-                                    var40 = i._itemData.tier2 == rpTier6;
+                                    n2 = i._itemData.tier2 == rpTier6;
                                 } else {
-                                    var40 = true;
+                                    n2 = true;
                                 }
                             } else {
-                                var40 = false;
+                                n2 = false;
                             }
-                            if (var40) {
-                                var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR} / {Survie@SU}", null)));
+                            if (n2) {
+                                str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR} / {Survie@SU}", null)));
                             } else {
                                 var rpTier7 = "Tactic";
                                 if (i._itemData == null) {
                                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                     var iKind: tool.InventItemKind = i.kind;
-                                    var var15: String;
+                                    var enumParam: String;
                                     switch (iKind) {
                                         case Weapon(enumParam940):
-                                            var15 = enumParam940;
+                                            enumParam = enumParam940;
                                         case Active(enumParam941):
-                                            var15 = enumParam941;
+                                            enumParam = enumParam941;
                                         case Talisman(enumParam942):
-                                            var15 = enumParam942;
+                                            enumParam = enumParam942;
                                         case BagItem(enumParam943):
-                                            var15 = enumParam943;
+                                            enumParam = enumParam943;
                                         case __D_Passive:
-                                            var15 = null;
+                                            enumParam = null;
                                         case Consumable(enumParam944):
-                                            var15 = enumParam944;
+                                            enumParam = enumParam944;
                                         case PreciousLoot(enumParam945):
-                                            var15 = enumParam945;
+                                            enumParam = enumParam945;
                                         case Meta(enumParam946):
-                                            var15 = enumParam946;
+                                            enumParam = enumParam946;
                                         case Perk(enumParam947):
-                                            var15 = enumParam947;
+                                            enumParam = enumParam947;
                                         case Skin(enumParam948):
-                                            var15 = enumParam948;
+                                            enumParam = enumParam948;
                                         case Head(enumParam949):
-                                            var15 = enumParam949;
+                                            enumParam = enumParam949;
                                         case Aspect(enumParam950):
-                                            var15 = enumParam950;
+                                            enumParam = enumParam950;
                                         case BossRushStatueUnlock(enumParam951):
-                                            var15 = enumParam951;
+                                            enumParam = enumParam951;
                                     }
-                                    i._itemData = dataItem.byId.get(var15);
+                                    i._itemData = dataItem.byId.get(enumParam);
                                 }
-                                var var41: Bool;
+                                var flag9: Bool;
                                 if (i._itemData.tier1 != rpTier7) {
                                     if (i._itemData == null) {
                                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                         var iKind: tool.InventItemKind = i.kind;
-                                        var var15: String;
+                                        var enumParam: String;
                                         switch (iKind) {
                                             case Weapon(enumParam940):
-                                                var15 = enumParam940;
+                                                enumParam = enumParam940;
                                             case Active(enumParam941):
-                                                var15 = enumParam941;
+                                                enumParam = enumParam941;
                                             case Talisman(enumParam942):
-                                                var15 = enumParam942;
+                                                enumParam = enumParam942;
                                             case BagItem(enumParam943):
-                                                var15 = enumParam943;
+                                                enumParam = enumParam943;
                                             case __D_Passive:
-                                                var15 = null;
+                                                enumParam = null;
                                             case Consumable(enumParam944):
-                                                var15 = enumParam944;
+                                                enumParam = enumParam944;
                                             case PreciousLoot(enumParam945):
-                                                var15 = enumParam945;
+                                                enumParam = enumParam945;
                                             case Meta(enumParam946):
-                                                var15 = enumParam946;
+                                                enumParam = enumParam946;
                                             case Perk(enumParam947):
-                                                var15 = enumParam947;
+                                                enumParam = enumParam947;
                                             case Skin(enumParam948):
-                                                var15 = enumParam948;
+                                                enumParam = enumParam948;
                                             case Head(enumParam949):
-                                                var15 = enumParam949;
+                                                enumParam = enumParam949;
                                             case Aspect(enumParam950):
-                                                var15 = enumParam950;
+                                                enumParam = enumParam950;
                                             case BossRushStatueUnlock(enumParam951):
-                                                var15 = enumParam951;
+                                                enumParam = enumParam951;
                                         }
-                                        i._itemData = dataItem.byId.get(var15);
+                                        i._itemData = dataItem.byId.get(enumParam);
                                     }
-                                    var41 = i._itemData.tier2 == rpTier7;
+                                    flag9 = i._itemData.tier2 == rpTier7;
                                 } else {
-                                    var41 = true;
+                                    flag9 = true;
                                 }
-                                var var42: Bool;
-                                if (var41) {
+                                var flag14: Bool;
+                                if (flag9) {
                                     var rpTier8 = "Survival";
                                     if (i._itemData == null) {
                                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                         var iKind: tool.InventItemKind = i.kind;
-                                        var var15: String;
+                                        var enumParam: String;
                                         switch (iKind) {
                                             case Weapon(enumParam940):
-                                                var15 = enumParam940;
+                                                enumParam = enumParam940;
                                             case Active(enumParam941):
-                                                var15 = enumParam941;
+                                                enumParam = enumParam941;
                                             case Talisman(enumParam942):
-                                                var15 = enumParam942;
+                                                enumParam = enumParam942;
                                             case BagItem(enumParam943):
-                                                var15 = enumParam943;
+                                                enumParam = enumParam943;
                                             case __D_Passive:
-                                                var15 = null;
+                                                enumParam = null;
                                             case Consumable(enumParam944):
-                                                var15 = enumParam944;
+                                                enumParam = enumParam944;
                                             case PreciousLoot(enumParam945):
-                                                var15 = enumParam945;
+                                                enumParam = enumParam945;
                                             case Meta(enumParam946):
-                                                var15 = enumParam946;
+                                                enumParam = enumParam946;
                                             case Perk(enumParam947):
-                                                var15 = enumParam947;
+                                                enumParam = enumParam947;
                                             case Skin(enumParam948):
-                                                var15 = enumParam948;
+                                                enumParam = enumParam948;
                                             case Head(enumParam949):
-                                                var15 = enumParam949;
+                                                enumParam = enumParam949;
                                             case Aspect(enumParam950):
-                                                var15 = enumParam950;
+                                                enumParam = enumParam950;
                                             case BossRushStatueUnlock(enumParam951):
-                                                var15 = enumParam951;
+                                                enumParam = enumParam951;
                                         }
-                                        i._itemData = dataItem.byId.get(var15);
+                                        i._itemData = dataItem.byId.get(enumParam);
                                     }
                                     if (i._itemData.tier1 != rpTier8) {
                                         if (i._itemData == null) {
                                             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var iKind: tool.InventItemKind = i.kind;
-                                            var var15: String;
+                                            var enumParam: String;
                                             switch (iKind) {
                                                 case Weapon(enumParam940):
-                                                    var15 = enumParam940;
+                                                    enumParam = enumParam940;
                                                 case Active(enumParam941):
-                                                    var15 = enumParam941;
+                                                    enumParam = enumParam941;
                                                 case Talisman(enumParam942):
-                                                    var15 = enumParam942;
+                                                    enumParam = enumParam942;
                                                 case BagItem(enumParam943):
-                                                    var15 = enumParam943;
+                                                    enumParam = enumParam943;
                                                 case __D_Passive:
-                                                    var15 = null;
+                                                    enumParam = null;
                                                 case Consumable(enumParam944):
-                                                    var15 = enumParam944;
+                                                    enumParam = enumParam944;
                                                 case PreciousLoot(enumParam945):
-                                                    var15 = enumParam945;
+                                                    enumParam = enumParam945;
                                                 case Meta(enumParam946):
-                                                    var15 = enumParam946;
+                                                    enumParam = enumParam946;
                                                 case Perk(enumParam947):
-                                                    var15 = enumParam947;
+                                                    enumParam = enumParam947;
                                                 case Skin(enumParam948):
-                                                    var15 = enumParam948;
+                                                    enumParam = enumParam948;
                                                 case Head(enumParam949):
-                                                    var15 = enumParam949;
+                                                    enumParam = enumParam949;
                                                 case Aspect(enumParam950):
-                                                    var15 = enumParam950;
+                                                    enumParam = enumParam950;
                                                 case BossRushStatueUnlock(enumParam951):
-                                                    var15 = enumParam951;
+                                                    enumParam = enumParam951;
                                             }
-                                            i._itemData = dataItem.byId.get(var15);
+                                            i._itemData = dataItem.byId.get(enumParam);
                                         }
-                                        var42 = i._itemData.tier2 == rpTier8;
+                                        flag14 = i._itemData.tier2 == rpTier8;
                                     } else {
-                                        var42 = true;
+                                        flag14 = true;
                                     }
                                 } else {
-                                    var42 = false;
+                                    flag14 = false;
                                 }
-                                if (var42) {
-                                    var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Tactique@TA} / {Survie@SU}", null)));
+                                if (flag14) {
+                                    str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Tactique@TA} / {Survie@SU}", null)));
                                 } else {
-                                    var107 = Lang.getGroupName(cast(i.getGroup(), Int));
+                                    str = Lang.getGroupName(cast(i.getGroup(), Int));
                                 }
                             }
                         }
@@ -1248,7 +1248,7 @@ class CollectorPanel extends Process {
                 }
             }
         }
-        var title: Text = Assets.makeText(var107, null, true, fTitle);
+        var title: Text = Assets.makeText(str, null, true, fTitle);
         var zzSmooth1: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (flow != null) {
@@ -1271,13 +1271,13 @@ class CollectorPanel extends Process {
         line1.alpha = cast(v02, Float);
         var desc: Text = Assets.makeText(i.getGameplayDesc(null), null, true, flow);
         var fLore: h2d.Flow = new h2d.Flow(flow);
-        var var790: String;
+        var str2: String;
         if ((cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).ambiantDesc != null) {
-            var790 = Lang.t.get((cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).ambiantDesc, null);
+            str2 = Lang.t.get((cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).ambiantDesc, null);
         } else {
-            var790 = Lang.t.untranslated("");
+            str2 = Lang.t.untranslated("");
         }
-        var lore: Text = Assets.makeText(var790, Text.COLORS.get("ST"), true, fLore);
+        var lore: Text = Assets.makeText(str2, Text.COLORS.get("ST"), true, fLore);
         var zzSmooth2: Null<Bool> = null;
         var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (flow != null) {
@@ -1305,46 +1305,46 @@ class CollectorPanel extends Process {
             if (item.commonProps.reqItem != null && !user.itemMeta.hasUnlockedItem(item.commonProps.reqItem)) {
                 status.set_text(GetText.inlineL113(Lang.t, "{Verrouillé@LO} : débloquer \"::name::\"", { _name: Lang.t.get((item.commonProps : Data.Item_commonProps).reqItem.name, null) }));
             } else {
-                var var890: Bool;
+                var flag15: Bool;
                 if ((cast item : Data.Item).dlc != null) {
                     var itemDlc: String = item.dlc;
-                    var var848: Bool;
+                    var flag16: Bool;
                     if (itemDlc != null) {
                         var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(itemDlc);
                         if (tool.DLC.installMaskCacheDirty) {
-                            var var75: Int = 0;
-                            var var76: Int = 1;
-                            for (var83 in Type.allEnums(tool.DLCId)) {
-                                var steamId: Int = tool.DLC.getSteamId(var83);
-                                var isDlcInstalled2: Bool = Api.isDlcInstalled(steamId);
-                                if (isDlcInstalled2) {
-                                    var75 = var75 | var76;
+                            var installMask: Int = 0;
+                            var n3: Int = 1;
+                            for (allEnum in Type.allEnums(tool.DLCId)) {
+                                var steamId: Int = tool.DLC.getSteamId(allEnum);
+                                var isDlcInstalled: Bool = Api.isDlcInstalled(steamId);
+                                if (isDlcInstalled) {
+                                    installMask = installMask | n3;
                                 }
-                                var76 = var76 << 1;
+                                n3 = n3 << 1;
                             }
-                            tool.DLC.installMask = var75;
+                            tool.DLC.installMask = installMask;
                             tool.DLC.installMaskCacheDirty = false;
                         }
                         switch (enumFromCdbId) {
                             case RiseOfTheGiant:
-                                var848 = tool.DLC.installMask & 1 != 0;
+                                flag16 = tool.DLC.installMask & 1 != 0;
                             case BadSeed:
-                                var848 = tool.DLC.installMask & 2 != 0;
+                                flag16 = tool.DLC.installMask & 2 != 0;
                             case FatalFalls:
-                                var848 = tool.DLC.installMask & 4 != 0;
+                                flag16 = tool.DLC.installMask & 4 != 0;
                             case TheQueenAndTheSea:
-                                var848 = tool.DLC.installMask & 8 != 0;
+                                flag16 = tool.DLC.installMask & 8 != 0;
                             case Purple:
-                                var848 = tool.DLC.installMask & 16 != 0;
+                                flag16 = tool.DLC.installMask & 16 != 0;
                         }
                     } else {
-                        var848 = true;
+                        flag16 = true;
                     }
-                    var890 = !var848;
+                    flag15 = !flag16;
                 } else {
-                    var890 = false;
+                    flag15 = false;
                 }
-                if (var890) {
+                if (flag15) {
                     var dlcEnum: tool.DLCId = tool.DLC.getEnumFromCdbId(item.dlc);
                     status.set_text(GetText.inlineL113(Lang.t, "{Locked@LO}: requires DLC ::dlcName:: || DLC possession warning", { _dlcName: tool.DLC.getDLCName(dlcEnum) }));
                 } else {
@@ -1365,69 +1365,69 @@ class CollectorPanel extends Process {
             }
         }
         return () -> {
-        var var6: Int = Std.int(this.get_pixelScale() * 5.0);
-        fTitle.set_paddingLeft(var6);
-        var var40: Int = Std.int(cast(flow.minHeight, Int) * 0.15);
-        fTitle.set_minHeight(var40);
+        var n4: Int = Std.int(this.get_pixelScale() * 5.0);
+        fTitle.set_paddingLeft(n4);
+        var n2: Int = Std.int(cast(flow.minHeight, Int) * 0.15);
+        fTitle.set_minHeight(n2);
         fTitle.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var maxWidth2: Int = cast(flow.maxWidth, Int);
-        var var49: Int = fTitle.paddingLeft * 2;
-            var width:Float = maxWidth2 - var49;
+        var n5: Int = fTitle.paddingLeft * 2;
+            var width:Float = maxWidth2 - n5;
         title.maxWidthWanted = width;
         title.onResize();
         title.onResize();
         fTitle.reflow();
         var maxWidth5: Null<Int> = flow.maxWidth;
-        var var60: Float = this.get_pixelScale() * 6.0;
-        var var61: Int = cast(maxWidth5, Int);
-        var var62: Int = Std.int(var60);
-        var rpPos: Float = var61 - var62;
+        var value: Float = this.get_pixelScale() * 6.0;
+        var maxWidth: Int = cast(maxWidth5, Int);
+        var value2: Int = Std.int(value);
+        var rpPos: Float = maxWidth - value2;
         line1.scaleX = rpPos;
         var pixelScale: Float = this.get_pixelScale();
         var rpPos2: Float = pixelScale;
         line1.scaleY = rpPos2;
-        var var77: Int = Std.int(this.get_pixelScale() * 3.0);
-        flow.getProperties(line1).paddingLeft = var77;
-        var var84: Int = Std.int(this.get_pixelScale() * 5.0);
-        flow.getProperties(desc).paddingLeft = var84;
-        var var93: Int = Std.int(cast(flow.minHeight, Int) * 0.4);
-        flow.getProperties(desc).minHeight = var93;
+        var paddingLeft2: Int = Std.int(this.get_pixelScale() * 3.0);
+        flow.getProperties(line1).paddingLeft = paddingLeft2;
+        var paddingLeft: Int = Std.int(this.get_pixelScale() * 5.0);
+        flow.getProperties(desc).paddingLeft = paddingLeft;
+        var minHeight: Int = Std.int(cast(flow.minHeight, Int) * 0.4);
+        flow.getProperties(desc).minHeight = minHeight;
         var maxWidth3: Int = cast(flow.maxWidth, Int);
-        var var103: Int = flow.getProperties(desc).paddingLeft * 2;
-            var width:Float = maxWidth3 - var103;
+        var n6: Int = flow.getProperties(desc).paddingLeft * 2;
+            var width:Float = maxWidth3 - n6;
         desc.maxWidthWanted = width;
         desc.onResize();
         desc.onResize();
-        var var113: Int = Std.int(this.get_pixelScale() * 5.0);
-        fLore.set_paddingLeft(var113);
-        var var121: Int = Std.int(cast(flow.minHeight, Int) * 0.25);
-        fLore.set_minHeight(var121);
+        var n7: Int = Std.int(this.get_pixelScale() * 5.0);
+        fLore.set_paddingLeft(n7);
+        var n8: Int = Std.int(cast(flow.minHeight, Int) * 0.25);
+        fLore.set_minHeight(n8);
         fLore.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
         var maxWidth6: Int = cast(flow.maxWidth, Int);
-        var var132: Int = fLore.paddingLeft * 2;
-            var width:Float = maxWidth6 - var132;
+        var n9: Int = fLore.paddingLeft * 2;
+            var width:Float = maxWidth6 - n9;
         lore.maxWidthWanted = width;
         lore.onResize();
         lore.onResize();
         fLore.reflow();
         var maxWidth7: Null<Int> = flow.maxWidth;
-        var var144: Float = this.get_pixelScale() * 6.0;
-        var var145: Int = cast(maxWidth7, Int);
-        var var146: Int = Std.int(var144);
-        var rpPos3: Float = var145 - var146;
+        var value3: Float = this.get_pixelScale() * 6.0;
+        var maxWidth8: Int = cast(maxWidth7, Int);
+        var value4: Int = Std.int(value3);
+        var rpPos3: Float = maxWidth8 - value4;
         line2.scaleX = rpPos3;
         var pixelScale2: Float = this.get_pixelScale();
         var rpPos4: Float = pixelScale2;
         line2.scaleY = rpPos4;
-        var var163: Int = Std.int(this.get_pixelScale() * 3.0);
-        flow.getProperties(line2).paddingLeft = var163;
-        var var171: Int = Std.int(this.get_pixelScale() * 5.0);
-        flow.getProperties(status).paddingLeft = var171;
-        var var180: Int = Std.int(cast(flow.minHeight, Int) * 0.2);
-        flow.getProperties(status).minHeight = var180;
+        var paddingLeft3: Int = Std.int(this.get_pixelScale() * 3.0);
+        flow.getProperties(line2).paddingLeft = paddingLeft3;
+        var paddingLeft4: Int = Std.int(this.get_pixelScale() * 5.0);
+        flow.getProperties(status).paddingLeft = paddingLeft4;
+        var minHeight2: Int = Std.int(cast(flow.minHeight, Int) * 0.2);
+        flow.getProperties(status).minHeight = minHeight2;
         var maxWidth4: Int = cast(flow.maxWidth, Int);
-        var var190: Int = flow.getProperties(status).paddingLeft * 2;
-            var width:Float = maxWidth4 - var190;
+        var n10: Int = flow.getProperties(status).paddingLeft * 2;
+            var width:Float = maxWidth4 - n10;
         status.maxWidthWanted = width;
         status.onResize();
         status.onResize();
@@ -1443,14 +1443,14 @@ class CollectorPanel extends Process {
         } else {
             i.setItemLevel(this.collectorNpc._level.map.lootLevel + 1);
         }
-        var canReceiveAffixes2: Bool = i.canReceiveAffixes();
+        var canReceiveAffixes: Bool = i.canReceiveAffixes();
         var tries: Int;
-        if (canReceiveAffixes2) {
+        if (canReceiveAffixes) {
             tries = 50;
             var upFinal: Int = 0;
             var rng: Rand = new Rand(pr.Game.ME.curLevel.map.seed + this.get_itemPops());
-            var var77: Int = pr.Game.ME.user.itemMeta.f_getMaxUpgradeLevel() + 1;
-            for (up in 1...var77) {
+            var n: Int = pr.Game.ME.user.itemMeta.f_getMaxUpgradeLevel() + 1;
+            for (up in 1...n) {
                 var r: Float;
                 r = (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? (pr.Game.ME.data.cgData.prctForge[up - 1] >= 0.0 ? pr.Game.ME.data.cgData.prctForge[up - 1] : (pr.Game.ME.user != null ? pr.Game.ME.user.itemMeta.f_getIngameLootRatio(up) : 0.0)) : (pr.Game.ME.user != null ? pr.Game.ME.user.itemMeta.f_getIngameLootRatio(up) : 0.0));
                 if (r <= 0.0) {
@@ -1462,33 +1462,33 @@ class CollectorPanel extends Process {
                     upFinal = up;
                 }
             }
-            var var122: Int;
+            var tries2: Int;
             do {
                 if (itemGen.generateStats(i, pr.Game.ME.user, upFinal, false, true, (null : Array<String>))) {
                     break;
                 }
-                var122 = tries;
+                tries2 = tries;
                 tries--;
-            } while (var122 > 0);
+            } while (tries2 > 0);
             if (i.canReceiveAffix("Colorless")) {
                 i.addAffix("Colorless");
             }
         }
-        var var45: Bool = i.hasTag("DualWeaponBase");
-        if (var45) {
+        var hasTag: Bool = i.hasTag("DualWeaponBase");
+        if (hasTag) {
             var otherItem: tool.InventItem = i.createPairedItem();
             otherItem.setItemLevel(i.getRawItemLevel());
-            var45 = otherItem.canReceiveAffixes();
-            if (var45) {
+            hasTag = otherItem.canReceiveAffixes();
+            if (hasTag) {
                 tries = 50;
-                var var139: Int;
+                var tries3: Int;
                 do {
                     if (itemGen.generateStats(otherItem, pr.Game.ME.user, i.getUpgradeLevel(), false, true, (null : Array<String>))) {
                         break;
                     }
-                    var139 = tries;
+                    tries3 = tries;
                     tries--;
-                } while (var139 > 0);
+                } while (tries3 > 0);
                 if (otherItem.canReceiveAffix("Colorless")) {
                     otherItem.addAffix("Colorless");
                 }
@@ -1533,15 +1533,15 @@ class CollectorPanel extends Process {
         var c1: Int = 7490464;
         var pad: Int = Std.int(this.get_pixelScale() * 10.0);
         var n: Int = 150;
-        var finalizeBorder: ((HParticle) -> Void) = function(__lam0: HParticle): Void {
-            __lam0.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
-            __lam0.colorAnimS(c0, c1, (0.3 + Math.random() * 0.5 : Float));
-            __lam0.alphaFlicker = 0.5;
-            __lam0.frictX = __lam0.frictY = 0.96 + (Math.random() * 0.020000000000000018 : Float);
-            __lam0.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            __lam0.scaleY = this.get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            __lam0.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-            __lam0.set_lifeS(0.3 + Math.random() * 0.2);
+        var finalizeBorder: ((HParticle) -> Void) = function(particle: HParticle): Void {
+            particle.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
+            particle.colorAnimS(c0, c1, (0.3 + Math.random() * 0.5 : Float));
+            particle.alphaFlicker = 0.5;
+            particle.frictX = particle.frictY = 0.96 + (Math.random() * 0.020000000000000018 : Float);
+            particle.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            particle.scaleY = this.get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            particle.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
+            particle.set_lifeS(0.3 + Math.random() * 0.2);
         };
         var p: HParticle;
         for (i in 0...n) {
@@ -1549,16 +1549,16 @@ class CollectorPanel extends Process {
             fxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
             p = this.fxPool.alloc(this.fxSb, fxTile, this.metaList.listFlow.x + r.x + pad + (r.wid - pad * 2) * i / (n - 1), r.y, (null : { var __alloc: Int; }), null);
             finalizeBorder(p);
-            var var80: Float;
-            var80 = d * i / n;
-            p.set_delayS(var80);
+            var value: Float;
+            value = d * i / n;
+            p.set_delayS(value);
             var fxTile2: tool.FxTileCache.FxTile;
             fxTile2 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
             p = this.fxPool.alloc(this.fxSb, fxTile2, this.metaList.listFlow.x + r.x + pad + (r.wid - pad * 2) * i / (n - 1), r.y + r.hei, (null : { var __alloc: Int; }), null);
             finalizeBorder(p);
-            var var127: Float;
-            var127 = d * i / n;
-            p.set_delayS(var127);
+            var value2: Float;
+            value2 = d * i / n;
+            p.set_delayS(value2);
         }
         n = 5;
         for (i in 0...n) {
@@ -1580,38 +1580,38 @@ class CollectorPanel extends Process {
         this.itemDesc.set_visible(true);
         this.itemDesc.content.removeChildren();
         var metaList2: MetaList = this.metaList;
-        var var11: ListEntry;
+        var listEntry: ListEntry;
         if (metaList2.entries.length == 0) {
-            var11 = null;
+            listEntry = null;
         } else {
-            var var14: ListEntry;
+            var entry: ListEntry;
             if (metaList2.entries[metaList2.selIndex].visible == false) {
-                var14 = null;
+                entry = null;
             } else {
-                var14 = metaList2.entries[metaList2.selIndex];
+                entry = metaList2.entries[metaList2.selIndex];
             }
-            var11 = var14;
+            listEntry = entry;
         }
-        var var17: (Void -> Void);
-        if (var11 != null) {
+        var desc: (Void -> Void);
+        if (listEntry != null) {
             var metaList3: MetaList = this.metaList;
-            var var36: ListEntry;
+            var listEntry2: ListEntry;
             if (metaList3.entries.length == 0) {
-                var36 = null;
+                listEntry2 = null;
             } else {
-                var var16: ListEntry;
+                var entry2: ListEntry;
                 if (metaList3.entries[metaList3.selIndex].visible == false) {
-                    var16 = null;
+                    entry2 = null;
                 } else {
-                    var16 = metaList3.entries[metaList3.selIndex];
+                    entry2 = metaList3.entries[metaList3.selIndex];
                 }
-                var36 = var16;
+                listEntry2 = entry2;
             }
-            var17 = this.makeDesc(var36.data, this.itemDesc.content);
+            desc = this.makeDesc(listEntry2.data, this.itemDesc.content);
         } else {
-            var17 = null;
+            desc = null;
         }
-        this.itemDesc.resizeContent = var17;
+        this.itemDesc.resizeContent = desc;
         this.itemDesc.onResize();
     }
 
@@ -1623,18 +1623,18 @@ class CollectorPanel extends Process {
         if (this.metaList.nVisibleEntries == 0) {
             return 0;
         }
-        var metaList2: MetaList = this.metaList;
+        var metaList: MetaList = this.metaList;
         var entry: ListEntry;
-        if (metaList2.entries.length == 0) {
+        if (metaList.entries.length == 0) {
             entry = null;
         } else {
-            var var10: ListEntry;
-            if (metaList2.entries[metaList2.selIndex].visible == false) {
-                var10 = null;
+            var entry2: ListEntry;
+            if (metaList.entries[metaList.selIndex].visible == false) {
+                entry2 = null;
             } else {
-                var10 = metaList2.entries[metaList2.selIndex];
+                entry2 = metaList.entries[metaList.selIndex];
             }
-            entry = var10;
+            entry = entry2;
         }
         var itemData: tool.ItemMetaManager.ItemProgress = entry.data;
         var itemId: String = entry.data.itemId;
@@ -1644,16 +1644,16 @@ class CollectorPanel extends Process {
         var done: Bool = pr.Game.ME.user.itemMeta.investOnItemProgress(itemId);
         pr.Game.ME.hero.substractCells(1);
         var cd2: Cooldown = this.cd;
-        var var82: Float = 0.05 * this.cd.baseFps;
-        var var28: Bool;
+        var value: Float = 0.05 * this.cd.baseFps;
+        var flag: Bool;
         if (cd2.fastCheck.exists(50331648)) {
-            var28 = true;
+            flag = true;
         } else {
             var rtCallback: Void->Void = null;
-            cd2._setCd(50331648, var82, false, rtCallback);
-            var28 = false;
+            cd2._setCd(50331648, value, false, rtCallback);
+            flag = false;
         }
-        if (!var28 || done) {
+        if (!flag || done) {
             var sb: Bar = entry.stateBar;
             var from: h2d.col.Point = this.root.globalToLocal(this.cellCount.icon.localToGlobal(null));
             var to: h2d.col.Point = this.root.globalToLocal(sb.localToGlobal(null));
@@ -1691,60 +1691,60 @@ class CollectorPanel extends Process {
                 this.controller.manualLock = true;
             }
             _tween.onEnd = function():Void {
-            var leftFlow2: h2d.Flow = this.leftFlow;
-            var t = leftFlow2.globalToLocal(sb.localToGlobal(new h2d.col.Point(sb.padX + sb.innerWid * sb.primaryPos.to, sb.padY)));
+            var leftFlow: h2d.Flow = this.leftFlow;
+            var t = leftFlow.globalToLocal(sb.localToGlobal(new h2d.col.Point(sb.padX + sb.innerWid * sb.primaryPos.to, sb.padY)));
             for (i in 0...20) {
                 var assetsFxTile: tool.FxTileCache;
                 assetsFxTile = Assets.fxTile;
-                var var21: tool.FxTileCache.FxTile;
-                var21 = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
+                var fxDotWhite: tool.FxTileCache.FxTile;
+                fxDotWhite = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
                 var tX: Float;
                 tX = t.x;
                 var tY: Float;
                 tY = t.y;
-                var var73: Bar;
-                var73 = sb;
-                var innerHei2: Int;
-                innerHei2 = var73.innerHei;
-                var var78: Float;
-                var78 = tY + innerHei2 / 20.0 * i;
-                var var81: Float;
-                var81 = Math.random() * 3.0;
+                var sb2: Bar;
+                sb2 = sb;
+                var innerHei: Int;
+                innerHei = sb2.innerHei;
+                var value2: Float;
+                value2 = tY + innerHei / 20.0 * i;
+                var value3: Float;
+                value3 = Math.random() * 3.0;
                 var p: HParticle;
-                p = this.fxPool.alloc(this.fxSb, var21, tX, var78 + var81, (null:{var __alloc:Int;}), null);
+                p = this.fxPool.alloc(this.fxSb, fxDotWhite, tX, value2 + value3, (null:{var __alloc:Int;}), null);
                 var get2: Int;
                 get2 = cast(Text.COLORS.get("CE"), Int);
                 var rtFactor = 1.0;
-                var var90: Float;
+                var value4: Float;
                 var rtWhitevar90 = 16777215;
-                var90 = (rtWhitevar90 >>> 16 : UInt);
-                var var41: Float;
-                var41 = (get2 >>> 16 : UInt);
-                var var31: Float;
-                var31 = var90 + (var41 - var90) * rtFactor;
-                p.r = Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) / 255.0;
-                var var108: Float;
+                value4 = (rtWhitevar90 >>> 16 : UInt);
+                var value5: Float;
+                value5 = (get2 >>> 16 : UInt);
+                var value6: Float;
+                value6 = value4 + (value5 - value4) * rtFactor;
+                p.r = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
+                var value7: Float;
                 var rtWhitevar108 = 16777215;
-                var108 = (rtWhitevar108 >>> 8 & 255 : UInt);
-                var var43: Float;
-                var43 = (get2 >>> 8 & 255 : UInt);
-                var var115: Float;
-                var115 = var108 + (var43 - var108) * rtFactor;
-                p.g = Std.int((var115 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0))) / 255.0;
-                var var127: Float;
+                value7 = (rtWhitevar108 >>> 8 & 255 : UInt);
+                var value8: Float;
+                value8 = (get2 >>> 8 & 255 : UInt);
+                var value9: Float;
+                value9 = value7 + (value8 - value7) * rtFactor;
+                p.g = Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) / 255.0;
+                var value10: Float;
                 var rtWhitevar127 = 16777215;
-                var127 = (rtWhitevar127 & 255 : UInt);
-                var var45: Float;
-                var45 = (get2 & 255 : UInt);
-                var var132: Float;
-                var132 = var127 + (var45 - var127) * rtFactor;
-                p.b = Std.int((var132 > 0.0 ? var132 + 0.5 : (var132 < 0.0 ? var132 - 0.5 : 0.0))) / 255.0;
+                value10 = (rtWhitevar127 & 255 : UInt);
+                var value11: Float;
+                value11 = (get2 & 255 : UInt);
+                var value12: Float;
+                value12 = value10 + (value11 - value10) * rtFactor;
+                p.b = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
                 p.dx = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
                 p.dy = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
-                var var167: CollectorPanel;
-                var167 = this;
+                var this2: CollectorPanel;
+                this2 = this;
                 var pixelScale: (Void -> Float);
-                p.scaleX = p.scaleY = var167.get_pixelScale();
+                p.scaleX = p.scaleY = this2.get_pixelScale();
                 p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
             }
             if (icon != null && icon.parent != null) {
@@ -1763,20 +1763,20 @@ class CollectorPanel extends Process {
     }
 
     public function completeFx(data: tool.ItemMetaManager.ItemProgress): Float {
-        var metaList2: MetaList = this.metaList;
-        var var8: ListEntry;
-        if (metaList2.entries.length == 0) {
-            var8 = null;
+        var metaList: MetaList = this.metaList;
+        var listEntry: ListEntry;
+        if (metaList.entries.length == 0) {
+            listEntry = null;
         } else {
-            var var12: ListEntry;
-            if (metaList2.entries[metaList2.selIndex].visible == false) {
-                var12 = null;
+            var entry: ListEntry;
+            if (metaList.entries[metaList.selIndex].visible == false) {
+                entry = null;
             } else {
-                var12 = metaList2.entries[metaList2.selIndex];
+                entry = metaList.entries[metaList.selIndex];
             }
-            var8 = var12;
+            listEntry = entry;
         }
-        var r: { var hei: Int; var wid: Int; var x: Float; var y: Float; } = this.getEntryRect(var8);
+        var r: { var hei: Int; var wid: Int; var x: Float; var y: Float; } = this.getEntryRect(listEntry);
         var d: Float = 0.38;
         var c0: Int = 7395836;
         var c1: Int = 13391904;
@@ -1789,59 +1789,59 @@ class CollectorPanel extends Process {
             for (i in 0...n) {
                 var fxTile: tool.FxTileCache.FxTile;
                 fxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxDotLarge", (null : ((Int) -> Int)), null));
-                var var78: Float;
-                var78 = r.x + pad + (r.wid - 40 - pad * 2.0) * i / (n - 1);
+                var value: Float;
+                value = r.x + pad + (r.wid - 40 - pad * 2.0) * i / (n - 1);
                 var rY: Float;
                 rY = r.y;
-                var var82: Float;
-                var82 = r.hei - pad;
-                var var83: Float;
-                var83 = Math.random() * (var82 - pad);
-                p = this.fxPool.alloc(this.fxSb, fxTile, var78, rY + (pad + var83), (null : { var __alloc: Int; }), null);
+                var value2: Float;
+                value2 = r.hei - pad;
+                var value3: Float;
+                value3 = Math.random() * (value2 - pad);
+                p = this.fxPool.alloc(this.fxSb, fxTile, value, rY + (pad + value3), (null : { var __alloc: Int; }), null);
                 p.setFadeS(0.3 + Math.random() * 0.10000000000000003, 0.0, 0.2 + Math.random() * 0.09999999999999998);
                 p.colorAnimS(c0, c1, 0.3 + Math.random() * 0.5);
                 var pixelScale: Float;
                 pixelScale = this.get_pixelScale();
-                var var104: Float;
-                var104 = 1.0 + Math.random();
-                p.scaleX = p.scaleY = pixelScale * var104;
+                var value4: Float;
+                value4 = 1.0 + Math.random();
+                p.scaleX = p.scaleY = pixelScale * value4;
                 p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
                 p.set_lifeS(0.4);
                 p.dx = Math.random() * 3.0;
                 p.frictX = p.frictY = 0.97 + Math.random() * 0.010000000000000009;
-                var var124: Float;
-                var124 = d * i / n;
-                p.set_delayS(var124);
+                var value5: Float;
+                value5 = d * i / n;
+                p.set_delayS(value5);
             }
         }
         pad = 10.0 * this.get_pixelScale();
         n = 150;
-        var finalizeBorder: ((HParticle) -> Void) = function(__lam0: HParticle): Void {
-            __lam0.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
-            var var22: Float = 0.3 + Math.random() * 0.5;
-            __lam0.colorAnimS(c0, c1, var22);
-            __lam0.alphaFlicker = 0.5;
-            __lam0.frictX = __lam0.frictY = 0.96 + Math.random() * 0.020000000000000018;
-            __lam0.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            __lam0.scaleY = this.get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            __lam0.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-            __lam0.set_lifeS(0.3 + Math.random() * 0.2);
+        var finalizeBorder: ((HParticle) -> Void) = function(particle: HParticle): Void {
+            particle.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
+            var value6: Float = 0.3 + Math.random() * 0.5;
+            particle.colorAnimS(c0, c1, value6);
+            particle.alphaFlicker = 0.5;
+            particle.frictX = particle.frictY = 0.96 + Math.random() * 0.020000000000000018;
+            particle.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            particle.scaleY = this.get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            particle.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
+            particle.set_lifeS(0.3 + Math.random() * 0.2);
         };
         for (i1 in 0...n) {
             var fxTile3: tool.FxTileCache.FxTile;
             fxTile3 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
             p = this.fxPool.alloc(this.fxSb, fxTile3, r.x + r.wid - pad - (r.wid - pad * 2.0) * i1 / (n - 1), r.y, (null : { var __alloc: Int; }), null);
             finalizeBorder(p);
-            var var174: Float;
-            var174 = d * i1 / n;
-            p.set_delayS(var174);
+            var value7: Float;
+            value7 = d * i1 / n;
+            p.set_delayS(value7);
             var fxTile2: tool.FxTileCache.FxTile;
             fxTile2 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
             p = this.fxPool.alloc(this.fxSb, fxTile2, r.x + r.wid - pad - (r.wid - pad * 2.0) * i1 / (n - 1), r.y + r.hei, (null : { var __alloc: Int; }), null);
             finalizeBorder(p);
-            var var222: Float;
-            var222 = d * i1 / n;
-            p.set_delayS(var222);
+            var value8: Float;
+            value8 = d * i1 / n;
+            p.set_delayS(value8);
         }
         n = 5;
         for (i in 0...n) {
@@ -1879,14 +1879,14 @@ class CollectorPanel extends Process {
         }
         var cd3: Cooldown = this.cd;
         var cd2: Cooldown = this.cd;
-        var var36: Float;
+        var value: Float;
         if (this.cd.fastCheck.exists(67108864)) {
-            var var31: Float = this.adds / 30.0;
-            var36 = 0.06 * (1.0 - 0.95 * (var31 < 0.0 ? 0.0 : (var31 > 1.0 ? 1.0 : var31)));
+            var value2: Float = this.adds / 30.0;
+            value = 0.06 * (1.0 - 0.95 * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)));
         } else {
-            var36 = 0.2;
+            value = 0.2;
         }
-        cd3._setCd(62914560, var36 * cd2.baseFps, false, null);
+        cd3._setCd(62914560, value * cd2.baseFps, false, null);
         var cd4: Cooldown = this.cd;
         cd4._setCd(67108864, 0.3 * this.cd.baseFps, false, null);
         this.adds++;
@@ -1947,15 +1947,15 @@ class CollectorPanel extends Process {
                 if (r > 0) {
                     this.cellCount.update();
                     var cd2: Cooldown = this.cd;
-                    var var44: Float = 0.066 * this.cd.baseFps;
-                    var var15: Bool;
+                    var value: Float = 0.066 * this.cd.baseFps;
+                    var flag: Bool;
                     if (cd2.fastCheck.exists(71303168)) {
-                        var15 = true;
+                        flag = true;
                     } else {
-                        cd2._setCd(71303168, var44, false, null);
-                        var15 = false;
+                        cd2._setCd(71303168, value, false, null);
+                        flag = false;
                     }
-                    if (!var15) {
+                    if (!flag) {
                         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/upgrade_invest.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     }
                     if (r >= 2) {
@@ -1963,70 +1963,70 @@ class CollectorPanel extends Process {
                     }
                 } else {
                     if (!this.cd.fastCheck.exists(75497472)) {
-                        var metaList2: MetaList = this.metaList;
-                        var var38: ListEntry;
-                        if (metaList2.entries.length == 0) {
-                            var38 = null;
+                        var metaList: MetaList = this.metaList;
+                        var listEntry: ListEntry;
+                        if (metaList.entries.length == 0) {
+                            listEntry = null;
                         } else {
-                            var var41: ListEntry;
-                            if (metaList2.entries[metaList2.selIndex].visible == false) {
-                                var41 = null;
+                            var entry: ListEntry;
+                            if (metaList.entries[metaList.selIndex].visible == false) {
+                                entry = null;
                             } else {
-                                var41 = metaList2.entries[metaList2.selIndex];
+                                entry = metaList.entries[metaList.selIndex];
                             }
-                            var38 = var41;
+                            listEntry = entry;
                         }
-                        this.cpBaseX = var38.x;
+                        this.cpBaseX = listEntry.x;
                         var cd3: Cooldown = this.cd;
                         cd3._setCd(75497472, 0.4 * this.cd.baseFps, false, function() {
-                            var var6: ListEntry;
+                            var cd2_2: ListEntry;
                             var cd2: ListEntry;
-                            var var26: Bool;
-                            var var32: ListEntry;
-                            var var40: ListEntry;
+                            var flag2: Bool;
+                            var listEntry2: ListEntry;
+                            var entry2: ListEntry;
                             if (this.metaList != null) {
                                 var arg0MetaList: MetaList = this.metaList;
                                 if (arg0MetaList.entries.length == 0) {
-                                    var6 = null;
+                                    cd2_2 = null;
                                 } else {
                                     if (arg0MetaList.entries[arg0MetaList.selIndex].visible == false) {
                                         cd2 = null;
                                     } else {
                                         cd2 = arg0MetaList.entries[arg0MetaList.selIndex];
                                     }
-                                    var6 = cd2;
+                                    cd2_2 = cd2;
                                 }
-                                var26 = var6 != null;
+                                flag2 = cd2_2 != null;
                             } else {
-                                var26 = false;
+                                flag2 = false;
                             }
-                            if (var26) {
+                            if (flag2) {
                                 var arg0MetaList2: MetaList = this.metaList;
                                 if (arg0MetaList2.entries.length == 0) {
-                                    var32 = null;
+                                    listEntry2 = null;
                                 } else {
                                     if (arg0MetaList2.entries[arg0MetaList2.selIndex].visible == false) {
-                                        var40 = null;
+                                        entry2 = null;
                                     } else {
-                                        var40 = arg0MetaList2.entries[arg0MetaList2.selIndex];
+                                        entry2 = arg0MetaList2.entries[arg0MetaList2.selIndex];
                                     }
-                                    var32 = var40;
+                                    listEntry2 = entry2;
                                 }
                                 var arg0CpBaseX: Float = this.cpBaseX;
-                                var32.x = arg0CpBaseX;
+                                listEntry2.x = arg0CpBaseX;
                             }
                         });
                     }
                     var cd4: Cooldown = this.cd;
-                    var var197: Float = 0.1 * this.cd.baseFps;
-                    var var201: Bool;
+                    var value2: Float = 0.1 * this.cd.baseFps;
+                    var flag3: Bool;
                     if (cd4.fastCheck.exists(79691776)) {
-                        var201 = true;
+                        flag3 = true;
                     } else {
-                        cd4._setCd(79691776, var197, false, null);
-                        var201 = false;
+                        cd4._setCd(79691776, value2, false, null);
+                        flag3 = false;
                     }
-                    if (!var201) {
+                    if (!flag3) {
                         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
                     }
                     break;
@@ -2038,9 +2038,9 @@ class CollectorPanel extends Process {
     public override function onResize(): Void {
         super.onResize();
         var leftRightRatio: Float = 0.6;
-        var var46: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var47: Float = var46 * 0.85;
-        var totalWidth: Int = Std.int(var47);
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var value: Float = customStageWidth * 0.85;
+        var totalWidth: Int = Std.int(value);
         var leftWidth: Int = Math.ceil(totalWidth * leftRightRatio);
         var rightWidth: Int = Math.ceil(totalWidth - leftWidth);
         var height: Int = Std.int(this.fControlLabel.y * 0.9);
@@ -2051,10 +2051,10 @@ class CollectorPanel extends Process {
         var pixelScale: Float = this.get_pixelScale();
         separator3.scaleY = pixelScale;
         this.mainFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        var var64: Int = Std.int(this.get_pixelScale() * 5.0);
-        this.mainFlow.getProperties(this.title).paddingBottom = var64;
-        var title2: Text = this.title;
-        var subHeight: Int = Std.int(height - Std.int(title2.get_textHeight() * title2.scaleY) - Std.int(this.get_pixelScale() * 7.0));
+        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        this.mainFlow.getProperties(this.title).paddingBottom = paddingBottom;
+        var title: Text = this.title;
+        var subHeight: Int = Std.int(height - Std.int(title.get_textHeight() * title.scaleY) - Std.int(this.get_pixelScale() * 7.0));
         this.subFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
         this.leftFlow.set_minWidth(this.leftFlow.set_maxWidth(leftWidth - (this.subFlow.horizontalSpacing >> 1)));
         this.leftFlow.set_minHeight(this.leftFlow.set_maxHeight(subHeight));
@@ -2067,17 +2067,17 @@ class CollectorPanel extends Process {
         this.mainFlow.reflow();
         if (this.mainFlowTween != null) {
             var mainFlow2: FlowBox = this.mainFlow;
-            var var111: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var41: Float = Std.int(var111 - this.mainFlow.get_outerWidth()) >> 1;
-            var var125: Int = Std.int(this.fControlLabel.y - this.mainFlow.get_outerHeight()) >> 1;
-            mainFlow2.x = var41;
-            mainFlow2.y = var125;
+            var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var x: Float = Std.int(customStageWidth2 - this.mainFlow.get_outerWidth()) >> 1;
+            var y: Int = Std.int(this.fControlLabel.y - this.mainFlow.get_outerHeight()) >> 1;
+            mainFlow2.x = x;
+            mainFlow2.y = y;
         } else {
             var mainFlow3: FlowBox = this.mainFlow;
-            var var134: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var139: Float = var134 - this.mainFlow.get_outerWidth();
-            var var142: Int = Std.int(var139) >> 1;
-            mainFlow3.x = var142;
+            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var value2: Float = customStageWidth3 - this.mainFlow.get_outerWidth();
+            var x2: Int = Std.int(value2) >> 1;
+            mainFlow3.x = x2;
             mainFlow3.y = this.mainFlow.y;
         }
     }
@@ -2091,72 +2091,72 @@ class CollectorPanel extends Process {
         this.fxPool.update(this.tmod * 0.5, null);
         if (this.controller != null) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var var130: Bool = controller4.isPressed(16);
-            if (var130) {
+            var isPressed: Bool = controller4.isPressed(16);
+            if (isPressed) {
                 this.close();
                 return;
             }
             if (this.metaList.nVisibleEntries != 0) {
                 var metaList4: MetaList;
                 metaList4 = this.metaList;
-                var var140: Bool;
+                var flag: Bool;
                 if (metaList4.nVisibleEntries == 0) {
-                    var140 = false;
+                    flag = false;
                 } else {
-                    var var141: Int;
-                    var141 = 0;
-                    var var142: Int;
-                    var142 = 0;
+                    var n: Int;
+                    n = 0;
+                    var n2: Int;
+                    n2 = 0;
                     var entriesLength: Int;
                     entriesLength = metaList4.entries.length;
-                    while (var142 < entriesLength) {
-                        var142++;
-                        if (metaList4.entries[var141].visible) {
+                    while (n2 < entriesLength) {
+                        n2++;
+                        if (metaList4.entries[n].visible) {
                             break;
                         }
-                        var141++;
+                        n++;
                     }
-                    var140 = metaList4.selIndex == var141;
+                    flag = metaList4.selIndex == n;
                 }
-                var var248: Bool;
-                if (!var140) {
-                    var var243: Bool = this.controller.isDownDir(10);
-                    var248 = var243 && !this.cd.fastCheck.exists(54525952);
+                var isPressedDir: Bool;
+                if (!flag) {
+                    var isDownDir: Bool = this.controller.isDownDir(10);
+                    isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
                 } else {
-                    var248 = this.controller.isPressedDir(10);
+                    isPressedDir = this.controller.isPressedDir(10);
                 }
-                if (var248) {
-                    var var350: Bool;
-                    var350 = Math.isNaN(this.cpBaseX);
-                    if (!var350) {
+                if (isPressedDir) {
+                    var isNaN: Bool;
+                    isNaN = Math.isNaN(this.cpBaseX);
+                    if (!isNaN) {
                         var cd2: Cooldown;
                         cd2 = this.cd;
-                        for (var40 in cd2.cdList) {
-                            if (var40.k == 75497472) {
+                        for (item in cd2.cdList) {
+                            if (item.k == 75497472) {
                                 var cdList2: Array<CdInst>;
                                 cdList2 = cast cd2.cdList;
-                                cd2.cdList.remove(var40);
-                                var40.frames = 0.0;
-                                var40.cb = null;
-                                cd2.fastCheck.remove(var40.k);
+                                cd2.cdList.remove(item);
+                                item.frames = 0.0;
+                                item.cb = null;
+                                cd2.fastCheck.remove(item.k);
                                 break;
                             }
                         }
                         var metaList2: MetaList;
                         metaList2 = this.metaList;
-                        var var368: ListEntry;
+                        var listEntry: ListEntry;
                         if (metaList2.entries.length == 0) {
-                            var368 = null;
+                            listEntry = null;
                         } else {
-                            var var45: ListEntry;
+                            var entry: ListEntry;
                             if (metaList2.entries[metaList2.selIndex].visible == false) {
-                                var45 = null;
+                                entry = null;
                             } else {
-                                var45 = metaList2.entries[metaList2.selIndex];
+                                entry = metaList2.entries[metaList2.selIndex];
                             }
-                            var368 = var45;
+                            listEntry = entry;
                         }
-                        var368.x = this.cpBaseX;
+                        listEntry.x = this.cpBaseX;
                         this.cpBaseX = Math.NaN;
                     }
                     this.metaList.tryDecSel();
@@ -2167,64 +2167,64 @@ class CollectorPanel extends Process {
                 }
                 var metaList5: MetaList;
                 metaList5 = this.metaList;
-                var var488: Bool;
+                var flag2: Bool;
                 if (metaList5.nVisibleEntries == 0) {
-                    var488 = false;
+                    flag2 = false;
                 } else {
-                    var var492: Int;
-                    var492 = metaList5.entries.length - 1;
-                    var var493: Int;
-                    var493 = 0;
+                    var n3: Int;
+                    n3 = metaList5.entries.length - 1;
+                    var n4: Int;
+                    n4 = 0;
                     var entriesLength2: Int;
                     entriesLength2 = metaList5.entries.length;
-                    while (var493 < entriesLength2) {
-                        var493++;
-                        if (metaList5.entries[var492].visible) {
+                    while (n4 < entriesLength2) {
+                        n4++;
+                        if (metaList5.entries[n3].visible) {
                             break;
                         }
-                        var492--;
+                        n3--;
                     }
-                    var488 = metaList5.selIndex == var492;
+                    flag2 = metaList5.selIndex == n3;
                 }
-                var var609: Bool;
-                if (!var488) {
-                    var var602: Bool = this.controller.isDownDir(12);
-                    var609 = var602 && !this.cd.fastCheck.exists(54525952);
+                var isPressedDir2: Bool;
+                if (!flag2) {
+                    var isDownDir2: Bool = this.controller.isDownDir(12);
+                    isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
                 } else {
-                    var609 = this.controller.isPressedDir(12);
+                    isPressedDir2 = this.controller.isPressedDir(12);
                 }
-                if (var609) {
-                    var var711: Bool;
-                    var711 = Math.isNaN(this.cpBaseX);
-                    if (!var711) {
+                if (isPressedDir2) {
+                    var isNaN2: Bool;
+                    isNaN2 = Math.isNaN(this.cpBaseX);
+                    if (!isNaN2) {
                         var cd5: Cooldown;
                         cd5 = this.cd;
-                        for (var717 in cd5.cdList) {
-                            if (var717.k == 75497472) {
+                        for (item2 in cd5.cdList) {
+                            if (item2.k == 75497472) {
                                 var cdList3: Array<CdInst>;
                                 cdList3 = cast cd5.cdList;
-                                cd5.cdList.remove(var717);
-                                var717.frames = 0.0;
-                                var717.cb = null;
-                                cd5.fastCheck.remove(var717.k);
+                                cd5.cdList.remove(item2);
+                                item2.frames = 0.0;
+                                item2.cb = null;
+                                cd5.fastCheck.remove(item2.k);
                                 break;
                             }
                         }
                         var metaList3: MetaList;
                         metaList3 = this.metaList;
-                        var var733: ListEntry;
+                        var listEntry2: ListEntry;
                         if (metaList3.entries.length == 0) {
-                            var733 = null;
+                            listEntry2 = null;
                         } else {
-                            var var742: ListEntry;
+                            var entry2: ListEntry;
                             if (metaList3.entries[metaList3.selIndex].visible == false) {
-                                var742 = null;
+                                entry2 = null;
                             } else {
-                                var742 = metaList3.entries[metaList3.selIndex];
+                                entry2 = metaList3.entries[metaList3.selIndex];
                             }
-                            var733 = var742;
+                            listEntry2 = entry2;
                         }
-                        var733.x = this.cpBaseX;
+                        listEntry2.x = this.cpBaseX;
                         this.cpBaseX = Math.NaN;
                     }
                     this.metaList.tryIncSel();
@@ -2233,66 +2233,66 @@ class CollectorPanel extends Process {
                     cooldownOwner._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * cooldownRate.baseFps, false, null);
                     this.cd._setCd(58720256, 0.3 * this.cd.baseFps, false, null);
                 } else {
-                    var var958: Bool = this.controller.isDownDir(10);
-                    var var1061: Bool;
-                    if (!var958) {
-                        var var1058: Bool = this.controller.isDownDir(12);
-                        var1061 = !var1058;
+                    var isDownDir3: Bool = this.controller.isDownDir(10);
+                    var flag3: Bool;
+                    if (!isDownDir3) {
+                        var isDownDir4: Bool = this.controller.isDownDir(12);
+                        flag3 = !isDownDir4;
                     } else {
-                        var1061 = false;
+                        flag3 = false;
                     }
-                    if (var1061) {
+                    if (flag3) {
                         var cd8: Cooldown;
                         cd8 = this.cd;
-                        for (var1068 in cd8.cdList) {
-                            if (var1068.k == 58720256) {
+                        for (item3 in cd8.cdList) {
+                            if (item3.k == 58720256) {
                                 var cdList4: Array<CdInst>;
                                 cdList4 = cast cd8.cdList;
-                                cd8.cdList.remove(var1068);
-                                var1068.frames = 0.0;
-                                var1068.cb = null;
-                                cd8.fastCheck.remove(var1068.k);
+                                cd8.cdList.remove(item3);
+                                item3.frames = 0.0;
+                                item3.cb = null;
+                                cd8.fastCheck.remove(item3.k);
                                 break;
                             }
                         }
                     }
                 }
-                var var1160: Bool = this.controller.isPressed(14);
-                var var1253: Bool;
-                if (!var1160) {
-                    var var1244: Bool = this.controller.isDown(14);
-                    var1253 = var1244 && this.cd.fastCheck.exists(67108864);
+                var isPressed2: Bool = this.controller.isPressed(14);
+                var flag4: Bool;
+                if (!isPressed2) {
+                    var isDown: Bool = this.controller.isDown(14);
+                    flag4 = isDown && this.cd.fastCheck.exists(67108864);
                 } else {
-                    var1253 = true;
+                    flag4 = true;
                 }
-                if (var1253) {
+                if (flag4) {
                     this.onValidate();
                 } else {
                     var metaList6: MetaList;
                     metaList6 = this.metaList;
-                    var var1260: ListEntry;
+                    var listEntry3: ListEntry;
                     if (metaList6.entries.length == 0) {
-                        var1260 = null;
+                        listEntry3 = null;
                     } else {
-                        var var1269: ListEntry;
+                        var entry3: ListEntry;
                         if (metaList6.entries[metaList6.selIndex].visible == false) {
-                            var1269 = null;
+                            entry3 = null;
                         } else {
-                            var1269 = metaList6.entries[metaList6.selIndex];
+                            entry3 = metaList6.entries[metaList6.selIndex];
                         }
-                        var1260 = var1269;
+                        listEntry3 = entry3;
                     }
-                    if (!var1260.isPush) {
+                    if (!listEntry3.isPush) {
                         var cd9: Cooldown;
                         cd9 = this.cd;
-                        for (var1281 in cd9.cdList) {
-                            if (var1281.k == 67108864) {
+                        for (item4 in cd9.cdList) {
+                            if (item4.k == 67108864) {
                                 var cdList5: Array<CdInst>;
                                 cdList5 = cast cd9.cdList;
-                                cd9.cdList.remove(var1281);
-                                var1281.frames = 0.0;
-                                var1281.cb = null;
-                                cd9.fastCheck.remove(var1281.k);
+                                cd9.cdList.remove(item4);
+                                item4.frames = 0.0;
+                                item4.cb = null;
+                                cd9.fastCheck.remove(item4.k);
                                 break;
                             }
                         }
@@ -2301,26 +2301,26 @@ class CollectorPanel extends Process {
                 }
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var var1374: Bool = controller11.isPressed(21);
-            if (var1374) {
+            var isPressed3: Bool = controller11.isPressed(21);
+            if (isPressed3) {
                 this.filterEntries = !this.filterEntries;
                 this.metaList.filterEntries(this.filterEntries, null);
-                var var54: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-                var54 = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                var var1400: String;
+                var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
+                info = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
+                var str: String;
                 if (this.filterEntries) {
-                    var1400 = Lang.t.get("Afficher objets débloqués", null);
+                    str = Lang.t.get("Afficher objets débloqués", null);
                 } else {
-                    var1400 = Lang.t.get("Masquer objets débloqués", null);
+                    str = Lang.t.get("Masquer objets débloqués", null);
                 }
                 var get2: String;
                 get2 = Lang.t.get("Retour", null);
-                var var1411: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
-                var1411 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                var1411[0] = cast var54;
-                var1411[1] = cast { acts: [21], label: var1400, cond: (null : (Void -> Bool)) };
-                var1411[2] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
-                super.createControlLabel(cast hl.types.ArrayObj.alloc(var1411));
+                var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
+                nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
+                nativeArray[0] = cast info;
+                nativeArray[1] = cast { acts: [21], label: str, cond: (null : (Void -> Bool)) };
+                nativeArray[2] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
+                super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
                 this.updateItemDesc();
             }
         }
@@ -2328,41 +2328,41 @@ class CollectorPanel extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var30: Bool;
+        var flag: Bool;
         if (this.metaList != null) {
             var metaList2: MetaList = this.metaList;
-            var var6: ListEntry;
+            var listEntry: ListEntry;
             if (metaList2.entries.length == 0) {
-                var6 = null;
+                listEntry = null;
             } else {
-                var var10: ListEntry;
+                var entry: ListEntry;
                 if (metaList2.entries[metaList2.selIndex].visible == false) {
-                    var10 = null;
+                    entry = null;
                 } else {
-                    var10 = metaList2.entries[metaList2.selIndex];
+                    entry = metaList2.entries[metaList2.selIndex];
                 }
-                var6 = var10;
+                listEntry = entry;
             }
-            var30 = var6 != null;
+            flag = listEntry != null;
         } else {
-            var30 = false;
+            flag = false;
         }
-        if (var30 && this.cd.fastCheck.exists(75497472)) {
+        if (flag && this.cd.fastCheck.exists(75497472)) {
             var metaList3: MetaList = this.metaList;
-            var var38: ListEntry;
+            var listEntry2: ListEntry;
             if (metaList3.entries.length == 0) {
-                var38 = null;
+                listEntry2 = null;
             } else {
-                var var46: ListEntry;
+                var entry2: ListEntry;
                 if (metaList3.entries[metaList3.selIndex].visible == false) {
-                    var46 = null;
+                    entry2 = null;
                 } else {
-                    var46 = metaList3.entries[metaList3.selIndex];
+                    entry2 = metaList3.entries[metaList3.selIndex];
                 }
-                var38 = var46;
+                listEntry2 = entry2;
             }
-            var var56: Float = this.cpBaseX + Math.cos(this.ftime / 1.25) * 10.0;
-            var38.x = var56;
+            var x: Float = this.cpBaseX + Math.cos(this.ftime / 1.25) * 10.0;
+            listEntry2.x = x;
         }
     }
 }
@@ -2425,13 +2425,13 @@ class MetaList extends h2d.Flow {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         this.ownerSprite.alpha = cast(v02, Float);
-        var var93: Array<tool.ItemMetaManager.ItemProgress> = ([] : Array<tool.ItemMetaManager.ItemProgress>);
-        for (var48 in pr.Game.ME.user.itemMeta.itemProgress) {
-            if (baseFilter(var48)) {
-                var93.push(var48);
+        var metaItems: Array<tool.ItemMetaManager.ItemProgress> = ([] : Array<tool.ItemMetaManager.ItemProgress>);
+        for (itemProgres in pr.Game.ME.user.itemMeta.itemProgress) {
+            if (baseFilter(itemProgres)) {
+                metaItems.push(itemProgres);
             }
         }
-        this.metaItems = var93;
+        this.metaItems = metaItems;
         this.metaItems.sort(function(a: tool.ItemMetaManager.ItemProgress, b: tool.ItemMetaManager.ItemProgress): Int {
         var group2: Int = (cast Data.item.byId.get(a.itemId) : Rows.ItemRow2).group;
         if (group2 == 9 && (cast Data.item.byId.get(b.itemId) : Rows.ItemRow2).group != 9) {
@@ -2447,16 +2447,16 @@ class MetaList extends h2d.Flow {
         this.inter = new h2d.Interactive(super.get_innerWidth(), super.get_innerHeight(), this.listMask, null);
         this.inter.propagateEvents = true;
         this.inter.onWheel = function(e: hxd.Event) {
-        var var45: Bool;
+        var flag: Bool;
 
-        var var32: ((Float) -> Void);
+        var fn: ((Float) -> Void);
         if (CollectorPanel.ME.controller != null) {
-            var controller2: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
-            var45 = controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer;
+            var controller: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
+            flag = controller.manualLock || controller.parent.isLocked || controller.parent.exclusiveId != null && controller.parent.exclusiveId != controller.id || Sys.time() < controller.parent.suspendTimer;
         } else {
-            var45 = true;
+            flag = true;
         }
-        if (var45) {
+        if (flag) {
             return;
         }
         if (this.listFlow.get_outerHeight() > this.listMask.height) {
@@ -2465,13 +2465,13 @@ class MetaList extends h2d.Flow {
             arg0SliderScroller2.y = scrollY;
             if (e.wheelDelta > 0.0) {
                 var arg0ListFlow: h2d.Flow = this.listFlow;
-                var var74: Float = arg0ListFlow.y - Std.int(Main.ME.pixelScale * 20.0);
-                arg0ListFlow.y = var74;
+                var y: Float = arg0ListFlow.y - Std.int(Main.ME.pixelScale * 20.0);
+                arg0ListFlow.y = y;
             } else {
                 if (e.wheelDelta < 1.0) {
                     var arg0ListFlow2: h2d.Flow = this.listFlow;
-                    var var87: Float = arg0ListFlow2.y + Std.int(Main.ME.pixelScale * 20.0);
-                    arg0ListFlow2.y = var87;
+                    var y2: Float = arg0ListFlow2.y + Std.int(Main.ME.pixelScale * 20.0);
+                    arg0ListFlow2.y = y2;
                 }
             }
             if (this.listFlow.y > 0.0) {
@@ -2492,27 +2492,27 @@ class MetaList extends h2d.Flow {
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.listMask.addChild(this.boxScroller);
-        var var39: Null<Float> = 0.5;
-        var var58: Null<Float> = 0.5;
-        var zzSmooth3: Null<Bool> = null;
-        var listMask2: h2d.Object = this.listMask;
-        if (var58 == null) {
-            var58 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        var zzSmooth: Null<Bool> = null;
+        var listMask: h2d.Object = this.listMask;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var39 == null) {
-            var39 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (listMask2 != null) {
-            listMask2.addChild(hSprite);
+        if (listMask != null) {
+            listMask.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var39, Float);
-        pivot2.centerFactorY = cast(var58, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite.smooth = zzSmooth3;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.sliderScroller = hSprite;
         this.nVisibleEntries = this.entries.length;
@@ -2621,104 +2621,104 @@ class MetaList extends h2d.Flow {
     }
 
     public function select(index: Int, instant: Bool = false, scroll: Bool = true, callback: (Void -> Void) = null): Void {
-        var var16: ListEntry;
-        var var31: ListEntry;
-        var var33: ListEntry;
-        var var36: ListEntry;
-        var var39: ListEntry;
-        var var48: ListEntry;
-        var var55: ListEntry;
-        var var57: ListEntry;
-        var var60: ListEntry;
-        var var356: ListEntry;
-        var var389: ListEntry;
+        var entry: ListEntry;
+        var entry2: ListEntry;
+        var entry3: ListEntry;
+        var entry4: ListEntry;
+        var entry5: ListEntry;
+        var entry6: ListEntry;
+        var entry7: ListEntry;
+        var entry8: ListEntry;
+        var entry9: ListEntry;
+        var entry10: ListEntry;
+        var entry11: ListEntry;
         var prevIndex: Int = this.selIndex;
         this.selIndex = index;
-        var var12: ListEntry;
+        var entry12: ListEntry;
         if (this.entries.length == 0) {
-            var12 = null;
+            entry12 = null;
         } else {
-            var16 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-            var12 = var16;
+            entry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            entry12 = entry;
         }
-        if (var12 == null || CollectorPanel.ME == null) {
+        if (entry12 == null || CollectorPanel.ME == null) {
             return;
         }
         if (prevIndex != this.selIndex) {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
-        var var95: ListEntry;
+        var entry13: ListEntry;
         if (this.entries.length == 0) {
-            var95 = null;
+            entry13 = null;
         } else {
-            var31 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-            var95 = var31;
+            entry2 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            entry13 = entry2;
         }
-        var95.data.isNew = false;
-        var var114: ListEntry;
+        entry13.data.isNew = false;
+        var entry14: ListEntry;
         if (this.entries.length == 0) {
-            var114 = null;
+            entry14 = null;
         } else {
-            var33 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-            var114 = var33;
+            entry3 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            entry14 = entry3;
         }
-        var114.newTag.set_visible(false);
+        entry14.newTag.set_visible(false);
         var newY: Float = this.listFlow.y;
-        var var134: ListEntry;
+        var entry15: ListEntry;
         if (this.entries.length == 0) {
-            var134 = null;
+            entry15 = null;
         } else {
-            var36 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-            var134 = var36;
+            entry4 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            entry15 = entry4;
         }
-        var ptY: Float = this.listFlow.globalToLocal(var134.localToGlobal(null)).y;
-        var var155: ListEntry;
+        var ptY: Float = this.listFlow.globalToLocal(entry15.localToGlobal(null)).y;
+        var entry16: ListEntry;
         if (this.entries.length == 0) {
-            var155 = null;
+            entry16 = null;
         } else {
-            var39 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-            var155 = var39;
+            entry5 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            entry16 = entry5;
         }
-        var var40: h2d.Tile = (CollectorPanel.ME.canInvest(var155.data) ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
-        this.selCursor.tile = var40;
+        var tile: h2d.Tile = (CollectorPanel.ME.canInvest(entry16.data) ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
+        this.selCursor.tile = tile;
         CollectorPanel.ME.updateItemDesc();
         var selCursor3: h2d.ScaleGrid = this.selCursor;
-        var var188: ListEntry;
+        var entry17: ListEntry;
         if (this.entries.length == 0) {
-            var188 = null;
+            entry17 = null;
         } else {
-            var48 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-            var188 = var48;
+            entry6 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            entry17 = entry6;
         }
-        selCursor3.set_width(Std.int((var188.get_wid() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
+        selCursor3.set_width(Std.int((entry17.get_wid() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
         var selCursor2: h2d.ScaleGrid = this.selCursor;
-        var var215: ListEntry;
+        var entry18: ListEntry;
         if (this.entries.length == 0) {
-            var215 = null;
+            entry18 = null;
         } else {
-            var55 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-            var215 = var55;
+            entry7 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            entry18 = entry7;
         }
-        selCursor2.set_height(Std.int((var215.get_hei() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
+        selCursor2.set_height(Std.int((entry18.get_hei() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
         var _tween: Tween;
         if (scroll) {
-            var var246: ListEntry;
+            var entry19: ListEntry;
             if (this.entries.length == 0) {
-                var246 = null;
+                entry19 = null;
             } else {
-                var57 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-                var246 = var57;
+                entry8 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+                entry19 = entry8;
             }
-            var var263: Float = newY + ptY + var246.get_hei();
-            if (this.listMask.height * 0.75 < var263 && -(this.listFlow.get_outerHeight() - this.listMask.height) < newY) {
-                var var278: ListEntry;
+            var value: Float = newY + ptY + entry19.get_hei();
+            if (this.listMask.height * 0.75 < value && -(this.listFlow.get_outerHeight() - this.listMask.height) < newY) {
+                var entry20: ListEntry;
                 if (this.entries.length == 0) {
-                    var278 = null;
+                    entry20 = null;
                 } else {
-                    var60 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-                    var278 = var60;
+                    entry9 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+                    entry20 = entry9;
                 }
-                newY = -(ptY + var278.get_hei() - this.listMask.height * 0.75);
+                newY = -(ptY + entry20.get_hei() - this.listMask.height * 0.75);
             } else {
                 if (newY + ptY < this.listMask.height * 0.15 && newY < 0.0) {
                     newY = -(ptY - this.listMask.height * 0.15);
@@ -2731,9 +2731,9 @@ class MetaList extends h2d.Flow {
                 newY = 0.0;
             }
             if (instant) {
-                var listFlow2: h2d.Flow;
-                listFlow2 = this.listFlow;
-                listFlow2.y = newY;
+                var listFlow: h2d.Flow;
+                listFlow = this.listFlow;
+                listFlow.y = newY;
             } else {
                 var tw2: Tweenie;
                 tw2 = CollectorPanel.ME.tw;
@@ -2750,23 +2750,23 @@ class MetaList extends h2d.Flow {
     }, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
             }
         } else {
-            var var347: ListEntry;
+            var entry21: ListEntry;
             if (this.entries.length == 0) {
-                var347 = null;
+                entry21 = null;
             } else {
-                var356 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-                var347 = var356;
+                entry10 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+                entry21 = entry10;
             }
-            var var365: Float = newY + ptY + var347.get_hei();
-            if (this.listMask.height < var365 && -(this.listFlow.get_outerHeight() - this.listMask.height) < newY) {
-                var var380: ListEntry;
+            var value2: Float = newY + ptY + entry21.get_hei();
+            if (this.listMask.height < value2 && -(this.listFlow.get_outerHeight() - this.listMask.height) < newY) {
+                var entry22: ListEntry;
                 if (this.entries.length == 0) {
-                    var380 = null;
+                    entry22 = null;
                 } else {
-                    var389 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
-                    var380 = var389;
+                    entry11 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+                    entry22 = entry11;
                 }
-                newY = -(ptY + var380.get_hei() - this.listMask.height);
+                newY = -(ptY + entry22.get_hei() - this.listMask.height);
                 var tw3: Tweenie;
                 tw3 = CollectorPanel.ME.tw;
                 var v03: Null<Float>;
@@ -2801,14 +2801,14 @@ class MetaList extends h2d.Flow {
         }
         var tw5: Tweenie = CollectorPanel.ME.tw;
         var boxScrollerY: Float = this.boxScroller.y;
-        var boxScroller2: UIBox = this.boxScroller;
-        var hei2: Int = boxScroller2.hei;
-        var var461: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
+        var boxScroller: UIBox = this.boxScroller;
+        var hei: Int = boxScroller.hei;
+        var value3: Float = boxScroller.padV * boxScroller.get_pixelScale();
 
         _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY + (hei2 + Std.int(var461) * 2) * -(newY / (this.listFlow.get_outerHeight() - this.listMask.height)), 200.0);
+    }, null, boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.listFlow.get_outerHeight() - this.listMask.height)), 200.0);
         if (callback != null) {
             callback();
         }
@@ -2843,22 +2843,22 @@ class MetaList extends h2d.Flow {
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
-        var var134: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+        var value: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller5: UIBox = this.boxScroller;
-        var var25: Float = boxScroller5.hei + Std.int(boxScroller5.padV * boxScroller5.get_pixelScale()) * 2;
-                setSliderPos(sliderScroller3, var134, boxScrollerY + var25 * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)));
+        var value2: Float = boxScroller5.hei + Std.int(boxScroller5.padV * boxScroller5.get_pixelScale()) * 2;
+                setSliderPos(sliderScroller3, value, boxScrollerY + value2 * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)));
         this.boxScroller.set_visible(this.sliderScroller.set_visible(this.listFlow.get_outerHeight() > this.listMask.height));
-        var listFlow2: h2d.Flow = this.listFlow;
+        var listFlow: h2d.Flow = this.listFlow;
         var outerHeight: Int = this.listFlow.get_outerHeight();
-        var var193: Float;
+        var x2: Float;
         if (this.listMask.height < outerHeight) {
             var boxScroller6: UIBox = this.boxScroller;
-            var193 = boxScroller6.wid + Std.int(boxScroller6.padH * boxScroller6.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(Main.ME.pixelScale * 10.0);
+            x2 = boxScroller6.wid + Std.int(boxScroller6.padH * boxScroller6.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(Main.ME.pixelScale * 10.0);
         } else {
-            var193 = 0.0;
+            x2 = 0.0;
         }
-        listFlow2.x = var193;
+        listFlow.x = x2;
         this.listFlow.set_minWidth(this.listFlow.set_maxWidth(Std.int(super.get_innerWidth() - this.listFlow.x)));
         for (e in this.headers) {
             e.onResize();
@@ -2868,15 +2868,15 @@ class MetaList extends h2d.Flow {
         }
         this.listFlow.reflow();
         var ownerSprite2: HSprite = this.ownerSprite;
-        var var221: Float = Main.ME.pixelScale * 2.0;
-        ownerSprite2.scaleX = var221;
-        ownerSprite2.scaleY = var221;
+        var scaleX: Float = Main.ME.pixelScale * 2.0;
+        ownerSprite2.scaleX = scaleX;
+        ownerSprite2.scaleY = scaleX;
         var ownerSprite3: HSprite = this.ownerSprite;
         var panelPixelOffset: Float = this.collectorNpc.getPanelPixelOffset();
-        var var231: Int = -Std.int(Main.ME.pixelScale * panelPixelOffset);
+        var n: Int = -Std.int(Main.ME.pixelScale * panelPixelOffset);
         var ownerSpriteScaleX: Float = this.ownerSprite.scaleX;
         var ownerSprite4: HSprite = this.ownerSprite;
-        var var42: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!ownerSprite4.destroyed && ownerSprite4.lib != null && ownerSprite4.groupName != null && ownerSprite4.frameData != null) {
             var frameData2: FrameData = ownerSprite4.frameData;
             ownerSprite4.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -2885,43 +2885,43 @@ class MetaList extends h2d.Flow {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var42 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var checkedPivot = ownerSprite4.pivot;
             if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
-                var42.x = -Std.int(ownerSprite4.pivot.coordX + realX2);
-                var42.y = -Std.int(ownerSprite4.pivot.coordY + realY2);
+                iPoint.x = -Std.int(ownerSprite4.pivot.coordX + realX2);
+                iPoint.y = -Std.int(ownerSprite4.pivot.coordY + realY2);
             } else {
                 var checkedPivot2 = ownerSprite4.pivot;
                 if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
-                    var42.x = -Std.int(realWid2 * ownerSprite4.pivot.centerFactorX + realX2);
-                    var42.y = -Std.int(realHei2 * ownerSprite4.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid2 * ownerSprite4.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei2 * ownerSprite4.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = ownerSprite4.rawTile.width;
             var rawTileHeight: Float = ownerSprite4.rawTile.height;
-            var42 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             var checkedPivot3 = ownerSprite4.pivot;
             if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
-                var42.x = -Std.int(ownerSprite4.pivot.coordX);
-                var42.y = -Std.int(ownerSprite4.pivot.coordY);
+                iPoint.x = -Std.int(ownerSprite4.pivot.coordX);
+                iPoint.y = -Std.int(ownerSprite4.pivot.coordY);
             } else {
                 var checkedPivot4 = ownerSprite4.pivot;
                 if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
-                    var42.x = -Std.int(rawTileWidth * ownerSprite4.pivot.centerFactorX);
-                    var42.y = -Std.int(rawTileHeight * ownerSprite4.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * ownerSprite4.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * ownerSprite4.pivot.centerFactorY);
                 }
             }
         }
-        ownerSprite4.rawTile.dx = var42.x;
-        ownerSprite4.rawTile.dy = var42.y;
-        ownerSprite3.x = var231 - ownerSpriteScaleX * ownerSprite4.rawTile.width * 0.5;
+        ownerSprite4.rawTile.dx = iPoint.x;
+        ownerSprite4.rawTile.dy = iPoint.y;
+        ownerSprite3.x = n - ownerSpriteScaleX * ownerSprite4.rawTile.width * 0.5;
         var ownerSprite5: HSprite = this.ownerSprite;
         ownerSprite5.y = this.listMask.height >> 1;
         var emptyMessage2: Text = this.emptyMessage;
         var ownerSpriteX: Float = this.ownerSprite.x;
         var ownerSprite6: HSprite = this.ownerSprite;
-        var var347: h2d.col.IPoint;
+        var iPoint2: h2d.col.IPoint;
         if (!ownerSprite6.destroyed && ownerSprite6.lib != null && ownerSprite6.groupName != null && ownerSprite6.frameData != null) {
             var frameData3: FrameData = ownerSprite6.frameData;
             ownerSprite6.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -2930,38 +2930,38 @@ class MetaList extends h2d.Flow {
             var realY3: Float = frameData3.realY;
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
-            var347 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             var checkedPivot5 = ownerSprite6.pivot;
             if (!checkedPivot5.isUndefined && !checkedPivot5.usingFactor) {
-                var347.x = -Std.int(ownerSprite6.pivot.coordX + realX3);
-                var347.y = -Std.int(ownerSprite6.pivot.coordY + realY3);
+                iPoint2.x = -Std.int(ownerSprite6.pivot.coordX + realX3);
+                iPoint2.y = -Std.int(ownerSprite6.pivot.coordY + realY3);
             } else {
                 var checkedPivot6 = ownerSprite6.pivot;
                 if (!checkedPivot6.isUndefined && checkedPivot6.usingFactor) {
-                    var347.x = -Std.int(realWid3 * ownerSprite6.pivot.centerFactorX + realX3);
-                    var347.y = -Std.int(realHei3 * ownerSprite6.pivot.centerFactorY + realY3);
+                    iPoint2.x = -Std.int(realWid3 * ownerSprite6.pivot.centerFactorX + realX3);
+                    iPoint2.y = -Std.int(realHei3 * ownerSprite6.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawTileWidth2: Float = ownerSprite6.rawTile.width;
             var rawTileHeight2: Float = ownerSprite6.rawTile.height;
-            var347 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             var checkedPivot7 = ownerSprite6.pivot;
             if (!checkedPivot7.isUndefined && !checkedPivot7.usingFactor) {
-                var347.x = -Std.int(ownerSprite6.pivot.coordX);
-                var347.y = -Std.int(ownerSprite6.pivot.coordY);
+                iPoint2.x = -Std.int(ownerSprite6.pivot.coordX);
+                iPoint2.y = -Std.int(ownerSprite6.pivot.coordY);
             } else {
                 var checkedPivot8 = ownerSprite6.pivot;
                 if (!checkedPivot8.isUndefined && checkedPivot8.usingFactor) {
-                    var347.x = -Std.int(rawTileWidth2 * ownerSprite6.pivot.centerFactorX);
-                    var347.y = -Std.int(rawTileHeight2 * ownerSprite6.pivot.centerFactorY);
+                    iPoint2.x = -Std.int(rawTileWidth2 * ownerSprite6.pivot.centerFactorX);
+                    iPoint2.y = -Std.int(rawTileHeight2 * ownerSprite6.pivot.centerFactorY);
                 }
             }
         }
-        ownerSprite6.rawTile.dx = var347.x;
-        ownerSprite6.rawTile.dy = var347.y;
-        var var428: Float = ownerSpriteX + ownerSprite6.rawTile.width * this.ownerSprite.scaleX + Std.int(Main.ME.pixelScale * 10.0);
-        emptyMessage2.x = var428;
+        ownerSprite6.rawTile.dx = iPoint2.x;
+        ownerSprite6.rawTile.dy = iPoint2.y;
+        var x3: Float = ownerSpriteX + ownerSprite6.rawTile.width * this.ownerSprite.scaleX + Std.int(Main.ME.pixelScale * 10.0);
+        emptyMessage2.x = x3;
         var emptyMessage3: Text = this.emptyMessage;
         var emptyWidth: Float;
         emptyWidth = this.listMask.width - this.emptyMessage.x;
@@ -2970,67 +2970,67 @@ class MetaList extends h2d.Flow {
         setY(this.emptyMessage, this.listMask.height - ({ var text: Text = this.emptyMessage; Std.int(text.get_textHeight() * text.scaleY); }) >> 1);
         if (this.nVisibleEntries != 0) {
             var itemTpl: ListEntry = this.entries[0];
-            var selCursor2: h2d.ScaleGrid = this.selCursor;
+            var selCursor: h2d.ScaleGrid = this.selCursor;
             var pixelScale3: Float = Main.ME.pixelScale;
-            selCursor2.scaleX = pixelScale3;
-            selCursor2.scaleY = pixelScale3;
+            selCursor.scaleX = pixelScale3;
+            selCursor.scaleY = pixelScale3;
             this.selCursor.set_width(Std.int((itemTpl.get_wid() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
             this.selCursor.set_height(Std.int((itemTpl.get_hei() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
         }
         this.inter.width = super.get_innerWidth();
         this.inter.height = super.get_innerHeight();
-        var var509: Bool;
+        var flag: Bool;
         if (CollectorPanel.ME != null && CollectorPanel.ME.controller != null) {
-            var controller2: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
-            var509 = controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer;
+            var controller: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
+            flag = controller.manualLock || controller.parent.isLocked || controller.parent.exclusiveId != null && controller.parent.exclusiveId != controller.id || Sys.time() < controller.parent.suspendTimer;
         } else {
-            var509 = true;
+            flag = true;
         }
-        var var511: Float;
-        if (var509) {
-            var511 = 0.0;
+        var alpha: Float;
+        if (flag) {
+            alpha = 0.0;
         } else {
-            var var514: Float = this.time * 6.0;
+            var value3: Float = this.time * 6.0;
             var layoutKey: String = "co_blinkCursorSpeed";
             var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            var511 = 0.8 + 0.2 * Math.cos(var514 * cast(v02, Float));
+            alpha = 0.8 + 0.2 * Math.cos(value3 * cast(v02, Float));
         }
-        this.selCursor.alpha = var511;
+        this.selCursor.alpha = alpha;
         super.reflow();
-        var var35: ListEntry;
+        var listEntry: ListEntry;
         if (this.entries.length == 0) {
-            var35 = null;
+            listEntry = null;
         } else {
-            var var66: ListEntry;
+            var entry: ListEntry;
             if (this.entries[this.selIndex].visible == false) {
-                var66 = null;
+                entry = null;
             } else {
-                var66 = this.entries[this.selIndex];
+                entry = this.entries[this.selIndex];
             }
-            var35 = var66;
+            listEntry = entry;
         }
-        var var67: Bool;
-        if (var35 != null) {
-            var var546: ListEntry;
+        var visible: Bool;
+        if (listEntry != null) {
+            var listEntry2: ListEntry;
             if (this.entries.length == 0) {
-                var546 = null;
+                listEntry2 = null;
             } else {
-                var var68: ListEntry;
+                var entry2: ListEntry;
                 if (this.entries[this.selIndex].visible == false) {
-                    var68 = null;
+                    entry2 = null;
                 } else {
-                    var68 = this.entries[this.selIndex];
+                    entry2 = this.entries[this.selIndex];
                 }
-                var546 = var68;
+                listEntry2 = entry2;
             }
-            var67 = var546.visible;
+            visible = listEntry2.visible;
         } else {
-            var67 = false;
+            visible = false;
         }
-        if (var67) {
+        if (visible) {
             this.select(this.selIndex, true);
         } else {
             for (i in 0...this.entries.length) {
@@ -3076,34 +3076,34 @@ class MetaList extends h2d.Flow {
         }
         var entry: ListEntry = this.entries[this.selIndex];
         var selCursor2: h2d.ScaleGrid = this.selCursor;
-        var var41: Float = this.listFlow.x + entry.x - Std.int(3.0 * Main.ME.pixelScale);
-        selCursor2.x = var41;
+        var x: Float = this.listFlow.x + entry.x - Std.int(3.0 * Main.ME.pixelScale);
+        selCursor2.x = x;
         var selCursor3: h2d.ScaleGrid = this.selCursor;
-        var var54: Float = this.listFlow.y + entry.y - Std.int(3.0 * Main.ME.pixelScale);
-        selCursor3.y = var54;
+        var y: Float = this.listFlow.y + entry.y - Std.int(3.0 * Main.ME.pixelScale);
+        selCursor3.y = y;
         this.time += ctx.elapsedTime;
         var selCursor4: h2d.ScaleGrid = this.selCursor;
-        var alpha2: Float = selCursor4.alpha;
-        var var73: Bool;
+        var alpha: Float = selCursor4.alpha;
+        var flag: Bool;
         if (CollectorPanel.ME != null && CollectorPanel.ME.controller != null) {
-            var controller2: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
-            var73 = controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer;
+            var controller: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
+            flag = controller.manualLock || controller.parent.isLocked || controller.parent.exclusiveId != null && controller.parent.exclusiveId != controller.id || Sys.time() < controller.parent.suspendTimer;
         } else {
-            var73 = true;
+            flag = true;
         }
-        var var75: Float;
-        if (var73) {
-            var75 = 0.0;
+        var value: Float;
+        if (flag) {
+            value = 0.0;
         } else {
-            var var77: Float = this.time * 6.0;
+            var value2: Float = this.time * 6.0;
             var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
             }
-            var75 = 0.6 + 0.4 * Math.cos(var77 * cast(v02, Float));
+            value = 0.6 + 0.4 * Math.cos(value2 * cast(v02, Float));
         }
-        var var89: Float = (var75 - this.selCursor.alpha) * 0.1;
-        selCursor4.alpha = alpha2 + var89;
+        var value3: Float = (value - this.selCursor.alpha) * 0.1;
+        selCursor4.alpha = alpha + value3;
     }
 }
 
@@ -3144,7 +3144,7 @@ class ListEntry extends ListItem {
     public var isPush: Bool;
 
     public function new(data: tool.ItemMetaManager.ItemProgress, header: ListHeader, flow: h2d.Flow) {
-        var var21: String;
+        var enumParam: String;
         this.isPush = false;
         super(flow);
         this.flow = flow;
@@ -3160,33 +3160,33 @@ class ListEntry extends ListItem {
             var itemKind: tool.InventItemKind = item.kind;
             switch (itemKind) {
                 case Weapon(enumParam86):
-                    var21 = enumParam86;
+                    enumParam = enumParam86;
                 case Active(enumParam87):
-                    var21 = enumParam87;
+                    enumParam = enumParam87;
                 case Talisman(enumParam88):
-                    var21 = enumParam88;
+                    enumParam = enumParam88;
                 case BagItem(enumParam89):
-                    var21 = enumParam89;
+                    enumParam = enumParam89;
                 case __D_Passive:
-                    var21 = null;
+                    enumParam = null;
                 case Consumable(enumParam90):
-                    var21 = enumParam90;
+                    enumParam = enumParam90;
                 case PreciousLoot(enumParam91):
-                    var21 = enumParam91;
+                    enumParam = enumParam91;
                 case Meta(enumParam92):
-                    var21 = enumParam92;
+                    enumParam = enumParam92;
                 case Perk(enumParam93):
-                    var21 = enumParam93;
+                    enumParam = enumParam93;
                 case Skin(enumParam94):
-                    var21 = enumParam94;
+                    enumParam = enumParam94;
                 case Head(enumParam95):
-                    var21 = enumParam95;
+                    enumParam = enumParam95;
                 case Aspect(enumParam96):
-                    var21 = enumParam96;
+                    enumParam = enumParam96;
                 case BossRushStatueUnlock(enumParam97):
-                    var21 = enumParam97;
+                    enumParam = enumParam97;
             }
-            item._itemData = dataItem.byId.get(var21);
+            item._itemData = dataItem.byId.get(enumParam);
         }
         this.title = Assets.makeText(ItemTools.getBlueprintLocalizedName((cast item._itemData)), null, true, this.content);
         this.icon = new Skill(null, this.content, false);
@@ -3199,46 +3199,46 @@ class ListEntry extends ListItem {
         this.stateBar = new Bar(null, this.right);
         this.inter = new h2d.Interactive(this.get_wid(), this.get_hei(), this, null);
         this.inter.onMove = function(e: hxd.Event) {
-        var var38: Bool;
-        var var17: ListEntry;
-        var var21: ListEntry;
-        var var22: Bool;
+        var flag: Bool;
+        var enumParam2: ListEntry;
+        var enumParam: ListEntry;
+        var flag2: Bool;
         if (CollectorPanel.ME != null && CollectorPanel.ME.controller != null) {
-            var controller2: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
-            var38 = controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer;
+            var controller: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
+            flag = controller.manualLock || controller.parent.isLocked || controller.parent.exclusiveId != null && controller.parent.exclusiveId != controller.id || Sys.time() < controller.parent.suspendTimer;
         } else {
-            var38 = true;
+            flag = true;
         }
-        if (!var38) {
-            var metaList2: MetaList = CollectorPanel.ME.metaList;
-            if (metaList2.entries.length == 0) {
-                var17 = null;
+        if (!flag) {
+            var metaList: MetaList = CollectorPanel.ME.metaList;
+            if (metaList.entries.length == 0) {
+                enumParam2 = null;
             } else {
-                if (metaList2.entries[metaList2.selIndex].visible == false) {
-                    var21 = null;
+                if (metaList.entries[metaList.selIndex].visible == false) {
+                    enumParam = null;
                 } else {
-                    var21 = metaList2.entries[metaList2.selIndex];
+                    enumParam = metaList.entries[metaList.selIndex];
                 }
-                var17 = var21;
+                enumParam2 = enumParam;
             }
-            var22 = this == var17;
+            flag2 = this == enumParam2;
         } else {
-            var22 = true;
+            flag2 = true;
         }
-        if (var22) {
+        if (flag2) {
             return;
         }
         CollectorPanel.ME.metaList.select(CollectorPanel.ME.metaList.entries.indexOf(this, null), false, false, null);
     };
         this.inter.onPush = function(e: hxd.Event) {
-        var var28: Bool;
+        var flag3: Bool;
         if (CollectorPanel.ME.controller != null) {
-            var controller2: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
-            var28 = controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer;
+            var controller: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
+            flag3 = controller.manualLock || controller.parent.isLocked || controller.parent.exclusiveId != null && controller.parent.exclusiveId != controller.id || Sys.time() < controller.parent.suspendTimer;
         } else {
-            var28 = true;
+            flag3 = true;
         }
-        if (var28) {
+        if (flag3) {
             return;
         }
         CollectorPanel.ME.metaList.select(CollectorPanel.ME.metaList.entries.indexOf(this, null), (null : (Void -> Void)));
@@ -3254,49 +3254,49 @@ class ListEntry extends ListItem {
     }
 
     public override function get_hei(): Int {
-        var icon2: Skill = this.icon;
-        var var2: Int = Skill.ICONBG_SIZE;
-        var var4: Int = (icon2.mainBg == null ? 0 : 12);
-        return Std.int(icon2.get_pixelScale() * (var2 + var4)) + Std.int(Std.int(Main.ME.pixelScale) * 6.0);
+        var icon: Skill = this.icon;
+        var iconbgSize: Int = Skill.ICONBG_SIZE;
+        var n: Int = (icon.mainBg == null ? 0 : 12);
+        return Std.int(icon.get_pixelScale() * (iconbgSize + n)) + Std.int(Std.int(Main.ME.pixelScale) * 6.0);
     }
 
     public override function onResize(): Void {
         super.onResize();
         this.icon.onResize();
         var icon2: Skill = this.icon;
-        var var36: Float = Std.int(Std.int(Main.ME.pixelScale) * 3.0);
-        var var41: Int = Std.int(Std.int(Main.ME.pixelScale) * 3.0);
-        icon2.x = var36;
-        icon2.y = var41;
+        var x: Float = Std.int(Std.int(Main.ME.pixelScale) * 3.0);
+        var y: Int = Std.int(Std.int(Main.ME.pixelScale) * 3.0);
+        icon2.x = x;
+        icon2.y = y;
         var rightWid: Int = Math.ceil(this.get_wid() * 0.22);
         if (this.stateBar != null) {
             var nhei: Int = Math.ceil(this.get_hei() * 0.5);
             var stateBar2: Bar = this.stateBar;
-            var var16: Int = untyped $int(rightWid);
-            var var17: Int = untyped $int(nhei);
+            var rightWid2: Int = untyped $int(rightWid);
+            var nhei2: Int = untyped $int(nhei);
             stateBar2.padX = Std.int(stateBar2.get_pixelScale() * 3.0);
             stateBar2.padY = Std.int(stateBar2.get_pixelScale() * 3.0);
-            stateBar2.setInnerSize(var16 - stateBar2.padX * 2, var17 - stateBar2.padY * 2);
+            stateBar2.setInnerSize(rightWid2 - stateBar2.padX * 2, nhei2 - stateBar2.padY * 2);
             var stateBar3: Bar = this.stateBar;
-            var var66: Int = this.get_wid() - rightWid;
-            var var74: Int = Std.int(Std.int(Main.ME.pixelScale) * 10.0);
-            var var80: Int = this.get_hei() - nhei >> 1;
-            stateBar3.x = var66 - var74;
-            stateBar3.y = var80;
+            var n: Int = this.get_wid() - rightWid;
+            var n2: Int = Std.int(Std.int(Main.ME.pixelScale) * 10.0);
+            var y2: Int = this.get_hei() - nhei >> 1;
+            stateBar3.x = n - n2;
+            stateBar3.y = y2;
         }
         var iconX: Float = this.icon.x;
         var icon3: Skill = this.icon;
-        var var87: Int = Skill.ICONBG_SIZE;
-        var var88: Int = (icon3.mainBg == null ? 0 : 2);
-        var textPosX: Float = iconX + Std.int(icon3.get_pixelScale() * (var87 + var88)) + Std.int(Std.int(Main.ME.pixelScale) * 8.0);
+        var iconbgSize: Int = Skill.ICONBG_SIZE;
+        var n3: Int = (icon3.mainBg == null ? 0 : 2);
+        var textPosX: Float = iconX + Std.int(icon3.get_pixelScale() * (iconbgSize + n3)) + Std.int(Std.int(Main.ME.pixelScale) * 8.0);
         var title2: Text = this.title;
         title2.maxWidthWanted = this.get_wid() - rightWid - Std.int(Std.int(Main.ME.pixelScale) * 20.0) - textPosX;
         title2.onResize();
         this.title.onResize();
         var title3: Text = this.title;
-        var var123: Int = this.get_hei() - Math.ceil(this.title.get_textHeight() * this.title.scaleY);
+        var n4: Int = this.get_hei() - Math.ceil(this.title.get_textHeight() * this.title.scaleY);
         title3.x = textPosX;
-        title3.y = var123 >> 1;
+        title3.y = n4 >> 1;
         this.inter.width = this.get_wid();
         this.inter.height = this.get_hei();
         var newTag2: h2d.Bitmap = this.newTag;
@@ -3314,16 +3314,16 @@ class ListEntry extends ListItem {
     public override function sync(ctx: h2d.RenderContext): Void {
         super.sync(ctx);
         this.time += ctx.elapsedTime;
-        var var20: Float = 0.4 * Math.cos(this.time * 15.0);
-        this.newTag.alpha = 0.6 + var20;
-        var var34: Bool;
+        var value: Float = 0.4 * Math.cos(this.time * 15.0);
+        this.newTag.alpha = 0.6 + value;
+        var flag: Bool;
         if (this.isPush && CollectorPanel.ME.controller != null) {
-            var controller2: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
-            var34 = !(controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer);
+            var controller: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
+            flag = !(controller.manualLock || controller.parent.isLocked || controller.parent.exclusiveId != null && controller.parent.exclusiveId != controller.id || Sys.time() < controller.parent.suspendTimer);
         } else {
-            var34 = false;
+            flag = false;
         }
-        if (var34) {
+        if (flag) {
             CollectorPanel.ME.onValidate();
         }
     }
@@ -3345,13 +3345,13 @@ class ListHeader extends ListItem {
 
     public override function onResize(): Void {
         this.text.onResize();
-        var text2: Text = this.text;
-        var var19: Float = Math.ceil(2 * Std.int(Main.ME.pixelScale));
-        var var6: Int = super.get_hei();
-        var6 -= Math.ceil(this.text.get_textHeight() * this.text.scaleY);
-        var6 = var6 >> 1;
-        text2.x = var19;
-        text2.y = var6;
+        var text: Text = this.text;
+        var x: Float = Math.ceil(2 * Std.int(Main.ME.pixelScale));
+        var hei: Int = super.get_hei();
+        hei -= Math.ceil(this.text.get_textHeight() * this.text.scaleY);
+        hei = hei >> 1;
+        text.x = x;
+        text.y = hei;
         var lineHei: Float = Math.max(1.0, Std.int(Main.ME.pixelScale));
         this.line.clear();
         this.line.beginFill(16777215, 0.2);
@@ -3392,10 +3392,10 @@ class CellCount extends h2d.Flow {
         super.set_borderHeight(12 * Std.int(Main.ME.pixelScale));
         super.set_minWidth(super.set_maxWidth(this.parentFlow.maxWidth));
         super.set_horizontalSpacing(4 * Std.int(Main.ME.pixelScale));
-        var icon2: h2d.Bitmap = this.icon;
-        var pixelScale2: Float = Std.int(Main.ME.pixelScale);
-        icon2.scaleX = pixelScale2;
-        icon2.scaleY = pixelScale2;
+        var icon: h2d.Bitmap = this.icon;
+        var pixelScale: Float = Std.int(Main.ME.pixelScale);
+        icon.scaleX = pixelScale;
+        icon.scaleY = pixelScale;
         this.text.onResize();
         super.reflow();
     }

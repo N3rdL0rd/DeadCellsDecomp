@@ -36,46 +36,46 @@ class PullBomb extends en.LevelTrap {
     };
         this.skill.dynOnCharging = function(r): Void { this._level.fx.pullTrapCharge((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, r, 4308567); };
         this.skill.dynOnExecute = function(_arg: Float) {
-        var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var35: Array<Float>;
+        var info: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var values: Array<Float>;
         var a: tool.atk.AttackData;
         this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_pull_explode.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        var var52: Null<Float> = 0.2;
-        var var54: Null<Float> = 0.5;
-        if (var54 == null) {
-            var54 = 0.1;
+        var value: Null<Float> = 0.2;
+        var value2: Null<Float> = 0.5;
+        if (value2 == null) {
+            value2 = 0.1;
         }
-        if (var52 == null) {
-            var52 = 0.35;
+        if (value == null) {
+            value = 0.35;
         }
-        this._level.fx.customMask(16763904, cast(var52, Float), 0.04, cast(var54, Float), cast(var54, Float) * 1.5, null);
+        this._level.fx.customMask(16763904, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         this._level.fx.pullTrapDeflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 16757504);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
             if (this.tryToApplyForce(e, -0.85)) {
                 if (this.isOpponent(e)) {
                     if (Data.truelle == null) {
-                        var30 = null;
+                        info = null;
                     } else {
-                        var30 = Data.truelle.byId.get("PullBombHeroDmg");
+                        info = Data.truelle.byId.get("PullBombHeroDmg");
                     }
-                    if (var30 == null) {
-                        var35 = null;
+                    if (info == null) {
+                        values = null;
                     } else {
-                        var35 = var30.value0;
+                        values = info.value0;
                     }
-                    a = tool.atk.AttackUtils.createFromMob(this, var35, null);
+                    a = tool.atk.AttackUtils.createFromMob(this, values, null);
                 } else {
                     if (Data.truelle == null) {
-                        var30 = null;
+                        info = null;
                     } else {
-                        var30 = Data.truelle.byId.get("PullBombMobDmg");
+                        info = Data.truelle.byId.get("PullBombMobDmg");
                     }
-                    if (var30 == null) {
-                        var35 = null;
+                    if (info == null) {
+                        values = null;
                     } else {
-                        var35 = var30.value0;
+                        values = info.value0;
                     }
-                    a = tool.atk.AttackUtils.createFromMob(this, var35, null);
+                    a = tool.atk.AttackUtils.createFromMob(this, values, null);
                 }
                 a.addTag(19);
                 a.dmgMultiplier *= 0.1 + 0.9 * this.getDistIntensity(e);
@@ -114,38 +114,38 @@ class PullBomb extends en.LevelTrap {
             e.bdx *= f;
             e.bdy *= f;
         }
-        var var138: Float = Math.cos(a) * pow_ * dr;
-        var var36: Bool;
+        var value: Float = Math.cos(a) * pow_ * dr;
+        var flag: Bool;
         if (e._level != null) {
             if ((e._level == null ? null : e._level.map) != null) {
                 if ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
-                    var36 = true;
+                    flag = true;
                 } else {
                     if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                        var var171: LevelMap;
+                        var levelMap: LevelMap;
                         if (e._level == null) {
-                            var171 = null;
+                            levelMap = null;
                         } else {
-                            var171 = e._level.map;
+                            levelMap = e._level.map;
                         }
-                        var var173: Int = e.cx;
-                        var var174: Int = e.cy;
-                        var36 = var173 >= 0 && var173 < var171.wid && var174 >= 0 && var174 < var171.hei && var171.collisions[var173 + var174 * var171.wid] & 512 != 0;
+                        var cx: Int = e.cx;
+                        var cy: Int = e.cy;
+                        flag = cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0;
                     } else {
-                        var36 = false;
+                        flag = false;
                     }
                 }
             } else {
-                var36 = false;
+                flag = false;
             }
         } else {
-            var36 = false;
+            flag = false;
         }
-        e.bump(var138, (var36 ? ((py < 0.0 ? -py : py) <= 0.05 ? 0.0 : py) : py), null);
+        e.bump(value, (flag ? ((py < 0.0 ? -py : py) <= 0.05 ? 0.0 : py) : py), null);
         e.setAffectS(68, 0.1);
         if (!e.cd._hasSetF(792723456, 0.06 * e.cd.baseFps, false)) {
-            var var228: Int = (this.getDistIntensity(e) >= 0.5 ? 16754176 : 3057105);
-            e.colorBlink(var228, dr, 0.15);
+            var n: Int = (this.getDistIntensity(e) >= 0.5 ? 16754176 : 3057105);
+            e.colorBlink(n, dr, 0.15);
         }
         return true;
     }
@@ -164,42 +164,42 @@ class PullBomb extends en.LevelTrap {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.y -= this.hei * 0.5;
+        var spr: HSprite = this.spr;
+        spr.y -= this.hei * 0.5;
         if (this.warnLevel > 0.0 && !this.cd._hasSetF(962592768, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.pullTrapRadius((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, this.warnLevel, 16711680);
         }
         var cd3: tool.Cooldown = this.cd;
-        var var74: Float = 0.03 * this.cd.baseFps;
-        var var78: Bool;
+        var value: Float = 0.03 * this.cd.baseFps;
+        var flag: Bool;
         if (cd3.fastCheck.exists(964689920)) {
-            var78 = true;
+            flag = true;
         } else {
-            cd3._setF(964689920, var74, false);
-            var78 = false;
+            cd3._setF(964689920, value, false);
+            flag = false;
         }
-        if (!var78 && this.skill.isReady()) {
+        if (!flag && this.skill.isReady()) {
             this._level.fx.pullTrapReady((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4308567);
         }
     }
 
     public function getDistIntensity(e: Entity): Float {
         var r: Float = (Std.is(e, en.Mob) ? this.radius + 72.0 : this.radius);
-        var var14: Float;
+        var value: Float;
         if (e == null) {
-            var14 = 99999.0;
+            value = 99999.0;
         } else {
-            var var18: Float = (this.cx + this.xr) * 24.0;
-            var var26: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var var32: Float = (e.cx + e.xr) * 24.0;
-            var var40: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var14 = Math.sqrt((var18 - var32) * (var18 - var32) + (var26 - var40) * (var26 - var40));
+            var value2: Float = (this.cx + this.xr) * 24.0;
+            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var value4: Float = (e.cx + e.xr) * 24.0;
+            var value5: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
         }
-        var var52: Float = 1.0 - var14 / (r + e.radius);
-        if (var52 < 0.0) {
+        var value6: Float = 1.0 - value / (r + e.radius);
+        if (value6 < 0.0) {
             return 0.0;
         }
-        return (var52 > 1.0 ? 1.0 : var52);
+        return (value6 > 1.0 ? 1.0 : value6);
     }
 
     public override function fixedUpdate(): Void {
@@ -211,16 +211,16 @@ class PullBomb extends en.LevelTrap {
             if (this._team == null) {
                 e = null;
             } else {
-                var var71: tool.Team;
-                var71 = this._team;
-                e = var71.opponentsIterator.reset(var71);
+                var team: tool.Team;
+                team = this._team;
+                e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
                 e1 = e.next();
-                var var674: Bool;
+                var flag: Bool;
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
                     if (e1.affects[48].length <= 0) {
-                        var var110: Bool;
+                        var ray0Var397_2: Bool;
                         var ray0Var165: LevelMap;
                         var ray0Var27: LevelMap;
                         var ray0Var251: LevelMap;
@@ -242,7 +242,7 @@ class PullBomb extends en.LevelTrap {
                             ray0Var24 = false;
                         }
                         if (ray0Var24) {
-                            var110 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                            ray0Var397_2 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                         } else {
                             var ray0Var132: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var ray0Var140: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -362,7 +362,7 @@ class PullBomb extends en.LevelTrap {
                                     ray0Var377 = true;
                                 }
                                 if (ray0Var377) {
-                                    var110 = false;
+                                    ray0Var397_2 = false;
                                 } else {
                                     var ray0Var380: Int = ray0Var162 - ray0Var140;
                                     var ray0Var381: Int = ray0Var149 - ray0Var132;
@@ -494,7 +494,7 @@ class PullBomb extends en.LevelTrap {
                                             }
                                         }
                                     }
-                                    var110 = ray0Var397;
+                                    ray0Var397_2 = ray0Var397;
                                 }
                             } else {
                                 var ray0Var634: Int = ray0Var132;
@@ -503,7 +503,7 @@ class PullBomb extends en.LevelTrap {
                                 var ray0Var637: Int = ray0Var162;
                                 var ray0Var66: ((Int, Int) -> Bool) = (ray0RtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (!(ray0Var66(ray0Var132, ray0Var140) && ray0Var66(ray0Var149, ray0Var162))) {
-                                    var110 = false;
+                                    ray0Var397_2 = false;
                                 } else {
                                     var ray0Var641: Int = ray0Var162 - ray0Var140;
                                     var ray0Var642: Int = ray0Var149 - ray0Var132;
@@ -557,29 +557,29 @@ class PullBomb extends en.LevelTrap {
                                             }
                                         }
                                     }
-                                    var110 = ray0Var662;
+                                    ray0Var397_2 = ray0Var662;
                                 }
                             }
                         }
-                        var674 = !var110;
+                        flag = !ray0Var397_2;
                     } else {
-                        var674 = true;
+                        flag = true;
                     }
                 } else {
-                    var674 = true;
+                    flag = true;
                 }
-                if (var674) {
+                if (flag) {
                     continue;
                 }
                 if (this.getDistIntensity(e1) > 0.0) {
-                    var skill2: OldSkill;
-                    skill2 = this.skill;
+                    var skill: OldSkill;
+                    skill = this.skill;
                     this.skill.prepare(null);
                     break;
                 }
-                var var682: Float;
+                var value: Float;
                 if (e1 == null) {
-                    var682 = 99999.0;
+                    value = 99999.0;
                 } else {
                     var cx4: Int;
                     cx4 = this.cx;
@@ -587,52 +587,52 @@ class PullBomb extends en.LevelTrap {
                     cx5 = this.cx;
                     var xr3: Float;
                     xr3 = this.xr;
-                    var var688: Float;
-                    var688 = (cx5 + this.xr) * 24.0;
+                    var value2: Float;
+                    value2 = (cx5 + this.xr) * 24.0;
                     var cy4: Int;
                     cy4 = this.cy;
                     var cy5: Float;
                     cy5 = this.cy;
                     var yr3: Float;
                     yr3 = this.yr;
-                    var var694: Float;
-                    var694 = (cy5 + this.yr) * 24.0;
+                    var value3: Float;
+                    value3 = (cy5 + this.yr) * 24.0;
                     var hei4: Float;
                     hei4 = this.hei;
-                    var var698: Float;
-                    var698 = var694 - this.hei * 0.5;
+                    var value4: Float;
+                    value4 = value3 - this.hei * 0.5;
                     var e1Cx5: Int;
                     e1Cx5 = e1.cx;
                     var e1Cx6: Float;
                     e1Cx6 = e1.cx;
                     var e1Xr2: Float;
                     e1Xr2 = e1.xr;
-                    var var704: Float;
-                    var704 = (e1Cx6 + e1.xr) * 24.0;
+                    var value5: Float;
+                    value5 = (e1Cx6 + e1.xr) * 24.0;
                     var e1Cy5: Int;
                     e1Cy5 = e1.cy;
                     var e1Cy6: Float;
                     e1Cy6 = e1.cy;
                     var e1Yr2: Float;
                     e1Yr2 = e1.yr;
-                    var var710: Float;
-                    var710 = (e1Cy6 + e1.yr) * 24.0;
+                    var value6: Float;
+                    value6 = (e1Cy6 + e1.yr) * 24.0;
                     var e1Hei3: Float;
                     e1Hei3 = e1.hei;
-                    var var713: Float;
-                    var713 = var710 - e1.hei * 0.5;
-                    var682 = Math.sqrt((var688 - var704) * (var688 - var704) + (var698 - var713) * (var698 - var713));
+                    var value7: Float;
+                    value7 = value6 - e1.hei * 0.5;
+                    value = Math.sqrt((value2 - value5) * (value2 - value5) + (value4 - value7) * (value4 - value7));
                 }
-                if (24.0 * (cast 10) + e1.radius >= var682) {
-                    var warnLevel2: Float;
-                    warnLevel2 = this.warnLevel;
-                    var var729: Float;
+                if (24.0 * (cast 10) + e1.radius >= value) {
+                    var warnLevel: Float;
+                    warnLevel = this.warnLevel;
+                    var value8: Float;
                     if (e1 == null) {
-                        var729 = 99999.0;
+                        value8 = 99999.0;
                     } else {
-                        var var731: Float;
+                        var value9: Float;
                         if (e1 == null) {
-                            var731 = 99999.0;
+                            value9 = 99999.0;
                         } else {
                             var cx6: Int;
                             cx6 = this.cx;
@@ -640,48 +640,48 @@ class PullBomb extends en.LevelTrap {
                             cx7 = this.cx;
                             var xr4: Float;
                             xr4 = this.xr;
-                            var var736: Float;
-                            var736 = cx7 + this.xr;
+                            var value10: Float;
+                            value10 = cx7 + this.xr;
                             var e1Cx7: Int;
                             e1Cx7 = e1.cx;
                             var e1Cx8: Float;
                             e1Cx8 = e1.cx;
                             var e1Xr3: Float;
                             e1Xr3 = e1.xr;
-                            var var741: Float;
-                            var741 = var736 - (e1Cx8 + e1.xr);
+                            var value11: Float;
+                            value11 = value10 - (e1Cx8 + e1.xr);
                             var cy6: Int;
                             cy6 = this.cy;
                             var cy7: Float;
                             cy7 = this.cy;
                             var yr4: Float;
                             yr4 = this.yr;
-                            var var745: Float;
-                            var745 = cy7 + this.yr;
+                            var value12: Float;
+                            value12 = cy7 + this.yr;
                             var hei2: Float;
                             hei2 = this.hei;
-                            var var747: Float;
-                            var747 = var745 - 0.020833333333333332 * this.hei;
+                            var value13: Float;
+                            value13 = value12 - 0.020833333333333332 * this.hei;
                             var e1Cy7: Int;
                             e1Cy7 = e1.cy;
                             var e1Cy8: Float;
                             e1Cy8 = e1.cy;
                             var e1Yr3: Float;
                             e1Yr3 = e1.yr;
-                            var var751: Float;
-                            var751 = e1Cy8 + e1.yr;
+                            var value14: Float;
+                            value14 = e1Cy8 + e1.yr;
                             var e1Hei: Float;
                             e1Hei = e1.hei;
-                            var var754: Float;
-                            var754 = var747 - (var751 - 0.020833333333333332 * e1.hei);
-                            var731 = var741 * var741 + var754 * var754;
+                            var value15: Float;
+                            value15 = value13 - (value14 - 0.020833333333333332 * e1.hei);
+                            value9 = value11 * value11 + value15 * value15;
                         }
-                        var729 = Math.sqrt(var731);
+                        value8 = Math.sqrt(value9);
                     }
-                    var var769: Float;
-                    var769 = 1.0 - (var729 - (cast 4)) / ((cast 10) - (cast 4));
-                    var var770: Float = (var769 < warnLevel2 ? warnLevel2 : var769);
-                    this.warnLevel = var770;
+                    var value16: Float;
+                    value16 = 1.0 - (value8 - (cast 4)) / ((cast 10) - (cast 4));
+                    var warnLevel3: Float = (value16 < warnLevel ? warnLevel : value16);
+                    this.warnLevel = warnLevel3;
                 }
             }
         }

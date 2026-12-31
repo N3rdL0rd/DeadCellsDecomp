@@ -29,47 +29,47 @@ class Lang {
             timeT += Math.floor(s / 3600.0) + (long ? "h " : ":");
         }
         if (Math.floor(s % 3600 / 60.0) > 0 || Math.floor(s / 3600.0) > 0) {
-            var var16: Dynamic = Math.floor(s % 3600 / 60.0);
-            var var17: Null<Int> = 2;
-            if (var17 == null) {
-                var17 = 2;
+            var obj: Dynamic = Math.floor(s % 3600 / 60.0);
+            var n: Null<Int> = 2;
+            if (n == null) {
+                n = 2;
             }
-            var var49: String = Std.string(var16);
+            var obj2: String = Std.string(obj);
             while (true) {
-                if (var49.length >= cast(var17, Int)) {
+                if (obj2.length >= cast(n, Int)) {
                     break;
                 }
-                var49 = "0" + var49;
+                obj2 = "0" + obj2;
             }
-            timeT += var49 + (long ? "m " : ":");
+            timeT += obj2 + (long ? "m " : ":");
         }
-        var var62: Dynamic = Math.floor((s % 3600 : Int) % 60);
-        var var64: Null<Int> = 2;
-        if (var64 == null) {
-            var64 = 2;
+        var obj3: Dynamic = Math.floor((s % 3600 : Int) % 60);
+        var n2: Null<Int> = 2;
+        if (n2 == null) {
+            n2 = 2;
         }
-        var var67: String = Std.string(var62);
+        var obj4: String = Std.string(obj3);
         while (true) {
-            if (var67.length >= cast(var64, Int)) {
+            if (obj4.length >= cast(n2, Int)) {
                 break;
             }
-            var67 = "0" + var67;
+            obj4 = "0" + obj4;
         }
-        timeT += var67 + (long ? "s " : ".");
+        timeT += obj4 + (long ? "s " : ".");
         if (withMs) {
-            var var19: Dynamic = Std.int((seconds - s) * 1000.0);
-            var var81: Null<Int> = 3;
-            if (var81 == null) {
-                var81 = 2;
+            var obj5: Dynamic = Std.int((seconds - s) * 1000.0);
+            var n3: Null<Int> = 3;
+            if (n3 == null) {
+                n3 = 2;
             }
-            var var83: String = Std.string(var19);
+            var obj6: String = Std.string(obj5);
             while (true) {
-                if (var83.length >= cast(var81, Int)) {
+                if (obj6.length >= cast(n3, Int)) {
                     break;
                 }
-                var83 = "0" + var83;
+                obj6 = "0" + obj6;
             }
-            timeT += var83 + (long ? "ms " : "");
+            timeT += obj6 + (long ? "ms " : "");
         }
         return timeT;
     }
@@ -78,46 +78,46 @@ class Lang {
         var s: Int = Std.int(seconds);
         var h: Int = Math.floor(s / 3600.0);
         var m: Int = Math.floor(s % 3600 / 60.0);
-        var var27: Float = (s % 3600 : Int) % 60;
-        s = Math.floor(var27);
+        var value: Float = (s % 3600 : Int) % 60;
+        s = Math.floor(value);
         var ms: Int = Std.int((seconds - Std.int(seconds)) * 1000.0);
         var out: String = "";
-        var var10: Null<Int> = 2;
-        if (var10 == null) {
-            var10 = 2;
+        var n: Null<Int> = 2;
+        if (n == null) {
+            n = 2;
         }
-        var var12: String = Std.string(m);
+        var str: String = Std.string(m);
         while (true) {
-            if (var12.length >= cast(var10, Int)) {
+            if (str.length >= cast(n, Int)) {
                 break;
             }
-            var12 = "0" + var12;
+            str = "0" + str;
         }
-        out = out + var12 + ":";
-        var var38: Null<Int> = 2;
-        if (var38 == null) {
-            var38 = 2;
+        out = out + str + ":";
+        var n2: Null<Int> = 2;
+        if (n2 == null) {
+            n2 = 2;
         }
-        var var41: String = Std.string(s);
+        var str2: String = Std.string(s);
         while (true) {
-            if (var41.length >= cast(var38, Int)) {
+            if (str2.length >= cast(n2, Int)) {
                 break;
             }
-            var41 = "0" + var41;
+            str2 = "0" + str2;
         }
-        out = out + var41;
-        var var48: Null<Int> = 2;
-        if (var48 == null) {
-            var48 = 2;
+        out = out + str2;
+        var n3: Null<Int> = 2;
+        if (n3 == null) {
+            n3 = 2;
         }
-        var var51: String = Std.string(s);
+        var str3: String = Std.string(s);
         while (true) {
-            if (var51.length >= cast(var48, Int)) {
+            if (str3.length >= cast(n3, Int)) {
                 break;
             }
-            var51 = "0" + var51;
+            str3 = "0" + str3;
         }
-        out = out + var51;
+        out = out + str3;
         return out;
     }
 
@@ -125,192 +125,192 @@ class Lang {
         var s: Int = Std.int(seconds);
         var h: Int = Math.floor(s / 3600.0);
         var m: Int = Math.floor(s % 3600 / 60.0);
-        var var39: Float = (s % 3600 : Int) % 60;
-        s = Math.floor(var39);
+        var value: Float = (s % 3600 : Int) % 60;
+        s = Math.floor(value);
         var ms: Int = Std.int((seconds - Std.int(seconds)) * 1000.0);
         if (!cast(long, Bool)) {
             if (h == 0 && m == 0) {
                 var langT: GetText;
-                var var15: Null<Int>;
+                var n: Null<Int>;
                 if (cast(withMs, Bool)) {
                     langT = Lang.t;
-                    var15 = 3;
-                    if (var15 == null) {
-                        var15 = 2;
+                    n = 3;
+                    if (n == null) {
+                        n = 2;
                     }
                 } else {
                     return GetText.inlineL113(Lang.t, "::s::s", { _s: s });
                 }
-                var var17: String;
-                var17 = Std.string(ms);
+                var ms2: String;
+                ms2 = Std.string(ms);
                 while (true) {
-                    if (var17.length >= cast(var15, Int)) {
+                    if (ms2.length >= cast(n, Int)) {
                         break;
                     }
-                    var17 = "0" + var17;
+                    ms2 = "0" + ms2;
                 }
-                return GetText.inlineL113(langT, "::s::s ::ms::ms", { _s: s, _ms: var17 });
+                return GetText.inlineL113(langT, "::s::s ::ms::ms", { _s: s, _ms: ms2 });
             }
             if (h == 0) {
                 if (cast(withMs, Bool)) {
                     var langT2: GetText;
                     langT2 = Lang.t;
-                    var var63: Null<Int>;
-                    var63 = 3;
-                    if (var63 == null) {
-                        var63 = 2;
+                    var n2: Null<Int>;
+                    n2 = 3;
+                    if (n2 == null) {
+                        n2 = 2;
                     }
-                    var var67: String;
-                    var67 = Std.string(ms);
+                    var ms3: String;
+                    ms3 = Std.string(ms);
                     while (true) {
-                        if (var67.length >= cast(var63, Int)) {
+                        if (ms3.length >= cast(n2, Int)) {
                             break;
                         }
-                        var67 = "0" + var67;
+                        ms3 = "0" + ms3;
                     }
-                    return GetText.inlineL113(langT2, "::m::m ::s::s ::ms::ms", { _m: m, _s: s, _ms: var67 });
+                    return GetText.inlineL113(langT2, "::m::m ::s::s ::ms::ms", { _m: m, _s: s, _ms: ms3 });
                 }
                 var langT3: GetText;
                 langT3 = Lang.t;
-                var var77: String;
-                var77 = Std.string(s);
-                while (var77.length < 2) {
-                    var77 = "0" + var77;
+                var str: String;
+                str = Std.string(s);
+                while (str.length < 2) {
+                    str = "0" + str;
                 }
-                return GetText.inlineL113(langT3, "::m::m ::s::s", { _m: m, _s: var77 });
+                return GetText.inlineL113(langT3, "::m::m ::s::s", { _m: m, _s: str });
             }
             if (cast(withMs, Bool)) {
                 var langT4: GetText;
                 langT4 = Lang.t;
-                var var88: String;
-                var88 = Std.string(m);
-                while (var88.length < 2) {
-                    var88 = "0" + var88;
+                var str2: String;
+                str2 = Std.string(m);
+                while (str2.length < 2) {
+                    str2 = "0" + str2;
                 }
-                var var20: String;
-                var20 = Std.string(s);
-                while (var20.length < 2) {
-                    var20 = "0" + var20;
+                var str3: String;
+                str3 = Std.string(s);
+                while (str3.length < 2) {
+                    str3 = "0" + str3;
                 }
-                var var100: Null<Int>;
-                var100 = 3;
-                if (var100 == null) {
-                    var100 = 2;
+                var n3: Null<Int>;
+                n3 = 3;
+                if (n3 == null) {
+                    n3 = 2;
                 }
-                var var26: String;
-                var26 = Std.string(ms);
+                var ms4: String;
+                ms4 = Std.string(ms);
                 while (true) {
-                    if (var26.length >= cast(var100, Int)) {
+                    if (ms4.length >= cast(n3, Int)) {
                         break;
                     }
-                    var26 = "0" + var26;
+                    ms4 = "0" + ms4;
                 }
-                return GetText.inlineL113(langT4, "::h::h ::m::m ::s::s ::ms::ms", { _h: h, _m: var88, _s: var20, _ms: var26 });
+                return GetText.inlineL113(langT4, "::h::h ::m::m ::s::s ::ms::ms", { _h: h, _m: str2, _s: str3, _ms: ms4 });
             }
             var langT5: GetText = Lang.t;
-            var var112: String = Std.string(m);
-            while (var112.length < 2) {
-                var112 = "0" + var112;
+            var str4: String = Std.string(m);
+            while (str4.length < 2) {
+                str4 = "0" + str4;
             }
-            var var119: String = Std.string(s);
-            while (var119.length < 2) {
-                var119 = "0" + var119;
+            var str5: String = Std.string(s);
+            while (str5.length < 2) {
+                str5 = "0" + str5;
             }
-            return GetText.inlineL113(langT5, "::h::h ::m::m ::s::s", { _h: h, _m: var112, _s: var119 });
+            return GetText.inlineL113(langT5, "::h::h ::m::m ::s::s", { _h: h, _m: str4, _s: str5 });
         }
         if (h == 0 && m == 0) {
             var langT6: GetText;
-            var var132: Null<Int>;
+            var n4: Null<Int>;
             if (cast(withMs, Bool)) {
                 langT6 = Lang.t;
-                var132 = 3;
-                if (var132 == null) {
-                    var132 = 2;
+                n4 = 3;
+                if (n4 == null) {
+                    n4 = 2;
                 }
             } else {
                 return GetText.inlineL113(Lang.t, "::s:: seconde(s)", { _s: s });
             }
-            var var136: String;
-            var136 = Std.string(ms);
+            var ms5: String;
+            ms5 = Std.string(ms);
             while (true) {
-                if (var136.length >= cast(var132, Int)) {
+                if (ms5.length >= cast(n4, Int)) {
                     break;
                 }
-                var136 = "0" + var136;
+                ms5 = "0" + ms5;
             }
-            return GetText.inlineL113(langT6, "::s:: seconde(s) ::ms:: milliseconde(s)", { _s: s, _ms: var136 });
+            return GetText.inlineL113(langT6, "::s:: seconde(s) ::ms:: milliseconde(s)", { _s: s, _ms: ms5 });
         }
         if (h == 0) {
             if (cast(withMs, Bool)) {
                 var langT7: GetText;
                 langT7 = Lang.t;
-                var var154: String;
-                var154 = Std.string(s);
-                while (var154.length < 2) {
-                    var154 = "0" + var154;
+                var str6: String;
+                str6 = Std.string(s);
+                while (str6.length < 2) {
+                    str6 = "0" + str6;
                 }
-                var var161: Null<Int>;
-                var161 = 3;
-                if (var161 == null) {
-                    var161 = 2;
+                var n5: Null<Int>;
+                n5 = 3;
+                if (n5 == null) {
+                    n5 = 2;
                 }
-                var var165: String;
-                var165 = Std.string(ms);
+                var ms6: String;
+                ms6 = Std.string(ms);
                 while (true) {
-                    if (var165.length >= cast(var161, Int)) {
+                    if (ms6.length >= cast(n5, Int)) {
                         break;
                     }
-                    var165 = "0" + var165;
+                    ms6 = "0" + ms6;
                 }
-                return GetText.inlineL113(langT7, "::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)", { _m: m, _s: var154, _ms: var165 });
+                return GetText.inlineL113(langT7, "::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)", { _m: m, _s: str6, _ms: ms6 });
             }
             var langT8: GetText;
             langT8 = Lang.t;
-            var var175: String;
-            var175 = Std.string(s);
-            while (var175.length < 2) {
-                var175 = "0" + var175;
+            var str7: String;
+            str7 = Std.string(s);
+            while (str7.length < 2) {
+                str7 = "0" + str7;
             }
-            return GetText.inlineL113(langT8, "::m:: minute(s) ::s:: seconde(s)", { _m: m, _s: var175 });
+            return GetText.inlineL113(langT8, "::m:: minute(s) ::s:: seconde(s)", { _m: m, _s: str7 });
         }
         if (cast(withMs, Bool)) {
             var langT9: GetText;
             langT9 = Lang.t;
-            var var187: String;
-            var187 = Std.string(m);
-            while (var187.length < 2) {
-                var187 = "0" + var187;
+            var str8: String;
+            str8 = Std.string(m);
+            while (str8.length < 2) {
+                str8 = "0" + str8;
             }
-            var var194: String;
-            var194 = Std.string(s);
-            while (var194.length < 2) {
-                var194 = "0" + var194;
+            var str9: String;
+            str9 = Std.string(s);
+            while (str9.length < 2) {
+                str9 = "0" + str9;
             }
-            var var201: Null<Int>;
-            var201 = 3;
-            if (var201 == null) {
-                var201 = 2;
+            var n6: Null<Int>;
+            n6 = 3;
+            if (n6 == null) {
+                n6 = 2;
             }
-            var var205: String;
-            var205 = Std.string(ms);
+            var ms7: String;
+            ms7 = Std.string(ms);
             while (true) {
-                if (var205.length >= cast(var201, Int)) {
+                if (ms7.length >= cast(n6, Int)) {
                     break;
                 }
-                var205 = "0" + var205;
+                ms7 = "0" + ms7;
             }
-            return GetText.inlineL113(langT9, "::h:: heure(s) ::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)", { _h: h, _m: var187, _s: var194, _ms: var205 });
+            return GetText.inlineL113(langT9, "::h:: heure(s) ::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)", { _h: h, _m: str8, _s: str9, _ms: ms7 });
         }
         var langT10: GetText = Lang.t;
-        var var216: String = Std.string(m);
-        while (var216.length < 2) {
-            var216 = "0" + var216;
+        var str10: String = Std.string(m);
+        while (str10.length < 2) {
+            str10 = "0" + str10;
         }
-        var var223: String = Std.string(s);
-        while (var223.length < 2) {
-            var223 = "0" + var223;
+        var str11: String = Std.string(s);
+        while (str11.length < 2) {
+            str11 = "0" + str11;
         }
-        return GetText.inlineL113(langT10, "::h:: heure(s) ::m:: minute(s) ::s:: seconde(s)", { _h: h, _m: var216, _s: var223 });
+        return GetText.inlineL113(langT10, "::h:: heure(s) ::m:: minute(s) ::s:: seconde(s)", { _h: h, _m: str10, _s: str11 });
     }
 
     public static function getCustomPresetName(id: CGPreset): String {
@@ -981,9 +981,9 @@ class Lang {
             c = str.charCodeAt(i);
             if (cast(c, Int) >= 55296 && cast(c, Int) <= 57343) {
                 var substr2: String = str.substr(0, i);
-                var var12: String = substr2 + "�";
+                var str2: String = substr2 + "�";
                 var substr3: String = str.substr(i + 2, null);
-                str = var12 + substr3;
+                str = str2 + substr3;
             }
             i++;
         }
@@ -1070,35 +1070,35 @@ class Lang {
 
     public static function getItemUpgradeSuffix(up: Int, legend: Bool): String {
         var s: String = Lang.getRawItemUpgradeSuffix(up, legend);
-        var var3: Dynamic;
+        var obj: Dynamic;
         if (legend) {
-            var3 = "-" + s;
+            obj = "-" + s;
         } else {
-            var3 = switch (up) {
+            obj = switch (up) {
                 case 0, 1, 2: s;
                 case 3: "-" + s;
                 default: "-" + s;
             }
         }
-        return Std.string(var3);
+        return Std.string(obj);
     }
 
     public static function getRawItemUpgradeSuffix(up: Int, legend: Bool): String {
         if (legend) {
             return "L";
         }
-        var var3: String = switch (up) {
+        var str: String = switch (up) {
             case 0: "";
             case 1: "+";
             case 2: "++";
             case 3: "S";
             default: "??";
         }
-        return Std.string(var3);
+        return Std.string(str);
     }
 
     public static function roman(v: Int): String {
-        var var1: String = switch (v) {
+        var str: String = switch (v) {
             case 1: "I";
             case 2: "II";
             case 3: "III";
@@ -1116,7 +1116,7 @@ class Lang {
             case 15: "XV";
             default: Std.string(v);
         }
-        return Std.string(var1);
+        return Std.string(str);
     }
 
     public static function getTierName(k: String): String {
@@ -1138,11 +1138,11 @@ class Lang {
     public static function getTexts(lg: String): GetText {
         var t: GetText = new GetText();
         var __get: ((String) -> Void) = null;
-        __get = (function(__lam0: String): Void {
-            var inf: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.get(__lam0);
+        __get = (function(str3: String): Void {
+            var inf: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.get(str3);
             var data: haxe.io.Bytes;
             if (inf.mo == null) {
-                data = hxd.Res.load("lang/main." + __lam0 + ".mo").entry.getBytes();
+                data = hxd.Res.load("lang/main." + str3 + ".mo").entry.getBytes();
             } else {
                 data = sys.io.File.getBytes(inf.mo);
             }
@@ -1220,18 +1220,18 @@ class Lang {
     public static function isFontCompatible(charset: String, font: String): Bool {
         for (compat in Lang.FONTS_COMPATIBILITY) {
             if (compat.chars == charset) {
-                var var5: Int;
-                var5 = -1;
-                var var17: Int;
-                var17 = -1;
-                for (var19 in compat.fonts) {
-                    var17++;
-                    if (var19 == font) {
-                        var5 = var17;
+                var n: Int;
+                n = -1;
+                var n2: Int;
+                n2 = -1;
+                for (font2 in compat.fonts) {
+                    n2++;
+                    if (font2 == font) {
+                        n = n2;
                         break;
                     }
                 }
-                return var5 >= 0;
+                return n >= 0;
             }
         }
         return false;
@@ -1658,15 +1658,15 @@ class Lang {
     }
 
     public static function sanitize(): Void {
-        var var1: Array<{ var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }> = cast Lang.LANGS;
-        var var4: ((Dynamic, Dynamic) -> Int) = function(a: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }, b: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }): Int {
-            var toLowerCase2: String = a.id.toLowerCase();
-            if (b.id.toLowerCase() < toLowerCase2) {
+        var langs: Array<{ var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }> = cast Lang.LANGS;
+        var fn: ((Dynamic, Dynamic) -> Int) = function(a: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }, b: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }): Int {
+            var toLowerCase: String = a.id.toLowerCase();
+            if (b.id.toLowerCase() < toLowerCase) {
                 return 1;
             }
             return (a.id.toLowerCase() == b.id.toLowerCase() ? 0 : -1);
         };
-        var1.sort(var4);
+        langs.sort(fn);
     }
 
     public static function getFontName(font: String): String {

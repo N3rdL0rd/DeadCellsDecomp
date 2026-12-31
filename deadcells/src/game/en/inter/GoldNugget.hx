@@ -49,30 +49,30 @@ class GoldNugget extends en.Interactive {
         super.initGfx();
         super.initSprite(Assets.common, "goldOre", 0.5, 0.5, null, null, null, null);
         super.setDepth(Const.DP_ROOM_BACK);
-        var var14: Array<HSprite> = ([] : Array<HSprite>);
-        var14[9] = cast null;
-        this.shards = var14;
+        var shards: Array<HSprite> = ([] : Array<HSprite>);
+        shards[9] = cast null;
+        this.shards = shards;
         for (i in 0...this.shards.length) {
             var assetsCommon: SpriteLib;
             assetsCommon = Assets.common;
-            var rtSpriteRandom11: ((Int) -> Int) = null;
-            var rtSpriteParent31: h2d.Object = null;
-            var rtSpriteZero11: Int = 0;
-            if (rtSpriteZero11 < 0 || !assetsCommon.groups.exists("goldNugget") || (assetsCommon.groups.get("goldNugget") : LibGroup).frames.length <= rtSpriteZero11) {
+            var rtSpriteRandom: ((Int) -> Int) = null;
+            var rtSpriteParent: h2d.Object = null;
+            var rtSpriteZero: Int = 0;
+            if (rtSpriteZero < 0 || !assetsCommon.groups.exists("goldNugget") || (assetsCommon.groups.get("goldNugget") : LibGroup).frames.length <= rtSpriteZero) {
                 throw "Unknown group " + "goldNugget";
             }
-            var var31: ((Int) -> Int);
-            var31 = (rtSpriteRandom11 == null ? Std.random : rtSpriteRandom11);
-            var var61: Null<Int>;
-            var61 = var31((assetsCommon.groups.get("goldNugget") : LibGroup).frames.length);
-            var rtSpriteSmooth31: Null<Bool> = null;
-            if (var61 == null) {
-                var61 = 0;
+            var rtSpriteRandom2: ((Int) -> Int);
+            rtSpriteRandom2 = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
+            var n: Null<Int>;
+            n = rtSpriteRandom2((assetsCommon.groups.get("goldNugget") : LibGroup).frames.length);
+            var rtSpriteSmooth: Null<Bool> = null;
+            if (n == null) {
+                n = 0;
             }
             var s: HSprite;
-            s = new HSprite(assetsCommon, "goldNugget", var61);
-            if (rtSpriteParent31 != null) {
-                rtSpriteParent31.addChild(s);
+            s = new HSprite(assetsCommon, "goldNugget", n);
+            if (rtSpriteParent != null) {
+                rtSpriteParent.addChild(s);
             }
             var sPivot: SpritePivot;
             sPivot = s.pivot;
@@ -80,8 +80,8 @@ class GoldNugget extends en.Interactive {
             sPivot.centerFactorY = 0.0;
             sPivot.usingFactor = true;
             sPivot.isUndefined = false;
-            if (rtSpriteSmooth31 != null) {
-                s.smooth = rtSpriteSmooth31;
+            if (rtSpriteSmooth != null) {
+                s.smooth = rtSpriteSmooth;
             }
             var sPivot2: SpritePivot;
             sPivot2 = s.pivot;
@@ -129,16 +129,16 @@ class GoldNugget extends en.Interactive {
     public override function onDie(): Void {
         this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 19.200000000000003, 4940167, null, null);
         var n: Int = 18 + Std.random(8);
-        var var42: Float = this.value / n;
+        var value: Float = this.value / n;
         var stackVal: Int;
-        if (var42 > 0.0) {
-            var var46: Int = Std.int(var42 + 0.5);
-            stackVal = (var46 < var42 ? var46 + 1 : var46);
+        if (value > 0.0) {
+            var n2: Int = Std.int(value + 0.5);
+            stackVal = (n2 < value ? n2 + 1 : n2);
         } else {
-            if (var42 < 0.0) {
-                var var51: Int;
-                var51 = Std.int(var42 - 0.5);
-                stackVal = (var51 < var42 ? var51 + 1 : var51);
+            if (value < 0.0) {
+                var n3: Int;
+                n3 = Std.int(value - 0.5);
+                stackVal = (n3 < value ? n3 + 1 : n3);
             } else {
                 stackVal = 0;
             }
@@ -148,8 +148,8 @@ class GoldNugget extends en.Interactive {
         while (remain > 0) {
             var cval: Int = (remain >= stackVal ? stackVal : remain);
             var e: en.Loot = en.Loot.create(LootType.MoneyGold(cval), this._level, this.cx, this.cy);
-            var var59: Float = i;
-            e.lockFor(0.05 * var59 + Math.random() * 0.15 * (Std.random(2) * 2 - 1));
+            var value2: Float = i;
+            e.lockFor(0.05 * value2 + Math.random() * 0.15 * (Std.random(2) * 2 - 1));
             if (this.lastAtkData != null && this.lastAtkData.source != null && Std.is(this.lastAtkData.source, en.Hero)) {
                 e.allocateTo(this.lastAtkData.source);
             }
@@ -197,134 +197,134 @@ class GoldNugget extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        var var36: Float = spr2.x + Math.cos(pr.Game.ME.ftime * 0.023);
-        spr2.x = var36;
+        var x: Float = spr2.x + Math.cos(pr.Game.ME.ftime * 0.023);
+        spr2.x = x;
         var spr3: HSprite = this.spr;
-        var var51: Float = spr3.y + (-this.hei * 0.5 + Math.sin(pr.Game.ME.ftime * 0.04) * 5.0);
-        spr3.y = var51;
+        var y: Float = spr3.y + (-this.hei * 0.5 + Math.sin(pr.Game.ME.ftime * 0.04) * 5.0);
+        spr3.y = y;
         var rseed: Rand = new Rand(this.__uid);
         var i: Int = 0;
         for (s in this.shards) {
-            var var58: Float;
-            var58 = (rseed.seed * 16807.0) % 2147483647.0;
-            rseed.seed = var58;
+            var seed: Float;
+            seed = (rseed.seed * 16807.0) % 2147483647.0;
+            rseed.seed = seed;
             var off: Float;
-            off = ((Std.int(var58) & 1073741823) : Int) % 10007 / 10007.0 * 6.28;
+            off = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 6.28;
             var ox: Int;
             if (i <= 3) {
-                var var19: Null<Bool>;
-                var19 = true;
-                if (var19 == null) {
-                    var19 = false;
+                var flag: Null<Bool>;
+                flag = true;
+                if (flag == null) {
+                    flag = false;
                 }
-                var var74: Float;
-                var74 = (rseed.seed * 16807.0) % 2147483647.0;
-                rseed.seed = var74;
-                var var80: Int;
-                var80 = 2 + ((Std.int(var74) & 1073741823) : Int) % 9;
-                var var93: Int;
-                if (cast(var19, Bool)) {
-                    var var85: Float;
-                    var85 = (rseed.seed * 16807.0) % 2147483647.0;
-                    rseed.seed = var85;
-                    var93 = ((Std.int(var85) & 1073741823) : Int) % 2 * 2 - 1;
+                var seed2: Float;
+                seed2 = (rseed.seed * 16807.0) % 2147483647.0;
+                rseed.seed = seed2;
+                var n: Int;
+                n = 2 + ((Std.int(seed2) & 1073741823) : Int) % 9;
+                var n2: Int;
+                if (cast(flag, Bool)) {
+                    var seed3: Float;
+                    seed3 = (rseed.seed * 16807.0) % 2147483647.0;
+                    rseed.seed = seed3;
+                    n2 = ((Std.int(seed3) & 1073741823) : Int) % 2 * 2 - 1;
                 } else {
-                    var93 = 1;
+                    n2 = 1;
                 }
-                ox = var80 * var93;
+                ox = n * n2;
             } else {
-                var var96: Null<Bool>;
-                var96 = true;
-                if (var96 == null) {
-                    var96 = false;
+                var flag2: Null<Bool>;
+                flag2 = true;
+                if (flag2 == null) {
+                    flag2 = false;
                 }
-                var var103: Float;
-                var103 = (rseed.seed * 16807.0) % 2147483647.0;
-                rseed.seed = var103;
-                var var110: Int;
-                var110 = 8 + ((Std.int(var103) & 1073741823) : Int) % 13;
-                var var125: Int;
-                if (cast(var96, Bool)) {
-                    var var116: Float;
-                    var116 = (rseed.seed * 16807.0) % 2147483647.0;
-                    rseed.seed = var116;
-                    var125 = ((Std.int(var116) & 1073741823) : Int) % 2 * 2 - 1;
+                var seed4: Float;
+                seed4 = (rseed.seed * 16807.0) % 2147483647.0;
+                rseed.seed = seed4;
+                var n3: Int;
+                n3 = 8 + ((Std.int(seed4) & 1073741823) : Int) % 13;
+                var n4: Int;
+                if (cast(flag2, Bool)) {
+                    var seed5: Float;
+                    seed5 = (rseed.seed * 16807.0) % 2147483647.0;
+                    rseed.seed = seed5;
+                    n4 = ((Std.int(seed5) & 1073741823) : Int) % 2 * 2 - 1;
                 } else {
-                    var125 = 1;
+                    n4 = 1;
                 }
-                ox = var110 * var125;
+                ox = n3 * n4;
             }
             var oy: Int;
             if (i <= 3) {
-                var var130: Null<Bool>;
-                var130 = true;
-                if (var130 == null) {
-                    var130 = false;
+                var flag3: Null<Bool>;
+                flag3 = true;
+                if (flag3 == null) {
+                    flag3 = false;
                 }
-                var var137: Float;
-                var137 = (rseed.seed * 16807.0) % 2147483647.0;
-                rseed.seed = var137;
-                var var144: Int;
-                var144 = 2 + ((Std.int(var137) & 1073741823) : Int) % 5;
-                var var159: Int;
-                if (cast(var130, Bool)) {
-                    var var150: Float;
-                    var150 = (rseed.seed * 16807.0) % 2147483647.0;
-                    rseed.seed = var150;
-                    var159 = ((Std.int(var150) & 1073741823) : Int) % 2 * 2 - 1;
+                var seed6: Float;
+                seed6 = (rseed.seed * 16807.0) % 2147483647.0;
+                rseed.seed = seed6;
+                var n5: Int;
+                n5 = 2 + ((Std.int(seed6) & 1073741823) : Int) % 5;
+                var n6: Int;
+                if (cast(flag3, Bool)) {
+                    var seed7: Float;
+                    seed7 = (rseed.seed * 16807.0) % 2147483647.0;
+                    rseed.seed = seed7;
+                    n6 = ((Std.int(seed7) & 1073741823) : Int) % 2 * 2 - 1;
                 } else {
-                    var159 = 1;
+                    n6 = 1;
                 }
-                oy = var144 * var159;
+                oy = n5 * n6;
             } else {
-                var var161: Null<Bool>;
-                var161 = true;
-                if (var161 == null) {
-                    var161 = false;
+                var flag4: Null<Bool>;
+                flag4 = true;
+                if (flag4 == null) {
+                    flag4 = false;
                 }
-                var var168: Float;
-                var168 = (rseed.seed * 16807.0) % 2147483647.0;
-                rseed.seed = var168;
-                var var175: Int;
-                var175 = -20 + ((Std.int(var168) & 1073741823) : Int) % 27;
-                var var190: Int;
-                if (cast(var161, Bool)) {
-                    var var181: Float;
-                    var181 = (rseed.seed * 16807.0) % 2147483647.0;
-                    rseed.seed = var181;
-                    var190 = ((Std.int(var181) & 1073741823) : Int) % 2 * 2 - 1;
+                var seed8: Float;
+                seed8 = (rseed.seed * 16807.0) % 2147483647.0;
+                rseed.seed = seed8;
+                var n7: Int;
+                n7 = -20 + ((Std.int(seed8) & 1073741823) : Int) % 27;
+                var n8: Int;
+                if (cast(flag4, Bool)) {
+                    var seed9: Float;
+                    seed9 = (rseed.seed * 16807.0) % 2147483647.0;
+                    rseed.seed = seed9;
+                    n8 = ((Std.int(seed9) & 1073741823) : Int) % 2 * 2 - 1;
                 } else {
-                    var190 = 1;
+                    n8 = 1;
                 }
-                oy = var175 * var190;
+                oy = n7 * n8;
             }
-            var var199: Float;
-            var199 = (this.cx + this.xr) * 24.0 + ox;
-            var var201: pr.Game;
-            var201 = pr.Game.ME;
+            var value: Float;
+            value = (this.cx + this.xr) * 24.0 + ox;
+            var me: pr.Game;
+            me = pr.Game.ME;
             var ftime2: Float;
-            ftime2 = var201.ftime;
-            var var205: Float;
-            var205 = Math.sin(off + var201.ftime * 0.032);
-            s.x = var199 + var205;
-            var var219: Float;
-            var219 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + oy;
-            var var221: pr.Game;
-            var221 = pr.Game.ME;
+            ftime2 = me.ftime;
+            var value2: Float;
+            value2 = Math.sin(off + me.ftime * 0.032);
+            s.x = value + value2;
+            var value3: Float;
+            value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + oy;
+            var me2: pr.Game;
+            me2 = pr.Game.ME;
             var ftime3: Float;
-            ftime3 = var221.ftime;
-            var var226: Float;
-            var226 = Math.cos(off + var221.ftime * 0.061);
-            s.y = var219 + var226 * 3.0;
-            var exists2: Bool;
-            exists2 = this.cd.fastCheck.exists(868220928 | (i & 2097151));
-            if (!exists2) {
+            ftime3 = me2.ftime;
+            var value4: Float;
+            value4 = Math.cos(off + me2.ftime * 0.061);
+            s.y = value3 + value4 * 3.0;
+            var exists: Bool;
+            exists = this.cd.fastCheck.exists(868220928 | (i & 2097151));
+            if (!exists) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                var var240: Int;
-                var240 = 868220928 | (i & 2097151);
-                var cdScale5273: tool.Cooldown = this.cd;
-                cd2._setF(var240, (0.3 + Math.random() * 0.3) * cdScale5273.baseFps, false);
+                var n9: Int;
+                n9 = 868220928 | (i & 2097151);
+                var cdScale: tool.Cooldown = this.cd;
+                cd2._setF(n9, (0.3 + Math.random() * 0.3) * cdScale.baseFps, false);
                 this._level.fx.oreShine(s.x, s.y);
             }
             i++;
@@ -334,10 +334,10 @@ class GoldNugget extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.cachedLights != null && this.cachedLights.length > 0) {
-            var var5: tool.EntityLight = this.cachedLights[0];
-            var var24: Float = 0.6 + 0.05 * Math.sin(pr.Game.ME.ftime * 0.06);
-            var5.invalidateDebug = true;
-            var5.l.shader.decayStart = var24;
+            var cachedLight: tool.EntityLight = this.cachedLights[0];
+            var decayStart: Float = 0.6 + 0.05 * Math.sin(pr.Game.ME.ftime * 0.06);
+            cachedLight.invalidateDebug = true;
+            cachedLight.l.shader.decayStart = decayStart;
         }
     }
 

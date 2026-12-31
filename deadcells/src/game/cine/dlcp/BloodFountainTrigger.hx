@@ -46,9 +46,9 @@ class BloodFountainTrigger extends GameCinematic {
         fountain.beginFlow();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.addAmbientPoint(loaderTmp1.loadCache("sfx/env/blood_fountain_loop.wav", hxd.res.Sound), (fountain.cx + fountain.xr) * 24.0, (fountain.cy + fountain.yr) * 24.0 - fountain.hei * 0.5, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.addAmbientPoint(loaderTmp.loadCache("sfx/env/blood_fountain_loop.wav", hxd.res.Sound), (fountain.cx + fountain.xr) * 24.0, (fountain.cy + fountain.yr) * 24.0 - fountain.hei * 0.5, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         hero.bump(0.1, -0.1, null);
@@ -97,18 +97,18 @@ class BloodFountainTrigger extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "heroAnim");
         this.cm.__add(() -> {
-        var var1: Int;
+        var dir: Int;
         if (fountain == null) {
-            var1 = hero.dir;
+            dir = hero.dir;
         } else {
-            var var13: Float = hero.cx + hero.xr;
-            var1 = ((fountain.cx + fountain.xr) * 24.0 < var13 * 24.0 ? -1 : 1);
+            var value: Float = hero.cx + hero.xr;
+            dir = ((fountain.cx + fountain.xr) * 24.0 < value * 24.0 ? -1 : 1);
         }
-        var var24: Int = (-var1 >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != var24) {
-            hero.onDirChange(var24);
+        var dir2: Int = (-dir >= 0 ? 1 : -1);
+        if (hero.onDirChange != null && hero.dir != dir2) {
+            hero.onDirChange(dir2);
         }
-        @:bypassAccessor hero.dir = var24;
+        @:bypassAccessor hero.dir = dir2;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {

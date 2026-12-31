@@ -28,13 +28,13 @@ class DecisionHelper<T> {
     }
 
     public function resetWithItems(items: Array<T>): Void {
-        var length2: Int = items.length;
-        if (this.elementsCount < length2) {
+        var length: Int = items.length;
+        if (this.elementsCount < length) {
             this.initDecisionElements(items);
         } else {
             this.elementsCount = items.length;
-            var elementsCount2: Int = this.elementsCount;
-            for (i in 0...elementsCount2) {
+            var elementsCount: Int = this.elementsCount;
+            for (i in 0...elementsCount) {
                 this.all[i].item = items[i];
                 this.all[i].out = false;
                 this.all[i].score = 0.0;
@@ -87,13 +87,13 @@ class DecisionHelper<T> {
     }
 
     public inline function isEmpty(): Bool {
-        var var1: Int = 0;
-        for (var4 in 0...this.elementsCount) {
-            if (!this.all[var4].out) {
-                var1++;
+        var n: Int = 0;
+        for (i in 0...this.elementsCount) {
+            if (!this.all[i].out) {
+                n++;
             }
         }
-        return var1 == 0;
+        return n == 0;
     }
 
     public inline function iterateRemainings(cb: ((T, Float) -> Void)): Void {
@@ -130,13 +130,13 @@ class DecisionHelper<T> {
     }
 
     public function getRemainingRandom(rnd: ((Int) -> Int)): T {
-        var var2: Int = 0;
-        for (var5 in 0...this.elementsCount) {
-            if (!this.all[var5].out) {
-                var2++;
+        var n: Int = 0;
+        for (i2 in 0...this.elementsCount) {
+            if (!this.all[i2].out) {
+                n++;
             }
         }
-        var wantedIndex: Int = rnd(var2);
+        var wantedIndex: Int = rnd(n);
         var remainingIndex: Int = 0;
         for (i in 0...this.elementsCount) {
             if (this.all[i].out) {
@@ -180,12 +180,12 @@ class DecisionHelper<T> {
 
     public function initDecisionElements(items: Array<T>): Void {
         this.elementsCount = items.length;
-        var elementsCount2: Int = this.elementsCount;
-        var var4: Array<tool.DecisionHelper.DecisionElement<T>> = ([] : Array<tool.DecisionHelper.DecisionElement<T>>);
-        if (elementsCount2 > 0) {
-            var4[elementsCount2 - 1] = cast null;
+        var elementsCount: Int = this.elementsCount;
+        var all: Array<tool.DecisionHelper.DecisionElement<T>> = ([] : Array<tool.DecisionHelper.DecisionElement<T>>);
+        if (elementsCount > 0) {
+            all[elementsCount - 1] = cast null;
         }
-        this.all = var4;
+        this.all = all;
         for (i in 0...this.elementsCount) {
             this.all[i] = new tool.DecisionHelper.DecisionElement<T>(items[i]);
         }

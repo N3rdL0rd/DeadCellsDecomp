@@ -17,15 +17,15 @@ class MultiCrossBow extends tool.weap.BaseBow {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
     public override function playShootAnim(): Void {
         var sprLib: SpriteLib = this.owner.spr.lib;
         var shootAnimId: String = super.getShootAnimId();
-        var var7: LibGroup = (shootAnimId == null ? sprLib.currentGroup : sprLib.groups.get(shootAnimId));
-        var a: Array<Int> = var7.anim;
+        var currentGroup: LibGroup = (shootAnimId == null ? sprLib.currentGroup : sprLib.groups.get(shootAnimId));
+        var a: Array<Int> = currentGroup.anim;
         this.owner.spr.get_anim().playCustomSequence(super.getShootAnimId(), a[a.length - (4 + Std.random(3))], a[a.length - 1], null);
     }
 
@@ -35,36 +35,36 @@ class MultiCrossBow extends tool.weap.BaseBow {
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.onHit = function(b: Entity, e: Entity) {
-        var var18: LevelMap;
-        var var47: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         var eCx: Int;
-        var var52: Int;
+        var n: Int;
         var eYr: Float;
-        var var20: LevelMap;
+        var levelMap3: LevelMap;
         var groundYr: Float;
-        var var27: Bool;
-        var var78: LevelMap;
-        var var80: Int;
-        var var81: Int;
+        var flag: Bool;
+        var levelMap4: LevelMap;
+        var n2: Int;
+        var n3: Int;
         e.setAffectS(9, e.getDiminishingFactor(30, 10, 30, null) * 0.06);
         var propsBump: Float = cast(this.get_curSkillInf().props.bump, Float);
         if (propsBump > 0.0) {
-            var var40: Float = b.dir * cast(this.get_curSkillInf().props.bump, Float);
-            var var43: Float = 0.9 + Math.random() * 0.20000000000000007;
-            var27 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            var var104: Float = var40 * var43 * (var27 ? 1.0 : 1.4) * e.getDiminishingFactor(31, 30, 90, null);
-            e.bump(var104, 0.0, null);
+            var value2: Float = b.dir * cast(this.get_curSkillInf().props.bump, Float);
+            var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
+            flag = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            var value4: Float = value2 * value3 * (flag ? 1.0 : 1.4) * e.getDiminishingFactor(31, 30, 90, null);
+            e.bump(value4, 0.0, null);
         }
     };
-        var var8: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-        var angDir2: Int = this.angDir;
+        var value: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
+        var angDir: Int = this.angDir;
         var propsBump2: Float = cast(super.get_curSkillInf().props.bump, Float);
-        var a: Float = var8 + angDir2 * (Math.random() * propsBump2);
-        var var71: Null<Float> = cast 1;
-        if (var71 == null) {
-            var71 = 1.0;
+        var a: Float = value + angDir * (Math.random() * propsBump2);
+        var value5: Null<Float> = cast 1;
+        if (value5 == null) {
+            value5 = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, a, var71, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this.owner, atk, a, value5, "smallArrow");
         b.init();
         b.shootFromWeapon(this, 0, -2);
         b.maxDist = (cast 11) * 24.0;
@@ -72,20 +72,20 @@ class MultiCrossBow extends tool.weap.BaseBow {
         var bSpr: HSprite = b.spr;
         var ctlGroup: SpriteLib = null;
         var ctlRandom = Std.random;
-        var lib2: SpriteLib = bSpr.lib;
+        var lib: SpriteLib = bSpr.lib;
         var ctlFrame = 0;
-        if (ctlFrame < 0 || !lib2.groups.exists("smallBolt") || (lib2.groups.get("smallBolt") : LibGroup).frames.length <= ctlFrame) {
+        if (ctlFrame < 0 || !lib.groups.exists("smallBolt") || (lib.groups.get("smallBolt") : LibGroup).frames.length <= ctlFrame) {
             throw "Unknown group " + "smallBolt";
         }
-        var var97: Int = (ctlRandom == null ? Std.random : ctlRandom)((lib2.groups.get("smallBolt") : LibGroup).frames.length);
-                bSpr.set(ctlGroup, "smallBolt", var97);
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var var168: Null<Float> = 1.5;
-        if (var168 == null) {
-            var168 = 1.0;
+        var n4: Int = (ctlRandom == null ? Std.random : ctlRandom)((lib.groups.get("smallBolt") : LibGroup).frames.length);
+                bSpr.set(ctlGroup, "smallBolt", n4);
+        var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
+        var value6: Null<Float> = 1.5;
+        if (value6 == null) {
+            value6 = 1.0;
         }
         b.removeAllLights(true);
-        b.createLight(glowColor2, 1.2 * cast(var168, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createLight(glowColor, 1.2 * cast(value6, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         b.beforeHit = (e, a) -> a.setTag(2, e.affects[15].length > 0);
         this.owner.onInvisibilityBreakingAction();
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), a, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));

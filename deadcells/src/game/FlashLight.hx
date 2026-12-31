@@ -24,11 +24,11 @@ class FlashLight {
                 e.dispose();
             }
         }
-        var var17: Array<FlashLight> = ([] : Array<FlashLight>);
+        var flashLights: Array<FlashLight> = ([] : Array<FlashLight>);
         if (n > 0) {
-            var17[n - 1] = cast null;
+            flashLights[n - 1] = cast null;
         }
-        level_.flashLights = var17;
+        level_.flashLights = flashLights;
         for (i in 0...n) {
             level_.flashLights[i] = new FlashLight();
         }

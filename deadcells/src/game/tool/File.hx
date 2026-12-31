@@ -10,7 +10,7 @@ class File {
     public static var steamCloudStatus: Null<Bool> = null;
 
     public static function makeBackupZip(useCloud: Bool, reason: String): Void {
-        var var11: Dynamic;
+        var obj: Dynamic;
         var now: Date = Date.now();
         var zipEntry: ((String, haxe.io.Bytes) -> { var compressed: Bool; @:optional var crc32: Null<Int>; @:optional var data: haxe.io.Bytes; var dataSize: Int; @:optional var extraFields: haxe.ds.List<Dynamic>; @:optional var fileName: String; var fileSize: Int; @:optional var fileTime: Date; }) = (f, b) -> cast { fileName: f, fileSize: b.length, fileTime: now, compressed: false, dataSize: 0, data: b, crc32: (haxe.crypto.Crc32.make(b) : Null<Int>) };
         var entries: haxe.ds.List<Dynamic> = new haxe.ds.List<Dynamic>();
@@ -24,7 +24,7 @@ class File {
                     if (b == null && hxd.File.exists(tool.File.PATH + "/" + f)) {
                         b = hxd.File.getBytes(tool.File.PATH + "/" + f);
                     }
-                } catch (var11:Dynamic) {
+                } catch (obj:Dynamic) {
                 }
                 if (b != null && b.length != 0) {
                     entries.push(zipEntry(f, b));
@@ -55,7 +55,7 @@ class File {
             var output: sys.io.FileOutput = sys.io.File.write(outPath);
             new haxe.zip.Writer(output).write(cast entries);
             output.close();
-        } catch (var11:Dynamic) {
+        } catch (obj:Dynamic) {
         }
     }
 
@@ -68,16 +68,16 @@ class File {
     }
 
     public static function purgeOldBackups(): Void {
-        var var8: String;
+        var path: String;
         if (!sys.FileSystem.exists(tool.File.PATH)) {
             return;
         }
         var today: String = DateTools.format(Date.now(), "%Y-%m-%d");
         var regex: EReg = new EReg("backup-([0-9]+-[0-9]+-[0-9]+)-[0-9]+.zip", "");
         var backupFiles: Array<String> = ([] : Array<String>);
-        for (var26 in sys.FileSystem.readDirectory(tool.File.PATH)) {
-            if (regex.match(var26) && regex.matched(1) < today) {
-                backupFiles.push(var26);
+        for (item in sys.FileSystem.readDirectory(tool.File.PATH)) {
+            if (regex.match(item) && regex.matched(1) < today) {
+                backupFiles.push(item);
             }
         }
         backupFiles.sort((a, b) -> (a < b ? -1 : 1));
@@ -87,10 +87,10 @@ class File {
         var nukeFiles: Array<String> = backupFiles.slice(0, backupFiles.length - tool.File.NUMBER_OF_BACKUP_ZIPS_TO_KEEP);
         for (f in nukeFiles) {
             try {
-                var8 = tool.File.PATH;
-                var8 = tool.File.PATH + "/";
-                var8 = var8 + f;
-                hxd.File.delete(var8);
+                path = tool.File.PATH;
+                path = tool.File.PATH + "/";
+                path = path + f;
+                hxd.File.delete(path);
                 continue;
             } catch (var4:Dynamic) {
             }
@@ -107,18 +107,18 @@ class File {
         var p: String;
         tool.File.makeBackupZip(false, "Backup of local saves before downloading cloud saves");
         try {
-            var exists2: Bool = sys.FileSystem.exists(tool.File.PATH);
-            if (!exists2) {
+            var exists: Bool = sys.FileSystem.exists(tool.File.PATH);
+            if (!exists) {
                 sys.FileSystem.createDirectory(tool.File.PATH);
             }
-            var var5: Int = 0;
-            var listFiles2: Array<String> = tool.File.listFiles();
+            var n: Int = 0;
+            var listFiles: Array<String> = tool.File.listFiles();
             while (true) {
-                if (var5 >= listFiles2.length) {
+                if (n >= listFiles.length) {
                     break;
                 }
-                f = listFiles2[var5];
-                var5++;
+                f = listFiles[n];
+                n++;
                 p = tool.File.PATH + "/" + f;
                 if (Cloud.exists(f)) {
                     hxd.File.saveBytes(p, Cloud.read(f));
@@ -136,14 +136,14 @@ class File {
         var p: String;
         tool.File.makeBackupZip(true, "Backup of cloud saves before uploading local saves to cloud");
         try {
-            var var4: Int = 0;
-            var listFiles2: Array<String> = tool.File.listFiles();
+            var n: Int = 0;
+            var listFiles: Array<String> = tool.File.listFiles();
             while (true) {
-                if (var4 >= listFiles2.length) {
+                if (n >= listFiles.length) {
                     break;
                 }
-                f = listFiles2[var4];
-                var4++;
+                f = listFiles[n];
+                n++;
                 p = tool.File.PATH + "/" + f;
                 if (hxd.File.exists(p)) {
                     Cloud.write(f, hxd.File.getBytes(p));

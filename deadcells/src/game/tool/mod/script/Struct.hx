@@ -25,8 +25,8 @@ class Struct {
     }
 
     public static function p_OnHeroChangeExitRoom(_roomName: Dynamic): Void {
-        var var1: String = (_roomName == null ? null : Std.string(_roomName));
-        ModedLevel.nextLevel = var1;
+        var roomName: String = (_roomName == null ? null : Std.string(_roomName));
+        ModedLevel.nextLevel = roomName;
     }
 
     public static function p_OnHeroDies(_dummy: Dynamic): Void {
@@ -41,36 +41,36 @@ class Struct {
     public static function applyDifficulty(): Void {
         if (tool.mod.script.Struct.p_LevelStruct.nodes.exists("Healing")) {
             var n: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.getId("Healing");
-            var br_healFountainLockLevel2: Int = tool.mod.script.Struct.p_LevelStruct.user.br_healFountainLockLevel();
-            var var9: Null<Int>;
+            var br_healFountainLockLevel: Int = tool.mod.script.Struct.p_LevelStruct.user.br_healFountainLockLevel();
+            var n2: Null<Int>;
             var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-            var var35: Bool;
-            var var81: Null<Int>;
+            var flag: Bool;
+            var n3: Null<Int>;
             var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-            var var96: Bool;
-            switch (br_healFountainLockLevel2) {
+            var flag2: Bool;
+            switch (br_healFountainLockLevel) {
                 case 0:
                 case 1:
-                    var9 = 4;
+                    n2 = 4;
                     lInfosFlagsProps = tool.mod.script.Struct.p_LevelStruct.lInfos.flagsProps;
-                    if (var9 != null) {
-                        var35 = lInfosFlagsProps.genFlags & 1 << cast(var9, Int) != 0;
+                    if (n2 != null) {
+                        flag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
                     } else {
                         if (null != null) {
-                            var35 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                            flag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                var35 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                                flag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    var35 = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                    flag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                                 } else {
-                                    var35 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                    flag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
                     }
-                    if (!var35) {
+                    if (!flag) {
                         n.addGenData(cast { broken: (true : Null<Bool>) });
                         n.addGenData(cast { flaskRefill: (true : Null<Bool>) });
                     }
@@ -79,26 +79,26 @@ class Struct {
                     n.addGenData(cast { flaskRefill: (true : Null<Bool>) });
                 case 3:
                     n.addGenData(cast { broken: (true : Null<Bool>) });
-                    var81 = 5;
+                    n3 = 5;
                     lInfosFlagsProps2 = tool.mod.script.Struct.p_LevelStruct.lInfos.flagsProps;
-                    if (var81 != null) {
-                        var96 = lInfosFlagsProps2.genFlags & 1 << cast(var81, Int) != 0;
+                    if (n3 != null) {
+                        flag2 = lInfosFlagsProps2.genFlags & 1 << cast(n3, Int) != 0;
                     } else {
                         if (null != null) {
-                            var96 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                            flag2 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                var96 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                                flag2 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    var96 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                                    flag2 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
                                 } else {
-                                    var96 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                    flag2 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
                     }
-                    if (var96) {
+                    if (flag2) {
                         n.addGenData(cast { flaskRefill: (true : Null<Bool>) });
                     }
                 case 4:
@@ -141,9 +141,9 @@ class Struct {
             _typeName = "MultiTreasure";
         }
         var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
-        for (var14 in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
-            if (var14.id == _typeName) {
-                rooms.push(var14);
+        for (item in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
+            if (item.id == _typeName) {
+                rooms.push(item);
             }
         }
         if (rooms == null || rooms.length == 0) {
@@ -154,9 +154,9 @@ class Struct {
 
     public static function createRoomWithTypeFromGroup(_typeName: String, _groupName: String): tool.mod.script.RoomNode {
         var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
-        for (var14 in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
-            if (var14.id == _typeName) {
-                rooms.push(var14);
+        for (item in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
+            if (item.id == _typeName) {
+                rooms.push(item);
             }
         }
         if (rooms == null || rooms.length == 0) {
@@ -171,9 +171,9 @@ class Struct {
 
     public static function createAndAddRoomsBetween(_typeName: String, _groupName: String, _count: Int, _startName: String, _ends: Array<String>, _minSpawnDistance: Int): Array<tool.mod.script.RoomNode> {
         var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
-        for (var18 in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
-            if (var18.id == _typeName) {
-                rooms.push(var18);
+        for (item in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
+            if (item.id == _typeName) {
+                rooms.push(item);
             }
         }
         if (rooms == null || rooms.length == 0) {
@@ -319,9 +319,9 @@ class Struct {
 
     public static function isRandomBelow(_limit: Float): Bool {
         var p_LevelStructRng: Rand = tool.mod.script.Struct.p_LevelStruct.rng;
-        var var13: Float = (p_LevelStructRng.seed * 16807.0) % 2147483647.0;
-        p_LevelStructRng.seed = var13;
-        return ((Std.int(var13) & 1073741823) : Int) % 10007 / 10007.0 < (_limit < 0.0 ? 0.0 : (_limit > 1.0 ? 1.0 : _limit));
+        var seed: Float = (p_LevelStructRng.seed * 16807.0) % 2147483647.0;
+        p_LevelStructRng.seed = seed;
+        return ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (_limit < 0.0 ? 0.0 : (_limit > 1.0 ? 1.0 : _limit));
     }
 
     public static function shuffleArray(_array: Array<Dynamic>): Void {

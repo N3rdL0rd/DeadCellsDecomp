@@ -23,28 +23,28 @@ class HangedDeadBody extends en.deco.Pendulum {
     public override function initGfx(): Void {
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
-        var slib2: SpriteLib = this._level.slib;
+        var slib: SpriteLib = this._level.slib;
         var rtChooser:Int->Int = null;
         var rtParent:Null<h2d.Object> = null;
         var rtFirst = 0;
-        if (rtFirst < 0 || !slib2.groups.exists("cadavre") || (slib2.groups.get("cadavre") : LibGroup).frames.length <= rtFirst) {
+        if (rtFirst < 0 || !slib.groups.exists("cadavre") || (slib.groups.get("cadavre") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "cadavre";
         }
-        var var17: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
-        var var18: Null<Int> = var17((slib2.groups.get("cadavre") : LibGroup).frames.length);
+        var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
+        var n: Null<Int> = rtChooser2((slib.groups.get("cadavre") : LibGroup).frames.length);
         var rtSmooth:Null<Bool> = null;
-        if (var18 == null) {
-            var18 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(slib2, "cadavre", var18);
+        var hSprite: HSprite = new HSprite(slib, "cadavre", n);
         if (rtParent != null) {
             rtParent.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (rtSmooth != null) {
             hSprite.smooth = rtSmooth;
         }

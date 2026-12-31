@@ -64,21 +64,21 @@ class VaniaTorch extends Entity {
             emitter.padding = 100;
             fx.emitters.push(emitter);
             emitter.activeCond = () -> {
-        var viewport2: Viewport = fx.viewport;
+        var viewport: Viewport = fx.viewport;
         var x2: Float = emitter.x;
         var y2: Float = emitter.y;
-        var padding2: Int = emitter.padding;
-        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + emitter.wid) {
+        var padding: Int = emitter.padding;
+        if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + emitter.wid) {
             return false;
         }
-        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + emitter.hei) {
+        if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + emitter.hei) {
             return false;
         }
         return true;
     };
             this.fxEmitter = emitter;
-            var fxEmitter2: Emitter = this.fxEmitter;
-            var var5 = (this.cx + this.xr) * 24.0;
+            var fxEmitter: Emitter = this.fxEmitter;
+            var x = (this.cx + this.xr) * 24.0;
             var varY = (this.cy + this.yr) * 24.0;
             var spr = this.spr;
             var offset: h2d.col.IPoint;
@@ -118,16 +118,16 @@ class VaniaTorch extends Entity {
             spr.rawTile.dy = offset.y;
             var varW: Null<Float> = null;
             var varH: Null<Float> = null;
-            fxEmitter2.x = var5;
-            fxEmitter2.y = varY - spr.rawTile.height - 2.0;
+            fxEmitter.x = x;
+            fxEmitter.y = varY - spr.rawTile.height - 2.0;
             if (varW != null) {
-                fxEmitter2.wid = cast(varW, Float);
+                fxEmitter.wid = cast(varW, Float);
             }
             if (varH != null) {
-                fxEmitter2.hei = cast(varH, Float);
+                fxEmitter.hei = cast(varH, Float);
             }
             if (varH == null && varW != null) {
-                fxEmitter2.hei = cast(varW, Float);
+                fxEmitter.hei = cast(varW, Float);
             }
             this.fxEmitter.padding = 50;
             this.fxEmitter.tickS = 0.3;
@@ -135,20 +135,20 @@ class VaniaTorch extends Entity {
             var ex: Float = this.fxEmitter.x;
             var ey: Float = this.fxEmitter.y;
             var ec: Int = bd.fxTorchEmitterColor;
-            var var45: (Void -> Void) = () -> flame(ex, ey, ec);
-            this.fxEmitter.onUpdate = var45;
+            var flame2: (Void -> Void) = () -> flame(ex, ey, ec);
+            this.fxEmitter.onUpdate = flame2;
         }
         this.lightSpr = bd.addLightFX(bd.fxTorch);
         var lightSpr2: HSpriteBE = this.lightSpr;
-        var pivot2: SpritePivot = lightSpr2.pivot;
-        pivot2.centerFactorX = 0.5;
-        pivot2.centerFactorY = 0.5;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = lightSpr2.pivot;
+        pivot.centerFactorX = 0.5;
+        pivot.centerFactorY = 0.5;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         lightSpr2.updateTile();
         {
         var lightSpr3: HSpriteBE = this.lightSpr;
-        var var5 = (this.cx + this.xr) * 24.0;
+        var x = (this.cx + this.xr) * 24.0;
         var varY = (this.cy + this.yr) * 24.0;
         var spr = this.spr;
         var offset: h2d.col.IPoint;
@@ -186,7 +186,7 @@ class VaniaTorch extends Entity {
         }
         spr.rawTile.dx = offset.x;
         spr.rawTile.dy = offset.y;
-        lightSpr3.x = var5;
+        lightSpr3.x = x;
         lightSpr3.y = varY - spr.rawTile.height;
         }
         var lightSpr4: HSpriteBE = this.lightSpr;
@@ -199,9 +199,9 @@ class VaniaTorch extends Entity {
                 lightSpr4.onAnimManAlloc(lightSpr4._animManager);
             }
         }
-        var var275: AnimManager = lightSpr4._animManager;
-        if (!var275.destroyed && var275.stack.length > 0) {
-            var275.stack[var275.stack.length - 1].speed = 0.5;
+        var animManager: AnimManager = lightSpr4._animManager;
+        if (!animManager.destroyed && animManager.stack.length > 0) {
+            animManager.stack[animManager.stack.length - 1].speed = 0.5;
         }
         this.lightSpr.a = 0.5;
         var lightSpr5: HSpriteBE = this.lightSpr;
@@ -219,7 +219,7 @@ class VaniaTorch extends Entity {
         this._level.scroller.addChildAt(this.light, Const.DP_ROOM_BACK_FX);
         {
         var light2: PointLight = this.light;
-        var var5 = (this.cx + this.xr) * 24.0;
+        var x = (this.cx + this.xr) * 24.0;
         var varY = (this.cy + this.yr) * 24.0;
         var spr = this.spr;
         var offset: h2d.col.IPoint;
@@ -257,7 +257,7 @@ class VaniaTorch extends Entity {
         }
         spr.rawTile.dx = offset.x;
         spr.rawTile.dy = offset.y;
-        light2.x = var5;
+        light2.x = x;
         light2.y = varY - spr.rawTile.height;
         }
         this._level.lDisp.applyLightConf(this.light, "DookuCastleTorch", -1.0);
@@ -268,23 +268,23 @@ class VaniaTorch extends Entity {
         var drop: en.inter.ItemDrop;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind: tool.InventItemKind;
-        var var26: String;
+        var enumParam: String;
         var legendAffixes: Array<{ var affix: String; }>;
-        var var167: Int;
-        var var169: Int;
+        var n: Int;
+        var n2: Int;
         var affix: { var affix: String; };
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind2: tool.InventItemKind;
-        var var211: Int;
-        var var213: Int;
+        var n3: Int;
+        var n4: Int;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind3: tool.InventItemKind;
-        var var256: Int;
-        var var258: Int;
+        var n5: Int;
+        var n6: Int;
         super.kill();
         if (this.customLoot != null) {
-            var toLowerCase2: String = this.customLoot.toLowerCase();
-            switch (toLowerCase2) {
+            var toLowerCase: String = this.customLoot.toLowerCase();
+            switch (toLowerCase) {
                 case "big":
                     en.Loot.create(LootType.Heart(true), this._level, this.cx, this.cy - 1);
                 case "bouncingstone":
@@ -319,44 +319,44 @@ class VaniaTorch extends Entity {
                         itemKind = item.kind;
                         switch (itemKind) {
                             case Weapon(enumParam240):
-                                var26 = enumParam240;
+                                enumParam = enumParam240;
                             case Active(enumParam241):
-                                var26 = enumParam241;
+                                enumParam = enumParam241;
                             case Talisman(enumParam242):
-                                var26 = enumParam242;
+                                enumParam = enumParam242;
                             case BagItem(enumParam243):
-                                var26 = enumParam243;
+                                enumParam = enumParam243;
                             case __D_Passive:
-                                var26 = null;
+                                enumParam = null;
                             case Consumable(enumParam244):
-                                var26 = enumParam244;
+                                enumParam = enumParam244;
                             case PreciousLoot(enumParam245):
-                                var26 = enumParam245;
+                                enumParam = enumParam245;
                             case Meta(enumParam246):
-                                var26 = enumParam246;
+                                enumParam = enumParam246;
                             case Perk(enumParam247):
-                                var26 = enumParam247;
+                                enumParam = enumParam247;
                             case Skin(enumParam248):
-                                var26 = enumParam248;
+                                enumParam = enumParam248;
                             case Head(enumParam249):
-                                var26 = enumParam249;
+                                enumParam = enumParam249;
                             case Aspect(enumParam250):
-                                var26 = enumParam250;
+                                enumParam = enumParam250;
                             case BossRushStatueUnlock(enumParam251):
-                                var26 = enumParam251;
+                                enumParam = enumParam251;
                         }
-                        item._itemData = dataItem.byId.get(var26);
+                        item._itemData = dataItem.byId.get(enumParam);
                     }
                     legendAffixes = cast item._itemData.legendAffixes;
                     if (legendAffixes != null) {
-                        var167 = 0;
+                        n = 0;
                         while (true) {
-                            if (var167 >= legendAffixes.length) {
+                            if (n >= legendAffixes.length) {
                                 break;
                             }
-                            var169 = var167;
-                            var167++;
-                            affix = legendAffixes[var169];
+                            n2 = n;
+                            n++;
+                            affix = legendAffixes[n2];
                             item.addAffix(affix.affix, true);
                         }
                     }
@@ -372,44 +372,44 @@ class VaniaTorch extends Entity {
                         itemKind2 = item.kind;
                         switch (itemKind2) {
                             case Weapon(enumParam252):
-                                var26 = enumParam252;
+                                enumParam = enumParam252;
                             case Active(enumParam253):
-                                var26 = enumParam253;
+                                enumParam = enumParam253;
                             case Talisman(enumParam254):
-                                var26 = enumParam254;
+                                enumParam = enumParam254;
                             case BagItem(enumParam255):
-                                var26 = enumParam255;
+                                enumParam = enumParam255;
                             case __D_Passive:
-                                var26 = null;
+                                enumParam = null;
                             case Consumable(enumParam256):
-                                var26 = enumParam256;
+                                enumParam = enumParam256;
                             case PreciousLoot(enumParam257):
-                                var26 = enumParam257;
+                                enumParam = enumParam257;
                             case Meta(enumParam258):
-                                var26 = enumParam258;
+                                enumParam = enumParam258;
                             case Perk(enumParam259):
-                                var26 = enumParam259;
+                                enumParam = enumParam259;
                             case Skin(enumParam260):
-                                var26 = enumParam260;
+                                enumParam = enumParam260;
                             case Head(enumParam261):
-                                var26 = enumParam261;
+                                enumParam = enumParam261;
                             case Aspect(enumParam262):
-                                var26 = enumParam262;
+                                enumParam = enumParam262;
                             case BossRushStatueUnlock(enumParam263):
-                                var26 = enumParam263;
+                                enumParam = enumParam263;
                         }
-                        item._itemData = dataItem2.byId.get(var26);
+                        item._itemData = dataItem2.byId.get(enumParam);
                     }
                     legendAffixes = cast item._itemData.legendAffixes;
                     if (legendAffixes != null) {
-                        var211 = 0;
+                        n3 = 0;
                         while (true) {
-                            if (var211 >= legendAffixes.length) {
+                            if (n3 >= legendAffixes.length) {
                                 break;
                             }
-                            var213 = var211;
-                            var211++;
-                            affix = legendAffixes[var213];
+                            n4 = n3;
+                            n3++;
+                            affix = legendAffixes[n4];
                             item.addAffix(affix.affix, true);
                         }
                     }
@@ -425,44 +425,44 @@ class VaniaTorch extends Entity {
                         itemKind3 = item.kind;
                         switch (itemKind3) {
                             case Weapon(enumParam264):
-                                var26 = enumParam264;
+                                enumParam = enumParam264;
                             case Active(enumParam265):
-                                var26 = enumParam265;
+                                enumParam = enumParam265;
                             case Talisman(enumParam266):
-                                var26 = enumParam266;
+                                enumParam = enumParam266;
                             case BagItem(enumParam267):
-                                var26 = enumParam267;
+                                enumParam = enumParam267;
                             case __D_Passive:
-                                var26 = null;
+                                enumParam = null;
                             case Consumable(enumParam268):
-                                var26 = enumParam268;
+                                enumParam = enumParam268;
                             case PreciousLoot(enumParam269):
-                                var26 = enumParam269;
+                                enumParam = enumParam269;
                             case Meta(enumParam270):
-                                var26 = enumParam270;
+                                enumParam = enumParam270;
                             case Perk(enumParam271):
-                                var26 = enumParam271;
+                                enumParam = enumParam271;
                             case Skin(enumParam272):
-                                var26 = enumParam272;
+                                enumParam = enumParam272;
                             case Head(enumParam273):
-                                var26 = enumParam273;
+                                enumParam = enumParam273;
                             case Aspect(enumParam274):
-                                var26 = enumParam274;
+                                enumParam = enumParam274;
                             case BossRushStatueUnlock(enumParam275):
-                                var26 = enumParam275;
+                                enumParam = enumParam275;
                         }
-                        item._itemData = dataItem3.byId.get(var26);
+                        item._itemData = dataItem3.byId.get(enumParam);
                     }
                     legendAffixes = cast item._itemData.legendAffixes;
                     if (legendAffixes != null) {
-                        var256 = 0;
+                        n5 = 0;
                         while (true) {
-                            if (var256 >= legendAffixes.length) {
+                            if (n5 >= legendAffixes.length) {
                                 break;
                             }
-                            var258 = var256;
-                            var256++;
-                            affix = legendAffixes[var258];
+                            n6 = n5;
+                            n5++;
+                            affix = legendAffixes[n6];
                             item.addAffix(affix.affix, true);
                         }
                     }

@@ -21,8 +21,8 @@ class VaniaAltar extends en.inter.ItemAltar {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "vaniaAltar");
+        var spr: HSprite = this.spr;
+                spr.set(null, "vaniaAltar");
         super.removeAllLights(false);
         super.createConfLight("VaniaAltar").offY = -5.0;
     }
@@ -47,30 +47,30 @@ class VaniaAltar extends en.inter.ItemAltar {
             return;
         }
         if (this.icon != null) {
-            var icon2: Icon = this.icon;
-            if (icon2 != null && icon2.parent != null) {
-                icon2.parent.removeChild(icon2);
+            var icon: Icon = this.icon;
+            if (icon != null && icon.parent != null) {
+                icon.parent.removeChild(icon);
             }
         }
         this.isEnabled = false;
         super.removeAllLights(false);
-        var var7: Null<Float> = 0.5;
-        var var9: Null<Float> = cast 1;
-        if (var9 == null) {
-            var9 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var7 == null) {
-            var7 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "vaniaAltar", 0, null);
         if (null != null) {
             null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var7, Float);
-        pivot2.centerFactorY = cast(var9, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (null != null) {
             hSprite.smooth = null;
         }
@@ -89,8 +89,8 @@ class VaniaAltar extends en.inter.ItemAltar {
             var icon2: Icon = this.icon;
             icon2.x = (this.cx + this.xr) * 24.0;
             var icon3: Icon = this.icon;
-            var var9: Float = super.get_headY() + 8.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 20.0) * 2.0;
-            icon3.y = var9;
+            var y: Float = super.get_headY() + 8.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 20.0) * 2.0;
+            icon3.y = y;
         }
     }
 

@@ -74,8 +74,8 @@ class PiggyBank extends en.Interactive {
     }
 
     public function setSprite(): Void {
-        var life2: Int = this.life;
-        switch (life2) {
+        var life: Int = this.life;
+        switch (life) {
             case 1:
                 super.initSprite(this._level.slib, "lore/piggyBankBroken", 0.5, cast 1, Const.DP_ROOM_MAIN, true, null, this._level.norm);
                 this.spr.setFrame(1);
@@ -102,15 +102,15 @@ class PiggyBank extends en.Interactive {
             this.kid = (pr.Level.inlineL41(this._level.entitiesByClass, 47065) : Array<en.inter.npc.PiggyBankKid>)[0];
         }
         this.kid.setCrying();
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var random2: Int = Std.random(4);
-        var var25: hxd.res.Sound = switch (random2) {
+        var lAudio: LevelAudio = this._level.lAudio;
+        var random: Int = Std.random(4);
+        var itemBreak: hxd.res.Sound = switch (random) {
             case 0: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break1.wav", hxd.res.Sound); }) : hxd.res.Sound);
             case 1: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break2.wav", hxd.res.Sound); }) : hxd.res.Sound);
             case 2: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break3.wav", hxd.res.Sound); }) : hxd.res.Sound);
             default: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break4.wav", hxd.res.Sound); }) : hxd.res.Sound);
         }
-        lAudio2.playEventAt(var25, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
     }
 
     public function drop(amount: Int, speed: Float): Void {
@@ -122,8 +122,8 @@ class PiggyBank extends en.Interactive {
     public function dropLoot(goldAmount: Int, dropNumber: Int, speed: Float = 0.6): Void {
         var totalDropped: Int = 0;
         var i: Int = 0;
-        var var8: Int = dropNumber - 1;
-        while (i < var8) {
+        var n: Int = dropNumber - 1;
+        while (i < n) {
             i++;
             var droppedAmount: Int = Math.floor(goldAmount / dropNumber);
             totalDropped += droppedAmount;

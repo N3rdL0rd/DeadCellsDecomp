@@ -12,37 +12,37 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
-        var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
-        if (props2.bump != null) {
+        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        if (props.bump != null) {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            var var40: Float = ownerDir * propsBump * 0.8;
+            var value: Float = ownerDir * propsBump * 0.8;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var43: Int;
-                var43 = (var40 > 0.0 ? 1 : -1);
-                var var51: Float;
-                var51 = 0.5 + (owner2.dx + owner2.bdx + (var40 < 0.0 ? -var40 : var40)) * 5.0;
-                var var53: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var53 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var57: Float;
-                    var57 = owner2.cx + owner2.xr;
-                    var var59: Int;
-                    if (var43 == -1) {
-                        var59 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var59 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var66: Float;
-                    var66 = var57 - var59;
-                    var53 = (var66 < 0.0 ? -var66 : var66);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var51 < var53) {
-                    (cast owner2 : Entity).bump(var40, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
         }
@@ -52,8 +52,8 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
         if (owner3._team == null) {
             e = null;
         } else {
-            var var71: tool.Team = owner3._team;
-            e = var71.opponentsIterator.reset(var71);
+            var team: tool.Team = owner3._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -70,138 +70,138 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
         super.hitFromWeapon(e, _cycle);
         var hasWall: Bool = false;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var var21: Bool;
+        var hasColl: Bool;
         if (!hasWall) {
             var map2: LevelMap = this.owner._level.map;
-            var var38: Int = e.cx + this.owner.dir;
+            var n: Int = e.cx + this.owner.dir;
             var eCy: Int = e.cy;
-            if (!(map2.hasColl(var38, eCy))) {
+            if (!(map2.hasColl(n, eCy))) {
                 var map3: LevelMap;
                 map3 = this.owner._level.map;
-                var var56: Int;
-                var56 = e.cx + this.owner.dir;
-                var var59: Int;
-                var59 = e.cy - 1;
-                var21 = map3.hasColl(var56, var59);
+                var n2: Int;
+                n2 = e.cx + this.owner.dir;
+                var n3: Int;
+                n3 = e.cy - 1;
+                hasColl = map3.hasColl(n2, n3);
             } else {
-                var21 = true;
+                hasColl = true;
             }
         } else {
-            var21 = false;
+            hasColl = false;
         }
-        if (var21) {
+        if (hasColl) {
             hasWall = true;
         }
-        var var24: Bool;
+        var hasColl2: Bool;
         if (!hasWall) {
             var map4: LevelMap = this.owner._level.map;
-            var var83: Int = e.cx + this.owner.dir * 2;
+            var n4: Int = e.cx + this.owner.dir * 2;
             var eCy2: Int = e.cy;
-            if (!(map4.hasColl(var83, eCy2))) {
+            if (!(map4.hasColl(n4, eCy2))) {
                 var map5: LevelMap;
                 map5 = this.owner._level.map;
-                var var110: Int;
-                var110 = e.cx + this.owner.dir * 2;
-                var var113: Int;
-                var113 = e.cy - 1;
-                var24 = map5.hasColl(var110, var113);
+                var n5: Int;
+                n5 = e.cx + this.owner.dir * 2;
+                var n6: Int;
+                n6 = e.cy - 1;
+                hasColl2 = map5.hasColl(n5, n6);
             } else {
-                var24 = true;
+                hasColl2 = true;
             }
         } else {
-            var24 = false;
+            hasColl2 = false;
         }
-        if (var24 && (this.owner.dir == 1 && e.xr >= 0.4 || this.owner.dir == -1 && e.xr <= 0.6)) {
+        if (hasColl2 && (this.owner.dir == 1 && e.xr >= 0.4 || this.owner.dir == -1 && e.xr <= 0.6)) {
             hasWall = true;
         }
         atk.setTag(2, hasWall);
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && super.get_curSkillInf().props.bump != null && e.get_pf() != null) {
             var pf: Platform = e.get_pf();
-            var var191: Bool;
+            var flag: Bool;
             if (this.owner.dir == -1) {
                 var lMap2: LevelMap;
                 lMap2 = pf.lMap;
-                var var149: Int;
-                var149 = pf.left - 1;
+                var n7: Int;
+                n7 = pf.left - 1;
                 var walkY2: Int;
                 walkY2 = pf.walkY;
-                if (!(lMap2.hasColl(var149, walkY2))) {
+                if (!(lMap2.hasColl(n7, walkY2))) {
                     var lMap3: LevelMap;
                     lMap3 = pf.lMap;
-                    var var171: Int;
-                    var171 = pf.left - 1;
-                    var var174: Int;
-                    var174 = pf.walkY + 1;
-                    var191 = !(lMap3.hasColl(var171, var174));
+                    var n8: Int;
+                    n8 = pf.left - 1;
+                    var n9: Int;
+                    n9 = pf.walkY + 1;
+                    flag = !(lMap3.hasColl(n8, n9));
                 } else {
-                    var191 = false;
+                    flag = false;
                 }
             } else {
                 var lMap4: LevelMap;
                 lMap4 = pf.lMap;
-                var var199: Int;
-                var199 = pf.left + pf.wid - 1 + 1;
+                var n10: Int;
+                n10 = pf.left + pf.wid - 1 + 1;
                 var walkY3: Int;
                 walkY3 = pf.walkY;
-                if (!(lMap4.hasColl(var199, walkY3))) {
+                if (!(lMap4.hasColl(n10, walkY3))) {
                     var lMap5: LevelMap;
                     lMap5 = pf.lMap;
-                    var var225: Int;
-                    var225 = pf.left + pf.wid - 1 + 1;
-                    var var228: Int;
-                    var228 = pf.walkY + 1;
-                    var191 = !(lMap5.hasColl(var225, var228));
+                    var n11: Int;
+                    n11 = pf.left + pf.wid - 1 + 1;
+                    var n12: Int;
+                    n12 = pf.walkY + 1;
+                    flag = !(lMap5.hasColl(n11, n12));
                 } else {
-                    var191 = false;
+                    flag = false;
                 }
             }
-            if (var191) {
+            if (flag) {
                 var ownerDir: Int;
                 ownerDir = this.owner.dir;
-                var var249: Float;
+                var value: Float;
                 if (e.get_pf() == null) {
-                    var249 = 0.0;
+                    value = 0.0;
                 } else {
-                    var var252: Float;
-                    var252 = e.cx + e.xr;
-                    var var255: Int;
+                    var value2: Float;
+                    value2 = e.cx + e.xr;
+                    var left: Int;
                     if (ownerDir == -1) {
-                        var255 = e.get_pf().left;
+                        left = e.get_pf().left;
                     } else {
                         var pf2: Platform;
                         pf2 = e.get_pf();
-                        var255 = pf2.left + pf2.wid - 1 + 1;
+                        left = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var var263: Float;
-                    var263 = var252 - var255;
-                    var249 = (var263 < 0.0 ? -var263 : var263);
+                    var value3: Float;
+                    value3 = value2 - left;
+                    value = (value3 < 0.0 ? -value3 : value3);
                 }
                 var propsLimit: Float;
                 propsLimit = cast(super.get_curSkillInf().props.limit, Float);
-                if (propsLimit < var249) {
+                if (propsLimit < value) {
                     var ownerDir2: Int;
                     ownerDir2 = this.owner.dir;
-                    var var273: Float;
+                    var value4: Float;
                     if (e.get_pf() == null) {
-                        var273 = 0.0;
+                        value4 = 0.0;
                     } else {
-                        var var277: Float;
-                        var277 = e.cx + e.xr;
-                        var var280: Int;
+                        var value5: Float;
+                        value5 = e.cx + e.xr;
+                        var left2: Int;
                         if (ownerDir2 == -1) {
-                            var280 = e.get_pf().left;
+                            left2 = e.get_pf().left;
                         } else {
                             var pf3: Platform;
                             pf3 = e.get_pf();
-                            var280 = pf3.left + pf3.wid - 1 + 1;
+                            left2 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var var289: Float;
-                        var289 = var277 - var280;
-                        var273 = (var289 < 0.0 ? -var289 : var289);
+                        var value6: Float;
+                        value6 = value5 - left2;
+                        value4 = (value6 < 0.0 ? -value6 : value6);
                     }
                     var f: Float;
-                    f = (var273 - cast(super.get_curSkillInf().props.limit, Float)) / cast(super.get_curSkillInf().props.limit, Float);
+                    f = (value4 - cast(super.get_curSkillInf().props.limit, Float)) / cast(super.get_curSkillInf().props.limit, Float);
                     var ownerDir3: Int;
                     ownerDir3 = this.owner.dir;
                     var propsBump: Float;

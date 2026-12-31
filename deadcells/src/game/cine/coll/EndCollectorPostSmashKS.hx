@@ -29,13 +29,13 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.endMask.alpha = 0.0;
         pr.Game.ME.root.addChildAt(this.endMask, 999);
         var hero3: en.Hero = this.hero;
-        var var10: Room;
-        var10 = (hero3._level == null ? null : ((hero3._level == null ? null : hero3._level.map)).getRoomAt(hero3.cx, hero3.cy));
-        var var10x: Int = var10.x;
+        var roomAt: Room;
+        roomAt = (hero3._level == null ? null : ((hero3._level == null ? null : hero3._level.map)).getRoomAt(hero3.cx, hero3.cy));
+        var n: Int = roomAt.x;
         var hero2: en.Hero = this.hero;
-        var var45: Room;
-        var45 = (hero2._level == null ? null : ((hero2._level == null ? null : hero2._level.map)).getRoomAt(hero2.cx, hero2.cy));
-        this.roomCenterX = (var10x + (var45.x + var45.wid)) * 0.5 * 24.0;
+        var roomAt2: Room;
+        roomAt2 = (hero2._level == null ? null : ((hero2._level == null ? null : hero2._level.map)).getRoomAt(hero2.cx, hero2.cy));
+        this.roomCenterX = (n + (roomAt2.x + roomAt2.wid)) * 0.5 * 24.0;
         var hero4: en.Hero = this.hero;
         this.exitDir = ((hero4.cx + hero4.xr) * 24.0 >= this.roomCenterX ? -1 : 1);
         this.collectorCorpse = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 36999) : Array<en.CollectorCorpse>)[0];
@@ -103,28 +103,28 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.hero.spr.get_anim().stopWithStateAnims();
     }, 0, null);
         this.cm.__add(function() {
-        var var24: Float;
-        var var28: Int;
+        var value: Float;
+        var left: Int;
         var pf: Platform;
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;
-        var var20: Float = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
+        var value2: Float = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
         var arg0Hero3: en.Hero = this.hero;
         var dirToExit: Int = this.exitDir;
         if (arg0Hero3.get_pf() == null) {
-            var24 = 0.0;
+            value = 0.0;
         } else {
-            var var26: Float = arg0Hero3.cx + arg0Hero3.xr;
+            var value3: Float = arg0Hero3.cx + arg0Hero3.xr;
             if (dirToExit == -1) {
-                var28 = arg0Hero3.get_pf().left;
+                left = arg0Hero3.get_pf().left;
             } else {
                 pf = arg0Hero3.get_pf();
-                var28 = pf.left + pf.wid - 1 + 1;
+                left = pf.left + pf.wid - 1 + 1;
             }
-            var var35: Float = var26 - var28;
-            var24 = var35 < 0.0 ? -var35 : var35;
+            var value4: Float = value3 - left;
+            value = value4 < 0.0 ? -value4 : value4;
         }
-        this.walkUntil(arg0Hero, var20 + (var24 - 1.0) * this.exitDir * 24.0, null, 0.1, true, cast 99999, null);
+        this.walkUntil(arg0Hero, value2 + (value - 1.0) * this.exitDir * 24.0, null, 0.1, true, cast 99999, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
@@ -146,12 +146,12 @@ class EndCollectorPostSmashKS extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        for (var22 in cd2.cdList) {
-            if (var22.k == 159383552) {
-                cd2.cdList.remove(var22);
-                var22.frames = 0.0;
-                var22.cb = null;
-                cd2.fastCheck.remove(var22.k);
+        for (item in cd2.cdList) {
+            if (item.k == 159383552) {
+                cd2.cdList.remove(item);
+                item.frames = 0.0;
+                item.cb = null;
+                cd2.fastCheck.remove(item.k);
                 break;
             }
         }
@@ -177,33 +177,33 @@ class EndCollectorPostSmashKS extends GameCinematic {
 
     public override function update(): Void {
         super.update();
-        var var71: Bool;
+        var flag: Bool;
         if (this.cd.fastCheck.exists(#if deadcells_windows 849346560 #else 847249408 #end)) {
             var cd2: Cooldown = this.cd;
-            var var33: Float = (1.0 + Math.random() * 0.5) * cd2.baseFps;
-            var var10: Bool;
+            var value: Float = (1.0 + Math.random() * 0.5) * cd2.baseFps;
+            var flag2: Bool;
             if (cd2.fastCheck.exists(851443712)) {
-                var10 = true;
+                flag2 = true;
             } else {
-                var var40: Float;
-                cd2._setCd(851443712, var33, false, null);
-                var10 = false;
+                var value2: Float;
+                cd2._setCd(851443712, value, false, null);
+                flag2 = false;
             }
-            var71 = !var10;
+            flag = !flag2;
         } else {
-            var71 = false;
+            flag = false;
         }
-        if (var71) {
+        if (flag) {
             this.hero.spr.get_anim().play("kickChest", null, null);
             this.delayer.addS(null, function() {
         en.BodyPart.fromEntity(this.collectorCorpse, [6843289], 2.0, null, true, null, null, null, null);
         pr.Game.ME.curLevel.viewport.bumpDir(this.hero.dir, null);
         this.collectorCorpse.bumpAwayFrom(this.hero, null, null);
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_zmb_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_zmb_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var arg0CollectorCorpse2: en.CollectorCorpse = this.collectorCorpse;
         var arg0CollectorCorpse: en.CollectorCorpse = this.collectorCorpse;
-        curLevelLAudio.playEventAt(loadCache2, (arg0CollectorCorpse2.cx + arg0CollectorCorpse2.xr) * 24.0, (arg0CollectorCorpse.cy + arg0CollectorCorpse.yr) * 24.0 - arg0CollectorCorpse.hei * 0.5, null, null, null);
+        curLevelLAudio.playEventAt(loadCache, (arg0CollectorCorpse2.cx + arg0CollectorCorpse2.xr) * 24.0, (arg0CollectorCorpse.cy + arg0CollectorCorpse.yr) * 24.0 - arg0CollectorCorpse.hei * 0.5, null, null, null);
     }, 0.66);
         }
     }

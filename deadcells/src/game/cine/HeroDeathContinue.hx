@@ -82,9 +82,9 @@ class HeroDeathContinue extends HeroDeathBase {
 
     public function continueGame(): Void {
         this.corpse.destroy();
-        var mask2: h2d.Bitmap = this.mask;
-        if (mask2 != null && mask2.parent != null) {
-            mask2.parent.removeChild(mask2);
+        var mask: h2d.Bitmap = this.mask;
+        if (mask != null && mask.parent != null) {
+            mask.parent.removeChild(mask);
         }
         if (this.gameOver != null) {
             this.gameOver.destroyed = true;

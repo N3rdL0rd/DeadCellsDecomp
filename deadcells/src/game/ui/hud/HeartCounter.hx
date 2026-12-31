@@ -36,9 +36,9 @@ class HeartCounter extends h2d.Layers {
 
     public function setIcon(): Void {
         if (this.icon != null) {
-            var icon2: h2d.Bitmap = this.icon;
-            if (icon2 != null && icon2.parent != null) {
-                icon2.parent.removeChild(icon2);
+            var icon: h2d.Bitmap = this.icon;
+            if (icon != null && icon.parent != null) {
+                icon.parent.removeChild(icon);
             }
         }
         var tile: h2d.Tile = Assets.gameElements.getTile("RichterHeart");
@@ -69,16 +69,16 @@ class HeartCounter extends h2d.Layers {
         var txtGrow: Tween = _tween;
         _tween.onUpdate = function() {
         var arg0CptTxt: Text = this.cptTxt;
-        var var5: Float = HeartCounter.WIDTH;
-        var var22: Int = Std.int(this.get_pixelScale() * var5);
+        var width: Float = HeartCounter.WIDTH;
+        var n: Int = Std.int(this.get_pixelScale() * width);
         var arg0CptTxt2: Text = this.cptTxt;
-        var var26: Float = (var22 - Std.int(arg0CptTxt2.get_textWidth() * arg0CptTxt2.scaleX)) * 0.2;
-        var var29: Float = HeartCounter.HEIGHT;
-        var var32: Int = Std.int(this.get_pixelScale() * var29);
+        var x: Float = (n - Std.int(arg0CptTxt2.get_textWidth() * arg0CptTxt2.scaleX)) * 0.2;
+        var height: Float = HeartCounter.HEIGHT;
+        var n2: Int = Std.int(this.get_pixelScale() * height);
         var arg0CptTxt3: Text = this.cptTxt;
-        var var37: Float = (var32 - Std.int(arg0CptTxt3.get_textHeight() * arg0CptTxt3.scaleY)) * 0.5;
-        arg0CptTxt.x = var26;
-        arg0CptTxt.y = var37;
+        var y: Float = (n2 - Std.int(arg0CptTxt3.get_textHeight() * arg0CptTxt3.scaleY)) * 0.5;
+        arg0CptTxt.x = x;
+        arg0CptTxt.y = y;
         this.cptTxt.onResize();
     };
         _tween.onEnd = function() {
@@ -87,16 +87,16 @@ class HeartCounter extends h2d.Layers {
         var txtReduce: Tween = _tween;
         _tween.onUpdate = function() {
         var arg0CptTxt: Text = this.cptTxt;
-        var var5: Float = HeartCounter.WIDTH;
-        var var22: Int = Std.int(this.get_pixelScale() * var5);
+        var width: Float = HeartCounter.WIDTH;
+        var n: Int = Std.int(this.get_pixelScale() * width);
         var arg0CptTxt2: Text = this.cptTxt;
-        var var26: Float = (var22 - Std.int(arg0CptTxt2.get_textWidth() * arg0CptTxt2.scaleX)) * 0.2;
-        var var29: Float = HeartCounter.HEIGHT;
-        var var32: Int = Std.int(this.get_pixelScale() * var29);
+        var x: Float = (n - Std.int(arg0CptTxt2.get_textWidth() * arg0CptTxt2.scaleX)) * 0.2;
+        var height: Float = HeartCounter.HEIGHT;
+        var n2: Int = Std.int(this.get_pixelScale() * height);
         var arg0CptTxt3: Text = this.cptTxt;
-        var var37: Float = (var32 - Std.int(arg0CptTxt3.get_textHeight() * arg0CptTxt3.scaleY)) * 0.5;
-        arg0CptTxt.x = var26;
-        arg0CptTxt.y = var37;
+        var y: Float = (n2 - Std.int(arg0CptTxt3.get_textHeight() * arg0CptTxt3.scaleY)) * 0.5;
+        arg0CptTxt.x = x;
+        arg0CptTxt.y = y;
         this.cptTxt.onResize();
         };
     };
@@ -108,92 +108,92 @@ class HeartCounter extends h2d.Layers {
         bg2.scaleX = pixelScale;
         bg2.scaleY = pixelScale;
         var bg4: h2d.ScaleGrid = this.bg;
-        var var35: Float = HeartCounter.WIDTH;
-        var var38: Int = Std.int(this.get_pixelScale() * var35);
+        var width: Float = HeartCounter.WIDTH;
+        var n: Int = Std.int(this.get_pixelScale() * width);
         var pixelScale2: Float = this.get_pixelScale();
-        bg4.set_width(Std.int(var38 / pixelScale2));
+        bg4.set_width(Std.int(n / pixelScale2));
         var bg3: h2d.ScaleGrid = this.bg;
-        var var45: Float = HeartCounter.HEIGHT;
-        var var48: Int = Std.int(this.get_pixelScale() * var45);
+        var height: Float = HeartCounter.HEIGHT;
+        var n2: Int = Std.int(this.get_pixelScale() * height);
         var pixelScale3: Float = this.get_pixelScale();
-        bg3.set_height(Std.int(var48 / pixelScale3));
+        bg3.set_height(Std.int(n2 / pixelScale3));
         var cptTxt2: Text = this.cptTxt;
-        var var55: Float = HeartCounter.WIDTH;
-        var var58: Int = Std.int(this.get_pixelScale() * var55);
+        var width2: Float = HeartCounter.WIDTH;
+        var n3: Int = Std.int(this.get_pixelScale() * width2);
         var cptTxt3: Text = this.cptTxt;
-        var var62: Float = (var58 - Std.int(cptTxt3.get_textWidth() * cptTxt3.scaleX)) * 0.2;
-        var var65: Float = HeartCounter.HEIGHT;
-        var var68: Int = Std.int(this.get_pixelScale() * var65);
+        var x: Float = (n3 - Std.int(cptTxt3.get_textWidth() * cptTxt3.scaleX)) * 0.2;
+        var height2: Float = HeartCounter.HEIGHT;
+        var n4: Int = Std.int(this.get_pixelScale() * height2);
         var cptTxt4: Text = this.cptTxt;
-        var var73: Float = (var68 - Std.int(cptTxt4.get_textHeight() * cptTxt4.scaleY)) * 0.5;
-        cptTxt2.x = var62;
-        cptTxt2.y = var73;
+        var y: Float = (n4 - Std.int(cptTxt4.get_textHeight() * cptTxt4.scaleY)) * 0.5;
+        cptTxt2.x = x;
+        cptTxt2.y = y;
         this.cptTxt.get_pixelScale = this.get_pixelScale;
         this.cptTxt.onResize();
         var icon2: h2d.Bitmap = this.icon;
-        var var82: Float = 0.5 * this.get_pixelScale();
-        icon2.scaleX = var82;
-        icon2.scaleY = var82;
+        var scaleX: Float = 0.5 * this.get_pixelScale();
+        icon2.scaleX = scaleX;
+        icon2.scaleY = scaleX;
         var icon3: h2d.Bitmap = this.icon;
         var cptTxtX: Float = this.cptTxt.x;
         var cptTxt5: Text = this.cptTxt;
-        var var100: Float = cptTxtX + Std.int(cptTxt5.get_textWidth() * cptTxt5.scaleX) + this.icon.getSize(null).xMax * 0.5;
-        var var103: Float = HeartCounter.WIDTH;
-        var var113: Float = (var100 + Std.int(this.get_pixelScale() * var103) - 12.0) * 0.5;
-        var var116: Float = HeartCounter.HEIGHT;
-        var var122: Float = Std.int(this.get_pixelScale() * var116) * 0.5;
-        icon3.x = var113;
-        icon3.y = var122;
+        var value: Float = cptTxtX + Std.int(cptTxt5.get_textWidth() * cptTxt5.scaleX) + this.icon.getSize(null).xMax * 0.5;
+        var width3: Float = HeartCounter.WIDTH;
+        var x2: Float = (value + Std.int(this.get_pixelScale() * width3) - 12.0) * 0.5;
+        var height3: Float = HeartCounter.HEIGHT;
+        var y2: Float = Std.int(this.get_pixelScale() * height3) * 0.5;
+        icon3.x = x2;
+        icon3.y = y2;
     }
 
     public function highlight(color: Int = 16762368, time: Float = 1.75): Void {
         var pps: Int = 6;
         var nparts: Int = Math.round(time * pps);
         var t: h2d.Tile = Assets.fx.getTile("squareGlow", 0, 0.5, 0.5, null);
-        var var17: Main = Main.ME;
-        var var21: Float = HeartCounter.WIDTH;
-        var var58: Float = Std.int(this.get_pixelScale() * var21) * 0.5;
-        var var60: Int = HeartCounter.HEIGHT;
-        var pt: h2d.col.Point = var17.localToGlobal(this, var58, Std.int(this.get_pixelScale() * var60) * 0.5);
-        var var68: Float = HeartCounter.WIDTH;
-        var pscaleW: Float = Std.int(this.get_pixelScale() * var68) / t.width;
-        var var75: Float = HeartCounter.HEIGHT;
-        var pscaleH: Float = Std.int(this.get_pixelScale() * var75) / t.height;
+        var me: Main = Main.ME;
+        var width: Float = HeartCounter.WIDTH;
+        var value: Float = Std.int(this.get_pixelScale() * width) * 0.5;
+        var height: Int = HeartCounter.HEIGHT;
+        var pt: h2d.col.Point = me.localToGlobal(this, value, Std.int(this.get_pixelScale() * height) * 0.5);
+        var width2: Float = HeartCounter.WIDTH;
+        var pscaleW: Float = Std.int(this.get_pixelScale() * width2) / t.width;
+        var height2: Float = HeartCounter.HEIGHT;
+        var pscaleH: Float = Std.int(this.get_pixelScale() * height2) / t.height;
         for (i in 0...nparts) {
             var p: HParticle;
             p = HUD.ME.createPart(t, pt.x, pt.y, false);
-            var var84: Float;
-            var84 = i / (nparts - 1);
+            var value2: Float;
+            value2 = i / (nparts - 1);
             var pFps2: Int;
             pFps2 = p.fps;
             var pFps: Float;
             pFps = p.fps;
-            var var87: Float;
-            var87 = var84 * time * pFps;
-            var var89: Float;
-            var89 = (var84 * time * pFps < 0.0 ? 0.0 : var87);
-            p.visible = !p.killed && var89 <= 0.0;
-            p.delayF = var89;
-            var var96: Float;
-            var rtChannelWeight29: Float = 1.0;
-            var96 = (((16777215 : UInt) >>> 16) : UInt);
-            var var101: Float;
-            var101 = (((color >>> 16) : UInt) - var96) * rtChannelWeight29;
-            var var102: Float;
-            var102 = var96 + var101;
-            p.r = Std.int((var102 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0))) / 255.0;
-            var var116: Float;
-            var116 = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var var123: Float;
-            var123 = var116 + (((color >>> 8 & 255) : UInt) - var116) * rtChannelWeight29;
-            p.g = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) / 255.0;
-            var var135: Float;
-            var135 = (((16777215 : UInt) & 255) : UInt);
-            var var139: Float;
-            var139 = (((color & 255) : UInt) - var135) * rtChannelWeight29;
-            var var140: Float;
-            var140 = var135 + var139;
-            p.b = Std.int((var140 > 0.0 ? var140 + 0.5 : (var140 < 0.0 ? var140 - 0.5 : 0.0))) / 255.0;
+            var value3: Float;
+            value3 = value2 * time * pFps;
+            var value4: Float;
+            value4 = (value2 * time * pFps < 0.0 ? 0.0 : value3);
+            p.visible = !p.killed && value4 <= 0.0;
+            p.delayF = value4;
+            var value5: Float;
+            var rtChannelWeight: Float = 1.0;
+            value5 = (((16777215 : UInt) >>> 16) : UInt);
+            var value6: Float;
+            value6 = (((color >>> 16) : UInt) - value5) * rtChannelWeight;
+            var value7: Float;
+            value7 = value5 + value6;
+            p.r = Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) / 255.0;
+            var value8: Float;
+            value8 = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var value9: Float;
+            value9 = value8 + (((color >>> 8 & 255) : UInt) - value8) * rtChannelWeight;
+            p.g = Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) / 255.0;
+            var value10: Float;
+            value10 = (((16777215 : UInt) & 255) : UInt);
+            var value11: Float;
+            value11 = (((color & 255) : UInt) - value10) * rtChannelWeight;
+            var value12: Float;
+            value12 = value10 + value11;
+            p.b = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
             p.scaleX = pscaleW;
             p.scaleY = pscaleH;
             p.ds = pscaleW * 0.025;
@@ -204,10 +204,10 @@ class HeartCounter extends h2d.Layers {
 
     public override function getBoundsRec(relativeTo: h2d.Object, out: h2d.col.Bounds, forSize: Bool): Void {
         super.syncPos();
-        var var7: Float = HeartCounter.WIDTH;
-        var var18: Int = Std.int(this.get_pixelScale() * var7);
-        var var11: Int = HeartCounter.HEIGHT;
-        var var21: Float = this.get_pixelScale() * var11;
-        super.addBounds(relativeTo, out, 0.0, 0.0, var18, Std.int(var21));
+        var width: Float = HeartCounter.WIDTH;
+        var n: Int = Std.int(this.get_pixelScale() * width);
+        var height: Int = HeartCounter.HEIGHT;
+        var value: Float = this.get_pixelScale() * height;
+        super.addBounds(relativeTo, out, 0.0, 0.0, n, Std.int(value));
     }
 }

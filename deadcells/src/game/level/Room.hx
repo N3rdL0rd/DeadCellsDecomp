@@ -88,13 +88,13 @@ class Room implements hxbit.Serializable {
     }
 
     public function getMarkersOfType(type: String): Array<Marker> {
-        var var2: Array<Marker> = ([] : Array<Marker>);
-        for (var9 in this.markers) {
-            if (var9.kind == type) {
-                var2.push(var9);
+        var result: Array<Marker> = ([] : Array<Marker>);
+        for (marker in this.markers) {
+            if (marker.kind == type) {
+                result.push(marker);
             }
         }
-        return var2;
+        return result;
     }
 
     public function getMarker(type: String, customId: String, required: Bool = true): Marker {
@@ -104,9 +104,9 @@ class Room implements hxbit.Serializable {
             }
         }
         if (required) {
-            var var16: String = "No marker found for " + type;
-            var var12: String = (customId == null ? "" : "/" + customId);
-            throw var16 + var12 + " in " + Std.string(this);
+            var str: String = "No marker found for " + type;
+            var str2: String = (customId == null ? "" : "/" + customId);
+            throw str + str2 + " in " + Std.string(this);
         }
         return null;
     }
@@ -135,9 +135,9 @@ class Room implements hxbit.Serializable {
                 return this.getMarkerCenter(m);
             }
         }
-        var var15: String = "No marker found for " + type;
-        var var10: String = (customId == null ? "" : "/" + customId);
-        throw var15 + var10 + " in " + Std.string(this);
+        var str: String = "No marker found for " + type;
+        var str2: String = (customId == null ? "" : "/" + customId);
+        throw str + str2 + " in " + Std.string(this);
     }
 
     public function getMarkerCenter(m: Marker): tool.CPoint {

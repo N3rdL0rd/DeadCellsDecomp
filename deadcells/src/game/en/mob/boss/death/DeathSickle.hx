@@ -72,13 +72,13 @@ class DeathSickle extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/AdeleSytheProjectile.atlas");
-        var var6: Int = Const.DP_FOREGROUND;
+        var dpForeground: Int = Const.DP_FOREGROUND;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        this.initSprite(get2, "lanceFaux", 0.5, 0.5, var6, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/AdeleSytheProjectile0_n.png", hxd.res.Image) : hxd.res.Image)));
-        var setFrame2: AnimManager = this.spr.get_anim().play("lanceFaux", null, null).loop(null).setFrame(Std.random((this.spr.lib.groups.get("lanceFaux") : LibGroup).anim.length - 1));
-        var var54: Float = 0.8 + Math.random() * 0.3999999999999999;
-        if (!setFrame2.destroyed && setFrame2.stack.length > 0) {
-            setFrame2.stack[setFrame2.stack.length - 1].speed = var54;
+        this.initSprite(get2, "lanceFaux", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/AdeleSytheProjectile0_n.png", hxd.res.Image) : hxd.res.Image)));
+        var setFrame: AnimManager = this.spr.get_anim().play("lanceFaux", null, null).loop(null).setFrame(Std.random((this.spr.lib.groups.get("lanceFaux") : LibGroup).anim.length - 1));
+        var speed: Float = 0.8 + Math.random() * 0.3999999999999999;
+        if (!setFrame.destroyed && setFrame.stack.length > 0) {
+            setFrame.stack[setFrame.stack.length - 1].speed = speed;
         }
         var deathInf: Rows.MobRow = Data.mob.byId.get("Death");
         super.setGlowColor(cast(deathInf.glowInnerColor, Int), deathInf.glowOuterColor, null, null);
@@ -98,39 +98,39 @@ class DeathSickle extends Entity {
             var target2: Entity = this.target;
             var toTarget: tool.FPoint = new tool.FPoint((target5.cx + target5.xr) * 24.0 - (this.cx + this.xr) * 24.0, (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
             toTarget.normalize();
-            var move2: tool.mv.MvFly = this.move;
+            var move: tool.mv.MvFly = this.move;
             var target3: Entity = this.target;
-            var var64: Float = target3.cx + target3.xr;
+            var value: Float = target3.cx + target3.xr;
             var toTargetX: Float = toTarget.x;
-            var var70: Float = 2.5 + Math.random();
+            var value2: Float = 2.5 + Math.random();
             var target4: Entity = this.target;
-            move2.gotoPixel(var64 * 24.0 + toTargetX * var70 * 24.0, (target4.cy + target4.yr) * 24.0 - target4.hei * 0.5 + toTarget.y * (2.5 + Math.random()) * 24.0, true);
+            move.gotoPixel(value * 24.0 + toTargetX * value2 * 24.0, (target4.cy + target4.yr) * 24.0 - target4.hei * 0.5 + toTarget.y * (2.5 + Math.random()) * 24.0, true);
             return;
         }
     }
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        var var43: Bool;
+        var flag: Bool;
         if (e._targetable && super.isOpponent(e) && this.canHit(e)) {
             var cd2: tool.Cooldown = this.cd;
-            var var26: Int = 402653184 | (e.__uid & 2097151);
+            var n: Int = 402653184 | (e.__uid & 2097151);
             var cdBaseFps: Float = this.cd.baseFps;
-            var var11: Bool;
-            if (cd2.fastCheck.exists(var26)) {
-                var11 = true;
+            var flag2: Bool;
+            if (cd2.fastCheck.exists(n)) {
+                flag2 = true;
             } else {
-                cd2._setF(var26, cdBaseFps, false);
-                var11 = false;
+                cd2._setF(n, cdBaseFps, false);
+                flag2 = false;
             }
-            var43 = !var11;
+            flag = !flag2;
         } else {
-            var43 = false;
+            flag = false;
         }
-        if (var43) {
-            var var46: Dynamic = 10;
-            var var20: LevelMap = (this._level == null ? null : this._level.map);
-            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var46, var20.mobDmgTier);
+        if (flag) {
+            var obj: Dynamic = 10;
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, obj, levelMap.mobDmgTier);
             tool.atk.AttackUtils.hit(atk, e);
         }
     }
@@ -138,9 +138,9 @@ class DeathSickle extends Entity {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.kill();
         this._level.fx.deathSickleDestroy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4678275);
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/purpleDLC_Death_scytheSmall_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp = this._level.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/purpleDLC_Death_scytheSmall_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -153,9 +153,9 @@ class DeathSickle extends Entity {
 
     public function canHit(e: Entity): Bool {
         if (!this.destroyed && e.canBeHitBy(this) && this.parent != null) {
-            var parent2: Entity = this.parent;
-            if (parent2.life > 0) {
-                return !parent2.destroyed;
+            var parent: Entity = this.parent;
+            if (parent.life > 0) {
+                return !parent.destroyed;
             }
             return false;
         }

@@ -38,22 +38,22 @@ class CollectorSpin extends Power {
         if (pr.Game.ME == null || pr.Game.ME.hero == null || pr.Game.ME.hero.cd == null) {
             return ret;
         }
-        var var7: Int = 1;
-        var var29: Int = cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.uses, Int) + 1;
-        for (i in var7...var29) {
-            var var31: pr.Game;
-            var31 = pr.Game.ME;
-            var hero2: en.Hero;
-            hero2 = var31.hero;
+        var n: Int = 1;
+        var n2: Int = cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.uses, Int) + 1;
+        for (i in n...n2) {
+            var me: pr.Game;
+            me = pr.Game.ME;
+            var hero: en.Hero;
+            hero = me.hero;
             var heroCd: tool.Cooldown;
-            heroCd = var31.hero.cd;
-            var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-            fastCheck2 = heroCd.fastCheck;
+            heroCd = me.hero.cd;
+            var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
+            fastCheck = heroCd.fastCheck;
             if (heroCd.fastCheck.exists(-2002780160 | (i & 2097151))) {
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = pr.Game.ME.hero.cd.fastCheck.get(-2002780160 | (i & 2097151));
-                var var5: Float = (get2 == null ? 0.0 : get2.frames);
-                ret = var5 / pr.Game.ME.hero.cd.baseFps;
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                ret = frames / pr.Game.ME.hero.cd.baseFps;
             }
         }
         return ret;
@@ -69,21 +69,21 @@ class CollectorSpin extends Power {
         (cast this.owner : en.Hero).resetCooldownForItem(i);
         i.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
             var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
-            var var2: Int;
+            var timeLeft2: Int;
             if (timeLeft >= 0.0) {
-                var2 = Std.int(timeLeft);
+                timeLeft2 = Std.int(timeLeft);
             } else {
-                var var8: Int = Std.int(timeLeft);
-                var2 = (timeLeft == var8 ? var8 : var8 - 1);
+                var timeLeft3: Int = Std.int(timeLeft);
+                timeLeft2 = (timeLeft == timeLeft3 ? timeLeft3 : timeLeft3 - 1);
             }
-            return { i: var2, max: null };
+            return { i: timeLeft2, max: null };
         };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = (cast this.owner : en.Hero).getGlowColorsData();
-        var var14: Null<Int> = tool.Cooldown.Weapon.WEAPON_GLOW_KEY;
-        var var15: Rows.ItemRow2;
-        var var20: String;
+        var weaponGlowKey: Null<Int> = tool.Cooldown.Weapon.WEAPON_GLOW_KEY;
+        var itemData: Rows.ItemRow2;
+        var enumParam: String;
         if (this.item == null) {
-            var15 = null;
+            itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
@@ -93,43 +93,43 @@ class CollectorSpin extends Power {
                 kind2 = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam1021):
-                        var20 = enumParam1021;
+                        enumParam = enumParam1021;
                     case Active(enumParam1022):
-                        var20 = enumParam1022;
+                        enumParam = enumParam1022;
                     case Talisman(enumParam1023):
-                        var20 = enumParam1023;
+                        enumParam = enumParam1023;
                     case BagItem(enumParam1024):
-                        var20 = enumParam1024;
+                        enumParam = enumParam1024;
                     case __D_Passive:
-                        var20 = null;
+                        enumParam = null;
                     case Consumable(enumParam1025):
-                        var20 = enumParam1025;
+                        enumParam = enumParam1025;
                     case PreciousLoot(enumParam1026):
-                        var20 = enumParam1026;
+                        enumParam = enumParam1026;
                     case Meta(enumParam1027):
-                        var20 = enumParam1027;
+                        enumParam = enumParam1027;
                     case Perk(enumParam1028):
-                        var20 = enumParam1028;
+                        enumParam = enumParam1028;
                     case Skin(enumParam1029):
-                        var20 = enumParam1029;
+                        enumParam = enumParam1029;
                     case Head(enumParam1030):
-                        var20 = enumParam1030;
+                        enumParam = enumParam1030;
                     case Aspect(enumParam1031):
-                        var20 = enumParam1031;
+                        enumParam = enumParam1031;
                     case BossRushStatueUnlock(enumParam1032):
-                        var20 = enumParam1032;
+                        enumParam = enumParam1032;
                 }
-                item3._itemData = dataItem.byId.get(var20);
+                item3._itemData = dataItem.byId.get(enumParam);
             }
-            var15 = (cast item3._itemData);
+            itemData = (cast item3._itemData);
         }
-        var var25: Int;
-        if (var15.props.color == null) {
-            var25 = 16777215;
+        var color: Int;
+        if (itemData.props.color == null) {
+            color = 16777215;
         } else {
-            var var26: Rows.ItemRow2;
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var26 = null;
+                itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
@@ -140,48 +140,48 @@ class CollectorSpin extends Power {
                     kind3 = item4.kind;
                     switch (kind3) {
                         case Weapon(enumParam1033):
-                            var20 = enumParam1033;
+                            enumParam = enumParam1033;
                         case Active(enumParam1034):
-                            var20 = enumParam1034;
+                            enumParam = enumParam1034;
                         case Talisman(enumParam1035):
-                            var20 = enumParam1035;
+                            enumParam = enumParam1035;
                         case BagItem(enumParam1036):
-                            var20 = enumParam1036;
+                            enumParam = enumParam1036;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1037):
-                            var20 = enumParam1037;
+                            enumParam = enumParam1037;
                         case PreciousLoot(enumParam1038):
-                            var20 = enumParam1038;
+                            enumParam = enumParam1038;
                         case Meta(enumParam1039):
-                            var20 = enumParam1039;
+                            enumParam = enumParam1039;
                         case Perk(enumParam1040):
-                            var20 = enumParam1040;
+                            enumParam = enumParam1040;
                         case Skin(enumParam1041):
-                            var20 = enumParam1041;
+                            enumParam = enumParam1041;
                         case Head(enumParam1042):
-                            var20 = enumParam1042;
+                            enumParam = enumParam1042;
                         case Aspect(enumParam1043):
-                            var20 = enumParam1043;
+                            enumParam = enumParam1043;
                         case BossRushStatueUnlock(enumParam1044):
-                            var20 = enumParam1044;
+                            enumParam = enumParam1044;
                     }
-                    item4._itemData = dataItem2.byId.get(var20);
+                    item4._itemData = dataItem2.byId.get(enumParam);
                 }
-                var26 = (cast item4._itemData);
+                itemData2 = (cast item4._itemData);
             }
-            var25 = cast(var26.props.color, Int);
+            color = cast(itemData2.props.color, Int);
         }
-        colorsData.push({ key: var14, inner: var25 });
+        colorsData.push({ key: weaponGlowKey, inner: color });
         this.owner.setGlowDatas(colorsData, null);
         if (tierDamage == 0) {
             this.firstCast = true;
             super.setDurationS(99999.0);
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var var145: Rows.ItemRow2;
+            var itemData3: Rows.ItemRow2;
             if (this.item == null) {
-                var145 = null;
+                itemData3 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
@@ -192,40 +192,40 @@ class CollectorSpin extends Power {
                     kind4 = item5.kind;
                     switch (kind4) {
                         case Weapon(enumParam1045):
-                            var20 = enumParam1045;
+                            enumParam = enumParam1045;
                         case Active(enumParam1046):
-                            var20 = enumParam1046;
+                            enumParam = enumParam1046;
                         case Talisman(enumParam1047):
-                            var20 = enumParam1047;
+                            enumParam = enumParam1047;
                         case BagItem(enumParam1048):
-                            var20 = enumParam1048;
+                            enumParam = enumParam1048;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1049):
-                            var20 = enumParam1049;
+                            enumParam = enumParam1049;
                         case PreciousLoot(enumParam1050):
-                            var20 = enumParam1050;
+                            enumParam = enumParam1050;
                         case Meta(enumParam1051):
-                            var20 = enumParam1051;
+                            enumParam = enumParam1051;
                         case Perk(enumParam1052):
-                            var20 = enumParam1052;
+                            enumParam = enumParam1052;
                         case Skin(enumParam1053):
-                            var20 = enumParam1053;
+                            enumParam = enumParam1053;
                         case Head(enumParam1054):
-                            var20 = enumParam1054;
+                            enumParam = enumParam1054;
                         case Aspect(enumParam1055):
-                            var20 = enumParam1055;
+                            enumParam = enumParam1055;
                         case BossRushStatueUnlock(enumParam1056):
-                            var20 = enumParam1056;
+                            enumParam = enumParam1056;
                     }
-                    item5._itemData = dataItem3.byId.get(var20);
+                    item5._itemData = dataItem3.byId.get(enumParam);
                 }
-                var145 = (cast item5._itemData);
+                itemData3 = (cast item5._itemData);
             }
-            var propsCastTime: Null<Float> = var145.props.castTime;
-            var var35: Rows.ItemRow2;
+            var propsCastTime: Null<Float> = itemData3.props.castTime;
+            var itemData4: Rows.ItemRow2;
             if (this.item == null) {
-                var35 = null;
+                itemData4 = null;
             } else {
                 var item6: tool.InventItem;
                 item6 = this.item;
@@ -236,41 +236,41 @@ class CollectorSpin extends Power {
                     kind5 = item6.kind;
                     switch (kind5) {
                         case Weapon(enumParam1057):
-                            var20 = enumParam1057;
+                            enumParam = enumParam1057;
                         case Active(enumParam1058):
-                            var20 = enumParam1058;
+                            enumParam = enumParam1058;
                         case Talisman(enumParam1059):
-                            var20 = enumParam1059;
+                            enumParam = enumParam1059;
                         case BagItem(enumParam1060):
-                            var20 = enumParam1060;
+                            enumParam = enumParam1060;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1061):
-                            var20 = enumParam1061;
+                            enumParam = enumParam1061;
                         case PreciousLoot(enumParam1062):
-                            var20 = enumParam1062;
+                            enumParam = enumParam1062;
                         case Meta(enumParam1063):
-                            var20 = enumParam1063;
+                            enumParam = enumParam1063;
                         case Perk(enumParam1064):
-                            var20 = enumParam1064;
+                            enumParam = enumParam1064;
                         case Skin(enumParam1065):
-                            var20 = enumParam1065;
+                            enumParam = enumParam1065;
                         case Head(enumParam1066):
-                            var20 = enumParam1066;
+                            enumParam = enumParam1066;
                         case Aspect(enumParam1067):
-                            var20 = enumParam1067;
+                            enumParam = enumParam1067;
                         case BossRushStatueUnlock(enumParam1068):
-                            var20 = enumParam1068;
+                            enumParam = enumParam1068;
                     }
-                    item6._itemData = dataItem4.byId.get(var20);
+                    item6._itemData = dataItem4.byId.get(enumParam);
                 }
-                var35 = (cast item6._itemData);
+                itemData4 = (cast item6._itemData);
             }
-            ownerCd._setF(-2002780159, (cast(propsCastTime, Float) + cast(var35.props.duration, Float)) * ownerCd2.baseFps, false);
+            ownerCd._setF(-2002780159, (cast(propsCastTime, Float) + cast(itemData4.props.duration, Float)) * ownerCd2.baseFps, false);
             var owner3: en.Hero = (cast this.owner : en.Hero);
-            var var219: Rows.ItemRow2;
+            var itemData5: Rows.ItemRow2;
             if (this.item == null) {
-                var219 = null;
+                itemData5 = null;
             } else {
                 var item7: tool.InventItem;
                 item7 = this.item;
@@ -281,40 +281,40 @@ class CollectorSpin extends Power {
                     kind6 = item7.kind;
                     switch (kind6) {
                         case Weapon(enumParam1069):
-                            var20 = enumParam1069;
+                            enumParam = enumParam1069;
                         case Active(enumParam1070):
-                            var20 = enumParam1070;
+                            enumParam = enumParam1070;
                         case Talisman(enumParam1071):
-                            var20 = enumParam1071;
+                            enumParam = enumParam1071;
                         case BagItem(enumParam1072):
-                            var20 = enumParam1072;
+                            enumParam = enumParam1072;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1073):
-                            var20 = enumParam1073;
+                            enumParam = enumParam1073;
                         case PreciousLoot(enumParam1074):
-                            var20 = enumParam1074;
+                            enumParam = enumParam1074;
                         case Meta(enumParam1075):
-                            var20 = enumParam1075;
+                            enumParam = enumParam1075;
                         case Perk(enumParam1076):
-                            var20 = enumParam1076;
+                            enumParam = enumParam1076;
                         case Skin(enumParam1077):
-                            var20 = enumParam1077;
+                            enumParam = enumParam1077;
                         case Head(enumParam1078):
-                            var20 = enumParam1078;
+                            enumParam = enumParam1078;
                         case Aspect(enumParam1079):
-                            var20 = enumParam1079;
+                            enumParam = enumParam1079;
                         case BossRushStatueUnlock(enumParam1080):
-                            var20 = enumParam1080;
+                            enumParam = enumParam1080;
                     }
-                    item7._itemData = dataItem5.byId.get(var20);
+                    item7._itemData = dataItem5.byId.get(enumParam);
                 }
-                var219 = (cast item7._itemData);
+                itemData5 = (cast item7._itemData);
             }
-            var propsCastTime2: Null<Float> = var219.props.castTime;
-            var var245: Rows.ItemRow2;
+            var propsCastTime2: Null<Float> = itemData5.props.castTime;
+            var itemData6: Rows.ItemRow2;
             if (this.item == null) {
-                var245 = null;
+                itemData6 = null;
             } else {
                 var item8: tool.InventItem;
                 item8 = this.item;
@@ -325,41 +325,41 @@ class CollectorSpin extends Power {
                     kind7 = item8.kind;
                     switch (kind7) {
                         case Weapon(enumParam1081):
-                            var20 = enumParam1081;
+                            enumParam = enumParam1081;
                         case Active(enumParam1082):
-                            var20 = enumParam1082;
+                            enumParam = enumParam1082;
                         case Talisman(enumParam1083):
-                            var20 = enumParam1083;
+                            enumParam = enumParam1083;
                         case BagItem(enumParam1084):
-                            var20 = enumParam1084;
+                            enumParam = enumParam1084;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1085):
-                            var20 = enumParam1085;
+                            enumParam = enumParam1085;
                         case PreciousLoot(enumParam1086):
-                            var20 = enumParam1086;
+                            enumParam = enumParam1086;
                         case Meta(enumParam1087):
-                            var20 = enumParam1087;
+                            enumParam = enumParam1087;
                         case Perk(enumParam1088):
-                            var20 = enumParam1088;
+                            enumParam = enumParam1088;
                         case Skin(enumParam1089):
-                            var20 = enumParam1089;
+                            enumParam = enumParam1089;
                         case Head(enumParam1090):
-                            var20 = enumParam1090;
+                            enumParam = enumParam1090;
                         case Aspect(enumParam1091):
-                            var20 = enumParam1091;
+                            enumParam = enumParam1091;
                         case BossRushStatueUnlock(enumParam1092):
-                            var20 = enumParam1092;
+                            enumParam = enumParam1092;
                     }
-                    item8._itemData = dataItem6.byId.get(var20);
+                    item8._itemData = dataItem6.byId.get(enumParam);
                 }
-                var245 = (cast item8._itemData);
+                itemData6 = (cast item8._itemData);
             }
-            owner3.setAffectS(62, cast(propsCastTime2, Float) + cast(var245.props.duration, Float) + 1.0);
+            owner3.setAffectS(62, cast(propsCastTime2, Float) + cast(itemData6.props.duration, Float) + 1.0);
             var owner2: en.Hero = (cast this.owner : en.Hero);
-            var var45: Rows.ItemRow2;
+            var itemData7: Rows.ItemRow2;
             if (this.item == null) {
-                var45 = null;
+                itemData7 = null;
             } else {
                 var item9: tool.InventItem;
                 item9 = this.item;
@@ -370,40 +370,40 @@ class CollectorSpin extends Power {
                     kind8 = item9.kind;
                     switch (kind8) {
                         case Weapon(enumParam1093):
-                            var20 = enumParam1093;
+                            enumParam = enumParam1093;
                         case Active(enumParam1094):
-                            var20 = enumParam1094;
+                            enumParam = enumParam1094;
                         case Talisman(enumParam1095):
-                            var20 = enumParam1095;
+                            enumParam = enumParam1095;
                         case BagItem(enumParam1096):
-                            var20 = enumParam1096;
+                            enumParam = enumParam1096;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1097):
-                            var20 = enumParam1097;
+                            enumParam = enumParam1097;
                         case PreciousLoot(enumParam1098):
-                            var20 = enumParam1098;
+                            enumParam = enumParam1098;
                         case Meta(enumParam1099):
-                            var20 = enumParam1099;
+                            enumParam = enumParam1099;
                         case Perk(enumParam1100):
-                            var20 = enumParam1100;
+                            enumParam = enumParam1100;
                         case Skin(enumParam1101):
-                            var20 = enumParam1101;
+                            enumParam = enumParam1101;
                         case Head(enumParam1102):
-                            var20 = enumParam1102;
+                            enumParam = enumParam1102;
                         case Aspect(enumParam1103):
-                            var20 = enumParam1103;
+                            enumParam = enumParam1103;
                         case BossRushStatueUnlock(enumParam1104):
-                            var20 = enumParam1104;
+                            enumParam = enumParam1104;
                     }
-                    item9._itemData = dataItem7.byId.get(var20);
+                    item9._itemData = dataItem7.byId.get(enumParam);
                 }
-                var45 = (cast item9._itemData);
+                itemData7 = (cast item9._itemData);
             }
-            var propsCastTime3: Null<Float> = var45.props.castTime;
-            var var46: Rows.ItemRow2;
+            var propsCastTime3: Null<Float> = itemData7.props.castTime;
+            var itemData8: Rows.ItemRow2;
             if (this.item == null) {
-                var46 = null;
+                itemData8 = null;
             } else {
                 var item10: tool.InventItem;
                 item10 = this.item;
@@ -414,42 +414,42 @@ class CollectorSpin extends Power {
                     kind9 = item10.kind;
                     switch (kind9) {
                         case Weapon(enumParam1105):
-                            var20 = enumParam1105;
+                            enumParam = enumParam1105;
                         case Active(enumParam1106):
-                            var20 = enumParam1106;
+                            enumParam = enumParam1106;
                         case Talisman(enumParam1107):
-                            var20 = enumParam1107;
+                            enumParam = enumParam1107;
                         case BagItem(enumParam1108):
-                            var20 = enumParam1108;
+                            enumParam = enumParam1108;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1109):
-                            var20 = enumParam1109;
+                            enumParam = enumParam1109;
                         case PreciousLoot(enumParam1110):
-                            var20 = enumParam1110;
+                            enumParam = enumParam1110;
                         case Meta(enumParam1111):
-                            var20 = enumParam1111;
+                            enumParam = enumParam1111;
                         case Perk(enumParam1112):
-                            var20 = enumParam1112;
+                            enumParam = enumParam1112;
                         case Skin(enumParam1113):
-                            var20 = enumParam1113;
+                            enumParam = enumParam1113;
                         case Head(enumParam1114):
-                            var20 = enumParam1114;
+                            enumParam = enumParam1114;
                         case Aspect(enumParam1115):
-                            var20 = enumParam1115;
+                            enumParam = enumParam1115;
                         case BossRushStatueUnlock(enumParam1116):
-                            var20 = enumParam1116;
+                            enumParam = enumParam1116;
                     }
-                    item10._itemData = dataItem8.byId.get(var20);
+                    item10._itemData = dataItem8.byId.get(enumParam);
                 }
-                var46 = (cast item10._itemData);
+                itemData8 = (cast item10._itemData);
             }
-            owner2.setAffectS(13, cast(propsCastTime3, Float) + cast(var46.props.duration, Float) + 1.0);
+            owner2.setAffectS(13, cast(propsCastTime3, Float) + cast(itemData8.props.duration, Float) + 1.0);
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
-            var var49: Rows.ItemRow2;
+            var itemData9: Rows.ItemRow2;
             if (this.item == null) {
-                var49 = null;
+                itemData9 = null;
             } else {
                 var item11: tool.InventItem;
                 item11 = this.item;
@@ -460,40 +460,40 @@ class CollectorSpin extends Power {
                     kind10 = item11.kind;
                     switch (kind10) {
                         case Weapon(enumParam1117):
-                            var20 = enumParam1117;
+                            enumParam = enumParam1117;
                         case Active(enumParam1118):
-                            var20 = enumParam1118;
+                            enumParam = enumParam1118;
                         case Talisman(enumParam1119):
-                            var20 = enumParam1119;
+                            enumParam = enumParam1119;
                         case BagItem(enumParam1120):
-                            var20 = enumParam1120;
+                            enumParam = enumParam1120;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1121):
-                            var20 = enumParam1121;
+                            enumParam = enumParam1121;
                         case PreciousLoot(enumParam1122):
-                            var20 = enumParam1122;
+                            enumParam = enumParam1122;
                         case Meta(enumParam1123):
-                            var20 = enumParam1123;
+                            enumParam = enumParam1123;
                         case Perk(enumParam1124):
-                            var20 = enumParam1124;
+                            enumParam = enumParam1124;
                         case Skin(enumParam1125):
-                            var20 = enumParam1125;
+                            enumParam = enumParam1125;
                         case Head(enumParam1126):
-                            var20 = enumParam1126;
+                            enumParam = enumParam1126;
                         case Aspect(enumParam1127):
-                            var20 = enumParam1127;
+                            enumParam = enumParam1127;
                         case BossRushStatueUnlock(enumParam1128):
-                            var20 = enumParam1128;
+                            enumParam = enumParam1128;
                     }
-                    item11._itemData = dataItem9.byId.get(var20);
+                    item11._itemData = dataItem9.byId.get(enumParam);
                 }
-                var49 = (cast item11._itemData);
+                itemData9 = (cast item11._itemData);
             }
-            var propsCastTime4: Null<Float> = var49.props.castTime;
-            var var50: Rows.ItemRow2;
+            var propsCastTime4: Null<Float> = itemData9.props.castTime;
+            var itemData10: Rows.ItemRow2;
             if (this.item == null) {
-                var50 = null;
+                itemData10 = null;
             } else {
                 var item12: tool.InventItem;
                 item12 = this.item;
@@ -504,41 +504,41 @@ class CollectorSpin extends Power {
                     kind11 = item12.kind;
                     switch (kind11) {
                         case Weapon(enumParam1129):
-                            var20 = enumParam1129;
+                            enumParam = enumParam1129;
                         case Active(enumParam1130):
-                            var20 = enumParam1130;
+                            enumParam = enumParam1130;
                         case Talisman(enumParam1131):
-                            var20 = enumParam1131;
+                            enumParam = enumParam1131;
                         case BagItem(enumParam1132):
-                            var20 = enumParam1132;
+                            enumParam = enumParam1132;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1133):
-                            var20 = enumParam1133;
+                            enumParam = enumParam1133;
                         case PreciousLoot(enumParam1134):
-                            var20 = enumParam1134;
+                            enumParam = enumParam1134;
                         case Meta(enumParam1135):
-                            var20 = enumParam1135;
+                            enumParam = enumParam1135;
                         case Perk(enumParam1136):
-                            var20 = enumParam1136;
+                            enumParam = enumParam1136;
                         case Skin(enumParam1137):
-                            var20 = enumParam1137;
+                            enumParam = enumParam1137;
                         case Head(enumParam1138):
-                            var20 = enumParam1138;
+                            enumParam = enumParam1138;
                         case Aspect(enumParam1139):
-                            var20 = enumParam1139;
+                            enumParam = enumParam1139;
                         case BossRushStatueUnlock(enumParam1140):
-                            var20 = enumParam1140;
+                            enumParam = enumParam1140;
                     }
-                    item12._itemData = dataItem10.byId.get(var20);
+                    item12._itemData = dataItem10.byId.get(enumParam);
                 }
-                var50 = (cast item12._itemData);
+                itemData10 = (cast item12._itemData);
             }
-            cd2._setF(1264582656, (cast(propsCastTime4, Float) + cast(var50.props.duration, Float) + 1.0) * cd3.baseFps, false);
+            cd2._setF(1264582656, (cast(propsCastTime4, Float) + cast(itemData10.props.duration, Float) + 1.0) * cd3.baseFps, false);
             var owner4: en.Hero = (cast this.owner : en.Hero);
-            var var422: Rows.ItemRow2;
+            var itemData11: Rows.ItemRow2;
             if (this.item == null) {
-                var422 = null;
+                itemData11 = null;
             } else {
                 var item13: tool.InventItem;
                 item13 = this.item;
@@ -549,45 +549,45 @@ class CollectorSpin extends Power {
                     kind12 = item13.kind;
                     switch (kind12) {
                         case Weapon(enumParam1141):
-                            var20 = enumParam1141;
+                            enumParam = enumParam1141;
                         case Active(enumParam1142):
-                            var20 = enumParam1142;
+                            enumParam = enumParam1142;
                         case Talisman(enumParam1143):
-                            var20 = enumParam1143;
+                            enumParam = enumParam1143;
                         case BagItem(enumParam1144):
-                            var20 = enumParam1144;
+                            enumParam = enumParam1144;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1145):
-                            var20 = enumParam1145;
+                            enumParam = enumParam1145;
                         case PreciousLoot(enumParam1146):
-                            var20 = enumParam1146;
+                            enumParam = enumParam1146;
                         case Meta(enumParam1147):
-                            var20 = enumParam1147;
+                            enumParam = enumParam1147;
                         case Perk(enumParam1148):
-                            var20 = enumParam1148;
+                            enumParam = enumParam1148;
                         case Skin(enumParam1149):
-                            var20 = enumParam1149;
+                            enumParam = enumParam1149;
                         case Head(enumParam1150):
-                            var20 = enumParam1150;
+                            enumParam = enumParam1150;
                         case Aspect(enumParam1151):
-                            var20 = enumParam1151;
+                            enumParam = enumParam1151;
                         case BossRushStatueUnlock(enumParam1152):
-                            var20 = enumParam1152;
+                            enumParam = enumParam1152;
                     }
-                    item13._itemData = dataItem11.byId.get(var20);
+                    item13._itemData = dataItem11.byId.get(enumParam);
                 }
-                var422 = (cast item13._itemData);
+                itemData11 = (cast item13._itemData);
             }
-            owner4.lockControlsS(cast(var422.props.castTime, Float));
+            owner4.lockControlsS(cast(itemData11.props.castTime, Float));
             var audioTmp1 = this.owner._level.lAudio;
             var loaderTmp1 = hxd.Res.get_loader();
             audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_collector_spin_charge2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var var458: Rows.ItemRow2;
+            var itemData12: Rows.ItemRow2;
             if (this.item == null) {
-                var458 = null;
+                itemData12 = null;
             } else {
                 var item14: tool.InventItem;
                 item14 = this.item;
@@ -598,45 +598,45 @@ class CollectorSpin extends Power {
                     kind13 = item14.kind;
                     switch (kind13) {
                         case Weapon(enumParam1153):
-                            var20 = enumParam1153;
+                            enumParam = enumParam1153;
                         case Active(enumParam1154):
-                            var20 = enumParam1154;
+                            enumParam = enumParam1154;
                         case Talisman(enumParam1155):
-                            var20 = enumParam1155;
+                            enumParam = enumParam1155;
                         case BagItem(enumParam1156):
-                            var20 = enumParam1156;
+                            enumParam = enumParam1156;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1157):
-                            var20 = enumParam1157;
+                            enumParam = enumParam1157;
                         case PreciousLoot(enumParam1158):
-                            var20 = enumParam1158;
+                            enumParam = enumParam1158;
                         case Meta(enumParam1159):
-                            var20 = enumParam1159;
+                            enumParam = enumParam1159;
                         case Perk(enumParam1160):
-                            var20 = enumParam1160;
+                            enumParam = enumParam1160;
                         case Skin(enumParam1161):
-                            var20 = enumParam1161;
+                            enumParam = enumParam1161;
                         case Head(enumParam1162):
-                            var20 = enumParam1162;
+                            enumParam = enumParam1162;
                         case Aspect(enumParam1163):
-                            var20 = enumParam1163;
+                            enumParam = enumParam1163;
                         case BossRushStatueUnlock(enumParam1164):
-                            var20 = enumParam1164;
+                            enumParam = enumParam1164;
                     }
-                    item14._itemData = dataItem12.byId.get(var20);
+                    item14._itemData = dataItem12.byId.get(enumParam);
                 }
-                var458 = (cast item14._itemData);
+                itemData12 = (cast item14._itemData);
             }
-            cd4._setF(-1967128576, cast(var458.props.castTime, Float) * cd5.baseFps, false);
+            cd4._setF(-1967128576, cast(itemData12.props.castTime, Float) * cd5.baseFps, false);
             (cast this.owner : en.Hero).spr.get_anim().play("atkSpinStart", null, null).onEnd(function() {
         if (this.cd.fastCheck.exists(-1967128576)) {
             var arg0Cd: tool.Cooldown = this.cd;
             arg0Cd._unsetK(-1967128576);
-            var lAudio2: LevelAudio = this.owner._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            var var19: (Void -> Bool) = this.owner.hasAffect.bind(62);
-            lAudio2.playEvent(loadCache2, cast 1, null, null).holdWhile(var19, true, 0.5, null);
+            var lAudio: LevelAudio = this.owner._level.lAudio;
+            var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            var bind: (Void -> Bool) = this.owner.hasAffect.bind(62);
+            lAudio.playEvent(loadCache, cast 1, null, null).holdWhile(bind, true, 0.5, null);
         }
     });
         } else {
@@ -648,9 +648,9 @@ class CollectorSpin extends Power {
                 get6.frames = 0.0;
                 ownerCd3.fastCheck.remove(get6.k);
             }
-            var var535: Rows.ItemRow2;
+            var itemData13: Rows.ItemRow2;
             if (this.item == null) {
-                var535 = null;
+                itemData13 = null;
             } else {
                 var item15: tool.InventItem;
                 item15 = this.item;
@@ -661,45 +661,45 @@ class CollectorSpin extends Power {
                     kind14 = item15.kind;
                     switch (kind14) {
                         case Weapon(enumParam1165):
-                            var20 = enumParam1165;
+                            enumParam = enumParam1165;
                         case Active(enumParam1166):
-                            var20 = enumParam1166;
+                            enumParam = enumParam1166;
                         case Talisman(enumParam1167):
-                            var20 = enumParam1167;
+                            enumParam = enumParam1167;
                         case BagItem(enumParam1168):
-                            var20 = enumParam1168;
+                            enumParam = enumParam1168;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1169):
-                            var20 = enumParam1169;
+                            enumParam = enumParam1169;
                         case PreciousLoot(enumParam1170):
-                            var20 = enumParam1170;
+                            enumParam = enumParam1170;
                         case Meta(enumParam1171):
-                            var20 = enumParam1171;
+                            enumParam = enumParam1171;
                         case Perk(enumParam1172):
-                            var20 = enumParam1172;
+                            enumParam = enumParam1172;
                         case Skin(enumParam1173):
-                            var20 = enumParam1173;
+                            enumParam = enumParam1173;
                         case Head(enumParam1174):
-                            var20 = enumParam1174;
+                            enumParam = enumParam1174;
                         case Aspect(enumParam1175):
-                            var20 = enumParam1175;
+                            enumParam = enumParam1175;
                         case BossRushStatueUnlock(enumParam1176):
-                            var20 = enumParam1176;
+                            enumParam = enumParam1176;
                     }
-                    item15._itemData = dataItem13.byId.get(var20);
+                    item15._itemData = dataItem13.byId.get(enumParam);
                 }
-                var535 = (cast item15._itemData);
+                itemData13 = (cast item15._itemData);
             }
-            if (tierDamage < cast(var535.props.uses, Int)) {
+            if (tierDamage < cast(itemData13.props.uses, Int)) {
                 tierDamage++;
             }
             var ownerCd4: tool.Cooldown = this.owner.cd;
-            var var566: Int = -2002780160 | (tierDamage & 2097151);
+            var n: Int = -2002780160 | (tierDamage & 2097151);
             var ownerCd5: tool.Cooldown = this.owner.cd;
-            var var570: Rows.ItemRow2;
+            var itemData14: Rows.ItemRow2;
             if (this.item == null) {
-                var570 = null;
+                itemData14 = null;
             } else {
                 var item16: tool.InventItem;
                 item16 = this.item;
@@ -710,41 +710,41 @@ class CollectorSpin extends Power {
                     kind15 = item16.kind;
                     switch (kind15) {
                         case Weapon(enumParam1177):
-                            var20 = enumParam1177;
+                            enumParam = enumParam1177;
                         case Active(enumParam1178):
-                            var20 = enumParam1178;
+                            enumParam = enumParam1178;
                         case Talisman(enumParam1179):
-                            var20 = enumParam1179;
+                            enumParam = enumParam1179;
                         case BagItem(enumParam1180):
-                            var20 = enumParam1180;
+                            enumParam = enumParam1180;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1181):
-                            var20 = enumParam1181;
+                            enumParam = enumParam1181;
                         case PreciousLoot(enumParam1182):
-                            var20 = enumParam1182;
+                            enumParam = enumParam1182;
                         case Meta(enumParam1183):
-                            var20 = enumParam1183;
+                            enumParam = enumParam1183;
                         case Perk(enumParam1184):
-                            var20 = enumParam1184;
+                            enumParam = enumParam1184;
                         case Skin(enumParam1185):
-                            var20 = enumParam1185;
+                            enumParam = enumParam1185;
                         case Head(enumParam1186):
-                            var20 = enumParam1186;
+                            enumParam = enumParam1186;
                         case Aspect(enumParam1187):
-                            var20 = enumParam1187;
+                            enumParam = enumParam1187;
                         case BossRushStatueUnlock(enumParam1188):
-                            var20 = enumParam1188;
+                            enumParam = enumParam1188;
                     }
-                    item16._itemData = dataItem14.byId.get(var20);
+                    item16._itemData = dataItem14.byId.get(enumParam);
                 }
-                var570 = (cast item16._itemData);
+                itemData14 = (cast item16._itemData);
             }
-            ownerCd4._setF(var566, (timeLeft + cast(var570.props.duration, Float)) * ownerCd5.baseFps, false);
+            ownerCd4._setF(n, (timeLeft + cast(itemData14.props.duration, Float)) * ownerCd5.baseFps, false);
             var owner5: en.Hero = (cast this.owner : en.Hero);
-            var var623: Rows.ItemRow2;
+            var itemData15: Rows.ItemRow2;
             if (this.item == null) {
-                var623 = null;
+                itemData15 = null;
             } else {
                 var item17: tool.InventItem;
                 item17 = this.item;
@@ -755,41 +755,41 @@ class CollectorSpin extends Power {
                     kind16 = item17.kind;
                     switch (kind16) {
                         case Weapon(enumParam1189):
-                            var20 = enumParam1189;
+                            enumParam = enumParam1189;
                         case Active(enumParam1190):
-                            var20 = enumParam1190;
+                            enumParam = enumParam1190;
                         case Talisman(enumParam1191):
-                            var20 = enumParam1191;
+                            enumParam = enumParam1191;
                         case BagItem(enumParam1192):
-                            var20 = enumParam1192;
+                            enumParam = enumParam1192;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1193):
-                            var20 = enumParam1193;
+                            enumParam = enumParam1193;
                         case PreciousLoot(enumParam1194):
-                            var20 = enumParam1194;
+                            enumParam = enumParam1194;
                         case Meta(enumParam1195):
-                            var20 = enumParam1195;
+                            enumParam = enumParam1195;
                         case Perk(enumParam1196):
-                            var20 = enumParam1196;
+                            enumParam = enumParam1196;
                         case Skin(enumParam1197):
-                            var20 = enumParam1197;
+                            enumParam = enumParam1197;
                         case Head(enumParam1198):
-                            var20 = enumParam1198;
+                            enumParam = enumParam1198;
                         case Aspect(enumParam1199):
-                            var20 = enumParam1199;
+                            enumParam = enumParam1199;
                         case BossRushStatueUnlock(enumParam1200):
-                            var20 = enumParam1200;
+                            enumParam = enumParam1200;
                     }
-                    item17._itemData = dataItem15.byId.get(var20);
+                    item17._itemData = dataItem15.byId.get(enumParam);
                 }
-                var623 = (cast item17._itemData);
+                itemData15 = (cast item17._itemData);
             }
-            owner5.setAffectS(62, timeLeft + cast(var623.props.duration, Float) + 1.0);
+            owner5.setAffectS(62, timeLeft + cast(itemData15.props.duration, Float) + 1.0);
             var owner6: en.Hero = (cast this.owner : en.Hero);
-            var var658: Rows.ItemRow2;
+            var itemData16: Rows.ItemRow2;
             if (this.item == null) {
-                var658 = null;
+                itemData16 = null;
             } else {
                 var item18: tool.InventItem;
                 item18 = this.item;
@@ -800,42 +800,42 @@ class CollectorSpin extends Power {
                     kind17 = item18.kind;
                     switch (kind17) {
                         case Weapon(enumParam1201):
-                            var20 = enumParam1201;
+                            enumParam = enumParam1201;
                         case Active(enumParam1202):
-                            var20 = enumParam1202;
+                            enumParam = enumParam1202;
                         case Talisman(enumParam1203):
-                            var20 = enumParam1203;
+                            enumParam = enumParam1203;
                         case BagItem(enumParam1204):
-                            var20 = enumParam1204;
+                            enumParam = enumParam1204;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1205):
-                            var20 = enumParam1205;
+                            enumParam = enumParam1205;
                         case PreciousLoot(enumParam1206):
-                            var20 = enumParam1206;
+                            enumParam = enumParam1206;
                         case Meta(enumParam1207):
-                            var20 = enumParam1207;
+                            enumParam = enumParam1207;
                         case Perk(enumParam1208):
-                            var20 = enumParam1208;
+                            enumParam = enumParam1208;
                         case Skin(enumParam1209):
-                            var20 = enumParam1209;
+                            enumParam = enumParam1209;
                         case Head(enumParam1210):
-                            var20 = enumParam1210;
+                            enumParam = enumParam1210;
                         case Aspect(enumParam1211):
-                            var20 = enumParam1211;
+                            enumParam = enumParam1211;
                         case BossRushStatueUnlock(enumParam1212):
-                            var20 = enumParam1212;
+                            enumParam = enumParam1212;
                     }
-                    item18._itemData = dataItem16.byId.get(var20);
+                    item18._itemData = dataItem16.byId.get(enumParam);
                 }
-                var658 = (cast item18._itemData);
+                itemData16 = (cast item18._itemData);
             }
-            owner6.setAffectS(13, timeLeft + cast(var658.props.duration, Float) + 1.0);
+            owner6.setAffectS(13, timeLeft + cast(itemData16.props.duration, Float) + 1.0);
             var cd6: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd7: tool.Cooldown = (cast this.owner : en.Hero).cd;
-            var var697: Rows.ItemRow2;
+            var itemData17: Rows.ItemRow2;
             if (this.item == null) {
-                var697 = null;
+                itemData17 = null;
             } else {
                 var item19: tool.InventItem;
                 item19 = this.item;
@@ -846,48 +846,48 @@ class CollectorSpin extends Power {
                     kind18 = item19.kind;
                     switch (kind18) {
                         case Weapon(enumParam1213):
-                            var20 = enumParam1213;
+                            enumParam = enumParam1213;
                         case Active(enumParam1214):
-                            var20 = enumParam1214;
+                            enumParam = enumParam1214;
                         case Talisman(enumParam1215):
-                            var20 = enumParam1215;
+                            enumParam = enumParam1215;
                         case BagItem(enumParam1216):
-                            var20 = enumParam1216;
+                            enumParam = enumParam1216;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1217):
-                            var20 = enumParam1217;
+                            enumParam = enumParam1217;
                         case PreciousLoot(enumParam1218):
-                            var20 = enumParam1218;
+                            enumParam = enumParam1218;
                         case Meta(enumParam1219):
-                            var20 = enumParam1219;
+                            enumParam = enumParam1219;
                         case Perk(enumParam1220):
-                            var20 = enumParam1220;
+                            enumParam = enumParam1220;
                         case Skin(enumParam1221):
-                            var20 = enumParam1221;
+                            enumParam = enumParam1221;
                         case Head(enumParam1222):
-                            var20 = enumParam1222;
+                            enumParam = enumParam1222;
                         case Aspect(enumParam1223):
-                            var20 = enumParam1223;
+                            enumParam = enumParam1223;
                         case BossRushStatueUnlock(enumParam1224):
-                            var20 = enumParam1224;
+                            enumParam = enumParam1224;
                     }
-                    item19._itemData = dataItem17.byId.get(var20);
+                    item19._itemData = dataItem17.byId.get(enumParam);
                 }
-                var697 = (cast item19._itemData);
+                itemData17 = (cast item19._itemData);
             }
-            cd6._setF(1264582656, (timeLeft + cast(var697.props.duration, Float) + 1.0) * cd7.baseFps, false);
+            cd6._setF(1264582656, (timeLeft + cast(itemData17.props.duration, Float) + 1.0) * cd7.baseFps, false);
             var audioTmp2 = Audio.ME;
             var loaderTmp2 = hxd.Res.get_loader();
             audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/active/absorb2.wav", hxd.res.Sound) : hxd.res.Sound), null);
-            var var760: pr.Level = (cast this.owner : en.Hero)._level;
+            var level2: pr.Level = (cast this.owner : en.Hero)._level;
             var owner7: en.Hero = (cast this.owner : en.Hero);
-            var var766: Float = owner7.cx + owner7.xr;
+            var value: Float = owner7.cx + owner7.xr;
             var owner8: en.Hero = (cast this.owner : en.Hero);
-            var var779: Float = (owner8.cy + owner8.yr) * 24.0 - owner8.hei * 0.5;
-            var var781: Rows.ItemRow2;
+            var value2: Float = (owner8.cy + owner8.yr) * 24.0 - owner8.hei * 0.5;
+            var itemData18: Rows.ItemRow2;
             if (this.item == null) {
-                var781 = null;
+                itemData18 = null;
             } else {
                 var item20: tool.InventItem;
                 item20 = this.item;
@@ -898,40 +898,40 @@ class CollectorSpin extends Power {
                     kind19 = item20.kind;
                     switch (kind19) {
                         case Weapon(enumParam1225):
-                            var20 = enumParam1225;
+                            enumParam = enumParam1225;
                         case Active(enumParam1226):
-                            var20 = enumParam1226;
+                            enumParam = enumParam1226;
                         case Talisman(enumParam1227):
-                            var20 = enumParam1227;
+                            enumParam = enumParam1227;
                         case BagItem(enumParam1228):
-                            var20 = enumParam1228;
+                            enumParam = enumParam1228;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1229):
-                            var20 = enumParam1229;
+                            enumParam = enumParam1229;
                         case PreciousLoot(enumParam1230):
-                            var20 = enumParam1230;
+                            enumParam = enumParam1230;
                         case Meta(enumParam1231):
-                            var20 = enumParam1231;
+                            enumParam = enumParam1231;
                         case Perk(enumParam1232):
-                            var20 = enumParam1232;
+                            enumParam = enumParam1232;
                         case Skin(enumParam1233):
-                            var20 = enumParam1233;
+                            enumParam = enumParam1233;
                         case Head(enumParam1234):
-                            var20 = enumParam1234;
+                            enumParam = enumParam1234;
                         case Aspect(enumParam1235):
-                            var20 = enumParam1235;
+                            enumParam = enumParam1235;
                         case BossRushStatueUnlock(enumParam1236):
-                            var20 = enumParam1236;
+                            enumParam = enumParam1236;
                     }
-                    item20._itemData = dataItem18.byId.get(var20);
+                    item20._itemData = dataItem18.byId.get(enumParam);
                 }
-                var781 = (cast item20._itemData);
+                itemData18 = (cast item20._itemData);
             }
-            var propsColor: Null<Int> = var781.props.color;
-            var var807: Rows.ItemRow2;
+            var propsColor: Null<Int> = itemData18.props.color;
+            var itemData19: Rows.ItemRow2;
             if (this.item == null) {
-                var807 = null;
+                itemData19 = null;
             } else {
                 var item21: tool.InventItem;
                 item21 = this.item;
@@ -942,41 +942,41 @@ class CollectorSpin extends Power {
                     kind20 = item21.kind;
                     switch (kind20) {
                         case Weapon(enumParam1237):
-                            var20 = enumParam1237;
+                            enumParam = enumParam1237;
                         case Active(enumParam1238):
-                            var20 = enumParam1238;
+                            enumParam = enumParam1238;
                         case Talisman(enumParam1239):
-                            var20 = enumParam1239;
+                            enumParam = enumParam1239;
                         case BagItem(enumParam1240):
-                            var20 = enumParam1240;
+                            enumParam = enumParam1240;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1241):
-                            var20 = enumParam1241;
+                            enumParam = enumParam1241;
                         case PreciousLoot(enumParam1242):
-                            var20 = enumParam1242;
+                            enumParam = enumParam1242;
                         case Meta(enumParam1243):
-                            var20 = enumParam1243;
+                            enumParam = enumParam1243;
                         case Perk(enumParam1244):
-                            var20 = enumParam1244;
+                            enumParam = enumParam1244;
                         case Skin(enumParam1245):
-                            var20 = enumParam1245;
+                            enumParam = enumParam1245;
                         case Head(enumParam1246):
-                            var20 = enumParam1246;
+                            enumParam = enumParam1246;
                         case Aspect(enumParam1247):
-                            var20 = enumParam1247;
+                            enumParam = enumParam1247;
                         case BossRushStatueUnlock(enumParam1248):
-                            var20 = enumParam1248;
+                            enumParam = enumParam1248;
                     }
-                    item21._itemData = dataItem19.byId.get(var20);
+                    item21._itemData = dataItem19.byId.get(enumParam);
                 }
-                var807 = (cast item21._itemData);
+                itemData19 = (cast item21._itemData);
             }
-            FlashLight.create(var760, var766 * 24.0, var779, cast(propsColor, Int) * (cast(var807.props.uses, Int) : Int), 240.0, cast 2, 0.5, null);
+            FlashLight.create(level2, value * 24.0, value2, cast(propsColor, Int) * (cast(itemData19.props.uses, Int) : Int), 240.0, cast 2, 0.5, null);
             var anim: AnimManager = (cast this.owner : en.Hero).spr.get_anim();
-            var var843: Rows.ItemRow2;
+            var itemData21: Rows.ItemRow2;
             if (this.item == null) {
-                var843 = null;
+                itemData21 = null;
             } else {
                 var item22: tool.InventItem;
                 item22 = this.item;
@@ -987,37 +987,37 @@ class CollectorSpin extends Power {
                     kind21 = item22.kind;
                     switch (kind21) {
                         case Weapon(enumParam1249):
-                            var20 = enumParam1249;
+                            enumParam = enumParam1249;
                         case Active(enumParam1250):
-                            var20 = enumParam1250;
+                            enumParam = enumParam1250;
                         case Talisman(enumParam1251):
-                            var20 = enumParam1251;
+                            enumParam = enumParam1251;
                         case BagItem(enumParam1252):
-                            var20 = enumParam1252;
+                            enumParam = enumParam1252;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam1253):
-                            var20 = enumParam1253;
+                            enumParam = enumParam1253;
                         case PreciousLoot(enumParam1254):
-                            var20 = enumParam1254;
+                            enumParam = enumParam1254;
                         case Meta(enumParam1255):
-                            var20 = enumParam1255;
+                            enumParam = enumParam1255;
                         case Perk(enumParam1256):
-                            var20 = enumParam1256;
+                            enumParam = enumParam1256;
                         case Skin(enumParam1257):
-                            var20 = enumParam1257;
+                            enumParam = enumParam1257;
                         case Head(enumParam1258):
-                            var20 = enumParam1258;
+                            enumParam = enumParam1258;
                         case Aspect(enumParam1259):
-                            var20 = enumParam1259;
+                            enumParam = enumParam1259;
                         case BossRushStatueUnlock(enumParam1260):
-                            var20 = enumParam1260;
+                            enumParam = enumParam1260;
                     }
-                    item22._itemData = dataItem20.byId.get(var20);
+                    item22._itemData = dataItem20.byId.get(enumParam);
                 }
-                var843 = (cast item22._itemData);
+                itemData21 = (cast item22._itemData);
             }
-            anim.setStateAnimSpeed("atkSpin", 1.0 + tierDamage / cast(var843.props.uses, Int));
+            anim.setStateAnimSpeed("atkSpin", 1.0 + tierDamage / cast(itemData21.props.uses, Int));
             var point: tool.CPoint = pow.CollectorSpin.icons[tierDamage];
             if (this.get_hudSkill() != null) {
                 var hudSkill: Skill;
@@ -1026,9 +1026,9 @@ class CollectorSpin extends Power {
                 assetsItemIcons = Assets.itemIcons;
                 var pointCx: Int;
                 pointCx = point.cx;
-                var var80: Rows.ItemRow2;
+                var itemData20: Rows.ItemRow2;
                 if (this.item == null) {
-                    var80 = null;
+                    itemData20 = null;
                 } else {
                     var item23: tool.InventItem;
                     item23 = this.item;
@@ -1039,43 +1039,43 @@ class CollectorSpin extends Power {
                         kind22 = item23.kind;
                         switch (kind22) {
                             case Weapon(enumParam1261):
-                                var20 = enumParam1261;
+                                enumParam = enumParam1261;
                             case Active(enumParam1262):
-                                var20 = enumParam1262;
+                                enumParam = enumParam1262;
                             case Talisman(enumParam1263):
-                                var20 = enumParam1263;
+                                enumParam = enumParam1263;
                             case BagItem(enumParam1264):
-                                var20 = enumParam1264;
+                                enumParam = enumParam1264;
                             case __D_Passive:
-                                var20 = null;
+                                enumParam = null;
                             case Consumable(enumParam1265):
-                                var20 = enumParam1265;
+                                enumParam = enumParam1265;
                             case PreciousLoot(enumParam1266):
-                                var20 = enumParam1266;
+                                enumParam = enumParam1266;
                             case Meta(enumParam1267):
-                                var20 = enumParam1267;
+                                enumParam = enumParam1267;
                             case Perk(enumParam1268):
-                                var20 = enumParam1268;
+                                enumParam = enumParam1268;
                             case Skin(enumParam1269):
-                                var20 = enumParam1269;
+                                enumParam = enumParam1269;
                             case Head(enumParam1270):
-                                var20 = enumParam1270;
+                                enumParam = enumParam1270;
                             case Aspect(enumParam1271):
-                                var20 = enumParam1271;
+                                enumParam = enumParam1271;
                             case BossRushStatueUnlock(enumParam1272):
-                                var20 = enumParam1272;
+                                enumParam = enumParam1272;
                         }
-                        item23._itemData = dataItem21.byId.get(var20);
+                        item23._itemData = dataItem21.byId.get(enumParam);
                     }
-                    var80 = (cast item23._itemData);
+                    itemData20 = (cast item23._itemData);
                 }
-                var var904: Int;
-                var904 = pointCx * var80.icon.size;
+                var n2: Int;
+                n2 = pointCx * itemData20.icon.size;
                 var pointCy: Int;
                 pointCy = point.cy;
-                var var82: Rows.ItemRow2;
+                var itemData22: Rows.ItemRow2;
                 if (this.item == null) {
-                    var82 = null;
+                    itemData22 = null;
                 } else {
                     var item24: tool.InventItem;
                     item24 = this.item;
@@ -1086,41 +1086,41 @@ class CollectorSpin extends Power {
                         kind23 = item24.kind;
                         switch (kind23) {
                             case Weapon(enumParam1273):
-                                var20 = enumParam1273;
+                                enumParam = enumParam1273;
                             case Active(enumParam1274):
-                                var20 = enumParam1274;
+                                enumParam = enumParam1274;
                             case Talisman(enumParam1275):
-                                var20 = enumParam1275;
+                                enumParam = enumParam1275;
                             case BagItem(enumParam1276):
-                                var20 = enumParam1276;
+                                enumParam = enumParam1276;
                             case __D_Passive:
-                                var20 = null;
+                                enumParam = null;
                             case Consumable(enumParam1277):
-                                var20 = enumParam1277;
+                                enumParam = enumParam1277;
                             case PreciousLoot(enumParam1278):
-                                var20 = enumParam1278;
+                                enumParam = enumParam1278;
                             case Meta(enumParam1279):
-                                var20 = enumParam1279;
+                                enumParam = enumParam1279;
                             case Perk(enumParam1280):
-                                var20 = enumParam1280;
+                                enumParam = enumParam1280;
                             case Skin(enumParam1281):
-                                var20 = enumParam1281;
+                                enumParam = enumParam1281;
                             case Head(enumParam1282):
-                                var20 = enumParam1282;
+                                enumParam = enumParam1282;
                             case Aspect(enumParam1283):
-                                var20 = enumParam1283;
+                                enumParam = enumParam1283;
                             case BossRushStatueUnlock(enumParam1284):
-                                var20 = enumParam1284;
+                                enumParam = enumParam1284;
                         }
-                        item24._itemData = dataItem22.byId.get(var20);
+                        item24._itemData = dataItem22.byId.get(enumParam);
                     }
-                    var82 = (cast item24._itemData);
+                    itemData22 = (cast item24._itemData);
                 }
-                var var929: Int;
-                var929 = pointCy * var82.icon.size;
-                var var85: Rows.ItemRow2;
+                var n3: Int;
+                n3 = pointCy * itemData22.icon.size;
+                var itemData23: Rows.ItemRow2;
                 if (this.item == null) {
-                    var85 = null;
+                    itemData23 = null;
                 } else {
                     var item25: tool.InventItem;
                     item25 = this.item;
@@ -1131,41 +1131,41 @@ class CollectorSpin extends Power {
                         kind24 = item25.kind;
                         switch (kind24) {
                             case Weapon(enumParam1285):
-                                var20 = enumParam1285;
+                                enumParam = enumParam1285;
                             case Active(enumParam1286):
-                                var20 = enumParam1286;
+                                enumParam = enumParam1286;
                             case Talisman(enumParam1287):
-                                var20 = enumParam1287;
+                                enumParam = enumParam1287;
                             case BagItem(enumParam1288):
-                                var20 = enumParam1288;
+                                enumParam = enumParam1288;
                             case __D_Passive:
-                                var20 = null;
+                                enumParam = null;
                             case Consumable(enumParam1289):
-                                var20 = enumParam1289;
+                                enumParam = enumParam1289;
                             case PreciousLoot(enumParam1290):
-                                var20 = enumParam1290;
+                                enumParam = enumParam1290;
                             case Meta(enumParam1291):
-                                var20 = enumParam1291;
+                                enumParam = enumParam1291;
                             case Perk(enumParam1292):
-                                var20 = enumParam1292;
+                                enumParam = enumParam1292;
                             case Skin(enumParam1293):
-                                var20 = enumParam1293;
+                                enumParam = enumParam1293;
                             case Head(enumParam1294):
-                                var20 = enumParam1294;
+                                enumParam = enumParam1294;
                             case Aspect(enumParam1295):
-                                var20 = enumParam1295;
+                                enumParam = enumParam1295;
                             case BossRushStatueUnlock(enumParam1296):
-                                var20 = enumParam1296;
+                                enumParam = enumParam1296;
                         }
-                        item25._itemData = dataItem23.byId.get(var20);
+                        item25._itemData = dataItem23.byId.get(enumParam);
                     }
-                    var85 = (cast item25._itemData);
+                    itemData23 = (cast item25._itemData);
                 }
                 var iconSize: Int;
-                iconSize = var85.icon.size;
-                var var86: Rows.ItemRow2;
+                iconSize = itemData23.icon.size;
+                var itemData24: Rows.ItemRow2;
                 if (this.item == null) {
-                    var86 = null;
+                    itemData24 = null;
                 } else {
                     var item26: tool.InventItem;
                     item26 = this.item;
@@ -1176,37 +1176,37 @@ class CollectorSpin extends Power {
                         kind25 = item26.kind;
                         switch (kind25) {
                             case Weapon(enumParam1297):
-                                var20 = enumParam1297;
+                                enumParam = enumParam1297;
                             case Active(enumParam1298):
-                                var20 = enumParam1298;
+                                enumParam = enumParam1298;
                             case Talisman(enumParam1299):
-                                var20 = enumParam1299;
+                                enumParam = enumParam1299;
                             case BagItem(enumParam1300):
-                                var20 = enumParam1300;
+                                enumParam = enumParam1300;
                             case __D_Passive:
-                                var20 = null;
+                                enumParam = null;
                             case Consumable(enumParam1301):
-                                var20 = enumParam1301;
+                                enumParam = enumParam1301;
                             case PreciousLoot(enumParam1302):
-                                var20 = enumParam1302;
+                                enumParam = enumParam1302;
                             case Meta(enumParam1303):
-                                var20 = enumParam1303;
+                                enumParam = enumParam1303;
                             case Perk(enumParam1304):
-                                var20 = enumParam1304;
+                                enumParam = enumParam1304;
                             case Skin(enumParam1305):
-                                var20 = enumParam1305;
+                                enumParam = enumParam1305;
                             case Head(enumParam1306):
-                                var20 = enumParam1306;
+                                enumParam = enumParam1306;
                             case Aspect(enumParam1307):
-                                var20 = enumParam1307;
+                                enumParam = enumParam1307;
                             case BossRushStatueUnlock(enumParam1308):
-                                var20 = enumParam1308;
+                                enumParam = enumParam1308;
                         }
-                        item26._itemData = dataItem24.byId.get(var20);
+                        item26._itemData = dataItem24.byId.get(enumParam);
                     }
-                    var86 = (cast item26._itemData);
+                    itemData24 = (cast item26._itemData);
                 }
-                hudSkill.setIcon(assetsItemIcons.sub(var904, var929, iconSize, var86.icon.size));
+                hudSkill.setIcon(assetsItemIcons.sub(n2, n3, iconSize, itemData24.icon.size));
             }
         }
         var heroSignals: tool.signals.HeroSignals = (cast this.owner : en.Hero).heroSignals;
@@ -1221,11 +1221,11 @@ class CollectorSpin extends Power {
     public function get_hudSkill(): Skill {
         var inventoryNbActives: Int = (cast this.owner : en.Hero).inventory.nbActives;
         for (i in 0...inventoryNbActives) {
-            var owner2: en.Hero;
-            owner2 = (cast this.owner : en.Hero);
-            var inventory2: tool.Inventory;
-            inventory2 = owner2.inventory;
-            if (owner2.inventory.getActiveOn(i) == this.item) {
+            var owner: en.Hero;
+            owner = (cast this.owner : en.Hero);
+            var inventory: tool.Inventory;
+            inventory = owner.inventory;
+            if (owner.inventory.getActiveOn(i) == this.item) {
                 return HUD.ME.skillPowers[i];
             }
         }
@@ -1235,10 +1235,10 @@ class CollectorSpin extends Power {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
         if (k == "chargingCollectorSpin") {
-            var audioTmp3 = this.owner._level.lAudio;
-            var loaderTmp3 = hxd.Res.get_loader();
-            var playEvent2: Event = audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
-            playEvent2.holdWhile(function(): Bool {
+            var audioTmp = this.owner._level.lAudio;
+            var loaderTmp = hxd.Res.get_loader();
+            var playEvent: Event = audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+            playEvent.holdWhile(function(): Bool {
         var arg0Owner: en.Hero = (cast this.owner : en.Hero);
         if (arg0Owner.life > 0 && !arg0Owner.destroyed) {
             return this.owner.affects[62].length > 0;
@@ -1264,55 +1264,55 @@ class CollectorSpin extends Power {
         cd2._unsetK(1264582656);
         (cast this.owner : en.Hero).removeAllAffects(62);
         (cast this.owner : en.Hero).removeAllAffects(13);
-        var var19: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         if (this.item == null) {
-            var19 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                var var24: String;
-                switch (kind2) {
+                var kind: tool.InventItemKind;
+                kind = item.kind;
+                var enumParam: String;
+                switch (kind) {
                     case Weapon(enumParam98):
-                        var24 = enumParam98;
+                        enumParam = enumParam98;
                     case Active(enumParam99):
-                        var24 = enumParam99;
+                        enumParam = enumParam99;
                     case Talisman(enumParam100):
-                        var24 = enumParam100;
+                        enumParam = enumParam100;
                     case BagItem(enumParam101):
-                        var24 = enumParam101;
+                        enumParam = enumParam101;
                     case __D_Passive:
-                        var24 = null;
+                        enumParam = null;
                     case Consumable(enumParam102):
-                        var24 = enumParam102;
+                        enumParam = enumParam102;
                     case PreciousLoot(enumParam103):
-                        var24 = enumParam103;
+                        enumParam = enumParam103;
                     case Meta(enumParam104):
-                        var24 = enumParam104;
+                        enumParam = enumParam104;
                     case Perk(enumParam105):
-                        var24 = enumParam105;
+                        enumParam = enumParam105;
                     case Skin(enumParam106):
-                        var24 = enumParam106;
+                        enumParam = enumParam106;
                     case Head(enumParam107):
-                        var24 = enumParam107;
+                        enumParam = enumParam107;
                     case Aspect(enumParam108):
-                        var24 = enumParam108;
+                        enumParam = enumParam108;
                     case BossRushStatueUnlock(enumParam109):
-                        var24 = enumParam109;
+                        enumParam = enumParam109;
                 }
-                item3._itemData = dataItem.byId.get(var24);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var19 = (cast item3._itemData);
+            itemData = (cast item._itemData);
         }
-        var var80: Int = cast(var19.props.uses, Int) + 1;
-        for (i in 1...var80) {
+        var n: Int = cast(itemData.props.uses, Int) + 1;
+        for (i in 1...n) {
             var ownerCd2: tool.Cooldown;
             ownerCd2 = this.owner.cd;
-            var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-            fastCheck2 = ownerCd2.fastCheck;
+            var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
+            fastCheck = ownerCd2.fastCheck;
             var get4: tool.Cooldown.ToolCdInst;
             get4 = ownerCd2.fastCheck.get(-2002780160 | (i & 2097151));
             if (get4 != null) {
@@ -1326,7 +1326,7 @@ class CollectorSpin extends Power {
 
     public override function fixedUpdate(): Void {
         var omitted: Null<Int> = null;
-        var pickFlag0: Bool = false;
+        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         if (pr.Game.ME.hasCinematic() && !this.destroyed) {
             this.destroyed = true;
@@ -1338,10 +1338,10 @@ class CollectorSpin extends Power {
         var tierDamage: Int = pow.CollectorSpin.getTierDamage();
         var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
         if (!this.cd.fastCheck.exists(-1967128576) && timeLeft > 0.0) {
-            var var15: Rows.ItemRow2;
-            var var21: String;
+            var itemData: Rows.ItemRow2;
+            var enumParam: String;
             if (this.item == null) {
-                var15 = null;
+                itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
@@ -1352,40 +1352,40 @@ class CollectorSpin extends Power {
                     kind2 = item3.kind;
                     switch (kind2) {
                         case Weapon(enumParam2552):
-                            var21 = enumParam2552;
+                            enumParam = enumParam2552;
                         case Active(enumParam2553):
-                            var21 = enumParam2553;
+                            enumParam = enumParam2553;
                         case Talisman(enumParam2554):
-                            var21 = enumParam2554;
+                            enumParam = enumParam2554;
                         case BagItem(enumParam2555):
-                            var21 = enumParam2555;
+                            enumParam = enumParam2555;
                         case __D_Passive:
-                            var21 = null;
+                            enumParam = null;
                         case Consumable(enumParam2556):
-                            var21 = enumParam2556;
+                            enumParam = enumParam2556;
                         case PreciousLoot(enumParam2557):
-                            var21 = enumParam2557;
+                            enumParam = enumParam2557;
                         case Meta(enumParam2558):
-                            var21 = enumParam2558;
+                            enumParam = enumParam2558;
                         case Perk(enumParam2559):
-                            var21 = enumParam2559;
+                            enumParam = enumParam2559;
                         case Skin(enumParam2560):
-                            var21 = enumParam2560;
+                            enumParam = enumParam2560;
                         case Head(enumParam2561):
-                            var21 = enumParam2561;
+                            enumParam = enumParam2561;
                         case Aspect(enumParam2562):
-                            var21 = enumParam2562;
+                            enumParam = enumParam2562;
                         case BossRushStatueUnlock(enumParam2563):
-                            var21 = enumParam2563;
+                            enumParam = enumParam2563;
                     }
-                    item3._itemData = dataItem.byId.get(var21);
+                    item3._itemData = dataItem.byId.get(enumParam);
                 }
-                var15 = (cast item3._itemData);
+                itemData = (cast item3._itemData);
             }
-            var var137: Float = cast(var15.props.width, Float) * 24.0;
-            var var26: Rows.ItemRow2;
+            var value: Float = cast(itemData.props.width, Float) * 24.0;
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var26 = null;
+                itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
@@ -1396,60 +1396,60 @@ class CollectorSpin extends Power {
                     kind3 = item4.kind;
                     switch (kind3) {
                         case Weapon(enumParam2564):
-                            var21 = enumParam2564;
+                            enumParam = enumParam2564;
                         case Active(enumParam2565):
-                            var21 = enumParam2565;
+                            enumParam = enumParam2565;
                         case Talisman(enumParam2566):
-                            var21 = enumParam2566;
+                            enumParam = enumParam2566;
                         case BagItem(enumParam2567):
-                            var21 = enumParam2567;
+                            enumParam = enumParam2567;
                         case __D_Passive:
-                            var21 = null;
+                            enumParam = null;
                         case Consumable(enumParam2568):
-                            var21 = enumParam2568;
+                            enumParam = enumParam2568;
                         case PreciousLoot(enumParam2569):
-                            var21 = enumParam2569;
+                            enumParam = enumParam2569;
                         case Meta(enumParam2570):
-                            var21 = enumParam2570;
+                            enumParam = enumParam2570;
                         case Perk(enumParam2571):
-                            var21 = enumParam2571;
+                            enumParam = enumParam2571;
                         case Skin(enumParam2572):
-                            var21 = enumParam2572;
+                            enumParam = enumParam2572;
                         case Head(enumParam2573):
-                            var21 = enumParam2573;
+                            enumParam = enumParam2573;
                         case Aspect(enumParam2574):
-                            var21 = enumParam2574;
+                            enumParam = enumParam2574;
                         case BossRushStatueUnlock(enumParam2575):
-                            var21 = enumParam2575;
+                            enumParam = enumParam2575;
                     }
-                    item4._itemData = dataItem2.byId.get(var21);
+                    item4._itemData = dataItem2.byId.get(enumParam);
                 }
-                var26 = (cast item4._itemData);
+                itemData2 = (cast item4._itemData);
             }
-            var hitArea: tool.Area = new tool.Area(var137, cast(var26.props.height, Float) * 24.0);
+            var hitArea: tool.Area = new tool.Area(value, cast(itemData2.props.height, Float) * 24.0);
             hitArea.setRelativePos(this.owner, 0.0, 0.0);
             var owner3: Entity = this.owner;
             var e: tool.Team.TeamIterator;
             if (owner3._team == null) {
                 e = null;
             } else {
-                var var169: tool.Team;
-                var169 = owner3._team;
-                e = var169.opponentsIterator.reset(var169);
+                var team: tool.Team;
+                team = owner3._team;
+                e = team.opponentsIterator.reset(team);
             }
             var atk: tool.atk.AttackData;
             while (e.hasNext()) {
                 var e1: Entity;
                 e1 = e.next();
-                var var175: Bool;
+                var flag: Bool;
                 if (e1.life <= 0 || e1.destroyed) {
-                    var175 = false;
+                    flag = false;
                 } else {
                     if (e1.useRectHitbox) {
                         if (hitArea.isCircle) {
-                            var var178: Float;
+                            var value2: Float;
                             if (hitArea.relativeTo == null) {
-                                var178 = hitArea.x;
+                                value2 = hitArea.x;
                             } else {
                                 var hitAreaRelativeTo2: Entity;
                                 hitAreaRelativeTo2 = hitArea.relativeTo;
@@ -1459,11 +1459,11 @@ class CollectorSpin extends Power {
                                 cx3 = hitAreaRelativeTo2.cx;
                                 var xr2: Float;
                                 xr2 = hitAreaRelativeTo2.xr;
-                                var var185: Float;
-                                var185 = (cx3 + hitAreaRelativeTo2.xr) * 24.0;
+                                var value3: Float;
+                                value3 = (cx3 + hitAreaRelativeTo2.xr) * 24.0;
                                 var hitAreaRelativeTo: Entity;
                                 hitAreaRelativeTo = hitArea.relativeTo;
-                                var178 = var185 + hitArea.x * hitArea.relativeTo.dir;
+                                value2 = value3 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var e1Cx: Int;
                             e1Cx = e1.cx;
@@ -1471,19 +1471,19 @@ class CollectorSpin extends Power {
                             e1Cx2 = e1.cx;
                             var e1Xr: Float;
                             e1Xr = e1.xr;
-                            var var194: Float;
-                            var194 = (e1Cx2 + e1.xr) * 24.0;
+                            var value4: Float;
+                            value4 = (e1Cx2 + e1.xr) * 24.0;
                             var e1Radius: Float;
                             e1Radius = e1.radius;
-                            var var196: Float;
-                            var196 = var194 - e1.radius;
+                            var value5: Float;
+                            value5 = value4 - e1.radius;
                             var hitAreaWidPx: Float;
                             hitAreaWidPx = hitArea.widPx;
-                            var var40: Bool;
-                            if (var178 >= var196 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                var var207: Float;
+                            var flag2: Bool;
+                            if (value2 >= value5 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var value6: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var207 = hitArea.x;
+                                    value6 = hitArea.x;
                                 } else {
                                     var hitAreaRelativeTo3: Entity;
                                     hitAreaRelativeTo3 = hitArea.relativeTo;
@@ -1493,11 +1493,11 @@ class CollectorSpin extends Power {
                                     cx5 = hitAreaRelativeTo3.cx;
                                     var xr3: Float;
                                     xr3 = hitAreaRelativeTo3.xr;
-                                    var var214: Float;
-                                    var214 = (cx5 + hitAreaRelativeTo3.xr) * 24.0;
+                                    var value7: Float;
+                                    value7 = (cx5 + hitAreaRelativeTo3.xr) * 24.0;
                                     var hitAreaRelativeTo4: Entity;
                                     hitAreaRelativeTo4 = hitArea.relativeTo;
-                                    var207 = var214 + hitArea.x * hitArea.relativeTo.dir;
+                                    value6 = value7 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx3: Int;
                                 e1Cx3 = e1.cx;
@@ -1505,23 +1505,23 @@ class CollectorSpin extends Power {
                                 e1Cx4 = e1.cx;
                                 var e1Xr2: Float;
                                 e1Xr2 = e1.xr;
-                                var var225: Float;
-                                var225 = (e1Cx4 + e1.xr) * 24.0;
+                                var value8: Float;
+                                value8 = (e1Cx4 + e1.xr) * 24.0;
                                 var e1Radius2: Float;
                                 e1Radius2 = e1.radius;
-                                var var227: Float;
-                                var227 = var225 + e1.radius;
+                                var value9: Float;
+                                value9 = value8 + e1.radius;
                                 var hitAreaWidPx2: Float;
                                 hitAreaWidPx2 = hitArea.widPx;
-                                var40 = var207 < var227 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value6 < value9 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var40 = false;
+                                flag2 = false;
                             }
-                            var var44: Bool;
-                            if (var40) {
-                                var var238: Float;
+                            var flag3: Bool;
+                            if (flag2) {
+                                var value10: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var238 = hitArea.y;
+                                    value10 = hitArea.y;
                                 } else {
                                     var hitAreaRelativeTo5: Entity;
                                     hitAreaRelativeTo5 = hitArea.relativeTo;
@@ -1534,11 +1534,11 @@ class CollectorSpin extends Power {
                                         cy3 = hitAreaRelativeTo6.cy;
                                         var yr2: Float;
                                         yr2 = hitAreaRelativeTo6.yr;
-                                        var var252: Float;
-                                        var252 = (cy3 + hitAreaRelativeTo6.yr) * 24.0;
+                                        var value11: Float;
+                                        value11 = (cy3 + hitAreaRelativeTo6.yr) * 24.0;
                                         var hitAreaRelativeTo7: Entity;
                                         hitAreaRelativeTo7 = hitArea.relativeTo;
-                                        var238 = var252 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value10 = value11 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo8: Entity;
                                         hitAreaRelativeTo8 = hitArea.relativeTo;
@@ -1548,11 +1548,11 @@ class CollectorSpin extends Power {
                                         cy5 = hitAreaRelativeTo8.cy;
                                         var yr3: Float;
                                         yr3 = hitAreaRelativeTo8.yr;
-                                        var var265: Float;
-                                        var265 = (cy5 + hitAreaRelativeTo8.yr) * 24.0;
+                                        var value12: Float;
+                                        value12 = (cy5 + hitAreaRelativeTo8.yr) * 24.0;
                                         var hei2: Float;
                                         hei2 = hitAreaRelativeTo8.hei;
-                                        var238 = var265 - hitAreaRelativeTo8.hei * 0.5 + hitArea.y;
+                                        value10 = value12 - hitAreaRelativeTo8.hei * 0.5 + hitArea.y;
                                     }
                                 }
                                 var e1Cy: Int;
@@ -1561,26 +1561,26 @@ class CollectorSpin extends Power {
                                 e1Cy2 = e1.cy;
                                 var e1Yr: Float;
                                 e1Yr = e1.yr;
-                                var var276: Float;
-                                var276 = (e1Cy2 + e1.yr) * 24.0;
+                                var value13: Float;
+                                value13 = (e1Cy2 + e1.yr) * 24.0;
                                 var e1Hei: Float;
                                 e1Hei = e1.hei;
-                                var var280: Float;
-                                var280 = var276 - e1.hei * 0.5;
+                                var value14: Float;
+                                value14 = value13 - e1.hei * 0.5;
                                 var e1Hei2: Float;
                                 e1Hei2 = e1.hei;
-                                var var284: Float;
-                                var284 = var280 - e1.hei * 0.5;
+                                var value15: Float;
+                                value15 = value14 - e1.hei * 0.5;
                                 var hitAreaWidPx3: Float;
                                 hitAreaWidPx3 = hitArea.widPx;
-                                var44 = var238 >= var284 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value10 >= value15 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var44 = false;
+                                flag3 = false;
                             }
-                            if (var44) {
-                                var var296: Float;
+                            if (flag3) {
+                                var value16: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var296 = hitArea.y;
+                                    value16 = hitArea.y;
                                 } else {
                                     var hitAreaRelativeTo9: Entity;
                                     hitAreaRelativeTo9 = hitArea.relativeTo;
@@ -1593,11 +1593,11 @@ class CollectorSpin extends Power {
                                         cy7 = hitAreaRelativeTo10.cy;
                                         var yr4: Float;
                                         yr4 = hitAreaRelativeTo10.yr;
-                                        var var312: Float;
-                                        var312 = (cy7 + hitAreaRelativeTo10.yr) * 24.0;
+                                        var value17: Float;
+                                        value17 = (cy7 + hitAreaRelativeTo10.yr) * 24.0;
                                         var hitAreaRelativeTo11: Entity;
                                         hitAreaRelativeTo11 = hitArea.relativeTo;
-                                        var296 = var312 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value16 = value17 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo12: Entity;
                                         hitAreaRelativeTo12 = hitArea.relativeTo;
@@ -1607,11 +1607,11 @@ class CollectorSpin extends Power {
                                         cy9 = hitAreaRelativeTo12.cy;
                                         var yr5: Float;
                                         yr5 = hitAreaRelativeTo12.yr;
-                                        var var325: Float;
-                                        var325 = (cy9 + hitAreaRelativeTo12.yr) * 24.0;
+                                        var value18: Float;
+                                        value18 = (cy9 + hitAreaRelativeTo12.yr) * 24.0;
                                         var hei3: Float;
                                         hei3 = hitAreaRelativeTo12.hei;
-                                        var296 = var325 - hitAreaRelativeTo12.hei * 0.5 + hitArea.y;
+                                        value16 = value18 - hitAreaRelativeTo12.hei * 0.5 + hitArea.y;
                                     }
                                 }
                                 var e1Cy3: Int;
@@ -1620,26 +1620,26 @@ class CollectorSpin extends Power {
                                 e1Cy4 = e1.cy;
                                 var e1Yr2: Float;
                                 e1Yr2 = e1.yr;
-                                var var336: Float;
-                                var336 = (e1Cy4 + e1.yr) * 24.0;
+                                var value19: Float;
+                                value19 = (e1Cy4 + e1.yr) * 24.0;
                                 var e1Hei3: Float;
                                 e1Hei3 = e1.hei;
-                                var var340: Float;
-                                var340 = var336 - e1.hei * 0.5;
+                                var value20: Float;
+                                value20 = value19 - e1.hei * 0.5;
                                 var e1Hei4: Float;
                                 e1Hei4 = e1.hei;
-                                var var344: Float;
-                                var344 = var340 + e1.hei * 0.5;
+                                var value21: Float;
+                                value21 = value20 + e1.hei * 0.5;
                                 var hitAreaWidPx4: Float;
                                 hitAreaWidPx4 = hitArea.widPx;
-                                var175 = var296 < var344 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value16 < value21 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                var175 = false;
+                                flag = false;
                             }
                         } else {
-                            var var358: Float;
+                            var value22: Float;
                             if (hitArea.relativeTo == null) {
-                                var358 = hitArea.x;
+                                value22 = hitArea.x;
                             } else {
                                 var hitAreaRelativeTo13: Entity;
                                 hitAreaRelativeTo13 = hitArea.relativeTo;
@@ -1649,11 +1649,11 @@ class CollectorSpin extends Power {
                                 cx7 = hitAreaRelativeTo13.cx;
                                 var xr4: Float;
                                 xr4 = hitAreaRelativeTo13.xr;
-                                var var365: Float;
-                                var365 = (cx7 + hitAreaRelativeTo13.xr) * 24.0;
+                                var value23: Float;
+                                value23 = (cx7 + hitAreaRelativeTo13.xr) * 24.0;
                                 var hitAreaRelativeTo14: Entity;
                                 hitAreaRelativeTo14 = hitArea.relativeTo;
-                                var358 = var365 + hitArea.x * hitArea.relativeTo.dir;
+                                value22 = value23 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var e1Cx5: Int;
                             e1Cx5 = e1.cx;
@@ -1661,19 +1661,19 @@ class CollectorSpin extends Power {
                             e1Cx6 = e1.cx;
                             var e1Xr3: Float;
                             e1Xr3 = e1.xr;
-                            var var376: Float;
-                            var376 = (e1Cx6 + e1.xr) * 24.0;
+                            var value24: Float;
+                            value24 = (e1Cx6 + e1.xr) * 24.0;
                             var e1Radius3: Float;
                             e1Radius3 = e1.radius;
-                            var var378: Float;
-                            var378 = var376 - e1.radius;
+                            var value25: Float;
+                            value25 = value24 - e1.radius;
                             var hitAreaWidPx5: Float;
                             hitAreaWidPx5 = hitArea.widPx;
-                            var var409: Bool;
-                            if (var358 >= var378 - hitArea.widPx * 0.5) {
-                                var var384: Float;
+                            var flag4: Bool;
+                            if (value22 >= value25 - hitArea.widPx * 0.5) {
+                                var value26: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var384 = hitArea.x;
+                                    value26 = hitArea.x;
                                 } else {
                                     var hitAreaRelativeTo15: Entity;
                                     hitAreaRelativeTo15 = hitArea.relativeTo;
@@ -1683,11 +1683,11 @@ class CollectorSpin extends Power {
                                     cx9 = hitAreaRelativeTo15.cx;
                                     var xr5: Float;
                                     xr5 = hitAreaRelativeTo15.xr;
-                                    var var391: Float;
-                                    var391 = (cx9 + hitAreaRelativeTo15.xr) * 24.0;
+                                    var value27: Float;
+                                    value27 = (cx9 + hitAreaRelativeTo15.xr) * 24.0;
                                     var hitAreaRelativeTo16: Entity;
                                     hitAreaRelativeTo16 = hitArea.relativeTo;
-                                    var384 = var391 + hitArea.x * hitArea.relativeTo.dir;
+                                    value26 = value27 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx7: Int;
                                 e1Cx7 = e1.cx;
@@ -1695,23 +1695,23 @@ class CollectorSpin extends Power {
                                 e1Cx8 = e1.cx;
                                 var e1Xr4: Float;
                                 e1Xr4 = e1.xr;
-                                var var402: Float;
-                                var402 = (e1Cx8 + e1.xr) * 24.0;
+                                var value28: Float;
+                                value28 = (e1Cx8 + e1.xr) * 24.0;
                                 var e1Radius4: Float;
                                 e1Radius4 = e1.radius;
-                                var var404: Float;
-                                var404 = var402 + e1.radius;
+                                var value29: Float;
+                                value29 = value28 + e1.radius;
                                 var hitAreaWidPx6: Float;
                                 hitAreaWidPx6 = hitArea.widPx;
-                                var409 = var384 < var404 + hitArea.widPx * 0.5;
+                                flag4 = value26 < value29 + hitArea.widPx * 0.5;
                             } else {
-                                var409 = false;
+                                flag4 = false;
                             }
-                            var var464: Bool;
-                            if (var409) {
-                                var var411: Float;
+                            var flag5: Bool;
+                            if (flag4) {
+                                var value30: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var411 = hitArea.y;
+                                    value30 = hitArea.y;
                                 } else {
                                     var hitAreaRelativeTo17: Entity;
                                     hitAreaRelativeTo17 = hitArea.relativeTo;
@@ -1724,11 +1724,11 @@ class CollectorSpin extends Power {
                                         cy11 = hitAreaRelativeTo18.cy;
                                         var yr6: Float;
                                         yr6 = hitAreaRelativeTo18.yr;
-                                        var var427: Float;
-                                        var427 = (cy11 + hitAreaRelativeTo18.yr) * 24.0;
+                                        var value31: Float;
+                                        value31 = (cy11 + hitAreaRelativeTo18.yr) * 24.0;
                                         var hitAreaRelativeTo19: Entity;
                                         hitAreaRelativeTo19 = hitArea.relativeTo;
-                                        var411 = var427 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value30 = value31 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo20: Entity;
                                         hitAreaRelativeTo20 = hitArea.relativeTo;
@@ -1738,11 +1738,11 @@ class CollectorSpin extends Power {
                                         cy13 = hitAreaRelativeTo20.cy;
                                         var yr7: Float;
                                         yr7 = hitAreaRelativeTo20.yr;
-                                        var var440: Float;
-                                        var440 = (cy13 + hitAreaRelativeTo20.yr) * 24.0;
+                                        var value32: Float;
+                                        value32 = (cy13 + hitAreaRelativeTo20.yr) * 24.0;
                                         var hei4: Float;
                                         hei4 = hitAreaRelativeTo20.hei;
-                                        var411 = var440 - hitAreaRelativeTo20.hei * 0.5 + hitArea.y;
+                                        value30 = value32 - hitAreaRelativeTo20.hei * 0.5 + hitArea.y;
                                     }
                                 }
                                 var e1Cy5: Int;
@@ -1751,26 +1751,26 @@ class CollectorSpin extends Power {
                                 e1Cy6 = e1.cy;
                                 var e1Yr3: Float;
                                 e1Yr3 = e1.yr;
-                                var var451: Float;
-                                var451 = (e1Cy6 + e1.yr) * 24.0;
+                                var value33: Float;
+                                value33 = (e1Cy6 + e1.yr) * 24.0;
                                 var e1Hei5: Float;
                                 e1Hei5 = e1.hei;
-                                var var455: Float;
-                                var455 = var451 - e1.hei * 0.5;
+                                var value34: Float;
+                                value34 = value33 - e1.hei * 0.5;
                                 var e1Hei6: Float;
                                 e1Hei6 = e1.hei;
-                                var var459: Float;
-                                var459 = var455 - e1.hei * 0.5;
+                                var value35: Float;
+                                value35 = value34 - e1.hei * 0.5;
                                 var hitAreaHeiPx: Float;
                                 hitAreaHeiPx = hitArea.heiPx;
-                                var464 = var411 >= var459 - hitArea.heiPx * 0.5;
+                                flag5 = value30 >= value35 - hitArea.heiPx * 0.5;
                             } else {
-                                var464 = false;
+                                flag5 = false;
                             }
-                            if (var464) {
-                                var var466: Float;
+                            if (flag5) {
+                                var value36: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var466 = hitArea.y;
+                                    value36 = hitArea.y;
                                 } else {
                                     var hitAreaRelativeTo21: Entity;
                                     hitAreaRelativeTo21 = hitArea.relativeTo;
@@ -1783,11 +1783,11 @@ class CollectorSpin extends Power {
                                         cy15 = hitAreaRelativeTo22.cy;
                                         var yr8: Float;
                                         yr8 = hitAreaRelativeTo22.yr;
-                                        var var482: Float;
-                                        var482 = (cy15 + hitAreaRelativeTo22.yr) * 24.0;
+                                        var value37: Float;
+                                        value37 = (cy15 + hitAreaRelativeTo22.yr) * 24.0;
                                         var hitAreaRelativeTo23: Entity;
                                         hitAreaRelativeTo23 = hitArea.relativeTo;
-                                        var466 = var482 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value36 = value37 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo24: Entity;
                                         hitAreaRelativeTo24 = hitArea.relativeTo;
@@ -1797,11 +1797,11 @@ class CollectorSpin extends Power {
                                         cy17 = hitAreaRelativeTo24.cy;
                                         var yr9: Float;
                                         yr9 = hitAreaRelativeTo24.yr;
-                                        var var495: Float;
-                                        var495 = (cy17 + hitAreaRelativeTo24.yr) * 24.0;
+                                        var value38: Float;
+                                        value38 = (cy17 + hitAreaRelativeTo24.yr) * 24.0;
                                         var hei5: Float;
                                         hei5 = hitAreaRelativeTo24.hei;
-                                        var466 = var495 - hitAreaRelativeTo24.hei * 0.5 + hitArea.y;
+                                        value36 = value38 - hitAreaRelativeTo24.hei * 0.5 + hitArea.y;
                                     }
                                 }
                                 var e1Cy7: Int;
@@ -1810,28 +1810,28 @@ class CollectorSpin extends Power {
                                 e1Cy8 = e1.cy;
                                 var e1Yr4: Float;
                                 e1Yr4 = e1.yr;
-                                var var506: Float;
-                                var506 = (e1Cy8 + e1.yr) * 24.0;
+                                var value39: Float;
+                                value39 = (e1Cy8 + e1.yr) * 24.0;
                                 var e1Hei7: Float;
                                 e1Hei7 = e1.hei;
-                                var var510: Float;
-                                var510 = var506 - e1.hei * 0.5;
+                                var value40: Float;
+                                value40 = value39 - e1.hei * 0.5;
                                 var e1Hei8: Float;
                                 e1Hei8 = e1.hei;
-                                var var514: Float;
-                                var514 = var510 + e1.hei * 0.5;
+                                var value41: Float;
+                                value41 = value40 + e1.hei * 0.5;
                                 var hitAreaHeiPx2: Float;
                                 hitAreaHeiPx2 = hitArea.heiPx;
-                                var175 = var466 < var514 + hitArea.heiPx * 0.5;
+                                flag = value36 < value41 + hitArea.heiPx * 0.5;
                             } else {
-                                var175 = false;
+                                flag = false;
                             }
                         }
                     } else {
                         if (hitArea.isCircle) {
-                            var var524: Float;
+                            var value42: Float;
                             if (hitArea.relativeTo == null) {
-                                var524 = hitArea.x;
+                                value42 = hitArea.x;
                             } else {
                                 var hitAreaRelativeTo25: Entity;
                                 hitAreaRelativeTo25 = hitArea.relativeTo;
@@ -1841,15 +1841,15 @@ class CollectorSpin extends Power {
                                 cx11 = hitAreaRelativeTo25.cx;
                                 var xr6: Float;
                                 xr6 = hitAreaRelativeTo25.xr;
-                                var var529: Float;
-                                var529 = cx11 + hitAreaRelativeTo25.xr;
+                                var value43: Float;
+                                value43 = cx11 + hitAreaRelativeTo25.xr;
                                 var hitAreaRelativeTo26: Entity;
                                 hitAreaRelativeTo26 = hitArea.relativeTo;
-                                var524 = var529 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                value42 = value43 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
-                            var var540: Float;
+                            var value44: Float;
                             if (hitArea.relativeTo == null) {
-                                var540 = hitArea.y;
+                                value44 = hitArea.y;
                             } else {
                                 var hitAreaRelativeTo27: Entity;
                                 hitAreaRelativeTo27 = hitArea.relativeTo;
@@ -1862,11 +1862,11 @@ class CollectorSpin extends Power {
                                     cy19 = hitAreaRelativeTo28.cy;
                                     var yr10: Float;
                                     yr10 = hitAreaRelativeTo28.yr;
-                                    var var554: Float;
-                                    var554 = cy19 + hitAreaRelativeTo28.yr;
+                                    var value45: Float;
+                                    value45 = cy19 + hitAreaRelativeTo28.yr;
                                     var hitAreaRelativeTo29: Entity;
                                     hitAreaRelativeTo29 = hitArea.relativeTo;
-                                    var540 = var554 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                    value44 = value45 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                 } else {
                                     var hitAreaRelativeTo30: Entity;
                                     hitAreaRelativeTo30 = hitArea.relativeTo;
@@ -1876,11 +1876,11 @@ class CollectorSpin extends Power {
                                     cy21 = hitAreaRelativeTo30.cy;
                                     var yr11: Float;
                                     yr11 = hitAreaRelativeTo30.yr;
-                                    var var568: Float;
-                                    var568 = cy21 + hitAreaRelativeTo30.yr;
+                                    var value46: Float;
+                                    value46 = cy21 + hitAreaRelativeTo30.yr;
                                     var hei6: Float;
                                     hei6 = hitAreaRelativeTo30.hei;
-                                    var540 = var568 * 24.0 - hitAreaRelativeTo30.hei * 0.5 + hitArea.y;
+                                    value44 = value46 * 24.0 - hitAreaRelativeTo30.hei * 0.5 + hitArea.y;
                                 }
                             }
                             var e1Cx9: Int;
@@ -1889,39 +1889,39 @@ class CollectorSpin extends Power {
                             e1Cx10 = e1.cx;
                             var e1Xr5: Float;
                             e1Xr5 = e1.xr;
-                            var var582: Float;
-                            var582 = (e1Cx10 + e1.xr) * 24.0;
+                            var value47: Float;
+                            value47 = (e1Cx10 + e1.xr) * 24.0;
                             var e1Cy9: Int;
                             e1Cy9 = e1.cy;
                             var e1Cy10: Float;
                             e1Cy10 = e1.cy;
                             var e1Yr5: Float;
                             e1Yr5 = e1.yr;
-                            var var588: Float;
-                            var588 = (e1Cy10 + e1.yr) * 24.0;
+                            var value48: Float;
+                            value48 = (e1Cy10 + e1.yr) * 24.0;
                             var e1Hei9: Float;
                             e1Hei9 = e1.hei;
-                            var var592: Float;
-                            var592 = var588 - e1.hei * 0.5;
+                            var value49: Float;
+                            value49 = value48 - e1.hei * 0.5;
                             var hitAreaWidPx7: Float;
                             hitAreaWidPx7 = hitArea.widPx;
-                            var var605: Float;
-                            var605 = hitArea.widPx / 24.0 * 24.0 * 0.5;
+                            var value50: Float;
+                            value50 = hitArea.widPx / 24.0 * 24.0 * 0.5;
                             var e1Radius5: Float;
                             e1Radius5 = e1.radius;
-                            var var607: Float;
-                            var607 = var605 + e1.radius;
+                            var value51: Float;
+                            value51 = value50 + e1.radius;
                             var hitAreaWidPx8: Float;
                             hitAreaWidPx8 = hitArea.widPx;
-                            var var609: Float;
-                            var609 = hitArea.widPx / 24.0;
+                            var value52: Float;
+                            value52 = hitArea.widPx / 24.0;
                             var e1Radius6: Float;
                             e1Radius6 = e1.radius;
-                            var175 = (var524 - var582) * (var524 - var582) + (var540 - var592) * (var540 - var592) <= var607 * (var609 * 24.0 * 0.5 + e1.radius);
+                            flag = (value42 - value47) * (value42 - value47) + (value44 - value49) * (value44 - value49) <= value51 * (value52 * 24.0 * 0.5 + e1.radius);
                         } else {
-                            var var620: Float;
+                            var value53: Float;
                             if (hitArea.relativeTo == null) {
-                                var620 = hitArea.x;
+                                value53 = hitArea.x;
                             } else {
                                 var hitAreaRelativeTo31: Entity;
                                 hitAreaRelativeTo31 = hitArea.relativeTo;
@@ -1931,11 +1931,11 @@ class CollectorSpin extends Power {
                                 cx13 = hitAreaRelativeTo31.cx;
                                 var xr7: Float;
                                 xr7 = hitAreaRelativeTo31.xr;
-                                var var625: Float;
-                                var625 = cx13 + hitAreaRelativeTo31.xr;
+                                var value54: Float;
+                                value54 = cx13 + hitAreaRelativeTo31.xr;
                                 var hitAreaRelativeTo32: Entity;
                                 hitAreaRelativeTo32 = hitArea.relativeTo;
-                                var620 = var625 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                value53 = value54 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var e1Cx11: Int;
                             e1Cx11 = e1.cx;
@@ -1943,19 +1943,19 @@ class CollectorSpin extends Power {
                             e1Cx12 = e1.cx;
                             var e1Xr6: Float;
                             e1Xr6 = e1.xr;
-                            var var639: Float;
-                            var639 = (e1Cx12 + e1.xr) * 24.0;
+                            var value55: Float;
+                            value55 = (e1Cx12 + e1.xr) * 24.0;
                             var hitAreaWidPx9: Float;
                             hitAreaWidPx9 = hitArea.widPx;
-                            var var643: Float;
-                            var643 = var620 - hitArea.widPx * 0.5;
+                            var value56: Float;
+                            value56 = value53 - hitArea.widPx * 0.5;
                             var e1Radius7: Float;
                             e1Radius7 = e1.radius;
-                            var var678: Bool;
-                            if (var639 >= var643 - e1.radius * 0.75) {
-                                var var650: Float;
+                            var flag7: Bool;
+                            if (value55 >= value56 - e1.radius * 0.75) {
+                                var value57: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var650 = hitArea.x;
+                                    value57 = hitArea.x;
                                 } else {
                                     var hitAreaRelativeTo33: Entity;
                                     hitAreaRelativeTo33 = hitArea.relativeTo;
@@ -1965,11 +1965,11 @@ class CollectorSpin extends Power {
                                     cx15 = hitAreaRelativeTo33.cx;
                                     var xr8: Float;
                                     xr8 = hitAreaRelativeTo33.xr;
-                                    var var655: Float;
-                                    var655 = cx15 + hitAreaRelativeTo33.xr;
+                                    var value58: Float;
+                                    value58 = cx15 + hitAreaRelativeTo33.xr;
                                     var hitAreaRelativeTo34: Entity;
                                     hitAreaRelativeTo34 = hitArea.relativeTo;
-                                    var650 = var655 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    value57 = value58 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx13: Int;
                                 e1Cx13 = e1.cx;
@@ -1977,23 +1977,23 @@ class CollectorSpin extends Power {
                                 e1Cx14 = e1.cx;
                                 var e1Xr7: Float;
                                 e1Xr7 = e1.xr;
-                                var var667: Float;
-                                var667 = e1Cx14 + e1.xr;
+                                var value59: Float;
+                                value59 = e1Cx14 + e1.xr;
                                 var hitAreaWidPx10: Float;
                                 hitAreaWidPx10 = hitArea.widPx;
-                                var var673: Float;
-                                var673 = var650 + hitArea.widPx * 0.5;
+                                var value60: Float;
+                                value60 = value57 + hitArea.widPx * 0.5;
                                 var e1Radius8: Float;
                                 e1Radius8 = e1.radius;
-                                var678 = var667 * 24.0 < var673 + e1.radius * 0.75;
+                                flag7 = value59 * 24.0 < value60 + e1.radius * 0.75;
                             } else {
-                                var678 = false;
+                                flag7 = false;
                             }
-                            var var736: Bool;
-                            if (var678) {
-                                var var681: Float;
+                            var flag8: Bool;
+                            if (flag7) {
+                                var value61: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var681 = hitArea.y;
+                                    value61 = hitArea.y;
                                 } else {
                                     var hitAreaRelativeTo35: Entity;
                                     hitAreaRelativeTo35 = hitArea.relativeTo;
@@ -2006,11 +2006,11 @@ class CollectorSpin extends Power {
                                         cy23 = hitAreaRelativeTo36.cy;
                                         var yr12: Float;
                                         yr12 = hitAreaRelativeTo36.yr;
-                                        var var695: Float;
-                                        var695 = cy23 + hitAreaRelativeTo36.yr;
+                                        var value62: Float;
+                                        value62 = cy23 + hitAreaRelativeTo36.yr;
                                         var hitAreaRelativeTo37: Entity;
                                         hitAreaRelativeTo37 = hitArea.relativeTo;
-                                        var681 = var695 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value61 = value62 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo38: Entity;
                                         hitAreaRelativeTo38 = hitArea.relativeTo;
@@ -2020,11 +2020,11 @@ class CollectorSpin extends Power {
                                         cy25 = hitAreaRelativeTo38.cy;
                                         var yr13: Float;
                                         yr13 = hitAreaRelativeTo38.yr;
-                                        var var709: Float;
-                                        var709 = cy25 + hitAreaRelativeTo38.yr;
+                                        var value63: Float;
+                                        value63 = cy25 + hitAreaRelativeTo38.yr;
                                         var hei7: Float;
                                         hei7 = hitAreaRelativeTo38.hei;
-                                        var681 = var709 * 24.0 - hitAreaRelativeTo38.hei * 0.5 + hitArea.y;
+                                        value61 = value63 * 24.0 - hitAreaRelativeTo38.hei * 0.5 + hitArea.y;
                                     }
                                 }
                                 var e1Cy11: Int;
@@ -2033,26 +2033,26 @@ class CollectorSpin extends Power {
                                 e1Cy12 = e1.cy;
                                 var e1Yr6: Float;
                                 e1Yr6 = e1.yr;
-                                var var723: Float;
-                                var723 = (e1Cy12 + e1.yr) * 24.0;
+                                var value64: Float;
+                                value64 = (e1Cy12 + e1.yr) * 24.0;
                                 var e1Hei10: Float;
                                 e1Hei10 = e1.hei;
-                                var var727: Float;
-                                var727 = var723 - e1.hei * 0.5;
+                                var value65: Float;
+                                value65 = value64 - e1.hei * 0.5;
                                 var hitAreaHeiPx3: Float;
                                 hitAreaHeiPx3 = hitArea.heiPx;
-                                var var731: Float;
-                                var731 = var681 - hitArea.heiPx * 0.5;
+                                var value66: Float;
+                                value66 = value61 - hitArea.heiPx * 0.5;
                                 var e1Radius9: Float;
                                 e1Radius9 = e1.radius;
-                                var736 = var727 >= var731 - e1.radius * 0.75;
+                                flag8 = value65 >= value66 - e1.radius * 0.75;
                             } else {
-                                var736 = false;
+                                flag8 = false;
                             }
-                            if (var736) {
-                                var var739: Float;
+                            if (flag8) {
+                                var value67: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var739 = hitArea.y;
+                                    value67 = hitArea.y;
                                 } else {
                                     var hitAreaRelativeTo39: Entity;
                                     hitAreaRelativeTo39 = hitArea.relativeTo;
@@ -2065,11 +2065,11 @@ class CollectorSpin extends Power {
                                         cy27 = hitAreaRelativeTo40.cy;
                                         var yr14: Float;
                                         yr14 = hitAreaRelativeTo40.yr;
-                                        var var753: Float;
-                                        var753 = cy27 + hitAreaRelativeTo40.yr;
+                                        var value68: Float;
+                                        value68 = cy27 + hitAreaRelativeTo40.yr;
                                         var hitAreaRelativeTo41: Entity;
                                         hitAreaRelativeTo41 = hitArea.relativeTo;
-                                        var739 = var753 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value67 = value68 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo42: Entity;
                                         hitAreaRelativeTo42 = hitArea.relativeTo;
@@ -2079,11 +2079,11 @@ class CollectorSpin extends Power {
                                         cy29 = hitAreaRelativeTo42.cy;
                                         var yr15: Float;
                                         yr15 = hitAreaRelativeTo42.yr;
-                                        var var767: Float;
-                                        var767 = cy29 + hitAreaRelativeTo42.yr;
+                                        var value69: Float;
+                                        value69 = cy29 + hitAreaRelativeTo42.yr;
                                         var hei8: Float;
                                         hei8 = hitAreaRelativeTo42.hei;
-                                        var739 = var767 * 24.0 - hitAreaRelativeTo42.hei * 0.5 + hitArea.y;
+                                        value67 = value69 * 24.0 - hitAreaRelativeTo42.hei * 0.5 + hitArea.y;
                                     }
                                 }
                                 var e1Cy13: Int;
@@ -2092,34 +2092,34 @@ class CollectorSpin extends Power {
                                 e1Cy14 = e1.cy;
                                 var e1Yr7: Float;
                                 e1Yr7 = e1.yr;
-                                var var781: Float;
-                                var781 = (e1Cy14 + e1.yr) * 24.0;
+                                var value70: Float;
+                                value70 = (e1Cy14 + e1.yr) * 24.0;
                                 var e1Hei11: Float;
                                 e1Hei11 = e1.hei;
-                                var var785: Float;
-                                var785 = var781 - e1.hei * 0.5;
+                                var value71: Float;
+                                value71 = value70 - e1.hei * 0.5;
                                 var hitAreaHeiPx4: Float;
                                 hitAreaHeiPx4 = hitArea.heiPx;
-                                var var789: Float;
-                                var789 = var739 + hitArea.heiPx * 0.5;
+                                var value72: Float;
+                                value72 = value67 + hitArea.heiPx * 0.5;
                                 var e1Radius10: Float;
                                 e1Radius10 = e1.radius;
-                                var175 = var785 < var789 + e1.radius * 0.75;
+                                flag = value71 < value72 + e1.radius * 0.75;
                             } else {
-                                var175 = false;
+                                flag = false;
                             }
                         }
                     }
                 }
-                var var828: Bool;
-                if (var175) {
+                var flag11: Bool;
+                if (flag) {
                     var e1Cd2: tool.Cooldown;
                     e1Cd2 = e1.cd;
                     var e1Cd: tool.Cooldown;
                     e1Cd = e1.cd;
-                    var var48: Rows.ItemRow2;
+                    var itemData3: Rows.ItemRow2;
                     if (this.item == null) {
-                        var48 = null;
+                        itemData3 = null;
                     } else {
                         var item5: tool.InventItem;
                         item5 = this.item;
@@ -2130,77 +2130,77 @@ class CollectorSpin extends Power {
                             kind4 = item5.kind;
                             switch (kind4) {
                                 case Weapon(enumParam2576):
-                                    var21 = enumParam2576;
+                                    enumParam = enumParam2576;
                                 case Active(enumParam2577):
-                                    var21 = enumParam2577;
+                                    enumParam = enumParam2577;
                                 case Talisman(enumParam2578):
-                                    var21 = enumParam2578;
+                                    enumParam = enumParam2578;
                                 case BagItem(enumParam2579):
-                                    var21 = enumParam2579;
+                                    enumParam = enumParam2579;
                                 case __D_Passive:
-                                    var21 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam2580):
-                                    var21 = enumParam2580;
+                                    enumParam = enumParam2580;
                                 case PreciousLoot(enumParam2581):
-                                    var21 = enumParam2581;
+                                    enumParam = enumParam2581;
                                 case Meta(enumParam2582):
-                                    var21 = enumParam2582;
+                                    enumParam = enumParam2582;
                                 case Perk(enumParam2583):
-                                    var21 = enumParam2583;
+                                    enumParam = enumParam2583;
                                 case Skin(enumParam2584):
-                                    var21 = enumParam2584;
+                                    enumParam = enumParam2584;
                                 case Head(enumParam2585):
-                                    var21 = enumParam2585;
+                                    enumParam = enumParam2585;
                                 case Aspect(enumParam2586):
-                                    var21 = enumParam2586;
+                                    enumParam = enumParam2586;
                                 case BossRushStatueUnlock(enumParam2587):
-                                    var21 = enumParam2587;
+                                    enumParam = enumParam2587;
                             }
                             var byId2: haxe.ds.StringMap<Dynamic>;
                             byId2 = dataItem3.byId;
-                            item5._itemData = dataItem3.byId.get(var21);
+                            item5._itemData = dataItem3.byId.get(enumParam);
                         }
-                        var48 = (cast item5._itemData);
+                        itemData3 = (cast item5._itemData);
                     }
                     var props2: Rows.ItemRowProps;
-                    props2 = var48.props;
+                    props2 = itemData3.props;
                     var propsTick: Float;
-                    propsTick = cast(var48.props.tick, Float);
-                    var baseFps2: Float;
-                    baseFps2 = e1Cd.baseFps;
-                    var var824: Float;
-                    var824 = propsTick * e1Cd.baseFps;
+                    propsTick = cast(itemData3.props.tick, Float);
+                    var baseFps: Float;
+                    baseFps = e1Cd.baseFps;
+                    var value73: Float;
+                    value73 = propsTick * e1Cd.baseFps;
                     var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     fastCheck2 = e1Cd2.fastCheck;
                     if (e1Cd2.fastCheck.exists(-1790967808)) {
-                        var828 = true;
+                        flag11 = true;
                     } else {
-                        var var831: Float;
-                        var831 = Math.ffloor(var824 * 1000.0);
-                        var var833: Float;
-                        var833 = var831 / 1000.0;
+                        var ffloor: Float;
+                        ffloor = Math.ffloor(value73 * 1000.0);
+                        var frames: Float;
+                        frames = ffloor / 1000.0;
                         var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                         fastCheck3 = e1Cd2.fastCheck;
                         var get2: Dynamic;
                         get2 = e1Cd2.fastCheck.get(-1790967808);
-                        var var49: tool.Cooldown.ToolCdInst;
-                        var49 = get2;
-                        if (var49 != null && var833 < var49.frames && false) {
+                        var get3: tool.Cooldown.ToolCdInst;
+                        get3 = get2;
+                        if (get3 != null && frames < get3.frames && false) {
                         } else {
-                            if (var833 <= 0.0 && var49 != null) {
-                                if (var49 != null) {
-                                    var cdList2: Array<tool.Cooldown.ToolCdInst>;
-                                    cdList2 = cast e1Cd2.cdList;
-                                    e1Cd2.cdList.remove(var49);
-                                    var49.frames = 0.0;
-                                    e1Cd2.fastCheck.remove(var49.k);
+                            if (frames <= 0.0 && get3 != null) {
+                                if (get3 != null) {
+                                    var cdList: Array<tool.Cooldown.ToolCdInst>;
+                                    cdList = cast e1Cd2.cdList;
+                                    e1Cd2.cdList.remove(get3);
+                                    get3.frames = 0.0;
+                                    e1Cd2.fastCheck.remove(get3.k);
                                 }
                             } else {
-                                if (var49 != null) {
-                                    var49.frames = var833;
+                                if (get3 != null) {
+                                    get3.frames = frames;
                                 } else {
                                     var cdInst: tool.Cooldown.ToolCdInst;
-                                    cdInst = new tool.Cooldown.ToolCdInst(-1790967808, var833);
+                                    cdInst = new tool.Cooldown.ToolCdInst(-1790967808, frames);
                                     var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                                     fastCheck4 = e1Cd2.fastCheck;
                                     e1Cd2.fastCheck.set(-1790967808, cdInst);
@@ -2208,38 +2208,38 @@ class CollectorSpin extends Power {
                                 }
                             }
                         }
-                        var828 = false;
+                        flag11 = false;
                     }
                 } else {
-                    var828 = false;
+                    flag11 = false;
                 }
-                var var883: Bool;
-                if (var828) {
+                var flag12: Bool;
+                if (flag11) {
                     var owner4: Entity;
                     owner4 = this.owner;
                     var is2: Bool;
                     is2 = Std.is(e1, en.inter.Door);
-                    var var56: Bool;
+                    var flag6: Bool;
                     if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
-                        var56 = false;
+                        flag6 = false;
                     } else {
-                        var var55: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var e1Cx15: Int;
                         e1Cx15 = e1.cx;
                         var e1Cy15: Int;
                         e1Cy15 = e1.cy;
-                        if (e1Cx15 >= 0 && e1Cx15 < var55.wid && e1Cy15 >= 0 && e1Cy15 < var55.hei) {
+                        if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
                             var wid2: Int;
-                            wid2 = var55.wid;
-                            var56 = var55.collisions[e1Cx15 + e1Cy15 * var55.wid] & 1 != 0;
+                            wid2 = levelMap.wid;
+                            flag6 = levelMap.collisions[e1Cx15 + e1Cy15 * levelMap.wid] & 1 != 0;
                         } else {
-                            var56 = true;
+                            flag6 = true;
                         }
                     }
-                    if (var56) {
+                    if (flag6) {
                         var e1Cx16: Int;
                         e1Cx16 = e1.cx;
-                        var883 = owner4.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || owner4.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                        flag12 = owner4.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || owner4.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                     } else {
                         var cx16: Int;
                         cx16 = owner4.cx;
@@ -2247,644 +2247,644 @@ class CollectorSpin extends Power {
                         cx17 = owner4.cx;
                         var xr9: Float;
                         xr9 = owner4.xr;
-                        var var892: Int;
-                        var892 = Std.int((cx17 + owner4.xr) * 24.0 / 24.0);
+                        var n5: Int;
+                        n5 = Std.int((cx17 + owner4.xr) * 24.0 / 24.0);
                         var cy30: Int;
                         cy30 = owner4.cy;
                         var cy31: Float;
                         cy31 = owner4.cy;
                         var yr16: Float;
                         yr16 = owner4.yr;
-                        var var898: Float;
-                        var898 = (cy31 + owner4.yr) * 24.0;
+                        var value74: Float;
+                        value74 = (cy31 + owner4.yr) * 24.0;
                         var hei9: Float;
                         hei9 = owner4.hei;
-                        var var905: Int;
-                        var905 = Std.int((var898 - owner4.hei * 0.5) / 24.0);
+                        var n6: Int;
+                        n6 = Std.int((value74 - owner4.hei * 0.5) / 24.0);
                         var e1Cx17: Int;
                         e1Cx17 = e1.cx;
                         var e1Cx18: Float;
                         e1Cx18 = e1.cx;
                         var e1Xr8: Float;
                         e1Xr8 = e1.xr;
-                        var var914: Int;
-                        var914 = Std.int((e1Cx18 + e1.xr) * 24.0 / 24.0);
+                        var n7: Int;
+                        n7 = Std.int((e1Cx18 + e1.xr) * 24.0 / 24.0);
                         var e1Cy17: Int;
                         e1Cy17 = e1.cy;
                         var e1Cy18: Float;
                         e1Cy18 = e1.cy;
                         var e1Yr8: Float;
                         e1Yr8 = e1.yr;
-                        var var920: Float;
-                        var920 = (e1Cy18 + e1.yr) * 24.0;
+                        var value75: Float;
+                        value75 = (e1Cy18 + e1.yr) * 24.0;
                         var e1Hei12: Float;
                         e1Hei12 = e1.hei;
-                        var var927: Int;
-                        var927 = Std.int((var920 - e1.hei * 0.5) / 24.0);
+                        var n8: Int;
+                        n8 = Std.int((value75 - e1.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
-                            var var928: Int;
-                            var928 = var892;
-                            var var66: Int;
-                            var66 = var905;
-                            var var67: Int;
-                            var67 = var914;
-                            var var68: Int;
-                            var68 = var927;
-                            var var930: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                            var var59: LevelMap;
-                            var var968: Array<Int>;
-                            var var969: Int;
-                            var var971: Int;
-                            var var973: Int;
-                            var var74: Bool;
-                            if (var892 >= 0 && var892 < var930.wid && var905 >= 0 && var905 < var930.hei) {
-                                var var949: Bool;
-                                if (var892 >= 0 && var892 < var930.wid && var905 >= 0 && var905 < var930.hei) {
+                            var n9: Int;
+                            n9 = n5;
+                            var n2: Int;
+                            n2 = n6;
+                            var n: Int;
+                            n = n7;
+                            var n3: Int;
+                            n3 = n8;
+                            var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                            var levelMap2: LevelMap;
+                            var collisions: Array<Int>;
+                            var wid: Int;
+                            var n10: Int;
+                            var collision: Int;
+                            var flag14: Bool;
+                            if (n5 >= 0 && n5 < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
+                                var flag15: Bool;
+                                if (n5 >= 0 && n5 < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
                                     var wid3: Int;
-                                    wid3 = var930.wid;
-                                    var949 = var930.collisions[var892 + var905 * var930.wid] & 1 != 0;
+                                    wid3 = levelMap4.wid;
+                                    flag15 = levelMap4.collisions[n5 + n6 * levelMap4.wid] & 1 != 0;
                                 } else {
-                                    var949 = true;
+                                    flag15 = true;
                                 }
-                                if (var949) {
+                                if (flag15) {
                                     var wid5: Int;
-                                    wid5 = var930.wid;
-                                    if (var930.collisions[var892 + var905 * var930.wid] & 4 == 0) {
-                                        if (pickFlag0) {
+                                    wid5 = levelMap4.wid;
+                                    if (levelMap4.collisions[n5 + n6 * levelMap4.wid] & 4 == 0) {
+                                        if (pickFlag) {
                                             if (owner4._level == null) {
-                                                var59 = null;
+                                                levelMap2 = null;
                                             } else {
-                                                var59 = owner4._level.map;
+                                                levelMap2 = owner4._level.map;
                                             }
-                                            if (var892 >= 0 && var892 < var59.wid && var905 >= 0 && var905 < var59.hei) {
-                                                var968 = cast var59.collisions;
-                                                var969 = var59.wid;
-                                                var971 = var892 + var905 * var969;
-                                                var973 = var968[var971];
-                                                if (var973 & 8 != 0) {
-                                                    if (var59.hasColl(var892, var905 + 1)) {
-                                                        var74 = var892 >= 0 && var892 < var59.wid && var905 - 1 >= 0 && var905 - 1 < var59.hei && var59.collisions[var892 + (var905 - 1) * var59.wid] & 512 != 0;
+                                            if (n5 >= 0 && n5 < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
+                                                collisions = cast levelMap2.collisions;
+                                                wid = levelMap2.wid;
+                                                n10 = n5 + n6 * wid;
+                                                collision = collisions[n10];
+                                                if (collision & 8 != 0) {
+                                                    if (levelMap2.hasColl(n5, n6 + 1)) {
+                                                        flag14 = n5 >= 0 && n5 < levelMap2.wid && n6 - 1 >= 0 && n6 - 1 < levelMap2.hei && levelMap2.collisions[n5 + (n6 - 1) * levelMap2.wid] & 512 != 0;
                                                     } else {
-                                                        var74 = true;
+                                                        flag14 = true;
                                                     }
                                                 } else {
-                                                    var74 = false;
+                                                    flag14 = false;
                                                 }
                                             } else {
-                                                var74 = false;
+                                                flag14 = false;
                                             }
                                         } else {
-                                            var74 = false;
+                                            flag14 = false;
                                         }
                                     } else {
-                                        var74 = true;
+                                        flag14 = true;
                                     }
                                 } else {
-                                    var74 = true;
+                                    flag14 = true;
                                 }
                             } else {
-                                if (pickFlag0) {
+                                if (pickFlag) {
                                     if (owner4._level == null) {
-                                        var59 = null;
+                                        levelMap2 = null;
                                     } else {
-                                        var59 = owner4._level.map;
+                                        levelMap2 = owner4._level.map;
                                     }
-                                    if (var892 >= 0 && var892 < var59.wid && var905 >= 0 && var905 < var59.hei) {
-                                        var968 = cast var59.collisions;
-                                        var969 = var59.wid;
-                                        var971 = var892 + var905 * var969;
-                                        var973 = var968[var971];
-                                        if (var973 & 8 != 0) {
-                                            if (var59.hasColl(var892, var905 + 1)) {
-                                                var74 = var892 >= 0 && var892 < var59.wid && var905 - 1 >= 0 && var905 - 1 < var59.hei && var59.collisions[var892 + (var905 - 1) * var59.wid] & 512 != 0;
+                                    if (n5 >= 0 && n5 < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
+                                        collisions = cast levelMap2.collisions;
+                                        wid = levelMap2.wid;
+                                        n10 = n5 + n6 * wid;
+                                        collision = collisions[n10];
+                                        if (collision & 8 != 0) {
+                                            if (levelMap2.hasColl(n5, n6 + 1)) {
+                                                flag14 = n5 >= 0 && n5 < levelMap2.wid && n6 - 1 >= 0 && n6 - 1 < levelMap2.hei && levelMap2.collisions[n5 + (n6 - 1) * levelMap2.wid] & 512 != 0;
                                             } else {
-                                                var74 = true;
+                                                flag14 = true;
                                             }
                                         } else {
-                                            var74 = false;
+                                            flag14 = false;
                                         }
                                     } else {
-                                        var74 = false;
+                                        flag14 = false;
                                     }
                                 } else {
-                                    var74 = false;
+                                    flag14 = false;
                                 }
                             }
-                            var var76: Bool;
-                            if (!var74) {
-                                var var1016: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                var var1018: Int;
-                                var1018 = cast(pickLimit, Int);
+                            var flag9: Bool;
+                            if (!flag14) {
+                                var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                var pickLimit2: Int;
+                                pickLimit2 = cast(pickLimit, Int);
                                 var wid6: Int;
-                                wid6 = var1016.wid;
-                                var var1021: Int;
-                                var1021 = var892 + var905 * var1016.wid;
-                                if (var1021 >= var1016.fastSpots.length) {
-                                    var76 = false;
+                                wid6 = levelMap5.wid;
+                                var n11: Int;
+                                n11 = n5 + n6 * levelMap5.wid;
+                                if (n11 >= levelMap5.fastSpots.length) {
+                                    flag9 = false;
                                 } else {
                                     var fastSpots2: Array<SpotFlags>;
-                                    fastSpots2 = cast var1016.fastSpots;
-                                    var var77: SpotFlags;
-                                    var77 = var1016.fastSpots[var1021];
-                                    if (var77 != null && (var1018 > 31 ? var77.high : var77.low) & 1 << var1018 != 0) { var76 = true; } else { var76 = false; }
+                                    fastSpots2 = cast levelMap5.fastSpots;
+                                    var fastSpot: SpotFlags;
+                                    fastSpot = levelMap5.fastSpots[n11];
+                                    if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag9 = true; } else { flag9 = false; }
                                 }
                             } else {
-                                var76 = true;
+                                flag9 = true;
                             }
-                            var var1145: Bool;
-                            if (var76) {
-                                var var1035: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                var var72: LevelMap;
-                                var var1076: Array<Int>;
-                                var var1077: Int;
-                                var var1079: Int;
-                                var var1081: Int;
-                                var var78: Bool;
-                                if (var914 >= 0 && var914 < var1035.wid && var927 >= 0 && var927 < var1035.hei) {
-                                    var var1057: Bool;
-                                    if (var914 >= 0 && var914 < var1035.wid && var927 >= 0 && var927 < var1035.hei) {
+                            var flag17: Bool;
+                            if (flag9) {
+                                var levelMap6: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                var levelMap3: LevelMap;
+                                var collisions2: Array<Int>;
+                                var wid15: Int;
+                                var n12: Int;
+                                var collision2: Int;
+                                var flag10: Bool;
+                                if (n7 >= 0 && n7 < levelMap6.wid && n8 >= 0 && n8 < levelMap6.hei) {
+                                    var flag18: Bool;
+                                    if (n7 >= 0 && n7 < levelMap6.wid && n8 >= 0 && n8 < levelMap6.hei) {
                                         var wid7: Int;
-                                        wid7 = var1035.wid;
-                                        var1057 = var1035.collisions[var914 + var927 * var1035.wid] & 1 != 0;
+                                        wid7 = levelMap6.wid;
+                                        flag18 = levelMap6.collisions[n7 + n8 * levelMap6.wid] & 1 != 0;
                                     } else {
-                                        var1057 = true;
+                                        flag18 = true;
                                     }
-                                    if (var1057) {
+                                    if (flag18) {
                                         var wid8: Int;
-                                        wid8 = var1035.wid;
-                                        if (var1035.collisions[var914 + var927 * var1035.wid] & 4 == 0) {
-                                            if (pickFlag0) {
+                                        wid8 = levelMap6.wid;
+                                        if (levelMap6.collisions[n7 + n8 * levelMap6.wid] & 4 == 0) {
+                                            if (pickFlag) {
                                                 if (owner4._level == null) {
-                                                    var72 = null;
+                                                    levelMap3 = null;
                                                 } else {
-                                                    var72 = owner4._level.map;
+                                                    levelMap3 = owner4._level.map;
                                                 }
-                                                if (var914 >= 0 && var914 < var72.wid && var927 >= 0 && var927 < var72.hei) {
-                                                    var1076 = cast var72.collisions;
-                                                    var1077 = var72.wid;
-                                                    var1079 = var914 + var927 * var1077;
-                                                    var1081 = var1076[var1079];
-                                                    if (var1081 & 8 != 0) {
-                                                        if (var72.hasColl(var914, var927 + 1)) {
-                                                            var78 = var914 >= 0 && var914 < var72.wid && var927 - 1 >= 0 && var927 - 1 < var72.hei && var72.collisions[var914 + (var927 - 1) * var72.wid] & 512 != 0;
+                                                if (n7 >= 0 && n7 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
+                                                    collisions2 = cast levelMap3.collisions;
+                                                    wid15 = levelMap3.wid;
+                                                    n12 = n7 + n8 * wid15;
+                                                    collision2 = collisions2[n12];
+                                                    if (collision2 & 8 != 0) {
+                                                        if (levelMap3.hasColl(n7, n8 + 1)) {
+                                                            flag10 = n7 >= 0 && n7 < levelMap3.wid && n8 - 1 >= 0 && n8 - 1 < levelMap3.hei && levelMap3.collisions[n7 + (n8 - 1) * levelMap3.wid] & 512 != 0;
                                                         } else {
-                                                            var78 = true;
+                                                            flag10 = true;
                                                         }
                                                     } else {
-                                                        var78 = false;
+                                                        flag10 = false;
                                                     }
                                                 } else {
-                                                    var78 = false;
+                                                    flag10 = false;
                                                 }
                                             } else {
-                                                var78 = false;
+                                                flag10 = false;
                                             }
                                         } else {
-                                            var78 = true;
+                                            flag10 = true;
                                         }
                                     } else {
-                                        var78 = true;
+                                        flag10 = true;
                                     }
                                 } else {
-                                    if (pickFlag0) {
+                                    if (pickFlag) {
                                         if (owner4._level == null) {
-                                            var72 = null;
+                                            levelMap3 = null;
                                         } else {
-                                            var72 = owner4._level.map;
+                                            levelMap3 = owner4._level.map;
                                         }
-                                        if (var914 >= 0 && var914 < var72.wid && var927 >= 0 && var927 < var72.hei) {
-                                            var1076 = cast var72.collisions;
-                                            var1077 = var72.wid;
-                                            var1079 = var914 + var927 * var1077;
-                                            var1081 = var1076[var1079];
-                                            if (var1081 & 8 != 0) {
-                                                if (var72.hasColl(var914, var927 + 1)) {
-                                                    var78 = var914 >= 0 && var914 < var72.wid && var927 - 1 >= 0 && var927 - 1 < var72.hei && var72.collisions[var914 + (var927 - 1) * var72.wid] & 512 != 0;
+                                        if (n7 >= 0 && n7 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
+                                            collisions2 = cast levelMap3.collisions;
+                                            wid15 = levelMap3.wid;
+                                            n12 = n7 + n8 * wid15;
+                                            collision2 = collisions2[n12];
+                                            if (collision2 & 8 != 0) {
+                                                if (levelMap3.hasColl(n7, n8 + 1)) {
+                                                    flag10 = n7 >= 0 && n7 < levelMap3.wid && n8 - 1 >= 0 && n8 - 1 < levelMap3.hei && levelMap3.collisions[n7 + (n8 - 1) * levelMap3.wid] & 512 != 0;
                                                 } else {
-                                                    var78 = true;
+                                                    flag10 = true;
                                                 }
                                             } else {
-                                                var78 = false;
+                                                flag10 = false;
                                             }
                                         } else {
-                                            var78 = false;
+                                            flag10 = false;
                                         }
                                     } else {
-                                        var78 = false;
+                                        flag10 = false;
                                     }
                                 }
-                                var var79: Bool;
-                                if (!var78) {
-                                    var var1126: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                    var var1128: Int;
-                                    var1128 = cast(pickLimit, Int);
+                                var flag19: Bool;
+                                if (!flag10) {
+                                    var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                    var pickLimit3: Int;
+                                    pickLimit3 = cast(pickLimit, Int);
                                     var wid9: Int;
-                                    wid9 = var1126.wid;
-                                    var var1131: Int;
-                                    var1131 = var914 + var927 * var1126.wid;
-                                    if (var1131 >= var1126.fastSpots.length) {
-                                        var79 = false;
+                                    wid9 = levelMap7.wid;
+                                    var n13: Int;
+                                    n13 = n7 + n8 * levelMap7.wid;
+                                    if (n13 >= levelMap7.fastSpots.length) {
+                                        flag19 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
-                                        fastSpots3 = cast var1126.fastSpots;
-                                        var var1136: SpotFlags;
-                                        var1136 = var1126.fastSpots[var1131];
-                                        if (var1136 != null && (var1128 > 31 ? var1136.high : var1136.low) & 1 << var1128 != 0) { var79 = true; } else { var79 = false; }
+                                        fastSpots3 = cast levelMap7.fastSpots;
+                                        var fastSpot2: SpotFlags;
+                                        fastSpot2 = levelMap7.fastSpots[n13];
+                                        if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag19 = true; } else { flag19 = false; }
                                     }
                                 } else {
-                                    var79 = true;
+                                    flag19 = true;
                                 }
-                                var1145 = !var79;
+                                flag17 = !flag19;
                             } else {
-                                var1145 = true;
+                                flag17 = true;
                             }
-                            if (var1145) {
-                                var883 = false;
+                            if (flag17) {
+                                flag12 = false;
                             } else {
-                                var var1148: Int;
-                                var1148 = var927 - var905;
-                                var var1149: Int;
-                                var1149 = var914 - var892;
-                                var var1151: Int;
-                                var1151 = (var1148 < 0 ? -var1148 : var1148);
-                                var var1153: Int;
-                                var1153 = (var1149 < 0 ? -var1149 : var1149);
-                                var var1154: Bool;
-                                var1154 = var1151 > var1153;
-                                if (var1154) {
-                                    var928 = var905;
-                                    var66 = var892;
-                                    var67 = var927;
-                                    var68 = var914;
+                                var n14: Int;
+                                n14 = n8 - n6;
+                                var n15: Int;
+                                n15 = n7 - n5;
+                                var n16: Int;
+                                n16 = (n14 < 0 ? -n14 : n14);
+                                var n17: Int;
+                                n17 = (n15 < 0 ? -n15 : n15);
+                                var flag20: Bool;
+                                flag20 = n16 > n17;
+                                if (flag20) {
+                                    n9 = n6;
+                                    n2 = n5;
+                                    n = n8;
+                                    n3 = n7;
                                 }
-                                if (var67 < var928) {
-                                    var var1155: Int;
-                                    var1155 = var928;
-                                    var928 = var67;
-                                    var67 = var1155;
-                                    var var1156: Int;
-                                    var1156 = var66;
-                                    var66 = var68;
-                                    var68 = var1156;
+                                if (n < n9) {
+                                    var n18: Int;
+                                    n18 = n9;
+                                    n9 = n;
+                                    n = n18;
+                                    var n19: Int;
+                                    n19 = n2;
+                                    n2 = n3;
+                                    n3 = n19;
                                 }
-                                var var1157: Int;
-                                var1157 = var67 - var928;
-                                var var1158: Int;
-                                var1158 = var68 - var66;
-                                var var1160: Int;
-                                var var1160T: Int = (var1158 < 0 ? -var1158 : var1158);
-                                var1160 = Math.floor(var1160T);
-                                var var1164: Int;
-                                var1164 = Math.floor(var1157 / 2.0);
-                                var var83: Int;
-                                var83 = var66;
-                                var var84: Int;
-                                var84 = (var66 < var68 ? 1 : -1);
-                                var var1165: Bool;
-                                var1165 = true;
-                                if (var1154) {
-                                    var var86: Int;
-                                    var86 = var67 + 1;
-                                    for (var1166 in var928...var86) {
-                                        var var1168: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                        var var1201: LevelMap;
-                                        var var1207: Array<Int>;
-                                        var var1208: Int;
-                                        var var1210: Int;
-                                        var var1212: Int;
-                                        var var92: Bool;
-                                        if (var83 >= 0 && var83 < var1168.wid && var1166 >= 0 && var1166 < var1168.hei) {
-                                            var var1187: Bool;
-                                            if (var83 >= 0 && var83 < var1168.wid && var1166 >= 0 && var1166 < var1168.hei) {
+                                var n20: Int;
+                                n20 = n - n9;
+                                var n21: Int;
+                                n21 = n3 - n2;
+                                var n22: Int;
+                                var n23: Int = (n21 < 0 ? -n21 : n21);
+                                n22 = Math.floor(n23);
+                                var n24: Int;
+                                n24 = Math.floor(n20 / 2.0);
+                                var n4: Int;
+                                n4 = n2;
+                                var n25: Int;
+                                n25 = (n2 < n3 ? 1 : -1);
+                                var flag21: Bool;
+                                flag21 = true;
+                                if (flag20) {
+                                    var n26: Int;
+                                    n26 = n + 1;
+                                    for (i in n9...n26) {
+                                        var levelMap8: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                        var levelMap9: LevelMap;
+                                        var collisions3: Array<Int>;
+                                        var wid16: Int;
+                                        var n27: Int;
+                                        var collision3: Int;
+                                        var flag13: Bool;
+                                        if (n4 >= 0 && n4 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
+                                            var flag22: Bool;
+                                            if (n4 >= 0 && n4 < levelMap8.wid && i >= 0 && i < levelMap8.hei) {
                                                 var wid4: Int;
-                                                wid4 = var1168.wid;
-                                                var1187 = var1168.collisions[var83 + var1166 * var1168.wid] & 1 != 0;
+                                                wid4 = levelMap8.wid;
+                                                flag22 = levelMap8.collisions[n4 + i * levelMap8.wid] & 1 != 0;
                                             } else {
-                                                var1187 = true;
+                                                flag22 = true;
                                             }
-                                            if (var1187) {
+                                            if (flag22) {
                                                 var wid10: Int;
-                                                wid10 = var1168.wid;
-                                                if (var1168.collisions[var83 + var1166 * var1168.wid] & 4 == 0) {
-                                                    if (pickFlag0) {
+                                                wid10 = levelMap8.wid;
+                                                if (levelMap8.collisions[n4 + i * levelMap8.wid] & 4 == 0) {
+                                                    if (pickFlag) {
                                                         if (owner4._level == null) {
-                                                            var1201 = null;
+                                                            levelMap9 = null;
                                                         } else {
-                                                            var1201 = owner4._level.map;
+                                                            levelMap9 = owner4._level.map;
                                                         }
-                                                        if (var83 >= 0 && var83 < var1201.wid && var1166 >= 0 && var1166 < var1201.hei) {
-                                                            var1207 = cast var1201.collisions;
-                                                            var1208 = var1201.wid;
-                                                            var1210 = var83 + var1166 * var1208;
-                                                            var1212 = var1207[var1210];
-                                                            if (var1212 & 8 != 0) {
-                                                                if (var1201.hasColl(var83, var1166 + 1)) {
-                                                                    var92 = var83 >= 0 && var83 < var1201.wid && var1166 - 1 >= 0 && var1166 - 1 < var1201.hei && var1201.collisions[var83 + (var1166 - 1) * var1201.wid] & 512 != 0;
+                                                        if (n4 >= 0 && n4 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                            collisions3 = cast levelMap9.collisions;
+                                                            wid16 = levelMap9.wid;
+                                                            n27 = n4 + i * wid16;
+                                                            collision3 = collisions3[n27];
+                                                            if (collision3 & 8 != 0) {
+                                                                if (levelMap9.hasColl(n4, i + 1)) {
+                                                                    flag13 = n4 >= 0 && n4 < levelMap9.wid && i - 1 >= 0 && i - 1 < levelMap9.hei && levelMap9.collisions[n4 + (i - 1) * levelMap9.wid] & 512 != 0;
                                                                 } else {
-                                                                    var92 = true;
+                                                                    flag13 = true;
                                                                 }
                                                             } else {
-                                                                var92 = false;
+                                                                flag13 = false;
                                                             }
                                                         } else {
-                                                            var92 = false;
+                                                            flag13 = false;
                                                         }
                                                     } else {
-                                                        var92 = false;
+                                                        flag13 = false;
                                                     }
                                                 } else {
-                                                    var92 = true;
+                                                    flag13 = true;
                                                 }
                                             } else {
-                                                var92 = true;
+                                                flag13 = true;
                                             }
                                         } else {
-                                            if (pickFlag0) {
+                                            if (pickFlag) {
                                                 if (owner4._level == null) {
-                                                    var1201 = null;
+                                                    levelMap9 = null;
                                                 } else {
-                                                    var1201 = owner4._level.map;
+                                                    levelMap9 = owner4._level.map;
                                                 }
-                                                if (var83 >= 0 && var83 < var1201.wid && var1166 >= 0 && var1166 < var1201.hei) {
-                                                    var1207 = cast var1201.collisions;
-                                                    var1208 = var1201.wid;
-                                                    var1210 = var83 + var1166 * var1208;
-                                                    var1212 = var1207[var1210];
-                                                    if (var1212 & 8 != 0) {
-                                                        if (var1201.hasColl(var83, var1166 + 1)) {
-                                                            var92 = var83 >= 0 && var83 < var1201.wid && var1166 - 1 >= 0 && var1166 - 1 < var1201.hei && var1201.collisions[var83 + (var1166 - 1) * var1201.wid] & 512 != 0;
+                                                if (n4 >= 0 && n4 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                    collisions3 = cast levelMap9.collisions;
+                                                    wid16 = levelMap9.wid;
+                                                    n27 = n4 + i * wid16;
+                                                    collision3 = collisions3[n27];
+                                                    if (collision3 & 8 != 0) {
+                                                        if (levelMap9.hasColl(n4, i + 1)) {
+                                                            flag13 = n4 >= 0 && n4 < levelMap9.wid && i - 1 >= 0 && i - 1 < levelMap9.hei && levelMap9.collisions[n4 + (i - 1) * levelMap9.wid] & 512 != 0;
                                                         } else {
-                                                            var92 = true;
+                                                            flag13 = true;
                                                         }
                                                     } else {
-                                                        var92 = false;
+                                                        flag13 = false;
                                                     }
                                                 } else {
-                                                    var92 = false;
+                                                    flag13 = false;
                                                 }
                                             } else {
-                                                var92 = false;
+                                                flag13 = false;
                                             }
                                         }
-                                        var var94: Bool;
-                                        if (!var92) {
-                                            var var1255: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                            var var1257: Int;
-                                            var1257 = cast(pickLimit, Int);
+                                        var flag16: Bool;
+                                        if (!flag13) {
+                                            var levelMap10: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                            var pickLimit4: Int;
+                                            pickLimit4 = cast(pickLimit, Int);
                                             var wid11: Int;
-                                            wid11 = var1255.wid;
-                                            var var1260: Int;
-                                            var1260 = var83 + var1166 * var1255.wid;
-                                            if (var1260 >= var1255.fastSpots.length) {
-                                                var94 = false;
+                                            wid11 = levelMap10.wid;
+                                            var n28: Int;
+                                            n28 = n4 + i * levelMap10.wid;
+                                            if (n28 >= levelMap10.fastSpots.length) {
+                                                flag16 = false;
                                             } else {
                                                 var fastSpots4: Array<SpotFlags>;
-                                                fastSpots4 = cast var1255.fastSpots;
-                                                var var1265: SpotFlags;
-                                                var1265 = var1255.fastSpots[var1260];
-                                                if (var1265 != null && (var1257 > 31 ? var1265.high : var1265.low) & 1 << var1257 != 0) { var94 = true; } else { var94 = false; }
+                                                fastSpots4 = cast levelMap10.fastSpots;
+                                                var fastSpot3: SpotFlags;
+                                                fastSpot3 = levelMap10.fastSpots[n28];
+                                                if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag16 = true; } else { flag16 = false; }
                                             }
                                         } else {
-                                            var94 = true;
+                                            flag16 = true;
                                         }
-                                        if (!var94) {
-                                            var1165 = false;
+                                        if (!flag16) {
+                                            flag21 = false;
                                             break;
                                         }
-                                        var var1275: Int;
-                                        var1275 = var1164 - var1160;
-                                        var1164 = var1275;
-                                        if (var1275 < 0) {
-                                            var83 += var84;
-                                            var1164 += var1157;
+                                        var n29: Int;
+                                        n29 = n24 - n22;
+                                        n24 = n29;
+                                        if (n29 < 0) {
+                                            n4 += n25;
+                                            n24 += n20;
                                         }
                                     }
                                 } else {
-                                    var var1281: Int;
-                                    var1281 = var67 + 1;
-                                    for (var1282 in var928...var1281) {
-                                        var var1284: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                        var var1320: LevelMap;
-                                        var var1326: Array<Int>;
-                                        var var1327: Int;
-                                        var var1329: Int;
-                                        var var1331: Int;
-                                        var var1375: Bool;
-                                        if (var1282 >= 0 && var1282 < var1284.wid && var83 >= 0 && var83 < var1284.hei) {
-                                            var var1306: Bool;
-                                            if (var1282 >= 0 && var1282 < var1284.wid && var83 >= 0 && var83 < var1284.hei) {
+                                    var n30: Int;
+                                    n30 = n + 1;
+                                    for (i2 in n9...n30) {
+                                        var levelMap11: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                        var levelMap12: LevelMap;
+                                        var collisions4: Array<Int>;
+                                        var wid17: Int;
+                                        var n31: Int;
+                                        var collision4: Int;
+                                        var flag23: Bool;
+                                        if (i2 >= 0 && i2 < levelMap11.wid && n4 >= 0 && n4 < levelMap11.hei) {
+                                            var flag24: Bool;
+                                            if (i2 >= 0 && i2 < levelMap11.wid && n4 >= 0 && n4 < levelMap11.hei) {
                                                 var wid12: Int;
-                                                wid12 = var1284.wid;
-                                                var1306 = var1284.collisions[var1282 + var83 * var1284.wid] & 1 != 0;
+                                                wid12 = levelMap11.wid;
+                                                flag24 = levelMap11.collisions[i2 + n4 * levelMap11.wid] & 1 != 0;
                                             } else {
-                                                var1306 = true;
+                                                flag24 = true;
                                             }
-                                            if (var1306) {
+                                            if (flag24) {
                                                 var wid13: Int;
-                                                wid13 = var1284.wid;
-                                                if (var1284.collisions[var1282 + var83 * var1284.wid] & 4 == 0) {
-                                                    if (pickFlag0) {
+                                                wid13 = levelMap11.wid;
+                                                if (levelMap11.collisions[i2 + n4 * levelMap11.wid] & 4 == 0) {
+                                                    if (pickFlag) {
                                                         if (owner4._level == null) {
-                                                            var1320 = null;
+                                                            levelMap12 = null;
                                                         } else {
-                                                            var1320 = owner4._level.map;
+                                                            levelMap12 = owner4._level.map;
                                                         }
-                                                        if (var1282 >= 0 && var1282 < var1320.wid && var83 >= 0 && var83 < var1320.hei) {
-                                                            var1326 = cast var1320.collisions;
-                                                            var1327 = var1320.wid;
-                                                            var1329 = var1282 + var83 * var1327;
-                                                            var1331 = var1326[var1329];
-                                                            if (var1331 & 8 != 0) {
-                                                                if (var1320.hasColl(var1282, var83 + 1)) {
-                                                                    var1375 = var1282 >= 0 && var1282 < var1320.wid && var83 - 1 >= 0 && var83 - 1 < var1320.hei && var1320.collisions[var1282 + (var83 - 1) * var1320.wid] & 512 != 0;
+                                                        if (i2 >= 0 && i2 < levelMap12.wid && n4 >= 0 && n4 < levelMap12.hei) {
+                                                            collisions4 = cast levelMap12.collisions;
+                                                            wid17 = levelMap12.wid;
+                                                            n31 = i2 + n4 * wid17;
+                                                            collision4 = collisions4[n31];
+                                                            if (collision4 & 8 != 0) {
+                                                                if (levelMap12.hasColl(i2, n4 + 1)) {
+                                                                    flag23 = i2 >= 0 && i2 < levelMap12.wid && n4 - 1 >= 0 && n4 - 1 < levelMap12.hei && levelMap12.collisions[i2 + (n4 - 1) * levelMap12.wid] & 512 != 0;
                                                                 } else {
-                                                                    var1375 = true;
+                                                                    flag23 = true;
                                                                 }
                                                             } else {
-                                                                var1375 = false;
+                                                                flag23 = false;
                                                             }
                                                         } else {
-                                                            var1375 = false;
+                                                            flag23 = false;
                                                         }
                                                     } else {
-                                                        var1375 = false;
+                                                        flag23 = false;
                                                     }
                                                 } else {
-                                                    var1375 = true;
+                                                    flag23 = true;
                                                 }
                                             } else {
-                                                var1375 = true;
+                                                flag23 = true;
                                             }
                                         } else {
-                                            if (pickFlag0) {
+                                            if (pickFlag) {
                                                 if (owner4._level == null) {
-                                                    var1320 = null;
+                                                    levelMap12 = null;
                                                 } else {
-                                                    var1320 = owner4._level.map;
+                                                    levelMap12 = owner4._level.map;
                                                 }
-                                                if (var1282 >= 0 && var1282 < var1320.wid && var83 >= 0 && var83 < var1320.hei) {
-                                                    var1326 = cast var1320.collisions;
-                                                    var1327 = var1320.wid;
-                                                    var1329 = var1282 + var83 * var1327;
-                                                    var1331 = var1326[var1329];
-                                                    if (var1331 & 8 != 0) {
-                                                        if (var1320.hasColl(var1282, var83 + 1)) {
-                                                            var1375 = var1282 >= 0 && var1282 < var1320.wid && var83 - 1 >= 0 && var83 - 1 < var1320.hei && var1320.collisions[var1282 + (var83 - 1) * var1320.wid] & 512 != 0;
+                                                if (i2 >= 0 && i2 < levelMap12.wid && n4 >= 0 && n4 < levelMap12.hei) {
+                                                    collisions4 = cast levelMap12.collisions;
+                                                    wid17 = levelMap12.wid;
+                                                    n31 = i2 + n4 * wid17;
+                                                    collision4 = collisions4[n31];
+                                                    if (collision4 & 8 != 0) {
+                                                        if (levelMap12.hasColl(i2, n4 + 1)) {
+                                                            flag23 = i2 >= 0 && i2 < levelMap12.wid && n4 - 1 >= 0 && n4 - 1 < levelMap12.hei && levelMap12.collisions[i2 + (n4 - 1) * levelMap12.wid] & 512 != 0;
                                                         } else {
-                                                            var1375 = true;
+                                                            flag23 = true;
                                                         }
                                                     } else {
-                                                        var1375 = false;
+                                                        flag23 = false;
                                                     }
                                                 } else {
-                                                    var1375 = false;
+                                                    flag23 = false;
                                                 }
                                             } else {
-                                                var1375 = false;
+                                                flag23 = false;
                                             }
                                         }
-                                        var var1385: Bool;
-                                        if (!var1375) {
-                                            var var1377: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                            var var1379: Int;
-                                            var1379 = cast(pickLimit, Int);
+                                        var flag25: Bool;
+                                        if (!flag23) {
+                                            var levelMap13: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                                            var pickLimit5: Int;
+                                            pickLimit5 = cast(pickLimit, Int);
                                             var wid14: Int;
-                                            wid14 = var1377.wid;
-                                            var var1382: Int;
-                                            var1382 = var1282 + var83 * var1377.wid;
-                                            if (var1382 >= var1377.fastSpots.length) {
-                                                var1385 = false;
+                                            wid14 = levelMap13.wid;
+                                            var n32: Int;
+                                            n32 = i2 + n4 * levelMap13.wid;
+                                            if (n32 >= levelMap13.fastSpots.length) {
+                                                flag25 = false;
                                             } else {
                                                 var fastSpots5: Array<SpotFlags>;
-                                                fastSpots5 = cast var1377.fastSpots;
-                                                var var1388: SpotFlags;
-                                                var1388 = var1377.fastSpots[var1382];
-                                                if (var1388 != null && (var1379 > 31 ? var1388.high : var1388.low) & 1 << var1379 != 0) { var1385 = true; } else { var1385 = false; }
+                                                fastSpots5 = cast levelMap13.fastSpots;
+                                                var fastSpot4: SpotFlags;
+                                                fastSpot4 = levelMap13.fastSpots[n32];
+                                                if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag25 = true; } else { flag25 = false; }
                                             }
                                         } else {
-                                            var1385 = true;
+                                            flag25 = true;
                                         }
-                                        if (!var1385) {
-                                            var1165 = false;
+                                        if (!flag25) {
+                                            flag21 = false;
                                             break;
                                         }
-                                        var var1398: Int;
-                                        var1398 = var1164 - var1160;
-                                        var1164 = var1398;
-                                        if (var1398 < 0) {
-                                            var83 += var84;
-                                            var1164 += var1157;
+                                        var n33: Int;
+                                        n33 = n24 - n22;
+                                        n24 = n33;
+                                        if (n33 < 0) {
+                                            n4 += n25;
+                                            n24 += n20;
                                         }
                                     }
                                 }
-                                var883 = var1165;
+                                flag12 = flag21;
                             }
                         } else {
-                            var var1402: Int;
-                            var1402 = var892;
-                            var var1403: Int;
-                            var1403 = var905;
-                            var var1404: Int;
-                            var1404 = var914;
-                            var var1405: Int;
-                            var1405 = var927;
-                            var var95: ((Int, Int) -> Bool) = (pickFlag0 ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
-                            if (!(var95(var892, var905) && var95(var914, var927))) {
-                                var883 = false;
+                            var n34: Int;
+                            n34 = n5;
+                            var n35: Int;
+                            n35 = n6;
+                            var n36: Int;
+                            n36 = n7;
+                            var n37: Int;
+                            n37 = n8;
+                            var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
+                            if (!(isPositionEmptyWithoutOneWay(n5, n6) && isPositionEmptyWithoutOneWay(n7, n8))) {
+                                flag12 = false;
                             } else {
-                                var var1409: Int;
-                                var1409 = var927 - var905;
-                                var var1410: Int;
-                                var1410 = var914 - var892;
-                                var var1412: Int;
-                                var1412 = (var1409 < 0 ? -var1409 : var1409);
-                                var var1414: Int;
-                                var1414 = (var1410 < 0 ? -var1410 : var1410);
-                                var var1415: Bool;
-                                var1415 = var1412 > var1414;
-                                if (var1415) {
-                                    var1402 = var905;
-                                    var1403 = var892;
-                                    var1404 = var927;
-                                    var1405 = var914;
+                                var n38: Int;
+                                n38 = n8 - n6;
+                                var n39: Int;
+                                n39 = n7 - n5;
+                                var n40: Int;
+                                n40 = (n38 < 0 ? -n38 : n38);
+                                var n41: Int;
+                                n41 = (n39 < 0 ? -n39 : n39);
+                                var flag26: Bool;
+                                flag26 = n40 > n41;
+                                if (flag26) {
+                                    n34 = n6;
+                                    n35 = n5;
+                                    n36 = n8;
+                                    n37 = n7;
                                 }
-                                if (var1404 < var1402) {
-                                    var var1416: Int;
-                                    var1416 = var1402;
-                                    var1402 = var1404;
-                                    var1404 = var1416;
-                                    var var1417: Int;
-                                    var1417 = var1403;
-                                    var1403 = var1405;
-                                    var1405 = var1417;
+                                if (n36 < n34) {
+                                    var n42: Int;
+                                    n42 = n34;
+                                    n34 = n36;
+                                    n36 = n42;
+                                    var n43: Int;
+                                    n43 = n35;
+                                    n35 = n37;
+                                    n37 = n43;
                                 }
-                                var var1418: Int;
-                                var1418 = var1404 - var1402;
-                                var var1419: Int;
-                                var1419 = var1405 - var1403;
-                                var var1423: Int;
-                                var var1423T: Int = (var1419 < 0 ? -var1419 : var1419);
-                                var1423 = Math.floor(var1423T);
-                                var var1427: Int;
-                                var1427 = Math.floor(var1418 / 2.0);
-                                var var1428: Int;
-                                var1428 = var1403;
-                                var var1429: Int;
-                                var1429 = (var1403 < var1405 ? 1 : -1);
-                                var var1430: Bool;
-                                var1430 = true;
-                                if (var1415) {
-                                    var var1433: Int;
-                                    var1433 = var1404 + 1;
-                                    for (var1434 in var1402...var1433) {
-                                        var var1435: Bool;
-                                        var1435 = var95(var1428, var1434);
-                                        if (!var1435) {
-                                            var1430 = false;
+                                var n44: Int;
+                                n44 = n36 - n34;
+                                var n45: Int;
+                                n45 = n37 - n35;
+                                var n46: Int;
+                                var n47: Int = (n45 < 0 ? -n45 : n45);
+                                n46 = Math.floor(n47);
+                                var n48: Int;
+                                n48 = Math.floor(n44 / 2.0);
+                                var n49: Int;
+                                n49 = n35;
+                                var n50: Int;
+                                n50 = (n35 < n37 ? 1 : -1);
+                                var flag27: Bool;
+                                flag27 = true;
+                                if (flag26) {
+                                    var n51: Int;
+                                    n51 = n36 + 1;
+                                    for (i3 in n34...n51) {
+                                        var flag28: Bool;
+                                        flag28 = isPositionEmptyWithoutOneWay(n49, i3);
+                                        if (!flag28) {
+                                            flag27 = false;
                                             break;
                                         }
-                                        var var1437: Int;
-                                        var1437 = var1427 - var1423;
-                                        var1427 = var1437;
-                                        if (var1437 < 0) {
-                                            var1428 += var1429;
-                                            var1427 += var1418;
+                                        var n52: Int;
+                                        n52 = n48 - n46;
+                                        n48 = n52;
+                                        if (n52 < 0) {
+                                            n49 += n50;
+                                            n48 += n44;
                                         }
                                     }
                                 } else {
-                                    var var1443: Int;
-                                    var1443 = var1404 + 1;
-                                    for (var1444 in var1402...var1443) {
-                                        var var1445: Bool;
-                                        var1445 = var95(var1444, var1428);
-                                        if (!var1445) {
-                                            var1430 = false;
+                                    var n53: Int;
+                                    n53 = n36 + 1;
+                                    for (i4 in n34...n53) {
+                                        var flag29: Bool;
+                                        flag29 = isPositionEmptyWithoutOneWay(i4, n49);
+                                        if (!flag29) {
+                                            flag27 = false;
                                             break;
                                         }
-                                        var var1447: Int;
-                                        var1447 = var1427 - var1423;
-                                        var1427 = var1447;
-                                        if (var1447 < 0) {
-                                            var1428 += var1429;
-                                            var1427 += var1418;
+                                        var n54: Int;
+                                        n54 = n48 - n46;
+                                        n48 = n54;
+                                        if (n54 < 0) {
+                                            n49 += n50;
+                                            n48 += n44;
                                         }
                                     }
                                 }
-                                var883 = var1430;
+                                flag12 = flag27;
                             }
                         }
                     }
                 } else {
-                    var883 = false;
+                    flag12 = false;
                 }
-                if (var883) {
+                if (flag12) {
                     var owner5: Entity;
                     owner5 = this.owner;
                     var item6: tool.InventItem;
                     item6 = this.item;
-                    var var1454: Rows.ItemRow2;
+                    var itemData4: Rows.ItemRow2;
                     if (this.item == null) {
-                        var1454 = null;
+                        itemData4 = null;
                     } else {
                         var item7: tool.InventItem;
                         item7 = this.item;
@@ -2895,123 +2895,123 @@ class CollectorSpin extends Power {
                             kind5 = item7.kind;
                             switch (kind5) {
                                 case Weapon(enumParam2588):
-                                    var21 = enumParam2588;
+                                    enumParam = enumParam2588;
                                 case Active(enumParam2589):
-                                    var21 = enumParam2589;
+                                    enumParam = enumParam2589;
                                 case Talisman(enumParam2590):
-                                    var21 = enumParam2590;
+                                    enumParam = enumParam2590;
                                 case BagItem(enumParam2591):
-                                    var21 = enumParam2591;
+                                    enumParam = enumParam2591;
                                 case __D_Passive:
-                                    var21 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam2592):
-                                    var21 = enumParam2592;
+                                    enumParam = enumParam2592;
                                 case PreciousLoot(enumParam2593):
-                                    var21 = enumParam2593;
+                                    enumParam = enumParam2593;
                                 case Meta(enumParam2594):
-                                    var21 = enumParam2594;
+                                    enumParam = enumParam2594;
                                 case Perk(enumParam2595):
-                                    var21 = enumParam2595;
+                                    enumParam = enumParam2595;
                                 case Skin(enumParam2596):
-                                    var21 = enumParam2596;
+                                    enumParam = enumParam2596;
                                 case Head(enumParam2597):
-                                    var21 = enumParam2597;
+                                    enumParam = enumParam2597;
                                 case Aspect(enumParam2598):
-                                    var21 = enumParam2598;
+                                    enumParam = enumParam2598;
                                 case BossRushStatueUnlock(enumParam2599):
-                                    var21 = enumParam2599;
+                                    enumParam = enumParam2599;
                             }
                             var byId3: haxe.ds.StringMap<Dynamic>;
                             byId3 = dataItem4.byId;
-                            item7._itemData = dataItem4.byId.get(var21);
+                            item7._itemData = dataItem4.byId.get(enumParam);
                         }
-                        var1454 = (cast item7._itemData);
+                        itemData4 = (cast item7._itemData);
                     }
                     var props3: Rows.ItemRowProps;
-                    props3 = var1454.props;
+                    props3 = itemData4.props;
                     var propsDps: Dynamic;
-                    propsDps = var1454.props.dps;
-                    var var1481: Float;
+                    propsDps = itemData4.props.dps;
+                    var propsDps4: Float;
                     var rnd1: libs.Rand = null;
                     var avg1: Bool = false;
                     if (propsDps == null) {
-                        var1481 = 0.0;
+                        propsDps4 = 0.0;
                     } else {
                         var typeof2: Type.ValueType;
                         typeof2 = Type.typeof(propsDps);
                         switch (typeof2) {
                             case TInt, TFloat:
-                                var1481 = cast(propsDps, Float);
+                                propsDps4 = cast(propsDps, Float);
                             case TBool:
-                                var1481 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
+                                propsDps4 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
                             case TClass(var100):
                                 if (var100 != hl.types.ArrayBase) {
                                     if (var100 != String) {
-                                        var1481 = 0.0;
+                                        propsDps4 = 0.0;
                                     } else {
-                                        var var1601: String = (propsDps == null ? null : Std.string(propsDps));
-                                        var21 = var1601.substr(1, 999);
-                                        var1481 = cast(Std.parseInt("0x" + var21), Int);
+                                        var propsDps5: String = (propsDps == null ? null : Std.string(propsDps));
+                                        enumParam = propsDps5.substr(1, 999);
+                                        propsDps4 = cast(Std.parseInt("0x" + enumParam), Int);
                                     }
                                 } else {
-                                    var var103: Array<Float>;
-                                    var103 = propsDps;
-                                    if (var103.length == 1) {
+                                    var propsDps3: Array<Float>;
+                                    propsDps3 = propsDps;
+                                    if (propsDps3.length == 1) {
                                         if (!avg1 && !Cdb.NO_RANDOM) {
-                                            var var1500: Float;
-                                            var1500 = var103[0];
-                                            var var1509: Float;
+                                            var propsDp: Float;
+                                            propsDp = propsDps3[0];
+                                            var value76: Float;
                                             if (rnd1 == null) {
-                                                var1509 = 0.9 + Math.random() * 0.20000000000000007;
+                                                value76 = 0.9 + Math.random() * 0.20000000000000007;
                                             } else {
                                                 var seed2: Float;
                                                 seed2 = rnd1.seed;
-                                                var var1514: Float;
-                                                var1514 = (rnd1.seed * 16807.0) % 2147483647.0;
-                                                rnd1.seed = var1514;
-                                                var1509 = 0.9 + ((Std.int(var1514) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                                var seed: Float;
+                                                seed = (rnd1.seed * 16807.0) % 2147483647.0;
+                                                rnd1.seed = seed;
+                                                value76 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
-                                            var var1527: Float;
-                                            var1527 = var1500 * var1509;
+                                            var value77: Float;
+                                            value77 = propsDp * value76;
                                             var typeof3: Type.ValueType;
-                                            typeof3 = Type.typeof(var103[0]);
-                                            var var105: Type.ValueType;
-                                            var105 = Type.ValueType.TInt;
-                                            var var1540: Float = (typeof3 == var105 ? Std.int((var1527 > 0.0 ? var1527 + 0.5 : (var1527 < 0.0 ? var1527 - 0.5 : 0.0))) : var1527);
-                                            var1481 = var1540;
+                                            typeof3 = Type.typeof(propsDps3[0]);
+                                            var tInt: Type.ValueType;
+                                            tInt = Type.ValueType.TInt;
+                                            var value78: Float = (typeof3 == tInt ? Std.int((value77 > 0.0 ? value77 + 0.5 : (value77 < 0.0 ? value77 - 0.5 : 0.0))) : value77);
+                                            propsDps4 = value78;
                                         } else {
-                                            var1481 = var103[0];
+                                            propsDps4 = propsDps3[0];
                                         }
                                     } else {
                                         if (avg1) {
-                                            var1481 = (var103[0] + var103[1]) * 0.5;
+                                            propsDps4 = (propsDps3[0] + propsDps3[1]) * 0.5;
                                         } else {
                                             if (rnd1 == null) {
-                                                var var1558: Float;
-                                                var1558 = var103[0];
-                                                var var1564: Float;
-                                                var1564 = var103[1];
-                                                var1481 = var1558 + Math.random() * (var1564 - var1558);
+                                                var propsDp2: Float;
+                                                propsDp2 = propsDps3[0];
+                                                var propsDp3: Float;
+                                                propsDp3 = propsDps3[1];
+                                                propsDps4 = propsDp2 + Math.random() * (propsDp3 - propsDp2);
                                             } else {
-                                                var var1574: Float;
-                                                var1574 = var103[0];
+                                                var propsDp4: Float;
+                                                propsDp4 = propsDps3[0];
                                                 var seed3: Float;
                                                 seed3 = rnd1.seed;
-                                                var var1582: Float;
-                                                var1582 = (rnd1.seed * 16807.0) % 2147483647.0;
-                                                rnd1.seed = var1582;
-                                                var1481 = var1574 + ((Std.int(var1582) & 1073741823) : Int) % 10007 / 10007.0 * (var103[1] - var1574);
+                                                var seed6: Float;
+                                                seed6 = (rnd1.seed * 16807.0) % 2147483647.0;
+                                                rnd1.seed = seed6;
+                                                propsDps4 = propsDp4 + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * (propsDps3[1] - propsDp4);
                                             }
                                         }
                                     }
                                 }
                             default:
-                                var1481 = 0.0;
+                                propsDps4 = 0.0;
                         }
                     }
-                    var var106: Rows.ItemRow2;
+                    var itemData5: Rows.ItemRow2;
                     if (this.item == null) {
-                        var106 = null;
+                        itemData5 = null;
                     } else {
                         var item8: tool.InventItem;
                         item8 = this.item;
@@ -3022,41 +3022,41 @@ class CollectorSpin extends Power {
                             kind6 = item8.kind;
                             switch (kind6) {
                                 case Weapon(enumParam2600):
-                                    var21 = enumParam2600;
+                                    enumParam = enumParam2600;
                                 case Active(enumParam2601):
-                                    var21 = enumParam2601;
+                                    enumParam = enumParam2601;
                                 case Talisman(enumParam2602):
-                                    var21 = enumParam2602;
+                                    enumParam = enumParam2602;
                                 case BagItem(enumParam2603):
-                                    var21 = enumParam2603;
+                                    enumParam = enumParam2603;
                                 case __D_Passive:
-                                    var21 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam2604):
-                                    var21 = enumParam2604;
+                                    enumParam = enumParam2604;
                                 case PreciousLoot(enumParam2605):
-                                    var21 = enumParam2605;
+                                    enumParam = enumParam2605;
                                 case Meta(enumParam2606):
-                                    var21 = enumParam2606;
+                                    enumParam = enumParam2606;
                                 case Perk(enumParam2607):
-                                    var21 = enumParam2607;
+                                    enumParam = enumParam2607;
                                 case Skin(enumParam2608):
-                                    var21 = enumParam2608;
+                                    enumParam = enumParam2608;
                                 case Head(enumParam2609):
-                                    var21 = enumParam2609;
+                                    enumParam = enumParam2609;
                                 case Aspect(enumParam2610):
-                                    var21 = enumParam2610;
+                                    enumParam = enumParam2610;
                                 case BossRushStatueUnlock(enumParam2611):
-                                    var21 = enumParam2611;
+                                    enumParam = enumParam2611;
                             }
                             var byId4: haxe.ds.StringMap<Dynamic>;
                             byId4 = dataItem5.byId;
-                            item8._itemData = dataItem5.byId.get(var21);
+                            item8._itemData = dataItem5.byId.get(enumParam);
                         }
-                        var106 = (cast item8._itemData);
+                        itemData5 = (cast item8._itemData);
                     }
                     var props4: Rows.ItemRowProps;
-                    props4 = var106.props;
-                    atk = tool.atk.AttackUtils.createFromHeroItem(owner5, item6, var1481 * cast(var106.props.tick, Float));
+                    props4 = itemData5.props;
+                    atk = tool.atk.AttackUtils.createFromHeroItem(owner5, item6, propsDps4 * cast(itemData5.props.tick, Float));
                     atk.dmgMultiplier *= tierDamage;
                     atk.dmgMultiplier += tierDamage;
                     atk.addTag(7);
@@ -3069,48 +3069,48 @@ class CollectorSpin extends Power {
                     }
                 }
             }
-            var var1665: Bool;
+            var flag30: Bool;
             if (this.owner._level != null) {
-                var var109: Null<Int>;
-                var109 = 5;
+                var n55: Null<Int>;
+                n55 = 5;
                 var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                 infosFlagsProps = this.owner._level.map.infos.flagsProps;
                 var genBit: Null<Int> = null;
                 var lootBit: Null<Int> = null;
-                var gameBit: Null<Int> = var109;
+                var gameBit: Null<Int> = n55;
                 var metaBit: Null<Int> = null;
                 var visualBit: Null<Int> = null;
                 if (genBit != null) {
-                    var1665 = infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0;
+                    flag30 = infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0;
                 } else {
                     if (lootBit != null) {
-                        var1665 = infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0;
+                        flag30 = infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0;
                     } else {
                         if (gameBit != null) {
-                            var1665 = infosFlagsProps.gameplayFlags & 1 << cast(gameBit, Int) != 0;
+                            flag30 = infosFlagsProps.gameplayFlags & 1 << cast(gameBit, Int) != 0;
                         } else {
                             if (metaBit != null) {
-                                var1665 = infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0;
+                                flag30 = infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0;
                             } else {
-                                var1665 = visualBit == null || infosFlagsProps.visualFlags & 1 << cast(visualBit, Int) != 0;
+                                flag30 = visualBit == null || infosFlagsProps.visualFlags & 1 << cast(visualBit, Int) != 0;
                             }
                         }
                     }
                 }
             } else {
-                var1665 = false;
+                flag30 = false;
             }
-            if (var1665) {
+            if (flag30) {
                 for (entity in this.owner._level.listCurrentQuadElements) {
-                    var var1702: Bool;
+                    var flag31: Bool;
                     if (entity.life <= 0 || entity.destroyed) {
-                        var1702 = false;
+                        flag31 = false;
                     } else {
                         if (entity.useRectHitbox) {
                             if (hitArea.isCircle) {
-                                var var1705: Float;
+                                var value79: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var1705 = hitArea.x;
+                                    value79 = hitArea.x;
                                 } else {
                                     var hitAreaRelativeTo43: Entity;
                                     hitAreaRelativeTo43 = hitArea.relativeTo;
@@ -3120,11 +3120,11 @@ class CollectorSpin extends Power {
                                     cx19 = hitAreaRelativeTo43.cx;
                                     var xr10: Float;
                                     xr10 = hitAreaRelativeTo43.xr;
-                                    var var1712: Float;
-                                    var1712 = (cx19 + hitAreaRelativeTo43.xr) * 24.0;
+                                    var value80: Float;
+                                    value80 = (cx19 + hitAreaRelativeTo43.xr) * 24.0;
                                     var hitAreaRelativeTo44: Entity;
                                     hitAreaRelativeTo44 = hitArea.relativeTo;
-                                    var1705 = var1712 + hitArea.x * hitArea.relativeTo.dir;
+                                    value79 = value80 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var entityCx: Int;
                                 entityCx = entity.cx;
@@ -3132,19 +3132,19 @@ class CollectorSpin extends Power {
                                 entityCx2 = entity.cx;
                                 var entityXr: Float;
                                 entityXr = entity.xr;
-                                var var1723: Float;
-                                var1723 = (entityCx2 + entity.xr) * 24.0;
+                                var value81: Float;
+                                value81 = (entityCx2 + entity.xr) * 24.0;
                                 var entityRadius: Float;
                                 entityRadius = entity.radius;
-                                var var1725: Float;
-                                var1725 = var1723 - entity.radius;
+                                var value82: Float;
+                                value82 = value81 - entity.radius;
                                 var hitAreaWidPx11: Float;
                                 hitAreaWidPx11 = hitArea.widPx;
-                                var var1768: Bool;
-                                if (var1705 >= var1725 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                    var var1737: Float;
+                                var flag32: Bool;
+                                if (value79 >= value82 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    var value83: Float;
                                     if (hitArea.relativeTo == null) {
-                                        var1737 = hitArea.x;
+                                        value83 = hitArea.x;
                                     } else {
                                         var hitAreaRelativeTo45: Entity;
                                         hitAreaRelativeTo45 = hitArea.relativeTo;
@@ -3154,11 +3154,11 @@ class CollectorSpin extends Power {
                                         cx21 = hitAreaRelativeTo45.cx;
                                         var xr11: Float;
                                         xr11 = hitAreaRelativeTo45.xr;
-                                        var var1744: Float;
-                                        var1744 = (cx21 + hitAreaRelativeTo45.xr) * 24.0;
+                                        var value84: Float;
+                                        value84 = (cx21 + hitAreaRelativeTo45.xr) * 24.0;
                                         var hitAreaRelativeTo46: Entity;
                                         hitAreaRelativeTo46 = hitArea.relativeTo;
-                                        var1737 = var1744 + hitArea.x * hitArea.relativeTo.dir;
+                                        value83 = value84 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     var entityCx3: Int;
                                     entityCx3 = entity.cx;
@@ -3166,23 +3166,23 @@ class CollectorSpin extends Power {
                                     entityCx4 = entity.cx;
                                     var entityXr2: Float;
                                     entityXr2 = entity.xr;
-                                    var var1755: Float;
-                                    var1755 = (entityCx4 + entity.xr) * 24.0;
+                                    var value85: Float;
+                                    value85 = (entityCx4 + entity.xr) * 24.0;
                                     var entityRadius2: Float;
                                     entityRadius2 = entity.radius;
-                                    var var1757: Float;
-                                    var1757 = var1755 + entity.radius;
+                                    var value86: Float;
+                                    value86 = value85 + entity.radius;
                                     var hitAreaWidPx12: Float;
                                     hitAreaWidPx12 = hitArea.widPx;
-                                    var1768 = var1737 < var1757 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag32 = value83 < value86 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
-                                    var1768 = false;
+                                    flag32 = false;
                                 }
-                                var var1828: Bool;
-                                if (var1768) {
-                                    var var1770: Float;
+                                var flag33: Bool;
+                                if (flag32) {
+                                    var value87: Float;
                                     if (hitArea.relativeTo == null) {
-                                        var1770 = hitArea.y;
+                                        value87 = hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo47: Entity;
                                         hitAreaRelativeTo47 = hitArea.relativeTo;
@@ -3195,11 +3195,11 @@ class CollectorSpin extends Power {
                                             cy33 = hitAreaRelativeTo48.cy;
                                             var yr17: Float;
                                             yr17 = hitAreaRelativeTo48.yr;
-                                            var var1785: Float;
-                                            var1785 = (cy33 + hitAreaRelativeTo48.yr) * 24.0;
+                                            var value88: Float;
+                                            value88 = (cy33 + hitAreaRelativeTo48.yr) * 24.0;
                                             var hitAreaRelativeTo49: Entity;
                                             hitAreaRelativeTo49 = hitArea.relativeTo;
-                                            var1770 = var1785 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value87 = value88 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var hitAreaRelativeTo50: Entity;
                                             hitAreaRelativeTo50 = hitArea.relativeTo;
@@ -3209,11 +3209,11 @@ class CollectorSpin extends Power {
                                             cy35 = hitAreaRelativeTo50.cy;
                                             var yr18: Float;
                                             yr18 = hitAreaRelativeTo50.yr;
-                                            var var1798: Float;
-                                            var1798 = (cy35 + hitAreaRelativeTo50.yr) * 24.0;
+                                            var value89: Float;
+                                            value89 = (cy35 + hitAreaRelativeTo50.yr) * 24.0;
                                             var hei10: Float;
                                             hei10 = hitAreaRelativeTo50.hei;
-                                            var1770 = var1798 - hitAreaRelativeTo50.hei * 0.5 + hitArea.y;
+                                            value87 = value89 - hitAreaRelativeTo50.hei * 0.5 + hitArea.y;
                                         }
                                     }
                                     var entityCy: Int;
@@ -3222,26 +3222,26 @@ class CollectorSpin extends Power {
                                     entityCy2 = entity.cy;
                                     var entityYr: Float;
                                     entityYr = entity.yr;
-                                    var var1809: Float;
-                                    var1809 = (entityCy2 + entity.yr) * 24.0;
+                                    var value90: Float;
+                                    value90 = (entityCy2 + entity.yr) * 24.0;
                                     var entityHei: Float;
                                     entityHei = entity.hei;
-                                    var var1813: Float;
-                                    var1813 = var1809 - entity.hei * 0.5;
+                                    var value91: Float;
+                                    value91 = value90 - entity.hei * 0.5;
                                     var entityHei2: Float;
                                     entityHei2 = entity.hei;
-                                    var var1817: Float;
-                                    var1817 = var1813 - entity.hei * 0.5;
+                                    var value92: Float;
+                                    value92 = value91 - entity.hei * 0.5;
                                     var hitAreaWidPx13: Float;
                                     hitAreaWidPx13 = hitArea.widPx;
-                                    var1828 = var1770 >= var1817 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag33 = value87 >= value92 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
-                                    var1828 = false;
+                                    flag33 = false;
                                 }
-                                if (var1828) {
-                                    var var1830: Float;
+                                if (flag33) {
+                                    var value93: Float;
                                     if (hitArea.relativeTo == null) {
-                                        var1830 = hitArea.y;
+                                        value93 = hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo51: Entity;
                                         hitAreaRelativeTo51 = hitArea.relativeTo;
@@ -3254,11 +3254,11 @@ class CollectorSpin extends Power {
                                             cy37 = hitAreaRelativeTo52.cy;
                                             var yr19: Float;
                                             yr19 = hitAreaRelativeTo52.yr;
-                                            var var1846: Float;
-                                            var1846 = (cy37 + hitAreaRelativeTo52.yr) * 24.0;
+                                            var value94: Float;
+                                            value94 = (cy37 + hitAreaRelativeTo52.yr) * 24.0;
                                             var hitAreaRelativeTo53: Entity;
                                             hitAreaRelativeTo53 = hitArea.relativeTo;
-                                            var1830 = var1846 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value93 = value94 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var hitAreaRelativeTo54: Entity;
                                             hitAreaRelativeTo54 = hitArea.relativeTo;
@@ -3268,11 +3268,11 @@ class CollectorSpin extends Power {
                                             cy39 = hitAreaRelativeTo54.cy;
                                             var yr20: Float;
                                             yr20 = hitAreaRelativeTo54.yr;
-                                            var var1859: Float;
-                                            var1859 = (cy39 + hitAreaRelativeTo54.yr) * 24.0;
+                                            var value95: Float;
+                                            value95 = (cy39 + hitAreaRelativeTo54.yr) * 24.0;
                                             var hei11: Float;
                                             hei11 = hitAreaRelativeTo54.hei;
-                                            var1830 = var1859 - hitAreaRelativeTo54.hei * 0.5 + hitArea.y;
+                                            value93 = value95 - hitAreaRelativeTo54.hei * 0.5 + hitArea.y;
                                         }
                                     }
                                     var entityCy3: Int;
@@ -3281,26 +3281,26 @@ class CollectorSpin extends Power {
                                     entityCy4 = entity.cy;
                                     var entityYr2: Float;
                                     entityYr2 = entity.yr;
-                                    var var1870: Float;
-                                    var1870 = (entityCy4 + entity.yr) * 24.0;
+                                    var value96: Float;
+                                    value96 = (entityCy4 + entity.yr) * 24.0;
                                     var entityHei3: Float;
                                     entityHei3 = entity.hei;
-                                    var var1874: Float;
-                                    var1874 = var1870 - entity.hei * 0.5;
+                                    var value97: Float;
+                                    value97 = value96 - entity.hei * 0.5;
                                     var entityHei4: Float;
                                     entityHei4 = entity.hei;
-                                    var var1878: Float;
-                                    var1878 = var1874 + entity.hei * 0.5;
+                                    var value98: Float;
+                                    value98 = value97 + entity.hei * 0.5;
                                     var hitAreaWidPx14: Float;
                                     hitAreaWidPx14 = hitArea.widPx;
-                                    var1702 = var1830 < var1878 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag31 = value93 < value98 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
-                                    var1702 = false;
+                                    flag31 = false;
                                 }
                             } else {
-                                var var1892: Float;
+                                var value99: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var1892 = hitArea.x;
+                                    value99 = hitArea.x;
                                 } else {
                                     var hitAreaRelativeTo55: Entity;
                                     hitAreaRelativeTo55 = hitArea.relativeTo;
@@ -3310,11 +3310,11 @@ class CollectorSpin extends Power {
                                     cx23 = hitAreaRelativeTo55.cx;
                                     var xr12: Float;
                                     xr12 = hitAreaRelativeTo55.xr;
-                                    var var1899: Float;
-                                    var1899 = (cx23 + hitAreaRelativeTo55.xr) * 24.0;
+                                    var value100: Float;
+                                    value100 = (cx23 + hitAreaRelativeTo55.xr) * 24.0;
                                     var hitAreaRelativeTo56: Entity;
                                     hitAreaRelativeTo56 = hitArea.relativeTo;
-                                    var1892 = var1899 + hitArea.x * hitArea.relativeTo.dir;
+                                    value99 = value100 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var entityCx5: Int;
                                 entityCx5 = entity.cx;
@@ -3322,19 +3322,19 @@ class CollectorSpin extends Power {
                                 entityCx6 = entity.cx;
                                 var entityXr3: Float;
                                 entityXr3 = entity.xr;
-                                var var1910: Float;
-                                var1910 = (entityCx6 + entity.xr) * 24.0;
+                                var value101: Float;
+                                value101 = (entityCx6 + entity.xr) * 24.0;
                                 var entityRadius3: Float;
                                 entityRadius3 = entity.radius;
-                                var var1912: Float;
-                                var1912 = var1910 - entity.radius;
+                                var value102: Float;
+                                value102 = value101 - entity.radius;
                                 var hitAreaWidPx15: Float;
                                 hitAreaWidPx15 = hitArea.widPx;
-                                var var1943: Bool;
-                                if (var1892 >= var1912 - hitArea.widPx * 0.5) {
-                                    var var1918: Float;
+                                var flag34: Bool;
+                                if (value99 >= value102 - hitArea.widPx * 0.5) {
+                                    var value103: Float;
                                     if (hitArea.relativeTo == null) {
-                                        var1918 = hitArea.x;
+                                        value103 = hitArea.x;
                                     } else {
                                         var hitAreaRelativeTo57: Entity;
                                         hitAreaRelativeTo57 = hitArea.relativeTo;
@@ -3344,11 +3344,11 @@ class CollectorSpin extends Power {
                                         cx25 = hitAreaRelativeTo57.cx;
                                         var xr13: Float;
                                         xr13 = hitAreaRelativeTo57.xr;
-                                        var var1925: Float;
-                                        var1925 = (cx25 + hitAreaRelativeTo57.xr) * 24.0;
+                                        var value104: Float;
+                                        value104 = (cx25 + hitAreaRelativeTo57.xr) * 24.0;
                                         var hitAreaRelativeTo58: Entity;
                                         hitAreaRelativeTo58 = hitArea.relativeTo;
-                                        var1918 = var1925 + hitArea.x * hitArea.relativeTo.dir;
+                                        value103 = value104 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     var entityCx7: Int;
                                     entityCx7 = entity.cx;
@@ -3356,23 +3356,23 @@ class CollectorSpin extends Power {
                                     entityCx8 = entity.cx;
                                     var entityXr4: Float;
                                     entityXr4 = entity.xr;
-                                    var var1936: Float;
-                                    var1936 = (entityCx8 + entity.xr) * 24.0;
+                                    var value105: Float;
+                                    value105 = (entityCx8 + entity.xr) * 24.0;
                                     var entityRadius4: Float;
                                     entityRadius4 = entity.radius;
-                                    var var1938: Float;
-                                    var1938 = var1936 + entity.radius;
+                                    var value106: Float;
+                                    value106 = value105 + entity.radius;
                                     var hitAreaWidPx16: Float;
                                     hitAreaWidPx16 = hitArea.widPx;
-                                    var1943 = var1918 < var1938 + hitArea.widPx * 0.5;
+                                    flag34 = value103 < value106 + hitArea.widPx * 0.5;
                                 } else {
-                                    var1943 = false;
+                                    flag34 = false;
                                 }
-                                var var1998: Bool;
-                                if (var1943) {
-                                    var var1945: Float;
+                                var flag35: Bool;
+                                if (flag34) {
+                                    var value107: Float;
                                     if (hitArea.relativeTo == null) {
-                                        var1945 = hitArea.y;
+                                        value107 = hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo59: Entity;
                                         hitAreaRelativeTo59 = hitArea.relativeTo;
@@ -3385,11 +3385,11 @@ class CollectorSpin extends Power {
                                             cy41 = hitAreaRelativeTo60.cy;
                                             var yr21: Float;
                                             yr21 = hitAreaRelativeTo60.yr;
-                                            var var1961: Float;
-                                            var1961 = (cy41 + hitAreaRelativeTo60.yr) * 24.0;
+                                            var value108: Float;
+                                            value108 = (cy41 + hitAreaRelativeTo60.yr) * 24.0;
                                             var hitAreaRelativeTo61: Entity;
                                             hitAreaRelativeTo61 = hitArea.relativeTo;
-                                            var1945 = var1961 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value107 = value108 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var hitAreaRelativeTo62: Entity;
                                             hitAreaRelativeTo62 = hitArea.relativeTo;
@@ -3399,11 +3399,11 @@ class CollectorSpin extends Power {
                                             cy43 = hitAreaRelativeTo62.cy;
                                             var yr22: Float;
                                             yr22 = hitAreaRelativeTo62.yr;
-                                            var var1974: Float;
-                                            var1974 = (cy43 + hitAreaRelativeTo62.yr) * 24.0;
+                                            var value109: Float;
+                                            value109 = (cy43 + hitAreaRelativeTo62.yr) * 24.0;
                                             var hei12: Float;
                                             hei12 = hitAreaRelativeTo62.hei;
-                                            var1945 = var1974 - hitAreaRelativeTo62.hei * 0.5 + hitArea.y;
+                                            value107 = value109 - hitAreaRelativeTo62.hei * 0.5 + hitArea.y;
                                         }
                                     }
                                     var entityCy5: Int;
@@ -3412,26 +3412,26 @@ class CollectorSpin extends Power {
                                     entityCy6 = entity.cy;
                                     var entityYr3: Float;
                                     entityYr3 = entity.yr;
-                                    var var1985: Float;
-                                    var1985 = (entityCy6 + entity.yr) * 24.0;
+                                    var value110: Float;
+                                    value110 = (entityCy6 + entity.yr) * 24.0;
                                     var entityHei5: Float;
                                     entityHei5 = entity.hei;
-                                    var var1989: Float;
-                                    var1989 = var1985 - entity.hei * 0.5;
+                                    var value111: Float;
+                                    value111 = value110 - entity.hei * 0.5;
                                     var entityHei6: Float;
                                     entityHei6 = entity.hei;
-                                    var var1993: Float;
-                                    var1993 = var1989 - entity.hei * 0.5;
+                                    var value112: Float;
+                                    value112 = value111 - entity.hei * 0.5;
                                     var hitAreaHeiPx5: Float;
                                     hitAreaHeiPx5 = hitArea.heiPx;
-                                    var1998 = var1945 >= var1993 - hitArea.heiPx * 0.5;
+                                    flag35 = value107 >= value112 - hitArea.heiPx * 0.5;
                                 } else {
-                                    var1998 = false;
+                                    flag35 = false;
                                 }
-                                if (var1998) {
-                                    var var2000: Float;
+                                if (flag35) {
+                                    var value113: Float;
                                     if (hitArea.relativeTo == null) {
-                                        var2000 = hitArea.y;
+                                        value113 = hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo63: Entity;
                                         hitAreaRelativeTo63 = hitArea.relativeTo;
@@ -3444,11 +3444,11 @@ class CollectorSpin extends Power {
                                             cy45 = hitAreaRelativeTo64.cy;
                                             var yr23: Float;
                                             yr23 = hitAreaRelativeTo64.yr;
-                                            var var2016: Float;
-                                            var2016 = (cy45 + hitAreaRelativeTo64.yr) * 24.0;
+                                            var value114: Float;
+                                            value114 = (cy45 + hitAreaRelativeTo64.yr) * 24.0;
                                             var hitAreaRelativeTo65: Entity;
                                             hitAreaRelativeTo65 = hitArea.relativeTo;
-                                            var2000 = var2016 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value113 = value114 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var hitAreaRelativeTo66: Entity;
                                             hitAreaRelativeTo66 = hitArea.relativeTo;
@@ -3458,11 +3458,11 @@ class CollectorSpin extends Power {
                                             cy47 = hitAreaRelativeTo66.cy;
                                             var yr24: Float;
                                             yr24 = hitAreaRelativeTo66.yr;
-                                            var var2029: Float;
-                                            var2029 = (cy47 + hitAreaRelativeTo66.yr) * 24.0;
+                                            var value115: Float;
+                                            value115 = (cy47 + hitAreaRelativeTo66.yr) * 24.0;
                                             var hei13: Float;
                                             hei13 = hitAreaRelativeTo66.hei;
-                                            var2000 = var2029 - hitAreaRelativeTo66.hei * 0.5 + hitArea.y;
+                                            value113 = value115 - hitAreaRelativeTo66.hei * 0.5 + hitArea.y;
                                         }
                                     }
                                     var entityCy7: Int;
@@ -3471,28 +3471,28 @@ class CollectorSpin extends Power {
                                     entityCy8 = entity.cy;
                                     var entityYr4: Float;
                                     entityYr4 = entity.yr;
-                                    var var2040: Float;
-                                    var2040 = (entityCy8 + entity.yr) * 24.0;
+                                    var value116: Float;
+                                    value116 = (entityCy8 + entity.yr) * 24.0;
                                     var entityHei7: Float;
                                     entityHei7 = entity.hei;
-                                    var var2044: Float;
-                                    var2044 = var2040 - entity.hei * 0.5;
+                                    var value117: Float;
+                                    value117 = value116 - entity.hei * 0.5;
                                     var entityHei8: Float;
                                     entityHei8 = entity.hei;
-                                    var var2048: Float;
-                                    var2048 = var2044 + entity.hei * 0.5;
+                                    var value118: Float;
+                                    value118 = value117 + entity.hei * 0.5;
                                     var hitAreaHeiPx6: Float;
                                     hitAreaHeiPx6 = hitArea.heiPx;
-                                    var1702 = var2000 < var2048 + hitArea.heiPx * 0.5;
+                                    flag31 = value113 < value118 + hitArea.heiPx * 0.5;
                                 } else {
-                                    var1702 = false;
+                                    flag31 = false;
                                 }
                             }
                         } else {
                             if (hitArea.isCircle) {
-                                var var2058: Float;
+                                var value119: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var2058 = hitArea.x;
+                                    value119 = hitArea.x;
                                 } else {
                                     var hitAreaRelativeTo67: Entity;
                                     hitAreaRelativeTo67 = hitArea.relativeTo;
@@ -3502,15 +3502,15 @@ class CollectorSpin extends Power {
                                     cx27 = hitAreaRelativeTo67.cx;
                                     var xr14: Float;
                                     xr14 = hitAreaRelativeTo67.xr;
-                                    var var2063: Float;
-                                    var2063 = cx27 + hitAreaRelativeTo67.xr;
+                                    var value120: Float;
+                                    value120 = cx27 + hitAreaRelativeTo67.xr;
                                     var hitAreaRelativeTo68: Entity;
                                     hitAreaRelativeTo68 = hitArea.relativeTo;
-                                    var2058 = var2063 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    value119 = value120 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
-                                var var2074: Float;
+                                var value121: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var2074 = hitArea.y;
+                                    value121 = hitArea.y;
                                 } else {
                                     var hitAreaRelativeTo69: Entity;
                                     hitAreaRelativeTo69 = hitArea.relativeTo;
@@ -3523,11 +3523,11 @@ class CollectorSpin extends Power {
                                         cy49 = hitAreaRelativeTo70.cy;
                                         var yr25: Float;
                                         yr25 = hitAreaRelativeTo70.yr;
-                                        var var2088: Float;
-                                        var2088 = cy49 + hitAreaRelativeTo70.yr;
+                                        var value122: Float;
+                                        value122 = cy49 + hitAreaRelativeTo70.yr;
                                         var hitAreaRelativeTo71: Entity;
                                         hitAreaRelativeTo71 = hitArea.relativeTo;
-                                        var2074 = var2088 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                        value121 = value122 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo72: Entity;
                                         hitAreaRelativeTo72 = hitArea.relativeTo;
@@ -3537,11 +3537,11 @@ class CollectorSpin extends Power {
                                         cy51 = hitAreaRelativeTo72.cy;
                                         var yr26: Float;
                                         yr26 = hitAreaRelativeTo72.yr;
-                                        var var2102: Float;
-                                        var2102 = cy51 + hitAreaRelativeTo72.yr;
+                                        var value123: Float;
+                                        value123 = cy51 + hitAreaRelativeTo72.yr;
                                         var hei14: Float;
                                         hei14 = hitAreaRelativeTo72.hei;
-                                        var2074 = var2102 * 24.0 - hitAreaRelativeTo72.hei * 0.5 + hitArea.y;
+                                        value121 = value123 * 24.0 - hitAreaRelativeTo72.hei * 0.5 + hitArea.y;
                                     }
                                 }
                                 var entityCx9: Int;
@@ -3550,39 +3550,39 @@ class CollectorSpin extends Power {
                                 entityCx10 = entity.cx;
                                 var entityXr5: Float;
                                 entityXr5 = entity.xr;
-                                var var2116: Float;
-                                var2116 = (entityCx10 + entity.xr) * 24.0;
+                                var value124: Float;
+                                value124 = (entityCx10 + entity.xr) * 24.0;
                                 var entityCy9: Int;
                                 entityCy9 = entity.cy;
                                 var entityCy10: Float;
                                 entityCy10 = entity.cy;
                                 var entityYr5: Float;
                                 entityYr5 = entity.yr;
-                                var var2122: Float;
-                                var2122 = (entityCy10 + entity.yr) * 24.0;
+                                var value125: Float;
+                                value125 = (entityCy10 + entity.yr) * 24.0;
                                 var entityHei9: Float;
                                 entityHei9 = entity.hei;
-                                var var2126: Float;
-                                var2126 = var2122 - entity.hei * 0.5;
+                                var value126: Float;
+                                value126 = value125 - entity.hei * 0.5;
                                 var hitAreaWidPx17: Float;
                                 hitAreaWidPx17 = hitArea.widPx;
-                                var var2140: Float;
-                                var2140 = hitArea.widPx / 24.0 * 24.0 * 0.5;
+                                var value127: Float;
+                                value127 = hitArea.widPx / 24.0 * 24.0 * 0.5;
                                 var entityRadius5: Float;
                                 entityRadius5 = entity.radius;
-                                var var2142: Float;
-                                var2142 = var2140 + entity.radius;
+                                var value128: Float;
+                                value128 = value127 + entity.radius;
                                 var hitAreaWidPx18: Float;
                                 hitAreaWidPx18 = hitArea.widPx;
-                                var var2145: Float;
-                                var2145 = hitArea.widPx / 24.0;
+                                var value129: Float;
+                                value129 = hitArea.widPx / 24.0;
                                 var entityRadius6: Float;
                                 entityRadius6 = entity.radius;
-                                var1702 = (var2058 - var2116) * (var2058 - var2116) + (var2074 - var2126) * (var2074 - var2126) <= var2142 * (var2145 * 24.0 * 0.5 + entity.radius);
+                                flag31 = (value119 - value124) * (value119 - value124) + (value121 - value126) * (value121 - value126) <= value128 * (value129 * 24.0 * 0.5 + entity.radius);
                             } else {
-                                var var2156: Float;
+                                var value130: Float;
                                 if (hitArea.relativeTo == null) {
-                                    var2156 = hitArea.x;
+                                    value130 = hitArea.x;
                                 } else {
                                     var hitAreaRelativeTo73: Entity;
                                     hitAreaRelativeTo73 = hitArea.relativeTo;
@@ -3592,11 +3592,11 @@ class CollectorSpin extends Power {
                                     cx29 = hitAreaRelativeTo73.cx;
                                     var xr15: Float;
                                     xr15 = hitAreaRelativeTo73.xr;
-                                    var var2161: Float;
-                                    var2161 = cx29 + hitAreaRelativeTo73.xr;
+                                    var value131: Float;
+                                    value131 = cx29 + hitAreaRelativeTo73.xr;
                                     var hitAreaRelativeTo74: Entity;
                                     hitAreaRelativeTo74 = hitArea.relativeTo;
-                                    var2156 = var2161 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                    value130 = value131 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var entityCx11: Int;
                                 entityCx11 = entity.cx;
@@ -3604,19 +3604,19 @@ class CollectorSpin extends Power {
                                 entityCx12 = entity.cx;
                                 var entityXr6: Float;
                                 entityXr6 = entity.xr;
-                                var var2175: Float;
-                                var2175 = (entityCx12 + entity.xr) * 24.0;
+                                var value132: Float;
+                                value132 = (entityCx12 + entity.xr) * 24.0;
                                 var hitAreaWidPx19: Float;
                                 hitAreaWidPx19 = hitArea.widPx;
-                                var var2179: Float;
-                                var2179 = var2156 - hitArea.widPx * 0.5;
+                                var value133: Float;
+                                value133 = value130 - hitArea.widPx * 0.5;
                                 var entityRadius7: Float;
                                 entityRadius7 = entity.radius;
-                                var var2214: Bool;
-                                if (var2175 >= var2179 - entity.radius * 0.75) {
-                                    var var2186: Float;
+                                var flag36: Bool;
+                                if (value132 >= value133 - entity.radius * 0.75) {
+                                    var value134: Float;
                                     if (hitArea.relativeTo == null) {
-                                        var2186 = hitArea.x;
+                                        value134 = hitArea.x;
                                     } else {
                                         var hitAreaRelativeTo75: Entity;
                                         hitAreaRelativeTo75 = hitArea.relativeTo;
@@ -3626,11 +3626,11 @@ class CollectorSpin extends Power {
                                         cx31 = hitAreaRelativeTo75.cx;
                                         var xr16: Float;
                                         xr16 = hitAreaRelativeTo75.xr;
-                                        var var2191: Float;
-                                        var2191 = cx31 + hitAreaRelativeTo75.xr;
+                                        var value135: Float;
+                                        value135 = cx31 + hitAreaRelativeTo75.xr;
                                         var hitAreaRelativeTo76: Entity;
                                         hitAreaRelativeTo76 = hitArea.relativeTo;
-                                        var2186 = var2191 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
+                                        value134 = value135 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     var entityCx13: Int;
                                     entityCx13 = entity.cx;
@@ -3638,23 +3638,23 @@ class CollectorSpin extends Power {
                                     entityCx14 = entity.cx;
                                     var entityXr7: Float;
                                     entityXr7 = entity.xr;
-                                    var var2203: Float;
-                                    var2203 = entityCx14 + entity.xr;
+                                    var value136: Float;
+                                    value136 = entityCx14 + entity.xr;
                                     var hitAreaWidPx20: Float;
                                     hitAreaWidPx20 = hitArea.widPx;
-                                    var var2209: Float;
-                                    var2209 = var2186 + hitArea.widPx * 0.5;
+                                    var value137: Float;
+                                    value137 = value134 + hitArea.widPx * 0.5;
                                     var entityRadius8: Float;
                                     entityRadius8 = entity.radius;
-                                    var2214 = var2203 * 24.0 < var2209 + entity.radius * 0.75;
+                                    flag36 = value136 * 24.0 < value137 + entity.radius * 0.75;
                                 } else {
-                                    var2214 = false;
+                                    flag36 = false;
                                 }
-                                var var2272: Bool;
-                                if (var2214) {
-                                    var var2217: Float;
+                                var flag37: Bool;
+                                if (flag36) {
+                                    var value138: Float;
                                     if (hitArea.relativeTo == null) {
-                                        var2217 = hitArea.y;
+                                        value138 = hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo77: Entity;
                                         hitAreaRelativeTo77 = hitArea.relativeTo;
@@ -3667,11 +3667,11 @@ class CollectorSpin extends Power {
                                             cy53 = hitAreaRelativeTo78.cy;
                                             var yr27: Float;
                                             yr27 = hitAreaRelativeTo78.yr;
-                                            var var2231: Float;
-                                            var2231 = cy53 + hitAreaRelativeTo78.yr;
+                                            var value139: Float;
+                                            value139 = cy53 + hitAreaRelativeTo78.yr;
                                             var hitAreaRelativeTo79: Entity;
                                             hitAreaRelativeTo79 = hitArea.relativeTo;
-                                            var2217 = var2231 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value138 = value139 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var hitAreaRelativeTo80: Entity;
                                             hitAreaRelativeTo80 = hitArea.relativeTo;
@@ -3681,11 +3681,11 @@ class CollectorSpin extends Power {
                                             cy55 = hitAreaRelativeTo80.cy;
                                             var yr28: Float;
                                             yr28 = hitAreaRelativeTo80.yr;
-                                            var var2245: Float;
-                                            var2245 = cy55 + hitAreaRelativeTo80.yr;
+                                            var value140: Float;
+                                            value140 = cy55 + hitAreaRelativeTo80.yr;
                                             var hei15: Float;
                                             hei15 = hitAreaRelativeTo80.hei;
-                                            var2217 = var2245 * 24.0 - hitAreaRelativeTo80.hei * 0.5 + hitArea.y;
+                                            value138 = value140 * 24.0 - hitAreaRelativeTo80.hei * 0.5 + hitArea.y;
                                         }
                                     }
                                     var entityCy11: Int;
@@ -3694,26 +3694,26 @@ class CollectorSpin extends Power {
                                     entityCy12 = entity.cy;
                                     var entityYr6: Float;
                                     entityYr6 = entity.yr;
-                                    var var2259: Float;
-                                    var2259 = (entityCy12 + entity.yr) * 24.0;
+                                    var value141: Float;
+                                    value141 = (entityCy12 + entity.yr) * 24.0;
                                     var entityHei10: Float;
                                     entityHei10 = entity.hei;
-                                    var var2263: Float;
-                                    var2263 = var2259 - entity.hei * 0.5;
+                                    var value142: Float;
+                                    value142 = value141 - entity.hei * 0.5;
                                     var hitAreaHeiPx7: Float;
                                     hitAreaHeiPx7 = hitArea.heiPx;
-                                    var var2267: Float;
-                                    var2267 = var2217 - hitArea.heiPx * 0.5;
+                                    var value143: Float;
+                                    value143 = value138 - hitArea.heiPx * 0.5;
                                     var entityRadius9: Float;
                                     entityRadius9 = entity.radius;
-                                    var2272 = var2263 >= var2267 - entity.radius * 0.75;
+                                    flag37 = value142 >= value143 - entity.radius * 0.75;
                                 } else {
-                                    var2272 = false;
+                                    flag37 = false;
                                 }
-                                if (var2272) {
-                                    var var2275: Float;
+                                if (flag37) {
+                                    var value144: Float;
                                     if (hitArea.relativeTo == null) {
-                                        var2275 = hitArea.y;
+                                        value144 = hitArea.y;
                                     } else {
                                         var hitAreaRelativeTo81: Entity;
                                         hitAreaRelativeTo81 = hitArea.relativeTo;
@@ -3726,11 +3726,11 @@ class CollectorSpin extends Power {
                                             cy57 = hitAreaRelativeTo82.cy;
                                             var yr29: Float;
                                             yr29 = hitAreaRelativeTo82.yr;
-                                            var var2289: Float;
-                                            var2289 = cy57 + hitAreaRelativeTo82.yr;
+                                            var value145: Float;
+                                            value145 = cy57 + hitAreaRelativeTo82.yr;
                                             var hitAreaRelativeTo83: Entity;
                                             hitAreaRelativeTo83 = hitArea.relativeTo;
-                                            var2275 = var2289 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
+                                            value144 = value145 * 24.0 - hitArea.relativeTo.hei * 0.5 + hitArea.y;
                                         } else {
                                             var hitAreaRelativeTo84: Entity;
                                             hitAreaRelativeTo84 = hitArea.relativeTo;
@@ -3740,11 +3740,11 @@ class CollectorSpin extends Power {
                                             cy59 = hitAreaRelativeTo84.cy;
                                             var yr30: Float;
                                             yr30 = hitAreaRelativeTo84.yr;
-                                            var var2303: Float;
-                                            var2303 = cy59 + hitAreaRelativeTo84.yr;
+                                            var value146: Float;
+                                            value146 = cy59 + hitAreaRelativeTo84.yr;
                                             var hei16: Float;
                                             hei16 = hitAreaRelativeTo84.hei;
-                                            var2275 = var2303 * 24.0 - hitAreaRelativeTo84.hei * 0.5 + hitArea.y;
+                                            value144 = value146 * 24.0 - hitAreaRelativeTo84.hei * 0.5 + hitArea.y;
                                         }
                                     }
                                     var entityCy13: Int;
@@ -3753,33 +3753,33 @@ class CollectorSpin extends Power {
                                     entityCy14 = entity.cy;
                                     var entityYr7: Float;
                                     entityYr7 = entity.yr;
-                                    var var2317: Float;
-                                    var2317 = (entityCy14 + entity.yr) * 24.0;
+                                    var value147: Float;
+                                    value147 = (entityCy14 + entity.yr) * 24.0;
                                     var entityHei11: Float;
                                     entityHei11 = entity.hei;
-                                    var var2321: Float;
-                                    var2321 = var2317 - entity.hei * 0.5;
+                                    var value148: Float;
+                                    value148 = value147 - entity.hei * 0.5;
                                     var hitAreaHeiPx8: Float;
                                     hitAreaHeiPx8 = hitArea.heiPx;
-                                    var var2325: Float;
-                                    var2325 = var2275 + hitArea.heiPx * 0.5;
+                                    var value149: Float;
+                                    value149 = value144 + hitArea.heiPx * 0.5;
                                     var entityRadius10: Float;
                                     entityRadius10 = entity.radius;
-                                    var1702 = var2321 < var2325 + entity.radius * 0.75;
+                                    flag31 = value148 < value149 + entity.radius * 0.75;
                                 } else {
-                                    var1702 = false;
+                                    flag31 = false;
                                 }
                             }
                         }
                     }
-                    if (var1702 && this.owner.cy >= entity.cy) {
+                    if (flag31 && this.owner.cy >= entity.cy) {
                         var owner6: Entity;
                         owner6 = this.owner;
                         var item9: tool.InventItem;
                         item9 = this.item;
-                        var var2338: Rows.ItemRow2;
+                        var itemData6: Rows.ItemRow2;
                         if (this.item == null) {
-                            var2338 = null;
+                            itemData6 = null;
                         } else {
                             var item10: tool.InventItem;
                             item10 = this.item;
@@ -3790,123 +3790,123 @@ class CollectorSpin extends Power {
                                 kind7 = item10.kind;
                                 switch (kind7) {
                                     case Weapon(enumParam2612):
-                                        var21 = enumParam2612;
+                                        enumParam = enumParam2612;
                                     case Active(enumParam2613):
-                                        var21 = enumParam2613;
+                                        enumParam = enumParam2613;
                                     case Talisman(enumParam2614):
-                                        var21 = enumParam2614;
+                                        enumParam = enumParam2614;
                                     case BagItem(enumParam2615):
-                                        var21 = enumParam2615;
+                                        enumParam = enumParam2615;
                                     case __D_Passive:
-                                        var21 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam2616):
-                                        var21 = enumParam2616;
+                                        enumParam = enumParam2616;
                                     case PreciousLoot(enumParam2617):
-                                        var21 = enumParam2617;
+                                        enumParam = enumParam2617;
                                     case Meta(enumParam2618):
-                                        var21 = enumParam2618;
+                                        enumParam = enumParam2618;
                                     case Perk(enumParam2619):
-                                        var21 = enumParam2619;
+                                        enumParam = enumParam2619;
                                     case Skin(enumParam2620):
-                                        var21 = enumParam2620;
+                                        enumParam = enumParam2620;
                                     case Head(enumParam2621):
-                                        var21 = enumParam2621;
+                                        enumParam = enumParam2621;
                                     case Aspect(enumParam2622):
-                                        var21 = enumParam2622;
+                                        enumParam = enumParam2622;
                                     case BossRushStatueUnlock(enumParam2623):
-                                        var21 = enumParam2623;
+                                        enumParam = enumParam2623;
                                 }
                                 var byId5: haxe.ds.StringMap<Dynamic>;
                                 byId5 = dataItem6.byId;
-                                item10._itemData = dataItem6.byId.get(var21);
+                                item10._itemData = dataItem6.byId.get(enumParam);
                             }
-                            var2338 = (cast item10._itemData);
+                            itemData6 = (cast item10._itemData);
                         }
                         var props5: Rows.ItemRowProps;
-                        props5 = var2338.props;
+                        props5 = itemData6.props;
                         var propsDps2: Dynamic;
-                        propsDps2 = var2338.props.dps;
-                        var var2366: Float;
+                        propsDps2 = itemData6.props.dps;
+                        var propsDps6: Float;
                         var rnd2: libs.Rand = null;
                         var avg2: Bool = false;
                         if (propsDps2 == null) {
-                            var2366 = 0.0;
+                            propsDps6 = 0.0;
                         } else {
                             var typeof4: Type.ValueType;
                             typeof4 = Type.typeof(propsDps2);
                             switch (typeof4) {
                                 case TInt, TFloat:
-                                    var2366 = cast(propsDps2, Float);
+                                    propsDps6 = cast(propsDps2, Float);
                                 case TBool:
-                                    var2366 = (cast(propsDps2, Bool) == true ? 1.0 : 0.0);
+                                    propsDps6 = (cast(propsDps2, Bool) == true ? 1.0 : 0.0);
                                 case TClass(var2374):
                                     if (var2374 != hl.types.ArrayBase) {
                                         if (var2374 != String) {
-                                            var2366 = 0.0;
+                                            propsDps6 = 0.0;
                                         } else {
-                                            var var2495: String = (propsDps2 == null ? null : Std.string(propsDps2));
-                                            var21 = var2495.substr(1, 999);
-                                            var2366 = cast(Std.parseInt("0x" + var21), Int);
+                                            var propsDps7: String = (propsDps2 == null ? null : Std.string(propsDps2));
+                                            enumParam = propsDps7.substr(1, 999);
+                                            propsDps6 = cast(Std.parseInt("0x" + enumParam), Int);
                                         }
                                     } else {
-                                        var var2378: Array<Float>;
-                                        var2378 = propsDps2;
-                                        if (var2378.length == 1) {
+                                        var propsDps8: Array<Float>;
+                                        propsDps8 = propsDps2;
+                                        if (propsDps8.length == 1) {
                                             if (!avg2 && !Cdb.NO_RANDOM) {
-                                                var var2391: Float;
-                                                var2391 = var2378[0];
-                                                var var2400: Float;
+                                                var propsDp5: Float;
+                                                propsDp5 = propsDps8[0];
+                                                var value150: Float;
                                                 if (rnd2 == null) {
-                                                    var2400 = 0.9 + Math.random() * 0.20000000000000007;
+                                                    value150 = 0.9 + Math.random() * 0.20000000000000007;
                                                 } else {
                                                     var seed4: Float;
                                                     seed4 = rnd2.seed;
-                                                    var var2405: Float;
-                                                    var2405 = (rnd2.seed * 16807.0) % 2147483647.0;
-                                                    rnd2.seed = var2405;
-                                                    var2400 = 0.9 + ((Std.int(var2405) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                                    var seed7: Float;
+                                                    seed7 = (rnd2.seed * 16807.0) % 2147483647.0;
+                                                    rnd2.seed = seed7;
+                                                    value150 = 0.9 + ((Std.int(seed7) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                                 }
-                                                var var2418: Float;
-                                                var2418 = var2391 * var2400;
+                                                var value151: Float;
+                                                value151 = propsDp5 * value150;
                                                 var typeof5: Type.ValueType;
-                                                typeof5 = Type.typeof(var2378[0]);
-                                                var var2427: Type.ValueType;
-                                                var2427 = Type.ValueType.TInt;
-                                                var var2434: Float = (typeof5 == var2427 ? Std.int((var2418 > 0.0 ? var2418 + 0.5 : (var2418 < 0.0 ? var2418 - 0.5 : 0.0))) : var2418);
-                                                var2366 = var2434;
+                                                typeof5 = Type.typeof(propsDps8[0]);
+                                                var tInt2: Type.ValueType;
+                                                tInt2 = Type.ValueType.TInt;
+                                                var value152: Float = (typeof5 == tInt2 ? Std.int((value151 > 0.0 ? value151 + 0.5 : (value151 < 0.0 ? value151 - 0.5 : 0.0))) : value151);
+                                                propsDps6 = value152;
                                             } else {
-                                                var2366 = var2378[0];
+                                                propsDps6 = propsDps8[0];
                                             }
                                         } else {
                                             if (avg2) {
-                                                var2366 = (var2378[0] + var2378[1]) * 0.5;
+                                                propsDps6 = (propsDps8[0] + propsDps8[1]) * 0.5;
                                             } else {
                                                 if (rnd2 == null) {
-                                                    var var2452: Float;
-                                                    var2452 = var2378[0];
-                                                    var var2458: Float;
-                                                    var2458 = var2378[1];
-                                                    var2366 = var2452 + Math.random() * (var2458 - var2452);
+                                                    var propsDp6: Float;
+                                                    propsDp6 = propsDps8[0];
+                                                    var propsDp7: Float;
+                                                    propsDp7 = propsDps8[1];
+                                                    propsDps6 = propsDp6 + Math.random() * (propsDp7 - propsDp6);
                                                 } else {
-                                                    var var2468: Float;
-                                                    var2468 = var2378[0];
+                                                    var propsDp8: Float;
+                                                    propsDp8 = propsDps8[0];
                                                     var seed5: Float;
                                                     seed5 = rnd2.seed;
-                                                    var var2476: Float;
-                                                    var2476 = (rnd2.seed * 16807.0) % 2147483647.0;
-                                                    rnd2.seed = var2476;
-                                                    var2366 = var2468 + ((Std.int(var2476) & 1073741823) : Int) % 10007 / 10007.0 * (var2378[1] - var2468);
+                                                    var seed8: Float;
+                                                    seed8 = (rnd2.seed * 16807.0) % 2147483647.0;
+                                                    rnd2.seed = seed8;
+                                                    propsDps6 = propsDp8 + ((Std.int(seed8) & 1073741823) : Int) % 10007 / 10007.0 * (propsDps8[1] - propsDp8);
                                                 }
                                             }
                                         }
                                     }
                                 default:
-                                    var2366 = 0.0;
+                                    propsDps6 = 0.0;
                             }
                         }
-                        var var2504: Rows.ItemRow2;
+                        var itemData7: Rows.ItemRow2;
                         if (this.item == null) {
-                            var2504 = null;
+                            itemData7 = null;
                         } else {
                             var item11: tool.InventItem;
                             item11 = this.item;
@@ -3917,41 +3917,41 @@ class CollectorSpin extends Power {
                                 kind8 = item11.kind;
                                 switch (kind8) {
                                     case Weapon(enumParam2624):
-                                        var21 = enumParam2624;
+                                        enumParam = enumParam2624;
                                     case Active(enumParam2625):
-                                        var21 = enumParam2625;
+                                        enumParam = enumParam2625;
                                     case Talisman(enumParam2626):
-                                        var21 = enumParam2626;
+                                        enumParam = enumParam2626;
                                     case BagItem(enumParam2627):
-                                        var21 = enumParam2627;
+                                        enumParam = enumParam2627;
                                     case __D_Passive:
-                                        var21 = null;
+                                        enumParam = null;
                                     case Consumable(enumParam2628):
-                                        var21 = enumParam2628;
+                                        enumParam = enumParam2628;
                                     case PreciousLoot(enumParam2629):
-                                        var21 = enumParam2629;
+                                        enumParam = enumParam2629;
                                     case Meta(enumParam2630):
-                                        var21 = enumParam2630;
+                                        enumParam = enumParam2630;
                                     case Perk(enumParam2631):
-                                        var21 = enumParam2631;
+                                        enumParam = enumParam2631;
                                     case Skin(enumParam2632):
-                                        var21 = enumParam2632;
+                                        enumParam = enumParam2632;
                                     case Head(enumParam2633):
-                                        var21 = enumParam2633;
+                                        enumParam = enumParam2633;
                                     case Aspect(enumParam2634):
-                                        var21 = enumParam2634;
+                                        enumParam = enumParam2634;
                                     case BossRushStatueUnlock(enumParam2635):
-                                        var21 = enumParam2635;
+                                        enumParam = enumParam2635;
                                 }
                                 var byId6: haxe.ds.StringMap<Dynamic>;
                                 byId6 = dataItem7.byId;
-                                item11._itemData = dataItem7.byId.get(var21);
+                                item11._itemData = dataItem7.byId.get(enumParam);
                             }
-                            var2504 = (cast item11._itemData);
+                            itemData7 = (cast item11._itemData);
                         }
                         var props6: Rows.ItemRowProps;
-                        props6 = var2504.props;
-                        atk = tool.atk.AttackUtils.createFromHeroItem(owner6, item9, var2366 * cast(var2504.props.tick, Float));
+                        props6 = itemData7.props;
+                        atk = tool.atk.AttackUtils.createFromHeroItem(owner6, item9, propsDps6 * cast(itemData7.props.tick, Float));
                         atk.dmgMultiplier *= tierDamage;
                         atk.dmgMultiplier += tierDamage;
                         tool.atk.AttackUtils.hit(atk, entity);
@@ -3973,13 +3973,13 @@ class CollectorSpin extends Power {
         var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
         var tick: Float = 0.02;
         tick = tick / tierDamage;
-        var var18: String;
+        var enumParam: String;
         if (timeLeft <= 2.0) {
             tick = 0.1;
             var anim: AnimManager = (cast this.owner : en.Hero).spr.get_anim();
-            var var13: Rows.ItemRow2;
+            var itemData: Rows.ItemRow2;
             if (this.item == null) {
-                var13 = null;
+                itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
@@ -3990,48 +3990,48 @@ class CollectorSpin extends Power {
                     kind2 = item3.kind;
                     switch (kind2) {
                         case Weapon(enumParam235):
-                            var18 = enumParam235;
+                            enumParam = enumParam235;
                         case Active(enumParam236):
-                            var18 = enumParam236;
+                            enumParam = enumParam236;
                         case Talisman(enumParam237):
-                            var18 = enumParam237;
+                            enumParam = enumParam237;
                         case BagItem(enumParam238):
-                            var18 = enumParam238;
+                            enumParam = enumParam238;
                         case __D_Passive:
-                            var18 = null;
+                            enumParam = null;
                         case Consumable(enumParam239):
-                            var18 = enumParam239;
+                            enumParam = enumParam239;
                         case PreciousLoot(enumParam240):
-                            var18 = enumParam240;
+                            enumParam = enumParam240;
                         case Meta(enumParam241):
-                            var18 = enumParam241;
+                            enumParam = enumParam241;
                         case Perk(enumParam242):
-                            var18 = enumParam242;
+                            enumParam = enumParam242;
                         case Skin(enumParam243):
-                            var18 = enumParam243;
+                            enumParam = enumParam243;
                         case Head(enumParam244):
-                            var18 = enumParam244;
+                            enumParam = enumParam244;
                         case Aspect(enumParam245):
-                            var18 = enumParam245;
+                            enumParam = enumParam245;
                         case BossRushStatueUnlock(enumParam246):
-                            var18 = enumParam246;
+                            enumParam = enumParam246;
                     }
-                    item3._itemData = dataItem.byId.get(var18);
+                    item3._itemData = dataItem.byId.get(enumParam);
                 }
-                var13 = (cast item3._itemData);
+                itemData = (cast item3._itemData);
             }
-            anim.setStateAnimSpeed("atkSpin", (1.0 + tierDamage / cast(var13.props.uses, Int)) * 0.75);
+            anim.setStateAnimSpeed("atkSpin", (1.0 + tierDamage / cast(itemData.props.uses, Int)) * 0.75);
             var cd2: tool.Cooldown = this.cd;
-            var var78: Float = (timeLeft <= 1.0 ? 0.2 : 0.4) * this.cd.baseFps;
-            var var28: Bool;
+            var value: Float = (timeLeft <= 1.0 ? 0.2 : 0.4) * this.cd.baseFps;
+            var flag: Bool;
             if (cd2.fastCheck.exists(-1788870656)) {
-                var28 = true;
+                flag = true;
             } else {
-                var var83: Float;
-                cd2._setF(-1788870656, var78, false);
-                var28 = false;
+                var value2: Float;
+                cd2._setF(-1788870656, value, false);
+                flag = false;
             }
-            if (!var28) {
+            if (!flag) {
                 var owner3: en.Hero;
                 owner3 = (cast this.owner : en.Hero);
                 var owner2: en.Hero;
@@ -4042,20 +4042,20 @@ class CollectorSpin extends Power {
         var cdFx: Bool = this.owner.cd.fastCheck.exists(1375731712);
         var charging: Bool = this.cd.fastCheck.exists(-1967128576);
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var135: Float = tick * this.owner.cd.baseFps;
-        var var43: Bool;
+        var value3: Float = tick * this.owner.cd.baseFps;
+        var flag2: Bool;
         if (ownerCd.fastCheck.exists(1375731712)) {
-            var43 = true;
+            flag2 = true;
         } else {
-            ownerCd._setF(1375731712, var135, false);
-            var43 = false;
+            ownerCd._setF(1375731712, value3, false);
+            flag2 = false;
         }
-        if (!var43 && !this.cd.fastCheck.exists(-1967128576)) {
-            var var168: Int = this.fxTick + (tierDamage - 1);
+        if (!flag2 && !this.cd.fastCheck.exists(-1967128576)) {
+            var n: Int = this.fxTick + (tierDamage - 1);
             this.fxTick = this.fxTick + (tierDamage - 1);
-            var var170: Rows.ItemRow2;
+            var itemData2: Rows.ItemRow2;
             if (this.item == null) {
-                var170 = null;
+                itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
@@ -4066,45 +4066,45 @@ class CollectorSpin extends Power {
                     kind3 = item4.kind;
                     switch (kind3) {
                         case Weapon(enumParam247):
-                            var18 = enumParam247;
+                            enumParam = enumParam247;
                         case Active(enumParam248):
-                            var18 = enumParam248;
+                            enumParam = enumParam248;
                         case Talisman(enumParam249):
-                            var18 = enumParam249;
+                            enumParam = enumParam249;
                         case BagItem(enumParam250):
-                            var18 = enumParam250;
+                            enumParam = enumParam250;
                         case __D_Passive:
-                            var18 = null;
+                            enumParam = null;
                         case Consumable(enumParam251):
-                            var18 = enumParam251;
+                            enumParam = enumParam251;
                         case PreciousLoot(enumParam252):
-                            var18 = enumParam252;
+                            enumParam = enumParam252;
                         case Meta(enumParam253):
-                            var18 = enumParam253;
+                            enumParam = enumParam253;
                         case Perk(enumParam254):
-                            var18 = enumParam254;
+                            enumParam = enumParam254;
                         case Skin(enumParam255):
-                            var18 = enumParam255;
+                            enumParam = enumParam255;
                         case Head(enumParam256):
-                            var18 = enumParam256;
+                            enumParam = enumParam256;
                         case Aspect(enumParam257):
-                            var18 = enumParam257;
+                            enumParam = enumParam257;
                         case BossRushStatueUnlock(enumParam258):
-                            var18 = enumParam258;
+                            enumParam = enumParam258;
                     }
-                    item4._itemData = dataItem2.byId.get(var18);
+                    item4._itemData = dataItem2.byId.get(enumParam);
                 }
-                var170 = (cast item4._itemData);
+                itemData2 = (cast item4._itemData);
             }
-            var isBlueFx: Bool = var168 >= (cast(var170.props.uses, Int) : Int) - 1;
+            var isBlueFx: Bool = n >= (cast(itemData2.props.uses, Int) : Int) - 1;
             if (isBlueFx) {
                 this.fxTick = 0;
             }
             var fx2: Fx = this.owner._level.fx;
             var owner4: Entity = this.owner;
-            var var48: Rows.ItemRow2;
+            var itemData3: Rows.ItemRow2;
             if (this.item == null) {
-                var48 = null;
+                itemData3 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
@@ -4115,37 +4115,37 @@ class CollectorSpin extends Power {
                     kind4 = item5.kind;
                     switch (kind4) {
                         case Weapon(enumParam259):
-                            var18 = enumParam259;
+                            enumParam = enumParam259;
                         case Active(enumParam260):
-                            var18 = enumParam260;
+                            enumParam = enumParam260;
                         case Talisman(enumParam261):
-                            var18 = enumParam261;
+                            enumParam = enumParam261;
                         case BagItem(enumParam262):
-                            var18 = enumParam262;
+                            enumParam = enumParam262;
                         case __D_Passive:
-                            var18 = null;
+                            enumParam = null;
                         case Consumable(enumParam263):
-                            var18 = enumParam263;
+                            enumParam = enumParam263;
                         case PreciousLoot(enumParam264):
-                            var18 = enumParam264;
+                            enumParam = enumParam264;
                         case Meta(enumParam265):
-                            var18 = enumParam265;
+                            enumParam = enumParam265;
                         case Perk(enumParam266):
-                            var18 = enumParam266;
+                            enumParam = enumParam266;
                         case Skin(enumParam267):
-                            var18 = enumParam267;
+                            enumParam = enumParam267;
                         case Head(enumParam268):
-                            var18 = enumParam268;
+                            enumParam = enumParam268;
                         case Aspect(enumParam269):
-                            var18 = enumParam269;
+                            enumParam = enumParam269;
                         case BossRushStatueUnlock(enumParam270):
-                            var18 = enumParam270;
+                            enumParam = enumParam270;
                     }
-                    item5._itemData = dataItem3.byId.get(var18);
+                    item5._itemData = dataItem3.byId.get(enumParam);
                 }
-                var48 = (cast item5._itemData);
+                itemData3 = (cast item5._itemData);
             }
-            fx2.spinner(owner4, cast(var48.props.width, Float) / 2.0 * 24.0, isBlueFx);
+            fx2.spinner(owner4, cast(itemData3.props.width, Float) / 2.0 * 24.0, isBlueFx);
         }
     }
 

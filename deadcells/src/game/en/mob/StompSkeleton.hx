@@ -49,10 +49,10 @@ class StompSkeleton extends en.Mob {
         super.init();
         if (this.cd.fastCheck.exists(142606336)) {
             this.stopHellStomp();
-            var map2: LevelMap = this._level.map;
+            var map: LevelMap = this._level.map;
             var cx2: Int = this.cx;
-            var groundY: Int = map2.getGroundY(cx2, this.cy);
-            var pf: Platform = map2.platformGrid[cx2 + groundY * map2.wid];
+            var groundY: Int = map.getGroundY(cx2, this.cy);
+            var pf: Platform = map.platformGrid[cx2 + groundY * map.wid];
             super.setPosCase(this.cx, pf.walkY, null, null);
         }
     }
@@ -64,19 +64,19 @@ class StompSkeleton extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/StompSkeleton0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
-        if (var18) {
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        var flag2: Bool;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        if (flag) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
@@ -84,18 +84,18 @@ class StompSkeleton extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
-        var var26: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
-        var var28: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
-        if (var18) {
+        var flag: Bool;
+        var value: LevelMap;
+        var cx: Int;
+        var cy: Int;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
+        if (flag) {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
@@ -126,11 +126,11 @@ class StompSkeleton extends en.Mob {
         this.stopMove();
         this.consecutiveStompCount = en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS;
         this.cd._setF(142606336, 99999.0 * this.cd.baseFps, false);
-        var play2: AnimManager = this.spr.get_anim().play("atkLoad", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.5;
+        var play: AnimManager = this.spr.get_anim().play("atkLoad", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 0.5;
         }
-        play2.play("atk", 1, true);
+        play.play("atk", 1, true);
         this.lockAiS(99999.0);
         this.hasGravity = false;
         this.setDepth(Const.DP_FOREGROUND);
@@ -141,11 +141,11 @@ class StompSkeleton extends en.Mob {
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("jump");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a.addFrontRect(inf.radius, 3.0, null, null, null);
-        a.dynOnExecute = function(__lam0: Float): Void {
+        a.dynOnExecute = function(value: Float): Void {
             a.playReleaseSfx(null, null);
             var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
-            var aTarget2: Entity = this.aTarget;
-            mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf.props.distance, Float), 0.5, 1.2, false);
+            var aTarget: Entity = this.aTarget;
+            mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) * cast(inf.props.distance, Float), 0.5, 1.2, false);
             this.cd._setF(562036736, 2.0 * this.cd.baseFps, false);
             this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         };
@@ -156,8 +156,8 @@ class StompSkeleton extends en.Mob {
         super.fixedUpdate();
         var dead: Bool;
         if (this.aTarget != null) {
-            var aTarget2: Entity = this.aTarget;
-            dead = !(aTarget2.life > 0 && !aTarget2.destroyed);
+            var aTarget: Entity = this.aTarget;
+            dead = !(aTarget.life > 0 && !aTarget.destroyed);
         } else {
             dead = true;
         }
@@ -227,9 +227,9 @@ class StompSkeleton extends en.Mob {
                     this.cd._unsetK(144703488);
                     super.cancelVelocities();
                     this.consecutiveStompCount--;
-                    var play2: AnimManager = this.spr.get_anim().play("atkLand", null, null);
-                    if (!play2.destroyed && play2.stack.length > 0) {
-                        play2.stack[play2.stack.length - 1].speed = this.consecutiveStompCount == 0 ? 1.0 : 3.0;
+                    var play: AnimManager = this.spr.get_anim().play("atkLand", null, null);
+                    if (!play.destroyed && play.stack.length > 0) {
+                        play.stack[play.stack.length - 1].speed = this.consecutiveStompCount == 0 ? 1.0 : 3.0;
                     }
                     if (this.consecutiveStompCount > 0) {
                         var anim: AnimManager = this.spr.get_anim();
@@ -305,32 +305,32 @@ class StompSkeleton extends en.Mob {
         if (this._team == null) {
             e = null;
         } else {
-            var var33: tool.Team = this._team;
-            e = var33.opponentsIterator.reset(var33);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
-            var var38: Float;
-            var38 = (e1.cx + e1.xr) * 24.0;
-            var var46: Float;
-            var46 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-            var var77: Bool;
-            if ((var38 - x) * (var38 - x) + (var46 - y) * (var46 - y) <= 2304.0) {
+            var value: Float;
+            value = (e1.cx + e1.xr) * 24.0;
+            var value2: Float;
+            value2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var flag: Bool;
+            if ((value - x) * (value - x) + (value2 - y) * (value2 - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e1.cd;
-                var var56: Int = 2084569088 | (this.__uid & 2097151);
-                var var59: Float = 0.5 * e1.cd.baseFps;
-                var var25: Bool;
-                if (e1Cd.fastCheck.exists(var56)) {
-                    var25 = true;
+                var n: Int = 2084569088 | (this.__uid & 2097151);
+                var value3: Float = 0.5 * e1.cd.baseFps;
+                var flag2: Bool;
+                if (e1Cd.fastCheck.exists(n)) {
+                    flag2 = true;
                 } else {
-                    e1Cd._setF(var56, var59, false);
-                    var25 = false;
+                    e1Cd._setF(n, value3, false);
+                    flag2 = false;
                 }
-                var77 = !var25;
+                flag = !flag2;
             } else {
-                var77 = false;
+                flag = false;
             }
-            if (var77) {
+            if (flag) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, null);
                 a.addTag(7);
                 a.addTag(9);
@@ -352,10 +352,10 @@ class StompSkeleton extends en.Mob {
         if (this.moveTargetReached) {
             return;
         }
-        var var17: Float = (this.cx + this.xr) * 24.0;
-        var var22: Float = (this.cy + this.yr) * 24.0;
+        var value: Float = (this.cx + this.xr) * 24.0;
+        var value2: Float = (this.cy + this.yr) * 24.0;
         var moveTargetX2: Float = this.moveTargetX;
-        if (Math.sqrt((var17 - moveTargetX2) * (var17 - moveTargetX2) + (var22 - this.moveTargetY) * (var22 - this.moveTargetY)) < 2.0) {
+        if (Math.sqrt((value - moveTargetX2) * (value - moveTargetX2) + (value2 - this.moveTargetY) * (value2 - this.moveTargetY)) < 2.0) {
             this.moveTargetReached = true;
             return;
         }

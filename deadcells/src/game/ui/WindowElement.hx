@@ -40,8 +40,8 @@ class WindowElement {
     }
 
     public function reflow(): Void {
-        var win2: Window = this.win;
-        this.contentWrapper.set_minWidth(this.contentWrapper.set_maxWidth(Std.int(Std.int(win2.uMaxWid * win2.get_pixelScale()))));
+        var win: Window = this.win;
+        this.contentWrapper.set_minWidth(this.contentWrapper.set_maxWidth(Std.int(Std.int(win.uMaxWid * win.get_pixelScale()))));
         this.contentWrapper.reflow();
     }
 }

@@ -24,9 +24,9 @@ class ThrownRock extends en.Bullet {
     }
 
     public override function playBlockSound(): Void {
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var loader2 = hxd.Res.get_loader();
-        lAudio2.playEventAt(loader2.loadCache("sfx/env/rock_impact1.wav", hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        var lAudio: LevelAudio = this._level.lAudio;
+        var loader = hxd.Res.get_loader();
+        lAudio.playEventAt(loader.loadCache("sfx/env/rock_impact1.wav", hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public override function init(): Void {
@@ -36,9 +36,9 @@ class ThrownRock extends en.Bullet {
     public override function initAmmo(a: en.loot.Ammo): Void {
         super.initAmmo(a);
         a.sprScaleX = this.sprScaleX;
-        var dir2: Float = this.dir;
+        var dir: Float = this.dir;
         var sprScaleY2: Float = this.sprScaleY;
-        a.sprScaleY = dir2 * sprScaleY2;
+        a.sprScaleY = dir * sprScaleY2;
         a.baseAng += this.dir * 0.25;
         var sprPivot: SpritePivot = a.spr.pivot;
         sprPivot.centerFactorX = 0.68;
@@ -53,8 +53,8 @@ class ThrownRock extends en.Bullet {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         this.sprScaleX = this.sprScaleY = 1.0;
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "groundPart1");
+        var spr: HSprite = this.spr;
+                spr.set(null, "groundPart1");
         this.rot = this.spr.rotation;
     }
 

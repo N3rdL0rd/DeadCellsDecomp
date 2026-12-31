@@ -27,8 +27,8 @@ class EtheralDoor extends en.inter.Door {
     public var opacity: Float = 1.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, xr: Float, ii: tool.InventItem) {
-        var var19: String;
-        var var72: Float;
+        var enumParam: String;
+        var scaleHeroLifeToTier: Float;
         super(lvl, x, y);
         if (!Math.isNaN(xr)) {
             this.xr = xr;
@@ -38,48 +38,48 @@ class EtheralDoor extends en.inter.Door {
         super.set_closed(true);
         super.set_breakable(true);
         this.item = ii;
-        var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
+        var item: tool.InventItem = this.item;
+        if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            switch (kind2) {
+            var kind: tool.InventItemKind = item.kind;
+            switch (kind) {
                 case Weapon(enumParam148):
-                    var19 = enumParam148;
+                    enumParam = enumParam148;
                 case Active(enumParam149):
-                    var19 = enumParam149;
+                    enumParam = enumParam149;
                 case Talisman(enumParam150):
-                    var19 = enumParam150;
+                    enumParam = enumParam150;
                 case BagItem(enumParam151):
-                    var19 = enumParam151;
+                    enumParam = enumParam151;
                 case __D_Passive:
-                    var19 = null;
+                    enumParam = null;
                 case Consumable(enumParam152):
-                    var19 = enumParam152;
+                    enumParam = enumParam152;
                 case PreciousLoot(enumParam153):
-                    var19 = enumParam153;
+                    enumParam = enumParam153;
                 case Meta(enumParam154):
-                    var19 = enumParam154;
+                    enumParam = enumParam154;
                 case Perk(enumParam155):
-                    var19 = enumParam155;
+                    enumParam = enumParam155;
                 case Skin(enumParam156):
-                    var19 = enumParam156;
+                    enumParam = enumParam156;
                 case Head(enumParam157):
-                    var19 = enumParam157;
+                    enumParam = enumParam157;
                 case Aspect(enumParam158):
-                    var19 = enumParam158;
+                    enumParam = enumParam158;
                 case BossRushStatueUnlock(enumParam159):
-                    var19 = enumParam159;
+                    enumParam = enumParam159;
             }
-            item3._itemData = dataItem.byId.get(var19);
+            item._itemData = dataItem.byId.get(enumParam);
         }
-        var infos: Rows.ItemRow2 = (cast item3._itemData);
+        var infos: Rows.ItemRow2 = (cast item._itemData);
         var h: en.Hero = pr.Game.ME.hero;
         if (infos != null && infos.props.life != null) {
-            var72 = Const.scaleHeroLifeToTier(cast(infos.props.life, Int), null, h.brutalityTier, h.tacticTier, h.survivalTier);
+            scaleHeroLifeToTier = Const.scaleHeroLifeToTier(cast(infos.props.life, Int), null, h.brutalityTier, h.tacticTier, h.survivalTier);
         } else {
-            var72 = 1.0;
+            scaleHeroLifeToTier = 1.0;
         }
-        super.initLife(var72, null);
+        super.initLife(scaleHeroLifeToTier, null);
         for (d in (cast pr.Level.inlineL41(this._level.entitiesByClass, 19859) : Array<en.inter.door.EtheralDoor>)) {
             if (d != this && d.item == this.item) {
                 d.lastHitDir = -((this.cx + this.xr) * 24.0 < (d.cx + d.xr) * 24.0 ? -1 : 1);
@@ -87,17 +87,17 @@ class EtheralDoor extends en.inter.Door {
             }
         }
         var map2: LevelMap = this._level.map;
-        var var95: Int = this.cx + 1;
+        var n: Int = this.cx + 1;
         var cy2: Int = this.cy;
-        if (!(map2.hasColl(var95, cy2))) {
+        if (!(map2.hasColl(n, cy2))) {
             var etheralDoorSocle: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(pr.Game.ME.hero, this.cx + 1, this.cy, this.item, this);
             etheralDoorSocle.init();
             this.socleRight = etheralDoorSocle;
         }
         var map3: LevelMap = this._level.map;
-        var var120: Int = this.cx - 1;
+        var n2: Int = this.cx - 1;
         var cy3: Int = this.cy;
-        if (!(map3.hasColl(var120, cy3))) {
+        if (!(map3.hasColl(n2, cy3))) {
             var etheralDoorSocle2: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(pr.Game.ME.hero, this.cx - 1, this.cy, this.item, this);
             etheralDoorSocle2.init();
             this.socleLeft = etheralDoorSocle2;
@@ -118,20 +118,20 @@ class EtheralDoor extends en.inter.Door {
             cd2 = this.cd;
             var cd3: tool.Cooldown;
             cd3 = this.cd;
-            var var48: Float;
-            var48 = 1.0 + Math.random() * 2.0;
-            var baseFps2: Float;
-            baseFps2 = cd3.baseFps;
-            var var55: Float;
-            var55 = Math.ffloor(var48 * cd3.baseFps * 1000.0) / 1000.0;
-            var fastCheck2: haxe.ds.IntMap<Dynamic>;
-            fastCheck2 = cd2.fastCheck;
+            var value: Float;
+            value = 1.0 + Math.random() * 2.0;
+            var baseFps: Float;
+            baseFps = cd3.baseFps;
+            var frames: Float;
+            frames = Math.ffloor(value * cd3.baseFps * 1000.0) / 1000.0;
+            var fastCheck: haxe.ds.IntMap<Dynamic>;
+            fastCheck = cd2.fastCheck;
             var get2: tool.Cooldown.ToolCdInst;
             get2 = cd2.fastCheck.get(-1983905792);
-            if (get2 != null && var55 < get2.frames && false) {
+            if (get2 != null && frames < get2.frames && false) {
                 continue;
             }
-            if (var55 <= 0.0 && get2 != null) {
+            if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
                     get2.frames = 0.0;
@@ -139,10 +139,10 @@ class EtheralDoor extends en.inter.Door {
                 }
             } else {
                 if (get2 != null) {
-                    get2.frames = var55;
+                    get2.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(-1983905792, var55);
+                    cdInst = new tool.Cooldown.ToolCdInst(-1983905792, frames);
                     cd2.fastCheck.set(-1983905792, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -159,9 +159,9 @@ class EtheralDoor extends en.inter.Door {
                     if (queen.get_isInTutorialPhase()) {
                         queen.chainComboAttack(true);
                     } else {
-                        var random2: Int;
-                        random2 = Std.random(4);
-                        switch (random2) {
+                        var random: Int;
+                        random = Std.random(4);
+                        switch (random) {
                             case 0:
                                 queen.fallTpSkill.prepare(null);
                             case 1:
@@ -209,51 +209,51 @@ class EtheralDoor extends en.inter.Door {
                 continue;
             }
             if (Std.is(e, en.mob.Boss)) {
-                var var34: Int;
+                var dir: Int;
                 if (e == null) {
-                    var34 = this.dir;
+                    dir = this.dir;
                 } else {
-                    var34 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    dir = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
-                this.lastHitDir = -var34;
+                this.lastHitDir = -dir;
                 this.onDie();
                 return;
             }
-            var var17: LevelMap;
+            var levelMap: LevelMap;
             if (this._level == null) {
-                var17 = null;
+                levelMap = null;
             } else {
-                var17 = this._level.map;
+                levelMap = this._level.map;
             }
-            var var49: Int;
-            var49 = e.cx + e.dir;
+            var n: Int;
+            n = e.cx + e.dir;
             var eCy: Int;
             eCy = e.cy;
-            if (!(var17.hasColl(var49, eCy))) {
+            if (!(levelMap.hasColl(n, eCy))) {
                 e.cx += e.dir;
                 e.xr = (e.dir == 1 ? 0.1 : 0.9);
             } else {
-                var var20: LevelMap;
+                var levelMap2: LevelMap;
                 if (this._level == null) {
-                    var20 = null;
+                    levelMap2 = null;
                 } else {
-                    var20 = this._level.map;
+                    levelMap2 = this._level.map;
                 }
-                var var73: Int;
-                var73 = (e.cx : Int) - (e.dir : Int);
+                var n2: Int;
+                n2 = (e.cx : Int) - (e.dir : Int);
                 var eCy2: Int;
                 eCy2 = e.cy;
-                if (!(var20.hasColl(var73, eCy2))) {
+                if (!(levelMap2.hasColl(n2, eCy2))) {
                     e.cx -= e.dir;
                     e.xr = (e.dir == 1 ? 0.9 : 0.1);
                 } else {
-                    var var96: Int;
+                    var dir2: Int;
                     if (e == null) {
-                        var96 = this.dir;
+                        dir2 = this.dir;
                     } else {
-                        var96 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                        dir2 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
-                    this.lastHitDir = -var96;
+                    this.lastHitDir = -dir2;
                     this.onDie();
                     return;
                 }
@@ -264,16 +264,16 @@ class EtheralDoor extends en.inter.Door {
     public override function updateDoorSkin(): Void {
         super.updateDoorSkin();
         this.side.set_visible(this.spr.visible && this.life > 0);
-        var face2: HSprite = this.face;
-        face2.set(null, this.life <= 0 ? "grenadeDoorBroken" : "grenadeDoor");
+        var face: HSprite = this.face;
+        face.set(null, this.life <= 0 ? "grenadeDoorBroken" : "grenadeDoor");
    }
 
     public override function initGfx(): Void {
         super.initGfx();
         super.initDoorSkin("grenadeDoor", "grenadeDoorSide", "grenadeDoorHinge", null, null, Assets.gameElements);
-        var occlusion2: HSprite = this.occlusion;
-        if (occlusion2 != null && occlusion2.parent != null) {
-            occlusion2.parent.removeChild(occlusion2);
+        var occlusion: HSprite = this.occlusion;
+        if (occlusion != null && occlusion.parent != null) {
+            occlusion.parent.removeChild(occlusion);
         }
         this.gradient.alpha = 0.5;
         this.face.blendMode = h2d.BlendMode.Add;
@@ -295,26 +295,26 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public function shouldOneShot(a: tool.atk.AttackData): Bool {
-        var var12: Entity;
-        var var14: Entity;
-        var var5: en.Bullet;
+        var carrier: Entity;
+        var carrier2: Entity;
+        var carrier3: en.Bullet;
         var trueSource: Entity;
-        var var10: Entity = (a.carrier != null ? a.carrier : a.source);
-        if (var10 != null) {
+        var carrier4: Entity = (a.carrier != null ? a.carrier : a.source);
+        if (carrier4 != null) {
             if (a.carrier != null) {
-                var12 = a.carrier;
+                carrier = a.carrier;
             } else {
-                var12 = a.source;
+                carrier = a.source;
             }
-            var is2: Bool = Std.is(var12, en.Bullet);
+            var is2: Bool = Std.is(carrier, en.Bullet);
             if (is2) {
                 if (a.carrier != null) {
-                    var14 = a.carrier;
+                    carrier2 = a.carrier;
                 } else {
-                    var14 = a.source;
+                    carrier2 = a.source;
                 }
-                var5 = (cast var14 : en.Bullet);
-                trueSource = var5.parent;
+                carrier3 = (cast carrier2 : en.Bullet);
+                trueSource = carrier3.parent;
             } else {
                 trueSource = a.source;
             }
@@ -338,17 +338,17 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var4: Int;
-        var var28: Entity;
+        var dir: Int;
+        var carrier: Entity;
         if (this.shouldOneShot(a)) {
             super.disableBar();
             if (a.carrier != null) {
-                var28 = (a.carrier != null ? a.carrier : a.source);
-                var4 = var28.dir;
+                carrier = (a.carrier != null ? a.carrier : a.source);
+                dir = carrier.dir;
             } else {
-                var4 = a.dirSourceToTarget();
+                dir = a.dirSourceToTarget();
             }
-            this.lastHitDir = var4;
+            this.lastHitDir = dir;
             this.onDie();
         } else {
             if (this._closed && !this.cd._hasSetF(-1535115264, 1.0, false)) {
@@ -368,9 +368,9 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function onDie(): Void {
-        var var41: String;
+        var enumParam: String;
         var a: tool.atk.AttackData;
-        var hero2: en.Hero;
+        var hero: en.Hero;
         var item4: tool.InventItem;
         var item2: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -405,32 +405,32 @@ class EtheralDoor extends en.inter.Door {
         }
         active.setPosCase(this.cx, this.cy, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            var var89: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var var29: Bool;
-            if (var89 == this.lastHitDir) {
-                var var102: Float;
+            var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var flag: Bool;
+            if (dir == this.lastHitDir) {
+                var value: Float;
                 if (e == null) {
-                    var102 = 99999.0;
+                    value = 99999.0;
                 } else {
-                    var var110: Float;
-                    var110 = this.cx + this.xr - (e.cx + e.xr);
-                    var var123: Float;
-                    var123 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    var102 = var110 * var110 + var123 * var123;
+                    var value2: Float;
+                    value2 = this.cx + this.xr - (e.cx + e.xr);
+                    var value3: Float;
+                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    value = value2 * value2 + value3 * value3;
                 }
-                var29 = var102 <= 49.0;
+                flag = value <= 49.0;
             } else {
-                var29 = false;
+                flag = false;
             }
-            var var30: Bool;
-            if (var29) {
-                var var131: Float;
-                var131 = this.cy - e.cy;
-                var30 = (var131 < 0.0 ? -var131 : var131) <= 2.0;
+            var flag2: Bool;
+            if (flag) {
+                var value4: Float;
+                value4 = this.cy - e.cy;
+                flag2 = (value4 < 0.0 ? -value4 : value4) <= 2.0;
             } else {
-                var30 = false;
+                flag2 = false;
             }
-            if (var30 && e.canBeHitBy(this) && e._team == this._level.teamMob) {
+            if (flag2 && e.canBeHitBy(this) && e._team == this._level.teamMob) {
                 e.bump(this.lastHitDir * 0.4, 0.0, null);
                 e.setAffectS(8, 3.0);
                 if (active != null && this.item != null && active.item != null) {
@@ -443,38 +443,38 @@ class EtheralDoor extends en.inter.Door {
                         kind2 = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam267):
-                                var41 = enumParam267;
+                                enumParam = enumParam267;
                             case Active(enumParam268):
-                                var41 = enumParam268;
+                                enumParam = enumParam268;
                             case Talisman(enumParam269):
-                                var41 = enumParam269;
+                                enumParam = enumParam269;
                             case BagItem(enumParam270):
-                                var41 = enumParam270;
+                                enumParam = enumParam270;
                             case __D_Passive:
-                                var41 = null;
+                                enumParam = null;
                             case Consumable(enumParam271):
-                                var41 = enumParam271;
+                                enumParam = enumParam271;
                             case PreciousLoot(enumParam272):
-                                var41 = enumParam272;
+                                enumParam = enumParam272;
                             case Meta(enumParam273):
-                                var41 = enumParam273;
+                                enumParam = enumParam273;
                             case Perk(enumParam274):
-                                var41 = enumParam274;
+                                enumParam = enumParam274;
                             case Skin(enumParam275):
-                                var41 = enumParam275;
+                                enumParam = enumParam275;
                             case Head(enumParam276):
-                                var41 = enumParam276;
+                                enumParam = enumParam276;
                             case Aspect(enumParam277):
-                                var41 = enumParam277;
+                                enumParam = enumParam277;
                             case BossRushStatueUnlock(enumParam278):
-                                var41 = enumParam278;
+                                enumParam = enumParam278;
                         }
-                        item3._itemData = dataItem.byId.get(var41);
+                        item3._itemData = dataItem.byId.get(enumParam);
                     }
                     a = tool.atk.AttackUtils.createFromHeroActive(active, item3._itemData.props.power);
                 } else {
                     if (this.item != null) {
-                        hero2 = pr.Game.ME.hero;
+                        hero = pr.Game.ME.hero;
                         item4 = this.item;
                         item2 = this.item;
                         if (item2._itemData == null) {
@@ -482,35 +482,35 @@ class EtheralDoor extends en.inter.Door {
                             kind3 = item2.kind;
                             switch (kind3) {
                                 case Weapon(enumParam279):
-                                    var41 = enumParam279;
+                                    enumParam = enumParam279;
                                 case Active(enumParam280):
-                                    var41 = enumParam280;
+                                    enumParam = enumParam280;
                                 case Talisman(enumParam281):
-                                    var41 = enumParam281;
+                                    enumParam = enumParam281;
                                 case BagItem(enumParam282):
-                                    var41 = enumParam282;
+                                    enumParam = enumParam282;
                                 case __D_Passive:
-                                    var41 = null;
+                                    enumParam = null;
                                 case Consumable(enumParam283):
-                                    var41 = enumParam283;
+                                    enumParam = enumParam283;
                                 case PreciousLoot(enumParam284):
-                                    var41 = enumParam284;
+                                    enumParam = enumParam284;
                                 case Meta(enumParam285):
-                                    var41 = enumParam285;
+                                    enumParam = enumParam285;
                                 case Perk(enumParam286):
-                                    var41 = enumParam286;
+                                    enumParam = enumParam286;
                                 case Skin(enumParam287):
-                                    var41 = enumParam287;
+                                    enumParam = enumParam287;
                                 case Head(enumParam288):
-                                    var41 = enumParam288;
+                                    enumParam = enumParam288;
                                 case Aspect(enumParam289):
-                                    var41 = enumParam289;
+                                    enumParam = enumParam289;
                                 case BossRushStatueUnlock(enumParam290):
-                                    var41 = enumParam290;
+                                    enumParam = enumParam290;
                             }
-                            item2._itemData = dataItem2.byId.get(var41);
+                            item2._itemData = dataItem2.byId.get(enumParam);
                         }
-                        a = tool.atk.AttackUtils.createFromHeroItem(hero2, item4, item2._itemData.props.power);
+                        a = tool.atk.AttackUtils.createFromHeroItem(hero, item4, item2._itemData.props.power);
                     } else {
                         a = tool.atk.AttackUtils.createFromHero(pr.Game.ME.hero, 1, null);
                     }
@@ -528,11 +528,11 @@ class EtheralDoor extends en.inter.Door {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_etheral_door_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.updateDoorSkin();
-        var var236: Int = (this.lastHitDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var236) {
-            this.onDirChange(var236);
+        var dir2: Int = (this.lastHitDir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var236;
+        @:bypassAccessor this.dir = dir2;
         var tw3: Tweenie = this.tw;
 
         _tween = tw3.create_(function(): Dynamic { return this.opacity; }, function(_setV: Dynamic): Void { this.opacity = cast(_setV, Float); }, null, 0.0, TType.TEase, 250.0);
@@ -544,175 +544,175 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function applyCollisions(): Void {
-        var var8: LevelMap;
+        var levelMap: LevelMap;
         var c: Int;
         var c1: Int;
-        var var11: LevelMap;
-        var var77: Bool;
+        var levelMap2: LevelMap;
+        var flag: Bool;
         var map3: LevelMap;
-        var var94: Int;
-        var var16: Bool;
-        var var20: SpotFlags;
-        var var99: Int;
-        var var104: Bool;
+        var n: Int;
+        var flag2: Bool;
+        var fastSpot: SpotFlags;
+        var n2: Int;
+        var flag3: Bool;
         var map4: LevelMap;
-        var var138: Int;
-        var var141: Bool;
-        var var144: SpotFlags;
-        var var148: Int;
+        var n3: Int;
+        var flag4: Bool;
+        var fastSpot2: SpotFlags;
+        var n4: Int;
         var map5: LevelMap;
-        var var184: Int;
-        var var187: Bool;
-        var var190: SpotFlags;
-        var var194: Int;
-        var var199: Bool;
+        var n5: Int;
+        var flag5: Bool;
+        var fastSpot3: SpotFlags;
+        var n6: Int;
+        var flag6: Bool;
         var map6: LevelMap;
-        var var234: Int;
-        var var237: Bool;
-        var var240: SpotFlags;
-        var var244: Int;
+        var n7: Int;
+        var flag7: Bool;
+        var fastSpot4: SpotFlags;
+        var n8: Int;
         var map7: LevelMap;
-        var var275: Int;
-        var var278: Bool;
-        var var281: SpotFlags;
-        var var285: Int;
-        var var291: Bool;
+        var n9: Int;
+        var flag8: Bool;
+        var fastSpot5: SpotFlags;
+        var n10: Int;
+        var flag9: Bool;
         var map8: LevelMap;
-        var var310: Int;
-        var var313: Bool;
-        var var316: SpotFlags;
-        var var320: Int;
-        var var5: Int = Std.int(this.hei / 24.0);
-        for (d in 0...var5) {
+        var n11: Int;
+        var flag10: Bool;
+        var fastSpot6: SpotFlags;
+        var n12: Int;
+        var n13: Int = Std.int(this.hei / 24.0);
+        for (d in 0...n13) {
             if (this._level == null) {
-                var8 = null;
+                levelMap = null;
             } else {
-                var8 = this._level.map;
+                levelMap = this._level.map;
             }
-            c = var8.collisions[this.cx + (this.cy - d) * var8.wid];
+            c = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
             c1 = c & -3;
             c1 = (this._closed ? c1 | 1 : c1 & -2);
             c1 = c1 & -5;
             c1 = c1 | 32;
             c = c1;
             if (this._level == null) {
-                var11 = null;
+                levelMap2 = null;
             } else {
-                var11 = this._level.map;
+                levelMap2 = this._level.map;
             }
-            var11.collisions[this.cx + (this.cy - d) * var11.wid] = c1;
+            levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c1;
         }
         var map2: LevelMap = this._level.map;
         var cx2: Int = this.cx;
-        var var60: Int = this.cy - Std.int(this.hei / 24.0);
-        if (cx2 >= 0 && cx2 < map2.wid && var60 >= 0 && var60 < map2.hei) {
-            var77 = map2.collisions[cx2 + var60 * map2.wid] & 1 != 0;
+        var n14: Int = this.cy - Std.int(this.hei / 24.0);
+        if (cx2 >= 0 && cx2 < map2.wid && n14 >= 0 && n14 < map2.hei) {
+            flag = map2.collisions[cx2 + n14 * map2.wid] & 1 != 0;
         } else {
-            var77 = true;
+            flag = true;
         }
-        if (var77) {
+        if (flag) {
             if (this._closed) {
                 map3 = this._level.map;
-                var94 = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map3.wid;
-                if (var94 >= map3.fastSpots.length) {
-                    var16 = false;
+                n = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map3.wid;
+                if (n >= map3.fastSpots.length) {
+                    flag2 = false;
                 } else {
-                    var20 = map3.fastSpots[var94];
+                    fastSpot = map3.fastSpots[n];
                     var spotK: Int = 19;
-                    if (var20 != null && (spotK > 31 ? var20.high : var20.low) & 1 << spotK != 0) { var16 = true; } else { var16 = false; }
+                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
                 }
-                var104 = !var16;
+                flag3 = !flag2;
             } else {
-                var104 = false;
+                flag3 = false;
             }
-            if (var104) {
+            if (flag3) {
                 this._level.map.addSpot(19, this.cx + 1, this.cy - Std.int(this.hei / 24.0) + 1);
             } else {
                 if (!this._closed) {
                     map4 = this._level.map;
-                    var138 = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map4.wid;
-                    if (var138 >= map4.fastSpots.length) {
-                        var141 = false;
+                    n3 = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map4.wid;
+                    if (n3 >= map4.fastSpots.length) {
+                        flag4 = false;
                     } else {
-                        var144 = map4.fastSpots[var138];
+                        fastSpot2 = map4.fastSpots[n3];
                         var spotK2: Int = 19;
-                        if (var144 != null && (spotK2 > 31 ? var144.high : var144.low) & 1 << spotK2 != 0) { var141 = true; } else { var141 = false; }
+                        if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag4 = true; } else { flag4 = false; }
                     }
                 } else {
-                    var141 = false;
+                    flag4 = false;
                 }
-                if (var141) {
+                if (flag4) {
                     this._level.map.removeSpot(19, this.cx + 1, this.cy - Std.int(this.hei / 24.0) + 1);
                 }
             }
             if (this._closed) {
                 map5 = this._level.map;
-                var184 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map5.wid;
-                if (var184 >= map5.fastSpots.length) {
-                    var187 = false;
+                n5 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map5.wid;
+                if (n5 >= map5.fastSpots.length) {
+                    flag5 = false;
                 } else {
-                    var190 = map5.fastSpots[var184];
+                    fastSpot3 = map5.fastSpots[n5];
                     var spotK3: Int = 20;
-                    if (var190 != null && (spotK3 > 31 ? var190.high : var190.low) & 1 << spotK3 != 0) { var187 = true; } else { var187 = false; }
+                    if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag5 = true; } else { flag5 = false; }
                 }
-                var199 = !var187;
+                flag6 = !flag5;
             } else {
-                var199 = false;
+                flag6 = false;
             }
-            if (var199) {
+            if (flag6) {
                 this._level.map.addSpot(20, this.cx - 1, this.cy - Std.int(this.hei / 24.0) + 1);
             } else {
                 if (!this._closed) {
                     map6 = this._level.map;
-                    var234 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map6.wid;
-                    if (var234 >= map6.fastSpots.length) {
-                        var237 = false;
+                    n7 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map6.wid;
+                    if (n7 >= map6.fastSpots.length) {
+                        flag7 = false;
                     } else {
-                        var240 = map6.fastSpots[var234];
+                        fastSpot4 = map6.fastSpots[n7];
                         var spotK4: Int = 20;
-                        if (var240 != null && (spotK4 > 31 ? var240.high : var240.low) & 1 << spotK4 != 0) { var237 = true; } else { var237 = false; }
+                        if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag7 = true; } else { flag7 = false; }
                     }
                 } else {
-                    var237 = false;
+                    flag7 = false;
                 }
-                if (var237) {
+                if (flag7) {
                     this._level.map.removeSpot(20, this.cx - 1, this.cy - Std.int(this.hei / 24.0) + 1);
                 }
             }
         }
-        var var267: Int = Std.int(this.hei / 24.0);
-        for (d in 0...var267) {
+        var n15: Int = Std.int(this.hei / 24.0);
+        for (d in 0...n15) {
             if (this._closed) {
                 map7 = this._level.map;
-                var275 = this.cx + (this.cy - d) * map7.wid;
-                if (var275 >= map7.fastSpots.length) {
-                    var278 = false;
+                n9 = this.cx + (this.cy - d) * map7.wid;
+                if (n9 >= map7.fastSpots.length) {
+                    flag8 = false;
                 } else {
-                    var281 = map7.fastSpots[var275];
+                    fastSpot5 = map7.fastSpots[n9];
                     var spotK5: Int = 23;
-                    if (var281 != null && (spotK5 > 31 ? var281.high : var281.low) & 1 << spotK5 != 0) { var278 = true; } else { var278 = false; }
+                    if (fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0) { flag8 = true; } else { flag8 = false; }
                 }
-                var291 = !var278;
+                flag9 = !flag8;
             } else {
-                var291 = false;
+                flag9 = false;
             }
-            if (var291) {
+            if (flag9) {
                 this._level.map.addSpot(23, this.cx, this.cy - d);
             } else {
                 if (!this._closed) {
                     map8 = this._level.map;
-                    var310 = this.cx + (this.cy - d) * map8.wid;
-                    if (var310 >= map8.fastSpots.length) {
-                        var313 = false;
+                    n11 = this.cx + (this.cy - d) * map8.wid;
+                    if (n11 >= map8.fastSpots.length) {
+                        flag10 = false;
                     } else {
-                        var316 = map8.fastSpots[var310];
+                        fastSpot6 = map8.fastSpots[n11];
                         var spotK6: Int = 23;
-                        if (var316 != null && (spotK6 > 31 ? var316.high : var316.low) & 1 << spotK6 != 0) { var313 = true; } else { var313 = false; }
+                        if (fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0) { flag10 = true; } else { flag10 = false; }
                     }
                 } else {
-                    var313 = false;
+                    flag10 = false;
                 }
-                if (var313) {
+                if (flag10) {
                     this._level.map.removeSpot(23, this.cx, this.cy - d);
                 }
             }
@@ -725,37 +725,37 @@ class EtheralDoor extends en.inter.Door {
             return;
         }
         var chei: Int = Std.int(this.hei / 24.0);
-        var entities2: Array<Entity> = cast this._level.entities;
-        for (e in entities2) {
+        var entities: Array<Entity> = cast this._level.entities;
+        for (e in entities) {
             if (e != this && !e.destroyed && e.hasEntityTouchChecks && e.cx == this.cx && (Std.is(e, en.Hero) || Std.is(e, en.Mob) || Std.is(e, en.Grenade) || Std.is(e, en.Active)) && e.cy > this.cy - chei && this.cy >= e.cy) {
                 if (Std.is(e, en.mob.Boss)) {
-                    var var47: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    this.lastHitDir = -var47;
+                    var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    this.lastHitDir = -dir;
                     this.onDie();
                     return;
                 }
                 var tDir: Int;
                 tDir = (e.dx == 0.0 ? (e.xr >= 0.5 ? 1 : -1) : (e.dx > 0.0 ? 1 : -1));
-                var var22: LevelMap = (this._level == null ? null : this._level.map);
-                var var68: Int;
-                var68 = e.cx + tDir;
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var n: Int;
+                n = e.cx + tDir;
                 var eCy: Int;
                 eCy = e.cy;
-                if (!(var22.hasColl(var68, eCy))) {
+                if (!(levelMap.hasColl(n, eCy))) {
                     e.cx += tDir;
                     e.xr = (tDir == 1 ? 0.1 : 0.9);
                 } else {
-                    var var25: LevelMap = (this._level == null ? null : this._level.map);
-                    var var88: Int;
-                    var88 = e.cx - tDir;
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var n2: Int;
+                    n2 = e.cx - tDir;
                     var eCy2: Int;
                     eCy2 = e.cy;
-                    if (!(var25.hasColl(var88, eCy2))) {
+                    if (!(levelMap2.hasColl(n2, eCy2))) {
                         e.cx -= tDir;
                         e.xr = (tDir == 1 ? 0.9 : 0.1);
                     } else {
-                        var var109: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                        this.lastHitDir = -var109;
+                        var dir2: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        this.lastHitDir = -dir2;
                         this.onDie();
                         return;
                     }
@@ -766,16 +766,16 @@ class EtheralDoor extends en.inter.Door {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var itime2: Float = Std.int(pr.Game.ME.ftime) / 60.0;
+        var itime: Float = Std.int(pr.Game.ME.ftime) / 60.0;
         this.elapsedTime += pr.Game.ME.tmod / 60.0;
-        var face2: HSprite = this.face;
-        var side2: HSprite = this.side;
-        var gradient2: HSprite = this.gradient;
-        gradient2.posChanged = true;
-        side2.posChanged = true;
-        face2.posChanged = true;
-        @:bypassAccessor face2.y = @:bypassAccessor side2.y = @:bypassAccessor gradient2.y = this.spr.y - 5.0;
-        var ratioAlpha: Float = Math.sin(itime2 * Math.PI * 0.8);
+        var face: HSprite = this.face;
+        var side: HSprite = this.side;
+        var gradient: HSprite = this.gradient;
+        gradient.posChanged = true;
+        side.posChanged = true;
+        face.posChanged = true;
+        @:bypassAccessor face.y = @:bypassAccessor side.y = @:bypassAccessor gradient.y = this.spr.y - 5.0;
+        var ratioAlpha: Float = Math.sin(itime * Math.PI * 0.8);
         var otherAlpha: Float = 0.8 + 0.19999999999999996 * ratioAlpha;
         var finalAlpha: Float = Math.min(this.opacity, otherAlpha);
         if (this.opacity < 1.0) {

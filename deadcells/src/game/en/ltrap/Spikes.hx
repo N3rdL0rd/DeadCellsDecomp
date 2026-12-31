@@ -34,8 +34,8 @@ class Spikes extends en.LevelTrap {
         this.hei = 24.0;
         this.radius = 6.0;
         this.blood = false;
-        var var16: LevelMap = (this._level == null ? null : this._level.map);
-        var16.addPlatformOccupation(this.cx, this.cy, 1);
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        levelMap.addPlatformOccupation(this.cx, this.cy, 1);
         this.onScreenPadding = 24;
     }
 
@@ -52,127 +52,127 @@ class Spikes extends en.LevelTrap {
             this.variant = "";
         }
         super.init();
-        var var3: LevelMap = (this._level == null ? null : this._level.map);
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
-        var var32: Float = Math.cos(this.ang - 1.57);
-        var var8: Int = cx2 + Std.int((var32 > 0.0 ? var32 + 0.5 : (var32 < 0.0 ? var32 - 0.5 : 0.0)));
+        var value: Float = Math.cos(this.ang - 1.57);
+        var n: Int = cx2 + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
         var cy2: Int = this.cy;
-        var var41: Float = Math.sin(this.ang - 1.57);
-        var3.addSpot(13, var8, cy2 + Std.int((var41 > 0.0 ? var41 + 0.5 : (var41 < 0.0 ? var41 - 0.5 : 0.0))));
-        var var49: Float = this.ang;
-        while (var49 < -3.141592653589793) {
-            var49 += 6.283185307179586;
+        var value2: Float = Math.sin(this.ang - 1.57);
+        levelMap.addSpot(13, n, cy2 + Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))));
+        var ang: Float = this.ang;
+        while (ang < -3.141592653589793) {
+            ang += 6.283185307179586;
         }
-        while (var49 > 3.141592653589793) {
-            var49 -= 6.283185307179586;
+        while (ang > 3.141592653589793) {
+            ang -= 6.283185307179586;
         }
-        var var55: Float = 1.57;
-        while (var55 < -3.141592653589793) {
-            var55 += 6.283185307179586;
+        var value3: Float = 1.57;
+        while (value3 < -3.141592653589793) {
+            value3 += 6.283185307179586;
         }
-        while (var55 > 3.141592653589793) {
-            var55 -= 6.283185307179586;
+        while (value3 > 3.141592653589793) {
+            value3 -= 6.283185307179586;
         }
-        var var61: Float = var49 - var55;
-        while (var61 < -3.141592653589793) {
-            var61 += 6.283185307179586;
+        var value4: Float = ang - value3;
+        while (value4 < -3.141592653589793) {
+            value4 += 6.283185307179586;
         }
-        while (var61 > 3.141592653589793) {
-            var61 -= 6.283185307179586;
+        while (value4 > 3.141592653589793) {
+            value4 -= 6.283185307179586;
         }
-        var var27: Bool;
-        if (!(0.2 >= (var61 < 0.0 ? -var61 : var61))) {
-            var var22: Float = this.ang;
-            while (var22 < -3.141592653589793) {
-                var22 += 6.283185307179586;
+        var flag: Bool;
+        if (!(0.2 >= (value4 < 0.0 ? -value4 : value4))) {
+            var ang2: Float = this.ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (var22 > 3.141592653589793) {
-                var22 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
-            var var76: Float = -1.57;
-            while (var76 < -3.141592653589793) {
-                var76 += 6.283185307179586;
+            var value5: Float = -1.57;
+            while (value5 < -3.141592653589793) {
+                value5 += 6.283185307179586;
             }
-            while (var76 > 3.141592653589793) {
-                var76 -= 6.283185307179586;
+            while (value5 > 3.141592653589793) {
+                value5 -= 6.283185307179586;
             }
-            var var82: Float = var22 - var76;
-            while (var82 < -3.141592653589793) {
-                var82 += 6.283185307179586;
+            var value6: Float = ang2 - value5;
+            while (value6 < -3.141592653589793) {
+                value6 += 6.283185307179586;
             }
-            while (var82 > 3.141592653589793) {
-                var82 -= 6.283185307179586;
+            while (value6 > 3.141592653589793) {
+                value6 -= 6.283185307179586;
             }
-            var27 = (var82 < 0.0 ? -var82 : var82) <= 0.2;
+            flag = (value6 < 0.0 ? -value6 : value6) <= 0.2;
         } else {
-            var27 = true;
+            flag = true;
         }
-        if (var27) {
-            var var11: LevelMap = (this._level == null ? null : this._level.map);
-            var11.addSpot(21, this.cx, this.cy);
-            var var98: LevelMap = (this._level == null ? null : this._level.map);
-            var98.addSpot(21, this.cx, this.cy + 1);
-            var var108: LevelMap = (this._level == null ? null : this._level.map);
-            var108.addSpot(21, this.cx, this.cy + 2);
+        if (flag) {
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap2.addSpot(21, this.cx, this.cy);
+            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap3.addSpot(21, this.cx, this.cy + 1);
+            var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+            levelMap4.addSpot(21, this.cx, this.cy + 2);
         }
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var lib: SpriteLib = (this.variant == "" ? Assets.gameElements : Assets.common);
-        var var50: String = (this.blood && Main.ME != null && Main.ME.options.noBlood == false ? this.get_bloodySprite() : this.get_normalSprite());
-        this.initSprite(lib, var50, 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
+        var bloodySprite: String = (this.blood && Main.ME != null && Main.ME.options.noBlood == false ? this.get_bloodySprite() : this.get_normalSprite());
+        this.initSprite(lib, bloodySprite, 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
         var w2: Float = scrollerFogColor.w;
-        var var26: Float;
+        var w2_2: Float;
         if (w2 < 0.0) {
-            var26 = 0.0;
+            w2_2 = 0.0;
         } else {
             if (w2 > 1.0) {
-                var26 = 1.0;
+                w2_2 = 1.0;
             } else {
-                var26 = w2;
+                w2_2 = w2;
             }
         }
-        var var59: Int = Std.int(var26 * 255.0 + 0.499) << 24;
+        var n: Int = Std.int(w2_2 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerFogColor.x;
-        var var31: Float;
+        var x2_2: Float;
         if (x2 < 0.0) {
-            var31 = 0.0;
+            x2_2 = 0.0;
         } else {
             if (x2 > 1.0) {
-                var31 = 1.0;
+                x2_2 = 1.0;
             } else {
-                var31 = x2;
+                x2_2 = x2;
             }
         }
-        var var65: Int = var59 | Std.int(var31 * 255.0 + 0.499) << 16;
+        var n2: Int = n | Std.int(x2_2 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerFogColor.y;
-        var var37: Float;
+        var y2_2: Float;
         if (y2 < 0.0) {
-            var37 = 0.0;
+            y2_2 = 0.0;
         } else {
             if (y2 > 1.0) {
-                var37 = 1.0;
+                y2_2 = 1.0;
             } else {
-                var37 = y2;
+                y2_2 = y2;
             }
         }
-        var var72: Int = var65 | Std.int(var37 * 255.0 + 0.499) << 8;
+        var n3: Int = n2 | Std.int(y2_2 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerFogColor.z;
-        var var42: Float;
+        var z2_2: Float;
         if (z2 < 0.0) {
-            var42 = 0.0;
+            z2_2 = 0.0;
         } else {
             if (z2 > 1.0) {
-                var42 = 1.0;
+                z2_2 = 1.0;
             } else {
-                var42 = z2;
+                z2_2 = z2;
             }
         }
-        super.colorize(var72 | Std.int(var42 * 255.0 + 0.499) & 16777215, 0.3);
-        var spr2: HSprite = this.spr;
-        spr2.rotation = this.ang;
+        super.colorize(n3 | Std.int(z2_2 * 255.0 + 0.499) & 16777215, 0.3);
+        var spr: HSprite = this.spr;
+        spr.rotation = this.ang;
         if (this.inGround) {
             this.goIn(true);
         } else {
@@ -205,16 +205,16 @@ class Spikes extends en.LevelTrap {
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprScaleY; }, function(_setV: Dynamic): Void { this.sprScaleY = cast(_setV, Float); }, null, 1.0, TType.TElasticEnd, 50.0);
         }
         this.inGround = false;
-        var viewport2: Viewport = this._level.viewport;
-        var var40: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
-        var var23: Bool;
-        if (((viewport2.wid >> 1) + 48 : Float) >= (var40 < 0.0 ? -var40 : var40)) {
-            var var57: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
-            var23 = (var57 < 0.0 ? -var57 : var57) <= ((viewport2.hei >> 1) + 48 : Float);
+        var viewport: Viewport = this._level.viewport;
+        var value: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+        var flag: Bool;
+        if (((viewport.wid >> 1) + 48 : Float) >= (value < 0.0 ? -value : value)) {
+            var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            flag = (value2 < 0.0 ? -value2 : value2) <= ((viewport.hei >> 1) + 48 : Float);
         } else {
-            var23 = false;
+            flag = false;
         }
-        if (var23) {
+        if (flag) {
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEventAt((cast loader.loadCache("sfx/env/trap_spike.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);
@@ -236,28 +236,28 @@ class Spikes extends en.LevelTrap {
 
     public override function dispose(): Void {
         super.dispose();
-        var map2: LevelMap = this._level.map;
+        var map: LevelMap = this._level.map;
         var cx2: Int = this.cx;
-        var var15: Float = Math.cos(this.ang - 1.57);
-        var var7: Int = cx2 + Std.int((var15 > 0.0 ? var15 + 0.5 : (var15 < 0.0 ? var15 - 0.5 : 0.0)));
+        var value: Float = Math.cos(this.ang - 1.57);
+        var n: Int = cx2 + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
         var cy2: Int = this.cy;
-        var var24: Float = Math.sin(this.ang - 1.57);
-        map2.removeSpot(13, var7, cy2 + Std.int((var24 > 0.0 ? var24 + 0.5 : (var24 < 0.0 ? var24 - 0.5 : 0.0))));
+        var value2: Float = Math.sin(this.ang - 1.57);
+        map.removeSpot(13, n, cy2 + Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))));
     }
 
     public override function onTouch(e: Entity): Void {
-        var var25: Bool;
+        var insensitiveSpike: Bool;
         var dmg: Float;
         var cd: Float;
         var a: tool.atk.AttackData;
-        var pivot2: SpritePivot;
+        var pivot: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
-        var var410: LibGroup;
+        var libGroup: LibGroup;
         var lib2: SpriteLib;
         var groupName3: String;
-        var var414: LibGroup;
-        var var417: FrameData;
+        var libGroup2: LibGroup;
+        var frameData: FrameData;
         var angB: Float;
         super.onTouch(e);
         if (this.inGround) {
@@ -276,15 +276,15 @@ class Spikes extends en.LevelTrap {
             return;
         }
         if (Std.is(e, en.Mob)) {
-            var var17: en.Mob = (cast e : en.Mob);
-            if (var17._infos == null) {
-                var17._infos = Data.mob.byId.get(var17.type);
+            var mob: en.Mob = (cast e : en.Mob);
+            if (mob._infos == null) {
+                mob._infos = Data.mob.byId.get(mob.type);
             }
-            var25 = cast(var17._infos.props.insensitiveSpike, Bool);
+            insensitiveSpike = cast(mob._infos.props.insensitiveSpike, Bool);
         } else {
-            var25 = false;
+            insensitiveSpike = false;
         }
-        if (var25) {
+        if (insensitiveSpike) {
             return;
         }
         if (Std.is(e, en.Hero) && !this.checkAngleCollision(e)) {
@@ -302,28 +302,28 @@ class Spikes extends en.LevelTrap {
         a = (e._team != this._level.teamHero ? tool.atk.AttackUtils.createFromHero(this, dmg, null) : tool.atk.AttackUtils.createFromMob(this, dmg, null));
         a.addTag(19);
         a.addTag(7);
-        var var320: Float = this.ang;
-        while (var320 < -3.141592653589793) {
-            var320 += 6.283185307179586;
+        var ang: Float = this.ang;
+        while (ang < -3.141592653589793) {
+            ang += 6.283185307179586;
         }
-        while (var320 > 3.141592653589793) {
-            var320 -= 6.283185307179586;
+        while (ang > 3.141592653589793) {
+            ang -= 6.283185307179586;
         }
-        var var328: Float = -3.14;
-        while (var328 < -3.141592653589793) {
-            var328 += 6.283185307179586;
+        var value: Float = -3.14;
+        while (value < -3.141592653589793) {
+            value += 6.283185307179586;
         }
-        while (var328 > 3.141592653589793) {
-            var328 -= 6.283185307179586;
+        while (value > 3.141592653589793) {
+            value -= 6.283185307179586;
         }
-        var var334: Float = var320 - var328;
-        while (var334 < -3.141592653589793) {
-            var334 += 6.283185307179586;
+        var value2: Float = ang - value;
+        while (value2 < -3.141592653589793) {
+            value2 += 6.283185307179586;
         }
-        while (var334 > 3.141592653589793) {
-            var334 -= 6.283185307179586;
+        while (value2 > 3.141592653589793) {
+            value2 -= 6.283185307179586;
         }
-        a.setTag(9, (var334 < 0.0 ? -var334 : var334) > 0.2);
+        a.setTag(9, (value2 < 0.0 ? -value2 : value2) > 0.2);
         tool.atk.AttackUtils.hit(a, e);
         if (a.isSuccess()) {
             if (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower)) {
@@ -334,9 +334,9 @@ class Spikes extends en.LevelTrap {
             eCd._setF(1826619392, (cd + (Main.ME.options.assistMode.easyTrap ? cd : 0.0)) * e.cd.baseFps, false);
             this.blood = true;
             if (Main.ME != null && Main.ME.options.noBlood == false) {
-                var spr2: HSprite = this.spr;
+                var spr: HSprite = this.spr;
                 var bloodySprite: String = this.get_bloodySprite();
-                                spr2.set(null, bloodySprite);
+                                spr.set(null, bloodySprite);
             }
         }
         angB = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
@@ -355,11 +355,11 @@ class Spikes extends en.LevelTrap {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        var var19: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang + 1.57) * 24.0 * 0.5;
-        var var37: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang + 1.57) * 24.0 * 0.5;
-        spr2.x = var19;
-        spr2.y = var37;
+        var spr: HSprite = this.spr;
+        var x: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang + 1.57) * 24.0 * 0.5;
+        var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang + 1.57) * 24.0 * 0.5;
+        spr.x = x;
+        spr.y = y;
     }
 
     public override function fixedUpdate(): Void {

@@ -30,12 +30,12 @@ class LanternRanged extends tool.weap.BaseBow {
         }
         this.bowChargeF = 0.0;
         this.fullChargeAnnounce = 0;
-        var loop2: libs.heaps.slib.AnimManager = this.owner.spr.get_anim().play(this.getAnimId()).loop(null);
+        var loop: libs.heaps.slib.AnimManager = this.owner.spr.get_anim().play(this.getAnimId()).loop(null);
         var animSpeed: Float = cast(this.getAnimSpeed(), Float);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = animSpeed;
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = animSpeed;
         }
-        loop2.setPlayRatio(this.startAnimRatio);
+        loop.setPlayRatio(this.startAnimRatio);
         this.onBowChargeStart();
     };
             s.dynOnCharging = function(sr: Float) {
@@ -80,106 +80,106 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public function gainSoul(e: Entity): Void {
-        var var16: Bool;
-        var var14: String;
+        var flag: Bool;
+        var enumParam: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var21: Bool;
-        var var26: Int;
-        var var25: Int;
+        var flag2: Bool;
+        var maxAmmo2: Int;
+        var maxAmmo3: Int;
         if ((pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.unlimitedAmmo) && this.item.ammo >= this.item.getMaxAmmo()) {
             return;
         }
-        var item2: tool.InventItem = this.item;
-        var var51: Int = item2.ammo + 1;
+        var item: tool.InventItem = this.item;
+        var n: Int = item.ammo + 1;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            var16 = false;
+            flag = false;
         } else {
-            var kind2: tool.InventItemKind = item2.kind;
+            var kind2: tool.InventItemKind = item.kind;
             switch (kind2) {
                 case Weapon(enumParam114):
-                    var14 = enumParam114;
+                    enumParam = enumParam114;
                 case Active(enumParam115):
-                    var14 = enumParam115;
+                    enumParam = enumParam115;
                 case Talisman(enumParam116):
-                    var14 = enumParam116;
+                    enumParam = enumParam116;
                 case BagItem(enumParam117):
-                    var14 = enumParam117;
+                    enumParam = enumParam117;
                 case __D_Passive:
-                    var14 = null;
+                    enumParam = null;
                 case Consumable(enumParam118):
-                    var14 = enumParam118;
+                    enumParam = enumParam118;
                 case PreciousLoot(enumParam119):
-                    var14 = enumParam119;
+                    enumParam = enumParam119;
                 case Meta(enumParam120):
-                    var14 = enumParam120;
+                    enumParam = enumParam120;
                 case Perk(enumParam121):
-                    var14 = enumParam121;
+                    enumParam = enumParam121;
                 case Skin(enumParam122):
-                    var14 = enumParam122;
+                    enumParam = enumParam122;
                 case Head(enumParam123):
-                    var14 = enumParam123;
+                    enumParam = enumParam123;
                 case Aspect(enumParam124):
-                    var14 = enumParam124;
+                    enumParam = enumParam124;
                 case BossRushStatueUnlock(enumParam125):
-                    var14 = enumParam125;
+                    enumParam = enumParam125;
             }
-            var16 = var14 != null;
+            flag = enumParam != null;
         }
-        if (var16) {
-            if (item2._itemData == null) {
+        if (flag) {
+            if (item._itemData == null) {
                 dataItem = Data.item;
-                kind3 = item2.kind;
+                kind3 = item.kind;
                 switch (kind3) {
                     case Weapon(enumParam126):
-                        var14 = enumParam126;
+                        enumParam = enumParam126;
                     case Active(enumParam127):
-                        var14 = enumParam127;
+                        enumParam = enumParam127;
                     case Talisman(enumParam128):
-                        var14 = enumParam128;
+                        enumParam = enumParam128;
                     case BagItem(enumParam129):
-                        var14 = enumParam129;
+                        enumParam = enumParam129;
                     case __D_Passive:
-                        var14 = null;
+                        enumParam = null;
                     case Consumable(enumParam130):
-                        var14 = enumParam130;
+                        enumParam = enumParam130;
                     case PreciousLoot(enumParam131):
-                        var14 = enumParam131;
+                        enumParam = enumParam131;
                     case Meta(enumParam132):
-                        var14 = enumParam132;
+                        enumParam = enumParam132;
                     case Perk(enumParam133):
-                        var14 = enumParam133;
+                        enumParam = enumParam133;
                     case Skin(enumParam134):
-                        var14 = enumParam134;
+                        enumParam = enumParam134;
                     case Head(enumParam135):
-                        var14 = enumParam135;
+                        enumParam = enumParam135;
                     case Aspect(enumParam136):
-                        var14 = enumParam136;
+                        enumParam = enumParam136;
                     case BossRushStatueUnlock(enumParam137):
-                        var14 = enumParam137;
+                        enumParam = enumParam137;
                 }
-                item2._itemData = dataItem.byId.get(var14);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var21 = item2._itemData.commonProps.ammo != null;
+            flag2 = item._itemData.commonProps.ammo != null;
         } else {
-            var21 = false;
+            flag2 = false;
         }
-        if (var21) {
-            var maxAmmo: Int = item2.getMaxAmmo();
-            if (var51 < 0) {
-                var26 = 0;
+        if (flag2) {
+            var maxAmmo: Int = item.getMaxAmmo();
+            if (n < 0) {
+                maxAmmo2 = 0;
             } else {
-                if (maxAmmo < var51) {
-                    var26 = maxAmmo;
+                if (maxAmmo < n) {
+                    maxAmmo2 = maxAmmo;
                 } else {
-                    var26 = var51;
+                    maxAmmo2 = n;
                 }
             }
-            var25 = var26;
+            maxAmmo3 = maxAmmo2;
         } else {
-            var25 = var51;
+            maxAmmo3 = n;
         }
-        @:bypassAccessor item2.ammo = var25;
+        @:bypassAccessor item.ammo = maxAmmo3;
         super.updateAmmoHud();
         var newSoul: en.SmallSoul = this.createSoulFrom(e);
         var newSoulCd: tool.Cooldown = newSoul.cd;
@@ -191,210 +191,210 @@ class LanternRanged extends tool.weap.BaseBow {
         if (this.item.ammo <= 0) {
             return null;
         }
-        var item2: tool.InventItem = this.item;
-        var var32: Int = item2.ammo - 1;
-        var var16: Bool;
-        var var14: String;
+        var item: tool.InventItem = this.item;
+        var n: Int = item.ammo - 1;
+        var flag: Bool;
+        var enumParam: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            var16 = false;
+            flag = false;
         } else {
-            var kind2: tool.InventItemKind = item2.kind;
+            var kind2: tool.InventItemKind = item.kind;
             switch (kind2) {
                 case Weapon(enumParam73):
-                    var14 = enumParam73;
+                    enumParam = enumParam73;
                 case Active(enumParam74):
-                    var14 = enumParam74;
+                    enumParam = enumParam74;
                 case Talisman(enumParam75):
-                    var14 = enumParam75;
+                    enumParam = enumParam75;
                 case BagItem(enumParam76):
-                    var14 = enumParam76;
+                    enumParam = enumParam76;
                 case __D_Passive:
-                    var14 = null;
+                    enumParam = null;
                 case Consumable(enumParam77):
-                    var14 = enumParam77;
+                    enumParam = enumParam77;
                 case PreciousLoot(enumParam78):
-                    var14 = enumParam78;
+                    enumParam = enumParam78;
                 case Meta(enumParam79):
-                    var14 = enumParam79;
+                    enumParam = enumParam79;
                 case Perk(enumParam80):
-                    var14 = enumParam80;
+                    enumParam = enumParam80;
                 case Skin(enumParam81):
-                    var14 = enumParam81;
+                    enumParam = enumParam81;
                 case Head(enumParam82):
-                    var14 = enumParam82;
+                    enumParam = enumParam82;
                 case Aspect(enumParam83):
-                    var14 = enumParam83;
+                    enumParam = enumParam83;
                 case BossRushStatueUnlock(enumParam84):
-                    var14 = enumParam84;
+                    enumParam = enumParam84;
             }
-            var16 = var14 != null;
+            flag = enumParam != null;
         }
-        var var21: Bool;
-        if (var16) {
-            if (item2._itemData == null) {
+        var flag2: Bool;
+        if (flag) {
+            if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
                 var kind3: tool.InventItemKind;
-                kind3 = item2.kind;
+                kind3 = item.kind;
                 switch (kind3) {
                     case Weapon(enumParam85):
-                        var14 = enumParam85;
+                        enumParam = enumParam85;
                     case Active(enumParam86):
-                        var14 = enumParam86;
+                        enumParam = enumParam86;
                     case Talisman(enumParam87):
-                        var14 = enumParam87;
+                        enumParam = enumParam87;
                     case BagItem(enumParam88):
-                        var14 = enumParam88;
+                        enumParam = enumParam88;
                     case __D_Passive:
-                        var14 = null;
+                        enumParam = null;
                     case Consumable(enumParam89):
-                        var14 = enumParam89;
+                        enumParam = enumParam89;
                     case PreciousLoot(enumParam90):
-                        var14 = enumParam90;
+                        enumParam = enumParam90;
                     case Meta(enumParam91):
-                        var14 = enumParam91;
+                        enumParam = enumParam91;
                     case Perk(enumParam92):
-                        var14 = enumParam92;
+                        enumParam = enumParam92;
                     case Skin(enumParam93):
-                        var14 = enumParam93;
+                        enumParam = enumParam93;
                     case Head(enumParam94):
-                        var14 = enumParam94;
+                        enumParam = enumParam94;
                     case Aspect(enumParam95):
-                        var14 = enumParam95;
+                        enumParam = enumParam95;
                     case BossRushStatueUnlock(enumParam96):
-                        var14 = enumParam96;
+                        enumParam = enumParam96;
                 }
-                item2._itemData = dataItem.byId.get(var14);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var21 = item2._itemData.commonProps.ammo != null;
+            flag2 = item._itemData.commonProps.ammo != null;
         } else {
-            var21 = false;
+            flag2 = false;
         }
-        var var25: Int;
-        if (var21) {
-            var maxAmmo: Int = item2.getMaxAmmo();
-            var var26: Int;
-            if (var32 < 0) {
-                var26 = 0;
+        var ammo: Int;
+        if (flag2) {
+            var maxAmmo: Int = item.getMaxAmmo();
+            var maxAmmo2: Int;
+            if (n < 0) {
+                maxAmmo2 = 0;
             } else {
-                if (maxAmmo < var32) {
-                    var26 = maxAmmo;
+                if (maxAmmo < n) {
+                    maxAmmo2 = maxAmmo;
                 } else {
-                    var26 = var32;
+                    maxAmmo2 = n;
                 }
             }
-            var25 = var26;
+            ammo = maxAmmo2;
         } else {
-            var25 = var32;
+            ammo = n;
         }
-        @:bypassAccessor item2.ammo = var25;
+        @:bypassAccessor item.ammo = ammo;
         super.updateAmmoHud();
         return this.souls.shift();
     }
 
     public override function interrupt(): Void {
-        var dynamicCharge2: Int = super.get_curSkillInf().dynamicCharge;
-        var var11: Bool;
-        if (dynamicCharge2 == 3) {
+        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge;
+        var flag: Bool;
+        if (dynamicCharge == 3) {
             var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
-            var var34: Float;
+            var value: Float;
             if (curSkill.chargeF <= 0.01) {
-                var34 = 1.0;
+                value = 1.0;
             } else {
-                var var38: Float;
-                var38 = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
-                var34 = (var38 < 0.0 ? 0.0 : (var38 > 1.0 ? 1.0 : var38));
+                var value2: Float;
+                value2 = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
+                value = (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2));
             }
-            var11 = var34 >= 1.0;
+            flag = value >= 1.0;
         } else {
-            var11 = false;
+            flag = false;
         }
-        var var82: Bool;
-        if (var11) {
-            var item2: tool.InventItem = this.item;
-            var var22: Bool;
-            var var20: String;
+        var flag2: Bool;
+        if (flag) {
+            var item: tool.InventItem = this.item;
+            var flag3: Bool;
+            var enumParam: String;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                var22 = false;
+                flag3 = false;
             } else {
                 var kind2: tool.InventItemKind;
-                kind2 = item2.kind;
+                kind2 = item.kind;
                 switch (kind2) {
                     case Weapon(enumParam88):
-                        var20 = enumParam88;
+                        enumParam = enumParam88;
                     case Active(enumParam89):
-                        var20 = enumParam89;
+                        enumParam = enumParam89;
                     case Talisman(enumParam90):
-                        var20 = enumParam90;
+                        enumParam = enumParam90;
                     case BagItem(enumParam91):
-                        var20 = enumParam91;
+                        enumParam = enumParam91;
                     case __D_Passive:
-                        var20 = null;
+                        enumParam = null;
                     case Consumable(enumParam92):
-                        var20 = enumParam92;
+                        enumParam = enumParam92;
                     case PreciousLoot(enumParam93):
-                        var20 = enumParam93;
+                        enumParam = enumParam93;
                     case Meta(enumParam94):
-                        var20 = enumParam94;
+                        enumParam = enumParam94;
                     case Perk(enumParam95):
-                        var20 = enumParam95;
+                        enumParam = enumParam95;
                     case Skin(enumParam96):
-                        var20 = enumParam96;
+                        enumParam = enumParam96;
                     case Head(enumParam97):
-                        var20 = enumParam97;
+                        enumParam = enumParam97;
                     case Aspect(enumParam98):
-                        var20 = enumParam98;
+                        enumParam = enumParam98;
                     case BossRushStatueUnlock(enumParam99):
-                        var20 = enumParam99;
+                        enumParam = enumParam99;
                 }
-                var22 = var20 != null;
+                flag3 = enumParam != null;
             }
-            var var28: Bool;
-            if (var22) {
-                if (item2._itemData == null) {
+            var flag4: Bool;
+            if (flag3) {
+                if (item._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
                     var kind3: tool.InventItemKind;
-                    kind3 = item2.kind;
+                    kind3 = item.kind;
                     switch (kind3) {
                         case Weapon(enumParam100):
-                            var20 = enumParam100;
+                            enumParam = enumParam100;
                         case Active(enumParam101):
-                            var20 = enumParam101;
+                            enumParam = enumParam101;
                         case Talisman(enumParam102):
-                            var20 = enumParam102;
+                            enumParam = enumParam102;
                         case BagItem(enumParam103):
-                            var20 = enumParam103;
+                            enumParam = enumParam103;
                         case __D_Passive:
-                            var20 = null;
+                            enumParam = null;
                         case Consumable(enumParam104):
-                            var20 = enumParam104;
+                            enumParam = enumParam104;
                         case PreciousLoot(enumParam105):
-                            var20 = enumParam105;
+                            enumParam = enumParam105;
                         case Meta(enumParam106):
-                            var20 = enumParam106;
+                            enumParam = enumParam106;
                         case Perk(enumParam107):
-                            var20 = enumParam107;
+                            enumParam = enumParam107;
                         case Skin(enumParam108):
-                            var20 = enumParam108;
+                            enumParam = enumParam108;
                         case Head(enumParam109):
-                            var20 = enumParam109;
+                            enumParam = enumParam109;
                         case Aspect(enumParam110):
-                            var20 = enumParam110;
+                            enumParam = enumParam110;
                         case BossRushStatueUnlock(enumParam111):
-                            var20 = enumParam111;
+                            enumParam = enumParam111;
                     }
-                    item2._itemData = dataItem.byId.get(var20);
+                    item._itemData = dataItem.byId.get(enumParam);
                 }
-                var28 = item2._itemData.commonProps.ammo != null;
+                flag4 = item._itemData.commonProps.ammo != null;
             } else {
-                var28 = false;
+                flag4 = false;
             }
-            var82 = !var28 || this.item.ammo > 0;
+            flag2 = !flag4 || this.item.ammo > 0;
         } else {
-            var82 = false;
+            flag2 = false;
         }
-        if (var82) {
+        if (flag2) {
             super.dynamicChargeExecute();
         }
         if (!this.destroyed && super.get_curSkill() != null) {
@@ -406,11 +406,11 @@ class LanternRanged extends tool.weap.BaseBow {
     public override function playShootAnim(): Void {
         var id: String = super.get_curSkillInf().animId;
         var speed: Null<Float> = super.getAnimSpeed();
-        var play2: AnimManager = this.owner.spr.get_anim().play(id, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(speed, Float);
+        var play: AnimManager = this.owner.spr.get_anim().play(id, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(speed, Float);
         }
-        play2.stopOnLastFrame();
+        play.stopOnLastFrame();
         this.owner.pushScarf(1.5);
     }
 
@@ -439,15 +439,15 @@ class LanternRanged extends tool.weap.BaseBow {
             return -1;
         }
         var itemAmmo: Int = this.item.ammo;
-        var var6: Float = charge / singleChargeTime;
-        var var10: Int;
-        if (var6 >= 0.0) {
-            var10 = Std.int(var6);
+        var value: Float = charge / singleChargeTime;
+        var value2: Int;
+        if (value >= 0.0) {
+            value2 = Std.int(value);
         } else {
-            var var17: Int = Std.int(var6);
-            var10 = (var6 == var17 ? var17 : var17 - 1);
+            var value3: Int = Std.int(value);
+            value2 = (value == value3 ? value3 : value3 - 1);
         }
-        return (itemAmmo < 1 + var10 ? itemAmmo : 1 + var10);
+        return (itemAmmo < 1 + value2 ? itemAmmo : 1 + value2);
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
@@ -456,36 +456,36 @@ class LanternRanged extends tool.weap.BaseBow {
         for (i in 0...n) {
             var b: en.Bullet = this.shootSingleSoul(i, n, targets);
             var curSkillInf = super.get_curSkillInf();
-            var props2 = curSkillInf.props;
-            var var30: Float = cast(props2.tick, Float) * i;
-            b.bulletDelayF = (var30 <= 0.0 ? 0.0 : 60.0 * var30);
+            var props = curSkillInf.props;
+            var value: Float = cast(props.tick, Float) * i;
+            b.bulletDelayF = (value <= 0.0 ? 0.0 : 60.0 * value);
             if (bulletsOut != null) {
                 bulletsOut.push(b);
             }
         }
         this.owner._level.viewport.shakeS(0.4, 0.8, 0.2 + cast(super.get_curSkillInf().props.tick, Float) * n);
-        var owner2: en.Hero = this.owner;
-        var var48: Float = 0.1 * -this.owner.dir * n;
-        if (owner2.life > 0 && !owner2.destroyed) {
-            var var52: Int = (var48 > 0.0 ? 1 : -1);
-            var var62: Float = 0.5 + (owner2.dx + owner2.bdx + (var48 < 0.0 ? -var48 : var48)) * 5.0;
-            var var64: Float;
-            if (owner2.get_pf() == null) {
-                var64 = 0.0;
+        var owner: en.Hero = this.owner;
+        var value2: Float = 0.1 * -this.owner.dir * n;
+        if (owner.life > 0 && !owner.destroyed) {
+            var n2: Int = (value2 > 0.0 ? 1 : -1);
+            var value3: Float = 0.5 + (owner.dx + owner.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
+            var value4: Float;
+            if (owner.get_pf() == null) {
+                value4 = 0.0;
             } else {
-                var var68: Float = owner2.cx + owner2.xr;
-                var var70: Int;
-                if (var52 == -1) {
-                    var70 = owner2.get_pf().left;
+                var value5: Float = owner.cx + owner.xr;
+                var left: Int;
+                if (n2 == -1) {
+                    left = owner.get_pf().left;
                 } else {
-                    var pf = owner2.get_pf();
-                    var70 = pf.left + pf.wid - 1 + 1;
+                    var pf = owner.get_pf();
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var78: Float = var68 - var70;
-                var64 = (var78 < 0.0 ? -var78 : var78);
+                var value6: Float = value5 - left;
+                value4 = (value6 < 0.0 ? -value6 : value6);
             }
-            if (var62 < var64) {
-                (cast owner2 : Entity).bump(var48, 0.0, true);
+            if (value3 < value4) {
+                (cast owner : Entity).bump(value2, 0.0, true);
             }
         }
         super.stopCritFeedback();
@@ -493,39 +493,39 @@ class LanternRanged extends tool.weap.BaseBow {
 
     public function shootSingleSoul(index: Int, total: Int, targeted: Array<Entity>): en.Bullet {
         var item3: tool.InventItem = this.item;
-        var var13: String;
+        var enumParam: String;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
             switch (kind2) {
                 case Weapon(enumParam414):
-                    var13 = enumParam414;
+                    enumParam = enumParam414;
                 case Active(enumParam415):
-                    var13 = enumParam415;
+                    enumParam = enumParam415;
                 case Talisman(enumParam416):
-                    var13 = enumParam416;
+                    enumParam = enumParam416;
                 case BagItem(enumParam417):
-                    var13 = enumParam417;
+                    enumParam = enumParam417;
                 case __D_Passive:
-                    var13 = null;
+                    enumParam = null;
                 case Consumable(enumParam418):
-                    var13 = enumParam418;
+                    enumParam = enumParam418;
                 case PreciousLoot(enumParam419):
-                    var13 = enumParam419;
+                    enumParam = enumParam419;
                 case Meta(enumParam420):
-                    var13 = enumParam420;
+                    enumParam = enumParam420;
                 case Perk(enumParam421):
-                    var13 = enumParam421;
+                    enumParam = enumParam421;
                 case Skin(enumParam422):
-                    var13 = enumParam422;
+                    enumParam = enumParam422;
                 case Head(enumParam423):
-                    var13 = enumParam423;
+                    enumParam = enumParam423;
                 case Aspect(enumParam424):
-                    var13 = enumParam424;
+                    enumParam = enumParam424;
                 case BossRushStatueUnlock(enumParam425):
-                    var13 = enumParam425;
+                    enumParam = enumParam425;
             }
-            item3._itemData = dataItem.byId.get(var13);
+            item3._itemData = dataItem.byId.get(enumParam);
         }
         var ang: Float;
         var inf: Rows.ItemRow2 = item3._itemData;
@@ -560,19 +560,19 @@ class LanternRanged extends tool.weap.BaseBow {
             if (this.bulletSoul == null) {
                 var owner2: en.Hero;
                 owner2 = this.owner;
-                var var136: Float;
-                var136 = e.cx + e.xr;
-                var var141: Float;
-                var141 = e.hei * 0.25;
-                ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * var141 * (Std.random(2) * 2 - 1) - ((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5), var136 * 24.0 - (owner2.cx + owner2.xr) * 24.0);
+                var value: Float;
+                value = e.cx + e.xr;
+                var value2: Float;
+                value2 = e.hei * 0.25;
+                ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * value2 * (Std.random(2) * 2 - 1) - ((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5), value * 24.0 - (owner2.cx + owner2.xr) * 24.0);
             } else {
                 var bulletSoul2: en.SmallSoul;
                 bulletSoul2 = this.bulletSoul;
-                var var182: Float;
-                var182 = e.cx + e.xr;
-                var var187: Float;
-                var187 = e.hei * 0.25;
-                ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * var187 * (Std.random(2) * 2 - 1) - ((bulletSoul2.cy + bulletSoul2.yr) * 24.0 - bulletSoul2.hei * 0.5), var182 * 24.0 - (bulletSoul2.cx + bulletSoul2.xr) * 24.0);
+                var value3: Float;
+                value3 = e.cx + e.xr;
+                var value4: Float;
+                value4 = e.hei * 0.25;
+                ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * value4 * (Std.random(2) * 2 - 1) - ((bulletSoul2.cy + bulletSoul2.yr) * 24.0 - bulletSoul2.hei * 0.5), value3 * 24.0 - (bulletSoul2.cx + bulletSoul2.xr) * 24.0);
             }
         } else {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
@@ -581,19 +581,19 @@ class LanternRanged extends tool.weap.BaseBow {
             var bulletSoul3: en.SmallSoul = this.bulletSoul;
             ang = Math.atan2(Std.int(this.recentPos.y / 24.0) - (bulletSoul3.cy + bulletSoul3.yr), Std.int(this.recentPos.x / 24.0) - (bulletSoul3.cx + bulletSoul3.xr)) + (0.03 + Math.random() * 0.07) * (Std.random(2) * 2 - 1);
         }
-        var var50: Bool;
+        var flag: Bool;
         if (e != null) {
             var owner4: en.Hero = this.owner;
-            var50 = owner4.life > 0 && !owner4.destroyed;
+            flag = owner4.life > 0 && !owner4.destroyed;
         } else {
-            var50 = false;
+            flag = false;
         }
-        if (var50) {
+        if (flag) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             ownerCd._setF(1444937728, 0.5 * this.owner.cd.baseFps, false);
-            var recentPos2: tool.FPoint = this.recentPos;
-            recentPos2.x = (e.cx + e.xr) * 24.0;
-            recentPos2.y = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var recentPos: tool.FPoint = this.recentPos;
+            recentPos.x = (e.cx + e.xr) * 24.0;
+            recentPos.y = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
         }
         var item4: tool.InventItem = this.item;
         if (item4._itemData == null) {
@@ -601,33 +601,33 @@ class LanternRanged extends tool.weap.BaseBow {
             var kind3: tool.InventItemKind = item4.kind;
             switch (kind3) {
                 case Weapon(enumParam426):
-                    var13 = enumParam426;
+                    enumParam = enumParam426;
                 case Active(enumParam427):
-                    var13 = enumParam427;
+                    enumParam = enumParam427;
                 case Talisman(enumParam428):
-                    var13 = enumParam428;
+                    enumParam = enumParam428;
                 case BagItem(enumParam429):
-                    var13 = enumParam429;
+                    enumParam = enumParam429;
                 case __D_Passive:
-                    var13 = null;
+                    enumParam = null;
                 case Consumable(enumParam430):
-                    var13 = enumParam430;
+                    enumParam = enumParam430;
                 case PreciousLoot(enumParam431):
-                    var13 = enumParam431;
+                    enumParam = enumParam431;
                 case Meta(enumParam432):
-                    var13 = enumParam432;
+                    enumParam = enumParam432;
                 case Perk(enumParam433):
-                    var13 = enumParam433;
+                    enumParam = enumParam433;
                 case Skin(enumParam434):
-                    var13 = enumParam434;
+                    enumParam = enumParam434;
                 case Head(enumParam435):
-                    var13 = enumParam435;
+                    enumParam = enumParam435;
                 case Aspect(enumParam436):
-                    var13 = enumParam436;
+                    enumParam = enumParam436;
                 case BossRushStatueUnlock(enumParam437):
-                    var13 = enumParam437;
+                    enumParam = enumParam437;
             }
-            item4._itemData = dataItem2.byId.get(var13);
+            item4._itemData = dataItem2.byId.get(enumParam);
         }
         inf = item4._itemData;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -637,13 +637,13 @@ class LanternRanged extends tool.weap.BaseBow {
         b.ignoreWalls = true;
         b.shootFromWeapon(this, false);
         b.maxDist = range * 24.0;
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var var365: Null<Float> = cast 2;
-        if (var365 == null) {
-            var365 = 1.0;
+        var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
+        var value5: Null<Float> = cast 2;
+        if (value5 == null) {
+            value5 = 1.0;
         }
         b.removeAllLights(true);
-        b.createLight(glowColor2, 1.2 * cast(var365, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createLight(glowColor, 1.2 * cast(value5, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         var propsScale: Null<Float> = super.get_curSkillInf().props.scale;
         b.sprScaleX = b.sprScaleY = cast(propsScale, Float);
         this.owner._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
@@ -653,14 +653,14 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public override function get_shootX(): Float {
-        var var8: Bool;
+        var flag: Bool;
         if (this.bulletSoul != null) {
             var bulletSoul2: en.SmallSoul = this.bulletSoul;
-            var8 = bulletSoul2.life > 0 && !bulletSoul2.destroyed;
+            flag = bulletSoul2.life > 0 && !bulletSoul2.destroyed;
         } else {
-            var8 = false;
+            flag = false;
         }
-        if (var8) {
+        if (flag) {
             var bulletSoul3: en.SmallSoul = this.bulletSoul;
             return (bulletSoul3.cx + bulletSoul3.xr) * 24.0;
         }
@@ -668,14 +668,14 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public override function get_shootY(): Float {
-        var var8: Bool;
+        var flag: Bool;
         if (this.bulletSoul != null) {
             var bulletSoul2: en.SmallSoul = this.bulletSoul;
-            var8 = bulletSoul2.life > 0 && !bulletSoul2.destroyed;
+            flag = bulletSoul2.life > 0 && !bulletSoul2.destroyed;
         } else {
-            var8 = false;
+            flag = false;
         }
-        if (var8) {
+        if (flag) {
             var bulletSoul3: en.SmallSoul = this.bulletSoul;
             return (bulletSoul3.cy + bulletSoul3.yr) * 24.0;
         }
@@ -695,20 +695,20 @@ class LanternRanged extends tool.weap.BaseBow {
         var tick: Float = Math.PI * 2.0 / this.getNbSoulCast();
         var angle: Float = this.ringOffset + tick * index;
         var owner2: en.Hero = this.owner;
-        var var23: Float = owner2.cx + owner2.xr;
-        var var9: Float = Math.sin(angle);
-        var9 *= dist;
+        var value: Float = owner2.cx + owner2.xr;
+        var value2: Float = Math.sin(angle);
+        value2 *= dist;
         var owner3: en.Hero = this.owner;
-        return new h2d.col.Point(var23 * 24.0 + var9, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + Math.cos(angle) * dist);
+        return new h2d.col.Point(value * 24.0 + value2, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + Math.cos(angle) * dist);
     }
 
     public function getNormalTargetSpot(index: Int): h2d.col.Point {
-        var var2: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
-        var nucleusAng: Float = Math.cos(var2 * 0.006 * Math.PI);
+        var ftime: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
+        var nucleusAng: Float = Math.cos(ftime * 0.006 * Math.PI);
         var tick: Float = Math.PI * 2.0 / this.souls.length;
         var currentAng: Float = nucleusAng + tick * index;
-        var var36: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
-        var bobRatio: Float = Math.sin(var36 * 0.006 * Math.PI * 2.0 * 1.5 + Math.PI * (index / this.souls.length));
+        var ftime2: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
+        var bobRatio: Float = Math.sin(ftime2 * 0.006 * Math.PI * 2.0 * 1.5 + Math.PI * (index / this.souls.length));
         var owner2: en.Hero = this.owner;
         var centerX: Float = (owner2.cx + owner2.xr) * 24.0 - this.owner.dir * 24 * 1.5;
         var owner3: en.Hero = this.owner;
@@ -721,13 +721,13 @@ class LanternRanged extends tool.weap.BaseBow {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var2: Array<en.SmallSoul> = ([] : Array<en.SmallSoul>);
-        for (var9 in this.souls) {
-            if (var9.life > 0 && !var9.destroyed) {
-                var2.push(var9);
+        var smallSouls: Array<en.SmallSoul> = ([] : Array<en.SmallSoul>);
+        for (soul in this.souls) {
+            if (soul.life > 0 && !soul.destroyed) {
+                smallSouls.push(soul);
             }
         }
-        if (var2.length != this.item.ammo) {
+        if (smallSouls.length != this.item.ammo) {
             this.killEntities();
             var i: Int = 0;
             var itemAmmo: Int = this.item.ammo;
@@ -761,15 +761,15 @@ class LanternRanged extends tool.weap.BaseBow {
             charged = i < nbSoulCast;
             var newSpot: h2d.col.Point;
             newSpot = this.getTargetSpot(i);
-            var var97: Bool;
+            var flag: Bool;
             if (this.souls[i] != null) {
-                var var92: en.SmallSoul;
-                var92 = this.souls[i];
-                var97 = !(var92.life > 0 && !var92.destroyed);
+                var soul: en.SmallSoul;
+                soul = this.souls[i];
+                flag = !(soul.life > 0 && !soul.destroyed);
             } else {
-                var97 = true;
+                flag = true;
             }
-            if (var97) {
+            if (flag) {
                 continue;
             }
             if (charged) {
@@ -779,9 +779,9 @@ class LanternRanged extends tool.weap.BaseBow {
                 cd2 = this.souls[i].cd;
                 cd2._setF(1438646272, 99999.0 * this.souls[i].cd.baseFps, false);
                 this.souls[i].followFactor = 3.0;
-                var var153: en.SmallSoul;
-                var153 = this.souls[i];
-                var153.sprScaleX = var153.sprScaleY = 1.0;
+                var soul2: en.SmallSoul;
+                soul2 = this.souls[i];
+                soul2.sprScaleX = soul2.sprScaleY = 1.0;
                 this.souls[i].angTrail = (this.owner.dir == 1 ? 0.0 : 3.14);
             } else {
                 if (!this.souls[i].cd.fastCheck.exists(1442840576)) {
@@ -791,22 +791,22 @@ class LanternRanged extends tool.weap.BaseBow {
                     cd3 = this.souls[i].cd;
                     cd3._unsetK(1438646272);
                     this.souls[i].followFactor = 1.0;
-                    var var212: en.SmallSoul;
-                    var212 = this.souls[i];
-                    var212.sprScaleX = var212.sprScaleY = 0.4;
+                    var soul3: en.SmallSoul;
+                    soul3 = this.souls[i];
+                    soul3.sprScaleX = soul3.sprScaleY = 0.4;
                     this.souls[i].angTrail = Math.PI * 0.5;
                 }
             }
-            var var227: en.SmallSoul;
-            var227 = this.souls[i];
+            var soul4: en.SmallSoul;
+            soul4 = this.souls[i];
             var newSpotX: Float;
             newSpotX = newSpot.x;
-            var227.targetX = newSpot.x;
-            var var234: en.SmallSoul;
-            var234 = this.souls[i];
+            soul4.targetX = newSpot.x;
+            var soul5: en.SmallSoul;
+            soul5 = this.souls[i];
             var newSpotY: Float;
             newSpotY = newSpot.y;
-            var234.targetY = newSpot.y;
+            soul5.targetY = newSpot.y;
         }
         this.lastNbSoulCast = nbSoulCast;
     }

@@ -36,128 +36,128 @@ class CeilTurret extends en.active.Turret {
         super.set_targetable(false);
         this.launchCy = cy;
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(cx, cy, Std.int(Std.int(cast 11) * 0.7)) : Array<h2d.col.IPoint>));
-        for (var77 in 0...dh.elementsCount) {
-            var var132: Bool;
-            if (!dh.all[var77].out) {
+        for (i2 in 0...dh.elementsCount) {
+            var flag: Bool;
+            if (!dh.all[i2].out) {
                 var item2: h2d.col.IPoint;
-                item2 = dh.all[var77].item;
-                var var23: LevelMap = (self._level == null ? null : self._level.map);
+                item2 = dh.all[i2].item;
+                var levelMap: LevelMap = (self._level == null ? null : self._level.map);
                 var x2: Int;
                 x2 = item2.x;
-                var var88: Int;
-                var88 = item2.y - 1;
-                var var120: Bool;
-                if (var23.hasColl(x2, var88)) {
-                    var var28: LevelMap = (self._level == null ? null : self._level.map);
+                var n: Int;
+                n = item2.y - 1;
+                var flag2: Bool;
+                if (levelMap.hasColl(x2, n)) {
+                    var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
                     y2 = item2.y;
-                    var120 = !(var28.hasColl(x3, y2));
+                    flag2 = !(levelMap2.hasColl(x3, y2));
                 } else {
-                    var120 = false;
+                    flag2 = false;
                 }
-                var var35: Bool;
-                if (var120) {
-                    var var122: LevelMap = (self._level == null ? null : self._level.map);
+                var flag3: Bool;
+                if (flag2) {
+                    var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
                     var x4: Int;
                     x4 = item2.x;
-                    var var127: Int;
-                    var127 = item2.y - 1;
-                    var35 = x4 >= 0 && x4 < var122.wid && var127 >= 0 && var127 < var122.hei;
+                    var n2: Int;
+                    n2 = item2.y - 1;
+                    flag3 = x4 >= 0 && x4 < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei;
                 } else {
-                    var35 = false;
+                    flag3 = false;
                 }
-                var132 = !var35;
+                flag = !flag3;
             } else {
-                var132 = false;
+                flag = false;
             }
-            if (var132) {
-                dh.all[var77].out = true;
+            if (flag) {
+                dh.all[i2].out = true;
             }
         }
-        for (var142 in 0...dh.elementsCount) {
-            var var160: Bool;
-            if (!dh.all[var142].out) {
+        for (i3 in 0...dh.elementsCount) {
+            var flag4: Bool;
+            if (!dh.all[i3].out) {
                 var item3: h2d.col.IPoint;
-                item3 = dh.all[var142].item;
-                var160 = !self.sightCheckCase(item3.x, item3.y, (null : Null<Int>)) || cy < item3.y;
+                item3 = dh.all[i3].item;
+                flag4 = !self.sightCheckCase(item3.x, item3.y, (null : Null<Int>)) || cy < item3.y;
             } else {
-                var160 = false;
+                flag4 = false;
             }
-            if (var160) {
-                dh.all[var142].out = true;
+            if (flag4) {
+                dh.all[i3].out = true;
             }
         }
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56728) : Array<en.active.CeilTurret>)) {
             if (e != this && e.target != null) {
-                for (var178 in 0...dh.elementsCount) {
-                    var var197: Bool;
-                    if (!dh.all[var178].out) {
+                for (i4 in 0...dh.elementsCount) {
+                    var flag5: Bool;
+                    if (!dh.all[i4].out) {
                         var item4: h2d.col.IPoint;
-                        item4 = dh.all[var178].item;
-                        var197 = item4.x == e.target.cx && item4.y == e.target.cy;
+                        item4 = dh.all[i4].item;
+                        flag5 = item4.x == e.target.cx && item4.y == e.target.cy;
                     } else {
-                        var197 = false;
+                        flag5 = false;
                     }
-                    if (var197) {
-                        dh.all[var178].out = true;
+                    if (flag5) {
+                        dh.all[i4].out = true;
                     }
                 }
             }
         }
-        for (var206 in 0...dh.elementsCount) {
-            var var224: Bool;
-            if (!dh.all[var206].out) {
-                var var222: Float;
-                var222 = cx - (dh.all[var206].item : h2d.col.IPoint).x;
-                var224 = (var222 < 0.0 ? -var222 : var222) > 4.0;
+        for (i5 in 0...dh.elementsCount) {
+            var flag6: Bool;
+            if (!dh.all[i5].out) {
+                var value: Float;
+                value = cx - (dh.all[i5].item : h2d.col.IPoint).x;
+                flag6 = (value < 0.0 ? -value : value) > 4.0;
             } else {
-                var224 = false;
+                flag6 = false;
             }
-            if (var224) {
-                dh.all[var206].out = true;
+            if (flag6) {
+                dh.all[i5].out = true;
             }
         }
-        for (var233 in 0...dh.elementsCount) {
-            if (!dh.all[var233].out) {
-                var var241: LevelMap = (self._level == null ? null : self._level.map);
-                var var283: Bool;
-                if (!(var241.hasColl(cx - 1, cy))) {
-                    var var263: LevelMap = (self._level == null ? null : self._level.map);
-                    var283 = var263.hasColl(cx + 1, cy);
+        for (i6 in 0...dh.elementsCount) {
+            if (!dh.all[i6].out) {
+                var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
+                var hasColl: Bool;
+                if (!(levelMap4.hasColl(cx - 1, cy))) {
+                    var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
+                    hasColl = levelMap5.hasColl(cx + 1, cy);
                 } else {
-                    var283 = true;
+                    hasColl = true;
                 }
-                var var286: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var286 = dh.all[var233];
-                var286.score += (var283 ? -4.0 : 0.0);
+                var all: tool.DecisionHelper.DecisionElement<Dynamic>;
+                all = dh.all[i6];
+                all.score += (hasColl ? -4.0 : 0.0);
             }
         }
-        for (var294 in 0...dh.elementsCount) {
-            if (!dh.all[var294].out) {
+        for (i7 in 0...dh.elementsCount) {
+            if (!dh.all[i7].out) {
                 var item5: h2d.col.IPoint;
-                item5 = dh.all[var294].item;
-                var var311: Float;
-                var311 = self.cx + self.xr;
-                var var318: Float;
-                var318 = self.cy + self.yr - 0.020833333333333332 * self.hei;
-                var var322: Float;
-                var322 = item5.x + 0.5;
-                var var325: Float;
-                var325 = item5.y + 0.5;
-                var var328: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var328 = dh.all[var294];
-                var328.score += -Math.sqrt((var311 - var322) * (var311 - var322) + (var318 - var325) * (var318 - var325));
+                item5 = dh.all[i7].item;
+                var value2: Float;
+                value2 = self.cx + self.xr;
+                var value3: Float;
+                value3 = self.cy + self.yr - 0.020833333333333332 * self.hei;
+                var value4: Float;
+                value4 = item5.x + 0.5;
+                var value5: Float;
+                value5 = item5.y + 0.5;
+                var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
+                all2 = dh.all[i7];
+                all2.score += -Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
             }
         }
-        for (var341 in 0...dh.elementsCount) {
-            if (!dh.all[var341].out) {
-                var var356: Int;
-                var356 = cx - (dh.all[var341].item : h2d.col.IPoint).x;
-                var var359: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var359 = dh.all[var341];
-                var359.score += -(var356 < 0 ? -var356 : var356) * 2.5;
+        for (i8 in 0...dh.elementsCount) {
+            if (!dh.all[i8].out) {
+                var n3: Int;
+                n3 = cx - (dh.all[i8].item : h2d.col.IPoint).x;
+                var all3: tool.DecisionHelper.DecisionElement<Dynamic>;
+                all3 = dh.all[i8];
+                all3.score += -(n3 < 0 ? -n3 : n3) * 2.5;
             }
         }
         var pt: h2d.col.IPoint = dh.getBest();
@@ -187,13 +187,13 @@ class CeilTurret extends en.active.Turret {
         if (rtFirst < 0 || !assetsGameElements.groups.exists("ceilTurretBalloon") || (assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "ceilTurretBalloon";
         }
-        var var26: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
-        var var55: Null<Int> = var26((assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
+        var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
+        var n: Null<Int> = rtChooser2((assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
         var rtSmooth:Null<Bool> = null;
-        if (var55 == null) {
-            var55 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var e: HSprite = new HSprite(assetsGameElements, "ceilTurretBalloon", var55);
+        var e: HSprite = new HSprite(assetsGameElements, "ceilTurretBalloon", n);
         if (rtParent != null) {
             rtParent.addChild(e);
         }
@@ -248,54 +248,54 @@ class CeilTurret extends en.active.Turret {
     }
 
     public override function initStats(): Void {
-        var var5: Rows.ItemRow2;
-        var item3: tool.InventItem;
+        var itemData: Rows.ItemRow2;
+        var item: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var11: String;
+        var kind: tool.InventItemKind;
+        var enumParam: String;
         super.initStats();
         if (this.floating) {
             this.shootCdS *= cast(({
             if (this.item == null) {
-                var5 = null;
+                itemData = null;
             } else {
-                item3 = this.item;
-                if (item3._itemData == null) {
+                item = this.item;
+                if (item._itemData == null) {
                     dataItem = Data.item;
-                    kind2 = item3.kind;
-                    switch (kind2) {
+                    kind = item.kind;
+                    switch (kind) {
                         case Weapon(enumParam38):
-                            var11 = enumParam38;
+                            enumParam = enumParam38;
                         case Active(enumParam39):
-                            var11 = enumParam39;
+                            enumParam = enumParam39;
                         case Talisman(enumParam40):
-                            var11 = enumParam40;
+                            enumParam = enumParam40;
                         case BagItem(enumParam41):
-                            var11 = enumParam41;
+                            enumParam = enumParam41;
                         case __D_Passive:
-                            var11 = null;
+                            enumParam = null;
                         case Consumable(enumParam42):
-                            var11 = enumParam42;
+                            enumParam = enumParam42;
                         case PreciousLoot(enumParam43):
-                            var11 = enumParam43;
+                            enumParam = enumParam43;
                         case Meta(enumParam44):
-                            var11 = enumParam44;
+                            enumParam = enumParam44;
                         case Perk(enumParam45):
-                            var11 = enumParam45;
+                            enumParam = enumParam45;
                         case Skin(enumParam46):
-                            var11 = enumParam46;
+                            enumParam = enumParam46;
                         case Head(enumParam47):
-                            var11 = enumParam47;
+                            enumParam = enumParam47;
                         case Aspect(enumParam48):
-                            var11 = enumParam48;
+                            enumParam = enumParam48;
                         case BossRushStatueUnlock(enumParam49):
-                            var11 = enumParam49;
+                            enumParam = enumParam49;
                     }
-                    item3._itemData = dataItem.byId.get(var11);
+                    item._itemData = dataItem.byId.get(enumParam);
                 }
-                var5 = (cast item3._itemData);
+                itemData = (cast item._itemData);
             }
-                var5;
+                itemData;
             }).props.debuff, Float);
         }
         super.clearActiveCells();
@@ -327,172 +327,172 @@ class CeilTurret extends en.active.Turret {
     }
 
     public override function shoot(e: Entity): Void {
-        var var16: Rows.ItemRow2;
-        var var114: Float;
-        var var226: String;
-        var var135: Float;
-        var var165: Float;
-        var var44: Rows.ItemRow2;
-        var var261: Float;
-        var var54: LibGroup;
-        var var314: LibGroup;
-        var var57: FrameData;
-        var var364: Float;
+        var itemData: Rows.ItemRow2;
+        var propsDps2: Float;
+        var str: String;
+        var value: Float;
+        var value2: Float;
+        var itemData2: Rows.ItemRow2;
+        var value3: Float;
+        var currentGroup: LibGroup;
+        var currentGroup2: LibGroup;
+        var frame: FrameData;
+        var value4: Float;
         super.shoot(e);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(413138944, 0.3 * this.cd.baseFps, false);
         if (this.item == null) {
-            var16 = null;
+            itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var var21: String;
+                var enumParam: String;
                 var kind2: tool.InventItemKind = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam394):
-                        var21 = enumParam394;
+                        enumParam = enumParam394;
                     case Active(enumParam395):
-                        var21 = enumParam395;
+                        enumParam = enumParam395;
                     case Talisman(enumParam396):
-                        var21 = enumParam396;
+                        enumParam = enumParam396;
                     case BagItem(enumParam397):
-                        var21 = enumParam397;
+                        enumParam = enumParam397;
                     case __D_Passive:
-                        var21 = null;
+                        enumParam = null;
                     case Consumable(enumParam398):
-                        var21 = enumParam398;
+                        enumParam = enumParam398;
                     case PreciousLoot(enumParam399):
-                        var21 = enumParam399;
+                        enumParam = enumParam399;
                     case Meta(enumParam400):
-                        var21 = enumParam400;
+                        enumParam = enumParam400;
                     case Perk(enumParam401):
-                        var21 = enumParam401;
+                        enumParam = enumParam401;
                     case Skin(enumParam402):
-                        var21 = enumParam402;
+                        enumParam = enumParam402;
                     case Head(enumParam403):
-                        var21 = enumParam403;
+                        enumParam = enumParam403;
                     case Aspect(enumParam404):
-                        var21 = enumParam404;
+                        enumParam = enumParam404;
                     case BossRushStatueUnlock(enumParam405):
-                        var21 = enumParam405;
+                        enumParam = enumParam405;
                 }
-                item3._itemData = dataItem.byId.get(var21);
+                item3._itemData = dataItem.byId.get(enumParam);
             }
-            var16 = (cast item3._itemData);
+            itemData = (cast item3._itemData);
         }
-        var propsDps: Dynamic = var16.props.dps;
-        var var25: libs.Rand = null;
-        var var112: Bool = false;
+        var propsDps: Dynamic = itemData.props.dps;
+        var rand: libs.Rand = null;
+        var flag: Bool = false;
         if (propsDps == null) {
-            var114 = 0.0;
+            propsDps2 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(propsDps);
-            switch (typeof2) {
+            var typeof: Type.ValueType = Type.typeof(propsDps);
+            switch (typeof) {
                 case TInt, TFloat:
-                    var114 = cast(propsDps, Float);
+                    propsDps2 = cast(propsDps, Float);
                 case TBool:
-                    var114 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
+                    propsDps2 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var var34: Array<Float> = propsDps;
-                        if (var34.length == 1) {
-                            if (var112 || Cdb.NO_RANDOM) {
-                                var114 = var34[0];
+                    var propsDps3: Array<Float> = propsDps;
+                        if (propsDps3.length == 1) {
+                            if (flag || Cdb.NO_RANDOM) {
+                                propsDps2 = propsDps3[0];
                             } else {
-                                var var129: Float = var34[0];
-                                if (var25 == null) {
-                                    var135 = 0.9 + Math.random() * 0.20000000000000007;
+                                var propsDp: Float = propsDps3[0];
+                                if (rand == null) {
+                                    value = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var135 = 0.9 + var25.rand() * 0.20000000000000007;
+                                    value = 0.9 + rand.rand() * 0.20000000000000007;
                                 }
-                                var var152: Float = var129 * var135;
-                                var165 = (Type.typeof(var34[0]) == Type.ValueType.TInt ? Std.int((var152 > 0.0 ? var152 + 0.5 : (var152 < 0.0 ? var152 - 0.5 : 0.0))) : var152);
-                                var114 = var165;
+                                var value5: Float = propsDp * value;
+                                value2 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                propsDps2 = value2;
                             }
                         } else {
-                            if (var112) {
-                                var114 = (var34[0] + var34[1]) * 0.5;
+                            if (flag) {
+                                propsDps2 = (propsDps3[0] + propsDps3[1]) * 0.5;
                             } else {
-                                if (var25 == null) {
-                                    var var183: Float = var34[0];
-                                    var var189: Float = var34[1];
-                                    var114 = var183 + Math.random() * (var189 - var183);
+                                if (rand == null) {
+                                    var propsDp2: Float = propsDps3[0];
+                                    var propsDp3: Float = propsDps3[1];
+                                    propsDps2 = propsDp2 + Math.random() * (propsDp3 - propsDp2);
                                 } else {
-                                    var var199: Float = var34[0];
-                                    var114 = var199 + var25.rand() * (var34[1] - var199);
+                                    var propsDp4: Float = propsDps3[0];
+                                    propsDps2 = propsDp4 + rand.rand() * (propsDps3[1] - propsDp4);
                                 }
                             }
                         }
                 case TClass(String):
-                    var114 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
+                    propsDps2 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
                 default:
-                    var114 = 0.0;
+                    propsDps2 = 0.0;
             }
         }
         if (this.item == null) {
-            var44 = null;
+            itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
                 var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var var21: String;
+                var enumParam: String;
                 var kind3: tool.InventItemKind = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam406):
-                        var21 = enumParam406;
+                        enumParam = enumParam406;
                     case Active(enumParam407):
-                        var21 = enumParam407;
+                        enumParam = enumParam407;
                     case Talisman(enumParam408):
-                        var21 = enumParam408;
+                        enumParam = enumParam408;
                     case BagItem(enumParam409):
-                        var21 = enumParam409;
+                        enumParam = enumParam409;
                     case __D_Passive:
-                        var21 = null;
+                        enumParam = null;
                     case Consumable(enumParam410):
-                        var21 = enumParam410;
+                        enumParam = enumParam410;
                     case PreciousLoot(enumParam411):
-                        var21 = enumParam411;
+                        enumParam = enumParam411;
                     case Meta(enumParam412):
-                        var21 = enumParam412;
+                        enumParam = enumParam412;
                     case Perk(enumParam413):
-                        var21 = enumParam413;
+                        enumParam = enumParam413;
                     case Skin(enumParam414):
-                        var21 = enumParam414;
+                        enumParam = enumParam414;
                     case Head(enumParam415):
-                        var21 = enumParam415;
+                        enumParam = enumParam415;
                     case Aspect(enumParam416):
-                        var21 = enumParam416;
+                        enumParam = enumParam416;
                     case BossRushStatueUnlock(enumParam417):
-                        var21 = enumParam417;
+                        enumParam = enumParam417;
                 }
-                item4._itemData = dataItem2.byId.get(var21);
+                item4._itemData = dataItem2.byId.get(enumParam);
             }
-            var44 = (cast item4._itemData);
+            itemData2 = (cast item4._itemData);
         }
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, var114 * cast(var44.props.effectCD, Float));
+        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData2.props.effectCD, Float));
         atk.breachBonus = -1.0;
         var b: en.Bullet = new en.Bullet(this, atk, (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), 1.0, "smallArrow");
         b.init();
         var bSpr: HSprite = b.spr;
-        var rtVisualLibrary160:SpriteLib = null;
-        var rtVisualFrame160:Int = 0;
-        if (rtVisualLibrary160 != null) {
-            if (rtVisualLibrary160.pages == null || rtVisualLibrary160.pages.length == 0) {
+        var rtVisualLibrary:SpriteLib = null;
+        var rtVisualFrame:Int = 0;
+        if (rtVisualLibrary != null) {
+            if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bSpr.allocated && bSpr.lib != null) {
                 bSpr.lib.removeChild(bSpr);
             }
-            bSpr.lib = rtVisualLibrary160;
+            bSpr.lib = rtVisualLibrary;
             if (bSpr.allocated) {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
+                var pivot: SpritePivot = bSpr.pivot;
+                pivot.centerFactorX = bSpr.lib.defaultCenterX;
+                pivot.centerFactorY = bSpr.lib.defaultCenterY;
+                pivot.usingFactor = true;
+                pivot.isUndefined = false;
             }
         }
         if ("organicArrow" != bSpr.groupName) {
@@ -501,15 +501,15 @@ class CeilTurret extends en.active.Turret {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var54 = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            bSpr.group = var54;
+            currentGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+            bSpr.group = currentGroup;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var314 = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var57 = (var314 == null ? null : var314.frames[rtVisualFrame160]);
-            bSpr.frameData = var57;
+            currentGroup2 = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            frame = (currentGroup2 == null ? null : currentGroup2.frames[rtVisualFrame]);
+            bSpr.frameData = frame;
             if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame160})';
+                throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame})';
             }
             if (bSpr.rawTile == null) {
                 bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
@@ -520,7 +520,7 @@ class CeilTurret extends en.active.Turret {
                 bSpr.onPageChange();
             }
             bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(rtVisualFrame160);
+            bSpr.setFrame(rtVisualFrame);
         } else {
             bSpr.setEmptyTexture();
         }
@@ -546,54 +546,54 @@ class CeilTurret extends en.active.Turret {
         super.postUpdate();
         if (this.cd.fastCheck.exists(413138944)) {
             var spr2: HSprite = this.spr;
-            var var38: Float = tool.Cooldown.inlineL243(spr2.x, Math.random() * 2.0 * (Std.random(2) * 2 - 1), this.cd, 413138944);
-            spr2.x = var38;
+            var inlineL243: Float = tool.Cooldown.inlineL243(spr2.x, Math.random() * 2.0 * (Std.random(2) * 2 - 1), this.cd, 413138944);
+            spr2.x = inlineL243;
             var spr3: HSprite = this.spr;
-            var var55: Float = tool.Cooldown.inlineL243(spr3.y, Math.random() * (Std.random(2) * 2 - 1), this.cd, 413138944);
-            spr3.y = var55;
+            var inlineL243_2: Float = tool.Cooldown.inlineL243(spr3.y, Math.random() * (Std.random(2) * 2 - 1), this.cd, 413138944);
+            spr3.y = inlineL243_2;
         }
         if (!this.snapped && !this.floating) {
             var spr4: HSprite = this.spr;
-            var var66: Float = spr4.scaleX + 0.2 * Math.cos(pr.Game.ME.ftime * 0.6);
-            spr4.scaleX = var66;
+            var scaleX: Float = spr4.scaleX + 0.2 * Math.cos(pr.Game.ME.ftime * 0.6);
+            spr4.scaleX = scaleX;
             var spr5: HSprite = this.spr;
-            var var78: Float = spr5.scaleY + 0.3 * Math.sin(pr.Game.ME.ftime * 0.6);
-            spr5.scaleY = var78;
+            var scaleY: Float = spr5.scaleY + 0.3 * Math.sin(pr.Game.ME.ftime * 0.6);
+            spr5.scaleY = scaleY;
         } else {
             if (this.floating) {
                 var spr6: HSprite;
                 spr6 = this.spr;
-                var var91: Float;
-                var91 = spr6.scaleX + 0.07 * Math.cos(pr.Game.ME.ftime * 0.1);
-                spr6.scaleX = var91;
+                var scaleX2: Float;
+                scaleX2 = spr6.scaleX + 0.07 * Math.cos(pr.Game.ME.ftime * 0.1);
+                spr6.scaleX = scaleX2;
                 var spr7: HSprite;
                 spr7 = this.spr;
-                var var103: Float;
-                var103 = spr7.scaleY + 0.05 * Math.sin(pr.Game.ME.ftime * 0.1);
-                spr7.scaleY = var103;
+                var scaleY2: Float;
+                scaleY2 = spr7.scaleY + 0.05 * Math.sin(pr.Game.ME.ftime * 0.1);
+                spr7.scaleY = scaleY2;
                 var spr8: HSprite;
                 spr8 = this.spr;
-                var var115: Float;
-                var115 = spr8.x + 3.0 * Math.cos(pr.Game.ME.ftime * 0.028);
-                spr8.x = var115;
+                var x: Float;
+                x = spr8.x + 3.0 * Math.cos(pr.Game.ME.ftime * 0.028);
+                spr8.x = x;
                 var spr9: HSprite;
                 spr9 = this.spr;
-                var var127: Float;
-                var127 = spr9.y + 7.0 * Math.cos(pr.Game.ME.ftime * 0.017);
-                spr9.y = var127;
+                var y: Float;
+                y = spr9.y + 7.0 * Math.cos(pr.Game.ME.ftime * 0.017);
+                spr9.y = y;
             }
         }
         var i: Int = 0;
         var e: HSprite = null;
         for (e_it in this.links) {
             e = e_it;
-            var var134: pr.Game;
-            var134 = pr.Game.ME;
-            var ftime2: Float;
-            ftime2 = var134.ftime;
-            var var141: Float;
-            var141 = Math.cos(var134.ftime * 0.1 + i * 2);
-            e.scaleY = 1.0 + 0.1 * var141;
+            var me: pr.Game;
+            me = pr.Game.ME;
+            var ftime: Float;
+            ftime = me.ftime;
+            var value: Float;
+            value = Math.cos(me.ftime * 0.1 + i * 2);
+            e.scaleY = 1.0 + 0.1 * value;
             i++;
         }
         i = 0;
@@ -601,22 +601,22 @@ class CeilTurret extends en.active.Turret {
         for (e in this.balloons) {
             var r: Float = (this.balloons.length == 1 ? 0.5 : i / (this.balloons.length - 1));
             e.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - w * 0.5 + w * r;
-            var var175: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var var184: Float;
-            var184 = Math.cos(i);
-            e.y = var175 - 20.0 + var184 * 2.0;
-            var var203: Float;
-            var203 = Math.cos(i * 2 + pr.Game.ME.ftime * (0.04 + i * 0.02));
-            e.rotation = -0.1 + 0.2 * r + var203 * 0.1;
+            var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            var value3: Float;
+            value3 = Math.cos(i);
+            e.y = value2 - 20.0 + value3 * 2.0;
+            var value4: Float;
+            value4 = Math.cos(i * 2 + pr.Game.ME.ftime * (0.04 + i * 0.02));
+            e.rotation = -0.1 + 0.2 * r + value4 * 0.1;
             i++;
         }
     }
 
     public function startFloating(): Void {
-        var var15: Rows.ItemRow2;
+        var itemData: Rows.ItemRow2;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var20: String;
+        var kind: tool.InventItemKind;
+        var enumParam: String;
         super.cancelVelocities();
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(413138944, 0.7 * this.cd.baseFps, false);
@@ -624,45 +624,45 @@ class CeilTurret extends en.active.Turret {
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
         if (this.item == null) {
-            var15 = null;
+            itemData = null;
         } else {
-            var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
+            var item: tool.InventItem = this.item;
+            if (item._itemData == null) {
                 dataItem = Data.item;
-                kind2 = item3.kind;
-                switch (kind2) {
+                kind = item.kind;
+                switch (kind) {
                     case Weapon(enumParam305):
-                        var20 = enumParam305;
+                        enumParam = enumParam305;
                     case Active(enumParam306):
-                        var20 = enumParam306;
+                        enumParam = enumParam306;
                     case Talisman(enumParam307):
-                        var20 = enumParam307;
+                        enumParam = enumParam307;
                     case BagItem(enumParam308):
-                        var20 = enumParam308;
+                        enumParam = enumParam308;
                     case __D_Passive:
-                        var20 = null;
+                        enumParam = null;
                     case Consumable(enumParam309):
-                        var20 = enumParam309;
+                        enumParam = enumParam309;
                     case PreciousLoot(enumParam310):
-                        var20 = enumParam310;
+                        enumParam = enumParam310;
                     case Meta(enumParam311):
-                        var20 = enumParam311;
+                        enumParam = enumParam311;
                     case Perk(enumParam312):
-                        var20 = enumParam312;
+                        enumParam = enumParam312;
                     case Skin(enumParam313):
-                        var20 = enumParam313;
+                        enumParam = enumParam313;
                     case Head(enumParam314):
-                        var20 = enumParam314;
+                        enumParam = enumParam314;
                     case Aspect(enumParam315):
-                        var20 = enumParam315;
+                        enumParam = enumParam315;
                     case BossRushStatueUnlock(enumParam316):
-                        var20 = enumParam316;
+                        enumParam = enumParam316;
                 }
-                item3._itemData = dataItem.byId.get(var20);
+                item._itemData = dataItem.byId.get(enumParam);
             }
-            var15 = (cast item3._itemData);
+            itemData = (cast item._itemData);
         }
-        cd3._setF(-1881145344, cast(var15.props.duration, Float) * cd4.baseFps, false);
+        cd3._setF(-1881145344, cast(itemData.props.duration, Float) * cd4.baseFps, false);
         for (e in this.balloons) {
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
@@ -677,13 +677,13 @@ class CeilTurret extends en.active.Turret {
             if (rtSpriteZero61 < 0 || !assetsGameElements.groups.exists("ceilTurretBalloon") || rtSpriteZero61 >= (assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
                 throw "Unknown group " + "ceilTurretBalloon";
             }
-            var var34: ((Int) -> Int) = (rtSpriteRandom61 == null ? Std.random : rtSpriteRandom61);
-            var var35: Null<Int> = var34((assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
+            var rtSpriteRandom: ((Int) -> Int) = (rtSpriteRandom61 == null ? Std.random : rtSpriteRandom61);
+            var n: Null<Int> = rtSpriteRandom((assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
             var rtSpriteSmooth71: Null<Bool> = null;
-            if (var35 == null) {
-                var35 = 0;
+            if (n == null) {
+                n = 0;
             }
-            var e: HSprite = new HSprite(assetsGameElements, "ceilTurretBalloon", var35);
+            var e: HSprite = new HSprite(assetsGameElements, "ceilTurretBalloon", n);
             if (rtSpriteParent71 != null) {
                 rtSpriteParent71.addChild(e);
             }
@@ -702,9 +702,9 @@ class CeilTurret extends en.active.Turret {
             ePivot2.centerFactorY = 1.0;
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
-            var var150: Float = 0.6 + Math.random() * 0.20000000000000007;
-            e.scaleX = var150;
-            e.scaleY = var150;
+            var scaleX: Float = 0.6 + Math.random() * 0.20000000000000007;
+            e.scaleX = scaleX;
+            e.scaleY = scaleX;
         }
         {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
@@ -714,13 +714,13 @@ class CeilTurret extends en.active.Turret {
             if (rtSpriteZero96 < 0 || !assetsGameElements2.groups.exists("ceilTurretBalloon") || rtSpriteZero96 >= (assetsGameElements2.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
                 throw "Unknown group " + "ceilTurretBalloon";
             }
-            var var169: ((Int) -> Int) = (rtSpriteRandom96 == null ? Std.random : rtSpriteRandom96);
-            var var175: Null<Int> = var169((assetsGameElements2.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
+            var rtSpriteRandom2: ((Int) -> Int) = (rtSpriteRandom96 == null ? Std.random : rtSpriteRandom96);
+            var n2: Null<Int> = rtSpriteRandom2((assetsGameElements2.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
             var rtSpriteSmooth106: Null<Bool> = null;
-            if (var175 == null) {
-                var175 = 0;
+            if (n2 == null) {
+                n2 = 0;
             }
-            var e: HSprite = new HSprite(assetsGameElements2, "ceilTurretBalloon", var175);
+            var e: HSprite = new HSprite(assetsGameElements2, "ceilTurretBalloon", n2);
             if (rtSpriteParent106 != null) {
                 rtSpriteParent106.addChild(e);
             }
@@ -739,9 +739,9 @@ class CeilTurret extends en.active.Turret {
             ePivot2.centerFactorY = 1.0;
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
-            var var199: Float = 0.9 + Math.random() * 0.09999999999999998;
-            e.scaleX = var199;
-            e.scaleY = var199;
+            var scaleX2: Float = 0.9 + Math.random() * 0.09999999999999998;
+            e.scaleX = scaleX2;
+            e.scaleY = scaleX2;
         }
         {
             var assetsGameElements3: SpriteLib = Assets.gameElements;
@@ -751,13 +751,13 @@ class CeilTurret extends en.active.Turret {
             if (rtSpriteZero131 < 0 || !assetsGameElements3.groups.exists("ceilTurretBalloon") || rtSpriteZero131 >= (assetsGameElements3.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
                 throw "Unknown group " + "ceilTurretBalloon";
             }
-            var var218: ((Int) -> Int) = (rtSpriteRandom131 == null ? Std.random : rtSpriteRandom131);
-            var var224: Null<Int> = var218((assetsGameElements3.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
+            var rtSpriteRandom3: ((Int) -> Int) = (rtSpriteRandom131 == null ? Std.random : rtSpriteRandom131);
+            var n3: Null<Int> = rtSpriteRandom3((assetsGameElements3.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
             var rtSpriteSmooth141: Null<Bool> = null;
-            if (var224 == null) {
-                var224 = 0;
+            if (n3 == null) {
+                n3 = 0;
             }
-            var e: HSprite = new HSprite(assetsGameElements3, "ceilTurretBalloon", var224);
+            var e: HSprite = new HSprite(assetsGameElements3, "ceilTurretBalloon", n3);
             if (rtSpriteParent141 != null) {
                 rtSpriteParent141.addChild(e);
             }
@@ -776,9 +776,9 @@ class CeilTurret extends en.active.Turret {
             ePivot2.centerFactorY = 1.0;
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
-            var var248: Float = 0.9 + Math.random() * 0.09999999999999998;
-            e.scaleX = var248;
-            e.scaleY = var248;
+            var scaleX3: Float = 0.9 + Math.random() * 0.09999999999999998;
+            e.scaleX = scaleX3;
+            e.scaleY = scaleX3;
         }
         {
             var assetsGameElements4: SpriteLib = Assets.gameElements;
@@ -788,13 +788,13 @@ class CeilTurret extends en.active.Turret {
             if (rtSpriteZero166 < 0 || !assetsGameElements4.groups.exists("ceilTurretBalloon") || rtSpriteZero166 >= (assetsGameElements4.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
                 throw "Unknown group " + "ceilTurretBalloon";
             }
-            var var267: ((Int) -> Int) = (rtSpriteRandom166 == null ? Std.random : rtSpriteRandom166);
-            var var273: Null<Int> = var267((assetsGameElements4.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
+            var rtSpriteRandom4: ((Int) -> Int) = (rtSpriteRandom166 == null ? Std.random : rtSpriteRandom166);
+            var n4: Null<Int> = rtSpriteRandom4((assetsGameElements4.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
             var rtSpriteSmooth176: Null<Bool> = null;
-            if (var273 == null) {
-                var273 = 0;
+            if (n4 == null) {
+                n4 = 0;
             }
-            var e: HSprite = new HSprite(assetsGameElements4, "ceilTurretBalloon", var273);
+            var e: HSprite = new HSprite(assetsGameElements4, "ceilTurretBalloon", n4);
             if (rtSpriteParent176 != null) {
                 rtSpriteParent176.addChild(e);
             }
@@ -813,9 +813,9 @@ class CeilTurret extends en.active.Turret {
             ePivot4.centerFactorY = 1.0;
             ePivot4.usingFactor = true;
             ePivot4.isUndefined = false;
-            var var299: Float = 0.6 + Math.random() * 0.20000000000000007;
-            e.scaleX = var299;
-            e.scaleY = var299;
+            var scaleX4: Float = 0.6 + Math.random() * 0.20000000000000007;
+            e.scaleX = scaleX4;
+            e.scaleY = scaleX4;
         }
         this.initStats();
     }
@@ -842,45 +842,45 @@ class CeilTurret extends en.active.Turret {
         this.balloons = ([] : Array<HSprite>);
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var marks: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
-        Bresenham.iterateDisc(this.cx, this.cy, 4, function(__lam0: Int, __lam1: Int): Void {
-            var var4: LevelMap = (this._level == null ? null : this._level.map);
-            var var38: Bool;
-            if (var4.hasColl(__lam0, __lam1)) {
+        Bresenham.iterateDisc(this.cx, this.cy, 4, function(n: Int, __lam1: Int): Void {
+            var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+            var flag: Bool;
+            if (levelMap.hasColl(n, __lam1)) {
                 var map2: LevelMap = this._level == null ? null : this._level.map;
-                var coordId2: Int = Const.coordId(__lam0, __lam1);
-                var38 = !marks.exists(coordId2);
+                var coordId2: Int = Const.coordId(n, __lam1);
+                flag = !marks.exists(coordId2);
             } else {
-                var38 = false;
+                flag = false;
             }
-            if (var38) {
+            if (flag) {
                 var map3: LevelMap = this._level == null ? null : this._level.map;
-                var coordId3: Int = Const.coordId(__lam0, __lam1);
+                var coordId3: Int = Const.coordId(n, __lam1);
                 marks.set(coordId3, true);
-                pts.push(new tool.CPoint(__lam0, __lam1));
+                pts.push(new tool.CPoint(n, __lam1));
             }
         });
         var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast pts : Array<tool.CPoint>));
         dh.score(function(element1) {
-            var var142: Float;
-            var142 = this.cx + this.xr;
-            var var149: Float;
-            var149 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-            var var152: Float;
-            var152 = element1.cx + 0.5;
-            var var154: Float;
-            var154 = element1.cy + 0.5;
-            return Math.sqrt((var142 - var152) * (var142 - var152) + (var149 - var154) * (var149 - var154)) <= 2.0 ? -3.0 : 0.0;
+            var value: Float;
+            value = this.cx + this.xr;
+            var value2: Float;
+            value2 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var value3: Float;
+            value3 = element1.cx + 0.5;
+            var value4: Float;
+            value4 = element1.cy + 0.5;
+            return Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) <= 2.0 ? -3.0 : 0.0;
         });
         dh.score(function(element2) {
-            var var187: Float;
-            var187 = this.cx + this.xr;
-            var var194: Float;
-            var194 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-            var var197: Float;
-            var197 = element2.cx + 0.5;
-            var var200: Float;
-            var200 = element2.cy + 0.5;
-            return -Math.sqrt((var187 - var197) * (var187 - var197) + (var194 - var200) * (var194 - var200));
+            var value5: Float;
+            value5 = this.cx + this.xr;
+            var value6: Float;
+            value6 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var value7: Float;
+            value7 = element2.cx + 0.5;
+            var value8: Float;
+            value8 = element2.cy + 0.5;
+            return -Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
         });
         dh.score(function(element3) return element3.cy < this.cy ? 0.5 : 0.0);
         for (i in 0...5) {
@@ -889,10 +889,10 @@ class CeilTurret extends en.active.Turret {
             if (pt != null) {
                 var tx: Float = (pt.cx + 0.5) * 24.0 + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
                 var ty: Float = (pt.cy + 0.5) * 24.0 + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
-                for (var274 in 0...dh.elementsCount) {
-                    if (!dh.all[var274].out) {
-                        if (dh.all[var274].item == pt) {
-                            dh.all[var274].out = true;
+                for (i2 in 0...dh.elementsCount) {
+                    if (!dh.all[i2].out) {
+                        if (dh.all[i2].item == pt) {
+                            dh.all[i2].out = true;
                         }
                     }
                 }
@@ -903,13 +903,13 @@ class CeilTurret extends en.active.Turret {
                 if (rpFrame < 0 || !assetsGameElements.groups.exists("ceilTurretLink") || (assetsGameElements.groups.get("ceilTurretLink") : LibGroup).frames.length <= rpFrame) {
                     throw "Unknown group " + "ceilTurretLink";
                 }
-                var var58: ((Int) -> Int) = (rpRandom == null ? Std.random : rpRandom);
-                var var59: Null<Int> = var58((assetsGameElements.groups.get("ceilTurretLink") : LibGroup).frames.length);
+                var rpRandom2: ((Int) -> Int) = (rpRandom == null ? Std.random : rpRandom);
+                var n2: Null<Int> = rpRandom2((assetsGameElements.groups.get("ceilTurretLink") : LibGroup).frames.length);
                 var rpSmooth: Null<Bool> = null;
-                if (var59 == null) {
-                    var59 = 0;
+                if (n2 == null) {
+                    n2 = 0;
                 }
-                e = new HSprite(assetsGameElements, "ceilTurretLink", var59);
+                e = new HSprite(assetsGameElements, "ceilTurretLink", n2);
                 if (rpParent != null) {
                     rpParent.addChild(e);
                 }
@@ -927,16 +927,16 @@ class CeilTurret extends en.active.Turret {
                 ePivot2.centerFactorY = 0.5;
                 ePivot2.usingFactor = true;
                 ePivot2.isUndefined = false;
-                var var336: Float = (this.cx + this.xr) * 24.0 + Math.random() * 6.0 * (Std.random(2) * 2 - 1);
-                var var358: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-                e.x = var336;
-                e.y = var358;
-                var var365: Float = Math.atan2(ty - e.y, tx - e.x);
-                e.rotation = var365;
+                var x: Float = (this.cx + this.xr) * 24.0 + Math.random() * 6.0 * (Std.random(2) * 2 - 1);
+                var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
+                e.x = x;
+                e.y = y;
+                var rotation: Float = Math.atan2(ty - e.y, tx - e.x);
+                e.rotation = rotation;
                 var eX: Float = e.x;
                 var eY: Float = e.y;
-                var var376: Float = Math.sqrt((eX - tx) * (eX - tx) + (eY - ty) * (eY - ty));
-                var var70: h2d.col.IPoint;
+                var value9: Float = Math.sqrt((eX - tx) * (eX - tx) + (eY - ty) * (eY - ty));
+                var iPoint: h2d.col.IPoint;
                 if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                     var eFrameData: FrameData;
                     eFrameData = e.frameData;
@@ -946,20 +946,20 @@ class CeilTurret extends en.active.Turret {
                     realX2 = eFrameData.realX;
                     var realY2: Float;
                     realY2 = eFrameData.realY;
-                    var realWid2: Float;
-                    realWid2 = eFrameData.realWid;
-                    var realHei2: Float;
-                    realHei2 = eFrameData.realHei;
-                    var70 = new h2d.col.IPoint();
+                    var realWid: Float;
+                    realWid = eFrameData.realWid;
+                    var realHei: Float;
+                    realHei = eFrameData.realHei;
+                    iPoint = new h2d.col.IPoint();
                     var rpPivot = e.pivot;
                     if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                        var70.x = -Std.int(e.pivot.coordX + realX2);
-                        var70.y = -Std.int(e.pivot.coordY + realY2);
+                        iPoint.x = -Std.int(e.pivot.coordX + realX2);
+                        iPoint.y = -Std.int(e.pivot.coordY + realY2);
                     } else {
                         var rpPivot2 = e.pivot;
                         if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
-                            var70.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
-                            var70.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
+                            iPoint.x = -Std.int(realWid * e.pivot.centerFactorX + realX2);
+                            iPoint.y = -Std.int(realHei * e.pivot.centerFactorY + realY2);
                         }
                     }
                 } else {
@@ -967,22 +967,22 @@ class CeilTurret extends en.active.Turret {
                     rawTileWidth = e.rawTile.width;
                     var rawTileHeight: Float;
                     rawTileHeight = e.rawTile.height;
-                    var70 = new h2d.col.IPoint();
+                    iPoint = new h2d.col.IPoint();
                     var rpPivot3 = e.pivot;
                     if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
-                        var70.x = -Std.int(e.pivot.coordX);
-                        var70.y = -Std.int(e.pivot.coordY);
+                        iPoint.x = -Std.int(e.pivot.coordX);
+                        iPoint.y = -Std.int(e.pivot.coordY);
                     } else {
                         var rpPivot4 = e.pivot;
                         if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
-                            var70.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
-                            var70.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
+                            iPoint.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
+                            iPoint.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                         }
                     }
                 }
-                e.rawTile.dx = var70.x;
-                e.rawTile.dy = var70.y;
-                e.scaleX = var376 / e.rawTile.width;
+                e.rawTile.dx = iPoint.x;
+                e.rawTile.dy = iPoint.y;
+                e.scaleX = value9 / e.rawTile.width;
                 this.links.push(e);
             }
         }
@@ -998,36 +998,36 @@ class CeilTurret extends en.active.Turret {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (!this.snapped && !this.floating) {
-            var var46: Bool;
+            var flag: Bool;
             if (this.target == null) {
-                var var4: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var var33: Int;
-                var33 = this.cy - 1;
-                var46 = !(var4.hasColl(cx2, var33)) || this.yr > 0.0;
+                var n: Int;
+                n = this.cy - 1;
+                flag = !(levelMap.hasColl(cx2, n)) || this.yr > 0.0;
             } else {
-                var46 = false;
+                flag = false;
             }
-            if (var46) {
+            if (flag) {
                 this.snapTimer += 1.0;
                 this.dy -= this.gravity;
             }
             if (this.target == null && (this.launchCy - this.cy >= 5 || super.distToGroundCase() >= 8.0)) {
                 this.startFloating();
             }
-            var var17: Bool;
+            var hasColl: Bool;
             if (!this.snapped && this.target == null && this.dy < 0.0) {
-                var var64: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
-                var var69: Int;
-                var69 = this.cy - 1;
-                var17 = var64.hasColl(cx3, var69);
+                var n2: Int;
+                n2 = this.cy - 1;
+                hasColl = levelMap2.hasColl(cx3, n2);
             } else {
-                var17 = false;
+                hasColl = false;
             }
-            if (var17) {
+            if (hasColl) {
                 this.snap();
             }
             if (this.target != null) {
@@ -1047,16 +1047,16 @@ class CeilTurret extends en.active.Turret {
         if (this.floating && !this.cd.fastCheck.exists(-1881145344)) {
             this.explode();
         }
-        var var214: Bool;
+        var flag2: Bool;
         if (this.snapped && this.target != null) {
-            var var189: LevelMap = (this._level == null ? null : this._level.map);
+            var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
             var targetCx: Int = this.target.cx;
-            var var196: Int = this.target.cy - 1;
-            var214 = !(var189.hasColl(targetCx, var196));
+            var n3: Int = this.target.cy - 1;
+            flag2 = !(levelMap3.hasColl(targetCx, n3));
         } else {
-            var214 = false;
+            flag2 = false;
         }
-        if (var214) {
+        if (flag2) {
             this.explode();
         }
         if (this.snapTimer >= 75.0) {

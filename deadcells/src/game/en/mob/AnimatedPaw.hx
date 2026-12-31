@@ -47,8 +47,8 @@ class AnimatedPaw {
 
     public function setMode(m: en.mob.PawMode): Void {
         this.mode = m;
-        var var4: Int = Type.enumIndex(this.mode);
-        switch (var4) {
+        var enumIndex: Int = Type.enumIndex(this.mode);
+        switch (enumIndex) {
             case 0:
                 this.paw.gravity = 0.065;
             case 1:
@@ -90,11 +90,11 @@ class AnimatedPaw {
 
     public function setRelativeToParent(): Void {
         this.relativeToParent = true;
-        var lastParentPos2: tool.FPoint = this.lastParentPos;
+        var lastParentPos: tool.FPoint = this.lastParentPos;
         var parentMob2: en.Mob = this.parentMob;
         var parentMob3: en.Mob = this.parentMob;
-        lastParentPos2.x = (parentMob2.cx + parentMob2.xr) * 24.0;
-        lastParentPos2.y = (parentMob3.cy + parentMob3.yr) * 24.0 - parentMob3.hei * 0.5;
+        lastParentPos.x = (parentMob2.cx + parentMob2.xr) * 24.0;
+        lastParentPos.y = (parentMob3.cy + parentMob3.yr) * 24.0 - parentMob3.hei * 0.5;
     }
 
     public function unsetRelativeToParent(): Void {
@@ -116,17 +116,17 @@ class AnimatedPaw {
             anchoredPoint2.x += offsetX;
             var anchoredPoint3: tool.FPoint = this.anchoredPoint;
             anchoredPoint3.y += offsetY;
-            var lastParentPos2: tool.FPoint = this.lastParentPos;
+            var lastParentPos: tool.FPoint = this.lastParentPos;
             var parentMob4: en.Mob = this.parentMob;
             var parentMob5: en.Mob = this.parentMob;
-            lastParentPos2.x = (parentMob4.cx + parentMob4.xr) * 24.0;
-            lastParentPos2.y = (parentMob5.cy + parentMob5.yr) * 24.0 - parentMob5.hei * 0.5;
+            lastParentPos.x = (parentMob4.cx + parentMob4.xr) * 24.0;
+            lastParentPos.y = (parentMob5.cy + parentMob5.yr) * 24.0 - parentMob5.hei * 0.5;
         } else {
             if (this.cd.fastCheck.exists(945815552) || this.parentMob.canMovePaws()) {
                 this.cd.update(pr.Game.ME.tmod);
             }
-            var var74: Int = Type.enumIndex(this.state);
-            switch (var74) {
+            var enumIndex: Int = Type.enumIndex(this.state);
+            switch (enumIndex) {
                 case 0, 2:
                 case 1:
                     if (this.cd.fastCheck.exists(945815552)) {
@@ -136,29 +136,29 @@ class AnimatedPaw {
                         moveToX = this.moveTo.x;
                         var anchoredPoint4: tool.FPoint;
                         anchoredPoint4 = this.anchoredPoint;
-                        var var86: Float;
-                        var86 = (this.moveFrom.x - moveToX) * ratio;
-                        anchoredPoint4.x = moveToX + var86;
+                        var value: Float;
+                        value = (this.moveFrom.x - moveToX) * ratio;
+                        anchoredPoint4.x = moveToX + value;
                         var moveToY: Float;
                         moveToY = this.moveTo.y;
                         var anchoredPoint5: tool.FPoint;
                         anchoredPoint5 = this.anchoredPoint;
-                        var var94: Float;
-                        var94 = (this.moveFrom.y - moveToY) * ratio;
-                        anchoredPoint5.y = moveToY + var94;
+                        var value2: Float;
+                        value2 = (this.moveFrom.y - moveToY) * ratio;
+                        anchoredPoint5.y = moveToY + value2;
                         var offset: Float;
                         if (ratio > 0.5) {
-                            var yStepOffset2: Float;
-                            yStepOffset2 = this.yStepOffset;
-                            offset = yStepOffset2 + (0.0 - yStepOffset2) * (ratio * 2.0 - 1.0);
+                            var yStepOffset: Float;
+                            yStepOffset = this.yStepOffset;
+                            offset = yStepOffset + (0.0 - yStepOffset) * (ratio * 2.0 - 1.0);
                         } else {
                             offset = this.yStepOffset * ratio;
                         }
-                        var var104: Int;
-                        var104 = Type.enumIndex(this.mode);
+                        var enumIndex2: Int;
+                        enumIndex2 = Type.enumIndex(this.mode);
                         var anchoredPoint6: tool.FPoint;
                         var anchoredPoint7: tool.FPoint;
-                        switch (var104) {
+                        switch (enumIndex2) {
                             case 0:
                                 anchoredPoint6 = this.anchoredPoint;
                                 anchoredPoint6.y += offset;
@@ -174,8 +174,8 @@ class AnimatedPaw {
                     }
             }
         }
-        var var138: Int = Type.enumIndex(this.mode);
-        switch (var138) {
+        var enumIndex3: Int = Type.enumIndex(this.mode);
+        switch (enumIndex3) {
             case 0:
                 var parentMob6: en.Mob = this.parentMob;
                 if ((parentMob6.cy + parentMob6.yr) * 24.0 - parentMob6.hei * 0.5 < this.anchoredPoint.y) {

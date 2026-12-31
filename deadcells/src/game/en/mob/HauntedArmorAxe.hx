@@ -17,11 +17,11 @@ class HauntedArmorAxe extends Entity {
         this.radius = 12.0;
         this.hei = 24.0;
         super.setPosPixel(from.get_shootX(), from.get_shootY());
-        var var24: Int = (from.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var24) {
-            this.onDirChange(var24);
+        var dir: Int = (from.dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir) {
+            this.onDirChange(dir);
         }
-        @:bypassAccessor this.dir = var24;
+        @:bypassAccessor this.dir = dir;
         this.dx = Math.cos(angle) * speed * this.dir;
         this.dy = -Math.sin(angle) * speed;
         this.frict = 1.0;
@@ -56,19 +56,19 @@ class HauntedArmorAxe extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         this.initSprite(Assets.gameElements, "throwingAxe", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
-        var spr2: HSprite = this.spr;
-        spr2.rotation = Math.PI;
+        var spr: HSprite = this.spr;
+        spr.rotation = Math.PI;
         super.set_easeSpritePos(true);
         var mobParent: en.Mob = (cast this.parent : en.Mob);
         if (mobParent != null) {
             if (mobParent._infos == null) {
                 mobParent._infos = Data.mob.byId.get(mobParent.type);
             }
-            var glowInnerColor2: Null<Int> = mobParent._infos.glowInnerColor;
+            var glowInnerColor: Null<Int> = mobParent._infos.glowInnerColor;
             if (mobParent._infos == null) {
                 mobParent._infos = Data.mob.byId.get(mobParent.type);
             }
-            super.setGlowColor(cast(glowInnerColor2, Int), mobParent._infos.glowOuterColor, null, null);
+            super.setGlowColor(cast(glowInnerColor, Int), mobParent._infos.glowOuterColor, null, null);
         }
     }
 
@@ -81,8 +81,8 @@ class HauntedArmorAxe extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.rotation += this.rotationSpeed;
+        var spr: HSprite = this.spr;
+        spr.rotation += this.rotationSpeed;
     }
 
     public override function onOutOfGameChange(): Void {

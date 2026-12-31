@@ -43,9 +43,9 @@ class GuillainLibrarian extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        var var26: String = GetText.inlineL113(Lang.t, "U28_LIBRARIAN_GREET_1", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "U28_LIBRARIAN_GREET_1", null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(var26, null, null, null);
+            super.say(inlineL113, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -53,8 +53,8 @@ class GuillainLibrarian extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var19: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

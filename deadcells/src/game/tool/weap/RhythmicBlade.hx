@@ -32,23 +32,23 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         this.beatFxActivated = false;
         super(o, i);
         this.prevSkillInf = null;
-        var var8: Null<Float> = 0.5;
-        var var9: Null<Float> = 0.5;
-        if (var9 == null) {
-            var9 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 0.5;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var8 == null) {
-            var8 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.fx, "fxOudeNoteWhite", 0, null);
         if (null != null) {
             null.addChild(hSprite);
         }
-        var pivot2: libs.heaps.slib.SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var8, Float);
-        pivot2.centerFactorY = cast(var9, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: libs.heaps.slib.SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (null != null) {
             hSprite.smooth = null;
         }
@@ -61,16 +61,16 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
 
     public override function dispose(): Void {
         super.dispose();
-        var beatFx2: HSprite = this.beatFx;
-        if (beatFx2 != null && beatFx2.parent != null) {
-            beatFx2.parent.removeChild(beatFx2);
+        var beatFx: HSprite = this.beatFx;
+        if (beatFx != null && beatFx.parent != null) {
+            beatFx.parent.removeChild(beatFx);
         }
         this.tw.destroy();
     }
 
     public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
-        var currentFxScroller2: LightedLayers = this.currentFxScroller;
-        if (currentFxScroller2 != this.owner._level.scroller) {
+        var currentFxScroller: LightedLayers = this.currentFxScroller;
+        if (currentFxScroller != this.owner._level.scroller) {
             this.currentFxScroller = this.owner._level.scroller;
             this.owner._level.scroller.addChildAt(this.beatFx, Const.DP_FOREGROUND_FX);
         }
@@ -79,23 +79,23 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         }
         if (cinf.fxId != null) {
             if (this.shouldCrit) {
-                var var58: String;
-                var58 = cinf.fxId + "2";
-                var var20: Null<Int>;
-                var20 = 1;
-                var var21: Null<Bool>;
-                var21 = true;
+                var str: String;
+                str = cinf.fxId + "2";
+                var n: Null<Int>;
+                n = 1;
+                var flag: Null<Bool>;
+                flag = true;
                 var ownerSpr: h2d.Object;
                 ownerSpr = this.owner.spr;
                 var smooth: Null<Bool> = null;
-                if (var21 == null) {
-                    var21 = false;
+                if (flag == null) {
+                    flag = false;
                 }
-                if (var20 == null) {
-                    var20 = 99999;
+                if (n == null) {
+                    n = 99999;
                 }
                 var p: HSprite;
-                p = new HSprite(Assets.fxWeapon, var58, 0);
+                p = new HSprite(Assets.fxWeapon, str, 0);
                 if (ownerSpr != null) {
                     ownerSpr.addChild(p);
                 }
@@ -108,30 +108,30 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                 if (smooth != null) {
                     p.smooth = smooth;
                 }
-                p.get_anim().play(var58, var20, null);
-                if (cast(var21, Bool)) {
+                p.get_anim().play(str, n, null);
+                if (cast(flag, Bool)) {
                     p.get_anim().killAfterPlay();
                 }
                 if (cinf.fxProps.fxOffset != null) {
-                    var var75: Float;
-                    var75 = p.x + cast(cinf.fxProps.fxOffset[0], Float);
-                    p.x = var75;
-                    var var84: Float;
-                    var84 = p.y + cast(cinf.fxProps.fxOffset[1], Float);
-                    p.y = var84;
+                    var x: Float;
+                    x = p.x + cast(cinf.fxProps.fxOffset[0], Float);
+                    p.x = x;
+                    var y: Float;
+                    y = p.y + cast(cinf.fxProps.fxOffset[1], Float);
+                    p.y = y;
                 }
                 var anim: AnimManager;
                 anim = p.get_anim();
-                var var89: Float;
+                var cinfAnimSpd2: Float;
                 if (cinf.animSpd == null) {
-                    var89 = 1.0;
+                    cinfAnimSpd2 = 1.0;
                 } else {
                     var cinfAnimSpd: Float;
                     cinfAnimSpd = cast(cinf.animSpd, Float);
-                    var89 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
+                    cinfAnimSpd2 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
                 }
                 if (!anim.destroyed && anim.stack.length > 0) {
-                    anim.stack[anim.stack.length - 1].speed = 0.5 * var89;
+                    anim.stack[anim.stack.length - 1].speed = 0.5 * cinfAnimSpd2;
                 }
                 var pPivot2: SpritePivot;
                 pPivot2 = p.pivot;
@@ -160,40 +160,40 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
     public override function prepare(attackSpeed: Float): Void {
         super.prepare(attackSpeed);
         var ctrlOk: Bool = this.owner.weaponsManager.hasButtonPressedForWeapon(this);
-        var var11: Bool;
+        var shouldCrit: Bool;
         if (this.shouldCritNext && !ctrlOk) {
-            var11 = true;
+            shouldCrit = true;
         } else {
             if (ctrlOk && !this.hasMashedButton) {
                 var chargeF2: Float;
                 chargeF2 = super.get_curSkill().chargeF;
-                var var8: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
-                if (var8 == null) {
-                    var11 = false;
+                var curSkillInf: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
+                if (curSkillInf == null) {
+                    shouldCrit = false;
                 } else {
                     var propsCount: Null<Int>;
-                    propsCount = var8.props.count;
+                    propsCount = curSkillInf.props.count;
                     var propsRange: Null<Float>;
-                    propsRange = var8.props.range;
+                    propsRange = curSkillInf.props.range;
                     var anim: AnimManager;
                     anim = this.owner.spr.get_anim();
                     if (!anim.destroyed && anim.stack.length > 0) {
-                        if (anim.stack[0].group == var8.animId) {
-                            var var38: Float;
-                            var38 = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
-                            var11 = cast(propsRange, Float) >= var38;
+                        if (anim.stack[0].group == curSkillInf.animId) {
+                            var value: Float;
+                            value = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
+                            shouldCrit = cast(propsRange, Float) >= value;
                         } else {
-                            var11 = false;
+                            shouldCrit = false;
                         }
                     } else {
-                        var11 = false;
+                        shouldCrit = false;
                     }
                 }
             } else {
-                var11 = false;
+                shouldCrit = false;
             }
         }
-        this.shouldCrit = var11;
+        this.shouldCrit = shouldCrit;
         if (ctrlOk && super.get_cycle() > 0 && this.shouldCrit) {
             this.updateBeatFx(true);
         }
@@ -202,35 +202,35 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
     }
 
     public override function onAnticipate(): Void {
-        var var7: Bool;
+        var shouldCritNext: Bool;
         if (!this.hasMashedButton) {
             var chargeF2: Float = super.get_curSkill().chargeF;
-            var var3: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
-            if (var3 == null) {
-                var7 = false;
+            var curSkillInf: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
+            if (curSkillInf == null) {
+                shouldCritNext = false;
             } else {
                 var propsCount: Null<Int>;
-                propsCount = var3.props.count;
+                propsCount = curSkillInf.props.count;
                 var propsRange: Null<Float>;
-                propsRange = var3.props.range;
+                propsRange = curSkillInf.props.range;
                 var anim: AnimManager;
                 anim = this.owner.spr.get_anim();
                 if (!anim.destroyed && anim.stack.length > 0) {
-                    if (anim.stack[0].group == var3.animId) {
-                        var var33: Float;
-                        var33 = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
-                        var7 = cast(propsRange, Float) >= var33;
+                    if (anim.stack[0].group == curSkillInf.animId) {
+                        var value: Float;
+                        value = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
+                        shouldCritNext = cast(propsRange, Float) >= value;
                     } else {
-                        var7 = false;
+                        shouldCritNext = false;
                     }
                 } else {
-                    var7 = false;
+                    shouldCritNext = false;
                 }
             }
         } else {
-            var7 = false;
+            shouldCritNext = false;
         }
-        this.shouldCritNext = var7;
+        this.shouldCritNext = shouldCritNext;
         this.hasMashedButton = true;
         this.updateBeatFx(this.shouldCritNext);
     }
@@ -241,8 +241,8 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         }
         this.beatFxActivated = true;
         this.beatFx.set_visible(true);
-        var beatFx2: HSprite = this.beatFx;
-        beatFx2.set(null, correct ? "fxOudeNoteGreen" : "fxOudeNoteRed");
+        var beatFx: HSprite = this.beatFx;
+        beatFx.set(null, correct ? "fxOudeNoteGreen" : "fxOudeNoteRed");
         if (correct) {
             this.owner._level.fx.wakeUpFree(this.beatFx.x, this.beatFx.y, 7864216, 2.0);
         }
@@ -259,8 +259,8 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
     public function resetBeatFx(): Void {
         this.beatFx.set_visible(false);
         this.beatFx.alpha = 1.0;
-        var beatFx2: HSprite = this.beatFx;
-                beatFx2.set(null, "fxOudeNoteWhite");
+        var beatFx: HSprite = this.beatFx;
+                beatFx.set(null, "fxOudeNoteWhite");
         this.beatFxActivated = false;
     }
 
@@ -288,32 +288,32 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         if (super.get_cycle() == 0) {
             {
             var owner2: en.Hero = this.owner;
-            var var44: Float = (this.owner.dir : Float) * (cast(super.get_curSkillInf().props.bump, Float));
+            var value: Float = (this.owner.dir : Float) * (cast(super.get_curSkillInf().props.bump, Float));
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var48: Int;
-                var48 = (var44 > 0.0 ? 1 : -1);
-                var var56: Float;
-                var56 = 0.5 + (owner2.dx + owner2.bdx + (var44 < 0.0 ? -var44 : var44)) * 5.0;
-                var var58: Float;
+                var n: Int;
+                n = (value > 0.0 ? 1 : -1);
+                var value2: Float;
+                value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
+                var value3: Float;
                 if (owner2.get_pf() == null) {
-                    var58 = 0.0;
+                    value3 = 0.0;
                 } else {
-                    var var62: Float;
-                    var62 = owner2.cx + owner2.xr;
-                    var var64: Int;
-                    if (var48 == -1) {
-                        var64 = owner2.get_pf().left;
+                    var value4: Float;
+                    value4 = owner2.cx + owner2.xr;
+                    var left: Int;
+                    if (n == -1) {
+                        left = owner2.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = owner2.get_pf();
-                        var64 = pf.left + pf.wid - 1 + 1;
+                        left = pf.left + pf.wid - 1 + 1;
                     }
-                    var var71: Float;
-                    var71 = var62 - var64;
-                    var58 = (var71 < 0.0 ? -var71 : var71);
+                    var value5: Float;
+                    value5 = value4 - left;
+                    value3 = (value5 < 0.0 ? -value5 : value5);
                 }
-                if (var56 < var58) {
-                    (cast owner2 : Entity).bump(var44, 0.0, true);
+                if (value2 < value3) {
+                    (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
             }
@@ -323,32 +323,32 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                 {
                 var owner3: en.Hero;
                 owner3 = this.owner;
-                var var93: Float = (this.owner.dir : Float) * (cast(super.get_curSkillInf().props.bump, Float));
+                var value6: Float = (this.owner.dir : Float) * (cast(super.get_curSkillInf().props.bump, Float));
                 if (owner3.life > 0 && !owner3.destroyed) {
-                    var var98: Int;
-                    var98 = (var93 > 0.0 ? 1 : -1);
-                    var var108: Float;
-                    var108 = 0.5 + (owner3.dx + owner3.bdx + (var93 < 0.0 ? -var93 : var93)) * 5.0;
-                    var var111: Float;
+                    var n2: Int;
+                    n2 = (value6 > 0.0 ? 1 : -1);
+                    var value7: Float;
+                    value7 = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
+                    var value8: Float;
                     if (owner3.get_pf() == null) {
-                        var111 = 0.0;
+                        value8 = 0.0;
                     } else {
-                        var var115: Float;
-                        var115 = owner3.cx + owner3.xr;
-                        var var118: Int;
-                        if (var98 == -1) {
-                            var118 = owner3.get_pf().left;
+                        var value9: Float;
+                        value9 = owner3.cx + owner3.xr;
+                        var left2: Int;
+                        if (n2 == -1) {
+                            left2 = owner3.get_pf().left;
                         } else {
                             var pf2: Platform;
                             pf2 = owner3.get_pf();
-                            var118 = pf2.left + pf2.wid - 1 + 1;
+                            left2 = pf2.left + pf2.wid - 1 + 1;
                         }
-                        var var127: Float;
-                        var127 = var115 - var118;
-                        var111 = (var127 < 0.0 ? -var127 : var127);
+                        var value10: Float;
+                        value10 = value9 - left2;
+                        value8 = (value10 < 0.0 ? -value10 : value10);
                     }
-                    if (var108 < var111) {
-                        (cast owner3 : Entity).bump(var93, 0.0, true);
+                    if (value7 < value8) {
+                        (cast owner3 : Entity).bump(value6, 0.0, true);
                     }
                 }
                 }
@@ -370,8 +370,8 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         if (owner6._team == null) {
             e = null;
         } else {
-            var var203: tool.Team = owner6._team;
-            e = var203.opponentsIterator.reset(var203);
+            var team: tool.Team = owner6._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e1: Entity;
@@ -386,8 +386,8 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
             }
         }
         this.prevSkillInf = super.get_curSkillInf();
-        var var213: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-        if (var213 != null && ui.Console.ME.flags.exists("area")) {
+        var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
+        if (area != null && ui.Console.ME.flags.exists("area")) {
             this.owner._level.fx.debugArea(this.getRealCurArea(), null);
         }
         if (this.shouldCrit && super.get_cycle() == 2) {
@@ -420,32 +420,32 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         } else {
             var beatFx3: HSprite = this.beatFx;
             var headX: Float = this.owner.get_headX();
-            var var37: Float = this.owner.get_headY() - 24.0;
+            var y: Float = this.owner.get_headY() - 24.0;
             beatFx3.x = headX;
-            beatFx3.y = var37;
+            beatFx3.y = y;
         }
         var chargeF2: Float = super.get_curSkill().chargeF;
-        var var13: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
-        var var15: Bool;
-        if (var13 == null) {
-            var15 = false;
+        var curSkillInf: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
+        var flag: Bool;
+        if (curSkillInf == null) {
+            flag = false;
         } else {
-            var propsCount: Null<Int> = var13.props.count;
-            var propsRange: Null<Float> = var13.props.range;
+            var propsCount: Null<Int> = curSkillInf.props.count;
+            var propsRange: Null<Float> = curSkillInf.props.range;
             var anim: AnimManager = this.owner.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
-                if (anim.stack[0].group == var13.animId) {
-                    var var55: Float;
-                    var55 = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
-                    var15 = cast(propsRange, Float) >= var55;
+                if (anim.stack[0].group == curSkillInf.animId) {
+                    var value: Float;
+                    value = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
+                    flag = cast(propsRange, Float) >= value;
                 } else {
-                    var15 = false;
+                    flag = false;
                 }
             } else {
-                var15 = false;
+                flag = false;
             }
         }
-        if (var15) {
+        if (flag) {
             this.beatFx.set_visible(true);
         } else {
             if (this.beatFx.visible && !this.beatFxActivated) {
@@ -464,27 +464,27 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
 
     public override function setWeaponGlow(): Void {
         var chargeF2: Float = super.get_curSkill().chargeF;
-        var var1: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
-        var var7: Bool;
-        if (var1 == null) {
-            var7 = false;
+        var curSkillInf: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
+        var flag: Bool;
+        if (curSkillInf == null) {
+            flag = false;
         } else {
-            var propsCount: Null<Int> = var1.props.count;
-            var propsRange: Null<Float> = var1.props.range;
+            var propsCount: Null<Int> = curSkillInf.props.count;
+            var propsRange: Null<Float> = curSkillInf.props.range;
             var anim: AnimManager = this.owner.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
-                if (anim.stack[0].group == var1.animId) {
-                    var var35: Float;
-                    var35 = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
-                    var7 = cast(propsRange, Float) >= var35;
+                if (anim.stack[0].group == curSkillInf.animId) {
+                    var value: Float;
+                    value = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
+                    flag = cast(propsRange, Float) >= value;
                 } else {
-                    var7 = false;
+                    flag = false;
                 }
             } else {
-                var7 = false;
+                flag = false;
             }
         }
-        if (var7) {
+        if (flag) {
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
             colorsData.push({ key: tool.Cooldown.Weapon.WEAPON_GLOW_KEY, inner: cast(super.get_curSkillInf().props.color2, Int) });
             this.owner.setGlowDatas(colorsData, null);

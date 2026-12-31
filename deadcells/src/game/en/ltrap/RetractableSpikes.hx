@@ -8,8 +8,8 @@ class RetractableSpikes extends en.ltrap.Spikes {
 
     public function new(l: pr.Level, x: Int, y: Int, ang: Float = 0.0, spikeDirection: Int, natural: Null<Bool> = false, variant: String, tIn: Float = -1.0, tOut: Float = -1.0) {
         super(l, x, y, ang, spikeDirection, natural, true, variant);
-        var var16: Float = (tIn != -1.0 ? tIn : cast 1);
-        this.tIn = var16;
+        var tIn2: Float = (tIn != -1.0 ? tIn : cast 1);
+        this.tIn = tIn2;
         this.tOut = (tOut != -1.0 ? tOut : 0.4);
     }
 
@@ -38,25 +38,25 @@ class RetractableSpikes extends en.ltrap.Spikes {
         }
         if (this.ang == Math.PI * 0.5) {
             var hero3:en.Hero = pr.Game.ME.hero;
-            var var80:Bool;
+            var flag:Bool;
             if (Std.int((hero3.cx + hero3.xr) * 24.0 * 0.041666666666666664) == this.cx) {
                 var hero4:en.Hero = pr.Game.ME.hero;
-                var80 = Std.int(((hero4.cy + hero4.yr) * 24.0 - hero4.hei * 0.5) * 0.041666666666666664) == this.cy;
+                flag = Std.int(((hero4.cy + hero4.yr) * 24.0 - hero4.hei * 0.5) * 0.041666666666666664) == this.cy;
             } else {
-                var80 = false;
+                flag = false;
             }
-            return var80 && pr.Game.ME.hero.xr >= 0.4;
+            return flag && pr.Game.ME.hero.xr >= 0.4;
         }
         if (this.ang == -Math.PI * 0.5) {
             var hero5:en.Hero = pr.Game.ME.hero;
-            var var124:Bool;
+            var flag2:Bool;
             if (Std.int((hero5.cx + hero5.xr) * 24.0 * 0.041666666666666664) == this.cx) {
                 var hero6:en.Hero = pr.Game.ME.hero;
-                var124 = Std.int(((hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5) * 0.041666666666666664) == this.cy;
+                flag2 = Std.int(((hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5) * 0.041666666666666664) == this.cy;
             } else {
-                var124 = false;
+                flag2 = false;
             }
-            return var124 && pr.Game.ME.hero.xr <= 0.6;
+            return flag2 && pr.Game.ME.hero.xr <= 0.6;
         }
         return false;
     }

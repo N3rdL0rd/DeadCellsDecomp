@@ -12,8 +12,8 @@ class ShootingStar extends en.bu.Homing {
             this.speed = cast(speed, Float);
         }
         this.radius = 12.0;
-        var var12: Float = (maxDist == null ? 99999.0 : cast(maxDist, Float));
-        this.maxDist = var12 * 24.0;
+        var maxDist2: Float = (maxDist == null ? 99999.0 : cast(maxDist, Float));
+        this.maxDist = maxDist2 * 24.0;
     }
 
     public override function initGfx(): Void {
@@ -21,12 +21,12 @@ class ShootingStar extends en.bu.Homing {
         super.initSprite(Assets.gameElements, "starfuryMeteor", 0.5, 0.5, null, null, null, null);
         this.spr.get_anim().play("starfuryMeteor", null, null).loop(null);
         this.bulletRotation = -Math.PI / 2.0;
-        var var33: Null<Float> = cast 2;
-        if (var33 == null) {
-            var33 = 1.0;
+        var value: Null<Float> = cast 2;
+        if (value == null) {
+            value = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(16733850, 1.2 * cast(var33, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(16733850, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public override function doTail(): Void {
@@ -36,8 +36,8 @@ class ShootingStar extends en.bu.Homing {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (super.canHome()) {
-            var target2: Entity = this.target;
-            this.maxY = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
+            var target: Entity = this.target;
+            this.maxY = (target.cy + target.yr) * 24.0 - target.hei * 0.5;
         } else {
             if ((this.cy + this.yr) * 24.0 - this.hei * 0.5 >= this.maxY) {
                 this.ignoreWalls = false;

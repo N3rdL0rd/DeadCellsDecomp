@@ -42,47 +42,47 @@ class CustomSocketConnection {
 #if deadcells_no_twitch
         return;
 #end
-        var var9: Bool;
+        var flag: Bool;
         var get2: Dynamic;
         if (!this.destroyed) {
             var cd2: tool.Cooldown = this.cd;
-            var var19: Float = this.exponentialWait * this.cd.baseFps;
+            var value: Float = this.exponentialWait * this.cd.baseFps;
             if (cd2.fastCheck.exists(822083584)) {
-                var9 = true;
+                flag = true;
             } else {
-                var var23: Float;
-                var23 = Math.ffloor(var19 * 1000.0) / 1000.0;
+                var frames: Float;
+                frames = Math.ffloor(value * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(822083584);
-                var var13: tool.Cooldown.ToolCdInst;
-                var13 = get2;
-                if (var13 == null || !(var23 < var13.frames) || !false) {
-                    if (var23 <= 0.0 && var13 != null) {
-                        if (var13 != null) {
-                            cd2.cdList.remove(var13);
-                            var13.frames = 0.0;
-                            cd2.fastCheck.remove(var13.k);
+                var get3: tool.Cooldown.ToolCdInst;
+                get3 = get2;
+                if (get3 == null || !(frames < get3.frames) || !false) {
+                    if (frames <= 0.0 && get3 != null) {
+                        if (get3 != null) {
+                            cd2.cdList.remove(get3);
+                            get3.frames = 0.0;
+                            cd2.fastCheck.remove(get3.k);
                         }
                     } else {
-                        if (var13 != null) {
-                            var13.frames = var23;
+                        if (get3 != null) {
+                            get3.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
-                            cdInst = new tool.Cooldown.ToolCdInst(822083584, var23);
+                            cdInst = new tool.Cooldown.ToolCdInst(822083584, frames);
                             cd2.fastCheck.set(822083584, cdInst);
                             cd2.cdList.push(cdInst);
                         }
                     }
                 }
-                var9 = false;
+                flag = false;
             }
         } else {
-            var9 = true;
+            flag = true;
         }
-        if (var9) {
+        if (flag) {
             return;
         }
-        var var41: Float = this.exponentialWait * 2.0;
-        this.exponentialWait = (var41 > 4.0 ? 4.0 : var41);
+        var value2: Float = this.exponentialWait * 2.0;
+        this.exponentialWait = (value2 > 4.0 ? 4.0 : value2);
         try {
             if (this.socket != null) {
                 this.socket.close();
@@ -120,14 +120,14 @@ class CustomSocketConnection {
         var payloadDecoded: String = null;
         try {
             var strData: String = haxe.crypto.Base64.decode(rawData).toString();
-            var var11: { var data: String; var type: String; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(strData)).doParse());
-            jsonObject = var11;
-            var payload: String = var11.data;
+            var doParse: { var data: String; var type: String; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(strData)).doParse());
+            jsonObject = doParse;
+            var payload: String = doParse.data;
             payloadDecoded = haxe.crypto.Base64.decode(payload).toString();
-            if (var11.type == "connectionRequest" && !this.connected && this.connecting) {
+            if (doParse.type == "connectionRequest" && !this.connected && this.connecting) {
                 this.sendConnectionData();
             } else {
-                if (var11.type == "connectionSuccessful") {
+                if (doParse.type == "connectionSuccessful") {
                     this.connected = true;
                     this.connecting = false;
                 }

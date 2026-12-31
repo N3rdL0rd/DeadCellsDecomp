@@ -31,9 +31,9 @@ class DancingGhosts extends en.Interactive {
         super.initGfx();
         super.initSprite(this._level.lDisp.level.slib, "dancingGhosts", 0.5, 0.5, null, null, null, null);
         this.spr.blendMode = h2d.BlendMode.Alpha;
-        var loop2: AnimManager = this.spr.get_anim().play("dancingGhosts", null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = 0.1;
+        var loop: AnimManager = this.spr.get_anim().play("dancingGhosts", null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = 0.1;
         }
     }
 
@@ -42,9 +42,9 @@ class DancingGhosts extends en.Interactive {
         if (this.mobius) {
             var newSprX: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.mobiusTime + Math.PI / 2.0) * this.xOffset;
             var newSprY: Float = (this.cy + this.yr) * 24.0 + Math.sin(this.mobiusTime / 2.0) * this.yOffset;
-            var spr2: HSprite = this.spr;
-            spr2.x = newSprX;
-            spr2.y = newSprY;
+            var spr: HSprite = this.spr;
+            spr.x = newSprX;
+            spr.y = newSprY;
             this.mobiusTime += super.get_tmod() / 60.0;
         }
     }

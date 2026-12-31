@@ -11,8 +11,8 @@ class MariaDoor extends en.inter.door.LockedDoor {
     public override function init(): Void {
         super.init();
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var6: Null<Int> = (userStory.counters.exists("mariaFree") ? userStory.counters.get("mariaFree") : 0);
-        if (var6 == 1 && this._closed) {
+        var counter: Null<Int> = (userStory.counters.exists("mariaFree") ? userStory.counters.get("mariaFree") : 0);
+        if (counter == 1 && this._closed) {
             super.open(-1, null, null);
         }
     }

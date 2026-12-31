@@ -38,20 +38,20 @@ class CandlePendulum extends en.deco.Pendulum {
         }
         var group: LibGroup = (tname == null ? slib2.currentGroup : (slib2.groups.get(tname) : LibGroup));
         var dcFrame: Int = (randOverride == null ? Std.random : randOverride)(group.frames.length);
-        var var87: Bool;
+        var flag: Bool;
         if (Main.ME == null || !(Main.ME.options.noBlood == false)) {
             var slib3: SpriteLib = this._level.slib;
-            var var84: String = tname + "_noblood";
-            if (var84 == null || dcFrame < 0 || !slib3.groups.exists(var84)) {
-                var87 = false;
+            var str: String = tname + "_noblood";
+            if (str == null || dcFrame < 0 || !slib3.groups.exists(str)) {
+                flag = false;
             } else {
-                var get2: LibGroup = slib3.groups.get(var84);
-                var87 = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
+                var get2: LibGroup = slib3.groups.get(str);
+                flag = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
             }
         } else {
-            var87 = false;
+            flag = false;
         }
-        if (var87) {
+        if (flag) {
             var f1: Null<Int> = dcFrame;
             var smoothVal1: Null<Bool> = null;
             var dcNp1: Null<h2d.Object> = null;
@@ -102,9 +102,9 @@ class CandlePendulum extends en.deco.Pendulum {
         this._level.lDisp.applyLayerConf(dc, "MainBackProps");
         if (hasCandles) {
             var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-            var var120: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var120[0] = cast { inner: 16770048, outer: (cast 16751616 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (cast 0.5 : Null<Float>), animationIntensity: (cast 0.5 : Null<Float>), animationScale: new h3d.Vector(2.0 / glowAnimationMask.width, 2.0 / glowAnimationMask.height) };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var120);
+            var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+            nativeArray[0] = cast { inner: 16770048, outer: (cast 16751616 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (cast 0.5 : Null<Float>), animationIntensity: (cast 0.5 : Null<Float>), animationScale: new h3d.Vector(2.0 / glowAnimationMask.width, 2.0 / glowAnimationMask.height) };
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
             var glow: GlowKey = new GlowKey(colorsData);
             (cast dc.addShader(glow) : GlowKey);
             super.createConfLight("Torch");
@@ -121,8 +121,8 @@ class CandlePendulum extends en.deco.Pendulum {
             en.deco.CandlePendulum.tingleSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         }
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
-            var lAudio2: LevelAudio = this._level.lAudio;
-            lAudio2.playEventAt(en.deco.CandlePendulum.tingleSounds[Std.random(en.deco.CandlePendulum.tingleSounds.length)], (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
+            var lAudio: LevelAudio = this._level.lAudio;
+            lAudio.playEventAt(en.deco.CandlePendulum.tingleSounds[Std.random(en.deco.CandlePendulum.tingleSounds.length)], (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
             this.cd._setF(832569344, 0.2 * this.cd.baseFps, false);
         }
     }

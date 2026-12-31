@@ -44,17 +44,17 @@ class Javelin extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var spr2: HSprite = this.spr;
+        var spr: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-                spr2.set(assetsGameElements, "throwingSpear");
+                spr.set(assetsGameElements, "throwingSpear");
         this.sprScaleX = this.sprScaleY = 1.0;
         super.setGlowColor(this.glowInnerColor, this.glowOuterColor, null, null);
-        var var102: Null<Float> = 2.0;
-        if (var102 == null) {
-            var102 = 1.0;
+        var value: Null<Float> = 2.0;
+        if (value == null) {
+            value = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(1161471, 1.2 * cast(var102, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(1161471, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public override function onTouchGround(): Void {
@@ -77,11 +77,11 @@ class Javelin extends en.Bullet {
     }
 
     public function initJavelinAmmo(a: en.bu.JavelinAmmo): Void {
-        var var38: Int = (this.dir >= 0 ? 1 : -1);
-        if (a.onDirChange != null && a.dir != var38) {
-            a.onDirChange(var38);
+        var dir: Int = (this.dir >= 0 ? 1 : -1);
+        if (a.onDirChange != null && a.dir != dir) {
+            a.onDirChange(dir);
         }
-        @:bypassAccessor a.dir = var38;
+        @:bypassAccessor a.dir = dir;
         a.cx = this.cx;
         a.cy = this.cy;
         a.xr = this.xr;
@@ -95,14 +95,14 @@ class Javelin extends en.Bullet {
                 aSpr.set(sprLib, sprGroupName, sprFrame);
         a.spr.pivot.copyFrom(this.spr.pivot);
         var aSpr2: HSprite = a.spr;
-        var var137: Float = 0.7 + Math.random() * 0.10000000000000009;
-        var pivot3: SpritePivot = aSpr2.pivot;
-        pivot3.centerFactorX = var137;
-        pivot3.centerFactorY = 0.5;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        var var144: Float = this.sprScaleX + this.sprScaleY;
-        a.sprScaleX = a.sprScaleY = var144 * 0.5;
+        var centerFactorX: Float = 0.7 + Math.random() * 0.10000000000000009;
+        var pivot: SpritePivot = aSpr2.pivot;
+        pivot.centerFactorX = centerFactorX;
+        pivot.centerFactorY = 0.5;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        var value: Float = this.sprScaleX + this.sprScaleY;
+        a.sprScaleX = a.sprScaleY = value * 0.5;
         a.ang = a.baseAng + (0.05 + Math.random() * 0.09999999999999999) * (Std.random(2) * 2 - 1);
     }
 
@@ -113,15 +113,15 @@ class Javelin extends en.Bullet {
         this.useFakePhysics = true;
         this.origin = new tool.FPoint(this.ox, this.oy);
         this.target = new tool.FPoint((cx + 0.5) * 24.0, (cy + 0.5) * 24.0);
-        var origin2: tool.FPoint = this.origin;
-        var target2: tool.FPoint = this.target;
-        var x2: Float = origin2.x;
-        var y3: Float = origin2.y;
-        var x3: Float = target2.x;
-        var y2: Float = target2.y;
+        var origin: tool.FPoint = this.origin;
+        var target: tool.FPoint = this.target;
+        var x2: Float = origin.x;
+        var y3: Float = origin.y;
+        var x3: Float = target.x;
+        var y2: Float = target.y;
         var d: Float = Math.sqrt((x2 - x3) * (x2 - x3) + (y3 - y2) * (y3 - y2));
-        var var37: Float = d / 240.0;
-        this.baseSpd = spd * (var37 < 0.8 ? 0.8 : (var37 > 1.0 ? 1.0 : var37));
+        var value: Float = d / 240.0;
+        this.baseSpd = spd * (value < 0.8 ? 0.8 : (value > 1.0 ? 1.0 : value));
         this.curvePow = (d >= 96.0 ? 1.0 : (d >= 48.0 ? 0.4 : 0.1));
     }
 
@@ -139,68 +139,68 @@ class Javelin extends en.Bullet {
     public function getProgress(): Float {
         var oa: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);
         var ta: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
-        var var7: Float = oa;
-        while (var7 < -3.141592653589793) {
-            var7 += 6.283185307179586;
+        var oa2: Float = oa;
+        while (oa2 < -3.141592653589793) {
+            oa2 += 6.283185307179586;
         }
-        while (var7 > 3.141592653589793) {
-            var7 -= 6.283185307179586;
+        while (oa2 > 3.141592653589793) {
+            oa2 -= 6.283185307179586;
         }
-        var var58: Float = ta;
-        while (var58 < -3.141592653589793) {
-            var58 += 6.283185307179586;
+        var ta2: Float = ta;
+        while (ta2 < -3.141592653589793) {
+            ta2 += 6.283185307179586;
         }
-        while (var58 > 3.141592653589793) {
-            var58 -= 6.283185307179586;
+        while (ta2 > 3.141592653589793) {
+            ta2 -= 6.283185307179586;
         }
-        var var64: Float = var7 - var58;
-        while (var64 < -3.141592653589793) {
-            var64 += 6.283185307179586;
+        var value: Float = oa2 - ta2;
+        while (value < -3.141592653589793) {
+            value += 6.283185307179586;
         }
-        while (var64 > 3.141592653589793) {
-            var64 -= 6.283185307179586;
+        while (value > 3.141592653589793) {
+            value -= 6.283185307179586;
         }
-        var a: Float = (var64 < 0.0 ? -var64 : var64);
+        var a: Float = (value < 0.0 ? -value : value);
         var origin3: tool.FPoint = this.origin;
-        var var15: Null<Float> = (this.cx + this.xr) * 24.0;
-        var var16: Null<Float> = (this.cy + this.yr) * 24.0;
-        var var101: Float;
+        var value2: Null<Float> = (this.cx + this.xr) * 24.0;
+        var value3: Null<Float> = (this.cy + this.yr) * 24.0;
+        var value4: Float;
         if (null != null) {
             var x2: Float = origin3.x;
             var y2: Float = origin3.y;
-            var var87: Float = (null.cx + null.xr) * 24.0;
-            var var95: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
-            var101 = Math.sqrt((var87 - x2) * (var87 - x2) + (var95 - y2) * (var95 - y2));
+            var value5: Float = (null.cx + null.xr) * 24.0;
+            var value6: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            value4 = Math.sqrt((value5 - x2) * (value5 - x2) + (value6 - y2) * (value6 - y2));
         } else {
             var x3: Float = origin3.x;
             var y3: Float = origin3.y;
-            var var104: Float = cast(var15, Float);
-            var var105: Float = cast(var16, Float);
-            var101 = Math.sqrt((x3 - var104) * (x3 - var104) + (y3 - var105) * (y3 - var105));
+            var value7: Float = cast(value2, Float);
+            var value8: Float = cast(value3, Float);
+            value4 = Math.sqrt((x3 - value7) * (x3 - value7) + (y3 - value8) * (y3 - value8));
         }
-        var d: Float = var101 * Math.cos(a);
+        var d: Float = value4 * Math.cos(a);
         var origin2: tool.FPoint = this.origin;
         var targetX: Null<Float> = this.target.x;
         var targetY: Null<Float> = this.target.y;
-        var var140: Float;
+        var value9: Float;
         if (null != null) {
             var x4: Float = origin2.x;
             var y4: Float = origin2.y;
-            var var124: Float = (null.cx + null.xr) * 24.0;
-            var var134: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
-            var140 = Math.sqrt((var124 - x4) * (var124 - x4) + (var134 - y4) * (var134 - y4));
+            var value10: Float = (null.cx + null.xr) * 24.0;
+            var value11: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            value9 = Math.sqrt((value10 - x4) * (value10 - x4) + (value11 - y4) * (value11 - y4));
         } else {
             var x5: Float = origin2.x;
             var y5: Float = origin2.y;
-            var var143: Float = cast(targetX, Float);
-            var var144: Float = cast(targetY, Float);
-            var140 = Math.sqrt((x5 - var143) * (x5 - var143) + (y5 - var144) * (y5 - var144));
+            var targetX2: Float = cast(targetX, Float);
+            var targetY2: Float = cast(targetY, Float);
+            value9 = Math.sqrt((x5 - targetX2) * (x5 - targetX2) + (y5 - targetY2) * (y5 - targetY2));
         }
-        var var152: Float = d / var140;
-        if (var152 < 0.0) {
+        var value12: Float = d / value9;
+        if (value12 < 0.0) {
             return 0.0;
         }
-        return (var152 > 1.0 ? 1.0 : var152);
+        return (value12 > 1.0 ? 1.0 : value12);
     }
 
     public override function postUpdate(): Void {

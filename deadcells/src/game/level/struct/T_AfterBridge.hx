@@ -18,11 +18,11 @@ class T_AfterBridge extends Transition {
         createNode4.set_parent(createNode3);
         var createNode5: RoomNode = super.createNode("Healing", null, null, null);
         createNode5.set_parent(createNode4);
-        var createCross2: RoomNode = this.createCross("exitCross");
-        createCross2.set_parent(createNode5);
-        var createExit2: RoomNode = super.createExit("Tumulus", "TU_TransitionExit", null, null);
-        createExit2.set_parent(createCross2);
-        super.createExit("StiltVillage", null, null, "exit").set_parent(createExit2);
+        var createCross: RoomNode = this.createCross("exitCross");
+        createCross.set_parent(createNode5);
+        var createExit: RoomNode = super.createExit("Tumulus", "TU_TransitionExit", null, null);
+        createExit.set_parent(createCross);
+        super.createExit("StiltVillage", null, null, "exit").set_parent(createExit);
         var id: RoomNode = super.getId("exitCross");
         super.createNode("WallJumpGate", null, null, "gate").set_parent(id);
         var id2: RoomNode = super.getId("gate");

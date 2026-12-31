@@ -43,26 +43,26 @@ class Mirror extends en.Interactive {
         super.initGfx();
         this.libMonsters = Assets.lib.get("atlas/monsters.atlas");
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var6: Int = Const.DP_ROOM_BACK;
+        var dpRoomBack: Int = Const.DP_ROOM_BACK;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "miroir", 0.5, cast 1, var6, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
-        var var40: Null<Float> = 0.5;
-        var var42: Null<Float> = cast 1;
-        if (var42 == null) {
-            var42 = 0.0;
+        super.initSprite(assetsGameElements, "miroir", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 1;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var40 == null) {
-            var40 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "miroir_off", 0, null);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var40, Float);
-        pivot2.centerFactorY = cast(var42, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
@@ -78,23 +78,23 @@ class Mirror extends en.Interactive {
     public function showMob(instant: Bool = false): Void {
         this.root.removeChildren();
         try {
-            var var7: Null<Float> = 0.5;
-            var var8: Null<Float> = 0.5;
-            if (var8 == null) {
-                var8 = 0.0;
+            var centerFactorX: Null<Float> = 0.5;
+            var centerFactorY: Null<Float> = 0.5;
+            if (centerFactorY == null) {
+                centerFactorY = 0.0;
             }
-            if (var7 == null) {
-                var7 = 0.0;
+            if (centerFactorX == null) {
+                centerFactorX = 0.0;
             }
             var hSprite: HSprite = new HSprite(this.libMonsters, this.mobId, 0);
             if (null != null) {
                 null.addChild(hSprite);
             }
-            var pivot2: SpritePivot = hSprite.pivot;
-            pivot2.centerFactorX = cast(var7, Float);
-            pivot2.centerFactorY = cast(var8, Float);
-            pivot2.usingFactor = true;
-            pivot2.isUndefined = false;
+            var pivot: SpritePivot = hSprite.pivot;
+            pivot.centerFactorX = cast(centerFactorX, Float);
+            pivot.centerFactorY = cast(centerFactorY, Float);
+            pivot.usingFactor = true;
+            pivot.isUndefined = false;
             if (null != null) {
                 hSprite.smooth = null;
             }
@@ -103,8 +103,8 @@ class Mirror extends en.Interactive {
         }
         if (this.mobSprite != null) {
             var get4: LibGroup = Assets.gameElements.groups.get("miroir_a");
-            var var24: FrameData = (get4 == null ? null : get4.frames[0]);
-            this.fdAlpha = var24;
+            var frame: FrameData = (get4 == null ? null : get4.frames[0]);
+            this.fdAlpha = frame;
             this.fdSprite = this.mobSprite.frameData;
             var assetsGameElements: SpriteLib = Assets.gameElements;
             if (assetsGameElements.pages.length > 1) {
@@ -113,15 +113,15 @@ class Mirror extends en.Interactive {
             this.alphaMap = new h3d.shader.AlphaMap(assetsGameElements.pages[0].innerTex);
             (cast this.mobSprite.addShader(this.alphaMap) : h3d.shader.AlphaMap);
             var mobSpriteColor: h3d.Vector = this.mobSprite.color;
-            var var95: Null<Float> = 1.0;
-            if (var95 == null) {
-                var95 = 1.0;
+            var value: Null<Float> = 1.0;
+            if (value == null) {
+                value = 1.0;
             }
-            var var104: Int = Std.int(cast(var95, Float) * 255.0) << 24 | 8702694;
-            mobSpriteColor.x = (var104 >> 16 & 255) / 255.0;
-            mobSpriteColor.y = (var104 >> 8 & 255) / 255.0;
-            mobSpriteColor.z = (var104 & 255) / 255.0;
-            mobSpriteColor.w = (var104 >>> 24) / 255.0;
+            var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 8702694;
+            mobSpriteColor.x = (n >> 16 & 255) / 255.0;
+            mobSpriteColor.y = (n >> 8 & 255) / 255.0;
+            mobSpriteColor.z = (n & 255) / 255.0;
+            mobSpriteColor.w = (n >>> 24) / 255.0;
             if (instant) {
                 this.mobSprite.alpha = 1.0;
             } else {
@@ -134,22 +134,22 @@ class Mirror extends en.Interactive {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
-        var var21: Float;
-        var var40: Float;
+        var frames: Float;
+        var value2: Float;
         var gameHero: en.Hero = this._level.game.hero;
-        var var28: String = GetText.inlineL113(Lang.t, "C'est comme si je devais encore faire quelque chose avec cette créature...", null);
+        var inlineL113: String = GetText.inlineL113(Lang.t, "C'est comme si je devais encore faire quelque chose avec cette créature...", null);
         if (gameHero.life > 0 && !gameHero.destroyed) {
-            gameHero.say(var28, null, null, null);
+            gameHero.say(inlineL113, null, null, null);
             if (gameHero.lastSay != null) {
                 cd2 = gameHero.cd;
                 cd3 = gameHero.cd;
                 get2 = gameHero.cd.fastCheck.get(226492416);
                 if (get2 == null) {
-                    var21 = 0.0;
+                    frames = 0.0;
                 } else {
-                    var21 = get2.frames;
+                    frames = get2.frames;
                 }
-                cd2._setF(226492416, var21 / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2._setF(226492416, frames / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
                 gameHero.lastSay.hideBg();
                 gameHero.lastSay.tf.set_textColor(16777215);
             }
@@ -183,8 +183,8 @@ class Mirror extends en.Interactive {
             if (assetsGameElements5.pages.length > 1) {
                 throw "Cannot access tile when there is multiple pages";
             }
-            var var217: Float = assetsGameElements4.pages[0].height / assetsGameElements5.pages[0].width;
-            var gameElementScaleOffsetX: Int = Std.int((var217 > 0.0 ? var217 + 0.5 : (var217 < 0.0 ? var217 - 0.5 : 0.0)));
+            var value3: Float = assetsGameElements4.pages[0].height / assetsGameElements5.pages[0].width;
+            var gameElementScaleOffsetX: Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
             var assetsGameElements6: SpriteLib = Assets.gameElements;
             if (assetsGameElements6.pages.length > 1) {
                 throw "Cannot access tile when there is multiple pages";
@@ -193,8 +193,8 @@ class Mirror extends en.Interactive {
             if (assetsGameElements7.pages.length > 1) {
                 throw "Cannot access tile when there is multiple pages";
             }
-            var var248: Float = assetsGameElements6.pages[0].width / assetsGameElements7.pages[0].height;
-            var gameElementScaleOffsetY: Int = Std.int((var248 > 0.0 ? var248 + 0.5 : (var248 < 0.0 ? var248 - 0.5 : 0.0)));
+            var value4: Float = assetsGameElements6.pages[0].width / assetsGameElements7.pages[0].height;
+            var gameElementScaleOffsetY: Int = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0)));
             var libMonsters4: SpriteLib = this.libMonsters;
             if (libMonsters4.pages.length > 1) {
                 throw "Cannot access tile when there is multiple pages";
@@ -245,15 +245,15 @@ class Mirror extends en.Interactive {
         if (this.mobId != null) {
             this.showMob();
         } else {
-            var var45: String = GetText.inlineL113(Lang.t, "On dirait que ce miroir n'a plus rien à me montrer...", null);
+            var inlineL113: String = GetText.inlineL113(Lang.t, "On dirait que ce miroir n'a plus rien à me montrer...", null);
             if (by.life > 0 && !by.destroyed) {
-                by.say(var45, null, null, null);
+                by.say(inlineL113, null, null, null);
                 if (by.lastSay != null) {
                     var byCd: tool.Cooldown = by.cd;
                     var byCd2: tool.Cooldown = by.cd;
                     var get2: tool.Cooldown.ToolCdInst = by.cd.fastCheck.get(226492416);
-                    var var29: Float = (get2 == null ? 0.0 : get2.frames);
-                    byCd._setF(226492416, var29 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -263,16 +263,16 @@ class Mirror extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var mirrorOff2: HSprite = this.mirrorOff;
-        mirrorOff2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        mirrorOff2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var mirrorOff: HSprite = this.mirrorOff;
+        mirrorOff.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        mirrorOff.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         if (this.mobSprite != null) {
             this.floatingY = Math.cos(Std.int(pr.Game.ME.ftime) / 60.0) * 3.0;
             this.varDX = ((this.cx + this.xr) * 24.0 - this._level.viewport.x) / 20.0;
             this.varDY = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this._level.viewport.y) / 20.0;
-            var mobSprite2: HSprite = this.mobSprite;
-            mobSprite2.x = -this.varDX;
-            mobSprite2.y = -this.varDY - this.floatingY;
+            var mobSprite: HSprite = this.mobSprite;
+            mobSprite.x = -this.varDX;
+            mobSprite.y = -this.varDY - this.floatingY;
             var assetsGameElements: SpriteLib = Assets.gameElements;
             if (assetsGameElements.pages.length > 1) {
                 throw "Cannot access tile when there is multiple pages";
@@ -294,9 +294,9 @@ class Mirror extends en.Interactive {
             alphaMapUvScale__.y = this.alphaMapSV;
             alphaMapUvScale__.z = 0.0;
             alphaMapUvScale__.w = 1.0;
-            var root2: h2d.Object = this.root;
-            root2.x = (this.cx + this.xr) * 24.0;
-            root2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var root: h2d.Object = this.root;
+            root.x = (this.cx + this.xr) * 24.0;
+            root.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         }
     }
 

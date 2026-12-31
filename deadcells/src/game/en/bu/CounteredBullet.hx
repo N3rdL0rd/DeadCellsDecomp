@@ -30,23 +30,23 @@ class CounteredBullet extends en.Bullet {
         this.spr.blendMode = h2d.BlendMode.Add;
         var color2: Int = this.color;
         var sprColor: h3d.Vector = this.spr.color;
-        var var32: Null<Float> = 1.0;
-        if (var32 == null) {
-            var32 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var114: Int = Std.int(cast(var32, Float) * 255.0) << 24 | color2;
-        sprColor.x = (var114 >> 16 & 255) / 255.0;
-        sprColor.y = (var114 >> 8 & 255) / 255.0;
-        sprColor.z = (var114 & 255) / 255.0;
-        sprColor.w = (var114 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | color2;
+        sprColor.x = (n >> 16 & 255) / 255.0;
+        sprColor.y = (n >> 8 & 255) / 255.0;
+        sprColor.z = (n & 255) / 255.0;
+        sprColor.w = (n >>> 24) / 255.0;
         this.tail = en.BulletTail.Line(this.color, 1.0, cast 1);
         var color3: Int = this.color;
-        var var146: Null<Float> = cast 2;
-        if (var146 == null) {
-            var146 = 1.0;
+        var value2: Null<Float> = cast 2;
+        if (value2 == null) {
+            value2 = 1.0;
         }
         super.removeAllLights(true);
-        super.createLight(color3, 1.2 * cast(var146, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        super.createLight(color3, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
 
     public override function postUpdate(): Void {

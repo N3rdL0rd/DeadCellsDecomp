@@ -43,95 +43,95 @@ class KingSkin extends Entity {
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(defaultAnimGroup);
         super.initSprite(spriteLib, defaultAnimGroup, 0.5, 0.5, Const.DP_ROOM_MAIN_HERO, true, null, normalTexture);
         this.spr.get_anim().registerStateAnim("rollEnd", 14, 0.6, function(): Bool {
-        var var2: LevelMap;
-        var var35: LevelMap;
+        var arg0Dx2: LevelMap;
+        var list: LevelMap;
         var arg0Cx: Int;
-        var var37: Int;
+        var n: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var60: LevelMap;
-        var var62: Int;
-        var var63: Int;
-        var var26: Bool;
-        var var92: LevelMap;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (var18) {
+        var flag: Bool;
+        var levelMap2: LevelMap;
+        var n2: Int;
+        var n3: Int;
+        var flag2: Bool;
+        var levelMap4: LevelMap;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (flag) {
             if (this.affects[3].length > 0) {
-                var26 = this.getHighestAffectDurationS(3) <= (this.spr.lib.groups.get("rollEnd") : LibGroup).anim.length / 60.0 * 0.5;
+                flag2 = this.getHighestAffectDurationS(3) <= (this.spr.lib.groups.get("rollEnd") : LibGroup).anim.length / 60.0 * 0.5;
             } else {
-                var26 = false;
+                flag2 = false;
             }
         } else {
-            var26 = false;
+            flag2 = false;
         }
-        if (var26) {
-            var92 = (this._level == null ? null : this._level.map);
+        if (flag2) {
+            levelMap4 = (this._level == null ? null : this._level.map);
             var arg0Cx2: Int = this.cx;
             var arg0Cy: Int = this.cy;
-            return !(arg0Cx2 >= 0 && arg0Cx2 < var92.wid && arg0Cy >= 0 && arg0Cy < var92.hei && var92.collisions[arg0Cx2 + arg0Cy * var92.wid] & 64 != 0);
+            return !(arg0Cx2 >= 0 && arg0Cx2 < levelMap4.wid && arg0Cy >= 0 && arg0Cy < levelMap4.hei && levelMap4.collisions[arg0Cx2 + arg0Cy * levelMap4.wid] & 64 != 0);
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("rolling", 12, null, () -> this.affects[3].length > 0);
         this.spr.get_anim().registerStateAnim("jumpDown", 11, null, function(): Bool {
-        var var8: LevelMap;
-        var var31: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap5: LevelMap;
         var arg0Cx: Int;
-        var var34: Int;
+        var n4: Int;
         var arg0Yr: Float;
-        var var12: LevelMap;
+        var levelMap6: LevelMap;
         var groundYr: Float;
-        var var22: Bool;
-        var var58: LevelMap;
-        var var60: Int;
-        var var61: Int;
-        var var76: Bool;
+        var flag3: Bool;
+        var levelMap7: LevelMap;
+        var levelMap2: Int;
+        var n5: Int;
+        var flag4: Bool;
         if (!this.cd.fastCheck.exists(1562378240) && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
             var rtStaged = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            var76 = !rtStaged;
+            flag4 = !rtStaged;
         } else {
-            var76 = false;
+            flag4 = false;
         }
-        if (var76 && this.dy >= 0.0) {
+        if (flag4 && this.dy >= 0.0) {
             return !this.cd.fastCheck.exists(734003200);
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("jumpUp", 10, null, function(): Bool {
-        var var8: LevelMap;
-        var var30: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap8: LevelMap;
         var arg0Cx: Int;
-        var var33: Int;
+        var n6: Int;
         var arg0Yr: Float;
-        var var12: LevelMap;
+        var levelMap6: LevelMap;
         var groundYr: Float;
-        var var22: Bool;
-        var var57: LevelMap;
-        var var59: Int;
-        var var60: Int;
+        var flag3: Bool;
+        var levelMap9: LevelMap;
+        var n7: Int;
+        var levelMap2: Int;
         if (!this.cd.fastCheck.exists(1562378240) && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
-            var22 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            return !var22;
+            flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            return !flag3;
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.fastCheck.exists(65011712));
         this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
-        var var2: LevelMap;
-        var var27: LevelMap;
+        var arg0Dx2: LevelMap;
+        var levelMap10: LevelMap;
         var arg0Cx: Int;
-        var var29: Int;
+        var n8: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var52: LevelMap;
-        var var54: Int;
-        var var55: Int;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (var18) {
+        var flag: Bool;
+        var levelMap11: LevelMap;
+        var n9: Int;
+        var n10: Int;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (flag) {
             if (this.affects[8].length > 0) {
                 return this.getHighestAffectDurationS(8) > 0.15;
             }
@@ -140,63 +140,63 @@ class KingSkin extends Entity {
     });
         this.spr.get_anim().registerStateAnim("crouch", 5, null, function(): Bool {
         if (this.affects[3].length <= 0) {
-            var var13 = this.affects[0];
-            return var13.length > 0;
+            var affect = this.affects[0];
+            return affect.length > 0;
         }
         return true;
     });
         this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
-        var var2: LevelMap;
-        var var29: LevelMap;
+        var arg0Dx2: LevelMap;
+        var n8: LevelMap;
         var arg0Cx: Int;
-        var var31: Int;
+        var levelMap5: Int;
         var arg0Yr: Float;
-        var var8: LevelMap;
+        var levelMap: LevelMap;
         var groundYr: Float;
-        var var18: Bool;
-        var var54: LevelMap;
-        var var56: Int;
-        var var57: Int;
-        var var23: Bool;
-        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        var23 = (var18 || !(!this.cd.fastCheck.exists(1562378240))) && { var arg0Dx: Float = this.dx; (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= this.runSpd * 0.1; };
-        if (var23) {
+        var flag: Bool;
+        var n9: LevelMap;
+        var n11: Int;
+        var levelMap9: Int;
+        var flag5: Bool;
+        flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        flag5 = (flag || !(!this.cd.fastCheck.exists(1562378240))) && { var arg0Dx: Float = this.dx; (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= this.runSpd * 0.1; };
+        if (flag5) {
             return this.cd.fastCheck.exists(222298112);
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("run", 2, null, function(): Bool {
-        var var6: LevelMap;
-        var var29: LevelMap;
+        var levelMap3: LevelMap;
+        var n8: LevelMap;
         var arg0Cx: Int;
-        var var31: Int;
+        var levelMap5: Int;
         var arg0Yr: Float;
-        var var12: LevelMap;
-        var var19: Bool;
-        var var56: LevelMap;
-        var var58: Int;
-        var var59: Int;
-        var var76: Bool;
+        var levelMap6: LevelMap;
+        var flag6: Bool;
+        var n11: LevelMap;
+        var levelMap7: Int;
+        var n7: Int;
+        var flag4: Bool;
         var arg0Dx: Float = this.dx;
-        var var2: Float = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx);
-        var var3: Float = this.runSpd * 0.25;
-        if (var2 >= var3) {
+        var arg0Dx2: Float = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx);
+        var value: Float = this.runSpd * 0.25;
+        if (arg0Dx2 >= value) {
             var rtStaged = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            var76 = rtStaged || this.cd.fastCheck.exists(1562378240);
+            flag4 = rtStaged || this.cd.fastCheck.exists(1562378240);
         } else {
-            var76 = false;
+            flag4 = false;
         }
-        if (var76) {
+        if (flag4) {
             return this._level.game.hasCinematic();
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("wallRun", 3, 1.5, function(): Bool {
-        var var8: Float;
+        var levelMap: Float;
         if (this.collisionMode == CollisionMode.WallGrab) {
-            var var7: Float = this.dy + this.bdy;
-            var8 = (var7 < 0.0 ? -var7 : var7);
-            return var8 >= 0.1;
+            var value2: Float = this.dy + this.bdy;
+            levelMap = (value2 < 0.0 ? -value2 : value2);
+            return levelMap >= 0.1;
         }
         return false;
     });
@@ -223,57 +223,57 @@ class KingSkin extends Entity {
         for (id in this.runAnims) {
             {
                 var anim2: AnimManager = this.spr.get_anim();
-                var var314_src = ["castA"];
-                var var35: Array<String> = ["idle", id];
-                var var309: Null<Float> = 1.5;
-                if (var309 == null) {
-                    var309 = 1.0;
+                var value3 = ["castA"];
+                var list: Array<String> = ["idle", id];
+                var value4: Null<Float> = 1.5;
+                if (value4 == null) {
+                    value4 = 1.0;
                 }
-                for (var314 in var314_src) {
-                    for (var319 in var35) {
-                        anim2.registerTransition(var314, var319, "castAIdle", var309, false, null);
+                for (item in value3) {
+                    for (item2 in list) {
+                        anim2.registerTransition(item, item2, "castAIdle", value4, false, null);
                     }
                 }
             }
             {
                 var anim3: AnimManager = this.spr.get_anim();
-                var var347_src = ["land"];
-                var var339: Array<String> = ["idle", id];
-                var var341: Null<Float> = 1.5;
-                if (var341 == null) {
-                    var341 = 1.0;
+                var value5 = ["land"];
+                var list2: Array<String> = ["idle", id];
+                var value6: Null<Float> = 1.5;
+                if (value6 == null) {
+                    value6 = 1.0;
                 }
-                for (var347 in var347_src) {
-                    for (var353 in var339) {
-                        anim3.registerTransition(var347, var353, "rise", var341, false, null);
+                for (item3 in value5) {
+                    for (item4 in list2) {
+                        anim3.registerTransition(item3, item4, "rise", value6, false, null);
                     }
                 }
             }
             {
                 var anim4: AnimManager = this.spr.get_anim();
-                var var382_src = ["crouch"];
-                var var374: Array<String> = ["idle", id];
-                var var376: Null<Float> = 1.5;
-                if (var376 == null) {
-                    var376 = 1.0;
+                var value7 = ["crouch"];
+                var list3: Array<String> = ["idle", id];
+                var value8: Null<Float> = 1.5;
+                if (value8 == null) {
+                    value8 = 1.0;
                 }
-                for (var382 in var382_src) {
-                    for (var388 in var374) {
-                        anim4.registerTransition(var382, var388, "rise", var376, false, null);
+                for (item5 in value7) {
+                    for (item6 in list3) {
+                        anim4.registerTransition(item5, item6, "rise", value8, false, null);
                     }
                 }
             }
             {
                 var anim5: AnimManager = this.spr.get_anim();
-                var var417_src = ["endClimb"];
-                var var409: Array<String> = ["idle", id];
-                var var411: Null<Float> = 1.25;
-                if (var411 == null) {
-                    var411 = 1.0;
+                var value9 = ["endClimb"];
+                var list4: Array<String> = ["idle", id];
+                var value10: Null<Float> = 1.25;
+                if (value10 == null) {
+                    value10 = 1.0;
                 }
-                for (var417 in var417_src) {
-                    for (var423 in var409) {
-                        anim5.registerTransition(var417, var423, "rise", var411, false, null);
+                for (item7 in value9) {
+                    for (item8 in list4) {
+                        anim5.registerTransition(item7, item8, "rise", value10, false, null);
                     }
                 }
             }
@@ -285,15 +285,15 @@ class KingSkin extends Entity {
             this.spr.get_anim().registerTransition("rollEnd", id, "rollRun", 0.75, null, null);
             {
                 var anim6: AnimManager = this.spr.get_anim();
-                var var496_src = ["blockDashShield"];
-                var var487: Array<String> = ["idle", id];
-                var var490: Null<Float> = cast 2;
-                if (var490 == null) {
-                    var490 = 1.0;
+                var value11 = ["blockDashShield"];
+                var list5: Array<String> = ["idle", id];
+                var value12: Null<Float> = cast 2;
+                if (value12 == null) {
+                    value12 = 1.0;
                 }
-                for (var496 in var496_src) {
-                    for (var502 in var487) {
-                        anim6.registerTransition(var496, var502, "blockEndDashShield", var490, false, null);
+                for (item9 in value11) {
+                    for (item10 in list5) {
+                        anim6.registerTransition(item9, item10, "blockEndDashShield", value12, false, null);
                     }
                 }
             }

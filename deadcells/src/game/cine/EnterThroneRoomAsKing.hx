@@ -28,8 +28,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
             e.destroy();
         }
         this.forceFields = pr.Level.inlineL41(this.hero._level.entitiesByClass, 47407);
-        var var67: Int = (this.forceFields[0].cx < this.forceFields[1].cx ? this.forceFields[0].cx : this.forceFields[1].cx);
-        this.firstForceFieldX = var67;
+        var cx: Int = (this.forceFields[0].cx < this.forceFields[1].cx ? this.forceFields[0].cx : this.forceFields[1].cx);
+        this.firstForceFieldX = cx;
         var timeToRun: Float = 0.0;
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
@@ -251,7 +251,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("walk", null, null);
     }, 0, null);
         this.cm.__add(function() {
-        var var40: CdInst;
+        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd._setCd(536870912, 0.7 * this.cd.baseFps, false, null);
     }, 0, null);
@@ -263,46 +263,46 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(() -> {
         var heroCx: Int = this.hero.cx;
         var heroXr: Float = this.hero.xr;
-        var var16: Float = heroCx + heroXr + 1.0;
+        var value: Float = heroCx + heroXr + 1.0;
         var bossCx: Int = this.boss.cx;
         var bossXr: Float = this.boss.xr;
-        var var28: Float = Math.abs((var16 - (bossCx + bossXr - 0.75)) / 18.0);
-        timeToRun = var28;
+        var value2: Float = Math.abs((value - (bossCx + bossXr - 0.75)) / 18.0);
+        timeToRun = value2;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var var49: CdInst;
+        var getCdObject: CdInst;
         var cd2: Cooldown = this.cd;
-        var var27: Float = timeToRun * this.cd.baseFps;
-        var var11: (Void -> Void) = () -> this.cm.signal("running");
-        var var31: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
-        var var13: CdInst = cd2._getCdObject(541065216);
-        if (var13 != null && var31 < var13.frames && false) {
+        var value3: Float = timeToRun * this.cd.baseFps;
+        var signal: (Void -> Void) = () -> this.cm.signal("running");
+        var frames: Float = Math.ffloor(value3 * 1000.0) / 1000.0;
+        var getCdObject2: CdInst = cd2._getCdObject(541065216);
+        if (getCdObject2 != null && frames < getCdObject2.frames && false) {
         } else {
-            if (var31 <= 0.0) {
-                if (var13 != null) {
-                    cd2.cdList.remove(var13);
-                    var13.frames = 0.0;
-                    var13.cb = null;
-                    cd2.fastCheck.remove(var13.k);
+            if (frames <= 0.0) {
+                if (getCdObject2 != null) {
+                    cd2.cdList.remove(getCdObject2);
+                    getCdObject2.frames = 0.0;
+                    getCdObject2.cb = null;
+                    cd2.fastCheck.remove(getCdObject2.k);
                 }
             } else {
                 cd2.fastCheck.set(541065216, true);
-                if (var13 != null) {
-                    var13.frames = var31;
+                if (getCdObject2 != null) {
+                    getCdObject2.frames = frames;
                 } else {
-                    cd2.cdList.push(new CdInst(541065216, var31));
+                    cd2.cdList.push(new CdInst(541065216, frames));
                 }
             }
-            if (var11 != null) {
-                if (var31 <= 0.0) {
+            if (signal != null) {
+                if (frames <= 0.0) {
                     this.cm.signal("running");
                 } else {
-                    var49 = cd2._getCdObject(541065216);
-                    if (var49 == null) {
+                    getCdObject = cd2._getCdObject(541065216);
+                    if (getCdObject == null) {
                         throw 'cannot bind onComplete(${541065216}): cooldown ${541065216} isn\'t running';
                     }
-                    var49.cb = var11;
+                    getCdObject.cb = signal;
                 }
             }
         }
@@ -334,13 +334,13 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.5, 0.6, 0.3);
     }, 0, null);
-        var boss2: en.mob.boss.KingsHand = this.boss;
-        if (boss2._infos == null) {
-            boss2._infos = Data.mob.byId.get(boss2.type);
+        var boss: en.mob.boss.KingsHand = this.boss;
+        if (boss._infos == null) {
+            boss._infos = Data.mob.byId.get(boss.type);
         }
-        if (boss2._infos.props.combatMusic != null) {
+        if (boss._infos.props.combatMusic != null) {
             this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
+        var me: Audio = Audio.ME;
         var arg0Boss: en.mob.boss.KingsHand = this.boss;
         if (arg0Boss._infos == null) {
             arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
@@ -350,20 +350,20 @@ class EnterThroneRoomAsKing extends GameCinematic {
         if (arg0Boss2._infos == null) {
             arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
         }
-        var1.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
         }
         this.cm.__add(function() {
-        var var40: CdInst;
+        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd._setCd(545259520, 0.4 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function() {
-        var reverse2: AnimManager = this.hero.spr.get_anim().play("rolling", null, null).reverse();
-        if (!reverse2.destroyed && reverse2.stack.length > 0) {
-            reverse2.stack[reverse2.stack.length - 1].speed = 2.0;
+        var reverse: AnimManager = this.hero.spr.get_anim().play("rolling", null, null).reverse();
+        if (!reverse.destroyed && reverse.stack.length > 0) {
+            reverse.stack[reverse.stack.length - 1].speed = 2.0;
         }
-        reverse2.loop(null);
+        reverse.loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
@@ -374,7 +374,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.hero.spr.get_anim().play("land", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function() {
-        var var40: CdInst;
+        var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd._setCd(549453824, 0.5 * this.cd.baseFps, false, null);
     }, 0, null);
@@ -389,7 +389,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.hero.spr.get_anim().play("runB", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function() {
-        var var38: CdInst;
+        var cdInst2: CdInst;
         var arg0Cd: Cooldown = this.cd;
         arg0Cd._setCd(553648128, this.cd.baseFps, false, null);
     }, 0, null);
@@ -474,12 +474,12 @@ class EnterThroneRoomAsKing extends GameCinematic {
             }
         }
         if (this.cd.fastCheck.exists(545259520)) {
-            var var117: Float = 0.25 + 0.75 * this.cd._getRatio(545259520);
-            this.hero.dx = -2.3 * var117;
+            var value: Float = 0.25 + 0.75 * this.cd._getRatio(545259520);
+            this.hero.dx = -2.3 * value;
         }
         if (this.cd.fastCheck.exists(549453824)) {
-            var var130: Float = 0.3 + 0.7 * this.cd._getRatio(549453824);
-            this.hero.dx = -0.5 * var130;
+            var value2: Float = 0.3 + 0.7 * this.cd._getRatio(549453824);
+            this.hero.dx = -0.5 * value2;
         }
         if (this.cd.fastCheck.exists(553648128)) {
             this.hero.dx = 0.4;

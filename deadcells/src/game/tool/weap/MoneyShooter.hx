@@ -36,8 +36,8 @@ class MoneyShooter extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootY(): Float {
-        var owner2: en.Hero = this.owner;
-        return (owner2.cy + owner2.yr) * 24.0 - (super.get_cycle() == 0 ? 43.2 : 24.0);
+        var owner: en.Hero = this.owner;
+        return (owner.cy + owner.yr) * 24.0 - (super.get_cycle() == 0 ? 43.2 : 24.0);
     }
 
     public override function prepare(attackSpeed: Float): Void {
@@ -63,30 +63,30 @@ class MoneyShooter extends tool.Cooldown.Weapon {
         owner2.popText(Lang.t.get("-::n:: {iconCoin@img}", { _n: minGold }), 16744448);
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
         var owner3: en.Hero = this.owner;
-        var var88: Float = cast(super.get_curSkillInf().props.bump, Float) * -this.owner.dir;
+        var value: Float = cast(super.get_curSkillInf().props.bump, Float) * -this.owner.dir;
         if (owner3.life > 0 && !owner3.destroyed) {
-            var var92: Int = (var88 > 0.0 ? 1 : -1);
-            var var100: Float = 0.5 + (owner3.dx + owner3.bdx + (var88 < 0.0 ? -var88 : var88)) * 5.0;
-            var var102: Float;
+            var n: Int = (value > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (owner3.dx + owner3.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var value3: Float;
             if (owner3.get_pf() == null) {
-                var102 = 0.0;
+                value3 = 0.0;
             } else {
-                var var106: Float;
-                var106 = owner3.cx + owner3.xr;
-                var var108: Int;
-                if (var92 == -1) {
-                    var108 = owner3.get_pf().left;
+                var value4: Float;
+                value4 = owner3.cx + owner3.xr;
+                var left: Int;
+                if (n == -1) {
+                    left = owner3.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = owner3.get_pf();
-                    var108 = pf.left + pf.wid - 1 + 1;
+                    left = pf.left + pf.wid - 1 + 1;
                 }
-                var var115: Float;
-                var115 = var106 - var108;
-                var102 = (var115 < 0.0 ? -var115 : var115);
+                var value5: Float;
+                value5 = value4 - left;
+                value3 = (value5 < 0.0 ? -value5 : value5);
             }
-            if (var100 < var102) {
-                (cast owner3 : Entity).bump(var88, 0.0, true);
+            if (value2 < value3) {
+                (cast owner3 : Entity).bump(value, 0.0, true);
             }
         }
         this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_moneyshot_release.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
@@ -94,22 +94,22 @@ class MoneyShooter extends tool.Cooldown.Weapon {
         atk.addTag(2);
         var ang: Float = super.getBowTargetAng(cast 11, null, null);
         var owner4: en.Hero = this.owner;
-        var var133: Null<Float> = super.get_curSkillInf().props.speed;
-        if (var133 == null) {
-            var133 = 1.0;
+        var speed: Null<Float> = super.get_curSkillInf().props.speed;
+        if (speed == null) {
+            speed = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(owner4, atk, ang, var133, "smallArrow");
+        var b: en.Bullet = new en.Bullet(owner4, atk, ang, speed, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = cast(super.get_curSkillInf().props.range, Float) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
-        var var153: Int = 1 + Std.random(3);
-                bSpr.set(null, "goldNugget", var153);
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
+        var n2: Int = 1 + Std.random(3);
+                bSpr.set(null, "goldNugget", n2);
+        var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
-        b.createLight(glowColor2, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         if (this.item.hasAffix("PayToWin")) {
             b.pierceCount += 99;
             b.onBulletHit = function(e: Entity, atk: tool.atk.AttackData) {

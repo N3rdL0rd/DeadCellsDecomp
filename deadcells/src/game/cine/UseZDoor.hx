@@ -18,9 +18,9 @@ class UseZDoor extends GameCinematic {
         hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
     }, 0, null);
         this.cm.__add(function() {
-        var play2: AnimManager = hero.spr.get_anim().play("walkOut", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.5;
+        var play: AnimManager = hero.spr.get_anim().play("walkOut", null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = 1.5;
         }
     }, 0, null);
         this.cm.__add(function(): Void {

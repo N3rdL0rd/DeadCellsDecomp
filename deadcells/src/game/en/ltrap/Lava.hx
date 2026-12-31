@@ -12,24 +12,24 @@ import libs.misc.Bresenham;
 class Lava extends en.LevelTrap {
     public static function moveNeighbourLavaDownTo(map: LevelMap, lavas: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>, ref: tool.CRect): Void {
         for (l in lavas) {
-            var var12: Bool;
+            var flag: Bool;
             if (l.rect != ref && l.rect.cy < ref.cy) {
                 var lRect: tool.CRect;
                 lRect = l.rect;
-                var12 = ref.cx >= lRect.cx - (ref.wid - 1) && ref.cx <= lRect.cx + lRect.wid - 1 && ref.cy >= lRect.cy - (ref.hei - 1) && ref.cy <= lRect.cy + lRect.hei - 1;
+                flag = ref.cx >= lRect.cx - (ref.wid - 1) && ref.cx <= lRect.cx + lRect.wid - 1 && ref.cy >= lRect.cy - (ref.hei - 1) && ref.cy <= lRect.cy + lRect.hei - 1;
             } else {
-                var12 = false;
+                flag = false;
             }
-            if (var12) {
+            if (flag) {
                 var old: Int;
                 old = l.rect.cy;
                 var room: Room;
                 room = map.getRoomAt(l.rect.cx + 1, l.rect.cy);
-                var var54: Int;
-                var54 = room.y + room.hei - 4;
+                var n: Int;
+                n = room.y + room.hei - 4;
                 var refCy: Int;
                 refCy = ref.cy;
-                l.rect.cy = var54 < refCy ? var54 : refCy;
+                l.rect.cy = n < refCy ? n : refCy;
                 l.rect.hei = l.rect.hei - (l.rect.cy - old);
                 en.ltrap.Lava.moveNeighbourLavaDownTo(map, lavas, l.rect);
             }
@@ -41,15 +41,15 @@ class Lava extends en.LevelTrap {
         for (a in lavas) {
             var touchesLava: Bool = false;
             for (b in lavas) {
-                var var17: Bool;
+                var flag: Bool;
                 if (a != b) {
                     var aRect: tool.CRect = a.rect;
                     var bRect: tool.CRect = b.rect;
-                    var17 = bRect.cx >= aRect.cx - (bRect.wid - 1) && aRect.cx + aRect.wid - 1 >= bRect.cx && bRect.cy >= aRect.cy - (bRect.hei - 1) && aRect.cy + aRect.hei - 1 >= bRect.cy;
+                    flag = bRect.cx >= aRect.cx - (bRect.wid - 1) && aRect.cx + aRect.wid - 1 >= bRect.cx && bRect.cy >= aRect.cy - (bRect.hei - 1) && aRect.cy + aRect.hei - 1 >= bRect.cy;
                 } else {
-                    var17 = false;
+                    flag = false;
                 }
-                if (var17) {
+                if (flag) {
                     touchesLava = true;
                     break;
                 }
@@ -64,15 +64,15 @@ class Lava extends en.LevelTrap {
                 }
             }
             for (b in lavas) {
-                var var199: Bool;
+                var flag2: Bool;
                 if (a != b) {
                     var aRect5: tool.CRect = a.rect;
                     var bRect2: tool.CRect = b.rect;
-                    var199 = bRect2.cx >= aRect5.cx - (bRect2.wid - 1) && aRect5.cx + aRect5.wid - 1 >= bRect2.cx && bRect2.cy >= aRect5.cy - (bRect2.hei - 1) && aRect5.cy + aRect5.hei - 1 >= bRect2.cy;
+                    flag2 = bRect2.cx >= aRect5.cx - (bRect2.wid - 1) && aRect5.cx + aRect5.wid - 1 >= bRect2.cx && bRect2.cy >= aRect5.cy - (bRect2.hei - 1) && aRect5.cy + aRect5.hei - 1 >= bRect2.cy;
                 } else {
-                    var199 = false;
+                    flag2 = false;
                 }
-                if (var199) {
+                if (flag2) {
                     en.ltrap.Lava.moveNeighbourLavaDownTo(map, lavas, a.rect);
                 }
             }
@@ -107,13 +107,13 @@ class Lava extends en.LevelTrap {
         this.cy = y;
         this.cwid = w;
         this.chei = h;
-        var var17: Int = this.cx + this.cwid;
-        for (x2 in this.cx...var17) {
-            var var18: Int;
-            var18 = this.cy + this.chei;
-            for (y2 in this.cy...var18) {
-                var var13: LevelMap = (this._level == null ? null : this._level.map);
-                var13.addSpot(23, x2, y2);
+        var n: Int = this.cx + this.cwid;
+        for (x2 in this.cx...n) {
+            var n2: Int;
+            n2 = this.cy + this.chei;
+            for (y2 in this.cy...n2) {
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                levelMap.addSpot(23, x2, y2);
             }
         }
     }
@@ -124,93 +124,93 @@ class Lava extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "lavaBg", cast 0, cast 0, Const.DP_ROOM_BACK, null, null, null);
-        var var14: LevelMap = (this._level == null ? null : this._level.map);
-        var var41: Null<Int>;
-        if (var14 != null) {
-            var var34: LevelMap = (this._level == null ? null : this._level.map);
-            if (var34.biome != null) {
-                var var37: LevelMap = (this._level == null ? null : this._level.map);
-                if (var37.biome.lavaBg == null) {
-                    var41 = 9115141;
+        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+        var lavaBg: Null<Int>;
+        if (levelMap != null) {
+            var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
+            if (levelMap2.biome != null) {
+                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
+                if (levelMap3.biome.lavaBg == null) {
+                    lavaBg = 9115141;
                 } else {
-                    var var43: LevelMap = (this._level == null ? null : this._level.map);
-                    var41 = var43.biome.lavaBg;
+                    var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                    lavaBg = levelMap4.biome.lavaBg;
                 }
             } else {
-                var41 = 9115141;
+                lavaBg = 9115141;
             }
         } else {
-            var41 = 9115141;
+            lavaBg = 9115141;
         }
         var sprColor: h3d.Vector = this.spr.color;
-        var var47: Null<Float> = 1.0;
-        if (var47 == null) {
-            var47 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var5: Int = Std.int(cast(var47, Float) * 255.0) << 24 | cast(var41, Int);
-        sprColor.x = (var5 >> 16 & 255) / 255.0;
-        sprColor.y = (var5 >> 8 & 255) / 255.0;
-        sprColor.z = (var5 & 255) / 255.0;
-        sprColor.w = (var5 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | cast(lavaBg, Int);
+        sprColor.x = (n >> 16 & 255) / 255.0;
+        sprColor.y = (n >> 8 & 255) / 255.0;
+        sprColor.z = (n & 255) / 255.0;
+        sprColor.w = (n >>> 24) / 255.0;
         var hSprite: HSprite = new HSprite(Assets.gameElements, "lavaSurface", 0, null);
         if (null != null) {
             null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (null != null) {
             hSprite.smooth = null;
         }
         this.surface = hSprite;
         this._level.scroller.addChildAt(this.surface, Const.DP_ROOM_BACK);
-        var var88: LevelMap = (this._level == null ? null : this._level.map);
-        var var100: Null<Int>;
-        if (var88 != null) {
-            var var91: LevelMap = (this._level == null ? null : this._level.map);
-            if (var91.biome != null) {
-                var var95: LevelMap = (this._level == null ? null : this._level.map);
-                if (var95.biome.lavaBg == null) {
-                    var100 = 16567075;
+        var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
+        var lavaSurface: Null<Int>;
+        if (levelMap5 != null) {
+            var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
+            if (levelMap6.biome != null) {
+                var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
+                if (levelMap7.biome.lavaBg == null) {
+                    lavaSurface = 16567075;
                 } else {
-                    var var102: LevelMap = (this._level == null ? null : this._level.map);
-                    var100 = var102.biome.lavaSurface;
+                    var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
+                    lavaSurface = levelMap8.biome.lavaSurface;
                 }
             } else {
-                var100 = 16567075;
+                lavaSurface = 16567075;
             }
         } else {
-            var100 = 16567075;
+            lavaSurface = 16567075;
         }
         var surfaceColor: h3d.Vector = this.surface.color;
-        var var108: Null<Float> = 1.0;
-        if (var108 == null) {
-            var108 = 1.0;
+        var value2: Null<Float> = 1.0;
+        if (value2 == null) {
+            value2 = 1.0;
         }
-        var var118: Int = Std.int(cast(var108, Float) * 255.0) << 24 | cast(var100, Int);
-        surfaceColor.x = (var118 >> 16 & 255) / 255.0;
-        surfaceColor.y = (var118 >> 8 & 255) / 255.0;
-        surfaceColor.z = (var118 & 255) / 255.0;
-        surfaceColor.w = (var118 >>> 24) / 255.0;
+        var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | cast(lavaSurface, Int);
+        surfaceColor.x = (n2 >> 16 & 255) / 255.0;
+        surfaceColor.y = (n2 >> 8 & 255) / 255.0;
+        surfaceColor.z = (n2 & 255) / 255.0;
+        surfaceColor.w = (n2 >>> 24) / 255.0;
         this.surface.blendMode = h2d.BlendMode.Add;
     }
 
     public override function dispose(): Void {
         super.dispose();
-        var surface2: HSprite = this.surface;
-        if (surface2 != null && surface2.parent != null) {
-            surface2.parent.removeChild(surface2);
+        var surface: HSprite = this.surface;
+        if (surface != null && surface.parent != null) {
+            surface.parent.removeChild(surface);
         }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        var var39: Int = this.cwid * 24;
+        var n: Int = this.cwid * 24;
         var spr3: HSprite = this.spr;
-        var var17: h2d.col.IPoint;
+        var iPoint: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
             var frameData2: FrameData = spr3.frameData;
             spr3.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -219,37 +219,37 @@ class Lava extends en.LevelTrap {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var17 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (spr3.pivot.isUsingCoord()) {
-                var17.x = -Std.int(spr3.pivot.coordX + realX2);
-                var17.y = -Std.int(spr3.pivot.coordY + realY2);
+                iPoint.x = -Std.int(spr3.pivot.coordX + realX2);
+                iPoint.y = -Std.int(spr3.pivot.coordY + realY2);
             } else {
                 if (spr3.pivot.isUsingFactor()) {
-                    var17.x = -Std.int(realWid2 * spr3.pivot.centerFactorX + realX2);
-                    var17.y = -Std.int(realHei2 * spr3.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid2 * spr3.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei2 * spr3.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawW3: Float = spr3.rawTile.width;
             var rawH3: Float = spr3.rawTile.height;
-            var17 = new h2d.col.IPoint();
+            iPoint = new h2d.col.IPoint();
             if (spr3.pivot.isUsingCoord()) {
-                var17.x = -Std.int(spr3.pivot.coordX);
-                var17.y = -Std.int(spr3.pivot.coordY);
+                iPoint.x = -Std.int(spr3.pivot.coordX);
+                iPoint.y = -Std.int(spr3.pivot.coordY);
             } else {
                 if (spr3.pivot.isUsingFactor()) {
-                    var17.x = -Std.int(rawW3 * spr3.pivot.centerFactorX);
-                    var17.y = -Std.int(rawH3 * spr3.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawW3 * spr3.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawH3 * spr3.pivot.centerFactorY);
                 }
             }
         }
-        spr3.rawTile.dx = var17.x;
-        spr3.rawTile.dy = var17.y;
-        spr2.scaleX = var39 / spr3.rawTile.width;
+        spr3.rawTile.dx = iPoint.x;
+        spr3.rawTile.dy = iPoint.y;
+        spr2.scaleX = n / spr3.rawTile.width;
         var spr4: HSprite = this.spr;
-        var var118: Int = this.chei * 24 - 5;
+        var n2: Int = this.chei * 24 - 5;
         var spr5: HSprite = this.spr;
-        var var139: h2d.col.IPoint;
+        var iPoint2: h2d.col.IPoint;
         if (!spr5.destroyed && spr5.lib != null && spr5.groupName != null && spr5.frameData != null) {
             var frameData3: FrameData = spr5.frameData;
             spr5.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -258,40 +258,40 @@ class Lava extends en.LevelTrap {
             var realY3: Float = frameData3.realY;
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
-            var139 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             if (spr5.pivot.isUsingCoord()) {
-                var139.x = -Std.int(spr5.pivot.coordX + realX3);
-                var139.y = -Std.int(spr5.pivot.coordY + realY3);
+                iPoint2.x = -Std.int(spr5.pivot.coordX + realX3);
+                iPoint2.y = -Std.int(spr5.pivot.coordY + realY3);
             } else {
                 if (spr5.pivot.isUsingFactor()) {
-                    var139.x = -Std.int(realWid3 * spr5.pivot.centerFactorX + realX3);
-                    var139.y = -Std.int(realHei3 * spr5.pivot.centerFactorY + realY3);
+                    iPoint2.x = -Std.int(realWid3 * spr5.pivot.centerFactorX + realX3);
+                    iPoint2.y = -Std.int(realHei3 * spr5.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawW5: Float = spr5.rawTile.width;
             var rawH5: Float = spr5.rawTile.height;
-            var139 = new h2d.col.IPoint();
+            iPoint2 = new h2d.col.IPoint();
             if (spr5.pivot.isUsingCoord()) {
-                var139.x = -Std.int(spr5.pivot.coordX);
-                var139.y = -Std.int(spr5.pivot.coordY);
+                iPoint2.x = -Std.int(spr5.pivot.coordX);
+                iPoint2.y = -Std.int(spr5.pivot.coordY);
             } else {
                 if (spr5.pivot.isUsingFactor()) {
-                    var139.x = -Std.int(rawW5 * spr5.pivot.centerFactorX);
-                    var139.y = -Std.int(rawH5 * spr5.pivot.centerFactorY);
+                    iPoint2.x = -Std.int(rawW5 * spr5.pivot.centerFactorX);
+                    iPoint2.y = -Std.int(rawH5 * spr5.pivot.centerFactorY);
                 }
             }
         }
-        spr5.rawTile.dx = var139.x;
-        spr5.rawTile.dy = var139.y;
-        spr4.scaleY = var118 / spr5.rawTile.height;
+        spr5.rawTile.dx = iPoint2.x;
+        spr5.rawTile.dy = iPoint2.y;
+        spr4.scaleY = n2 / spr5.rawTile.height;
         var surface2: HSprite = this.surface;
         surface2.x = ((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0));
         surface2.y = ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0));
         var surface3: HSprite = this.surface;
-        var var233: Int = this.cwid * 24;
+        var n3: Int = this.cwid * 24;
         var surface4: HSprite = this.surface;
-        var var254: h2d.col.IPoint;
+        var iPoint3: h2d.col.IPoint;
         if (!surface4.destroyed && surface4.lib != null && surface4.groupName != null && surface4.frameData != null) {
             var frameData4: FrameData = surface4.frameData;
             surface4.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -300,33 +300,33 @@ class Lava extends en.LevelTrap {
             var realY4: Float = frameData4.realY;
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
-            var254 = new h2d.col.IPoint();
+            iPoint3 = new h2d.col.IPoint();
             if (surface4.pivot.isUsingCoord()) {
-                var254.x = -Std.int(surface4.pivot.coordX + realX4);
-                var254.y = -Std.int(surface4.pivot.coordY + realY4);
+                iPoint3.x = -Std.int(surface4.pivot.coordX + realX4);
+                iPoint3.y = -Std.int(surface4.pivot.coordY + realY4);
             } else {
                 if (surface4.pivot.isUsingFactor()) {
-                    var254.x = -Std.int(realWid4 * surface4.pivot.centerFactorX + realX4);
-                    var254.y = -Std.int(realHei4 * surface4.pivot.centerFactorY + realY4);
+                    iPoint3.x = -Std.int(realWid4 * surface4.pivot.centerFactorX + realX4);
+                    iPoint3.y = -Std.int(realHei4 * surface4.pivot.centerFactorY + realY4);
                 }
             }
         } else {
             var rawW4: Float = surface4.rawTile.width;
             var rawH4: Float = surface4.rawTile.height;
-            var254 = new h2d.col.IPoint();
+            iPoint3 = new h2d.col.IPoint();
             if (surface4.pivot.isUsingCoord()) {
-                var254.x = -Std.int(surface4.pivot.coordX);
-                var254.y = -Std.int(surface4.pivot.coordY);
+                iPoint3.x = -Std.int(surface4.pivot.coordX);
+                iPoint3.y = -Std.int(surface4.pivot.coordY);
             } else {
                 if (surface4.pivot.isUsingFactor()) {
-                    var254.x = -Std.int(rawW4 * surface4.pivot.centerFactorX);
-                    var254.y = -Std.int(rawH4 * surface4.pivot.centerFactorY);
+                    iPoint3.x = -Std.int(rawW4 * surface4.pivot.centerFactorX);
+                    iPoint3.y = -Std.int(rawH4 * surface4.pivot.centerFactorY);
                 }
             }
         }
-        surface4.rawTile.dx = var254.x;
-        surface4.rawTile.dy = var254.y;
-        surface3.scaleX = var233 / surface4.rawTile.width;
+        surface4.rawTile.dx = iPoint3.x;
+        surface4.rawTile.dy = iPoint3.y;
+        surface3.scaleX = n3 / surface4.rawTile.width;
         if (!this.cd._hasSetF(968884224, 0.1 * this.cd.baseFps, false)) {
             this._level.fx.lava(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), (this.cwid * 24), (this.chei * 24), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 16567075 : ((this._level == null ? null : this._level.map)).biome.lavaSurface) : 16567075) : 16567075)), Int), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 9115141 : ((this._level == null ? null : this._level.map)).biome.lavaBg) : 9115141) : 9115141)), Int));
         }
@@ -335,16 +335,16 @@ class Lava extends en.LevelTrap {
     public override function _isOnScreen(): Bool {
         if (pr.Game.ME.curLevel == this._level) {
             if (this._level.viewport != null) {
-                var viewport2: Viewport;
-                viewport2 = this._level.viewport;
-                var var20: Float;
-                var20 = (this.cx + this.xr) * 24.0;
-                var var28: Float;
-                var28 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var onScreenPadding2: Int;
-                onScreenPadding2 = this.onScreenPadding;
-                if (!(viewport2.x + (viewport2.wid >> 1) + onScreenPadding2 < var20) && !(var20 + this.cwid * 24 < viewport2.x - (viewport2.wid >> 1) - onScreenPadding2)) {
-                    if (!(viewport2.y + (viewport2.hei >> 1) + onScreenPadding2 < var28) && !(var28 + this.chei * 24 < viewport2.y - (viewport2.hei >> 1) - onScreenPadding2)) {
+                var viewport: Viewport;
+                viewport = this._level.viewport;
+                var value: Float;
+                value = (this.cx + this.xr) * 24.0;
+                var value2: Float;
+                value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var onScreenPadding: Int;
+                onScreenPadding = this.onScreenPadding;
+                if (!(viewport.x + (viewport.wid >> 1) + onScreenPadding < value) && !(value + this.cwid * 24 < viewport.x - (viewport.wid >> 1) - onScreenPadding)) {
+                    if (!(viewport.y + (viewport.hei >> 1) + onScreenPadding < value2) && !(value2 + this.chei * 24 < viewport.y - (viewport.hei >> 1) - onScreenPadding)) {
                         return true;
                     }
                     return false;
@@ -359,13 +359,13 @@ class Lava extends en.LevelTrap {
 
     public function getRespawnPoint(e: Entity): { var x: Int; var y: Int; } {
         var ref: tool.CPoint = e.lastStablePt.clone();
-        var var8: Float = ref.cy - this.cy;
-        if ((var8 < 0.0 ? -var8 : var8) <= 2.0) {
+        var value: Float = ref.cy - this.cy;
+        if ((value < 0.0 ? -value : value) <= 2.0) {
             while (true) {
-                var var12: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var refCx: Int = ref.cx;
-                var var50: Int = ref.cy - 1;
-                if (var12.hasColl(refCx, var50)) {
+                var n: Int = ref.cy - 1;
+                if (levelMap.hasColl(refCx, n)) {
                     break;
                 }
                 ref.cy--;
@@ -373,68 +373,68 @@ class Lava extends en.LevelTrap {
         }
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(ref.cx, ref.cy, 10) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var var27: Bool;
+            var hasColl: Bool;
             if (element1.y < this.cy) {
-                var var84: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var x3: Int = element1.x;
-                var var88: Int = element1.y + 1;
-                var27 = var84.hasColl(x3, var88);
+                var n2: Int = element1.y + 1;
+                hasColl = levelMap2.hasColl(x3, n2);
             } else {
-                var27 = false;
+                hasColl = false;
             }
-            var var124: Bool;
-            if (var27) {
-                var var104: LevelMap = (this._level == null ? null : this._level.map);
+            var flag: Bool;
+            if (hasColl) {
+                var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                 var x4: Int = element1.x;
                 var y3: Int = element1.y;
-                var124 = !(var104.hasColl(x4, y3));
+                flag = !(levelMap3.hasColl(x4, y3));
             } else {
-                var124 = false;
+                flag = false;
             }
-            var var146: Bool;
-            if (var124) {
-                var var126: LevelMap = (this._level == null ? null : this._level.map);
-                var var133: Int = element1.x + element1.y * var126.wid;
-                var var31: Bool;
-                if (var133 >= var126.fastSpots.length) {
-                    var31 = false;
+            var result: Bool;
+            if (flag) {
+                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
+                var n3: Int = element1.x + element1.y * levelMap4.wid;
+                var flag2: Bool;
+                if (n3 >= levelMap4.fastSpots.length) {
+                    flag2 = false;
                 } else {
-                    var var32: SpotFlags = var126.fastSpots[var133];
+                    var fastSpot: SpotFlags = levelMap4.fastSpots[n3];
                     var spotK: Int = 27;
-                    if (var32 != null && (spotK > 31 ? var32.high : var32.low) & 1 << spotK != 0) { var31 = true; } else { var31 = false; }
+                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
                 }
-                var146 = !var31;
+                result = !flag2;
             } else {
-                var146 = false;
+                result = false;
             }
-            return var146;
+            return result;
         });
         dh.remove(function(element2) return element2.y == this.cy - 1);
         dh.score(function(element3) {
             var x2: Null<Float> = (element3.x : Float);
             var y2: Null<Float> = (element3.y : Float);
-            var var217: Float;
+            var value2: Float;
             if (null != null) {
                 var refCx2: Float = ref.cx;
                 var refCy: Float = ref.cy;
                 var cx2: Float = null.cx;
                 var cy2: Float = null.cy;
-                var217 = Math.sqrt((refCx2 - cx2) * (refCx2 - cx2) + (refCy - cy2) * (refCy - cy2));
+                value2 = Math.sqrt((refCx2 - cx2) * (refCx2 - cx2) + (refCy - cy2) * (refCy - cy2));
             } else {
                 var refCx3: Float = ref.cx;
                 var refCy2: Float = ref.cy;
-                var var222: Float = cast(x2, Float);
-                var var223: Float = cast(y2, Float);
-                var217 = Math.sqrt((refCx3 - var222) * (refCx3 - var222) + (refCy2 - var223) * (refCy2 - var223));
+                var x2_2: Float = cast(x2, Float);
+                var y2_2: Float = cast(y2, Float);
+                value2 = Math.sqrt((refCx3 - x2_2) * (refCx3 - x2_2) + (refCy2 - y2_2) * (refCy2 - y2_2));
             }
-            return -var217 * 0.3;
+            return -value2 * 0.3;
         });
         dh.score(function(element4) {
-            var var254: Float = e.cx + e.xr;
-            var var262: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
-            var var266: Float = element4.x + 0.5;
-            var var270: Float = element4.y + 0.5;
-            return -Math.sqrt((var254 - var266) * (var254 - var266) + (var262 - var270) * (var262 - var270)) * 0.1;
+            var value3: Float = e.cx + e.xr;
+            var value4: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
+            var value5: Float = element4.x + 0.5;
+            var value6: Float = element4.y + 0.5;
+            return -Math.sqrt((value3 - value5) * (value3 - value5) + (value4 - value6) * (value4 - value6)) * 0.1;
         });
         return cast dh.getBest();
     }
@@ -531,15 +531,15 @@ class Lava extends en.LevelTrap {
             var gameHero2: en.Hero = this._level.game.hero;
             var gameHero: en.Hero = this._level.game.hero;
             this._level.fx.dust((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5, (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5, 48.0, 60, 16777215);
-            var var21: Null<Float> = 0.3;
-            var var22: Null<Float> = cast 1;
-            if (var22 == null) {
-                var22 = 0.1;
+            var value: Null<Float> = 0.3;
+            var value2: Null<Float> = cast 1;
+            if (value2 == null) {
+                value2 = 0.1;
             }
-            if (var21 == null) {
-                var21 = 0.35;
+            if (value == null) {
+                value = 0.35;
             }
-            this._level.fx.customMask(16777215, cast(var21, Float), 0.04, cast(var22, Float), cast(var22, Float) * 1.5, null);
+            this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }
     }
 

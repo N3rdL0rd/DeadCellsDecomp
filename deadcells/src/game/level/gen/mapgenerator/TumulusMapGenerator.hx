@@ -15,13 +15,13 @@ class TumulusMapGenerator extends MapGenerator {
         var validTemplates: Array<RoomTemplate> = super.getTemplates(node, altKind);
         if (node.group == 93 || node.group == 92 || node.group == 94 || node.group == 86 || node.group == 87) {
             var predicate: (({ @:optional var flip: Null<Bool>; }) -> Bool) = (roomTemplate) -> roomTemplate.flip == node.genData.shouldBeFlipped;
-            var var7: Array<RoomTemplate> = ([] : Array<RoomTemplate>);
-            for (var12 in validTemplates) {
-                if (predicate(var12)) {
-                    var7.push(var12);
+            var roomTemplates: Array<RoomTemplate> = ([] : Array<RoomTemplate>);
+            for (validTemplate in validTemplates) {
+                if (predicate(validTemplate)) {
+                    roomTemplates.push(validTemplate);
                 }
             }
-            validTemplates = var7;
+            validTemplates = roomTemplates;
         }
         return validTemplates;
     }

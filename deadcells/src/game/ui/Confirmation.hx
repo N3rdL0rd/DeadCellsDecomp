@@ -36,38 +36,38 @@ class Confirmation extends Process {
         this.from = from;
         this.onValidate = onValidate;
         this.onCancel = onCancel;
-        var var13: hxd.res.Sound = (validSfx == null ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound) : validSfx);
-        this.validSfx = var13;
+        var menuSelect: hxd.res.Sound = (validSfx == null ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound) : validSfx);
+        this.validSfx = menuSelect;
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("confirmation", true);
         if (from != null) {
             from.blur();
         }
-        var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object = null;
+        var zzSmooth: Null<Bool> = null;
+        var zzParent: h2d.Object = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (zzParent0 != null) {
-            zzParent0.addChild(hSprite);
+        if (zzParent != null) {
+            zzParent.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (zzSmooth != null) {
+            hSprite.smooth = zzSmooth;
         }
         this.blackBG = hSprite;
         var blackBGColor: h3d.Vector = this.blackBG.color;
-        var var41: Null<Float> = 1.0;
-        if (var41 == null) {
-            var41 = 1.0;
+        var value: Null<Float> = 1.0;
+        if (value == null) {
+            value = 1.0;
         }
-        var var88: Int = Std.int(cast(var41, Float) * 255.0) << 24 | 0;
-        blackBGColor.x = (var88 >> 16 & 255) / 255.0;
-        blackBGColor.y = (var88 >> 8 & 255) / 255.0;
-        blackBGColor.z = (var88 & 255) / 255.0;
-        blackBGColor.w = (var88 >>> 24) / 255.0;
+        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+        blackBGColor.x = (n >> 16 & 255) / 255.0;
+        blackBGColor.y = (n >> 8 & 255) / 255.0;
+        blackBGColor.z = (n & 255) / 255.0;
+        blackBGColor.w = (n >>> 24) / 255.0;
         this.root.addChildAt(this.blackBG, 0);
         this.blackBG.alpha = 0.8;
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 10, cast 20);
@@ -82,7 +82,7 @@ class Confirmation extends Process {
         this.clYes = new ControlLabel([14], validateStr == null ? GetText.inlineL113(Lang.t, "Oui", null) : validateStr, null, null, null, null);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
-        this.clYes.interactive.onClick = function(__lam0: hxd.Event) {
+        this.clYes.interactive.onClick = function(event: hxd.Event) {
             if (!this.closing) {
                 Audio.ME.playUIEvent(this.validSfx, null);
                 this.close();
@@ -112,12 +112,12 @@ class Confirmation extends Process {
         };
         this.fControl.onAfterReflow = function() {
             var arg0FControl: h2d.Flow = this.fControl;
-            var var7: Float = this.fb.get_outerWidth() - this.fControl.get_outerWidth() >> 1;
+            var x: Float = this.fb.get_outerWidth() - this.fControl.get_outerWidth() >> 1;
             var fbBox: UIBox = this.fb.box;
-            var var27: Int = fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2 - this.fControl.get_outerHeight();
+            var n2: Int = fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2 - this.fControl.get_outerHeight();
             var hSprite: Int = Std.int(this.get_pixelScale() * 4.0);
-            var varY: Float = var27 - hSprite;
-            arg0FControl.x = var7;
+            var varY: Float = n2 - hSprite;
+            arg0FControl.x = x;
             arg0FControl.y = varY;
         };
         this.fb.addChild(this.fControl);
@@ -125,8 +125,8 @@ class Confirmation extends Process {
         this.onResize();
         var fb2: FlowBox = this.fb;
         var y2: Float = fb2.y;
-        var var191: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb2.y = y2 + var191;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        fb2.y = y2 + customStageHeight;
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
             var arg0Fb: FlowBox = this.fb;
             arg0Fb.y = cast(_setV, Float);
@@ -136,28 +136,28 @@ class Confirmation extends Process {
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var var24: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        blackBG2.scaleX = var24;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        blackBG2.scaleX = customStageWidth;
         var blackBG3: HSprite = this.blackBG;
-        var var30: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        blackBG3.scaleY = var30;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        blackBG3.scaleY = customStageHeight;
         this.text.onResize();
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var var38: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        fb2.set_minWidth(fb3.set_maxWidth(Std.int(var38 * 0.5)));
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        fb2.set_minWidth(fb3.set_maxWidth(Std.int(customStageWidth2 * 0.5)));
         var fb4: FlowBox = this.fb;
         var fb5: FlowBox = this.fb;
-        var var49: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb4.set_minHeight(fb5.set_maxHeight(Std.int(var49 * 0.4)));
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        fb4.set_minHeight(fb5.set_maxHeight(Std.int(customStageHeight2 * 0.4)));
         this.fb.reflow();
         var fb6: FlowBox = this.fb;
-        var var62: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var68: Float = var62 - this.fb.get_outerWidth() >> 1;
-        var var73: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var77: Int = var73 - this.fb.get_outerHeight();
-        fb6.x = var68;
-        fb6.y = var77 >> 1;
+        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var x: Float = customStageWidth3 - this.fb.get_outerWidth() >> 1;
+        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var n: Int = customStageHeight3 - this.fb.get_outerHeight();
+        fb6.x = x;
+        fb6.y = n >> 1;
         this.fControl.set_horizontalSpacing(Std.int(this.get_pixelScale() * 20.0));
         this.fControl.reflow();
     }
@@ -192,28 +192,28 @@ class Confirmation extends Process {
         if (fb2 != null && fb2.parent != null) {
             fb2.parent.removeChild(fb2);
         }
-        var fControl2: h2d.Flow = this.fControl;
-        if (fControl2 != null && fControl2.parent != null) {
-            fControl2.parent.removeChild(fControl2);
+        var fControl: h2d.Flow = this.fControl;
+        if (fControl != null && fControl.parent != null) {
+            fControl.parent.removeChild(fControl);
         }
-        var clYes2: ControlLabel = this.clYes;
-        if (clYes2 != null && clYes2.parent != null) {
-            clYes2.parent.removeChild(clYes2);
+        var clYes: ControlLabel = this.clYes;
+        if (clYes != null && clYes.parent != null) {
+            clYes.parent.removeChild(clYes);
         }
         if (this.onCancel != null) {
-            var clNo2: ControlLabel = this.clNo;
-            if (clNo2 != null && clNo2.parent != null) {
-                clNo2.parent.removeChild(clNo2);
+            var clNo: ControlLabel = this.clNo;
+            if (clNo != null && clNo.parent != null) {
+                clNo.parent.removeChild(clNo);
             }
         }
     }
 
     public override function update(): Void {
-        var var18: Bool;
-        var var96: Bool;
+        var isPressed: Bool;
+        var isPressed2: Bool;
         var controller2: tool.Controller.ControllerAccess;
-        var var164: Bool;
-        var var178: Bool;
+        var isPressed3: Bool;
+        var isPressed4: Bool;
         super.update();
         if (this.controller != null) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
@@ -221,31 +221,31 @@ class Confirmation extends Process {
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                 var parent2: tool.Controller = controller3.parent;
                 if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
-                    var var62: Int = parent2.get_bindings().primary[__clAction1];
-                    var var70: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var62 < 0 ? false : hxd.Key.isPressed(var62));
-                    if (!var70) {
-                        var var74: Int = parent2.get_bindings().secondary[__clAction1];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var74 < 0) {
-                            var18 = false;
+                    var primary: Int = parent2.get_bindings().primary[__clAction1];
+                    var isPressed5: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
+                    if (!isPressed5) {
+                        var secondary: Int = parent2.get_bindings().secondary[__clAction1];
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0) {
+                            isPressed = false;
                         } else {
-                            var18 = hxd.Key.isPressed(var74);
+                            isPressed = hxd.Key.isPressed(secondary);
                         }
                     } else {
-                        var18 = true;
+                        isPressed = true;
                     }
-                    if (!var18) {
-                        var var86: Int = parent2.get_bindings().third[__clAction1];
-                        var96 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var86 < 0 ? false : hxd.Key.isPressed(var86));
+                    if (!isPressed) {
+                        var third: Int = parent2.get_bindings().third[__clAction1];
+                        isPressed2 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                     } else {
-                        var96 = true;
+                        isPressed2 = true;
                     }
                 } else {
-                    var96 = true;
+                    isPressed2 = true;
                 }
             } else {
-                var96 = false;
+                isPressed2 = false;
             }
-            if (var96) {
+            if (isPressed2) {
                 Audio.ME.playUIEvent(this.validSfx, null);
                 this.close();
                 this.onValidate();
@@ -256,34 +256,34 @@ class Confirmation extends Process {
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                         var parent3: tool.Controller = controller2.parent;
                         if (!parent3.padIsPressed(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padC[__clAction2])) {
-                            var var141: Int = parent3.get_bindings().primary[__clAction2];
-                            var var151: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var141 < 0 ? false : hxd.Key.isPressed(var141));
-                            if (!var151) {
-                                var var155: Int = parent3.get_bindings().secondary[__clAction2];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var155 < 0) {
-                                    var164 = false;
+                            var primary2: Int = parent3.get_bindings().primary[__clAction2];
+                            var isPressed6: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
+                            if (!isPressed6) {
+                                var secondary2: Int = parent3.get_bindings().secondary[__clAction2];
+                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary2 < 0) {
+                                    isPressed3 = false;
                                 } else {
-                                    var164 = hxd.Key.isPressed(var155);
+                                    isPressed3 = hxd.Key.isPressed(secondary2);
                                 }
                             } else {
-                                var164 = true;
+                                isPressed3 = true;
                             }
-                            if (!var164) {
-                                var var168: Int = parent3.get_bindings().third[__clAction2];
-                                var178 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var168 < 0 ? false : hxd.Key.isPressed(var168));
+                            if (!isPressed3) {
+                                var third2: Int = parent3.get_bindings().third[__clAction2];
+                                isPressed4 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isPressed(third2));
                             } else {
-                                var178 = true;
+                                isPressed4 = true;
                             }
                         } else {
-                            var178 = true;
+                            isPressed4 = true;
                         }
                     } else {
-                        var178 = false;
+                        isPressed4 = false;
                     }
                 } else {
-                    var178 = false;
+                    isPressed4 = false;
                 }
-                if (var178) {
+                if (isPressed4) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     this.close();
                     this.onCancel();

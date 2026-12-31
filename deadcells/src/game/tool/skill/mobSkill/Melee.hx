@@ -21,17 +21,17 @@ class Melee extends tool.skill.OldMobSkill {
     }
 
     public override dynamic function dynOnChargeStart(): Void {
-        var loop2: AnimManager = this.owner.spr.get_anim().play(this.infos.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(this.infos.chargeAnimSpd, Float);
+        var loop: AnimManager = this.owner.spr.get_anim().play(this.infos.chargeAnim, null, null).loop(null);
+        if (!loop.destroyed && loop.stack.length > 0) {
+            loop.stack[loop.stack.length - 1].speed = cast(this.infos.chargeAnimSpd, Float);
         }
         super.playChargeSfx(null, null);
     }
 
     public override dynamic function dynOnAttackAnim(): Void {
-        var play2: AnimManager = this.owner.spr.get_anim().play(this.infos.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(this.infos.execAnimSpd, Float);
+        var play: AnimManager = this.owner.spr.get_anim().play(this.infos.execAnim, null, null);
+        if (!play.destroyed && play.stack.length > 0) {
+            play.stack[play.stack.length - 1].speed = cast(this.infos.execAnimSpd, Float);
         }
         super.playReleaseSfx(null, null);
     }

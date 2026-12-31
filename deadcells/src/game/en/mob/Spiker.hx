@@ -52,11 +52,11 @@ class Spiker extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var glowInnerColor2: Null<Int> = this._infos.glowInnerColor;
+        var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        super.setGlowColor(cast(glowInnerColor2, Int), this._infos.glowOuterColor, null, null);
+        super.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, null);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
@@ -100,40 +100,40 @@ class Spiker extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUseOn = (this_) -> {
-        var var10: Float;
-        var var77: Float;
-        var var41: Bool;
-        var var282: Int;
-        var var48: Bool;
-        var var393: Int;
-        var var55: Int;
-        var var63: Bool;
-        var var522: Int;
-        var var645: Int;
-        var var64: ((Int, Int) -> Bool);
+        var value: Float;
+        var this2: Float;
+        var eFrame2: Bool;
+        var n2: Int;
+        var n3: Bool;
+        var n4: Int;
+        var n5: Int;
+        var n6: Bool;
+        var n7: Int;
+        var n8: Int;
+        var fn: ((Int, Int) -> Bool);
         if (this._level.game.hasCinematic()) {
             return false;
         }
-        var diffLayer2: Int = this.diffLayer;
-        var var707: Bool;
-        if (diffLayer2 >= 1) {
+        var diffLayer: Int = this.diffLayer;
+        var flag: Bool;
+        if (diffLayer >= 1) {
             if (this_ == null) {
-                var10 = 99999.0;
+                value = 99999.0;
             } else {
-                var var68: Float;
+                var value3: Float;
                 if (this_ == null) {
-                    var68 = 99999.0;
+                    value3 = 99999.0;
                 } else {
                     var rpHalf = 0.020833333333333332;
-                    var77 = this.cx + this.xr - (this_.cx + this_.xr);
-                    var var93: Float = this.cy + this.yr - rpHalf * this.hei - (this_.cy + this_.yr - rpHalf * this_.hei);
-                    var68 = var77 * var77 + var93 * var93;
+                    this2 = this.cx + this.xr - (this_.cx + this_.xr);
+                    var value4: Float = this.cy + this.yr - rpHalf * this.hei - (this_.cy + this_.yr - rpHalf * this_.hei);
+                    value3 = this2 * this2 + value4 * value4;
                 }
-                var10 = Math.sqrt(var68);
+                value = Math.sqrt(value3);
             }
-            if (!(ccDist < var10)) {
-                            var var23: Bool;
-                var var134: Bool;
+            if (!(ccDist < value)) {
+                            var flag2: Bool;
+                var tr0_var361_2: Bool;
                 var tr0_var9: level.LevelMap;
                 var tr0_var129: level.LevelMap;
                 var tr0_var16: level.LevelMap;
@@ -170,7 +170,7 @@ class Spiker extends en.Mob {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    var134 = this.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || this.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
+                    tr0_var361_2 = this.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || this.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
@@ -290,7 +290,7 @@ class Spiker extends en.Mob {
                             tr0_var341 = true;
                         }
                         if (tr0_var341) {
-                            var134 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var344: Int = tr0_var126 - tr0_var106;
                             var tr0_var345: Int = tr0_var115 - tr0_var95;
@@ -448,7 +448,7 @@ class Spiker extends en.Mob {
                                     }
                                 }
                             }
-                            var134 = tr0_var361;
+                            tr0_var361_2 = tr0_var361;
                         }
                     } else {
                         var tr0_var598: Int = tr0_var95;
@@ -457,7 +457,7 @@ class Spiker extends en.Mob {
                         var tr0_var601: Int = tr0_var126;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
-                            var134 = false;
+                            tr0_var361_2 = false;
                         } else {
                             var tr0_var605: Int = tr0_var126 - tr0_var106;
                             var tr0_var606: Int = tr0_var115 - tr0_var95;
@@ -513,38 +513,38 @@ class Spiker extends en.Mob {
                                     }
                                 }
                             }
-                            var134 = tr0_var626;
+                            tr0_var361_2 = tr0_var626;
                         }
                     }
                 }
-                var707 = !var134;
+                flag = !tr0_var361_2;
             } else {
-                var707 = true;
+                flag = true;
             }
         } else {
-            var707 = false;
+            flag = false;
         }
-        if (var707) {
+        if (flag) {
             return false;
         }
         if (this_.distToGroundCase() > 3.0) {
             return false;
         }
-        var var716: LevelMap;
+        var levelMap: LevelMap;
         if (this._level == null) {
-            var716 = null;
+            levelMap = null;
         } else {
-            var716 = this._level.map;
+            levelMap = this._level.map;
         }
-        var this_Cx2: Int = this_.cx;
-        var var722: LevelMap;
+        var this_Cx: Int = this_.cx;
+        var levelMap2: LevelMap;
         if (this._level == null) {
-            var722 = null;
+            levelMap2 = null;
         } else {
-            var722 = this._level.map;
+            levelMap2 = this._level.map;
         }
-        var groundY: Int = var722.getGroundY(this_.cx, this_.cy);
-        var pf: Platform = var716.platformGrid[this_Cx2 + groundY * var716.wid];
+        var groundY: Int = levelMap2.getGroundY(this_.cx, this_.cy);
+        var pf: Platform = levelMap.platformGrid[this_Cx + groundY * levelMap.wid];
         if (pf == null) {
             return false;
         }
@@ -552,88 +552,88 @@ class Spiker extends en.Mob {
     };
         atk.dynNeedFacing = () -> false;
         atk.dynOnChargeStart = () -> {
-        var var8: LevelMap;
-        var var55: LevelMap;
-        var var78: LevelMap;
+        var levelMap3: LevelMap;
+        var n5: LevelMap;
+        var levelMap4: LevelMap;
         this.skewTimer = 0.0;
         var baseX = this.diffLayer == 0 ? this.aTarget.cx : this.cx;
             var baseY = this.diffLayer == 0 ? this.aTarget.cy : this.cy;
             this.tcy = (this._level == null ? null : this._level.map).getGroundY(baseX, baseY);
         this.left = baseX;
         while (true) {
-            var var51: Float = this.left - baseX;
-            var var13: Float = (var51 < 0.0 ? -var51 : var51);
+            var value6: Float = this.left - baseX;
+            var value5: Float = (value6 < 0.0 ? -value6 : value6);
             var propsDistance: Float = cast(inf.props.distance, Float);
-            var var19: Bool;
-            if (propsDistance >= var13) {
+            var hasColl: Bool;
+            if (propsDistance >= value5) {
                 if (this._level == null) {
-                    var55 = null;
+                    n5 = null;
                 } else {
-                    var55 = this._level.map;
+                    n5 = this._level.map;
                 }
-                var var60: Int = this.left - 1;
-                var var63: Int = this.tcy + 1;
-                var19 = var55.hasColl(var60, var63);
+                var n11: Int = this.left - 1;
+                var n6: Int = this.tcy + 1;
+                hasColl = n5.hasColl(n11, n6);
             } else {
-                var19 = false;
+                hasColl = false;
             }
-            var var103: Bool;
-            if (var19) {
+            var flag3: Bool;
+            if (hasColl) {
                 if (this._level == null) {
-                    var78 = null;
+                    levelMap4 = null;
                 } else {
-                    var78 = this._level.map;
+                    levelMap4 = this._level.map;
                 }
-                var var84: Int = this.left - 1;
+                var n12: Int = this.left - 1;
                 var tcy2: Int = this.tcy;
-                var103 = !(var78.hasColl(var84, tcy2));
+                flag3 = !(levelMap4.hasColl(n12, tcy2));
             } else {
-                var103 = false;
+                flag3 = false;
             }
-            if (!var103) {
+            if (!flag3) {
                 break;
             }
-            var var104: en.mob.Spiker = this;
-            var104.left--;
+            var this3: en.mob.Spiker = this;
+            this3.left--;
         }
         this.right = baseX;
         while (true) {
-            var var112: Float = this.right - baseX;
-            var var114: Float = (var112 < 0.0 ? -var112 : var112);
+            var value7: Float = this.right - baseX;
+            var value8: Float = (value7 < 0.0 ? -value7 : value7);
             var propsDistance2: Float = cast(inf.props.distance, Float);
-            var var148: Bool;
-            if (propsDistance2 >= var114) {
-                var var121: LevelMap;
+            var hasColl2: Bool;
+            if (propsDistance2 >= value8) {
+                var levelMap5: LevelMap;
                 if (this._level == null) {
-                    var121 = null;
+                    levelMap5 = null;
                 } else {
-                    var121 = this._level.map;
+                    levelMap5 = this._level.map;
                 }
-                var var127: Int = this.right + 1;
-                var var131: Int = this.tcy + 1;
-                var148 = var121.hasColl(var127, var131);
+                var n9: Int = this.right + 1;
+                var n13: Int = this.tcy + 1;
+                hasColl2 = levelMap5.hasColl(n9, n13);
             } else {
-                var148 = false;
+                hasColl2 = false;
             }
-            var var177: Bool;
-            if (var148) {
-                var var151: LevelMap;
+            var flag4: Bool;
+            if (hasColl2) {
+                var levelMap6: LevelMap;
                 if (this._level == null) {
-                    var151 = null;
+                    levelMap6 = null;
                 } else {
-                    var151 = this._level.map;
+                    levelMap6 = this._level.map;
                 }
-                var var157: Int = this.right + 1;
+                var n14: Int = this.right + 1;
                 var tcy3: Int = this.tcy;
-                var177 = !(var151.hasColl(var157, tcy3));
+                flag4 = !(levelMap6.hasColl(n14, tcy3));
             } else {
-                var177 = false;
+                flag4 = false;
             }
-            if (!var177) {
+            if (!flag4) {
                 break;
             }
-            var var178: en.mob.Spiker = this;
-            var178.right++;
+            var this4: en.mob.Spiker = this;
+            this4.right++;
         }
         atk.playChargeSfx(null, null);
         this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.left * 24, (this.tcy + 1) * 24, 20.0, 13277009, 10766406, null, null, null);
@@ -641,16 +641,16 @@ class Spiker extends en.Mob {
         return;
     };
         atk.dynOnCharging = function(r: Float) {
-        var var10: Bool;
+        var value: Bool;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var28: Float = 0.06 * this.cd.baseFps;
+        var value2: Float = 0.06 * this.cd.baseFps;
         if (arg0Cd.fastCheck.exists(473956352)) {
-            var10 = true;
+            value = true;
         } else {
-            var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
+            var frames: Float = Math.ffloor(value2 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(473956352);
-            if (get2 == null || !(var31 < get2.frames) || !false) {
-                if (var31 <= 0.0 && get2 != null) {
+            if (get2 == null || !(frames < get2.frames) || !false) {
+                if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -658,53 +658,53 @@ class Spiker extends en.Mob {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var31;
+                        get2.frames = frames;
                     } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(473956352, var31);
+                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(473956352, frames);
                         arg0Cd.fastCheck.set(473956352, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }
             }
-            var10 = false;
+            value = false;
         }
-        if (!var10) {
-            var var48: Int = this.right + 1;
-            for (tcx in this.left...var48) {
-                var var20: LevelMap;
+        if (!value) {
+            var n3: Int = this.right + 1;
+            for (tcx in this.left...n3) {
+                var levelMap7: LevelMap;
                 if (this._level == null) {
-                    var20 = null;
+                    levelMap7 = null;
                 } else {
-                    var20 = this._level.map;
+                    levelMap7 = this._level.map;
                 }
-                var var50: Int = this.tcy + 1;
-                if (var20.hasColl(tcx, var50)) {
+                var n10: Int = this.tcy + 1;
+                if (levelMap7.hasColl(tcx, n10)) {
                     this._level.fx.mushroomAnnounce((tcx + 0.5) * 24.0, (this.tcy + 1) * 24, r);
                 }
             }
         }
     };
         atk.dynOnChargeComplete = () -> {
-        var var8: LevelMap;
-        var var77: en.mob.Spiker;
+        var levelMap3: LevelMap;
+        var this2: en.mob.Spiker;
         var tcy2: Int;
-        var var78: Int;
+        var levelMap4: Int;
         var get2: LibGroup;
-        var var41: Null<Int>;
+        var eFrame2: Null<Int>;
         var tcy3: Int;
         this.skewTimer = 0.0;
         this.squash = 1.0;
 
         for (tcx in this.left...this.right + 1) {
             if (this._level == null) {
-                var8 = null;
+                levelMap3 = null;
             } else {
-                var8 = this._level.map;
+                levelMap3 = this._level.map;
             }
-            var77 = this;
-            tcy2 = var77.tcy;
+            this2 = this;
+            tcy2 = this2.tcy;
 
-            if (var8.hasColl(tcx, tcy2 + 1)) {
+            if (levelMap3.hasColl(tcx, tcy2 + 1)) {
                 var n: Int = 3 + Std.random(2);
                 for (i in 0...n) {
                     var eName: String = "mushroomSpike";
@@ -715,34 +715,34 @@ class Spiker extends en.Mob {
                         if (eName == null || rpFrame < 0 || !assetsGameElements.groups.exists(eName) || (assetsGameElements.groups.get(eName) : LibGroup).frames.length <= rpFrame) {
                         throw "Unknown group " + eName;
                     }
-                    var var99: LibGroup;
+                    var currentGroup: LibGroup;
                     if (eName == null) {
-                        var99 = assetsGameElements.currentGroup;
+                        currentGroup = assetsGameElements.currentGroup;
                     } else {
-                        var99 = assetsGameElements.groups.get(eName);
+                        currentGroup = assetsGameElements.groups.get(eName);
                     }
-                    var eFrame: Int = (rpRandom == null ? Std.random : rpRandom)(var99.frames.length);
-                    var var111: Bool;
+                    var eFrame: Int = (rpRandom == null ? Std.random : rpRandom)(currentGroup.frames.length);
+                    var flag5: Bool;
                     if (Main.ME == null || Main.ME.options.noBlood != false) {
                             var lib = Assets.gameElements;
                             var id = eName + "_noblood";
                             if (id == null || eFrame < 0 || !lib.groups.exists(id)) {
-                                var111 = false;
+                                flag5 = false;
                             } else {
                                 get2 = lib.groups.get(id);
-                                var111 = get2.frames.length > eFrame && get2.frames[eFrame] != null;
+                                flag5 = get2.frames.length > eFrame && get2.frames[eFrame] != null;
                             }
                         } else {
-                            var111 = false;
+                            flag5 = false;
                         }
-                        if (var111) {
-                        var var41:Null<Int> = eFrame;
+                        if (flag5) {
+                        var eFrame2:Null<Int> = eFrame;
                         var rpSmooth:Null<Bool> = null;
                             var rpParent:h2d.Object = null;
-                            if (var41 == null) {
-                            var41 = 0;
+                            if (eFrame2 == null) {
+                            eFrame2 = 0;
                         }
-                        e = new HSprite(Assets.gameElements, eName + "_noblood", var41);
+                        e = new HSprite(Assets.gameElements, eName + "_noblood", eFrame2);
                         if (rpParent != null) {
                                 rpParent.addChild(e);
                         }
@@ -755,13 +755,13 @@ class Spiker extends en.Mob {
                                 e.smooth = rpSmooth;
                         }
                     } else {
-                        var var125: Null<Int> = eFrame;
+                        var eFrame3: Null<Int> = eFrame;
                         var rpSmooth:Null<Bool> = null;
                             var rpParent:h2d.Object = null;
-                            if (var125 == null) {
-                            var125 = 0;
+                            if (eFrame3 == null) {
+                            eFrame3 = 0;
                         }
-                        e = new HSprite(Assets.gameElements, eName, var125);
+                        e = new HSprite(Assets.gameElements, eName, eFrame3);
                         if (rpParent != null) {
                                 rpParent.addChild(e);
                         }
@@ -779,20 +779,20 @@ class Spiker extends en.Mob {
                     ePivot3.centerFactorY = 0.5;
                     ePivot3.usingFactor = true;
                     ePivot3.isUndefined = false;
-                    var var143: en.mob.Spiker = this;
-                    var var144: pr.Level = var143._level;
-                    var144.scroller.addChildAt(e, Const.DP_ROOM_FRONT);
+                    var this5: en.mob.Spiker = this;
+                    var level2: pr.Level = this5._level;
+                    level2.scroller.addChildAt(e, Const.DP_ROOM_FRONT);
                     e.x = (tcx + 0.2 + 0.6 * i / n) * 24.0;
-                    var var155: en.mob.Spiker = this;
-                    tcy3 = var155.tcy;
-                    var var160: Float = (tcy3 + 1) * 24;
-                    e.y = var160;
+                    var this6: en.mob.Spiker = this;
+                    tcy3 = this6.tcy;
+                    var y: Float = (tcy3 + 1) * 24;
+                    e.y = y;
                     var rpRot = -1.57 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                     e.rotation = rpRot;
                     var s: Float = 0.5 + Math.random() * 0.5;
-                    var var181: Float = s * 1.5;
-                    e.scaleX = var181;
-                    e.scaleY = var181;
+                    var scaleX: Float = s * 1.5;
+                    e.scaleX = scaleX;
+                    e.scaleY = scaleX;
                     this.spikes.push({ e: e, s: s, t: -0.2 + Math.random() * 0.2 });
                 }
             }
@@ -804,8 +804,8 @@ class Spiker extends en.Mob {
         if (this._team == null) {
             e1 = null;
         } else {
-            var var198: tool.Team = this._team;
-            e1 = var198.opponentsIterator.reset(var198);
+            var team: tool.Team = this._team;
+            e1 = team.opponentsIterator.reset(team);
         }
         while (e1.hasNext()) {
             var e2: Entity = e1.next();
@@ -866,22 +866,22 @@ class Spiker extends en.Mob {
             if (chargingOldSkill.chargeF <= 0.01) {
                 r = 1.0;
             } else {
-                var var112: Float;
-                var112 = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
-                r = (var112 < 0.0 ? 0.0 : (var112 > 1.0 ? 1.0 : var112));
+                var value: Float;
+                value = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
+                r = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             }
             this.skewTimer += super.get_tmod() * (0.1 + 0.3 * r);
             var spr2: HSprite = this.spr;
-            var var133: Float = 1.0 + (0.1 - 0.05 * r) * Math.sin(this.skewTimer);
-            spr2.scaleX = var133;
+            var scaleX: Float = 1.0 + (0.1 - 0.05 * r) * Math.sin(this.skewTimer);
+            spr2.scaleX = scaleX;
             var spr3: HSprite = this.spr;
             spr3.scaleY = 1.0 / this.spr.scaleX;
         }
         if (this.squash > 0.0) {
             this.skewTimer += super.get_tmod() * 0.5;
             var spr4: HSprite = this.spr;
-            var var156: Float = 1.0 + this.squash * 0.5 * Math.sin(this.skewTimer);
-            spr4.scaleX = var156;
+            var scaleX2: Float = 1.0 + this.squash * 0.5 * Math.sin(this.skewTimer);
+            spr4.scaleX = scaleX2;
             var spr5: HSprite = this.spr;
             spr5.scaleY = 1.0 / this.spr.scaleX;
             this.squash *= Math.pow(0.96, super.get_tmod());

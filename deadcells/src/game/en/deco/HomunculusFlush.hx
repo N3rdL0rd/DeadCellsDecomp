@@ -26,27 +26,27 @@ class HomunculusFlush extends en.Deco {
         super.initSprite(Assets.common, "homonculusFlushBg", 0.5, cast 0, Const.DP_ROOM_BACK_DECO, true, 0.5, null);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainFrontWalls");
-        var var61: Null<Float> = 0.5;
-        var var63: Null<Float> = cast 0;
-        var rtSpriteSmooth13: Null<Bool> = null;
-        var rtSpriteParent13: h2d.Object = null;
-        if (var63 == null) {
-            var63 = 0.0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = cast 0;
+        var rtSpriteSmooth: Null<Bool> = null;
+        var rtSpriteParent: h2d.Object = null;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var61 == null) {
-            var61 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.common, "homonculusFlushFg", 0);
-        if (rtSpriteParent13 != null) {
-            rtSpriteParent13.addChild(hSprite);
+        if (rtSpriteParent != null) {
+            rtSpriteParent.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var61, Float);
-        pivot2.centerFactorY = cast(var63, Float);
+        pivot2.centerFactorX = cast(centerFactorX, Float);
+        pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (rtSpriteSmooth13 != null) {
-            hSprite.smooth = rtSpriteSmooth13;
+        if (rtSpriteSmooth != null) {
+            hSprite.smooth = rtSpriteSmooth;
         }
         this.front = hSprite;
         this._level.scroller.addChildAt(this.front, Const.DP_ROOM_FRONT);
@@ -67,74 +67,74 @@ class HomunculusFlush extends en.Deco {
         emitter.padding = 100;
         fx2.emitters.push(emitter);
         emitter.activeCond = () -> {
-            var viewport2: Viewport = fx2.viewport;
+            var viewport: Viewport = fx2.viewport;
             var x2: Float = emitter.x;
             var y2: Float = emitter.y;
-            var padding2: Int = emitter.padding;
-            if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + emitter.wid) {
+            var padding: Int = emitter.padding;
+            if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + emitter.wid) {
                 return false;
             }
-            if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + emitter.hei) {
+            if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + emitter.hei) {
                 return false;
             }
             return true;
         };
         this.emit = emitter;
-        var emit2: Emitter = this.emit;
-        var var88: Float = (this.cx + this.xr) * 24.0;
-        var var92: Float = (this.cy + this.yr) * 24.0;
-        var spr2: HSprite = this.spr;
-        var var48: h2d.col.IPoint;
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
-            var frameData2: FrameData = spr2.frameData;
-            spr2.rawTile.setPosition(frameData2.x, frameData2.y);
-            spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var48 = new h2d.col.IPoint();
-            var pivot: SpritePivot = spr2.pivot;
+        var emit: Emitter = this.emit;
+        var x: Float = (this.cx + this.xr) * 24.0;
+        var value: Float = (this.cy + this.yr) * 24.0;
+        var spr: HSprite = this.spr;
+        var iPoint: h2d.col.IPoint;
+        if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
+            var frameData: FrameData = spr.frameData;
+            spr.rawTile.setPosition(frameData.x, frameData.y);
+            spr.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX2: Float = frameData.realX;
+            var realY2: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            iPoint = new h2d.col.IPoint();
+            var pivot: SpritePivot = spr.pivot;
             if (!pivot.isUndefined && !pivot.usingFactor) {
-                var48.x = -Std.int(spr2.pivot.coordX + realX2);
-                var48.y = -Std.int(spr2.pivot.coordY + realY2);
+                iPoint.x = -Std.int(spr.pivot.coordX + realX2);
+                iPoint.y = -Std.int(spr.pivot.coordY + realY2);
             } else {
-                var factorPivot: SpritePivot = spr2.pivot;
+                var factorPivot: SpritePivot = spr.pivot;
                 if (!factorPivot.isUndefined && factorPivot.usingFactor) {
-                    var48.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
-                    var48.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
+                    iPoint.x = -Std.int(realWid * spr.pivot.centerFactorX + realX2);
+                    iPoint.y = -Std.int(realHei * spr.pivot.centerFactorY + realY2);
                 }
             }
         } else {
-            var rawTileWidth: Float = spr2.rawTile.width;
-            var rawTileHeight: Float = spr2.rawTile.height;
-            var48 = new h2d.col.IPoint();
-            var pivot: SpritePivot = spr2.pivot;
+            var rawTileWidth: Float = spr.rawTile.width;
+            var rawTileHeight: Float = spr.rawTile.height;
+            iPoint = new h2d.col.IPoint();
+            var pivot: SpritePivot = spr.pivot;
             if (!pivot.isUndefined && !pivot.usingFactor) {
-                var48.x = -Std.int(spr2.pivot.coordX);
-                var48.y = -Std.int(spr2.pivot.coordY);
+                iPoint.x = -Std.int(spr.pivot.coordX);
+                iPoint.y = -Std.int(spr.pivot.coordY);
             } else {
-                var factorPivot: SpritePivot = spr2.pivot;
+                var factorPivot: SpritePivot = spr.pivot;
                 if (!factorPivot.isUndefined && factorPivot.usingFactor) {
-                    var48.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
-                    var48.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
+                    iPoint.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
+                    iPoint.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
                 }
             }
         }
-        spr2.rawTile.dx = var48.x;
-        spr2.rawTile.dy = var48.y;
+        spr.rawTile.dx = iPoint.x;
+        spr.rawTile.dy = iPoint.y;
         var ewid: Null<Float> = null;
         var ehei: Null<Float> = null;
-        emit2.x = var88;
-        emit2.y = var92 + spr2.rawTile.height;
+        emit.x = x;
+        emit.y = value + spr.rawTile.height;
         if (ewid != null) {
-            emit2.wid = ewid;
+            emit.wid = ewid;
         }
         if (ehei != null) {
-            emit2.hei = ehei;
+            emit.hei = ehei;
         }
         if (ehei == null && ewid != null) {
-            emit2.hei = ewid;
+            emit.hei = ewid;
         }
         this.emit.onUpdate = function() {
         if (!this.emit.cd.fastCheck.exists(465567744)) {
@@ -167,45 +167,45 @@ class HomunculusFlush extends en.Deco {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var front2: HSprite = this.front;
-        front2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        front2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var front: HSprite = this.front;
+        front.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        front.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-            var var21: Bool;
+            var flag: Bool;
             if (e.awake) {
-                var var47: Int;
+                var n: Int;
                 if (e._level == null) {
-                    var47 = -1;
+                    n = -1;
                 } else {
-                    var var13: LevelMap = (e._level == null ? null : e._level.map);
+                    var levelMap: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    var var56: Int = (eCx >= 0 && eCx < var13.wid && eCy >= 0 && eCy < var13.hei ? var13.cellToRoom[eCx + eCy * var13.wid] : -1);
-                    var47 = var56;
+                    var cellToRoom: Int = (eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei ? levelMap.cellToRoom[eCx + eCy * levelMap.wid] : -1);
+                    n = cellToRoom;
                 }
-                var var61: Int;
+                var n2: Int;
                 if (this._level == null) {
-                    var61 = -1;
+                    n2 = -1;
                 } else {
-                    var var63: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var75: Int = (cx2 >= 0 && cx2 < var63.wid && cy2 >= 0 && cy2 < var63.hei ? var63.cellToRoom[cx2 + cy2 * var63.wid] : -1);
-                    var61 = var75;
+                    var cellToRoom2: Int = (cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei ? levelMap2.cellToRoom[cx2 + cy2 * levelMap2.wid] : -1);
+                    n2 = cellToRoom2;
                 }
-                var21 = var47 == var61;
+                flag = n == n2;
             } else {
-                var21 = false;
+                flag = false;
             }
-            if (var21) {
+            if (flag) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(721420288, this.cd.baseFps, false);
@@ -213,31 +213,31 @@ class HomunculusFlush extends en.Deco {
             }
         }
         for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
-            var var110: Int;
+            var n3: Int;
             if (e1._level == null) {
-                var110 = -1;
+                n3 = -1;
             } else {
-                var var112: LevelMap = (e1._level == null ? null : e1._level.map);
+                var levelMap3: LevelMap = (e1._level == null ? null : e1._level.map);
                 var e1Cx: Int;
                 e1Cx = e1.cx;
                 var e1Cy: Int;
                 e1Cy = e1.cy;
-                var var125: Int = (e1Cx >= 0 && e1Cx < var112.wid && e1Cy >= 0 && e1Cy < var112.hei ? var112.cellToRoom[e1Cx + e1Cy * var112.wid] : -1);
-                var110 = var125;
+                var cellToRoom3: Int = (e1Cx >= 0 && e1Cx < levelMap3.wid && e1Cy >= 0 && e1Cy < levelMap3.hei ? levelMap3.cellToRoom[e1Cx + e1Cy * levelMap3.wid] : -1);
+                n3 = cellToRoom3;
             }
-            var var131: Int;
+            var n4: Int;
             if (this._level == null) {
-                var131 = -1;
+                n4 = -1;
             } else {
-                var var133: LevelMap = (this._level == null ? null : this._level.map);
+                var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
                 var cy3: Int;
                 cy3 = this.cy;
-                var var146: Int = (cx3 >= 0 && cx3 < var133.wid && cy3 >= 0 && cy3 < var133.hei ? var133.cellToRoom[cx3 + cy3 * var133.wid] : -1);
-                var131 = var146;
+                var cellToRoom4: Int = (cx3 >= 0 && cx3 < levelMap4.wid && cy3 >= 0 && cy3 < levelMap4.hei ? levelMap4.cellToRoom[cx3 + cy3 * levelMap4.wid] : -1);
+                n4 = cellToRoom4;
             }
-            if (var110 == var131) {
+            if (n3 == n4) {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3._setF(721420288, this.cd.baseFps, false);
@@ -246,60 +246,60 @@ class HomunculusFlush extends en.Deco {
         }
         if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetS(893386752, (1.0 + Math.random() * 3.0), false)) {
             var i: Int = 0;
-            var var222: Int = 1 + Std.random(2);
-            while (i < var222) {
+            var n5: Int = 1 + Std.random(2);
+            while (i < n5) {
                 i++;
-                var var223: pr.Level;
-                var223 = this._level;
-                var var227: Float;
-                var227 = this.cx + this.xr;
-                var var234: Float;
-                var234 = -12.0 + Math.random() * 24.0;
-                var var238: Float;
-                var238 = this.cy + this.yr;
-                var var243: Float;
-                var243 = 1.0 + Math.random() * 7.0;
-                var var34: Null<Int>;
-                var34 = 3627049;
-                if (var34 == null) {
-                    var34 = 7278867;
+                var level2: pr.Level;
+                level2 = this._level;
+                var value: Float;
+                value = this.cx + this.xr;
+                var value2: Float;
+                value2 = -12.0 + Math.random() * 24.0;
+                var value3: Float;
+                value3 = this.cy + this.yr;
+                var value4: Float;
+                value4 = 1.0 + Math.random() * 7.0;
+                var n6: Null<Int>;
+                n6 = 3627049;
+                if (n6 == null) {
+                    n6 = 7278867;
                 }
                 var e2: en.BodyPart;
-                e2 = new en.BodyPart(var223, var227 * 24.0 + var234, var238 * 24.0 + var243, ([] : Array<{ var k: String; var t: Float; }>), 5715735, var34, false, true, null, null);
+                e2 = new en.BodyPart(level2, value * 24.0 + value2, value3 * 24.0 + value4, ([] : Array<{ var k: String; var t: Float; }>), 5715735, n6, false, true, null, null);
                 e2.init();
                 var e2Cd: tool.Cooldown;
                 e2Cd = e2.cd;
                 var e2Cd2: tool.Cooldown;
                 e2Cd2 = e2.cd;
-                var var259: Float;
-                var259 = 2.0 + Math.random() * 4.0;
-                var baseFps2: Float;
-                baseFps2 = e2Cd2.baseFps;
-                var var264: Float;
-                var264 = Math.ffloor(var259 * e2Cd2.baseFps * 1000.0);
-                var var266: Float;
-                var266 = var264 / 1000.0;
-                var fastCheck2: haxe.ds.IntMap<Dynamic>;
-                fastCheck2 = e2Cd.fastCheck;
+                var value5: Float;
+                value5 = 2.0 + Math.random() * 4.0;
+                var baseFps: Float;
+                baseFps = e2Cd2.baseFps;
+                var ffloor: Float;
+                ffloor = Math.ffloor(value5 * e2Cd2.baseFps * 1000.0);
+                var frames: Float;
+                frames = ffloor / 1000.0;
+                var fastCheck: haxe.ds.IntMap<Dynamic>;
+                fastCheck = e2Cd.fastCheck;
                 var get5: Dynamic;
                 get5 = e2Cd.fastCheck.get(132120576);
-                var var270: tool.Cooldown.ToolCdInst;
-                var270 = get5;
-                if (var270 == null || !(var266 < var270.frames) || !false) {
-                    if (var266 <= 0.0 && var270 != null) {
-                        if (var270 != null) {
-                            e2Cd.cdList.remove(var270);
-                            var270.frames = 0.0;
-                            e2Cd.fastCheck.remove(var270.k);
+                var get2: tool.Cooldown.ToolCdInst;
+                get2 = get5;
+                if (get2 == null || !(frames < get2.frames) || !false) {
+                    if (frames <= 0.0 && get2 != null) {
+                        if (get2 != null) {
+                            e2Cd.cdList.remove(get2);
+                            get2.frames = 0.0;
+                            e2Cd.fastCheck.remove(get2.k);
                         }
                     } else {
-                        if (var270 != null) {
-                            var270.frames = var266;
+                        if (get2 != null) {
+                            get2.frames = frames;
                         } else {
-                            var cdInst4: tool.Cooldown.ToolCdInst;
-                            cdInst4 = new tool.Cooldown.ToolCdInst(132120576, var266);
-                            e2Cd.fastCheck.set(132120576, cdInst4);
-                            e2Cd.cdList.push(cdInst4);
+                            var cdInst: tool.Cooldown.ToolCdInst;
+                            cdInst = new tool.Cooldown.ToolCdInst(132120576, frames);
+                            e2Cd.fastCheck.set(132120576, cdInst);
+                            e2Cd.cdList.push(cdInst);
                         }
                     }
                 }

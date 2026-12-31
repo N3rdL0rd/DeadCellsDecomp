@@ -11,8 +11,8 @@ class Observatory extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var addFlag2: RoomNode = super.createNode(null, "ObsvEntrance", null, "start").addFlag(RoomFlag.Outside);
-        super.createNode(null, "BossCollector1", null, "end").addFlag(RoomFlag.Outside).set_parent(addFlag2);
+        var addFlag: RoomNode = super.createNode(null, "ObsvEntrance", null, "start").addFlag(RoomFlag.Outside);
+        super.createNode(null, "BossCollector1", null, "end").addFlag(RoomFlag.Outside).set_parent(addFlag);
         return this.nodes.get("start");
     }
 

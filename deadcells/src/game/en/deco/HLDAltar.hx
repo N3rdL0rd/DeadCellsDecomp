@@ -42,28 +42,28 @@ class HLDAltar extends en.Deco {
                 }
             }
         }
-        var var39: Null<Int> = 0;
-        var var40: Null<Float> = 0.5;
-        var var42: Null<Float> = 1.0;
-        var spr2: h2d.Object = this.spr;
-        if (var42 == null) {
-            var42 = 0.0;
+        var n: Null<Int> = 0;
+        var centerFactorX: Null<Float> = 0.5;
+        var centerFactorY: Null<Float> = 1.0;
+        var spr: h2d.Object = this.spr;
+        if (centerFactorY == null) {
+            centerFactorY = 0.0;
         }
-        if (var40 == null) {
-            var40 = 0.0;
+        if (centerFactorX == null) {
+            centerFactorX = 0.0;
         }
-        if (var39 == null) {
-            var39 = 0;
+        if (n == null) {
+            n = 0;
         }
-        var hSprite: HSprite = new HSprite(friendAtlas, "hyperLightDrifterRoomLight", var39);
-        if (spr2 != null) {
-            spr2.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(friendAtlas, "hyperLightDrifterRoomLight", n);
+        if (spr != null) {
+            spr.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var40, Float);
-        pivot2.centerFactorY = cast(var42, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = cast(centerFactorX, Float);
+        pivot.centerFactorY = cast(centerFactorY, Float);
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
@@ -103,9 +103,9 @@ class HLDAltar extends en.Deco {
     }
 
     public override function fixedUpdate(): Void {
-        var glow2: HSprite = this.glow;
-        glow2.x = (this.cx + this.xr) * 24.0;
-        glow2.y = (this.cy + this.yr) * 24.0;
+        var glow: HSprite = this.glow;
+        glow.x = (this.cx + this.xr) * 24.0;
+        glow.y = (this.cy + this.yr) * 24.0;
     }
 
     public override function shouldSave(): Bool {

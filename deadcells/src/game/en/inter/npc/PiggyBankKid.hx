@@ -37,13 +37,13 @@ class PiggyBankKid extends en.inter.Npc {
 
     public override function initGfx(): Void {
         this.piggy = (pr.Level.inlineL41(this._level.entitiesByClass, 31900) : Array<en.inter.PiggyBank>)[0];
-        var piggy2: en.inter.PiggyBank = this.piggy;
-        var var33: Int = (piggy2 == null ? this.dir : ((piggy2.cx + piggy2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var var44: Int = (var33 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var44) {
-            this.onDirChange(var44);
+        var piggy: en.inter.PiggyBank = this.piggy;
+        var dir: Int = (piggy == null ? this.dir : ((piggy.cx + piggy.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dir2: Int = (dir >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dir2) {
+            this.onDirChange(dir2);
         }
-        @:bypassAccessor this.dir = var44;
+        @:bypassAccessor this.dir = dir2;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bankGuillains.atlas"), "GuillainKidIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.get_anim().registerStateAnim("GuillainKidCrying", 2, 0.2, () -> this.crying);
@@ -77,20 +77,20 @@ class PiggyBankKid extends en.inter.Npc {
         var heroCx: Float = this._level.game.hero.cx;
         var heroCy: Float = this._level.game.hero.cy;
         if (Math.sqrt((cx2 - heroCx) * (cx2 - heroCx) + (cy2 - heroCy) * (cy2 - heroCy)) > 9.0) {
-            var piggy2: en.inter.PiggyBank = this.piggy;
-            var var32: Int = (piggy2 == null ? this.dir : ((piggy2.cx + piggy2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var var45: Int = (var32 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var45) {
-                this.onDirChange(var45);
+            var piggy: en.inter.PiggyBank = this.piggy;
+            var dir: Int = (piggy == null ? this.dir : ((piggy.cx + piggy.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var dir2: Int = (dir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir2) {
+                this.onDirChange(dir2);
             }
-            @:bypassAccessor this.dir = var45;
+            @:bypassAccessor this.dir = dir2;
             this.headFlip = false;
             return;
         }
         if (!this.crying) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var53: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            this.headFlip = var53 != this.dir;
+            var dir3: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            this.headFlip = dir3 != this.dir;
         }
     }
 
